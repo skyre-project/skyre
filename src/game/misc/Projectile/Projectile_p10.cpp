@@ -734,7 +734,7 @@ char Projectile::GetMuzzleFlashReady() {
 void Projectile::RequestArt() {
     SKD_FN(140803a10);
     if ((*(char*)&this->artRequested) || !this->data.objectReference) return;
-    TagScope tag(0x6d);
+    AutoMemContext tag(MC_GAME_PROJECTILE);
     this->animationsLoaded = 0;
     QueuedFile* mem = (QueuedFile*)(Handles::operator new(0x38));
     QueuedFile* h = (QueuedFile*)(mem ? (RefObj*)QueuedFile_ctor(mem, 0, 0) : 0);

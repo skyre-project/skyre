@@ -1,6 +1,7 @@
 // ShadowSceneNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShadowSceneNode.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ShadowSceneNode.cpp.
+#include "mem_context.h"
 #include "ref_release.h"
 #include "types/BSShadowLight.h"
 #include "types/NiObject.h"
@@ -204,11 +205,6 @@ __forceinline void SetToZero(clib::NiPoint3& point) {  // NiPoint3::ZERO
     point.y = g_HighProcessData_ctor_float;
     point.z = g_HighProcessData_ctor_float_2;
 }
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 template <class T>
 __forceinline void Clear(clib::BSTArray<T*>& array) {
@@ -297,7 +293,7 @@ ShadowSceneNode* ShadowSceneNode::Construct(unsigned addedLights /* src: GUESS (
     this->sunLight->SetLight(sun);
     this->cloudLight = nullptr;
     {
-        const MemoryTag tag(0x1D);
+        const AutoMemContext tag(MC_RENDER_SHADOWS);
         const unsigned shadowMaps = iNumSplits_Display;  // of the sun; src: GUESS (medium)
         memory = MMAlloc(0x5B8);
         BSLight* const shadowLight = memory ? (BSLight*)BSShadowDirectionalLight_ctor(memory, shadowMaps) : nullptr;
@@ -327,7 +323,7 @@ void ShadowSceneNode::RemoveLight(unsigned long long* ref /* src: GUESS (medium)
     SKD_FN(14150d120);
     if (*ref != 0 && this->allowLightRemoveQueues) {
         AutoLock lock((char*)&this->lightQueueLock);  // src: GUESS (medium) 0x1a8 is lightQueueLock
-        TagScope tag(0x1d);  // src: GUESS (low) alloc tag for the array grow
+        AutoMemContext tag(MC_RENDER_SHADOWS);  // src: GUESS (low) alloc tag for the array grow
         Functor f;  // src: GUESS (medium) allocator functor for the grow call
         f.vtbl = vtbl_1417e16e8;
         f.arr = &this->lightQueueRemove;

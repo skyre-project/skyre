@@ -1,6 +1,7 @@
 // BGSNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSNote.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSNote.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESTexture.h"
 #include "types/TESDescription.h"
@@ -29,7 +30,7 @@ struct TagScope {
 TESDescription* BGSNote::SetNoteType(int newState /* src: GUESS (medium) */) {
     SKD_FN(140394fa0);
     void* retVal = (void*)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)(((char**)retVal)[g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
     int curState = this->type;  // src: GUESS (medium)
     if (newState != curState) {

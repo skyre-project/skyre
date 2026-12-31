@@ -1,5 +1,6 @@
 // TESAmmo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESAmmo.h
+#include "mem_context.h"
 #include "types/TESTexture.h"
 #include "types/TESModelTextureSwap.h"
 #include "types/BGSSaveFormBuffer.h"
@@ -58,7 +59,6 @@ extern "C" void BaseFormComponent_dtor_f3720(void** a);  // 1401f3720
 struct BSStringPool__Entry;
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, __int64 aw2);  // 1401d9240
@@ -74,15 +74,6 @@ extern "C" long long BGSLocalizedString_LoadChunk(char** out, TESFile* file);  /
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -274,7 +265,7 @@ bool TESAmmo::Load(TESFile* mod) {
             goto check_data_swap;
         case 0x44494445:  // 'EDID'
         {
-            TagScope tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_140268b00_editorId* editorId /* src: GUESS (medium) */ = (Opaque_140268b00_editorId*)buf.ptr;
             mod->ReadData(editorId, 0x200);

@@ -1,18 +1,13 @@
 // mem_tag_rwlock_pair_guards.h -- shared helpers for bsa23 reconstructions (anonymous namespace).
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 extern "C" void  BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void  BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
 extern "C" void  BSReadWriteLock_LockForRead(void*);  // 140ce3250
 extern "C" void  BSReadWriteLock_UnlockForRead(void*);  // 140ce3510
 namespace {
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 // recursive-lock RAII (ce32d0 lock / ce3520 unlock; pointer kept for null-check on release)
 struct LockA {
   void* p;

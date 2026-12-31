@@ -1,6 +1,7 @@
 // bhkConstraintChain: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConstraintChain.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkConstraintChain.cpp.
+#include "mem_context.h"
 #include "types/bhkConstraintChain.h"
 #include "types/bhkConstraint.h"
 #include "types/bhkSerializable.h"
@@ -52,21 +53,11 @@ struct ArrData {
 };
 }
 using ::ArrData;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, bhkConstraint* a2, NiCloningProcess* a3);  // 141091ca0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct LocalArray : ArrData {
     __forceinline LocalArray() {
@@ -91,7 +82,7 @@ struct LocalArray : ArrData {
 void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUESS (medium) */, clib::BSTScatterTable* cloneMap /* src: GUESS (medium) */) {
     SKD_FN(1410ed080);
     bhkSerializable* self = (bhkSerializable*)this;
-    TagScope scope(0x32);  // src: GUESS (low) restores the alloc tag on exit
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);  // src: GUESS (low) restores the alloc tag on exit
     Opaque_1410ed080_dummy* dummy;  // src: GUESS (low) out-param for the Unk_2F call
     char* res = (char*)self->CreateCinfo((bool*)&dummy);
     Struct_1410ed080_obj* obj = (Struct_1410ed080_obj*)(res ? (res - 8) : nullptr);  // src: GUESS (low) object header before res

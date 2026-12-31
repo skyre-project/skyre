@@ -1,5 +1,6 @@
 // BGSAIWorldLocationInteriorCell: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAIWorldLocationInteriorCell.h
+#include "mem_context.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSTDerivedCreator.h"
 #include "types/BGSAIWorldLocationInteriorCell.h"
@@ -28,15 +29,7 @@ struct Struct_1404493e0_this {
 };
 static_assert(sizeof(Struct_1404493e0_this) == 0x18, "Struct_1404493e0_this layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431e7780;
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) saved tag to restore on scope exit
-    TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -67,7 +60,7 @@ extern "C" char DAT_14331c458[];
 // sub_1404492b0: with alloc tag 0x73, allocate via the singleton's vfunc+8, store a1->+8 at +8, init from it.
 char* BGSAIWorldLocationInteriorCell::Clone() {
     SKD_FN(1404492b0);
-    TagScope tg(0x73);  // src: GUESS (medium) sets allocation tag for the new object
+    AutoMemContext tg(MC_AI_PROCESS);  // src: GUESS (medium) sets allocation tag for the new object
     TESObjectCELL* interiorCell = this->cell;  // src: GUESS (low)
     BSTDerivedCreator* memMgr = (BSTDerivedCreator*)BGSAIWorldLocationInteriorCell_LocFactory;  // src: GUESS (medium) singleton allocator
     Struct_1404492b0_allocated* allocated = (Struct_1404492b0_allocated*)memMgr->CreateImpl();  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // name: hkBreakableConstraintCinfo::CloneData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410bbe20: initializes or clones ahkpBreakableConstraintData under TLS alloc tag 0x32
+#include "mem_context.h"
 #include "types/hkBreakableConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
@@ -41,7 +42,6 @@ static_assert(sizeof(Struct_1410bbe20_v8) == 0x48, "Struct_1410bbe20_v8 layout")
 
 struct RefObj;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char vtbl_141a90058[];
 
@@ -50,20 +50,8 @@ extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 14109
 extern "C" char* ahkpBreakableConstraintData_ctor(char* self, RefObj* a2);  // 1410bbd70
 extern "C" long long bhkConstraintManager_Clone(char* newChild, char* a2);  // 1410cf530
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
-
 extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, char* cloneOpts /* src: GUESS (medium) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     Struct_1410bbe20_v8* unk08 = (Struct_1410bbe20_v8*)self->unk08;
     Struct_1410bbe20_v4* breakableData = (Struct_1410bbe20_v4*)oldData;
     if (!oldData) {

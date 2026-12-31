@@ -1,5 +1,6 @@
 // TESWaterForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWaterForm.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESFullName.h"
@@ -95,7 +96,6 @@ struct Holder {
     char pad1A[6];
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 extern "C" void TESAttackDamageForm_SetAttackDamage(char* a, unsigned short b);  // 1401df190
@@ -109,15 +109,6 @@ extern "C" void WaterShaderData_SwapEndianData(void* p);  // 140307920
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -343,7 +334,7 @@ bool TESWaterForm::Load(TESFile* mod /* src: COMMONLIB (vtable Load arg) */) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            TagScope tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_1403065e0_editorIdBuf* editorIdBuf = (Opaque_1403065e0_editorIdBuf*)buf.ptr;  // src: GUESS (medium)
             mod->ReadData(editorIdBuf, 0x200u);

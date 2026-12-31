@@ -1,6 +1,7 @@
 // TESObjectWEAP: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectWEAP.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectWEAP.cpp.
+#include "mem_context.h"
 #include "types/BGSProjectile.h"
 #include "types/PlayerCharacter.h"
 #include "types/NiRefObject.h"
@@ -130,7 +131,6 @@ struct Struct_14028c040_scopeArt {
 };
 static_assert(sizeof(Struct_14028c040_scopeArt) == 0x30, "Struct_14028c040_scopeArt layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14181a620[];
@@ -165,19 +165,6 @@ extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* p, size_t sz) noexcept;  // 1415a743c
 namespace {
-
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        *p = old;
-    }
-};
 
 struct Sub1b8 {
     void* vt;
@@ -341,7 +328,7 @@ struct Base158 {
 struct Member168 {
     void* data;
     __forceinline ~Member168() {
-        TagScope scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         operator_delete_sized(data, 0x1c);
         data = nullptr;
     }
@@ -388,7 +375,7 @@ struct TESObjectWEAP_140289310 : Base00,
         Base158::vt = vtbl_14181ab68;
 
         if (ptr1b8) {
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             ((void (*)(void*))(*(const BaseFormComponent_vtbl**)ptr1b8)->ClearDataComponent)(ptr1b8);  // class: GUESS (confidence: medium) (read, not recorded)
             delete ptr1b8;
             ptr1b8 = nullptr;
@@ -647,8 +634,7 @@ void* TESObjectWEAP::GetOrCreateScopeArt(Opaque_14028c040_payload* payload /* sr
             return scopeArt;
         {
             // Per-thread tag is set for the duration of the allocation and restored on scope exit.
-            unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-            int* tlsTag = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
+            int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
             TagGuard guard(tlsTag);  // src: GUESS (low)
             Opaque_14028c040_obj* obj = (Opaque_14028c040_obj*)(MemoryManager::Instance().Allocate(0x30, 0, false));  // src: GUESS (medium)
             if (obj)

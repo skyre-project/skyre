@@ -1,7 +1,7 @@
 // bhkBallSocketConstraintChain: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBallSocketConstraintChain.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
 #include "types/bhkConstraintChain.h"
@@ -96,25 +96,10 @@ struct TagScope {
     __forceinline ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_141a8e658[];
 extern "C" void sub_1410ed6c0(bhkRefObject* self, void* block /* src: GUESS (medium) new cinfo record */);
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
-namespace {
-struct TagScope_1410b6990 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1410b6990(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1410b6990() {
-        *slot = old;
-    }
-};
-}
 typedef unsigned long long u64;
 namespace {
 struct TagScope_1410b6b70 {
@@ -145,8 +130,7 @@ void** bhkBallSocketConstraintChain::Destruct(__int64 freeFlags /* src: GUESS (l
 // sub_1410b6880  name: bhkBallSocketConstraintChain::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 void** bhkBallSocketConstraintChain::CreateChainData(void* owner /* src: GUESS (low) */) {
     SKD_FN(1410b6880);
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsArray[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII tag set for the scope
     void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
@@ -176,7 +160,7 @@ void** bhkBallSocketConstraintChain::CreateChainData(void* owner /* src: GUESS (
 // NOTE: vtbl_141a8e658 has no initdata label yet (regenerate initdata).
 bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /* src: GUESS (high) */) {
     SKD_FN(1410b6990);
-    TagScope_1410b6990 tag(0x32);  // src: GUESS (medium) RAII alloc-tag scope
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) RAII alloc-tag scope
     bhkSerializable* cur = this->serializable;  // src: GUESS (high) existing cinfo at +0x18
     *created = cur == 0;
     if (!cur) {
@@ -230,12 +214,6 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b6b70 {
-    unsigned int previous;
-    AllocTagScope1410b6b70(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope1410b6b70() { tls_memContext = previous; }
-};
 // the object that starts 8 bytes before the serializable: only its virtual destructor is used
 struct ScrapObject1410b6b70 {
     virtual ~ScrapObject1410b6b70();
@@ -247,7 +225,7 @@ struct ScrapObject1410b6b70 {
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkBallSocketConstraintChain::ReleaseSerializable(char releaseFlag /* src: GUESS (medium) */) {
     SKD_FN(1410b6b70);
-    AllocTagScope1410b6b70 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (releaseFlag && this->serializable) {
         ScrapObject1410b6b70* object = (ScrapObject1410b6b70*)((char*)this->serializable - 8);
         object->~ScrapObject1410b6b70();
@@ -284,12 +262,6 @@ bhkBallSocketConstraintChain* bhkBallSocketConstraintChain::DeletingDtor(unsigne
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b6d10 {
-    unsigned int previous;
-    AllocTagScope1410b6d10(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope1410b6d10() { tls_memContext = previous; }
-};
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject1410b6d10 {
     unsigned char unk00[0x20];
@@ -316,6 +288,6 @@ struct NewObject1410b6d10 {
 // body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkBallSocketConstraintChain* bhkBallSocketConstraintChain::Create_1410b6d10() {
     SKD_FN(1410b6d10);
-    AllocTagScope1410b6d10 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     return (bhkBallSocketConstraintChain*)new NewObject1410b6d10;
 }

@@ -1,5 +1,7 @@
 // StaggerEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StaggerEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ActiveEffect.h"
 #include "types/StaggerEffect.h"
 #include "types/MagicItem.h"
@@ -20,20 +22,6 @@ extern "C" float HitData_CalculateStagger(char* a, Actor* b, long long c, float 
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
-namespace {
-// Sets a per-thread tag word for the duration of the allocation, restored on scope exit.
-struct TagScope {
-    int* p;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope() {
-        char* tls = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        p = (int*)(tls + 0x768);
-        old = *p;
-        *p = 0x5F;
-    }
-    ~TagScope() { *p = old; }
-};
-}
 struct Actor;
 struct MagicTarget;
 namespace {
@@ -91,7 +79,7 @@ StaggerEffect* StaggerEffect::DeletingDtor(unsigned int flags /* src: GUESS (hig
 // static
 StaggerEffect* StaggerEffect::Instantiate(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */) {
     SKD_FN(1405e2bf0);
-    TagScope tagScope;  // src: GUESS (low)
+    AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (low)
     // One-time init of the memory manager's pool before first use.
     ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     if (effect) {

@@ -1,5 +1,6 @@
 // BGSTextureSet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTextureSet.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BaseFormComponent.h"
 #include "types/TESTexture.h"
@@ -95,9 +96,7 @@ void BGSTextureSet::InitializeData() {
 // +0x40, destroy and sized-delete (0x24) the object at +0xC0, clear the word at +0xC8.
 void BGSTextureSet::ClearData() {
     SKD_FN(14032d100);
-    unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *allocTag;  // src: GUESS (high)
-    *allocTag = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     unsigned char* texture = ((unsigned char*)this->textures);  // src: GUESS (medium)
     // Clear each of the 8 embedded texture objects through their vtable slot 2.
     for (int n = 8; n != 0; --n) {  // src: GUESS (high)
@@ -110,7 +109,6 @@ void BGSTextureSet::ClearData() {
         operator_delete_sized(decalData, 0x24);
     }
     this->flags = 0;
-    *allocTag = savedTag;
 }
 
 // sub_14032d910  name: BGSTextureSet::SetTexture  // src: COMMONLIB (vtable slot 0x26: virtual void SetTexture(Texture a_texture, NiSourceTexture* a_srcTexture) = 0)
@@ -148,24 +146,24 @@ BGSTextureSet* BGSTextureSet::DeletingDtor(unsigned int freeSelf /* src: GUESS (
     SKD_FN(14032ddf0);
     *(void**)this = vtbl_1418363a0;
     *(void**)&static_cast<BSTextureSet&>(*this) = vtbl_141836640;
-    unsigned savedAllocTag = tls_memContext;  // src: GUESS (medium) -- restored below
-    tls_memContext = 0x65;
-    char* texSlot = (char*)this->textures;  // src: GUESS (low) -- walks the 8 texture entries
-    char* texture = (char*)this->textures;  // src: GUESS (medium) -- object passed to the vfunc
-    s64 remaining = 8;  // src: GUESS (medium) -- loop counter
-    do {
-        ((BaseFormComponent*)texture)->ClearDataComponent();
-        texture += 0x10;
-        texSlot += 0x10;
-        --remaining;
-    } while (remaining);
-    DecalData* decalData = this->decalData;
-    if (decalData) {
-        EmptyFunction_2e040(decalData);
-        operator_delete_sized(decalData, 0x24);
+    {
+        AutoMemContext tag(MC_GAME_FORMS);
+        char* texSlot = (char*)this->textures;  // src: GUESS (low) -- walks the 8 texture entries
+        char* texture = (char*)this->textures;  // src: GUESS (medium) -- object passed to the vfunc
+        s64 remaining = 8;  // src: GUESS (medium) -- loop counter
+        do {
+            ((BaseFormComponent*)texture)->ClearDataComponent();
+            texture += 0x10;
+            texSlot += 0x10;
+            --remaining;
+        } while (remaining);
+        DecalData* decalData = this->decalData;
+        if (decalData) {
+            EmptyFunction_2e040(decalData);
+            operator_delete_sized(decalData, 0x24);
+        }
+        this->flags = 0;
     }
-    this->flags = 0;
-    tls_memContext = savedAllocTag;
     this->_refCount = 0;
     CRT_EHVectorDestructorIterator(this->textures, 0x10, 8, (void (*)(void*))TESTexture_dtor_f2a20);
     *(void**)&static_cast<BSTextureSet&>(*this) = vtbl_1417fffb8;

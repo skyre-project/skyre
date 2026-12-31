@@ -1,5 +1,7 @@
 // name: bhkConstraint::Create  // src: GUESS (confidence: low) (allocates 0x20 bytes, runs bhkRefObject ctor, chains three vtables, returns null on failure)
 // sub_1410b67a0: TLS-tagged allocation and construction of a 0x20-byte bhkConstraint chain object (null on alloc failure).
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkBallSocketConstraintChain.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
@@ -18,22 +20,10 @@ extern "C" char DAT_141a8e688[];
 
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // Sets a thread-local tag for the duration of the allocation and restores it on exit.
 extern "C" bhkBallSocketConstraintChain* sub_1410b67a0() {
-    unsigned* slot = (unsigned*)(*(char**)(__readgsqword(0x58) + g_tls_index * 8) + 0x768);  // src: GUESS (medium) (TLS tag slot at +0x768)
-    TagScope tag(slot, 0x32);  // src: GUESS (medium) (RAII restore of TLS tag)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS tag slot at +0x768)
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) (RAII restore of TLS tag)
     void** result;  // src: GUESS (medium) (returned object or null)
     void** mem = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (raw 0x20-byte allocation)
     result = mem;

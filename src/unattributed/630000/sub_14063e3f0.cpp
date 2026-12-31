@@ -1,5 +1,6 @@
 // name: IOManager::RegisterDefaultPointers  // src: GUESS (confidence: low) (nine AppendPointer calls with the same first arg under a TLS tag scope)
 // Sets TLS tag word to 8 around nine sub_140fc7110 calls, restores it, returns last call's result.
+#include "mem_context.h"
 #include "types/IOManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -16,21 +17,9 @@ extern "C" void* DAT_1432045f0;
 extern "C" void* DAT_1431a4300;
 extern "C" void* DAT_1432035e8;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" __int64 sub_14063e3f0() {
-    TagScope g(8);
+    AutoMemContext g(MC_FILE_SYSTEM);
     pIOManager->AppendPointer((long long)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
     pIOManager->AppendPointer((long long)BSResource_EntryDB_BSModelDB_D_pInstance);
     pIOManager->AppendPointer((long long)BSResource_EntryDB_BGSBtrDB_DB_pInstance);

@@ -1,5 +1,6 @@
 // NativeFunction4: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction4.h
+#include "mem_context.h"
 #include "types/NativeFunction4.h"
 #include <new>
 
@@ -17,18 +18,10 @@ struct Struct_Base_descTable {
 };
 }
 extern "C" void* vtbl_1419a0218[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340
 extern "C" void** BSScript_TypeTraits_Actor_QTypeInfo(void** slot, void* v);  // 1409fec20
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    // Alloc tag is set for the scope and restored on exit.
-    TagScope(unsigned v /* src: GUESS (medium) */) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
 struct Slot {
     unsigned long long q;
 };
@@ -43,7 +36,7 @@ struct Fn : Base {
         NativeFunction4* self = (NativeFunction4*)this;  // src: GUESS (medium)
         *(void**)self = vtbl_1419a0218;
         self->stub = target;
-        TagScope tag(0x14);  // src: GUESS (medium)
+        AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
         *(void**)self->_retType = *BSScript_TypeTraits_Actor_QTypeInfo((void**)&argsSlot, *(void**)argsSlot);
         // Each default-argument slot is written as a type-4 entry.
         volatile Slot s;  // src: GUESS (medium)

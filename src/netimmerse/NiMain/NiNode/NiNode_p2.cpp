@@ -597,6 +597,6 @@ long long NiNode::FindCollisionObject() {
 //   Unwind: base dtor sub_140ee0890 once the base is built, sized delete (0x128) of the raw block, tag-scope restore.
 void* NiNode::CreateClone_140ee3090() {
     SKD_FN(140ee3090);
-    TagScope tag(0x3d);  // src: GUESS (medium) (RAII scope for the alloc tag, restored on exit)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (RAII scope for the alloc tag, restored on exit)
     return new NiNodeObj();
 }

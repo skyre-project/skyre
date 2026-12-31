@@ -1,6 +1,6 @@
 // name: bhkWorldObject::~bhkWorldObject  // src: GUESS (confidence: low) (releases refcounted +0x220 member, runs base cleanup sub_1403ffbe0, then conditionally frees self 0x)
 // sub_14105e6a0: save/set TLS tag 0x34, release refcounted +0x220 twice around tag restore, call sub_1403ffbe0, conditional cleanup.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/bhkCharacterPointCollector.h"
@@ -23,9 +23,7 @@ struct TagScope {
 }
 
 extern "C" bhkCharacterPointCollector* sub_14105e6a0(bhkCharacterPointCollector* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     {
         // release the +0x220 refcounted ref while the tag is set
         TagScope g(tagSlot);

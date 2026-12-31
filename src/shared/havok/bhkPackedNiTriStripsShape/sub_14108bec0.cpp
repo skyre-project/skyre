@@ -1,6 +1,6 @@
 // name: bhkPackedNiTriStripsShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte shape, constructs under TLS tag)
 // Allocates and constructs a bhkPackedNiTriStripsShape (0x28 bytes) under a TLS tag scope; returns it or null.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkPackedNiTriStripsShape.h"
@@ -28,9 +28,7 @@ struct TagScope {
 }
 
 extern "C" bhkPackedNiTriStripsShape* sub_14108bec0() {
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (index into TLS slot array)
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:[0x58])
-    unsigned* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread memory tag)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) (per-thread memory tag)
     TagScope guard(tagSlot);
 
 

@@ -1,6 +1,7 @@
 // BSFaceGenKeyframeMultiple: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenKeyframeMultiple.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenKeyframeMultiple.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSFaceGenKeyframeMultiple.h"
 #include "alloc_tag_vslot_path_helpers.h"
@@ -9,14 +10,6 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1418bed20[];
 extern "C" char DAT_1418bec10[];
-namespace {
-struct TagScope_140431310 {
-    unsigned* p /* src: GUESS (medium) */;
-    unsigned old /* src: GUESS (medium) */;
-    TagScope_140431310(unsigned* q /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : p(q), old(*q) { *q = v; }
-    ~TagScope_140431310() { *p = old; }
-};
-}
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long);  // 14010ba30
 
 // sub_140431310  name: BSFaceGenKeyframeMultiple::~BSFaceGenKeyframeMultiple  // src: GUESS (confidence: medium) (destructor body, vtable reset)
@@ -26,7 +19,7 @@ void* BSFaceGenKeyframeMultiple::Destruct() {
     SKD_FN(140431310);
     (*(void**)this) = BSFaceGenKeyframeMultiple_vftable;
     {
-        TagScope_140431310 tag(&tls_memContext, 0x54);  // src: GUESS (medium) (scoped alloc tag for the free below)
+        AutoMemContext tag(MC_FG_ANIM);  // src: GUESS (medium) (scoped alloc tag for the free below)
         // count is uint32_t in the header; the original test is a 32-bit nonzero check, kept as-is
         if (this->count) {
             void* values = this->values;
@@ -46,7 +39,7 @@ void* BSFaceGenKeyframeMultiple::Destruct() {
 // sub_140431400 -- (re)assign a u32 array {data@+0x10, cap@+0x18, flag@+0x1c}: set header ints, free/alloc buffer if capacity differs, copy n entries. Allocation tag 0x54.
 void BSFaceGenKeyframeMultiple::SetU32Array(unsigned typeValue /* src: GUESS (low) */, unsigned newCount /* src: GUESS (medium) */, unsigned* srcValues /* src: GUESS (medium) */) {
     SKD_FN(140431400);
-    TagScope tag(0x54);
+    AutoMemContext tag(MC_FG_ANIM);
     this->type = typeValue;
     *(unsigned int*)&this->timer = 0;
     unsigned capacity = this->count;  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::SpellCastArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
 // Reconstructs sub_1409ef300 (rva 0x9ef300)
+#include "mem_context.h"
 #include "types/_A0x025735f6__SpellCastArguments.h"
 #include "types/TESForm.h"
 #include <stdint.h>
@@ -27,7 +28,6 @@ struct Variant {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" long long* BSScript_TypeTraits_TESForm_CreateVarFromValue(void* out, TESBoundObject* handle, BSScript__Internal__VirtualMachine* vm);  // 1409e9ba0
@@ -35,15 +35,6 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScopedVariant : Variant {
     __forceinline ScopedVariant(long long a2, long long a3) {
@@ -57,7 +48,7 @@ struct ScopedVariant : Variant {
 
 extern "C" bool sub_1409ef300(_A0x025735f6__SpellCastArguments* self /* src: GUESS (low) */, Arr* out /* src: GUESS (low) */) {
     unsigned* tls = &tls_memContext;  // src: GUESS (medium) TLS alloc tag slot
-    TagScope scope(0x14);  // src: GUESS (medium) saves and restores the TLS tag
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) saves and restores the TLS tag
     TESForm* form = nullptr;  // src: GUESS (medium) looked up by key, validated by type
     unsigned key = ((Struct_1409ef300_unk08*)self->unk08)->formID;  // src: GUESS (medium) lookup key read from ctx
     if (key) {
@@ -73,6 +64,6 @@ extern "C" bool sub_1409ef300(_A0x025735f6__SpellCastArguments* self /* src: GUE
         ScopedVariant var((long long)form, (long long)(uint64_t)self->virtualMachine);  // src: GUESS (medium) variant built from form and ctx value
         BSScript_Variable_Assign(out->data, var.data);
     }
-    *tls = scope.old;
+    *tls = scope.iOldMemContext;
     return true;
 }

@@ -1,6 +1,7 @@
 // BSAudioManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSAudioManager.cpp.
+#include "mem_context.h"
 #include "types/Struct_140ccdc90.h"
 #include "types/BSGameSound.h"
 #include "types/BSAudioManager.h"
@@ -78,14 +79,6 @@ struct Obj140ccb320 {
     virtual bool v1(void* rec);
 };
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct RecTail {
     char* r;
     explicit RecTail(char* rec) : r(rec) { BSTArrayBase_ctor(&((Struct_140ccb320_RecTail_r*)r)->unk40); }
@@ -111,7 +104,7 @@ extern "C" void AppendNodeToList_d4e30(void* chan, void* node);  // 140cd4e30
 bool BSAudioManager::GetSoundHandle(int* out /* src: GUESS (high) */, void* obj__p, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ccb320);
     Obj140ccb320* obj /* src: GUESS (high) */ = (Obj140ccb320*)obj__p;
-    TagScope allocTag(0x2c);  // src: GUESS (medium)
+    AutoMemContext allocTag(MC_AUDIO_SOUND);  // src: GUESS (medium)
     bool succeeded = false;  // src: GUESS (high)
     Struct_140ccb320_fixedStringRef* fixedStringRef = (Struct_140ccb320_fixedStringRef*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
     char rec[0x50];  // src: GUESS (medium)

@@ -19,7 +19,7 @@ struct WLock {
 // sub_14104fa60  name: bhkWorld::AddPhysicsStepListener  // src: FO4_PDB (?AddPhysicsStepListener@bhkWorld@@QEAAXAEAVbhkIWorldStepListener@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.9, gap 9.9)
 void bhkWorld::AddPhysicsStepListener(char* item /* src: GUESS (medium) */) {
     SKD_FN(14104fa60);
-    TagScope scope(0x30);  // allocation tag for the array growth below (src: GUESS (low))
+    AutoMemContext scope(MC_HAVOK_WORLD);  // allocation tag for the array growth below (src: GUESS (low))
     WLock worldLock((char*)&this->stepListenerALock);  // world lock guarding the array (src: GUESS (low))
     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->stepListeners;  // src: GUESS (medium)
     int matchIdx = -1;  // src: GUESS (medium)

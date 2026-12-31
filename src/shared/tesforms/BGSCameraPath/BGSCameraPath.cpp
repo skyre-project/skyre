@@ -1,5 +1,6 @@
 // BGSCameraPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCameraPath.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
@@ -114,7 +115,6 @@ extern "C" long long BGSCameraPathManager_AddLoadedPath(char* self, BGSCameraPat
 extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct ScrapBuf {
@@ -124,16 +124,6 @@ struct ScrapBuf {
     }
     __forceinline ~ScrapBuf() {
         MemoryManager_AutoScrapBuffer_dtor(&ptr);
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -512,7 +502,7 @@ bool BGSCameraPath::Load(TESFile* mod) {
                 break;
             case 0x44494445:  // 'EDID'
             {
-                TagScope tag(0x65);
+                AutoMemContext tag(MC_GAME_FORMS);
                 ScrapBuf buf(mod->actualChunkSize, 8);
                 char* str = (char*)buf.ptr;  // src: GUESS (medium) editor ID buffer
                 mod->ReadData(str, 0x200);
@@ -661,7 +651,7 @@ unsigned int BGSCameraPath::InitItemImpl_140316780() {
 // Recursive TESForm/BGSCameraPath list-scan dispatcher with TLS tag scope (sub_140316b90).
 int* BGSCameraPath::FixNextPaths(NiTLargePrimitiveArray* list /* src: GUESS (low) */) {
     SKD_FN(140316b90);
-    int* tag = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140316b90 ts(tag);
     char detailBuf[568];  // src: GUESS (medium)
     if (list) {

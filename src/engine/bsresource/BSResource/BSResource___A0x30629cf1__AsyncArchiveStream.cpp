@@ -1,5 +1,6 @@
 // BSResource___A0x30629cf1__AsyncArchiveStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource___A0x30629cf1__AsyncArchiveStream.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140ecb950.h"
 #include "types/BSResource__AsyncStream.h"
@@ -24,17 +25,8 @@ typedef unsigned u32;
 struct MemoryManager;
 extern "C" char vtbl_141a43bc0[];
 extern "C" void* BSTSmartPointer_BSResource_Stream_assign_ca3f0(void* slot, void* obj) throw(...);  // 140eca3f0
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module-TLS +0x768
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 
 struct SB {
     void* vt;
@@ -106,7 +98,7 @@ BSResource___A0x30629cf1__AsyncArchiveStream* BSResource___A0x30629cf1__AsyncArc
 // sub_140ecb830  name: BSResource::`anonymous namespace'::AsyncArchiveStream::DoClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of BSResource::AsyncStream; the LE vtable of the class has the same number of slots and this function there)
 void* BSResource___A0x30629cf1__AsyncArchiveStream::Clone(void* out /* src: GUESS (high) smart-pointer slot */) {
     SKD_FN(140ecb830);
-    TagScope tag(8);  // src: GUESS (medium) allocation-tag scope
+    AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium) allocation-tag scope
     AAS* obj = new AAS((const char*)this);  // src: GUESS (high) new clone
     return BSTSmartPointer_BSResource_Stream_assign_ca3f0(out, obj);
 }

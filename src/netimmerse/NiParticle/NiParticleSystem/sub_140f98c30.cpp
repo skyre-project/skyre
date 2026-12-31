@@ -1,5 +1,6 @@
 // name: NiParticleSystem::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140f98c30: allocate 0x198-byte object with TLS tag 0x42, construct, and register
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -14,20 +15,8 @@ struct NiParticleSystem;
 extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* src, void* dst, NiCloningProcess* a3);  // 140f98d00
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* self);  // 140f99cb0
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct AllocObj_198 {
     char data[0x198];
@@ -47,7 +36,7 @@ struct AllocObj_198 {
 
 // cloning: the NiCloningProcess passed through the CreateClone vtable slot
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f98c30(NiParticleSystem* self, NiCloningProcess* kCloning /* name src: FO4_PDB */) {
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     AllocObj_198* obj = new AllocObj_198();
     NiParticleSystem_CopyMembers(self, obj, kCloning);
     return (NiObject*)obj;

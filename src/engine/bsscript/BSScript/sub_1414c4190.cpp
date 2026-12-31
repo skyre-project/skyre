@@ -1,5 +1,6 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteStackTableFunctor::operator()  // src: LE_MAP (??RWriteStackTableFunctor@?A0x961a2929@Internal@BSScript@@QAE?AW4ForEachResult@BSContainer@@IABV?$BSTSmartPointer@VStack@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Write stack table entries from scatter table to save game stream.
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/Struct_1414c4190.h"
 #include <intrin.h>
@@ -43,7 +44,6 @@ struct Struct_1414c4190_writer {
 static_assert(sizeof(Struct_1414c4190_writer) == 0x18, "Struct_1414c4190_writer layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Stream {
@@ -55,15 +55,6 @@ struct Stream {
     bool useBuf;
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -141,7 +132,7 @@ extern "C" bool sub_1414c4190(Struct_1414c4190* self /* src: GUESS (low) */, Str
             writer->writeOk = isFlagWritten;
 
             if (!isFlagWritten) {
-                TagScope tag(0x14);  // src: GUESS (medium)
+                AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
                 char buffer[0x400];  // src: GUESS (medium)
                 crt_sprintf_s_18990(buffer, 0x400, "Failed to write stack table entry for stack %u to save game", stackId);
                 void* logger = writer->virtualMachine;  // src: GUESS (medium)

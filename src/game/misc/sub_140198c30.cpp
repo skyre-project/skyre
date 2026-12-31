@@ -41,7 +41,7 @@ extern "C" void sub_140198c30(QueuedActor* self /* src: GUESS (medium) */, Opaqu
     if (ref != 0) {
         QueuedHead* attach = (QueuedHead*)*(long long*)&self->queuedHead;  // src: GUESS (medium) skeleton attach point
         if (attach != 0) {
-            TagScope ts(0x51);  // src: GUESS (low) alloc tag scope
+            AutoMemContext ts(MC_FG_SYSTEM);  // src: GUESS (low) alloc tag scope
             TESActorBase* node = (TESActorBase*)ref->data.objectReference;  // src: GUESS (medium) ref's 3D node
             TESNPC_AttachHead((TESNPC*)node, ref, &attach->faceGenNiNode);
             long long h = (long long)ref->Get3D1(false);  // src: GUESS (low)

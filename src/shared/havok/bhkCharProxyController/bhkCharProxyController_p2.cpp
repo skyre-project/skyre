@@ -264,7 +264,6 @@ enum ControllerFlag : unsigned int {  // names src: GUESS (confidence: low) (fro
     kTouchesAnimStatic = 0x20000000,
 };
 
-constexpr unsigned int kCharacterAllocationTag = 0x32;
 constexpr unsigned char kWorldObjectIsEntity = 1;  // hkpWorldObject::BroadPhaseType
 constexpr unsigned int kMotionKeyframed = 4;  // hkpMotion::MotionType
 constexpr unsigned int kMotionFixed = 5;
@@ -442,7 +441,7 @@ void bhkCharProxyController::processConstraintsCallback(void* /*proxy*/, void* m
     hkpSimplexSolverInput* input = (hkpSimplexSolverInput*)solverInput;
     void* controller = &this->__vftable_bhkCharacterController_;
     __m128& supportNormal = (__m128&)this->supportNorm;
-    game::AllocationTag tag(kCharacterAllocationTag);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
 
     bhkCharacterController_Reset(controller);
     supportNormal = _mm_setzero_ps();

@@ -1,6 +1,7 @@
 // TESObjectLAND: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLAND.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectLAND.cpp.
+#include "mem_context.h"
 #include "types/TESObjectLAND.h"
 #include "types/BSGraphicsBufferPairRecord.h"
 #include "types/MemoryManager.h"
@@ -157,7 +158,6 @@ struct Struct_1402b4f70_ws {
 };
 static_assert(sizeof(Struct_1402b4f70_ws) == 0x8, "Struct_1402b4f70_ws layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1431dee90[];
 extern "C" char DAT_1431dee98[];
 extern "C" char DAT_1431deec0[];
@@ -246,8 +246,7 @@ extern "C" char NiBound_TestIntersect(float t, long long a2, void* a3, void* a4,
 // Reconstructed from the retail asm (SkyrimSE 1.7.104.0).
 BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
     SKD_FN(1402b4f70);
-    unsigned savedTag = tls_memContext;
-    tls_memContext = 0x6c;
+    AutoMemContext tag(MC_GAME_TERRAIN);
 
     if (*(void**)pRendererIndexBuffer == 0)
         *(void**)pRendererIndexBuffer = CreateIndexBuffer(BSGraphics_gRenderer, 0x600, *(void**)pDefTriListBLOCK);
@@ -467,7 +466,6 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
     NiObjectNET_SetName((char*)shape, BSFixedString_ctor_b0f90(&name, text));
     BSFixedString_Release(&name);
     MemoryManager_AutoScrapBuffer_dtor(holder);
-    tls_memContext = savedTag;
     return shape;
 }
 

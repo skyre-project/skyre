@@ -1,5 +1,6 @@
 // BSPortalGraph: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPortalGraph.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "slot_call.h"
 #include "types/_nested.h"
@@ -523,7 +524,7 @@ void BSPortalGraph::ListAppendItem(void* item /* src: GUESS (high) */) {
 unsigned long long BSPortalGraph::AddAlwaysRenderChild(NiNode* obj /* src: GUESS (medium) */) {
     SKD_FN(140fda750);
     unsigned saved = tls_memContext;  // src: GUESS (high) previous alloc tag, restored on exit
-    tls_memContext = 0x1a;
+    tls_memContext = MC_RENDER_SYSTEM;
     u64 ret = 0;  // src: GUESS (medium) return value, holds slot index on the add path
     if (obj) {
         char found = 0;  // src: GUESS (high) set when obj is already in the array
@@ -596,7 +597,6 @@ unsigned long BSPortalGraph::ProcessQueue() {
     volatile long** pendAddIt = 0;  // src: GUESS (medium) (iterator over pending-add list)
     if (this->attachAlwaysRenderQueue.size)
         pendAddIt = (volatile long**)this->attachAlwaysRenderQueue.data;
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS tag slot)
     unsigned long long pendAddCount;  // src: GUESS (low)
     for (;;) {
         pendAddCount = this->attachAlwaysRenderQueue.size;
@@ -605,36 +605,36 @@ unsigned long BSPortalGraph::ProcessQueue() {
             break;
         volatile long* pendItem = *pendAddIt;  // src: GUESS (medium)
         if (pendItem) {
-            unsigned old = *slot;  // src: GUESS (low) (saved TLS tag)
-            *slot = 0x1A;
-            char found = 0;  // src: GUESS (medium) (duplicate seen)
-            bool skip = false;  // src: GUESS (medium)
-            if (this->alwaysRenderChildren.size) {
-                do {
-                    volatile long* activeItem = *ARRAY_ELEMENT(volatile long*, this->alwaysRenderChildren.data, (unsigned)scanIdx);  // src: GUESS (medium)
-                    if (activeItem) {
-                        _InterlockedIncrement(activeItem + 2);
-                        if (activeItem == pendItem)
-                            found = 1;
+            {
+                AutoMemContext tag(MC_RENDER_SYSTEM);
+                char found = 0;  // src: GUESS (medium) (duplicate seen)
+                bool skip = false;  // src: GUESS (medium)
+                if (this->alwaysRenderChildren.size) {
+                    do {
+                        volatile long* activeItem = *ARRAY_ELEMENT(volatile long*, this->alwaysRenderChildren.data, (unsigned)scanIdx);  // src: GUESS (medium)
+                        if (activeItem) {
+                            _InterlockedIncrement(activeItem + 2);
+                            if (activeItem == pendItem)
+                                found = 1;
+                        }
+                        if (activeItem && _InterlockedExchangeAdd(activeItem + 2, -1) == 1)
+                            CallSlot<void>(&NiRefObject_vtbl::DeleteThis, (void*)activeItem);
+                        scanIdx = (unsigned)(scanIdx + 1);
+                    } while ((unsigned)scanIdx < this->alwaysRenderChildren.size);
+                    skip = found != 0;
+                }
+                if (!skip) {
+                    void* f[2];  // src: GUESS (low) (functor pair)
+                    f[0] = vtbl_1417e16e8;
+                    f[1] = &this->alwaysRenderChildren;
+                    unsigned k = BSTArrayBase_AddUninitialized(&this->alwaysRenderChildren.size, f, this->alwaysRenderChildren.capacity, 8);  // src: GUESS (low) (insert index)
+                    f[0] = vtbl_1417e1408;
+                    if (k != 0xFFFFFFFFu) {
+                        ((volatile long**)this->alwaysRenderChildren.data)[k] = pendItem;
+                        _InterlockedIncrement(pendItem + 2);
                     }
-                    if (activeItem && _InterlockedExchangeAdd(activeItem + 2, -1) == 1)
-                        CallSlot<void>(&NiRefObject_vtbl::DeleteThis, (void*)activeItem);
-                    scanIdx = (unsigned)(scanIdx + 1);
-                } while ((unsigned)scanIdx < this->alwaysRenderChildren.size);
-                skip = found != 0;
-            }
-            if (!skip) {
-                void* f[2];  // src: GUESS (low) (functor pair)
-                f[0] = vtbl_1417e16e8;
-                f[1] = &this->alwaysRenderChildren;
-                unsigned k = BSTArrayBase_AddUninitialized(&this->alwaysRenderChildren.size, f, this->alwaysRenderChildren.capacity, 8);  // src: GUESS (low) (insert index)
-                f[0] = vtbl_1417e1408;
-                if (k != 0xFFFFFFFFu) {
-                    ((volatile long**)this->alwaysRenderChildren.data)[k] = pendItem;
-                    _InterlockedIncrement(pendItem + 2);
                 }
             }
-            *slot = old;
             scanIdx = 0;
         }
         ++pendAddIt;

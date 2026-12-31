@@ -1,7 +1,7 @@
 // bhkMalleableConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkMalleableConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkConstraint.h"
@@ -60,7 +60,7 @@ struct TagScope_141090540 {
     int* slot;  // src: GUESS (medium) thread-local tag slot
     int old;  // src: GUESS (medium) saved tag value, restored on scope exit
     TagScope_141090540() {
-        slot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
+        slot = (int*)&tls_memContext;
         old = *slot;
         *slot = 0x32;
     }
@@ -73,7 +73,6 @@ extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" char unk_14369a810[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_141090600 {
     unsigned* p;
@@ -109,8 +108,7 @@ long long bhkMalleableConstraint::DeletingDtor_141090310(long long unused /* src
 // sub_141090350: TLS-tagged allocation of a bhkMalleableConstraint, init, and attach via sub_141091ca0.
 void** bhkMalleableConstraint::AttachNewRefObject(void* arg /* src: GUESS (low) */) {
     SKD_FN(141090350);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     int savedTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x32;
     // restores the previous TLS tag when the function returns
@@ -137,9 +135,7 @@ void** bhkMalleableConstraint::AttachNewRefObject(void* arg /* src: GUESS (low) 
 // sub_141090450: TLS-tagged lazy-create of a malleable constraint cinfo at self+0x18; reports whether it was null in *out.
 bhkSerializable* bhkMalleableConstraint::GetOrCreateCInfo(bool* out /* src: GUESS (medium) */) {
     SKD_FN(141090450);
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBlock = (char*)tlsSlots[(g_tls_index)];  // src: GUESS (low)
-    TagScope_141090450 g((int*)(tlsBlock + 0x768));  // src: GUESS (low)
+    TagScope_141090450 g((int*)&tls_memContext);  // src: GUESS (low)
     bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium)
     *out = (serializableRaw == 0);
     if (serializableRaw == 0) {
@@ -161,12 +157,6 @@ bhkSerializable* bhkMalleableConstraint::GetOrCreateCInfo(bool* out /* src: GUES
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope141090540 {
-    unsigned int previous;
-    AllocTagScope141090540(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope141090540() { tls_memContext = previous; }
-};
 // the object that starts 8 bytes before the serializable: only its virtual destructor is used
 struct ScrapObject141090540 {
     virtual ~ScrapObject141090540();
@@ -178,7 +168,7 @@ struct ScrapObject141090540 {
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkMalleableConstraint::ReleaseSerializable(char release /* src: GUESS (medium) */) {
     SKD_FN(141090540);
-    AllocTagScope141090540 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (release && this->serializable) {
         ScrapObject141090540* object = (ScrapObject141090540*)((char*)this->serializable - 8);
         object->~ScrapObject141090540();
@@ -254,12 +244,6 @@ bhkMalleableConstraint* bhkMalleableConstraint::Create_141090600() {
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope141090740 {
-    unsigned int previous;
-    AllocTagScope141090740(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope141090740() { tls_memContext = previous; }
-};
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject141090740 {
     unsigned char unk00[0x20];
@@ -284,6 +268,6 @@ struct NewObject141090740 {
 // body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkMalleableConstraint* bhkMalleableConstraint::Create_141090740() {
     SKD_FN(141090740);
-    AllocTagScope141090740 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     return (bhkMalleableConstraint*)new NewObject141090740;
 }

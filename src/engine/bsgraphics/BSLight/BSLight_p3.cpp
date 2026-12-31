@@ -72,7 +72,7 @@ extern "C" void BSLight_AddGeometry(BSLight*, BSGeometry*);  // 1415765d0
 void BSLight::AddGeometry(BSGeometry* geom /* src: GUESS (high) */) {
     SKD_FN(1415765d0);
     BSLight* self = this;
-    TagScope tag(0x1f);  // src: GUESS (medium)
+    AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)
     if (BSLight_AddGeometry_guard > _Init_thread_epoch) {
         _Init_thread_header(&BSLight_AddGeometry_guard);
         if (BSLight_AddGeometry_guard == -1) {

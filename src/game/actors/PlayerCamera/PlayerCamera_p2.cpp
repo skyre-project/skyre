@@ -1,6 +1,8 @@
 // PlayerCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCamera.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with PlayerCamera.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/ThirdPersonState.h"
 #include "types/hkMemoryAllocator.h"
@@ -36,7 +38,6 @@
 #include "mem_tag_vcall_ref_rwlock_guards.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -621,12 +622,10 @@ struct TargetPointer {
 
 __forceinline void MoveBodyTo(bhkRigidBody* const& body, const clib::NiPoint3& place) {
     const float kToHavok = 0.0142875f;
-    const unsigned int oldTag = tls_memContext;
-    tls_memContext = kHavokTag;
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     alignas(16) float position[4] = {place.x * kToHavok, place.y * kToHavok, place.z * kToHavok, 0.0f};
     body->SetPosition(position);
     body->SetLinearVelocity(kVec4_Zero_copy2);
-    tls_memContext = oldTag;
 }
 
 }  // namespace camera_body
@@ -681,9 +680,7 @@ int PlayerCamera::UpdateCameraRigidBodyPos() {
     objGuard.p = (RefObj*)refObj;
     if (found) {
         // TLS slot tag is set around the call and restored afterwards
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        unsigned oldTag = tlsBlock->memContext;  // src: GUESS (low)
-        tlsBlock->memContext = 0x33;
+        AutoMemContext tag(MC_HAVOK_RIGIDBODY);
         bhkRigidBody* rigidBody = this->rigidBody;
         alignas(16) float scaledPos[10];  // retail rsp+0x30 (16-aligned, 40 bytes): the vfunc loads it with aligned SSE  // src: GUESS (low)
         scaledPos[0] = refObj->data.location.x * kFloat_0p0142875;
@@ -692,7 +689,6 @@ int PlayerCamera::UpdateCameraRigidBodyPos() {
         scaledPos[3] = 0.0f;
         rigidBody->SetPosition(scaledPos);
         this->rigidBody->SetLinearVelocity(kVec4_Zero_copy2);
-        tlsBlock->memContext = oldTag;
     }
     return found;  // src: GUESS (low)
 }

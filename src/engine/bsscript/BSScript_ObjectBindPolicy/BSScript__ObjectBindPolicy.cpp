@@ -1,5 +1,6 @@
 // BSScript__ObjectBindPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ObjectBindPolicy.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/SkyrimScript__Store.h"
 #include "types/SkyrimScript__HandlePolicy.h"
@@ -165,18 +166,7 @@ struct TempVal {
     }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_141489b40 {
-    unsigned saved;
-    explicit TagScope_141489b40(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_141489b40() { tls_memContext = saved; }
-};
-}
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char DAT_1420bca20[];
@@ -237,19 +227,6 @@ extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);
 extern "C" unsigned char BSTScrapHashMap_Find_8d460(void* self, void* keyPtr, void* out);  // 14148d460
 // 14148d460
 namespace {
-
-struct TagScope_141488570 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_141488570(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_141488570() {
-        *slot = old;
-    }
-};
 
 struct Item {
     volatile long refCount;
@@ -387,18 +364,6 @@ extern "C" void BSScript_BoundScript_Copy(int** out, void* src);  // 1414981d0
 extern "C" void BSScript_BoundScript_MakeDiff(int** out, void* src);  // 1414983b0
 // 1414983b0
 namespace {
-struct TagScope_141488da0 {
-    unsigned int* ptr;
-    unsigned int old;
-    __forceinline TagScope_141488da0() {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = 0x18;
-    }
-    __forceinline ~TagScope_141488da0() {
-        *ptr = old;
-    }
-};
 
 struct structEntryVal {
     unsigned int count;
@@ -407,16 +372,6 @@ struct structEntryVal {
 };
 }
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_141489c10 {
-    unsigned old;
-    TagScope_141489c10() {
-        old = tls_memContext;
-        tls_memContext = 0x18;
-    }
-    ~TagScope_141489c10() { tls_memContext = old; }
-};
-}
 // 14148d460
 namespace {
 
@@ -599,16 +554,6 @@ struct Functor_141489580 {
     }
 };
 
-struct TagScope_141489580 {
-    unsigned old;
-    __forceinline TagScope_141489580(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141489580() {
-        tls_memContext = old;
-    }
-};
 }
 // Opaque_1414897b0_keyTarget: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414897b0_keyTarget;
@@ -629,15 +574,6 @@ struct Struct_1414897b0_self {
 static_assert(sizeof(Struct_1414897b0_self) == 0x50, "Struct_1414897b0_self layout");
 }
 namespace {
-struct TagScope_1414897b0 {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1414897b0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414897b0() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLock_1414897b0 {
     volatile unsigned long ownerThread;  // src: GUESS (medium)
@@ -681,8 +617,7 @@ struct Entry_1414897b0 {
 void BSScript__ObjectBindPolicy::sub_1409bbfc0(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */) {
     SKD_FN(1409bbfc0);
     SkyrimScript__ObjectBindPolicy* self /* src: GUESS (low) */ = (SkyrimScript__ObjectBindPolicy*)this;
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x18;
+    AutoMemContext tag(MC_VM_BINDING);
     PairArray arr;  // src: GUESS (medium)
     arr.heap = 0;
     arr.data = 0;
@@ -704,7 +639,6 @@ void BSScript__ObjectBindPolicy::sub_1409bbfc0(void* dst /* src: GUESS (low) */,
         arr.count = 0;
     }
     BSTArrayBase_dtor_e0ca0(&arr.count);
-    tls_memContext = oldTag;
 }
 
 // sub_1409f0a60  name: BSScript::ObjectBindPolicy::~ObjectBindPolicy  // src: GUESS (confidence: medium) (calls Teardown, then frees 0x50 bytes when flag bit 0 is set)
@@ -720,11 +654,6 @@ BSScript__ObjectBindPolicy* BSScript__ObjectBindPolicy::Destruct_1409f0a60(unsig
 
 extern "C" void EmptyFunction_c1390(void* entry, void* variable);  // 1409c1390
 namespace {
-struct AllocTagScope {
-    unsigned old;
-    AllocTagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope() { tls_memContext = old; }
-};
 // the two halves of a property entry, released member by member
 struct BindName {
     void* text;
@@ -782,7 +711,7 @@ struct BoundInfo {
 void BSScript__ObjectBindPolicy::GetInitialPropertyValues(unsigned long long requestId /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */, char* entries__p /* src: GUESS (medium) */, unsigned* outFlag /* src: GUESS (medium) */) {
     clib::BSTScatterTable* entries = (clib::BSTScatterTable*)entries__p;
     SKD_FN(141488850);
-    AllocTagScope tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
     ClearBindTable(entries);
     *outFlag = 0;
     BSScript__IVirtualMachine* vmObj = this->vm;  // src: GUESS (high) IVirtualMachine*
@@ -806,9 +735,8 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
     if (key != cur) {
         ((void (*)(char*, unsigned long long))(*(BSScript__ObjectBindPolicy_vtbl**)(self))->ClearBoundInfoImpl)((char*)this, key);
 
-        unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
-        unsigned oldTag = *tagPtr;  // src: GUESS (medium)
-        *tagPtr = 0x18;
+        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = MC_VM_BINDING;
 
         {
             LockGuard guard((volatile unsigned long*)&this->attachedScriptsLock);
@@ -868,7 +796,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
         done:;
         }
 
-        *tagPtr = oldTag;
+        tls_memContext = oldTag;
     }
 }
 
@@ -879,7 +807,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
 // are forwarded.
 void BSScript__ObjectBindPolicy::BindObject(void* objectHandle /* src: GUESS (low) */, void* bindArg3 /* src: GUESS (low) */) {
     SKD_FN(141489b40);
-    TagScope_141489b40 g(0x18);
+    AutoMemContext g(MC_VM_BINDING);
     void** obj = (void**)this->bindInterface;  // src: GUESS (medium) interface object
     if (obj) {
         typedef void (*Fn)(void*, void*, void*, int);
@@ -918,7 +846,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
     unsigned short auxField = 0, savedAux = 0;
     if (fileVersion < 2) return;
 
-    TagScope tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
     unsigned short rawAux;
     if (!InRead((char*)in, 2, &rawAux)) {
         auxField = rawAux;
@@ -1196,8 +1124,7 @@ bool BSScript__ObjectBindPolicy::ReadString(BSMemStorage* self, uint64_t* outStr
         ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outString, emptyStr);
         return headerOk;  // src: GUESS (low)
     }
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x18;
+    AutoMemContext tag(MC_VM_BINDING);
     ScrapHeap* mgr = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
     char* buffer = (char*)mgr->Allocate((u64)length + 1, 8);  // src: GUESS (medium)
     bool readOk = self->Read(length, buffer) == 0;  // src: GUESS (medium)
@@ -1205,7 +1132,6 @@ bool BSScript__ObjectBindPolicy::ReadString(BSMemStorage* self, uint64_t* outStr
     BSFixedString_write(outString, buffer);
     ScrapHeap* mgr2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (low)
     mgr2->Deallocate((u64)buffer);
-    tls_memContext = savedTlsTag;
     return readOk;  // src: GUESS (low)
 }
 
@@ -1216,7 +1142,7 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
     SkyrimScript__ObjectBindPolicy* self /* src: GUESS (high) */ = (SkyrimScript__ObjectBindPolicy*)this;
     OutPair* out /* src: GUESS (medium) */ = (OutPair*)out__p;
     BSScript__ObjectBindPolicy* const policy = self;  // src: GUESS (high)
-    TagScope_141488570 tag(0x18);
+    AutoMemContext tag(MC_VM_BINDING);
 
     BSScript__IVirtualMachine* mgr = policy->vm;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* sub = (BSScript__IObjectHandlePolicy*)mgr->GetObjectHandlePolicy1();  // src: GUESS (low)
@@ -1325,7 +1251,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
     if (key == cur)
         return cur;
 
-    TagScope_141488da0 tag;
+    AutoMemContext tag(MC_VM_BINDING);
 
     unsigned int srcCount = srcList->size;
     ScrapArray scrap;
@@ -1541,7 +1467,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
         arrSize = 0;
     }
     BSTArrayBase_dtor_e0ca0(&arrSize);  // tailfix 11-10: retail rcx = &size (rbp-0x39); ca0 is a `ret` stub
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_141489c10  name: BSScript::ObjectBindPolicy::UnbindObject  // src: FO4_PDB (order: between 141489b40 and 14148a0c0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 91, here 98)
@@ -1555,7 +1481,7 @@ __int64 BSScript__ObjectBindPolicy::UnbindObject(s64* arg /* src: GUESS (low) */
     __int64 ret = 0;  // src: GUESS (medium)
     if (*arg) {
         if (this->bindInterface) {
-            TagScope_141489c10 tagScope;  // src: GUESS (medium)
+            AutoMemContext tagScope(MC_VM_BINDING);  // src: GUESS (medium)
             BSScript__IVMObjectBindInterface* obj = this->bindInterface;
             // bind interface has no header yet; slot 0x40 = vtbl index 8
             ret = ((__int64 (*)(void*, __int64*))(*(BSScript__IVMObjectBindInterface_vtbl**)obj)->UnbindObject)(obj, arg);
@@ -1759,7 +1685,7 @@ void BSScript__ObjectBindPolicy::ClearAllDiskLoadedBoundInfo() {
         do {
             Opaque_141489580_entry* entry = (Opaque_141489580_entry*)*(void**)cur;  // src: GUESS (medium)
             {
-                TagScope_141489580 ts(0x18);
+                AutoMemContext ts(MC_VM_BINDING);
                 unsigned idx;  // src: GUESS (medium)
                 {
                     Functor_141489580 f(static_cast<ScrapAlloc*>(&arr));
@@ -1790,7 +1716,7 @@ void BSScript__ObjectBindPolicy::ClearAllDiskLoadedBoundInfo() {
 void BSScript__ObjectBindPolicy::Reset() {
     SKD_FN(1414897b0);
     Struct_1414897b0_self* self /* src: GUESS (high) */ = (Struct_1414897b0_self*)this;
-    TagScope_1414897b0 tag1(0x18);  // src: GUESS (low)
+    AutoMemContext tag1(MC_VM_BINDING);  // src: GUESS (low)
     (*(void (**)(char*))((void**)self->vtbl + 4))((char*)self);
 
     SpinLockGuard_1414897b0 lockGuard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
@@ -1811,7 +1737,7 @@ void BSScript__ObjectBindPolicy::Reset() {
                 if (entries->val) {
                     // Entries not keyed to keyTarget need the handler notified under a nested tag.
                     if (entries->key != keyTarget) {
-                        TagScope_1414897b0 tag2(0x18);  // src: GUESS (low)
+                        AutoMemContext tag2(MC_VM_BINDING);  // src: GUESS (low)
                         (*(void (**)(void*))(*(void***)handler + 5))(handler);
                     }
                     entries->val = nullptr;

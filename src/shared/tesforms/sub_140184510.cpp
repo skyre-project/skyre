@@ -1,6 +1,7 @@
 // name: ExtraDataList::CopyFrom  // src: GUESS (confidence: low) (compares type via vtable slot +8, frees dst's entry list, copies src entries with dedup)
 // sub_140184510 -- when dst and src are the same extra-data type, free dst's entry
-// list and copy src's entries into it (dedup, push-front). TagScope(0x61) + nested per-step.
+// list and copy src's entries into it (dedup, push-front). AutoMemContext(0x61) + nested per-step.
+#include "mem_context.h"
 #include "mem_tag_ref_rwlock_spin_assign.h"
 #include "skd_ints.h"
 
@@ -27,15 +28,14 @@ extern "C" void BSSimpleList_Clear_7f6b0(void*, long long, long long);  // 14017
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) */, long long* src /* src: GUESS (medium) */) {
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
 
     int dstType = (*(long long (**)(long long*))(dst->vtbl + 8))((long long*)dst);  // src: GUESS (low)
     int srcType = (*(long long (**)(long long*))(*src + 8))(src);  // src: GUESS (low)
     if (dstType == srcType) {
         Struct_140184510_cur* head = (Struct_140184510_cur*)((long long*)dst + 2);  // src: GUESS (medium)
         {
-            unsigned saved = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x61;
+            AutoMemContext contextScope(MC_GAME_EXTRADATA);
             long long nxt = dst->nxt;  // src: GUESS (medium)
             while (nxt != 0) {
                 long long* np = (long long*)(nxt + 8);  // src: GUESS (medium)
@@ -49,14 +49,12 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
                 dst->nxt = nxt;
             }
             head->storedItem = 0;
-            tls_memContext = saved;
         }
         for (Struct_140184510_cur* p = (Struct_140184510_cur*)(src + 2);  // src: GUESS (medium)
              p != 0 && (p->next != 0 || p->storedItem != 0);
              p = (Struct_140184510_cur*)p->next) {
             s64 v = p->storedItem;  // src: GUESS (medium)
-            unsigned saved = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x61;
+            AutoMemContext contextScope(MC_GAME_EXTRADATA);
             bool dup = false;  // src: GUESS (medium)
             for (Struct_140184510_cur* q = head; q != 0; q = (Struct_140184510_cur*)q->next) {  // src: GUESS (medium)
                 if (q->storedItem == v) {
@@ -76,7 +74,6 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
                 }
                 head->storedItem = v;
             }
-            tls_memContext = saved;
         }
     }
 }

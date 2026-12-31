@@ -1,6 +1,8 @@
 // bhkAabbPhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkAabbPhantom.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkAabbPhantom.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkWorldObject.h"
 #include <intrin.h>
@@ -14,26 +16,7 @@ extern "C" char DAT_1418272c0[];
 struct MemoryManager;
 extern "C" char DAT_141827460[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
 // 140cde250
-namespace {
-struct TagScope_141083a30 {
-    unsigned old;
-    __forceinline TagScope_141083a30(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_141083a30() { tls_memContext = old; }
-};
-}
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_141827460[];
 
@@ -42,8 +25,8 @@ extern "C" char vtbl_141827460[];
 // static
 bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
     SKD_FN(1410832e0);
-    unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) per-thread tag slot
-    TagScope tag(slot, 0x34);  // src: GUESS (medium) RAII restore of tag slot
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) per-thread tag slot
+    AutoMemContext tag(MC_HAVOK_PHANTOM);  // src: GUESS (medium) RAII restore of tag slot
     bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (medium) allocation is a bhkAabbPhantom
     if (phantom) {
         phantom->Construct();
@@ -64,7 +47,7 @@ bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
 // static
 bhkAabbPhantom* bhkAabbPhantom::Create_141083a30() {
     SKD_FN(141083a30);
-    TagScope_141083a30 tag(0x34);
+    AutoMemContext tag(MC_HAVOK_PHANTOM);
     bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (phantom) {
         phantom->Construct();  // src: GUESS (low)

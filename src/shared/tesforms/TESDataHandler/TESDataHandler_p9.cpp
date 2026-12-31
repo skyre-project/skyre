@@ -1,6 +1,7 @@
 // TESDataHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESDataHandler.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
+#include "mem_context.h"
 #include "types/TESDataHandler.h"
 #include "types/TESRegionList.h"
 #include "types/NiFormArray.h"
@@ -321,13 +322,6 @@ struct LockGuard {
 };
 }
 // module TLS +0x768
-namespace {
-struct TagScope_1401bdca0 {
-    unsigned old;
-    TagScope_1401bdca0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1401bdca0() { tls_memContext = old; }
-};
-}
 // sub_1401be710 (SkyrimSE.exe 1.7.104.0): walk intrusive list at self+0xd60 (node: [0]=value, [1]=next); f(value, head, false)
 struct TESFile;
 namespace {
@@ -505,7 +499,6 @@ extern "C" void* ExtraDataList_GetInventoryChanges(void* extra);  // 140164c20
 extern "C" void ExtraDataList_dtor_57470(ExtraDataList* extra);  // 140157470
 namespace {
 
-const unsigned kInventoryTag = 0x62;  // allocation tag
 const unsigned kExtraCount = 0x24;  // extra data type
 
 // NiPointer<TESObjectREFR>
@@ -644,7 +637,7 @@ char* TESDataHandler::Construct_1401b6290() {
     BSTArrayHeapAllocator_ctor(&self->unkDC0);
     BSTArrayBase_ctor(&self->unkDD0);
 
-    TagScope tag(0x59);  // src: GUESS (low) -- allocation-tag scope guard for the helper allocations
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (low) -- allocation-tag scope guard for the helper allocations
     ((Struct_g_TESDataHandler*)self)->nextID = 0x800;
     ((Struct_g_TESDataHandler*)self)->activeFile = 0;
     *(uint*)&((TESDataHandler*)self)->masterSave = 0;
@@ -682,7 +675,7 @@ void TESDataHandler::Destruct_1401b6530() {
     SKD_FN(1401b6530);
     Struct_1401b6530_self* self = (Struct_1401b6530_self*)this;
     {
-        TagScope tag(0x59);
+        AutoMemContext tag(MC_GAME_SYSTEM);
         sub_140ecf2a0(RegistryClearListener);
         InventoryChanges* spare = (InventoryChanges*)(((Struct_1401b6530_a0*)self)->merchantInventory);  // src: GUESS (medium) optional helper at 0xdb8
         if (spare != 0) {
@@ -690,7 +683,7 @@ void TESDataHandler::Destruct_1401b6530() {
             operator_delete_sized(spare, 0x20);
         }
         {
-            TagScope inner(0x59);
+            AutoMemContext inner(MC_GAME_SYSTEM);
             TESFile_DeleteFileList(&self->fileList);
         }
         TESDataHandler_CloseAllRegisteredArchives(self);
@@ -768,7 +761,7 @@ void TESDataHandler::CleanUpBadForms() {
         g_TESDataHandler_CleanUpBadForms_flag = 1;
         return;
     }
-    TagScope tag(0x65);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium)
     char savedFlag = ((Struct_g_TESDataHandler_1401b6850*)self)->unkDA5;  // src: GUESS (medium)
     ((Struct_g_TESDataHandler_1401b6850*)self)->unkDA5 = 1;
     // walk the pending list; each entry carries the queued object at +0x10
@@ -1027,7 +1020,7 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
 long long TESDataHandler::ClearFileList() {
     SKD_FN(1401bdca0);
     s64 self /* src: GUESS (medium) */ = (s64)this;
-    TagScope_1401bdca0 g(0x59);
+    AutoMemContext g(MC_GAME_SYSTEM);
     return ((long long (*)(long long))TESFile_DeleteFileList)(self + 0xD60);
 }
 
@@ -1274,7 +1267,7 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool keepActive /* src: G
 // are taken from that container, or picked up if the reference is the item itself.
 void TESDataHandler::RemoveItemBarterContainer(const InventoryEntryData* bought /* src: GUESS (high) */, int count /* src: GUESS (high) */, TESObjectREFR* merchant /* src: GUESS (high) */) {
     SKD_FN(1401c2590);
-    h11::TagScope tag(kInventoryTag);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     InventoryEntryData* entry = (InventoryEntryData*)this->merchantInventory->GetObjectInList(bought->object, true, 0);
     if (!entry)
         return;

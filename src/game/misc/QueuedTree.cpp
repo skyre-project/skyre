@@ -91,7 +91,7 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
     SKD_FN(1401982d0);
     QueuedTree* const self_ = this;  // src: GUESS (medium)
     unsigned tagv = self_->context;  // src: GUESS (medium) (TLS alloc-tag)
-    TagScope ts(tagv);
+    AutoMemContext ts((MEM_CONTEXT)tagv);
 
     unsigned handle[2];  // src: GUESS (medium) (smart-pointer handle words)
     handle[0] = self_->refHandle;

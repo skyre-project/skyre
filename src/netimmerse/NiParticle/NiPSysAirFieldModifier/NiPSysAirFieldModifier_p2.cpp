@@ -1,6 +1,7 @@
 // NiPSysAirFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysAirFieldModifier.cpp.
+#include "mem_context.h"
 #include "types/NiPSysFieldModifier.h"
 #include "types/NiPSysAirFieldModifier.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -21,16 +22,6 @@ extern "C" float DAT_1420ced50;
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-namespace {
-// marks the thread-local allocation tag for a scope
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140fa4a70  name: NiPSysAirFieldModifier::CopyMembers  // src: FO4_PDB (NiPSysAirFieldModifier::CopyMembers, exact hash of the masked bytes, unique on both sides)
 long long NiPSysAirFieldModifier::CopyMembers(NiPSysAirFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fa4a70);
@@ -91,6 +82,6 @@ __forceinline NiPSysAirFieldModifier* NewAirFieldModifier() {
 // body: MUDCRAB (gamebryo/nimain/Ownerfa5e40.cpp)
 NiPSysAirFieldModifier* NiPSysAirFieldModifier::Create() {
     SKD_FN(140fa5e40);
-    TagScope tag(0x42);  // thread-local allocation tag
+    AutoMemContext tag(MC_GB_PARTICLES);  // thread-local allocation tag
     return NewAirFieldModifier();
 }

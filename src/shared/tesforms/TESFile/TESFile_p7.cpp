@@ -1,6 +1,7 @@
 // TESFile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFile.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with TESFile.cpp.
+#include "mem_context.h"
 #include <windows.h>
 #include <string.h>
 #include "game_memory.h"
@@ -14,7 +15,6 @@
 #include "global_names.h"  // global names
 struct TESFile;
 namespace {
-constexpr unsigned kFileTag = 8;
 constexpr unsigned kPathSize = 0x104;
 constexpr unsigned kBufferSize = 0x2800;
 enum FileStatus { kReady = 0,
@@ -68,19 +68,6 @@ namespace {
 __forceinline void* MMAlloc(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 template <typename T>
 struct ListNode {
@@ -169,13 +156,6 @@ struct Struct_1401cff50_table {
 };
 static_assert(sizeof(Struct_1401cff50_table) == 0x28, "Struct_1401cff50_table layout");
 }
-namespace {
-struct TagScope_1401cff50 {
-    unsigned old;
-    TagScope_1401cff50(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope_1401cff50() { tls_memContext = old; }
-};
-}
 extern "C" char* DAT_1421a3750;
 extern "C" int DAT_1421a3758;
 extern "C" char DAT_142078010[];
@@ -186,7 +166,7 @@ extern "C" char BSScatterTable_Insert_d0510(void* map, void* key, void* val, voi
 bool TESFile::CreateTES(const char* directory, char* name, unsigned mode) {
     SKD_FN(1401ca110);
     Plugin* self = (Plugin*)this;
-    const game::AllocationTag tag(kFileTag);
+    const AutoMemContext tag(MC_FILE_SYSTEM);
     char path[kPathSize];
     while (!TESFile_OpenTES_ca490(self, directory, name, mode, true)) {
         if (self->status != kNoFile)
@@ -251,7 +231,7 @@ void TESFile::AddMaster(const char* path /* src: GUESS (medium) */) {
     SKD_FN(1401cbd60);
     TESFile* self /* src: GUESS (medium) */ = this;
     if (_stricmp((char*)&self->fileName, path) != 0) {
-        TagScope tag(0x64);
+        AutoMemContext tag(MC_GAME_MASTERFILE);
 
         size_t len = strlen(path);
         char* strCopy = (char*)MMAlloc(len + 1);  // src: GUESS (medium)
@@ -288,7 +268,7 @@ void* TESFile::OpenGroup(void* payload__p) {
     Struct_1401ccb40_node* payload /* src: GUESS (medium) (16-byte record copied in) */ = (Struct_1401ccb40_node*)payload__p;
     void** tlsArr = (void**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer)
     void* current = tlsArr;  // src: GUESS (low) (return value, starts as TLS block)
-    int* slot = (int*)((char*)tlsArr[g_tls_index] + 0x768);  // src: GUESS (low) (per-thread tag slot)
+    int* slot = (int*)&tls_memContext;  // src: GUESS (low) (per-thread tag slot)
     TagScope_1401ccb40 tag(slot);
     if (payload) {
         // Lazily run the one-time init for the memory manager before first use.
@@ -326,7 +306,7 @@ void* TESFile::OpenGroup(void* payload__p) {
 // static
 void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, TESFile* file /* src: GUESS (medium) */) {
     SKD_FN(1401cff50);
-    TagScope_1401cff50 tag(0x64);  // allocation tag for the registry and its table
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // allocation tag for the registry and its table
     Struct_1401cff50_registry* registry = (Struct_1401cff50_registry*)g_TESFile_ptr;  // src: GUESS (high) global registry pointer
     Struct_1401d00f0* extraOut = 0;  // src: GUESS (medium) 4th out-slot passed to insert
     if (!registry) {

@@ -1,5 +1,6 @@
 // bhkPlaneShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPlaneShape.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkHeightFieldShape.h"
@@ -45,22 +46,14 @@ extern "C" char DAT_141a8d290[];
 extern "C" int DAT_1433388d8;
 extern "C" long long bhkShape_CopyMembers(bhkShape* shape /* src: GUESS (medium) */, bhkShape* ctx /* src: GUESS (low) */, void* scaleSource /* src: GUESS (low) */);  // 141082e70
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 // module TLS +0x768
 namespace {
 struct TagScope_1410b1540 {
     int old;
     TagScope_1410b1540() {
         old = tls_memContext;
-        tls_memContext = 0x35;
+        tls_memContext = MC_HAVOK_SHAPE;
     }
     ~TagScope_1410b1540() { tls_memContext = old; }
 };
@@ -80,16 +73,6 @@ extern "C" void* vtbl_141a8d290[];
 extern "C" volatile int DAT_143337858;
 extern "C" volatile int DAT_14333acb0;
 namespace {
-
-struct TagScope_1410b12c0 {
-    unsigned old;
-    __forceinline TagScope_1410b12c0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410b12c0() {
-        tls_memContext = old;
-    }
-};
 
 struct PlaneShapeObj {
     void* vftable;
@@ -129,15 +112,6 @@ extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);
 extern "C" RefObj* hkpPlaneShape_ctor(void* mem, const __m128* plane, const __m128* aabbCenter, const __m128* aabbHalfExtents);
 // 140b3a2f0
 namespace {
-struct TagScope_1410b15f0 {
-    unsigned old;
-    __forceinline TagScope_1410b15f0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410b15f0() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObj {
     char pad[0x50];
@@ -208,7 +182,7 @@ long long bhkPlaneShape::ApplyScale(bhkShape* ctx /* src: GUESS (low) */, void* 
 // sub_1410b1450: lazily allocate 0x40-byte record at this+0x18 (under TLS tag 0x35 scope); report whether it was null.
 bhkSerializable* bhkPlaneShape::GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */) {
     SKD_FN(1410b1450);
-    TagScope tag(0x35);  // src: GUESS (low) (RAII scope for the allocation tag)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low) (RAII scope for the allocation tag)
     bhkSerializable* serializable = this->serializable;
     *wasNull = serializable == 0;
     if (!serializable) {
@@ -353,7 +327,7 @@ bhkPlaneShape* bhkPlaneShape::DeletingDtor_1410b1b70(int flags /* src: GUESS (me
 // sub_1410b12c0: allocates and initializes a bhkPlaneShape (0x28 bytes, alloc tag 0x35) and registers it via a1->vfunc_190.
 void* bhkPlaneShape::CreateClone_1410b12c0(NiCloningProcess* cloningProcess) {
     SKD_FN(1410b12c0);
-    TagScope_1410b12c0 scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     PlaneShapeObj* obj = new PlaneShapeObj();
     SpinLock_Acquire();
     ((void (*)(void*, void*, void*))(*(const bhkPlaneShape_vtbl**)this)->CopyMembers)(this, obj, cloningProcess);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -366,7 +340,7 @@ void* bhkPlaneShape::CreateClone_1410b12c0(NiCloningProcess* cloningProcess) {
 // sub_1410b15f0: allocates a 0x50-byte Havok shape via TlsGetValue router, constructs it from three __m128 vectors, attaches via vfunc +0x128, releases ref, and calls vfunc +0x188.
 int64_t bhkPlaneShape::Init_1410b15f0(float* planeParams /* src: GUESS (medium) */) {
     SKD_FN(1410b15f0);
-    TagScope_1410b15f0 scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     RefObj* planeRef = (RefObj*)new HkObj(planeParams);
     this->SetReferencedObject((hkReferencedObject*)planeRef);
     hkReferencedObject_RemoveReference((hkReferencedObject*)planeRef);

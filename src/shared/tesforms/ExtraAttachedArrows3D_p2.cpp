@@ -114,7 +114,7 @@ void ExtraAttachedArrows3D::Update(char forceRetire /* src: GUESS (low) */) {
         if (shouldRetire) {
             long long ring /* src: GUESS (medium) */ = (long long)this->data.data;
             {
-                TagScope tagScope(0x61);  // src: GUESS (medium) -- TLS alloc-tag scope for release
+                AutoMemContext tagScope(MC_GAME_EXTRADATA);  // src: GUESS (medium) -- TLS alloc-tag scope for release
                 Struct_14018a070_entry* entry /* src: GUESS (medium) */ = (Struct_14018a070_entry*)*(long long*)&((Struct_ExtraAttachedArrows3D_data_data_el*)ring)[slot].unk00;
                 if (entry != 0 && entry->parent != 0) {
                     char useQueue /* src: GUESS (medium) */ = TaskQueueInterface_ShouldUseTaskQueue();

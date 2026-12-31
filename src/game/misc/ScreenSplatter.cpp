@@ -1,5 +1,6 @@
 // ScreenSplatter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScreenSplatter.h
+#include "mem_context.h"
 #include "types/ScreenSplatter.h"
 #include "types/NiNode.h"
 #include "types/MemoryManager.h"
@@ -55,23 +56,12 @@ extern "C" float DAT_1420ced58[];
 extern "C" const char* DAT_1420a6de8;
 extern "C" const char* DAT_1420a6e00;
 extern "C" const char* DAT_1420a6e18;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct SubItem {
     char* p;
     SubItem() { NiPointer_InitNull(this); }
     ~SubItem() { NiPointer_Release_b29d0(&p); }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
 };
 
 struct RefObj {
@@ -148,7 +138,7 @@ struct MainObj {
 
     __forceinline MainObj() {
         g_ScreenSplatter_Init_pScreenSplatter = this;
-        TagScope tag(0x5F);
+        AutoMemContext tag(MC_GAME_EFFECTS);
         b20 = bBloodSplatterEnabled_ScreenSplatter;
         if (bBloodSplatterEnabled_ScreenSplatter) {
             float aspect = static_cast<float>(static_cast<unsigned int>(g_BSGraphics_Renderer_Init_07b70_int_33)) / static_cast<float>(static_cast<unsigned int>(g_BSGraphics_Renderer_Init_07b70_int_34));

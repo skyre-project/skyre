@@ -1,5 +1,6 @@
 // BGSProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProjectile.h
+#include "mem_context.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BSFadeNode.h"
 #include "types/Struct_1401a83d0.h"
@@ -108,7 +109,6 @@ extern "C" long long TESModel_LoadModelChildDataChunk(char* a1, long long a2);  
 extern "C" void BGSProjectile_SwapByteOrder(char* self);  // 1402652d0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct ScrapBuf {
@@ -118,17 +118,6 @@ struct ScrapBuf {
     }
     __forceinline ~ScrapBuf() {
         MemoryManager_AutoScrapBuffer_dtor(&ptr);
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -383,7 +372,7 @@ bool BGSProjectile::Load(TESFile* mod) {
                     BGSDestructibleObjectForm_LoadChunk((char*)&static_cast<BGSDestructibleObjectForm&>(*this), mod);
                 } else if (subRecordType > 0x44414D56) {
                     if (subRecordType == 0x44494445) {
-                        TagScope tag(0x65);  // src: GUESS (medium)
+                        AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium)
                         ScrapBuf buf(mod->actualChunkSize);  // src: GUESS (medium)
                         char* buffer = (char*)buf.ptr;  // src: GUESS (medium)
                         mod->ReadData(buffer, 0x200u);

@@ -7,6 +7,7 @@
 // UnregisterForTrackedStatsEvent, UnregisterForUpdate(+GameTime).  Each is a 0x58-byte function object allocated
 // under tag 0x19 and registered via VM vfunc +0xC0; the inventory-filter and profiling natives are additionally
 // flagged through vfunc +0xD0.  Returns the saved outer tag (retail eax).
+#include "mem_context.h"
 #include "types/NativeFunction2.h"
 #include "types/NativeFunction1.h"
 #include "types/NativeFunction0.h"
@@ -63,7 +64,6 @@ struct Opaque_1409fbed0_unusedArg;
 // Opaque_1409fbb50_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409fbb50_unused2;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141993000[];  // NativeFunction0<ActiveEffect,void>
 extern "C" char vtbl_1419930c0[];  // NativeFunction0<ActiveEffect,EffectSetting*>
 extern "C" char vtbl_141993180[];  // NativeFunction0<ActiveEffect,Actor*>
@@ -156,9 +156,8 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActiveMagicEffect", 0, 0);
         *(const void**)d = vt;
         ((NativeFunction0*)d)->stub = fn;
-        unsigned old = tls_memContext;
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(unsigned long long*)((NativeFunction0*)d)->_retType = 0;
-        tls_memContext = old;
     }
     // GetBaseObject: EffectSetting* return (type id 0x12)
     __forceinline NF(TBase, unsigned long long* a1) {
@@ -167,7 +166,7 @@ struct NF {
         ((NativeFunction0*)d)->stub = (void*)sub_1409fdee0;
         TagScope s;
         s.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         unsigned long long t;
         {
             TypeRef r;
@@ -192,7 +191,7 @@ struct NF {
         ((NativeFunction0*)d)->stub = fn;
         TagScope s;
         s.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         *(long long*)((NativeFunction0*)d)->_retType = *BSScript_TypeTraits_Actor_QTypeInfo(out, *a1);
     }
     // (void|bool)(ObjectReference, string) animation-event natives
@@ -203,7 +202,7 @@ struct NF {
         unsigned old = tls_memContext;
         TagScope s;
         s.old = old;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         *(unsigned long long*)((NativeFunction2*)d)->_retType = Var(ret);
         Struct_1409fc550_NF_v24* v24 = (Struct_1409fc550_NF_v24*)*(char**)((NativeFunction2*)d)->_descTable;
         v24->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(out, *a1);
@@ -214,11 +213,9 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActiveMagicEffect", 0, 1);
         *(const void**)d = vtbl_1419933c0;
         ((NativeFunction1*)d)->stub = fn;
-        unsigned old = tls_memContext;
-        tls_memContext = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(unsigned long long*)((NativeFunction1*)d)->_retType = 0;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(4);
-        tls_memContext = old;
     }
 };
 }
@@ -235,7 +232,7 @@ extern "C" unsigned sub_1409fc550(unsigned long long* vmHandle /* src: GUESS (me
     long long unregAnimOut[10];  // src: GUESS (low)
     TagScope outer;
     outer.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     NF* f;
     f = new NF(THelper(), "AddInventoryEventFilter", (void*)Papyrus_ActiveMagicEffect_AddInventoryEventFilter, vmHandle, 0);
     REG(f);

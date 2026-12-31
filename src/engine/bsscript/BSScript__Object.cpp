@@ -1,5 +1,6 @@
 // BSScript__Object: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Object.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BSScript__Internal__ReadableTypeTable.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
@@ -138,21 +139,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" bool BSScript_Variable_WriteVariable(unsigned* self, BSMemStorage* stream, char* ctx);  // 141490c60
 extern "C" void BSScript_ObjectTypeInfo_GetNameForVariable(void* self, void* a2, unsigned int index);  // 141492e00
 extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* const* source);  // 1414ab680
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct BSFixedString {
     char* data;
@@ -273,19 +260,6 @@ __forceinline BSFixedString_14148e8a0::BSFixedString_14148e8a0(void* const* src)
 __forceinline BSFixedString_14148e8a0::~BSFixedString_14148e8a0() {
     ((float (*)(void* self))BSFixedString_Release)(&data);
 }
-
-struct TagScope_14148e8a0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14148e8a0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14148e8a0() {
-        *slot = old;
-    }
-};
 
 struct StreamReader {
     Struct_14148e8a0_vtbl* vtbl;
@@ -779,7 +753,7 @@ after_basic:
     }
 
     {
-        TagScope scope(0x14);
+        AutoMemContext scope(MC_VM_SYSTEM);
         BSFixedString str29;
         void* mgr = (*(void**)&BSScript_Object_pHandlePolicy);
         ((SkyrimScript__HandlePolicy*)mgr)->ConvertHandleToString(saveRec->handle, &str29.data);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -907,7 +881,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
     SKD_FN(14148e8a0);
     BSScript__Object* scriptState /* src: GUESS (medium) */ = (BSScript__Object*)scriptState__p;
     StreamReader* reader /* src: GUESS (medium) */ = (StreamReader*)reader__p;
-    TagScope_14148e8a0 tagGuard(0x16);
+    AutoMemContext tagGuard(MC_VM_OBJECT);
 
     uint8_t flagsByte = 0;
     int readResult = ((BSStorage*)reader)->Read(1, &flagsByte);  // src: GUESS (low)

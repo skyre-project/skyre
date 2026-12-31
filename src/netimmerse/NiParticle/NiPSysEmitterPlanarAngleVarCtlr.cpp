@@ -1,5 +1,7 @@
 // NiPSysEmitterPlanarAngleVarCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterPlanarAngleVarCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -8,7 +10,6 @@
 #include <intrin.h>
 #include "types/NiPSysModifierFloatCtlr.h"
 #include "types/NiPSysModifierCtlr.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
 // Struct_140faf220_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -58,9 +59,9 @@ extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
 struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s) : slot(s), old(*s) { *s = 0x42; }
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -68,23 +69,11 @@ extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-namespace {
-struct TagScope_140faf110 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140faf110(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_140faf110() { *slot = old; }
-};
-}
-
 // sub_140faefe0  name: NiPSysEmitterPlanarAngleVarCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterPlanarAngleVarCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140faefe0: TLS-tagged (0x768) guard; once-init MM alloc 0x60 bytes, ctor sub_140fc0d30, set vtable NiPSysEmitterPlanarAngleVarCtlr, then call sub_140fc0920(a1, obj, a2). (src: GUESS (low))
 void** NiPSysEmitterPlanarAngleVarCtlr::CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faefe0);
-    int* tlsSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsSlot);  // src: GUESS (high) scoped TLS tag restore
     void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) newly allocated object
     if (obj) {
@@ -166,10 +155,7 @@ NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::DeletingDtor(u
 // static
 NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::CreateObject() {
     SKD_FN(140faf110);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) index used to fetch this thread's TLS block
-    ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block from TEB TLS array
-    unsigned* tagWord = &threadLocals->memContext;  // src: GUESS (medium) tag word at +0x768
-    TagScope_140faf110 tagGuard(tagWord, 0x42);  // src: GUESS (medium) restores the old tag on scope exit
+    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (medium) restores the old tag on scope exit
     void** emitter = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
     if (emitter) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)emitter);  // src: GUESS (low)

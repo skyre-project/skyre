@@ -1,6 +1,7 @@
 // name: BShkbAnimationGraph::UpdateAndGenerate  // src: GUESS (confidence: low) (updates the behaviour graph, swaps the pose buffers and runs the pose callbacks)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bcedb0: updates animation/pose state, swaps buffers, and dispatches pose callbacks
+#include "mem_context.h"
 #include "types/bhkSerializable.h"
 #include "types/hkbNode.h"
 #include "types/hkbBehaviorGraph.h"
@@ -187,19 +188,8 @@ extern "C" float DAT_1420c5ae8;
 extern "C" char DAT_1420c5b00;
 extern "C" char DAT_1420c5b40[];
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline float min_ss(float a, float b) {
     return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(a), _mm_set_ss(b)));
@@ -365,7 +355,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
         void (*unk08)(void*) = (void (*)(void*))object->callback;
 
         {
-            TagScope scope(0x3A);
+            AutoMemContext scope(MC_HAVOK_BEHAVIOR);
             bhkSerializable* unk238 = (bhkSerializable*)self->physicsWorld;
             char* worldObject = unk238 ? (char*)unk238->GetWorld2() : nullptr;
             hkbContext_ctor((char*)context, (char*)&self->characterInstance, worldObject, nullptr, 0);

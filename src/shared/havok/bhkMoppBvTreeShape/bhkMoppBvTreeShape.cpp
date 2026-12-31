@@ -1,5 +1,7 @@
 // bhkMoppBvTreeShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkMoppBvTreeShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/NiRefObject.h"
 #include "stored_function.h"
@@ -193,7 +195,6 @@ extern "C" void sub_1410949f0(void* self, void* src);
 extern "C" void* bhkBvTreeShape_dtor_8a0a0(bhkBvTreeShape* self, long long a2);  // 14108a0a0
 extern "C" char DAT_141a8d9c0[];
 extern "C" int DAT_143338908;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141865eb0[];
 extern "C" char vtbl_141a8d9c0[];
@@ -203,11 +204,6 @@ extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct MoppShape {
     void* vftable;
@@ -239,20 +235,6 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* shape /* src: GUESS (medium) */, bhkMoppBvTreeShape* childIndex /* src: GUESS (low) */, char* child /* src: GUESS (low) */);  // 14108a0e0
 typedef uint64_t u64;
 extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* shape /* src: GUESS (medium) */, void* info /* src: GUESS (medium) */);  // 14108a330
-namespace {
-struct TagScope_1410b2b60 {
-    unsigned old;
-    __forceinline TagScope_1410b2b60(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b2b60() { tls_memContext = old; }
-};
-}
-namespace {
-struct TagScope_1410b2cb0 {
-    unsigned old;
-    __forceinline TagScope_1410b2cb0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b2cb0() { tls_memContext = old; }
-};
-}
 struct RefObj;
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
@@ -268,23 +250,16 @@ struct TagScope_1410b2d60 {
     unsigned old;  // src: GUESS (low)
     TagScope_1410b2d60() {
         base = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        old = ((ModuleTls*)base)->memContext;
-        ((ModuleTls*)base)->memContext = 0x39;
+        old = tls_memContext;
+        tls_memContext = MC_HAVOK_MOPP;
     }
-    ~TagScope_1410b2d60() { ((ModuleTls*)base)->memContext = old; }
+    ~TagScope_1410b2d60() { tls_memContext = old; }
 };
 }
 namespace {
 struct RefObj_1410b31c0;
 }
 extern "C" void bhkSerializable_PostInit(void*** a);  // 141082bd0
-namespace {
-struct TagScope_1410b31c0 {
-    unsigned old;
-    __forceinline TagScope_1410b31c0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b31c0() { tls_memContext = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_1410b30e0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -305,11 +280,6 @@ static_assert(sizeof(Struct_1410b30e0_ctx) == 0x18, "Struct_1410b30e0_ctx layout
 extern "C" float DAT_141b5be28;
 // 1410ec6c0
 namespace {
-struct TagScope_1410b30e0 {
-    unsigned old;
-    __forceinline TagScope_1410b30e0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b30e0() { tls_memContext = old; }
-};
 
 struct StackParam {
     uint32_t field0;
@@ -471,7 +441,7 @@ void* bhkMoppBvTreeShape::DeletingDtor_1410b29a0(long long flags /* src: GUESS (
 // sub_1410b29e0: allocates a bhkMoppBvTreeShape and links it via vfunc +0x190
 void* bhkMoppBvTreeShape::CreateAndAttach(void* extra /* src: GUESS (low) */) {
     SKD_FN(1410b29e0);
-    TagScope scope(0x39);  // src: GUESS (low) (RAII guard around the allocation/link; name only)
+    AutoMemContext scope(MC_HAVOK_MOPP);  // src: GUESS (low) (RAII guard around the allocation/link; name only)
     MoppShape* obj = new MoppShape();  // src: GUESS (medium) (the new this returned to the caller)
     SpinLock_Acquire();
     this->CopyMembers((bhkShape*)obj, extra);
@@ -498,7 +468,7 @@ long long bhkMoppBvTreeShape::CopyMembers(bhkMoppBvTreeShape* destShape /* src: 
 // sub_1410b2b60: lazily allocates and initializes the 0x20-byte info block at a1+0x18
 bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src: GUESS (medium) */) {
     SKD_FN(1410b2b60);
-    TagScope_1410b2b60 scope(0x39);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_MOPP);  // src: GUESS (medium)
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *isNewInfo = (existing == nullptr);
     if (!existing) {
@@ -530,21 +500,12 @@ bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src:
     return this->serializable;
 }
 
-namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b2cb0 {
-    unsigned int previous;
-    AllocTagScope1410b2cb0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope1410b2cb0() { tls_memContext = previous; }
-};
-}
-
 // sub_1410b2cb0  name: bhkMoppBvTreeShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b2cb0: frees the scrap-heap block at a1+0x18 when a2 is non-zero
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkMoppBvTreeShape::KillCinfo(bool freeBlock /* src: GUESS (high) */) {
     SKD_FN(1410b2cb0);
-    AllocTagScope1410b2cb0 tag(0x39);
+    AutoMemContext tag(MC_HAVOK_MOPP);
     if (freeBlock && this->serializable) {
         void* object = this->serializable;
         MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)object);
@@ -666,7 +627,7 @@ int bhkMoppBvTreeShape::LoadCInfo_1410b2f90(NiStream* stream /* src: GUESS (high
 // sub_1410b31c0: releases refcounted object at a2+0x10 and forwards to sub_141082bd0
 void bhkMoppBvTreeShape::PostInit(bhkMoppBvTreeShape* self /* src: GUESS (medium) */) {
     SKD_FN(1410b31c0);
-    TagScope_1410b31c0 scope(0x39);
+    AutoMemContext scope(MC_HAVOK_MOPP);
     hkReferencedObject* obj = self->referencedObject;  // src: GUESS (high) referencedObject at +0x10 is released
     if (obj)
         hkReferencedObject_RemoveReference((RefObj*)obj);
@@ -705,7 +666,7 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned int dele
 void bhkMoppBvTreeShape::Init_1410b30e0(void* ctx__p, bool flag /* src: GUESS (low) */) {
     SKD_FN(1410b30e0);
     Struct_1410b30e0_ctx* ctx /* src: GUESS (low) */ = (Struct_1410b30e0_ctx*)ctx__p;
-    TagScope_1410b30e0 scope(0x39);  // src: GUESS (medium) tag scope for the duration of the call
+    AutoMemContext scope(MC_HAVOK_MOPP);  // src: GUESS (medium) tag scope for the duration of the call
     StackParam desc;  // src: GUESS (medium) descriptor passed to vfunc +0x170
     desc.field0 = 0;
     desc.field10 = nullptr;
@@ -795,12 +756,6 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create() {
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b32d0 {
-    unsigned int previous;
-    AllocTagScope1410b32d0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope1410b32d0() { tls_memContext = previous; }
-};
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject1410b32d0 {
     unsigned char unk00[0x28];
@@ -828,6 +783,6 @@ struct NewObject1410b32d0 {
 // body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create_1410b32d0() {
     SKD_FN(1410b32d0);
-    AllocTagScope1410b32d0 tag(0x39);
+    AutoMemContext tag(MC_HAVOK_MOPP);
     return (bhkMoppBvTreeShape*)new NewObject1410b32d0;
 }

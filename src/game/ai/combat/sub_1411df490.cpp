@@ -1,5 +1,6 @@
 // name: CombatController::PushRefcountedEntry  // src: GUESS (confidence: low) (reserves a slot in the BSTArray at +0x58 via ReserveSlot, copies ptr and val, and increments the ele)
 // sub_1411df490: push refcounted element to BSTArray at +0x58
+#include "mem_context.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -40,21 +41,8 @@ struct IAllocatorFunctor {
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) array size field */, void* alloc /* src: GUESS (low) allocator functor */, unsigned int cap /* src: GUESS (low) capacity */, unsigned int arg /* src: GUESS (low) element size shift */);  // 140ce0a20
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct FunctorGuard {
     IAllocatorFunctor f;
@@ -74,7 +62,7 @@ struct Elem {
 }
 
 extern "C" unsigned sub_1411df490(Struct_1411df490_self* self /* src: GUESS (medium) owner object */, const Elem* elem /* src: GUESS (medium) element being pushed */) {
-    TagScope tag(0x4C);  // scoped TLS alloc tag for this push
+    AutoMemContext tag(MC_NM_DATA);  // scoped TLS alloc tag for this push
     Struct_1411df490_arr* arr = (Struct_1411df490_arr*)&self->entries;  // src: GUESS (medium) BSTArray lives at +0x58
     unsigned idx;  // src: GUESS (medium) slot index returned by ReserveSlot
     {

@@ -1,5 +1,6 @@
 // NiBSplineCompColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompColorInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSplineColorInterpolator.h"
 #include <stddef.h>
@@ -14,20 +15,10 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a57b10[];
 extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(void* self, void* dst, void* a3);  // 140f77f10
 extern "C" NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_781a0(void* self, void* a2, int a3, void* a4);  // 140f781a0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Interpolator50 {
     void* vftable;
@@ -81,7 +72,7 @@ struct TagScope_140f78a70 {
 NiObject* NiBSplineCompColorInterpolator::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140f78550);
     NiBSplineCompColorInterpolator* self = this;
-    TagScope scope(0x3F);  // src: GUESS (medium) -- RAII restore of the TLS alloc tag
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium) -- RAII restore of the TLS alloc tag
     Interpolator50* clone = new Interpolator50();  // src: GUESS (high) -- the new copy returned to the caller
     NiBSplineColorInterpolator_CopyMembers(self, clone, cloningProcess);
     clone->f48 = *(uint32_t*)&self->compactOffset;

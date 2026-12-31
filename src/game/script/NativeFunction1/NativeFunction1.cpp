@@ -1,6 +1,7 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_140a0b670.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -139,7 +140,6 @@ static_assert(sizeof(Struct_140a29990_slot) == 0x10, "Struct_140a29990_slot layo
 }
 
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141992f40[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(BSScript__NF_util__NativeFunctionBase* self, const char* name, const char* cls, unsigned char isStatic, unsigned np);  // 1414aa0f0
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340
@@ -164,12 +164,6 @@ extern "C" char vtbl_141996968[];
 extern "C" void* vtbl_141997e68[];
 extern "C" long long* BSScript_TypeTraits_Actor_QTypeInfo(long long* out, BSScript__IVirtualMachine* obj);  // 1409fec20
 namespace {
-struct TagScope {
-  unsigned* slot;  // src: GUESS (low) pointer to the TLS alloc tag
-  unsigned old;    // src: GUESS (low) saved tag value
-  TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope() { *slot = old; }
-};
 struct Slot { unsigned long long q; };
 }
 extern "C" char vtbl_141998468[];
@@ -177,12 +171,6 @@ extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(long long* result
 extern "C" void* vtbl_1419988e8[];
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(long long* out, BSScript__IVirtualMachine* obj);  // 1409fece0
 namespace {
-struct TagScope_140a0b880 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a0b880(unsigned v /* src: GUESS (low) */) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a0b880() { *slot = old; }
-};
 struct Slot_140a0b880 { unsigned long long q; };
 }
 extern "C" char vtbl_1419967e8[];
@@ -191,34 +179,16 @@ extern "C" char vtbl_141997868[];
 extern "C" void* vtbl_141997aa8[];
 // free
 namespace {
-struct TagScope_140a0bb30 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a0bb30(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a0bb30() { *slot = old; }
-};
 struct Slot_140a0bb30 { unsigned long long q; };
 }
 extern "C" char vtbl_141997c28[];
 extern "C" long long* BSScript_TypeTraits_TESForm_QTypeInfo(long long* outRef, BSScript__IVirtualMachine* queryObj);  // 140a13140
 extern "C" void* vtbl_141996068[];
 namespace {
-struct TagScope_140a0bdf0 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a0bdf0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a0bdf0() { *slot = old; }
-};
 struct Slot_140a0bdf0 { unsigned long long q; };
 }
 extern "C" void* vtbl_14199c0a0[];
 namespace {
-struct TagScope_140a1bf20 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a1bf20(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a1bf20() { *slot = old; }
-};
 struct Slot_140a1bf20 { unsigned long long q; };
 }
 extern "C" char vtbl_1419a0518[];
@@ -226,34 +196,14 @@ extern "C" char vtbl_1419a0518[];
 extern "C" char DAT_14199b9f8[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* vtbl_1419a0b18[];
-namespace {
-struct TagScope_140a29ab0 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a29ab0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a29ab0() { *slot = old; }
-};
-}
 extern "C" char vtbl_1419abe00[];
 extern "C" char vtbl_1419aed40[];
 extern "C" void* vtbl_1419abd40[];
 namespace {
-struct TagScope_140a540e0 {
-  unsigned* slot;  // src: GUESS (medium)
-  unsigned old;    // src: GUESS (medium)
-  TagScope_140a540e0(unsigned v /* src: GUESS (medium) */) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a540e0() { *slot = old; }
-};
 struct Slot_140a540e0 { unsigned long long q; };
 }
 extern "C" void* vtbl_1419abec0[];
 namespace {
-struct TagScope_140a542c0 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_140a542c0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-  ~TagScope_140a542c0() { *slot = old; }
-};
 struct Slot_140a542c0 { unsigned long long q; };
 }
 
@@ -269,9 +219,8 @@ void* NativeFunction1::Construct_1409fdac0(const char* name /* src: GUESS (low) 
     try {
         (*(char**)self) = vtbl_141992f40;
         self->stub = objParam;
-        unsigned* tagSlot = &tls_memContext;   // src: GUESS (medium)
-        unsigned savedTag = *tagSlot;             // src: GUESS (medium)
-        *tagSlot = 0x14;
+        unsigned savedTag = tls_memContext;             // src: GUESS (medium)
+        tls_memContext = MC_VM_SYSTEM;
         try {
             (*(unsigned long long*)&self->_retType) = 0;
             unsigned long long typeRec;           // src: GUESS (medium)
@@ -290,7 +239,7 @@ void* NativeFunction1::Construct_1409fdac0(const char* name /* src: GUESS (low) 
             }
             ((Struct_1409fdac0_unk30*)(*(char**)&self->_descTable))->paramType = typeRec;
         } catch (...) { tls_memContext = savedTag; throw; }
-        *tagSlot = savedTag;
+        tls_memContext = savedTag;
     } catch (...) { BSScript_NF_util_NativeFunctionBase_dtor(base /* src: GUESS (low) */); throw; }
     return base;  // src: GUESS (low)
 }
@@ -305,16 +254,13 @@ NativeFunction1* NativeFunction1::Construct_140a0b540(long long name /* src: GUE
     BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)object, (const char*)name, (const char*)cls, 0, 1);  // src: GUESS (low)
     *(char**)self = vtbl_141996968;
     self_->unk50 = defaultValue;
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (low)
-    unsigned oldTlsValue = *tlsSlot;  // src: GUESS (low)
-    *tlsSlot = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned long long value = 0;  // src: GUESS (low)
     *(unsigned*)&value = 4;
     self_->unk28 = value;
     value = 0;
     *(unsigned*)&value = 2;
     ((Struct_1409fdac0_unk30*)self_->unk30)->paramType = value;
-    *tlsSlot = oldTlsValue;
     return object;  // src: GUESS (low)
 }
 
@@ -328,7 +274,7 @@ NativeFunction1* NativeFunction1::Construct_140a0b670(const char* name /* src: G
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
   self->vtbl = vtbl_141997e68;
   this->stub = target;
-  TagScope tag(0x14);  // src: GUESS (medium) scoped alloc tag for the ctor body
+  AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) scoped alloc tag for the ctor body
   self->_retType = 0;
   Struct_140a0b670* ownerObj = (Struct_140a0b670*)self->ownerObj;  // src: GUESS (low) object at +0x30
   ownerObj->second = *(void**)BSScript_TypeTraits_Actor_QTypeInfo((long long*)&slotArg, (BSScript__IVirtualMachine*)*(void**)slotArg);
@@ -344,13 +290,10 @@ NativeFunction1* NativeFunction1::Construct_140a0b7d0(long long name /* src: GUE
     try { BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)obj /* src: GUESS (low) */, (const char*)name, (const char*)cls, 0, 1); } catch (...) { throw; }
     self_->unk00 = vtbl_141998468;  // install NativeFunction1 vtable
     self_->unk50 = ownerData;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     self_->unk28 = 0;
     Struct_140a0b7d0_holder* holder = (Struct_140a0b7d0_holder*)self_->unk30;  // src: GUESS (low)
     holder->paramType = *BSScript_TypeTraits_TESFaction_QTypeInfo((long long*)&argRef, *argRef);
-    *tlsTag = savedTag;
     return obj;  // src: GUESS (low)
 }
 
@@ -364,7 +307,7 @@ NativeFunction1* NativeFunction1::Construct_140a0b880(const char* name /* src: G
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
   self->vtbl = vtbl_1419988e8;
   this->stub = target;
-  TagScope_140a0b880 tag(0x14);  // src: GUESS (medium)
+  AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
   self->_retType = 0;
   Struct_140a0b670* owner /* src: GUESS (low) */ = (Struct_140a0b670*)self->paramDescriptors;
   owner->second = *(void**)BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&defaults, (BSScript__IVirtualMachine*)*(void**)defaults);
@@ -382,15 +325,14 @@ NativeFunction1* NativeFunction1::Construct_140a0b930(const char* fnName /* src:
     try {
         (*(void**)self) = vtbl_1419967e8;  // vtable pointer lives at +0x00
         self->stub = ownerObj;
-        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) TLS tag slot
-        unsigned oldTag = *tagSlot;  // src: GUESS (medium) saved tag for unwind
-        *tagSlot = 0x14;
+        unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved tag for unwind
+        tls_memContext = MC_VM_SYSTEM;
         try {
             (*(uint64_t*)&self->_retType) = 0;
             Struct_140a0b7d0_holder* innerPtr = (Struct_140a0b7d0_holder*)(*(void**)&self->_descTable);  // src: GUESS (low) object held at +0x30
             innerPtr->paramType = *BSScript_TypeTraits_TESShout_QTypeInfo((long long*)&typeArg, (BSScript__IVirtualMachine*)*typeArg);
         } catch (...) { tls_memContext = oldTag; throw; }
-        *tagSlot = oldTag;
+        tls_memContext = oldTag;
     } catch (...) { BSScript_NF_util_NativeFunctionBase_dtor(obj /* src: GUESS (low) */); throw; }
     return obj;  // src: GUESS (low)
 }
@@ -407,15 +349,12 @@ NativeFunction1* NativeFunction1::Construct_140a0ba70(long long name /* src: GUE
     *(char**)self = vtbl_141997868;
     self_->unk50 = data;
     // temporarily set the TLS allocation tag to 0x14, restored at the end
-    unsigned* tlsTag /* src: GUESS (medium) */ = &tls_memContext;
-    unsigned oldTag /* src: GUESS (medium) */ = *tlsTag;
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     u64 typeInfo /* src: GUESS (low) */ = 0;
     *(unsigned*)&typeInfo = 5;
     self_->unk28 = typeInfo;
     Struct_140a0b7d0_holder* inner /* src: GUESS (low) */ = (Struct_140a0b7d0_holder*)self_->unk30;
     inner->paramType = *BSScript_TypeTraits_Actor_QTypeInfo((long long*)&args, (BSScript__IVirtualMachine*)*args);
-    *tlsTag = oldTag;
     return thisObj;  // src: GUESS (low)
 }
 
@@ -429,7 +368,7 @@ NativeFunction1* NativeFunction1::Construct_140a0bb30(const char* name /* src: G
   BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)self, name, className, false, 1);
   *(void**)self = vtbl_141997aa8;
   this->stub = owner;
-  TagScope_140a0bb30 tag(0x14);
+  AutoMemContext tag(MC_VM_SYSTEM);
   Slot_140a0bb30 typeVal;  // src: GUESS (low)
   typeVal.q = 0;
   *(volatile unsigned*)&typeVal = 5;
@@ -465,15 +404,12 @@ NativeFunction1* NativeFunction1::Construct_140a0bd30(long long name /* src: GUE
     try { BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)obj /* src: GUESS (low) */, (const char*)name, (const char*)cls, 0, 1); } catch (...) { throw; }
     (*(void**)self) = vtbl_141997c28;
     *(int64_t*)&self->stub = data;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     u64 tagValue = 0;  // src: GUESS (low)
     *(unsigned*)&tagValue = 5;
     (*(uint64_t*)&self->_retType) = tagValue;
     Struct_140a0b7d0_holder* inner = (Struct_140a0b7d0_holder*)(*(void**)&self->_descTable);  // src: GUESS (low)
     inner->paramType = *BSScript_TypeTraits_TESForm_QTypeInfo((long long*)&argPtr, (BSScript__IVirtualMachine*)*argPtr);
-    *tlsTag = oldTag;
     return obj;  // src: GUESS (low)
 }
 
@@ -487,7 +423,7 @@ NativeFunction1* NativeFunction1::Construct_140a0bdf0(const char* name /* src: G
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
   self->vtbl = vtbl_141996068;
   this->stub = target;
-  TagScope_140a0bdf0 tag(0x14);  // src: GUESS (medium) (RAII guard for the TLS alloc tag)
+  AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) (RAII guard for the TLS alloc tag)
   Slot_140a0bdf0 s;  // src: GUESS (low) (8-byte scratch slot)
   s.q = 0;
   *(volatile unsigned*)&s = 5;
@@ -507,7 +443,7 @@ NativeFunction1* NativeFunction1::Construct_140a1bf20(const char* name /* src: G
   BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)self, name, cls, false, 1);
   *(void**)self = vtbl_14199c0a0;
   this->stub = owner;
-  TagScope_140a1bf20 tag(0x14);  // alloc-tag scope for the default-slot lookup
+  AutoMemContext tag(MC_VM_SYSTEM);  // alloc-tag scope for the default-slot lookup
   *(void**)&self->_retType = 0;
   BSScript__IVirtualMachine* obj = (BSScript__IVirtualMachine*)*objPtr;  // src: GUESS (medium)
   objPtr = 0;
@@ -540,18 +476,15 @@ void* NativeFunction1::Construct_140a298f0(const char* name /* src: GUESS (mediu
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 1, 1);
     base->vtbl = vtbl_1419a0518;
     this->stub = owner;
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) TLS alloc-tag slot
     volatile unsigned long long& tagTemp = *(volatile unsigned long long*)&((void*)this);  // src: GUESS (low) reuses the arg-1 home slot
     MK(tagTemp, 3);
-    unsigned savedTag = *tagSlot;  // src: GUESS (medium) previous alloc tag, restored at the end
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned long long val = tagTemp;  // src: GUESS (low)
-    *tagSlot = 0x14;
     base->_retType = val;
     MK(tagTemp, 2);
     Struct_140a0b670* list = (Struct_140a0b670*)base->list;  // src: GUESS (low) sub-object pointer
     val = tagTemp;
     *(unsigned long long*)&list->second = val;
-    *tagSlot = savedTag;
     return base;  // src: GUESS (low)
 }
 
@@ -561,19 +494,14 @@ NativeFunction1* NativeFunction1::Construct_140a29990(const char* name /* src: G
     NativeFunction1* obj /* src: GUESS (medium) */ = this;
     NativeFunction1* self = obj;  // src: GUESS (medium) the object being constructed
     BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)obj, name, cls, 1, 1);  // src: GUESS (low)
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
     (*(void**)self) = BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_BSFixedString_Ref_vftable;  // vtable pointer
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local block
     self->stub = owner;
-    int* state = (int*)&tlsBlock[tlsIndex]->memContext;  // src: GUESS (low) per-thread state flag
-    int savedState = *state;  // src: GUESS (low) previous flag value, restored at end
-    *state = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     (*(void**)&self->_retType) = nullptr;
     u64 zeroed = 0;  // src: GUESS (low) 8-byte value written as {2, 0}
     *(int*)&zeroed = 2;
     Struct_140a29990_slot* slot = (Struct_140a29990_slot*)(*(void**)&self->_descTable);  // src: GUESS (low) inner pointer field
     slot->zeroed = zeroed;
-    *state = savedState;
     return obj;  // src: GUESS (low)
 }
 
@@ -587,7 +515,7 @@ NativeFunction1* NativeFunction1::Construct_140a29ab0(const char* name /* src: G
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, true, 1);
   self->vtbl = vtbl_1419a0b18;
   this->stub = owner;
-  TagScope_140a29ab0 tag(0x14);  // alloc-tag scope for the default-slot fill
+  AutoMemContext tag(MC_VM_SYSTEM);  // alloc-tag scope for the default-slot fill
   self->_retType = 0;
   Struct_140a0b670* dst = (Struct_140a0b670*)self->paramDescriptors;  // src: GUESS (medium) pointer at +0x30 holding the slot target
   dst->second = *(void**)BSScript_TypeTraits_Actor_QTypeInfo((long long*)&defaultSlot, (BSScript__IVirtualMachine*)*(void**)defaultSlot);
@@ -605,13 +533,10 @@ NativeFunction1* NativeFunction1::Construct_140a53f80(long long name /* src: GUE
     try { BSScript_NF_util_NativeFunctionBase_ctor((BSScript__NF_util__NativeFunctionBase*)nativeFunc, (const char*)name, (const char*)cls, 0, 1); } catch (...) { throw; }
     *(char**)self = vtbl_1419abe00;
     self_->unk50 = owner;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x14;  // temporarily set the tag while building the inner object
+    AutoMemContext tag(MC_VM_SYSTEM);
     self_->unk28 = 0;
     Struct_140a0b7d0_holder* inner = (Struct_140a0b7d0_holder*)self_->unk30;  // src: GUESS (low)
     inner->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo((long long*)&arg, (BSScript__IVirtualMachine*)*arg);
-    *tlsTag = oldTag;  // restore the previous tag
     return nativeFunc;
 }
 
@@ -627,15 +552,14 @@ NativeFunction1* NativeFunction1::Construct_140a54030(const char* fnName /* src:
     try {
         *(char**)self = vtbl_1419aed40;
         self_->unk50 = handler;
-        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-        unsigned oldTag = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = 0x14;
+        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = MC_VM_SYSTEM;
         try {
             self_->unk28 = 0;
             Struct_140a0b7d0_holder* payload = (Struct_140a0b7d0_holder*)self_->unk30;  // src: GUESS (low)
             payload->paramType = *BSScript_TypeTraits_Actor_QTypeInfo((long long*)&arg, (BSScript__IVirtualMachine*)*arg);
         } catch (...) { tls_memContext = oldTag; throw; }
-        *tagSlot = oldTag;
+        tls_memContext = oldTag;
     } catch (...) { BSScript_NF_util_NativeFunctionBase_dtor(thisObj /* src: GUESS (low) */); throw; }
     return thisObj;  // src: GUESS (low)
 }
@@ -650,7 +574,7 @@ NativeFunction1* NativeFunction1::Construct_140a540e0(const char* name /* src: G
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
   self->vtbl = vtbl_1419abd40;
   this->stub = target;
-  TagScope_140a540e0 tagScope(0x14);  // src: GUESS (medium)
+  AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (medium)
   self->_retType = 0;
   Struct_140a0b670* holder = (Struct_140a0b670*)self->paramDescriptors;  // src: GUESS (low)
   holder->second = *(void**)BSScript_TypeTraits_TESForm_QTypeInfo((long long*)&lookupKey, (BSScript__IVirtualMachine*)*(void**)lookupKey);
@@ -667,7 +591,7 @@ NativeFunction1* NativeFunction1::Construct_140a542c0(const char* name /* src: G
   ((BSScript__NF_util__NativeFunctionBase*)self)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
   self->vtbl = vtbl_1419abec0;
   this->stub = target;
-  TagScope_140a542c0 tag(0x14);  // src: GUESS (medium)
+  AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
   Slot_140a542c0 s;  // src: GUESS (low)
   s.q = 0;
   *(volatile unsigned*)&s = 5;

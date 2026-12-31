@@ -1,5 +1,7 @@
 // BSShaderMaterial: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderMaterial.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -35,10 +37,10 @@ struct TagScope {
     TagScope() {
         unsigned long long idx = g_tls_index;  // src: GUESS (medium) (TLS slot index)
         base = ((char**)__readgsqword(0x58))[idx];
-        old = ((ModuleTls*)base)->memContext;
-        ((ModuleTls*)base)->memContext = 0x1e;
+        old = tls_memContext;
+        tls_memContext = MC_RENDER_PROPERTY;
     }
-    ~TagScope() { ((ModuleTls*)base)->memContext = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* buf, unsigned int n);  // 140ce2510

@@ -19,7 +19,6 @@ extern "C" void BSFixedString_Release_On_ae180();  // 1417ae180: destroys the na
 extern "C" void BSScript_ZeroFunctionArguments_dtor(void* arguments);  // 141496cf0: IFunctionArguments::~IFunctionArguments
 
 namespace {
-const unsigned int kAllocationTag_Script = 0x14;  // src: GUESS (confidence: medium) (all script code runs under it)
 
 // An event without arguments
 struct ZeroArguments {
@@ -38,7 +37,7 @@ extern "C" int sub_1409e0b20(BSTEventSinkT<TESAmiiboForcedStopDetectionEvent>* s
         BSFixedString_ctor_b0f90(&g_strOnAmiiboForcedStopDetection, "OnAmiiboForcedStopDetection");
         crt_atexit(BSFixedString_Release_On_ae180);
     });
-    game::AllocationTag tag(kAllocationTag_Script);
+    AutoMemContext tag(MC_VM_SYSTEM);
     SkyrimVM* vm = static_cast<SkyrimVM*>(sink);
     const uint64_t handle = HandleOf(vm->impl, g_pPlayer);  // src: GUESS (high)
     ZeroArguments arguments;

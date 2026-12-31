@@ -1,6 +1,7 @@
 // name: bhkCharacterController::SetShapes  // src: GUESS (confidence: medium) (takes over the two collision shapes, rebuilds the phantom for the current one and works out both boxes)
 // sub_141067540: refreshes the 2-slot collision shape cache of a1 from a2, rebuilds the box phantom for
 // the current shape and recomputes the two world-space bounding boxes (centre / half extents) in Havok scale.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/bhkCharacterControllerCinfo.h"
@@ -112,7 +113,6 @@ struct Struct_141067540_e2 {
 static_assert(sizeof(Struct_141067540_e2) == 0x28, "Struct_141067540_e2 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325a850[];
@@ -169,7 +169,7 @@ typedef void (*Free20)(void*, void*, unsigned);
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUESS (medium) */, bhkCharacterControllerCinfo* cinfo /* src: GUESS (low) */) {
     unsigned savedTag = tls_memContext;
-    tls_memContext = 0x36;
+    tls_memContext = MC_HAVOK_CONTROLLER;
     alignas(16) char tmp0[16];
     for (unsigned i = 0; i < 2; ++i)
         setRef(ARRAY_ELEMENT(char*, (&controller->shapes[0]), i), ((char**)(&cinfo->shapes[0]))[(int64_t)(int)i]);

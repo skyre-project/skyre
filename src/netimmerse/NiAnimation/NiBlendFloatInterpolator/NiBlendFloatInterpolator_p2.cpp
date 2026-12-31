@@ -1,6 +1,7 @@
 // NiBlendFloatInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendFloatInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBlendFloatInterpolator.cpp.
+#include "mem_context.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiBlendFloatInterpolator.h"
 #include "types/NiFloatInterpolator.h"
@@ -17,17 +18,8 @@ struct NiBlendInterpolator;
 extern "C" const float DAT_141a5590c;
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator*);
 extern "C" char vtbl_141a54e08[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x50];  // raw object bytes; the +0x48 slot is a float here, while types/NiBlendFloatInterpolator.h types it as uint32 unk48
     static void* operator new(size_t n) {
@@ -42,15 +34,6 @@ struct Obj {
 };
 }
 namespace {
-// Saves and restores the thread-local allocation tag around the allocation.
-struct TagScope_140f68e30 {
-    unsigned old;
-    TagScope_140f68e30(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f68e30() { tls_memContext = old; }
-};
 struct Obj_140f68e30 {
     char d[0x50];
     static void* operator new(size_t n) {
@@ -159,7 +142,7 @@ char NiBlendFloatInterpolator::BlendValues(float time /* src: GUESS (medium) */,
 // static
 void* NiBlendFloatInterpolator::CreateObject() {
     SKD_FN(140f68910);
-    TagScope g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }
 
@@ -168,6 +151,6 @@ void* NiBlendFloatInterpolator::CreateObject() {
 // static
 void* NiBlendFloatInterpolator::Create() {
     SKD_FN(140f68e30);
-    TagScope_140f68e30 g(0x3f);  // src: GUESS (medium) allocation tag scope for this object type
+    AutoMemContext g(MC_GB_ANIMATION);  // src: GUESS (medium) allocation tag scope for this object type
     return new Obj_140f68e30;
 }

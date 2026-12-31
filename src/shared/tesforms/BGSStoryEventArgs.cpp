@@ -1,5 +1,6 @@
 // BGSStoryEventArgs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryEventArgs.h
+#include "mem_context.h"
 #include "types/BGSStoryEventArgs.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/StoryEventPayload.h"
@@ -38,20 +39,10 @@ struct Struct_140532820_argTable {
 };
 static_assert(sizeof(Struct_140532820_argTable) == 0x18, "Struct_140532820_argTable layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BGSStoryEventManager_func();
 extern "C" char* BGSStoryEventManager_GetEventMemberArray(void* mgr, unsigned int key);
 // 1405332f0
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope() : old(tls_memContext) { tls_memContext = 0x6F; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 struct BGSStoryEventManager;
-namespace {
-}
 extern "C" char DAT_14198d748[];
 extern "C" unsigned int BGSStoryEventManager_FindEntryIndex(BGSStoryEventManager* p, unsigned int idx, int key);
 
@@ -65,7 +56,7 @@ BGSStoryEventManager* BGSStoryEventArgs::Construct_140532820(unsigned int eventK
     BGSStoryEventManager* self /* src: GUESS (medium) */ = (BGSStoryEventManager*)this;
     *(unsigned int*)self = 0xFFFFFFFFu;
     ((Struct_140532820_self*)self)->eventKey = eventKey;
-    TagScope g;  // src: GUESS (medium) (RAII alloc-tag guard, restores on exit)
+    AutoMemContext g(MC_GAME_QUESTS);  // src: GUESS (medium) (RAII alloc-tag guard, restores on exit)
     *(unsigned long long*)&self->registeredEvents.capacity = 0;
     *(unsigned long long*)&self->registeredEvents.size = 0;
     self->registeredEventIDs.pad00 = 0;

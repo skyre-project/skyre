@@ -97,7 +97,7 @@ MoviePlayer* MoviePlayer::Construct() {
 // a1 = player manager, a2 = list string. Returns the result of the manager's virtual +0x40.
 long long MoviePlayer::PlaySequence(const char* movieList /* src: GUESS (medium) */) {
     SKD_FN(1411b3f60);
-    TagScope outer(0x49);
+    AutoMemContext outer(MC_UI_MOVIE);
     this->LockRenderer();
     size_t listLen = -1;  // src: GUESS (medium)
     do
@@ -129,7 +129,7 @@ long long MoviePlayer::PlaySequence(const char* movieList /* src: GUESS (medium)
                     if (!_stricmp(tokEnd - 3, "bik") || !_stricmp(tokEnd - 3, "bk2")) {
                         unsigned char globalFlag = bPreloadIntroSequence_General;  // src: GUESS (low)
                         unsigned char prefFlag = this->letterBoxedSequence;  // src: GUESS (low)
-                        TagScope inner(0x49);
+                        AutoMemContext inner(MC_UI_MOVIE);
                         void* prevPlayerSlot = this->currentMovie;  // src: GUESS (medium)
                         if (prevPlayerSlot) {
                             BinkPause(*(void**)prevPlayerSlot, 1);

@@ -1,5 +1,7 @@
 // BSLightingShaderPropertyFloatController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderPropertyFloatController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/BSShaderProperty.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -48,21 +50,10 @@ struct Struct_14157aed0_node {
 };
 static_assert(sizeof(Struct_14157aed0_node) == 0x10, "Struct_14157aed0_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141b4cdb0[];
 extern "C" void NiFloatInterpController_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140f97ed0
 extern "C" void* NiFloatInterpController_ctor(void* self);  // 140f980c0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct CloneObj {
     void* vftable;
@@ -127,21 +118,12 @@ struct TagScope_14157ab40 {
 };
 }
 // 140cde250
-namespace {
-struct TagScope_14157af50 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14157af50(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14157af50() { *slot = old; }
-};
-}
-
 // sub_14157a8f0  name: BSLightingShaderPropertyFloatController::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141b4cdb0 (RTTI BSLightingShaderPropertyFloatController) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // BSLightingShaderPropertyFloatController::CreateClone (sub_14157a8f0)
 NiObject* BSLightingShaderPropertyFloatController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157a8f0);
     BSLightingShaderPropertyFloatController* self = this;
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     CloneObj* clone = new CloneObj();
     NiFloatInterpController_CopyMembers((__int64)self, (__int64)clone, (__int64)kCloning);
     clone->field_50 = self->type;
@@ -163,10 +145,9 @@ void BSLightingShaderPropertyFloatController::LoadBinary(NiStream* kStream /* na
 // sub_14157aa60  name: BSLightingShaderPropertyFloatController::LinkObject  // src: FO4_PDB (BSLightingShaderPropertyFloatController::LinkObject, vttail_end sim 0.86)
 long long BSLightingShaderPropertyFloatController::LinkObject(BSStream* kStream /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(14157aa60);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block of this module
-    int* slot = (int*)&tls->memContext;  // src: GUESS (medium) module TLS tag slot
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) module TLS tag slot
     int old = *slot;  // src: GUESS (medium) previous tag, restored on exit
-    *slot = 0x1e;
+    *slot = MC_RENDER_PROPERTY;
     long long result;  // src: GUESS (medium) value returned by the wrapped call
     // The tag is restored only on normal return; the catch rethrows unchanged.
     try {
@@ -352,7 +333,7 @@ BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController
     SKD_FN(14157af50);
     unsigned idx = (*(unsigned int*)&g_tls_index);
     unsigned* slot = (unsigned*)(*((char**)__readgsqword(0x58) + idx) + 0x768);
-    TagScope_14157af50 g(slot, 0x3D);
+    AutoMemContext g(MC_GB_SYSTEM);
     BSLightingShaderPropertyFloatController* obj = (BSLightingShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->NiFloatInterpController::Construct();  // src: GUESS (low)

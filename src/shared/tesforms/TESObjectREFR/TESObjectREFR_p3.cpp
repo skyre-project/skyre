@@ -1,6 +1,8 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSRandom.h"
 #include "slot_call.h"
@@ -1052,10 +1054,7 @@ void TESObjectREFR::Predestroy() {
         return;
 
     if (this->loadedData) {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot block)
-        unsigned* tag = &tls->memContext;  // src: GUESS (medium) (TLS tag word)
-        unsigned saved = *tag;  // src: GUESS (medium) (old tag to restore)
-        *tag = 0x34;
+        AutoMemContext tag(MC_HAVOK_PHANTOM);
         TESObjectCELL* owner = this->parentCell;
         if (owner && owner->GetbhkWorld()) {
             char* h = ((char*)this->loadedData->triggerPhantom);  // src: GUESS (medium) (loaded-3D holder)
@@ -1069,7 +1068,6 @@ void TESObjectREFR::Predestroy() {
             if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)h)->_refCount, -1) == 1)
                 ((NiRefObject*)h)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        *tag = saved;
     }
 
     unsigned flags = this->formFlags;  // src: GUESS (medium) (cached form flags)
@@ -1736,8 +1734,7 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
 
     this->UpdateAnimation_RootDelays();
 
-    unsigned old = tls_memContext;  // src: GUESS (medium) saved alloc-tag to restore
-    tls_memContext = 0x3a;
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
 
     unsigned char pkt[0x30];  // src: GUESS (medium) update packet
     ((Struct_1402fd930_pkt*)pkt)->deltaTime = dt;
@@ -1768,7 +1765,6 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
             ++i;
         } while (i < 0x2a);
     }
-    tls_memContext = old;
     return res;
 }
 
@@ -1808,7 +1804,7 @@ void TESObjectREFR::ReleaseLoadedData() {
         Dec(p);
     }
     {
-        TagScopeP tag(0x34);
+        AutoMemContext tag(MC_HAVOK_PHANTOM);
         if (char* p = (char*)j->triggerPhantom) {
             j->triggerPhantom = 0;
             Dec(p);

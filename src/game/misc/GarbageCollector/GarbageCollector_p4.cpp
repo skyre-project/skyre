@@ -1,6 +1,7 @@
 // GarbageCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GarbageCollector.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with GarbageCollector.cpp.
+#include "mem_context.h"
 #include "types/GarbageCollection.h"
 #include "types/GarbageCollector.h"
 #include <intrin.h>
@@ -18,26 +19,14 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" char vtbl_1417e16e8[];
 extern "C" void BSRecursiveLock_Lock(void*, unsigned int);  // 1401b4d80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long _tls_index;
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned v) {  // src: GUESS (medium)
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_14064e070  name: GarbageCollector::QueueRelease  // src: GUESS (confidence: medium) (locks the collector, appends a NiPointer's object to a deferred array, increments its refcount, then)
 // sub_14064e070 -- with alloc tag 0x59: lock this->+0x10; if thread flag, append NiPointer *refPointer to its array (+8); unlock; restore tag
 void GarbageCollector::QueueRelease(void** refPointer /* src: GUESS (medium) */) {
     SKD_FN(14064e070);
     // the flag lives at module-TLS +0x678 of the REAL TLS block (not a private thread_local, which was never set)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope(0x59);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_SYSTEM);  // src: GUESS (medium)
     BSRecursiveLock_Lock(this->garbageCollection, 0);
     if (tlsBlock->collectGarbage != 0) {
         GarbageCollection* gc = this->garbageCollection;  // src: GUESS (medium)

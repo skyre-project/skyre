@@ -1,5 +1,6 @@
 // Explosion__Manager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion__Manager.h
+#include "mem_context.h"
 #include "types/Explosion__Manager.h"
 #include "types/TESObjectREFR.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
@@ -17,25 +18,11 @@ struct Struct_1407e3610_arr {
 static_assert(sizeof(Struct_1407e3610_arr) == 0x8, "Struct_1407e3610_arr layout");
 }
 struct TESObjectREFR;
-namespace {
-}
 extern "C" unsigned DAT_14219e55c;
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int* TESObjectREFR_GetOrCreateRefHandle(void*, TESObjectREFR*);  // 1407e9d90
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 // 140ce0a20
-namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() {
-        saved = tls_memContext;
-        tls_memContext = 0x60;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
-namespace {
-}
 struct GarbageCollector;
 extern "C" bool TESObjectREFR_GetRefPersists(char* obj /* src: GUESS (low) */);  // 1402e4ac0
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (medium) */, char* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce0980
@@ -50,7 +37,7 @@ extern "C" GarbageCollector* DAT_14219e5d0;
 void Explosion__Manager::Add(TESObjectREFR* obj /* src: GUESS (high) */) {
     SKD_FN(1407e3610);
     Explosion__Manager* self = this;
-    TagScope guard;  // src: GUESS (medium) RAII restore of the TLS tag word
+    AutoMemContext guard(MC_GAME_EXPLOSION);  // src: GUESS (medium) RAII restore of the TLS tag word
     if (obj != 0 && (obj->_refCount & 0x3ff) != 0) {
         unsigned id;  // src: GUESS (medium) handle id resolved from obj
         TESObjectREFR_GetOrCreateRefHandle(&id, obj);

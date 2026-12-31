@@ -1,5 +1,6 @@
 // ActorKnowledge: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorKnowledge.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
 #include "types/DetectionState.h"
@@ -61,19 +62,6 @@ struct SmartPtr {
     }
     __forceinline ~SmartPtr() {
         if (p) p->Release();
-    }
-};
-
-struct TagScope_1407c4340 {
-    unsigned* slot;
-    unsigned oldVal;
-    __forceinline TagScope_1407c4340(unsigned tag) {
-        slot = &tls_memContext;
-        oldVal = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1407c4340() {
-        *slot = oldVal;
     }
 };
 
@@ -208,7 +196,7 @@ void ActorKnowledge::UpdateDetectionListeners() {
         return;
     }
 
-    TagScope_1407c4340 tagGuard(0x73);
+    AutoMemContext tagGuard(MC_AI_PROCESS);
     int maxRes = 0;
 
     SmartPtr<RefObj> selfGuard((RefObj*)this);

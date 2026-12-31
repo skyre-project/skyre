@@ -1,5 +1,6 @@
 // BSScript__PropertyTypeCheck: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__PropertyTypeCheck.h
+#include "mem_context.h"
 #include "types/BSScript__PropertyTypeCheck.h"
 #include "types/Struct_140383dd0.h"
 #include <intrin.h>
@@ -47,19 +48,8 @@ extern "C" void* vtbl_141b26c08[];
 extern "C" void* vtbl_141b2d150[];
 extern "C" char* DAT_1433d3b68;
 extern "C" int DAT_1433d3b70;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct FuncDesc {
     void* name;
@@ -96,7 +86,7 @@ struct NativeFunctionStub {
 __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src: GUESS (medium) */, Struct_140383dd0* prop /* src: GUESS (medium) */) {
     SKD_FN(1414e3890);
     Struct_1414e3890_ctx* ctx /* src: GUESS (medium) */ = (Struct_1414e3890_ctx*)this;
-    TagScope tagGuard(0x17);  // src: GUESS (low) scope tag while validating property forms
+    AutoMemContext tagGuard(MC_VM_TYPES);  // src: GUESS (low) scope tag while validating property forms
 
     if (prop->autoVarIndex == 0xFFFFFFFF) {
         int propFlags = prop->accessFlags;  // src: GUESS (high) flags 1/3 = get, 2/4 = set

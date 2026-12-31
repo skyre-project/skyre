@@ -1,5 +1,6 @@
 // NiPSysBombModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysBombModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiBinaryStream.h"
@@ -15,7 +16,6 @@
 #include <math.h>
 #include <intrin.h>
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -65,24 +65,12 @@ struct Struct_140fa77f0_map {
 };
 static_assert(sizeof(Struct_140fa77f0_map) == 0x30, "Struct_140fa77f0_map layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a61d98[];
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
 extern "C" float DAT_1420ced50;
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
-
-// sets the allocation tag for the duration of the clone and restores it on exit
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysBombModifier_140fa6b80 {
     void* vftable;
@@ -202,7 +190,7 @@ static_assert(sizeof(Struct_140fa7930_p) == 0x50, "Struct_140fa7930_p layout");
 NiObject* NiPSysBombModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
     SKD_FN(140fa6b80);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysBombModifier_140fa6b80* clone = new NiPSysBombModifier_140fa6b80();  // src: GUESS (high)
     this->CopyMembers((NiPSysModifier*)clone, cloning);  // src: GUESS (low)
     clone->f38 = this->bombAxis.x;
@@ -558,9 +546,7 @@ unsigned int NiPSysBombModifier::CopyMembers_140fa6cb0(NiPSysModifier* pkDest /*
 // static
 NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
     SKD_FN(140fa7020);
-    unsigned idx = g_tls_index;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TagGuard g((unsigned*)&tls->memContext);
+    TagGuard g((unsigned*)&tls_memContext);
     NiPSysBombModifier* p = (NiPSysBombModifier*)MemoryManager::Instance().Allocate(0x58, 0, 0);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
@@ -581,9 +567,7 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
 // static
 NiPSysBombModifier* NiPSysBombModifier::Create() {
     SKD_FN(140fa7930);
-    unsigned idx = g_tls_index;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TagGuard g((unsigned*)&tls->memContext);
+    TagGuard g((unsigned*)&tls_memContext);
     Struct_140fa7930_p* p = (Struct_140fa7930_p*)MemoryManager::Instance().Allocate(0x58, 0, 0);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);

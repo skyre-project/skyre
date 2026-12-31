@@ -1,5 +1,7 @@
 // HUDData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HUDData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include "types/HUDData.h"
@@ -11,7 +13,6 @@
 // Sets TLS tag 0x46 around a conditional object allocation/init via sub_14116e1b0 / sub_14010d710 / sub_1401b47f0.
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned int _tls_index;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
@@ -31,9 +32,9 @@ struct BSStr_14098da10;
 __int64 HUDData::GenerateHUDMessage(char showFlag /* src: GUESS (medium) */) {
     SKD_FN(140936340);
     __int64 result = __readgsqword(0x58);
-    unsigned* tagSlot = (unsigned*)(((unsigned long long*)result)[_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagGuard guard = {tagSlot, *tagSlot};  // src: GUESS (low)
-    *tagSlot = 0x46;
+    *tagSlot = MC_UI_SYSTEM;
     if (g_pUIMessageQueue) {
         result = (__int64)g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));
         HUDData* hud = (HUDData*)result;  // src: GUESS (high)
@@ -102,7 +103,7 @@ HUDData* HUDData::CreateHUDData_14098dab0(unsigned id /* src: GUESS (medium) */,
 // static
 void HUDData::SetHUDPickRef(unsigned int* crosshairHandle /* src: GUESS (medium) */) {
     SKD_FN(14098db30);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     HUDData* hudData = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
     if (hudData) {
         hudData->crosshairRef = *crosshairHandle;

@@ -1,5 +1,6 @@
 // name: ActorModelQueue::ProcessEntry  // src: GUESS (confidence: low) (scans 40-byte entries for obj18 match, derefs handle, removes or rebuilds biped/node on live actor)
 // sub_1407d85a0: updates or removes an actor's queued 3D model entry in the 40-byte element array
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1407d7ce0.h"
 #include "types/TESObjectREFR.h"
@@ -49,7 +50,6 @@ struct Struct_1407d85a0_node2 {
 static_assert(sizeof(Struct_1407d85a0_node2) == 0xF8, "Struct_1407d85a0_node2 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 extern "C" char* DAT_1431a5690;
 extern "C" char* DAT_1431df300;
@@ -63,16 +63,6 @@ extern "C" void ControlMap_SetUserEventEnabled(char* self, unsigned mask, bool s
 extern "C" void operator_delete_sized(void* ptr, size_t size);  // 1415a743c
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard {
     volatile long* lock;
@@ -130,7 +120,7 @@ struct Entry {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */, QueuedAnimationObject* target /* src: GUESS (medium) */) {
     Struct_1407d7dc0* const self_ = (Struct_1407d7dc0*)queue;
-    TagScope tagScope(0x68);
+    AutoMemContext tagScope(MC_GAME_ACTOR);
     SpinLockGuard lockGuard((volatile long*)&queue->lock);
 
     unsigned int count = self_->count;  // src: GUESS (medium)

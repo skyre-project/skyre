@@ -1,6 +1,7 @@
 // TESQuest: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuest.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TESQuest.cpp.
+#include "mem_context.h"
 #include "ref_release.h"
 #include "scatter_table_erase.h"
 #include "polymorphic_object.h"
@@ -27,7 +28,6 @@ struct Struct_1403d90a0_this_el {
 struct IAllocatorFunctor;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* guard);  // 1402057e0
@@ -64,14 +64,6 @@ extern "C" char vtbl_141860b48[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) previous TLS alloc tag
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct GlobalLock {
     unsigned char pad[4];  // src: GUESS (low) lock guard storage
@@ -302,7 +294,7 @@ struct ListNode_1403d1b00 {
 unsigned TESQuest::StartUp() {
     SKD_FN(1403d34a0);
     using namespace promote_references;
-    const TagScope tag(0x5A);
+    const AutoMemContext tag(MC_GAME_MISC);
     enum : unsigned int { kFlagsChanged = 1 << 1,
                           kAlreadyRunChanged = 1 << 26 };  // what a save game has to hold
     this->alreadyRun = true;
@@ -337,7 +329,7 @@ unsigned TESQuest::StartUp() {
     const unsigned short kRunning = 1 << 0;  // src: COMMONLIB (QuestFlag kEnabled)
     this->data.flags |= kRunning;
     this->AddChange(kFlagsChanged);
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_1403d90a0  name: TESQuest::GetAllMatchingInfos  // src: FO4_PDB (?GetAllMatchingInfos@TESQuest@@QEAA_NAEAVGetAllMatchingInfosFunctor@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 8.6)

@@ -1,5 +1,6 @@
 // BSPSysLODModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysLODModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSFadeNode.h"
@@ -14,16 +15,9 @@
 #include "types/NiParticleSystem.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141b4dfb0[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct BSPSysLODModifier_14157dd20 {
     void* vftable;
@@ -66,25 +60,13 @@ __forceinline bool test_bit15(uint32_t v) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-
-struct TagScope_14157e110 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_14157e110(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14157e110() { tls_memContext = old; }
-};
-}
-
 // sub_14157dd20  name: BSPSysLODModifier::CreateClone  // src: FO4_PDB (BSPSysLODModifier::CreateClone, vttail_end sim 0.76)
 // sub_14157dd20: BSPSysLODModifier::CreateClone
 NiObject* BSPSysLODModifier::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157dd20);
     NiCloningProcess* cloning = (NiCloningProcess*)kCloning;
     BSPSysLODModifier* source /* src: GUESS (medium) */ = this;
-    TagScope tag(0x3D);  // src: GUESS (low) -- allocator tag id used for this allocation
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (low) -- allocator tag id used for this allocation
     BSPSysLODModifier_14157dd20* dst = new BSPSysLODModifier_14157dd20();  // src: GUESS (medium)
     ((NiPSysModifier*)source)->CopyMembers((NiPSysModifier*)dst, cloning);
     dst->f30 = *(unsigned int*)&source->beginLODDist;
@@ -265,7 +247,7 @@ void BSPSysLODModifier::CopyMembers_14157de20(BSPSysLODModifier* pkDest /* name 
 // static
 void* BSPSysLODModifier::CreateObject() {
     SKD_FN(14157e110);
-    TagScope_14157e110 tag(0x3d);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSPSysLODModifier* obj = (BSPSysLODModifier*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     BSPSysLODModifier* result = nullptr;  // src: GUESS (medium)
     if (obj) {

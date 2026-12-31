@@ -1,5 +1,6 @@
 // name: SkyrimVM::SaveGameImpl  // src: LE_MAP (?SaveGameImpl@SkyrimVM@@AAE_NAAVBSStorage@@_N@Z, matched by unique string "Calculating save size...")
 // sub_1409e4760: SkyrimScript::Internal::VirtualMachine::SaveGame
+#include "mem_context.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include "types/SkyrimVM.h"
 #include <windows.h>
@@ -46,7 +47,6 @@ extern "C" void* DAT_143258ee8;
 extern "C" void* DAT_143259048;
 extern "C" void* DAT_1432590b0;
 extern "C" void* DAT_143259130;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -54,19 +54,6 @@ struct SaveFileHandleReaderWriter {
     void** vtbl;
     __forceinline SaveFileHandleReaderWriter() : vtbl(vtbl_141990f98) {}
     __forceinline ~SaveFileHandleReaderWriter() { BSScript_IHandleReaderWriter_dtor((void**)(&vtbl)); }
-};
-
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
 };
 
 struct SpinLockGuard {
@@ -122,7 +109,7 @@ extern "C" unsigned char sub_1409e4760(SkyrimVM* vm /* src: GUESS (medium) */, S
     BSScript__IVMSaveLoadInterface* mgr = vm->saveLoadInterface;  // src: GUESS (medium)
     bool initOk = ((bool(__fastcall*)(void*, Stream*, void*, bool))(*(void***)mgr)[1])(mgr, stream, &rw, calcSizeOnly);
 
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
 
     if (initOk && Stream_WriteU16(stream, 5) == 0 && vm->SaveVMState(&rw, (SaveStorageWrapper*)stream)) {
         bool logSaved;

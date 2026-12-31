@@ -1,5 +1,6 @@
 // BSPathingSolution: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingSolution.h
+#include "mem_context.h"
 #include "types/BSPathingSolution.h"
 #include "polymorphic_object.h"
 #include "types/MovementAgentPathFollowerStandard.h"
@@ -147,15 +148,7 @@ extern "C" void BSVirtualPathingNode_dtor(void*);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 extern "C" void BSTArray_dtor_dc6f0(void*);
 extern "C" void sub_1411dc770(void*);
-extern "C" __declspec(thread) unsigned tls_memContext;
 // retail module TLS +0x768
-namespace {
-struct TagScope_1411d7300 {
-  unsigned saved;
-  explicit TagScope_1411d7300(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-  ~TagScope_1411d7300() { tls_memContext = saved; }
-};
-}
 struct BSPathingStreamWrite;
 // BSScrapArray as retail lays it out (rsp+0x28 head, +0x38 capacity, +0x40 size): ONE object -- sub_140ce11f0
 // reads the size at +0x18 of the head it is given
@@ -168,19 +161,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
 extern "C" int DAT_1433509d0;
 // 141203e30
-namespace {
-
-struct TagScope_1411d7930 {
-    unsigned old;
-    __forceinline TagScope_1411d7930(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1411d7930() {
-        tls_memContext = old;
-    }
-};
-
-}
 namespace {
 // Struct_1411d7c10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d7c10_cur {
@@ -557,7 +537,7 @@ void BSPathingSolution::Destruct_1411d7300() {
     SKD_FN(1411d7300);
     MovementControllerAI* self /* src: GUESS (medium) (receiver of Clear, array container) */ = (MovementControllerAI*)this;
   {
-    TagScope_1411d7300 scope(0x4e);  // src: GUESS (medium) (RAII restore of the TLS alloc tag)
+    AutoMemContext scope(MC_NM_PATH);  // src: GUESS (medium) (RAII restore of the TLS alloc tag)
     int storageFlag = self->_refCount;  // src: GUESS (high) (sign of +8 selects inline vs heap storage)
     Struct_1411b6ab0* elemCursor = (Struct_1411b6ab0*)&self->arbiterCapacity;  // src: GUESS (medium) (element cursor for array A) [retyped elemCursor -> Struct_1411b6ab0: GUESS (confidence: low), read off the code]
     long long* elemData = (long long*)elemCursor;  // src: GUESS (medium) (array A data pointer, null means empty)
@@ -693,7 +673,7 @@ unsigned BSPathingSolution::GetClassType() {
 void BSPathingSolution::Clear() {
     SKD_FN(1411d7930);
     Struct_1408ded50* self = (Struct_1408ded50*)this;
-    TagScope_1411d7930 scope(0x4E);
+    AutoMemContext scope(MC_NM_PATH);
 
     int cap = self->virtualNodeCapacity;
     char* inlineBuf = (char*)&((BSPathingSolution*)self)->virtualNodes;

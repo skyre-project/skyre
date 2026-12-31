@@ -30,7 +30,7 @@ struct ExtraOcclusionPlaneRefData {
 // sub_14016b0a0 -- replace ExtraOcclusionPlaneRefData (type 0x72): drop existing, add a new one carrying ref if non-null.
 void ExtraDataList::SetOcclusionPlaneLinkedRefData(Opaque_14016af10_table* ref /* src: GUESS (medium) (stored into ref field) */) {
     SKD_FN(14016b0a0);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     ListLock listLock((char*)&this->_lock);  // guards the list while swapping entries; src: GUESS (low)
     ExtraPersistentCell* existing = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x72);  // src: GUESS (medium)
     if (existing != 0) ExtraDataList_RemoveExtra(this, existing, 1);

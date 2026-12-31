@@ -1,5 +1,7 @@
 // Journal_SystemTab: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Journal_SystemTab.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/BSGamerProfile.h"
 #include "types/Journal_SystemTab.h"
@@ -166,12 +168,6 @@ extern "C" void __cdecl GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void __cdecl GFxValue_Release(void*);  // 140575960
 // 140575960
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 // FxResponseArgs<0> as retail lays it out on the stack (rsp+38h): vtable +0, GFxValue[1] +8, count +0x20.
 struct Args {
     void* vt;
@@ -374,8 +370,7 @@ Journal_SystemTab* Journal_SystemTab::DeletingDtor(unsigned int flags /* src: GU
 // static
 void Journal_SystemTab::BackOutFromLoadGame() {
     SKD_FN(1409a77c0);
-    char* tls = *((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    TagScope tg((unsigned*)(tls + 0x768), 0x46);  // src: GUESS (medium) // tag restored when scope exits
+    AutoMemContext tg(MC_UI_SYSTEM);  // src: GUESS (medium) // tag restored when scope exits
     // UIMessageQueue::AddMessage
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
     SendUIMessage_6eb60((char*)&g_pInterfaceStrings->mistMenu, 3, true);

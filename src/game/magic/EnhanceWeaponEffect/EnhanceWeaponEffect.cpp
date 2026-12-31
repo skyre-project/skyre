@@ -1,5 +1,7 @@
 // EnhanceWeaponEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/EnhanceWeaponEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MagicTarget.h"
 #include "types/ValueModifierEffect.h"
 #include "types/Actor.h"
@@ -50,19 +52,6 @@ extern "C" char DAT_14190e8f8[];
 struct MemoryManager;
 extern "C" char DAT_14190ea18[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() {
-        char** tls = (char**)__readgsqword(0x58);
-        slot = (unsigned*)(tls[(unsigned)g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x5F;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 struct ActiveEffect;
 struct Actor;
 struct EffectSetting;
@@ -244,7 +233,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect::DeletingDtor(unsigned int deleteFlags 
 EnhanceWeaponEffect* EnhanceWeaponEffect::Instantiate_14064d630(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, void* ctorArg3__p) {
     SKD_FN(14064d630);
     Opaque_14064d630_ctorArg3* ctorArg3 /* src: GUESS (low) */ = (Opaque_14064d630_ctorArg3*)ctorArg3__p;
-    TagScope g;
+    AutoMemContext g(MC_GAME_EFFECTS);
     EnhanceWeaponEffect* weaponEffect = (EnhanceWeaponEffect*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium)
     if (weaponEffect) {
         weaponEffect->Construct(ctorArg1, ctorArg2, ctorArg3);  // base ctor

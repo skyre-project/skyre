@@ -1,5 +1,6 @@
 // BSMultiTargetTreadTransfController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMultiTargetTreadTransfController.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiInterpController.h"
@@ -15,7 +16,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 namespace {
 // Struct_140f5ed30_interpVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5ed30_interpVtbl {
@@ -202,12 +202,6 @@ static_assert(sizeof(Struct_140f5ec40_self) == 0x68, "Struct_140f5ec40_self layo
 
 // sub_140f5e900  name: BSMultiTargetTreadTransfController::CreateClone  // src: FO4_PDB (BSMultiTargetTreadTransfController::CreateClone, vttail_end sim 0.70)
 namespace {
-// the memory tag held while the clone is made
-struct CloneTag_140f5e900 {
-    unsigned old;
-    CloneTag_140f5e900(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~CloneTag_140f5e900() { tls_memContext = old; }
-};
 // the clone as it is made: its memory block, then the base and the tables
 struct CloneNode_140f5e900 {
     void* vtbl;           // 00
@@ -236,7 +230,7 @@ struct CloneNode_140f5e900 {
 BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateClone(Opaque_140f5e900_attachData* attachData /* src: GUESS (low) */) throw(...) {
     SKD_FN(140f5e900);
     // the clone's memory tag is held for the whole call and restored after the copy
-    CloneTag_140f5e900 tag(0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     BSMultiTargetTreadTransfController* ctrl = (BSMultiTargetTreadTransfController*)new CloneNode_140f5e900();  // src: GUESS (medium)
     NiInterpController_CopyMembers(this, ctrl, attachData);
     return ctrl;  // src: GUESS (low)
@@ -531,9 +525,8 @@ uint16_t BSMultiTargetTreadTransfController::GetInterpolatorIndexFx_140f5f180(co
 BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateClone_140f5f590() {
     SKD_FN(140f5f590);
     // per-thread storage block, indexed by a global TLS slot
-    ModuleTlsBlock* tlsbase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     // tag the thread-local slot while the allocation runs, restored on scope exit
-    TagScope tag((int*)&tlsbase->memContext);  // src: GUESS (medium)
+    TagScope tag((int*)&tls_memContext);  // src: GUESS (medium)
     BSMultiTargetTreadTransfController* controller = (BSMultiTargetTreadTransfController*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
     if (!controller)
         return nullptr;

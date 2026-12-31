@@ -2,6 +2,7 @@
 // Lets an actor in high process carry on with its AI package. A package is a list of procedures (travel, sit, follow, ..);
 // those that are done at once are followed by the next one in the same update. When the last one is over, the package is
 // finished: its targets and the objects it wanted are forgotten, and a new package will be chosen.
+#include "mem_context.h"
 #include "bs_simple_list.h"
 #include "ref_handle.h"
 #include "types/Actor.h"
@@ -22,7 +23,6 @@ struct LN;  // a list node of the objects to acquire
 
 namespace {
 
-constexpr unsigned int kProcessTag = 0x70;  // allocations are counted under this
 constexpr float kKeepBodyTime = 0.0005f;  // in real time; the time scale makes hours of the game out of it
 constexpr int kFirstProcedure = 0;
 constexpr unsigned int kDefaultRange = 400;  // for a target without a radius of its own
@@ -72,7 +72,6 @@ enum Outcome {
 
 }  // namespace
 
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" int* DAT_1420b7dc0[];  // for each package type the list of its procedures
 extern "C" int DAT_14209fdd0;  // how many may be on their way to the player
 extern "C" char* DAT_1421a05d0;  // the calendar
@@ -120,13 +119,6 @@ extern "C" int PlayerCharacter_GetNumberOfFollowers(char* player);  // 1407553e0
 extern "C" bool bhkWorld_IsActive(NiNode* node, bool, bool);  // 14104ce70
 
 namespace {
-
-// What the thread allocates during the scope is counted under this tag.
-struct AllocationTag {
-    unsigned int previous;
-    __forceinline explicit AllocationTag(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~AllocationTag() { tls_memContext = previous; }
-};
 
 __forceinline unsigned int SitSleepStateOf(const Actor* actor) { return actor->actorState1.lifeState >> 14 & 0xF; }
 __forceinline unsigned int LifeStateOf(const Actor* actor) { return actor->actorState1.lifeState >> 21 & 0xF; }
@@ -456,7 +448,7 @@ __forceinline bool FinishPackage(AIProcess* process, Actor* actor, TESPackage* p
 }  // namespace
 
 extern "C" void sub_140706e90(AIProcess* process, Actor* actor, float seconds) {
-    AllocationTag tag(kProcessTag);
+    AutoMemContext tag(MC_AI_HIGH);
     const bool isSittingOrAsleep = SitSleepStateOf(actor) != 0;
     process->high->greetingTimer = 0.0f;
     process->high->dyingTimer = 0.0f;

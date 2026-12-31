@@ -97,7 +97,7 @@ void BGSAssociationType::InitializeData() {
 // (assigned to the BSFixedStrings at +0x20/+0x28/+0x30/+0x38); sets formFlags bit 3 on success.
 bool BGSAssociationType::Load(TESFile* mod) {
     SKD_FN(1403894c0);
-    TagScope outer(0x65);  // src: GUESS (low) scope guard for the whole load
+    AutoMemContext outer(MC_GAME_FORMS);  // src: GUESS (low) scope guard for the whole load
     if (mod->GetTESForm() != 0x7b) return false;
     TESForm_LoadForm(this, mod);
     int tag = mod->GetCurrentSubRecordType();  // src: GUESS (high) current subrecord tag
@@ -109,7 +109,7 @@ bool BGSAssociationType::Load(TESFile* mod) {
                     this->LoadObjectBound(mod);
                     break;
                 case 0x44494445: {  // 'EDID'
-                    TagScope scope(0x65);  // src: GUESS (low) scope guard for the editor ID read
+                    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (low) scope guard for the editor ID read
                     ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) scratch buffer sized by chunk
                     Opaque_1403894c0_edid* edid = (Opaque_1403894c0_edid*)buf.p;  // src: GUESS (medium) editor ID string buffer
                     mod->ReadData(edid, 0x200);

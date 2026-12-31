@@ -1,5 +1,6 @@
 // ConsoleNativeUIMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ConsoleNativeUIMenu.h
+#include "mem_context.h"
 #include "types/IMenu.h"
 #include "types/ConsoleNativeUIMenu.h"
 #include "types/GMemoryHeap.h"
@@ -10,14 +11,7 @@ extern "C" char DAT_1419711d8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size) throw(...);  // 141177a80
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium) TLS tag slot being overridden
-    unsigned old;  // src: GUESS (medium) previous tag value, restored on exit
-    TagScope(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 
 // sets the menu's vtable on entry; the dtor does nothing more than end the scope
 struct DtorScope14090f650 {
@@ -59,7 +53,7 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu::DeletingDtor(unsigned int flags /* src
 // static
 ConsoleNativeUIMenu* ConsoleNativeUIMenu::Create() {
     SKD_FN(14090f6c0);
-    TagScope tag(&tls_memContext, 0x46);  // src: GUESS (medium) RAII guard for the allocation tag
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium) RAII guard for the allocation tag
     GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (medium) global memory manager object
     // Allocate 0x38 bytes via the manager's vtable slot 0x50 (no header for the manager type).
     ConsoleNativeUIMenu* obj = (ConsoleNativeUIMenu*)((void* (*)(void*, unsigned, int))allocator->vtbl->Alloc_A)(allocator, 0x38, 0);  // src: GUESS (medium) freshly allocated object

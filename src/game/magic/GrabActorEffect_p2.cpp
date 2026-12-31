@@ -1,6 +1,7 @@
 // GrabActorEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GrabActorEffect.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with GrabActorEffect.cpp.
+#include "mem_context.h"
 #include "types/bhkRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
@@ -8,23 +9,12 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_1417f423c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" char* PlayerCharacter_CreateMouseSpring(PlayerCharacter* self, char* ref, unsigned int grabType, float distance, bool forceGrab);  // 140752630
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -50,7 +40,7 @@ struct Vec3 {
 // sub_1405c7790: resolves actor/object handles, computes scaled dot-product distance on the camera/manager singleton, and sets flag +0xA9.
 unsigned char GrabActorEffect::TryStartGrab() {
     SKD_FN(1405c7790);
-    TagScope tagScope(0x5F);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (medium)
     unsigned char succeeded = 0;  // src: GUESS (low)
 
     RefGuard grabbedRef;  // src: GUESS (medium) (resolved from grabbedActor handle +0xA0)

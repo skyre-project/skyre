@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 27: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/MenuTopicManager.h"
 #include "types/TESTopicInfo.h"
 #include "types/Actor.h"
@@ -34,25 +35,13 @@ extern "C" bool AIProcess_SetGreetingTimer(void*, float);  // 1406f6fc0
 extern "C" bool Actor_CanMove(void*);  // 1406878c0
 extern "C" void Actor_StopMoving(void*, float);  // 1406a6050
 extern "C" void AIProcess_CreateFollownoEscort(void*, void*, bool, int);  // 1406f3370
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_14067ded0  name: Actor::StartGreetingPlayer  // src: LE_MAP (?StartGreetingPlayer@Actor@@QAEXPAVTESTopicInfo@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14067ded0 -- (re)initialise an object's attached sub-object (+0xf8) from a base form:
 // pick/assign form, apply scalar settings, then optionally call the final attach.
 // Alloc-tag 0x75 scoped.
 void Actor::StartGreetingPlayer(TESTopicInfo* form /* src: GUESS (low) */) {
     SKD_FN(14067ded0);
-    TagScope tag(0x75);
+    AutoMemContext tag(MC_AI_DIALOGUE);
     // skip when the global gate (byte 0xb1) is set or no process is attached
     if (!((MenuTopicManager*)MenuTopicManager_pInstance)->menuOpen && this->currentProcess) {
         if (!form) form = this->GetTopicInfoForPlayerGreeting();

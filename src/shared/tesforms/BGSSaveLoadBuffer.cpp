@@ -10,6 +10,6 @@
 void BGSSaveLoadBuffer::AllocateBuffer(unsigned size) {
     SKD_FN(140639260);
     Struct_1406385f0* out = (Struct_1406385f0*)this;
-    TagScope t(0x5b);
+    AutoMemContext t(MC_GAME_SAVELOAD);
     out->buffer = MMAlloc18(size);
 }

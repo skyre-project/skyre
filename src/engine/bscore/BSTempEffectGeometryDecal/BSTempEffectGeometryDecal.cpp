@@ -1,8 +1,9 @@
 // BSTempEffectGeometryDecal: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectGeometryDecal.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSTask.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSTempEffect.h"
 #include "types/BSTempEffectGeometryDecal.h"
 #include <windows.h>
@@ -112,16 +113,6 @@ extern "C" void** BSTempEffect_dtor_a98e0(void* p);  // 1404a98e0
 extern "C" IOManager* DAT_14331f570;
 extern "C" unsigned int DAT_14369a278;
 namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int v) {
-        slot = (unsigned int*)((char*)*(void**)((char*)__readgsqword(0x58) + g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 
 __forceinline void relRef0(BSTask* obj) {
     if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
@@ -276,7 +267,7 @@ void** BSTempEffectGeometryDecal::ReleaseResources() {
     (*(void**)this) = BSTempEffectGeometryDecal_vftable;
     {
         // TLS slot tag held for the release section
-        TagScope tag(0x3D);
+        AutoMemContext tag(MC_GB_SYSTEM);
         QueuedTempEffect* queued = this->queuedDecal;  // src: GUESS (low)
         if (queued) {
             // BSTaskManager::ExecuteTask: detach the queued effect before releasing it
@@ -341,7 +332,7 @@ long long BSTempEffectGeometryDecal::Initialize_1404acb00() {
         return (long long)geometry;
     unsigned savedTag;  // src: GUESS (medium)
     {
-        unsigned* tlsTagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+        unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
         TagScope_1404acb00 ts(tlsTagSlot);
         savedTag = ts.old;
         if (!((char*)this)[0x24] &&
@@ -422,8 +413,7 @@ bool BSTempEffectGeometryDecal::Update(float deltaTime /* src: GUESS (medium) */
 // sub_1404acd50: TLS-tagged teardown/refresh of a (component, handle) pair; returns the saved TLS tag word.
 unsigned int BSTempEffectGeometryDecal::Attach_1404acd50() {
     SKD_FN(1404acd50);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    TagScope_1404acd50 ts(&tlsBase->memContext, 0x23);  // src: GUESS (low)
+    TagScope_1404acd50 ts((unsigned*)&tls_memContext, 0x23);  // src: GUESS (low)
     NiNode* attachedParent = this->attachedGeometryParent;  // src: GUESS (medium)
     char* parentNode;  // src: GUESS (medium)
     NiAVObject* handle;  // src: GUESS (low)

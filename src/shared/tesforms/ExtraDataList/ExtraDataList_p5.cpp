@@ -1,6 +1,7 @@
 // ExtraDataList -- class file (docs/code-layout.md): methods REHOMED from src/shared/tesforms/BaseExtraList/BaseExtraList_p2.cpp by our tools:
 // retail proves their `this` is a ExtraDataList (it reaches members ExtraDataList has beyond its BaseExtraList part, or passes
 // `this` to such a method). Methods of BaseExtraList's class files keep their address tags and SKD_FN markers.
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/BSCurrent__ActionArray.h"
 #include "types/MemoryManager.h"
@@ -122,14 +123,6 @@ struct LockGuard {
 }
 extern "C" char DAT_1417ea798[];
 namespace {
-struct TagScope_140173db0 {
-    unsigned old;
-    TagScope_140173db0() {
-        old = tls_memContext;
-        tls_memContext = 0x61;
-    }
-    ~TagScope_140173db0() { tls_memContext = old; }
-};
 struct LockGuard_140173db0 {
     char* p;
     LockGuard_140173db0(char* q) : p(q) { BSReadWriteLock_LockForWrite(q); }
@@ -205,7 +198,7 @@ void ExtraDataList::SetForcedTarget(int* ahRef /* name src: FO4_PDB */) {
     SKD_FN(1401722f0);
     int* tlsFlag;  // src: GUESS (medium) per-thread slot at TLS+0x768
     int savedFlag;  // src: GUESS (high) value restored at exit
-    tlsFlag = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
+    tlsFlag = (int*)&tls_memContext;
     savedFlag = *tlsFlag;
     *tlsFlag = 0x61;
     {
@@ -236,7 +229,7 @@ void ExtraDataList::SetForcedTarget(int* ahRef /* name src: FO4_PDB */) {
 // sub_140173db0: set TLS tag 0x61 around a lock-guarded lookup/create of ExtraWaterData attached to self (+0x18 lock).
 void* ExtraDataList::SetWaterData(BGSWaterCollisionManager__bhkWaterfall* extraData /* src: GUESS (medium) */) {
     SKD_FN(140173db0);
-    TagScope_140173db0 tag;
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard_140173db0 lk((char*)&this->_lock);
     void* result = ((BaseExtraList*)this)->GetExtraByType(0xAA);  // src: GUESS (medium)
     Struct_140173db0_found* found = (Struct_140173db0_found*)result;  // src: GUESS (medium)
@@ -430,7 +423,7 @@ void ExtraDataList::LockedReset(unsigned char flag /* src: GUESS (medium) */) {
 void ExtraDataList::MoveExtraTypes(BaseExtraList* src /* src: GUESS (high) */, bool removeFromSrc /* src: GUESS (high) */) {
     SKD_FN(14015a2f0);
     BaseExtraList* self /* src: GUESS (high) */ = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (medium) tag id 0x61 per header comment
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) tag id 0x61 per header comment
     WriteGuard srcGuard(&((ExtraDataList*)src)->_lock);  // src: GUESS (medium) lock on src list
     WriteGuard dstGuard(&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) lock on dst list
     BSExtraData* x = ListHead((char*)src);  // src: GUESS (medium) current extra being visited

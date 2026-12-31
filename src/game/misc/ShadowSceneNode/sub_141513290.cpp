@@ -1,6 +1,7 @@
 // name: ShadowSceneNode::UpdateLightPortalVisibility  // src: GUESS (confidence: medium) (takes scene and BSLight, walks portalGraph rooms, sets up culling process and portal visibility list)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141513290: updates scene/portal visibility and cell attachments for an object
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/BSPortalSharedNode.h"
@@ -77,7 +78,6 @@ static_assert(sizeof(Struct_141513290_v17) == 0x168, "Struct_141513290_v17 layou
 
 struct IAllocatorFunctor;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -109,19 +109,6 @@ namespace {
 __forceinline void* MMAlloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -215,7 +202,7 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
     BSParabolicCullingProcess* parabolicCullingProcess = (BSParabolicCullingProcess*)*(char**)&bsLight->cullingProcess;
     Struct_141513290_v17* camera;
     if (!parabolicCullingProcess) {
-        TagScope tag(0x20);
+        AutoMemContext tag(MC_RENDER_ACCUMULATOR);
         void* raw1 = MMAlloc(0x30230);
         parabolicCullingProcess = (BSParabolicCullingProcess*)(raw1 ? static_cast<char*>(BSParabolicCullingProcess_ctor(static_cast<char*>(raw1), 0)) : nullptr);
         void* lightVisibility = new Alloc2();

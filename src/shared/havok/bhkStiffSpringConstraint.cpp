@@ -1,7 +1,7 @@
 // bhkStiffSpringConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkStiffSpringConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkStiffSpringConstraint.h"
 #include "types/bhkSerializable.h"
@@ -112,7 +112,7 @@ void** bhkStiffSpringConstraint::Destruct() {
 bhkStiffSpringConstraint* bhkStiffSpringConstraint::Create(void* arg /* src: GUESS (low) */) {
     SKD_FN(1410bad80);
     // Holds the TLS tag for the duration of construction; restored on scope exit.
-    TagScope tag((unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));
+    TagScope tag(&tls_memContext);
     bhkStiffSpringConstraint* obj;  // src: GUESS (medium)
     bhkRefObject* mem = (bhkRefObject*)MemoryManager::Instance().Allocate(0x20u, 0u, false);  // src: GUESS (medium)
     if (mem) {
@@ -162,8 +162,7 @@ bhkSerializable* bhkStiffSpringConstraint::GetOrCreateCinfo(bool* wasNull /* src
 // sub_1410baf70  name: bhkStiffSpringConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 void bhkStiffSpringConstraint::ReleaseSerializable(char doRelease /* src: GUESS (medium) */) {
     SKD_FN(1410baf70);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high)
-    TagScope_1410baf70 tag((int*)&tlsBase->memContext);
+    TagScope_1410baf70 tag((int*)&tls_memContext);
     if (doRelease) {
         char* serial = (char*)this->serializable;  // src: GUESS (medium)
         if (serial) {

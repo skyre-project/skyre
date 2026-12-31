@@ -63,7 +63,6 @@ extern "C" bool sub_141079900(clib::BSTScatterTableBody* table, void* entries, u
 extern "C" void* Obj14107b2e0_dtor(void* self, unsigned int flags);
 // a deleting destructor
 namespace {
-const unsigned int kAllocationTag = 0x36;
 
 typedef clib::hkArrayOf<void> Array;
 
@@ -680,7 +679,7 @@ void bhkRagdollController::Destruct_14106c670() {
     SharedPointer& shared = (SharedPointer&)shareData;  // src: GUESS (high)
     havok::SetVtbl(this, ((void**)vtbl_141a82090));
     {
-        game::AllocationTag tag(kAllocationTag);
+        AutoMemContext tag(MC_HAVOK_CONTROLLER);
         FreeLegs(footIkLegs);
         if (rigidBodyController) {
             void* object = rigidBodyController;  // src: GUESS (high)

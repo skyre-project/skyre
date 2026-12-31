@@ -1,5 +1,6 @@
 // SafeZoneMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SafeZoneMenu.h
+#include "mem_context.h"
 #include "types/BSScaleformManager.h"
 #include "types/IMenu.h"
 #include "types/SafeZoneMenu.h"
@@ -20,18 +21,6 @@ struct SZBaseGuard {
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140974a80  name: SafeZoneMenu::SafeZoneMenu  // src: EXE (RTTI SafeZoneMenu; constructor stores vtbl_14197f198)
 // SafeZoneMenu::SafeZoneMenu(): base ctor, vtable install, menu registration, state byte 0xB.
 SafeZoneMenu* SafeZoneMenu::Construct() {
@@ -65,7 +54,7 @@ SafeZoneMenu* SafeZoneMenu::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 // static
 SafeZoneMenu* SafeZoneMenu::Create() {
     SKD_FN(140974b60);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     GMemoryHeap* allocMgr = GMemory_pGlobalHeap;  // src: GUESS (medium) (global allocator, vtbl alloc at 0x50)
     SafeZoneMenu* safeZoneMenu = (SafeZoneMenu*)((char* (*)(void*, unsigned, unsigned))allocMgr->vtbl->Alloc_A)(allocMgr, 0x30, 0);  // src: GUESS (medium) (new menu object)
     if (!safeZoneMenu)

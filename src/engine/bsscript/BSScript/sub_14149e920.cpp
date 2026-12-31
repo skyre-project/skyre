@@ -6,6 +6,7 @@
 //   "<function>() - \"<source>\" Line <n>"  |  "<unknown function>() - \"unknown source\" Line ?"
 // With no frames a single copy of the shared empty string (DAT_1433d38e0) is appended instead. The allocation
 // tag is 0x14 while this runs.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSStringPool__Entry.h"
 #include "types/BSScript__Object.h"
@@ -62,7 +63,6 @@ struct Struct_14149e920_frame {
 static_assert(sizeof(Struct_14149e920_frame) == 0x28, "Struct_14149e920_frame layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
@@ -86,16 +86,8 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() : old(tls_memContext) { tls_memContext = 0x14; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */, Struct_14149e920_out* out /* src: GUESS (medium) */) {
-    TagScope tag;
+    AutoMemContext tag(MC_VM_SYSTEM);
     char* data = (char*)out->entries;  // src: GUESS (high)
     unsigned* sizePtr = &out->count;  // src: GUESS (high)
     if (data) {

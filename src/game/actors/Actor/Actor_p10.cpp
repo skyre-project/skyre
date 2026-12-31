@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "types/_enums.h"
 #include "types/Sky.h"
 #include "types/ActorValueOwner.h"
@@ -603,18 +604,6 @@ extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e83
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, char* b);  // 1406fe7a0
 extern "C" void sub_140755950(char* a);
 namespace {
-struct TagScope_140690780 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_140690780(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140690780() {
-        *slot = old;
-    }
-};
 
 struct Guard11 {
     char data[24];
@@ -691,16 +680,6 @@ typedef float (*VF)(void*, int);
 extern "C" void PackageTarget_SetTargObjectType(char* a, char* b);  // 1404a5cc0
 extern "C" void AIProcess_ResetSearchChatterTimer(char* a);  // 1406f2520
 namespace {
-struct TagScope_140691220 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140691220(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140691220() {
-        *slot = old;
-    }
-};
 
 struct Obj11 {
     char buf[24];
@@ -1942,7 +1921,7 @@ void Actor::UpdateAIProcess(int value /* src: GUESS (low) */, void* data__p) {
 void Actor::LoadLipFile(void* obj, char useResourceName /* src: GUESS (medium) */) {
     SKD_FN(14068ebb0);
     if (obj) {
-        TagScope tag(0x75);
+        AutoMemContext tag(MC_AI_DIALOGUE);
         Struct_1404231a0* loc = 0;  // src: GUESS (low) out-param filled by the sub_140242* calls
         // flag picks GetSoundResourceByName vs LookupSoundByPath
         if (useResourceName)
@@ -1979,7 +1958,7 @@ void Actor::HeavyBreath(unsigned extraFlags /* src: GUESS (low) */, char forceCa
 // sub_140690780: creates and applies actor package / dialogue state with TLS alloc tag 0x70
 void Actor::InitiateStealWarning() {
     SKD_FN(140690780);
-    TagScope_140690780 ts(0x70);
+    AutoMemContext ts(MC_AI_HIGH);
     if (!this->IsInCombat()) {
         this->currentProcess->ClearRunOncePackage(this);
         AIProcess_ClearActionHeadtrackTarget((char*)this->currentProcess, (char*)1);
@@ -2141,7 +2120,7 @@ bool Actor::CalculateDarkEnoughForTorch() {
 // sub_140691220: builds and dispatches a package/procedure with TLS alloc tag 0x70
 void Actor::InitiateFindWeaponorArrow(bool useAltFlag /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */) {
     SKD_FN(140691220);  // src: GUESS (confidence: medium) (read off the code: this -> Actor)
-    TagScope_140691220 tag(0x70);  // src: GUESS (low)
+    AutoMemContext tag(MC_AI_HIGH);  // src: GUESS (low)
 
     // CreatePackage returns the new package form
     TESPackage* pkg = (TESPackage*)TESPackage::CreatePackage(0, nullptr, nullptr, nullptr);  // src: GUESS (medium)

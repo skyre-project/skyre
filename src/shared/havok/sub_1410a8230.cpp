@@ -80,7 +80,6 @@ struct Mesh {  // hkpCompressedMeshShape  src: SHAPE
 };
 static_assert(sizeof(Mesh) == 0x100, "hkpCompressedMeshShape size");
 
-constexpr unsigned kMeshTag = 0x35;
 const auto kNothing = [](auto*) {};
 
 // destroy(item) is for items that are too many, construct(item) for new ones.
@@ -109,7 +108,7 @@ __forceinline void Copy(clib::hkArrayOf<T>& array, const List<T>& list) { Copy(a
 }
 
 extern "C" void sub_1410a8230(Mesh* self, const MeshData* data) {
-    const game::AllocationTag tag(kMeshTag);
+    const AutoMemContext tag(MC_HAVOK_SHAPE);
     self->bitsPerIndex = data->bitsPerIndex;
     self->bitsPerWIndex = data->bitsPerWIndex;
     self->wIndexMask = data->wIndexMask;

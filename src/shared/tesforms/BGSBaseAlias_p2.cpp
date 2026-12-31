@@ -1,6 +1,7 @@
 // BGSBaseAlias: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSBaseAlias.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSBaseAlias.cpp.
+#include "mem_context.h"
 #include "ref_handle.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BGSMessage.h"
@@ -44,7 +45,6 @@ struct Struct_1403a0210_listA {
 static_assert(sizeof(Struct_1403a0210_listA) == 0x18, "Struct_1403a0210_listA layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14209a3b4;
 extern "C" void* DAT_14209a3c0;
 extern "C" char* DAT_14209a3d0;
@@ -76,19 +76,6 @@ extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
 extern "C" void AIProcess_SetProcedureEvalTimer(char* a, float b);  // 1406f5ea0
 extern "C" long long* AIProcess_ClearCurrentDataforProcess(long long param_1, long long param_2, ...);  // 140726820
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
-}
 extern "C" void Actor_EvaluatePackage(long long* self, char immediate, char resetAI);  // 14067f7b0
 extern "C" void ExtraDataList_ClearMatchingTextData(void* a, void* b, unsigned long long c);  // 140163110
 extern "C" void Actor_RemoveSpell(void* a, void* b);  // 1406d3f70
@@ -212,7 +199,7 @@ struct Entry_140392e10 {
 // locals: src: GUESS (confidence: high) (named from their use)
 void BGSBaseAlias::ClearAliasedRef(unsigned* handle /* src: GUESS (high) */) {
     SKD_FN(14039fde0);
-    TagScope tag(0x6F);
+    AutoMemContext tag(MC_GAME_QUESTS);
     refhandle::ReferencePointer reference;
     BSPointerHandleManagerInterface_GetSmartPointer(handle, (char**)&reference.object);
     TESObjectREFR* const filled = reference.object;

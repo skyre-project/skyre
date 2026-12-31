@@ -1,6 +1,8 @@
 // name: BSResource_AllocateStream_Tagged  // src: GUESS (confidence: low) (Refcounted lookup/allocate under TLS tag 0x47 with vtable update; returns saved TLS word)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Refcounted lookup/allocate under TLS tag 0x47 with vtable update; returns saved TLS word.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSResourceLoadContext.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -14,19 +16,9 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" int* ScaleformFile_GetDefaultFile();  // 141177190
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_141175c40(BSResourceLoadContext* resourceLoadContext, volatile int** streamPtr /* src: GUESS (medium) */, unsigned long long unusedArg /* src: GUESS (low) */, void** src /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
-    unsigned* tagSlot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-    TagScope t(tagSlot, 0x47);
+    AutoMemContext t(MC_UI_FILE);
     unsigned long long saved = 0;
     int* block = ScaleformFile_GetDefaultFile();
     volatile int* stream = *streamPtr;
@@ -63,5 +55,5 @@ extern "C" unsigned int sub_141175c40(BSResourceLoadContext* resourceLoadContext
         *(unsigned*)block = saved;
     }
     out[5] = block;
-    return t.old;
+    return t.iOldMemContext;
 }

@@ -1,5 +1,7 @@
 // BGSAcousticSpaceListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAcousticSpaceListener.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_1403f6530.h"
 #include "types/Struct_1403f5fe0.h"
 #include "types/Struct_1403f5e10.h"
@@ -206,18 +208,6 @@ struct Struct_1403f62d0_listener_2 {
 static_assert(sizeof(Struct_1403f62d0_listener_2) == 0x30, "Struct_1403f62d0_listener_2 layout");
 }
 extern "C" void* DAT_1431e0ab0;
-namespace {
-struct TlsTagScope {
-    int* slot;  // src: GUESS (medium) TLS tag slot pointer
-    int old;  // src: GUESS (medium) saved tag value
-    explicit TlsTagScope(int v /* src: GUESS (medium) tag value */)
-        : slot((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768)), old(*slot) {
-        *slot = v;
-    }
-    ~TlsTagScope() { *slot = old; }
-};
-}
-
 // sub_1403f5d90  name: BGSAcousticSpaceListener::entityRemovedCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkpEntityListener; Havok's name for it; CommonLib: EntityRemovedCallback)
 // sub_1403f5d90: guarded virtual-check dispatch on DAT_143230778; calls sub_1405e9880(0) when the match holds.
 void BGSAcousticSpaceListener::entityRemovedCallback_1403f5d90(hkpEntity* entity) {
@@ -518,7 +508,7 @@ BGSAcousticSpaceListener* BGSAcousticSpaceListener::DeletingDtor(unsigned int de
 // static
 BGSAcousticSpaceListener* BGSAcousticSpaceListener::GetSingleton() {
     SKD_FN(1403f62d0);
-    TlsTagScope tag(0x38);  // src: GUESS (low) scope guard, restores tag on exit
+    AutoMemContext tag(MC_HAVOK_LISTENER);  // src: GUESS (low) scope guard, restores tag on exit
     void* instance = g_BGSAcousticSpaceListener_GetSingleton_ptr;  // src: GUESS (medium) cached singleton pointer
     if (!instance) {
         // MemoryManager::GetThreadScrapHeap allocates the 0x50-byte listener object

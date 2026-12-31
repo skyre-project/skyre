@@ -1,27 +1,17 @@
 // name: BSScatterTable::Clear  // src: GUESS (confidence: medium) (spin-locks self+0xC, walks entry table at +0x40, nulls entries and releases refcounted values, reset)
 // sub_1409c2120: clear spin-locked scatter table entries and release refcounted values
+#include "mem_context.h"
 #include "types/SkyrimScript__PathingCallbackMgr.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
 extern "C" void EmptyFunction_c2bf0();  // 1409c2bf0
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLock {
     volatile unsigned long ownerThread;
@@ -65,7 +55,7 @@ struct Entry {
 }  // namespace
 
 extern "C" void sub_1409c2120(SkyrimScript__PathingCallbackMgr* self) {
-    TagScope tag(0x14);  // src: GUESS (low) allocation tag scoped to this routine
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) allocation tag scoped to this routine
     SpinLockGuard guard(reinterpret_cast<volatile unsigned long*>((char*)&self->callbacksLock));  // src: GUESS (medium) lock at +0xC
 
     Entry* entries = reinterpret_cast<Entry*>(self->callbackEntries);  // src: GUESS (medium) scatter table at +0x40

@@ -1,5 +1,6 @@
 // TESActorBaseData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESActorBaseData.h
+#include "mem_context.h"
 #include "types/TESActorBaseData.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "types/TESNPC.h"
@@ -215,17 +216,6 @@ extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" TESForm* TESDataHandler_CreateFormOfType(unsigned char idx);  // 1401c20f0
 // 1401c20f0
 namespace {
-struct TagScope_1401dcf40 {
-    unsigned old;
-    __forceinline TagScope_1401dcf40(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401dcf40() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
 // Struct_1401dd010_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dd010_form {
     unsigned char _pad_0[0x60];
@@ -318,18 +308,6 @@ static_assert(sizeof(Struct_1401dd700_entries) == 0x18, "Struct_1401dd700_entrie
 }
 // 140ce0a20
 namespace {
-struct TagScope_1401dd700 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1401dd700(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1401dd700() {
-        *slot = old;
-    }
-};
 
 struct HeapAllocFunctor {
     void* vtbl;
@@ -392,18 +370,6 @@ struct Struct_1401ddf90_self {
 };
 static_assert(sizeof(Struct_1401ddf90_self) == 0x58, "Struct_1401ddf90_self layout");
 }
-namespace {
-struct TagScope_1401ddf90 {
-    unsigned old;
-    __forceinline TagScope_1401ddf90(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401ddf90() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_1401dc4c0  name: TESActorBaseData::TESActorBaseData  // src: FO4_PDB (??0TESActorBaseData@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 9.5 above the next one)
 // sub_1401dc4c0 -- TESActorBaseData ctor
 void* TESActorBaseData::Construct() {
@@ -775,7 +741,7 @@ TESActorBaseData* TESActorBaseData::DeletingDtor(unsigned int flags /* src: GUES
 // static
 TESForm* TESActorBaseData::CreateTemplateActorBase(TESNPC* self, TESNPC* baseTemplate /* src: GUESS (medium) */) {
     SKD_FN(1401dcf40);
-    TagScope_1401dcf40 tagScope(0x67);
+    AutoMemContext tagScope(MC_GAME_REF);
 
     unsigned* flagPtr = &tls_threadSpecificFlags;
     unsigned char oldInv = ~*(unsigned char*)flagPtr;
@@ -922,7 +888,7 @@ int TESActorBaseData::GetFactionReaction(void* listOwnerB__p, int* outSlot /* sr
 void TESActorBaseData::SetFactionRank(TESFaction* key /* src: GUESS (medium) */, unsigned char val /* src: GUESS (medium) */) {
     SKD_FN(1401dd700);
     char* self /* src: GUESS (high) */ = (char*)this;
-    TagScope_1401dd700 tag(0x65);  // scope the TLS alloc tag to this array update // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_FORMS);  // scope the TLS alloc tag to this array update // src: GUESS (medium)
     if (!key)
         return;
 
@@ -1043,7 +1009,7 @@ bool TESActorBaseData::GetTemplateUseFlag(int bit) {
 void TESActorBaseData::ClearFactions_1401ddf90() {
     SKD_FN(1401ddf90);
     Struct_1401ddf90_self* self = (Struct_1401ddf90_self*)this;
-    TagScope_1401ddf90 scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
     if (self->factions) {
         self->unk50 = 0;
     }

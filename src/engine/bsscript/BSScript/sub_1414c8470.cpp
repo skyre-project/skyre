@@ -1,5 +1,6 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteObjectTableEntryFunctor::operator()  // src: LE_MAP (??RWriteObjectTableEntryFunctor@?A0x961a2929@Internal@BSScript@@QAE?AW4ForEachResult@BSContainer@@ABVAttachedScript@23@@Z, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1414c8470: writes a Papyrus script object table entry to the save game stream
+#include "mem_context.h"
 #include "types/BSScript__IHandleReaderWriter.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
@@ -55,7 +56,6 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* const* source);  // 1414ab680
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;  // 1415a743c
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -80,20 +80,6 @@ struct ScriptRef {
             BSScript_ObjectTypeInfo_dtor((char*)ptr);
             operator_delete_sized((void*)ptr, 0x38);
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -158,7 +144,7 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
     ctx->writeOk = written;
 
     if (!written) {
-        TagScope tag(0x14);
+        AutoMemContext tag(MC_VM_SYSTEM);
         FixedStr targetName;
         void* owner = (void*)ctx->handlePolicy;  // src: GUESS (low)
         (*(void (**)(void*, uint64_t, void**))(*(uintptr_t*)owner + 0x58))(owner, ctx->handle, &targetName.data);

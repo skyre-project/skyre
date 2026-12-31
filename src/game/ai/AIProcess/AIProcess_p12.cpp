@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "types/Struct_1406e8240.h"
 #include "types/Actor.h"
 #include "types/AIProcess.h"
@@ -648,17 +649,6 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 // 1415a743c
 namespace {
-
-struct TagScope_1406fc830 {
-    unsigned old;
-    __forceinline TagScope_1406fc830(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1406fc830() {
-        tls_memContext = old;
-    }
-};
 
 struct ListNode_1406fc830 {
     void* data;
@@ -1798,8 +1788,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
     float radius = _mm_cvtss_f32(rad);  // src: GUESS (medium)
 
     if (tgt) {
-        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x4e;
+        AutoMemContext tag(MC_NM_PATH);
         char* req = newRequest();  // src: GUESS (medium)
         if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         char* slot = req;  // src: GUESS (medium)
@@ -1809,10 +1798,8 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
         actor->BuildRequest(&slot, &tgt->data.location.x, targetExtra, targetWorld, radius, 0);
         relRef(slot);
         finishRequest((char*)actor, (char*)outReq, req, 0);
-        tls_memContext = oldTag;
     } else if (helperB || helperA) {
-        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x4e;
+        AutoMemContext tag(MC_NM_PATH);
         char* req = newRequest();  // src: GUESS (medium)
         if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         char* slot = req;  // src: GUESS (medium)
@@ -1820,7 +1807,6 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
         actor->BuildRequest(&slot, targetPos, helperB, (TESForm*)helperA, radius, 0);
         relRef(slot);
         finishRequest((char*)actor, (char*)outReq, req, 0);
-        tls_memContext = oldTag;
     }
 }
 
@@ -2237,7 +2223,7 @@ void AIProcess::StartTorchSound(void** followTarget /* src: GUESS (medium) */) {
 // sub_1406fc830: resets AIProcess and its low/middle/high sub-structures
 void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
     SKD_FN(1406fc830);
-    TagScope_1406fc830 tag72(0x72);
+    AutoMemContext tag72(MC_AI_LOW);
 
     this->hourLastProcessed = -1.0f;
     *(uint32_t*)&this->dateLastProcessed = 0;
@@ -2272,7 +2258,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         return;
     }
 
-    TagScope_1406fc830 tag71(0x71);
+    AutoMemContext tag71(MC_AI_MIDDLEHIGH);
 
     if ((loadData->unk44 & 0x8000020) != 0) {
         AIProcess_SetCurrentWeapon((long long)this, nullptr, false, nullptr);
@@ -2383,7 +2369,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
     }
 
     if (this->high) {
-        TagScope_1406fc830 tag70(0x70);
+        AutoMemContext tag70(MC_AI_HIGH);
 
         *(uint8_t*)&this->high->talkingToPC = 0;
         *(uint32_t*)&this->high->lipAnimTime = 0;

@@ -1,5 +1,6 @@
 // BSFaceGenManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenManager.h
+#include "mem_context.h"
 #include "types/BSLightingShaderMaterialFacegenTint.h"
 #include "types/BSTextureSet.h"
 #include "ref_release.h"
@@ -103,16 +104,7 @@ void* BSFaceGenModel_ctor_35020(void*, void*);
 void NiPointer_BSFaceGenModel_assign(void*, void*);
 void BSFaceGenModelMap_SetAt_35ea0(void*, void*, void*);
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 // Destructor calls sub_140434fc0 (BSFaceGenModel::~BSFaceGenModel)
 struct Entry {
     char raw[0x20];
@@ -562,7 +554,7 @@ struct Frame {
 void BSFaceGenManager::GetFaceGenModel(void* key /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, void* out__p, bool load /* src: GUESS (high) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(140432630);
     RefObj** out /* src: GUESS (high) */ = (RefObj**)out__p;
-    TagScope tag(0x51);
+    AutoMemContext tag(MC_FG_SYSTEM);
     if (!key) return;
     if (sub_140435ff0(&this->modelMap, key, out)) {
         RefObj* hit = *out;  // src: GUESS (medium)

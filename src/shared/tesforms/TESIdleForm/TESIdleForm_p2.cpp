@@ -1,7 +1,7 @@
 // TESIdleForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESIdleForm.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESIdleForm.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/NiFormArray.h"
 #include "types/TESIdleForm.h"
 #include <intrin.h>
@@ -56,8 +56,7 @@ extern "C" long long TESIdleManager_RemoveAsActionRoot(void* g, TESForm* a);  //
 // sub_1403b7390: TLS-tagged dispatch on a1 (flag 0x2a bit0 path vs. chain walk), returns success flag
 bool TESIdleForm::InitParents() {
     SKD_FN(1403b7390);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block base
-    int* tagSlot = (int*)&base->memContext;  // src: GUESS (medium) per-thread tag slot
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot
     TagScope tag(tagSlot);  // src: GUESS (medium) RAII restore of tag slot
     bool success = true;  // src: GUESS (high) returned flag
     TESIdleForm* parentIdle = this->parentIdle;

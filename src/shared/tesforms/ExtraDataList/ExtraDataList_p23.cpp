@@ -234,7 +234,7 @@ static __forceinline int HandleOf(char* r) {
 void ExtraDataList::InitItem(TESForm* ref) {
     SKD_FN(14015d650);
     WLock outer((char*)&this->_lock);
-    TagScope outerTag(0x61);
+    AutoMemContext outerTag(MC_GAME_EXTRADATA);
     BSReadWriteLock_LockForRead(&this->_lock);
     Struct_14015d650_n* n = (Struct_14015d650_n*)*(char**)&this->_extraData.data;
     if ((&this->_lock)) BSReadWriteLock_UnlockForRead(&this->_lock);

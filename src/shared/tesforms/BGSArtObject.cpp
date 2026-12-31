@@ -1,5 +1,6 @@
 // BGSArtObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSArtObject.h
+#include "mem_context.h"
 #include "types/BGSArtObject.h"
 #include "types/TESBoundObject.h"
 #include "types/TESForm.h"
@@ -15,18 +16,12 @@ extern "C" char DAT_14180b9b8[];
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(void* reg, unsigned* blob, unsigned size, unsigned version);  // 1401ecdc0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -80,7 +75,7 @@ bool BGSArtObject::Load(TESFile* mod /* src: GUESS (high) */) {
     for (unsigned subRecType /* src: GUESS (high) */ = mod->GetCurrentSubRecordType(); subRecType != 0; subRecType = mod->GetCurrentSubRecordType()) {
         switch (subRecType) {
         case 0x44494445: {  // 'EDID'
-            TagScope tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             void* editorIdText /* src: GUESS (medium) */ = (void*)buf.ptr;
             mod->ReadData(editorIdText, 0x200u);

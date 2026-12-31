@@ -1,5 +1,6 @@
 // NiBackToFrontAccumulator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBackToFrontAccumulator.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/NiAlphaAccumulatorListNode.h"
 #include "types/MemoryManager.h"
@@ -207,8 +208,7 @@ void** NiBackToFrontAccumulator::Destruct_140f1e7c0() {
 // static
 NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateObject() {
     SKD_FN(140f1eb40);
-    unsigned long long idx = g_tls_index;  // src: GUESS (low)
-    Opaque_140f1eb40_tls* tls = (Opaque_140f1eb40_tls*)(*(char**)((char*)__readgsqword(0x58) + idx * 8) + 0x768);  // src: GUESS (low)
+    Opaque_140f1eb40_tls* tls = (Opaque_140f1eb40_tls*)&tls_memContext;  // src: GUESS (low)
     TagScope tag((unsigned*)tls);  // src: GUESS (low)
     NiBackToFrontAccumulator* obj = (NiBackToFrontAccumulator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (obj) {

@@ -1,5 +1,6 @@
 // BGSLocalizedString: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLocalizedString.h
+#include "mem_context.h"
 #include "types/BGSLocalizedString.h"
 #include <string.h>
 #include "skd_ints.h"
@@ -81,9 +82,7 @@ bool BGSLocalizedString::QEmpty() {
 //  * non-localized: the subrecord body (file+0x2a0 bytes) is read into a scrap buffer and stored as the string.
 long long BGSLocalizedString::LoadChunk(TESFile* file /* src: GUESS (high) */) {
     SKD_FN(14020d450);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    unsigned old = *slot;  // src: GUESS (medium)
-    *slot = 0x64;
+    AutoMemContext tag(MC_GAME_MASTERFILE);
     long long result;  // src: GUESS (low)
     if (TESFile_QDelocalized(file)) {
         unsigned uiid /* name src: FO4_PDB */;  // name was: id (GUESS high)
@@ -137,6 +136,5 @@ long long BGSLocalizedString::LoadChunk(TESFile* file /* src: GUESS (high) */) {
             result = MemoryManager_AutoScrapBuffer_dtor(&buf);
         }
     }
-    *slot = old;
     return result;
 }

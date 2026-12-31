@@ -277,7 +277,7 @@ static __forceinline void ListAddFront(char* head, void* item) {
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
-    TagScope outerTag(0x61);
+    AutoMemContext outerTag(MC_GAME_EXTRADATA);
     WLock outer(list + 0x18);
     TESObjectREFR* ref = (TESObjectREFR*)BGSLoadFormData_GetReference(&static_cast<BGSLoadFormBuffer*>(buf)->formID);
     Actor* owner = (Actor*)BGSLoadFormData_GetActor(&static_cast<BGSLoadFormBuffer*>(buf)->formID);
@@ -1647,7 +1647,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 unsigned byteIdx = t >> 3;
                 unsigned char bit = 1 << (t & 7);
                 if (byteIdx < 0x17 && (FLD<unsigned char>(FLD<char*>(list, 0x10), byteIdx) & bit) != 0) {
-                    TagScope tag(0x61);
+                    AutoMemContext tag(MC_GAME_EXTRADATA);
                     Struct_140175910_cur* prev = 0;
                     char* nd = FLD<char*>(list, 8);
                     while (nd != 0) {

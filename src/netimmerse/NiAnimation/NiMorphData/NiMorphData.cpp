@@ -1,5 +1,6 @@
 // NiMorphData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiMorphData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
 #include "types/NiMorphData.h"
@@ -102,17 +103,8 @@ extern "C" char DAT_141a5a5d0[];
 struct MemoryManager;
 struct NiObject;
 extern "C" char vtbl_141a5a5d0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 // 0x28-byte object body; layout matches NiMorphData prefix (vtable, refcount, targets)
 struct Obj {
     char d[0x28];
@@ -131,14 +123,6 @@ struct Obj {
 };
 }
 namespace {
-struct TagScope_140f81e50 {
-    unsigned old;
-    TagScope_140f81e50(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f81e50() { tls_memContext = old; }
-};
 struct Obj_140f81e50 {
     char d[0x28];
     static void* operator new(size_t n) {
@@ -339,7 +323,7 @@ NiMorphData* NiMorphData::Construct() {
 void* NiMorphData::CreateObject() {
     SKD_FN(140f81790);
     // 0x3f = NiMorphData allocation tag for the scope
-    TagScope g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }
 
@@ -348,6 +332,6 @@ void* NiMorphData::CreateObject() {
 // static
 void* NiMorphData::Create() {
     SKD_FN(140f81e50);
-    TagScope_140f81e50 g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj_140f81e50;
 }

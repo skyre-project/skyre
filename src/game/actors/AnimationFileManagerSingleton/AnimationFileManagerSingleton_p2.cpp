@@ -1,6 +1,8 @@
 // AnimationFileManagerSingleton: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationFileManagerSingleton.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AnimationFileManagerSingleton.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BSResourceEntry.h"
 #include "types/IAnimationSetCallbackFunctor.h"
@@ -230,7 +232,6 @@ static_assert(sizeof(Struct_140be8f30_v7) == 0x18, "Struct_140be8f30_v7 layout")
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned sub_140be93f0(AnimationFileManagerSingleton* self, int* key, unsigned flag);
 extern "C" unsigned HeapSiftUp(void* arr, unsigned idx);  // 140beb8e0
@@ -283,11 +284,6 @@ extern "C" char DAT_1420c5ce0[];
 extern "C" int BShkbHkxDB_Request_c5230(long long* id, long long* out, unsigned char flag, unsigned arg4, long long arg5);  // 140bc5230
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned n);  // 140ce0f40
 namespace {
-struct TagScope_140be94d0 {
-    unsigned old;
-    __forceinline TagScope_140be94d0() : old(tls_memContext) { tls_memContext = 0x3A; }
-    ~TagScope_140be94d0() { tls_memContext = old; }
-};
 struct Key12 {
     long long id;
     unsigned extra;
@@ -534,9 +530,7 @@ static_assert(sizeof(Struct_140be93f0_self) == 0x34, "Struct_140be93f0_self layo
 // sub_140be81b0: sets TLS tag 0x3A, calls sub_140bea4f0 then sub_140be7410 with a scrap-array result, restores tag.
 void* AnimationFileManagerSingleton::CollectAndProcessScrapList(int mode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* out1 /* src: GUESS (low) */, Opaque_1407dac80_extra* out2 /* src: GUESS (low) */, Opaque_140be81b0_owner* owner /* src: GUESS (medium) */) {
     SKD_FN(140be81b0);
-    int* tlsTag = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    int savedTag = *tlsTag;  // src: GUESS (high)
-    *tlsTag = 0x3a;
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     Obj* result = 0;  // src: GUESS (high)
     {
         // ONE 0x20 BSScrapArray (retail rsp0-0x38): head buf + size block g at +0x18 (rsp0-0x20); sub_140bea4f0 /
@@ -558,7 +552,6 @@ void* AnimationFileManagerSingleton::CollectAndProcessScrapList(int mode /* src:
             sizeGuard.v = 0;
         }
     }
-    *tlsTag = savedTag;
     return result;
 }
 
@@ -768,13 +761,13 @@ bool AnimationFileManagerSingleton::ReleaseAnimation(int* key /* src: GUESS (med
 long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
     SKD_FN(140be94d0);
     AnimationFileManagerSingleton* const self = this;  // src: GUESS (medium)
-    TagScope_140be94d0 tag;  // src: GUESS (medium) saves and restores the alloc tag
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium) saves and restores the alloc tag
     Struct_140be94d0_p* p = (Struct_140be94d0_p*)this;  // src: GUESS (medium) base pointer for raw field offsets
     Struct_140be94d0_result* result = (Struct_140be94d0_result*)*(long long*)&self->currentAnimation.unk00;  // src: GUESS (medium) current record handle
     if (result) {
         unsigned flagBits = (result->stateFlags & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
         if ((flagBits & 0xEFFFFFFFu) != 0)
-            return tag.old;
+            return tag.iOldMemContext;
     }
     if (self->currentAnimation.unk00) {
         long long functor[2];  // src: GUESS (medium) allocator functor for the array

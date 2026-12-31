@@ -1,6 +1,7 @@
 // bhkSimpleShapePhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkSimpleShapePhantom.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkSimpleShapePhantom.cpp.
+#include "mem_context.h"
 #include "types/hkpPhantom.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpFixedBufferCdPointCollector.h"
@@ -75,15 +76,9 @@ struct Struct_141087a50_obj {
 };
 static_assert(sizeof(Struct_141087a50_obj) == 0x8, "Struct_141087a50_obj layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void bhkWorld_LockForRead(bhkWorld* lockObj /* src: GUESS (low) */);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(bhkWorld* lockObj /* src: GUESS (low) */);  // 14104fcc0
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (high)
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct ReadLockGuard {
     char* world;  // src: GUESS (medium)
@@ -108,7 +103,7 @@ struct ReadLockGuard {
 // sub_141087a50: dispatch collision agent queries over object array under TLS tag 0x39
 void bhkSimpleShapePhantom::GetFixedClosestPoints(hkpFixedBufferCdPointCollector* query /* src: GUESS (low) */) {
     SKD_FN(141087a50);
-    TagScope tag(0x39);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_MOPP);  // src: GUESS (medium)
 
     // GetWorld1 / GetWorld2 are vtable slots 0x27 / 0x28
     hkpWorld* worldCtx = this->GetWorld1();  // src: GUESS (low)

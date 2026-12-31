@@ -1,5 +1,7 @@
 // name: BShkbAnimationGraph::NotifyAnimationGraph  // src: COMMUNITY (CrashLogger; the code agrees: looks up event id and calls behavior graph handleEvent)
 // sub_140bcf690: TLS-tagged hash lookup on a1->[0x200] table, then virtual dispatch; returns bool.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ahkpWorld.h"
 #include "types/BShkbHkxDB__ProjectDBData.h"
 #include "types/bhkSerializable.h"
@@ -35,20 +37,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* eventKey /* src: GUESS (high) */) {
-    char** tlsArr = (char**)__readgsqword(0x58);
-    unsigned* slot = (unsigned*)(tlsArr[g_tls_index] + 0x768);
-    TagScope tag(slot, 0x3a);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     bool handled = false;
     hkbBehaviorGraph* a = self->behaviorGraph;
     if (a && a->isActive) {

@@ -1,5 +1,6 @@
 // ConsoleLog: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ConsoleLog.h
+#include "mem_context.h"
 #include "types/IBSTCreator.h"
 #include "types/UIMessageQueue.h"
 #include "types/ConsoleData.h"
@@ -57,7 +58,6 @@ static_assert(sizeof(Struct_14090f1e0_node) == 0x18, "Struct_14090f1e0_node layo
 extern "C" float ConsoleLog_Print(void* a, void* b, va_list ap);  // 14090f1e0
 extern "C" __declspec(dllimport) int __stdio_common_vsprintf(unsigned __int64 options, char* buf, size_t size,
                                                              const char* fmt, void* locale, char* va);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -109,8 +109,7 @@ float ConsoleLog::PrintLine(void* b, ...) {
 // total fits in 0xFFFE, grows the line string (sub_14010d710) and appends the buffer plus "\n" (sub_1401497e0).
 int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: GUESS (medium) */) {
     SKD_FN(14090f1e0);
-    unsigned saved = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x46;
+    AutoMemContext tag(MC_UI_SYSTEM);
     const char* dflt = "";  // src: GUESS (medium)
     if (this->buffer.size == 0) {
         InterfaceStrings* logCtx = g_pInterfaceStrings;  // src: GUESS (medium)
@@ -223,6 +222,5 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
             ret = (int)(long long)BSString_Append_497e0(lineStr, "\n");
         }
     }
-    tls_memContext = saved;
     return ret;
 }

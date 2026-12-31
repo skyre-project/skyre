@@ -1,5 +1,6 @@
 // bhkCartTether: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCartTether.h
+#include "mem_context.h"
 #include "types/bhkRigidBody.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
@@ -87,15 +88,7 @@ extern "C" void bhkCartTether_Init(bhkCartTether* self, void* mountNode, void* c
 extern "C" float DAT_14209e1c8;
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" long long bhkNiCollisionObject_dtor_6ae50(bhkNiCollisionObject* self);  // 14106ae50
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_1403f7ee0 {
-    unsigned old;  // src: GUESS (medium) saved previous TLS tag
-    explicit TagScope_1403f7ee0(unsigned v /* src: GUESS (medium) new TLS tag value */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1403f7ee0() { tls_memContext = old; }
-};
-}
 extern "C" void NiQuaternion_ToRotation(float* q /* src: GUESS (low) */, float* m /* src: GUESS (low) */);  // 1402fbdf0
 extern "C" float* NiTransform_times(float* A /* src: GUESS (low) */, float* out /* src: GUESS (low) */, float* B /* src: GUESS (low) */);  // 1403059a0
 extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* a1 /* src: GUESS (low) */, __m128* a2 /* src: GUESS (low) */, __m128* a3 /* src: GUESS (low) */);  // 1403fa250
@@ -149,13 +142,10 @@ struct CartTether : Base {
     __forceinline ~CartTether() {
         vt = vtbl_141864db8;
         // Temporarily set the TLS tag while the held object is released.
-        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
-        *tlsSlot = 0x32;
+        AutoMemContext tag(MC_HAVOK_CONSTRAINT);
         if (obj10) {
             bhkWorld_RemoveObjects(obj10, 1, 1);
         }
-        *tlsSlot = savedTag;
     }
 };
 }
@@ -251,12 +241,6 @@ struct bhkCartTether_1403f83c0 : bhkCartTetherBase {
 
 #include "game_heap_new.h"
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1403f7bf0 {
-    unsigned int previous;
-    explicit AllocTagScope1403f7bf0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1403f7bf0() { tls_memContext = previous; }
-};
 struct New1403f7bf0 : GameHeapObject {
     char bytes[0x38];
     New1403f7bf0() {
@@ -292,7 +276,7 @@ inline bool FindClone1403f7bf0(NiCloningProcess* table, void* key, void*& result
 // body: MUDCRAB (unmapped/support/bhkCartTether_3f7bf0.cpp)
 bhkCartTether* bhkCartTether::CreateClone(NiCloningProcess* table /* src: GUESS (medium) */) {
     SKD_FN(1403f7bf0);
-    AllocTagScope1403f7bf0 tag(0x45);
+    AutoMemContext tag(MC_GB_COLLISION);
     bhkCartTether* tether = (bhkCartTether*)(new New1403f7bf0);
     bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50((char*)this, (char*)tether, (char*)table);
     void* replacement;
@@ -333,7 +317,7 @@ void* bhkCartTether::Destruct() {
     SKD_FN(1403f7ee0);
     (*(void**)this) = bhkCartTether_vftable;
     {
-        TagScope_1403f7ee0 t(0x32);  // src: GUESS (medium) RAII guard for the 0x32 tag over the dispatch
+        AutoMemContext t(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) RAII guard for the 0x32 tag over the dispatch
         NiAVObject* sceneObject = this->sceneObject;
         if (sceneObject)
             bhkWorld_RemoveObjects(sceneObject, 1, 1);

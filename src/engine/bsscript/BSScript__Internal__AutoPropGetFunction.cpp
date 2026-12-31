@@ -1,5 +1,6 @@
 // BSScript__Internal__AutoPropGetFunction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__AutoPropGetFunction.h
+#include "mem_context.h"
 #include "types/BSScript__Internal__AutoPropGetFunction.h"
 #include "types/BSScript__ErrorLogger.h"
 #include "types/SkyrimScript__Logger.h"
@@ -36,7 +37,6 @@ struct Opaque_1414d6d60_obj;
 struct Opaque_1414d6b60_noneValue;
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
@@ -77,8 +77,7 @@ long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GU
                                  (unsigned long long*)&((Struct_1414d6b60_propArray_el*)(*propArray))[(this->varIndex + 3ull)]);
         found = true;
     }
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium) restored at exit
-    tls_memContext = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     if (!found) {
         long long frame = *ctx;  // src: GUESS (medium) result frame base
         Opaque_1414d6b60_noneValue* noneValue = (Opaque_1414d6b60_noneValue*)BSScript_GetNoneVariable();  // src: GUESS (medium) None variant
@@ -89,7 +88,6 @@ long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GU
         BSScript_FormatError_9ab10((void*)*ctx, buf, 2, out, 0x400);
         logger->RecordError(out, 2);
     }
-    tls_memContext = savedTag;
     return 0;
 }
 

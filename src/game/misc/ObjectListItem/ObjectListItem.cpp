@@ -1,5 +1,6 @@
 // ObjectListItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ObjectListItem.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/ObjectListItem.h"
 #include <windows.h>
@@ -85,16 +86,6 @@ extern "C" __int64 BGSAIWorldLocationRefRadius_Allocate(__int64* slot, float f);
 extern "C" char DAT_1420a0280[];
 namespace {
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x73;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 
 struct Holder {
     char* p;
@@ -113,16 +104,6 @@ struct Holder {
 }
 extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 namespace {
-struct TagScope_140450f40 {
-    unsigned old;
-    __forceinline TagScope_140450f40(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140450f40() {
-        tls_memContext = old;
-    }
-};
 
 struct HandleGuard {
     char* p;
@@ -201,7 +182,7 @@ extern "C" HandleEntry DAT_1421a4280[];
 // sub_140450e00: TLS-tagged scope; resolves a refcounted object pointer via sub_14017ed00/sub_140448940 with a float score, releasing both refs on exit.
 __int64 ObjectListItem::AllocateLocation(__int64* handleSlot /* src: GUESS (medium) */) {
     SKD_FN(140450e00);
-    TagScope ts;  // src: GUESS (low)
+    AutoMemContext ts(MC_AI_PROCESS);  // src: GUESS (low)
     Holder fallbackRef((char*)*handleSlot);  // src: GUESS (low)
     Holder resolvedRef(0);  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&this->ref, &resolvedRef.p);
@@ -219,7 +200,7 @@ __int64 ObjectListItem::AllocateLocation(__int64* handleSlot /* src: GUESS (medi
 // sub_140450f40  name: ObjectListItem::IsRefAtLocation  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x3 of IAIWorldLocationHandle; the name our header has for it from CommonLib; LE: GetRefOrContainer)
 unsigned int ObjectListItem::IsRefAtLocation(void** fallbackPtr /* src: GUESS (low) */, TESObjectREFR* ctx /* src: GUESS (low) */) {
     SKD_FN(140450f40);
-    TagScope_140450f40 tag(0x73);  // src: GUESS (low)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (low)
     bool result = false;  // src: GUESS (medium)
     TESObjectREFR* actor = nullptr;  // src: GUESS (low)
     HandleGuard ref;  // src: GUESS (medium)

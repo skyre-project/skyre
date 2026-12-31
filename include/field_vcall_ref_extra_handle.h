@@ -1,5 +1,6 @@
 // field_vcall_ref_extra_handle.h -- helpers shared by the bsa8 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "slots.h"
 #include "engine_views.h"  // CountedObject, HandleObject, SpinLockWords
 #include <stddef.h>
@@ -12,15 +13,9 @@ extern "C" char* BaseExtraList_GetExtraByType(void* list, int id);  // 14017e840
 extern "C" void  BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* id, void* outPtr);  // 14017ed00: handle lookup -> ref-counted ptr
 
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768
 
 namespace {
 static __forceinline bool Bit_(unsigned v, int n) { return ((v >> n) & 1) != 0; }
-struct TagScope {
-  unsigned old;
-  explicit TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  ~TagScope() { tls_memContext = old; }
-};
 // intrusive release of a secondary-base refcounted object: rc at obj+0x28 (masked 0x3ff), last ref ->
 // (*(obj+0x20))->vfunc[1](obj+0x20)
 static __forceinline void RelRef(void* obj) {

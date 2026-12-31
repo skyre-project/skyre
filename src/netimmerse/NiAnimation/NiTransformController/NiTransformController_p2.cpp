@@ -1,6 +1,7 @@
 // NiTransformController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTransformController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiTransformController.cpp.
+#include "mem_context.h"
 #include "types/NiSingleInterpController.h"
 #include "types/NiTransformController.h"
 #include "types/MemoryManager.h"
@@ -26,7 +27,7 @@ struct TagScope {
 // static
 NiTransformController* NiTransformController::Create() {
     SKD_FN(140f69fb0);
-    volatile int* tls = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (TLS slot for the tag)
+    volatile int* tls = (volatile int*)&tls_memContext;  // src: GUESS (medium) (TLS slot for the tag)
     TagScope scope(tls);  // src: GUESS (medium) (RAII tag save/restore)
     NiSingleInterpController* p = (NiSingleInterpController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high) (allocation result)
     if (p) {

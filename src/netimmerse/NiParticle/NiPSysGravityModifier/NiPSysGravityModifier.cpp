@@ -1,5 +1,6 @@
 // NiPSysGravityModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysGravityModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiBinaryStream.h"
@@ -47,15 +48,7 @@ struct Struct_140f9d470_cloning {
 };
 static_assert(sizeof(Struct_140f9d470_cloning) == 0x30, "Struct_140f9d470_cloning layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-// Sets the TLS alloc tag for the clone's allocation and restores it on exit.
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct CloneObj {
     char pad[0x60];
@@ -114,7 +107,7 @@ struct TagScope_140f9c680 {
 NiObject* NiPSysGravityModifier::CreateClone(void* aw3__p /* src: GUESS (low) */) {
     SKD_FN(140f9c120);
     NiCloningProcess* cloneContext = (NiCloningProcess*)aw3__p;
-    TagScope tag(0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     NiPSysGravityModifier* mem = (NiPSysGravityModifier*)(CloneObj::operator new(sizeof(CloneObj)));  // src: GUESS (medium)
     NiPSysGravityModifier* clone = (NiPSysGravityModifier*)(mem ? (char*)mem->Construct_140f9d550() : nullptr);  // src: GUESS (medium)
     this->CopyMembers(clone, cloneContext);  // src: GUESS (low)

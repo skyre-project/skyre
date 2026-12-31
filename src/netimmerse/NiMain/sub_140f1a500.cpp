@@ -1,5 +1,6 @@
 // name: BSFixedString::Intern  // src: GUESS (confidence: medium) (looks up string in global hash table under critical section, bumps refcount or allocates header plus)
 // sub_140f1a500: intern string into global string table (0x14331dbe8)
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -43,15 +44,6 @@ extern "C" unsigned int NiTPrimitiveArray_T_AddFirstEmpty_1afd0(void* a, void* p
 extern "C" char* DAT_14331dbe8;
 extern "C" u64 DAT_14331dbe0;
 extern "C" u64 DAT_14331dbd8;
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
@@ -111,7 +103,7 @@ extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
     }
 
     // not found: allocate header (refcount, length) + string copy
-    TagScope guard1(0x3D);  // src: GUESS (medium)
+    AutoMemContext guard1(MC_GB_SYSTEM);  // src: GUESS (medium)
     u64 allocSize = strLen + 0x11;  // src: GUESS (medium)
     if ((allocSize & 7) != 0)
         allocSize += 8 - (allocSize & 7);
@@ -125,7 +117,7 @@ extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
 
     Struct_140f1a500_table2* table2 = (Struct_140f1a500_table2*)g_GetOrCreateSingletonPool_ptr;  // src: GUESS (medium)
     {
-        TagScope guard2(0x3D);  // src: GUESS (medium)
+        AutoMemContext guard2(MC_GB_SYSTEM);  // src: GUESS (medium)
         unsigned secondBucket = ComputeStringHashMod513((char*)table2, strPtr, strLen);  // src: GUESS (medium)
         EnterCriticalSection((LPCRITICAL_SECTION)&table2->lock);
         Struct_140f1a500_slot* slot = &((Struct_140f1a500_slot*)table2)[(u64)secondBucket];  // src: GUESS (medium)

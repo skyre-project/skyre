@@ -1,6 +1,7 @@
 // name: SynchronizedMap::Initialize  // src: GUESS (confidence: medium) (called from the SynchronizedMap constructor; writes count header, allocates and zeroes 16-byte entri)
 // sub_140fc3e90: cloned from sub_14019a6e0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Initialises a count-sized 16-byte-entry table at a1 (count, ptr, TLS slot), zeroing entries.
+#include "mem_context.h"
 #include "types/Struct_140fc3e90.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -20,20 +21,8 @@ struct Struct_140fc3e90_cursor {
 static_assert(sizeof(Struct_140fc3e90_cursor) == 0x10, "Struct_140fc3e90_cursor layout");
 }
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 4;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 extern "C" Struct_140fc3e90* sub_140fc3e90(Struct_140fc3e90* table /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
-    TagScope tag;
+    AutoMemContext tag(MC_CORE_TASK);
     // header: count at +0x00, TLS slot at +0x04, entry ptr at +0x08, reserved at +0x10
     table->unk10 = 0;
     table->unk00 = count;

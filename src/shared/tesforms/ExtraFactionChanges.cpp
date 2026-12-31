@@ -1,5 +1,7 @@
 // ExtraFactionChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraFactionChanges.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ExtraFactionChanges.h"
 #include "types/BSExtraData.h"
 #include <new>
@@ -134,7 +136,6 @@ struct Struct_140185ce0_newEntry {
 };
 static_assert(sizeof(Struct_140185ce0_newEntry) == 0x10, "Struct_140185ce0_newEntry layout");
 }
-extern "C" unsigned long _tls_index;
 // 140ce0a20
 struct AllocFunctorH {
     void* vtbl;
@@ -310,9 +311,9 @@ bool ExtraFactionChanges::HasFactionRankNone(TESFaction* key /* src: GUESS (high
 void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium) */) {
     SKD_FN(140185ce0);
     try {
-        unsigned* tagSlot = (unsigned*)(*(long long*)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8) + 0x768);  // src: GUESS (medium)
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = 0x61;
+        *tagSlot = MC_GAME_EXTRADATA;
         bool sawDst = false;  // src: GUESS (low)
         long long* srcIt = ((int)src->factions.size == 0) ? 0 : (long long*)src->factions.data;  // src: GUESS (medium)
 
@@ -333,7 +334,7 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium
             }
             s64 key = *srcIt;  // src: GUESS (medium)
             if (key != 0) {
-                *tagSlot = 0x61;
+                *tagSlot = MC_GAME_EXTRADATA;
                 bool foundKey = false;  // src: GUESS (low)
                 s64* dstBase = (s64*)&this->factionChanges.data;  // src: GUESS (medium)
                 long long* dstScan = ((int)this->factionChanges.size == 0) ? 0 : (long long*)(*dstBase);  // src: GUESS (medium)
@@ -370,7 +371,7 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium
                     }
                 }
             }
-            *tagSlot = 0x61;
+            *tagSlot = MC_GAME_EXTRADATA;
             srcIt = srcIt + 2;
         }
     } catch (...) { throw; }

@@ -1,6 +1,8 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 11: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiIntegerExtraData.h"
 #include "types/MemoryManager.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -432,7 +434,7 @@ struct ScrapArray {
 namespace {
 struct ArrGuard {
     ScrapArray* a;
-    unsigned int* cnt;
+    unsigned* cnt;
     ~ArrGuard() {
         if (a->data) {
             BSScrapArrayAllocator_Deallocate(a);
@@ -504,16 +506,6 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char unk_14369a810[];
 extern "C" char DAT_1418f6488[];
 extern "C" char DAT_1418f6558[];
-namespace {
-struct TagScope_1405c34b0 {
-    unsigned old;
-    TagScope_1405c34b0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1405c34b0() { tls_memContext = old; }
-};
-}
 extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" int InventoryChanges_GetGoldAmount(InventoryChanges*);  // 140239b70
 extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
@@ -1606,31 +1598,30 @@ unsigned char TESObjectREFR::CheckChildrenLoaded() {
         if (result) {
             bool allChildrenOk = true;  // src: GUESS (medium)
             BSAnimationGraphManager* obj = heldObj;  // src: GUESS (medium)
-            int* tlsFlag = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
-            int savedTlsValue = *tlsFlag;  // src: GUESS (medium)
-            *tlsFlag = 0x3A;  // marks the thread as holding the lock
-            Struct_1405532c0_lockOwner* lockGuard;  // src: GUESS (low)
-            BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&obj->updateLock);
-            for (unsigned int i = 0; i < obj->graphs.size; ++i) {  // src: GUESS (medium)
-                char* child = (char*)&obj->graphs.data;  // src: GUESS (medium)
-                if ((int)obj->graphs.capacity >= 0)
-                    child = (char*)obj->graphs.data;
-                allChildrenOk = this->LoadPartial((TESFile*)(child + (size_t)i * 8)) && allChildrenOk;
-            }
-            Struct_1405532c0_lockOwner* lockOwner = lockGuard;  // src: GUESS (medium)
-            if (lockOwner) {
-                _mm_lfence();
-                if (lockOwner->ownerThread == GetCurrentThreadId()) {
-                    if (lockOwner->lockCount == 1) {
-                        lockOwner->ownerThread = 0;
-                        _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
-                    } else {
-                        _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
+            {
+                AutoMemContext tag(MC_HAVOK_BEHAVIOR);
+                Struct_1405532c0_lockOwner* lockGuard;  // src: GUESS (low)
+                BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&obj->updateLock);
+                for (unsigned int i = 0; i < obj->graphs.size; ++i) {  // src: GUESS (medium)
+                    char* child = (char*)&obj->graphs.data;  // src: GUESS (medium)
+                    if ((int)obj->graphs.capacity >= 0)
+                        child = (char*)obj->graphs.data;
+                    allChildrenOk = this->LoadPartial((TESFile*)(child + (size_t)i * 8)) && allChildrenOk;
+                }
+                Struct_1405532c0_lockOwner* lockOwner = lockGuard;  // src: GUESS (medium)
+                if (lockOwner) {
+                    _mm_lfence();
+                    if (lockOwner->ownerThread == GetCurrentThreadId()) {
+                        if (lockOwner->lockCount == 1) {
+                            lockOwner->ownerThread = 0;
+                            _mm_mfence();
+                            _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
+                        } else {
+                            _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
+                        }
                     }
                 }
             }
-            *tlsFlag = savedTlsValue;
             result = allChildrenOk && BSAnimationGraphManager_Activate(heldObj);
         }
     }
@@ -1640,7 +1631,7 @@ unsigned char TESObjectREFR::CheckChildrenLoaded() {
 // sub_1405c34b0  name: BoundItemEffect factory  // src: GUESS (confidence: medium) (allocates 0xB8 object, runs base ctor, sets vtables)
 BoundItemEffect* TESObjectREFR::sub_1405c34b0(MagicItem* initArg1 /* src: GUESS (low) */, long long* initArg2 /* src: GUESS (low) */) {
     SKD_FN(1405c34b0);
-    TagScope_1405c34b0 tag(0x5F);  // src: GUESS (low) (alloc tag scope for the allocation)
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (low) (alloc tag scope for the allocation)
     BoundItemEffect* effect = (BoundItemEffect*)MemoryManager::Instance().Allocate(0xB8, 0, 0);  // src: GUESS (medium) (allocated BoundItemEffect object)
     if (!effect)
         return nullptr;

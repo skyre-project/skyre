@@ -1,5 +1,6 @@
 // NiPSysFieldAttenuationCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldAttenuationCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
@@ -99,8 +100,7 @@ struct TagScope {
 // sub_140faf7e0: TLS-tagged alloc (0x60) + ctor + vtable store, then sub_140fc0920(a1, obj, a2); returns obj. (src: GUESS (low))
 NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateClone(long long initArg /* src: GUESS (low) */) {
     SKD_FN(140faf7e0);
-    ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    volatile int* tlsSlot = (volatile int*)&tlsBase[g_tls_index]->memContext;  // src: GUESS (medium)
+    volatile int* tlsSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
     int savedSlot = *tlsSlot;  // src: GUESS (medium)
     TlsRestore restore = {tlsSlot, savedSlot};  // src: GUESS (medium)
     *tlsSlot = 0x42;

@@ -1,7 +1,8 @@
 // LEVELED_OBJECT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LEVELED_OBJECT.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/LEVELED_OBJECT.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -27,12 +28,7 @@ __int64 LEVELED_OBJECT::Destruct_1401e8790() {
     SKD_FN(1401e8790);
     LEVELED_OBJECT* self /* src: GUESS (medium) */ = this;
     typedef __int64 (*Fn)(void*, int);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index for this thread's block
-    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) per-thread storage block
-    unsigned* tagSlot = &threadBlock->memContext;  // src: GUESS (medium) tag word inside the thread block
-    unsigned savedTag = *tagSlot;  // src: GUESS (medium) previous tag, restored after the call
-    *tagSlot = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     s64 resultVal = ((Fn)operator_delete_sized)(self->unk10, 0x18);  // src: GUESS (low) call result
-    *tagSlot = savedTag;
     return resultVal;
 }

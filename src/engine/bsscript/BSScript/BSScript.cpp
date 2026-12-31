@@ -1,8 +1,9 @@
 // BSScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/SkyrimScript__Profiler.h"
 #include "types/BSScript__ISavePatcherInterface.h"
 #include "types/SkyrimScript__ObjectBindPolicy.h"
@@ -49,17 +50,6 @@ static_assert(sizeof(Struct_141496e70_refHolder) == 0x8, "Struct_141496e70_refHo
 extern "C" unsigned char BSScript_Internal_VirtualMachine_Initialize(BSScript__Internal__VirtualMachine* a);
 // 1414b01c0
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-namespace {
 struct IAllocatorFunctor {
     void** vptr;
     void* allocator;
@@ -97,7 +87,6 @@ extern "C" unsigned long long DAT_1433d3870;
 extern "C" int DAT_1433d3878;
 extern "C" unsigned long long DAT_1433d3880;
 extern "C" int DAT_1433d3888;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline unsigned long long slen(const char* s) {
@@ -108,12 +97,6 @@ __forceinline unsigned long long slen(const char* s) {
     return i;
 }
 
-struct TagGuard {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagGuard(unsigned* p, unsigned v) : slot(p), old(*p) { *p = v; }
-    __forceinline ~TagGuard() { *slot = old; }
-};
 
 struct FixedStr {
     const char* data;
@@ -169,18 +152,6 @@ struct StrHolder {
     ~StrHolder() { ((void (*)(char** str))BSFixedString_Release)(&str); }
 };
 
-struct TagScope_14149aef0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14149aef0() {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = 0x14;
-    }
-    ~TagScope_14149aef0() {
-        *slot = old;
-    }
-};
 }
 // sub_1414acfb0: Papyrus VM type descriptor -> display name. *a1 is a type tag: values < 0x10 are simple
 // types (0 none, 2 int, 3 float, 4 bool, 5 ... plus 0xc..0xf arrays of the simple types); larger values are a
@@ -367,8 +338,7 @@ struct TmpV6 {
 unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* src: GUESS (medium) */, s64* outB /* src: GUESS (medium) */, SkyrimScript__Logger* logger /* src: GUESS (low) */, BSScript__SimpleAllocMemoryPagePolicy* pagePolicy /* src: GUESS (high) */, SkyrimScript__HandlePolicy* handlePolicy /* src: GUESS (high) */, SkyrimScript__ObjectBindPolicy* bindPolicy /* src: GUESS (high) */, __int64 freezeQuery /* src: GUESS (high) */, __int64 stackCallbacks /* src: GUESS (high) */, SkyrimScript__Profiler* profiler /* src: GUESS (high) */, BSScript__ISavePatcherInterface* savePatcher /* src: GUESS (high) */) {
     SKD_FN(141496e70);
     Struct_141496e70_refHolder* refHolder /* src: GUESS (medium) */ = (Struct_141496e70_refHolder*)refHolder__p;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope tag((unsigned*)&tls->memContext, 0x14);  // src: GUESS (low) RAII save/restore of a TLS slot
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) RAII save/restore of a TLS slot
     unsigned char result = 1;  // src: GUESS (medium)
     // MemoryManager allocation of the shared-ref object
     BSScript__Internal__VirtualMachine* sharedAlloc = (BSScript__Internal__VirtualMachine*)MemoryManager::Instance().Allocate(0x9518, 0, 0);  // src: GUESS (medium)
@@ -427,7 +397,7 @@ void BSScript::FormatError(Struct_14149e920* apStack /* name src: FO4_PDB */, co
     if (!apOut)
         return;
 
-    TagGuard tag(&tls_memContext, 0x14);  // src: GUESS (low) temporary TLS tag while formatting
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) temporary TLS tag while formatting
     FixedStr sevStr;  // src: GUESS (medium) severity label buffer
     BSScript_ErrorLogger_SeverityAsString(aeSeverity, &sevStr.data);
 
@@ -506,7 +476,7 @@ void BSScript::FormatError_14149aef0(const char* part1 /* src: GUESS (low) */, c
         }
     }
     if (Buffer) {
-        TagScope_14149aef0 tag;  // src: GUESS (low)
+        AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
         StrHolder sevStr;  // src: GUESS (low)
         BSScript_ErrorLogger_SeverityAsString(severity, &sevStr.str);
         size_t lenSev = strlen(sevStr.str);  // src: GUESS (low)

@@ -1,6 +1,7 @@
 // TESDataHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESDataHandler.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1401bb570.h"
 #include "types/TESWorldSpace.h"
@@ -171,18 +172,6 @@ __forceinline void ReportCellName(TESFile* file, const CellNameCallback& report)
 typedef unsigned long long undefined8;
 typedef long long longlong;
 extern "C" void TESDataHandler_UnloadCell_bbc80(undefined8 param_1, TESObjectCELL* cell, undefined8 param_3, undefined8 param_4);  // 1401bbc80
-namespace {
-struct TagScope_1401bbbb0 {
-    unsigned old;
-    __forceinline TagScope_1401bbbb0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401bbbb0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" char* TESForm_LookupFormByID(char* self, int hi, unsigned short lo);  // 1401b4b50
 extern "C" char* DAT_1432303b8;
@@ -230,7 +219,7 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 long long* TESDataHandler::NewCell(Opaque_1401bab60_form* form /* src: GUESS (medium) */, unsigned x /* src: GUESS (low) */, unsigned y /* src: GUESS (low) */, TESWorldSpace* owner /* src: GUESS (medium) */) {
     SKD_FN(1401bab60);
     if (owner == 0) return 0;
-    TagScope tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     TESObjectCELL* cell = (TESObjectCELL*)(new Cell());  // src: GUESS (medium)
     // vtable slot 0x198/8 = 51: binds the cell to `form`
     if (form != 0)
@@ -254,7 +243,7 @@ long long* TESDataHandler::NewCell(Opaque_1401bab60_form* form /* src: GUESS (me
 // when full), then fire its post-create hook.  Runs under allocation tag 0x6a.
 long long* TESDataHandler::NewCell(Opaque_1401baca0_form* form /* src: GUESS (medium) */) {
     SKD_FN(1401baca0);
-    TagScope tag(0x6a);  // tag src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_CELL);  // tag src: GUESS (medium)
     Struct_1401baca0_cell* cell = (Struct_1401baca0_cell*)(new Cell_1401baca0());  // src: GUESS (medium)
     ((void (*)(void*, void*))((void**)cell->unk00)[0x198 / 8])(cell, form);
     TESObjectCELL_SetInterior(cell, 1);
@@ -398,7 +387,7 @@ void TESDataHandler::RunCellEditorIDLookUp(Struct_1401bb570* callback /* src: GU
 // Looks up or creates a grid cell at (cellX, cellY) in worldspace a4 under TLS alloc tag 0x6A and sets it via sub_1401bbc80.
 void TESDataHandler::UnloadCell(int16_t cellX /* src: GUESS (medium) */, int16_t cellY /* src: GUESS (medium) */, TESWorldSpace* worldspace /* src: GUESS (medium) */) {
     SKD_FN(1401bbbb0);
-    TagScope_1401bbbb0 scope(0x6A);  // scope tag 0x6A for the cell lookup/create
+    AutoMemContext scope(MC_GAME_CELL);  // scope tag 0x6A for the cell lookup/create
     int y = cellY;  // src: GUESS (medium)
     int x = cellX;  // src: GUESS (medium)
     TESObjectCELL* cell = nullptr;  // src: GUESS (medium)

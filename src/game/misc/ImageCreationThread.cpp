@@ -1,5 +1,6 @@
 // ImageCreationThread: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageCreationThread.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "polymorphic_object.h"
 #include "types/BSTaskThread.h"
@@ -22,7 +23,6 @@ static_assert(sizeof(Struct_14059f130_item) == 0x48, "Struct_14059f130_item layo
 extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(void* p, unsigned int f);  // 14059dbc0
 // same address as the call above; the original passes only `this` here, so the one-argument view of the symbol is used
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long* TextureCreator_ConvertAndUpload(unsigned long long* a1, char* imageRequest);  // 14059cc40
 extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* self);  // 14059e280
@@ -163,8 +163,7 @@ __forceinline void PushItem(char* self /* src: GUESS (high) (owner object, same 
                             char* item /* src: GUESS (high) (payload to enqueue) */) {
     SpinLockGuard guard((volatile unsigned long*)(self + 0xDC));  // src: GUESS (high) (RAII lock over the queue)
     HazardCtx* ctx = (HazardCtx*)SynchronizedQueue_GetThreadInterface_9e280(self + 0xA8);  // src: GUESS (high) (hazard context lookup)
-    unsigned int oldTag = tls_memContext;  // src: GUESS (high) (saved TLS alloc tag, restored at end)
-    tls_memContext = 4;
+    AutoMemContext tag(MC_CORE_TASK);
     unsigned int spins = 0;  // src: GUESS (high) (retry counter before Sleep(1))
     QNode* volatile tailSnap = nullptr;  // src: GUESS (high) (snapshot of queue tail)
     QNode* node = new QNode();  // src: GUESS (high) (node to link in)
@@ -205,7 +204,6 @@ __forceinline void PushItem(char* self /* src: GUESS (high) (owner object, same 
     _mm_mfence();
     *ctx->hp0 = nullptr;
     *ctx->hp1 = nullptr;
-    tls_memContext = oldTag;
 }
 
 }

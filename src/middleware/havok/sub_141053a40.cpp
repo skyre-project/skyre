@@ -1,6 +1,7 @@
 // name: bhkUtilFunctions::ShrinkConvexShape  // src: LE_MAP (?ShrinkConvexShape@bhkUtilFunctions@@YAXAAVbhkShape@@_N@Z, matched by call graph: the one unmatched caller of a matched callee)
 // Locals: an hkArray of 16-byte records and a block queue (0x400-byte pages linked at +0x400, 0x20-byte entries)
 // that is drained with sub_141055010 per entry and its pages returned through sub_140ce3f90. Alloc tag 0x35.
+#include "mem_context.h"
 #include "types/Struct_141054cc0.h"
 #include "types/NiExtraData.h"
 #include "types/hkMemoryAllocator.h"
@@ -59,7 +60,6 @@ struct Struct_141053a40_it {
 static_assert(sizeof(Struct_141053a40_it) == 0x20, "Struct_141053a40_it layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator
 extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3f00
 extern "C" void ScrapHeapAllocator_Dtor(void* a);  // 140ce3f60
@@ -70,11 +70,6 @@ extern "C" void NodeShapePair_dtor(void* self);  // 141055010
 extern "C" void* hkpShapeShrinker_shrinkByConvexRadius(void* shape, void* doneShapes, long long optimize);  // 1410c3b30
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct HkArr {  // hkArray<16-byte record>
     void* data;
@@ -168,7 +163,7 @@ struct Queue {  // rbp-0x40 .. rbp-0x08
 }
 
 extern "C" void sub_141053a40(NiExtraData* self, bool flag) {
-    TagScope tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     HkArr arr;
     hkpShapeShrinker_shrinkByConvexRadius(self->name.data, &arr, (unsigned char)flag);
     if (arr.size != 0) {

@@ -415,10 +415,10 @@ void hkpEntity::deallocateInternalArrays() {
 //   if t <= 0 return 0; otherwise build the damping / correction vectors and push them into the sub-object (vtbl +0xb0/+0xb8, then
 //   +0x80/+0x88) under the owner's read-lock/write-lock guards (owner+0x430); then (always) finish like the fade path
 //   (result 3 if node+0x22 != 0 else fade + result 2; sub_141048380(node,1); stamp node+0x24).
-// Returns 0..3. Compile with -EHs (TagScope 0x24 + lock guards give retail's EH frame).
+// Returns 0..3. Compile with -EHs (AutoMemContext 0x24 + lock guards give retail's EH frame).
 unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
     SKD_FN(140526950);
-    TagScope tag(0x24);
+    AutoMemContext tag(MC_RENDER_WATER);
     unsigned res = 0;
     bhkRigidBody* node = (bhkRigidBody*)(((char*)this) ? ((char*)this->userData) : 0);  // src: GUESS (medium) (bound node pointer stored in userData)
     alignas(16) float bb[8];

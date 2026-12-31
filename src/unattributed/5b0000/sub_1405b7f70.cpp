@@ -1,5 +1,7 @@
 // name: CreateModManagerMenu  // src: GUESS (confidence: medium) (allocates 0x58-byte menu object, calls BSScaleformManager::LoadMovie, stores result in a global, ret)
 // sub_1405b7f70: create ModManager menu object, register it, restore TLS tag word at +0x768.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/IMenu.h"
 #include "types/ModManagerMenu.h"
 #include "types/BSScaleformManager.h"
@@ -39,18 +41,9 @@ extern "C" long RefCountImpl_AddRef(void*);  // 140cf31e0
 extern "C" void MenuControls_RegisterHandler(MenuControls*, MenuEventHandler*);  // 14095f4b0
 extern "C" void ModManagerMenu_BindCodeObject(void*);  // 1405af290
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" ModManagerMenu* sub_1405b7f70() {
     // Set TLS tag word to 0x46 for the scope; the destructor restores the old value.
-    TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     ModManagerMenu* menu;  // src: GUESS (medium)
     ModManagerMenu* alloc = (ModManagerMenu*)((void* (*)(void*, unsigned, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x58, 0);  // src: GUESS (low)
     menu = alloc;

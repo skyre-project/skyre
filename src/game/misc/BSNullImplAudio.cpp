@@ -1,5 +1,7 @@
 // BSNullImplAudio: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNullImplAudio.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSGameSound.h"
 #include "types/MemoryManager.h"
 #include "types/BSNullImplAudio.h"
@@ -20,18 +22,6 @@ struct TagScope {
     int old;
     TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
     ~TagScope() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_140cd6180 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140cd6180(unsigned tagValue /* src: GUESS (medium) */) {
-        slot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        old = *slot;
-        *slot = tagValue;
-    }
-    ~TagScope_140cd6180() { *slot = old; }
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -55,7 +45,7 @@ char BSNullImplAudio::Init() {
 // sub_140cd6180: TLS-tagged (0x2c) MM allocate 0xD8 bytes then init via sub_140cd6a20; restores tag.
 BSNullImplGameSound* BSNullImplAudio::GetGameSound(Opaque_140cd6180_initArg* initArg /* src: GUESS (low) */) {
     SKD_FN(140cd6180);
-    TagScope_140cd6180 tag(0x2c);  // src: GUESS (medium) RAII restore of the TLS tag
+    AutoMemContext tag(MC_AUDIO_SOUND);  // src: GUESS (medium) RAII restore of the TLS tag
     BSNullImplGameSound* allocated = (BSNullImplGameSound*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation result
     if (allocated)
         allocated = allocated->Construct_140cd6a20(initArg);  // src: GUESS (low)
@@ -66,14 +56,11 @@ BSNullImplGameSound* BSNullImplAudio::GetGameSound(Opaque_140cd6180_initArg* ini
 void* BSNullImplAudio::ReleaseGameSound(void* obj /* src: GUESS (low) */) {
     SKD_FN(140cd6230);
     void** tlsSlots = (void**)__readgsqword(0x58);  // src: GUESS (medium) thread-local slot table
-    unsigned* flagSlot = (unsigned*)((char*)tlsSlots[g_tls_index] + 0x768);  // src: GUESS (medium) per-thread flag word
-    unsigned savedFlag = *flagSlot;  // src: GUESS (medium) restored on exit
+    AutoMemContext tag(MC_AUDIO_SOUND);
     // Mark the thread's flag while the object is released; restored below.
-    *flagSlot = 0x2c;
     void* result = tlsSlots;  // src: GUESS (low) returned when no object is given
     if (obj)
         result = ((BSGameSound*)obj)->vecDelDtor_1(1);
-    *flagSlot = savedFlag;
     return result;
 }
 

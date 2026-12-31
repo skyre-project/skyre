@@ -1,6 +1,7 @@
 // BGSTextureSet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTextureSet.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSTextureSet.cpp.
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BGSTextureSet.h"
 #include "types/TESObjectREFR.h"
@@ -72,14 +73,6 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char*, size_t, const char*);
 extern "C" void NiRefObject_dtor_2ddd0(void*);  // 14032ddd0
 namespace {
-struct TagScope_14032d720 {
-    unsigned old;
-    TagScope_14032d720(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14032d720() { tls_memContext = old; }
-};
 struct Base {
     Base() { NiObject_ctor(this); }
     ~Base() { NiRefObject_dtor_2ddd0(this); }
@@ -102,15 +95,6 @@ extern "C" void* BSTextureDB_QueuedHandles_ctor(void*, unsigned, QueuedFile*);  
 extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6850(void*, void*, int, bool, int, bool);  // 140fd6850
 extern "C" void QueuedFile_QueueMe(void*);  // 140fc7a60
 namespace {
-struct TagScopeP {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScopeP(unsigned tagValue /* src: GUESS (high) */) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = tagValue;
-    }
-    __forceinline ~TagScopeP() { *slot = old; }
-};
 struct Helper {
     void* vt;  // src: GUESS (medium)
     char* ref;  // src: GUESS (medium)
@@ -148,17 +132,6 @@ struct TagScope_14032dc60 {
     ~TagScope_14032dc60() { *p = old; }
 };
 }
-namespace {
-struct TagScope_14032d5d0 {
-    unsigned old;
-    __forceinline TagScope_14032d5d0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14032d5d0() {
-        tls_memContext = old;
-    }
-};
-}
 struct TESTexture;
 namespace {
 // Struct_14032da00_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSTextureSet by the code it comes from or goes to, field names from there)
@@ -176,18 +149,6 @@ struct Struct_14032da00_self {
 static_assert(sizeof(Struct_14032da00_self) == 0x88, "Struct_14032da00_self layout");
 }
 extern "C" void* TESTexture_SetTextureName(TESTexture* self, const char* a2) throw(...);  // 1401f3420
-namespace {
-struct TagScope_14032da00 {
-    unsigned old;
-    __forceinline TagScope_14032da00(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14032da00() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_14032d630  name: BGSTextureSet::GetTESTexture  // src: FO4_PDB (BGSTextureSet::GetTESTexture, Diaphora partial match (Local affinity, ratio 0.911), agrees with candidate rank 1)
 // sub_14032d630: address of the 16-byte slot [idx+4] at self+0x10*(idx+4), or null when idx >= 8.
 char* BGSTextureSet::GetTESTexture(int idx) {
@@ -203,7 +164,7 @@ void BGSTextureSet::SetBGSTextureFilename(int slotIndex /* src: GUESS (high) */,
     SKD_FN(14032d680);
     TagScope_14032d680 tag;
     if (slotIndex < 8) {
-        tls_memContext = 0x65;
+        tls_memContext = MC_GAME_FORMS;
         BSFixedString_write((char*)&((Struct_14032d680_textureName_el*)(&this->textures[0].textureName))[(long long)slotIndex], value);
     }
 }
@@ -219,7 +180,7 @@ BSTextureSet* BGSTextureSet::GetAsShaderTextureSet() {
 // Builds a BSShaderTextureSet from the 9 texture-path slots of a source object, prefixing "Data\Textures\".
 BSShaderTextureSet* BGSTextureSet::CreateShaderTextureSet() {
     SKD_FN(14032d720);
-    TagScope_14032d720 tag(0x65);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low)
     TexSet* texSet = new TexSet();  // src: GUESS (medium)
     int slot = 0;  // src: GUESS (high)
     do {
@@ -243,7 +204,7 @@ BSShaderTextureSet* BGSTextureSet::CreateShaderTextureSet() {
 // The helper is finalised (sub_140fc7a60) and released at the end.
 void BGSTextureSet::QueueTextureSet(unsigned id /* src: GUESS (medium) */, QueuedFile* extra /* src: GUESS (medium) */) {
     SKD_FN(14032dad0);
-    TagScopeP tag(0x5f);  // src: GUESS (medium) -- RAII alloc-tag guard
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) -- RAII alloc-tag guard
     Helper h(id, (void*)extra);  // src: GUESS (medium) -- shared lazily built helper
     unsigned* e = (unsigned*)&this->textureFileIDs[0];  // src: GUESS (medium) -- cursor over the 8 entries
     for (unsigned i = 0; i < 8; ++i, e += 3) {  // src: GUESS (high)
@@ -291,7 +252,7 @@ char BGSTextureSet::CreateNullTextureSet() {
 // sub_14032d5d0: sets TLS alloc tag to 0x5F in a scope guard and forwards to sub_140275cd0
 void BGSTextureSet::UnClone3D(TESObjectREFR* ref) {
     SKD_FN(14032d5d0);
-    TagScope_14032d5d0 scope(0x5F);
+    AutoMemContext scope(MC_GAME_EFFECTS);
     this->ClearNodeRecycleList(ref);
 }
 
@@ -340,7 +301,7 @@ const char* BGSTextureSet::GetTexturePath_14032d880(int index /* src: GUESS (hig
 void BGSTextureSet::SetTexturePath_14032da00(int index, const char* str) {
     SKD_FN(14032da00);
     Struct_14032da00_self* self = (Struct_14032da00_self*)this;
-    TagScope_14032da00 scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
     switch (index) {
     case 0:
         TESTexture_SetTextureName((TESTexture*)&self->formFlags, str);

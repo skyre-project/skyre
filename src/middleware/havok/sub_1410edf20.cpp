@@ -1,6 +1,8 @@
 // name: hkLiquidAction::clone  // src: HAVOK_SDK (vtable slot 0x7 of hkLiquidAction, declared by hkpAction: hkpAction* clone(void* newEntities, void* newPhantoms))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410edf20: TLS-tagged hkLiquidAction factory (0x50-byte alloc, ctor sub_140b500c0, copy a1+0x40 into object)
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkLiquidAction.h"
 #include <windows.h>
@@ -42,21 +44,8 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a97500[];
 
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope() {
-        slot = (unsigned int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x31;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" hkLiquidAction* sub_1410edf20(hkLiquidAction* self, Struct_1410edf20_a2* object /* src: GUESS (low) */, Struct_1410edf20_a3* flagRec /* src: GUESS (medium) */) {
-    TagScope tag;
+    AutoMemContext tag(MC_HAVOK_ACTION);
     hkLiquidAction* result = 0;
     if (object->entityCount != 2 || flagRec->isUnsupported) {
         result = 0;

@@ -1,5 +1,6 @@
 // BGSLensFlare: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLensFlare.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/TESForm.h"
@@ -56,7 +57,6 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_14180d480[];
 extern "C" void BSTArray_dtor(clib::BSTArray<void>* array);  // 140262f20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
 struct IAllocatorFunctor;
@@ -76,19 +76,6 @@ struct ScrapBuf {
     }
     __forceinline ~ScrapBuf() {
         MemoryManager_AutoScrapBuffer_dtor(&ptr);
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -116,17 +103,6 @@ struct AllocFunc {
     }
 };
 
-}
-namespace {
-struct TagScope_140262e30 {
-    unsigned old;
-    __forceinline TagScope_140262e30(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140262e30() {
-        tls_memContext = old;
-    }
-};
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -207,7 +183,7 @@ bool BGSLensFlare::Load(TESFile* mod) {
             } else if ((int)recordType == 0x44414D56) {
                 this->LoadVMData(mod);
             } else if ((int)recordType == 0x44494445) {
-                TagScope ts(0x65);
+                AutoMemContext ts(MC_GAME_FORMS);
                 ScrapBuf sb(mod->actualChunkSize, 8);
                 unsigned long long p = sb.ptr;
                 mod->ReadData((void*)p, 0x200u);
@@ -276,7 +252,7 @@ bool BGSLensFlare::Load(TESFile* mod) {
 // Sets TLS allocation tag to 0x65 and initializes the object via sub_1401e60b0 if bit 3 at +0x10 is clear.
 void BGSLensFlare::InitItemImpl() {
     SKD_FN(140262e30);
-    TagScope_140262e30 guard(0x65);
+    AutoMemContext guard(MC_GAME_FORMS);
     unsigned int flags = this->formFlags;
     if (!((unsigned char)(flags >> 3) & 1)) {
         TESForm_SetInitialized((char*)this, (char*)1);

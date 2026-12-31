@@ -1,5 +1,7 @@
 // NiPSysPlanarCollider: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysPlanarCollider.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "ni_math.h"
 #include "ni_particle_info.h"
@@ -151,11 +153,11 @@ struct TagScope {
     TagScope() {
         unsigned idx = g_tls_index;
         tls = *(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-        old = *(unsigned*)(tls + 0x768);
-        *(unsigned*)(tls + 0x768) = 0x42;
+        old = tls_memContext;
+        tls_memContext = MC_GB_PARTICLES;
     }
     ~TagScope() {
-        *(unsigned*)(tls + 0x768) = old;
+        tls_memContext = old;
     }
 };
 }

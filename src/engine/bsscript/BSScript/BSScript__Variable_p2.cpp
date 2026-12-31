@@ -1,6 +1,7 @@
 // BSScript__Variable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Variable.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__Variable.cpp.
+#include "mem_context.h"
 #include "types/BSScript__Variable.h"
 #include "mem_tag_scope_local_tls.h"
 #include "global_names.h"  // global names
@@ -23,7 +24,6 @@ struct Struct_Arr_data_2 {
 extern "C" void BSScript_RefCountedRelease(void* payload);  // 1409c00e0
 extern "C" void BSFixedString_Release(void* payload);  // 140eb1100
 extern "C" void BSScript_Object_ReleaseHeld(void* payload);  // 140383b70
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Variant {
     unsigned long long tag;  // low dword = type, bit 0 distinguishes pointer-tagged forms
@@ -108,8 +108,7 @@ struct ObjRef {
 void BSScript__Variable::Cleanup() {
     SKD_FN(141491a00);
     Variant* variant /* src: GUESS (high) */ = (Variant*)this;
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x14;
+    AutoMemContext contextScope(MC_VM_SYSTEM);
     unsigned typeWord = (unsigned)variant->tag;  // src: GUESS (high)
     if (typeWord - 0xb < 5 || (typeWord >= 0x10 && (variant->tag & 1))) {
         BSScript_RefCountedRelease(&variant->data);
@@ -122,7 +121,6 @@ void BSScript__Variable::Cleanup() {
         }
     }
     variant->data = 0;
-    tls_memContext = savedTag;
 }
 
 // sub_141491b00  name: BSScript::Variable::Assign  // src: LE_MAP (?Assign@Variable@BSScript@@AAEXABV12@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -141,7 +139,7 @@ void BSScript__Variable::Cleanup() {
 void BSScript__Variable::Assign(unsigned long long* src /* src: GUESS (high) */) {
     SKD_FN(141491b00);
     unsigned long long* dst /* src: GUESS (high) */ = (unsigned long long*)this;
-    TagScope scope(0x14);  // src: GUESS (low)
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low)
     BSScript_Variable_Cleanup(dst);
 
     unsigned typeWord = *src;  // src: GUESS (medium)

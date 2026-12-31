@@ -1,3 +1,5 @@
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/TESFaction.h"
 #include "types/BSRandom.h"
@@ -1672,16 +1674,6 @@ extern "C" void NiControllerSequence_Activate(void*, int, int, float, float, lon
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
 extern "C" void bhkNiCollisionObject_ResetSim(void*, bool);  // 14106b550
 namespace {
-struct TagScope_1401da760 {
-  unsigned* slot;
-  unsigned old;
-  TagScope_1401da760(unsigned v) {
-    slot = &tls_memContext;
-    old = *slot;
-    *slot = v;
-  }
-  ~TagScope_1401da760() { *slot = old; }
-};
 struct Pair {
   float f;
   int i;
@@ -1691,13 +1683,6 @@ typedef void (*Reset)(void*, float, int);
 extern "C" void* ExtraDataList_GetInventoryChanges(BaseExtraList* self);  // 140164c20
 extern "C" void* MemoryManager_Allocate_0b9f0(size_t size);  // 14010b9f0
 extern "C" void ExtraDataList_SetOrCreateTyped(long long, void*);  // 140161520
-namespace {
-struct TagScope_14022b2e0 {
-    unsigned old;
-    __forceinline TagScope_14022b2e0(unsigned v) { old = tls_memContext; tls_memContext = v; }
-    __forceinline ~TagScope_14022b2e0() { tls_memContext = old; }
-};
-}
 extern "C" TESForm* ExtraDataList_GetOwner(TESObjectREFR* self);  // 140164570
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
 extern "C" int InventoryEntryData_GetValue(void** p);  // 1402289c0
@@ -1763,11 +1748,6 @@ extern "C" void MemoryManager_AutoScrapBuffer_ctor(char** out, unsigned long lon
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(char** p);  // 140cddfd0
 #define SIG(a, b, c, d) ((unsigned)(a) | ((unsigned)(b) << 8) | ((unsigned)(c) << 16) | ((unsigned)(d) << 24))
 namespace {
-struct TagScope_1402de330 {
-    unsigned old;
-    TagScope_1402de330(unsigned v) { old = tls_memContext; tls_memContext = v; }
-    ~TagScope_1402de330() { tls_memContext = old; }
-};
 struct AutoLock {
     void* l;
     AutoLock(void* p) : l(p) { BSReadWriteLock_LockForWrite(p); }
@@ -1867,14 +1847,6 @@ extern "C" void* FlameProjectile_ctor_ea1a0(void*);  // 1407ea1a0
 extern "C" ConeProjectile* ConeProjectile_ctor_e1630(void*);  // 1407e1630
 extern "C" Projectile* BarrierProjectile_ctor_deaa0(void*);  // 1407deaa0
 extern "C" void* Hazard_ctor_ed880(void*);  // 1407ed880
-namespace {
-struct TagScope_1402e3780 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1402e3780(unsigned tag) : slot(&tls_memContext), old(tls_memContext) { *slot = tag; }
-    ~TagScope_1402e3780() { *slot = old; }
-};
-}
 extern "C" char TESDataHandler_GetClearingData(void*);  // 1401c2280
 extern "C" void BGSSaveLoadGame_RemoveChanges(void*, TESObjectREFR*);  // 140616ee0
 extern "C" long long TESForm_SetDelete(TESForm*, bool);  // 1401e6070
@@ -2139,7 +2111,6 @@ extern "C" long long sub_140fda2d0(void* a, void* b);
 extern "C" void* DAT_14219e5c8;
 extern "C" void* DAT_1431df248;
 extern "C" void* DAT_1431df258;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void ModelLoader_CancelReference(void* mgr, TESObjectREFR* ref);  // 140196070
 extern "C" int Actor_GetCurrentProcessType(void* ref);  // 140675520
 extern "C" void sub_140727b00(char* a, char* b);
@@ -2381,7 +2352,6 @@ extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out); 
 extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(char* self, void* a);  // 14074ad20
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(char* self);  // 14075adf0
 typedef long long (*VF)(...);
-extern "C" long _tls_index;
 extern "C" void TaskQueueInterface_QueueSet3DNull(void* taskQueue, TESObjectREFR* reference);  // 140668a50
 extern "C" void BSTEventSource_SendEvent_fabd0(void* source, void* event);  // 1402fabd0
 extern "C" void TESForm_SetHavokDeath(TESForm*, int);  // 1401e5f50
@@ -3071,7 +3041,7 @@ unsigned char TESObjectREFR::UpdateActivationCollision(char* tagHolder /* src: G
 // else just reset a4 and re-init a3.
 void TESObjectREFR::PlayAnimation_Impl(NiTimeController* ctrl /* src: GUESS (medium) */, char* seqPrimary /* src: GUESS (low) */, char* seqSecondary /* src: GUESS (low) */, bool forceRebind /* src: GUESS (low) */) {
     SKD_FN(1401da760);
-  TagScope_1401da760 tag(0x3f);  // src: GUESS (medium) alloc-tag scope for the whole call
+  AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium) alloc-tag scope for the whole call
   ctrl->flags |= 8;
   if (forceRebind) {
     ExtraDataList_SetRagDollData((char*)&this->extraList, 0);
@@ -3103,12 +3073,12 @@ InventoryChanges* TESObjectREFR::MakeInventoryChanges() {
     if (this != 0 && (containerAddr = (BaseExtraList*)&this->extraList) != 0 &&
         this->GetContainer() != 0 &&
         (record = (InventoryChanges*)ExtraDataList_GetInventoryChanges(containerAddr)) == 0) {
-        TagScope_14022b2e0 outer(0x62);
+        AutoMemContext outer(MC_GAME_INVENTORY);
         InventoryChanges* changes = (InventoryChanges*)MemoryManager_Allocate_0b9f0(0x20);
         InventoryChanges* newChanges = 0;                // src: GUESS (medium)
         if (changes != 0) {
             {
-                TagScope_14022b2e0 inner(0x62);
+                AutoMemContext inner(MC_GAME_INVENTORY);
                 changes->owner = this;
                 clib::BSSimpleList<InventoryEntryData*>* head = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                 clib::BSSimpleList<InventoryEntryData*>* list = 0;
@@ -3441,7 +3411,7 @@ bool TESObjectREFR::Load(TESFile* mod) {
             this->LoadVMData(mod);
             break;
         case SIG('E', 'D', 'I', 'D'): {
-            TagScope_1402de330 tag(0x65);                         // src: GUESS (medium) alloc tag for editor ID
+            AutoMemContext tag(MC_GAME_FORMS);                         // src: GUESS (medium) alloc tag for editor ID
             ScrapBuf buf(mod->actualChunkSize);         // src: GUESS (medium) scratch buffer for editor ID
             char* s = buf.p;                            // src: GUESS (medium) editor ID text
             mod->ReadData(s, 0x200);
@@ -3890,7 +3860,7 @@ long long TESObjectREFR::InitLoadGame(char* buf /* src: GUESS (medium) */) {
 unsigned* TESObjectREFR::CreateReference(unsigned char formType /* src: GUESS (high) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1402e3780);
     unsigned* outHandle /* src: GUESS (high) */ = (unsigned*)this;
-    TagScope_1402e3780 scope(0x67);  // src: GUESS (medium) RAII restore of the TLS allocation tag
+    AutoMemContext scope(MC_GAME_REF);  // src: GUESS (medium) RAII restore of the TLS allocation tag
     TESObjectREFR* obj = 0;  // src: GUESS (high) constructed object, null if alloc failed
     void* tmp;  // src: GUESS (medium) raw allocation passed to the constructor
     *outHandle = 0;
@@ -4065,8 +4035,7 @@ bool TESObjectREFR::IsDecalRef() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectREFR::ApplyDecal() {
     SKD_FN(1402e40c0);
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x23;
+    AutoMemContext tag(MC_RENDER_DECAL);
 
     Struct_1402e40c0_baseForm* baseForm = (Struct_1402e40c0_baseForm*)this->data.objectReference;  // src: GUESS (medium)
     if (baseForm) {
@@ -4249,7 +4218,6 @@ void TESObjectREFR::ApplyDecal() {
             BSTArrayHeapAllocator_dtor(hitRefs);
         }
     }
-    tls_memContext = savedTlsTag;
 }
 
 // sub_1402e4790  name: TESObjectREFR::GetOnLocalMap  // src: COMMONLIB (vtable slot 0x1f: bool GetOnLocalMap() const override)
@@ -4910,22 +4878,19 @@ unsigned int TESObjectREFR::DetachHavok() {
             bhkWorld_RemoveObjects(root3D, 1, 0);
             result = 1;
         }
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-        char* tlsBlock = (char*)tls[g_tls_index];  // src: GUESS (low) per-thread block
-        int* tagSlot = (int*)(tlsBlock + 0x768);  // src: GUESS (low) thread tag slot
-        int savedTag = *tagSlot;  // src: GUESS (medium) saved tag restored below
-        *tagSlot = 0x34;
-        LOADED_REF_DATA* loadedRelease = self->loadedData;  // src: GUESS (low)
-        if (loadedRelease) {
-            NiRefObject* refHeld = (NiRefObject*)loadedRelease->triggerPhantom;  // src: GUESS (medium) refcounted object
-            if (refHeld) {
-                loadedRelease->triggerPhantom = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&refHeld->_refCount, -1) == 1) {
-                    refHeld->DeleteThis();
+        {
+            AutoMemContext tag(MC_HAVOK_PHANTOM);
+            LOADED_REF_DATA* loadedRelease = self->loadedData;  // src: GUESS (low)
+            if (loadedRelease) {
+                NiRefObject* refHeld = (NiRefObject*)loadedRelease->triggerPhantom;  // src: GUESS (medium) refcounted object
+                if (refHeld) {
+                    loadedRelease->triggerPhantom = 0;
+                    if (_InterlockedExchangeAdd((volatile long*)&refHeld->_refCount, -1) == 1) {
+                        refHeld->DeleteThis();
+                    }
                 }
             }
         }
-        *tagSlot = savedTag;
         TESBoundObject* baseForm2 = self->data.objectReference;  // src: GUESS (medium) base object
         if (baseForm2 && self->parentCell && (char)baseForm2->formType == 0x10) {
             volatile Struct_1402e9340_holder* holder = (Struct_1402e9340_holder*)refr;  // src: GUESS (medium) local ref whose address is taken
@@ -5715,8 +5680,7 @@ __forceinline void RemoveLight(TESObjectREFR* ref) {
 
 // Tells the listeners of the active animation graph that it goes away.
 __forceinline void SendGraphDeleting(BSAnimationGraphManager* manager, TESObjectREFR* ref) {
-    const unsigned int oldTag = tls_memContext;
-    tls_memContext = kGraphEventTag;
+    AutoMemContext contextScope(MC_HAVOK_BEHAVIOR);
     {
         spinlock::ScopedUnlock guard = {nullptr};
         BSAutoLock_BSSpinLock_ctor((void**)&guard.lock, &manager->updateLock);
@@ -5739,7 +5703,6 @@ __forceinline void SendGraphDeleting(BSAnimationGraphManager* manager, TESObject
             }
         }
     }
-    tls_memContext = oldTag;
 }
 
 __forceinline void DropAnimationGraphs(TESObjectREFR* ref) {
@@ -5973,7 +5936,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
     unsigned tagSave;
     if (isBoxPhantom) {
       tagSave = tls_memContext;
-      tls_memContext = 0x35;
+      tls_memContext = MC_HAVOK_SHAPE;
       NiNode* cellNode = TESObjectCELL_Get3D(cell);
       waterNode = nullptr;
       if (cellNode && cellNode->children.size > 2)
@@ -6079,18 +6042,18 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
           }
         }
         sub_140526720(waterShape, actionArray);
-        unsigned savedTag = tls_memContext;
-        tls_memContext = 0x45;
-        bhkNiCollisionObject* collisionWrap = nullptr;
-        void* rawCollision = MemoryManager_Allocate_0b9f0(0x28);
-        if (rawCollision) {
-          bhkNiCollisionObject_ctor_6ae10(rawCollision, waterNode);
-          *(void**)rawCollision = vtbl_141828518;
-          collisionWrap = (bhkNiCollisionObject*)rawCollision;
+        {
+            AutoMemContext tag(MC_GB_COLLISION);
+            bhkNiCollisionObject* collisionWrap = nullptr;
+            void* rawCollision = MemoryManager_Allocate_0b9f0(0x28);
+            if (rawCollision) {
+              bhkNiCollisionObject_ctor_6ae10(rawCollision, waterNode);
+              *(void**)rawCollision = vtbl_141828518;
+              collisionWrap = (bhkNiCollisionObject*)rawCollision;
+            }
+            *(unsigned short*)&collisionWrap->flags &= 0xff7f;
+            collisionWrap->SetBody((bhkSimpleShapePhantom*)body);
         }
-        *(unsigned short*)&collisionWrap->flags &= 0xff7f;
-        collisionWrap->SetBody((bhkSimpleShapePhantom*)body);
-        tls_memContext = savedTag;
         FreeArr((int*)&((Struct_1402ebd20_c*)c)->entryCount, (int*)&((Struct_1402ebd20_c*)c)->capacity, (void*)((Struct_1402ebd20_c*)c)->entries);
       }
       tls_memContext = tagSave;
@@ -6113,7 +6076,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
       {
         NiNode* rootNode = TESObjectREFR_Get3D2(this);
         unsigned outerTag = tls_memContext;
-        tls_memContext = 0x35;
+        tls_memContext = MC_HAVOK_SHAPE;
         Struct_1402ebd20_v50* placeableWater = (Struct_1402ebd20_v50*)hkAlloc(0x70);
         placeableWater->refCount = 0x1ffff;
         placeableWater->unk10 = 0;
@@ -6171,7 +6134,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         cinfo.collisionFilterInfo = 0x2000b;
         cinfo.hk.collisionFilterInfo = 0x2000b;
         unsigned previousTag = tls_memContext;
-        tls_memContext = 0x33;
+        tls_memContext = MC_HAVOK_RIGIDBODY;
         Struct_1402ebd20_v62* rigidBody = (Struct_1402ebd20_v62*)MemoryManager_Allocate_0b9f0(0x40);
         if (rigidBody)
           rigidBody = (Struct_1402ebd20_v62*)bhkRigidBody_ctor_f7c40(rigidBody, &cinfo);
@@ -6183,7 +6146,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         tls_memContext = previousTag;
         hkReferencedObject_RemoveReference(shape);
         unsigned entryTag = tls_memContext;
-        tls_memContext = 0x45;
+        tls_memContext = MC_GB_COLLISION;
         bhkNiCollisionObject* waterCollision = nullptr;
         void* rawCollision = MemoryManager_Allocate_0b9f0(0x28);
         if (rawCollision) {
@@ -6206,12 +6169,10 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
     if (body) {
       Struct_1402ebd20_v66* xFlags = (Struct_1402ebd20_v66*)waterNode->GetExtraData((long long*)BSXFlags_TagS);
       if (!xFlags) {
-        unsigned priorTag = tls_memContext;
-        tls_memContext = 0x3e;
+        AutoMemContext tag(MC_GB_EXTRADATA);
         void* m = MemoryManager_Allocate_0b9f0(0x20);
         xFlags = (Struct_1402ebd20_v66*)(m ? (char*)BSXFlags_ctor_d2ec0(m) : nullptr);
         NiObjectNET_AddExtraData_ead40(waterNode, xFlags);
-        tls_memContext = priorTag;
       }
       xFlags->flags |= 2u;
       this->GetOrCreateHavokLink((bhkWorldObject*)body, waterNode);
@@ -6914,7 +6875,6 @@ constexpr unsigned int kUnk21Flag = 1u << 21;
 constexpr unsigned short kInteriorCellFlag = 1;     // TESObjectCELL::cellFlags
 constexpr unsigned char kCellAttached = 7;          // TESObjectCELL::cellState
 constexpr unsigned int kPositionChange = 8;         // AddChange
-constexpr unsigned int kUnk67AllocationTag = 0x67;
 constexpr unsigned char kActorCharacter = 0x3E;     // form type
 
 // Flags of a Havok collision object. src: COMMUNITY (nifxml: bhkCOFlags)
@@ -7041,7 +7001,7 @@ __forceinline bool CanAttachTo(const SpaceMove& move, TESObjectCELL* cell) {
 
 // Returns true if it stays in the same cell.
 __forceinline bool MoveToInterior(SpaceMove& move, TESObjectCELL* interior) {
-    TagScope_1402de330 tag(kUnk67AllocationTag);
+    AutoMemContext tag(MC_GAME_REF);
     const bool isSameCell = move.oldCell == interior;
     if (!isSameCell) {
         move.leavesHavokWorld = true;

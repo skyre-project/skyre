@@ -1,6 +1,7 @@
 // Explosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Explosion.cpp.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/bhkShape.h"
 #include "types/hkMemoryAllocator.h"
@@ -266,7 +267,6 @@ extern "C" int DAT_1433378e0;
 extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct SphereParam {
@@ -544,13 +544,12 @@ void Explosion::InitHavok() {
             }
             cinfo.collisionFilterInfo = (systemGroup << 16) | 0x2D;
 
-            unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-            unsigned oldTag1 = *tlsSlot;  // src: GUESS (medium)
-            *tlsSlot = 0x35;
+            {
+                AutoMemContext tag(MC_HAVOK_SHAPE);
 
-            bhkSphereShape_local* sphere = new bhkSphereShape_local(this->radius);  // src: GUESS (medium)
-            cinfo.shape = sphere->hkpShape;
-            *tlsSlot = oldTag1;
+                bhkSphereShape_local* sphere = new bhkSphereShape_local(this->radius);  // src: GUESS (medium)
+                cinfo.shape = sphere->hkpShape;
+            }
 
             float scale = kFloat_0p0142875;  // src: GUESS (medium)
             if (this->Get3D2()) {
@@ -587,8 +586,7 @@ void Explosion::InitHavok() {
 
             sub_1407ea080(cinfo.transform);
 
-            unsigned oldTag2 = *tlsSlot;  // src: GUESS (medium)
-            *tlsSlot = 0x34;
+            AutoMemContext tag(MC_HAVOK_PHANTOM);
 
             bhkSimpleShapePhantom* phantom = new bhkSimpleShapePhantom(&cinfo);  // src: GUESS (medium)
 
@@ -607,7 +605,6 @@ void Explosion::InitHavok() {
             bhkWorld* world = this->parentCell->GetbhkWorld();  // src: GUESS (medium)
             ((void (*)(bhkSimpleShapePhantom*, void*))((const bhkSerializable_vtbl*)vtable)->MoveToWorld)(curPhantom, world);
 
-            *tlsSlot = oldTag2;
         }
     }
 

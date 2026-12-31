@@ -1,6 +1,7 @@
 // name: BSThreadLocalPool::Init  // src: GUESS (confidence: low) (allocates count×16-byte entries via MemoryManager, zeroes them, stores TlsAlloc slot in header)
 // sub_14019a5f0: cloned from sub_14019a6e0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Initialises a count-sized 16-byte-entry table at a1 (count, ptr, TLS slot), zeroing entries.
+#include "mem_context.h"
 #include "types/Struct_14019a5f0.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -32,20 +33,8 @@ static_assert(sizeof(Struct_14019a5f0_table) == 0x18, "Struct_14019a5f0_table la
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 4;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 extern "C" Struct_14019a5f0* sub_14019a5f0(Struct_14019a5f0* table /* src: GUESS (medium) */, unsigned count /* src: GUESS (high) */) {
-    TagScope tag;  // src: GUESS (low)
+    AutoMemContext tag(MC_CORE_TASK);  // src: GUESS (low)
     // header: entry count at +0x10 is zeroed before allocation
     table->slotCount = 0;
     table->slotCapacity = count;

@@ -1,5 +1,6 @@
 // BGSProcedureFlightGrab: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFlightGrab.h
+#include "mem_context.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
 #include "polymorphic_object.h"
@@ -185,7 +186,6 @@ extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" char* DAT_1431e7768;
 extern "C" char DAT_143350988[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObj {
@@ -297,20 +297,6 @@ struct HandleGuard_14046de80 {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -623,9 +609,7 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                 }
 
                 if (shouldInstantiate) {
-                    unsigned* tagSlot = &tls_memContext;
-                    unsigned oldTag = *tagSlot;
-                    *tagSlot = 0x4E;
+                    AutoMemContext tag(MC_NM_PATH);
 
                     BGSAIOperationsMeter_LogPathing(BGSAIOperationsMeter_pInstance);
 
@@ -674,7 +658,6 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                         ((PolymorphicObject*)procObj)->DeletingDtor(1);
                     }
 
-                    *tagSlot = oldTag;
                 }
             }
         }
@@ -732,7 +715,7 @@ void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (lo
         }
 
         if (needNew) {
-            TagScope ts(0x4E);
+            AutoMemContext ts(MC_NM_PATH);
             RefObj_14046de80* newObj = (RefObj_14046de80*)new NewPkgObj();  // src: GUESS (medium)
             SmartPtr spNew(newObj);
 

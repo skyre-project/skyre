@@ -1,5 +1,6 @@
 // NiBlendPoint3Interpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendPoint3Interpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiInterpolator.h"
 #include <stddef.h>
@@ -14,7 +15,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a568a0[];
 extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
@@ -22,16 +22,6 @@ extern "C" float DAT_1420cf2c8;
 extern "C" long long NiBlendInterpolator_CopyMembers(char* self, char* a2, char* a3);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiBlendPoint3Interpolator_140f73a00 {
     void* vftable;
@@ -119,7 +109,7 @@ struct TagScope_140f73c80 {
 // NiBlendPoint3Interpolator::CreateClone (sub_140f73a00)
 void* NiBlendPoint3Interpolator::CreateClone(char* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140f73a00);
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiBlendPoint3Interpolator_140f73a00* clone = new NiBlendPoint3Interpolator_140f73a00();  // src: GUESS (high)
     NiBlendInterpolator_CopyMembers((char*)this, (char*)clone, cloningProcess);
     // copy the four trailing fields (+0x48..+0x54, i.e. x, y, z, valid) that the base clone does not handle

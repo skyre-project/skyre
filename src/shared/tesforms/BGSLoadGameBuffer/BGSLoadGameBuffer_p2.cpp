@@ -1,8 +1,9 @@
 // BGSLoadGameBuffer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLoadGameBuffer.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSLoadGameBuffer.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "skd_ints.h"
 #include "types/Struct_140637950.h"
 #include "types/NiBinaryStream.h"
@@ -31,34 +32,11 @@ static_assert(sizeof(Struct_140637c30_dataPtr) == 0x8, "Struct_140637c30_dataPtr
 struct BSStringPool__Entry;
 extern "C" int NiBinaryStream_Read(NiBinaryStream* self, long long a2, long long a3);  // 140614170
 extern "C" unsigned long long* BGSSaveLoadScrapBuffer_AllocateBuffer(char* owner, unsigned int allocSize);  // 140638080
-namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void ScrapHeap_Deallocate(char* heap, uint64_t p);  // 140cdfc60
 struct Tag3 {
     unsigned char c[3];
 };
 extern "C" int BGSNumericIDIndex_func(Tag3*);  // 140632cc0
-namespace {
-struct TagScope_140637b30 {
-    unsigned* p;  // src: GUESS (low) (pointer to the global alloc tag)
-    unsigned old;  // src: GUESS (low) (previous tag value, restored on exit)
-    TagScope_140637b30(unsigned v /* src: GUESS (low) (new tag value) */) {
-        p = &tls_memContext;
-        old = *p;
-        *p = v;
-    }
-    ~TagScope_140637b30() { *p = old; }
-};
-}
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_MoveAssign(void*, void*);  // 140eb1250
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
@@ -71,17 +49,6 @@ struct FixedStr {
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-namespace {
-struct TagScope_140637d20 {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope_140637d20(unsigned int* s, unsigned int v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_140637d20() { *slot = old; }
-};
-}
 extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" float Float16ToFloat32(unsigned short half_bits);  // 140fde8b0
 
@@ -91,7 +58,7 @@ void BGSLoadGameBuffer::Load(NiBinaryStream* stream /* src: GUESS (low) */) {
     SKD_FN(1406378a0);
     NiBinaryStream_Read(stream, (long long)&this->bufferSize, 4);
     unsigned int count = this->bufferSize;  // src: GUESS (medium)
-    TagScope scope(0x5B);  // src: GUESS (medium) -- RAII restore of the TLS allocation tag
+    AutoMemContext scope(MC_GAME_SAVELOAD);  // src: GUESS (medium) -- RAII restore of the TLS allocation tag
     this->bufferSize = count;
     BGSSaveLoadScrapBuffer_AllocateBuffer((char*)&this->buffer, count);
     unsigned int ioCount = 1;  // src: GUESS (low) -- in/out count passed by pointer to the stream read
@@ -108,7 +75,7 @@ void BGSLoadGameBuffer::Load(NiBinaryStream* stream /* src: GUESS (low) */) {
 // sub_140637950: resizes buffer at +0x8 to a3 and streams data under TLS tag 0x5B
 void BGSLoadGameBuffer::Load(Struct_140637950* stream /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */) {
     SKD_FN(140637950);
-    TagScope scope(0x5B);  // src: GUESS (medium) RAII TLS allocation tag for the load
+    AutoMemContext scope(MC_GAME_SAVELOAD);  // src: GUESS (medium) RAII TLS allocation tag for the load
     this->bufferSize = size;
     BGSSaveLoadScrapBuffer_AllocateBuffer((char*)&this->buffer, size);
     unsigned int bytesRequested = 1;  // src: GUESS (low) in/out count passed to stream read
@@ -176,7 +143,7 @@ char* BGSLoadGameBuffer::ReadString(char* out /* src: GUESS (medium) (written as
     if (len == 0) {
         if (out) *out = 0;
     } else {
-        TagScope_140637b30 scope(0x5b);  // src: GUESS (medium) (alloc tag scope for MemoryManager)
+        AutoMemContext scope(MC_GAME_SAVELOAD);  // src: GUESS (medium) (alloc tag scope for MemoryManager)
         if (!out) {
             unsigned long long n = (unsigned)len + 1;  // src: GUESS (high) (len plus NUL)
             out = (char*)MemoryManager::Instance().Allocate(n, 0, 0);  // MemoryManager::GetThreadScrapHeap
@@ -200,14 +167,11 @@ void BGSLoadGameBuffer::LoadStringA_140637c30(void* out /* src: GUESS (high) */)
     this->bufferPosition = cursor + 2;
     char strBuf[0x400];  // src: GUESS (high)
     if (strLen != 0) {
-        unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *allocTag;  // src: GUESS (medium)
-        *allocTag = 0x5b;
+        AutoMemContext tag(MC_GAME_SAVELOAD);
         unsigned copyLen = strLen;  // src: GUESS (medium)
         memcpy(strBuf, (void*)((unsigned long long)this->bufferPosition + (unsigned long long)this->buffer), copyLen);
         this->bufferPosition += copyLen;
         strBuf[strLen] = 0;
-        *allocTag = savedTag;
     } else {
         strBuf[0] = 0;
     }
@@ -226,10 +190,8 @@ void BGSLoadGameBuffer::LoadStringA_140637d20(char** dst /* src: GUESS (medium) 
     char buf[1024];  // src: GUESS (medium)
     char* name;  // src: GUESS (medium)
     if (len) {
-        unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
         // scoped flag at tls+0x768 is set for the duration of the copy, then restored
-        TagScope_140637d20 tagScope((unsigned int*)&tls->memContext, 0x5B);  // src: GUESS (medium)
+        AutoMemContext tagScope(MC_GAME_SAVELOAD);  // src: GUESS (medium)
         crt_memcpy(buf, (char*)this->buffer + this->bufferPosition, len);
         this->bufferPosition += len;
         buf[len] = 0;

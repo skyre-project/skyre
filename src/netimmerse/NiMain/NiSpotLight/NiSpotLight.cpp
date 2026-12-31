@@ -1,5 +1,6 @@
 // NiSpotLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSpotLight.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiPointLight.h"
@@ -22,21 +23,10 @@ struct Struct_140f16370_pObject {
 };
 static_assert(sizeof(Struct_140f16370_pObject) == 0x168, "Struct_140f16370_pObject layout");
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void* vtbl_141a4e6d8[];
 extern "C" unsigned int NiPointLight_CopyMembers(NiPointLight* self, char* pDest, void* kCloning);  // 140efe1a0
 extern "C" NiPointLight* NiPointLight_ctor(char* self);  // 140efe4e0
 namespace {
-
-struct TagScope {
-    unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiSpotLight_140f16000 {
     char pad[0x168];
@@ -64,21 +54,12 @@ extern "C" void NiPointLight_UpdateWorldData(void*, long long);  // 140efe520
 extern "C" void NiLight_dtor_ed1f0(void** a);  // 140eed1f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_140f163e0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f163e0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f163e0() { *slot = old; }
-};
-}
-
 // sub_140f16000  name: NiSpotLight::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a4e6d8 (RTTI NiSpotLight) = NiPointLight::CreateClone in include/RE/N/NiPointLight.h)
 // NiSpotLight::CreateClone
 NiObject* NiSpotLight::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140f16000);
     NiSpotLight* self /* src: GUESS (medium) */ = this;
-    TagScope scope(0x3D);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_SYSTEM);  // src: GUESS (medium)
     NiSpotLight_140f16000* clone = new NiSpotLight_140f16000();  // src: GUESS (medium)
     NiSpotLight* dst = (NiSpotLight*)clone;  // src: GUESS (medium)
     NiPointLight_CopyMembers(self, (char*)dst, cloningProcess);
@@ -190,7 +171,7 @@ NiSpotLight* NiSpotLight::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 // static
 NiSpotLight* NiSpotLight::Create() {
     SKD_FN(140f163e0);
-    TagScope_140f163e0 g(&tls_memContext, 0x3d);  // src: GUESS (medium) (RAII restore of the alloc tag)
+    AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (medium) (RAII restore of the alloc tag)
     NiSpotLight* light = (NiSpotLight*)MemoryManager::Instance().Allocate(0x168, 0, 0);  // src: GUESS (medium) (newly allocated light)
     if (light) {
         light->NiPointLight::Construct_140efe4e0();

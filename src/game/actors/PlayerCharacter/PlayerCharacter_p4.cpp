@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/BGSSaveLoadManager.h"
 #include "polymorphic_object.h"
@@ -307,17 +308,6 @@ struct RefGuard_1406ae5c0 {
             ((PolymorphicObject*)p)->DeletingDtor(1);
         }
     }
-};
-
-struct TagScope_1406ae5c0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1406ae5c0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1406ae5c0() { *slot = old; }
 };
 
 struct LockGuard {
@@ -1715,7 +1705,7 @@ bool PlayerCharacter::ComputeCurrentMovementType(unsigned* outValue /* src: GUES
             Struct_1406ae5c0_refObj* refObj = (Struct_1406ae5c0_refObj*)graphManager.p;  // src: GUESS (medium)
             {
                 // Table lookup runs under the recursive lock with tag 0x3a set.
-                TagScope_1406ae5c0 tag(0x3A);  // src: GUESS (medium)
+                AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium)
                 LockGuard lock((volatile unsigned long*)&refObj->lock);  // src: GUESS (medium)
                 unsigned slotIndex = refObj->slotIndex;  // src: GUESS (medium)
                 if (slotIndex < refObj->size) {

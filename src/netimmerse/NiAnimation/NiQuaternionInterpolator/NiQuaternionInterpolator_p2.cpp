@@ -1,13 +1,14 @@
 // NiQuaternionInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiQuaternionInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiQuaternionInterpolator.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiRotData.h"
 #include "types/NiQuaternionInterpolator.h"
 #include <windows.h>
 #include <intrin.h>
 #include <emmintrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiKeyBasedInterpolator.h"
 #include <string.h>
@@ -19,15 +20,6 @@ struct MemoryManager;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141a5ad80[];
 extern "C" char DAT_14331ec90[];
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140f85490  name: NiQuaternionInterpolator::CopyMembers  // src: FO4_PDB (NiQuaternionInterpolator::CopyMembers, obj order: same position between paired neighbours, sim 0.78)
 __int64 NiQuaternionInterpolator::CopyMembers(NiQuaternionInterpolator* dst /* src: GUESS (high) copy destination */, __int64 baseArg /* src: GUESS (low) forwarded unchanged to the base copy */) {
     SKD_FN(140f85490);
@@ -71,8 +63,7 @@ __int64 NiQuaternionInterpolator::SetPoseValue(void* value__p) {
 // static
 NiQuaternionInterpolator* NiQuaternionInterpolator::Create() {
     SKD_FN(140f85db0);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&base->memContext, 0x3f);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium)
     NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x38ULL, 0u, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f6e9c0();  // src: GUESS (low)

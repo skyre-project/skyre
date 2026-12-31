@@ -1,5 +1,6 @@
 // name: hkConstraintCinfo::LoadMotor  // src: GUESS (confidence: medium) (reads the motor's kind from the stream, makes a position, velocity or spring motor and lets it read its values)
 // locals: src: GUESS (confidence: medium) (named from their use)
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -47,8 +48,7 @@ struct TagGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream* stream) {
     (void)unusedArg;
-    char** slots = (char**)__readgsqword(0x58);
-    int* tagSlot = (int*)(slots[g_tls_index] + 0x768);
+    int* tagSlot = (int*)&tls_memContext;
     TagGuard guard(tagSlot);
     unsigned char motorType = 0;
     long long curP;

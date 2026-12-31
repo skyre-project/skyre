@@ -5,6 +5,7 @@
 // capacity word is negative) into a scrap array, then writes element a2 to *a3 when in range.
 // Returns whether the index was valid.
 extern "C" char vtbl_1417efb40[];
+#include "mem_context.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -41,7 +42,6 @@ struct SFunc {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (was an
 }
 
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct LockGuard {
@@ -81,9 +81,7 @@ extern "C" char sub_140765b90(s64* owner /* src: GUESS (medium) */, unsigned ind
     }
     Struct_140765b90_table* table = (Struct_140765b90_table*)(*owner);  // src: GUESS (medium)
     if (table) {
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned oldTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x3A;
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         {
             LockGuard guard((long long)table + 0xA0);  // src: GUESS (medium) (RAII lock over table+0xA0 for this scope)
             for (unsigned i = 0; i < table->graphCount; ++i) {  // src: GUESS (medium)
@@ -102,7 +100,6 @@ extern "C" char sub_140765b90(s64* owner /* src: GUESS (medium) */, unsigned ind
                 }
             }
         }
-        *tlsTag = oldTag;
     }
     long long data = scrap.ptrs[1];  // src: GUESS (medium)
     if (index < arrHeader[0]) {

@@ -1,5 +1,7 @@
 // name: DialogueMenuUtils::ShowDialogueTopicList  // src: LE_MAP (matched by reading the code, confidence: high: sends the showList message with a bool to the dialogue menu; LE map name and signature)
 // sub_14098e4e0: sets TLS tag 0x46 around allocate/init/dispatch sequence, restores on exit.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include <intrin.h>
@@ -27,8 +29,8 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 
 namespace {
 struct TagScope {
-    int* p;
-    int old;
+    unsigned* p;
+    unsigned old;
     ~TagScope() { *p = old; }
 };
 }
@@ -36,12 +38,10 @@ struct TagScope {
 // sub_1401b47f0 is UIMessageQueue::AddMessage (known name, comment only)
 extern "C" void sub_14098e4e0(char flag /* src: GUESS (low) */) {
     TagScope tag;  // src: GUESS (medium)
-    unsigned int slotIndex = g_tls_index;  // src: GUESS (high)
-    char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)(tlsBlock[slotIndex] + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     tag.p = tagSlot;
     tag.old = *tagSlot;
-    *tagSlot = 0x46;
+    *tagSlot = MC_UI_SYSTEM;
     // allocate and initialise the message, then queue it
     IUIMessageData* msg = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
     BSFixedString_assign_b11e0(&((Struct_14098e4e0_msg*)msg)->eventName, &g_pInterfaceStrings->showList);

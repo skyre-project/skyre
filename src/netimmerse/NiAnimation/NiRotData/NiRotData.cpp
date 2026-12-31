@@ -1,5 +1,6 @@
 // NiRotData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiRotData.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiRotData.h"
@@ -9,7 +10,6 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "types/MemoryManager.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include "global_names.h"  // global names
 struct NiObject;
@@ -36,16 +36,8 @@ struct StreamReader {
     unsigned int (*read)(StreamReader*, void*, unsigned int, int*, unsigned int);
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 // 140edcbc0
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, void*, void*, float, float);
 extern "C" int DAT_14369a278;
 namespace {
@@ -170,7 +162,7 @@ void NiRotData::LoadBinary(NiStream* loadStream /* src: GUESS (medium) */) {
 NiRotData* NiRotData::CreateObject() {
     SKD_FN(140f86840);
     try {
-        TagScope scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiRotData* rotData = (NiRotData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (0x28-byte block with NiRotData field layout)
         if (rotData) {
             NiObject_ctor(rotData);  // src: GUESS (low)
@@ -202,8 +194,7 @@ long long NiRotData::GuaranteeKeysAtStartAndEnd(float timeBegin /* src: GUESS (l
 // static
 NiObject* NiRotData::Create() {
     SKD_FN(140f86c30);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // per-thread memory tag block
-    TagScope_140f86c30 tag((unsigned*)&base->memContext);
+    TagScope_140f86c30 tag((unsigned*)&tls_memContext);
     NiRotData* result;  // src: GUESS (medium)
     NiRotData* allocated = (NiRotData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     result = allocated;

@@ -1,6 +1,7 @@
 // name: GarbageCollector::PopLastRef  // src: GUESS (confidence: medium) (pops last NiPointer, releases it, shrinks storage when empty)
 // Pops the last NiPointer of the BSTArray at self+8 (data +8, capacity +0x10, size +0x18) under alloc-tag 0x3a,
 // releasing it; when the array becomes empty, shrinks its storage via the heap-allocator functor. Returns 1 if popped.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
 #include "types/NiRefObject.h"
@@ -20,17 +21,8 @@ extern "C" void BSTArrayBase_MoveItems(void* sizeField, void* data, int idx, int
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* sizeField, void* functor, unsigned int cap, unsigned int req, int elemSize);  // 140ce0c10
 extern "C" char DAT_1417e16e8[];
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Arr {
     void** data;
     unsigned cap;
@@ -47,7 +39,7 @@ struct Functor {
 
 extern "C" unsigned long long sub_14064f3d0(Struct_14064f3d0_self* self) {
     if (self->itemCount) {
-        TagScope allocTag(0x3a);  // src: GUESS (high) (alloc-tag 0x3a set for the scope)
+        AutoMemContext allocTag(MC_HAVOK_BEHAVIOR);  // src: GUESS (high) (alloc-tag 0x3a set for the scope)
         unsigned lastIdx = self->itemCount - 1;  // src: GUESS (high) (index of last element)
         Arr* arr = (Arr*)&self->items;  // src: GUESS (high) (BSTArray at self+8)
         unsigned count = 1;  // src: GUESS (medium) (number of elements to move)

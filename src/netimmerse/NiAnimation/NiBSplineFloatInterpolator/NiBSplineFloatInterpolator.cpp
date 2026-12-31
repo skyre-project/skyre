@@ -1,5 +1,6 @@
 // NiBSplineFloatInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineFloatInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -12,17 +13,11 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a58560[];
 extern "C" void* NiBSplineInterpolator_CopyMembers(char* self, char* a2, void* kCloning);  // 140f97450
 extern "C" void* NiBSplineInterpolator_ctor(void* self, void* a2, void* a3);  // 140f97aa0
 // NiBSplineInterpolator::NiBSplineInterpolator
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct NiBSplineFloatInterpolator_140f7a330 {
     void* vftable;
@@ -59,14 +54,6 @@ struct NiBSplineData;
 struct NiBSplineInterpolator;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope_140f7a8f0 {
-    unsigned old;
-    TagScope_140f7a8f0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f7a8f0() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x38];
     static void* operator new(size_t n) {
@@ -86,7 +73,7 @@ struct Obj {
 // NiBSplineFloatInterpolator::CreateClone (sub_140f7a330)
 NiObject* NiBSplineFloatInterpolator::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7a330);
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiBSplineFloatInterpolator_140f7a330* clone = new NiBSplineFloatInterpolator_140f7a330();  // src: GUESS (medium)
     NiBSplineInterpolator_CopyMembers((char*)this, (char*)clone, kCloning);  // base-state copy via NiBSplineInterpolator::CopyMembers; src: GUESS (low)
     clone->field30 = *(uint32_t*)&this->floatValue;
@@ -221,6 +208,6 @@ unsigned int NiBSplineFloatInterpolator::GetDegree_140f7a870(unsigned short chan
 // static
 void* NiBSplineFloatInterpolator::Create() {
     SKD_FN(140f7a8f0);
-    TagScope_140f7a8f0 g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }

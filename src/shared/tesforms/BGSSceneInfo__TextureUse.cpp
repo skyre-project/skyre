@@ -1,24 +1,14 @@
 // BGSSceneInfo__TextureUse: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSceneInfo__TextureUse.h
+#include "mem_context.h"
 #include "types/BGSSceneInfo__TextureUse.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1418021e0[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 struct Opaque_140215ec0_a2;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long* sub_1402165f0();
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HashNode {
     HashNode* next;
@@ -66,7 +56,7 @@ int BGSSceneInfo__TextureUse::sub_140215ec0(void* a2__p) {
     SKD_FN(140215ec0);
     Opaque_140215ec0_a2* textureKey = (Opaque_140215ec0_a2*)a2__p;
     (void)((void*)this);
-    TagScope scope(0x59);
+    AutoMemContext scope(MC_GAME_SYSTEM);
     if (textureKey) {
         HashTable* tbl = (HashTable*)sub_1402165f0();
         uint32_t idx = tbl->Hash(textureKey);

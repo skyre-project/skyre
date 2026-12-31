@@ -1,4 +1,5 @@
 // name: DialogueMenuUtils::HideDialogueText  // src: LE_MAP (?HideDialogueText@DialogueMenuUtils@@YAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.1, 5.1 above the next one)
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include <intrin.h>
@@ -23,9 +24,7 @@ struct TagScope {
 }
 
 extern "C" void sub_14098e3a0() {
-    char** tlsSlots = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    TagScope tagGuard((int*)(tlsSlots[tlsIndex] + 0x768));  // src: GUESS (medium)
+    TagScope tagGuard((int*)&tls_memContext);  // src: GUESS (medium)
     IUIMessageData* obj = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (low)
     BSFixedString_assign_b11e0((char**)((long long)obj + 0x18), &g_pInterfaceStrings->hideText);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->dialogueMenu, 0, obj);

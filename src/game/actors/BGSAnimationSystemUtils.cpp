@@ -1,5 +1,6 @@
 // BGSAnimationSystemUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAnimationSystemUtils.h
+#include "mem_context.h"
 #include "types/BGSAnimationSystemUtils.h"
 #include "types/IAnimationClipLoaderSingleton.h"
 #include <intrin.h>
@@ -74,18 +75,7 @@ extern "C" char* DAT_143267370;
 extern "C" char* DAT_1431e0b30;
 extern "C" AnimationFileManagerSingleton DAT_143252840;
 extern "C" char* DAT_14325bb90;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 // Opaque_1407d7ac0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407d7ac0_self;
 extern "C" void sub_1407d7aa0(char* a);
@@ -142,7 +132,7 @@ struct StreamHold {
 void BGSAnimationSystemUtils::InitSDM() {
     SKD_FN(1407d9890);
     // Allocation tag 0x3A is active for every singleton constructed below; restored on exit.
-    TagScope guard(0x3a);
+    AutoMemContext guard(MC_HAVOK_BEHAVIOR);
 
     if (!g_BGSAnimationSystemUtils_InitSDM_ptr_2)
         g_BGSAnimationSystemUtils_InitSDM_ptr_2 = sub_1407d7a80(g_BGSAnimationSystemUtils_InitSDM_data_2);
@@ -217,7 +207,7 @@ void BGSAnimationSystemUtils::InitSDM() {
 void BGSAnimationSystemUtils::KillSDM() {
     SKD_FN(1407d9aa0);
     // Allocation tag 0x3a is active for the releases below; restored on exit.
-    TagScope guard(0x3a);
+    AutoMemContext guard(MC_HAVOK_BEHAVIOR);
 
     // Pattern: call the release with the global's value if set, then clear the global.
     char* release = g_BGSAnimationSystemUtils_InitSDM_ptr_2;

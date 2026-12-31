@@ -1,6 +1,7 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
+#include "mem_context.h"
 #include "types/ProcessLists.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -117,14 +118,14 @@ void TES::Destruct_14019f8d0() {
     FLD<void*>(self, 0x68) = vtbl_1417f3ec8;
     unsigned* tls = &tls_memContext;
     unsigned saved = *tls;
-    *tls = 0x59;
+    *tls = MC_GAME_SYSTEM;
     if (((ProcessLists*)ProcessLists_pInstance)->runMovement != 0) ProcessLists_ToggleMovement(ProcessLists_pInstance);
     if (((ProcessLists*)ProcessLists_pInstance)->runAnimations != 0) ProcessLists_ToggleAnimation(ProcessLists_pInstance);
     ResetParticleUpdates();
     BSRangeNode_pVisibilityChangedCB = 0;
     TESDataHandler_SetClearingData(g_pTESDataHandler, 1);
     unsigned exteriorTag = *tls;
-    *tls = 0xc;
+    *tls = MC_FILE_RESOURCE;
     ExteriorCellLoader_Release();
     *tls = exteriorTag;
 
@@ -229,7 +230,7 @@ void TES::Destruct_14019f8d0() {
     BSTreeManager_RemoveAllTrees(BSTSingletonSDMBase_QInstancePtr_pinstanceS);
 
     unsigned portalTag = *tls;
-    *tls = 0x5f;
+    *tls = MC_GAME_EFFECTS;
     char* node = FLD<char*>(self, 0x290);
     while (node != 0) {
         char* nxt = FLD<char*>(node, 0x10);
@@ -276,7 +277,7 @@ void TES::Destruct_14019f8d0() {
     ReleaseGlobalRefObject_b1050();
     TESDataHandler_ClearData(g_pTESDataHandler);
     unsigned waterTag = *tls;
-    *tls = 0x24;
+    *tls = MC_RENDER_WATER;
     if (TESWaterSystem_pInstance != 0) {
         sub_1405297d0(TESWaterSystem_pInstance);
         TESWaterSystem_pInstance = 0;
@@ -302,7 +303,7 @@ void TES::Destruct_14019f8d0() {
     SetCurrentThreadFlag(g_pGarbageCollector, 0);
     IOManager_Pause(pIOManager);
     unsigned modelTag = *tls;
-    *tls = 0xc;
+    *tls = MC_FILE_RESOURCE;
     if (ModelLoader_pInstance != 0) {
         ModelLoader_dtor(ModelLoader_pInstance);
         ModelLoader_pInstance = 0;

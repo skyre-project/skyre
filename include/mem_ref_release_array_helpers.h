@@ -1,5 +1,6 @@
 // mem_ref_release_array_helpers.h -- helpers shared by the bsa43 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include <stddef.h>
@@ -10,7 +11,6 @@
 // raw field access at a byte offset (retail layouts are reconstructed from the disassembly)
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {
@@ -19,11 +19,6 @@ static __forceinline void* MMAlloc(unsigned long long size) {
 static __forceinline void MMFree(void* p) {
   MemoryManager::Instance().Deallocate(p, 0);
 }
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 }
 
 // BSTSmartPointer<TESObjectREFR>-style ref holder: the BSHandleRefObject sub-object sits at

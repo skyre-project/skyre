@@ -1,5 +1,6 @@
 // BSResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource.h
+#include "mem_context.h"
 #include "types/BSResource.h"
 #include "types/BSResource__Location.h"
 #include <string.h>
@@ -72,16 +73,6 @@ extern "C" char DAT_1420cecb8[];
 extern "C" int DAT_14369a278;
 extern "C" void InitBSResourceLocationGlobal(void);  // 1417b1be0
 // module TLS +0x768
-namespace {
-struct TagScope_140ece650 {
-    unsigned old;
-    explicit TagScope_140ece650(unsigned v /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140ece650() { tls_memContext = old; }
-};
-}
 extern "C" long long BSResource_RegisterPathHash(void* pool /* src: GUESS (low) */, long long key /* src: GUESS (low) */) throw(...);  // 140ed0f10
 namespace {
 // Struct_140ece7f0_globalState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -193,14 +184,6 @@ extern "C" int BSResourceRegistry_Dispatch(void* registry, void* pair);  // 140e
 extern "C" void BSArchiveReader_dtor(void* arc);  // 140ec6230
 // BSResource::Location vftable
 namespace {
-struct TagScope_140ecf2e0 {
-    unsigned old;
-    TagScope_140ecf2e0(unsigned v /* src: GUESS (high) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140ecf2e0() { tls_memContext = old; }
-};
 
 struct Tree {
     void** vptr;
@@ -489,7 +472,7 @@ void** BSResource::GetLocationRoot(void*** outTable /* src: GUESS (medium) */, c
 // static
 long long BSResource::RegisterGlobalPath(long long path /* src: GUESS (low) */) {
     SKD_FN(140ece650);
-    TagScope_140ece650 tagScope(8);  // src: GUESS (high)
+    AutoMemContext tagScope(MC_FILE_SYSTEM);  // src: GUESS (high)
     return BSResource_RegisterPathHash(g_pBSResource_Location_6, path);
 }
 
@@ -663,7 +646,7 @@ void BSResource::RegisterArchive(const char* path /* src: GUESS (high) */, void*
     SKD_FN(140ecf2e0);
     Listener* cb /* src: GUESS (medium) */ = (Listener*)cb__p;
     if (path && *path) {
-        TagScope_140ecf2e0 tag(8);  // src: GUESS (medium) allocation-tag scope 8 for the whole archive load
+        AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium) allocation-tag scope 8 for the whole archive load
         Tree tree(pathTree);  // src: GUESS (medium) temporary LocationTree guarding the open
         char tmp[16];  // src: GUESS (medium) scratch buffer passed to sub_140ed3eb0
         void* arc = new Archive(path, &tree);  // src: GUESS (high)

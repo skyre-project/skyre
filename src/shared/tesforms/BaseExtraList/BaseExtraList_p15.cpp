@@ -12,7 +12,7 @@
 // modification counters and flushes this thread's lookup cache if it belongs to this list.
 void BaseExtraList::RemoveAllDefault(bool destroy) {
     SKD_FN(140156bc0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ++GlobalStateCounter;
     ++h4_tlsExtraEpoch;
     if (((char*)this) == h4_tlsExtraCacheList) {

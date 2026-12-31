@@ -1,5 +1,6 @@
 // bhkOrientHingedBodyAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkOrientHingedBodyAction.h
+#include "mem_context.h"
 #include "types/hkReferencedObject.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
@@ -62,23 +63,12 @@ struct TagScope {
 };
 }
 extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self) throw(...);  // 141090bb0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141865328;
 extern "C" void* vtbl_1418654c8;
 extern "C" void* vtbl_141a91230;
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
-struct TagScope_1410c0310 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1410c0310(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1410c0310() {
-        *slot = old;
-    }
-};
 
 struct OrientHingedBodyAction {
     void* vftable;
@@ -103,16 +93,6 @@ struct OrientHingedBodyAction {
 };
 }
 typedef unsigned long long u64;
-namespace {
-struct TagScope_1410c0570 {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1410c0570() {
-        old = tls_memContext;
-        tls_memContext = 0x31;
-    }
-    __forceinline ~TagScope_1410c0570() { tls_memContext = old; }
-};
-}
 extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
 extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
@@ -203,7 +183,7 @@ void bhkOrientHingedBodyAction::Destruct() {
 // sub_1410c0310: allocates and registers a bhkOrientHingedBodyAction
 void* bhkOrientHingedBodyAction::Create(void* extra /* src: GUESS (low) */) {
     SKD_FN(1410c0310);
-    TagScope_1410c0310 scope(0x31);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (medium)
     OrientHingedBodyAction* obj = new OrientHingedBodyAction();  // src: GUESS (medium)
     SpinLock_Acquire();  // SpinLock::Acquire
     // vf33 is untyped in the header, so the call is cast at the call site
@@ -216,7 +196,7 @@ void* bhkOrientHingedBodyAction::Create(void* extra /* src: GUESS (low) */) {
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
 void bhkOrientHingedBodyAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
     SKD_FN(1410c0570);
-    TagScope_1410c0570 scope;  // src: GUESS (high)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (high)
     if (doFree) {
         u64 p = (u64)this->serializable;  // src: GUESS (medium)
         if (p) {

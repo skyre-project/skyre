@@ -1,5 +1,6 @@
 // NiControllerManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiControllerManager.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiAVObjectPaletteEntry.h"
 #include "types/NiDefaultAVObjectPalette.h"
@@ -321,7 +322,7 @@ long long NiControllerManager::SetAllGraphsFloatVar(float x /* src: GUESS (mediu
 // sub_140f4f100: clone-object init; TLS tag scope, pool alloc, per-slot vfunc copy, refcounted swap at +0xC0
 NiObject* NiControllerManager::CreateClone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140f4f100);
-    TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (low)
+    TagScope tag((int*)&tls_memContext);  // src: GUESS (low)
     NiControllerManager* mem = (NiControllerManager*)MemoryManager::Instance().Allocate(0xC8u, 0, 0);  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (high)
     NiControllerManager* clone;  // src: GUESS (medium)

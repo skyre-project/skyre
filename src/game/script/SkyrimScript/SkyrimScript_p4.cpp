@@ -35,6 +35,6 @@ constexpr Native kNatives[] = {
 void SkyrimScript::BindBGSRefAliasToScript(void* vm__p) {
     SKD_FN(140a1b7d0);
     VirtualMachine** vm = (VirtualMachine**)vm__p;
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     BindNatives(vm, "ReferenceAlias", false, kNatives);
 }

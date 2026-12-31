@@ -13,7 +13,7 @@ extern "C" bool ExtraDataList_IsCopyableExtra(void* list /* src: GUESS (high) */
 void BaseExtraList::RemoveExtraDataIf(bool destroy /* src: GUESS (high) */) {
     SKD_FN(140157590);
     WriteGuard guard((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (high)
-    TagScope tag(0x61);  // src: GUESS (high)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (high)
     BSExtraData* entry = ListHead((char*)this);  // src: GUESS (high)
     BSExtraData* prev = 0;  // src: GUESS (high)
     ExtraCacheTouch((char*)this);

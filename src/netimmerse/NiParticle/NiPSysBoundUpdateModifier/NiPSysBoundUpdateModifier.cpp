@@ -1,5 +1,6 @@
 // NiPSysBoundUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysBoundUpdateModifier.h
+#include "mem_context.h"
 #include "engine_views.h"
 #include "types/NiBound.h"
 #include "types/NiParticleSystem.h"
@@ -98,30 +99,10 @@ struct Obj {
 }
 struct MemoryManager;
 // 140cde250
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 struct NiPSysModifier;
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier*);  // 140fa12b0
 extern "C" char vtbl_141a62008[];
 namespace {
-struct TagScope_140fa8d80 {
-    unsigned old;
-    TagScope_140fa8d80(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140fa8d80() { tls_memContext = old; }
-};
 struct Obj_140fa8d80 {
     char d[0x40];
     static void* operator new(size_t n) {
@@ -417,7 +398,7 @@ long long NiPSysBoundUpdateModifier::CopyMembers_140fa7d70(NiPSysModifier* pkDes
 // static
 NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::CreateObject() {
     SKD_FN(140fa7f20);
-    TagScope tag(0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     NiPSysBoundUpdateModifier* obj = (NiPSysBoundUpdateModifier*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
     NiPSysBoundUpdateModifier* result;  // src: GUESS (high)
     if (obj) {
@@ -437,6 +418,6 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::CreateObject() {
 // static
 void* NiPSysBoundUpdateModifier::Create() {
     SKD_FN(140fa8d80);
-    TagScope_140fa8d80 g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj_140fa8d80;
 }

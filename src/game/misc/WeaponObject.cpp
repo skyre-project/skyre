@@ -1,6 +1,6 @@
 // WeaponObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/WeaponObject.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/WeaponObject.h"
 #include "types/bhkBlendCollisionObject.h"
@@ -29,24 +29,8 @@ struct TagScope {
 }
 extern "C" char vtbl_141a82a78[];
 struct NiAVObject;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* self, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void bhkBlendCollisionObject_dtor_8cdb0(void* a);  // 14108cdb0
-namespace {
-struct TagScope_14107fb20 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14107fb20(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_14107fb20() {
-        *slot = old;
-    }
-};
-}
 extern "C" void WeaponObject_Init(void* self, int a2, void* a3, NiNode* a4, long long source, char a6);  // 1410809a0
 extern "C" void operator_delete_sized(void* aw1, unsigned long long size);  // 1415a743c
 namespace {
@@ -63,13 +47,10 @@ struct WeaponObject_141080ce0 : Base {
 
     __forceinline ~WeaponObject_141080ce0() {
         *reinterpret_cast<void**>(this) = vtbl_141a82a78;
-        unsigned int* slot = &tls_memContext;
-        unsigned int old = *slot;
+        AutoMemContext tag(MC_GB_COLLISION);
         // Temporarily set the TLS tag while the held object is released.
-        *slot = 0x45;
         if (unk10)
             bhkWorld_RemoveObjects((NiAVObject*)unk10, 1, 1);
-        *slot = old;
     }
 };
 static_assert(__builtin_offsetof(WeaponObject_141080ce0, unk10) == 0x10, "WeaponObject_141080ce0 layout");
@@ -197,8 +178,7 @@ extern "C" void NiQuaternion_FromRotation(void* quaternion, const void* rotation
 // sub_14107fa10: TLS-tagged allocate+construct WeaponObject (0x48 bytes), then sub_14108ca00(a1, obj, a2); returns obj.
 void* WeaponObject::WeaponObject::CreateClone(NiCloningProcess* initParam /* src: GUESS (low) */) {
     SKD_FN(14107fa10);
-    ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((int*)&threadLocals->memContext, 0x45);  // src: GUESS (low) (TLS slot tag, restored on scope exit)
+    TagScope tag((int*)&tls_memContext, 0x45);  // src: GUESS (low) (TLS slot tag, restored on scope exit)
     void* weapon = MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (weapon) {
         bhkBlendCollisionObject_ctor_8cd10((bhkBlendCollisionObject*)weapon);  // constructs the object in place
@@ -226,7 +206,7 @@ void WeaponObject::Destruct() {
     *(void**)this = vtbl_141a82a78;
     {
         // Tag allocations made while the child object is torn down.
-        TagScope_14107fb20 scope(0x45);
+        AutoMemContext scope(MC_GB_COLLISION);
         NiNode* child = (NiNode*)this->sceneObject;  // src: GUESS (medium)
         if (child) {
             bhkWorld_RemoveObjects(child, 1, 1);

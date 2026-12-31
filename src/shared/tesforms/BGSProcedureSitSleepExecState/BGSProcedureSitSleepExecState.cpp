@@ -1,5 +1,6 @@
 // BGSProcedureSitSleepExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSitSleepExecState.h
+#include "mem_context.h"
 #include "types/AutoRegisterCreator.h"
 #include "types/ActorState.h"
 #include "polymorphic_object.h"
@@ -54,9 +55,6 @@ struct Struct_IntrusivePtr_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
 }
 
 // Opaque_140486810_manager: an object the code only passes on; src: SHAPE (class not known)
@@ -186,7 +184,6 @@ extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" float DAT_14209f9e0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct HandleRef {
@@ -216,17 +213,6 @@ struct IntrusivePtr {
                 ((PolymorphicObject*)p)->DeletingDtor(1);
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -271,17 +257,6 @@ struct RefGuard {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
-    }
-};
-
-struct TagScope_140487600 {
-    unsigned old;
-    __forceinline TagScope_140487600(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140487600() {
-        tls_memContext = old;
     }
 };
 
@@ -675,7 +650,7 @@ void BGSProcedureSitSleepExecState::ProcessLow(char*** ctx /* src: GUESS (low) *
             if (target && TESObjectREFR_IsFurniture_ffa40((char*)target /* src: GUESS (low) */) && !this->pathRequest) {
                 float maxDist = fAIMarkerDestinationRadius;  // src: GUESS (low)
                 if (target->GetDistanceSqFromReference(actor, false, false) > maxDist * maxDist /* src: GUESS (low) */) {
-                    TagScope tlsScope(0x4E);  // src: GUESS (low)
+                    AutoMemContext tlsScope(MC_NM_PATH);  // src: GUESS (low)
                     if (Actor_CanFly(actor /* src: GUESS (low) */) && TESObjectREFR_IsFurniture_ffa60((char*)target /* src: GUESS (low) */)) {
                         actor->SetFlyState(2, 0, 0);  // src: GUESS (low)
                         Struct_1404871b0_newNode* newNode = (Struct_1404871b0_newNode*)(new Alloc148());  // src: GUESS (low)
@@ -773,7 +748,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(void*** context) {
     unsigned int target = wantedHandle;
     AIProcess_SetFurniture((char*)process, (char*)actor, (char*)&target);
     const bool hasEntryPoint = AIProcess_CalculateFurnitureEntryPointandAnimation((long long)process, (long long*)actor);
-    const TagScope_140487600 tag(0x4E);
+    const AutoMemContext tag(MC_NM_PATH);
     union {
         float value;
         int bits;

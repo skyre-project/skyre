@@ -1,5 +1,6 @@
 // BSScript__BoundScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__BoundScript.h
+#include "mem_context.h"
 #include "types/BSScript__BoundScript.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_141498a40.h"
@@ -7,7 +8,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/ScrapHeap.h"
 #include "types/VariantBufferDescriptor.h"
 #include "skd_ints.h"
@@ -43,16 +43,8 @@ struct Struct_141497ef0_packed {
 };
 static_assert(sizeof(Struct_141497ef0_packed) == 0x20, "Struct_141497ef0_packed layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSScript_BoundScript_ctor(void* mem, void* name, int type, unsigned int count, void* items);  // 141498a40
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 struct VariantBufferDescriptor;
 namespace {
 // Struct_141498000_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -290,7 +282,7 @@ extern "C" void _invalid_parameter_noinfo(void);
 void BSScript__BoundScript::Create(volatile long** slot /* src: GUESS (medium) */, void* name /* src: GUESS (medium) */, int type /* src: GUESS (medium) */, void* packed__p) {
     SKD_FN(141497ef0);
     Struct_141497ef0_packed* packed /* src: GUESS (medium) */ = (Struct_141497ef0_packed*)packed__p;
-    TagScope tag(0x18);  // src: GUESS (medium)  tag scope for allocations made here
+    AutoMemContext tag(MC_VM_BINDING);  // src: GUESS (medium)  tag scope for allocations made here
     unsigned int count = packed->byteSize >> 3;  // src: GUESS (high)  entry count from packed header
     Struct_141498a40* mem = (Struct_141498a40*)MemoryManager::Instance().Allocate(0x20ULL * count + 0x18, 0, false);  // src: GUESS (high)  header + 32-byte entries
     volatile long* obj = nullptr;  // src: GUESS (high)  refcounted result
@@ -312,8 +304,7 @@ void BSScript__BoundScript::Create(volatile long** slot /* src: GUESS (medium) *
 // static
 int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, int flags /* src: GUESS (low) */, clib::BSTScatterTable* srcArray /* src: GUESS (medium) */) {
     SKD_FN(141498000);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread base indexed by TLS slot)
-    volatile int* tlsTag = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
+    volatile int* tlsTag = (volatile int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_141498000 scope(tlsTag);  // src: GUESS (medium) (RAII guard restoring the tag on exit)
 
     unsigned entryCount = srcArray->capacity - srcArray->free;  // src: GUESS (medium)
@@ -367,7 +358,7 @@ int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUES
 void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium) */, void* table__p) {
     SKD_FN(1414981d0);
     Struct_1414981d0_table* table /* src: GUESS (medium) */ = (Struct_1414981d0_table*)table__p;
-    TagScope tag(0x18);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_BINDING);  // src: GUESS (low)
     // count = byte size at +0x10 / 8 (one 8-byte entry per item)
     unsigned int count = table->propertyCount >> 3;  // src: GUESS (medium)
     // one-time init guard for the memory manager
@@ -426,7 +417,7 @@ long long BSScript__BoundScript::MergeWithParent(void* dst__p, void* input__p, v
 void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (medium) */, void* table__p) {
     SKD_FN(1414983b0);
     Struct_1414983b0_table* table /* src: GUESS (medium) */ = (Struct_1414983b0_table*)table__p;
-    TagScope outerTag(0x18);
+    AutoMemContext outerTag(MC_VM_BINDING);
     unsigned int initialCapacity /* src: GUESS (medium) */ = table->flags >> 3;
 
     ScrapArray scrap;
@@ -472,7 +463,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
 
     int tableType /* src: GUESS (medium) */ = (int)(rawFlags << 29) >> 29;
     {
-        TagScope innerTag(0x18);
+        AutoMemContext innerTag(MC_VM_BINDING);
         unsigned int finalCount /* src: GUESS (medium) */ = entryCount;
         Opaque_1414983b0_memBlock* memBlock /* src: GUESS (medium) */ = (Opaque_1414983b0_memBlock*)MemoryManager::Instance().Allocate(0x20ULL * finalCount + 0x18, 0, false);
         volatile long* newTable /* src: GUESS (medium) */ = nullptr;

@@ -1,6 +1,7 @@
 // name: SynchronizedQueue<TextureCreator::createTask*>::SynchronizedQueue  // src: EXE (RTTI ?$SynchronizedQueue@PEAUcreateTask@TextureCreator; stores vtbl_1418f2d48 as its own vptr)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // SynchronizedQueue<TextureCreator::createTask*> in-place ctor: vtable, TLS tag guard, three MM allocations.
+#include "mem_context.h"
 #include "types/SynchronizedQueue.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -28,8 +29,7 @@ struct TagScope {
 extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUESS (medium) */, unsigned int tableSize /* src: GUESS (medium) */, int maxCount /* src: GUESS (medium) */) {
     *(void**)self = SynchronizedQueue_TextureCreator_createTask_Ptr_vftable;
     *(unsigned long long*)&self->queueLock = 0;
-    char* tls = (char*)__readgsqword(0x58);
-    int* p = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);
+    int* p = (int*)&tls_memContext;
     TagScope ts(p);
     self->itemCount = 0;
     void** node = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);

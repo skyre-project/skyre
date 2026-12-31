@@ -84,7 +84,7 @@ struct Loader {
 }
 
 extern "C" bool sub_140be9e90(Loader* self, int arg) {
-    TagScope tag(0x3a);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     Handle out;
     out.p = nullptr;
     if (self->idCount) {

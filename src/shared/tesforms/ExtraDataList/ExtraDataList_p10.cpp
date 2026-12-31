@@ -1,6 +1,8 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ExtraGhost.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -22,17 +24,7 @@ extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long
 extern "C" char* ExtraGhost_ctor_81580(char* a, char* b);  // 140181580
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520
-extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct LockScope {
     char* lock;
@@ -70,14 +62,6 @@ static_assert(sizeof(Struct_140161dd0_newNode) == 0x18, "Struct_140161dd0_newNod
 }
 extern "C" char vtbl_1417e9d18[];
 namespace {
-struct TagScope_140161dd0 {
-    unsigned old;
-    TagScope_140161dd0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140161dd0() { tls_memContext = old; }
-};
 struct AutoLock {
     void* p;
     explicit AutoLock(void* l) : p(l) { ((void (*)(void* lock))BSReadWriteLock_LockForWrite)(l); }
@@ -94,14 +78,6 @@ extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 1401
 extern "C" void* ExtraDistantData_ctor(char* self);  // 140182920
 extern "C" void* ExtraDistantData_UpdateFromLand(char* a, TESObjectLAND* b, Opaque_140162550_arg2* c);  // 140182950
 // module TLS +0x768
-namespace {
-struct TagScope_140162550 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140162550(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140162550() { *slot = old; }
-};
-}
 extern "C" void BaseExtraList_RemoveExtraByType(long long self, unsigned long long param_2) throw(...);  // 14017f8b0
 namespace {
 struct LockGuard {
@@ -136,15 +112,6 @@ extern "C" void MenuTopic_FillResponseList(void* obj, void* a, void* b, void* c,
 extern "C" void* ExtraDataList_Add(char* self, BSExtraData* arg);  // 14017e0e0
 extern "C" void* vtbl_1417ea178;
 namespace {
-struct TagScope_140164010 {
-    unsigned int old;
-    __forceinline TagScope_140164010(unsigned int tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140164010() {
-        tls_memContext = old;
-    }
-};
 
 struct LockScope_140164010 {
     char* lock;
@@ -183,20 +150,11 @@ struct Struct_140164150_alloc {
 static_assert(sizeof(Struct_140164150_alloc) == 0x14, "Struct_140164150_alloc layout");
 }
 extern "C" char DAT_1417e9ab8[];
-namespace {
-struct TagScope_140164150 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140164150(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140164150() { *slot = old; }
-};
-}
-
 // sub_140160400  name: ExtraDataList::SetGhost  // src: LE_MAP (?SetGhost@ExtraDataList@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140160400: ExtraDataList set/create extra data 0x1F
 void ExtraDataList::SetGhost(bool val /* src: GUESS (medium) */) {
     SKD_FN(140160400);
-    TagScope tag(0x61);  // src: GUESS (low) -- tag value saved and restored around the call
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) -- tag value saved and restored around the call
     // Hold the write lock stored at +0x18 while the list is edited.
     LockScope lock((char*)&this->_lock);  // src: GUESS (medium)
 
@@ -233,7 +191,7 @@ void ExtraDataList::SetPackageExtraIndex(unsigned int formId /* src: GUESS (medi
 // and registering it (sub_14017e0e0) if absent.
 void ExtraDataList::SetLevelItemExtra(unsigned short payload /* src: GUESS (medium) */) {
     SKD_FN(140161dd0);
-    TagScope_140161dd0 tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     AutoLock lock(&this->_lock);  // list lock lives at +0x18
     ExtraLeveledItem* node = (ExtraLeveledItem*)((BSExtraData * (*)(void* self, int type)) BaseExtraList_GetExtraByType)(this, 0x2e);
     if (node == 0) {
@@ -279,7 +237,7 @@ void ExtraDataList::SetPackageExtraActionComplete(unsigned char bits /* src: GUE
 void* ExtraDataList::UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium) */, void* arg2__p) {
     SKD_FN(140162550);
     Opaque_140162550_arg2* updateContext /* src: GUESS (low) */ = (Opaque_140162550_arg2*)arg2__p;
-    TagScope_140162550 scope(&tls_memContext, 0x61);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     clib::BSReadWriteLock* lock = &this->_lock;  // src: GUESS (high)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     BSExtraData* entry = (BSExtraData*)BaseExtraList_GetExtraByType((long long)this, 0x13);  // src: GUESS (medium) [retyped entry -> BSExtraData: GUESS (confidence: medium), read off the code]
@@ -348,10 +306,7 @@ unsigned char ExtraDataList::GetHotkeyIndex() {
 // sub_140163b50  name: ExtraDataList::FindOrAddExtra  // src: GUESS (confidence: low) (lookup 0x4C object or alloc-and-link)
 void* ExtraDataList::FindOrAddExtra(DialogueResponseEntry* value /* src: GUESS (low) */) {
     SKD_FN(140163b50);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
-    unsigned prevTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 0x61;
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     BSExtraData* ret;  // src: GUESS (medium)
     {
         LockGuard_140163b50 guard((char*)&this->_lock);  // src: GUESS (medium)
@@ -366,7 +321,6 @@ void* ExtraDataList::FindOrAddExtra(DialogueResponseEntry* value /* src: GUESS (
             ret = (BSExtraData*)this->Add(newExtra);  // src: GUESS (low)
         }
     }
-    *tagSlot = prevTag;
     return ret;  // src: GUESS (low)
 }
 
@@ -402,7 +356,7 @@ long long ExtraDataList::GetInitializedExtraPayload(void* initArg /* src: GUESS 
 void ExtraDataList::SetRefractionPropertyExtra(bool set /* src: GUESS (high) */, float val /* src: GUESS (high) */) {
     SKD_FN(140164010);
     ExtraDataList* self /* src: GUESS (high) */ = this;
-    TagScope_140164010 tag(0x61);  // 0x61 tag is set for the duration of the call
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // 0x61 tag is set for the duration of the call
     LockScope_140164010 lock((char*)&self->_lock);  // lock sits at +0x18 of the list
     ExtraRefractionProperty* prop = (ExtraRefractionProperty*)BaseExtraList_GetExtraByType((long long)self, 0x47);  // src: GUESS (medium)
     if (set) {
@@ -420,8 +374,7 @@ void ExtraDataList::SetRefractionPropertyExtra(bool set /* src: GUESS (high) */,
 // sub_140164150: TLS-tagged ExtraOriginalReference alloc (0x20 path, else 0x18 path) then sub_14017e0e0 attach.
 void* ExtraDataList::SetOriginalReferenceExtra(int* ahRef /* name src: FO4_PDB */) {
     SKD_FN(140164150);
-    unsigned* tag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_140164150 tagScope(tag, 0x61);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     BSExtraData* alloc = (BSExtraData*)((long long* (*)(long long param_1 /* src: GUESS (low) */, unsigned long long param_2 /* src: GUESS (low) */))BaseExtraList_GetExtraByType)((long long)this, 0x20);  // src: GUESS (medium)
     if (alloc) {
         ((Struct_140164150_alloc*)alloc)->reference = *ahRef;

@@ -1,8 +1,8 @@
 // NiPSysEmitterDeclinationVarCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterDeclinationVarCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifierFloatCtlr.h"
 #include "types/NiPSysEmitterDeclinationVarCtlr.h"
@@ -80,9 +80,7 @@ struct TagScope_140fae110 {
 // Allocates a 0x60-byte NiPSysEmitterDeclinationVarCtlr under a TLS tag scope and hands it to sub_140fc0920.
 NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fadfe0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock[tlsIndex]->memContext, 0x42);  // src: GUESS (low)
+    TagScope tagScope((unsigned*)&tls_memContext, 0x42);  // src: GUESS (low)
     NiPSysEmitterDeclinationVarCtlr* obj = (NiPSysEmitterDeclinationVarCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
     NiPSysEmitterDeclinationVarCtlr* result;  // src: GUESS (medium)
     if (obj) {

@@ -1,5 +1,6 @@
 // BGSMoviePlayer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMoviePlayer.h
+#include "mem_context.h"
 #include "types/InputEvent.h"
 #include "types/NiObject.h"
 #include "types/UserEvents.h"
@@ -162,16 +163,6 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" BGSMoviePlayer* DAT_1433508d0;
 extern "C" Main* DAT_143230530;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140644690  name: BGSMoviePlayer::BGSMoviePlayer  // src: GUESS (confidence: high) (Placement-new of MoviePlayer into self; sets vtables, reads audio manager flags, folder is BGSMovieP)
 // sub_140644690: BGSMoviePlayer constructor
 void* BGSMoviePlayer::Construct_140644690() {
@@ -318,7 +309,7 @@ unsigned long long BGSMoviePlayer::GetMainThreadID() {
 // static
 long long BGSMoviePlayer::CreateInstance() {
     SKD_FN(1406444f0);
-    TagScope tag(&tls_memContext, 0x49);  // src: GUESS (medium) TLS tag held for the allocation
+    AutoMemContext tag(MC_UI_MOVIE);  // src: GUESS (medium) TLS tag held for the allocation
     BGSMoviePlayer* moviePlayer = (BGSMoviePlayer*)MemoryManager::Instance().Allocate(0xC0, 0, 0);  // src: GUESS (medium) 0xC0-byte object
     long long result = (long long)moviePlayer;  // src: GUESS (high) return value is the allocated pointer
     if (moviePlayer) {

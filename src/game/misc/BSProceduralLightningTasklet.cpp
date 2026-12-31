@@ -1,6 +1,7 @@
 // BSProceduralLightningTasklet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSProceduralLightningTasklet.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSWin32TaskletData.h"
 #include "types/BSProceduralLightningTasklet.h"
 #include <intrin.h>
@@ -71,11 +72,9 @@ unsigned int BSProceduralLightningTasklet::Process_140ffe8f0() {
         unsigned old;  // src: GUESS (medium)
         ~Guard() { *p = old; }
     };
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBase = (char*)tlsBlock[g_tls_index];  // src: GUESS (medium)
-    unsigned* tagSlot = (unsigned*)(tlsBase + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     Guard guard = {tagSlot, *tagSlot};  // src: GUESS (low)
-    *tagSlot = 0x5F;
+    *tagSlot = MC_GAME_EFFECTS;
     if (BSProceduralGeometry_Lightning_CreateInstance(&this->genParams, &this->lightningInstance)) {
         BSProceduralGeometry_Lightning_Process(&this->procParams, &this->lightningInstance);
         Opaque_140ffe8f0_newObj* newObj = (Opaque_140ffe8f0_newObj*)sub_141005640(&this->lightningInstance);  // src: GUESS (medium)

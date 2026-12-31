@@ -1,6 +1,7 @@
 // BSAudioManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with BSAudioManager.cpp.
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/NiAVObject.h"
 #include "types/BSAudioManager.h"
@@ -390,11 +391,6 @@ extern "C" BSXAudio2Audio* DAT_143273938;
 extern "C" void BSTHashMap_EraseIterator_d4250(void* tbl, void* out, void* in);  // 140cd4250
 extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* slotRef);  // 140eec430
 namespace {
-struct TagScope_140cccb80 {
-    unsigned old;
-    TagScope_140cccb80(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140cccb80() { tls_memContext = old; }
-};
 
 __forceinline void AddRef(char* p) { _InterlockedIncrement((volatile long*)&((NiRefObject*)p)->_refCount); }
 __forceinline void Release(char* p) {
@@ -441,27 +437,6 @@ struct TagScope_140cccfc0 {
     int old;
     TagScope_140cccfc0(int* q) : p(q), old(*q) { *q = 0x2c; }
     ~TagScope_140cccfc0() { *p = old; }
-};
-}
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope_140ccd2c0 {
-    unsigned old;
-    TagScope_140ccd2c0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140ccd2c0() { tls_memContext = old; }
-};
-}
-namespace {
-struct TagScope_140ccd360 {
-    unsigned old;
-    __forceinline TagScope_140ccd360(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140ccd360() {
-        tls_memContext = old;
-    }
 };
 }
 namespace {
@@ -555,7 +530,7 @@ struct TagScope_140ccdab0 {
     unsigned* p;
     unsigned old;
     TagScope_140ccdab0() {
-        p = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+        p = &tls_memContext;
         old = *p;
         *p = 0x2C;
     }
@@ -606,11 +581,6 @@ extern "C" float DAT_1432739b0;
 extern "C" float DAT_1432739b4;
 extern "C" float DAT_1432739b8;
 namespace {
-struct TagScope_140ccff00 {
-    unsigned old;
-    TagScope_140ccff00() : old(tls_memContext) { tls_memContext = 0x2b; }
-    ~TagScope_140ccff00() { tls_memContext = old; }
-};
 struct LockGuard_140ccff00 {
     unsigned* lock;
     LockGuard_140ccff00(unsigned* l) : lock(l) { BSRecursiveLock_Lock(l, 0); }
@@ -671,17 +641,6 @@ struct RefPtr {
             if (_InterlockedExchangeAdd(&o->refCount, -1) == 1)
                 ((NiRefObject*)o)->DeleteThis();
         }
-    }
-};
-
-struct TagScope_140cca2f0 {
-    unsigned old;
-    __forceinline TagScope_140cca2f0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140cca2f0() {
-        tls_memContext = old;
     }
 };
 
@@ -1376,7 +1335,7 @@ void BSAudioManager::StopMovingSounds(BSFadeNode* ref, float seconds /* src: GUE
 // (sub_140cd4250) after handing the held reference to sub_140eec430.
 unsigned long long BSAudioManager::UpdateMovingSounds() {
     SKD_FN(140cccb80);
-    TagScope_140cccb80 tag(0x2C);
+    AutoMemContext tag(MC_AUDIO_SOUND);
     Ref_140cccb80 held;
     unsigned key = 0;
     bool flag = false;
@@ -1450,7 +1409,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
             } while (it.cur < it.end && !((Struct_140cccb80_cur*)it.cur)->next);
         }
     }
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_140ccce50  name: BSAudioManager::PositionListener  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSAudioManager::PositionListener: sends the message 0x28 with a position to the sound thread; the player's camera update passes the place of the ear)
@@ -1503,7 +1462,7 @@ void BSAudioManager::SetCacheEnabled(bool enable /* src: GUESS (high) */) {
     }
     // clearing the cache flag: drain the cached sound list under the lock
     this->flags &= ~8u;
-    Opaque_140cccfc0_threadTls* threadTls = (Opaque_140cccfc0_threadTls*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    Opaque_140cccfc0_threadTls* threadTls = (Opaque_140cccfc0_threadTls*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140cccfc0 tag((int*)threadTls);  // src: GUESS (low)
     BSRecursiveLock_Lock((unsigned*)&CacheSpinLock, 0);
     void** listHead = (void**)this->audioCache.unk00;  // src: GUESS (medium)
@@ -1540,7 +1499,7 @@ void BSAudioManager::SetCacheEnabled(bool enable /* src: GUESS (high) */) {
 // Calls self->fn180(a2,&v8) and, if true and v8 non-null, sub_140ccd400(self,v8,mask) under a TLS tag scope (0x2C).
 void BSAudioManager::Precache(void* sourceObject /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */) {
     SKD_FN(140ccd2c0);
-    TagScope_140ccd2c0 ts(0x2C);
+    AutoMemContext ts(MC_AUDIO_SOUND);
     long long srcPtr = 0;  // src: GUESS (low) out-param filled by resolver
     // Resolver function pointer stored at +0x180 of the manager.
     unsigned char (*resolve)(void*, long long*) =  // src: GUESS (medium)
@@ -1556,7 +1515,7 @@ void BSAudioManager::Precache(void* sourceObject /* src: GUESS (low) */, unsigne
 // sub_140ccd360  name: BSAudioManager::PrecacheSoundById  // src: GUESS (confidence: medium) (resolves descriptor via callback at self+0x178, then calls PrecacheDescriptor; TLS alloc tag scoped)
 void BSAudioManager::PrecacheSoundById(unsigned soundId /* src: GUESS (high) */, unsigned mask) {
     SKD_FN(140ccd360);
-    TagScope_140ccd360 tag(0x2c);
+    AutoMemContext tag(MC_AUDIO_SOUND);
     void** src = 0;
     bool (*fn)(unsigned, void***) = *(bool (**)(unsigned, void***))(&this->audioCallbacks);
     if (fn && fn(soundId, &src) && src) {
@@ -1947,7 +1906,7 @@ long long BSAudioManager::StopSoundsForReference(Struct_140ccdc90* ctx /* src: G
 void BSAudioManager::FreeMessage(Struct_140ccdc90* record /* src: GUESS (medium) */) {
     SKD_FN(140ccff00);
     Struct_140ccdc90* recordPtr = record;  // src: GUESS (low)
-    TagScope_140ccff00 tag;
+    AutoMemContext tag(MC_AUDIO_SYSTEM);
     *(unsigned*)record = BSSoundMessage_NullMessageC;
     record->soundId = g_BSAudioManager_FreeMessage_int;
     record->tickCount = g_BSAudioManager_FreeMessage_int_2;
@@ -2016,7 +1975,7 @@ int BSAudioManager::DeleteSound(unsigned int key /* src: GUESS (low) */) {
     SKD_FN(140cca2f0);
     (void)((void*)this);
     RefPtr sp;
-    TagScope_140cca2f0 tag1(0x2B);
+    AutoMemContext tag1(MC_AUDIO_SYSTEM);
 
     BSAudioManager* scatterTable = (BSAudioManager*)tManagerInstanceS;  // src: GUESS (medium)
     if (scatterTable) {
@@ -2082,7 +2041,7 @@ int BSAudioManager::DeleteSound(unsigned int key /* src: GUESS (low) */) {
                 }
 
                 {
-                    TagScope_140cca2f0 tag2(0x2C);
+                    AutoMemContext tag2(MC_AUDIO_SOUND);
                     BSXAudio2Audio* allocator = (BSXAudio2Audio*)(*(void**)&tPlatformInstanceS);  // src: GUESS (medium)
                     allocator->ReleaseGameSound(entry);
                 }
@@ -2247,7 +2206,7 @@ unsigned long BSAudioManager::ClearCache() {
     SKD_FN(140cd0ad0);
     Struct_140cd0ad0_self* self /* src: GUESS (medium) */ = (Struct_140cd0ad0_self*)this;
     // Per-thread tag slot in TLS; saved old value is restored by TagScope_140cd0ad0 dtor.
-    unsigned* threadTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (high)
+    unsigned* threadTag = &tls_memContext;  // src: GUESS (high)
     TagScope_140cd0ad0 tag(threadTag, 0x2C);  // src: GUESS (high)
     unsigned oldTag = tag.old;  // src: GUESS (high)
     unsigned savedTag = oldTag;  // src: GUESS (medium)

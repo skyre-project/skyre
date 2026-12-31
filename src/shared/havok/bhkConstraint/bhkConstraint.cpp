@@ -1,5 +1,6 @@
 // bhkConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConstraint.h
+#include "mem_context.h"
 #include "types/hkpConstraintData.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkWorldObject.h"
@@ -186,15 +187,6 @@ static_assert(sizeof(Struct_141091970_v3) == 0x30, "Struct_141091970_v3 layout")
 namespace {
 struct RefObj;
 
-struct TagScope_141091970 {
-    unsigned old;
-    __forceinline TagScope_141091970(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141091970() {
-        tls_memContext = old;
-    }
-};
 }
 namespace {
 // Struct_141091a10_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -207,17 +199,6 @@ static_assert(sizeof(Struct_141091a10_inner) == 0x38, "Struct_141091a10_inner la
 struct hkReferencedObject;
 struct RefObj_141091a10;
 // 140aa2770
-namespace {
-struct TagScope_141091a10 {
-    unsigned old;
-    __forceinline TagScope_141091a10(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141091a10() {
-        tls_memContext = old;
-    }
-};
-}
 namespace {
 // Struct_141091ca0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141091ca0_unk00 {
@@ -422,8 +403,7 @@ char bhkConstraint::Add(bhkSerializable* other /* src: GUESS (medium) */) {
 // sub_141091f80: bhkConstraint target-body validation with TLS tag scope and error logging.
 unsigned int bhkConstraint::ProcessEntityB(bhkWorld* world /* src: GUESS (medium) */, bool validate /* src: GUESS (low) */) {
     SKD_FN(141091f80);
-    unsigned long long teb = __readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int* tagSlot = (unsigned int*)(((char**)teb)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TlsTagScope tag(tagSlot);  // src: GUESS (medium)
     unsigned char result = 0;  // src: GUESS (medium)
     hkpWorldObject* targetBody = (hkpWorldObject*)((void* (*)(void*))(*(const bhkConstraint_vtbl**)this)->GethkEntityB)(this);  // src: GUESS (medium)
@@ -486,7 +466,7 @@ void* bhkConstraint::LoadCInfo(BSStream* value /* src: GUESS (low) */) {
 // r->+0x18->vfn[5](0); self->vfn[0x25](r); sub_140aa2770(r); self->vfn[0x31](p).
 void bhkConstraint::CloneFrom(char* src /* src: GUESS (low) */) {
     SKD_FN(141092200);
-    TagScope tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local base
     void** allocator = (void**)tls->heap;  // src: GUESS (medium) tls stack allocator
     hkpConstraintInstance* block = (hkpConstraintInstance*)(char*)((hkMemoryAllocator*)allocator)->blockAlloc(0x70);  // src: GUESS (medium) new 0x70-byte instance; class: RECORDED (receiver seen in the original game)
@@ -513,7 +493,7 @@ void bhkConstraint::SetEntityA_141091970(hkReferencedObject* referencedObject) {
     SKD_FN(141091970);
     Struct_141091970_v3* wrapper = (Struct_141091970_v3*)*(char**)&this->referencedObject;
     if (wrapper) {
-        TagScope_141091970 scope(0x32);
+        AutoMemContext scope(MC_HAVOK_CONSTRAINT);
         if (referencedObject) {
             referencedObject->AddReference();
         }
@@ -531,7 +511,7 @@ void bhkConstraint::SetEntityB_141091a10(hkReferencedObject* obj) {
     SKD_FN(141091a10);
     Struct_141091a10_inner* inner = (Struct_141091a10_inner*)this->referencedObject;
     if (inner) {
-        TagScope_141091a10 scope(0x32);
+        AutoMemContext scope(MC_HAVOK_CONSTRAINT);
         if (obj) {
             obj->AddReference();
         }

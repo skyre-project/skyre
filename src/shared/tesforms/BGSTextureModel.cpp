@@ -1,5 +1,6 @@
 // BGSTextureModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTextureModel.h
+#include "mem_context.h"
 #include "types/TESModel.h"
 #include <windows.h>
 #include <intrin.h>
@@ -9,18 +10,7 @@
 #include "types/BGSTextureModel.h"
 #include "global_names.h"  // global names
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str) throw(...);  // 140eb1120
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned saved;  // src: GUESS (medium)
-    explicit TagScope(unsigned v /* src: GUESS (low) */) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
 extern "C" char DAT_141861cd0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -29,7 +19,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 uint64_t* BGSTextureModel::SetModel(const char* apModel /* name src: FO4_PDB */) {
     SKD_FN(1401dbae0);
     BGSTextureModel* self = this;
-    TagScope scope(0x65);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
     return BSFixedString_write(&*(clib::BSFixedString*)&self->model.data, apModel);  // model is at +0x08
 }
 

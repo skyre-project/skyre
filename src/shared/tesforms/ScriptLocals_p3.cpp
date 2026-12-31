@@ -34,7 +34,7 @@ bool ScriptLocals::CheckActionFlag(s64 key /* src: GUESS (high) lookup key */, u
         if (!entry) break;
         if (entry->key == key) return (entry->flags & mask) != 0;
     }
-    TagScope scope(0x16);  // src: GUESS (low) scope guard around registration
+    AutoMemContext scope(MC_VM_OBJECT);  // src: GUESS (low) scope guard around registration
     Node* node = self->list;  // src: GUESS (medium) current chain head/walker
     if (!node) {
         node = new Node();

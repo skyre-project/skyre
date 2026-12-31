@@ -1,5 +1,6 @@
 // hkBallSocketChainCinfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkBallSocketChainCinfo.h
+#include "mem_context.h"
 #include "types/hkBallSocketChainCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -15,21 +16,10 @@ struct Struct_1410b66c0_a1 {
 };
 static_assert(sizeof(Struct_1410b66c0_a1) == 0x10, "Struct_1410b66c0_a1 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char* hkpBallSocketChainData_ctor_76830(char* self);
 // 140b76830
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkAllocObj {
     char pad[0x50];
@@ -63,7 +53,7 @@ struct HkAllocObj {
 __int64 hkBallSocketChainCinfo::CreateData_1410b66c0() {
     SKD_FN(1410b66c0);
     Struct_1410b66c0_a1* self = (Struct_1410b66c0_a1*)this;
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     if (!self->constraintData) {
         self->constraintData = new HkAllocObj();
     }

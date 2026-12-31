@@ -1,6 +1,7 @@
 // BookMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BookMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BookMenu.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -224,7 +225,6 @@ struct BookMenu_140906110 : Base0, Base30, Base48 {
 }
 struct MemoryManager;
 struct Provider;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_14196f548[];
 extern "C" char* sub_140189930(char* a, char* b);
@@ -235,17 +235,6 @@ extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* ta
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct GFxValue {
     void* pObjectInterface;
@@ -464,7 +453,7 @@ void BookMenu::Destruct() {
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub (book pages had no text).
 void BookMenu::SetBookText() {
     SKD_FN(140907520);
-    TagScope tag(0x48);
+    AutoMemContext tag(MC_UI_SCALEFORM);
 
     unsigned int len;
     char* buf;

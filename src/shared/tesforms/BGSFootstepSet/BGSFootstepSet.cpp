@@ -1,5 +1,6 @@
 // BGSFootstepSet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSFootstepSet.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include "types/BGSFootstepSet.h"
@@ -68,21 +69,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int el
 extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -236,7 +223,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                     TESForm_LoadVMData((char*)setRecord, file);
                     break;
                 case 0x44494445: {
-                    TagScope tag(0x65);
+                    AutoMemContext tag(MC_GAME_FORMS);
                     ScrapBuf scrap(file->actualChunkSize);
                     Opaque_14031ce20_p* p = (Opaque_14031ce20_p*)scrap.ptr;  // src: GUESS (medium) (scratch buffer for the EDID string)
                     file->ReadData(p, 0x200u);

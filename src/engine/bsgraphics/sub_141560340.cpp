@@ -2,6 +2,7 @@
 // sub_141560340: dispatch a draw/render node through its owner: refresh the cached owner/ctx pair
 // (DAT_1436939d8/d4/e0), then run one of three paths depending on owner capability flags. Returns the
 // result of the owner's vfunc +0x38.
+#include "mem_context.h"
 #include "types/NiBoneMatrixSetterI.h"
 #include "types/BSShaderMaterial.h"
 #include "types/NiSkinInstance.h"
@@ -22,7 +23,6 @@ extern "C" void* DAT_1436939e0;
 extern "C" int DAT_1420d696c;
 extern "C" unsigned char DAT_143336405;
 extern "C" char DAT_143331f40[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void sub_141578e10();
 extern "C" long long BSShader_SetupGeometry(void* pass, BSShader* owner, unsigned char a3, unsigned int flags);  // 141562270
@@ -139,12 +139,10 @@ extern "C" long long  // Draws one pass: selects its shader if the last pass use
         if (BSRenderPass_GetAlphaProperty(pass)) sub_141578930(shader, BSRenderPass_GetAlphaProperty(pass), pass->shaderProperty);
         BSBatchRenderer_Draw(pass);
     } else {
-        const unsigned savedTag = tls_memContext;
-        tls_memContext = 0x1A;
+        AutoMemContext tag(MC_RENDER_SYSTEM);
         BSShader_SetupGeometry(pass, shader, usesAlphaTest || g_ToggleEarlyZ_Execute_flag, renderFlags);
         BSBatchRenderer_Draw(pass);
         const long long result = RestoreGeometry(pass, renderFlags);
-        tls_memContext = savedTag;
         return result;
     }
     return RestoreGeometry(pass, renderFlags);

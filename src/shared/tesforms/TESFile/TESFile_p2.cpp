@@ -1,6 +1,7 @@
 // TESFile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFile.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESFile.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1401cac40.h"
 #include "types/BSFile.h"
@@ -21,14 +22,6 @@ extern "C" char DAT_14332dedb;
 extern "C" __declspec(thread) unsigned char tls_saveLoad;
 // module-TLS +0x5d8
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 typedef void (*SeekFn)(void* s, int pos, int origin);
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
@@ -55,7 +48,7 @@ extern "C" void TESForm_ChunkIDToString(unsigned id, void* out, int mode);  // 1
 char TESFile::CloseTES(char force /* src: GUESS (medium) */) {
     SKD_FN(1401cac40);
     if (force == 0 && g_pTESDataHandler != 0 && TESDataHandler_GetClearingData(g_pTESDataHandler) == 0) return 1;
-    TagScope tag(8);  // src: GUESS (low)
+    AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (low)
     Struct_1401cac40* node = this->grouplist;  // src: GUESS (medium)
     while (node != 0) {
         if (tls_saveLoad != 0) {

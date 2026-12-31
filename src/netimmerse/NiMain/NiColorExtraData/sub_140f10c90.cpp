@@ -1,5 +1,6 @@
 // name: NiColorExtraData::CreateObject  // src: GAMEBRYO_SRC (CoreLibs/NiMain/NiColorExtraData.cpp (NiImplementCreateObject))
 // NiColorExtraData::CreateObject
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -9,22 +10,12 @@
 struct MemoryManager;
 struct NiExtraData;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4d288[];
 extern "C" __m128 DAT_1420ceee0;
 
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiColorExtraDataObj {
     void* vftable;
@@ -49,6 +40,6 @@ struct NiColorExtraDataObj {
 }  // namespace
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f10c90() {
-    TagScope scope(0x3E);
+    AutoMemContext scope(MC_GB_EXTRADATA);
     return (NiObject*)(new NiColorExtraDataObj());
 }

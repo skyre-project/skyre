@@ -1,6 +1,7 @@
 // NiBSplinePoint3Interpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplinePoint3Interpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBSplinePoint3Interpolator.cpp.
+#include "mem_context.h"
 #include "types/NiBSplinePoint3Interpolator.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSplineInterpolator.h"
@@ -8,18 +9,9 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void NiBSplineInterpolator_CopyMembers(void* self, void* a2, void* kCloning);  // 140f97450
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" char DAT_141a587f0[];
 // 140cde250: MemoryManager::GetThreadScrapHeap
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f7ab50  name: NiBSplinePoint3Interpolator::CopyMembers  // src: FO4_PDB (NiBSplinePoint3Interpolator::CopyMembers, name bridge: our GUESS name, sim 1.00, call graph consistent)
 unsigned int NiBSplinePoint3Interpolator::CopyMembers(NiBSplinePoint3Interpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f7ab50);
@@ -38,7 +30,7 @@ unsigned int NiBSplinePoint3Interpolator::CopyMembers(NiBSplinePoint3Interpolato
 NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::Create() {
     SKD_FN(140f7b060);
     try {
-        TagScope scope(0x3f);  // src: GUESS (high) RAII restore of alloc tag
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (high) RAII restore of alloc tag
         NiBSplinePoint3Interpolator* interp = (NiBSplinePoint3Interpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f97aa0(0, 0);  // src: GUESS (low)

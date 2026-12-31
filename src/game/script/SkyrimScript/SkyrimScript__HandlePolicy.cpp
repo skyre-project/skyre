@@ -1,5 +1,6 @@
 // SkyrimScript__HandlePolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__HandlePolicy.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -81,12 +82,6 @@ static_assert(sizeof(Struct_1409b9ff0_quest) == 0x18, "Struct_1409b9ff0_quest la
 }
 
 namespace {
-}
-
-namespace {
-}
-
-namespace {
 // Struct_1409b9900_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b9900_record {
     unsigned char _pad_0[0x14];
@@ -146,8 +141,6 @@ struct Struct_1409b9b00_entry2 {
 static_assert(sizeof(Struct_1409b9b00_entry2) == 0x18, "Struct_1409b9b00_entry2 layout");
 }
 
-namespace {
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" long long SkyrimScript_GetAlias(unsigned short a1, unsigned int formID);  // 1409bb520
 extern "C" unsigned long long DAT_1431e0190;
@@ -197,26 +190,12 @@ extern "C" unsigned char BSTHashMap_Erase_bbb20(void* table, u64* keyPtr);  // 1
 extern "C" void ScatterTable_Insert_bb160(void* self, unsigned long long* key, bool* flag, void* out);  // 1409bb160
 extern "C" void sub_1409bafd0(void* self, unsigned long long* key, int* val, void* out);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 namespace {
-
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct FixedStrTemp {
     char* data;
@@ -238,16 +217,6 @@ extern "C" void EmptyFunction_bb600(void*, void*);  // 1409bb600
 extern "C" void EmptyFunction_bb610(void*, void*);  // 1409bb610
 // 1409bb610
 namespace {
-
-struct TagScope_1409ba710 {
-    unsigned old;
-    __forceinline TagScope_1409ba710(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409ba710() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLock {
     volatile unsigned long ownerThread;
@@ -578,7 +547,7 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
     ret = (long long)(unsigned char)this->HandleIsType(0x3D, handle);
     if ((unsigned char)ret) {
-        tlsSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
+        tlsSlot = &tls_memContext;
         savedTlsValue = *tlsSlot;
         *tlsSlot = 0x14;
         BSAutoLock_BSSpinLock_ctor(guard, (volatile unsigned long*)&this->handleLock);
@@ -721,7 +690,7 @@ void SkyrimScript__HandlePolicy::ReleaseHandle(unsigned long long handle /* src:
         return;
     }
 
-    const TagScope tag(0x14);
+    const AutoMemContext tag(MC_VM_SYSTEM);
     unsigned char unused;  // where the maps put a result that nobody reads
     if (counted->value == 1) {
         const Note* const note = FindEntry<Note>(&this->pendingPersistChanges, handle);
@@ -830,7 +799,7 @@ void SkyrimScript__HandlePolicy::HandleToDebugString(unsigned long long handle /
         }
     }
 
-    TagScope scope(0x14);
+    AutoMemContext scope(MC_VM_SYSTEM);
     BSFixedString_MoveAssign(outStr, (char*)&FixedStrTemp(Destination));
 }
 
@@ -872,7 +841,7 @@ void SkyrimScript__HandlePolicy::HasParent_1409b9740(char* b) {
 // sub_1409ba710: clears two scatter tables under spinlock and TLS alloc tag 0x14
 void SkyrimScript__HandlePolicy::ResetScatterTables() {
     SKD_FN(1409ba710);
-    TagScope_1409ba710 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     SpinLockGuard guard((volatile unsigned long*)&this->handleLock);
 
     // table A at +0x38, count at +0x1c, mirrored to +0x20/+0x24

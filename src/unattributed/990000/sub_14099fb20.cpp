@@ -1,5 +1,7 @@
 // name: BSShaderManager::InitDefaultShaderPackages  // src: GUESS (confidence: medium) (one-time guarded init; loads shader/fx package refs into globals, collects texture paths, calls Sky:)
 // sub_14099fb20: pre-loads shader/fx packages and initializes default shader descriptors
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/TESWorldSpace.h"
 #include "types/BGSTerrainManager.h"
@@ -59,16 +61,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct bhkThreadMemorySourceGuard {
-    int* tlsPtr;
-    int oldVal;
-    __forceinline bhkThreadMemorySourceGuard(int* p, int v) : tlsPtr(p), oldVal(*p) {
-        *p = v;
-    }
-    __forceinline ~bhkThreadMemorySourceGuard() {
-        *tlsPtr = oldVal;
-    }
-};
 
 __forceinline void ReleaseRef(RefObj* p) {
     if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) {
@@ -91,7 +83,6 @@ __forceinline void AssignRef(RefObj*& dst, RefObj* src) {
 
 extern "C" {
 
-extern unsigned int _tls_index;
 extern unsigned char DAT_143258d24;
 extern char* DAT_1432303b8;
 extern char* DAT_1420bc590;
@@ -127,8 +118,7 @@ void sub_14099fb20() {
         return;
     }
 
-    int* tlsSlot = (int*)(*((char**)__readgsqword(0x58) + _tls_index) + 0x768);
-    bhkThreadMemorySourceGuard tlsGuard(tlsSlot, 0x63);
+    AutoMemContext tlsGuard(MC_GAME_MAP);
 
     Sky* mgr = (Sky*)(((Struct_14099fb20_DAT_1432303b8*)g_tes)->sky);
 

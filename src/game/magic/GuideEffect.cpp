@@ -1,5 +1,6 @@
 // GuideEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GuideEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/TESQuestTarget.h"
@@ -306,18 +307,6 @@ static_assert(sizeof(Struct_1405c8d30_subobj) == 0x18, "Struct_1405c8d30_subobj 
 }
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1405c7e80  name: GuideEffect::Start  // src: COMMONLIB (vtable slot 0x14: virtual void Start() override)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405c7e80: selects and activates closest target reference for player interaction
@@ -609,7 +598,7 @@ bool GuideEffect::CheckTarget(s64* arArgs /* name src: FO4_PDB */) {
 GuideEffect* GuideEffect::Instantiate(TESObjectREFR* sourceId /* src: GUESS (low) */, MagicItem* ownerForm /* src: GUESS (low) */, long long extraArg /* src: GUESS (low) */) {
     SKD_FN(1405c8d30);
     // Tag every allocation made in this scope; restored on return.
-    TagScope g(0x5f);
+    AutoMemContext g(MC_GAME_EFFECTS);
     // Lazy one-time init of the memory manager (sentinel value 2 means ready).
     GuideEffect* effect = (GuideEffect*)MemoryManager::Instance().Allocate(0xb8, 0, 0);  // src: GUESS (medium)
     if (effect) {

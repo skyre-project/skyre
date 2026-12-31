@@ -1,6 +1,7 @@
 // LoadedAreaBound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LoadedAreaBound.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LoadedAreaBound.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpPhantom.h"
 #include "types/Actor.h"
@@ -111,7 +112,6 @@ struct Struct_140400180_phantom {
 };
 static_assert(sizeof(Struct_140400180_phantom) == 0x120, "Struct_140400180_phantom layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1417f423c[];
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_14209e308[];
@@ -259,14 +259,12 @@ __forceinline void ClearTable(Table* t) {
 void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: GUESS (low) */) {
     SKD_FN(140400180);
     // Save the caller's allocator tag and set this routine's tag for the duration.
-    unsigned prevTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x6a;
+    AutoMemContext tag(MC_GAME_CELL);
 
     if (((char*)world) != (char*)this->currentCell) {
         if (world) {
             __m128 v[2];
             if (!LoadedAreaBound_ComputeWorldBounds(this, world, hint, v)) {
-                tls_memContext = prevTag;
                 return;
             }
             float scale = *(float*)kFloat_69p99125;  // src: GUESS (medium)
@@ -295,7 +293,6 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             }
         }
         ClearTable((Table*)&this->unk50);
-        tls_memContext = prevTag;
         return;
     }
 
@@ -469,5 +466,4 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
         }
     }
     BSTScatterTable_clear_030f0(&local.t);
-    tls_memContext = prevTag;
 }

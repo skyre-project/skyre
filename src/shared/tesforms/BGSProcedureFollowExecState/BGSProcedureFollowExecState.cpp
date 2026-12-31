@@ -1,5 +1,6 @@
 // BGSProcedureFollowExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFollowExecState.h
+#include "mem_context.h"
 #include "types/MovementControllerNPC.h"
 #include "placeholder_slots.h"
 #include "types/AutoRegisterCreator.h"
@@ -294,7 +295,6 @@ done:
 
 }
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141839e64;
 extern "C" float DAT_141b5be14;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -373,19 +373,6 @@ __forceinline void AssignRequest(PathingRequest*& pointer, PathingRequest* reque
 
 // Is the reference at this place of a package?
 __forceinline bool Contains(void* location, TESObjectREFR* reference) { return ((IAIWorldLocation*)location)->IsRefAt(reference); }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct AllocObj {
     char pad[0x100];
@@ -724,7 +711,7 @@ void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (mediu
     if (!isFarOff && !endsAtLocation) return;
     if (BGSProcedureBase_MountOrDismountHorse(context, forceFlag)) return;
 
-    TagScope tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     NiPtrGuard request((char*)new AllocObj());
     BSPathingRequest* const path = (BSPathingRequest*)request.p;
     {

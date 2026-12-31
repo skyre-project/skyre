@@ -60,7 +60,7 @@ void IAnimationGraphManagerHolder::UpdateRagdollConstraints_b7d50(void* arg /* s
     ref.p = 0;
     if ((char)this->GetAnimationGraphManagerImpl(&ref.p) != 0) {
         Struct_1406b7d50_owner* owner = (Struct_1406b7d50_owner*)ref.p;  // src: GUESS (medium)
-        TagScope tag(0x3a);  // src: GUESS (low)
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low)
         SpinG ownerLock;  // src: GUESS (medium)
         BSAutoLock_BSSpinLock_ctor(&ownerLock.l, &owner->lock);
         int result = 1;  // src: GUESS (medium)

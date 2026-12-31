@@ -1,5 +1,6 @@
 // name: LockFreeBucketInsert  // src: GUESS (confidence: medium) (Harris-style list insert with hazard pointers, bucket index, key compare, and replace flag)
 // sub_140fc60b0: lock-free bucket insert with hazard-pointer validation and node reclamation
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "ref_release.h"
 #include <intrin.h>
@@ -33,26 +34,12 @@ namespace {
 struct Ctx;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" bool SynchronizedMap_FindInBucket_c49c0(Ctx* c, unsigned bucket, void* key);  // 140fc49c0
 extern "C" void BSSynchronizedMap_PruneStaleNodes(char** self);  // 140fc5de0
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        *slot = old;
-    }
-};
 
 struct RefObj {
     void (**vtbl)(RefObj*, unsigned);
@@ -147,7 +134,7 @@ __forceinline uint64_t MakeMarked(uint64_t p) noexcept {
 }  // namespace
 
 extern "C" bool sub_140fc60b0(Ctx* c, unsigned bucket, Opaque_140fc60b0_key* key, RefObj** valPtr, bool allowReplace) {
-    TagScope tag(4);
+    AutoMemContext tag(MC_CORE_TASK);
     Node* newNode = nullptr;
     u64 bIdx = bucket;
 

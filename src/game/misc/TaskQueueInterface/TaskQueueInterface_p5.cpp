@@ -322,7 +322,7 @@ void TaskQueueInterface::QueueRefcountedTask(Actor* obj /* src: GUESS (low) */, 
     SKD_FN(140667d80);
     Opaque_140667d80_queue* queue /* src: GUESS (low) */ = (Opaque_140667d80_queue*)this;
     Opaque_140667d80_payload* payload /* src: GUESS (low) */ = (Opaque_140667d80_payload*)payload__p;
-    TagScope tag(0x74);
+    AutoMemContext tag(MC_AI_COMBAT);
     MSG_UNION(char* o; void* n;)
     u.m.type = 0x10;
     u.m.o = (char*)obj;

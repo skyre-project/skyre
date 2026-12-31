@@ -1,5 +1,6 @@
 // UIManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UIManager.h
+#include "mem_context.h"
 #include "types/UIManager.h"
 #include "types/MemoryManager.h"
 #include <math.h>
@@ -23,17 +24,6 @@ extern "C" char DAT_14333b0b0[];
 extern "C" char DAT_14333b080[];
 extern "C" char DAT_14333b430[];
 extern "C" void* vtbl_141a99f88[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void* OfflineLoadOrder_Init(void* a, void* mgr);  // 1415e0160
 extern "C" long long Options_InitWidgets(void* a, void* mgr);  // 141606a20
 extern "C" void UI_topBar_InitLayout(void* a, void* mgr);  // 14161f520
@@ -247,7 +237,7 @@ __declspec(noinline) UserInterface::UserInterface()
     : menuMap(g_UIManager_ctor_data_2), numPausesGame(0), numItemMenus(0), numDisablePauseMenu(0), numAllowSaving(0), numDontHideCursorWhenTopmost(0),
       numCustomRendering(0), modal(false), menuSystemVisible(true), closingAllMenus(false) {
     SKD_FN(141169070);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     if (!g_pUIMessageQueue) {
         g_pUIMessageQueue = new (g_UIMessageQueue) MessageQueue;
     }

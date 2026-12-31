@@ -1,5 +1,7 @@
 // CombatBlackboardFlag: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBlackboardFlag.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/CombatBlackboardFlag.h"
 #include <windows.h>
 #include <intrin.h>
@@ -14,17 +16,15 @@ static_assert(sizeof(Struct_140810250_tlsObj) == 0x40, "Struct_140810250_tlsObj 
 }
 // Opaque_140810250_tlsObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140810250_tlsObj;
-namespace {
-}
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void* sub_140810fc0(int tlsOff);
 extern "C" int BSTScatterTable_Insert_109f0(void* p, void* pv, void* out, void* flag);
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope(unsigned int* s) : slot(s), old(*s) {}
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s) : slot(s), old(*s) {}
     ~TagScope() { *slot = old; }
 };
 }
@@ -36,11 +36,10 @@ void* CombatBlackboardFlag::Construct_140810250(const char* str /* src: GUESS (m
     CombatBlackboardFlag* self /* src: GUESS (high) */ = this;
     BSFixedString_ctor_b0f90(self, str);  // src: GUESS (low)
     self->flag = 1u << bitIndex;
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     // TLS tag word for this thread; TagScope restores the old value on exit
-    unsigned int* tagWord = (unsigned int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
+    unsigned int* tagWord = &tls_memContext;  // src: GUESS (medium)
     TagScope ts(tagWord);
-    *tagWord = 0x74;
+    *tagWord = MC_AI_COMBAT;
     CombatBlackboardFlag* selfRef = self;  // src: GUESS (medium)
     Opaque_140810250_tlsObj* tlsObj = (Opaque_140810250_tlsObj*)sub_140810fc0(0x768);  // src: GUESS (medium)
     int bits = self->flag;  // src: GUESS (medium)

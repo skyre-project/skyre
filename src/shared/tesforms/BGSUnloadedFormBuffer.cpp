@@ -1,5 +1,6 @@
 // BGSUnloadedFormBuffer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSUnloadedFormBuffer.h
+#include "mem_context.h"
 #include "types/BGSUnloadedFormBuffer.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
@@ -120,21 +121,9 @@ struct Struct_14063ad10_p;
 typedef uint64_t u64;
 struct MemoryManager;
 struct ScrapHeap;
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 // 140cdd7e0
 namespace {
-
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void MMFree(void* p) noexcept {
     MemoryManager::Instance().Deallocate(p, false);
@@ -372,7 +361,7 @@ unsigned int BGSUnloadedFormBuffer::CopyData(void* dst /* src: GUESS (medium) */
 void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* loadState /* src: GUESS (medium) */) {
     SKD_FN(14063ad10);
     BGSUnloadedFormBuffer* source = this;
-    TagScope outerTag(0x5B);
+    AutoMemContext outerTag(MC_GAME_SAVELOAD);
 
     unsigned char* p = (unsigned char*)source->bufferBuffer;
     loadState->version = p[1];
@@ -396,7 +385,7 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* loadState /* s
             }
             loadState->bufferCapacity = reqSize;
             {
-                TagScope innerTag(0x5B);
+                AutoMemContext innerTag(MC_GAME_SAVELOAD);
                 ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                 loadState->bufferScrapHeap = heap;
                 loadState->buffer = heap->Allocate(reqSize, 8);

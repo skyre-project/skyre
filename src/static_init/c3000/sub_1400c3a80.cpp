@@ -12,7 +12,7 @@ extern char desc_1420bc818[];
 extern "C" void sub_1400c3a80() {
     fHUDOpacity = kFloat_1_copy6;
     {
-        TagScope s(0x66);
+        AutoMemContext s(MC_GAME_SETTINGS);
         RegistryRegister(SettingT_INIPrefSettingCollection_InitCollection(), desc_1420bc818);
     }
     atexit(dtor_1417ad340);

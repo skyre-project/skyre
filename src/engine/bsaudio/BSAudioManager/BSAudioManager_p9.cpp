@@ -1,5 +1,6 @@
 // BSAudioManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAudioManager.h
+#include "mem_context.h"
 #include "types/IOManager.h"
 #include "types/BSThread.h"
 #include "types/BSAudioManagerThread.h"
@@ -67,14 +68,6 @@ extern "C" IOManager* DAT_14331f570;
 extern "C" char vtbl_141a20348[];
 extern "C" char vtbl_141a20418[];
 namespace {
-struct TagScope_140cd0c40 {
-    unsigned old;
-    TagScope_140cd0c40(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140cd0c40() { tls_memContext = old; }
-};
 struct Task {
     const void* vptr;
     char pad[0x30];
@@ -97,7 +90,7 @@ struct Task {
 // sub_140ccae20: TLS-tagged shutdown of a worker/thread-pool object (a1); drains global array, releases handles.
 long long BSAudioManager::Shutdown() {
     SKD_FN(140ccae20);
-    TagScope tag((int*)((char*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
+    TagScope tag((int*)&tls_memContext);
     this->flags &= 0xfffffffeu;
 
     while (AudioLoadTask_uiTaskCount)
@@ -216,7 +209,7 @@ struct TaskQueueView {
 // body: MUDCRAB (unmapped/support/AudioManager_cd0c40.cpp)
 unsigned char BSAudioManager::Precache(BSXAudio2GameSound* sound /* src: GUESS (medium) */) throw(...) {
     SKD_FN(140cd0c40);
-    TagScope_140cd0c40 tag(0x2c);  // src: GUESS (low) -- alloc-tag scope guard
+    AutoMemContext tag(MC_AUDIO_SOUND);  // src: GUESS (low) -- alloc-tag scope guard
     bool queued = false;  // src: GUESS (medium)
     if (pIOManager && sound) {
         const unsigned int size = sound->audioBytes;  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteDetachedObjectTableFunctor::operator()  // src: LE_MAP (??RWriteDetachedObjectTableFunctor@?A0x961a2929@Internal@BSScript@@QAE?AW4ForEachResult@BSContainer@@ABV?$BSTSmartPointer@VObject@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Serialize detached object table entries for Papyrus save game.
+#include "mem_context.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -35,7 +36,6 @@ struct Struct_1414c3620_ctx {
 static_assert(sizeof(Struct_1414c3620_ctx) == 0x20, "Struct_1414c3620_ctx layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
@@ -77,15 +77,6 @@ struct TypeInfoPtr {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }
 
 extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium) */, Struct_1414c3620_ctx* ctx /* src: GUESS (medium) */) {
@@ -125,7 +116,7 @@ extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium
         ctx->cont = ok;
 
         if (!ok) {
-            TagScope tag(0x14);  // src: GUESS (medium)
+            AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
             char buffer[0x400];  // src: GUESS (medium)
             crt_sprintf_s_18990(buffer, 0x400, "Failed to write detached object table entry for script %s to save game", name.data);
             void* logger = ctx->logger;  // src: GUESS (medium)

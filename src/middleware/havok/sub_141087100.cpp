@@ -1,5 +1,6 @@
 // name: hkPackedNiTriStripsData::~hkPackedNiTriStripsData  // src: FNV_XBOX_PDB (vtable slot 0x0 of hkPackedNiTriStripsData, by order between named slots)
 // sub_141087100: hkPackedNiTriStripsData scalar deleting destructor
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -7,7 +8,6 @@
 
 extern "C" void operator_delete_sized(void* p, uint64_t size) noexcept;  // 1415a743c
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_141a83ef0[];
 extern "C" void* vtbl_1417fffb8[];
@@ -35,9 +35,7 @@ struct hkPackedNiTriStripsDataObj : NiRefObjectBase {
 
     __forceinline ~hkPackedNiTriStripsDataObj() noexcept {
         vftable = vtbl_141a83ef0;
-        unsigned* slot = &tls_memContext;
-        unsigned old = *slot;
-        *slot = 0x35;
+        AutoMemContext tag(MC_HAVOK_SHAPE);
         if (f20) {
             MemoryManager::Instance().Deallocate(f20, false);
         }
@@ -50,7 +48,6 @@ struct hkPackedNiTriStripsDataObj : NiRefObjectBase {
         if (f30) {
             MemoryManager::Instance().Deallocate(f30, false);
         }
-        *slot = old;
     }
 };
 }  // namespace

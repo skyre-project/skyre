@@ -1,6 +1,7 @@
 // TESProduceForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESProduceForm.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESProduceForm.cpp.
+#include "mem_context.h"
 #include "types/_enums.h"
 #include "types/NiUpdateData.h"
 #include "types/NiSwitchNode.h"
@@ -37,7 +38,6 @@ struct ScrapArray {
     uint32_t size;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* DAT_1431df300;
 extern "C" int DAT_14219deb8;
@@ -73,18 +73,6 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct FunctorGuard {
     void** vptr;
@@ -213,7 +201,7 @@ __forceinline void ShowAsHarvested(TESObjectREFR* plant) {
 // locals: src: GUESS (confidence: high) (named from their use)
 bool TESProduceForm::HandleActivate(TESObjectREFR* plant /* src: GUESS (high) */, char* activator /* src: GUESS (high) */) {
     SKD_FN(1401ee5b0);
-    TagScope tagScope(0x62);
+    AutoMemContext tagScope(MC_GAME_INVENTORY);
     char* const harvester = activator && ((TESObjectREFR*)activator)->formType == FormType::kActorCharacter ? activator : nullptr;
     if (!plant || !harvester || plant->formFlags & kHarvested || !this->produceItem) return false;
 

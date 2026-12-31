@@ -1,5 +1,6 @@
 // name: Actor::FindMatchingHandlerEntry  // src: GUESS (confidence: low) (walks a list of handler chains under a TLS tag, returns the matching entry or null)
 // sub_140236ef0: walks a handler chain under a TLS tag (0x62), finds a matching entry, returns it or null.
+#include "mem_context.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryChanges.h"
 #include "types/Struct_140231280.h"
@@ -57,7 +58,7 @@ struct TagScope {
 
 extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low) */, int kind /* src: GUESS (low) */, char strict /* src: GUESS (low) */) {
     int matchKind = kind;  // src: GUESS (low) copy of kind used by the match tests below
-    int* threadTag = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) TLS slot 0x768 set to 0x62 for the scope
+    int* threadTag = (int*)&tls_memContext;  // src: GUESS (medium) TLS slot 0x768 set to 0x62 for the scope
     TagScope ts(threadTag);
     Struct_140236ef0_node* node = (Struct_140236ef0_node*)listHead->entryList;  // src: GUESS (medium) current list node
     InventoryEntryData* entry;  // src: GUESS (medium) entry pulled from node

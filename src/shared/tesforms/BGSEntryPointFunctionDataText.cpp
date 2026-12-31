@@ -1,5 +1,7 @@
 // BGSEntryPointFunctionDataText: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSEntryPointFunctionDataText.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSEntryPointFunctionDataText.h"
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/TESFile.h"
@@ -9,18 +11,6 @@
 struct TESFile;
 extern "C" long long BGSLocalizedString_LoadChunk(void* out, TESFile* file);  // 14020d450
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope() {
-        slot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = 0x65;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141854ae8[];
@@ -30,7 +20,7 @@ extern "C" char DAT_141854ae8[];
 bool BGSEntryPointFunctionDataText::LoadImpl(TESFile* mod /* src: GUESS (medium) */) {
     SKD_FN(14038e7b0);
     BGSEntryPointFunctionDataText* self /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BGSEntryPointFunctionDataText)
-    TagScope g;
+    AutoMemContext g(MC_GAME_FORMS);
     BGSLocalizedString_LoadChunk(&self->text.data, mod);
     return 1;
 }

@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::bhkWheelAction::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 // Lazily allocates a 0x10-byte node into self->+0x18 under a TLS tag scope; reports whether it was null in *out.
+#include "mem_context.h"
 #include "types/bhkSerializable.h"
 #include "types/MemoryManager.h"
 #include "types/_A0x57720bd5__bhkWheelAction.h"
@@ -10,18 +11,6 @@
 struct MemoryManager;
 
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x33;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 
 namespace {
 // the data of the wheel action, allocated by the game's memory manager
@@ -38,7 +27,7 @@ struct WheelCinfo {
 
 // body: MUDCRAB (bshavok/bhkWheelAction_3f9b00.cpp)
 extern "C" void* sub_1403f9b00(_A0x57720bd5__bhkWheelAction* self, bool* wasNull /* src: GUESS (medium) */) throw(...) {
-    TagScope tagScope;  // src: GUESS (low)
+    AutoMemContext tagScope(MC_HAVOK_RIGIDBODY);  // src: GUESS (low)
     const bool isNew = self->serializable == nullptr;
     *wasNull = isNew;
     if (isNew)

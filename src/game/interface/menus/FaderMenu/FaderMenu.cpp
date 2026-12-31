@@ -1,5 +1,6 @@
 // FaderMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FaderMenu.h
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "polymorphic_object.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
@@ -83,18 +84,6 @@ extern "C" char DAT_141974a38[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void crt_global_delete(void*, unsigned long long size);  // 141177a80
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_14092bdf0  name: FaderMenu::FaderMenu  // src: EXE (RTTI FaderMenu; constructor stores vtbl_141974c00)
 // FaderMenu::FaderMenu(this) - base ctor, vtable set, register with menu manager, returns this
 FaderMenu* FaderMenu::Construct() {
@@ -217,7 +206,7 @@ FaderMenu* FaderMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 // Allocates and initialises a FaderMenu (0x40 bytes) under a TLS tag guard; returns it or null.
 FaderMenu* FaderMenu::Construct_14092c590() {
     SKD_FN(14092c590);
-    TagScope tagScope(0x46);  // src: GUESS (medium) (RAII guard that sets the alloc tag for this call)
+    AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium) (RAII guard that sets the alloc tag for this call)
     FaderMenu* rawAlloc = (FaderMenu*)((void* (*)(void*, unsigned int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x40, 0);  // src: GUESS (medium) (raw allocator vtable call, size 0x40)
     FaderMenu* faderMenu = rawAlloc;  // src: GUESS (medium) (the allocated FaderMenu instance)
     if (faderMenu) {

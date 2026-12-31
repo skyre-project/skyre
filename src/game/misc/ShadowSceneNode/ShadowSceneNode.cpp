@@ -1,5 +1,6 @@
 // ShadowSceneNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShadowSceneNode.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "ref_release.h"
 #include "slot_call.h"
@@ -281,14 +282,6 @@ extern "C" char* BSShadowParabolicLight_ctor(void*, bool);  // 141587f90
 extern "C" char* BSLight_ctor(void*);  // 141575930
 extern "C" void BSTArray_PushRefPtr(void*, void*);  // 1415123a0
 namespace {
-struct TagScope_14150c810 {
-    unsigned old;
-    __forceinline TagScope_14150c810(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_14150c810() { tls_memContext = old; }
-};
 struct RecLockGuard {
     unsigned* l;
     __forceinline RecLockGuard(void* p) { BSAutoLock_BSSpinLock_ctor(this, p); }
@@ -396,16 +389,6 @@ extern "C" void BSCompoundFrustum_MakeIntoUnion(char* a);  // 140ff8bb0
 extern "C" void BSCompoundFrustum_Reset(char* a);  // 140ff7720
 extern "C" void BSCompoundFrustum_StartGroupUnion(void*);  // 140ff7d30
 extern "C" void BSCompoundFrustum_RemoveEmptyGroups(void*);  // 140ff9280
-namespace {
-struct TagScope_141510940 {
-    unsigned old;
-    __forceinline TagScope_141510940(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_141510940() { tls_memContext = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 struct Node_141511980 {
@@ -503,16 +486,16 @@ void ShadowSceneNode::Destruct() {
 // sub_141587f90); bind the source (vfn 0x10), copy the flags, the shared falloff curve (ref-counted +0x130)
 // and the modifier list (+0x138, each notified via vfn 0x10), register it (sub_1415123a0) and stamp the
 // manager's current listener (+0x228). Returns the emitter or null.
-// EH unwind map: TagScope sub_140147420, lock guard sub_14017b5d0, sized deletes on ctor throw.
+// EH unwind map: AutoMemContext sub_140147420, lock guard sub_14017b5d0, sized deletes on ctor throw.
 char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* params__p) {
     SKD_FN(14150c810);
     Params* params /* src: GUESS (medium) */ = (Params*)params__p;
-    TagScope_14150c810 ts(0x1d);
+    AutoMemContext ts(MC_RENDER_SHADOWS);
     Struct_14150c810_emitter* emitter;  // src: GUESS (medium)
     if (src && (CallSlot<void*>(&NiObject_vtbl::GetRTTI, src) == NiDirectionalLight_ms_RTTI || CallSlot<void*>(&NiObject_vtbl::GetRTTI, src) == NiPointLight_ms_RTTI)) {
         RecLockGuard g(&this->lightQueueLock);
         if (params->spatial) {
-            TagScope_14150c810 ts2(0x1d);
+            AutoMemContext ts2(MC_RENDER_SHADOWS);
             if (params->angle < 3.1415927f) {
                 BSShadowFrustumLight* mem = (BSShadowFrustumLight*)MemoryManager_Allocate_0b9f0(0x578);  // src: GUESS (confidence: medium) (read off the code: mem -> BSShadowFrustumLight)
                 emitter = (Struct_14150c810_emitter*)(mem ? mem->Construct(params->angle, params->inner, params->outer, 0.0f) : 0);  // src: GUESS (low)
@@ -957,10 +940,10 @@ unsigned* ShadowSceneNode::UpdateRoomAndPortalVisibility(BSMultiBoundRoom* start
 // map at scene+0x30190 (sub_140fd9900 / sub_140ff7350 + sub_140fd98a0), stamp it with the scene time (+0x18),
 // resolve its two linked rooms (+0x118 / +0x120, default room at map+0x68), and unless a linked room is known
 // but still unloaded, link the entry to the ready rooms (sub_140ff8820, batched by sub_140ff7d30/7d90 when both)
-// and rebuild it (sub_140ff9280, sub_140ff9360). Returns the entry. EH unwind map: TagScope sub_140147420.
+// and rebuild it (sub_140ff9280, sub_140ff9360). Returns the entry. EH unwind map: AutoMemContext sub_140147420.
 char* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess* scene, BSPortal* cell) {
     SKD_FN(141510940);
-    TagScope_141510940 ts(0x20);
+    AutoMemContext ts(MC_RENDER_ACCUMULATOR);
     NiCamera* camera = scene->camera;
     BSPortalGraphEntry* map = scene->portalGraphEntry;
     char* e = (char*)map->GetVisibilityFromMap((NiNode*)cell->sharedGeometry);

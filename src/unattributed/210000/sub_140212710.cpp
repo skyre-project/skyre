@@ -48,7 +48,7 @@ extern "C" Prim* sub_140212710(int kind /* src: GUESS (high) */, float* ext /* s
     switch (kind) {
     case 1: {
         float x = ext[0], y = ext[1], z = ext[2];  // src: GUESS (medium)
-        TagScopeP tag(0x1f);  // src: GUESS (medium)
+        AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)
         p = NewPrim(vtbl_141800040, 1);
         ((void (*)(Prim*, void*))(*(BGSPrimitive_vtbl**)p)->SetColor)(p, owner);
         float e[3] = {x, y, z};  // src: GUESS (medium)
@@ -58,7 +58,7 @@ extern "C" Prim* sub_140212710(int kind /* src: GUESS (high) */, float* ext /* s
     }
     case 2: {
         float x = ext[0];  // src: GUESS (medium)
-        TagScopeP tag(0x1f);  // src: GUESS (medium)
+        AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)
         p = NewPrim(vtbl_1418000b0, 2);
         ((void (*)(Prim*, void*))(*(BGSPrimitive_vtbl**)p)->SetColor)(p, owner);
         float a = fabsf(x);  // src: GUESS (medium)
@@ -71,7 +71,7 @@ extern "C" Prim* sub_140212710(int kind /* src: GUESS (high) */, float* ext /* s
     case 3: {
         float z = ext[2];  // src: GUESS (medium)
         float x = ext[0];  // src: GUESS (medium)
-        TagScopeP tag(0x1f);  // src: GUESS (medium)
+        AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)
         p = NewPrim(vtbl_141800000, 3);
         ((void (*)(Prim*, void*))(*(BGSPrimitive_vtbl**)p)->SetColor)(p, owner);
         p->ext[0] = x;
@@ -82,7 +82,7 @@ extern "C" Prim* sub_140212710(int kind /* src: GUESS (high) */, float* ext /* s
     }
     case 4: {
         float x = ext[0];  // src: GUESS (medium)
-        TagScopeP tag(0x1f);  // src: GUESS (medium)
+        AutoMemContext tag(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)
         p = NewPrim(vtbl_141800078, 4);
         float e[3] = {x, fLinePrimitiveWidth_Display, fLinePrimitiveWidth_Display};  // src: GUESS (medium)
         ((void (*)(Prim*, void*))(*(BGSPrimitive_vtbl**)p)->SetColor)(p, owner);

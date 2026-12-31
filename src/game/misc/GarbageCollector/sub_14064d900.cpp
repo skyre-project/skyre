@@ -1,5 +1,7 @@
 // name: GarbageCollector::GarbageCollector  // src: LE_MAP (??0GarbageCollector@@QAE@XZ, rv5 re-pair (was GarbageCollector::~GarbageCollector))
 // Ctor: sets self-link global and vtable, TLS tag guard, MM table init, fills 8 handler pointers.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/GarbageCollector.h"
 #include <intrin.h>
@@ -28,21 +30,6 @@ extern "C" void CleanupNavMeshes();  // 14064fa90
 extern "C" void GarbageCollector_ReleaseNextEntry();  // 14064fc10
 extern "C" void GarbageCollector_ReleaseFirstEntry();  // 14064fcc0
 
-namespace {
-struct TagScope {
-    unsigned* p;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope() {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        char* tlsBlock = ((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-        p = (unsigned*)(tlsBlock + 0x768);
-        old = *p;
-        *p = 0x59;
-    }
-    ~TagScope() { *p = old; }
-};
-}
-
 extern "C" GarbageCollector* sub_14064d900(GarbageCollector* self /* src: GUESS (high) */) {
     void* handle = 0;  // src: GUESS (low)
     char* selfLink = (char*)&static_cast<BSTSingletonSDM&>(*self);  // src: GUESS (medium)
@@ -51,7 +38,7 @@ extern "C" GarbageCollector* sub_14064d900(GarbageCollector* self /* src: GUESS 
     else
         g_pGarbageCollector = 0;
     *(char**)self = GarbageCollector_vftable;
-    TagScope ts;  // src: GUESS (medium)
+    AutoMemContext ts(MC_GAME_SYSTEM);  // src: GUESS (medium)
     GarbageCollector* block = (GarbageCollector*)MemoryManager::Instance().Allocate(0xe8, 0, false);  // src: GUESS (medium)
     if (block)
         handle = block->Construct();

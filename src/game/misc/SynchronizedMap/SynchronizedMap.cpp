@@ -1,5 +1,6 @@
 // SynchronizedMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SynchronizedMap.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140fc3e90.h"
@@ -125,23 +126,12 @@ struct Struct_140fc4880_cursor {
 };
 static_assert(sizeof(Struct_140fc4880_cursor) == 0x48, "Struct_140fc4880_cursor layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a68a58[];
 extern "C" char* SynchronizedMap_Initialize(char* table, unsigned count);  // 140fc3e90
 namespace {
 __forceinline void* mm_alloc(size_t sz) {
     return MemoryManager::Instance().Allocate(sz, 0, false);
 }
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ZeroPtr {
     void* p;
@@ -166,13 +156,6 @@ extern "C" char DAT_141a68a58[];
 extern "C" char DAT_1417eee90[];
 extern "C" void SynchronizedMap_dtor(SynchronizedMap* self, int a2);  // 140fc4130
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-struct TagScope_140fc4880 {
-    unsigned old;
-    TagScope_140fc4880(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope_140fc4880() { tls_memContext = old; }
-};
-}
 struct Ctx;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" bool SynchronizedMap_FindInBucket_c49c0(Ctx* c, unsigned bucket, void* key);  // 140fc49c0
@@ -266,7 +249,7 @@ SynchronizedMap* SynchronizedMap::Construct(unsigned int bucketCount /* src: GUE
     SKD_FN(140fc3ce0);
     (*(void**)this) = vtbl_141a68a58;
     *(uint64_t*)&this->lock = 0;
-    TagScope scope(4);
+    AutoMemContext scope(MC_CORE_TASK);
     this->entryCount = 0;
     this->unk10 = lockCount;
     this->buckets = new ZeroPtr[lockCount];
@@ -310,7 +293,7 @@ SynchronizedMap* SynchronizedMap::DeletingDtor___int64(int flags /* src: GUESS (
 // of the table a1 (bucket triples at a1->+8, 3 pointers each); returns it or 0.
 void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (medium) */) {
     SKD_FN(140fc4880);
-    TagScope_140fc4880 ts(4);  // src: GUESS (high) // RAII: restores the previous alloc tag on return
+    AutoMemContext ts(MC_CORE_TASK);  // src: GUESS (high) // RAII: restores the previous alloc tag on return
     Struct_140fc4880_cursor* cursor = (Struct_140fc4880_cursor*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (cursor) {
         unsigned bucketSlot = bucketIndex * 3;  // src: GUESS (medium) // 3 pointers per bucket

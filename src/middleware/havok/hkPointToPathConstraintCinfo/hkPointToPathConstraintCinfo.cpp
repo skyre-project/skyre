@@ -1,5 +1,6 @@
 // hkPointToPathConstraintCinfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkPointToPathConstraintCinfo.h
+#include "mem_context.h"
 #include "types/hkPointToPathConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -14,21 +15,10 @@ struct Struct_141103a20_a1 {
 };
 static_assert(sizeof(Struct_141103a20_a1) == 0x10, "Struct_141103a20_a1 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char* hkpPointToPathConstraintData_ctor_73660(void* self);
 // 140b73660
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObj {
     char pad[0xC0];
@@ -60,7 +50,7 @@ struct HkObj {
 __int64 hkPointToPathConstraintCinfo::CreateData_141103a20() {
     SKD_FN(141103a20);
     Struct_141103a20_a1* self = (Struct_141103a20_a1*)this;
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     if (!self->constraintData) {
         self->constraintData = new HkObj();
     }

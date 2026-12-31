@@ -1,35 +1,26 @@
 // NiIntegersExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiIntegersExtraData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiIntegersExtraData.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "types/NiExtraData.h"
 #include "types/NiIntegersExtraData.h"
 #include "types/NiCloningProcess.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "types/BSWArray.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiCloningProcess;
 struct NiExtraData;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4dc10[];
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
 // NiExtraData::NiExtraData (base ctor)
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiIntegersExtraData_140f123d0 {
     void* vftable;
@@ -54,14 +45,6 @@ struct NiIntegersExtraData_140f123d0 {
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" char DAT_141a4dc10[];
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140f129b0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_140f129b0(unsigned* ptr, unsigned v) : p(ptr), old(*ptr) { *p = v; }
-    ~TagScope_140f129b0() { *p = old; }
-};
-}
 extern "C" char DAT_141a72bd0[];
 extern "C" char DAT_14332fee0[];
 extern "C" char DAT_14331d820[];
@@ -73,7 +56,7 @@ NiObject* NiIntegersExtraData::CreateClone(void* kCloning /* name src: FO4_PDB *
     SKD_FN(140f123d0);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)kCloning;
     NiIntegersExtraData* self = this;
-    TagScope scope(0x3E);  // src: GUESS (low) (RAII save/restore of the allocation tag)
+    AutoMemContext scope(MC_GB_EXTRADATA);  // src: GUESS (low) (RAII save/restore of the allocation tag)
     NiIntegersExtraData_140f123d0* dst = new NiIntegersExtraData_140f123d0();  // src: GUESS (medium) (clone target, returned at end)
     NiExtraData_CopyMembers(self, (NiExtraData*)dst, cloningProcess);
     if (self->value && self->size != 0) {
@@ -119,9 +102,7 @@ NiIntegersExtraData* NiIntegersExtraData::Construct(unsigned int count /* src: G
 // static
 NiIntegersExtraData* NiIntegersExtraData::Create() {
     SKD_FN(140f129b0);
-    ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);
-    char* tls = (char*)tlsp[g_tls_index];
-    TagScope_140f129b0 g((unsigned*)(tls + 0x768), 0x3E);
+    AutoMemContext g(MC_GB_EXTRADATA);
     NiIntegersExtraData* r = (NiIntegersExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (r) {
         r->Construct_140ef9a70();

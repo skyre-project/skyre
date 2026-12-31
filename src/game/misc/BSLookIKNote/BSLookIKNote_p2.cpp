@@ -1,6 +1,7 @@
 // BSLookIKNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLookIKNote.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSLookIKNote.cpp.
+#include "mem_context.h"
 #include "types/BSLookIKNote.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
@@ -13,17 +14,8 @@ struct MemoryManager;
 struct NiObject;
 extern "C" NiObject* NiObject_ctor(NiObject*);
 extern "C" char vtbl_141a5c870[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x20];
     static void* operator new(size_t n) {
@@ -45,6 +37,6 @@ struct Obj {
 // static
 void* BSLookIKNote::Create() {
     SKD_FN(140f8be20);
-    TagScope g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }

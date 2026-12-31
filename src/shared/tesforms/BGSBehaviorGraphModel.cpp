@@ -1,24 +1,12 @@
 // BGSBehaviorGraphModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSBehaviorGraphModel.h
+#include "mem_context.h"
 #include "types/TESModel.h"
 #include <stdint.h>
 #include "types/BGSBehaviorGraphModel.h"
 #include "global_names.h"  // global names
 typedef uint64_t u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_141861d10[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -26,7 +14,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 uint64_t* BGSBehaviorGraphModel::SetModel(const char* model /* src: GUESS (high) */) {
     SKD_FN(1401d1e80);
     BGSBehaviorGraphModel* self /* src: GUESS (high) */ = this;
-    TagScope g(0x65);
+    AutoMemContext g(MC_GAME_FORMS);
     return BSFixedString_write(&*(clib::BSFixedString*)&self->model.data, model);
 }
 

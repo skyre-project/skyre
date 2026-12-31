@@ -1,5 +1,6 @@
 // NavMeshObstacleManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshObstacleManager.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
@@ -66,7 +67,6 @@ extern "C" char DAT_1420b329c[];
 extern "C" char DAT_1420b32a0[];
 extern "C" char DAT_1420b32a4[];
 extern "C" void* DAT_1421a05a8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct ArrA {
@@ -104,17 +104,6 @@ struct Listener2 {
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Listener2() : vtbl(vtbl_1418dbc98) {}
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
 };
 
 struct BaseInit {
@@ -190,7 +179,7 @@ struct ObstacleMgr {
         f244 = 0x3f000000;
         BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)&((NavMeshObstacleManager*)self)->obstacleTaskletJobber);
         BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&((NavMeshObstacleManager*)self)->obstacleTaskletJobber);
-        TagScope tag(0x38);
+        AutoMemContext tag(MC_HAVOK_LISTENER);
         *(Listener1**)&((NavMeshObstacleManager*)self)->deactivationListener = new Listener1();
         *(Listener2**)&((NavMeshObstacleManager*)self)->removalListener = new Listener2();
     }
@@ -317,7 +306,7 @@ NavMeshObstacleManager* NavMeshObstacleManager::ObstacleManager() {
     BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)(&self->obstacleTaskletJobber));
     BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&self->obstacleTaskletJobber);
     {
-        TagScope tag(0x38);
+        AutoMemContext tag(MC_HAVOK_LISTENER);
         *(Listener1**)&this->deactivationListener = new Listener1();
         *(Listener2**)&this->removalListener = new Listener2();
     }

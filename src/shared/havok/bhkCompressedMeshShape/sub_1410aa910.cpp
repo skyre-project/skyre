@@ -1,6 +1,7 @@
 // name: ReadCountedByteArray  // src: GUESS (confidence: medium) (reads int32 count then count bytes from the stream into an hkArray<char>, releasing old storage firs)
 // sub_1410aa910: reads a counted byte array (int32 count, then count bytes) from the stream at this+0x298
 // into the hkArray<char> a2 (data +0, size +8, capDndFlags +0xc); releases the old storage first. Returns 4 + count.
+#include "mem_context.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -15,15 +16,13 @@ struct ArrData {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
 typedef int (*StreamRead)(void* s, void* dst, int n, int* elemSize, int flag);
 
 extern "C" int sub_1410aa910(NiStream* self /* src: GUESS (high) */, ArrData* array /* src: GUESS (high) */) {
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved TLS tag, restored on exit
-    tls_memContext = 0x2f;
+    AutoMemContext tag(MC_HAVOK_SYSTEM);
     array->n = 0;
     int cap = array->cap;  // src: GUESS (medium) current capacity word, high bit = unowned
     if (cap >= 0) {
@@ -52,6 +51,5 @@ extern "C" int sub_1410aa910(NiStream* self /* src: GUESS (high) */, ArrData* ar
         elemSize = 1;
         *(int*)&s->_absoluteCurrentPos += (((StreamRead)s->_readFn))(s, array->p, count, &elemSize, 1);
     }
-    tls_memContext = oldTag;
     return count + 4;
 }

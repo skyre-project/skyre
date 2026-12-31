@@ -1,5 +1,7 @@
 // NiBlendBoolInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendBoolInterpolator.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiInterpolator.h"
 #include <stddef.h>
@@ -29,22 +31,11 @@ struct Struct_140f72c00_interp {
 static_assert(sizeof(Struct_140f72c00_interp) == 0x8, "Struct_140f72c00_interp layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a563d0[];
 extern "C" unsigned char DAT_141a55908;
 extern "C" long long NiBlendInterpolator_CopyMembers(char* src /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */, char* cloningProcess /* src: GUESS (medium) */);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiBlendBoolInterpolator_140f728c0 {
     void* vftable;
@@ -87,20 +78,11 @@ struct InterpArrayItem {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140f73050 {
-    volatile int* slot;  // src: GUESS (medium) (tag slot pointer)
-    int old;  // src: GUESS (medium) (previous tag value)
-    TagScope_140f73050(volatile int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f73050() { *slot = old; }
-};
-}
-
 // sub_140f728c0  name: NiBlendBoolInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a563d0 (RTTI NiBlendBoolInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiBlendBoolInterpolator::CreateClone (sub_140f728c0)
 void* NiBlendBoolInterpolator::CreateClone(char* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140f728c0);
-    TagScope scope(0x3F);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
     NiBlendBoolInterpolator_140f728c0* clone = new NiBlendBoolInterpolator_140f728c0();  // src: GUESS (medium)
     NiBlendInterpolator_CopyMembers((char*)this, (char*)clone, cloningProcess);
     clone->value = this->boolValue;
@@ -268,10 +250,8 @@ NiBlendBoolInterpolator* NiBlendBoolInterpolator::DeletingDtor(unsigned int dele
 // static
 NiBlendBoolInterpolator* NiBlendBoolInterpolator::Create() {
     SKD_FN(140f73050);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) (TLS block base via gs:0x58)
-    unsigned int idx = g_tls_index;  // src: GUESS (high) (TLS slot index)
-    volatile int* slot = (volatile int*)(((char**)tls)[(unsigned long long)idx] + 0x768);  // src: GUESS (medium) (per-thread tag slot)
-    TagScope_140f73050 tag(slot, 0x3F);  // src: GUESS (medium) (RAII restore of tag slot)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium) (RAII restore of tag slot)
     NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (newly allocated interpolator)
     if (interp) {
         interp->Construct_140f5ccf0();  // src: GUESS (low)

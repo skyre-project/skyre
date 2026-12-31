@@ -34,7 +34,7 @@ struct AllocFunctorH {
 // at param_1 (+0x10 data / +0x20 count) at its binary-search position, under a lock. tag(0x61).
 void ExtraAliasInstanceArray::AddAlias(TESQuest* data /* src: GUESS (low) */, BGSRefAlias* extra /* src: GUESS (low) */, long long flags /* src: GUESS (low) */) {
     SKD_FN(140187650);
-    TagScope tag(0x61);  // src: GUESS (low) -- allocation/profiling tag scope
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) -- allocation/profiling tag scope
 
     Struct_140187650_node* node = (Struct_140187650_node*)MMAlloc(0x18);  // src: GUESS (high)
     if (node != 0) {

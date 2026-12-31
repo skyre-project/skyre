@@ -49,7 +49,7 @@ static void* Lookup(void* p, const FS& k) { return sub_1403c62f0(p, (void*)&k); 
 // package (sub_140496a80), set flag 4, init it (sub_14049c530(pkg,0)) and push it via virtual +0x6f8(pkg,0,1).
 void Actor::InitiateDoNothingPackage() {
     SKD_FN(14067fc60);
-    TagScope tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
     if (this->currentProcess != nullptr && this->currentProcess->processLevel < 2) {
         TESPackage* pkg = (TESPackage*)TESPackage_CreatePackage(0x1b);
         pkg->packData.packFlags |= 4u;

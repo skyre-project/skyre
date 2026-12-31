@@ -1,5 +1,6 @@
 // CloakEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CloakEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/TESBoundObject.h"
 #include "types/Struct_140155440.h"
@@ -14,7 +15,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/EffectSetting.h"
 
@@ -311,8 +311,7 @@ CloakEffect* CloakEffect::DeletingDtor(unsigned int flags) {
 // static
 CloakEffect* CloakEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405c4070);
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
     CloakEffect* obj = (CloakEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (high)
     if (obj) {

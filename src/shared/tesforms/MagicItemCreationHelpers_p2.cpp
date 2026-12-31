@@ -1,8 +1,9 @@
 // MagicItemCreationHelpers: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicItemCreationHelpers.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MagicItemCreationHelpers.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MagicItemCreationHelpers.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESFullName.h"
 #include "types/TESNPC.h"
 #include "types/MemoryManager.h"
@@ -76,12 +77,8 @@ TESNPC* MagicItemCreationHelpers::CreateNewPotion(TESForm* self_ /* src: GUESS (
                 prefix = sCreatedPoisonNamePrefix;
             const char* name = ((TESFullName*)&subObj->baseEffect->unk20)->GetFullName();  // src: GUESS (medium) (object name string)
             crt_sprintf_s_18990(nameBuf, 0x104, "%s%s", prefix, name);
-            ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (TLS block pointer)
-            int* threadFlag = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread flag slot)
-            int savedFlag = *threadFlag;  // src: GUESS (medium) (saved while string is set)
-            *threadFlag = 0x65;
+            AutoMemContext tag(MC_GAME_FORMS);
             UpdateTaggedString(&obj->actorData, nameBuf);  // src: GUESS (low)
-            *threadFlag = savedFlag;
         }
     }
     g_pTESDataHandler->AddFormToDataHandler((BGSExplosion*)obj);  // src: GUESS (low)

@@ -1,7 +1,7 @@
 // bhkGenericConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkGenericConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkGenericConstraint.h"
 #include "types/bhkSerializable.h"
@@ -105,9 +105,7 @@ void* bhkGenericConstraint::dtor(void* unused /* src: GUESS (low) */) {
 // sub_1410c3880: TLS-tagged MM alloc of a 0x20-byte constraint object, construct, then sub_141091ca0 hookup.
 void** bhkGenericConstraint::CreateAndAttachRefObject(void* arg /* src: GUESS (low) */) {
     SKD_FN(1410c3880);
-    u64 idx /* src: GUESS (medium) */ = g_tls_index;  // TLS slot index
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TlsTag tag /* src: GUESS (medium) */ ((volatile int*)&tls->memContext);  // RAII flag set for the alloc
+    TlsTag tag /* src: GUESS (medium) */ ((volatile int*)&tls_memContext);  // RAII flag set for the alloc
     bhkConstraint* obj /* src: GUESS (medium) */ = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
@@ -151,14 +149,7 @@ bhkSerializable* bhkGenericConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
     return this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410c3a70 {
-    unsigned int previous;
-    explicit AllocTagScope1410c3a70(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410c3a70() { tls_memContext = previous; }
-};
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410c3a70 {
     char unk00;
@@ -174,7 +165,7 @@ struct ScrapElem1410c3a70 : ScrapVtbl1410c3a70, ScrapElemTail1410c3a70 {};
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkGenericConstraint::ReleaseSerializable(char releaseFlag /* src: GUESS (low) */) {
     SKD_FN(1410c3a70);
-    AllocTagScope1410c3a70 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (releaseFlag) {
         ScrapElemTail1410c3a70* serializable = (ScrapElemTail1410c3a70*)this->serializable;
         if (serializable) {
@@ -191,8 +182,7 @@ void bhkGenericConstraint::ReleaseSerializable(char releaseFlag /* src: GUESS (l
 // static
 void** bhkGenericConstraint::Create_1410c37b0() {
     SKD_FN(1410c37b0);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) thread-local block base
-    TagScope tlsTagGuard((int*)&tlsBase->memContext, 0x32);  // src: GUESS (medium) alloc-in-progress tag, restored on exit
+    TagScope tlsTagGuard((int*)&tls_memContext, 0x32);  // src: GUESS (medium) alloc-in-progress tag, restored on exit
     void** constraint = nullptr;  // src: GUESS (medium) returned bhkGenericConstraint or null
     bhkConstraint* alloc = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block
     if (alloc) {

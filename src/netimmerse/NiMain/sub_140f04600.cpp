@@ -1,5 +1,6 @@
 // name: NiDirectionalLight::CreateObject  // src: GAMEBRYO_SRC (CoreLibs/NiMain/NiDirectionalLight.cpp (NiImplementCreateObject))
 // NiDirectionalLight::CreateObject
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiLight.h"
@@ -9,21 +10,11 @@
 struct MemoryManager;
 struct NiLight;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4af98[];
 
 extern "C" NiLight* NiLight_ctor(NiLight* self);  // 140eed140
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiDirectionalLightDummy {
     char pad[0x158];
@@ -43,6 +34,6 @@ struct NiDirectionalLightDummy {
 }  // namespace
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f04600() {
-    TagScope scope(0x3d);
+    AutoMemContext scope(MC_GB_SYSTEM);
     return (NiObject*)(new NiDirectionalLightDummy());
 }

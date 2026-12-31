@@ -35,7 +35,6 @@ struct BoneMap {
     unsigned long long unk00;
     clib::BSTScatterTableBody table;  // 08
 };
-constexpr unsigned kHavokTag = 0x36;
 }
 
 extern "C" void* ScrapHeap_Allocate(void* scrapHeap, size_t bytes, size_t alignment);  // 140cdf660: ScrapHeap::Allocate
@@ -77,7 +76,7 @@ __forceinline bool IsCutOff(const CollisionObject* collision, const SceneNode* p
 }
 
 extern "C" void sub_141074450(Controller* self, SceneNode* node, BoneQueue* newBones, BoneMap* bones, NodeQueue* nodes) {
-    const game::AllocationTag tag(kHavokTag);
+    const AutoMemContext tag(MC_HAVOK_CONTROLLER);
     if (!self->shareData->skeleton) {
         struct {
             clib::BSFixedString name;

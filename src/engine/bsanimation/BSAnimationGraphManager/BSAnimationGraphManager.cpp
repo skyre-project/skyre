@@ -1,12 +1,13 @@
 // BSAnimationGraphManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSAnimationGraphManager.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"
 #include "types/IAnimationStreamRead.h"
 #include "types/BSTAnimationGraphDataChannel.h"
 #include "types/BSAnimationGraphChannel.h"
 #include "types/Struct_140bc0e70.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140547a50.h"
 #include "types/_nested.h"
 #include "types/Struct_140bc2bb0.h"
@@ -465,13 +466,6 @@ struct Functor {
 };
 }
 extern "C" bool sub_140bcf800(char* self, long long* key);
-namespace {
-struct TagScope_140549d10 {
-    unsigned int old;
-    TagScope_140549d10(unsigned int v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140549d10() { tls_memContext = old; }
-};
-}
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void* BShkbAnimationGraph_GetClassID(void* self);  // 140bd2ff0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -715,7 +709,7 @@ struct LockGuard_140bc1230 {
             _mm_lfence();
             if (*(unsigned long*)p == GetCurrentThreadId()) {
                 if (p->lockCount == 1) {
-                    *(int*)p = 0;
+                    *(unsigned*)p = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&p->lockCount, 0, 1);
                 } else {
@@ -990,8 +984,8 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
 // sub_140549d10: TLS-tagged recursive spin-lock (self+0xA0) around a callback walk over self+0x48 array.
 unsigned int BSAnimationGraphManager::sub_140549d10(char* ctx /* src: GUESS (low) */) {
     SKD_FN(140549d10);
-    TagScope_140549d10 tag(0x3A);
-    unsigned int prevTag = tag.old;  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
+    unsigned int prevTag = tag.iOldMemContext;  // src: GUESS (medium)
     // Lock word lives at this+0xA0 (owner tid) and this+0xA4 (count); header members here are not typed to match.
     unsigned int* ownerTid = (unsigned int*)&this->updateLock;  // src: GUESS (medium)
     unsigned int* owner;  // src: GUESS (medium)
@@ -1059,10 +1053,9 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
     SKD_FN(14054baf0);
     void* guard[2];  // src: GUESS (medium) recursive lock guard
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEull;
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) thread-local alloc tag
-    int origTag = *tagSlot;  // src: GUESS (medium) tag to restore on exit
-    int origTagCopy = *tagSlot;  // src: GUESS (medium) second copy of the saved tag
-    *tagSlot = 0x3A;
+    int origTag = tls_memContext;  // src: GUESS (medium) tag to restore on exit
+    int origTagCopy = tls_memContext;  // src: GUESS (medium) second copy of the saved tag
+    tls_memContext = MC_HAVOK_BEHAVIOR;
     BSAutoLock_BSSpinLock_ctor(&guard[0], &this->updateLock);
     unsigned index = 0;  // src: GUESS (medium) loop index over entries
     Struct_14054baf0_result* result = 0;  // src: GUESS (low) last value computed in loop
@@ -1120,9 +1113,9 @@ int BSAnimationGraphManager::sub_14054baf0(char*** ownerSlot /* src: GUESS (medi
             _InterlockedDecrement((volatile long*)&guardOwner->lockCount);
         }
         result = (Struct_14054baf0_result*)(unsigned)origTagCopy;
-        *tagSlot = origTagCopy;
+        tls_memContext = origTagCopy;
     } else {
-        *tagSlot = origTag;
+        tls_memContext = origTag;
     }
     return (int)(unsigned long long)result;
 }
@@ -1249,11 +1242,10 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
         int keepGoing = 1;  // src: GUESS (medium)
         unsigned idx;  // src: GUESS (high)
 
-        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        int* tlsTag = (int*)&tlsBase->memContext;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         int origTag = *tlsTag;  // src: GUESS (medium)
         int prevTag = *tlsTag;  // src: GUESS (low)
-        *tlsTag = 0x3A;
+        *tlsTag = MC_HAVOK_BEHAVIOR;
         BSAutoLock_BSSpinLock_ctor(guard, &this->updateLock);
 
         for (idx = 0; idx < this->graphs.size; ++idx) {
@@ -1330,7 +1322,7 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
 // sub_140766cf0  name: HandleTable::GetRefAtIndex  // src: GUESS (confidence: low) (spin-locked indexed array lookup; takes refcount on entry and returns it via outRef)
 void BSAnimationGraphManager::GetRefAtIndex(char** outRef /* src: GUESS (medium) */) {
     SKD_FN(140766cf0);
-    TagScope tag(0x3a);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     SpinG g((char*)&this->updateLock);
     unsigned index = this->activeGraph;  // src: GUESS (medium)
     if (index < *(unsigned*)&this->graphs.size) {
@@ -1362,7 +1354,7 @@ void BSAnimationGraphManager::GetRefAtIndex(char** outRef /* src: GUESS (medium)
 unsigned BSAnimationGraphManager::sub_1407dd8c0(char** ctx /* src: GUESS (low) */) {
     SKD_FN(1407dd8c0);
     unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved and restored around the call)
-    tls_memContext = 0x3A;
+    tls_memContext = MC_HAVOK_BEHAVIOR;
     volatile long* lock = (volatile long*)&this->updateLock;  // src: GUESS (high) (lock at +0xA0, owner +0, count +4)
     unsigned long tid = GetCurrentThreadId();  // src: GUESS (high) (compared against lock owner)
     _mm_lfence();
@@ -1416,8 +1408,7 @@ unsigned BSAnimationGraphManager::sub_1407dd8c0(char** ctx /* src: GUESS (low) *
 // element address of the array at a1+0x48 (count a1+0x50, +0x40 < 0 means inline storage) while it returns 1.
 void BSAnimationGraphManager::ForEach(int (*callback)(void*) /* src: GUESS (medium) */) {
     SKD_FN(1409723f0);
-    unsigned savedAllocTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x3a;
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     Opaque_1409723f0_guard* guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard, &this->updateLock);
     int result = 1;  // src: GUESS (medium)
@@ -1446,7 +1437,6 @@ void BSAnimationGraphManager::ForEach(int (*callback)(void*) /* src: GUESS (medi
             }
         }
     }
-    tls_memContext = savedAllocTag;
 }
 
 // sub_140a0b040  name: BShkbAnimationGraphManager::SetGraphVariableFloat  // src: GUESS (confidence: medium) (locks self's list, loops nodes calling per-element SetGraphVariableFloat with ctx key and float, ORs)

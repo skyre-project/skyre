@@ -1,5 +1,7 @@
 // bhkConvexSweepShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexSweepShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkConvexShape.h"
 #include "types/bhkConvexSweepShape.h"
@@ -48,18 +50,6 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-namespace {
-struct TagScope_1410ac720 {
-    int* p;
-    int old;
-    explicit TagScope_1410ac720(int v) {
-        p = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *p;
-        *p = v;
-    }
-    ~TagScope_1410ac720() { *p = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" int DAT_143337858;
@@ -69,15 +59,6 @@ extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
 // 140cde250
-namespace {
-struct TagScope_1410ac550 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_1410ac550(int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410ac550() { *slot = old; }
-};
-}
-
 // sub_1410ac480  name: bhkConvexSweepShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_1410ac480: call helpers on (a1,a2), then tail-dispatch a2's vtable slot 0x50 with (a2, helper result).
 void bhkConvexSweepShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
@@ -132,7 +113,7 @@ void* bhkConvexSweepShape::GetOrCreateSerializable(bool* wasNull /* src: GUESS (
 // sub_1410ac720: under a TLS tag scope (0x35), if freeRecord and a1->+0x18 is set, lazily init the heap and release the pointer, then clear it.
 void bhkConvexSweepShape::KillCinfo(bool freeRecord /* src: GUESS (high) */) {
     SKD_FN(1410ac720);
-    TagScope_1410ac720 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     if (freeRecord) {
         bhkSerializable* serializablePtr = this->serializable;  // src: GUESS (medium)
         if (serializablePtr) {
@@ -175,7 +156,7 @@ bhkConvexSweepShape* bhkConvexSweepShape::DeletingDtor(unsigned int flags /* src
 // static
 bhkConvexSweepShape* bhkConvexSweepShape::Create_1410ac550() {
     SKD_FN(1410ac550);
-    TagScope_1410ac550 g((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x35);  // src: GUESS (low)
+    AutoMemContext g(MC_HAVOK_SHAPE);  // src: GUESS (low)
     bhkConvexSweepShape* obj = (bhkConvexSweepShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // src: GUESS (low)

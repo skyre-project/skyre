@@ -1,6 +1,7 @@
 // BGSNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSNote.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSNote.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BGSPickupPutdownSounds.h"
 #include "types/Struct_1403945f0.h"
@@ -36,7 +37,6 @@ extern "C" char vtbl_141856b38[];
 extern "C" char vtbl_141856b78[];
 extern "C" char vtbl_141856bb0[];
 extern "C" char vtbl_141856bf0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct DummyGuard {
     __forceinline ~DummyGuard() {}
@@ -62,37 +62,36 @@ void BGSNote::Destruct() {
     void** memberSlot78 = (void**)&static_cast<BGSPickupPutdownSounds&>(*this);  // src: GUESS (low) member slot at +0x78
     *memberSlot78 = vtbl_141856bf0;
 
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) TLS tag pointer
-    unsigned oldTag = *tlsSlot;  // src: GUESS (medium) saved TLS tag
-    *tlsSlot = 0x65;
+    {
+        AutoMemContext tag(MC_GAME_FORMS);
 
-    void** next = (void**)this->quests.next;  // src: GUESS (medium) intrusive list head
-    if (next) {
-        do {
-            void** nextSlot = next + 1;  // src: GUESS (medium) link field of current node
-            next = (void**)*nextSlot;
-            *nextSlot = nullptr;
-            Struct_1403945f0* node = (Struct_1403945f0*)this->quests.next;  // src: GUESS (medium) node being released
-            if (node) {
-                BSSimpleList_TESQuest_dtor(node);  // BGSNote::FreeNodeList
-                operator_delete_sized(node, 0x10);
-            }
-            *(void***)&this->quests.next = next;
-        } while (next);
-        memberSlot78 = (void**)&static_cast<BGSPickupPutdownSounds&>(*this);
-    }
-
-    this->quests.item = nullptr;
-    int8_t type = this->type;  // src: GUESS (low) kind tag, values 1 and 2 checked
-    if (type == 1 || type == 2) {
-        TESTopic* ownedObj = this->topic;  // src: GUESS (low) owned sub-object
-        if (ownedObj) {
-            ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
+        void** next = (void**)this->quests.next;  // src: GUESS (medium) intrusive list head
+        if (next) {
+            do {
+                void** nextSlot = next + 1;  // src: GUESS (medium) link field of current node
+                next = (void**)*nextSlot;
+                *nextSlot = nullptr;
+                Struct_1403945f0* node = (Struct_1403945f0*)this->quests.next;  // src: GUESS (medium) node being released
+                if (node) {
+                    BSSimpleList_TESQuest_dtor(node);  // BGSNote::FreeNodeList
+                    operator_delete_sized(node, 0x10);
+                }
+                *(void***)&this->quests.next = next;
+            } while (next);
+            memberSlot78 = (void**)&static_cast<BGSPickupPutdownSounds&>(*this);
         }
-        this->topic = nullptr;
-    }
 
-    *tlsSlot = oldTag;
+        this->quests.item = nullptr;
+        int8_t type = this->type;  // src: GUESS (low) kind tag, values 1 and 2 checked
+        if (type == 1 || type == 2) {
+            TESTopic* ownedObj = this->topic;  // src: GUESS (low) owned sub-object
+            if (ownedObj) {
+                ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
+            }
+            this->topic = nullptr;
+        }
+
+    }
 
     BSSimpleList_TESQuest_dtor(&this->quests);
     BaseFormComponent_dtor_db6d0(memberSlot78);
@@ -116,32 +115,31 @@ BGSNote* BGSNote::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = f
         BGSPickupPutdownSounds* pickupVftbl /* src: GUESS (medium) address of pickup/putdown vtable slot */ = &static_cast<BGSPickupPutdownSounds&>(*this);
         *(void**)pickupVftbl = BGSNote_vftable_BGSPickupPutdownSounds;
         // Drain the node list with the TLS alloc tag set to 0x65, restoring it afterwards.
-        unsigned* tlsTagSlot /* src: GUESS (medium) */ = &tls_memContext;
-        unsigned savedTlsTag /* src: GUESS (medium) */ = *tlsTagSlot;
-        *tlsTagSlot = 0x65;
-        Struct_140395410_node* node /* src: GUESS (medium) */ = (Struct_140395410_node*)this->quests.next;
-        if (node) {
-            do {
-                char** nextField /* src: GUESS (medium) */ = (char**)&node->next;
-                node = (Struct_140395410_node*)*nextField;
-                *nextField = 0;
-                Struct_1403945f0* item /* src: GUESS (medium) */ = (Struct_1403945f0*)this->quests.next;
-                if (item) {
-                    BSSimpleList_TESQuest_dtor(item);
-                    operator_delete_sized(item, 0x10);
-                }
-                *(char**)&this->quests.next = (char*)node;
-            } while (node);
+        {
+            AutoMemContext tag(MC_GAME_FORMS);
+            Struct_140395410_node* node /* src: GUESS (medium) */ = (Struct_140395410_node*)this->quests.next;
+            if (node) {
+                do {
+                    char** nextField /* src: GUESS (medium) */ = (char**)&node->next;
+                    node = (Struct_140395410_node*)*nextField;
+                    *nextField = 0;
+                    Struct_1403945f0* item /* src: GUESS (medium) */ = (Struct_1403945f0*)this->quests.next;
+                    if (item) {
+                        BSSimpleList_TESQuest_dtor(item);
+                        operator_delete_sized(item, 0x10);
+                    }
+                    *(char**)&this->quests.next = (char*)node;
+                } while (node);
+            }
+            this->quests.item = nullptr;
+            signed char kind /* src: GUESS (low) byte at 0xB0 */ = this->type;
+            if (kind == 1 || kind == 2) {
+                TESTopic* topic /* src: GUESS (medium) owned topic at 0x90 */ = this->topic;
+                if (topic)
+                    (*(const TESTopic_vtbl**)(topic))->__vecDelDtor(topic, 1);
+                this->topic = nullptr;
+            }
         }
-        this->quests.item = nullptr;
-        signed char kind /* src: GUESS (low) byte at 0xB0 */ = this->type;
-        if (kind == 1 || kind == 2) {
-            TESTopic* topic /* src: GUESS (medium) owned topic at 0x90 */ = this->topic;
-            if (topic)
-                (*(const TESTopic_vtbl**)(topic))->__vecDelDtor(topic, 1);
-            this->topic = nullptr;
-        }
-        *tlsTagSlot = savedTlsTag;
         BSSimpleList_TESQuest_dtor(&this->quests);
         ((void (*)(void* pickupSlot /* src: GUESS (medium) pickup/putdown member teardown */))BaseFormComponent_dtor_db6d0)(pickupVftbl);
         TESTexture_dtor_f2a20(&static_cast<TESIcon&>(*this));

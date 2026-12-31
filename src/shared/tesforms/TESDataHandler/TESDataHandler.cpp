@@ -1,5 +1,6 @@
 // TESDataHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESDataHandler.h
+#include "mem_context.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSGameDataSystemUtility.h"
@@ -138,20 +139,6 @@ extern "C" char DAT_141a42cf8;
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1421a36d8;
 namespace {
-
-struct TagScope_1401bdd00 {
-    unsigned* p;
-    unsigned old;
-    __forceinline explicit TagScope_1401bdd00(unsigned tag) noexcept {
-        unsigned* slot = &tls_memContext;
-        p = slot;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1401bdd00() noexcept {
-        *p = old;
-    }
-};
 
 struct ListNode {
     char* item;
@@ -316,7 +303,6 @@ unsigned char TESDataHandler::EnumReferencesCloseToPoint(TESObjectCELL* obj /* s
 
 namespace {
 
-constexpr unsigned kCellInfoTag = 100;  // allocation tag
 constexpr int kWorldSpaceForms = 0x47;  // FormType::kWorldSpace
 
 // What sub_1401c6c20 looks for and where it writes the result.
@@ -403,7 +389,7 @@ __forceinline void SearchFiles(const TESDataHandler* self, CellSearch* search) {
 // Finds an exterior cell by its name, for the console command coc: returns its world space, or 0, and its place in there.
 long long TESDataHandler::GetExtCellDataFromFileByEditorID(char* editorID /* src: GUESS (high) */, int* cellX /* src: GUESS (medium) */, int* cellY /* src: GUESS (medium) */) {
     SKD_FN(1401bb0c0);
-    TagScope tag(kCellInfoTag);
+    AutoMemContext tag(MC_GAME_MASTERFILE);
     s64 worldSpace = 0;
     if (SearchInfoFile(editorID, &worldSpace, cellX, cellY))
         return worldSpace;
@@ -491,7 +477,7 @@ void TESDataHandler::RegisterObject(TESFile* obj /* src: GUESS (high) */) {
 // sub_1401bdd00 -- reload plugin list, normalize paths, prune missing files, and rebuild load order
 char TESDataHandler::BuildFileList(const char* pdirectory /* name src: FO4_PDB */) {
     SKD_FN(1401bdd00);
-    TagScope_1401bdd00 tagScope(0x64);
+    AutoMemContext tagScope(MC_GAME_MASTERFILE);
 
     char normPath[272];  // src: GUESS (high)
     char* dst = normPath;
@@ -829,8 +815,7 @@ void TESDataHandler::UnloadCell_1401bbc80(TESObjectCELL* cell) {
     SKD_FN(1401bbc80);
     if (!cell || (cell->formFlags & kDeleted))
         return;
-    unsigned previousTag = tls_memContext;
-    tls_memContext = kCellTag;
+    AutoMemContext tag(MC_GAME_CELL);
     BSTaskThread_sDoPauseSleep = true;
     bool hadChanges = false;
     if (IsLoadingGame()) {
@@ -845,5 +830,4 @@ void TESDataHandler::UnloadCell_1401bbc80(TESObjectCELL* cell) {
             tls_threadSpecificFlags |= kNoChanges;
     }
     BSTaskThread_sDoPauseSleep = false;
-    tls_memContext = previousTag;
 }

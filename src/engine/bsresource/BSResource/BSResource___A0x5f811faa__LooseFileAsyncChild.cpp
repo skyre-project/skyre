@@ -1,5 +1,6 @@
 // BSResource___A0x5f811faa__LooseFileAsyncChild: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource___A0x5f811faa__LooseFileAsyncChild.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/BSResource___A0x5f811faa__LooseFileAsyncChild.h"
@@ -67,7 +68,6 @@ extern "C" char vtbl_141a452a8[];
 extern "C" char vtbl_141a43b90[];
 extern "C" char vtbl_141a43bc0[];
 extern "C" char vtbl_141a452c0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct Obj {
@@ -100,14 +100,6 @@ struct Obj {
         return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
 };
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) previous allocation tag
-    __forceinline TagScope(unsigned v /* src: GUESS (medium) new allocation tag */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 }
 extern "C" int BSSystemFile_DoReadAsync(void*, void*, unsigned, long long, void*);  // 140ec0790
 extern "C" long long LooseFileStream_ReadCacheBlock(void*, char*, unsigned long long, unsigned long long, void*, unsigned);  // 140ed6f70
@@ -124,7 +116,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a7
 // smart-pointer slot *out via sub_140eca3f0. Returns the slot.
 void** BSResource___A0x5f811faa__LooseFileAsyncChild::Clone(void** outSlot /* src: GUESS (medium) */) {
     SKD_FN(140ed5190);
-    TagScope tag(8);  // src: GUESS (medium) RAII scope for allocation tag 8
+    AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium) RAII scope for allocation tag 8
     Obj* clone = new Obj((char*)this);  // src: GUESS (medium) new LooseFileAsyncChild copy
     return BSTSmartPointer_BSResource_Stream_assign_ca3f0(outSlot, clone);
 }

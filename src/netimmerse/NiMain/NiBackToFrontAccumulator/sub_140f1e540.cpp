@@ -1,5 +1,6 @@
 // name: NiBackToFrontAccumulator::CreateClone  // src: FO4_PDB (NiBackToFrontAccumulator::CreateClone, vttail_end sim 0.72)
 // sub_140f1e540: allocate and construct NiBackToFrontAccumulator
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiAccumulator.h"
 #include "types/MemoryManager.h"
@@ -14,14 +15,8 @@ extern "C" long long NiAccumulator_CopyMembers(void* aw1 /* src: GUESS (low) */,
 extern "C" NiAccumulator* NiAccumulator_ctor(NiAccumulator* self /* src: GUESS (low) */);  // 140f1eda0
 
 extern "C" void* vtbl_141a501a8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct NiBackToFrontAccumulator {
     void* vftable;
@@ -57,7 +52,7 @@ struct NiBackToFrontAccumulator {
 
 // Tag scope 0x3D wraps construction and the setup call.
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f1e540(__int64 sceneCtx /* src: GUESS (low) */, __int64 kCloning /* name src: FO4_PDB */) {
-    TagScope guard(0x3D);  // src: GUESS (medium)
+    AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (medium)
     NiBackToFrontAccumulator* obj = new NiBackToFrontAccumulator();  // src: GUESS (high)
     NiAccumulator_CopyMembers((void*)sceneCtx, obj, (void*)kCloning);
     return (NiObject*)obj;

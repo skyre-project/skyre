@@ -1,5 +1,6 @@
 // BGSSaveLoadManager__Thread: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadManager__Thread.h
+#include "mem_context.h"
 #include "types/bgs__saveload__Request.h"
 #include "polymorphic_object.h"
 #include "types/BSTMessageQueue.h"
@@ -74,7 +75,6 @@ struct Struct_14062a300_msg {
 static_assert(sizeof(Struct_14062a300_msg) == 0x150, "Struct_14062a300_msg layout");
 }
 extern "C" char str_14190ad78[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* self);  // 140614660
 extern "C" void BGSSaveLoadManager_VerifySaveHeaderAndLoad(void* saveStream, void* loadBuffer);  // 14061f310
 extern "C" __int64 BGSSaveLoadManager_WriteSaveFile(char* self, int* a2);  // 1406236e0
@@ -88,16 +88,6 @@ extern "C" char* DAT_143223e60;
 extern "C" const char* DAT_141b51d18;
 extern "C" char DAT_141b58020[];
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Temp38 {
     void* pad0;
@@ -184,7 +174,7 @@ void BGSSaveLoadManager__Thread::RequestTask(Opaque_14062a160_context* context /
 void BGSSaveLoadManager__Thread::ProcessMessage(char** msgRef /* src: GUESS (medium) */) {
     SKD_FN(14062a300);
     (void)((void*)this);
-    TagScope tag(0x5B);
+    AutoMemContext tag(MC_GAME_SAVELOAD);
 
     Struct_14062a300_msg* msg = (Struct_14062a300_msg*)*msgRef;  // src: GUESS (medium)
     unsigned int type = msg->type;  // src: GUESS (medium)

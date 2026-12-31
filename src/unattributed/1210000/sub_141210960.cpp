@@ -1,5 +1,7 @@
 // name: ShutdownSlotArray  // src: GUESS (confidence: low) (locks slots, releases refs at +0x28/+0x30, frees slot array at +0x10, resets counts and globals)
 // sub_141210960: tear down a lock-guarded array of 0x50-byte slots at a1+0x10, release owned refs at a1+0x28/0x30, then reset state.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_141210960.h"
 #include <windows.h>
@@ -102,16 +104,16 @@ extern "C" long long sub_141210960(Struct_141210960* self /* src: GUESS (medium)
         }
     }
     // Per-thread state word, saved and restored around the ref releases below.
-    int* threadState = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* threadState = &tls_memContext;  // src: GUESS (medium)
     int savedState = *threadState;  // src: GUESS (medium)
-    *threadState = 0x35;
+    *threadState = MC_HAVOK_SHAPE;
     volatile long* ref28 = *(volatile long**)&self->boxShape;  // src: GUESS (medium)
     if (ref28) {
         self->boxShape = nullptr;
         if (_InterlockedExchangeAdd(ref28 + 2, -1) == 1)
             ((NiRefObject*)ref28)->DeleteThis();
     }
-    *threadState = 0x34;
+    *threadState = MC_HAVOK_PHANTOM;
     volatile long* ref30 = *(volatile long**)&self->phantom;  // src: GUESS (medium)
     if (ref30) {
         self->phantom = nullptr;

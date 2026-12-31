@@ -7,7 +7,6 @@
 using ragdoll::SceneNode;
 
 namespace {
-constexpr unsigned kConstraintTag = 0x45;
 enum MotionType { kDynamicMotion = 1, kKeyframedMotion = 4, kNoBodyMotion = 5 };  // hkpMotion::MotionType  src: HAVOK_SDK
 
 struct HavokWorldObject {  // hkpWorldObject  src: SHAPE
@@ -126,7 +125,7 @@ __forceinline HingeConstraint* MakeConstraint(ConstraintInfo* info) {
 }
 
 extern "C" void sub_1410800b0(bool isAttached, int collisionGroup, SceneNode* node, SceneNode* above, bool isKeyframed) {
-    const game::AllocationTag tag(kConstraintTag);
+    const AutoMemContext tag(MC_GB_COLLISION);
     if (!node || !above)
         return;
     WeaponObject_UpdateRigidBodyTransforms(node, above);

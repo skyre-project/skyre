@@ -19,7 +19,7 @@ extern "C" void TutorialMenu_OpenTutorialMenu(int);
 // static
 void HUDMenu::SetFavorMode(unsigned char flag) {
     SKD_FN(1409358f0);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     HUDData* hudData = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium) new HUD message entry
     if (hudData) {
         hudData->type = 0x1b;

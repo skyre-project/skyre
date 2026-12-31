@@ -5,6 +5,7 @@
 // freshly allocated 0x18-byte entry {object, extra-data list, count} describing it (copied from the matching list
 // entry, or built with count = |sub_1401e0b10(container, ammo)|). Module alloc tag is 0x62 meanwhile. Ammo is
 // usable when its flag byte +0x118 bit 2 matches the weapon type byte +0x19d (set: 7, clear: 9).
+#include "mem_context.h"
 #include "types/Struct_140230bf0.h"
 #include "types/ActorAmmoRecord.h"
 #include "types/ContainerObject.h"
@@ -84,7 +85,6 @@ extern "C" unsigned int TESContainer_GetObjectCount(const void* self, const void
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420de2c8[];
 extern "C" char DAT_1417f4248[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 inline void* AllocN(unsigned long long size) {
@@ -97,8 +97,7 @@ inline char* AsAmmo(void* obj) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GUESS (medium) */, TESNPC* actor /* src: GUESS (low) */, TESObjectWEAP* weapon /* src: GUESS (medium) */) {
-    unsigned savedTag /* src: GUESS (high) */ = tls_memContext;
-    tls_memContext = 0x62;
+    AutoMemContext tag(MC_GAME_INVENTORY);
     ActorAmmoRecord* outEntry /* src: GUESS (high) */ = nullptr;
     if (weapon) {
         float bestScore /* src: GUESS (medium) */ = *(float*)kFloat_NegMax;
@@ -265,6 +264,5 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             outEntry->countDelta = cnt;
         }
     }
-    tls_memContext = savedTag;
     return outEntry;  // src: GUESS (low)
 }

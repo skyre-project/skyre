@@ -1,5 +1,6 @@
 // BGSProcedureUseIdleMarkerExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseIdleMarkerExecState.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/PathingStreamLoadGame.h"
@@ -144,7 +145,6 @@ struct PtrGuard {
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, char* n);  // 140467bc0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1418121c8;
 extern "C" float DAT_141b5be90;
 extern "C" float DAT_1420a0e68;
@@ -185,17 +185,6 @@ struct HandleGuard {
             if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)rc)->DeleteThis();
         }
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -547,7 +536,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(char*** actionContext /* src
         }
 
         if (!this->pathRequest) {
-            TagScope ts(0x4E);
+            AutoMemContext ts(MC_NM_PATH);
 
             AllocObj* obj = new AllocObj();
             BSTSmartPointer_PathingRequest_assign((char**)&this->pathRequest, (char*)obj);

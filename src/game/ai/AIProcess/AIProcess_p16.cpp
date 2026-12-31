@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "types/BSPathingRequest.h"
 #include "types/ActorState.h"
 #include "polymorphic_object.h"
@@ -114,14 +115,6 @@ unsigned char Calendar_GetDay(void*);
 void Actor_SetRunOnceExtraPackage(void*, void*, unsigned char);
 }
 namespace {
-struct TagScope_1406ee580 {
-    unsigned old;
-    __forceinline TagScope_1406ee580(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1406ee580() { tls_memContext = old; }
-};
 struct RefPtr_1406ee580 {
     char* p;
     __forceinline RefPtr_1406ee580() : p(0) {}
@@ -339,7 +332,7 @@ void AIProcess::CreateFollowforEscort(Actor* actor /* src: GUESS (medium) */, TE
 //   to the next package (sub_1406e9b70).
 void AIProcess::ProcessCustom(Actor* actor /* src: GUESS (high) */, bool force /* src: GUESS (medium) */, bool noAdvance /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */) {
     SKD_FN(1406ee580);
-    TagScope_1406ee580 tag(0x73);  // src: GUESS (low) (alloc tag scope guard)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (low) (alloc tag scope guard)
     bool run;  // src: GUESS (medium) (whether the procedure runs this frame)
     // Timer gate: run when forced or when the process timer has elapsed (re-arm it).
     if (!force && this->GetProcedureEvalTimer() > 0.0f) {

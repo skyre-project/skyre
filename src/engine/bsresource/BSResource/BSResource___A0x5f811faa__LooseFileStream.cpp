@@ -1,5 +1,6 @@
 // BSResource___A0x5f811faa__LooseFileStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource___A0x5f811faa__LooseFileStream.h
+#include "mem_context.h"
 #include "types/BSResource__StreamBase.h"
 #include "types/BSResource__Location.h"
 #include <stddef.h>
@@ -25,9 +26,6 @@ struct Struct_140ed6010_a0 {
     unsigned char _pad_0[0x28];
     void* blockCache;  // 28  src: GUESS (medium)
 };
-}
-
-namespace {
 }
 
 namespace {
@@ -138,15 +136,6 @@ extern "C" int BSSystemFile_DoGetSize(void* base, void* outSize);  // 140ec0710
 extern "C" void* BSResource_ReadBuffer_Allocate(unsigned bytes);  // 140edb9b0
 namespace {
 // held-pointer form of the alloc-tag scope: retail keeps the TLS slot address in a register for both scopes
-struct TagP {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagP(unsigned* slotPtr /* src: GUESS (medium) */, unsigned newTag /* src: GUESS (medium) */) : slot(slotPtr) {
-        old = *slotPtr;
-        *slotPtr = newTag;
-    }
-    __forceinline ~TagP() { *slot = old; }
-};
 struct Hdr {
     unsigned long long f0;
     void* base;
@@ -221,7 +210,7 @@ BSResource___A0x5f811faa__LooseFileStream* BSResource___A0x5f811faa__LooseFileSt
 long long* BSResource___A0x5f811faa__LooseFileStream::Clone(void* out /* src: GUESS (medium) */) {
     SKD_FN(140ed5b40);
     BSResource__Stream* self /* src: GUESS (medium) */ = (BSResource__Stream*)this;
-    TagScope ts(8);  // src: GUESS (medium) alloc tag 8 for the stream
+    AutoMemContext ts(MC_FILE_SYSTEM);  // src: GUESS (medium) alloc tag 8 for the stream
     Stream* s = new Stream((char*)self);  // src: GUESS (medium)
     void* sec = s ? (void*)&s->vp30 : (void*)0;  // src: GUESS (medium) secondary interface, null if no stream
     return BSTSmartPointer_BSResource_Stream_assign_ca460(out, sec);
@@ -285,13 +274,12 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
         if (status == 0) {
             self->fileSize = (unsigned)fileSize;
             if (self->flags & 2) {
-                unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-                TagP outerTag(tagSlot, 0xA);  // src: GUESS (medium)
+                AutoMemContext outerTag(MC_FILE_BUFFER);  // src: GUESS (medium)
                 unsigned long long bufSize;  // src: GUESS (medium)
                 Hdr* hdr;  // src: GUESS (medium)
                 if (!(self->flags & 4) ||
                     (bufSize = ((BSResource__StreamBase*)self)->totalSize, (hdr = (Hdr*)BSResource_ReadBuffer_Allocate(bufSize + 0x40)) == 0)) {
-                    TagP innerTag(tagSlot, 0xA);  // src: GUESS (medium)
+                    AutoMemContext innerTag(MC_FILE_BUFFER);  // src: GUESS (medium)
                     Struct_140ed5e60_handle* handle = (Struct_140ed5e60_handle*)(*(void**)&this->unk18.data);  // src: GUESS (medium)
                     bufSize = ((unsigned int (*)(void*))(*(const BSResource__Location_vtbl**)handle)->DoQBufferHint)(handle);  // class: RECORDED (memory, call not seen)
                     hdr = (Hdr*)MMAlloc(bufSize + 0x40);

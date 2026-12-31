@@ -17,7 +17,6 @@ extern "C" void BSFixedString_Release(void* string);  // 140eb1100: ~BSFixedStri
 extern "C" void* BSFixedString_assign_b11e0(void* string, void* other);  // 140eb11e0: BSFixedString::operator=
 
 namespace {
-const unsigned int kAllocationTag_Animation = 0x3A;  // src: GUESS (confidence: low) (animation code runs under it)
 const int kLocalItems = (int)0x80000000;  // BSTSmallArray: the items are in the array itself
 
 struct FixedString {  // BSFixedString
@@ -53,7 +52,7 @@ __forceinline BShkbAnimationGraph* GraphAt(const BSAnimationGraphManager* manage
 // Returns false if the manager has no graphs.
 __forceinline bool CollectEventSources(BSAnimationGraphManager* manager, bstarray::ScrapArray<void*>& sources) {
     bool found = false;
-    game::AllocationTag tag(kAllocationTag_Animation);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     SpinLockGuard guard(&manager->updateLock);
     for (unsigned int i = 0; i < manager->graphs.size; ++i) {
         if (BShkbAnimationGraph* graph = GraphAt(manager, i)) {

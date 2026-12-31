@@ -1,5 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::LoadSuspendQueue  // src: LE_MAP (?LoadSuspendQueue@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@AAV?$BSTCommonStaticMessageQueue@USuspendedStack@Internal@BSScript@@$0IA@@@AAV?$BSTArray@USuspendedStack@Internal@BSScript@@VBSTArrayHeapAllocator@@@@AA_N@Z, matched by unique string "Failed to read suspended stack from save game")
 // sub_1414c1fe0: reads suspended stacks from save game stream and cleans up failed stacks from the VM table
+#include "mem_context.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include "types/BSScript__Object.h"
 #include "polymorphic_object.h"
@@ -99,7 +100,6 @@ struct ScrapArray {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -122,18 +122,6 @@ extern "C" bool BSScript_Internal_IFuncCallQuery_ReadQuery(void* stream, void* a
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *p = old;
-    }
-};
 
 struct StackEntry {
     char* first;
@@ -203,7 +191,7 @@ struct SmartStackPtr {
 }
 
 extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUESS (medium) */, BSMemStorage* stream /* src: GUESS (medium) */, BSTMessageQueue* handler /* src: GUESS (low) */, clib::BSTArray<void>* outStacks /* src: GUESS (low) */, bool* outValid /* src: GUESS (medium) */) {
-    TagScope tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
 
     unsigned count = 0;
     unsigned tmpCount;

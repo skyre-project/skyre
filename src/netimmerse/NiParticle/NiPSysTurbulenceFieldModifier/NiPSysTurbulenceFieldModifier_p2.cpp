@@ -1,6 +1,8 @@
 // NiPSysTurbulenceFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysTurbulenceFieldModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysTurbulenceFieldModifier.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiPSysFieldModifier.h"
 #include "types/NiPSysTurbulenceFieldModifier.h"
 #include <stdint.h>
@@ -43,11 +45,11 @@ struct TagScope {
     TagScope() {
         unsigned long long idx = (unsigned long long)(unsigned)g_tls_index;  // src: GUESS (medium)
         base = *(char**)((char*)__readgsqword(0x58) + idx * 8);
-        old = *(unsigned*)(base + 0x768);
-        *(unsigned*)(base + 0x768) = 0x42;  // tag value set for the duration of the allocation
+        old = tls_memContext;
+        tls_memContext = MC_GB_PARTICLES;  // tag value set for the duration of the allocation
     }
     ~TagScope() {
-        *(unsigned*)(base + 0x768) = old;
+        tls_memContext = old;
     }
 };
 }

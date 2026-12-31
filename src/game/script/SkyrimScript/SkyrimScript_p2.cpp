@@ -1,6 +1,7 @@
 // SkyrimScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SkyrimScript.cpp.
+#include "mem_context.h"
 #include "types/SkyrimScript.h"
 #include "types/SkyrimScript__Store.h"
 #include "polymorphic_object.h"
@@ -213,7 +214,7 @@ struct Ref {
 void SkyrimScript::BindBGSBaseAliasToScript(void* vm__p) {
     SKD_FN(140a14190);
     VirtualMachine** vm = (VirtualMachine**)vm__p;
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     BindNatives(vm, "Alias", false, kNatives);
 }
 
@@ -281,15 +282,13 @@ bool SkyrimScript::LoadKeyedPointerArray(BSMemStorage* stream /* src: GUESS (med
 // static
 void SkyrimScript::CloseLog() {
     SKD_FN(140a21250);
-    const unsigned int outerTag = tls_memContext;
-    tls_memContext = 0x19;
+    AutoMemContext tag(MC_VM_GAME);
     spinlock::Lock(&g_Papyrus_Debug_DumpAliasData_data);
     if (ScriptLog* log = g_pScriptLog) {
         SkyrimScript_Log_Close(log);
         operator_delete_sized(log, 0x58);
     }
     spinlock::Unlock(&g_Papyrus_Debug_DumpAliasData_data);
-    tls_memContext = outerTag;
 }
 
 // sub_140a412e0  name: SkyrimScript::BindTESObjectLIGHToScript  // src: GUESS (confidence: medium) (not in the LE map; the natives of that script class; follows its ...TypeToScript in the exe)
@@ -297,8 +296,7 @@ void SkyrimScript::CloseLog() {
 // static
 long long SkyrimScript::BindTESObjectLIGHToScript(void** vmRef /* src: GUESS (medium) */) {
     SKD_FN(140a412e0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    int* tlsTag = (int*)((char*)((void**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope guard(tlsTag);  // src: GUESS (low) (RAII tag restore on scope exit)
     Struct_140a412e0_nativeFunc* nativeFunc = (Struct_140a412e0_nativeFunc*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (nativeFunc) {

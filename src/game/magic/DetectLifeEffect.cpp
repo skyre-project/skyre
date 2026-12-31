@@ -1,5 +1,7 @@
 // DetectLifeEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DetectLifeEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/DetectLifeEffect.h"
 #include "types/Actor.h"
 #include "types/MemoryManager.h"
@@ -30,7 +32,6 @@
 #include "types/NiNode.h"
 #include "types/BGSSaveLoadGame.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -88,12 +89,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418f6d90[];
 namespace {
 // Sets a TLS tag slot for the duration of the scope, restoring the old value on exit.
-struct TagScope_1405c5940 {
-    volatile int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_1405c5940(volatile int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1405c5940() { *slot = old; }
-};
 }
 
 // sub_1405c58a0  name: DetectLifeEffect::CheckCustomSkillUseConditions  // src: COMMONLIB (vtable slot 0x17: virtual bool CheckCustomSkillUseConditions() const override)
@@ -192,9 +187,7 @@ bool DetectLifeEffect::CheckTarget(void* arArgs__p) {
 // static
 DetectLifeEffect* DetectLifeEffect::Instantiate(TESObjectREFR* ctxA /* src: GUESS (low) */, MagicItem* ctxB /* src: GUESS (low) */, long long ctxC /* src: GUESS (low) */) {
     SKD_FN(1405c5940);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
-    TagScope_1405c5940 tagScope(tagSlot, 0x5F);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (low)
     ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct(ctxA, ctxB, (void*)ctxC);  // src: GUESS (low)

@@ -1,5 +1,6 @@
 // BGSSaveLoadGame: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadGame.h
+#include "mem_context.h"
 #include "types/TES.h"
 #include "types/BSHandleRefObject.h"
 #include "slot_call.h"
@@ -195,7 +196,6 @@ struct Struct_140615690_old {
 };
 static_assert(sizeof(Struct_140615690_old) == 0x30, "Struct_140615690_old layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417f63c0[];
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSConstructFormsInAllFilesMap_Clear(char* self);  // 1401fb720
@@ -212,16 +212,6 @@ extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void* self);  // 140637850
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 // BGSLoadFormBuffer on the stack (retail rsp+0x70 .. rsp+0xc0): base, member at +0x28, form +0x38, flags +0x44,
 // state word +0x48
 struct alignas(8) FormBuf {
@@ -1138,7 +1128,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
     SKD_FN(140615690);
     BGSSaveLoadGame* self /* src: GUESS (medium) */ = this;
     Opaque_140615690_ctx* ctx /* src: GUESS (low) */ = (Opaque_140615690_ctx*)ctx__p;
-    TagScope tag(0x5b);  // src: GUESS (medium) alloc tag scope
+    AutoMemContext tag(MC_GAME_SAVELOAD);  // src: GUESS (medium) alloc tag scope
     self->oldChangesMap = self->changesMap;
     if (!newMap) {
         void* p = MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low) fresh map alloc
@@ -2101,7 +2091,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     BGSSaveLoadGame* mgr = saveMgr;
     Struct_140618260_out_2* out = (Struct_140618260_out_2*)stream;
     unsigned prevTag = tls_memContext;  // saved and restored around the save (src: GUESS (low))
-    tls_memContext = 0x5B;
+    tls_memContext = MC_GAME_SAVELOAD;
     saveMgr->globalFlags |= 4;
 
     const char* saveName = str_Empty_19;  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // BGSServedTime: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSServedTime.h
+#include "mem_context.h"
 #include "types/BGSServedTime.h"
 #include "types/BGSStoryEventManager.h"
 #include <windows.h>
@@ -52,7 +53,7 @@ struct TagScope {
 __int64 BGSServedTime::CreateMembers(s64 result /* src: GUESS (low) (returned unchanged) */, void* ctx__p, char* aux /* src: GUESS (low) (passed through as p3) */, char flag /* src: GUESS (low) (passed as unsigned char p5) */) {
     SKD_FN(140531a60);
     Opaque_14052fe10_recordArg* ctx /* src: GUESS (low) (passed through as p2) */ = (Opaque_14052fe10_recordArg*)ctx__p;
-    unsigned* tag = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) (TLS slot 0x768 holds a per-thread tag)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS slot 0x768 holds a per-thread tag)
     TagScope guard(tag);  // src: GUESS (low) (RAII restore of the tag)
     void* v[2];  // src: GUESS (low) (allocator functor argument block)
 

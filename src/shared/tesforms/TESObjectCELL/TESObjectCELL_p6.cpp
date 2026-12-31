@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
 #include "ref_release.h"
 #include "engine_slots.h"
 #include "polymorphic_object.h"
@@ -101,12 +102,6 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // TESObjectCELL::UpdateHandleListRef
 namespace {
-struct TagScope_1402b9a00 {
-    unsigned* slot;
-    unsigned saved;
-    __forceinline TagScope_1402b9a00(unsigned tag) : slot(&tls_memContext), saved(tls_memContext) { *slot = tag; }
-    __forceinline ~TagScope_1402b9a00() { *slot = saved; }
-};
 // NiPointer<TESObjectREFR>: BSHandleRefObject sub-object at +0x20, count at +0x28 (low 10 bits)
 struct RefPtr {
     char* p;
@@ -205,14 +200,6 @@ void ExtraDataList_SetDetachTime(void*, int);
 void BGSTerrainManager_SetNeedsImmediateUpdate(void*, int*, int*);
 }
 namespace {
-struct TagScope_1402c73b0 {
-    unsigned old;
-    __forceinline TagScope_1402c73b0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1402c73b0() { tls_memContext = old; }
-};
 struct SpinLock {
     unsigned owner;
     long count;
@@ -440,7 +427,7 @@ void TESObjectCELL::sub_1402b9a00(float f /* src: GUESS (medium) */) {
     SKD_FN(1402b9a00);
     if (this->loadedData == nullptr)
         return;
-    TagScope_1402b9a00 tag(0x6a);  // src: GUESS (low) (alloc tag scope for the handle lookups)
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (low) (alloc tag scope for the handle lookups)
     unsigned count = *(unsigned*)((char*)(*(BGSLightingTemplate**)&this->loadedData) + 0x50);  // src: GUESS (high) (size field at +0x50)
     unsigned i = 0;  // src: GUESS (high) (loop index over the handle array)
     while (i < count) {
@@ -844,7 +831,7 @@ __forceinline void RememberDetachTime(TESObjectCELL* cell) {
 void TESObjectCELL::Detach(bool isForGood) {
     SKD_FN(1402c73b0);
     using namespace cell_detach;
-    const TagScope_1402c73b0 tag(0x6A);
+    const AutoMemContext tag(MC_GAME_CELL);
     enum { kLoaded = 4,
            kDetaching = 5,
            kAttaching = 6,
@@ -885,7 +872,7 @@ void TESObjectCELL::Detach(bool isForGood) {
 // static
 void TESObjectCELL::QueueAttachChild(TESObjectREFR* self, NiNode* target) {
     SKD_FN(1402d8900);
-    TagScope tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     if (!self || !TESObjectREFR_Get3D2(self)) return;
     if (TESObjectCELL_QueueAttachChild_guard > _Init_thread_epoch) {
         _Init_thread_header(&TESObjectCELL_QueueAttachChild_guard);

@@ -87,7 +87,7 @@ static __forceinline void Remove(Node<T>* head, T v, void (*del)(void*, int)) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14022cd20(Changes* self, Entry* entry /* src: GUESS (medium) */, bool deleteEntry /* src: GUESS (high) */) {
-    TagScope tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     if (!entry) return;
     if (self->owner) ((TESForm*)self->owner)->AddChange(0x20);
     Opaque_14022cd20_object* object = (Opaque_14022cd20_object*)entry->object;  // src: GUESS (medium)

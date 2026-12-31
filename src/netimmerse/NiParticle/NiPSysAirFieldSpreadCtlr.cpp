@@ -1,5 +1,6 @@
 // NiPSysAirFieldSpreadCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldSpreadCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -51,20 +52,11 @@ struct Struct_140fa61f0_owner {
 };
 static_assert(sizeof(Struct_140fa61f0_owner) == 0x170, "Struct_140fa61f0_owner layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a618f8[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f228[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -96,7 +88,7 @@ struct TagScope_140fa60e0 {
 // sub_140fa5fb0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysAirFieldSpreadCtlr::CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa5fb0);
-    TagScope g(&tls_memContext, 0x42);  // src: GUESS (medium) (RAII tag set for the allocation, restored on return)
+    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (medium) (RAII tag set for the allocation, restored on return)
     void** mem = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (mem) {

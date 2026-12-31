@@ -2,6 +2,7 @@
 // sub_1409567f0: create a MagicItemData (0x48 bytes, alloc tag 0x46; ctor sub_1409551d0(mem, a1, a2)) and append it to
 // the BSTArray at a1+0x38 (sub_140ce0a20(&size at +0x10, &heap functor {0x1417e16e8, array}, capacity at +8, 8)).
 // Kit draft fk04, checked against the retail asm: +0x8b r9 = a3 is only passed through (the ctor reads rcx/rdx/r8).
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/SpellItem.h"
 #include <stddef.h>
@@ -11,7 +12,6 @@ struct MagicItemData;
 struct IAllocatorFunctor;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1417e16e8[];
 
 #include <stdint.h>
@@ -22,19 +22,6 @@ extern "C" MagicItemData* MagicItemData_ctor(MagicItemData* self, void** movieSl
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct MagicItemData {
     char pad[0x48];
@@ -66,7 +53,7 @@ struct Array {
 }  // namespace
 
 extern "C" MagicItemData* sub_1409567f0(void** owner /* src: GUESS (medium) */, SpellItem* source /* src: GUESS (low) */, void* /*a3*/) {
-    TagScope tag(0x46);  // src: GUESS (medium) scopes the allocation tag to this call
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium) scopes the allocation tag to this call
     MagicItemData* item = new MagicItemData(owner, (void*)source);  // src: GUESS (medium)
     Array* arr = (Array*)&((MagicItemList*)owner)->items.data;  // src: GUESS (medium) array at +0x38
     unsigned idx;  // src: GUESS (medium)

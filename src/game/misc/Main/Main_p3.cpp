@@ -1,6 +1,7 @@
 // Main: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Main.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Main.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
 #include <windows.h>
@@ -403,7 +404,6 @@ namespace {
 struct FullObj;
 struct Obj;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void EffectSettingCollection_DestroyEffectSettings();  // 14014d460
 extern "C" void ModelLoader_CancelAllFiles(long long self);  // 140197440
@@ -632,16 +632,6 @@ extern "C" char* DAT_143211b68;
 extern "C" void* DAT_1431e7768;
 extern "C" const char* DAT_1420b5b60;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void VCall0(void* p, unsigned int arg) {
     ((PolymorphicObject*)p)->DeletingDtor(arg);
@@ -937,13 +927,6 @@ extern "C" unsigned long ProcessLists_ProcessInitPackageLocationsQueue_7e050(Pro
 struct NiCamera;
 struct ShadowSceneNode;
 struct TES;
-namespace {
-struct TagScope_140659ad0 {
-    unsigned old;
-    explicit TagScope_140659ad0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140659ad0() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_14332e470;
 extern "C" void TES_ResetAllMultiBoundNodes(char* a, char* b, bool c, bool d);  // 1401a9df0
 extern "C" void* ShadowSceneNode_UpdateOcclusionPlaneVisibility(ShadowSceneNode* a, NiCamera* b);  // 141510b60
@@ -1009,17 +992,6 @@ extern "C" void* DAT_1432307a0;
 extern "C" uint32_t DAT_1432307b0;
 extern "C" float DAT_1417ed6a8;
 // class: ProcessLists (te: singleton (methods retail calls on it))
-namespace {
-struct TagScope_14065a5d0 {
-    unsigned old;
-    __forceinline TagScope_14065a5d0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14065a5d0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
 extern "C" int CreateDirectorySafe(const void* path, void* sa);  // 140662760
@@ -1165,17 +1137,6 @@ struct DetectSignOut {
     }
 };
 
-struct TagScope_14065b6c0 {
-    unsigned old;
-    __forceinline TagScope_14065b6c0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14065b6c0() {
-        tls_memContext = old;
-    }
-};
-
 __forceinline void ClearCellRef(char* player, unsigned char arg) {
     char* cell = ((char* (*)(char*, unsigned int))(*(const TESObjectREFR_vtbl**)player)->Get3D1)(player, arg);  // class: GUESS (confidence: medium) (read, not recorded)
     if (cell) {
@@ -1315,11 +1276,6 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" void Warning_4c670(const char* fmt, ...);  // 14034c670
 // 14078e940
 namespace {
-struct TagScope_14065d510 {
-    unsigned old;
-    TagScope_14065d510(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope_14065d510() { tls_memContext = old; }
-};
 
 inline auto PlayerSkillsOf(PlayerCharacter* player) -> decltype(player->skills) { return player->skills; }
 
@@ -1446,7 +1402,7 @@ void Main::Shutdown() {
     ReleaseRefObj(Main_sp3DMenuRoot);
 
     {
-        TagScope tag6(0x6);
+        AutoMemContext tag6(MC_DEBUG_SYSTEM);
         DebugText_Free();
     }
 
@@ -1484,7 +1440,7 @@ void Main::Shutdown() {
     }
 
     {
-        TagScope tag4a(0x4a);
+        AutoMemContext tag4a((MEM_CONTEXT)74);
         if (g_MainInitializeAfterDataLoad_ptr) {
             VCall0(g_MainInitializeAfterDataLoad_ptr, 0);
             g_MainInitializeAfterDataLoad_ptr = nullptr;
@@ -1492,7 +1448,7 @@ void Main::Shutdown() {
     }
 
     {
-        TagScope tag46(0x46);
+        AutoMemContext tag46(MC_UI_SYSTEM);
         if (g_pConsoleLog) {
             FreeBlockAndNull((void**)&((ConsoleLog*)g_pConsoleLog)->buffer);
             g_pConsoleLog = nullptr;
@@ -1566,7 +1522,7 @@ void Main::Shutdown() {
     }
 
     {
-        TagScope tag14(0x14);
+        AutoMemContext tag14(MC_VM_SYSTEM);
         if (GameVM_pInstance) {
             VCall0(GameVM_pInstance, 0);
             GameVM_pInstance = nullptr;
@@ -1574,7 +1530,7 @@ void Main::Shutdown() {
     }
 
     {
-        TagScope tag4b(0x4b);
+        AutoMemContext tag4b(MC_NM_SYSTEM);
         if (MovementAvoidBoxManager_pInstance) {
             sub_141210960(MovementAvoidBoxManager_pInstance);
             MovementAvoidBoxManager_pInstance = nullptr;
@@ -1598,7 +1554,7 @@ void Main::Shutdown() {
     }
 
     {
-        TagScope tag50(0x50);
+        AutoMemContext tag50(MC_NM_MOVEMENT);
         Struct_140654610_p* p = (Struct_140654610_p*)g_MainInitializeAfterDataLoad_ptr_2;
         if (p) {
             g_Main_Shutdown_ptr_6 = nullptr;
@@ -1655,12 +1611,12 @@ void Main::Shutdown() {
     }
 
     {
-        TagScope tag4e(0x4e);
+        AutoMemContext tag4e(MC_NM_PATH);
         sub_1411f3000((__int64*)BSPathManager_GetSingleton());
     }
 
     {
-        TagScope tag4f(0x4f);
+        AutoMemContext tag4f(MC_NM_OBSTACLE);
         if (NavMeshObstacleManager_pInstance) {
             VCall0(NavMeshObstacleManager_pInstance, 0);
             NavMeshObstacleManager_pInstance = nullptr;
@@ -1748,7 +1704,7 @@ void Main::Shutdown() {
     EmptyFunction_3e510();
 
     {
-        TagScope tag46_2(0x46);
+        AutoMemContext tag46_2(MC_UI_SYSTEM);
         if (g_pInterfaceStrings) {
             sub_140660a60(g_pInterfaceStrings);
             g_pInterfaceStrings = nullptr;
@@ -2226,7 +2182,7 @@ void Main::OnIdle_AI() {
 // Sets TLS tag 0x20 for the scope, runs scene/graph setup calls, and toggles DAT_14332e470 around the final call.
 void Main::OnIdle_MultiBoundCulling() {
     SKD_FN(140659ad0);
-    TagScope_140659ad0 tag(0x20);  // src: GUESS (medium) (RAII restore of TLS tag on scope exit)
+    AutoMemContext tag(MC_RENDER_ACCUMULATOR);  // src: GUESS (medium) (RAII restore of TLS tag on scope exit)
     // camera pointer from the BSSceneGraph global (offset 0x128)
     NiCamera* camera = (*(SceneGraph**)&Main_spWorldRoot)->camera;  // src: GUESS (medium)
     TES_ResetAllMultiBoundNodes((*(char**)&g_tes), *(char**)(*(char**)&g_pBSCullingProcess), true, true);
@@ -2384,7 +2340,7 @@ void Main::OnIdle_PostThreadsProcess() {
 // Populates and quicksorts global array DAT_1432307a0 by float key
 void Main::OnIdle_UpdateHighActorsArraySorted(float distance /* src: GUESS (medium) */) {
     SKD_FN(14065a5d0);
-    TagScope_14065a5d0 scope(0x68);  // src: GUESS (low) (RAII tag save/restore)
+    AutoMemContext scope(MC_GAME_ACTOR);  // src: GUESS (low) (RAII tag save/restore)
     uint32_t i = 0;  // src: GUESS (medium) (partition left index)
     if (g_Main_DrawWorld_Init_BSTArrayHeapAllocator) {
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&g_Main_DrawWorld_Init_BSTArrayHeapAllocator);
@@ -2445,7 +2401,7 @@ long long Main::ChangeSignedInPlayer() {
     CreateDirectorySafe(Destination, 0);
     strcat_s(Destination, 0x104u, pAppPrefININame);
     INISettingCollection* iniCollection = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium) (singleton returned by getter)
-    unsigned* tagWord = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + g_tls_index * 8) + 0x768);  // src: GUESS (medium) (TLS slot tag word)
+    unsigned* tagWord = &tls_memContext;  // src: GUESS (medium) (TLS slot tag word)
     TagScope_14065b380 tag(tagWord);
     if (Destination != iniCollection->subKey)
         strcpy_s(iniCollection->subKey, 0x104u, Destination);
@@ -2518,7 +2474,7 @@ void Main::PerformGameReset() {
     g_tes->currentGridY = 0x7fffffff;
 
     {
-        TagScope_14065b6c0 tag(0x4f);
+        AutoMemContext tag(MC_NM_OBSTACLE);
         NavMeshObstacleManager_ClearAllObstacles((*(char**)&NavMeshObstacleManager_pInstance));
     }
 
@@ -3002,7 +2958,7 @@ void Main::CleanUpWorld(void* param2__p) {
 // body: MUDCRAB (unmapped/support/Main_65d510.cpp)
 void Main::InitTES() {
     SKD_FN(14065d510);
-    TagScope_14065d510 tag(0x69);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_PLAYER);  // src: GUESS (low)
 
     TESNPC* boundObj = (TESNPC*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(7u), 0, desc_1420db9f8, desc_1420df758, 0);  // src: GUESS (medium)
 

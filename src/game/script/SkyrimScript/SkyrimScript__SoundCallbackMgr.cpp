@@ -1,5 +1,6 @@
 // SkyrimScript__SoundCallbackMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__SoundCallbackMgr.h
+#include "mem_context.h"
 #include "types/SkyrimScript__SoundCallbackMgr.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/MemoryManager.h"
@@ -263,7 +264,7 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
     using slf_v24_t1 = int*;
     slf_v24_t1& tlsEntry = *reinterpret_cast<slf_v24_t1*>(slf_v24 + 0x0 + 0x8);  // src: GUESS (low)
     static_assert(sizeof(slf_v24_t1) <= 0x8, "splitlocal_fix: v25 overruns its retail slot");
-    tlsEntry = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    tlsEntry = (int*)&tls_memContext;
     int savedTls = *tlsEntry;  // src: GUESS (low)
     *tlsEntry = 0x14;
     lockGuard = nullptr;

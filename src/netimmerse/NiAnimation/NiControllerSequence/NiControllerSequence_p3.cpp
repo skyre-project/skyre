@@ -1,6 +1,8 @@
 // NiControllerSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiControllerSequence.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiControllerSequence.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiTextKeyMatch.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiControllerManager.h"
@@ -24,7 +26,6 @@
 #include <stdint.h>
 #include "types/NiExtraData.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiObject.h"
 #include "types/NiStream.h"
@@ -325,14 +326,6 @@ extern "C" void crt_NiFree(void*);  // 140eaca30
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 struct NiStream;
 extern "C" NiStream* NiStream_ctor(void* p);
 extern "C" void NiStream_dtor_e3be0(void* self);
@@ -1878,8 +1871,7 @@ void NiControllerSequence::SetState(int newState /* src: GUESS (medium) */) {
 // static
 NiControllerSequence* NiControllerSequence::CreateObject() {
     SKD_FN(140f55160);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local base)
-    TagScope g((unsigned*)&tls->memContext, 0x3F);  // temporarily set the TLS tag for the allocation
+    AutoMemContext g(MC_GB_ANIMATION);  // temporarily set the TLS tag for the allocation
     NiControllerSequence* sequence = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) (raw block for NiControllerSequence)
     if (sequence)
         sequence = sequence->Construct_140f593e0();  // src: GUESS (low)

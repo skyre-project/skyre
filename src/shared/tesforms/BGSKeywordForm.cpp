@@ -1,5 +1,6 @@
 // BGSKeywordForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSKeywordForm.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BGSKeywordForm.h"
 #include "types/BaseFormComponent.h"
@@ -24,7 +25,6 @@ extern "C" char DAT_1417df548[];
 extern "C" void* RTDynamicCast_a97da(void* p, long long k, void* from, void* to, int f);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbac8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" bool BGSDefaultObjectManager_IsDefaultObject(void* a, BGSKeyword* b, unsigned int c);  // 14041e5a0
 extern "C" long long sub_14041e3c0(void* a, long long b);
@@ -37,19 +37,6 @@ struct Opaque_1401d8b70_cur;
 struct Opaque_1401d8b70_oldData;
 // 140cde250
 namespace {
-// Sets the thread's alloc tag for this scope and restores it on exit.
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Elem {
     void* val;
@@ -146,15 +133,13 @@ bool BGSKeywordForm::HasKeyword(BGSKeyword* keyword /* src: GUESS (medium) */) {
 // clears a1->+8 and the count at a1->+0x10. Returns 0.
 long long BGSKeywordForm::ClearKeywords() {
     SKD_FN(1401d8d90);
-    unsigned savedAllocTag = tls_memContext;  // src: GUESS (high) saved and restored around the free
-    tls_memContext = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     BGSKeyword** keywords = this->keywords;
     if (keywords) {
         MemoryManager::Instance().Deallocate(keywords, false);
         this->keywords = nullptr;
     }
     this->numKeywords = 0;
-    tls_memContext = savedAllocTag;
     return 0;
 }
 
@@ -209,7 +194,7 @@ long long BGSKeywordForm::sub_14041e180(void** outs /* src: GUESS (medium) */) {
 void BGSKeywordForm::AddKeyword(void* item /* src: GUESS (medium) */) {
     SKD_FN(1401d8b70);
     Container* self = (Container*)this;
-    TagScope tag(0x65);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low)
     if (!item)
         return;
 

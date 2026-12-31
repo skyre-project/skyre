@@ -1,5 +1,6 @@
 // name: bhkRagdollInstance::ScaleRagdoll  // src: GUESS (confidence: medium) (scales the capsule shape and rebuilds per-bone constraints from a scale factor)
 // Reconstructs sub_14109cec0: scales and rebuilds a ragdoll's capsule shape and Havok constraints.
+#include "mem_context.h"
 #include "types/hkpWorld.h"
 #include "types/bhkRigidBody.h"
 #include "types/NiCollisionObject.h"
@@ -147,7 +148,6 @@ struct IAllocatorFunctor {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_143337690[];
 extern "C" __m128 DAT_1419ba670;
@@ -210,18 +210,6 @@ extern "C" void hkRagdollConstraintCinfo_ApplyScale(float f, void* p);  // 1410b
 extern "C" long long bhkConstraintManager_Clone(char* newChild, char* a2);  // 1410cf530
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct BSTArrayHeap {
     void** data;
@@ -269,7 +257,7 @@ __forceinline void* MMAlloc(size_t sz) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14109cec0(Struct_14109cec0_params* params /* src: GUESS (low) */, NiAVObject* refr /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
-    TagScope tagScope(0x36);
+    AutoMemContext tagScope(MC_HAVOK_CONTROLLER);
 
     NiCollisionObject* rootObj = refr->collisionObject;  // src: GUESS (medium)
     if (!rootObj) return;

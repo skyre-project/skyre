@@ -23,7 +23,7 @@ struct S {
 // static
 void BGSQuestInstanceText::ParseString(DialogueResponseEntry* out /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (high) */, int aliasID /* src: GUESS (medium) */) {
     SKD_FN(140399c40);
-    TagScope tag(0x6f);
+    AutoMemContext tag(MC_GAME_QUESTS);
     S s;
     s.quest = quest;
     s.alias = nullptr;

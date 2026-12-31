@@ -1,5 +1,6 @@
 // BaseExtraList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BaseExtraList.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
@@ -158,17 +159,6 @@ static_assert(sizeof(Struct_140156dc0_bm) == 0x18, "Struct_140156dc0_bm layout")
 extern "C" void* vtbl_1417e99a8[];
 extern "C" unsigned int DAT_14219e528;
 extern "C" unsigned int _tls_index;
-namespace {
-struct TagScope_140156960 {
-    unsigned int old;
-    __forceinline TagScope_140156960(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140156960() {
-        tls_memContext = old;
-    }
-};
-}
 struct BSExtraData;
 struct MemoryManager;
 extern "C" void BSReadWriteLock_ctor(void* lk /* src: GUESS (medium) */);  // 140ce3230
@@ -212,10 +202,6 @@ extern "C" int ExtraLevCreaModifier_GetAllBelowForce(void* n);  // 140184ab0
 extern "C" void ExtraDataList_Add(void* self, void* node);  // 14017e0e0
 extern "C" void BaseExtraList_RemoveExtraByType(BaseExtraList* self, int type);  // 14017f8b0
 extern "C" char DAT_1417ea578[];
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-}
 extern "C" char vtbl_1417ea598[];
 extern "C" void ExtraDataList_RemoveExtra(BaseExtraList* self, void* a, bool b);  // 14017fa30
 extern "C" void* ExtraPoison_QPoison(void*);  // 140184b80
@@ -251,7 +237,7 @@ void BaseExtraList::Destruct() {
     SKD_FN(140156960);
     *((void**)this) = vtbl_1417e99a8;
     Struct_140156960_tlsCtx* tlsCtx = (Struct_140156960_tlsCtx*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-    TagScope_140156960 scope(0x61);
+    AutoMemContext scope(MC_GAME_EXTRADATA);
 
     ++GlobalStateCounter;
     ++tlsCtx->changeCount;
@@ -493,7 +479,7 @@ unsigned long long BaseExtraList::GetKeyedRecordValue_14016f930() {
 // add an ExtraRoomRefData-style entry (0x18 bytes) holding v at +0x10.
 void BaseExtraList::SetExtraRoomRefData(ExtraRoomRefDataBlock* roomData /* src: GUESS (medium) */) {
     SKD_FN(14016bfa0);
-    TagScope allocTag(0x61);  // alloc tag for the extra-data allocation (src: GUESS (low))
+    AutoMemContext allocTag(MC_GAME_EXTRADATA);  // alloc tag for the extra-data allocation (src: GUESS (low))
     Guard guard((char*)&((ExtraDataList*)this)->_lock);  // the +0x18 lock guards the extra list (src: GUESS (low))
     ExtraPersistentCell* extra = (ExtraPersistentCell*)this->GetExtraByType(0x77);  // src: GUESS (medium)
     if (extra != 0) ExtraDataList_RemoveExtra(this, extra, true);

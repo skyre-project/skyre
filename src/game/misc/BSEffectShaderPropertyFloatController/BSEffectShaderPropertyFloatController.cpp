@@ -1,5 +1,6 @@
 // BSEffectShaderPropertyFloatController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSEffectShaderPropertyFloatController.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/BSShaderProperty.h"
 #include "types/MemoryManager.h"
@@ -37,16 +38,7 @@ static_assert(sizeof(Struct_14157c0a0_node) == 0x10, "Struct_14157c0a0_node layo
 struct Opaque_14157bba0_ctx;
 extern "C" void NiFloatInterpController_CopyMembers(void* self, void* dst, void* ctx);  // 140f97ed0
 extern "C" char DAT_141b4d5f0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-// RAII guard: sets the TLS alloc tag and restores it on scope exit
-struct TagScope {  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiFloatInterpController_LoadBinary(char*, char*);  // 140f97ee0
 extern "C" void NiFloatInterpController_LinkObject(void*, void*);  // 140f97ef0
 extern "C" unsigned int DAT_14369a278;
@@ -66,22 +58,12 @@ __forceinline bool test_bit(uint8_t v, int bit) {
 extern "C" char DAT_1433d4dc0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-
-struct TagScope_14157bdf0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_14157bdf0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_14157bdf0() { *slot = old; }
-};
-}
-
 // sub_14157bba0  name: BSEffectShaderPropertyFloatController::CreateClone  // src: FO4_PDB (BSEffectShaderPropertyFloatController::CreateClone, vttail_end sim 0.69)
 // sub_14157bba0: Clone for BSEffectShaderPropertyFloatController. Allocates 0x58 bytes under TLS alloc tag 0x3D,
 // constructs the base + vtable, runs the base clone copy (this, newObj, ctx), copies dword +0x50, restores the tag.
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateClone(Opaque_14157bba0_ctx* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157bba0);
-    TagScope guard(0x3D);  // src: GUESS (medium)
+    AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSEffectShaderPropertyFloatController* newObj = (BSEffectShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (newObj) {
         newObj->NiFloatInterpController::Construct();  // base constructor
@@ -111,7 +93,7 @@ void BSEffectShaderPropertyFloatController::LinkObject(BSStream* kStream /* name
     int* slot;  // src: GUESS (medium)
     int old;  // src: GUESS (medium)
     try {
-        slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+        slot = (int*)&tls_memContext;
         old = *slot;
         *slot = 0x1E;
         NiFloatInterpController_LinkObject(this, kStream);
@@ -234,7 +216,7 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::De
 // static
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateObject() {
     SKD_FN(14157bdf0);
-    TagScope_14157bdf0 tag(0x3D);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSEffectShaderPropertyFloatController* result;  // src: GUESS (medium)
     NiFloatInterpController* allocated = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (medium)
     result = (BSEffectShaderPropertyFloatController*)allocated;

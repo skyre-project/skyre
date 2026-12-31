@@ -1,6 +1,7 @@
 // TelekinesisEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TelekinesisEffect.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TelekinesisEffect.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkWorldObject.h"
 #include "types/bhkRefObject.h"
@@ -120,21 +121,7 @@ extern "C" float DAT_141b5be00;
 extern "C" void* DAT_1420bce00;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_143337678[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct RefPtr {
     char* p;
@@ -391,7 +378,7 @@ __forceinline void Drop(bhkRigidBody* body) {
 unsigned char TelekinesisEffect::TryGrabTarget() {
     SKD_FN(1405e6450);
     ActiveEffect* const self_ = this;
-    TagScope tagScope(0x5F);
+    AutoMemContext tagScope(MC_GAME_EFFECTS);
     unsigned char result = 0;
 
     RefPtr ref1;

@@ -1,5 +1,6 @@
 // QueuedPlayer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedPlayer.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSFadeNode.h"
 #include "types/QueuedReference.h"
@@ -13,34 +14,11 @@ struct QueuedCharacter;
 extern "C" unsigned DAT_143230774;
 extern "C" char DAT_1417ef960[];
 extern "C" char DAT_1417efa38[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" __declspec(thread) void* tls_backgroundLoading3D;
 extern "C" __declspec(thread) void* tls_backgroundLoadingRef;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* self, void* param_2, void* param_3, void* param_4);  // 140198c30
 namespace {
-struct TagScope_1401992e0 {
-    unsigned old;
-    __forceinline TagScope_1401992e0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401992e0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -75,7 +53,7 @@ QueuedPlayer* QueuedPlayer::Construct(unsigned aePriority /* name src: FO4_PDB *
 // sub_140199280: calls sub_140198db0 under the object's TLS alloc tag (+0x18).
 void QueuedPlayer::FinishLoad() {
     SKD_FN(140199280);
-    TagScope tag(this->context);
+    AutoMemContext tag((MEM_CONTEXT)(this->context));
     this->QueuedCharacter::FinishLoad();
 }
 
@@ -83,8 +61,8 @@ void QueuedPlayer::FinishLoad() {
 // sub_1401992e0: wrapper with nested TLS alloc-tag scopes that delegates to sub_140193770 and sub_140198c30.
 unsigned int QueuedPlayer::UpdateQueuedRef() {
     SKD_FN(1401992e0);
-    TagScope_1401992e0 outerTag(this->context);  // src: GUESS (low) alloc tag scope object
-    TagScope_1401992e0 innerTag(this->context);  // src: GUESS (low) alloc tag scope object
+    AutoMemContext outerTag((MEM_CONTEXT)(this->context));  // src: GUESS (low) alloc tag scope object
+    AutoMemContext innerTag((MEM_CONTEXT)(this->context));  // src: GUESS (low) alloc tag scope object
     unsigned char res = this->QueuedReference::BackgroundClone(nullptr, nullptr, nullptr);  // src: GUESS (medium) result of the first call
     if (res && this->cloned3D != nullptr) {
         unsigned handle = this->refHandle;  // src: GUESS (medium) handle passed by address to sub_14017ed00

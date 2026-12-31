@@ -1,5 +1,6 @@
 // TESQuest: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuest.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/TESGlobal.h"
 #include "ref_handle.h"
@@ -486,7 +487,6 @@ static_assert(sizeof(Struct_1403d9200_e) == 0x18, "Struct_1403d9200_e layout");
 
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1417e16e8[];
 extern "C" void* sub_140398e00(void* mem /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -569,14 +569,6 @@ extern "C" void BGSQuestObjective_AddTarget(char* self, void* item);  // 14039b2
 extern "C" char* TESQuestStageItem_ctor(char* self);  // 1403e1aa0
 extern "C" void sub_1403df0e0(char* arr, void* item, long long a, long long b);
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>: {vptr, array*}
 struct HeapFunctor {
@@ -1027,11 +1019,9 @@ char* TESQuest::BuildCollector(int mode /* src: GUESS (medium) */) {
         for (; it != end; ++it) {
             char* p = *it;  // src: GUESS (medium)
             if (p && ((((BGSBaseAlias*)p)->flags >> 8) & 1)) {
-                unsigned old = tls_memContext;  // src: GUESS (medium) saved alloc tag
-                tls_memContext = 0x6f;
+                AutoMemContext tag(MC_GAME_QUESTS);
                 if (!obj) obj = make_collector(mode);
                 BGSQuestInstanceText_AddAlias(obj, p, this);
-                tls_memContext = old;
             }
         }
     }
@@ -1045,9 +1035,9 @@ char* TESQuest::BuildCollector(int mode /* src: GUESS (medium) */) {
                 Struct_140399350_p* p = (Struct_140399350_p*)*it;  // src: GUESS (medium)
                 if (!p) continue;
                 unsigned old = tls_memContext;  // src: GUESS (medium) saved alloc tag
-                tls_memContext = 0x6f;
+                tls_memContext = MC_GAME_QUESTS;
                 if (!obj) obj = make_collector(mode);
-                tls_memContext = 0x6f;
+                tls_memContext = MC_GAME_QUESTS;
                 Entry e;  // src: GUESS (medium) {p, float} entry
                 e.p = p;
                 e.f = p->globalValue;
@@ -1318,7 +1308,7 @@ bool TESQuest::Load(TESFile* mod) {
     TESForm_LoadForm((char*)this, (char*)mod);
     TESForm_SetInitialized((char*)this, 0);
     {
-        TagScope tag(0x65);
+        AutoMemContext tag(MC_GAME_FORMS);
         unsigned t = mod->GetCurrentSubRecordType();
         while (t) {
             bool skipAdvance = false;
@@ -1386,7 +1376,7 @@ bool TESQuest::Load(TESFile* mod) {
                 this->LoadObjectBound(mod);
                 break;
             case 0x44494445: {  // EDID
-                TagScope inner(0x65);
+                AutoMemContext inner(MC_GAME_FORMS);
                 unsigned long long buf;
                 MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
                 mod->ReadData((void*)buf, 0x200);
@@ -1487,7 +1477,7 @@ bool TESQuest::Load(TESFile* mod) {
                 unsigned v = readDword((char*)mod);
                 if (!v)
                     break;
-                TagScope inner(0x65);
+                AutoMemContext inner(MC_GAME_FORMS);
                 Struct_1403ce9d0_arr* arr = (Struct_1403ce9d0_arr*)this->textGlobals;
                 if (!arr) {
                     char* o = (char*)MemoryManager_Allocate_0b9f0(0x18);
@@ -1535,11 +1525,6 @@ bool TESQuest::Load(TESFile* mod) {
 
 namespace {
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 const unsigned short kEnabled = 1 << 0, kStartsEnabled = 1 << 4;  // src: COMMONLIB (QuestFlag)
 const unsigned short kAliasesDiffer = 1 << 12;  // src: GUESS (medium)
 
@@ -1696,8 +1681,7 @@ __forceinline void SetFlag(TESQuest* self, unsigned short flag, bool isSet) {
 // locals: src: GUESS (confidence: high) (named from their use)
 void TESQuest::InitItemImpl() {
     SKD_FN(1403cf3a0);
-    const unsigned kQuestTag = 0x6F;
-    const MemoryTag tag(kQuestTag);
+    const AutoMemContext tag(MC_GAME_QUESTS);
     const unsigned kInitialized = 1 << 3;
     if (this->formFlags & kInitialized) return;
     InitEvent(this);
@@ -2294,7 +2278,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
     TESQuest* holder = this;
     TESQuest* const self_ = holder;  // src: GUESS (medium) (quest owning the pending map)
     unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved alloc tag, restored on exit)
-    tls_memContext = 0x6f;
+    tls_memContext = MC_GAME_QUESTS;
     if (!self_->promoteTask) {
         tls_memContext = oldTag;
         return oldTag;

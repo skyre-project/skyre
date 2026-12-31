@@ -1,5 +1,6 @@
 // ExtraAttachedArrows3D__DataItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraAttachedArrows3D__DataItem.h
+#include "mem_context.h"
 #include "types/ExtraAttachedArrows3D__DataItem.h"
 #include "types/NiRefObject.h"
 #include "types/NiNode.h"
@@ -24,19 +25,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  // 140667ad0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* DAT_143242650;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = 0x61;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 struct BGSSaveGameBuffer;
 struct TESForm;
 struct PlayerCharacter;
@@ -213,7 +201,7 @@ static_assert(sizeof(Struct_14018ff30_refObj) == 0xC, "Struct_14018ff30_refObj l
 bool ExtraAttachedArrows3D__DataItem::ReplaceWith(volatile signed __int32* newRef /* src: GUESS (medium) */, volatile signed __int32* extra /* src: GUESS (low) */) {
     SKD_FN(14018a750);
     volatile signed __int32** slot /* src: GUESS (medium) */ = (volatile signed __int32**)this;
-    TagScope tag;  // src: GUESS (low) RAII TLS tag guard, restored on exit
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) RAII TLS tag guard, restored on exit
     bool hadPrevious = false;  // src: GUESS (medium) returned: previous pointer was non-null
     if (*slot) {
         hadPrevious = true;

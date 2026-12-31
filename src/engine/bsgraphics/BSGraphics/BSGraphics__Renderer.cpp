@@ -1,5 +1,6 @@
 // BSGraphics__Renderer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGraphics__Renderer.h
+#include "mem_context.h"
 #include "types/BSGraphics__Renderer.h"
 #include <windows.h>
 #include <d3d11.h>
@@ -153,12 +154,6 @@ struct WindowProperties {
     unsigned presentInterval;
     bool isFullScreen;
     bool isBorderless;
-};
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 __forceinline void TakeSettings(const InitializationParameters& parameters, const WindowProperties& wanted) {
@@ -547,16 +542,6 @@ struct DevVtbl {
 };
 // device object (vtable at [0])
 namespace {
-struct TagScope_14100de60 {
-    unsigned* p;
-    unsigned old;
-    TagScope_14100de60(unsigned v) {
-        p = &tls_memContext;
-        old = *p;
-        *p = v;
-    }
-    ~TagScope_14100de60() { *p = old; }
-};
 struct Wrapper {
     long long handle, f8, view, f18;
     int f20;
@@ -850,7 +835,7 @@ int BSGraphics__Renderer::Init(void* initializationParameters__p, void* windowPr
     Struct_141007b70_wd* initializationParameters /* src: COMMONLIB */ = (Struct_141007b70_wd*)initializationParameters__p;
     Struct_141007b70_ds* windowProperties /* src: COMMONLIB */ = (Struct_141007b70_ds*)windowProperties__p;
     Struct_141007b70_dxgi* window /* src: COMMONLIB */ = (Struct_141007b70_dxgi*)window__p;
-    MemoryTag tag(0x1A);
+    AutoMemContext tag(MC_RENDER_SYSTEM);
     Renderer* const renderer = (Renderer*)itsRenderer;
     const InitializationParameters& parameters = *(const InitializationParameters*)initializationParameters;
     TakeSettings(parameters, *(const WindowProperties*)windowProperties);
@@ -1467,7 +1452,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
     SKD_FN(14100c2f0);
     BSGraphics__Renderer* owner /* src: GUESS (low) */ = this;
     const Opaque_14100c2f0_srcData* srcData /* src: GUESS (medium) */ = (const Opaque_14100c2f0_srcData*)srcData__p;
-    int* tlsTag = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsTag);  // src: GUESS (medium)
     Struct_14100c2f0_record* record = (Struct_14100c2f0_record*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     record->rowBits = rowBits;
@@ -1646,7 +1631,7 @@ unsigned int BSGraphics__Renderer::UpdateIndexBufferForInstancing(BSTriShape* sh
 // (fix: the initial-data pointer and pitch were two unrelated locals, so the device read a garbage SysMemPitch.)
 void* BSGraphics__Renderer::CreateTextureFromBuffer(int width, unsigned height, s64 data, int kind, unsigned fmt, char dynamic) {
     SKD_FN(14100de60);
-    TagScope_14100de60 scope(0x28);  // src: GUESS (medium) allocation-tag scope guard
+    AutoMemContext scope(MC_RESOURCE_TEXTURE);  // src: GUESS (medium) allocation-tag scope guard
     InitData initData;  // src: GUESS (high) D3D11_SUBRESOURCE_DATA
     initData.sysMem = data;
     initData.pitch = (BSGraphics_GetFormatBPP(fmt) >> 3) * (unsigned)width;

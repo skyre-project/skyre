@@ -1,6 +1,7 @@
 // NiBSplineColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineColorInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBSplineColorInterpolator.cpp.
+#include "mem_context.h"
 #include <intrin.h>
 #include "types/NiBSplineColorInterpolator.h"
 #include "types/MemoryManager.h"
@@ -10,18 +11,9 @@
 struct NiBSplineInterpolator;
 struct NiCloningProcess;
 extern "C" void* NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator*, NiBSplineInterpolator*, NiCloningProcess*);  // 140f97450
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" char DAT_141a57880[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f77f10  name: NiBSplineColorInterpolator::CopyMembers  // src: FO4_PDB (NiBSplineColorInterpolator::CopyMembers, obj order: same position between paired neighbours, sim 0.71)
 unsigned int NiBSplineColorInterpolator::CopyMembers(NiBSplineColorInterpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f77f10);
@@ -39,7 +31,7 @@ unsigned int NiBSplineColorInterpolator::CopyMembers(NiBSplineColorInterpolator*
 NiBSplineColorInterpolator* NiBSplineColorInterpolator::Create() {
     SKD_FN(140f783f0);
     try {
-        TagScope scope(0x3f);  // src: GUESS (medium)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
         NiBSplineColorInterpolator* obj = (NiBSplineColorInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
         if (obj) {
             obj->Construct_140f97aa0(0, 0);  // src: GUESS (low)

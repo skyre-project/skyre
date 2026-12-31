@@ -1,5 +1,6 @@
 // BGSVolumetricLighting: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSVolumetricLighting.h
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/BGSVolumetricLighting.h"
 #include <windows.h>
@@ -22,17 +23,7 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -51,13 +42,6 @@ __forceinline void ReadDwordField(TESFile* file /* src: GUESS (medium) */, char*
         *(unsigned*)dst = _byteswap_ulong(*(unsigned*)dst);
     }
 }
-}
-namespace {
-struct TagScope_140263c80 {
-    unsigned old;
-    __forceinline explicit TagScope_140263c80(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    __forceinline ~TagScope_140263c80() { tls_memContext = old; }
-};
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -83,7 +67,7 @@ bool BGSVolumetricLighting::Load(TESFile* mod) {
     for (unsigned tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium) (record chunk type code)
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);  // src: GUESS (low) (scoped TLS alloc tag)
+            AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (low) (scoped TLS alloc tag)
             ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer for EDID)
             Opaque_1402638c0_edidBuf* edidBuf = (Opaque_1402638c0_edidBuf*)buf.ptr;  // src: GUESS (medium) (EDID string buffer)
             mod->ReadData(edidBuf, 0x200u);
@@ -146,7 +130,7 @@ bool BGSVolumetricLighting::Load(TESFile* mod) {
 unsigned int BGSVolumetricLighting::InitItemImpl_140263c80() {
     SKD_FN(140263c80);
     BGSVolumetricLighting* self = this;
-    TagScope_140263c80 g(0x65);
+    AutoMemContext g(MC_GAME_FORMS);
     unsigned v = self->formFlags;
     unsigned int result = v >> 3;
     if ((v & 8) == 0)

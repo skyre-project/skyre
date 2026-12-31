@@ -2,6 +2,7 @@
 // sub_1407c5ee0 -- (this, obj): with the module-TLS tag word held at 0x73, take the spin lock at this+0x18
 // (sub_1401b4d80), add a counted reference to obj for the duration of sub_1407c6330(this, &obj), then unlock
 // and restore the tag.
+#include "mem_context.h"
 #include "types/ActorKnowledge.h"
 #include "ref_release.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
@@ -19,14 +20,6 @@ static_assert(sizeof(Struct_1407c5ee0_self) == 0x20, "Struct_1407c5ee0_self layo
 extern "C" bool HeapPushRefObj(void*, void*);  // 1407c6330
 
 namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() {
-        saved = tls_memContext;
-        tls_memContext = 0x73;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
 struct RefG8 {
     long long* p;
     RefG8(long long* x) : p(x) {
@@ -41,7 +34,7 @@ struct RefG8 {
 }
 
 extern "C" void sub_1407c5ee0(Struct_1407c5ee0_self* self /* src: GUESS (high) */, ActorKnowledge* obj /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: obj -> ActorKnowledge)
-    TagScope tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (medium)
     SpinG33b lk((char*)&self->lock);  // src: GUESS (medium)
     {
         RefG8 ref((long long*)obj);  // src: GUESS (medium)

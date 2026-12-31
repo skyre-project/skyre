@@ -367,7 +367,7 @@ void TESFurniture::ClearData() {
 // sub_140279900. Big-endian plugins byte-swap each value. Always returns true.
 bool TESFurniture::Load(TESFile* mod) {
     SKD_FN(14026e170);
-    g4::TagScope scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
     unsigned key = 0xFFFFFFFF;  // src: GUESS (medium) current key id; -1 = none yet
     TESForm_LoadForm(this, mod);
     ((unsigned int (*)(char* a, char* b))TESForm_SetInitialized)((char*)this, false);

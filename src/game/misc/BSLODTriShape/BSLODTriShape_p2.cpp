@@ -1,6 +1,7 @@
 // BSLODTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLODTriShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSLODTriShape.cpp.
+#include "mem_context.h"
 #include "types/BSLODTriShape.h"
 #include <windows.h>
 #include "skd_ints.h"
@@ -12,17 +13,6 @@ extern "C" void sub_140f17b80(void*, void*, long long);
 struct MemoryManager;
 extern "C" char DAT_141a4f990[];
 // 140cde250
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned n) : slot(s), old(*s) { *s = n; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140f1b2d0  name: BSLODTriShape::CopyMembers  // src: FO4_PDB (order: between 140f1b1c0 and 140f1b3b0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 68, here 81)
 // sub_140f1b2d0: call sub_140f17b80, copy dwords +0x138/+0x13C/+0x140 and byte +0x108 from a1 to a2, return the byte.
 __int64 BSLODTriShape::CopyMembers(BSLODTriShape* dest /* src: GUESS (medium) */, __int64 context /* src: GUESS (low) */) {
@@ -71,7 +61,7 @@ int BSLODTriShape::GetStartIndex() {
 // static
 BSLODTriShape* BSLODTriShape::CreateObject() {
     SKD_FN(140f1b420);
-    TagScope tag(&tls_memContext, 0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSLODTriShape* p = static_cast<BSLODTriShape*>(MemoryManager::Instance().Allocate(0x148, 0, 0));  // src: GUESS (medium)
     if (p) {
         p->Construct_140f183f0();

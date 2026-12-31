@@ -11,6 +11,6 @@ struct MemoryManager;
 struct Opaque_140ed7780_p;
 
 extern "C" void sub_140ed7780(Opaque_140ed7780_unusedArg*, Opaque_140ed7780_p* p) {
-    TagScope tag(8);
+    AutoMemContext tag(MC_FILE_SYSTEM);
     MemoryManager::Instance().Deallocate(p, 0);
 }

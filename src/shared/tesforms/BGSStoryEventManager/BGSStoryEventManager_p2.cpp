@@ -1,6 +1,7 @@
 // BGSStoryEventManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryEventManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSStoryEventManager.cpp.
+#include "mem_context.h"
 #include "types/BGSStoryTeller.h"
 #include "types/BGSStoryEventManager.h"
 #include "field_vcall_ref_extra_handle.h"
@@ -102,13 +103,6 @@ struct Str { void* p; unsigned a; unsigned b; __forceinline ~Str() { FreeBlockAn
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-namespace {
-struct TagScope_1405336e0 {
-    unsigned old;  // src: GUESS (high) (saved tag restored on scope exit)
-    __forceinline TagScope_1405336e0() : old(tls_memContext) { tls_memContext = 0x6F; }
-    __forceinline ~TagScope_1405336e0() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_1432043a8[];
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" void BGSStoryEvent_SaveGame(char* p, BGSSaveGameBuffer* q);  // 140532a80
@@ -271,7 +265,7 @@ unsigned BGSStoryEventManager::FindEntryIndex(unsigned idx /* src: GUESS (medium
 // Nothing to drain: only restore the tag. Returns eax as retail (tid / old tag; junk when nothing was drained).
 int BGSStoryEventManager::ProcessEvents() {
     SKD_FN(1405336e0);
-    TagScope_1405336e0 tagScope;  // src: GUESS (medium) (RAII tag guard)
+    AutoMemContext tagScope(MC_GAME_QUESTS);  // src: GUESS (medium) (RAII tag guard)
     int ret = 0;  // src: GUESS (medium) (return value, tid or old tag)
     if (this->events.size != 0) {
         BSRecursiveLock_Lock((unsigned*)&this->eventArrayLock, 0);
@@ -292,7 +286,7 @@ int BGSStoryEventManager::ProcessEvents() {
             } else {
                 _InterlockedDecrement((volatile long*)&this->eventArrayLock.lockCount);
             }
-            ret = tagScope.old;
+            ret = tagScope.iOldMemContext;
         }
     }
     return ret;

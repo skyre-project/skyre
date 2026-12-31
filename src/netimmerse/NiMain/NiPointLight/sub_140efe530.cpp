@@ -1,5 +1,6 @@
 // name: NiPointLight::CreateObject  // src: GAMEBRYO_SRC (CoreLibs/NiMain/NiPointLight.cpp (NiImplementCreateObject))
 // NiPointLight::CreateObject (0x140efe530)
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiLight.h"
@@ -9,22 +10,11 @@
 struct MemoryManager;
 struct NiLight;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4a658[];
 
 extern "C" NiLight* NiLight_ctor(NiLight* self);  // 140eed140
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPointLight {
     char pad[0x150];
@@ -45,6 +35,6 @@ struct NiPointLight {
 }  // namespace
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140efe530() {
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     return (NiObject*)(new NiPointLight());
 }

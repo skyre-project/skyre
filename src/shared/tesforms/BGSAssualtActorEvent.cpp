@@ -1,5 +1,7 @@
 // BGSAssualtActorEvent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAssualtActorEvent.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BGSAssualtActorEvent.h"
 #include "types/BGSLocation.h"
 #include "types/TESObjectREFR.h"
@@ -63,17 +65,6 @@ struct Functor {
     void* p;
 };
 
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope() {
-        p = (unsigned*)((char*)(*((char**)__readgsqword(0x58) + g_tls_index)) + 0x768);
-        old = *p;
-        *p = 0x59;
-    }
-    ~TagScope() { *p = old; }
-};
-
 }
 
 // sub_14052fd80  name: BGSAssualtActorEvent::BGSAssualtActorEvent  // src: FO4_PDB (order: between 14052f0b0 and 14052fe10; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 140, here 140)
@@ -106,7 +97,7 @@ void* BGSAssualtActorEvent::CreateMembers(void* outArg__p, void* recordArg__p, c
     SKD_FN(14052fe10);
     Opaque_14052fe10_outArg* outArg /* src: GUESS (low) */ = (Opaque_14052fe10_outArg*)outArg__p;
     Opaque_14052fe10_recordArg* recordArg /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)recordArg__p;
-    TagScope tag;  // src: GUESS (medium) (RAII guard that sets and restores the TLS tag slot)
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium) (RAII guard that sets and restores the TLS tag slot)
     Functor f;  // src: GUESS (medium) (allocator functor passed to the array reserve call)
 
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

@@ -126,7 +126,7 @@ HUDMenu* HUDMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 // static
 void HUDMenu::ShowArrowCount(const char* text /* src: GUESS (medium) */, int intValue /* src: GUESS (low) */, unsigned char byteValue /* src: GUESS (low) */) {
     SKD_FN(140935800);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     HUDData* node = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
     if (node != nullptr) {
         node->type = 7;

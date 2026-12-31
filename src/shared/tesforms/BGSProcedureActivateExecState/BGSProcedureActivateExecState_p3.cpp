@@ -1,5 +1,7 @@
 // BGSProcedureActivateExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureActivateExecState.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/Struct_14045c070.h"
@@ -18,23 +20,13 @@ extern "C" void BGSProcessContext_SetNodeFailed(void* a);  // 140496600
 extern "C" void AIProcess_ClearActionHeadtrackTarget(AIProcess* a, Actor* b);  // 1406fe7a0
 extern "C" long long BGSProcedureActivateExecState_SetLocationFromTarget(BGSProcedureActivateExecState* a, long long** b);  // 1404612e0
 extern "C" void* BGSProcessContext_SetNodeSucceeded(long long** a);  // 1404965e0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140461550  name: BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete  // src: FO4_PDB (order: between 14045f6c0 and 1404617b0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 286, here 294)
 // TLS-tag-guarded dispatch: vtable-driven fill of a1+0x10 then sub_1406e9750/sub_1404612e0, else fallback path.
 long long BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(Struct_14045c070* args /* src: GUESS (low) */) {
     SKD_FN(140461550);
     Struct_14045c070* argsPtr = args;  // src: GUESS (low)
     // DAT_14369a278 is the TLS index; the per-thread slot table is read from GS:[0x58].
-    unsigned* tagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-    TagScope tg(tagSlot, 0x73);
+    AutoMemContext tg(MC_AI_PROCESS);
     Actor* form = (Actor*)(*(long long*)args->params);  // src: GUESS (medium)
     AIProcess* handle = (AIProcess*)(*(long long*)&form->currentProcess);  // src: GUESS (low)
     int count = this->numToActivate;  // src: GUESS (medium)

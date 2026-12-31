@@ -124,6 +124,6 @@ bool NiStringsExtraData::SetValue(unsigned int index /* src: GUESS (high) */, co
 // static
 void* NiStringsExtraData::CreateObject_140eee9c0() {
     SKD_FN(140eee9c0);
-    TagScope tag(0x3e);
+    AutoMemContext tag(MC_GB_EXTRADATA);
     return new NiStringsExtraDataObj();
 }

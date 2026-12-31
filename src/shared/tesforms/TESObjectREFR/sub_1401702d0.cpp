@@ -1,5 +1,7 @@
 // name: TESObjectREFR::ProcessLockedResult  // src: GUESS (confidence: low) (write-locks self+0x18, calls sub_14017e840 and conditionally sub_14017fa30 on result, then unlocks)
 // sub_1401702d0: TLS-tagged scope around lock at +0x18, optional sub_14017e840 result processing, unlock.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ExtraEditorID.h"
 #include "types/ExtraDataList.h"
 #include <windows.h>
@@ -20,22 +22,9 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
 
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium) TLS-indexed tag slot
-    unsigned old;  // src: GUESS (medium) previous tag value
-    explicit TagScope(unsigned v) {
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // self stays char*: the lock sits at +0x18, which is not a TESObjectREFR member of matching type
 extern "C" void sub_1401702d0(ExtraDataList* self /* src: GUESS (medium) */) {
-    TagScope tag(0x61);  // src: GUESS (low) scoped TLS tag for the locked section
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) scoped TLS tag for the locked section
     char* lock = (char*)&self->_lock;  // src: GUESS (medium) lock at +0x18 per file comment
     BSReadWriteLock_LockForWrite(lock);
     ExtraEditorID* res = (ExtraEditorID*)BaseExtraList_GetExtraByType(self, 6);  // src: GUESS (low) result of lookup, processed below

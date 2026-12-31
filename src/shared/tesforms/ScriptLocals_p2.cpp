@@ -28,7 +28,7 @@ struct Owner {
 void ScriptLocals::AddActionObject(s64 key /* src: GUESS (medium) */) {
     SKD_FN(140341b30);
     Owner* self = (Owner*)this;
-    TagScope scope(0x16);  // src: GUESS (low)
+    AutoMemContext scope(MC_VM_OBJECT);  // src: GUESS (low)
     Node* n = self->list;  // src: GUESS (medium)
     if (!n) {
         n = new Node();

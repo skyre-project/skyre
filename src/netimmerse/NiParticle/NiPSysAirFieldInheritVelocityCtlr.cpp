@@ -1,5 +1,7 @@
 // NiPSysAirFieldInheritVelocityCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldInheritVelocityCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -66,40 +68,22 @@ struct Struct_140fa47d0_entry {
 };
 static_assert(sizeof(Struct_140fa47d0_entry) == 0x18, "Struct_140fa47d0_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a614a8[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f228[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" unsigned int DAT_14369a278;
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (medium) */);  // 140fc0d30
-namespace {
-struct TagScope_140fa46c0 {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope_140fa46c0(unsigned int* s /* src: GUESS (medium) */, unsigned int v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fa46c0() { *slot = old; }
-};
-}
-
 // sub_140fa4590  name: NiPSysAirFieldInheritVelocityCtlr::CreateClone  // src: FO4_PDB (NiPSysAirFieldInheritVelocityCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fa4590: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fa4590: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysAirFieldInheritVelocityCtlr::CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa4590);
-    TagScope g(&tls_memContext, 0x42);  // src: GUESS (low) (RAII restore of TLS alloc tag)
+    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (low) (RAII restore of TLS alloc tag)
     NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) [retyped obj -> NiPSysModifierFloatCtlr: GUESS (confidence: medium), read off the code]
     void** result;  // src: GUESS (medium)
     if (obj) {
@@ -177,7 +161,7 @@ NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::DeletingDt
 NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::CreateObject() {
     SKD_FN(140fa46c0);
     // Temporarily tag the thread's allocation slot (0x768) with 0x42; restored on scope exit.
-    TagScope_140fa46c0 tag((unsigned int*)((char*)*((char**)__readgsqword(0x58) + g_tls_index) + 0x768), 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     void** ctlr;  // src: GUESS (medium)
     ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
     if (ctlr) {

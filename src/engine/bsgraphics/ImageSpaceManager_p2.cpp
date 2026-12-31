@@ -1,6 +1,7 @@
 // ImageSpaceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ImageSpaceManager.cpp.
+#include "mem_context.h"
 #include "types/ImageSpaceManager.h"
 #include "skd_ints.h"
 #include "types/ImageSpaceShaderParam.h"
@@ -31,7 +32,7 @@ struct TagScope {
 // Callees: sub_141554f40 = BSTextureRef::Reset, sub_141554ed0 = ReleaseRefCountedSlot.
 __int64 ImageSpaceManager::RenderEffect_1414ee060(unsigned index /* src: GUESS (high) */, unsigned value0 /* src: GUESS (low) */, unsigned value1 /* src: GUESS (low) */, ImageSpaceShaderParam* hookArg /* src: GUESS (low) */) {
     SKD_FN(1414ee060);
-    TagScope tag((int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
+    TagScope tag((int*)&tls_memContext);
     ImageSpaceEffect* slot = (ImageSpaceEffect*)((char**)this->effects.data)[index];  // src: GUESS (medium)
     char savedFlag = *(char*)&slot->usesDynamicResolution;  // src: GUESS (medium)
     struct alignas(16) v14_frame {  // frame_fix: retail frame object firstRef (firstRef,bitMask,firstFlag), class 14, object at +0x8

@@ -1,5 +1,7 @@
 // NiPSysFieldMagnitudeCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldMagnitudeCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -65,41 +67,23 @@ struct Struct_140fafe20_match {
 };
 static_assert(sizeof(Struct_140fafe20_match) == 0x18, "Struct_140fafe20_match layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a64450[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f530[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140fafd10 {
-    int* slot;
-    int old;
-    TagScope_140fafd10(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fafd10() { *slot = old; }
-};
-}
-
 // sub_140fafbe0  name: NiPSysFieldMagnitudeCtlr::CreateClone  // src: FO4_PDB (NiPSysFieldMagnitudeCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fafbe0: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fafbe0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysFieldMagnitudeCtlr::CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fafbe0);
     // tag the TLS slot while allocating so the allocator knows the caller's context
-    TagScope g(&tls_memContext, 0x42);  // src: GUESS (low)
+    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (low)
     void** allocated = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (allocated) {
@@ -179,8 +163,7 @@ NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::DeletingDtor(unsigned int de
 void** NiPSysFieldMagnitudeCtlr::CreateObject() {
     SKD_FN(140fafd10);
     // per-thread slot at TLS+0x768, tagged 0x42 for the duration of the call
-    int* tlsSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-    TagScope_140fafd10 tagGuard(tlsSlot, 0x42);  // src: GUESS (low)
+    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (low)
     void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (ctlr) {

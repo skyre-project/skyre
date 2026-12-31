@@ -1,5 +1,7 @@
 // name: DispatchToLockedHandleEntry  // src: GUESS (confidence: low) (queries vtbl+0x10 for a handle, then indexes a locked array at +0x48 and calls sub_140bd35a0; owning)
 // Recursive-lock-guarded dispatch: query vtbl+0x10 for a handle, call sub_140bd35a0 on the selected entry, release refs.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
@@ -75,9 +77,7 @@ extern "C" bool sub_140555290(void* self /* src: GUESS (high) */, Opaque_1405552
     if (ok) {
         Struct_140555290_target* target = (Struct_140555290_target*)handle;  // src: GUESS (medium)
         // Save and set a thread-local tag around the locked dispatch.
-        int* tlsSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-        int prevTag = *tlsSlot;  // src: GUESS (medium)
-        *tlsSlot = 0x3A;
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         {
             LockGuard lockGuard((void*)&target->updateLock);  // src: GUESS (medium)
             unsigned int index = target->index;  // src: GUESS (medium)
@@ -88,7 +88,6 @@ extern "C" bool sub_140555290(void* self /* src: GUESS (high) */, Opaque_1405552
                     result = BShkbAnimationGraph_GetVariableImpl_d35a0(entry, ctx, extra) != 0;
             }
         }
-        *tlsSlot = prevTag;
     }
     Struct_140555290_refObj* refObj = (Struct_140555290_refObj*)handle;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)

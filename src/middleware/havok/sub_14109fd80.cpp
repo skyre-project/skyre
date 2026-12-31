@@ -1,5 +1,6 @@
 // name: hkHingeConstraintCinfo::CreateData  // src: LE_MAP (?CreateData@hkHingeConstraintCinfo@@UAEIXZ, matched by vtable slot 0x4 of hkHingeConstraintCinfo)
 // sub_14109fd80: lazy-allocate 0xE0-byte object at +0x8
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/HavokConstraintCinfoRecord.h"
 #include <windows.h>
@@ -15,20 +16,10 @@ struct Struct_HkObjE0_p {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpHingeConstraintData_ctor(char* self);  // 140b62cf0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObjE0 {
     char pad[0xE0];
@@ -47,7 +38,7 @@ struct HkObjE0 {
 }
 
 extern "C" long long sub_14109fd80(HavokConstraintCinfoRecord* cinfo /* src: GUESS (low) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     if (!cinfo->constraintData) {
         cinfo->constraintData = new HkObjE0();
     }

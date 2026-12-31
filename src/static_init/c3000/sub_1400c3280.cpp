@@ -12,7 +12,7 @@ void dtor_1417ace90();
 
 extern "C" void sub_1400c3280() throw(...) {
     {
-        TagScope s(0x66);
+        AutoMemContext s(MC_GAME_SETTINGS);
         RegistryRegister(SettingT_INIPrefSettingCollection_InitCollection(), desc_1420bc8c0);
     }
     atexit(dtor_1417ace90);

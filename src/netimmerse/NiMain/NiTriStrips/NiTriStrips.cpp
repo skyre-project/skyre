@@ -1,5 +1,6 @@
 // NiTriStrips: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTriStrips.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiTriBasedGeom.h"
@@ -47,8 +48,7 @@ struct TagScope_140f194a0 {
 // sub_140f19370: TLS-tagged allocate+construct NiTriStrips (0x138) and run sub_140f1f360 init; returns object.
 void* NiTriStrips::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f19370);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium) TLS tag slot
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) TLS tag slot
     TagScope tag(tagSlot);  // src: GUESS (low) RAII restore of the TLS tag
     NiTriStrips* mem = (NiTriStrips*)MemoryManager::Instance().Allocate(0x138ULL, 0u, false);  // src: GUESS (medium) allocation of 0x138 bytes
     void** obj;  // src: GUESS (medium) constructed NiTriStrips

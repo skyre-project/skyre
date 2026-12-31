@@ -1,6 +1,7 @@
 // name: NiBSplineFloatInterpolator::CreateObject  // src: LE_MAP (?CreateObject@NiBSplineFloatInterpolator@@SAPAVNiObject@@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140f7a600: cloned from sub_140f7a8f0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140f7a600: NiBSplineFloatInterpolator factory: under alloc-tag scope 0x3f allocate 0x38 bytes, run base ctor(0,0), set +0x30=0, +0x34=0xffff; returns object or null.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -18,19 +19,10 @@ struct NiBSplineInterpolator;
 
 extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* baseObj /* src: GUESS (medium) */, NiBSplineData* ctorArg1 /* src: GUESS (low) */, NiBSplineBasisData* ctorArg2 /* src: GUESS (low) */);  // 140f97aa0
 extern "C" char vtbl_141a58560[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 #define F(T, o) (*(T*)(d + (o)))
 
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (high) saved alloc tag
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x38];  // src: GUESS (high) raw storage, matches sizeof(NiBSplineFloatInterpolator) prefix
     static void* operator new(size_t n /* src: GUESS (high) */) {
@@ -48,6 +40,6 @@ struct Obj {
 }
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f7a600() {
-    TagScope g(0x3f);  // src: GUESS (medium) alloc-tag scope for the object
+    AutoMemContext g(MC_GB_ANIMATION);  // src: GUESS (medium) alloc-tag scope for the object
     return (NiObject*)(new Obj);
 }

@@ -84,11 +84,11 @@ char ExtraUsedMarkers::GetMarkerUsed(int key /* src: GUESS (low) */) {
 
 // sub_140181f50  name: ExtraUsedMarkers::SetMarkerUsed  // src: LE_MAP (?SetMarkerUsed@ExtraUsedMarkers@@QAEXIPAVActor@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140181f50 -- find the (key=param_2, form=param_3) entry in the 0xc-byte-stride array at
-// param_1; remove it (param_4==0) or, if absent and param_4 set, add it. TagScope(0x61).
+// param_1; remove it (param_4==0) or, if absent and param_4 set, add it. AutoMemContext(0x61).
 void ExtraUsedMarkers::SetMarkerUsed(int key /* src: GUESS (high) */, Actor* form /* src: GUESS (high) */, char add /* src: GUESS (high) */) {
     SKD_FN(140181f50);
     ExtraUsedMarkers* self = this;
-    TagScope tag(0x61);  // src: GUESS (low) RAII tag for this function's scope
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) RAII tag for this function's scope
 
     bool found = false;  // src: GUESS (medium) set once a matching entry is handled
     unsigned long long index = 0;  // src: GUESS (medium) entry index, scaled by 0xc below

@@ -154,7 +154,6 @@ struct BaseExtraList;
 struct InventoryChanges;
 namespace {
 
-constexpr unsigned kTagOfEffects = 0x5F;
 
 enum SpellType : uint32_t { kAbility = 4,
                             kEnchantment = 6,
@@ -352,7 +351,7 @@ static __forceinline bool RestartMatching(MagicTarget* target, const Request& re
     return visitor.isFound;
 }
 static __forceinline ActiveEffect* MakeEffect(const Request& request, bool isFromWornArmor) {
-    const game::AllocationTag tag(kTagOfEffects);
+    const AutoMemContext tag(MC_GAME_EFFECTS);
     const EffectSetting* setting = request.effect ? request.effect->baseEffect : nullptr;
     if (!setting)
         return nullptr;

@@ -1,5 +1,6 @@
 // LoadingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LoadingMenu.h
+#include "mem_context.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
 #include "types/GFxMovieView.h"
 #include "types/UIMessage.h"
@@ -156,18 +157,6 @@ struct LoadingMenuDtor : BaseMenu_14094cac0 {
 extern "C" char DAT_141978d40[];
 extern "C" char DAT_141978d88[];
 extern "C" char DAT_1418f4e60[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_14094b4e0  name: LoadingMenu::LoadingMenu  // src: EXE (RTTI LoadingMenu; stores vtbl_141978d40 as its own vptr)
 // LoadingMenu::ctor
 void* LoadingMenu::Construct() {
@@ -268,7 +257,7 @@ LoadingMenu* LoadingMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) *
 // sub_14094cc20: allocate+init LoadingMenu object (0x80 bytes) under TLS tag 0x46; returns it or null.
 LoadingMenu* LoadingMenu::Construct_14094cc20() {
     SKD_FN(14094cc20);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     LoadingMenu* menu = (LoadingMenu*)((char* (*)(char*, unsigned, int))(*(GMemoryHeap_vtbl**)(*(char**)&GMemory_pGlobalHeap))->Alloc_A)((*(char**)&GMemory_pGlobalHeap), 0x80, 0);  // src: GUESS (medium)
     if (menu) {
         menu->IMenu::Construct();  // src: GUESS (low)

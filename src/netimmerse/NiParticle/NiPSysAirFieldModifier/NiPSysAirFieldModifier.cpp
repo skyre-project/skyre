@@ -1,5 +1,6 @@
 // NiPSysAirFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysAirFieldModifier.h"
@@ -30,16 +31,9 @@ struct Struct_140fa5670_node {
 };
 static_assert(sizeof(Struct_140fa5670_node) == 0x18, "Struct_140fa5670_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 namespace {
-
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct CloneObj {
     char pad[0x88];
@@ -76,22 +70,11 @@ __forceinline float negsign(float f, __m128 m) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // module TLS +0x768
-namespace {
-struct TagGuard {
-    unsigned old;
-    TagGuard() {
-        old = tls_memContext;
-        tls_memContext = 0x42;
-    }
-    ~TagGuard() { tls_memContext = old; }
-};
-}
-
 // sub_140fa49a0  name: NiPSysAirFieldModifier::CreateClone  // src: FO4_PDB (NiPSysAirFieldModifier::CreateClone, vttail_end sim 0.68)
 // Clones a 0x88-byte object under TLS alloc tag 0x42.
 NiPSysAirFieldModifier* NiPSysAirFieldModifier::CreateClone(__int64 kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa49a0);
-    TagScope tag(0x42);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium)
     NiPSysAirFieldModifier* mem = (NiPSysAirFieldModifier*)(CloneObj::operator new(sizeof(CloneObj)));  // src: GUESS (medium)
     NiPSysAirFieldModifier* clone = mem ? mem->Construct_140fa5750() : nullptr;  // src: GUESS (medium)
     this->CopyFields((char*)clone, (void*)kCloning);  // src: GUESS (low)
@@ -330,7 +313,7 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::DeletingDtor(unsigned int flags 
 // static
 NiPSysAirFieldModifier* NiPSysAirFieldModifier::CreateObject() {
     SKD_FN(140fa4e50);
-    TagGuard tagGuard;  // src: GUESS (medium) RAII restore of the TLS tag
+    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (medium) RAII restore of the TLS tag
     NiPSysAirFieldModifier* allocated = (NiPSysAirFieldModifier*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte block
     if (allocated)
         allocated = allocated->Construct_140fa5750();  // src: GUESS (low)

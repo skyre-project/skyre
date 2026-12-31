@@ -1,5 +1,6 @@
 // name: ProcessDeferredDispatch  // src: GUESS (confidence: low) (takes a recursive owner-checked lock, runs callback arrays over DAT_1431df138 and a short-count list)
 // sub_1402cd920: per-thread TLS touch + array dispatch under recursive lock, then release if owner.
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/BSParticleSystemManager.h"
@@ -23,7 +24,7 @@ extern "C" unsigned sub_1402cd920(char* ctx /* src: GUESS (low) */) {
     unsigned dispatchTotal = 0;  // src: GUESS (low) dispatch count
     BSRecursiveLock_Lock(&g_ProcessDeferredDispatch_lock, 0);
     // TLS slot for this thread; volatile touches act as a fence around each dispatch
-    unsigned* tlsSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     while (dispatchIdx < g_ClearFormCaches_BSTArrayBase) {
         *(volatile unsigned*)tlsSlot = *(volatile unsigned*)tlsSlot;
         BSJobs_JobList_AddJob((char**)ctx, (void*)NiAVObject_UpdateTreeRecursive_IfNotNull, g_QueueParticleUpdate_data[dispatchIdx]);

@@ -1,5 +1,6 @@
 // extra_list_rwlock_guard_helpers.h -- helpers shared by the swarm-h4 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include "types/_nested.h"
@@ -8,14 +9,8 @@
 
 // Per-thread "allocation tag" dword (retail: module .tls block, secrel 0x768).
 // Defined ONCE, selectany, so every h4 TU shares one symbol (no LNK2005 at relink).
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 // Scope guard: save the tag, set a new value, restore on exit (gives the -2 EH frame).
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 // MemoryManager singleton (lazy once-init) + Allocate(size, align, aligned).
 

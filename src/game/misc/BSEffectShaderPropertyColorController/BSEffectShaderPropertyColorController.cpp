@@ -1,5 +1,6 @@
 // BSEffectShaderPropertyColorController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSEffectShaderPropertyColorController.h
+#include "mem_context.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiInterpolator.h"
 #include "types/MemoryManager.h"
@@ -37,15 +38,7 @@ static_assert(sizeof(Struct_14157c6b0_node) == 0x10, "Struct_14157c6b0_node layo
 struct Opaque_14157c260_ctx;
 extern "C" void NiPoint3InterpController_CopyMembers(void* self, void* dst, void* ctx);  // 140f97bc0
 extern "C" char DAT_141b4d888[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiPoint3InterpController_LoadBinary();  // 140f97bd0
 extern "C" void NiPoint3InterpController_SaveBinary(char*, char*);  // 140f97c00
 extern "C" float DAT_141a53190;
@@ -83,7 +76,7 @@ struct TagScope_14157c460 {
 // constructs the base + vtable, runs the base clone copy (this, newObj, ctx), copies dword +0x50, restores the tag.
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::CreateClone(Opaque_14157c260_ctx* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157c260);
-    TagScope guard(0x3D);  // src: GUESS (medium)
+    AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (medium)
     BSEffectShaderPropertyColorController* obj =  // src: GUESS (medium)
         (BSEffectShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (obj) {

@@ -1,5 +1,6 @@
 // bhkAngularDashpotAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkAngularDashpotAction.h
+#include "mem_context.h"
 #include "types/Struct_141093370.h"
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
@@ -13,7 +14,6 @@
 #include "types/NiStream.h"
 #include "types/hkpAngularDashpotAction.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -100,39 +100,14 @@ extern "C" char DAT_141a90450[];
 extern "C" int DAT_143337a98;
 extern "C" int DAT_14333ace0;
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba810[4];
 extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* ref /* src: GUESS (medium) */, void* extents /* src: GUESS (medium) */);  // 1410ede20
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 typedef unsigned long long u64;
-namespace {
-struct TagScope_1410bcbf0 {
-    unsigned old;
-    __forceinline TagScope_1410bcbf0() {
-        old = tls_memContext;
-        tls_memContext = 0x31;
-    }
-    __forceinline ~TagScope_1410bcbf0() { tls_memContext = old; }
-};
-}
 struct RefObj;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void* hkpAngularDashpotAction_ctor(void* self, void* entityA, void* entityB, void* userData);  // 140ba2750
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned int DAT_14325a844;
-namespace {
-struct TagScope_1410bcca0 {
-    unsigned saved;  // src: GUESS (medium)
-    __forceinline TagScope_1410bcca0(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    __forceinline ~TagScope_1410bcca0() { tls_memContext = saved; }
-};
-}
 extern "C" long long bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
 extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* self, NiStream* stream);  // 1410ed970
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -199,7 +174,7 @@ void** bhkAngularDashpotAction::CreateClone(long long context /* src: GUESS (low
 // sub_1410bca60: lazy-allocates and populates the 0x40-byte parameter struct at self+0x18
 bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated /* src: GUESS (medium) */) {
     SKD_FN(1410bca60);
-    TagScope scope(0x31);  // src: GUESS (low)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (low)
     bhkSerializable* cur = this->serializable;  // src: GUESS (medium)
     *outCreated = (cur == nullptr);
     if (!cur) {
@@ -239,7 +214,7 @@ bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
 void bhkAngularDashpotAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
     SKD_FN(1410bcbf0);
-    TagScope_1410bcbf0 scope;  // src: GUESS (medium) (RAII guard restoring the previous alloc tag)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (medium) (RAII guard restoring the previous alloc tag)
     if (doFree) {
         // +0x18 holds a raw handle here, not the bhkSerializable* the header declares
         u64 p = (u64)this->serializable;  // src: GUESS (medium)
@@ -258,7 +233,7 @@ void bhkAngularDashpotAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
 // vtable +0x188 finish with the cinfo.
 void bhkAngularDashpotAction::CreateHavokObject(char* cinfo /* src: GUESS (low) */) {
     SKD_FN(1410bcca0);
-    TagScope_1410bcca0 tag(0x31);
+    AutoMemContext tag(MC_HAVOK_ACTION);
     void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
     hkpAngularDashpotAction* mem = (hkpAngularDashpotAction*)(*(char* (**)(void*, int))(*(char**)router + 8))(router, 0x60);  // src: GUESS (low)
     mem->memSizeAndFlags = 0x60;
@@ -354,8 +329,7 @@ bhkAngularDashpotAction* bhkAngularDashpotAction::DeletingDtor(unsigned int flag
 // sub_1410bc8a0: allocating ctor for bhkAngularDashpotAction (bhkAction -> bhkBinaryAction -> bhkAngularDashpotAction); TLS tag 0x31 guard
 bhkAngularDashpotAction* bhkAngularDashpotAction::Construct_1410bc8a0() {
     SKD_FN(1410bc8a0);
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsArray[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_1410bc8a0 tagGuard(tagSlot);  // src: GUESS (medium)
     void** instance = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (instance) {

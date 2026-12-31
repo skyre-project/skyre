@@ -1,5 +1,6 @@
 // BGSWaterCollisionManager__bhkAutoWater: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSWaterCollisionManager__bhkAutoWater.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/BGSWaterCollisionManager__BGSWaterUpdateI.h"
 #include "types/bhkWorldObject.h"
@@ -40,7 +41,6 @@ extern "C" int DAT_143337898;
 extern "C" int DAT_1433378b0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char* DAT_143203ff8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* hkpAabbPhantom_ctor_4e380(char* self, const float* aabb, int v);  // 140b4e380
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -62,16 +62,6 @@ namespace {
 
 struct RefObj {
     char pad[0x170];
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
 };
 
 struct Sub140 {
@@ -166,8 +156,7 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
     this->phantomFlags = 0;
     *(void**)this = vtbl_1418e44c8;
 
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x34;
+    AutoMemContext tag(MC_HAVOK_PHANTOM);
 
     hkMemoryAllocator* allocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
     // Allocate the 0x170-byte bhk object from the tagged heap
@@ -207,7 +196,6 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
     this->SetReferencedObject((hkReferencedObject*)bhkObj);
     hkReferencedObject_RemoveReference((hkReferencedObject*)bhkObj);
     this->PostInit(source);
-    tls_memContext = savedTag;
     return this;
 }
 
@@ -226,7 +214,7 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
 void* BGSWaterCollisionManager__bhkAutoWater::Init_140526540(void* water__p) {
     SKD_FN(140526540);
     Struct_140526540_a2* water /* src: GUESS (medium) */ = (Struct_140526540_a2*)water__p;
-    TagScope scope(0x34);
+    AutoMemContext scope(MC_HAVOK_PHANTOM);
     AutoWater* w = new AutoWater((const float*)&water->aabb);
     this->SetReferencedObject((hkReferencedObject*)w);
     hkReferencedObject_RemoveReference((hkReferencedObject*)w);

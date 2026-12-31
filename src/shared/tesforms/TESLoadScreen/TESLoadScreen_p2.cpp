@@ -132,7 +132,7 @@ bool TESLoadScreen::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: { // 'EDID'
-                TagScope scope(0x65);
+                AutoMemContext scope(MC_GAME_FORMS);
                 ScrapBuf buf(mod->actualChunkSize, 8);
                 void* p = buf.p;  // src: GUESS (medium) (scratch buffer for the editor ID)
                 mod->ReadData(p, 0x200);

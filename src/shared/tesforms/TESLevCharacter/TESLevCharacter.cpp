@@ -1,5 +1,6 @@
 // TESLevCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESLevCharacter.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESBoundAnimObject.h"
 #include "types/TESLevCharacter.h"
@@ -34,7 +35,6 @@ extern "C" char DAT_141812d98[];
 extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30
 extern "C" void TESLeveledList_dtor_e8810(void** self);  // 1401e8810
 extern "C" void TESBoundObject_dtor_79110(void** a);  // 140279110
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a5480;
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
 extern "C" bool ContainerItemExtra_Load(char* self, TESFile* file);  // 140155d30
@@ -48,16 +48,6 @@ extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSw
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -153,7 +143,7 @@ bool TESLevCharacter::Load(TESFile* mod) {
         unsigned sig = mod->GetCurrentSubRecordType();  // src: GUESS (high) subrecord signature
         switch (sig) {
         case 0x44494445: {  // 'EDID'
-            TagScope tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             void* p = (void*)buf.ptr;  // src: GUESS (medium) edid string buffer
             mod->ReadData(p, 0x200);
@@ -223,7 +213,7 @@ bool TESLevCharacter::Load(TESFile* mod) {
                 }
             } else if (sig2 == 0x44454F43) {
                 if (TESLevCharacter_Load_plastload) {
-                    TagScope tag(0x65);
+                    AutoMemContext tag(MC_GAME_FORMS);
                     ExtraDataItem* item = new ExtraDataItem();  // src: GUESS (medium) extra data item
                     ContainerItemExtra_Load((char*)item, mod);
                     ((Struct_140271300_DAT_1431a5480*)TESLevCharacter_Load_plastload)->itemExtra = item;

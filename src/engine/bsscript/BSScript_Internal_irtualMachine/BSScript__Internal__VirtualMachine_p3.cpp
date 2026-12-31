@@ -1,6 +1,7 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSScript__Internal__VirtualMachine.cpp.
+#include "mem_context.h"
 #include "types/BSScript__Object.h"
 #include "types/SkyrimScript__Store.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -71,7 +72,6 @@ struct IAllocatorFunctor {
     void* vftable;
     void* array;
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -89,19 +89,6 @@ extern "C" bool BSTHashMap_Erase_ccd70(void* self, unsigned long long* key);  //
 extern "C" void BSTSmallSharedArray_RemoveFast(unsigned int* handles, unsigned int index);  // 1414cd380
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        *slot = old;
-    }
-};
 
 struct SpinLockGuard {
     unsigned* lock;
@@ -253,7 +240,6 @@ void EmptyFunction_ca940(void* key, void* value);  // the same for another table
 }
 namespace {
 
-constexpr unsigned int kScriptTag = 0x14;  // allocations are counted under this
 
 struct StackEntry {  // of the tables of stacks
     unsigned int stackID;
@@ -444,7 +430,7 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
     if (!*objRef)
         return;
 
-    TagScope tagScope(0x18);
+    AutoMemContext tagScope(MC_VM_BINDING);
     bool shouldCleanup = true;
 
     {
@@ -784,7 +770,7 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
 unsigned BSScript__Internal__VirtualMachine::ClearRuntimeState() {
     SKD_FN(1414b7e90);
     auto& machine = static_cast<BSScript__Internal__VirtualMachine&>(reinterpret_cast<BSScript__IVMSaveLoadInterface&>(*this));
-    TagScope tag(kScriptTag);
+    AutoMemContext tag(MC_VM_SYSTEM);
     if (machine.vmTasks.items)
         machine.vmTasks.size = 0;
 
@@ -880,5 +866,5 @@ unsigned BSScript__Internal__VirtualMachine::ClearRuntimeState() {
         SpinLockGuard guard((unsigned*)&machine.queuedUnbindLock);
         ClearArray<QueuedUnbind>(machine.queuedUnbinds, [](QueuedUnbind* item) { DestroyObjectPointer(&item->object); });
     }
-    return tag.old;
+    return tag.iOldMemContext;
 }

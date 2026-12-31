@@ -1,5 +1,6 @@
 // BGSGrassManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSGrassManager.h
+#include "mem_context.h"
 #include "types/BGSGrassManager.h"
 #include "types/BSRandom.h"
 #include "types/NiNode.h"
@@ -811,7 +812,7 @@ unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* targetCell /*
 // Finally the pending list is released (sub_140173630).
 void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB */) {
     SKD_FN(1402085e0);
-    TagScopeP tag(0x22);  // src: GUESS (medium) alloc-tag scope, RAII
+    AutoMemContext tag(MC_RENDER_GRASS);  // src: GUESS (medium) alloc-tag scope, RAII
     SpinGuard lock(&arCell->grassCreateLock);  // src: GUESS (medium) held for the whole queue walk
     BaseExtraList* pending = (BaseExtraList*)(&arCell->extraList);  // src: GUESS (high) pending list field of src
     CellGrassArray* list = ((CellGrassArray * (*)(BaseExtraList*, int)) ExtraDataList_GetGrassHandleArray)(pending, 0);  // src: GUESS (medium) taken pending list
@@ -1048,8 +1049,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     SKD_FN(140209020);
     Struct_140206b80* manager = (Struct_140206b80*)this;
     Struct_140209020_a2* settings = (Struct_140209020_a2*)a2__p;
-    unsigned saved = tls_memContext;
-    tls_memContext = 0x22;
+    AutoMemContext tag(MC_RENDER_GRASS);
     Struct_140209020_X* X = (Struct_140209020_X*)settings->grassForm;
     float* table = (float*)settings->table;
     TESObjectLAND* ctx = (TESObjectLAND*)settings->land;
@@ -1284,7 +1284,6 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
         } while (j < N);
     }
     unsigned result = outCount / NUM_FLOATS_PER_INSTANCE;
-    tls_memContext = saved;
     return result;
 }
 

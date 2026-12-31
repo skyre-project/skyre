@@ -1,5 +1,6 @@
 // mem_tag_ref_rwlock_guards.h -- helpers shared by the bsa15 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include "engine_views.h"  // CountedObject, HandleObject, SpinLockWords
@@ -9,15 +10,9 @@
 
 // MemoryManager singleton + lazy once-init guard.
 
-extern "C" __declspec(thread) unsigned tls_memContext;        // module TLS +0x768
 extern "C" __declspec(thread) unsigned char tls_saveLoad;      // module TLS +0x5d8
 
 namespace {
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 static __forceinline void* MMAlloc(unsigned long long size) {
   return MemoryManager::Instance().Allocate(size, 0, 0);
 }

@@ -1,6 +1,8 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESWorldSpace.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESObjectCELL.h"
 #include "slot_call.h"
 #include "engine_slots.h"
@@ -83,17 +85,6 @@ extern "C" void EmptyFunction_14a20();  // 140314a20
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 namespace {
 
-struct TagScope_14030b7a0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_14030b7a0(unsigned tag) : p(&tls_memContext), old(*p) {
-        *p = tag;
-    }
-    __forceinline ~TagScope_14030b7a0() {
-        *p = old;
-    }
-};
-
 struct LockScope {
     unsigned* lock;
     __forceinline LockScope(unsigned* l) : lock(l) {
@@ -122,19 +113,6 @@ extern "C" char desc_1420de250[];
 extern "C" char desc_1420de2a0[];
 extern "C" char desc_1420e4a58[];
 namespace {
-
-struct TagScope_14030c6e0 {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope_14030c6e0(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope_14030c6e0() {
-        *ptr = old;
-    }
-};
 
 struct CellSubObj {
     char pad[0xD0];
@@ -189,16 +167,6 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" void* TESObjectCELL_ctor(void* mem);  // 1402b7ce0
 extern "C" void TESObjectCELL_SetInterior(void* n, int a);  // 1402bf550
 extern "C" void TESObjectCELL_SetWorldSpace(void* n, void* owner);  // 1402c39b0
-namespace {
-struct TagScope_140311640 {
-    unsigned old;
-    TagScope_140311640(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140311640() { tls_memContext = old; }
-};
-}
 extern "C" char vtbl_1418243e0[];
 extern "C" char vtbl_141824420[];
 extern "C" char vtbl_141824460[];
@@ -298,19 +266,6 @@ struct TESFile;
 extern "C" void TESFile_GetChunkData(TESFile* a, void* b);  // 1401cdf30
 // 140cde250
 namespace {
-
-struct TagScope_14030d450 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14030d450(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14030d450() {
-        *slot = old;
-    }
-};
 
 __forceinline int FloorCellCoord(float v) {
     float i = (float)(int)v;
@@ -424,21 +379,13 @@ extern "C" void BSSimpleList_Clear_7f6b0(long long* list, sub_14017f6b0_cb_t cb,
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" long long NiTMapBase_RemoveAll_15600(void* self);  // 140315600
 // 140315600
-namespace {
-struct TagScope_14030f470 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14030f470(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14030f470() { *slot = old; }
-};
-}
 extern "C" void TESObjectCELL_RemoveReference_bfe20();  // 1402bfe20
 
 // sub_14030b7a0  name: TESWorldSpace::CreateDuplicateForm  // src: COMMONLIB (vtable slot 0x9: TESForm* CreateDuplicateForm(bool a_createEditorID, NiTPointerMap<TESForm*, TESForm*>* a_copyMap) override)
 // sub_14030b7a0: TESWorldSpace::CreateDuplicateForm
 TESWorldSpace* TESWorldSpace::CreateDuplicateForm(Opaque_14030b7a0_unused* unused /* src: GUESS (low) */, Opaque_14030b7a0_copyMap* copyMap /* src: GUESS (medium) */) {
     SKD_FN(14030b7a0);
-    TagScope_14030b7a0 tag(0x6B);  // src: GUESS (low) -- TLS allocation tag for this path
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (low) -- TLS allocation tag for this path
 
     TESForm* baseForm = this->TESForm::CreateDuplicateForm_1401e51a0(unused, copyMap);  // src: GUESS (medium)
     TESWorldSpace* ws = (TESWorldSpace*)RTDynamicCast_a97da(baseForm, 0, desc_1420db9f8, desc_1420de138, 0);  // src: GUESS (medium) -- duplicated worldspace
@@ -526,7 +473,7 @@ TESWorldSpace* TESWorldSpace::CreateDuplicateForm(Opaque_14030b7a0_unused* unuse
 // sub_14030c6e0: TESObjectCELL::InitItemImpl (resolves form IDs, allocates cell state, iterates table)
 void TESWorldSpace::InitItemImpl() {
     SKD_FN(14030c6e0);
-    TagScope_14030c6e0 tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
 
     if (((this->formFlags >> 3) & 1) == 0) {
         unsigned formID = *(unsigned*)&this->climate;  // src: GUESS (high) read as raw form ID
@@ -689,9 +636,7 @@ void TESWorldSpace::FreeLoadedWorldData() {
 //   new second node.
 void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(14030efb0);
-    unsigned* allocTag /* src: GUESS (medium) */ = &tls_memContext;
-    unsigned prevAllocTag /* src: GUESS (medium) */ = *allocTag;
-    *allocTag = 0x6b;
+    AutoMemContext tag(MC_GAME_WORLD);
     if (ref && (ref->data.objectReference == pBoundMarker || ref->data.objectReference == pRoomMarker)) {
         unsigned handle /* src: GUESS (medium) */;
         ref->GetHandle(&handle);
@@ -778,7 +723,6 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
             }
         }
     }
-    *allocTag = prevAllocTag;
 }
 
 // sub_14030fca0  name: TESWorldSpace::DetachPortalGraph  // src: FO4_PDB (order: between 14030f620 and 140311640; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 77, here 77)
@@ -801,10 +745,10 @@ long long TESWorldSpace::DetachPortalGraph() {
 // sub_140311640 -- lazily create + cache this->+0xf8 under alloc-tag scope 0x6a (module TLS +0x768).
 // If unset: when this->+0x158 exists and flag 0x40 is set in byte +0xa2, recurse on it; else allocate
 // a 0x148-byte node (MM, null-checked placement ctor sub_1402b7ce0), init it (sub_1402bf550(n,0), |=0x2000 at +0x10,
-// sub_1402bbc80, sub_1402c39b0(n,this)) and store it at +0xf8. Compile: -EHs + TagScope.
+// sub_1402bbc80, sub_1402c39b0(n,this)) and store it at +0xf8. Compile: -EHs + AutoMemContext.
 TESObjectCELL* TESWorldSpace::GetSkyCell() {
     SKD_FN(140311640);
-    TagScope_140311640 tag(0x6a);  // src: GUESS (medium) scope guard for alloc tag
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) scope guard for alloc tag
     TESObjectCELL* cell = this->skyCell;  // src: GUESS (low)
     if (!cell) {
         TESWorldSpace* parent = this->parentWorld;  // src: GUESS (medium) parent world
@@ -830,9 +774,7 @@ TESObjectCELL* TESWorldSpace::GetSkyCell() {
 BSPortalGraph* TESWorldSpace::CreatePortalGraph() {
     SKD_FN(14030f620);
     // The allocation tag is switched to 0x1A during init and restored before return.
-    unsigned int* tls = &tls_memContext;  // src: GUESS (medium)
-    unsigned int old_tag = *tls;  // src: GUESS (medium)
-    *tls = 0x1A;
+    AutoMemContext tag(MC_RENDER_SYSTEM);
 
     if (this->portalGraph == nullptr) {
         char* pg = (char*)new PortalGraph();  // src: GUESS (medium)
@@ -864,7 +806,6 @@ BSPortalGraph* TESWorldSpace::CreatePortalGraph() {
     }
 
     BSPortalGraph* res = this->portalGraph;  // src: GUESS (medium)
-    *tls = old_tag;
     return res;
 }
 
@@ -873,7 +814,7 @@ BSPortalGraph* TESWorldSpace::CreatePortalGraph() {
 bool TESWorldSpace::GetExtCellDataFromFileByEditorID(const char* edid /* src: GUESS (medium) */, int* outX /* src: GUESS (medium) */, int* outY /* src: GUESS (medium) */) {
     SKD_FN(14030d450);
     TESForm* const self_ = this;
-    TagScope_14030d450 tagScope(0x6B);  // tag scope restored on every return path
+    AutoMemContext tagScope(MC_GAME_WORLD);  // tag scope restored on every return path
 
     Struct_1401d3420* arr = (Struct_1401d3420*)self_->sourceFiles.array;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (high)
@@ -1004,8 +945,7 @@ void* TESWorldSpace::ClearFormHashTable() {
     TESWorldSpace* self /* src: GUESS (high) */ = this;
     TESWorldSpace* owner = self;  // src: GUESS (medium) same object as self, holds the table at +0xF0
     void** threadLocals = (void**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    unsigned* tagSlot = (unsigned*)((char*)threadLocals[g_tls_index] + 0x768);  // src: GUESS (medium) per-thread tag word
-    TagScope_14030f470 scope(tagSlot, 0x6B);  // src: GUESS (medium) RAII restore of the tag word
+    AutoMemContext scope(MC_GAME_WORLD);  // src: GUESS (medium) RAII restore of the tag word
     void* ret = threadLocals;  // src: GUESS (low) default return value
     Struct_14030f470_tableObj* table = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) hash table object
     if (table) {

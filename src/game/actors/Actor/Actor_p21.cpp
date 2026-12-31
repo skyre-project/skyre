@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 21: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/IAnimationGraphManagerHolder.h"
@@ -108,7 +109,7 @@ unsigned long long Actor::ProcessEntryIndices(unsigned idx) {
         ref.p = 0;
         if (static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&ref.p)) {
             Struct_1406c7cb0_owner* owner = (Struct_1406c7cb0_owner*)ref.p;  // src: GUESS (medium) (object fetched from the this+0x38 holder)
-            TagScope tag(0x3a);
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
             SpinG lockGuard;  // src: GUESS (medium) (scoped spin lock on owner+0xa0)
             BSAutoLock_BSSpinLock_ctor(&lockGuard.l, &owner->updateLock);
             int visitOk = 1;  // src: GUESS (low) (visitor return; loop stops on 0)
@@ -163,9 +164,7 @@ unsigned char Actor::Mount(Actor* second /* src: GUESS (medium) */, unsigned cha
         }
         handledEarly = handled;
         if (!handled) {
-            unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) TLS tag slot
-            unsigned savedTag = *tlsSlot;  // src: GUESS (medium) previous tag, restored below
-            *tlsSlot = 0x68;
+            AutoMemContext tag(MC_GAME_ACTOR);
             if (immediate) {
                 TESObjectREFR_GetInteraction(this, &ref.p);
             } else {
@@ -182,7 +181,6 @@ unsigned char Actor::Mount(Actor* second /* src: GUESS (medium) */, unsigned cha
                 }
             }
             handled = RefrInteraction_BeginInteraction(this, &ref.p, immediate);  // src: GUESS (low)
-            *tlsSlot = savedTag;
         }
     }
     // on failure, or when the early path ran, notify both objects

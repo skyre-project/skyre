@@ -12,7 +12,7 @@ extern "C" void AIProcess_AddAvoidNodesForActor(AIProcess* f, Actor* self, void*
 extern "C" bool ActorMover_SetGoal_8ffb0(ActorMover* r, TESObjectREFR* a, float f, void* loc);  // 14078ffb0
 
 extern "C" bool sub_1406a58b0(Actor* self, TESObjectREFR* target /* src: GUESS (low) */, float scale /* src: GUESS (low) */, Opaque_1406a58b0_loc* loc /* src: GUESS (medium) */) {
-    TagScope tag(0x4e);
+    AutoMemContext tag(MC_NM_PATH);
     AIProcess_AddAvoidNodesForActor(self->currentProcess, self, &loc);
     ActorMover* equipped = self->GetCurrentActorMover();  // src: GUESS (low)
     return ActorMover_SetGoal_8ffb0(equipped, target, scale, loc);  // retail returns the callee's al (callers test al)

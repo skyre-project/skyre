@@ -1,5 +1,6 @@
 // BGSProcedureEscort: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEscort.h
+#include "mem_context.h"
 #include "types/IAIWorldLocation.h"
 #include "types/ObjectListIterInterface.h"
 #include "types/BSHandleRefObject.h"
@@ -265,7 +266,6 @@ struct Arr {
     unsigned size;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_1418cad58;
 extern "C" float DAT_141b5be44;
@@ -977,9 +977,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                         Struct_140465810_v38* mountFlagInput = (Struct_140465810_v38*)((char* (*)(void* a1, unsigned int a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, (*targetCtx)[2]);
                         char mountFlag = (mountFlagInput && ((mountFlagInput->flags >> 1) & 1) != 0) ? 1 : 0;
                         if (!BGSProcedureBase_MountOrDismountHorse((char**)targetCtx, mountFlag) && BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
-                            unsigned int* tls_slot = &tls_memContext;
-                            unsigned int old_tag = *tls_slot;
-                            *tls_slot = 0x4E;
+                            AutoMemContext tag(MC_NM_PATH);
 
                             PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
                             PathingRequest* pathingRequest = (mem ? mem->Construct_1404e3260() : nullptr);
@@ -1032,7 +1030,6 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                             ReleaseRef8(currentReq);
                             ReleaseRef8((char*)pathingRequest);
 
-                            *tls_slot = old_tag;
                         }
                     }
                 }

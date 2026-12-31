@@ -1,5 +1,7 @@
 // NiParticles: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticles.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiRefObject.h"
 #include "types/NiCollisionObject.h"
@@ -96,21 +98,10 @@ struct Struct_140f04cc0_clone {
 };
 static_assert(sizeof(Struct_140f04cc0_clone) == 0x168, "Struct_140f04cc0_clone layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* self);
 extern "C" void* vtbl_141a4b380[];
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiParticles_140f04cc0 {
     char pad[0x168];
@@ -135,22 +126,14 @@ struct NiParticles_140f04cc0 {
 }
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_140f05380 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f05380(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f05380() { *slot = old; }
-};
-}
 extern "C" volatile long DAT_14331d858[];
 extern "C" float DAT_1420cf0b0[];
 extern "C" char DAT_141b5be28[];
 namespace {
 struct TagScope_140f05780 {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope_140f05780(unsigned int* s) : slot(s), old(*s) { *s = 0x3D; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_140f05780(unsigned* s) : slot(s), old(*s) { *s = 0x3D; }
     ~TagScope_140f05780() { *slot = old; }
 };
 }
@@ -341,7 +324,7 @@ NiParticles* NiParticles::DeletingDtor(unsigned int freeMemory /* src: GUESS (me
 void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: GUESS (medium) */) {
     SKD_FN(140f04cc0);
     NiParticles* source = (NiParticles*)this;
-    TagScope tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
 
     Struct_140f04cc0_clone* clone = (Struct_140f04cc0_clone*)(new NiParticles_140f04cc0());
     BSGeometry_CopyMembers(source, clone, cloneContext);
@@ -372,7 +355,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
 // static
 NiParticles* NiParticles::CreateObject() {
     SKD_FN(140f05380);
-    TagScope_140f05380 tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     NiParticles* particles = (NiParticles*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium)
     if (particles) {
         particles->Construct_140efc4b0();  // src: GUESS (low)
@@ -451,7 +434,7 @@ __int64 NiParticles::CopyMembers_140f04e40(NiParticles* pDest /* name src: FO4_P
 // static
 NiParticles* NiParticles::Create() {
     SKD_FN(140f05780);
-    TagScope_140f05780 tag((unsigned int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768));
+    TagScope_140f05780 tag(&tls_memContext);
     NiParticles* obj;  // src: GUESS (high)
     obj = (NiParticles*)MemoryManager::Instance().Allocate(0x168, 0, false);
     if (obj) {

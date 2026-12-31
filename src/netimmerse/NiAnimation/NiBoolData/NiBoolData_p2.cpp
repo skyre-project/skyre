@@ -1,6 +1,7 @@
 // NiBoolData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBoolData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBoolData.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140f75d10.h"
 #include <intrin.h>
@@ -145,7 +146,7 @@ __int64 NiBoolData::GetSequenceData(float startTime /* src: GUESS (low) */, floa
 // static
 NiBoolData* NiBoolData::Create() {
     SKD_FN(140f75490);
-    TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium) TLS guard object
+    TagScope tag(&tls_memContext);  // src: GUESS (medium) TLS guard object
     NiBoolData* obj = (NiBoolData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) allocated NiBoolData
     if (obj) {
         NiObject_ctor(obj);  // src: GUESS (low)

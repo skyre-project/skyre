@@ -1,5 +1,6 @@
 // name: BGSTextureSet::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
 // sub_14032d1d0 — BGSTextureSet::Load
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/MemoryManager.h"
 #include "types/TESFile.h"
@@ -33,7 +34,6 @@ static_assert(sizeof(Struct_14032d1d0_self) == 0xD0, "Struct_14032d1d0_self layo
 // Opaque_14032d1d0_subRecBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14032d1d0_subRecBuf;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
@@ -47,16 +47,6 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 extern "C" char BSTextureDB_GetDBID(const char* Source, unsigned* a2);  // 140fd3e10
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -82,7 +72,7 @@ struct DecalData {
 }  // namespace
 
 extern "C" bool sub_14032d1d0(Struct_14032d1d0_self* self /* src: GUESS (high) */, TESFile* mod /* src: GUESS (high) */) {
-    TagScope outerTag(0x65);
+    AutoMemContext outerTag(MC_GAME_FORMS);
     TESForm_LoadForm((char*)self, (char*)mod);
     TESForm_SetInitialized((char*)self, nullptr);
 
@@ -116,7 +106,7 @@ extern "C" bool sub_14032d1d0(Struct_14032d1d0_self* self /* src: GUESS (high) *
                 TESTexture_LoadTextureChunk(&self->unkB0, mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                TagScope innerTag(0x65);
+                AutoMemContext innerTag(MC_GAME_FORMS);
                 ScrapBuf buf(mod->actualChunkSize, count);
                 Opaque_14032d1d0_subRecBuf* subRecBuf /* src: GUESS (medium) */ = (Opaque_14032d1d0_subRecBuf*)buf.ptr;
                 mod->ReadData(subRecBuf, 0x200);

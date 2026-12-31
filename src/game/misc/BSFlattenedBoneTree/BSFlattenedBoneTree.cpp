@@ -1,5 +1,7 @@
 // BSFlattenedBoneTree: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFlattenedBoneTree.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_140ef4390.h"
 #include "types/NiUpdateData.h"
 #include "types/MemoryManager.h"
@@ -39,14 +41,6 @@ extern "C" char DAT_1420cefbc[];
 struct Node;
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 struct BSStringPool__Entry;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -54,9 +48,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140ef3f20  name: BSFlattenedBoneTree::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 NiObject* BSFlattenedBoneTree::CreateClone(void* cloning /* src: COMMONLIB (NiCloningProcess& a_cloning) */) {
     SKD_FN(140ef3f20);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) per-thread tag word
-    TagScope guard(tagSlot, 0x3D);
+    AutoMemContext guard(MC_GB_SYSTEM);
     BSFlattenedBoneTree* allocated = (BSFlattenedBoneTree*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) raw allocation from memory manager
     BSFlattenedBoneTree* clone = allocated;  // src: GUESS (medium) new object being initialised
     if (allocated) {

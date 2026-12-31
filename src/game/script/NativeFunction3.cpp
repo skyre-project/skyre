@@ -1,5 +1,6 @@
 // NativeFunction3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction3.h
+#include "mem_context.h"
 #include "types/NativeFunction3.h"
 #include "types/Struct_140a0c100.h"
 struct BSScript__IVirtualMachine;
@@ -37,7 +38,6 @@ struct Struct_140a0c100_handle {
 static_assert(sizeof(Struct_140a0c100_handle) == 0x10, "Struct_140a0c100_handle layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141996728[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESForm_QTypeInfo(void* outRef, BSScript__IVirtualMachine* a2);  // 140a13140
@@ -57,9 +57,7 @@ NativeFunction3* NativeFunction3::Construct(long long name /* src: GUESS (medium
     } catch (...) { throw; }
     *(char**)self = vtbl_141996728;
     self_->unk50 = stored;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     self_->unk28 = 0;
     Struct_140a0c100_handle* handle = (Struct_140a0c100_handle*)self_->unk30;  // src: GUESS (low)
     handle->formParamType = *BSScript_TypeTraits_TESForm_QTypeInfo(&argPtr, (BSScript__IVirtualMachine*)*argPtr);
@@ -73,7 +71,6 @@ NativeFunction3* NativeFunction3::Construct(long long name /* src: GUESS (medium
         *(unsigned*)&typeTag = 5;
         ((Struct_140a0c100_unk30*)self_->unk30)->lastParamType = typeTag;
     }
-    *tlsTag = savedTag;
     return thisObj;  // src: GUESS (low)
 }
 
@@ -88,9 +85,7 @@ NativeFunction3* NativeFunction3::Construct_TESFaction(long long funcName /* src
     } catch (...) { throw; }
     self->vtbl = vtbl_1419a48f0;
     self->stub = owner;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     self->_retType = 0;
     Struct_140a0c100_handle* subObj = (Struct_140a0c100_handle*)self->paramTypes;  // src: GUESS (low)
     subObj->formParamType = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argRef, (BSScript__IVirtualMachine*)*argRef);
@@ -104,6 +99,5 @@ NativeFunction3* NativeFunction3::Construct_TESFaction(long long funcName /* src
         *(unsigned*)&value = 5;
         ((Struct_140a0c100_unk30*)self->paramTypes)->lastParamType = value;
     }
-    *tlsTag = savedTag;
     return thisObj;  // src: GUESS (low)
 }

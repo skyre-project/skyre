@@ -1,5 +1,6 @@
 // bhkCharacterPointCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterPointCollector.h
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/bhkWorld.h"
 #include "types/hkpWorldObject.h"
@@ -161,7 +162,6 @@ static_assert(sizeof(Struct_1410dd460_arr) == 0x18, "Struct_1410dd460_arr layout
 extern "C" char DAT_141a96730[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTAlignedHeapArrayAllocatorBase_ctor(char* a);  // 140ce1230
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" void BSTArrayBase_dtor_e0ca0(void* count);  // 140ce0ca0
 extern "C" void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* arr);  // 140ce1470
@@ -225,12 +225,6 @@ struct HitArray {  // BSTArray: +0 data, +8 capacity, +0x10 size
         BSTAlignedHeapArrayAllocatorBase_dtor(this);
     }
 };
-struct TagScope_1410ddf30 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned saved;  // src: GUESS (medium)
-    __forceinline TagScope_1410ddf30(unsigned tag /* src: GUESS (high) */) : slot(&tls_memContext), saved(tls_memContext) { *slot = tag; }
-    __forceinline ~TagScope_1410ddf30() { *slot = saved; }
-};
 struct BaseDtor {
     char* self;  // src: GUESS (high)
     __forceinline ~BaseDtor() { hkpAllCdPointCollector_dtor_ffbe0((bhkCharacterPointCollector*)self); }
@@ -269,7 +263,7 @@ void* bhkCharacterPointCollector::Destruct() {
     (*(void**)this) = bhkCharacterPointCollector_vftable;
     unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag pointer)
     unsigned saved = *tag;  // src: GUESS (medium) (previous tag, restored below)
-    *tag = 0x37;  // tag used while the array storage is released
+    *tag = MC_HAVOK_COLLECTOR;  // tag used while the array storage is released
     Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->collisions;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
     Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->count) ? (char*)arr->items : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
     for (;;) {
@@ -389,7 +383,7 @@ unsigned bhkCharacterPointCollector::filterOutEdgeHits() {
     SKD_FN(1410ddad0);
 
     unsigned oldTag = tls_memContext;  // src: GUESS (high) returned as old tag
-    tls_memContext = 0x37;
+    tls_memContext = MC_HAVOK_COLLECTOR;
     int lastIdx = this->hits.size - 1;  // src: GUESS (medium) count - 1
     s64 loopCount = lastIdx;  // src: GUESS (medium) outer iterations
     if (lastIdx > 0) {
@@ -499,7 +493,7 @@ void* bhkCharacterPointCollector::DeletingDtor(unsigned flags /* src: GUESS (med
             __forceinline ~ArrDtor() { a->~HitArray(); }
         } arrDtor = {hits};  // src: GUESS (medium)
         {
-            TagScope_1410ddf30 tag(0x37);  // src: GUESS (medium)
+            AutoMemContext tag(MC_HAVOK_COLLECTOR);  // src: GUESS (medium)
             HitRec* it = hits->size ? hits->data : nullptr;  // src: GUESS (medium)
             for (;;) {
                 unsigned n = hits->size;  // src: GUESS (medium)

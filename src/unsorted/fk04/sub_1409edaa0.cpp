@@ -1,9 +1,9 @@
 // name: `anonymous namespace'::SingleSimpleArgument<float>::operator()  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSScript::IFunctionArguments; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409edaa0: packs float at self+8 into a Variant and stores it into a 1-element array
+#include "mem_context.h"
 #include "types/SingleSimpleArgument.h"
 #include <stdint.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Arr {
@@ -27,16 +27,6 @@ __forceinline Variant::~Variant() {
     BSScript_Variable_Cleanup(this);
 }
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 union BitCast {
     unsigned long long q;
     unsigned int d;
@@ -45,7 +35,7 @@ union BitCast {
 }  // namespace
 
 extern "C" bool sub_1409edaa0(SingleSimpleArgument* self, Arr* a) {
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize(a, 1u);
     {
         float f = self->argument;

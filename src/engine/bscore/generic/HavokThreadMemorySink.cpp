@@ -1,5 +1,6 @@
 // HavokThreadMemorySink: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HavokThreadMemorySink.h
+#include "mem_context.h"
 #include "types/HavokThreadMemorySink.h"
 #include "types/Struct_141095c70.h"
 #include "types/MemoryManager.h"
@@ -12,7 +13,6 @@
 #include "global_names.h"  // global names
 // Opaque_141095d60_scratch: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141095d60_scratch;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" volatile long DAT_143337ae8;
 extern "C" char DAT_143337ae0[], DAT_143337af0[], DAT_143337af8[];
 extern "C" void* DAT_143338710;
@@ -56,8 +56,7 @@ static __forceinline void unlock() {
 BSEventNotifyControl HavokThreadMemorySink::ProcessEvent(Struct_141095c70* ev /* src: GUESS (medium) */) {
     SKD_FN(141095d60);
     (void)((void*)((_A0xd74036dd__HavokThreadMemorySink*)this));
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (high) restored on exit
-    tls_memContext = 0x2f;
+    AutoMemContext tag(MC_HAVOK_SYSTEM);
     int evKind = ev->unk08;  // src: GUESS (high) 0 = attach, 1 = detach
     if (evKind == 0) {
         volatile long* threadRef = 0;  // src: GUESS (medium) intrusive ref to thread block
@@ -96,6 +95,5 @@ BSEventNotifyControl HavokThreadMemorySink::ProcessEvent(Struct_141095c70* ev /*
         }
         release_block(v);
     }
-    tls_memContext = savedTlsTag;
     return BSEventNotifyControl::kContinue;
 }

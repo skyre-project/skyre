@@ -1,5 +1,6 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteSingleObjectFunctor::WriteObjectToDisk  // src: LE_MAP (?WriteObjectToDisk@WriteSingleObjectFunctor@?A0x961a2929@Internal@BSScript@@AAEXPBVObject@4@@Z, matched by unique string "Failed to write script %s attached to %s to save...")
 // sub_1414ce020: write script/object reference (or null object) to save game; returns status byte.
+#include "mem_context.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include <windows.h>
 #include <intrin.h>
@@ -55,7 +56,7 @@ extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium)
         written = valid && BSScript_Object_SaveObject(ref, self->storage, (const BSScript__IVMSaveLoadInterface*)self->saveInterface, (const BSScript__IVirtualMachine*)self->logger);
         ((char*)self)[0x28] = written;
         if (!written) {
-            int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
+            int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
             TagScope ts(tagSlot);  // src: GUESS (low)
             char* name = nullptr;  // src: GUESS (medium)
             BSFixedString_ctor_b0f90(&name, "<unknown>");

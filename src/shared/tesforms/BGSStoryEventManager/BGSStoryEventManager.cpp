@@ -1,5 +1,6 @@
 // BGSStoryEventManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryEventManager.h
+#include "mem_context.h"
 #include "types/BGSStoryEventManager.h"
 #include "mem_ref_release_rwlock_read_spin.h"
 #include "global_names.h"  // global names
@@ -28,14 +29,6 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 // BSTArrayBase::IAllocatorFunctor::vftable
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Functor {
     const void* vt;
     void* arr;
@@ -69,7 +62,7 @@ void* BGSStoryEventManager::func() {
 // then run sub_140532a60 on it and return its result. Compile: -EHs.
 unsigned BGSStoryEventManager::AddEvent_Impl(unsigned eventType /* src: GUESS (low) */, void* eventData /* src: GUESS (low) */) {
     SKD_FN(1405339b0);
-    TagScope tag(0x59);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium)
     LockLeave lk((char*)&this->eventArrayLock);  // src: GUESS (medium)
     Functor fn;  // src: GUESS (medium)
     fn.vt = vtbl_1417e16e8;

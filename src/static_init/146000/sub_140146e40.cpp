@@ -61,7 +61,7 @@ extern "C" bool sub_140146e40(BGSDualCastData* self, TESFile* mod) {
                 self->LoadObjectBound(mod);
                 break;
             case 0x44494445: {                              // 'EDID'
-                TagScope tag(0x65);
+                AutoMemContext tag(MC_GAME_FORMS);
                 ScopedBuf buf(mod->actualChunkSize);
                 mod->ReadData(buf.p, 0x200);
                 self->SetFormEditorID((const char*)buf.p);

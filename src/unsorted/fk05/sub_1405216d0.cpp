@@ -1,10 +1,10 @@
 // name: CreateQuadTriShape  // src: GUESS (confidence: medium) (builds 4 verts and 2 triangles from width/height, optional normals/colors, passes to sub_141017bb0 a)
 // sub_1405216d0: builds a 4-vertex, 2-triangle quad with optional normals and colors via sub_141017bb0
+#include "mem_context.h"
 #include "types/BSTriShape.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" __m128 DAT_141829440;
 extern "C" float DAT_1420b3498;
@@ -28,20 +28,8 @@ extern "C" BSTriShape* BSTriShape_Create(
     long long a14,
     long long a15);
 
-namespace {
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
-}  // namespace
-
 extern "C" BSTriShape* sub_1405216d0(float width /* src: GUESS (medium) */, float height /* src: GUESS (medium) */, unsigned int uvTile /* src: GUESS (medium) */, bool hasNormals /* src: GUESS (medium) */, bool hasColors /* src: GUESS (medium) */) {
-    TagScope scope(0x24);
+    AutoMemContext scope(MC_RENDER_WATER);
 
     float verts[12];
     verts[0] = width * 0.5f;

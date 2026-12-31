@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::PlayerBowShotArguments::operator()  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSScript::IFunctionArguments; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409eec60: TLS-scoped builder; fills 16-byte variants (tags 4/5) and appends them to a2's sub-containers, returns 1.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_A0x025735f6__PlayerBowShotArguments.h"
 #include "types/TESForm.h"
 #include <windows.h>
@@ -62,20 +63,9 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void* sub_1409ea100(void* out, TESForm* p, void* q);
 extern "C" unsigned long long* sub_1409e98f0(void* out, TESForm* p, void* q);
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src: GUESS (low) */, Struct_1409eec60_dstContainer* dstContainer /* src: GUESS (low) */) {
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBlock = (char*)tlsArray[g_tls_index];  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)(tlsBlock + 0x768), 0x14);  // src: GUESS (medium) restores tag on return
+    AutoMemContext tagGuard(MC_VM_SYSTEM);  // src: GUESS (medium) restores tag on return
 
     TESForm* firstForm = 0;  // src: GUESS (medium)
     Struct_1409eec60_s* s = (Struct_1409eec60_s*)self->shotData;  // src: GUESS (low)

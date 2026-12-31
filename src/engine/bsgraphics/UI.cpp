@@ -1,5 +1,6 @@
 // UI: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI.h
+#include "mem_context.h"
 #include "types/Struct_141169d20.h"
 #include "placeholder_slots.h"
 #include <intrin.h>
@@ -139,7 +140,6 @@ extern "C" void sub_141172cf0(void* counters);
 extern "C" void operator_delete_sized(void* object, unsigned long long size);  // 1415a743c
 extern "C" void dtor_1417b5270();
 extern "C" void dtor_1417b5620();
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" const InterfaceStrings* DAT_1421a05c8;
 extern "C" ControlMap* DAT_1431a5690;
@@ -152,12 +152,6 @@ extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 namespace {
-
-struct AllocationTag {
-    unsigned int previous;
-    explicit __forceinline AllocationTag(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~AllocationTag() { tls_memContext = previous; }
-};
 
 struct MenuPointer {  // GPtr<IMenu>
     IMenu* menu = nullptr;
@@ -516,11 +510,6 @@ struct LockHold {
     }
   }
 };
-struct TagScope {
-  unsigned old;
-  TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
-  ~TagScope() { tls_memContext = old; }
-};
 struct ScrapFunctor {
   void* vt;
   void* scrap;
@@ -569,17 +558,6 @@ extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153
 extern "C" void* DrainRenderPassDeferredFreeQueue();  // 141555ca0
 extern "C" void sub_1415606d0();
 namespace {
-
-struct TagScope_14116ac80 {
-    unsigned old;
-    __forceinline TagScope_14116ac80(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14116ac80() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard {
     FastSpinLock* lock;
@@ -1057,7 +1035,7 @@ unsigned long UI::GetTopMenu(s64* outRef /* src: GUESS (low) */, int minPriority
 // open menus get their update.
 void UI::ProcessMessages() {
     SKD_FN(141169d20);
-    const AllocationTag tag(0x46);
+    const AutoMemContext tag(MC_UI_SYSTEM);
     spinlock::Lock(&(*(clib::BSSpinLock*)&g_UI_pFastSpinLock));
     const spinlock::ScopedUnlock openMenusLock = {&(*(clib::BSSpinLock*)&g_UI_pFastSpinLock)};
     SortByDepth(OpenMenus(this));
@@ -1089,7 +1067,7 @@ void UI::AdvanceMenus() {
     Struct_1411693c0* self /* src: GUESS (high) */ = (Struct_1411693c0*)this;
   LockHold lock;  // src: GUESS (high)
   EHCALL(((void* (*)(void* guard, void* lockOwner))BSAutoLock_BSSpinLock_ctor)(&lock, (char*)&self->unk158[0]));
-  TagScope tag;  // src: GUESS (medium)
+  AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium)
 
   long long timeNow = BSTimer_GetHighPrecisionTime(&self->UITimer[0]);  // src: GUESS (medium)
   FrameTimer_Update(&self->UITimer[0], (double)(timeNow - *(long long*)&self->unk188) / (double)g_fTimerTicksPerMs);
@@ -1153,7 +1131,7 @@ void UI::AdvanceMenus() {
 void UI::RenderMenus() {
     SKD_FN(14116ac80);
     Self* self = (Self*)this;
-    TagScope_14116ac80 tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     if (self->enabled) {
         float saved = g_SetFramebufferRange_Execute_float;
         g_SetFramebufferRange_Execute_float = 1.0f;
@@ -1262,7 +1240,7 @@ L12:
 // static
 void UI::DisplayLoadingText(const char* fmt /* src: GUESS (medium) */, ...) {
     SKD_FN(14116b780);
-    int* tlsFlag = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
+    int* tlsFlag = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope_14116b780 tag(tlsFlag);
     unsigned hashOut[2];  // src: GUESS (low)
     char* fixedName[10];  // src: GUESS (medium)

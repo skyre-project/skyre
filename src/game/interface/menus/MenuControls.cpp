@@ -1,5 +1,6 @@
 // MenuControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuControls.h
+#include "mem_context.h"
 #include "types/CharEvent.h"
 #include "types/ButtonEvent.h"
 #include "types/InputEvent.h"
@@ -61,7 +62,6 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTEventSource_RegisterSink_44f40(void* a, void* b);  // 140644f40
 extern "C" void BSTEventSource_RegisterSink(void* a, void* b);  // 1405eb480
 extern "C" void MenuControls_CreateInputHandlers(void* a);  // 140960440
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" UserEvents* DAT_1432048d0;
@@ -82,18 +82,6 @@ extern "C" void SendUIMessage_6eaa0(void* a1, unsigned int type, void* a3);  // 
 extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 extern "C" void* AppendFixedEntry(void* self, unsigned int val, unsigned int flag);  // 141172bf0
 extern "C" void* BSInputEventPool_AddMouseEvent(void* self, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);  // 141172c40
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14095ed10  name: MenuControls::MenuControls  // src: GUESS (confidence: medium) (constructor pattern: vtable writes, zeroed fields, input event registration, then calls MenuControls)
@@ -246,11 +234,11 @@ __forceinline void* MovieEvent(MenuControls* controls, InputEvent* event) {
     if (event->eventType == kMouseMove) {
         if (BSInputManager_IsGamepadConnected((char*)g_Main_ctor_ptr))  // a gamepad is in use
             return nullptr;
-        const TagScope tag(0x46);
+        const AutoMemContext tag(MC_UI_SYSTEM);
         return NewMouseEvent(kMouseMoved);
     }
     if (event->eventType == kChar && ControlMap_pInstance->byTextEntryCount) {
-        const TagScope tag(0x46);
+        const AutoMemContext tag(MC_UI_SYSTEM);
         return AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, ((const CharEvent*)event)->keyCode, 0);  // CharEvent::keycode
     }
     return nullptr;

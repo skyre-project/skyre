@@ -1,5 +1,7 @@
 // BGSProcedureDialogueActivate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogueActivate.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140462a20.h"
 #include "types/IAIWorldLocation.h"
@@ -110,7 +112,6 @@ extern "C" float DAT_141820e34;
 extern "C" float DAT_1417e2820;
 extern "C" unsigned DAT_1420b3a70;
 extern "C" void* DAT_143230778;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct RefGuard {
     char* p;
@@ -129,16 +130,6 @@ struct RefGuard {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }
 extern "C" char DAT_1418ca140[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -204,12 +195,9 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
                     this->AllocateLocation((Struct_1404696e0*)ctx, 1u, &*(long long*)&cacheEntry->location);
                     IAIWorldLocation* cur2 = cacheEntry->location;  // src: GUESS (low)
                     if (!cur2 || !cur2->IsValid()) {
-                        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-                        unsigned savedFlag = tls->memContext;  // src: GUESS (low)
-                        tls->memContext = 0x73;
+                        AutoMemContext tag(MC_AI_PROCESS);
                         IAIWorldLocation_Destroy((void**)cacheEntry->location);
                         *(long long*)&cacheEntry->location = (__int64)BGSAIWorldLocationRefRadius_Allocate((char**)guard.v, 128.0f);
-                        tls->memContext = savedFlag;
                     }
                 }
                 Struct_140462800_flagsObj* flagsObj = (Struct_140462800_flagsObj*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (*ctx)[2]);  // src: GUESS (low)
@@ -264,7 +252,7 @@ void BGSProcedureDialogueActivate::Process(char*** actionArgs /* src: GUESS (low
     if ((!stateCtrl || !((bool (*)(char*))(*(IAIWorldLocation_vtbl**)stateCtrl)->IsValid)((char*)stateCtrl)) && target) {
         // refresh the state controller with a temporary reference held
         {
-            TagScope ts(0x73);
+            AutoMemContext ts(MC_AI_PROCESS);
             RefGuard gTemp(target);
             stateBlock->waitLocation = (IAIWorldLocation*)BGSAIWorldLocationRefRadius_Allocate(&gTemp.p, kFloat_128);
         }

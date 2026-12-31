@@ -1,5 +1,6 @@
 // MistMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MistMenu.h
+#include "mem_context.h"
 #include "types/BSGeometry.h"
 #include "types/BSInvMarker.h"
 #include "ref_release.h"
@@ -400,22 +401,7 @@ struct Struct_140965400_self {
 };
 static_assert(sizeof(Struct_140965400_self) == 0xF8, "Struct_140965400_self layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-// Scoped TLS allocation tag: restores the previous tag on exit.
-struct TagScope {
-    unsigned old;
-    unsigned* slot;
-    explicit TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1409644d0  name: MistMenu::MistMenu  // src: LE_MAP (??0MistMenu@@QAE@XZ, matched by unique string "Interface/INTMenuFogParticles.nif")
 // locals: src: GUESS (confidence: medium) (named from their use)
 MistMenu* MistMenu::Construct() {
@@ -1119,7 +1105,7 @@ MistMenu* MistMenu::Open() {
 // static
 MistMenu* MistMenu::Create() {
     SKD_FN(140966c50);
-    TagScope allocTag(0x46);  // src: GUESS (medium)
+    AutoMemContext allocTag(MC_UI_SYSTEM);  // src: GUESS (medium)
     GMemoryHeap* memoryManager = GMemory_pGlobalHeap;  // src: GUESS (medium)
     MistMenu* buffer = (MistMenu*)((void* (*)(void*, unsigned, int))memoryManager->vtbl->Alloc_A)(memoryManager, 0x140, 0);  // src: GUESS (medium)
     if (buffer)

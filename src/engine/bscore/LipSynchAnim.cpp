@@ -141,7 +141,7 @@ extern "C" void BSTaskPool_ReleaseJob(void* mgr, BSResourceEntry* job);
 // static
 char* LipSynchAnim::LoadFromStream(BSIStream* self) {
     SKD_FN(1402431c0);
-    TagScope tag(0x68);
+    AutoMemContext tag(MC_GAME_ACTOR);
     Struct_1402431c0_lipOut* lipOut = nullptr;  // src: GUESS (medium)
     Stream* stream = (Stream*)&self->resourceStream;  // src: GUESS (high)
     FuzHeader fuzHdr;  // src: GUESS (high)

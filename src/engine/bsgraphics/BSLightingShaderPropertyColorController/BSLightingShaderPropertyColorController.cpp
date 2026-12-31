@@ -1,5 +1,7 @@
 // BSLightingShaderPropertyColorController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderPropertyColorController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/MemoryManager.h"
 #include "types/NiInterpolator.h"
@@ -10,7 +12,6 @@
 #include <stddef.h>
 #include <windows.h>
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
 // Struct_14157b890_slotBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -59,18 +60,10 @@ struct Struct_14157b890_slotPtr {
 };
 static_assert(sizeof(Struct_14157b890_slotPtr) == 0x10, "Struct_14157b890_slotPtr layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141b4d330[];
 extern "C" void NiPoint3InterpController_CopyMembers(char* src /* src: GUESS (high) */, char* dst /* src: GUESS (high) */, char* arg2 /* src: GUESS (low) */);  // 140f97bc0
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) saved previous alloc tag
-    explicit TagScope(unsigned v /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiPoint3InterpController_LoadBinary(char*, char*);  // 140f97bd0
 extern "C" void NiPoint3InterpController_SaveBinary(char*, char*);  // 140f97c00
 struct Out {
@@ -84,14 +77,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 extern "C" int DAT_14369a278;
 // module TLS +0x768
-namespace {
-struct TagScope_14157b7b0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14157b7b0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14157b7b0() { *slot = old; }
-};
-}
 namespace {
 // Struct_14157ba30_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ba30_target {
@@ -115,7 +100,7 @@ struct Vec3 {
 NiObject* BSLightingShaderPropertyColorController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157b5b0);
     Opaque_14157b5b0_cloning* cloning = (Opaque_14157b5b0_cloning*)kCloning;
-    TagScope g(0x3d);  // src: GUESS (low) RAII guard restoring the alloc tag on exit
+    AutoMemContext g(MC_GB_SYSTEM);  // src: GUESS (low) RAII guard restoring the alloc tag on exit
     BSLightingShaderPropertyColorController* allocated = (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium) raw allocation
     BSLightingShaderPropertyColorController* result;  // src: GUESS (high) new object or null on failure
     if (allocated) {
@@ -271,10 +256,8 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
 // static
 BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController::CreateObject() {
     SKD_FN(14157b7b0);
-    unsigned idx = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium)
-    unsigned* tag = &base->memContext;  // src: GUESS (medium)
-    TagScope_14157b7b0 guard(tag, 0x3D);
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
+    AutoMemContext guard(MC_GB_SYSTEM);
     // allocate the 0x58-byte object from the memory manager
     BSLightingShaderPropertyColorController* obj =  // src: GUESS (low)
         (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)

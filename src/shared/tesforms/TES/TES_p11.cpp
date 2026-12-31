@@ -122,7 +122,7 @@ static __forceinline void assignRef(RefObj** slot, RefObj* v) {
 void TES::ResizeGrid(unsigned newSize /* src: GUESS (high) */) {
     SKD_FN(1401a1340);
     Opaque_1401a1340_self* self = (Opaque_1401a1340_self*)this;
-    TagScope tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     unsigned oldSize = uGridsToLoad_General;  // src: GUESS (medium) (previous edge length global)
     if (oldSize != newSize) {
         uGridsToLoad_General = newSize;
@@ -178,7 +178,7 @@ void TES::InitGridCellArray(bool flag /* src: GUESS (medium) */) {
 void TES::PreloadAddonNodes() {
     SKD_FN(1401a83d0);
     if ((u64)this->preloadedAddonNodes != 0) return;
-    TagScope tag(0x5f);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     QueuedFile* allocMem = (QueuedFile*)MMAlloc(0x38);  // src: GUESS (medium) (heap block for the queued handle)
     RefObj* queuedHandle = 0;  // src: GUESS (medium) (handle created from allocMem)
     if (allocMem) queuedHandle = (RefObj*)QueuedFile_ctor(allocMem, 5, 0);
@@ -234,7 +234,7 @@ void TES::PreloadAddonNodes() {
 void TES::PreloadForms() {
     SKD_FN(1401a8ab0);
     if ((u64)this->preloadedForms != 0) return;
-    TagScope tag(0x5f);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     QueuedFile* mem = (QueuedFile*)MMAlloc(0x38);
     RefObj* handle = 0;  // src: GUESS (medium)
     if (mem) handle = (RefObj*)QueuedFile_ctor(mem, 5, 0);
@@ -281,7 +281,7 @@ void TES::AddTemporaryParticleObjectToCache(void* src__p) {
     SKD_FN(1401a8e70);
     RefObj* src = (RefObj*)src__p;
     if (src == 0) return;
-    TagScope tag(0x5f);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     for (u64* entry = (u64*)this->systemEventAdapter.__vftable; entry != 0; entry = (u64*)((Struct_TES_unk290___vftable*)entry)->unk10)  // src: GUESS (medium) list walk
         if ((RefObj*)entry[0] == src) return;
     RegNode* node = new RegNode();  // src: GUESS (medium) new list node

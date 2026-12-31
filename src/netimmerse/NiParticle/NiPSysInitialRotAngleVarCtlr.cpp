@@ -1,5 +1,6 @@
 // NiPSysInitialRotAngleVarCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysInitialRotAngleVarCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysInitialRotAngleVarCtlr.h"
@@ -50,19 +51,10 @@ struct Struct_140fb2220_entry {
 };
 static_assert(sizeof(Struct_140fb2220_entry) == 0x18, "Struct_140fb2220_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a65218[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f478[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -91,7 +83,7 @@ struct TagScope_140fb2110 {
 // sub_140fb1fe0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 NiObject* NiPSysInitialRotAngleVarCtlr::CreateClone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140fb1fe0);
-    TagScope g(&tls_memContext, 0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     NiPSysModifierFloatCtlr* mem = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) [retyped mem -> NiPSysModifierFloatCtlr: GUESS (confidence: medium), read off the code]
     void** clone;  // src: GUESS (medium)
     if (mem) {

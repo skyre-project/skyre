@@ -32,6 +32,6 @@ struct Obj {
 // static
 void* NiStringExtraData::Create_140ef71e0() {
     SKD_FN(140ef71e0);
-    TagScope ts(0x3e);
+    AutoMemContext ts(MC_GB_EXTRADATA);
     return new Obj();
 }

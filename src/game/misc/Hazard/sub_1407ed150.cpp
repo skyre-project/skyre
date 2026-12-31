@@ -1,6 +1,6 @@
 // name: Hazard::RemoveReferenceHandle  // src: GUESS (confidence: low) (scans table for ref's handle key, removes match via ReleaseAndRemove, then releases recursive spin l)
 // sub_1407ed150: TLS-tagged scan of a 4-byte table plus recursive-lock release
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/HazardHandleArray.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
@@ -47,8 +47,7 @@ struct TagScope {
 
 extern "C" unsigned int sub_1407ed150(HazardHandleArray* table /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */) {
     // per-thread tag slot is set for the duration of this call and restored by TagScope
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    unsigned int* tagSlot = &base->memContext;  // src: GUESS (medium)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope scope(tagSlot, 0x5E);
     unsigned int oldTag = scope.old;  // src: GUESS (medium)
     unsigned refKey;  // src: GUESS (low)

@@ -1,5 +1,6 @@
 // BSFadeNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFadeNode.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1415343e0.h"
 #include "types/BSFadeNode.h"
@@ -27,7 +28,6 @@ extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_143698b88[];
 extern "C" char DAT_143698bd8[];
 extern "C" char DAT_1436991c8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObj {
@@ -142,7 +142,7 @@ LABEL_8:
     volatile signed __int32* allocMem = nullptr;
     unsigned int* tlsSlot = &tls_memContext;
     unsigned int oldTag = *tlsSlot;
-    *tlsSlot = 0x26;
+    *tlsSlot = MC_RENDER_MULTIINDEX;
 
     unsigned int numVerts3 = 0;
     Opaque_1415343e0_skinData* skinData = (Opaque_1415343e0_skinData*)*(void**)((char*)(geom->rendererData) + 0x28);

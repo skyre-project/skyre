@@ -1,5 +1,6 @@
 // ClickHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ClickHandler.h
+#include "mem_context.h"
 #include "types/ButtonEvent.h"
 #include "types/UserEvents.h"
 #include "types/InputEvent.h"
@@ -11,23 +12,11 @@
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418f02e0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_143210e30;
 extern "C" float* DAT_143210e38;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 extern "C" void UIMessageQueue_AddScaleformEvent(void* target /* src: GUESS (medium) */, void* msg /* src: GUESS (medium) */);  // 14116eca0
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_140960b20  name: ClickHandler::~ClickHandler  // src: COMMONLIB (vtable slot 0x0: virtual ~MenuEventHandler() = default)
@@ -47,7 +36,7 @@ bool ClickHandler::ProcessButton_140960d30(ButtonEvent* stick__p /* src: GUESS (
     ButtonEvent* stick = stick__p;
     SKD_FN(140960d30);
     (void)((void*)this);
-    TagScope scope(0x46);
+    AutoMemContext scope(MC_UI_SYSTEM);
     float x = stick->value;  // src: GUESS (medium) stick x axis
     float y;  // src: GUESS (medium) stick y axis
     if (x == 0.0f) {

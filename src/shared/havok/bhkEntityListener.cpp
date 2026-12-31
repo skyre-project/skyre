@@ -1,5 +1,6 @@
 // bhkEntityListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkEntityListener.h
+#include "mem_context.h"
 #include "types/HavokListenerListNode.h"
 #include "types/MemoryManager.h"
 #include "types/bhkEntityListener.h"
@@ -49,13 +50,7 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope_141081b50 {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_141081b50(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_141081b50() { tls_memContext = old; }
-};
 
 struct Node {
     Node* next;  // src: GUESS (high)
@@ -83,7 +78,7 @@ long long bhkEntityListener::entityRemovedCallback_141081a20(hkpEntity* a_entity
     SKD_FN(141081a20);
     Struct_141081a20_match* match = (Struct_141081a20_match*)((void* (*)(void*, void*))(*(const bhkEntityListener_vtbl**)this)->Unk)(this, a_entity);  // src: GUESS (medium) (object returned by slot 9, used as list key)
     if (match) {
-        unsigned* tagSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) (thread-local tag word at +0x768)
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) (thread-local tag word at +0x768)
         TagScope tagGuard(tagSlot);  // src: GUESS (low) (RAII restore of tag word)
         //: retail +0x4e `cmp dword [r9+8],0; jbe +0x10d` skips the list walk
         // (straight to the tag restore) when the returned object's count at +8 is zero; we had no such check.
@@ -130,7 +125,7 @@ void bhkEntityListener::entityAddedCallback(hkpEntity* entity /* src: GUESS (hig
     if (!obj)
         return;
 
-    TagScope_141081b50 tag(0x38);
+    AutoMemContext tag(MC_HAVOK_LISTENER);
     Node** headPtr = (Node**)(&this->trackedObjects);  // src: GUESS (high) list head at +0x10
     if (!*headPtr) {
         Node* sentinel = (Node*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)

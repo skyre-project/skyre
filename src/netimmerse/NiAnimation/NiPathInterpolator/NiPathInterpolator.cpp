@@ -1,5 +1,6 @@
 // NiPathInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPathInterpolator.h
+#include "mem_context.h"
 #include "types/Struct_140f6ecb0.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -45,19 +46,11 @@ struct Struct_140f659c0_newRef {
 };
 static_assert(sizeof(Struct_140f659c0_newRef) == 0xC, "Struct_140f659c0_newRef layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141a54380[];
 extern "C" char DAT_14331ec90[];
 extern "C" float DAT_1420cf2c0[];
 extern "C" float DAT_1420cf2c4[];
 extern "C" float DAT_1420cf2c8[];
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
 extern "C" void NiKeyBasedInterpolator_LinkObject();  // 140f6e5c0
@@ -105,13 +98,6 @@ extern "C" long long NiObject_ProcessClone(NiObject* a, long long b);  // 140edc
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f64e20 {
-    unsigned old;
-    TagScope_140f64e20(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f64e20() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_141a54250[];
 struct NiObject;
 namespace {
@@ -155,7 +141,7 @@ static_assert(sizeof(Struct_140f65880_p) == 0x25, "Struct_140f65880_p layout");
 // default-initialise it, then run the copy step (sub_140f64680).
 NiPathInterpolator* NiPathInterpolator::CreateClone(char* cloning /* src: GUESS (low) */) {
     SKD_FN(140f64540);
-    TagScope tag(0x3F);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium)
     NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
     if (clone) {
         clone->Construct_140f6e9c0();
@@ -611,7 +597,7 @@ NiPathInterpolator* NiPathInterpolator::DeletingDtor(unsigned int deleteFlags /*
 NiPathInterpolator* NiPathInterpolator::CreateObject() {
     SKD_FN(140f64e20);
     try {
-        TagScope_140f64e20 scope(0x3f);  // src: GUESS (low)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low)
         NiPathInterpolator* self = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (self) {
             self->Construct_140f6e9c0();

@@ -1,5 +1,6 @@
 // Main: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Main.h
+#include "mem_context.h"
 #include "ref_release.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
@@ -84,23 +85,11 @@ extern "C" unsigned int DAT_1433364c8;
 extern "C" ImageSpaceManager* DAT_1433d40a0;
 extern "C" unsigned char DAT_1434364c8;
 extern "C" unsigned char DAT_1434364c9;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObj {
     void** vtbl;
     volatile long refCount;
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
 };
 
 }
@@ -182,7 +171,7 @@ __forceinline void RenderFrozenWorld(Main* self) {
     unsigned char& hasPicture = g_Main_Swap_flag;
     bool isDrawn = false;
     if (!hasPicture) {
-        const TagScope tag(0x46);
+        const AutoMemContext tag(MC_UI_SYSTEM);
         if (((TESObjectREFR*)g_pPlayer)->parentCell && PlayersModel()) {
             const unsigned kFrozenPicture = 14;  // a render target
             self->isDrawingFrozenWorld = 1;

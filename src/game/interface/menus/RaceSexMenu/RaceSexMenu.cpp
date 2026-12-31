@@ -1,5 +1,6 @@
 // RaceSexMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RaceSexMenu.h
+#include "mem_context.h"
 #include "types/MenuControls.h"
 #include "types/GFxMovieView.h"
 #include "types/GMemoryHeap.h"
@@ -1056,18 +1057,7 @@ __forceinline uint32_t findPtr(PtrArr* a, void* v) {
     return idx;
 }
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_140973750 {
-    unsigned old;
-    TagScope_140973750() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TagScope_140973750() { tls_memContext = old; }
-};
-}
 struct ControlMap;
 namespace {
 struct Struct_140969430_nameArg;
@@ -1981,7 +1971,7 @@ void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
     TESNPC* uiObj = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
     {
         // Thread-local slot is temporarily tagged while the name is copied.
-        unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (low)
         TagScope ts(tlsSlot);
         UpdateTaggedString(&uiObj->fullName, name);
     }
@@ -2560,7 +2550,7 @@ void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, uns
 // static
 long long RaceSexMenu::Create() {
     SKD_FN(140973750);
-    TagScope_140973750 g;  // src: GUESS (low)
+    AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (low)
     GMemoryHeap* obj = (*(GMemoryHeap**)&GMemory_pGlobalHeap);  // src: GUESS (medium) (allocator object; vtbl slot 0x50 allocates)
     RaceSexMenu* result = (RaceSexMenu*)((long long (*)(void*, unsigned, int))obj->vtbl->Alloc_A)(obj, 0x1A8u, 0);  // src: GUESS (medium) (allocation result) [retyped result -> RaceSexMenu: GUESS (confidence: low), read off the code]
     if (result)

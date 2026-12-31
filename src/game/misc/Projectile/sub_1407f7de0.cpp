@@ -2,6 +2,7 @@
 // sub_1407f7de0: one step for all that flies: arrows, spells, flames and the lights of tracer bullets. They move in several threads at once; what has hit
 // something or is gone is taken away afterwards. Of the kinds of which there may only be so many, the oldest have to go.
 // locals: src: GUESS (confidence: high) (named from their use)
+#include "mem_context.h"
 #include <windows.h>
 #include "bs_spin_lock.h"
 #include "bst_array_push.h"
@@ -34,7 +35,6 @@ extern "C" GarbageCollector* DAT_14219e5d0;
 extern "C" char* DAT_1432529a8;
 extern "C" void* DAT_1432529b0;
 extern "C" unsigned int DAT_1432529c0;
-extern "C" __declspec(thread) unsigned int tls_memContext;
 
 namespace {
 
@@ -53,11 +53,6 @@ struct Manager {  // Projectile::Manager; src: COMMONLIB for the names
 };
 static_assert(offsetof(Manager, limited) == 0x20 && offsetof(Manager, wobbles) == 0x58, "projectile manager layout");
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 struct JobAdder {
     char unk00[16];
     __forceinline explicit JobAdder(void* jobs) { sub_140ebb430(unk00, jobs); }
@@ -175,8 +170,7 @@ __forceinline void RemoveFinished(Manager* manager) {
 
 extern "C" void sub_1407f7de0(Projectile__Manager* state /* src: GUESS (high) */, float* seconds /* src: GUESS (high) */) {
     if (g_HealthDamageFunctor_QueueDamageEntry_data) g_Projectile_Manager_Update_f7de0_BSTArrayBase = 0;
-    const unsigned kProjectileTag = 0x6D;
-    const MemoryTag tag(kProjectileTag);
+    const AutoMemContext tag(MC_GAME_PROJECTILE);
     Manager* const manager = (Manager*)state;
     Move(manager, *seconds);
     RemoveFinished(manager);

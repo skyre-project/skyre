@@ -1,6 +1,7 @@
 // TESFaction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFaction.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESFaction.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESFaction.h"
 #include "types/TESFile.h"
@@ -27,7 +28,6 @@ char TESCondition_LoadCompact(char* a1, char* a2);
 void ByteSwapDwordPair(void* v);
 void* PackageLocation_ctor_a33a0(void* mem, void* v);
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -48,11 +48,6 @@ constexpr unsigned Chunk(const char (&letters)[5]) {
     return (unsigned char)letters[0] | (unsigned char)letters[1] << 8 | (unsigned char)letters[2] << 16 | (unsigned)(unsigned char)letters[3] << 24;
 }
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 __forceinline void* Allocate(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, 0);
 }
@@ -123,7 +118,7 @@ struct ReactionChunk {
 };
 __forceinline void ReadReaction(TESFaction* self, TESFile* file) {
     const unsigned kFormTag = 0x65;
-    const MemoryTag tag(kFormTag);
+    const AutoMemContext tag(MC_GAME_FORMS);
     Reaction* const reaction = (Reaction*)Allocate(sizeof(Reaction));
     {
         ReactionChunk chunk(file);
@@ -173,7 +168,7 @@ bool TESFaction::Load(TESFile* file /* src: COMMONLIB */) {
         switch (file->GetCurrentSubRecordType()) {
         case Chunk("EDID"): {
             const unsigned kFormTag = 0x65;
-            const MemoryTag tag(kFormTag);
+            const AutoMemContext tag(MC_GAME_FORMS);
             const TextBuffer name(file);
             file->ReadData(name.text, 512);
             this->SetFormEditorID(name.text);

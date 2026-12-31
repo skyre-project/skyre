@@ -1,5 +1,6 @@
 // Sun: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Sun.h
+#include "mem_context.h"
 #include "types/BSSkyShaderProperty.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiRefObject.h"
@@ -335,7 +336,6 @@ static __forceinline void attach_child(char* parent /* src: GUESS (high) */, cha
 }
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void SkyObject_Update();  // 14041a2f0
 extern "C" unsigned sub_1402bbfe0(void* p);
 extern "C" unsigned TESObjectCELL_GetCurrentWeather(void* p);  // 1402bc050
@@ -451,18 +451,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
@@ -808,8 +796,7 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
 // Finally copies the shared state blocks from a2 into a1->0x38 / a1->0x40 and returns a2->0x188 (rax at ret).
 unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_PDB */) {
     SKD_FN(14041bd90);
-    unsigned savedTag = tls_memContext;  // src: GUESS (high) restored at exit
-    tls_memContext = 0x5D;
+    AutoMemContext tag(MC_GAME_SKY);
     float currentHour = sky->currentGameHour;  // src: GUESS (low)
     SkyObject_Update();
     int mode = sky->mode;
@@ -1068,7 +1055,6 @@ unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_
     (*(long long*)&cloudLightObj->radius.x) = *(long long*)&sky->sunSpecularColor.red;
     unsigned retVal = *(unsigned int*)&sky->sunSpecularColor.blue;  // src: GUESS (high) returned in rax
     *(unsigned int*)&cloudLightObj->radius.z = retVal;
-    tls_memContext = savedTag;
     return retVal;  // src: GUESS (low)
 }
 
@@ -1077,7 +1063,7 @@ unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_
 void Sun::CalculateSunGlare(unsigned int queryFlags /* src: GUESS (low) */, BSShaderAccumulator* newAccumulator__p, NiCamera* extra /* src: GUESS (low) */) {
     SKD_FN(14041c960);
     BSShaderAccumulator* newAccumulator /* src: GUESS (medium) */ = newAccumulator__p;
-    TagScope scope(0x5D);  // src: GUESS (medium) scoped TLS alloc tag for the query
+    AutoMemContext scope(MC_GAME_SKY);  // src: GUESS (medium) scoped TLS alloc tag for the query
     if (this->sunQuery && *(char*)&this->doOcclusionTests && newAccumulator) {
         BSShaderAccumulator* oldObj = this->sunAccumulator;  // src: GUESS (medium) previous accumulator, released below
         if (oldObj != newAccumulator) {
@@ -1109,12 +1095,10 @@ Sun* Sun::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
 // sub_14041ad30: float at (this+0x50)->+0x68 (0 if null), under alloc tag 0x5d
 float Sun::GetSunOcclusionPercent() {
     SKD_FN(14041ad30);
-    unsigned savedAllocTag = tls_memContext;  // src: GUESS (medium) (saved so the tag can be restored)
-    tls_memContext = 0x5d;
+    AutoMemContext tag(MC_GAME_SKY);
     BSShaderAccumulator* accumulator = this->sunAccumulator;  // src: GUESS (medium) (the sun's accumulator)
     float percentOccluded = 0.0f;  // src: GUESS (medium) (returned occlusion percentage, 0 when no accumulator)
     if (accumulator) percentOccluded = accumulator->percentSunOccludedStored;
-    tls_memContext = savedAllocTag;
     return percentOccluded;  // src: GUESS (low)
 }
 

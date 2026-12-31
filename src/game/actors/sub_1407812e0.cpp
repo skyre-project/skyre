@@ -4,7 +4,8 @@
 // (143245558/55c), skips if already present; otherwise, when the ref has 3D
 // (+0xf8), flags it for reset (sub_1401e5ee0 0x701, +0xe8 |= 0x200) under the TLS
 // tag-scope (TLS+0x768:=0x73) and appends the formID. Returns the release status.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_14077be80.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -12,7 +13,6 @@
 #include "global_names.h"  // global names
 typedef long long (*VF)(...);
 
-extern "C" long _tls_index;
 extern "C" void BSRecursiveLock_Lock(void*, unsigned int);  // 1401b4d80
 extern "C" void TESForm_SetNeedToChangeProcess(long long, int);  // 1401e5ee0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
@@ -44,10 +44,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
     }
 
     if (foundIdx == -1 && actor->currentProcess != nullptr) {
-        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium) (TLS block)
-        unsigned* tagScope = &tlsBase->memContext;  // src: GUESS (medium) (TLS tag-scope slot)
-        unsigned savedTag = *tagScope;  // src: GUESS (medium)
-        *tagScope = 0x73;
+        AutoMemContext tag(MC_AI_PROCESS);
         TESForm_SetNeedToChangeProcess((long long)actor, 0x701);
         // the allocator functor is ONE {vtable, array} pair (retail rsp+0x40/+0x48): as two separate locals the array
         // half was dropped, the grow went nowhere and the store below wrote through a null data pointer
@@ -59,7 +56,6 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
         if (newIdx != 0xffffffff)
             ((int*)(*formIdData))[(unsigned long long)newIdx] = formKey[0];
         actor->boolBits |= 0x200;
-        *tagScope = savedTag;
     }
 
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)

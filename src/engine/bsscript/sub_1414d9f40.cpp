@@ -10,6 +10,7 @@
 // Stack objects (retail frame, RBP = entry rsp - 0xa8): BSFixedStrings at rbp-0x58 / rsp+0x30 / +0x38,
 // InstrStream at rsp+0x50 (0x48 bytes), label functor at rbp+0x20 (base {vtbl, u32} + table holder at
 // +0x10), second table holder at rbp-0x50, unpack functor at rbp-0x20 (0x40 bytes).
+#include "mem_context.h"
 #include "types/BSScript__IFunction.h"
 #include "types/MemoryManager.h"
 #include "types/SkyrimScript__Logger.h"
@@ -125,7 +126,6 @@ extern "C" void* sub_1414dc790(void* container, unsigned int index);
 extern "C" bool BSScript_UnlinkedTypes_Function_SetArgumentCount(char* f, unsigned n);  // 1414dce80
 extern "C" bool UnlinkedTypes_Function_SetLocalCount(char* f, unsigned n);  // 1414dcf00
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -140,17 +140,6 @@ struct FixedStr {
     }
     __forceinline ~FixedStr() {
         BSFixedString_Release(&data);
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -228,7 +217,7 @@ struct InstrStream {
 
     __forceinline ~InstrStream() {
         {
-            TagScope scope(0x17);
+            AutoMemContext scope(MC_VM_TYPES);
             uint64_t node = listHead;
             if (node) {
                 do {
@@ -312,7 +301,7 @@ extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* outFunc /* src: GUESS (low) *
         FixedStr paramTypeStr;
         BSScript_TypeAsString((unsigned int*)&paramTypeRaw, (u64*)&paramTypeStr.data);
         {
-            TagScope scope(0x17);
+            AutoMemContext scope(MC_VM_TYPES);
             BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->paramNames)[i]), &paramName.data);
             BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->paramTypeNames)[i]), &paramTypeStr.data);
         }
@@ -336,7 +325,7 @@ extern "C" void sub_1414d9f40(Struct_1414d9f40_a1* outFunc /* src: GUESS (low) *
         FixedStr localTypeStr;
         BSScript_TypeAsString((unsigned int*)&localTypeRaw, (u64*)&localTypeStr.data);
         {
-            TagScope scope(0x17);
+            AutoMemContext scope(MC_VM_TYPES);
             BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->localNames)[i]), &localName.data);
             BSFixedString_assign_b11e0((char**)(&((unsigned long long*)outFunc->localTypeNames)[i]), &localTypeStr.data);
         }

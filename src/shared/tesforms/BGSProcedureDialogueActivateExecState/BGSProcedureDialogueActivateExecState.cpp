@@ -1,5 +1,6 @@
 // BGSProcedureDialogueActivateExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogueActivateExecState.h
+#include "mem_context.h"
 #include "types/IBSTCreator.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -258,7 +259,6 @@ extern "C" char* DAT_1431df300;
 extern "C" unsigned* DAT_1431e7768;
 extern "C" u64 DAT_1431ec6c0;
 extern "C" float DAT_143275608;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct Vec3 {
@@ -756,9 +756,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
         if (Actor_IsInSittingSleepingState(actor, 0)) {
             actor->InitiateGetUpPackage();
         } else {
-            unsigned* tlsSlot = &tls_memContext;
-            unsigned oldTag = *tlsSlot;
-            *tlsSlot = 0x4E;
+            AutoMemContext tag(MC_NM_PATH);
             void* mem = MemoryManager_Allocate_0b9f0(0x100);
             Request* req = mem ? BSPathingRequest_ctor((Request*)mem) : nullptr;
             {
@@ -782,7 +780,6 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(newRequest.p, target->formID);
                 Actor_SetPathfindingGoal_a56b0(actor, &newRequest.p);
             }
-            *tlsSlot = oldTag;
         }
         return;
     }
@@ -819,9 +816,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
             if (Actor_IsInSittingSleepingState(actor, 0)) {
                 actor->InitiateGetUpPackage();
             } else if (BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
-                unsigned* tlsSlot = &tls_memContext;
-                unsigned oldTag = *tlsSlot;
-                *tlsSlot = 0x4E;
+                AutoMemContext tag(MC_NM_PATH);
                 void* mem = MemoryManager_Allocate_0b9f0(0x100);
                 PathingRequest* req = (PathingRequest*)(mem ? PathingRequest_ctor_e3260((void**)mem) : nullptr);
                 BSTSmartPointer_assign_sub(&this->pathRequest, req);
@@ -834,7 +829,6 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                     BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor((char*)this->pathRequest, target->formID);
                     Actor_SetPathfindingGoal_a56b0(actor, (char**)&this->pathRequest);
                 }
-                *tlsSlot = oldTag;
             }
             return;
         }

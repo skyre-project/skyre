@@ -1,5 +1,6 @@
 // BSScaleformManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScaleformManager.h
+#include "mem_context.h"
 #include "types/Struct_141174150.h"
 #include "slot_call.h"
 #include "types/GFxMovieDef.h"
@@ -56,7 +57,6 @@ extern "C" int DAT_14369a278;
 struct Opaque_141170450_q;
 typedef unsigned long long u64;
 typedef long long i64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 extern "C" {
 void BSString_Format_c9390(void* str, const char* fmt, const char* arg);  // BSString::Format
@@ -81,14 +81,6 @@ extern float DAT_1420d6870, DAT_1420d6874;
 extern float DAT_1420d2f78, DAT_1420d2f90, DAT_1420d2fa8, DAT_1420d2fc0;
 }
 namespace {
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 struct FilePtr {  // ref-counted file object holder (release sub_140d07fb0)
     void* p;
@@ -463,15 +455,6 @@ static_assert(sizeof(Struct_141171cb0_newObj) == 0x18, "Struct_141171cb0_newObj 
 }
 // 141183820
 namespace {
-struct TagScope_141171cb0 {
-    unsigned int old;
-    __forceinline TagScope_141171cb0(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141171cb0() {
-        tls_memContext = old;
-    }
-};
 
 struct HeapObj {
     char data[0x30];
@@ -532,7 +515,7 @@ struct FontCfg {
 //    allocation tag. Returns true if the movie was created.
 bool BSScaleformManager::LoadMovie(IMenu* owner /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, const char* name /* src: GUESS (high) */, int mode /* src: GUESS (medium) */, float defaultAlpha /* src: GUESS (medium) */) {
     SKD_FN(14116fda0);
-    TagScope tag(0x48);  // restore the thread allocation tag on exit
+    AutoMemContext tag(MC_UI_SCALEFORM);  // restore the thread allocation tag on exit
     bool ok = false;  // src: GUESS (medium)
     FilePtr keep;  // src: GUESS (medium)
     MoviePtr mp;  // src: GUESS (medium)
@@ -950,8 +933,7 @@ void BSScaleformManager::ParseFontConfig() {
                     GFxResource_Release_07fb0(tmp);
                 if (loaded) {
                     GFxFontLib_AddFontsFrom((char*)fontLib.p, (char*)def.p, 1);
-                    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-                    tls_memContext = 0x46;
+                    AutoMemContext tag(MC_UI_SYSTEM);
                     if (!((Struct_14116f630*)this)->drawTextManager) {
                         void* heap = *(void**)GMemory_pGlobalHeap;  // src: GUESS (medium)
                         GFxDrawTextManager* mem = (GFxDrawTextManager*)((char* (*)(void*, unsigned long long, unsigned long long))(*(const GMemoryHeap_vtbl**)heap)->Alloc_A)(heap, 0x30, 0);  // src: GUESS (low)
@@ -971,7 +953,6 @@ void BSScaleformManager::ParseFontConfig() {
                         g.fi.color |= 0xFFFFFFu;
                         CopyFontConfigRecord(((Struct_14116f630*)this)->drawTextManager, &g.fi);
                     }
-                    tls_memContext = savedTag;
                 }
             } else if (!_stricmp("map", tok.s.data)) {
                 StrGuard name;  // src: GUESS (medium)
@@ -1009,7 +990,7 @@ void BSScaleformManager::ParseFontConfig() {
 void BSScaleformManager::SetupTextManager(char* ctorArg /* src: GUESS (low) ctor argument forwarded to HeapObj */) {
     SKD_FN(141171cb0);
     BSScaleformManager* owner /* src: GUESS (medium) owner whose +0x18 slot holds the font object */ = this;
-    TagScope_141171cb0 scope(0x46);  // src: GUESS (medium) tag for the font allocation, restored on exit
+    AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (medium) tag for the font allocation, restored on exit
     if (owner->textManager == nullptr) {
         Struct_141171cb0_newObj* newObj = (Struct_141171cb0_newObj*)(new HeapObj(ctorArg));  // src: GUESS (medium)
         void* prevObj = owner->textManager;  // src: GUESS (medium)

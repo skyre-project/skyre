@@ -1,5 +1,6 @@
 // bhkFixedConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkFixedConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/bhkConstraint.h"
 #include "types/MemoryManager.h"
@@ -11,7 +12,6 @@
 #include "types/ScrapHeap.h"
 #include <stdint.h>
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stddef.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a8f298[];
@@ -34,36 +34,10 @@ struct TagScope {
 };
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a7dba8[];
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* dst);  // 141092320
-namespace {
-struct TagScope_1410b8930 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1410b8930(unsigned tag) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1410b8930() {
-        *slot = old;
-    }
-};
-}
 typedef unsigned long long u64;
 // module TLS +0x768
-namespace {
-struct TagScope_1410b8a30 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_1410b8a30(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1410b8a30() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);  // 141082510
@@ -98,7 +72,7 @@ void* bhkFixedConstraint::Destruct() {
 // sub_1410b8510: sets TLS tag 0x768 to 0x32 around a bhkConstraint allocation/init and a call to sub_141091ca0; returns the new constraint.
 void** bhkFixedConstraint::CreateRefObject(void* init /* src: GUESS (low) */) {
     SKD_FN(1410b8510);
-    TagScope tag((unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));
+    TagScope tag(&tls_memContext);
     bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20ULL, 0u, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
@@ -123,7 +97,7 @@ void** bhkFixedConstraint::CreateRefObject(void* init /* src: GUESS (low) */) {
 // sub_1410b8930: lazy-creates hkFixedConstraintCinfo at a1+0x18 and initializes it via sub_141092320
 bhkSerializable* bhkFixedConstraint::GetOrCreateSerializable(bool* wasNull /* src: GUESS (medium) */) {
     SKD_FN(1410b8930);
-    TagScope_1410b8930 tag(0x32);  // src: GUESS (medium) -- allocation tag for the havok block
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) -- allocation tag for the havok block
     bhkSerializable* cur = this->serializable;  // src: GUESS (high)
     *wasNull = (cur == nullptr);
     if (!cur) {
@@ -150,7 +124,7 @@ bhkSerializable* bhkFixedConstraint::GetOrCreateSerializable(bool* wasNull /* sr
 // sub_1410b8a30: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkFixedConstraint::KillCinfo(bool doRelease /* src: GUESS (medium) */) {
     SKD_FN(1410b8a30);
-    TagScope_1410b8a30 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (doRelease) {
         char* serializableRaw = (char*)this->serializable;  // raw pointer: the -8 offset below is in bytes (src: GUESS (low))
         if (serializableRaw) {
@@ -196,8 +170,7 @@ bhkFixedConstraint* bhkFixedConstraint::DeletingDtor(int flags /* src: GUESS (hi
 // static
 bhkFixedConstraint* bhkFixedConstraint::Create_1410b8430() {
     SKD_FN(1410b8430);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope_1410b8430 tag((int*)&tls->memContext);  // src: GUESS (medium)
+    TagScope_1410b8430 tag((int*)&tls_memContext);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     void** allocated = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     result = allocated;

@@ -1,5 +1,6 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/BSHandleRefObject.h"
@@ -696,18 +697,6 @@ extern "C" char AIProcess_ProcessAlarm_MiddleHigh(AIProcess* self, Actor* actor)
 extern "C" void AIProcess_ProcessDialogue_MiddleHigh(AIProcess* self, Actor* actor);  // 140732460
 extern "C" void* BSSimpleList_delete_35990(long long* self, unsigned flags);  // 140735990
 namespace {
-struct TagScope_14072c6b0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14072c6b0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14072c6b0() {
-        *slot = old;
-    }
-};
 
 struct RefPtr {
     char* p;
@@ -1817,7 +1806,7 @@ void AIProcess::FindBedChairs(TESObjectREFR* origin /* src: GUESS (medium) */, c
 // Draft fk06 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, float frameTime /* src: GUESS (low) */) {
     SKD_FN(14072c6b0);
-    TagScope_14072c6b0 tag(0x71);
+    AutoMemContext tag(MC_AI_MIDDLEHIGH);
     bool keepGoing = true;
 
     if (TESObjectREFR_GetRefPersists(subjectActor)) {

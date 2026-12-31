@@ -1,5 +1,7 @@
 // TESBoundObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESBoundObject.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESFurniture.h"
 #include "types/MagicItem.h"
 #include "polymorphic_object.h"
@@ -541,9 +543,9 @@ void TESBoundObject::LoadObjectBound(TESFile* mod) {
 // Returns the created node (or 0 / the vtable +0x200 result).
 NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isShared /* src: GUESS (low) */) {
     SKD_FN(140277e20);
-    unsigned* slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    unsigned* slot = &tls_memContext;
     unsigned oldTag = *slot;
-    *slot = 0x67;
+    *slot = MC_GAME_REF;
 
     char useShared = isShared;
     Struct_140277e20_node* node = 0;  // created node  // src: GUESS (medium)

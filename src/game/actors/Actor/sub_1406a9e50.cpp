@@ -11,6 +11,7 @@
 //    impulse, story-manager kill event (when `sendEvent`), log line, and finally notify the
 //    scripts attached to the victim's ref handle.
 // Parameters: (victim, killer, damage (unused), sendEvent, ragdollInstant).
+#include "mem_context.h"
 #include "types/BGSDefaultObjectManager.h"
 #include "types/NiObject.h"
 #include "types/TESFullName.h"
@@ -289,7 +290,6 @@ struct Struct_1406a9e50_gm {
 static_assert(sizeof(Struct_1406a9e50_gm) == 0xA8, "Struct_1406a9e50_gm layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" {
 // globals
@@ -1062,8 +1062,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             Struct_1406a9e50_graphPtr* graphPtr = nullptr;
             if (((bool (*)(char*, char**))(*(const IAnimationGraphManagerHolder_vtbl**)holder)->GetAnimationGraphManagerImpl)((char*)holder, (char**)&graphPtr)) {
                 Struct_1406a9e50_gm* gm = (Struct_1406a9e50_gm*)graphPtr;
-                unsigned saved = tls_memContext;
-                tls_memContext = 0x3a;
+                AutoMemContext tag(MC_HAVOK_BEHAVIOR);
                 unsigned* lock = nullptr;
                 BSAutoLock_BSSpinLock_ctor((void**)&lock, &gm->lock);
                 long long r = 1;
@@ -1072,7 +1071,6 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                     r = RagdollSystemUtils_AddRagdollToWorldFunctor_operator((char*)&flag, (char*)&((void**)arr)[i]);
                 }
                 spinRelease(lock);
-                tls_memContext = saved;
             }
             releaseRefObj((char*)graphPtr);
             struct {

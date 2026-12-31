@@ -1,6 +1,7 @@
 // name: CombatBehaviorTreeNodeObjectBase::UpdateStateMachine  // src: GUESS (confidence: medium) (advances state 2→1 via target vtable, pops stack depth, releases owner flag, returns completion)
 // sub_140872dd0 -- state-machine step on an object (state at +0x14c, kind at +0x148): under alloc-tag scope 0x74,
 // advances the pending state via the target's vtable, pops the stack counter and releases the owner flag.
+#include "mem_context.h"
 #include "types/Struct_140872dd0.h"
 #include "mem_tag_field_ref_release.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
@@ -42,9 +43,7 @@ void BSTSmallArray_Push_73bc0(void*, void*, unsigned int);
 void CombatBehaviorController_QueueThread(void*, void*);
 }
 extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
-    unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (high)
-    unsigned savedTag = *allocTagSlot;  // src: GUESS (high)
-    *allocTagSlot = 0x74;
+    AutoMemContext tag(MC_AI_COMBAT);
     CombatBehaviorTreeNodeObjectBase* target = (CombatBehaviorTreeNodeObjectBase*)self->currentNode;  // src: GUESS (medium)
     bool popped = false;  // src: GUESS (medium)
     if (self->nodeState == 2) {
@@ -95,6 +94,5 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
     }
     CombatBehaviorTreeNodeObjectBase* cur = (CombatBehaviorTreeNodeObjectBase*)self->currentNode;  // src: GUESS (medium)
     bool res = target == cur || !cur;  // src: GUESS (medium)
-    *allocTagSlot = savedTag;
     return res;
 }

@@ -1,5 +1,7 @@
 // NiBillboardNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBillboardNode.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBillboardNode.h"
 #include "types/NiNode.h"
@@ -13,7 +15,6 @@
 #include "types/NiAVObject.h"
 #include "types/NiCamera.h"
 #include <xmmintrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -21,7 +22,6 @@ struct NiNode;
 extern "C" void NiNode_dtor_e19d0(NiNode*);  // 140ee19d0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_14186a6b0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void NiBillboardNode_RotateToCamera(NiBillboardNode* self /* src: GUESS (high) */, NiCamera* camera /* src: GUESS (medium) */);  // 140f030a0
 namespace {
 // Struct_140f030a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -59,15 +59,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14186a6b0[];
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
 // 140ee1940
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_14041cc60  name: NiBillboardNode::~NiBillboardNode  // src: COMMONLIB (vtable slot 0x0: ~NiBillboardNode() override)
 // sub_14041cc60 -- NiBillboardNode scalar deleting destructor (vtable slot 0): base dtor, then sized free (0x130) if bit 0 of flags.
 NiBillboardNode* NiBillboardNode::DeletingDtor(int flags) {
@@ -81,8 +72,7 @@ NiBillboardNode* NiBillboardNode::DeletingDtor(int flags) {
 // sub_140f02bb0: NiBillboardNode clone factory: under alloc tag 0x3d allocate 0x130 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiBillboardNode* NiBillboardNode::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f02bb0);
-    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved alloc tag, restored on exit
-    tls_memContext = 0x3d;
+    AutoMemContext tag(MC_GB_SYSTEM);
     NiBillboardNode* clone = (NiBillboardNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium) newly allocated copy
     if (clone) {
         clone->Ctor(0);  // src: GUESS (low)
@@ -93,7 +83,6 @@ NiBillboardNode* NiBillboardNode::CreateClone(void* cloning /* src: GUESS (mediu
     }
     this->CopyMembers(clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
     clone->userFlags = this->userFlags;
-    tls_memContext = oldTag;
     return clone;  // src: GUESS (low)
 }
 
@@ -429,9 +418,7 @@ void* NiBillboardNode::InitRTTI() {
 // static
 NiBillboardNode* NiBillboardNode::Create() {
     SKD_FN(140f04220);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (high) (index into TLS slot table)
-    ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread data block)
-    TagScope tag((unsigned*)&threadData->memContext, 0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     NiBillboardNode* node = (NiBillboardNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium) (NiBillboardNode instance)
     if (node) {
         NiNode_Ctor(node, 0);  // NiNode base constructor (src: GUESS (low))

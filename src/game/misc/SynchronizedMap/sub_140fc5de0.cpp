@@ -51,7 +51,7 @@ struct Node {
 }
 
 extern "C" void sub_140fc5de0(Struct_140fc49c0* self) {
-    TagScopeP tag(4);  // src: GUESS (medium)
+    AutoMemContext tag(MC_CORE_TASK);  // src: GUESS (medium)
     u32 n = **(u32**)&((Struct_140fc5de0_unk00*)(*(char**)self))->threadCount * 3;  // src: GUESS (medium)
     Scrap buf((u64)n * 8);  // src: GUESS (medium)
     crt_memcpy(buf.p, ((Struct_140fc5de0_self*)(*((char**)self)))->hazardPointers, (u64)n * 8);

@@ -1,6 +1,7 @@
 // TESPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESPackage.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESPackage.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESQuest.h"
@@ -632,7 +633,7 @@ bool TESPackage::Load(TESFile* mod) {
             }
             case 0x44494445: {  // 'EDID'
                 unsigned oldTag = tls_memContext;
-                tls_memContext = 0x65;
+                tls_memContext = MC_GAME_FORMS;
                 unsigned long long buf;
                 MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
                 char* p = (char*)buf;
@@ -924,7 +925,7 @@ float TESPackage::GetPackageRadiusActorToLocation(TESObjectREFR* loadContext /* 
 // sub_1406e1000 - factory: construct a handler object by type tag (byte at +0x24) under allocation tag 0x68
 void* TESPackage::CreateActorPackageData() {
     SKD_FN(1406e1000);
-    TagScope tag(0x68);
+    AutoMemContext tag(MC_GAME_ACTOR);
     Opaque_1406e1000_result* result;  // src: GUESS (high)
     int typeTag = (signed char)this->packData.packType;  // src: GUESS (high) type tag byte at +0x24
     if (typeTag == 0x12) {

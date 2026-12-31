@@ -1,5 +1,6 @@
 // BSEffectShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSEffectShaderProperty.h
+#include "mem_context.h"
 #include "types/BSShaderProperty__ForEachVisitor.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_14151a160.h"
@@ -190,11 +191,6 @@ extern "C" void BSRenderPass_SetLights(char* self, unsigned char count, char* sr
 extern "C" void* BSShader_MakeRenderPass(void* self, BSShaderProperty* a2, void* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820
 extern "C" void BSRenderPass_SetNext(char* a, unsigned long long b);  // 141555420
 namespace {
-struct TagScope_141529cb0 {
-    unsigned old;
-    TagScope_141529cb0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_141529cb0() { tls_memContext = old; }
-};
 typedef float (*FloatVFn)(void*);
 typedef long long (*PtrVFn)(void*);
 }
@@ -205,19 +201,6 @@ __forceinline bool test_bit16(uint16_t v, unsigned n) {
 }
 }
 extern "C" short BSTHashMap_u32_u32_IncrementCount(void* p, int v);  // 1414e8390
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_141529900 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_141529900(unsigned v) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_141529900() { *slot = old; }
-};
-}
 extern "C" int sub_14152ab80(void* self, float* p);
 namespace {
 // Struct_14152a2b0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -314,7 +297,7 @@ struct Opaque_14152aa40_a2;
 NiObject* BSEffectShaderProperty::CreateClone(NiCloningProcess* cloning) {
     SKD_FN(141529260);
     // TLS-indexed tag slot; the scope sets tag 0x1E for the duration of the allocation
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope scope(tagSlot);
     BSEffectShaderProperty* clone;  // src: GUESS (medium) result of sub_141529a00 on the new 0xA0 allocation
     Struct_14152ac80* helper = 0;  // src: GUESS (medium) 0x28-byte helper linked into the clone
@@ -561,7 +544,7 @@ unsigned int BSEffectShaderProperty::SetupGeometry_141529b40(BSGeometry* geometr
 // Returns the pass-list head slot (this+0x40), or 0 for the excluded render modes (a3 in 0xc..0xf, 0x10..0x11).
 void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS (high) */, uint32_t renderMode /* src: GUESS (high) */, BSShaderAccumulator* accumulator) {
     SKD_FN(141529cb0);
-    TagScope_141529cb0 tag(0x1e);
+    AutoMemContext tag(MC_RENDER_PROPERTY);
     if ((unsigned)(renderMode - 0xc) <= 3 || (unsigned)(renderMode - 0x10) <= 1)
         return 0;
 
@@ -782,7 +765,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(unsigned int delete
 // static
 BSEffectShaderProperty* BSEffectShaderProperty::CreateObject() {
     SKD_FN(141529900);
-    TagScope_141529900 ts(0x3d);
+    AutoMemContext ts(MC_GB_SYSTEM);
     BSEffectShaderProperty* result = static_cast<BSEffectShaderProperty*>(MemoryManager::Instance().Allocate(0xa0, 0, false));  // src: GUESS (medium) raw allocation, typed as the new object
     if (result)
         result = result->Construct_141529a00();

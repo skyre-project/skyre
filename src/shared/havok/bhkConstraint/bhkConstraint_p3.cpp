@@ -1,6 +1,7 @@
 // bhkConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConstraint.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkConstraint.cpp.
+#include "mem_context.h"
 #include "types/hkpConstraintOwner.h"
 #include "types/hkReferencedObject.h"
 #include "types/bhkRefObject.h"
@@ -37,18 +38,6 @@ struct Struct_1410918c0_oldRef {
 };
 static_assert(sizeof(Struct_1410918c0_oldRef) == 0x30, "Struct_1410918c0_oldRef layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" char DAT_1420d23f8[];
 extern "C" void* hkpConstraintInstance_addConstraintListener(hkpConstraintInstance* self, void* listener);  // 140b63b30
 extern "C" long long* hkpConstraintInstance_removeConstraintListener(hkpConstraintInstance* self, void* key);  // 140b63bc0
@@ -58,7 +47,7 @@ extern "C" long long hkpConstraintInstance_setEnabled(hkpConstraintInstance* a, 
 // sub_1410918c0: releases old reference at +0x10 via vfunc +0x20 and assigns new reference via sub_1410825d0
 void bhkConstraint::SetReferencedObject(hkReferencedObject* newRef /* src: GUESS (medium) */) {
     SKD_FN(1410918c0);
-    TagScope scope(0x32);  // src: GUESS (medium) RAII guard restoring the TLS alloc tag
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) RAII guard restoring the TLS alloc tag
     Struct_1410918c0_oldRef* oldRef = (Struct_1410918c0_oldRef*)this->referencedObject;  // src: GUESS (high) current reference at +0x10
     if ((char*)newRef != (char*)oldRef) {
         if (oldRef) {

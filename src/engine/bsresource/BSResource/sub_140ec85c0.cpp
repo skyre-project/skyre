@@ -56,7 +56,7 @@ extern "C" bool sub_140ec85c0(Struct_140ec85c0_handle* handle /* src: GUESS (med
     Struct_140ec85c0_oldRecord* record = (Struct_140ec85c0_oldRecord*)(F_(char*, bucket, 8 * (unsigned long long)slot));  // src: GUESS (medium)
     handle->currentRecord = record;
     if (record->sizeAndFlags < 0) {
-        TagScope tag(8);  // src: GUESS (medium) -- alloc-tag scope for the teardown path
+        AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium) -- alloc-tag scope for the teardown path
         char* oldRecord = (char*)handle->currentRecord;  // src: GUESS (medium)
         volatile long* refCount = F_(volatile long*, oldRecord, 0x20);  // src: GUESS (low)
         // drop the ref held on the old record; last reference frees it via ArchiveStream dtor

@@ -1,5 +1,6 @@
 // mem_tag_ref20_rwlock_guards.h -- shared helpers for the bsa17 reconstructions (all in an anonymous namespace).
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include <intrin.h>
@@ -25,14 +26,6 @@ static __forceinline void* MMAlloc17(unsigned long long size) {
 static __forceinline void MMFree17(void* p) {
   MemoryManager::Instance().Deallocate(p, 0);
 }
-}
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-namespace {
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
-};
 }
 // scoped lock used by the Extra-data list editors (lock at owner+0x18)
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0

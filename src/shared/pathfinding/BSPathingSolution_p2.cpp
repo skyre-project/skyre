@@ -1,6 +1,7 @@
 // BSPathingSolution: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingSolution.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingSolution.cpp.
+#include "mem_context.h"
 #include "types/BSPathingSolution.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include "types/PathPolylineData.h"
@@ -101,19 +102,6 @@ extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" void BSPathingNode_Read(char* self, PathingStreamLoadGame* arStream);  // 141203e70
 // 141203e70
 namespace {
-
-struct TagScope_1411d7440 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1411d7440(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1411d7440() {
-        *slot = old;
-    }
-};
 
 struct ScrapBase {
     unsigned size;
@@ -378,16 +366,6 @@ static_assert(sizeof(Struct_1411d9f40_dst) == 0xB0, "Struct_1411d9f40_dst layout
 extern "C" void BSTSmallArray_PathFollowerRecord_Assign(void* dst, void* src);  // 1411da590
 extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src) throw(...);  // 1411da3c0
 // 1411da3c0
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope_1411d9f40 {
-    unsigned old;
-    explicit TagScope_1411d9f40(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1411d9f40() { tls_memContext = old; }
-};
-}
-
 // sub_1411d9670  name: BSPathingSolution::ComputeApproxLocationForDistance  // src: FO4_PDB (BSPathingSolution::ComputeApproxLocationForDistance, Diaphora partial match (Local affinity, ratio 0.722), agrees with candidate rank 1)
 unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentParameter /* name src: FO4_PDB */, float afDistanceTraveled /* name src: FO4_PDB */, float* arfNewParameter /* name src: FO4_PDB */, int* arRetPoint /* name src: FO4_PDB */) {
     SKD_FN(1411d9670);
@@ -484,7 +462,7 @@ float BSPathingSolution::ComputeDetailedPathLength() {
 void BSPathingSolution::Read(PathingStreamLoadGame* stream /* src: GUESS (medium) */) {
     SKD_FN(1411d7440);
     Struct_1411d7440_a1* solution = (Struct_1411d7440_a1*)this;
-    TagScope_1411d7440 tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     unsigned count;
 
     ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
@@ -721,7 +699,7 @@ long long BSPathingSolution::CopyTo(void* dst__p) {
     SKD_FN(1411d9f40);
     BSPathingSolution* src /* src: GUESS (medium) */ = (BSPathingSolution*)this;
     Struct_1411d9f40_dst* dst /* src: GUESS (medium) */ = (Struct_1411d9f40_dst*)dst__p;
-    TagScope_1411d9f40 tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     // fields at 0x88..0xA9 are not covered by the inferred header yet, so access by raw offset
     dst->firstLoadedVirtualNodeIndex = src->firstLoadedVirtualNodeIndex;
     dst->lastLoadedVirtualNodeIndex = src->lastLoadedVirtualNodeIndex;

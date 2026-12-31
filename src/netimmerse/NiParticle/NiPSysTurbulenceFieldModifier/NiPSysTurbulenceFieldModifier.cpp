@@ -1,5 +1,8 @@
 // NiPSysTurbulenceFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysTurbulenceFieldModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysTurbulenceFieldModifier.h"
@@ -44,14 +47,6 @@ extern "C" int DAT_14369a278;
 #include "global_names.h"  // global names
 extern "C" char DAT_141a671d0[];
 extern "C" void NiPSysFieldModifier_ctor_c12a0(void* p);  // 140fc12a0
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    explicit TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -72,11 +67,11 @@ struct TagScope_140fbb270 {
     TagScope_140fbb270() {
         unsigned long long idx = (unsigned long long)(unsigned)g_tls_index;  // src: GUESS (medium)
         base = *(char**)((char*)__readgsqword(0x58) + idx * 8);
-        old = *(unsigned*)(base + 0x768);
-        *(unsigned*)(base + 0x768) = 0x42;
+        old = tls_memContext;
+        tls_memContext = MC_GB_PARTICLES;
     }
     ~TagScope_140fbb270() {
-        *(unsigned*)(base + 0x768) = old;
+        tls_memContext = old;
     }
 };
 }
@@ -126,7 +121,7 @@ __forceinline float RandUnit() {
 // sub_140fbaf90: TLS-tagged alloc+init of NiPSysTurbulenceFieldModifier (0x60 bytes), update coefficient from a1+0x50, return object.
 NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateField(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbaf90);
-    TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     float* field = (float*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (field) {
         NiPSysFieldModifier_ctor_c12a0(field);  // src: GUESS (low)

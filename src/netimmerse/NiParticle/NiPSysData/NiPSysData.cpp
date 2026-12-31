@@ -1,5 +1,6 @@
 // NiPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysData.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiParticlesData.h"
@@ -40,19 +41,9 @@ struct Struct_140faadf0_rotationAxes_el {
 static_assert(sizeof(Struct_140faadf0_rotationAxes_el) == 0xC, "Struct_140faadf0_rotationAxes_el layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a628d8[];
 extern "C" NiParticlesData* NiParticlesData_ctor(void* self);  // 140f145f0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysData_140faa8a0 {
     void* vftable;
@@ -92,19 +83,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" const uint16_t DAT_141a62788;
 struct MemoryManager;
 // 140cde250
-namespace {
-
-struct TagScope_140fab1b0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_140fab1b0(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140fab1b0() { *slot = old; }
-};
-}
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
 namespace {
@@ -120,7 +98,7 @@ struct TagScope_140fab570 {
 // NiPSysData::CreateClone
 NiObject* NiPSysData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140faa8a0);
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysData_140faa8a0* clone = new NiPSysData_140faa8a0();  // src: GUESS (medium)
     this->CopyMembers((NiPSysData*)clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
     return (NiObject*)(clone);  // src: GUESS (low)
@@ -383,7 +361,7 @@ uint16_t NiPSysData::AddParticle() {
 // static
 NiPSysData* NiPSysData::CreateObject() {
     SKD_FN(140fab1b0);
-    TagScope_140fab1b0 tag(0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     NiPSysData* obj = (NiPSysData*)MemoryManager::Instance().Allocate(0xa8, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
@@ -402,7 +380,7 @@ NiPSysData* NiPSysData::CreateObject() {
 NiPSysData* NiPSysData::CreateObject_140fab570() {
     SKD_FN(140fab570);
     // per-thread tag held for the duration of the allocation
-    TagScope_140fab570 tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium)
+    TagScope_140fab570 tag(&tls_memContext);  // src: GUESS (medium)
     NiPSysData* data = (NiPSysData*)MemoryManager::Instance().Allocate(0xA8, 0, false);  // src: GUESS (medium)
     if (data) {
         data->NiParticlesData::Construct();  // src: GUESS (low)

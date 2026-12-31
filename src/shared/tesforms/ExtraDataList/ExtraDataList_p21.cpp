@@ -88,7 +88,7 @@ struct Obj30 {
 // sub_140160630 -- set/clear/create the ExtraHealth entry (type 0x25) on an extra-data list under its lock
 void ExtraDataList::SetObjectHealth_140160630(float h) {
     SKD_FN(140160630);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockG2 g((char*)&this->_lock);
     ExtraHealth* e = (ExtraHealth*)BaseExtraList_GetExtraByType(this, 0x25);
     if (e != 0) {

@@ -1,5 +1,6 @@
 // StoryEventArguments: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StoryEventArguments.h
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/StoryEventArguments.h"
 #include <stdint.h>
@@ -102,7 +103,6 @@ struct Variant {
     unsigned long long type;
     unsigned long long val;
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long ActorValueList_GetActorValueEditorName(char* a);  // 1404430e0
 struct BSScript__IVirtualMachine;
 struct BSScript__Internal__VirtualMachine;
@@ -116,18 +116,6 @@ extern "C" long long BSScript_Variable_FromString(unsigned int* self, void* cons
 extern "C" void BSScript_Variable_Cleanup(Variant* variant) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *p = old;
-    }
-};
 
 struct TempStr {
     char* p;
@@ -158,18 +146,6 @@ extern "C" uint64_t* BSScript_LoadVariant(uint64_t* a1, uint64_t a2, void* a3); 
 extern "C" unsigned long long* SkyrimScript_PackLocation(unsigned long long* result, long long key, BSScript__IVirtualMachine* context);  // 1409d1ed0
 extern "C" void SkyrimScript_ConvertHandleToVariant(unsigned* handle, char* owner, BSScript__Internal__VirtualMachine* source, unsigned long long* dst) throw(...);  // 1409d54a0
 namespace {
-struct TagScope_1409d2df0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_1409d2df0(unsigned tag /* src: GUESS (low) */) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1409d2df0() {
-        *p = old;
-    }
-};
 
 struct TempVar1 : Variant {
     __forceinline TempVar1(uint64_t value /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */) {
@@ -229,15 +205,6 @@ struct Variant_1409d2fd0 {
     }
 };
 
-struct TagScope_1409d2fd0 {
-    unsigned old;
-    __forceinline TagScope_1409d2fd0(unsigned v) : old(tls_memContext) {
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1409d2fd0() {
-        tls_memContext = old;
-    }
-};
 }
 namespace {
 struct Arr_1409d3160;
@@ -269,15 +236,6 @@ struct Variant_1409d3160 {
     }
 };
 
-struct TagScope_1409d3160 {
-    unsigned old;
-    __forceinline TagScope_1409d3160(unsigned v) : old(tls_memContext) {
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1409d3160() {
-        tls_memContext = old;
-    }
-};
 }
 namespace {
 struct Arr_1409d3340;
@@ -300,15 +258,6 @@ struct Variant_1409d3340 {
     }
 };
 
-struct TagScope_1409d3340 {
-    unsigned old;
-    __forceinline TagScope_1409d3340(unsigned v) : old(tls_memContext) {
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1409d3340() {
-        tls_memContext = old;
-    }
-};
 }
 namespace {
 struct Arr_1409d34a0;
@@ -331,27 +280,11 @@ struct Variant_1409d34a0 {
     }
 };
 
-struct TagScope_1409d34a0 {
-    unsigned old;
-    __forceinline TagScope_1409d34a0(unsigned v) : old(tls_memContext) {
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1409d34a0() {
-        tls_memContext = old;
-    }
-};
 }
 namespace {
 struct Arr_1409d3600 {
     void* pad0;
     unsigned long long* data;
-};
-}
-namespace {
-struct TagScope_1409d3600 {
-    unsigned old;
-    __forceinline TagScope_1409d3600(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d3600() { tls_memContext = old; }
 };
 }
 namespace {
@@ -362,11 +295,6 @@ struct Arr_1409d3730 {
 struct Variant_1409d3730;
 }
 namespace {
-struct TagScope_1409d3730 {
-    unsigned old;
-    __forceinline TagScope_1409d3730(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d3730() { tls_memContext = old; }
-};
 
 struct Variant_1409d3730 {
     unsigned long long type;
@@ -394,11 +322,6 @@ struct Arr_1409d38f0 {
 struct Variant_1409d38f0;
 }
 namespace {
-struct TagScope_1409d38f0 {
-    unsigned old;
-    __forceinline TagScope_1409d38f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d38f0() { tls_memContext = old; }
-};
 
 struct Variant_1409d38f0 {
     unsigned long long type;
@@ -427,11 +350,6 @@ struct Variant_1409d3a80;
 }
 // BSScript::Variant_1409d3a80::operator=
 namespace {
-struct TagScope_1409d3a80 {
-    unsigned old;
-    __forceinline TagScope_1409d3a80(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d3a80() { tls_memContext = old; }
-};
 
 struct Variant_1409d3a80 {
     unsigned long long type;
@@ -456,11 +374,6 @@ struct Variant_1409d3be0 {
 };
 }
 namespace {
-struct TagScope_1409d3be0 {
-    unsigned old;
-    __forceinline TagScope_1409d3be0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d3be0() { tls_memContext = old; }
-};
 struct VarGuard {
     Variant_1409d3be0 v;
     __forceinline VarGuard(long long a2, void* a3) {
@@ -483,11 +396,6 @@ struct Variant_1409d3d70 {
 };
 }
 namespace {
-struct TagScope_1409d3d70 {
-    unsigned old;
-    __forceinline TagScope_1409d3d70(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d3d70() { tls_memContext = old; }
-};
 struct VarGuard_1409d3d70 {
     Variant_1409d3d70 v;
     __forceinline VarGuard_1409d3d70(long long a2, void* a3) {
@@ -516,11 +424,6 @@ struct Variant_1409d4270 {
 };
 }
 namespace {
-struct TagScope_1409d4270 {
-    unsigned old;
-    __forceinline TagScope_1409d4270(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d4270() { tls_memContext = old; }
-};
 struct VarGuard_1409d4270 {
     Variant_1409d4270 v;
     __forceinline VarGuard_1409d4270(unsigned int iv) {
@@ -539,13 +442,6 @@ struct Arr_1409d4400 {
 };
 }
 namespace {
-struct TagScope_1409d4400 {
-    unsigned old;
-    __forceinline TagScope_1409d4400(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d4400() { tls_memContext = old; }
-};
-}
-namespace {
 struct Arr_1409d4530 {
     void* pad0;
     unsigned long long* data;
@@ -554,11 +450,6 @@ struct Arr_1409d4530 {
 struct Variant_1409d4530;
 }
 namespace {
-struct TagScope_1409d4530 {
-    unsigned old;
-    __forceinline TagScope_1409d4530(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d4530() { tls_memContext = old; }
-};
 
 struct Variant_1409d4530 {
     unsigned long long d[2];
@@ -579,11 +470,6 @@ struct Arr_1409d4690 {
 struct Variant_1409d4690;
 }
 namespace {
-struct TagScope_1409d4690 {
-    unsigned old;
-    __forceinline TagScope_1409d4690(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d4690() { tls_memContext = old; }
-};
 
 struct Variant_1409d4690 {
     unsigned long long d[2];
@@ -613,11 +499,6 @@ struct Arr_1409d4840 {
 struct Variant_1409d4840;
 }
 namespace {
-struct TagScope_1409d4840 {
-    unsigned old;
-    __forceinline TagScope_1409d4840(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d4840() { tls_memContext = old; }
-};
 
 struct Variant_1409d4840 {
     unsigned long long d[2];
@@ -638,11 +519,6 @@ struct Arr_1409d4b60 {
 struct Variant_1409d4b60;
 }
 namespace {
-struct TagScope_1409d4b60 {
-    unsigned old;
-    __forceinline TagScope_1409d4b60(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1409d4b60() { tls_memContext = old; }
-};
 
 struct Variant_1409d4b60 {
     unsigned long long d[2];
@@ -662,17 +538,6 @@ struct Variant_1409d4cc0;
 struct Arr_1409d4cc0;
 }
 namespace {
-
-struct TagScope_1409d4cc0 {
-    unsigned int oldTag;
-    __forceinline TagScope_1409d4cc0(unsigned int tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409d4cc0() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct Variant_1409d4cc0 {
     unsigned long long typeAndFlags;
@@ -737,7 +602,7 @@ extern "C" char DAT_14198d940[];
 bool StoryEventArguments::BuildArgumentArray(void* out__p) {
     SKD_FN(1409d2ac0);
     Arr* out /* src: GUESS (medium) */ = (Arr*)out__p;
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize(out, this->unk28);
     Opaque_1409d2ac0_outData* outData = (Opaque_1409d2ac0_outData*)out->data;  // src: GUESS (medium)
     unsigned int nameId = BGSStoryEvent_QValue((char*)this->unk18, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low)
@@ -779,7 +644,7 @@ bool StoryEventArguments::BuildArgumentArray(void* out__p) {
 bool StoryEventArguments::sub_1409d2df0(void* out__p) {
     SKD_FN(1409d2df0);
     Arr* out /* src: GUESS (medium) */ = (Arr*)out__p;
-    TagScope_1409d2df0 tag(0x14);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     BSTArray_T_SetSize(out, this->argumentCount);
     Opaque_1409d2df0_dstData* dstData = (Opaque_1409d2df0_dstData*)out->data;
     void* ctx = *(void**)&this->unk28;  // src: GUESS (low)
@@ -821,7 +686,7 @@ bool StoryEventArguments::sub_1409d2df0(void* out__p) {
 bool StoryEventArguments::sub_1409d2fd0(void* out__p) {
     SKD_FN(1409d2fd0);
     Arr_1409d2fd0* out /* src: GUESS (medium) */ = (Arr_1409d2fd0*)out__p;
-    TagScope_1409d2fd0 tag(0x14);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     // BSTArray<T>::SetSize(out, count at this+0x28)
     BSTArray_T_SetSize((Arr*)out, this->unk28);
     {
@@ -861,7 +726,7 @@ bool StoryEventArguments::sub_1409d2fd0(void* out__p) {
 bool StoryEventArguments::sub_1409d3160(void* arr__p) {
     SKD_FN(1409d3160);
     Arr_1409d3160* arr /* src: GUESS (medium) */ = (Arr_1409d3160*)arr__p;
-    TagScope_1409d3160 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)arr, this->argumentCount);
     {
         unsigned long long* dst = arr->data;  // src: GUESS (medium)
@@ -903,7 +768,7 @@ bool StoryEventArguments::sub_1409d3160(void* arr__p) {
 bool StoryEventArguments::PackScriptArguments(void* out__p) {
     SKD_FN(1409d3340);
     Arr_1409d3340* out /* src: GUESS (medium) */ = (Arr_1409d3340*)out__p;
-    TagScope_1409d3340 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)out, this->unk28);
     {
         Opaque_1409d3340_dst* dst = (Opaque_1409d3340_dst*)out->data;  // src: GUESS (medium)
@@ -936,7 +801,7 @@ bool StoryEventArguments::PackScriptArguments(void* out__p) {
 bool StoryEventArguments::sub_1409d34a0(void* out__p) {
     SKD_FN(1409d34a0);
     Arr_1409d34a0* out /* src: GUESS (medium) */ = (Arr_1409d34a0*)out__p;
-    TagScope_1409d34a0 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)out, this->unk28);  // BSTArray<T>::SetSize(arg count)
     {
         Opaque_1409d34a0_dst* dst = (Opaque_1409d34a0_dst*)out->data;  // src: GUESS (medium) destination slot array
@@ -969,7 +834,7 @@ bool StoryEventArguments::sub_1409d3600(void* dst__p) {
     SKD_FN(1409d3600);
     Arr_1409d3600* dst /* src: GUESS (medium) */ = (Arr_1409d3600*)dst__p;
     // args layout: +0x8/+0xC float slots, +0x10..+0x13 bool slots, +0x18/+0x20 bases, +0x28 count
-    TagScope_1409d3600 scope(0x14);  // src: GUESS (medium) -- RAII tag set while packing args
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) -- RAII tag set while packing args
     BSTArray_T_SetSize((Arr*)dst, this->unk28);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, dst->data);
     if (this->unk28 > 1) {
@@ -995,7 +860,7 @@ bool StoryEventArguments::sub_1409d3600(void* dst__p) {
 bool StoryEventArguments::sub_1409d3730(void* out__p) {
     SKD_FN(1409d3730);
     Arr_1409d3730* out /* src: GUESS (medium) */ = (Arr_1409d3730*)out__p;
-    TagScope_1409d3730 scope(0x14);  // src: GUESS (medium)
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium)
     BSTArray_T_SetSize((Arr*)out, this->argumentCount);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
     if (this->argumentCount > 1) {
@@ -1031,7 +896,7 @@ bool StoryEventArguments::sub_1409d3730(void* out__p) {
 bool StoryEventArguments::sub_1409d38f0(void* out__p) {
     SKD_FN(1409d38f0);
     Arr_1409d38f0* out /* src: GUESS (medium) */ = (Arr_1409d38f0*)out__p;
-    TagScope_1409d38f0 scope(0x14);
+    AutoMemContext scope(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)out, this->argumentCount);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
     if (this->argumentCount > 1) {
@@ -1064,7 +929,7 @@ bool StoryEventArguments::sub_1409d38f0(void* out__p) {
 bool StoryEventArguments::sub_1409d3a80(void* outArgs__p) {
     SKD_FN(1409d3a80);
     Arr_1409d3a80* outArgs /* src: GUESS (medium) */ = (Arr_1409d3a80*)outArgs__p;
-    TagScope_1409d3a80 scope(0x14);  // src: GUESS (low) tag scope for the packing calls
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low) tag scope for the packing calls
     BSTArray_T_SetSize((Arr*)outArgs, this->unk28);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, outArgs->data);
     if (this->unk28 > 1) {
@@ -1094,7 +959,7 @@ bool StoryEventArguments::sub_1409d3a80(void* outArgs__p) {
 bool StoryEventArguments::sub_1409d3be0(void* out__p) {
     SKD_FN(1409d3be0);
     Arr_1409d3be0* out /* src: GUESS (medium) */ = (Arr_1409d3be0*)out__p;
-    TagScope_1409d3be0 tag(0x14);  // src: GUESS (medium) -- sets the TLS allocation tag for the callees
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) -- sets the TLS allocation tag for the callees
     BSTArray_T_SetSize((Arr*)out, this->argumentCount);  // BSTArray<T>::SetSize
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
     if (this->argumentCount > 1) {
@@ -1128,7 +993,7 @@ bool StoryEventArguments::sub_1409d3be0(void* out__p) {
 bool StoryEventArguments::sub_1409d3d70(void* args__p) {
     SKD_FN(1409d3d70);
     Arr_1409d3d70* args /* src: GUESS (medium) */ = (Arr_1409d3d70*)args__p;
-    TagScope_1409d3d70 tag(0x14);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     BSTArray_T_SetSize((Arr*)args, this->argumentCount);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data);
     if (this->argumentCount > 1) {
@@ -1165,7 +1030,7 @@ bool StoryEventArguments::sub_1409d3d70(void* args__p) {
 bool StoryEventArguments::sub_1409d4270(void* args__p) {
     SKD_FN(1409d4270);
     Arr_1409d4270* args /* src: GUESS (medium) */ = (Arr_1409d4270*)args__p;
-    TagScope_1409d4270 tag(0x14);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     // BSTArray<T>::SetSize: size the argument array to the count at +0x30.
     BSTArray_T_SetSize((Arr*)args, this->argumentCount);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data);
@@ -1199,7 +1064,7 @@ bool StoryEventArguments::sub_1409d4400(void* varArgs__p) {
     SKD_FN(1409d4400);
     Arr_1409d4400* varArgs /* src: GUESS (medium) */ = (Arr_1409d4400*)varArgs__p;
     // Scope the alloc tag to this packing call; restored by the destructor.
-    TagScope_1409d4400 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)varArgs, this->unk28);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, varArgs->data);
     if (this->unk28 > 1) {
@@ -1225,7 +1090,7 @@ bool StoryEventArguments::sub_1409d4400(void* varArgs__p) {
 bool StoryEventArguments::sub_1409d4530(void* outArr__p) {
     SKD_FN(1409d4530);
     Arr_1409d4530* outArr /* src: GUESS (medium) */ = (Arr_1409d4530*)outArr__p;
-    TagScope_1409d4530 tag(0x14);  // src: GUESS (low) -- RAII guard that sets the TLS alloc tag for this call
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) -- RAII guard that sets the TLS alloc tag for this call
     BSTArray_T_SetSize((Arr*)outArr, this->unk28);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, outArr->data);
     // slot 1: object argument, built through Variant_1409d4530
@@ -1257,7 +1122,7 @@ bool StoryEventArguments::sub_1409d4530(void* outArr__p) {
 bool StoryEventArguments::sub_1409d4690(void* outArr__p) {
     SKD_FN(1409d4690);
     Arr_1409d4690* outArr /* src: GUESS (medium) */ = (Arr_1409d4690*)outArr__p;
-    TagScope_1409d4690 tag(0x14);  // src: GUESS (low) (RAII save/restore of the TLS alloc tag)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) (RAII save/restore of the TLS alloc tag)
     BSTArray_T_SetSize((Arr*)outArr, this->argumentCount);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, outArr->data);
     if (this->argumentCount > 1) {
@@ -1294,7 +1159,7 @@ bool StoryEventArguments::sub_1409d4690(void* outArr__p) {
 bool StoryEventArguments::sub_1409d4840(void* out__p) {
     SKD_FN(1409d4840);
     Arr_1409d4840* out /* src: GUESS (medium) */ = (Arr_1409d4840*)out__p;
-    TagScope_1409d4840 tag(0x14);  // src: GUESS (low) -- scoped TLS tag for this call
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) -- scoped TLS tag for this call
     BSTArray_T_SetSize((Arr*)out, this->unk28);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, out->data);
     // arg count (state+0x28) gates each optional slot
@@ -1329,7 +1194,7 @@ bool StoryEventArguments::sub_1409d4840(void* out__p) {
 bool StoryEventArguments::sub_1409d4b60(void* out__p) {
     SKD_FN(1409d4b60);
     Arr_1409d4b60* out /* src: GUESS (medium) */ = (Arr_1409d4b60*)out__p;
-    TagScope_1409d4b60 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)out, this->unk28);
     SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, out->data);
     if (this->unk28 > 1) {
@@ -1359,7 +1224,7 @@ char StoryEventArguments::sub_1409d4cc0(void* out__p) {
     SKD_FN(1409d4cc0);
     StoryEventArguments* desc /* src: GUESS (medium) */ = this;
     Arr_1409d4cc0* out /* src: GUESS (medium) */ = (Arr_1409d4cc0*)out__p;
-    TagScope_1409d4cc0 tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
 
     BSTArray_T_SetSize((Arr*)out, desc->unk28);
     out->data[0] = Variant_1409d4cc0(BGSStoryEvent_QValue((char*)desc->unk18, (char*)(uintptr_t)desc->firstArgMemberId));

@@ -173,7 +173,7 @@ ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::Construct_140186fd0(
 unsigned long long ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(int newState /* src: GUESS (medium) */, unsigned* newVals /* src: GUESS (low) */, u64 newExtra /* src: GUESS (low) */) {
     SKD_FN(1401870f0);
     Struct_1401870f0_obj* obj /* src: GUESS (medium) */ = (Struct_1401870f0_obj*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     u64 result = 0;  // src: GUESS (medium)
     if (newState != 0) {

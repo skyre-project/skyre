@@ -1,5 +1,7 @@
 // BGSMaterialObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMaterialObject.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSMaterialObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -26,7 +28,6 @@ static_assert(sizeof(Struct_140321950_form) == 0x90, "Struct_140321950_form layo
 extern "C" void* vtbl_1418324f0[];
 extern "C" void* vtbl_1418326d0[];
 extern "C" void* vtbl_141832710[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -97,9 +98,7 @@ struct BGSMaterialObject_1403210b0 : BaseTESForm, BaseTESModel, BaseBSMaterialOb
         BaseTESModel::vtbl = vtbl_1418326d0;
         BaseBSMaterialObject::vtbl = vtbl_141832710;
 
-        unsigned* slot = &tls_memContext;
-        unsigned old = *slot;
-        *slot = 0x65;
+        AutoMemContext tag(MC_GAME_FORMS);
 
         BSTArray_Clear((clib::BSTArray<void>*)((char*)this + 0xA0), true);
 
@@ -120,7 +119,6 @@ struct BGSMaterialObject_1403210b0 : BaseTESForm, BaseTESModel, BaseBSMaterialOb
             BSTArrayHeapAllocator_Deallocate((void**)((char*)this + 0x88));
             *(uint32_t*)((char*)this + 0x98) = 0;
         }
-        *slot = old;
     }
 };
 }
@@ -158,14 +156,6 @@ struct ScopeMark {
 }
 extern "C" TESDataHandler* DAT_14219ded8;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct RC {
     void** vtbl;
     volatile long rc;
@@ -211,18 +201,6 @@ extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* s
 extern "C" int BSModelDB_Demand_c92c0(const char* a1, void* out, const void* a3);  // 140fc92c0
 // 140ce0a20
 namespace {
-struct TagScope_140321560 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140321560(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140321560() {
-        *slot = old;
-    }
-};
 
 struct RefGuard {
     RefObj_140321560* p;
@@ -264,9 +242,7 @@ void BGSMaterialObject::Destruct() {
 // vtable runs when it reaches zero), free the array and zero its count.
 void BGSMaterialObject::ClearData() {
     SKD_FN(140321200);
-    unsigned* tag = &tls_memContext;  // src: GUESS (high) thread-local alloc tag slot
-    unsigned saved = *tag;  // src: GUESS (medium) previous tag, restored at exit
-    *tag = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     BSTArray_Clear(&this->fileData, true);
     Struct_140321200_arr* arr = (Struct_140321200_arr*)&this->properties;  // src: GUESS (medium) pointer array field
     volatile long** refs = (volatile long**)arr->refs;  // src: GUESS (medium) array of refcounted pointers
@@ -285,7 +261,6 @@ void BGSMaterialObject::ClearData() {
         BSTArrayHeapAllocator_Deallocate((void**)arr);
         arr->count = 0;
     }
-    *tag = saved;
 }
 
 // sub_1403212d0  name: BGSMaterialObject::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -296,9 +271,7 @@ void BGSMaterialObject::ClearData() {
 // +0xA0; the temporary holder is then released, retail frees a null block here). Finally sub_1401e60b0(self, 1).
 bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(1403212d0);
-    unsigned* tagp = &tls_memContext;  // src: GUESS (medium)
-    unsigned saved = *tagp;  // src: GUESS (medium)
-    *tagp = 0x65;
+    AutoMemContext contextScope(MC_GAME_FORMS);
     TESForm_LoadForm((char*)this, (char*)mod);
     unsigned t = mod->GetCurrentSubRecordType();  // src: GUESS (medium)
     while (t) {
@@ -337,14 +310,14 @@ bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned prevTag = *tagp;  // src: GUESS (medium)
-            *tagp = 0x65;
-            unsigned long long buf;  // src: GUESS (medium)
-            MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
-            mod->ReadData((void*)buf, 0x200);
-            this->SetFormEditorID((const char*)buf);
-            MemoryManager_AutoScrapBuffer_dtor(&buf);
-            *tagp = prevTag;
+            {
+                AutoMemContext tag(MC_GAME_FORMS);
+                unsigned long long buf;  // src: GUESS (medium)
+                MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
+                mod->ReadData((void*)buf, 0x200);
+                this->SetFormEditorID((const char*)buf);
+                MemoryManager_AutoScrapBuffer_dtor(&buf);
+            }
             break;
         }
         default:
@@ -355,7 +328,6 @@ bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
         t = mod->GetCurrentSubRecordType();
     }
     TESForm_SetInitialized((char*)this, (char*)1);
-    *tagp = saved;
     return 1;
 }
 
@@ -369,28 +341,27 @@ BGSMaterialObject* BGSMaterialObject::DeletingDtor(unsigned int flags /* src: GU
     *(void**)&static_cast<TESModel&>(*base) = BGSMaterialObject_vftable_TESModel;
     BSMaterialObject* modelBase = &static_cast<BSMaterialObject&>(*base);  // src: GUESS (low) embedded sub-object at 0x48
     *(void**)modelBase = BGSMaterialObject_vftable_BSMaterialObject;
-    unsigned int* tag = (unsigned int*)(((char**)__readgsqword(0x58))[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low) TLS slot flag
-    unsigned int saved = *tag;  // src: GUESS (low) previous TLS flag value
-    *tag = 0x65;
-    BSTArray_Clear(&base->fileData, true);  // src: GUESS (low)
-    void** holder = (void**)this->properties.data;  // src: GUESS (low)
-    if (holder) {
-        unsigned int count = this->properties.size;  // src: GUESS (medium) holder array size
-        if (count) {
-            u64 remaining = count;  // src: GUESS (medium) loop counter
-            do {
-                NiRefObject* obj = (NiRefObject*)*holder;  // src: GUESS (medium) element being released
-                if (*holder && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
-                    obj->DeleteThis();
-                ++holder;
-                --remaining;
-            } while (remaining);
-            modelBase = &static_cast<BSMaterialObject&>(*base);
+    {
+        AutoMemContext tag(MC_GAME_FORMS);
+        BSTArray_Clear(&base->fileData, true);  // src: GUESS (low)
+        void** holder = (void**)this->properties.data;  // src: GUESS (low)
+        if (holder) {
+            unsigned int count = this->properties.size;  // src: GUESS (medium) holder array size
+            if (count) {
+                u64 remaining = count;  // src: GUESS (medium) loop counter
+                do {
+                    NiRefObject* obj = (NiRefObject*)*holder;  // src: GUESS (medium) element being released
+                    if (*holder && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+                        obj->DeleteThis();
+                    ++holder;
+                    --remaining;
+                } while (remaining);
+                modelBase = &static_cast<BSMaterialObject&>(*base);
+            }
+            BSTArrayHeapAllocator_Deallocate((void**)&base->properties);  // src: GUESS (low)
+            this->properties.size = 0;
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&base->properties);  // src: GUESS (low)
-        this->properties.size = 0;
     }
-    *tag = saved;
     BSTArray_Clear(&base->fileData, true);  // src: GUESS (low)
     BSTArrayBase_dtor_e0ca0(&base->fileData.size);
     BSTArrayHeapAllocator_dtor(&base->fileData);
@@ -410,7 +381,7 @@ BGSMaterialObject* BGSMaterialObject::DeletingDtor(unsigned int flags /* src: GU
 // static
 void BGSMaterialObject::ReleaseAllProperties() {
     SKD_FN(140321950);
-    TagScope allocScope(0x5f);  // src: GUESS (medium)
+    AutoMemContext allocScope(MC_GAME_EFFECTS);  // src: GUESS (medium)
     TESDataHandler* dataHandler = g_pTESDataHandler;  // src: GUESS (medium)
     char** formIt = 0;  // src: GUESS (medium)
     if (dataHandler->formArrays[126].size != 0) formIt = (char**)dataHandler->formArrays[126].data;
@@ -450,7 +421,7 @@ void BGSMaterialObject::ReleaseAllProperties() {
 void BGSMaterialObject::UpdatePropertiesFromModel() {
     SKD_FN(140321560);
     Struct_140321560_self* self /* src: GUESS (high) */ = (Struct_140321560_self*)this;
-    TagScope_140321560 tag(0x5F);  // src: GUESS (medium) scoped allocator tag for the mesh load
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) scoped allocator tag for the mesh load
     RefGuard meshRef;  // src: GUESS (medium) holds the loaded mesh resource
 
     char path[0x108];  // src: GUESS (medium) "Meshes\\" + relative path buffer

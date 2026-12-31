@@ -1,6 +1,7 @@
 // name: sub_1410b3a40 (bhkTransformShape factory)  // src: GUESS (confidence: medium) (allocates 0x28-byte shape, sets vtable, returns it or null)
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkShape.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/bhkTransformShape.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
@@ -17,20 +18,9 @@ extern "C" char DAT_141a8dd58[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338920;
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // Allocates and constructs a bhkTransformShape (0x28 bytes) under a module-TLS tag scope; returns it or null.
 extern "C" bhkTransformShape* sub_1410b3a40() {
-    ModuleTlsBlock** threadData = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &threadData[g_tls_index]->memContext;  // src: GUESS (medium)
-    TagScope tag(tagSlot, 0x35);  // src: GUESS (medium) (restores the previous tag on scope exit)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (restores the previous tag on scope exit)
     bhkShape* shape = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (shape) {
         shape->Construct();  // src: GUESS (low)

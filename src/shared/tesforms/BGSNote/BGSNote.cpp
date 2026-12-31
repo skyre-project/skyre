@@ -1,5 +1,6 @@
 // BGSNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSNote.h
+#include "mem_context.h"
 #include "types/Struct_1403945f0.h"
 #include "polymorphic_object.h"
 #include "types/BGSLoadFormBuffer.h"
@@ -40,19 +41,6 @@ struct Struct_140394c50_v5 {
 static_assert(sizeof(Struct_140394c50_v5) == 0x10, "Struct_140394c50_v5 layout");
 }
 extern "C" void* BSSimpleList_TESQuest_RemoveAll(void* list, void* (*callback)(void*, long long), s64 userData);  // 1403955c0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -66,18 +54,6 @@ extern "C" bool TESTexture_IsTextureChunk(unsigned long long tag);  // 1401f30f0
 extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* other);  // 1401e12f0
 extern "C" void* BSFixedString_write(char* self, const char* str);  // 140eb1120
 namespace {
-struct TagScope_1403945f0 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1403945f0(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1403945f0() {
-        *slot = old;
-    }
-};
 struct ScrapBuf {  // sub_140cddf40 / sub_140cddfd0 pair
     unsigned long long ptr;
     __forceinline ScrapBuf(unsigned long long size, unsigned long long align) {
@@ -109,16 +85,6 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de418[];
 extern "C" char DAT_1420de338[];
 extern "C" char DAT_1420de3d0[];
-namespace {
-struct TagScope_140394c50 {
-    unsigned old;
-    TagScope_140394c50(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140394c50() { tls_memContext = old; }
-};
-}
 extern "C" char* DAT_143230778;
 extern "C" void PlayerCharacter_AddItemAddedNotification(char* self, char* obj);  // 140757470
 extern "C" void TESForm_Revert();  // 1401e5850
@@ -128,7 +94,7 @@ extern "C" void TESForm_Revert();  // 1401e5850
 // BGSNote::ClearData
 void BGSNote::ClearData() {
     SKD_FN(1403944f0);
-    TagScope scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
 
     void** next = (void**)this->quests.next;
     if (next) {
@@ -163,7 +129,7 @@ void BGSNote::ClearData() {
 // Alloc tag 0x65 throughout.
 bool BGSNote::Load(TESFile* file) {
     SKD_FN(1403945f0);
-    TagScope_1403945f0 tag0(0x65);
+    AutoMemContext tag0(MC_GAME_FORMS);
     if (file->GetTESForm() != 0x30)
         return false;
     TESForm_LoadForm((char*)this, (char*)file);
@@ -173,7 +139,7 @@ bool BGSNote::Load(TESFile* file) {
     do {
         switch (tag) {
         case 0x44494445: {  // EDID
-            TagScope_1403945f0 t(0x65);
+            AutoMemContext t(MC_GAME_FORMS);
             ScrapBuf buf(file->actualChunkSize, 8);
             Opaque_1403945f0_s* s = (Opaque_1403945f0_s*)buf.ptr;
             file->ReadData(s, 0x200);
@@ -187,7 +153,7 @@ bool BGSNote::Load(TESFile* file) {
             unsigned char b = 0;
             file->ReadData(&b, 1);
             int type = b;
-            TagScope_1403945f0 t(0x65);
+            AutoMemContext t(MC_GAME_FORMS);
             int cur = this->type;
             if (type != cur) {
                 if (cur == 1 || cur == 2) {
@@ -252,7 +218,7 @@ bool BGSNote::Load(TESFile* file) {
                 if (this->type == 2) {
                     TESTopic* tex = this->topic;
                     if (tex) {
-                        TagScope_1403945f0 t(0x65);
+                        AutoMemContext t(MC_GAME_FORMS);
                         BSFixedString_write((char*)&tex->sourceFiles, path);
                     }
                 }
@@ -360,7 +326,7 @@ long long BGSNote::InitItemImpl_140394c50() {
     const unsigned int kIsInitialized = 1 << 3;
     enum NoteType { kSound = 0,
                     kVoice = 3 };
-    TagScope tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     if (this->formFlags & kIsInitialized)
         return 0;
     ResolveQuests(this);

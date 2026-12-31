@@ -1,5 +1,7 @@
 // SkyrimScript__AnimCallbackMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__AnimCallbackMgr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/SkyrimScript__AnimCallbackMgr.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Internal__AnimationCallbacks.h"
@@ -13,11 +15,8 @@
 #include "global_names.h"  // global names
 struct BSAnimationGraphEvent;
 struct SkyrimScript__Internal__CallbackList;
-namespace {
-}
 // Opaque_1409af5e0_guard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409af5e0_guard;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" bool sub_1409b1600(void* self, void* key, void* slot);
@@ -25,8 +24,6 @@ extern "C" bool BSTHashMap_FindAndAssignRef(void* self, void* key, void* slot); 
 extern "C" unsigned int SkyrimScript_Internal_CallbackList_RemoveEvent(SkyrimScript__Internal__CallbackList* self, void* key);  // 1409b2430
 extern "C" long long BSTHashMap_erase(void* self, BSAnimationGraphEvent* keyPtr);  // 1409b2150
 extern "C" unsigned long long BSTHashMap_Erase_b1ff0(void* table, void* key);  // 1409b1ff0
-namespace {
-}
 namespace {
 // Struct_1409afce0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1409afce0_obj::unk00; class not known)
 struct Struct_1409afce0_obj_unk00 {
@@ -55,15 +52,6 @@ static_assert(sizeof(Struct_1409afce0_guardPtr) == 0x8, "Struct_1409afce0_guardP
 }
 extern "C" void SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(void* a, BSAnimationGraphEvent* b);  // 1409aeb20
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1409af5e0  name: SkyrimScript::AnimCallbackMgr::RemoveEvent  // src: LE_MAP (?RemoveEvent@AnimCallbackMgr@SkyrimScript@@QAEXABUAnimEvent@12@_K@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 4.0)
 // sub_1409af5e0: under the recursive lock at a1+0x10, look a1+0x18 table up by key a2; if the entry has a
 // sub-entry for key a2+8, give it a3 (alloc tag 0x14), erase the sub-entry when it is empty, and erase the
@@ -81,22 +69,18 @@ void SkyrimScript__AnimCallbackMgr::RemoveEvent(char* key /* src: GUESS (medium)
         SkyrimScript__Internal__CallbackList* subEntry = 0;  // src: GUESS (medium) sub-entry for key+8
         char subFound = BSTHashMap_FindAndAssignRef(slot + 0x20, key + 8, &subEntry);  // src: GUESS (low)
         if (subFound && subEntry) {
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous alloc tag
-            tls_memContext = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             SkyrimScript_Internal_CallbackList_RemoveEvent(subEntry, value);
             if ((int)subEntry->pendingLatentReturns.size == 0 && (int)subEntry->registeredHandles.capacity == (int)subEntry->registeredHandles.free)
                 BSTHashMap_erase(slot + 0x20, (BSAnimationGraphEvent*)(key + 8));
-            tls_memContext = savedTag;
         }
         if (subEntry) {
             if (_InterlockedExchangeAdd((volatile long*)&subEntry->_refCount, minusOne) == 1)
                 ((PolymorphicObject*)subEntry)->DeletingDtor(1);
         }
         if ((int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->eventCallbacks.capacity == (int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->eventCallbacks.free) {  // src: GUESS (confidence: medium) (read off the code: member SkyrimScript__Internal__AnimationCallbacks)
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous alloc tag
-            tls_memContext = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             BSTHashMap_Erase_b1ff0(table, key);
-            tls_memContext = savedTag;
         }
     }
     if (slot) {
@@ -130,8 +114,7 @@ unsigned SkyrimScript__AnimCallbackMgr::ProcessAnimationEvent(void* obj__p, BSAn
     unsigned result = obj->callbacks->unk2C;  // src: GUESS (low)
     if (result == obj->callbacks->unk30) {
         // TLS slot tagged with 0x14 for the duration of the call
-        unsigned* tagSlot = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
-        TagScope ts(tagSlot, 0x14);
+        AutoMemContext ts(MC_VM_SYSTEM);
         int ownerKey = obj->callbacks->unk18;  // src: GUESS (low)
         result = ((unsigned (*)(void* a, int* b))BSTHashMap_Erase_b1ff0)(&self->callbackMap, &ownerKey);
     }

@@ -253,7 +253,7 @@ void TESObjectCELL::InitItem(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */
 // vfunc 0x50(0x4000000) and appends the id (zero ids are ignored).
 void TESObjectCELL::AddActivatingRef(unsigned* key /* src: GUESS (medium) */) {
     SKD_FN(1402d9bd0);
-    TagScope tag(0x6a);  // src: GUESS (low) -- alloc-tag scope for the id-node allocations
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (low) -- alloc-tag scope for the id-node allocations
     LOADED_CELL_DATA* owner = (this->loadedData);  // src: GUESS (medium) -- id list lives inside this object
     if (!owner) return;
     IdNode* prev = 0;  // src: GUESS (medium) -- last node visited before the match/end

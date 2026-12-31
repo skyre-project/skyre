@@ -1,5 +1,6 @@
 // TESPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESPackage.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESNPC.h"
@@ -477,16 +478,6 @@ extern "C" long long FleePackage_ctor(long long, void*, void*, void*);  // 1407b
 extern "C" long long TrespassPackage_ctor_c2e10(long long);  // 1407c2e10
 extern "C" SpectatorPackage* SpectatorPackage_ctor(long long);  // 1407c08a0
 extern "C" void* DialoguePackage_vftable[];
-namespace {
-struct TagScope_140496a80 {
-    unsigned old;
-    __forceinline TagScope_140496a80(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_140496a80() { tls_memContext = old; }
-};
-}
 struct PackageLocation;
 namespace {
 // Struct_14049e750_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1959,11 +1950,11 @@ unsigned int TESPackage::GetSearchLocationRadius(Actor* arg) {
 //   (sub_14010b9f0) and runs its ctor; the default pools a 0xe0 block
 //   (sub_140cde250). Dialogue (0xf/0x1c) sets the DialoguePackage vtable + fields.
 //   Unhandled codes (-1,9,0x11,0x2c) return null without the post-init
-//   (sub_140497810). -2 EH frame from the TagScope.
+//   (sub_140497810). -2 EH frame from the AutoMemContext.
 // static
 unsigned long long* TESPackage::CreatePackage(unsigned packType /* src: GUESS (medium) */, Actor* extra2 /* src: GUESS (low) */, BGSPackageDataLocation* extra3 /* src: GUESS (low) */, BGSPackageDataLocation* extra4 /* src: GUESS (low) */) {
     SKD_FN(140496a80);
-    TagScope_140496a80 guard(0x73);
+    AutoMemContext guard(MC_AI_PROCESS);
     TESPackage* result = 0;  // src: GUESS (medium) [retyped result -> TESPackage: GUESS (confidence: low), read off the code]
     switch (packType) {
     default: {

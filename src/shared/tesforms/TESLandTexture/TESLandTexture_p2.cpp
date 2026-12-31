@@ -34,7 +34,7 @@ struct LNode : MMObj {
 // and OBND (vtbl+0x130). Finishes with sub_1401e60b0(this, 0) and returns true.
 bool TESLandTexture::Load(TESFile* mod) {
     SKD_FN(1402b69b0);
-    TagScope outer(0x65);
+    AutoMemContext outer(MC_GAME_FORMS);
     if ((unsigned char)mod->GetTESForm() != 0x14) return false;
     TESForm_LoadForm(this, mod);
     for (;;) {
@@ -48,7 +48,7 @@ bool TESLandTexture::Load(TESFile* mod) {
                     this->LoadVMData(mod);
                     break;
                 case 0x44494445: {
-                    TagScope inner(0x65);
+                    AutoMemContext inner(MC_GAME_FORMS);
                     ScrapBuf scratch(mod->actualChunkSize, 8);  // src: GUESS (medium)
                     Opaque_1402b69b0_scratchPtr* scratchPtr = (Opaque_1402b69b0_scratchPtr*)scratch.p;  // src: GUESS (medium)
                     mod->ReadData(scratchPtr, 0x200);

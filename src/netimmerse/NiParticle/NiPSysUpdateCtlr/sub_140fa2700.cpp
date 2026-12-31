@@ -1,5 +1,6 @@
 // name: NiPSysUpdateCtlr::CreateObject  // src: FO4_PDB (order: between 140fa25c0 and 140fa27c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 172)
 // sub_140fa2700: TLS-tagged (0x42) allocate 0x48 bytes via MM, run ctor sub_140ef8230, set vptr and +0x1C=0; returns object or null.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiTimeController.h"
 #include <windows.h>
@@ -10,20 +11,9 @@
 struct MemoryManager;
 extern "C" char DAT_141a60c80[];
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" NiPSysUpdateCtlr* sub_140fa2700() {
     // Allocation is tagged with 0x42 for the duration of the call.
-    TagScope tag(&tls_memContext, 0x42);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium)
     NiPSysUpdateCtlr* mem = (NiPSysUpdateCtlr*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     NiPSysUpdateCtlr* ctlr = mem;  // src: GUESS (high)
     if (ctlr) {

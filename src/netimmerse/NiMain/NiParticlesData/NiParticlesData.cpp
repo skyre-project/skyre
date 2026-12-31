@@ -1,5 +1,6 @@
 // NiParticlesData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticlesData.h
+#include "mem_context.h"
 #include "ni_stream_read.h"
 #include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
@@ -10,7 +11,6 @@
 #include <stddef.h>
 #include "types/NiObject.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/Struct_NiParticlesData_color_el.h"
 
@@ -397,9 +397,7 @@ NiParticlesData* NiParticlesData::DeletingDtor(unsigned int flags /* src: GUESS 
 // static
 NiParticlesData* NiParticlesData::CreateObject() {
     SKD_FN(140f14550);
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) (TLS block array of the current thread)
-    char* tlsBase = (char*)tlsSlots[g_tls_index];  // src: GUESS (low) (per-thread block for this module's slot)
-    int* tagSlot = (int*)(tlsBase + 0x768);  // src: GUESS (medium) (TLS tag word at 0x768)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) (TLS tag word at 0x768)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium) (RAII restore of the tag word)
     NiParticlesData* alloc = (NiParticlesData*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium) (raw 0x90-byte block from MemoryManager)
     if (alloc) {
@@ -436,9 +434,7 @@ unsigned short NiParticlesData::GetActiveVertexCount() {
 // static
 NiParticlesData* NiParticlesData::Create() {
     SKD_FN(140f15010);
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBase = (char*)tlsArray[g_tls_index];  // src: GUESS (medium)
-    int* tagSlot = (int*)(tlsBase + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope guard(tagSlot);
     // Raw allocation is reinterpreted as the particle-data object it will be constructed into.
     NiParticlesData* particles = (NiParticlesData*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)

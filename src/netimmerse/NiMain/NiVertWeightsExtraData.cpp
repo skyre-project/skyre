@@ -1,11 +1,11 @@
 // NiVertWeightsExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiVertWeightsExtraData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include "types/NiVertWeightsExtraData.h"
 #include "types/NiObject.h"
 #include <stdint.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -16,15 +16,6 @@ struct MemoryManager;
 struct NiCloningProcess;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
 extern "C" char DAT_141a4bcb8[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331d7a0[];
@@ -52,7 +43,7 @@ struct TagScope_140f09390 {
 // sub_140f091a0: TLS-tagged alloc of NiVertWeightsExtraData (0x18 bytes), vtable init, then sub_140ef9840(a1, obj, a2). (src: GUESS (low))
 NiObject* NiVertWeightsExtraData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f091a0);
-    TagScope tag(&tls_memContext, 0x3E);  // this: GUESS (low) (RAII restore of TLS alloc tag)
+    AutoMemContext tag(MC_GB_EXTRADATA);  // this: GUESS (low) (RAII restore of TLS alloc tag)
     NiVertWeightsExtraData* mem = (NiVertWeightsExtraData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // this: GUESS (medium)
     NiVertWeightsExtraData* obj = mem;  // this: GUESS (medium)
     if (mem) {
@@ -94,10 +85,8 @@ void* NiVertWeightsExtraData::InitializeRTTI() {
 // static
 NiVertWeightsExtraData* NiVertWeightsExtraData::Create() {
     SKD_FN(140f092e0);
-    u64 tlsIndex = g_tls_index;  // src: GUESS (low) [retyped tlsIndex -> u64: GUESS (confidence: low), read off the code]
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (low)
     TagScope_140f092e0 tagGuard;  // src: GUESS (medium)
-    tagGuard.slot = (int*)&tlsBase->memContext;
+    tagGuard.slot = (int*)&tls_memContext;
     tagGuard.saved = *tagGuard.slot;
     *tagGuard.slot = 0x3e;
     NiExtraData* instance = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
@@ -114,8 +103,7 @@ NiVertWeightsExtraData* NiVertWeightsExtraData::Create() {
 // static
 NiVertWeightsExtraData* NiVertWeightsExtraData::Create_140f09390() {
     SKD_FN(140f09390);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread storage block
-    int* tagSlot = (int*)&tls->memContext;  // src: GUESS (medium) TLS slot holding the current tag
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) TLS slot holding the current tag
     TagScope_140f09390 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag on exit
     NiExtraData* extra = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) NiVertWeightsExtraData allocation
     if (extra) {

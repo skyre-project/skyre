@@ -1,10 +1,11 @@
 // ExtraGuardedRefData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraGuardedRefData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ExtraGuardedRefData.h"
 #include <new>
 #include <stdint.h>
 #include <windows.h>
-#include "tls_block.h"
 #include "types/TESForm.h"
 #include "types/_nested.h"
 #include "types/AIProcess.h"
@@ -75,12 +76,6 @@ struct Entry {  // src: SHAPE
     unsigned char unk00[0xC];
 };
 
-struct AllocationTagScope {
-    unsigned* tag;
-    unsigned previous;
-    __forceinline explicit AllocationTagScope(unsigned value) : tag(&((ModuleTlsBlock**)__readgsqword(0x58))[g_tls_index]->memContext), previous(*tag) { *tag = value; }
-    __forceinline ~AllocationTagScope() { *tag = previous; }
-};
 }
 struct AIProcess;
 struct Actor;
@@ -180,7 +175,7 @@ bool ExtraGuardedRefData::IsNotEqual(BSExtraData* a2__p) {
 void ExtraGuardedRefData::RemoveGuard(const TESForm* form) {
     SKD_FN(1401867e0);
     ExtraGuardedRefData* self = (ExtraGuardedRefData*)this;
-    AllocationTagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     if (!form)
         return;
     const unsigned formId = form->formID;

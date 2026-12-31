@@ -1,5 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::LoadArrayTable  // src: LE_MAP (?LoadArrayTable@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@AAIAA_N@Z, matched by unique string "Unable to load array table entry from save game")
 // sub_1414bfab0: BSScript::Internal::VirtualMachine::LoadArrayTable
+#include "mem_context.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
@@ -68,26 +69,12 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_141741290(void);
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct FixedString {
     char* data;
@@ -152,7 +139,7 @@ struct ScatterEntry {
 }  // namespace
 
 extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */, BSMemStorage* aStorage /* name src: FO4_PDB */, unsigned int* aruiArrayCount /* name src: FO4_PDB */, Struct_1414bfab0_outFlag* arbDataValid /* name src: FO4_PDB */) {
-    TagScope tag(0x16);
+    AutoMemContext tag(MC_VM_OBJECT);
 
     unsigned int countTmp;
     int err = aStorage->Read(4, &countTmp);

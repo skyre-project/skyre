@@ -1,6 +1,7 @@
 // StatsMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StatsMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with StatsMenu.cpp.
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/_A0xd9af04ff__GetStatsNode.h"
 #include "types/BSTEventSink.h"
@@ -743,7 +744,6 @@ struct ScatterEntry {
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 // Sets the TLS allocation tag for the duration of the allocation and restores it on scope exit.
@@ -1546,7 +1546,7 @@ long long StatsMenu::InitializeScene() {
 // static
 StatsMenu* StatsMenu::Create() {
     SKD_FN(140983b30);
-    unsigned* tag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tag);  // src: GUESS (medium)
     StatsMenu* menu = (StatsMenu*)((void* (*)(void*, unsigned, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x328, 0);  // src: GUESS (medium)
     if (menu)

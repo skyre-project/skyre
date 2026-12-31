@@ -1,5 +1,6 @@
 // NavMeshInfoMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshInfoMap.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1404c3b90.h"
 #include "types/PathingCell.h"
@@ -152,7 +153,6 @@ extern "C" void NavMeshInfoMap_FreeEntries(void* self);  // 1404c7760
 extern "C" void NavMeshInfoMap_Clear_c76a0(void* self);  // 1404c76a0
 extern "C" void sub_1404c8380(NavMeshInfoMap* self);
 extern "C" char* BSNavmeshInfoMap_dtor_ef900(char* a);  // 1411ef900
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420b31d8[];
 extern "C" char vtbl_1418d9768[];
 extern "C" char vtbl_1418d9810[];
@@ -175,11 +175,6 @@ extern "C" char* NavMeshInfo_SetNavMesh(char* navmesh, NavMesh* ref);  // 1404c3
 extern "C" bool BSTHashMap_u32_NavMeshInfo_insert_or_assign(char* map, unsigned* key, char** value, char* out);  // 1404c7250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 // Reader object handed to the pathing loaders: {vtbl, begin, cursor, stream}.
 struct StreamRead {
@@ -241,11 +236,6 @@ extern "C" void NavMeshInfo_RemoveDuplicateConnections(char* info);  // 1404c338
 extern "C" void NavMeshInfoMap_CheckMap(NavMeshInfoMap* self);  // 1404c5d80
 extern "C" unsigned TESForm_SetInitialized(char* self, char flag);  // 1401e60b0
 namespace {
-struct TagScope_1404c4160 {
-    unsigned old;
-    TagScope_1404c4160(unsigned t) : old(tls_memContext) { tls_memContext = t; }
-    ~TagScope_1404c4160() { tls_memContext = old; }
-};
 
 // BSScrapArray: ScrapHeap +0, data +8, capacity +0x10, size +0x18 (retail grows array+0x18; the count was a
 // separate local)
@@ -421,14 +411,6 @@ struct Opaque_1404c5630_value;
 extern "C" void NavMeshInfoMap_AddInfoToCellKeyMap(void* self, void* info);  // 1404c6ce0
 // retail module TLS +0x768
 namespace {
-struct TagScope_1404c5630 {
-    unsigned saved;
-    explicit TagScope_1404c5630(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1404c5630() { tls_memContext = saved; }
-};
 struct Locker_1404c5630 {
     char* l;
     explicit Locker_1404c5630(char* p) : l(p) { BSReadWriteLock_LockForWrite(p); }
@@ -536,7 +518,7 @@ void NavMeshInfoMap::Destruct_1404c3b10() {
 // under alloc tag 0x65), ONBD (vfunc +0x130), VMAD (sub_1401e6640).  Always runs under alloc tag 0x4D.
 bool NavMeshInfoMap::Load(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(1404c3b90);
-    TagScope tag(0x4D);
+    AutoMemContext tag(MC_NM_METADATA);
     if ((unsigned char)apFile->GetTESForm() != 0x3B)
         return 0;
     TESForm_LoadForm((char*)this, (char*)apFile);
@@ -635,7 +617,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile /* name src: FO4_PDB */) {
             // 0x200-byte blob under alloc tag 0x65
             unsigned long long buf;  // src: GUESS (medium)
             {
-                TagScope inner(0x65);
+                AutoMemContext inner(MC_GAME_FORMS);
                 MemoryManager_AutoScrapBuffer_ctor(&buf, apFile->actualChunkSize, 8);
                 apFile->ReadData((void*)buf, 0x200);
                 this->SetFormEditorID((const char*)buf);
@@ -758,7 +740,7 @@ __forceinline void FreeRemovedMeshes() {
 void NavMeshInfoMap::InitItemImpl() {
     SKD_FN(1404c4160);
     using namespace init_info_map;
-    const TagScope_1404c4160 tag(0x4D);
+    const AutoMemContext tag(MC_NM_METADATA);
     if (!this->init) {
         Infos useless;
         const InfoEntry* const end = (const InfoEntry*)this->infoMap.entries + this->infoMap.capacity;
@@ -1099,7 +1081,7 @@ void NavMeshInfoMap::ForEach_1404c5510(void* visitor /* src: GUESS (high) */) {
 void NavMeshInfoMap::AddNavMeshInfo(unsigned* info /* src: GUESS (medium) */) {
     SKD_FN(1404c5630);
     TESForm* self = (TESForm*)this;
-    TagScope_1404c5630 tag(0x4d);  // src: GUESS (medium) -- alloc tag for the map insert
+    AutoMemContext tag(MC_NM_METADATA);  // src: GUESS (medium) -- alloc tag for the map insert
     Opaque_1404c5630_value* value = (Opaque_1404c5630_value*)info;  // src: GUESS (medium)
     Locker_1404c5630 lk((char*)&((NavMeshInfoMap*)self)->mapLock);  // src: GUESS (medium) -- map lock
     unsigned key = *info;  // src: GUESS (high) -- formID is the map key

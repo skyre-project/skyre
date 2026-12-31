@@ -1,5 +1,6 @@
 // NiPathController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPathController.h
+#include "mem_context.h"
 #include "types/Struct_140f6ecb0.h"
 #include "types/NiFloatData.h"
 #include "types/NiPosData.h"
@@ -89,20 +90,9 @@ static_assert(sizeof(Struct_140f847a0_rtti) == 0x10, "Struct_140f847a0_rtti layo
 
 // Opaque_140f82170_newBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f82170_newBuffer;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a5a840[];
 extern "C" NiTimeController* NiTimeController_ctor(char* self);  // 140ef8230
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Base {
     __forceinline Base() {
@@ -175,13 +165,6 @@ __forceinline void relRef(char* o) {
 extern "C" char DAT_14331c4a8[];
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f828e0 {
-    unsigned old;
-    TagScope_140f828e0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f828e0() { tls_memContext = old; }
-};
-}
 struct NiPoint3;
 using ni_math::Matrix3;
 using ni_math::Point3;
@@ -290,20 +273,12 @@ __forceinline float BankAngle(const NiPathController& self, float curvature) {
 }
 }
 // 140cde250
-namespace {
-struct TagScope_140f84490 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f84490(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f84490() { tls_memContext = old; }
-};
-}
-
 // sub_140f82060  name: NiPathController::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a5a840 (RTTI NiPathController) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPathController::CreateClone
 NiObject* NiPathController::CreateClone(void* cloningProcess) {
     SKD_FN(140f82060);
     // allocations made while cloning are tagged 0x3F
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiPathController_140f82060* clone = new NiPathController_140f82060();
     this->CopyMembers((NiPathController*)clone, cloningProcess);
     return (NiObject*)(clone);
@@ -764,7 +739,7 @@ bool NiPathController::TargetIsRequiredType() {
 NiPathController* NiPathController::CreateObject() {
     SKD_FN(140f828e0);
     try {
-        TagScope_140f828e0 scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         if (controller) {
             controller->NiTimeController::Construct();  // src: GUESS (low)
@@ -912,7 +887,7 @@ NiPathController* NiPathController::Create() {
     SKD_FN(140f84490);
     try {
         // Restores the previous alloc tag on scope exit.
-        TagScope_140f84490 scope(0x3f);  // src: GUESS (high)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (high)
         NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         if (controller) {
             controller->NiTimeController::Construct();  // src: GUESS (low)

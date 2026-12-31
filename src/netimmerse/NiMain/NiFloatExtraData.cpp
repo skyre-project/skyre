@@ -1,5 +1,6 @@
 // NiFloatExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatExtraData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include "types/NiFloatExtraData.h"
@@ -8,7 +9,6 @@
 #include "types/NiStream.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiObject.h"
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -18,11 +18,6 @@ extern "C" char vtbl_141a4d440[];
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct NiFloatExtraDataObj {
     void* vftable;
@@ -58,14 +53,6 @@ extern "C" char DAT_14331d7a0[];
 extern "C" char str_141a4b680[];
 // 140ef9a70
 namespace {
-struct TagScope_140f10fb0 {
-    unsigned old;
-    TagScope_140f10fb0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f10fb0() { tls_memContext = old; }
-};
 // NiFloatExtraData_140f10fb0 layout: vtable, NiExtraData base, float value at +0x18
 struct NiFloatExtraData_140f10fb0 {  // src: GUESS (medium) (NiFloatExtraData_140f10fb0 from create function name)
     void* vt;
@@ -85,14 +72,6 @@ struct NiFloatExtraData_140f10fb0 {  // src: GUESS (medium) (NiFloatExtraData_14
 }
 // 140ef9a70
 namespace {
-struct TagScope_140f11070 {
-    unsigned old;
-    TagScope_140f11070(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f11070() { tls_memContext = old; }
-};
 struct Obj {
     void* vt;
     char base[0x10];
@@ -116,7 +95,7 @@ NiObject* NiFloatExtraData::CreateClone(void* cloningProcess__p /* src: GUESS (m
     SKD_FN(140f10da0);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)cloningProcess__p;
     // Allocation is tagged 0x3E; the scope restores the previous tag on return.
-    TagScope tag(0x3E);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_EXTRADATA);  // src: GUESS (medium)
     NiFloatExtraDataObj* clone = new NiFloatExtraDataObj();  // src: GUESS (high)
     NiExtraData_CopyMembers(this, (NiExtraData*)clone, cloningProcess);
     clone->value = *(unsigned int*)&this->value;
@@ -198,7 +177,7 @@ void* NiFloatExtraData::RTTI_ctor_init() {
 // static
 void* NiFloatExtraData::Create() {
     SKD_FN(140f10fb0);
-    TagScope_140f10fb0 allocTag(0x3e);  // src: GUESS (medium) (alloc tag scope restored on return)
+    AutoMemContext allocTag(MC_GB_EXTRADATA);  // src: GUESS (medium) (alloc tag scope restored on return)
     return new NiFloatExtraData_140f10fb0;
 }
 
@@ -210,6 +189,6 @@ void* NiFloatExtraData::Create() {
 // static
 void* NiFloatExtraData::Create_140f11070() {
     SKD_FN(140f11070);
-    TagScope_140f11070 t(0x3e);
+    AutoMemContext t(MC_GB_EXTRADATA);
     return new Obj;
 }

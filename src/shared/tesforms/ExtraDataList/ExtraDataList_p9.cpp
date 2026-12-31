@@ -221,7 +221,7 @@ struct ExtraTerminalStateT : BSExtraData {
 // TLS alloc tag 0x61 + write lock.
 void* ExtraDataList::SetTeleportPtr(void* obj /* src: GUESS (high) */) {
     SKD_FN(14015fa30);
-    TagScope tag(0x61);  // src: GUESS (low) (allocation tag for this path)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (allocation tag for this path)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (low) (write lock guard)
     X_140181040* x = (X_140181040*)BaseExtraList_GetExtraByType(this, 0x2b);  // src: GUESS (medium) (existing 0x2b extra)
     if (x) {
@@ -247,7 +247,7 @@ void* ExtraDataList::SetTeleportPtr(void* obj /* src: GUESS (high) */) {
 // Both non-zero -> create/update; either zero -> remove. TLS alloc tag 0x61 + write lock.
 void ExtraDataList::SetCachedScale(float scaleX /* src: GUESS (medium) */, float scaleY /* src: GUESS (medium) */) {
     SKD_FN(140160b20);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     // Offset 0x18 is the ExtraDataList::_lock member; the lock guards the cached-scale entry.
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (low)
     ExtraCachedScaleT* cachedScale = (ExtraCachedScaleT*)BaseExtraList_GetExtraByType(this, 0xb0);  // src: GUESS (medium)
@@ -272,7 +272,7 @@ void ExtraDataList::SetCachedScale(float scaleX /* src: GUESS (medium) */, float
 void ExtraDataList::SetSoundHandle(Opaque_140160da0_handle__p* handle__p) {
     SKD_FN(140160da0);
     const SoundHandle* handle /* src: GUESS (medium) */ = (const SoundHandle*)handle__p;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     WriteGuard guard((char*)&this->_lock);
     ExtraSoundT* existing = (ExtraSoundT*)BaseExtraList_GetExtraByType(this, 0x4e);  // src: GUESS (high)
     if (existing) {
@@ -296,7 +296,7 @@ void ExtraDataList::SetSoundHandle(Opaque_140160da0_handle__p* handle__p) {
 void ExtraDataList::SetCreatureAwakeSound(Opaque_140160ee0_handle__p* handle__p) {
     SKD_FN(140160ee0);
     const SoundHandle* handle /* src: GUESS (medium) */ = (const SoundHandle*)handle__p;
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium)
     ExtraCreatureAwakeSoundT* existing = (ExtraCreatureAwakeSoundT*)BaseExtraList_GetExtraByType(this, 0x79);  // src: GUESS (medium)
     if (existing) {
@@ -319,7 +319,7 @@ void ExtraDataList::SetCreatureAwakeSound(Opaque_140160ee0_handle__p* handle__p)
 void ExtraDataList::SetCreatureMovementSound(Opaque_140161020_handle__p* handle__p) {
     SKD_FN(140161020);
     const SoundHandle* handle /* src: GUESS (high) */ = (const SoundHandle*)handle__p;
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium)
     ExtraCreatureMovementSoundT* x = (ExtraCreatureMovementSoundT*)BaseExtraList_GetExtraByType(this, 0x86);  // src: GUESS (medium)
     if (x) {
@@ -344,7 +344,7 @@ void ExtraDataList::SetCreatureMovementSound(Opaque_140161020_handle__p* handle_
 void ExtraDataList::SetWeaponIdleSound(Opaque_140161160_newHandle__p* newHandle__p) {
     SKD_FN(140161160);
     const SoundHandle_140161160* newHandle /* src: GUESS (medium) */ = (const SoundHandle_140161160*)newHandle__p;
-    TagScope tag(0x61);  // src: GUESS (high)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (high)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (high) (0x18 = ExtraDataList::_lock)
     ExtraWeaponIdleSoundT* existing = (ExtraWeaponIdleSoundT*)BaseExtraList_GetExtraByType(this, 0x7f);  // src: GUESS (medium)
     if (existing) {
@@ -367,7 +367,7 @@ void ExtraDataList::SetWeaponIdleSound(Opaque_140161160_newHandle__p* newHandle_
 void ExtraDataList::SetActivateLoopSound(Opaque_1401613e0_handle__p* handle__p) {
     SKD_FN(1401613e0);
     const SoundHandle* handle /* src: GUESS (high) */ = (const SoundHandle*)handle__p;
-    TagScope tag(0x61);  // src: GUESS (medium) alloc tag scope for the sound handle
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) alloc tag scope for the sound handle
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium) write lock at +0x18
     ExtraActivateLoopSoundT* loopSound = (ExtraActivateLoopSoundT*)BaseExtraList_GetExtraByType(this, 0x83);  // src: GUESS (medium)
     if (loopSound) {
@@ -390,7 +390,7 @@ void ExtraDataList::SetActivateLoopSound(Opaque_1401613e0_handle__p* handle__p) 
 void ExtraDataList::SetPackageStartLocation(TESWorldSpace* primary /* src: GUESS (medium) */, TESObjectCELL* fallback /* src: GUESS (medium) */, void* pos__p, float ctorFloat /* src: GUESS (low) */) {
     SKD_FN(140161610);
     const NiPoint3* pos /* src: GUESS (high) */ = (const NiPoint3*)pos__p;
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (low)
     X_1401818e0* extra = (X_1401818e0*)BaseExtraList_GetExtraByType(this, 0x18);  // src: GUESS (medium)
     if (!extra) {
@@ -410,7 +410,7 @@ void ExtraDataList::SetPackageStartLocation(TESWorldSpace* primary /* src: GUESS
 void ExtraDataList::SetReferenceHandle(Opaque_140161750_handle__p* handle__p) {
     SKD_FN(140161750);
     const RefHandle* handle /* src: GUESS (medium) */ = (const RefHandle*)handle__p;
-    TagScope tag(0x61);  // src: GUESS (low) (TLS alloc tag per comment)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (TLS alloc tag per comment)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium) (write lock on _lock)
     RefrPtr ref;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &ref);
@@ -432,7 +432,7 @@ void ExtraDataList::SetReferenceHandle(Opaque_140161750_handle__p* handle__p) {
 void ExtraDataList::SetPackageExtra(TESPackage* form /* src: GUESS (medium) */, int count /* src: GUESS (low) */, Opaque_1401618c0_handle__p* handle__p, bool flag0 /* src: GUESS (low) */, bool flag1 /* src: GUESS (low) */, bool flag2 /* src: GUESS (low) */) {
     SKD_FN(1401618c0);
     const RefHandle* handle /* src: GUESS (medium) */ = (const RefHandle*)handle__p;
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium)
     if (form) {
         if (TESPackage_GetIsCreated((char*)form) && form->packData.packType != 1) return;
@@ -461,7 +461,7 @@ void ExtraDataList::SetPackageExtra(TESPackage* form /* src: GUESS (medium) */, 
 // `src` via sub_14024b340. Null src -> remove. TLS alloc tag 0x61 + write lock.
 void ExtraDataList::SetRagDollDataFromCopy(Struct_14024b340* src /* src: GUESS (medium) */) {
     SKD_FN(140162140);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium) -- write lock on ExtraDataList::_lock
     ExtraRagDollDataT* x = (ExtraRagDollDataT*)BaseExtraList_GetExtraByType(this, 0x14);  // src: GUESS (medium)
     if (x) {
@@ -483,7 +483,7 @@ void ExtraDataList::SetRagDollDataFromCopy(Struct_14024b340* src /* src: GUESS (
 // the extra (OOL ctor sub_14017b260) on demand; updates an existing key or appends a pair.
 void ExtraDataList::AddFollower(const int* key /* src: GUESS (high) */, float value /* src: GUESS (high) */) {
     SKD_FN(1401628a0);
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium)
     if (*key == hPlayer) return;
     X_14017b260* keyedExtra = (X_14017b260*)BaseExtraList_GetExtraByType(this, 0x1d);  // src: GUESS (medium)
@@ -521,7 +521,7 @@ void ExtraDataList::AddFollower(const int* key /* src: GUESS (high) */, float va
 // + write lock. sub_14017e0e0 is ExtraDataList::Add.
 void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* cell /* src: GUESS (high) */, int value /* src: GUESS (high) */) {
     SKD_FN(1401631a0);
-    TagScope tag(0x61);  // src: GUESS (medium) (profiling tag 0x61)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (profiling tag 0x61)
     WriteGuard guard((char*)&this->_lock);  // src: GUESS (medium) (write lock on BSReadWriteLock at +0x18)
     if (!cell) return;
     ExtraLargeRefOwnerCellsT* x = (ExtraLargeRefOwnerCellsT*)BaseExtraList_GetExtraByType(this, 0xa5);  // src: GUESS (low)
@@ -541,7 +541,7 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* cell /* src: GUESS (high
 // and drop the entry once its second byte is also at its default (-1).
 void ExtraDataList::SetTerminalState(char state) {
     SKD_FN(1401634a0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     WriteGuard guard((char*)&this->_lock);  // 0x18 = ExtraDataList::_lock
     ExtraTerminalStateT* entry = (ExtraTerminalStateT*)BaseExtraList_GetExtraByType(this, 0x4f);  // src: GUESS (medium)
     if (state) {

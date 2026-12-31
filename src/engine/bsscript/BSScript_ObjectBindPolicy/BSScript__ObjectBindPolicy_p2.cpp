@@ -1,6 +1,8 @@
 // BSScript__ObjectBindPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ObjectBindPolicy.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__ObjectBindPolicy.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -200,9 +202,9 @@ __int64 BSScript__ObjectBindPolicy::RemoveAttachedScript_141489930(unsigned long
         result = vmSub->EmptyHandle();
         if (handle != (unsigned long long)result) {
             // per-thread depth counter used as a recursion guard
-            unsigned* tlsDepth = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
+            unsigned* tlsDepth = &tls_memContext;  // src: GUESS (low)
             unsigned savedDepth = *tlsDepth;  // src: GUESS (medium)
-            *tlsDepth = 0x18;
+            *tlsDepth = MC_VM_BINDING;
             ((void (*)(void**, unsigned long long))(*(BSScript__ObjectBindPolicy_vtbl**)(self_))->ClearDiskLoadedBoundInfoImpl)((void**)this, handle);
             Opaque_141489930_lockGuard* lockGuard;  // src: GUESS (medium)
             BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&((BSScript__ObjectBindPolicy*)((void**)this))->attachedScriptsLock.owningThread);

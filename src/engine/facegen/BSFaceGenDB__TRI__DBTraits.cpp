@@ -1,5 +1,6 @@
 // BSFaceGenDB__TRI__DBTraits: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenDB__TRI__DBTraits.h
+#include "mem_context.h"
 #include "record_of.h"
 #include "types/BSFaceGenDB__TRI__DBTraits.h"
 #include "types/MemoryManager.h"
@@ -24,7 +25,6 @@ extern char str_1418bea00[];
 extern char vtbl_1418bdef8[];
 }
 __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct Str {
@@ -120,12 +120,12 @@ void BSFaceGenDB__TRI__DBTraits::Create(void* arspStream__p, const char* apNameT
     Opaque_140427a20_ctx* arspStream /* name src: FO4_PDB */ = (Opaque_140427a20_ctx*)arspStream__p;
     unsigned* tlsTag = &tls_memContext;  // src: GUESS (high)
     unsigned oldTag = *tlsTag;  // src: GUESS (high)
-    *tlsTag = 0x53;
+    *tlsTag = MC_FG_MESH;
     {
         Str headerName;  // src: GUESS (high)
         std_string_assign_0d1b0(&headerName, str_FRTRI003, 8);
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x51;
+        *tlsTag = MC_FG_SYSTEM;
         volatile long* newNode = 0;  // src: GUESS (medium)
         {
             Obj27 tempFile(headerName);  // src: GUESS (medium)

@@ -63,7 +63,7 @@ extern "C" unsigned DAT_1420ced98, DAT_1420ced9c, DAT_1420ceda0, DAT_1420ceda4,
 extern "C" long long* sub_140190d30(long long handle /* src: GUESS (medium) */,
                                     Opaque_140190d30_unusedArg2* unusedArg2 /* src: GUESS (low) */,
                                     Opaque_140190d30_param_3* resolveA /* src: GUESS (low) */, Opaque_140190d30_param_4* resolveB /* src: GUESS (low) */) {
-    TagScope ts(0x6b);  // src: GUESS (low) (alloc-tag scope object)
+    AutoMemContext ts(MC_GAME_WORLD);  // src: GUESS (low) (alloc-tag scope object)
     BSMultiBound* effect = 0;  // src: GUESS (medium)
     TESObjectREFR* refHandle = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &refHandle, resolveA, resolveB);

@@ -139,7 +139,7 @@ struct Navmesh : Hdr {
     Tail t108;  // src: GUESS (low) (+0x108 tail)
     static void* operator new(unsigned long long, void* p) { return p; }
     __forceinline Navmesh() {
-        TagScope scope(0x4c);  // src: GUESS (medium) (alloc tag scope for node)
+        AutoMemContext scope(MC_NM_DATA);  // src: GUESS (medium) (alloc tag scope for node)
         Node* n = new Node;  // src: GUESS (medium) (freshly allocated 0x30-byte node)
         pe8.v = (long long)n;
     }

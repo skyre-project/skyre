@@ -1,6 +1,7 @@
 // bhkGroupConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkGroupConstraint.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkGroupConstraint.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/bhkConstraint.h"
 #include "types/bhkSerializable.h"
@@ -38,9 +39,7 @@ struct TagScope {
     int* p;  // src: GUESS (low)
     int old;  // src: GUESS (low)
     __forceinline TagScope() {
-        unsigned idx = g_tls_index;  // src: GUESS (low)
-        char* tls = (char*)__readgsqword(0x58);  // src: GUESS (low)
-        p = (int*)(*(char**)(tls + (unsigned long long)idx * 8) + 0x768);
+        p = (int*)&tls_memContext;
         old = *p;
         *p = 0x32;
     }
@@ -48,29 +47,9 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141864f48[];
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* refObj /* src: GUESS (medium) */, char* cinfo /* src: GUESS (medium) */);  // 141092320
-namespace {
-struct TagScope_1410b7370 {
-    unsigned old;
-    __forceinline TagScope_1410b7370(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b7370() { tls_memContext = old; }
-};
-}
 // module TLS +0x768
-namespace {
-struct TagScope_1410b7460 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_1410b7460(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1410b7460() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_1410b7090_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -153,7 +132,7 @@ bhkGroupConstraint* bhkGroupConstraint::CreateClone(NiCloningProcess* arg /* src
 // sub_1410b7370: lazily allocates hkConstraintCinfo at a1+0x18 on the scrap heap
 bhkSerializable* bhkGroupConstraint::GetOrCreateSerializable(bool* isNull /* src: GUESS (medium) */) {
     SKD_FN(1410b7370);
-    TagScope_1410b7370 scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     bhkSerializable* cur = this->serializable;
     *isNull = (cur == nullptr);
     if (!cur) {
@@ -179,7 +158,7 @@ bhkSerializable* bhkGroupConstraint::GetOrCreateSerializable(bool* isNull /* src
 // sub_1410b7460: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkGroupConstraint::KillCinfo(bool guard /* src: GUESS (medium) */) {
     SKD_FN(1410b7460);
-    TagScope_1410b7460 tag(0x32);  // src: GUESS (medium)  // TLS alloc tag held for the release
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium)  // TLS alloc tag held for the release
     if (guard) {
         bhkSerializable* p = this->serializable;  // src: GUESS (medium)
         if (p) {

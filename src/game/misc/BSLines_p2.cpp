@@ -1,6 +1,7 @@
 // BSLines: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLines.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSLines.cpp.
+#include "mem_context.h"
 #include "types/BSLines.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -10,23 +11,12 @@
 struct BSGeometry;
 struct MemoryManager;
 struct NiCloningProcess;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141b4b970[];
 extern "C" void* DAT_14331d7c0;
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* self);
 // 140efc4b0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSLines_1415709f0 {
     void* vftable;
@@ -59,7 +49,7 @@ struct BSLines_1415709f0 {
 void* BSLines::CreateClone_1415709f0(NiCloningProcess* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(1415709f0);
     BSLines_1415709f0* self = (BSLines_1415709f0*)this;
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     BSLines_1415709f0* clone = new BSLines_1415709f0();
     BSGeometry_CopyMembers(self, clone, cloningProcess);
     if (clone->unk138) {

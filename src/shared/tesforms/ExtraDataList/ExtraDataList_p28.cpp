@@ -73,7 +73,7 @@ struct E_1401717c0 {
 // drop any existing one, then add a fresh one when `val` is non-null.
 void ExtraDataList::SetPatrolRefData(long long val /* src: GUESS (medium) */) {
     SKD_FN(14016d880);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium)
     ExtraPersistentCell* existing = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x6b);  // src: GUESS (medium)
     if (existing) ExtraDataList_RemoveExtra(this, existing, true);
@@ -88,7 +88,7 @@ void ExtraDataList::SetPatrolRefData(long long val /* src: GUESS (medium) */) {
 // sub_14016fab0 -- set/create the 2-field extra (type 0x58: {a,b} at +0x10/+0x18) under tag 0x61 + list lock.
 void ExtraDataList::SetModelSwap(long long a /* src: GUESS (low) */, long long b /* src: GUESS (low) */) {
     SKD_FN(14016fab0);
-    TagScope tagScope(0x61);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     ListLock listLock((char*)&this->_lock);  // src: GUESS (medium)
     Struct_14016fab0_existing* existing = (Struct_14016fab0_existing*)BaseExtraList_GetExtraByType(this, 0x58);  // src: GUESS (medium)
     if (existing == 0) {
@@ -106,7 +106,7 @@ void ExtraDataList::SetModelSwap(long long a /* src: GUESS (low) */, long long b
 // sub_140170df0 -- set/create the float extra (type 0x55, float at +0x10) under tag 0x61 + list lock.
 void ExtraDataList::SetObjectHealth(float v /* src: GUESS (medium) new health value */) {
     SKD_FN(140170df0);
-    TagScope tag(0x61);  // src: GUESS (medium) scope tag 0x61 guarding the update
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) scope tag 0x61 guarding the update
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium) this lock at +0x18
     E_140170df0* existing = (E_140170df0*)BaseExtraList_GetExtraByType(this, 0x55);  // src: GUESS (medium) lookup of the float extra by type 0x55
     if (existing == 0) {
@@ -122,7 +122,7 @@ void ExtraDataList::SetObjectHealth(float v /* src: GUESS (medium) new health va
 // then forward (a, b, c) to its setter sub_1401866b0.
 void ExtraDataList::AddGuard(Actor* a /* src: GUESS (low) */, int b /* src: GUESS (low) */, bool c /* src: GUESS (low) */) {
     SKD_FN(1401717c0);
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium)
     // sub_14017e840 is BaseExtraList::GetExtraByType; look up an existing extra of type 0x78 first
     void* extra = BaseExtraList_GetExtraByType(this, 0x78);  // src: GUESS (medium)

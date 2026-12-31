@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/_nested.h"
@@ -526,14 +527,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a7
 extern "C" char** TESObjectCELL_FindNavMeshByFormID(void* arr, char** out, int formId);  // 1402d45f0
 extern "C" unsigned NavMeshArray_AddNavMesh(void* arr, void* ref, int unused);  // 1402d3f60
 namespace {
-struct TagScope_1402c5490 {
-    unsigned old;
-    TagScope_1402c5490(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402c5490() { tls_memContext = old; }
-};
 struct NavArr {
     char d[0x18];
     NavArr() {
@@ -644,18 +637,6 @@ extern "C" unsigned int BGSLightingTemplate_GetDataAmbient(char* a);  // 1402956
 extern "C" void ExtraDataList_SetRegionList(BaseExtraList* self, long long apList);  // 14016f3f0
 extern "C" unsigned long long ExtraDataList_GetRegionList(BaseExtraList* self);  // 14016f540
 namespace {
-struct TagScope_1402bed50 {
-    unsigned old;
-    __forceinline TagScope_1402bed50(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402bed50() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
 // Struct_1402c1230_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402c1230_unk00 {
     unsigned char _pad_0[0x1D0];
@@ -698,17 +679,6 @@ static_assert(sizeof(Struct_1402c1230_list) == 0x128, "Struct_1402c1230_list lay
 }
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 extern "C" char DAT_141824680[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope_1402c1230 {
-    unsigned old;
-    explicit TagScope_1402c1230(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402c1230() { tls_memContext = old; }
-};
-}
 extern "C" TESFile* TESFile_GetThreadSafeParent(void* a);  // 1401ce8b0
 extern "C" TESFile* TESForm_GetFile(TESForm* a, unsigned int b);  // 1401e5ae0
 extern "C" unsigned long long TESFile_GetInteriorOffsetForCell(void* a, TESObjectCELL* b);  // 1401cb6a0
@@ -899,16 +869,6 @@ struct NiPointer {
 struct Entry_1402d6c90 {
     RefObj_1402d6c90* val;
     void* next;
-};
-}
-namespace {
-struct TagScope_1402da1f0 {
-    unsigned old;
-    TagScope_1402da1f0(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope_1402da1f0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -1589,7 +1549,7 @@ BGSEncounterZone* TESObjectCELL::GetOwner_1402be700() {
 //   Returns false when the file does not hold this cell or a LoadForm fails.
 bool TESObjectCELL::LoadTempDataFromFile(TESFile* file) {
     SKD_FN(1402c5490);
-    TagScope_1402c5490 tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     if (!file)
         return false;
     if (!TESFile_GetMaster(file))
@@ -1900,7 +1860,7 @@ int TESObjectCELL::GetDataAmbientColor(float* acolColor /* name src: FO4_PDB */)
 // Updates the object at +0x48 under TLS alloc tag 0x65 when the bit0 flag at +0x40 is clear.
 void TESObjectCELL::SetRegionList(long long newObj /* src: GUESS (low) */) {
     SKD_FN(1402bed50);
-    TagScope_1402bed50 scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
     // cellFlags bit0 (low byte at +0x40) gates the update; byte read kept so codegen matches
     if ((*(unsigned char*)&this->cellFlags & 1) == 0) {
         BaseExtraList* field = (BaseExtraList*)(&this->extraList);  // src: GUESS (low) (ExtraDataList at +0x48)
@@ -1919,7 +1879,7 @@ void TESObjectCELL::SetRegionList(long long newObj /* src: GUESS (low) */) {
 // sub_1402c1230: walk a1->+0x130->+8 entry list under TLS tag 0x6a, call vfunc +0x1d0 on "CellLocationMarker" matches
 __int64 TESObjectCELL::ClearLocationMarkers() {
     SKD_FN(1402c1230);
-    TagScope_1402c1230 tag(0x6a);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (low)
     Struct_1402c1230_result* result = (Struct_1402c1230_result*)(*(BGSLightingTemplate**)&this->loadedData);  // src: GUESS (low)
     if (result) {
         result = result->unk08;
@@ -2233,7 +2193,7 @@ unsigned TESObjectCELL::CountReferencesByType(bool includeAll /* src: GUESS (med
 // sub_1402da1f0 -- under alloc tag 0x6a, remove first element equal to *key from the int array in the sub-object at +0x130
 void TESObjectCELL::RemoveDecalRef(int* key /* src: GUESS (medium) */) {
     SKD_FN(1402da1f0);
-    TagScope_1402da1f0 tg(0x6a);  // src: GUESS (medium)
+    AutoMemContext tg(MC_GAME_CELL);  // src: GUESS (medium)
     // BGSLightingTemplate has no shown layout; access its fields by offset
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium)
     if (lighting) {

@@ -1,5 +1,7 @@
 // BSLightingShaderPropertyUShortController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderPropertyUShortController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiInterpolator.h"
@@ -24,18 +26,7 @@ static_assert(sizeof(Struct_14157b3f0_node) == 0x10, "Struct_14157b3f0_node layo
 }
 extern "C" void NiFloatInterpController_LoadBinary(NiFloatInterpController*, NiStream*);  // 140f97ee0
 extern "C" void NiFloatInterpController_LinkObject(NiFloatInterpController* self, NiStream* stream) throw(...);  // 140f97ef0
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" long long NiFloatInterpController_SaveBinary(NiFloatInterpController*, NiStream*);  // 140f97f10
 extern "C" char DAT_141b4d098[];
 extern "C" char DAT_1433d49d8[];
@@ -45,16 +36,6 @@ extern "C" void NiFloatInterpController_CopyMembers(__int64 aw1, __int64 aw2, __
 extern "C" void* NiFloatInterpController_ctor(void* self);  // 140f980c0
 // 1415a743c
 namespace {
-
-struct TagScope_14157b090 {
-    unsigned old;
-    __forceinline TagScope_14157b090(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14157b090() {
-        tls_memContext = old;
-    }
-};
 
 struct ControllerClone {
     void* vftbl;
@@ -76,15 +57,6 @@ struct ControllerClone {
 }
 struct MemoryManager;
 namespace {
-
-struct TagScope_14157b2e0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_14157b2e0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_14157b2e0() { *slot = old; }
-};
-}
-namespace {
 // Struct_14157b440_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157b440_p1 {
     unsigned char _pad_0[0x78];
@@ -95,15 +67,6 @@ static_assert(sizeof(Struct_14157b440_p1) == 0x80, "Struct_14157b440_p1 layout")
 extern "C" uint32_t DAT_143698c90[];
 extern "C" int DAT_14369a278;
 // 140cde250
-namespace {
-struct TagScope_14157b470 {
-    volatile int* slot;
-    int old;
-    TagScope_14157b470(volatile int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14157b470() { *slot = old; }
-};
-}
-
 // sub_14157b1a0  name: BSLightingShaderPropertyUShortController::LoadBinary  // src: FO4_PDB (BSLightingShaderPropertyUShortController::LoadBinary, vttail_end sim 0.89)
 void BSLightingShaderPropertyUShortController::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157b1a0);
@@ -122,7 +85,7 @@ void BSLightingShaderPropertyUShortController::LoadBinary(NiStream* kStream /* n
 // scope 0x1E (module TLS +0x768).
 void BSLightingShaderPropertyUShortController::PostLinkObject(NiStream* stream) {
     SKD_FN(14157b200);
-    TagScope tag(0x1e);
+    AutoMemContext tag(MC_RENDER_PROPERTY);
     NiFloatInterpController_LinkObject(this, stream);
 }
 
@@ -178,7 +141,7 @@ BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortControll
 void* BSLightingShaderPropertyUShortController::CreateClone_14157b090(__int64 cloningProcess) {
     SKD_FN(14157b090);
     ControllerClone* self = (ControllerClone*)this;
-    TagScope_14157b090 tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     ControllerClone* clone = new ControllerClone();
     NiFloatInterpController_CopyMembers((__int64)self, (__int64)clone, cloningProcess);
     clone->field50 = self->field50;
@@ -190,7 +153,7 @@ void* BSLightingShaderPropertyUShortController::CreateClone_14157b090(__int64 cl
 // static
 BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::CreateObject() {
     SKD_FN(14157b2e0);
-    TagScope_14157b2e0 tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSLightingShaderPropertyUShortController* obj;  // src: GUESS (medium)
     BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (high)
     obj = alloc;
@@ -222,11 +185,9 @@ void BSLightingShaderPropertyUShortController::GetTargetFloatValue_14157b440(flo
 // static
 BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::Create() {
     SKD_FN(14157b470);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)(*(char**)(tlsBase + (unsigned)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     BSLightingShaderPropertyUShortController* result;  // src: GUESS (high)
     {
-        TagScope_14157b470 g(tagSlot, 0x3d);
+        AutoMemContext g(MC_GB_SYSTEM);
         BSLightingShaderPropertyUShortController* alloc = (BSLightingShaderPropertyUShortController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         result = alloc;
         if (alloc) {

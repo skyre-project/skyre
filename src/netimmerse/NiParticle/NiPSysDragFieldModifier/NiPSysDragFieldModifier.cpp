@@ -1,5 +1,7 @@
 // NiPSysDragFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysDragFieldModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -11,7 +13,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiPSysModifier.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -32,22 +33,12 @@ struct Struct_140fac190_node {
 };
 static_assert(sizeof(Struct_140fac190_node) == 0x18, "Struct_140fac190_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a62ab0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self /* src: GUESS (medium) */);  // 140fc12a0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysDragFieldModifier_140fab6f0 {
     void* vftable;
@@ -152,22 +143,14 @@ static_assert(sizeof(Struct_140fab9d0_v3) == 0x60, "Struct_140fab9d0_v3 layout")
 }
 // 140cde250
 namespace {
-struct TagScope_140fab9d0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fab9d0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fab9d0() { *slot = old; }
-};
-}
-namespace {
 struct TagScope_140fac590 {
     char* p;
-    unsigned int old;
-    TagScope_140fac590(char* tp, unsigned int v) : p(tp) {
-        old = *(unsigned int*)tp;
-        *(unsigned int*)tp = v;
+    unsigned old;
+    TagScope_140fac590(char* tp, unsigned v) : p(tp) {
+        old = *(unsigned*)tp;
+        *(unsigned*)tp = v;
     }
-    ~TagScope_140fac590() { *(unsigned int*)p = old; }
+    ~TagScope_140fac590() { *(unsigned*)p = old; }
 };
 }
 
@@ -176,7 +159,7 @@ struct TagScope_140fac590 {
 NiObject* NiPSysDragFieldModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
     SKD_FN(140fab6f0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysDragFieldModifier_140fab6f0* clone = new NiPSysDragFieldModifier_140fab6f0();  // src: GUESS (high)
     this->CopyFields((char*)clone, cloning);  // src: GUESS (low)
     clone->f50 = this->useDirection;
@@ -502,8 +485,7 @@ unsigned long long NiPSysDragFieldModifier::CopyMembers_140fab800(NiPSysDragFiel
 // static
 NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
     SKD_FN(140fab9d0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);
-    TagScope_140fab9d0 g((unsigned*)&tls->memContext, 0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     NiPSysDragFieldModifier* p = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);
     Struct_140fab9d0_v3* modifier;
     if (p) {

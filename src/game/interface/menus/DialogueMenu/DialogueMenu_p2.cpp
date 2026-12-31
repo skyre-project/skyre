@@ -1,6 +1,8 @@
 // DialogueMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DialogueMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with DialogueMenu.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/PlayerCharacter.h"
 #include "types/GMemoryHeap.h"
 #include "types/InterfaceStrings.h"
@@ -36,14 +38,6 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_141974a08[];
 extern "C" IUIMessageData* HUDData_CreateHUDData_8da10(int a, int b, void* c, void* d);  // 14098da10
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int* s, unsigned int v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
@@ -323,9 +317,9 @@ extern "C" void MenuTopicManager_SkipText(MenuTopicManager*);  // 1405f0820
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
 struct TagScope_14092ac00 {
-    int* tagSlot;  // src: GUESS (medium)
-    int savedTag;  // src: GUESS (medium)
-    TagScope_14092ac00(char* tlsBase /* src: GUESS (medium) */) : tagSlot((int*)(tlsBase + 0x768)), savedTag(*tagSlot) { *tagSlot = 0x46; }
+    unsigned* tagSlot;  // src: GUESS (medium)
+    unsigned savedTag;  // src: GUESS (medium)
+    TagScope_14092ac00(char* tlsBase /* src: GUESS (medium) */) : tagSlot((unsigned*)(tlsBase + 0x768)), savedTag(*tagSlot) { *tagSlot = 0x46; }
     ~TagScope_14092ac00() { *tagSlot = savedTag; }  // restores the previous tag when the scope ends
 };
 }
@@ -335,7 +329,6 @@ struct Opaque_14092b7f0_posBuf;
 namespace {
 struct Provider_14092b7f0;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1420bab98;
 extern "C" float DAT_1420babb0;
@@ -355,16 +348,6 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14173c080(void);
 namespace {
-
-struct TagScope_14092b7f0 {
-    unsigned old;
-    __forceinline TagScope_14092b7f0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14092b7f0() {
-        tls_memContext = old;
-    }
-};
 
 struct GFxValue_14092b7f0 {
     void* pObjectInterface;
@@ -444,8 +427,8 @@ void DialogueMenu::CloseMenu() {
     if (*(void**)&this->depthPriority) {
         DialogueMenu_bMenuFadingOut = 1;
         *(char*)&((PlayerCharacter*)g_pPlayer)->playerFlags.goToJailQueued |= 2;
-        unsigned int* tag = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium) (TLS slot holding the scope tag)
-        TagScope g(tag, 0x46);  // src: GUESS (low) (RAII guard that restores the tag on exit)
+        unsigned int* tag = &tls_memContext;  // src: GUESS (medium) (TLS slot holding the scope tag)
+        AutoMemContext g(MC_UI_SYSTEM);  // src: GUESS (low) (RAII guard that restores the tag on exit)
         UIMessageQueue* msgQueue = g_pUIMessageQueue;  // src: GUESS (medium) (passed as this to UIMessageQueue::AddMessage)
         InterfaceStrings* src = g_pInterfaceStrings;  // src: GUESS (low) (base for +0xa0 message source)
         IUIMessageData* data = HUDData_CreateHUDData_8da10(9, 0, str_Empty_19, nullptr);  // src: GUESS (low) (message payload)
@@ -658,7 +641,7 @@ void DialogueMenu::FadeDone() {
 void DialogueMenu::ShowMenu(BSUIMessageData* eventData /* src: GUESS (low) */) {
     SKD_FN(14092b7f0);
     IMenu* menu /* src: GUESS (medium) */ = (IMenu*)this;
-    TagScope_14092b7f0 tag(0x46);  // src: GUESS (low) RAII tag save/restore around the body
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low) RAII tag save/restore around the body
 
     Provider_14092b7f0 resp;  // src: GUESS (low) GFxValue_14092b7f0 argument pack for SetSpeakerName
 

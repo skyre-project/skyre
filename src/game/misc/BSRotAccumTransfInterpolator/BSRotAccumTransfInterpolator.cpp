@@ -1,5 +1,7 @@
 // BSRotAccumTransfInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSRotAccumTransfInterpolator.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_140f8c360.h"
 #include "types/NiTransformData.h"
 #include "types/BSRotAccumTransfInterpolator.h"
@@ -9,7 +11,6 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include <stdint.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -252,10 +253,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::DeletingDtor(unsigne
 BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::CreateObject_140f8c0b0() {
     SKD_FN(140f8c0b0);
     try {
-        ModuleTlsBlock* tb = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-        int* allocTag = (int*)&tb->memContext;
-        int savedTag = *allocTag;
-        *allocTag = 0x3F;
+        AutoMemContext tag(MC_GB_ANIMATION);
         BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, false);
         BSRotAccumTransfInterpolator* interpolator = rotAccumTransfInterpolator;
         if (rotAccumTransfInterpolator) {
@@ -265,7 +263,6 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::CreateObject_140f8c0
         } else {
             interpolator = nullptr;
         }
-        *allocTag = savedTag;
         return interpolator;
     } catch (...) {
         throw;

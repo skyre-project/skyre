@@ -1,5 +1,7 @@
 // ModelLoader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ModelLoader.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ModelLoader.h"
 #include "types/Struct_14019a5f0.h"
 #include "types/SynchronizedQueueNode.h"
@@ -206,19 +208,6 @@ extern "C" void BSTHashMap_Clear_9acd0(char* table);  // 14019acd0
 extern "C" void BSTHashMap_VisitAndClear(char* self, void* fn, bool freeArr, unsigned long long ignoredKey);  // 140199a40
 extern "C" void EmptyFunction_9cf60(void*, void*);  // 14019cf60
 extern "C" int DAT_14369a278;
-namespace {
-// Sets a TLS slot to a tag for the lifetime of the scope and restores the old value on exit.
-struct TagScope_140195680 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    explicit TagScope_140195680(int v /* src: GUESS (medium) */) {
-        slot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140195680() { *slot = old; }
-};
-}
 namespace {
 // Struct_140195830_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195830_obj {
@@ -697,34 +686,32 @@ long long ModelLoader::Construct_1401952c0() {
     BSReadWriteLock_ctor((unsigned long long)&manager->unk98[0]);  // src: GUESS (low)
     BSReadWriteLock_ctor((unsigned long long)&manager->unkA0[0]);  // src: GUESS (low)
 
-    unsigned* tlsTagPtr = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsTagPtr;  // src: GUESS (medium)
-    *tlsTagPtr = 0x59;
+    AutoMemContext contextScope(MC_GAME_SYSTEM);
 
     long long* jobQueue = 0;  // src: GUESS (medium)
     Struct_1401952c0_queueObj* queueObj = (Struct_1401952c0_queueObj*)MMAlloc(0x40);  // src: GUESS (medium)
     if (queueObj != 0) {
         ((long long*)queueObj)[0] = (long long)vtbl_1417ef530;
         *(long long*)((Struct_1401952c0_queueObj_2*)queueObj)->unk34 = 0;
-        unsigned innerTag = *tlsTagPtr;  // src: GUESS (medium)
-        *tlsTagPtr = 4;
-        queueObj->unk30 = 0;
-        SynchronizedQueueNode* nodeBlock = (SynchronizedQueueNode*)MMAlloc(0x10);  // src: GUESS (low)
-        SynchronizedQueueNode* firstNode = 0;  // src: GUESS (low)
-        if (nodeBlock != 0) {
-            nodeBlock->next = 0;
-            nodeBlock->item = 0;
-            firstNode = nodeBlock;
+        {
+            AutoMemContext tag(MC_CORE_TASK);
+            queueObj->unk30 = 0;
+            SynchronizedQueueNode* nodeBlock = (SynchronizedQueueNode*)MMAlloc(0x10);  // src: GUESS (low)
+            SynchronizedQueueNode* firstNode = 0;  // src: GUESS (low)
+            if (nodeBlock != 0) {
+                nodeBlock->next = 0;
+                nodeBlock->item = 0;
+                firstNode = nodeBlock;
+            }
+            ((Struct_1401952c0_queueObj_b*)queueObj)->head = firstNode;
+            ((Struct_1401952c0_queueObj_b*)queueObj)->tail = firstNode;
+            queueObj->unk18 = 8;
+            ((Struct_1401952c0_queueObj_b*)queueObj)->unk20 = MMAlloc(0xa0);
+            Struct_14019a5f0* poolObj = (Struct_14019a5f0*)MMAlloc(0x18);  // src: GUESS (low) [retyped poolObj -> Struct_14019a5f0: GUESS (confidence: low), read off the code]
+            Struct_14019a5f0* poolPtr = 0;  // src: GUESS (low)
+            if (poolObj != 0) poolPtr = sub_14019a5f0(poolObj, 10);
+            ((Struct_1401952c0_queueObj_b*)queueObj)->unk28 = poolPtr;
         }
-        ((Struct_1401952c0_queueObj_b*)queueObj)->head = firstNode;
-        ((Struct_1401952c0_queueObj_b*)queueObj)->tail = firstNode;
-        queueObj->unk18 = 8;
-        ((Struct_1401952c0_queueObj_b*)queueObj)->unk20 = MMAlloc(0xa0);
-        Struct_14019a5f0* poolObj = (Struct_14019a5f0*)MMAlloc(0x18);  // src: GUESS (low) [retyped poolObj -> Struct_14019a5f0: GUESS (confidence: low), read off the code]
-        Struct_14019a5f0* poolPtr = 0;  // src: GUESS (low)
-        if (poolObj != 0) poolPtr = sub_14019a5f0(poolObj, 10);
-        ((Struct_1401952c0_queueObj_b*)queueObj)->unk28 = poolPtr;
-        *tlsTagPtr = innerTag;
         jobQueue = (long long*)queueObj;
     }
     manager->unkA8 = (SynchronizedQueue*)jobQueue;
@@ -735,13 +722,13 @@ long long ModelLoader::Construct_1401952c0() {
         BSTaskThread_ctor(threadMem);
         ((long long*)threadMem)[0] = (long long)vtbl_1417ef510;
         threadMem->unk68 = 0;
-        unsigned innerTag = *tlsTagPtr;  // src: GUESS (low)
-        *tlsTagPtr = 0x59;
-        long long poolObj = (long long)MMAlloc(0x18);
-        SynchronizedPriorityQueue* threadPool = 0;  // src: GUESS (low)
-        if (poolObj != 0) threadPool = SynchronizedPriorityQueue_NiPointer_IOTask_ctor(poolObj, 6, 10, 8);
-        threadMem->threadPool = (long long)threadPool;
-        *tlsTagPtr = innerTag;
+        {
+            AutoMemContext tag(MC_GAME_SYSTEM);
+            long long poolObj = (long long)MMAlloc(0x18);
+            SynchronizedPriorityQueue* threadPool = 0;  // src: GUESS (low)
+            if (poolObj != 0) threadPool = SynchronizedPriorityQueue_NiPointer_IOTask_ctor(poolObj, 6, 10, 8);
+            threadMem->threadPool = (long long)threadPool;
+        }
         threadObj = (long long*)threadMem;
     }
     manager->backgroundThread = (SynchronizedPriorityQueue*)threadObj;
@@ -760,7 +747,6 @@ long long ModelLoader::Construct_1401952c0() {
         pIOManager->resumeCallback = (void*)sub_140199690;
     }
 
-    *tlsTagPtr = savedTag;
     return (long long)manager;  // src: GUESS (low)
 }
 
@@ -771,7 +757,7 @@ void ModelLoader::Destruct_140195680() {
     SKD_FN(140195680);
     Struct_140195980* self /* src: GUESS (medium) */ = (Struct_140195980*)this;
     {
-        TagScope_140195680 tag(0x59);  // src: GUESS (medium)
+        AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium)
         BSModelDB_OutputCache(0, 2);
         void** subObjA = (void**)self->taskQueue;  // src: GUESS (medium)
         if (subObjA)
@@ -797,7 +783,7 @@ void ModelLoader::Destruct_140195680() {
 void ModelLoader::QueueHead(unsigned* key_src /* src: GUESS (medium) */, s64* head_slot /* src: GUESS (medium) */, unsigned init_flags /* src: GUESS (low) */, QueuedReference* init_arg /* src: GUESS (low) */) {
     SKD_FN(140195830);
     Opaque_140195830_unused_arg* unused_arg /* src: GUESS (low) */ = (Opaque_140195830_unused_arg*)this;
-    TagScope ts(0x53);
+    AutoMemContext ts(MC_FG_MESH);
 
     long long* obj = (long long*)MMAlloc(0x50);  // src: GUESS (high)
     if (obj != 0) {
@@ -883,14 +869,13 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     }
 
     if (!found) {
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x67;
+        unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = MC_GAME_REF;
         char obSlots[8];  // src: GUESS (low)
         bool unusedFlag = false;  // src: GUESS (low)
 
         if ((long long*)ref == (long long*)TESObjectREFR_pPlayerRefr) {
-            *tlsTag = 0x69;
+            tls_memContext = MC_GAME_PLAYER;
             long long* node = (long long*)MemoryManager_Allocate_0b9f0(0x2f0);  // src: GUESS (medium)
             long long* created = model;  // src: GUESS (medium)
             if (node != 0) {
@@ -907,9 +892,9 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
                 model = created;
                 modelHandle = created;
             }
-            *tlsTag = 0x67;
+            tls_memContext = MC_GAME_REF;
         } else if (ref->data.objectReference->formType == '&') {
-            *tlsTag = 0x25;
+            tls_memContext = MC_RENDER_TREES;
             long long* node = (long long*)MemoryManager_Allocate_0b9f0(0x2e0);  // src: GUESS (medium)
             long long* created = model;  // src: GUESS (medium)
             if (node != 0) {
@@ -924,7 +909,7 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
                 model = created;
                 modelHandle = created;
             }
-            *tlsTag = 0x67;
+            tls_memContext = MC_GAME_REF;
         } else if (ref->data.objectReference->formType != '+') {
             long long* node = (long long*)MemoryManager_Allocate_0b9f0(0x2e0);  // src: GUESS (medium)
             long long* created = model;  // src: GUESS (medium)
@@ -938,7 +923,7 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
                 modelHandle = created;
             }
         } else {
-            *tlsTag = 0x68;
+            tls_memContext = MC_GAME_ACTOR;
             long long* node = (long long*)MemoryManager_Allocate_0b9f0(0x2f0);  // src: GUESS (medium)
             long long* created = model;  // src: GUESS (medium)
             if (node != 0) {
@@ -950,7 +935,7 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
                 model = created;
                 modelHandle = created;
             }
-            *tlsTag = 0x67;
+            tls_memContext = MC_GAME_REF;
         }
 
         sub_140199db0((long long)&((Struct_140195980*)this)->queuedRefMap[0], keyBuf, &modelHandle, &obSlots[0]);
@@ -969,7 +954,7 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
             if (sub_14019d8a0(ref) != 0)
                 TESObjectCELL_IncQueuedDistantRefCount((long long)ref->parentCell, ref);
         }
-        *tlsTag = savedTag;
+        tls_memContext = savedTag;
         (void)unusedFlag;
     }
 
@@ -1380,7 +1365,7 @@ long long* ModelLoader::CopyFilenameList(void* srcList__p, void* dstList__p, voi
     Struct_140197260_srcList* srcList /* src: GUESS (medium) */ = (Struct_140197260_srcList*)srcList__p;
     Struct_140197260_dstList* dstList /* src: GUESS (medium) */ = (Struct_140197260_dstList*)dstList__p;
     Opaque_140197260_param_4* param_4 /* src: GUESS (low) */ = (Opaque_140197260_param_4*)param_4__p;
-    TagScope ts(0x59);  // src: GUESS (medium)
+    AutoMemContext ts(MC_GAME_SYSTEM);  // src: GUESS (medium)
 
     if (dstList == 0) {
         dstList = (Struct_140197260_dstList*)MMAlloc(0x10);
@@ -1647,9 +1632,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
         }
 
         if (!hit) {
-            unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-            unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-            *tlsTag = 0x68;
+            AutoMemContext tag(MC_GAME_ACTOR);
             Struct_140195980_newColl* newColl = (Struct_140195980_newColl*)MMAlloc(0x5b8);  // src: GUESS (medium)
             if (newColl != 0) {
                 BSQueuedResourceCollectionBase_ctor_c8380(newColl, ctorFlags, (QueuedFile*)ctorArg);
@@ -1680,7 +1663,6 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
             char inserted = BSScatterTable_Insert_99bc0((long long)mgr + 0x70, modelKey, &collHold, &slotVal);  // src: GUESS (medium)
             if (inserted != 0)
                 QueuedFile_QueueMe(coll);
-            *tlsTag = savedTag;
         }
     }
 

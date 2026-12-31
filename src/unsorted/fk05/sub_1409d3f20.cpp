@@ -1,5 +1,6 @@
 // name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // sub_1409d3f20: unpacks up to 6 variant args from a packed call frame into an output array
+#include "mem_context.h"
 #include <stdint.h>
 struct BGSLocation;
 struct BSScript__IVirtualMachine;
@@ -8,7 +9,6 @@ struct BSScript__Internal__VirtualMachine;
 // Opaque_1409d3f20_f28: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d3f20_f28;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Arr;
@@ -49,17 +49,6 @@ struct Variant {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct Frame {
     char pad0[0x8];
     unsigned f08;
@@ -77,7 +66,7 @@ struct Frame {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1409d3f20(Frame* frame /* src: GUESS (low) */, Arr* output /* src: GUESS (low) */) throw(...) {
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize(output, frame->count);
     SkyrimScript_ConvertHandleToVariant(&frame->f08, frame->f20, (BSScript__Internal__VirtualMachine*)frame->f28, output->data);
     if (frame->count > 1) {

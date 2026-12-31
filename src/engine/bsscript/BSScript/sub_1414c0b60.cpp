@@ -1,5 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::LoadObjects  // src: LE_MAP (?LoadObjects@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@IAA_N@Z, matched by unique string "Unable to load object handle from save game")
 // sub_1414c0b60: loads object handles and objects from save game stream
+#include "mem_context.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/MemoryManager.h"
 #include "types/BSMemStorage.h"
@@ -21,7 +22,6 @@ struct Rec {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
@@ -33,19 +33,6 @@ extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
 extern "C" unsigned char BSTBTree_Insert(void* self, void* a2);  // 1414c8db0
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct SpinLockGuard {
     unsigned* lock;
@@ -90,7 +77,7 @@ struct ScatterEntry {
 }  // namespace
 
 extern "C" bool sub_1414c0b60(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, BSMemStorage* ctx /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */, char* failFlag /* src: GUESS (low) */, Struct_141498fc0* resolver /* src: GUESS (low) */) {
-    TagScope tag(0x16);
+    AutoMemContext tag(MC_VM_OBJECT);
     bool loadOk = true;  // src: GUESS (medium)
     unsigned loopIdx = 0;  // src: GUESS (medium)
     unsigned long long handle = 0;  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // NativeLatentFunction3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeLatentFunction3.h
+#include "mem_context.h"
 #include "types/NativeLatentFunction3.h"
 
 namespace {
@@ -30,7 +31,6 @@ static_assert(sizeof(Struct_140a54760_self) == 0x38, "Struct_140a54760_self layo
 struct Opaque_140a54760_a4;
 extern "C" void* vtbl_1419aeec0[];
 extern "C" void* vtbl_1419aef80[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 namespace {
 struct Slot {
@@ -48,23 +48,22 @@ NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* 
     BSScript_NF_util_NativeFunctionBase_ctor(self, name, cls, false, 3);
     self->vtbl = vtbl_1419aeec0;
     *(void**)&this->stub = stubHandler;
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) TLS alloc-tag slot
     Slot slot;  // src: GUESS (medium) scratch value used to build 8-byte slot contents
     slot.q = 0;
     *(volatile unsigned*)&slot = 5;
-    unsigned oldTag = *tlsTag;  // src: GUESS (high) saved so the scope can restore it
-    *tlsTag = 0x14;
-    self->_retType = slot.q;
-    slot.q = 0;
-    *(volatile unsigned*)&slot = 4;
-    self->params->unk08 = slot.q;
-    slot.q = 0;
-    *(volatile unsigned*)&slot = 4;
-    self->params->unk18 = slot.q;
-    slot.q = 0;
-    *(volatile unsigned*)&slot = 4;
-    self->params->unk28 = slot.q;
-    *tlsTag = oldTag;
+    {
+        AutoMemContext tag(MC_VM_SYSTEM);
+        self->_retType = slot.q;
+        slot.q = 0;
+        *(volatile unsigned*)&slot = 4;
+        self->params->unk08 = slot.q;
+        slot.q = 0;
+        *(volatile unsigned*)&slot = 4;
+        self->params->unk18 = slot.q;
+        slot.q = 0;
+        *(volatile unsigned*)&slot = 4;
+        self->params->unk28 = slot.q;
+    }
     self->vtbl = vtbl_1419aef80;
     self->_retType = 0;
     *(unsigned char*)&this->_isLatent = 1;

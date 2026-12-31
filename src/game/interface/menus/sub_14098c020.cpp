@@ -4,6 +4,7 @@
 // copy the record's transform/colour fields into it, attach it to the renderer's manager
 // (DAT_143230a00+0x30, vtable +0x1a8) and register it (sub_14150c810); then swap the ref-counted result stored
 // at record+0x28 (AddRef new, Release old).
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -72,10 +73,9 @@ struct TagScope {  // alloc-tag scope (tls_memContext +0x768): save, set 0x46, r
 };
 }  // namespace
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-__forceinline TagScope::TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
+__forceinline TagScope::TagScope() : old(tls_memContext) { tls_memContext = MC_UI_SYSTEM; }
 __forceinline TagScope::~TagScope() { tls_memContext = old; }
 }  // namespace
 

@@ -1,5 +1,6 @@
 // BGSCameraShot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCameraShot.h
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSHandleRefObject.h"
 #include "ref_release.h"
@@ -55,21 +56,11 @@ extern "C" char DAT_14182d5a0[];
 extern "C" unsigned int DAT_14219e55c;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESImageSpaceModifiableForm_InitComponent(char* a, char* b);  // 1401e8670
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -191,7 +182,7 @@ bool BGSCameraShot::Load(TESFile* mod) {
     for (unsigned sig = mod->GetCurrentSubRecordType(); sig; sig = mod->GetCurrentSubRecordType()) {
         switch (sig) {
         case 0x44494445: {  // 'EDID'
-            TagScope tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize);
             Opaque_140318ca0_p* p = (Opaque_140318ca0_p*)buf.ptr;
             mod->ReadData(p, 0x200);

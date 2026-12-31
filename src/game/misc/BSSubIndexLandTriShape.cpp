@@ -1,5 +1,6 @@
 // BSSubIndexLandTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSubIndexLandTriShape.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSSubIndexLandTriShape.h"
 #include <windows.h>
@@ -16,22 +17,11 @@ extern "C" void* BSSubIndexTriShape_dtor_f6610(BSSubIndexLandTriShape* p);  // 1
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct BSSubIndexTriShape;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141b50a30[];
 extern "C" void BSSubIndexLandTriShape_CopyTo(char* self, char* a2, void* a3) throw(...);
 extern "C" BSSubIndexTriShape* BSSubIndexTriShape_ctor_f69f0(BSSubIndexTriShape* self);
 // 140ff69f0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct MMInt {
     unsigned int v;
@@ -105,7 +95,7 @@ BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(unsigned int freeFl
 void* BSSubIndexLandTriShape::CreateClone_14158dd30(NiCloningProcess* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(14158dd30);
     BSSubIndexLandTriShape_14158dd30* self = (BSSubIndexLandTriShape_14158dd30*)this;
-    TagScope tag(0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSSubIndexLandTriShape_14158dd30* clone = new BSSubIndexLandTriShape_14158dd30();
     BSSubIndexLandTriShape_CopyTo((char*)self, (char*)clone, cloningProcess);
     if (self->data_178) {

@@ -1,12 +1,13 @@
 // BSStripParticleSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStripParticleSystem.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiParticleSystem.h"
 #include "types/BSStripParticleSystem.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -15,23 +16,12 @@ extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* self);  // 
 extern "C" char DAT_141a60160[];
 extern "C" void NiMeshParticleSystem_ClearParticleList(void* p);  // 140f9ea90
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiCloningProcess;
 extern "C" void* vtbl_141a60160[];
 extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* src, void* dst, NiCloningProcess* a3);
 // 140f99cb0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSStripParticleSystem_140f9fa70 {
     void** vftable;
@@ -54,14 +44,6 @@ struct BSStripParticleSystem_140f9fa70 {
 
 }
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_140f9fbb0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f9fbb0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f9fbb0() { *slot = old; }
-};
-}
 namespace {
 struct TagScope_140f9fcb0 {
     unsigned* slot;
@@ -100,7 +82,7 @@ BSStripParticleSystem* BSStripParticleSystem::DeletingDtor(unsigned int freeFlag
 void* BSStripParticleSystem::CreateClone_140f9fa70(NiCloningProcess* cloningProcess) {
     SKD_FN(140f9fa70);
     NiParticleSystem* particleSystem = (NiParticleSystem*)this;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     BSStripParticleSystem_140f9fa70* obj = new BSStripParticleSystem_140f9fa70();
     NiParticleSystem_CopyMembers(particleSystem, obj, cloningProcess);
     return obj;
@@ -111,8 +93,7 @@ void* BSStripParticleSystem::CreateClone_140f9fa70(NiCloningProcess* cloningProc
 // static
 NiParticleSystem* BSStripParticleSystem::CreateObject() {
     SKD_FN(140f9fbb0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];
-    TagScope_140f9fbb0 tag((unsigned*)&tls->memContext, 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     NiParticleSystem* result = nullptr;
     BSStripParticleSystem* p = (BSStripParticleSystem*)MemoryManager::Instance().Allocate(0x198, 0, false);
     if (p) {

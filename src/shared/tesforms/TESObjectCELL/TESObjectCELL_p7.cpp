@@ -14,7 +14,7 @@ extern "C" void TESWorldSpace_ClearPortalGraph(void*);  // 14030fa00
 // sub_1402cb090 -- under TLS tag 0x1a: release the ref held at (self+0x130)->[0], optionally notifying global DAT_1420d68b0, then free self+0x128 via sub_14030fa00.
 void TESObjectCELL::ClearPortalGraph() {
     SKD_FN(1402cb090);
-    TagScope g(0x1a);
+    AutoMemContext g(MC_RENDER_SYSTEM);
     LOADED_CELL_DATA* lightingRef = this->loadedData;  // src: GUESS (medium) pointer slot holding the ref
     if (lightingRef) {
         Struct_1402bd4b0* ref = lightingRef->portalGraph;  // src: GUESS (medium) ref held at slot [0]

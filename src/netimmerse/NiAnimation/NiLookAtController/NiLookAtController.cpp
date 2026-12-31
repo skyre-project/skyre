@@ -1,5 +1,6 @@
 // NiLookAtController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiLookAtController.h
+#include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBinaryStream.h"
@@ -95,21 +96,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_14331c4a8[];
 struct MemoryManager;
 struct NiTimeController;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a59ff8[];
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);
 // 140ef8230
 namespace {
-
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiLookAtController_140f7f1e0 {
     void* vftable;
@@ -443,7 +433,7 @@ bool NiLookAtController::TargetIsRequiredType() {
 void* NiLookAtController::CreateClone_140f7f1e0(clib::BSTScatterTable* cloningProcess) {
     SKD_FN(140f7f1e0);
     NiLookAtController_140f7f1e0* self = (NiLookAtController_140f7f1e0*)this;
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
 
     NiLookAtController_140f7f1e0* clone = new NiLookAtController_140f7f1e0();
 
@@ -468,7 +458,7 @@ void* NiLookAtController::CreateClone_140f7f1e0(clib::BSTScatterTable* cloningPr
 // static
 NiLookAtController* NiLookAtController::CreateObject() {
     SKD_FN(140f7f540);
-    int* slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* slot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140f7f540 tg(slot);  // src: GUESS (low)
     NiLookAtController* lookAt = (NiLookAtController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
     NiLookAtController* result;  // src: GUESS (medium)

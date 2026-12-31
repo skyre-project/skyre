@@ -1,5 +1,7 @@
 // TESObjectDOOR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectDOOR.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/DoorTeleportData.h"
 #include "ref_handle.h"
@@ -137,14 +139,6 @@ extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned key);  // 140559a10
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 namespace {
 struct SoundHandle {
     int id;
@@ -319,17 +313,6 @@ struct Opaque_140284660_arg3;
 extern "C" void sub_140286180(char* self, int dstIdx, unsigned int removeCount);
 namespace {
 
-struct TagScope_140284c20 {
-    unsigned old;
-    __forceinline TagScope_140284c20(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140284c20() {
-        tls_memContext = old;
-    }
-};
-
 struct Arr {
     TESForm** data;
     uint64_t unk8;
@@ -420,14 +403,13 @@ struct Form2828f0 {
         *(void**)((char*)this + 0x78) = off_141818580;
         *(void**)((char*)this + 0x88) = off_1418185a8;
 
-        unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
-        unsigned oldTag = *tagPtr;  // src: GUESS (medium)
-        *tagPtr = 0x65;
-        if (arrB8.data) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&arrB8.data);
-            arrB8.size = 0;
+        {
+            AutoMemContext tag(MC_GAME_FORMS);
+            if (arrB8.data) {
+                ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&arrB8.data);
+                arrB8.size = 0;
+            }
         }
-        *tagPtr = oldTag;
 
         arrB8.~ArrB8();
         vt88 = vtbl_141815150;
@@ -690,13 +672,11 @@ __forceinline uint32_t FindInArray(const PtrArray* a, void* const& val) {
 // clears its element count at +0xC8.
 void TESObjectDOOR::ClearData() {
     SKD_FN(140282a60);
-    unsigned saved = tls_memContext;  // src: GUESS (medium) (restored at end, previous allocation tag)
-    tls_memContext = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     if (this->randomTeleports.data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->randomTeleports);
         this->randomTeleports.size = 0;
     }
-    tls_memContext = saved;
 }
 
 // sub_140282ae0  name: TESObjectDOOR::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -707,9 +687,7 @@ void TESObjectDOOR::ClearData() {
 // SNAM (+0x98) and TNAM (append dword to the BSTArray of qwords at +0xb8). Returns true when loaded.
 bool TESObjectDOOR::Load(TESFile* mod) {
     SKD_FN(140282ae0);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) global alloc-tag slot
-    unsigned prevTag = *tagSlot;  // src: GUESS (medium) saved alloc tag, restored on exit
-    *tagSlot = 0x65;
+    AutoMemContext contextScope(MC_GAME_FORMS);
     bool ok;  // src: GUESS (high) return value
     if ((unsigned char)mod->TESFile::GetTESForm() != 0x1d) {
         ok = false;
@@ -721,14 +699,14 @@ bool TESObjectDOOR::Load(TESFile* mod) {
             do {
                 switch (tag) {
                 case 0x44494445: {  // EDID
-                    unsigned edidPrevTag = *tagSlot;  // src: GUESS (medium) saved alloc tag around EDID read
-                    *tagSlot = 0x65;
                     {
-                        Scrap s(mod->actualChunkSize);  // src: GUESS (medium) scratch buffer for the EDID string
-                        mod->ReadData(s.p, 0x200);
-                        this->SetFormEditorID((const char*)(s.p));
+                        AutoMemContext tag(MC_GAME_FORMS);
+                        {
+                            Scrap s(mod->actualChunkSize);  // src: GUESS (medium) scratch buffer for the EDID string
+                            mod->ReadData(s.p, 0x200);
+                            this->SetFormEditorID((const char*)(s.p));
+                        }
                     }
-                    *tagSlot = edidPrevTag;
                     break;
                 }
                 case 0x444e424f:  // OBND
@@ -803,7 +781,6 @@ bool TESObjectDOOR::Load(TESFile* mod) {
         }
         ok = true;
     }
-    *tagSlot = prevTag;
     return ok;
 }
 
@@ -811,8 +788,7 @@ bool TESObjectDOOR::Load(TESFile* mod) {
 // sub_140282ea0: TLS-tagged teardown of self (flags/array at +0xB8/+0xC8, members at +0x98/+0xA0/+0xA8), then finalize via sub_1401e60b0.
 long long TESObjectDOOR::InitItemImpl_140282ea0() {
     SKD_FN(140282ea0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag(&tls->memContext, 0x65);  // TLS tag held for the whole teardown; src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_FORMS);  // TLS tag held for the whole teardown; src: GUESS (medium)
     long long result = this->formFlags >> 3;  // src: GUESS (medium)
     if (!((unsigned char)(this->formFlags >> 3) & 1)) {
         BGSDestructibleObjectForm_ResolveDestructionStages((char*)&(*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)), (char*)this);
@@ -1096,10 +1072,8 @@ void TESObjectDOOR::HandleOpen_140283f00(TESObjectREFR* target /* src: GUESS (me
 // sub_1402848f0: TLS-tagged lookup/create of a per-object entry (returns a1-derived slot pointer a2-keyed).
 void* TESObjectDOOR::Clone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(1402848f0);
-    unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     // TLS tag 0x67 is held for the duration of this call and restored on exit
-    TagScope ts(&tlsBlock->memContext, 0x67);
+    AutoMemContext ts(MC_GAME_REF);
 
     BSFadeNode* entry = (BSFadeNode*)TESBoundObject_Clone3D_77e00((char*)this, (char*)ref);  // src: GUESS (medium)
     if (entry) {
@@ -1255,9 +1229,9 @@ TESObjectDOOR* TESObjectDOOR::DeletingDtor(unsigned int flags /* src: GUESS (med
     (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = TESObjectDOOR_vftable_BGSOpenCloseForm;
 
     // Swap the TLS allocation tag to 0x65 while the first handle release runs.
-    unsigned* tlsSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsSlot;  // src: GUESS (low)
-    *tlsSlot = 0x65;
+    *tlsSlot = MC_GAME_FORMS;
     Struct_140285820_tnamHandles* tnamHandles = (Struct_140285820_tnamHandles*)&this->randomTeleports;  // src: GUESS (medium) (TNAM handle array per header comment)
     if (tnamHandles->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tnamHandles);
@@ -1364,7 +1338,7 @@ char TESObjectDOOR::CanActorOpenDoor(Actor* actor /* src: GUESS (low) */, void* 
 // Reconstructs sub_140284c20: removes form a2 from the BSTArray at a1 + 0xB8
 void TESObjectDOOR::RemoveLinkedRef(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(140284c20);
-    TagScope_140284c20 scope(0x65);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
     if (!form)
         return;
     uint8_t formType = *((uint8_t*)form + 0x1A);  // src: GUESS (high)

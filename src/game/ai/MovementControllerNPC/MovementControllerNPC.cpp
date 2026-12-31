@@ -1,5 +1,7 @@
 // MovementControllerNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementControllerNPC.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/IMovementSetTweener.h"
 #include "types/MovementPlannerAgentDirectControl.h"
 #include "types/BSPathingStreamRead.h"
@@ -360,7 +362,6 @@ struct Ent {
     ~Ent() {}
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_143350a10[];
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_14324f0b8[];
@@ -370,11 +371,6 @@ extern "C" char DAT_143350a40[];
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder /* src: GUESS (low) */);  // 140ce0ed0
 extern "C" void MovementControllerAI_Init();  // 141213170
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct LockGuard {
     void* lock;  // src: GUESS (low)
@@ -659,18 +655,6 @@ extern "C" long long DAT_143242370;
 extern "C" long long DAT_143242338;
 extern "C" long long DAT_143242340;
 extern "C" char DAT_143350F88[];
-namespace {
-struct TagScope_140796550 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140796550() {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = 0x50;
-    }
-    ~TagScope_140796550() { *slot = old; }
-};
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" void* MovementControllerNPC_DoSetAnimationDriven(MovementControllerNPC* self);  // 140798500
 extern "C" void* DAT_143242348;
@@ -687,52 +671,7 @@ struct TagScope_1407967d0 {
 }
 extern "C" char DAT_143350980[];
 // module TLS +0x768
-namespace {
-struct TagScope796940 {
-    unsigned old;
-    TagScope796940(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope796940() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
-struct TagScope_1407969f0 {
-    unsigned old;
-    __forceinline TagScope_1407969f0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1407969f0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" uintptr_t DAT_143242380;
-namespace {
-struct TagScope_140796ad0 {
-    unsigned old;
-    __forceinline TagScope_140796ad0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140796ad0() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
-struct TagScope_140796b50 {
-    unsigned old;
-    __forceinline TagScope_140796b50(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140796b50() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" char DAT_143350f88[];
 extern "C" char MovementControllerNPC_DoSetMotionDrivenFlight(MovementControllerNPC* self);  // 1407984d0
 extern "C" unsigned char MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(MovementControllerNPC* self);  // 1407986b0
@@ -750,19 +689,6 @@ extern "C" unsigned int PathingStreamLoadGame_GetDynamicDataVersionNumber(void* 
 extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dac80(BGSLoadGameBuffer* self, int a2, void* a3, void* a4, void** outSlot, bool a6);  // 1407dac80
 extern "C" void* MovementMessagePlayIdle_ctor_1a790(void* a1);  // 14121a790
 namespace {
-
-struct TagScope_1407972f0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1407972f0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1407972f0() {
-        *slot = old;
-    }
-};
 
 struct StreamGuard {
     void* vftable;
@@ -1136,7 +1062,7 @@ MovementControllerNPC* MovementControllerNPC::Construct(unsigned formId /* src: 
 // Sets TLS tag 0x50, runs vtable-driven slot init for a1, locks a1+0x150 and clears the ref array at a1+0x158.
 void MovementControllerNPC::Init() {
     SKD_FN(140795120);
-    TagScope ts(0x50);
+    AutoMemContext ts(MC_NM_MOVEMENT);
 
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(MovementManager_CurrentMovementStateInterfaceName)) {
         Opaque_140795120_ctrlObj* ctrlObj = (Opaque_140795120_ctrlObj*)*(void**)&this->actorPtr;  // src: GUESS (low)
@@ -1617,7 +1543,7 @@ void MovementControllerNPC::OnMoveToNotHigh() {
 long long MovementControllerNPC::Unk_04_140796550() {
     SKD_FN(140796550);
     MovementControllerNPC* subObj /* src: GUESS (low) */ = this;
-    TagScope_140796550 ts;
+    AutoMemContext ts(MC_NM_MOVEMENT);
     long long result = 0;
     if (((char*)&subObj->unk0A0)[1]) {
         if (((char*)&subObj->unk098)[4]) {
@@ -1683,10 +1609,10 @@ void* MovementControllerNPC::Unk_03_140796760() {
     MovementControllerNPC* self /* src: GUESS (medium) */ = this;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) TLS block pointer
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
-    unsigned* slot = &tls[idx]->memContext;  // src: GUESS (medium) scope tag slot
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) scope tag slot
     void* result = tls[idx];  // src: GUESS (low) default return value
     unsigned old = *slot;  // src: GUESS (medium) saved scope tag
-    *slot = 0x50;
+    *slot = MC_NM_MOVEMENT;
     try {
         // self is the IMovementMotionDrivenControl subobject (base + 0x128)
         if (((char*)&self->unk0A0)[1] != 0)
@@ -1704,7 +1630,7 @@ void* MovementControllerNPC::Unk_03_140796760() {
 void MovementControllerNPC::QCurrentState() {
     SKD_FN(1407967d0);
     MovementControllerNPC* motionDriven /* src: GUESS (medium) */ = this;
-    TagScope_1407967d0 tagScope((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium)
+    TagScope_1407967d0 tagScope(&tls_memContext);  // src: GUESS (medium)
     MovementControllerNPC* self = (MovementControllerNPC*)((char*)motionDriven - 0x128);  // src: GUESS (high)
     if (((char*)&motionDriven->unk0A0)[1]) {
         if (((char*)&motionDriven->unk098)[5]) {
@@ -1724,7 +1650,7 @@ void MovementControllerNPC::QCurrentState() {
 // Sets module-TLS tag to 0x50 for the duration; if flag at +0x1C5 is set, clears it and runs vtable dispatch chain.
 void MovementControllerNPC::SetAIDriven() {
     SKD_FN(140796940);
-    TagScope796940 scope(0x50);
+    AutoMemContext scope(MC_NM_MOVEMENT);
     if (this->controlsDriven) {
         this->controlsDriven = 0;
         IMovementSetGoal* helper = (IMovementSetGoal*)(*(void* (**)(void*, void*))(*(char**)this + 0x18))(this, IMovementSetGoal_TypeString);  // src: GUESS (low)
@@ -1740,7 +1666,7 @@ void MovementControllerNPC::SetAIDriven() {
 // sub_1407969f0: mark +0x1C5 flag and notify virtual listeners under TLS alloc tag 0x50
 void MovementControllerNPC::SetControlsDriven() {
     SKD_FN(1407969f0);
-    TagScope_1407969f0 scope(0x50);  // src: GUESS (medium)
+    AutoMemContext scope(MC_NM_MOVEMENT);  // src: GUESS (medium)
     if (*(unsigned char*)&this->controlsDriven != 1) {
         *(unsigned char*)&this->controlsDriven = 1;
         IMovementSetGoal* listener = (IMovementSetGoal*)((void* (*)(char*, void*))(*(const MovementControllerNPC_vtbl**)this)->GetInterface_3)((char*)this, IMovementSetGoal_TypeString);  // src: GUESS (low)
@@ -1759,7 +1685,7 @@ void MovementControllerNPC::SetControlsDriven() {
 // sub_140796ad0: check sub_141214580 against DAT_143242380 and set state +0x1C0 to 6
 void MovementControllerNPC::SetNodeFollowing() {
     SKD_FN(140796ad0);
-    TagScope_140796ad0 scope(0x50);  // src: GUESS (medium) -- RAII swap of the TLS alloc tag around the check
+    AutoMemContext scope(MC_NM_MOVEMENT);  // src: GUESS (medium) -- RAII swap of the TLS alloc tag around the check
     if (((unsigned char (*)(MovementControllerAI* ai /* src: GUESS (low) */, uintptr_t expected /* src: GUESS (low) */))MovementControllerAI_ActivateSet)((MovementControllerAI*)this, ActiveSetForNodeFollowingActorDe_pInstance)) {
         this->movementType = 6;
     }
@@ -1769,7 +1695,7 @@ void MovementControllerNPC::SetNodeFollowing() {
 // sub_140796b50: update +0x1C4 flag and notify +0x128 sub-object under TLS alloc tag 0x50
 void MovementControllerNPC::SetFlying(char driven /* src: GUESS (medium) */) {
     SKD_FN(140796b50);
-    TagScope_140796b50 scope(0x50);
+    AutoMemContext scope(MC_NM_MOVEMENT);
     // 0x1C4 is the flag byte; only notify when it actually changes
     if (driven != (char)this->flying) {
         this->flying = driven;
@@ -1785,7 +1711,7 @@ void MovementControllerNPC::SetFlying(char driven /* src: GUESS (medium) */) {
 // sub_1407972f0: loads state from stream, dispatches state handlers, and updates refcounted member
 void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (low) */) {
     SKD_FN(1407972f0);
-    TagScope_1407972f0 tag(0x50);  // src: GUESS (medium) (TLS tag for this handler)
+    AutoMemContext tag(MC_NM_MOVEMENT);  // src: GUESS (medium) (TLS tag for this handler)
     StreamGuard stream((char*)buffer);  // src: GUESS (medium) (stream reader over buffer)
 
     sub_14079b0c0(&stream, &this->messagesA);

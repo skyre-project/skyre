@@ -1,5 +1,6 @@
 // name: hkRagdollConstraintCinfo::CloneData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
 // sub_1410b8d40: populates a 0x180-byte Havok constraint data instance from a1+8 with scaling and motor cloning
+#include "mem_context.h"
 #include "types/hkRagdollConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpConstraintMotor.h"
@@ -75,7 +76,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_141b5be28;
 
@@ -89,16 +89,6 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObj180 {
     char pad[0x180];
@@ -117,7 +107,7 @@ struct HkObj180 {
 }
 
 extern "C" void sub_1410b8d40(hkRagdollConstraintCinfo* cinfoIn /* src: GUESS (medium) */, Struct_1410b8d40_a2* dataOut /* src: GUESS (medium) */, Struct_1410b8d40_a3* cloneOpts /* src: GUESS (medium) */) {
-    TagScope tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     Struct_1410b8d40_src* src = (Struct_1410b8d40_src*)cinfoIn->unk08;
     if (!dataOut) {
         dataOut = (Struct_1410b8d40_a2*)(new HkObj180());

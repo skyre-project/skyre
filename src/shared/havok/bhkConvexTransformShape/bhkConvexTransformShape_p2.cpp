@@ -1,6 +1,7 @@
 // bhkConvexTransformShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexTransformShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkConvexTransformShape.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
@@ -45,16 +46,10 @@ struct Struct_1410ad080_shapeData {
 static_assert(sizeof(Struct_1410ad080_shapeData) == 0x28, "Struct_1410ad080_shapeData layout");
 }
 struct RefObj;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkpConvexTransformShape* hkpConvexTransformShape_ctor(void* self, void* convexShape, void* transform, int flag);  // 140b41880
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct HkObj {
     char pad[0x80];
@@ -80,7 +75,7 @@ struct HkObj {
 // sub_1410ad080: construct 0x80-byte Havok object, invoke vfuncs +0x128 and +0x188, and update +0x20
 void bhkConvexTransformShape::CreateHavokShape(char* initData /* src: GUESS (low) */) {
     SKD_FN(1410ad080);
-    TagScope scope(0x35);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (medium)
 
     Opaque_1410ad080_raw* raw = (Opaque_1410ad080_raw*)HkObj::operator new(0x80);  // src: GUESS (high)
     RefObj* obj = (RefObj*)hkpConvexTransformShape_ctor(raw, ((Struct_1410ad080_init*)initData)->childShape, ((Struct_1410ad080_init*)initData)->transform, 1);  // src: GUESS (high)

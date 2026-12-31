@@ -1,5 +1,7 @@
 // NiFloatInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatInterpolator.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -35,10 +37,10 @@ namespace {
 struct TagScope {
     char* p;  // src: GUESS (low) TLS thread-data block
     unsigned old;  // src: GUESS (low) saved tag value
-    TagScope() : p(((char**)__readgsqword(0x58))[g_tls_index]), old(((ModuleTls*)p)->memContext) {
-        ((ModuleTls*)p)->memContext = 0x3F;
+    TagScope() : p(((char**)__readgsqword(0x58))[g_tls_index]), old(tls_memContext) {
+        tls_memContext = MC_GB_ANIMATION;
     }
-    ~TagScope() { ((ModuleTls*)p)->memContext = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
@@ -69,16 +71,7 @@ struct MemoryManager;
 struct NiKeyBasedInterpolator_140f61a70;
 extern "C" NiKeyBasedInterpolator_140f61a70* NiKeyBasedInterpolator_ctor(NiKeyBasedInterpolator_140f61a70* self);
 extern "C" char vtbl_141a53598[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope_140f61a70 {
-    unsigned old;
-    TagScope_140f61a70(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f61a70() { tls_memContext = old; }
-};
 // Mirrors NiFloatInterpolator (0x30 bytes); fields named per types/NiFloatInterpolator.h.
 struct Obj {
     void* __vftable;  // src: GUESS (low)
@@ -366,6 +359,6 @@ unsigned int NiFloatInterpolator::GetKeyStride_140f61840() {
 // static
 void* NiFloatInterpolator::Create() {
     SKD_FN(140f61a70);
-    TagScope_140f61a70 g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }

@@ -4,6 +4,7 @@
 // sub_14019e980: rebuild a singly-linked node list (+0x20 head, +0x18 count) keeping only the
 // nodes that appear in a scratch copy of the owner's pointer array, freeing the others.
 // Runs under the TLS alloc-tag scope (tag 4); the scratch copy is a scrap-array guard.
+#include "mem_context.h"
 #include "types/Struct_14019c840.h"
 
 namespace {
@@ -15,7 +16,6 @@ struct Struct_14019e980_unk00 {
 };
 static_assert(sizeof(Struct_14019e980_unk00) == 0x30, "Struct_14019e980_unk00 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 // MemoryManager::Allocate
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -34,7 +34,7 @@ struct Scrap {
 extern "C" unsigned sub_14019e980(Struct_14019c840* self) {
     unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned old = *slot;  // src: GUESS (medium) (saved tag to restore)
-    *slot = 4;
+    *slot = MC_CORE_TASK;
     unsigned count = 2 * *(unsigned int*)((Struct_14019e980_unk00*)self->unk00)->threadCount;  // src: GUESS (medium) (scratch element count)
     unsigned long long bytes = (unsigned long long)count << 3;  // src: GUESS (medium) (scratch size in bytes)
     {

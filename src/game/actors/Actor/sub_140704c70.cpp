@@ -6,6 +6,7 @@
 //   per-frame timers on HI, bleedout handling, combat/alarm checks against the player, then the
 //   current package's procedure dispatch: procedure id = table DAT_1420b7dc0[pkg+0xd8][stage]
 //   (0..0x36) -> one sub-procedure per id; afterwards end-of-procedure / dialogue follow-ups.
+#include "mem_context.h"
 #include "types/TESActorBase.h"
 #include "types/BSHandleRefObject.h"
 #include "slot_call.h"
@@ -344,7 +345,6 @@ extern "C" char DAT_1420a0010[];  // setting float
 extern "C" char DAT_14219e55c[];  // invalid ref handle
 extern "C" Pathing* DAT_1431df208;  // pathing singleton (holds a pointer)
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" float AIProcess_GetEssentialDownTimer(char* a);  // 1406e9690
 extern "C" float AIProcess_ModEssentialDownTimer(char* a);  // 1406e9670
@@ -533,15 +533,6 @@ __forceinline void refRelease(char* r) {
     }
 }
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-
 struct alignas(16) Tmp30 {
     char raw[0x30];
 };
@@ -552,7 +543,7 @@ __forceinline bool bit(unsigned v, int b) { return ((v >> b) & 1) != 0; }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140704c70(char* self, Actor* actor) {
-    TagScope tag(0x70);
+    AutoMemContext tag(MC_AI_HIGH);
     *(float*)fSpecialIdleTime = ((Struct_140704c70_DAT_1420b7098*)Setting_fSpecialIdlePickTime_Animation)->settingValue;
     if (AIProcess_GetEssentialDownTimer(self) > 0.0f && (actor->actorState1.lifeState & 0x1e00000) != 0xe00000)
         AIProcess_ModEssentialDownTimer(self);

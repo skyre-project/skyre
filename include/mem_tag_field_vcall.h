@@ -1,5 +1,6 @@
 // mem_tag_field_vcall.h -- helpers shared by the bsa6 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include <stddef.h>
 #include <intrin.h>
 
@@ -11,15 +12,6 @@
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
-
-namespace {
-struct TagScope {
-  unsigned old;
-  TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  ~TagScope() { tls_memContext = old; }
-};
-}
 
 // per-call EH wrapper: reproduces retail -2 EH frame + a nop after each call (compile -EHs)
 #define T_(x) try { x; } catch (...) { throw; }

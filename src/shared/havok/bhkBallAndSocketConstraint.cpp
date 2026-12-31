@@ -1,5 +1,6 @@
 // bhkBallAndSocketConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBallAndSocketConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/bhkBallAndSocketConstraint.h"
@@ -11,7 +12,6 @@
 #include "types/ScrapHeap.h"
 #include <stdint.h>
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -79,18 +79,7 @@ struct TagScope_1410b5e10 {
     __forceinline ~TagScope_1410b5e10() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // 140cde250: MemoryManager::GetThreadScrapHeap
-namespace {
-struct TagScope_1410b61a0 {
-    unsigned old;
-    __forceinline TagScope_1410b61a0(unsigned tagId /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tagId;
-    }
-    __forceinline ~TagScope_1410b61a0() { tls_memContext = old; }
-};
-}
 extern "C" char vtbl_141864f78[];
 extern "C" char vtbl_141a8a0c0[];
 
@@ -121,7 +110,7 @@ void** bhkBallAndSocketConstraint::DeletingDtor_1410b5dd0(long long unusedArg /*
 // sub_1410b5ee0: TLS-tagged alloc of bhkBallAndSocketConstraint, init, call sub_141091ca0, return object.
 void** bhkBallAndSocketConstraint::CreateRefObject(void* context /* src: GUESS (low) */) {
     SKD_FN(1410b5ee0);
-    int* tlsTag = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (medium)
     void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
@@ -167,12 +156,6 @@ bhkSerializable* bhkBallAndSocketConstraint::GetCinfo(bool* isNull /* src: GUESS
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b60d0 {
-    unsigned int previous;
-    explicit AllocTagScope1410b60d0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410b60d0() { tls_memContext = previous; }
-};
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410b60d0 {
     char unk00;
@@ -188,7 +171,7 @@ struct ScrapElem1410b60d0 : ScrapVtbl1410b60d0, ScrapElemTail1410b60d0 {};
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkBallAndSocketConstraint::KillCinfo(bool doRelease /* src: GUESS (medium) */) {
     SKD_FN(1410b60d0);
-    AllocTagScope1410b60d0 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (doRelease) {
         ScrapElemTail1410b60d0* serializable = (ScrapElemTail1410b60d0*)this->serializable;
         if (serializable) {
@@ -205,8 +188,7 @@ void bhkBallAndSocketConstraint::KillCinfo(bool doRelease /* src: GUESS (medium)
 // static
 bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b5e10() {
     SKD_FN(1410b5e10);
-    ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    TagScope_1410b5e10 tagScope((int*)&tlsArray[g_tls_index]->memContext);  // src: GUESS (medium)
+    TagScope_1410b5e10 tagScope((int*)&tls_memContext);  // src: GUESS (medium)
     bhkConstraint* constraint = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (constraint) {
         constraint->Construct();  // src: GUESS (low)
@@ -224,12 +206,6 @@ bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b5e10() {
 
 #include "game_heap_new.h"
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b61a0 {
-    unsigned int previous;
-    explicit AllocTagScope1410b61a0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410b61a0() { tls_memContext = previous; }
-};
 struct New1410b61a0 : GameHeapObject {
     char bytes[0x20];
     New1410b61a0() {
@@ -252,6 +228,6 @@ struct New1410b61a0 : GameHeapObject {
 // body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b61a0() {
     SKD_FN(1410b61a0);
-    AllocTagScope1410b61a0 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     return (bhkBallAndSocketConstraint*)(new New1410b61a0);
 }

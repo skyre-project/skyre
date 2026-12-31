@@ -1,5 +1,6 @@
 // BGSAttachTechniques: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAttachTechniques.h
+#include "mem_context.h"
 #include "types/BGSAttachTechniques.h"
 #include "types/NiNode.h"
 #include "types/BSFadeNode.h"
@@ -25,15 +26,6 @@ struct Struct_1401f6170_attachedInfo {
 static_assert(sizeof(Struct_1401f6170_attachedInfo) == 0x128, "Struct_1401f6170_attachedInfo layout");
 }
 // the thread's current memory tag; the variable sits at TLS offset 0x768
-extern "C" __declspec(thread) unsigned int tls_memContext;
-namespace {
-// sets the thread's memory tag for a scope and restores the saved tag on exit
-struct TagScope1401f6170 {
-    unsigned int savedTag;
-    explicit TagScope1401f6170(unsigned int tag) : savedTag(tls_memContext) { tls_memContext = tag; }
-    ~TagScope1401f6170() { tls_memContext = savedTag; }
-};
-}
 typedef long long (*VFq)(void*);
 typedef void (*VFx)(void*, void*, int);
 extern "C" bool BGSAttachTechniquesUtil_ProcessAttachTechniques(RefAttachTechniqueInput*, void*) throw(...);
@@ -63,7 +55,7 @@ static __forceinline void Notify(void* p, bool v) { ShadowSceneNode_RemoveObject
 unsigned char BGSAttachTechniques::AttachItem(BSAttachTechniques__AttachTechniqueInput* self) {
     SKD_FN(1401f6170);
     if (self->attachedArt != nullptr) {
-        TagScope1401f6170 tag(0x5f);
+        AutoMemContext tag(MC_GAME_EFFECTS);
         Fn23 fn;  // src: GUESS (low) scope object with a vtable override
         fn.vt = vtbl_1417fc950;
         BGSAttachTechniquesUtil_ProcessAttachTechniques((RefAttachTechniqueInput*)self, &fn);

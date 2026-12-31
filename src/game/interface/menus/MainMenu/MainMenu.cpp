@@ -1,5 +1,6 @@
 // MainMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MainMenu.h
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/BSScaleformExternalTexture.h"
 #include "types/IMessageBoxCallback.h"
@@ -598,22 +599,10 @@ static_assert(sizeof(Struct_140958de0_DAT_143258220) == 0x18, "Struct_140958de0_
 }
 struct UISaveLoadManager_140958de0;
 struct Provider_140958de0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1420ae3f0;
 extern "C" unsigned char sub_140623410(void* a);
 // 1415a7fc4
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct GFxVal {
     void* obj;
@@ -1452,7 +1441,7 @@ LABEL_8:
 // static
 void MainMenu::CONTINUE() {
     SKD_FN(140958de0);
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     if ((*(char**)&pMainMenu_G) && !sub_140623410((*(char**)&pSaveLoadManager))) {
         ((bool (*)(void*))UISaveLoadManager_PerformSaveValidityChecks)((*(UISaveLoadManager_140958de0**)&UISaveLoadManager_pInstance));
         if (((bool (*)())UISaveLoadManager_PerformSaveValidityChecks)()) {

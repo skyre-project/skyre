@@ -1,5 +1,7 @@
 // name: ScriptEventSource::DispatchAndUnregister  // src: GUESS (confidence: low) (looks up key in self+0x20 map, dispatches to target, erases key via BSTHashMap::erase, then releases)
 // sub_1409aea20: TLS-tagged lookup via sub_1409b16c0, dispatch via sub_1409b2430/sub_1409b2150, refcount release of out-object.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/SkyrimScript__Internal__CallbackList.h"
 #include "types/BSAnimationGraphEvent.h"
 #include <intrin.h>
@@ -34,20 +36,6 @@ extern "C" long long SkyrimScript_Internal_CallbackList_RemoveEvent(SkyrimScript
 extern "C" long long BSTHashMap_erase(void* self, BSAnimationGraphEvent* keyPtr);  // 1409b2150
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
 
 extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low) */, BSAnimationGraphEvent* key /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */) {
     long long out = 0;  // src: GUESS (medium) out-param of sub_1409b16c0
@@ -57,7 +45,7 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
     target = (SkyrimScript__Internal__CallbackList*)out;
     result = found;
     if (found && target) {
-        TagScope tagGuard(0x14);  // holds TLS tag 0x14 for the dispatch (src: GUESS (low))
+        AutoMemContext tagGuard(MC_VM_SYSTEM);  // holds TLS tag 0x14 for the dispatch (src: GUESS (low))
         result = SkyrimScript_Internal_CallbackList_RemoveEvent(target, ctx);
         if (!target->pendingLatentReturns.size) {
             result = target->registeredHandles.capacity;

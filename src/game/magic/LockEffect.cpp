@@ -1,5 +1,6 @@
 // LockEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LockEffect.h
+#include "mem_context.h"
 #include "types/REFR_LOCK.h"
 #include "types/ActiveEffect.h"
 #include "types/LockEffect.h"
@@ -7,7 +8,6 @@
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include "types/MagicTarget.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -78,9 +78,7 @@ LockEffect* LockEffect::DeletingDtor(unsigned int flags) {
 // static
 LockEffect* LockEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */ /* src: GUESS (low) */, MagicItem* apSpell /* name src: FO4_PDB */ /* src: GUESS (low) */, long long apEffect /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1405c9d30);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (low) (per-thread block)
-    TagScope tag((unsigned*)&tlsBase->memContext);  // sets thread tag 0x5F for the scope
+    TagScope tag((unsigned*)&tls_memContext);  // sets thread tag 0x5F for the scope
     ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90ULL, 0u, false);  // src: GUESS (medium) (LockEffect instance)
     if (obj) {
         obj->Construct(apCaster, apSpell, (void*)apEffect);  // construct the effect in place

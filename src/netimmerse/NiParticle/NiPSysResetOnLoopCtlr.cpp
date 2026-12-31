@@ -1,5 +1,6 @@
 // NiPSysResetOnLoopCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysResetOnLoopCtlr.h
+#include "mem_context.h"
 #include "types/NiTimeController.h"
 #include "types/NiPSysResetOnLoopCtlr.h"
 #include "types/NiObjectNET.h"
@@ -37,21 +38,10 @@ struct MemoryManager;
 struct NiTimeController;
 // Opaque_140fb81d0_cloneCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb81d0_cloneCtx;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a66800[];
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);
 // 140ef8230
 namespace {
-
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) saved allocation tag
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysResetOnLoopCtlr_140fb81d0 {
     void* vftable;
@@ -73,14 +63,6 @@ struct NiPSysResetOnLoopCtlr_140fb81d0 {
 
 }
 // 140cde250
-namespace {
-struct TagScope_140fb8310 {
-    unsigned old;
-    TagScope_140fb8310(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140fb8310() { tls_memContext = old; }
-};
-}
-
 // sub_140fb83d0  name: NiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr  // src: FO4_PDB (NiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr, name bridge: our GUESS name, sim 0.91, call graph consistent)
 // sub_140fb83d0: NiPSysResetOnLoopCtlr constructor (base ctor, set float +0x48 = -FLT_MAX, set vptr, return this)
 NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr::Construct() {
@@ -170,7 +152,7 @@ void* NiPSysResetOnLoopCtlr::CreateClone_140fb81d0(void* cloneCtx__p) {
     SKD_FN(140fb81d0);
     NiTimeController* src /* src: GUESS (medium) */ = (NiTimeController*)this;
     Opaque_140fb81d0_cloneCtx* cloneCtx /* src: GUESS (medium) */ = (Opaque_140fb81d0_cloneCtx*)cloneCtx__p;
-    TagScope scope(0x42);  // src: GUESS (medium) RAII tag around allocation and copy
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium) RAII tag around allocation and copy
     NiPSysResetOnLoopCtlr_140fb81d0* obj = new NiPSysResetOnLoopCtlr_140fb81d0();  // src: GUESS (high) new clone instance
     src->CopyMembers((NiTimeController*)obj, (clib::BSTScatterTable*)cloneCtx);
     return obj;
@@ -183,7 +165,7 @@ void* NiPSysResetOnLoopCtlr::CreateClone_140fb81d0(void* cloneCtx__p) {
 NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr::CreateObject() {
     SKD_FN(140fb8310);
     try {
-        TagScope_140fb8310 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysResetOnLoopCtlr* particle = (NiPSysResetOnLoopCtlr*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (particle) {
             particle->NiTimeController::Construct();  // src: GUESS (low)

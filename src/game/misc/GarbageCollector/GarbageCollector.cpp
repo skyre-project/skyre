@@ -1,5 +1,6 @@
 // GarbageCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GarbageCollector.h
+#include "mem_context.h"
 #include "types/_enums.h"
 #include "tls_block.h"
 #include "extra_data_types.h"
@@ -87,15 +88,8 @@ __forceinline bool test_bit(unsigned v, int shift) {
 }
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 // Takes the model away, unless another thread is busy with the reference right now.
 __forceinline void RemoveModel(TESObjectREFR* reference) {
@@ -193,7 +187,7 @@ __forceinline void DeleteLater(GarbageCollector* collector, TESObjectREFR* refer
 // locals: src: GUESS (confidence: high) (named from their use)
 void GarbageCollector::Add(TESObjectREFR* reference /* src: GUESS (high) */, bool removeFromCell /* src: GUESS (high) */) {
     SKD_FN(14064dab0);
-    MemoryTag tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     refhandle::ReferencePointer hold;
     hold.Set(reference);
     if (!reference || !reference->formID) return;

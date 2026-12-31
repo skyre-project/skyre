@@ -1,5 +1,6 @@
 // BGSAutoWater: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAutoWater.h
+#include "mem_context.h"
 #include "types/BSMultiBoundShape.h"
 #include "ref_release.h"
 #include "types/LandTextureLayerData.h"
@@ -96,18 +97,6 @@ extern "C" void BSTArray_ClearReleasingRefs(char* arr, char a2);  // 1405228d0
 extern "C" int DAT_142079eb0;
 extern "C" TES* DAT_1432303b8;
 extern "C" TESWaterSystem* DAT_1421a05e8;  // class: TESWaterSystem (te: singleton (methods retail calls on it))
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1418000e0[];
@@ -349,25 +338,12 @@ struct LoadArgs {
     int a2;
 };
 
-struct TagScope_140520cb0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140520cb0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_140520cb0() {
-        *slot = old;
-    }
-};
-
 }
 
 // sub_1405210d0  name: BGSAutoWater::GeneratePlaceableWaterForCell  // src: COMMONLIB (CommonLibSSE-po3)
 void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* cell /* src: GUESS (medium) */, char skipAttachUpdate /* src: GUESS (low) */) {
     SKD_FN(1405210d0);
-    TagScope scope(0x24);
+    AutoMemContext scope(MC_RENDER_WATER);
     int cellY;  // src: GUESS (medium)
     int cellX;  // src: GUESS (medium)
 
@@ -737,7 +713,7 @@ void* BGSAutoWater::Construct() {
     NiPtr* proceduralWaterNode = new ((char*)&self->defaultCellWaterObject) NiPtr();  // src: GUESS (low)
     NiPtr* rippleNode = new ((char*)&self->defaultCellWaterRipplesObject) NiPtr();  // src: GUESS (medium)
 
-    TagScope_140520cb0 tagScope(0x24);  // src: GUESS (high) RAII tag restore
+    AutoMemContext tagScope(MC_RENDER_WATER);  // src: GUESS (high) RAII tag restore
 
     NiPtr loadedNif;  // src: GUESS (medium)
     char nifPath[0x104];  // src: GUESS (high)

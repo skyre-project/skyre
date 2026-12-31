@@ -1,5 +1,6 @@
 // field_vcall_array_lock_bit_helpers.h -- helpers shared by the bsa26 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include "engine_views.h"  // CountedObject, HandleObject, SpinLockWords
@@ -22,7 +23,6 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsi
 extern "C" void  BSReadWriteLock_LockForWrite(void*);  // 140ce32d0: lock
 extern "C" void  BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520: unlock
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768
 
 #define GUARD(x) try { x; } catch (...) { throw; }
 
@@ -43,11 +43,6 @@ static __forceinline void* MMAlloc(unsigned long long size) {
 static __forceinline void MMFree(void* p) {
   MemoryManager::Instance().Deallocate(p, 0);
 }
-struct TagScope {
-  unsigned old;
-  explicit TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  ~TagScope() { tls_memContext = old; }
-};
 static __forceinline void SpinRelease(unsigned* l) {
   if (l) {
     _mm_lfence();

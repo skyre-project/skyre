@@ -1,5 +1,6 @@
 // name: BSLockFreeQueue::Enqueue  // src: GUESS (confidence: medium) (Michael-Scott lock-free enqueue: CAS links node at tail, tail swung by second CAS, backoff loop with)
 // Lock-free queue enqueue with TLS alloc tag scope and MemoryManager node allocation.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -9,19 +10,9 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Node {
     Node* volatile next;
@@ -38,7 +29,7 @@ struct Node {
 
 // queue[0] = queue object (tail at +0x10), queue[1] = node out-slot, queue[2] = tail out-slot
 extern "C" void sub_14059e9c0(void** queue /* src: GUESS (medium) */, u64* payload /* src: GUESS (low) */) {
-    TagScope tag(4);  // src: GUESS (medium) allocation tag for enqueue
+    AutoMemContext tag(MC_CORE_TASK);  // src: GUESS (medium) allocation tag for enqueue
     unsigned int spin = 0;  // src: GUESS (high) retry counter for backoff
 
     Node* node = new Node();  // src: GUESS (medium) new queue node

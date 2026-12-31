@@ -1,5 +1,6 @@
 // name: CleanupObjectOnZeroState  // src: GUESS (confidence: low) (under spinlock, state at self+0x28 == 0 triggers unregister, virtual destroy of self[0], then cleanu)
 // Clean up object when state is 0 under spinlock and TLS alloc tag 0x4E
+#include "mem_context.h"
 #include "types/Struct_1411f3000.h"
 #include "types/Struct_1411f2e50.h"
 #include "types/BSWin32TaskletManager.h"
@@ -8,7 +9,6 @@
 #include <stdint.h>
 struct BSTaskletManager;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
@@ -16,11 +16,6 @@ extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, vo
 extern "C" void PathManagerImpl_ProcessTaskletMessages_f6910(void* self);  // 1411f6910
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope() : old(tls_memContext) { tls_memContext = 0x4E; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct SpinLock {
     volatile unsigned owner;
@@ -50,7 +45,7 @@ struct SpinLockGuard {
 }
 
 extern "C" void sub_1411f3cc0(Struct_1411f2e50* holder /* src: GUESS (medium) */) {
-    TagScope tag;  // src: GUESS (medium) (RAII restore of TLS alloc tag)
+    AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium) (RAII restore of TLS alloc tag)
     Struct_1411f3000* self = holder->impl;
     SpinLockGuard guard((SpinLock*)&self->lock);  // src: GUESS (medium) (RAII spinlock at self+0x40)
     if (self->pauseState == 0) {

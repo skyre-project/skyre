@@ -26,7 +26,7 @@ struct ExtraHorse {
 // a value equal to the default global removes the extra.
 void ExtraDataList::SetHorse(int* ahRef /* name src: FO4_PDB */) {
     SKD_FN(140172010);
-    TagScope tag(0x61);  // src: GUESS (medium) (allocation tag scope, constant 0x61)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (allocation tag scope, constant 0x61)
     ListLock lk((char*)&this->_lock);  // src: GUESS (medium) (lock taken on the list at +0x18)
     if (*ahRef == BSUntypedPointerHandle_16_10_hNull) {
         BaseExtraList_RemoveExtraByType(this, 0x7b);

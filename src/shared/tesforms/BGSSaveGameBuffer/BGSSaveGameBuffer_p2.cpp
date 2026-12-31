@@ -1,6 +1,7 @@
 // BGSSaveGameBuffer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveGameBuffer.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveGameBuffer.cpp.
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/BGSSaveLoadManager.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -40,16 +41,6 @@ extern "C" void SaveGameWarning(const char*, unsigned long long, void*, void*); 
 extern "C" char str_141907d18[];
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
-namespace {
-struct TagScope_14063a070 {
-    unsigned saved;
-    TagScope_14063a070() {
-        saved = tls_memContext;
-        tls_memContext = 0x5b;
-    }
-    ~TagScope_14063a070() { tls_memContext = saved; }
-};
-}
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 namespace {
 // Struct_14029b540_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -288,7 +279,7 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned minCapacity /* src: GUESS (high) *
     (void)unusedFirst;
     (void)unusedSecond;
     if (this->size < minCapacity) {
-        TagScope_14063a070 guard;
+        AutoMemContext guard(MC_GAME_SAVELOAD);
         void* oldBuffer = this->buffer;  // src: GUESS (high)
         unsigned capacity = this->size;  // src: GUESS (medium)
         u64 oldSize = capacity;  // src: GUESS (medium)
@@ -305,11 +296,11 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned minCapacity /* src: GUESS (high) *
             this->size = capacity;
         }
         if (((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode == 0) {
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x5b;
-            void* newBuffer = MemoryManager::Instance().Allocate(capacity, 0, 0);  // src: GUESS (medium)
-            this->buffer = newBuffer;
-            tls_memContext = savedTag;
+            {
+                AutoMemContext tag(MC_GAME_SAVELOAD);
+                void* newBuffer = MemoryManager::Instance().Allocate(capacity, 0, 0);  // src: GUESS (medium)
+                this->buffer = newBuffer;
+            }
             if (oldBuffer != 0) memcpy(this->buffer, oldBuffer, oldSize);
             MemoryManager::Instance().Deallocate(oldBuffer, 0);
         }

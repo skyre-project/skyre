@@ -1,5 +1,6 @@
 // MenuTopicManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuTopicManager.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "slot_call.h"
 #include "types/NiRefObject.h"
@@ -305,7 +306,6 @@ extern "C" char DAT_1418fea58[];
 extern "C" char* DAT_1431df408;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char* DAT_14219e5c0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -313,17 +313,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 #include "types/Struct_1403ef3c0_DAT_14209ce58_el.h"
 struct PlayerCharacter;
 struct Struct_14017be10;
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned v;
-    TagScope() : p(&tls_memContext) {
-        v = *p;
-        *p = 0x75;
-    }
-    ~TagScope() { *p = v; }
-};
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void MenuTopicManager_SpeakerShutMenu(char* self, char* target, bool closeMenu);  // 1405f0ad0
@@ -342,11 +331,6 @@ extern "C" volatile unsigned DAT_143211af0;
 extern "C" volatile long DAT_143211af4;
 extern "C" char DAT_143211af9;
 namespace {
-struct TagScope_1405ee910 {
-    unsigned old;
-    explicit TagScope_1405ee910(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1405ee910() { tls_memContext = old; }
-};
 struct CsGuard {
     CRITICAL_SECTION* cs;
     explicit CsGuard(CRITICAL_SECTION* c) : cs(c) { EnterCriticalSection(c); }
@@ -412,16 +396,6 @@ extern "C" void BSSimpleList_Sort(void* list, void* cmp);  // 1405f28e0
 extern "C" int MenuTopicManager_SortDialogueByPriority(void* a, void* b);  // 1405ef490
 extern "C" unsigned int DAT_14209ce58[];
 namespace {
-
-struct TagScope_1405eee10 {
-    unsigned old;
-    __forceinline TagScope_1405eee10(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1405eee10() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void DecRef(char* p) {
     if (p) {
@@ -894,7 +868,7 @@ MenuTopicManager* MenuTopicManager::ctor() {
     BSTArrayHeapAllocator_ctor((char*)&self->topics);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->unkD0);  // src: GUESS (low)
     {
-        TagScope scope;  // src: GUESS (medium) (RAII tag set/restore around the call)
+        AutoMemContext scope(MC_AI_DIALOGUE);  // src: GUESS (medium) (RAII tag set/restore around the call)
         // MenuControls::UnregisterHandler, tagged with the thread-local alloc tag
         BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->menuOpenClose, (char*)self);  // src: GUESS (low)
     }
@@ -948,7 +922,7 @@ int MenuTopicManager::ProcessEvent(int* event /* src: GUESS (medium) */, long lo
 void MenuTopicManager::ClearData() {
     SKD_FN(1405ee910);
     CsGuard cs((CRITICAL_SECTION*)&this->criticalSection);
-    TagScope_1405ee910 tag(0x75);
+    AutoMemContext tag(MC_AI_DIALOGUE);
     HandleRef href;
     href.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&href.p);
@@ -1046,7 +1020,7 @@ void MenuTopicManager::ClearData() {
 // Reconstruct sub_1405eee10: updates actor dialogue/subtitle state and sorts/advances the queue.
 void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */, Opaque_1405eee10_context* context /* src: GUESS (low) */) {
     SKD_FN(1405eee10);
-    TagScope_1405eee10 tag(0x75);
+    AutoMemContext tag(MC_AI_DIALOGUE);
     RefGuard actor;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&actor.p);
     char* actorRef = actor.p;  // src: GUESS (medium)

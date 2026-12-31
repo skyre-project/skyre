@@ -9,7 +9,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
 extern "C" void sub_14098dbe0(int value /* src: GUESS (medium) */) {
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     // Build a UI message node, then queue it on the message queue.
     HUDData* node = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
     if (node != nullptr) {

@@ -1,5 +1,7 @@
 // Sky: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Sky.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
@@ -8,7 +10,6 @@
 #include "types/TESModel.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140152b50.h"
 #include "types/NiAVObject.h"
 #include "types/SkyObject.h"
@@ -252,16 +253,6 @@ struct Struct_140418880_prop {
 static_assert(sizeof(Struct_140418880_prop) == 0xA8, "Struct_140418880_prop layout");
 }
 extern "C" void* DAT_1431e0d80;
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (high) saved alloc tag, restored on scope exit
-    TagScope(unsigned tagValue /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tagValue;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void* DAT_1431e0db0;
 extern "C" unsigned DAT_1431e0db8;
 extern "C" char DAT_1431e0b98[];
@@ -526,15 +517,6 @@ extern "C" float DAT_1433d3e78;
 extern "C" char* DAT_1433d40a0;
 extern "C" unsigned char DAT_14343635f;
 namespace {
-struct TagScope_140411ec0 {
-    unsigned old;
-    __forceinline TagScope_140411ec0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140411ec0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard_140411ec0 {
     char* p;
@@ -671,14 +653,6 @@ extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" char DAT_1431e0dad;
 extern "C" float DAT_141b5be14;
 extern "C" char DAT_143331f40[];
-namespace {
-struct TlsTagScope {
-    unsigned* slot;
-    unsigned old;
-    TlsTagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TlsTagScope() { *slot = old; }
-};
-}
 extern "C" long long NiColor_Clamp(float* p);  // 140ef2e80
 extern "C" PlayerRegionState* DAT_1421a36f0;
 extern "C" float DAT_1431e0d98;
@@ -912,12 +886,12 @@ __forceinline void PushBackSmartPtr(Array* arr, RefObj* val) {
 
 // sub_1401c7d00  name: Sky::GetInstance  // src: LE_MAP (?GetInstance@Sky@@SAPAV1@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Sky::GetSingleton)
 // sub_1401c7d00 -- lazy singleton: if DAT_1431e0d80 is null, under alloc-tag scope 0x5d allocate a 0x2c8-byte node
-// from the MemoryManager, construct it (null-checked, sub_140410cd0) and store it in DAT_1431e0d80. Compile: -EHs + TagScope.
+// from the MemoryManager, construct it (null-checked, sub_140410cd0) and store it in DAT_1431e0d80. Compile: -EHs + AutoMemContext.
 // static
 Sky* Sky::GetInstance() {
     SKD_FN(1401c7d00);
     if (!g_pSky) {
-        TagScope tag(0x5d);
+        AutoMemContext tag(MC_GAME_SKY);
         Sky* memory = (Sky*)MemoryManager::Instance().Allocate(0x2c8, 0, 0);  // src: GUESS (medium) raw node allocation
         Sky* node = 0;  // src: GUESS (medium) constructed Sky instance
         if (memory) node = memory->Construct_140410cd0();
@@ -947,7 +921,7 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
         unsigned long long copySize = ((Struct_140410900_stream*)stream)->bufferSize;  // src: GUESS (medium)
         Sky_PerformWeatherStateOp_uibufferSize = copySize;
         unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x5b;
+        tls_memContext = MC_GAME_SAVELOAD;
         Opaque_140410900_newCopy* newCopy = (Opaque_140410900_newCopy*)MemoryManager::Instance().Allocate(copySize, 0, false);  // src: GUESS (medium)
         Sky_PerformWeatherStateOp_holdBuffer = newCopy;
         tls_memContext = savedTlsTag;
@@ -970,13 +944,11 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
                     *(void**)((Struct_140410900_stream*)stream)->heap = 0;
                 }
                 ((Struct_140410900_stream*)stream)->capacity = copySize;
-                unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-                tls_memContext = 0x5b;
+                AutoMemContext tag(MC_GAME_SAVELOAD);
                 ScrapHeap* heapPtr = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
                 *(void**)((Struct_140410900_stream*)stream)->heap = heapPtr;
                 dest = heapPtr->Allocate(copySize, 8);
                 ((Struct_140410900_stream*)stream)->buffer = dest;
-                tls_memContext = savedTlsTag;
             }
             crt_memcpy_s_0c240(dest, copySize, retained, copySize);
             ((Struct_140410900_stream*)stream)->dataSize = copySize;
@@ -1219,7 +1191,7 @@ after_cleanup:
 void Sky::Update(float delta /* src: GUESS (medium) */) {
     SKD_FN(140411ec0);
     Sky* self /* src: GUESS (medium) */ = (Sky*)this;
-    TagScope_140411ec0 tagScope(0x5D);
+    AutoMemContext tagScope(MC_GAME_SKY);
 
     if (!g_pPlayer->parentCell)
         return;
@@ -2099,8 +2071,7 @@ __int64 Sky::UpdateWindowReflections(float dt /* src: GUESS (medium) */, __int64
     SKD_FN(140414b00);
     Sky* self /* src: GUESS (high) */ = this;
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    TlsTagScope tag((unsigned*)&tlsBase->memContext, 0x5d);
+    AutoMemContext tag(MC_GAME_SKY);
     unsigned char prevFlag = 0;  // src: GUESS (medium)
     Struct_140414b00_ret* ret = (Struct_140414b00_ret*)TESWaterSystem_pInstance;  // src: GUESS (low)
     if (!ret->unkB8) {

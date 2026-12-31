@@ -1,6 +1,7 @@
 // name: ReadHkArrayInt32  // src: GUESS (confidence: medium) (reads a count then that many int32s from the stream into a reused array; sole caller is bhkListShape)
 // sub_1410947f0: read hkArray<int32> from stream at a1+0x298
 // Allocator DAT_1420bce08 called through ONE dereference (vtable = qword at the symbol), as retail.
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiStream.h"
@@ -31,24 +32,11 @@ struct ArrData {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
-
 extern "C" __int64 sub_1410947f0(NiStream* self /* src: GUESS (high) */, ArrData* arr /* src: GUESS (medium) */) {
-    TagScope scope(0x2F);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_SYSTEM);  // src: GUESS (medium)
     int i = 0;  // src: GUESS (medium)
     int count = 0;  // src: GUESS (medium)
     NiBinaryStream* stream = self->iStr;  // src: GUESS (medium)

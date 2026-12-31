@@ -1,5 +1,6 @@
 // BGSImpactData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSImpactData.h
+#include "mem_context.h"
 #include "types/TESModel.h"
 #include "types/TESForm.h"
 #include "types/BGSImpactData.h"
@@ -14,7 +15,6 @@ extern "C" char DAT_141831390[];
 extern "C" char DAT_141831570[];
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void EmptyFunction_2e040();  // 14032e040
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" char DecalData_Load(char* self, TESFile* file);  // 14032e070
@@ -90,9 +90,7 @@ void BGSImpactData::Destruct() {
 // +0x70) and DATA (two layouts, split on the record version at a2+0x298). Alloc tag 0x65 meanwhile.
 bool BGSImpactData::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(14031d800);
-    unsigned* tagp = &tls_memContext;
-    unsigned savedTag = *tagp;  // src: GUESS (medium) alloc tag restored on exit
-    *tagp = 0x65;
+    AutoMemContext contextScope(MC_GAME_FORMS);
     unsigned uitempID /* name src: FO4_PDB */ = 0;  // name was: dataWord (GUESS medium) 4-byte subrecord payload
     char retval;  // src: GUESS (medium) load success flag
     if (mod->GetTESForm() == 0x64) {
@@ -124,15 +122,14 @@ bool BGSImpactData::Load(TESFile* mod /* src: GUESS (high) */) {
                 TESModel_LoadModelChunk(this ? (long long*)&static_cast<TESModel&>(*this) : 0, mod);
                 break;
             case 0x44494445: {  // EDID
-                unsigned* p = &tls_memContext;  // src: GUESS (medium) alloc tag pointer
-                unsigned prevTag = *p;  // src: GUESS (medium) previous alloc tag
-                *p = 0x65;
-                unsigned long long buf;  // src: GUESS (medium) editor ID buffer
-                MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
-                mod->ReadData((void*)buf, 0x200);
-                this->SetFormEditorID((const char*)buf);
-                MemoryManager_AutoScrapBuffer_dtor(&buf);
-                *p = prevTag;
+                {
+                    AutoMemContext tag(MC_GAME_FORMS);
+                    unsigned long long buf;  // src: GUESS (medium) editor ID buffer
+                    MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
+                    mod->ReadData((void*)buf, 0x200);
+                    this->SetFormEditorID((const char*)buf);
+                    MemoryManager_AutoScrapBuffer_dtor(&buf);
+                }
                 break;
             }
             case 0x444E424F:  // OBND
@@ -185,7 +182,6 @@ bool BGSImpactData::Load(TESFile* mod /* src: GUESS (high) */) {
     } else {
         retval = 0;
     }
-    *tagp = savedTag;
     return retval;  // src: GUESS (low)
 }
 

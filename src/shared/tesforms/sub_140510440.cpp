@@ -1,6 +1,6 @@
 // name: BGSBtrDB::DBTraits::Create  // src: FO4_PDB (order: between 140510400 and 1405111e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 497, here 424)
 // sub_140510440: builds a BSStream from a[0x10/0x18] settings, loads a record via sub_140fd1530, creates an object via sub_140510d90 and stores it to *a4.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/Struct_1404271e0.h"
 #include "types/BSResourceLoadRequest.h"
 #include "types/Struct_140513320.h"
@@ -57,8 +57,7 @@ extern "C" void sub_140510440(Struct_1404271e0* sourceRef /* src: GUESS (low) */
     int flags[2];  // src: GUESS (low)
     BGSTerrainChunk* savedTag;  // src: GUESS (low)
     BSResourceLoadRequest* created = nullptr;  // src: GUESS (low)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    int* tagSlot = (int*)&tls->memContext;  // src: GUESS (low)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope tag(tagSlot);  // src: GUESS (low)
     flags[1] = tag.old;
 

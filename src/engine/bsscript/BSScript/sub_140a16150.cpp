@@ -3,6 +3,7 @@
 // "SendStoryEventAndWait" (NativeLatentFunction5, bool) with the VM (a1 -> VM): each is a 0x58-byte function
 // object (MemoryManager, tag 0x19 around the allocation, 0x14 while the type slots are filled) registered
 // through VM vfunc +0xC0.  Parameter slots 1..3 are resolved from the VM's type table, slots 4/5 are uint (3).
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -85,7 +86,6 @@ struct Struct_140a16150_StoryEventAndWait_v15 {
 static_assert(sizeof(Struct_140a16150_StoryEventAndWait_v15) == 0x30, "Struct_140a16150_StoryEventAndWait_v15 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14199a4a0[];  // NativeFunction5<BGSKeyword,void,BGSLocation*,TESObjectREFR*,TESObjectREFR*,uint,uint>
 extern "C" char vtbl_14199a560[];  // NativeFunction5<BGSKeyword,bool,...> (base, replaced below)
 extern "C" char vtbl_14199a620[];  // NativeLatentFunction5<BGSKeyword,bool,...>
@@ -133,7 +133,7 @@ struct StoryEvent : NFBase {
         ((Struct_140a16150_StoryEvent_d*)d)->unk50 = (void*)Papyrus_Keyword_SendStoryEvent;
         TagScope inner;
         inner.old = tls_memContext;
-        tls_memContext = 0x14;
+        tls_memContext = MC_VM_SYSTEM;
         ((Struct_140a16150_StoryEvent_d*)d)->unk28 = 0;
         Struct_140a16150_StoryEventAndWait_v13* v7 = (Struct_140a16150_StoryEventAndWait_v13*)((Struct_140a16150_StoryEvent_d*)d)->unk30;
         v7->unk08 = *BSScript_TypeTraits_BGSLocation_QTypeInfo(&slot1Tmp, (void*)*vm);
@@ -156,7 +156,7 @@ struct StoryEventAndWait : NFBase {
         {
             TagScope inner;
             inner.old = tls_memContext;
-            tls_memContext = 0x14;
+            tls_memContext = MC_VM_SYSTEM;
             ((Struct_140a16150_StoryEventAndWait_d*)d)->unk28 = Var(5);
             Struct_140a16150_StoryEventAndWait_v13* v13 = (Struct_140a16150_StoryEventAndWait_v13*)((Struct_140a16150_StoryEventAndWait_d*)d)->unk30;
             v13->unk08 = *BSScript_TypeTraits_BGSLocation_QTypeInfo(&slot1Tmp, (void*)*vm);
@@ -182,7 +182,7 @@ extern "C" void sub_140a16150(void** vm /* src: GUESS (medium) */) {
     long long outB[3];  // src: GUESS (low)
     TagScope outer;
     outer.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     StoryEvent* storyEventFunc = new StoryEvent(((unsigned long long*)vm), &outA, outB);
     ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod((void*)storyEventFunc);
     StoryEventAndWait* storyEventWaitFunc = new StoryEventAndWait(((unsigned long long*)vm), &outA, outB);

@@ -19,7 +19,7 @@ void TESWorldSpace::AddPersistentRef(TESObjectREFR* obj /* src: GUESS (medium) *
     if (obj != 0 && ((obj->formFlags >> 14) & 1) == 0) {
         TESObjectCELL* target;  // src: GUESS (medium)
         {
-            TagScope tag(0x6a);
+            AutoMemContext tag(MC_GAME_CELL);
             if (this->persistentCell == 0) {
                 TESObjectCELL* mem = (TESObjectCELL*)MMAlloc21(0x148);  // src: GUESS (medium)
                 TESObjectCELL* cell = mem ? TESObjectCELL_ctor(mem) : 0;  // src: GUESS (low)

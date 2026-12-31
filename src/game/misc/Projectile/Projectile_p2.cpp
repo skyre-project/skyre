@@ -381,7 +381,7 @@ unsigned int* Projectile::Launch(char* data_) {
     using namespace projectile_launch;
     unsigned int* const handle = (unsigned int*)this;
     LaunchData& data = *(LaunchData*)data_;
-    const TagScope tag(0x6D);
+    const AutoMemContext tag(MC_GAME_PROJECTILE);
     ProjectilePointer made;
     bool isNew = true;
     if (data.projectileBase) Make(data, made, isNew);

@@ -1,5 +1,7 @@
 // ImageSpaceShaderParam: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceShaderParam.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceShaderParam.h"
 #include <windows.h>
@@ -30,16 +32,6 @@ struct Opaque_14152aeb0_vecData;
 struct MemoryManager;
 extern "C" int DAT_14369a278;
 namespace {
-struct TagScope_14150b630 {
-    int* slot;  // src: GUESS (low)
-    int old;  // src: GUESS (low)
-    TagScope_14150b630() {
-        slot = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        old = *slot;
-        *slot = 0x21;
-    }
-    ~TagScope_14150b630() { *slot = old; }
-};
 
 // Byte size of n 4-byte entries, saturating to all-ones on overflow.
 __forceinline unsigned long long bytesFor(int n) {
@@ -83,7 +75,7 @@ extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size)
 // sub_14150b630: sets TLS tag 0x21, refreshes two MM-allocated arrays at a1+0x30/+0x40 (count a2/a3), restores tag.
 void ImageSpaceShaderParam::AllocateConstantGroups(int vertexCount /* src: GUESS (medium) */, int pixelCount /* src: GUESS (medium) */) {
     SKD_FN(14150b630);
-    TagScope_14150b630 tag;  // src: GUESS (low)
+    AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low)
 
     // Release the old vertex group, then the old pixel group.
     Opaque_14150b630_oldVertexGroup* oldVertexGroup = (Opaque_14150b630_oldVertexGroup*)this->vertexConstantGroup;  // src: GUESS (low)

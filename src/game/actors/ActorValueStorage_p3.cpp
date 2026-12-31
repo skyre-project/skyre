@@ -1,6 +1,7 @@
 // ActorValueStorage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorValueStorage.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ActorValueStorage.cpp.
+#include "mem_context.h"
 #include "types/ActorValueStorage.h"
 #include "types/Struct_1406e2c00.h"
 #include "types/MemoryManager.h"
@@ -15,21 +16,12 @@ extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);
 extern "C" char DAT_143243f88[];
 extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) saved previous TLS tag
-    TagScope(unsigned tagValue /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tagValue; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1406e3dc0  name: ActorValueStorage::ClearData  // src: FO4_PDB (?ClearData@ActorValueStorage@@AEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.5, 4.5 above the next one)
 // sub_1406e3dc0: under a TLS tag scope (0x68), release the ref at a+0x18 under lock, reset the Default string at a+0x10, then run sub_1406e3430.
 void ActorValueStorage::ClearData() {
     SKD_FN(1406e3dc0);
     Struct_1406e2c00* self /* src: GUESS (high) */ = (Struct_1406e2c00*)this;
-    TagScope tag(0x68);  // src: GUESS (low) RAII guard for the 0x68 TLS tag
+    AutoMemContext tag(MC_GAME_ACTOR);  // src: GUESS (low) RAII guard for the 0x68 TLS tag
     if (self->modifiers) {
         BSReadWriteLock_LockForWrite(AVLock);
         Opaque_1406e3dc0_ref* ref = (Opaque_1406e3dc0_ref*)self->modifiers;  // src: GUESS (medium) ref held at +0x18

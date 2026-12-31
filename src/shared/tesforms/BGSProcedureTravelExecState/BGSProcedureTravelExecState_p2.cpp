@@ -1,6 +1,7 @@
 // BGSProcedureTravelExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTravelExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureTravelExecState.cpp.
+#include "mem_context.h"
 #include "types/PathingRequest.h"
 #include "types/_enums.h"
 #include "types/NiRefObject.h"
@@ -17,7 +18,6 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_14209fe00;
 extern "C" float DAT_14209fe18;
@@ -38,19 +38,6 @@ extern "C" void AIProcess_SetLastSeenLocation(char* a, char* b);  // 1406f1360
 extern "C" float* AIProcess_GetLastSeenLocation(AIProcess* self);  // 1406f1390
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned* out);  // 140725300
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct PathGoal {
     char pad[0x100];
@@ -79,7 +66,6 @@ struct TESRef {
 
 namespace travel {
 
-const unsigned int kPathingTag = 0x4E;  // of the memory
 const unsigned int kMustComplete = 1 << 2;  // src: COMMONLIB (PACKAGE_DATA::GeneralFlag)
 
 struct Destination : IAIWorldLocation {  // names of its functions; src: LE_MAP (the vtable of BGSAIWorldLocationRefRadius)
@@ -142,7 +128,7 @@ __forceinline void FollowDestination(Actor* actor, Destination* place, float rad
     const bool isTooFar = moved > allowed * allowed || (place->PlaceRefDistanceSqFrom(actor) > radius * radius && isPathComplete);
     if (!isTooFar || BGSProcedureBase_MountOrDismountHorse((char**)context, mayRide))
         return;
-    TagScope tag(kPathingTag);
+    AutoMemContext tag(MC_NM_PATH);
     RequestPath(actor, place, radius, request);
     AIProcess_SetLastSeenLocation((char*)process, (char*)now);
     SetGoal(actor, request);
@@ -190,7 +176,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(char*** processContext /* sr
             return;
         }
         if (!BGSProcedureBase_MountOrDismountHorse((char**)processContext, allowRepath)) {
-            TagScope tag(kPathingTag);
+            AutoMemContext tag(MC_NM_PATH);
             RequestPath(actor, place, radius, this->request);
         }
         if (!SetGoal(actor, this->request)) return;

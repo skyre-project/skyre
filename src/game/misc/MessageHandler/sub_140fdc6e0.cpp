@@ -1,5 +1,6 @@
 // name: sub_140fdc6e0 -- MessageHandler::Init  // src: GUESS (confidence: medium) (singleton alloc + strstr match table)
 // Init: sets TLS tag, lazily allocates MessageHandler singleton, stores config flags, runs 3-entry strstr match table.
+#include "mem_context.h"
 #include "types/MessageHandler.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -54,9 +55,8 @@ extern "C" long long sub_140fdc6e0(char flag0 /* src: GUESS (medium) */,
                                    s64 config /* src: GUESS (low) */,
                                    char* text /* src: GUESS (medium) */) {
     char storedFlag0 = flag0;  // src: GUESS (low)
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     // TLS slot holding this thread's tag word at +0x768
-    volatile int* tagSlot = (volatile int*)((char*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
+    volatile int* tagSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
     {
         TagGuard g(tagSlot);  // src: GUESS (low)
         if (g_pCondDelObj == nullptr) {

@@ -1,5 +1,6 @@
 // BGSExplosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSExplosion.h
+#include "mem_context.h"
 #include "types/Explosion.h"
 #include "types/NiRefObject.h"
 #include "types/BGSExplosion.h"
@@ -111,7 +112,6 @@ struct BSStringPool__Entry;
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char DAT_1417df548[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, char* rec);  // 1401e83d0
@@ -122,16 +122,6 @@ extern "C" void sub_1402618f0(void* dst, char* rec);
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -287,7 +277,7 @@ bool BGSExplosion::Load(TESFile* mod) {
     for (unsigned tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope ts(0x65);
+            AutoMemContext ts(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_140260a90_p* p = (Opaque_140260a90_p*)buf.ptr;
             mod->ReadData(p, 0x200);

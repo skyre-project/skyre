@@ -1,5 +1,6 @@
 // BSExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSExtraData.h
+#include "mem_context.h"
 #include "types/ExtraFactionChanges.h"
 #include "types/TESFaction.h"
 #include "types/BSExtraData.h"
@@ -7,7 +8,6 @@
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Entry {
     void* key;
@@ -24,14 +24,6 @@ struct AllocFunctor {
     Arr* arr;
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 }
 
 // sub_1401858f0  name: ExtraFactionChanges::AddToFaction  // src: FO4_PDB (ExtraFactionChanges::AddToFaction, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.88; callees same 0, other 1)
@@ -40,7 +32,7 @@ struct TagScope {
 // was found, new entry or 0xffffffff when inserted/failed).
 long long BSExtraData::SetFactionRank(TESFaction* key /* src: GUESS (medium) */, unsigned val /* src: GUESS (medium) */) {
     SKD_FN(1401858f0);
-    TagScope ts(0x61);  // src: GUESS (low) -- RAII restore of the alloc tag
+    AutoMemContext ts(MC_GAME_EXTRADATA);  // src: GUESS (low) -- RAII restore of the alloc tag
     Arr* ar = (Arr*)(&((ExtraFactionChanges*)this)->factionChanges);  // src: GUESS (medium) -- entry array at this+0x10
     Entry* r = ar->size ? ar->data : 0;  // src: GUESS (medium) -- scan cursor
     bool found = false;  // src: GUESS (medium) -- key located in existing entries

@@ -1,5 +1,7 @@
 // BSPSysMultiTargetEmitterCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysMultiTargetEmitterCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysEmitterCtlr.h"
 #include <stdint.h>
@@ -37,17 +39,7 @@ static_assert(sizeof(Struct_140ff52b0_node) == 0x18, "Struct_140ff52b0_node layo
 extern "C" int NiPSysEmitterCtlr_CopyMembers(char* self, NiPSysEmitterCtlr* ctlr, void* a3);  // 140f9a3f0
 extern "C" NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor_9ba70(void* self);  // 140f9ba70
 extern "C" char vtbl_141a70b88[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSPSysMultiTargetEmitterCtlr_140ff4e50 {
     void* vftable;
@@ -76,14 +68,6 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140ff5120 {
-    int* slot;
-    int old;
-    TagScope_140ff5120(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140ff5120() { *slot = old; }
-};
-}
 namespace {
 // Struct_NiPSysEmitterCtlr_interpolator: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_NiPSysEmitterCtlr_interpolator {
@@ -177,7 +161,7 @@ __forceinline InterpolatorObject* DynamicCast(InterpolatorObject* obj) {
 // sub_140ff4e50: BSPSysMultiTargetEmitterCtlr::Clone
 void* BSPSysMultiTargetEmitterCtlr::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140ff4e50);
-    TagScope tag(0x3D);  // src: GUESS (low) scoped allocation tag held for the clone
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (low) scoped allocation tag held for the clone
     BSPSysMultiTargetEmitterCtlr_140ff4e50* obj = new BSPSysMultiTargetEmitterCtlr_140ff4e50();  // src: GUESS (medium)
     NiPSysEmitterCtlr_CopyMembers((char*)this, (NiPSysEmitterCtlr*)obj, cloning);
     obj->unk98 = this->maxFullEmitters;
@@ -336,7 +320,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::DeletingDtor(unsigne
 // static
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::CreateObject() {
     SKD_FN(140ff5120);
-    TagScope_140ff5120 tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x3D);
+    AutoMemContext tag(MC_GB_SYSTEM);
     BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f9ba70();

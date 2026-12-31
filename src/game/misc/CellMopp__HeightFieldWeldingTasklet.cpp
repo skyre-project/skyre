@@ -1,5 +1,6 @@
 // CellMopp__HeightFieldWeldingTasklet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CellMopp__HeightFieldWeldingTasklet.h
+#include "mem_context.h"
 #include "types/CellMopp__HeightFieldWeldingTasklet.h"
 #include "types/BSWin32TaskletData.h"
 
@@ -14,17 +15,6 @@ static_assert(sizeof(Struct_1403fb2f0_unk28) == 0x38, "Struct_1403fb2f0_unk28 la
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 extern "C" void hkpMeshWeldingUtility_computeWeldingInfo(void* recordKey /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, int kind /* src: GUESS (low) */, bool keepAlive /* src: GUESS (low) */, char flags /* src: GUESS (low) */) throw(...);  // 140b37940
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned old;  // src: GUESS (low) (saved previous TLS tag)
-    explicit TagScope(unsigned v /* src: GUESS (low) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 inline void WeldShape(void* recordKey, void* shape) { hkpMeshWeldingUtility_computeWeldingInfo(recordKey, shape, 0, true, 0); }
@@ -35,7 +25,7 @@ inline void WeldShape(void* recordKey, void* shape) { hkpMeshWeldingUtility_comp
 // body: MUDCRAB (bshavok/HeightFieldWeldingTasklet_3fb2f0.cpp)
 void CellMopp__HeightFieldWeldingTasklet::ReleaseRef() throw(...) {
     SKD_FN(1403fb2f0);
-    TagScope tag(0x30);  // src: GUESS (low) (RAII TLS tag for the release)
+    AutoMemContext tag(MC_HAVOK_WORLD);  // src: GUESS (low) (RAII TLS tag for the release)
     Struct_1403fb2f0_unk28* welded = (Struct_1403fb2f0_unk28*)this->moppShape;
     WeldShape(welded->childShape, welded);
     if (this->moppShape)

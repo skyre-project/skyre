@@ -1,5 +1,6 @@
 // NiPSysEmitterSpeedCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterSpeedCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -58,7 +59,6 @@ static_assert(sizeof(Struct_140faf620_entry) == 0x18, "Struct_140faf620_entry la
 }
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" char DAT_141a63f50[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagRestore {
@@ -72,19 +72,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
-namespace {
-
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope() : slot(&tls_memContext) {
-        old = *slot;
-        *slot = 0x42;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140faf3e0  name: NiPSysEmitterSpeedCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterSpeedCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140faf3e0: allocate 0x60-byte NiPSysEmitterSpeedCtlr, construct it, call sub_140fc0920 with it, restore TLS tag.
 void** NiPSysEmitterSpeedCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
@@ -92,7 +79,7 @@ void** NiPSysEmitterSpeedCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4
     TagRestore g;  // src: GUESS (low) (RAII restore of the TLS tag)
     g.slot = &tls_memContext;
     g.old = tls_memContext;
-    tls_memContext = 0x42;
+    tls_memContext = MC_GB_PARTICLES;
 
 
     void** newCtlr;  // src: GUESS (medium)
@@ -181,7 +168,7 @@ NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::DeletingDtor(unsigned int delete
 // static
 NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::CreateObject() {
     SKD_FN(140faf510);
-    TagScope tag;  // src: GUESS (medium) RAII tag around the allocation
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium) RAII tag around the allocation
     // one-time MemoryManager init; the guard value 2 means already initialised
     void** particle = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
     if (particle) {

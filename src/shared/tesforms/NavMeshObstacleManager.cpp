@@ -1,5 +1,6 @@
 // NavMeshObstacleManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshObstacleManager.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "placeholder_slots.h"
 #include "types/bhkRigidBody.h"
@@ -328,16 +329,7 @@ extern "C" bool TESObjectDOOR_TestFlagsBit4(void*);  // 1402831c0
 extern "C" void NavMeshObstacleManager_RemoveObstacleForReference(void*, void*);  // 1404c9730
 extern "C" void BSTArray_int_Remove(void*, void*);  // 14032a9d0
 extern "C" void AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator(void*, void*);  // 1404d15e0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct LockGuard {
     void* l;
     __forceinline LockGuard(void* x) : l(x) { BSReadWriteLock_LockForWrite(l); }
@@ -386,15 +378,6 @@ extern "C" void NavMeshObstacleManager_ProcessActivatedObstacles(char* self);  /
 extern "C" void NavMeshObstacleManager_ProcessMovingReferences(NavMeshObstacleManager* self);  // 1404cb660
 extern "C" void BSPathManager_RequestPause(__int64* self);  // 1411f39b0
 namespace {
-struct TagScope_1404c9e50 {
-    unsigned old;
-    __forceinline TagScope_1404c9e50(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1404c9e50() {
-        tls_memContext = old;
-    }
-};
 
 struct LockGuard_1404c9e50 {
     volatile unsigned long* lock;
@@ -408,16 +391,6 @@ struct LockGuard_1404c9e50 {
 }
 extern "C" void BSPathManager_Pause(void* objRef);  // 1411f3a00
 namespace {
-
-struct TagScope_1404ca020 {
-    unsigned old;  // src: GUESS (medium) saved TLS alloc tag
-    __forceinline TagScope_1404ca020(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1404ca020() {
-        tls_memContext = old;
-    }
-};
 
 struct RWLockScope {
     char* lock;  // src: GUESS (medium) BSReadWriteLock held for scope
@@ -485,15 +458,6 @@ struct IAllocatorFunctor {
 }
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 namespace {
-struct TagScope_1404ca890 {
-    unsigned old;
-    __forceinline TagScope_1404ca890(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1404ca890() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard {
     unsigned* lock;
@@ -539,16 +503,6 @@ struct Entry {
     Entry* next;
 };
 
-struct TagScope_1404caab0 {
-    unsigned old;
-    __forceinline TagScope_1404caab0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1404caab0() {
-        tls_memContext = old;
-    }
-};
-
 struct LockGuard_1404caab0 {
     volatile unsigned long* lock;
     __forceinline LockGuard_1404caab0(volatile unsigned long* l) : lock(l) {
@@ -574,11 +528,6 @@ namespace {
 struct AllocFunctor {
     void* vtbl;
     void* arr;
-};
-struct TagScope_1404cabe0 {
-    unsigned old;
-    __forceinline TagScope_1404cabe0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1404cabe0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -1760,7 +1709,7 @@ unsigned int NavMeshObstacleManager::sub_1404d4510() {
 //   insert via sub_1404d15e0(self+0xe8)), each only if not already present.
 void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* ref) {
     SKD_FN(1404c9af0);
-    TagScope tag(0x4f);  // src: GUESS (low)
+    AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low)
     LockGuard g(UpdateLock);  // src: GUESS (low)
     TESObjectREFR* r = ref;  // src: GUESS (medium)
     unsigned id = r->formID;  // src: GUESS (medium)
@@ -1775,7 +1724,7 @@ void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* ref) {
 // sub_1404c9e50: updates state machine timer at +0x244 and processes transitions between state 0 and 1.
 void NavMeshObstacleManager::Update() {
     SKD_FN(1404c9e50);
-    TagScope_1404c9e50 tag(0x4F);  // src: GUESS (low) (allocation tag scoped to this update)
+    AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low) (allocation tag scoped to this update)
     LockGuard_1404c9e50 lock(&(*(volatile unsigned long*)&UpdateLock));  // src: GUESS (medium) (guards state machine update)
 
     // timer at +0x244 counts down every tick
@@ -1829,7 +1778,7 @@ void NavMeshObstacleManager::Update() {
 // sub_1404ca020: flushes queued tasks and resets state on manager object
 void NavMeshObstacleManager::ForceUpdateAllObstacles() {
     SKD_FN(1404ca020);
-    TagScope_1404ca020 tag(0x4F);  // src: GUESS (low) scoped TLS alloc tag for this flush
+    AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low) scoped TLS alloc tag for this flush
     RWLockScope rwLock(((char*)UpdateLock));  // src: GUESS (low) RW lock guarding the flush
 
     WaitIdle((char*)this);
@@ -1875,7 +1824,7 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
 // sub_1404ca890: appends an element to the BSTArray at a1 + 0x88 under spinlock DAT_1431ecc88.
 void NavMeshObstacleManager::AddObstacleToUpdateList(u64 value /* src: GUESS (low) */) {
     SKD_FN(1404ca890);
-    TagScope_1404ca890 tag(0x4F);
+    AutoMemContext tag(MC_NM_OBSTACLE);
     SpinLockGuard lock(&g_NavMeshObstacleManager_lock);
 
     // BSTArray header sits at this+0x88: +0x0 data, +0x8 capacity, +0x10 allocator/size.
@@ -1894,7 +1843,7 @@ void NavMeshObstacleManager::AddObstacleToUpdateList(u64 value /* src: GUESS (lo
 // sub_1404caab0: looks up key a2 in scatter table at a1 + 0xC0 and invokes sub_1404c9730 on the resolved item.
 void NavMeshObstacleManager::ApplyKeyedReference(unsigned long long key /* src: GUESS (high) */) {
     SKD_FN(1404caab0);
-    TagScope_1404caab0 tag(0x4F);
+    AutoMemContext tag(MC_NM_OBSTACLE);
     LockGuard_1404caab0 lock(&(*(volatile unsigned long*)&UpdateLock));
     RefGuard_1404caab0 ref;
     RefObj_1404caab0* heldRef = nullptr;  // src: GUESS (medium) reference kept alive while used
@@ -1934,7 +1883,7 @@ void NavMeshObstacleManager::ApplyKeyedReference(unsigned long long key /* src: 
 // sub_1404cabe0: under recursive lock a1+0x208 (alloc tag 0x4f), push a2 onto BSTArray {data +0x1f0, cap +0x1f8, size +0x200}.
 unsigned long NavMeshObstacleManager::AddProcessedTask(ObstacleTaskData* item /* src: GUESS (medium) */) {
     SKD_FN(1404cabe0);
-    TagScope_1404cabe0 tag(0x4f);  // src: GUESS (medium) allocation tag scope for this push
+    AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (medium) allocation tag scope for this push
     unsigned* lock = (unsigned*)&this->processedTaskLock;  // src: GUESS (high) recursive lock words
     BSRecursiveLock_Lock(lock, 0);
     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->processedTasks;  // src: GUESS (high) BSTArray base
@@ -1954,7 +1903,7 @@ unsigned long NavMeshObstacleManager::AddProcessedTask(ObstacleTaskData* item /*
         } else {
             _InterlockedDecrement((volatile long*)&lock[1]);
         }
-        return tag.old;
+        return tag.iOldMemContext;
     }
     return tid;
 }
@@ -2670,9 +2619,7 @@ void NavMeshObstacleManager::ClearAllObstacles() {
     // Lock released on scope exit via the destructor.
     Unlock unlock = {((char*)UpdateLock)};  // src: GUESS (low)
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)((char*)UpdateLock));
-    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
-    int savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x4f;
+    AutoMemContext tag(MC_NM_OBSTACLE);
     char outBuf;  // src: GUESS (low)
     sub_1404d1ce0((char*)&self->unk18, &outBuf, true);
     BSTScatterTableBase_KillTable_d1b00((char*)&self->openDoorObstacles, (void*)EmptyFunction_d45a0, true);
@@ -2726,7 +2673,6 @@ void NavMeshObstacleManager::ClearAllObstacles() {
     }
     self->count = 0;
     self->unk1B8 = 0;
-    *tlsTag = savedTag;
 }
 
 // sub_1404c9730  name: NavMeshObstacleManager::RemoveObstacleForReference  // src: LE_MAP (?RemoveObstacleForReference@NavMeshObstacleManager@@QAEXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2740,79 +2686,79 @@ void NavMeshObstacleManager::RemoveObstacleForReference(TESObjectREFR* keyRef /*
     SKD_FN(1404c9730);
     TESObjectREFR* keyRefPtr = keyRef;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(((char*)UpdateLock));
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x4f;
+    {
+        AutoMemContext tag(MC_NM_OBSTACLE);
 
-    RemoveFirstEqualFast(&this->queuedRefsToAdds, &keyRefPtr);
-    int typeKey = keyRef->formID;  // src: GUESS (high)
-    long long* keyArray = (long long*)&this->queuedRefsToRemoves;  // src: GUESS (medium)
-    int foundIdx = -1;  // src: GUESS (medium)
-    unsigned keyCount = this->queuedRefsToRemoves.size;  // src: GUESS (medium)
-    long long* depIdx = 0;  // src: GUESS (low)
-    Struct_1404c9730_entry* entry = 0;  // src: GUESS (medium)
-    bool found = false;
+        RemoveFirstEqualFast(&this->queuedRefsToAdds, &keyRefPtr);
+        int typeKey = keyRef->formID;  // src: GUESS (high)
+        long long* keyArray = (long long*)&this->queuedRefsToRemoves;  // src: GUESS (medium)
+        int foundIdx = -1;  // src: GUESS (medium)
+        unsigned keyCount = this->queuedRefsToRemoves.size;  // src: GUESS (medium)
+        long long* depIdx = 0;  // src: GUESS (low)
+        Struct_1404c9730_entry* entry = 0;  // src: GUESS (medium)
+        bool found = false;
 
-    if (keyCount != 0) {
-        unsigned long long slot = 0;  // src: GUESS (low)
-        for (;;) {
-            foundIdx = slot;
-            if (((int*)(*keyArray))[(long long)slot] != typeKey) foundIdx = -1;
-            unsigned nextSlot = (int)slot + 1;  // src: GUESS (low)
-            slot = nextSlot;
-            if (foundIdx != -1) {
-                found = true;
-                break;
-            }
-            if (!(nextSlot < keyCount)) break;
-        }
-        entry = (Struct_1404c9730_entry*)slot;
-    }
-
-    if (!found) {
-        unsigned hashOut[2];  // src: GUESS (low)
-        NiRefObject* entryRef = 0;  // src: GUESS (medium)
-        ((void (*)(unsigned*, int, void*, unsigned))BSCRC32_CRC_4Bytes)(hashOut, typeKey, entry, keyCount);
-        entry = (Struct_1404c9730_entry*)depIdx;
-        if (this->formIDMap.entries != nullptr) {
-            Struct_1404c9730_bucket* bucket = &((Struct_1404c9730_bucket*)this->formIDMap.entries)[(unsigned long long)((this->formIDMap.capacity - 1u) & hashOut[0])];  // src: GUESS (low)
-            long long cur = bucket->next;  // src: GUESS (low)
+        if (keyCount != 0) {
+            unsigned long long slot = 0;  // src: GUESS (low)
             for (;;) {
-                if (cur == 0) break;
-                if (bucket->formId == typeKey) {
-                    Struct_1404c9730_candidate* candidate = (Struct_1404c9730_candidate*)bucket->refObject;  // src: GUESS (low)
-                    if (candidate != 0) {
-                        _InterlockedExchangeAdd((long*)&candidate->refCount, 1);
-                        entry = (Struct_1404c9730_entry*)candidate;
-                        entryRef = (NiRefObject*)candidate;
-                    }
-                    if ((int)*(long long*)&entry->obstacleCount != 0) {
-                        do {
-                            ((void (*)(NavMeshObstacleManager*, bhkRefObject*))NavMeshObstacleManager_RemoveActivationListener)(this, (bhkRefObject*)((Struct_1404c9730_unk18*)(((long long*)entry->obstacles)[(long long)depIdx]))->havokObject);
-                            unsigned nextDep = (int)depIdx + 1;  // src: GUESS (low)
-                            depIdx = (long long*)(unsigned long long)nextDep;
-                        } while ((unsigned)(long long)depIdx < entry->obstacleCount);
-                    }
-                    struct {
-                        void* vt;
-                        long long* arr;
-                    } functor = {((char*)vtbl_1417e16e8), keyArray};  // src: GUESS (medium)
-                    unsigned insIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&this->queuedRefsToRemoves.size, &functor, this->queuedRefsToRemoves.capacity, 4);  // src: GUESS (low)
-                    if (insIdx != 0xffffffff) {
-                        ((int*)(*keyArray))[(unsigned long long)insIdx] = typeKey;
-                    }
+                foundIdx = slot;
+                if (((int*)(*keyArray))[(long long)slot] != typeKey) foundIdx = -1;
+                unsigned nextSlot = (int)slot + 1;  // src: GUESS (low)
+                slot = nextSlot;
+                if (foundIdx != -1) {
+                    found = true;
                     break;
                 }
-                bucket = (Struct_1404c9730_bucket*)bucket->next;
-                cur = (long long)bucket - (long long)this->formIDMap.sentinel;
+                if (!(nextSlot < keyCount)) break;
+            }
+            entry = (Struct_1404c9730_entry*)slot;
+        }
+
+        if (!found) {
+            unsigned hashOut[2];  // src: GUESS (low)
+            NiRefObject* entryRef = 0;  // src: GUESS (medium)
+            ((void (*)(unsigned*, int, void*, unsigned))BSCRC32_CRC_4Bytes)(hashOut, typeKey, entry, keyCount);
+            entry = (Struct_1404c9730_entry*)depIdx;
+            if (this->formIDMap.entries != nullptr) {
+                Struct_1404c9730_bucket* bucket = &((Struct_1404c9730_bucket*)this->formIDMap.entries)[(unsigned long long)((this->formIDMap.capacity - 1u) & hashOut[0])];  // src: GUESS (low)
+                long long cur = bucket->next;  // src: GUESS (low)
+                for (;;) {
+                    if (cur == 0) break;
+                    if (bucket->formId == typeKey) {
+                        Struct_1404c9730_candidate* candidate = (Struct_1404c9730_candidate*)bucket->refObject;  // src: GUESS (low)
+                        if (candidate != 0) {
+                            _InterlockedExchangeAdd((long*)&candidate->refCount, 1);
+                            entry = (Struct_1404c9730_entry*)candidate;
+                            entryRef = (NiRefObject*)candidate;
+                        }
+                        if ((int)*(long long*)&entry->obstacleCount != 0) {
+                            do {
+                                ((void (*)(NavMeshObstacleManager*, bhkRefObject*))NavMeshObstacleManager_RemoveActivationListener)(this, (bhkRefObject*)((Struct_1404c9730_unk18*)(((long long*)entry->obstacles)[(long long)depIdx]))->havokObject);
+                                unsigned nextDep = (int)depIdx + 1;  // src: GUESS (low)
+                                depIdx = (long long*)(unsigned long long)nextDep;
+                            } while ((unsigned)(long long)depIdx < entry->obstacleCount);
+                        }
+                        struct {
+                            void* vt;
+                            long long* arr;
+                        } functor = {((char*)vtbl_1417e16e8), keyArray};  // src: GUESS (medium)
+                        unsigned insIdx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&this->queuedRefsToRemoves.size, &functor, this->queuedRefsToRemoves.capacity, 4);  // src: GUESS (low)
+                        if (insIdx != 0xffffffff) {
+                            ((int*)(*keyArray))[(unsigned long long)insIdx] = typeKey;
+                        }
+                        break;
+                    }
+                    bucket = (Struct_1404c9730_bucket*)bucket->next;
+                    cur = (long long)bucket - (long long)this->formIDMap.sentinel;
+                }
+            }
+            if (entry != 0) {
+                if (_InterlockedExchangeAdd((long*)((long long*)entry + 1), -1) == 1)
+                    entryRef->DeleteThis();
             }
         }
-        if (entry != 0) {
-            if (_InterlockedExchangeAdd((long*)((long long*)entry + 1), -1) == 1)
-                entryRef->DeleteThis();
-        }
-    }
 
-    tls_memContext = savedTlsTag;
+    }
     BSReadWriteLock_UnlockForWrite(((char*)UpdateLock));
 }
 

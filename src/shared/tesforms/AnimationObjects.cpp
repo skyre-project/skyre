@@ -1,5 +1,6 @@
 // AnimationObjects: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationObjects.h
+#include "mem_context.h"
 #include "types/AnimationObjects.h"
 #include "types/Struct_1407d7ce0.h"
 #include "types/MemoryManager.h"
@@ -99,7 +100,6 @@ struct Struct_1407d7dc0_list {
 static_assert(sizeof(Struct_1407d7dc0_list) == 0x28, "Struct_1407d7dc0_list layout");
 }
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -111,17 +111,6 @@ extern "C" void AnimationObjects_DestroyEntries(void* table, unsigned int index,
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard {
     volatile long* lock;
@@ -208,19 +197,6 @@ extern "C" void ControlMap_SetUserEventEnabled(ControlMap* self, unsigned int ma
 // 140cefaa0
 namespace {
 
-struct TagScope_1407d88f0 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1407d88f0(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1407d88f0() {
-        *slot = old;
-    }
-};
-
 struct SpinLockGuard_1407d88f0 {
     volatile long* lock;
     __forceinline SpinLockGuard_1407d88f0(volatile long* l) : lock(l) {
@@ -277,15 +253,6 @@ struct RefGuard {
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 // 140ce0ed0
 namespace {
-struct TagScope_1407d8420 {
-    unsigned old;
-    __forceinline TagScope_1407d8420(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1407d8420() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_1407d8420 {
     volatile long* lock;
@@ -411,7 +378,7 @@ static_assert(sizeof(Struct_1407d84f0_self) == 0x28, "Struct_1407d84f0_self layo
 unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (high) */, TESObjectANIO* target /* src: GUESS (medium) */) {
     SKD_FN(1407d7dc0);
     unsigned oldTag = tls_memContext;  // src: GUESS (medium) -- saved TLS alloc tag, restored on exit
-    tls_memContext = 0x68;
+    tls_memContext = MC_GAME_ACTOR;
     Struct_1407d7dc0_entryObj* entryObj = 0;  // src: GUESS (medium) -- object returned by the allocator, later stored
     Struct_1407d7dc0_held* held = 0;  // ref-counted object we created
     Struct_1407d7dc0_actor* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
@@ -507,7 +474,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
 void AnimationObjects::DrawAnimationObject(unsigned int* handleKey /* src: GUESS (low) */, TESObjectANIO* animObject /* src: GUESS (low) */) {
     SKD_FN(1407d8080);
     Container* objectList = (Container*)this;
-    TagScope tag(0x68);
+    AutoMemContext tag(MC_GAME_ACTOR);
     SpinLockGuard guard(&objectList->lock);
 
     unsigned int idx = 0;
@@ -551,7 +518,7 @@ void AnimationObjects::DrawAnimationObject(unsigned int* handleKey /* src: GUESS
 void AnimationObjects::CheckEvent(unsigned int* wantId /* src: GUESS (medium) */, BSAnimationGraphEvent* wantTag /* src: GUESS (low) */) {
     SKD_FN(1407d88f0);
     Struct_1407d7ce0* table /* src: GUESS (medium) */ = (Struct_1407d7ce0*)this;
-    TagScope_1407d88f0 tag(0x68);  // src: GUESS (low) -- tags the TLS slot for the duration of the call
+    AutoMemContext tag(MC_GAME_ACTOR);  // src: GUESS (low) -- tags the TLS slot for the duration of the call
     SpinLockGuard_1407d88f0 lock((volatile long*)&table->lock);
 
     bool found = false;  // src: GUESS (medium)
@@ -638,7 +605,7 @@ void AnimationObjects::SaveGame(BGSSaveGameBuffer* sink /* src: GUESS (medium) *
 void AnimationObjects::ReleaseAnimationObjects() {
     SKD_FN(1407d8420);
     Struct_1407d7dc0* self /* src: GUESS (medium) */ = (Struct_1407d7dc0*)this;
-    TagScope_1407d8420 tag(0x68);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_ACTOR);  // src: GUESS (low)
     SpinLockGuard_1407d8420 guard((volatile long*)&self->unk20);  // src: GUESS (medium)
 
     if ((void*)self->entries != nullptr) {

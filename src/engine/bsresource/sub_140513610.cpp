@@ -1,21 +1,13 @@
 // name: BSResource_Free  // src: GUESS (confidence: low) (sets TLS alloc tag 0xC, lazy-inits MM, then calls MemoryManager::Deallocate on block)
 // sub_140513610: sets TLS scope tag to 0xC, lazy-inits MM once-guard, calls sub_140cde6a0(mm,p,0), restores tag.
+#include "mem_context.h"
 #include "types/Struct_1405127b0.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 // Tags the TLS allocation scope for the duration of the call, then restores it.
 extern "C" void sub_140513610(Struct_1405127b0* block /* src: GUESS (low) */) {
-    TagScope ts(&tls_memContext, 0xC);
+    AutoMemContext ts(MC_FILE_RESOURCE);
     // Lazy one-time init of the memory manager before first use.
     MemoryManager::Instance().Deallocate(block, false);
 }

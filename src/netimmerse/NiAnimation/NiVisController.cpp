@@ -1,8 +1,8 @@
 // NiVisController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiVisController.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiAVObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiInterpolator.h"
 #include "types/MemoryManager.h"
 #include "types/NiBoolInterpController.h"
@@ -63,8 +63,7 @@ struct TagScope_140f8a260 {
 // Allocates an NiVisController (0x50 bytes) under a TLS tag scope, runs sub_140f98760 on it, and returns it.
 NiVisController* NiVisController::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8a130);
-    ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    int* tagSlot = (int*)&tlsBase[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag word
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag word
     TagScope tag(tagSlot);
     NiVisController* ctlr = (NiVisController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium) allocated controller
     if (ctlr) {

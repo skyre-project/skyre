@@ -1,5 +1,7 @@
 // name: InitGlobalRegistry  // src: GUESS (confidence: medium) (lazy-builds global tables once under a TLS tag guard, then returns a registration result; called fro)
 // sub_140504ad0: lazy-init of global registry tables under a TLS tag scope; returns sub_140ece7f0 result.
+#include "mem_context.h"
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <new>
@@ -57,19 +59,8 @@ extern "C" void __cdecl sub_140506bd0(void* p);
 extern "C" void __cdecl EmptyFunction_072f0(void* p);  // 1405072f0
 extern "C" void __cdecl EmptyFunction_07340(void* p);  // 140507340
 
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
-}
-
 extern "C" long long sub_140504ad0() {
-    unsigned tagIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for the tag block
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[tagIndex] + 0x768);  // src: GUESS (medium) per-thread tag word
-    TagScope tagGuard(tagSlot, 0x58);  // src: GUESS (medium) restores tag word on exit
+    AutoMemContext tagGuard(MC_LOD_OBJECTS);  // src: GUESS (medium) restores tag word on exit
     u64 scopeValue;  // src: GUESS (medium) output of sub_140ece4c0, stored into registry
     BSResource_GetLocationRoot(&scopeValue, 0);
     Struct_140504ad0_registry* registry = (Struct_140504ad0_registry*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) global registry table

@@ -1,6 +1,7 @@
 // UI3DSceneManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI3DSceneManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with UI3DSceneManager.cpp.
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/UI3DSceneManager.h"
 #include <windows.h>
@@ -114,20 +115,10 @@ extern "C" float DAT_1420d6b88;
 extern "C" float DAT_1420bbe30;
 extern "C" float DAT_1420bbe18;
 extern "C" unsigned DAT_1433363c4[2];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Frustum {
     float v[6];
     char ortho;
-};
-
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
 };
 
 struct RefObj {
@@ -541,8 +532,8 @@ void UI3DSceneManager::SetCameraLookAt(Opaque_14098b120_arg* arg /* src: GUESS (
 unsigned UI3DSceneManager::CreateUICamera() {
     SKD_FN(1409894d0);
     void** scene /* src: GUESS (medium) */ = (void**)this;
-    TagScope tag(0x46);
-    unsigned oldTag = tag.old;
+    AutoMemContext tag(MC_UI_SYSTEM);
+    unsigned oldTag = tag.iOldMemContext;
     void* block = allocMM(0x188);  // src: GUESS (low)
     NiCamera* cam = block ? NiCamera_ctor(block) : 0;  // src: GUESS (low)
     assignRef(&*(void**)&((UI3DSceneManager*)scene)->camera, cam);

@@ -1,5 +1,6 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
+#include "mem_context.h"
 #include "record_of.h"
 #include "engine_slots.h"
 #include "types/BaseFormComponent.h"
@@ -344,16 +345,6 @@ extern "C" char DAT_14207be24[];
 extern "C" char DAT_14207be20[];
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-namespace {
-extern "C" __declspec(thread) int tls_memContext;  // module TLS +0x768
-
-struct TagScope_14030b730 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    explicit TagScope_14030b730(int v /* src: GUESS (low) */) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_14030b730() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
@@ -369,16 +360,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 namespace {
-
-struct TagScope_14030ba10 {
-    unsigned old;
-    __forceinline TagScope_14030ba10(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14030ba10() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -432,16 +413,6 @@ extern "C" char TESDataHandler_IsFormIDCreated(void* g, unsigned id);  // 1401c3
 extern "C" void TESWorldSpace_ReleaseCell(TESWorldSpace* self, void* obj);  // 14030ebe0
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-namespace {
-struct TagScope_14030d360 {
-    unsigned old;
-    TagScope_14030d360(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14030d360() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_14182c3a0[];
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be14;
@@ -528,14 +499,6 @@ extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(void*
 extern "C" char DAT_1431df4d8[];
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
-struct TagScope_14030feb0 {
-    unsigned old;
-    TagScope_14030feb0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14030feb0() { tls_memContext = old; }
-};
 struct Lock_14030feb0 {
     unsigned tid;
     volatile long count;
@@ -571,14 +534,6 @@ extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(clib
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" bool BSTHashSet_Remove(clib::BSTScatterTable* self, int* pkey);  // 1403154f0
 namespace {
-struct TagScope_140310060 {
-    unsigned old;
-    TagScope_140310060(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140310060() { tls_memContext = old; }
-};
 struct Lock_140310060 {
     unsigned tid;
     volatile long count;
@@ -934,11 +889,6 @@ struct TESFile;
 extern "C" __declspec(thread) char tls_hotLoading;
 // 1401ce3e0
 namespace {
-struct TagScope_14030c510 {
-    unsigned prev;
-    __forceinline TagScope_14030c510(unsigned tag) : prev(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14030c510() { tls_memContext = prev; }
-};
 
 struct Vec2 {
     float x;
@@ -1092,16 +1042,6 @@ __forceinline bool TestBit5(uint32_t v) {
 struct Opaque_140313250_next;
 extern "C" void EmptyFunction_14a50(void*, void*);  // 140314a50
 namespace {
-
-struct TagScope_140313250 {
-    unsigned old;
-    __forceinline TagScope_140313250(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140313250() {
-        tls_memContext = old;
-    }
-};
 
 struct ValObj {
     void* buf;
@@ -1321,7 +1261,7 @@ void TESWorldSpace::ClearData() {
 // sub_14030b730: TLS-tagged call of sub_14010d710(this+0x200, src, 0); returns true.
 bool TESWorldSpace::SetFormEditorID(const char* str /* src: GUESS (medium) */) {
     SKD_FN(14030b730);
-    TagScope_14030b730 tagScope(0x65);  // tag the editor-ID write so the allocator knows its origin (src: GUESS (low))
+    AutoMemContext tagScope(MC_GAME_FORMS);
     BSString_Set_0d710((BSStr*)&this->editorID, str, 0);  // editorID is the BSString at +0x200
     return 1;
 }
@@ -1330,7 +1270,7 @@ bool TESWorldSpace::SetFormEditorID(const char* str /* src: GUESS (medium) */) {
 // sub_14030ba10 — TESWorldSpace::Load (form subrecord loader)
 bool TESWorldSpace::Load(TESFile* mod) {
     SKD_FN(14030ba10);
-    TagScope_14030ba10 outerTag(0x6B);
+    AutoMemContext outerTag(MC_GAME_WORLD);
 
     if ((unsigned char)mod->GetTESForm() != 0x47)
         return false;
@@ -1350,7 +1290,7 @@ bool TESWorldSpace::Load(TESFile* mod) {
     do {
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope_14030ba10 innerTag(0x65);
+            AutoMemContext innerTag(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize);
             char* p = (char*)buf.ptr;
             mod->ReadData(p, 0x200u);
@@ -1588,7 +1528,7 @@ bool TESWorldSpace::Load(TESFile* mod) {
                 ScrapBuf buf(sz);
                 char* p = (char*)buf.ptr;
                 mod->ReadData(p, sz);
-                TagScope_14030ba10 innerTag(0x65);
+                AutoMemContext innerTag(MC_GAME_FORMS);
                 BSFixedString_write((u64*)&this->waterEnvMap.textureName.data, p);
             }
             break;
@@ -1669,7 +1609,7 @@ bool TESWorldSpace::FindInFileFast(TESFile* mod /* src: GUESS (medium) */) {
 // (sub_14030ebe0) and delete obj via its virtual deleting dtor.
 void TESWorldSpace::UnLoadCell(Struct_14030d360* obj) {
     SKD_FN(14030d360);
-    TagScope_14030d360 tag(0x6a);  // src: GUESS (medium) -- RAII alloc-tag scope guard
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) -- RAII alloc-tag scope guard
     if (obj != 0) {
         TESForm* owner;  // src: GUESS (medium) -- object's owning form
         if ((obj->unk40 & 1) == 0)
@@ -1820,7 +1760,7 @@ void TESWorldSpace::ClearPortalGraph() {
 // bucket list for its key in the hash map at +0xb0 and add the object to it; unkeyed objects go to the plain list at +0xd8.
 void TESWorldSpace::AddToPersistentRefData(TESObjectREFR* refr /* src: GUESS (high) */) {
     SKD_FN(14030feb0);
-    TagScope_14030feb0 tag(0x6B);  // src: GUESS (medium) RAII alloc-tag scope for the allocations below
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (medium) RAII alloc-tag scope for the allocations below
     if (refr && !((unsigned char)(refr->formFlags >> 14) & 1)) {
         LockGuard g(TESWorldSpace_PersistentDataLock);  // src: GUESS (medium) global lock held while the map is touched
         char* list;  // src: GUESS (medium) target list the object is appended to
@@ -1861,7 +1801,7 @@ void TESWorldSpace::AddToPersistentRefData(TESObjectREFR* refr /* src: GUESS (hi
 // bucket list (freeing the bucket and its map entry when empty) or from the plain list at +0xd8.
 void TESWorldSpace::RemoveFromPersistentRefData(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(140310060);
-    TagScope_140310060 tag(0x6B);
+    AutoMemContext tag(MC_GAME_WORLD);
     if (ref && !((unsigned char)(ref->formFlags >> 14) & 1)) {
         LockGuard_140310060 g(TESWorldSpace_PersistentDataLock);
         if (!TESWorldSpace_IsFixedRef(ref)) {
@@ -2564,7 +2504,7 @@ bool TESWorldSpace::LoadPartial(TESFile* file) {
         return ((bool (*)(char*, TESFile*))(*(TESWorldSpace_vtbl**)this)->Load)((char*)this, file);
     }
 
-    TagScope_14030c510 scope(0x6B);
+    AutoMemContext scope(MC_GAME_WORLD);
     for (unsigned sig = file->GetCurrentSubRecordType(); sig; sig = file->GetCurrentSubRecordType()) {
         if (sig == 0x304D414E) {
             Vec2 pt;
@@ -2993,7 +2933,7 @@ void TESWorldSpace::CalcCurrentVisitableDims(int16_t* minX /* src: GUESS (medium
 // Frees all entries and clears the scatter table at +0x1D8 under TLS tag 0x6B.
 void TESWorldSpace::FreeOffsetData() {
     SKD_FN(140313250);
-    TagScope_140313250 scope(0x6B);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_WORLD);  // src: GUESS (medium)
 
     // table base and end of the scan range (+0x1F8 / +0x1DC)
     Entry* table = (Entry*)this->offsetDataMap.entries;  // src: GUESS (medium)

@@ -33,7 +33,7 @@ void* BGSLocalizedString::ctor(const char* name /* src: GUESS (medium) */) {
     SKD_FN(14020d060);
     clib::BSFixedString* out /* src: GUESS (medium) */ = (clib::BSFixedString*)this;
     out->data = 0;
-    TagScope tag(100);  // src: GUESS (low) -- RAII scope for allocation tag 100
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (low) -- RAII scope for allocation tag 100
     if (name == 0 || *name == 0) {
         Opaque_14020d060_d* d = (Opaque_14020d060_d*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) -- default source when name is empty
         BSFixedString_assign_b11e0(out, d);

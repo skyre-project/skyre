@@ -43,6 +43,6 @@ constexpr Native kNatives[] = {
 void SkyrimScript::BindListFormToScript(void* vm__p) {
     SKD_FN(140a2f610);
     VirtualMachine** vm = (VirtualMachine**)vm__p;
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     BindNatives(vm, "FormList", false, kNatives);
 }

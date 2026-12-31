@@ -1,5 +1,6 @@
 // BGSRelationshipChangeRankEvent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRelationshipChangeRankEvent.h
+#include "mem_context.h"
 #include "types/BGSRelationshipChangeRankEvent.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSStoryEventManager.h"
@@ -33,18 +34,11 @@ extern "C" signed char DAT_1418e5f80[];
 extern "C" signed char DAT_1418e5f84[];
 extern "C" signed char DAT_1418e5f94[];
 extern "C" signed char DAT_1418e5fa8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct Fn {
     void* vt;
     void* data;
-};
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope() { *slot = old; }
 };
 }
 
@@ -84,7 +78,7 @@ long long BGSRelationshipChangeRankEvent::Construct_140530990(TESObjectREFR* apA
 long long BGSRelationshipChangeRankEvent::CreateMembers(s64 retVal /* src: GUESS (medium) (returned unchanged) */, void* recordData__p, char* recordName /* src: GUESS (low) (forwarded to AppendRecord) */, char flag /* src: GUESS (low) (forwarded as uchar) */) {
     SKD_FN(140531830);
     Opaque_14052fe10_recordArg* recordData /* src: GUESS (low) (forwarded to AppendRecord) */ = (Opaque_14052fe10_recordArg*)recordData__p;
-    TagScope ts(0x59);  // src: GUESS (medium) (TLS tag held for the duration of the call)
+    AutoMemContext ts(MC_GAME_SYSTEM);  // src: GUESS (medium) (TLS tag held for the duration of the call)
     Fn f;  // src: GUESS (medium) (allocator functor for the array lookups)
     unsigned idx;  // src: GUESS (medium) (index returned by sub_140ce0a20)
 

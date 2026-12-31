@@ -1,5 +1,7 @@
 // LightEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LightEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/PlayerCharacter.h"
 #include "types/MagicTarget.h"
 #include "types/ActiveEffect.h"
@@ -14,7 +16,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "types/_enums.h"
@@ -46,14 +47,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    volatile int* slot;
-    int old;
-    TagScope(volatile int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 struct EffectSetting;
 struct LightEffect;
 struct NiAVObject;
@@ -209,10 +202,7 @@ LightEffect* LightEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) *
 // static
 LightEffect* LightEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c92f0);
-    unsigned idx = g_tls_index;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-    volatile int* tagSlot = (volatile int*)&tls->memContext;  // src: GUESS (confidence: medium)
-    TagScope tag(tagSlot, 0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     LightEffect* newEffect = (LightEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (confidence: medium)
     if (newEffect) {
         newEffect->ActiveEffect::Construct(apCaster, apSpell, (void*)apEffect);

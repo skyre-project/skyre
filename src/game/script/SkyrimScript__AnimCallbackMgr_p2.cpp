@@ -1,6 +1,7 @@
 // SkyrimScript__AnimCallbackMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__AnimCallbackMgr.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SkyrimScript__AnimCallbackMgr.cpp.
+#include "mem_context.h"
 #include "types/SkyrimScript__AnimCallbackMgr.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Internal__AnimationCallbacks.h"
@@ -45,20 +46,7 @@ struct SkyrimScript__Internal__AnimationCallbacks;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" bool RegisterAnimationCallbackSink(void* self, unsigned int a2, void* slot);
 extern "C" long long SkyrimScript_Internal_AnimationCallbacks_AddLatent(SkyrimScript__Internal__AnimationCallbacks* self, void* p, void* out);
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-// Temporarily sets the TLS alloc tag and restores it on scope exit.
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1409af230  name: SkyrimScript::AnimCallbackMgr::AddLatent  // src: LE_MAP (?AddLatent@AnimCallbackMgr@SkyrimScript@@QAE_NABV?$BSTArray@UAnimEvent@AnimCallbackMgr@SkyrimScript@@VBSTArrayHeapAllocator@@@@PAVIVirtualMachine@BSScript@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 5.4)
 // sub_1409af230: TLS-tagged loop dispatching entries of a2 via sub_1409afdc0/sub_1409ae710, with refcounted temp.
 bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
@@ -66,7 +54,7 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
     Struct_1409af0d0* ctx /* src: GUESS (low) */ = (Struct_1409af0d0*)this;
     void* outSlots[3];  // src: GUESS (low)
     SkyrimScript__Internal__AnimationCallbacks* resolved = nullptr;  // src: GUESS (low) [retyped resolved -> SkyrimScript__Internal__AnimationCallbacks: GUESS (confidence: medium), read off the code]
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned index = 0;  // src: GUESS (medium)
     SkyrimScript__Internal__AnimationCallbacks* tmp = nullptr;  // src: GUESS (low)
     resolved = nullptr;

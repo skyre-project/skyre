@@ -54,7 +54,7 @@ struct ExtraSpawnContainer {
 // sub_140169c60 -- set (or create) ExtraPoison (type 0x3e): remember p2 and a count (default 1) under tag 0x61 and the list lock.
 void ExtraDataList::SetPoison(AlchemyItem* source /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140169c60);
-    TagScope tag(0x61);  // src: GUESS (low) (RAII tag scope for the call)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (RAII tag scope for the call)
     ListLock lk((char*)&this->_lock);  // src: GUESS (low) (RAII lock on the this's lock field)
     int poisonCount = 1;  // src: GUESS (medium) (default count when caller passes 0)
     if (count != 0) poisonCount = count;
@@ -73,7 +73,7 @@ void ExtraDataList::SetPoison(AlchemyItem* source /* src: GUESS (low) */, int co
 // sub_140169f70 -- set (or create) ExtraSpawnContainer (type 0x43) from *p2; the null id removes it.
 void ExtraDataList::SetSpawnContainer(int* newId /* src: GUESS (medium) */) {
     SKD_FN(140169f70);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ListLock lk((char*)&this->_lock);
     if (*newId == BSUntypedPointerHandle_16_10_hNull) {
         // null id: remove the existing ExtraSpawnContainer

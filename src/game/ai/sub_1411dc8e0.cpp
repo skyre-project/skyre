@@ -12,7 +12,6 @@ extern "C" void sub_1411dc770(void* smallArray);  // destructor of the first lis
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c: operator delete
 
 namespace {
-const unsigned int kAllocationTag_Pathfinding = 0x4E;  // src: GUESS (confidence: medium) (all path-finding code runs under it)
 
 struct Struct_1411dc8e0_location {
     unsigned char unk00[0x38];
@@ -46,7 +45,7 @@ struct Struct_1411dc8e0_task {
     unsigned char _pad_AA[6];
 
     __forceinline void Clear() {
-        game::AllocationTag tag(kAllocationTag_Pathfinding);
+        AutoMemContext tag(MC_NM_PATH);
         if (locations.Items()) {
             Struct_1411dc8e0_location* location = locations.Items();
             for (unsigned long long left = locations.size; left; --left)

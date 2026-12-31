@@ -1,5 +1,6 @@
 // BSGrabIKNote: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGrabIKNote.h
+#include "mem_context.h"
 #include "types/Struct_140f8b410.h"
 #include "types/MemoryManager.h"
 #include "types/NiBinaryStream.h"
@@ -37,16 +38,7 @@ extern "C" void NiRefObject_dtor_8a7f0(NiRefObject* self);  // 140f8a7f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiObject;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned newTag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = newTag; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f8af40  name: BSGrabIKNote::LoadBinary  // src: FO4_PDB (BSGrabIKNote::LoadBinary, vttail_end sim 0.69)
 // sub_140f8af40: calls sub_140f8a600, then three stream writes (4-byte fields at a1+0x18/0x1C/0x20) accumulating counts into stream+8.
 int BSGrabIKNote::SaveBinary_140f8af40(NiStream* stream /* src: GUESS (high) */) {
@@ -229,7 +221,7 @@ BSGrabIKNote* BSGrabIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 // static
 BSGrabIKNote* BSGrabIKNote::CreateObject() {
     SKD_FN(140f8b150);
-    TagScope tag(0x3F);  // src: GUESS (medium)  RAII restore of TLS alloc tag
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium)  RAII restore of TLS alloc tag
     // note storage is written as raw slots (vtable at 0, type/time/etc. at 0x10+), so kept untyped
     void** note = (void**)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (note) {

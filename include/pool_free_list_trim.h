@@ -1,5 +1,6 @@
 // pool_free_list_trim.h -- free-list trim: keep nodes still referenced by the pool's backing
 // array, free (16 bytes) the rest. Included by sub_14019b6a0 / sub_14019b7f0 with FN set.
+#include "mem_context.h"
 #include "mem_tag_ref_field_new_base.h"
 #include <string.h>
 
@@ -19,7 +20,7 @@ extern "C" void FN(i64* self) {
         unsigned* tls = &tls_memContext;
         unsigned saved = *tls;
         do {
-            *tls = 4;
+            *tls = MC_CORE_TASK;
             u32 n = **(int**)(*self + 0x28) * 2;
             ScopedBuf buf((u64)n << 3, 8);
             u64* arr = (u64*)buf.p;

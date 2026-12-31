@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include "mem_context.h"
 #include "types/_enums.h"
 #include "types/TESFaction.h"
 #include "types/PlayerCharacter.h"
@@ -27,7 +28,6 @@
 #include <windows.h>
 #include "types/bhkNiCollisionObject.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESPackage.h"
 #include "types/TESCamera.h"
 #include "types/PlayerCamera.h"
@@ -164,8 +164,7 @@ bool PlayerCharacter::IsActorFollowingEscortingPlayer(Actor* actor /* src: GUESS
             AIProcess_CheckforNewPackage((long long*)*(char**)&actor->currentProcess, actor, 1);
         TESPackage* pkg = actor->GetPackageSetAsPcurrent();  // src: GUESS (medium)
         if (pkg) {
-            ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-            unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (low)
+            unsigned* tagSlot = &tls_memContext;  // src: GUESS (low)
             TagScope_140749bd0 tg(tagSlot);
             char pkgType = pkg->packData.packType;  // src: GUESS (medium)
             if (pkgType == 1 || pkgType == 7) {

@@ -17,6 +17,6 @@ struct NiSwitchNodeObj {
 }
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140eed590() {
-    TagScope tag(0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     return (NiObject*)(new NiSwitchNodeObj());
 }

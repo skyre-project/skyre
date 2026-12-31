@@ -1,5 +1,6 @@
 // name: NodePool::AcquireNode  // src: GUESS (confidence: low) (pops a free-list head under a spinlock in the next word, else allocates a new 16-byte node)
 // sub_1415612a0: allocate or pop 16-byte list node under spinlock with TLS alloc tag 0x20
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,21 +16,10 @@ struct Struct_1415612a0_freeList {
 static_assert(sizeof(Struct_1415612a0_freeList) == 0x8, "Struct_1415612a0_freeList layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct SpinLockGuard {
     volatile unsigned long* lock;
@@ -66,7 +56,7 @@ struct Node16 {
 }  // namespace
 
 extern "C" void* sub_1415612a0(int key /* src: GUESS (medium) */, Struct_1415612a0_freeList* freeList /* src: GUESS (medium) */) {
-    TagScope tag(0x20);  // src: GUESS (medium) (RAII scope that sets the TLS alloc tag)
+    AutoMemContext tag(MC_RENDER_ACCUMULATOR);  // src: GUESS (medium) (RAII scope that sets the TLS alloc tag)
     // lock lives in the word after the list head
     SpinLockGuard guard((volatile unsigned long*)((void**)freeList + 1));  // src: GUESS (medium) (RAII lock on the word after the head)
     Node16* res;  // src: GUESS (medium)

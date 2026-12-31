@@ -47,7 +47,7 @@ struct Cache {
 };
 }
 extern "C" void sub_140991a30(const char* text /* src: GUESS (high) */, Struct_1401bb0c0* ctx /* src: GUESS (medium) */, bool dedupe /* src: GUESS (high) */) {
-    TagScope7 scope(0x46);  // src: GUESS (medium) (RAII allocation-tag scope)
+    AutoMemContext scope(MC_UI_SYSTEM);  // src: GUESS (medium) (RAII allocation-tag scope)
     if (UI_pInstance != 0 && g_pUIMessageQueue != 0 && g_pInterfaceStrings != 0) {
         bool emit = true;  // src: GUESS (high) (cleared when a duplicate is found)
         if (dedupe) {

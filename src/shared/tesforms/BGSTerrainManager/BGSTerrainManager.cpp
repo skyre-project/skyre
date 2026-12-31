@@ -1,5 +1,6 @@
 // BGSTerrainManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTerrainManager.h
+#include "mem_context.h"
 #include "types/BGSDistantTreeBlock.h"
 #include "types/BGSTerrainNode.h"
 #include "types/BSResource__IEntryDB.h"
@@ -169,7 +170,6 @@ extern "C" const char DAT_1418e2950[];
 extern "C" const char str_1418e2954[];
 extern "C" const char DAT_1418e2958[];
 extern "C" const char str_1418e295c[];
-extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
@@ -214,19 +214,6 @@ struct FixedStr {
     char* data;
     __forceinline FixedStr(const char* s) { BSFixedString_ctor_b0f90(&data, s); }
     __forceinline ~FixedStr() { BSFixedString_Release(&data); }
-};
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
 };
 
 struct QuadNode {
@@ -305,7 +292,7 @@ struct MainObj {
           fc0(nullptr),
           fc8(0),
           fcc(0) {
-        TagScope tagScope(0x55);
+        AutoMemContext tagScope(MC_LOD_SYSTEM);
         ((void (*)())BGSTerrainNode_RefreshSettings)();
         f36 = 0;
         fa0 = 0;
@@ -488,9 +475,7 @@ struct TargetObj {
 
     ~TargetObj() {
         // Save the TLS tag and set it to 0x55 for the duration of teardown.
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x55;
+        AutoMemContext tag(MC_LOD_SYSTEM);
 
         BGSTerrainManager_UnloadAll((BGSTerrainManager*)this, true, 1);
 
@@ -532,7 +517,6 @@ struct TargetObj {
             }
         }
 
-        *tlsTag = savedTag;
     }
 };
 }
@@ -947,7 +931,7 @@ void BGSTerrainManager::UpdateMultiBoundVisibility(NiCamera* target /* src: GUES
 unsigned int BGSTerrainManager::KillSDM() {
     SKD_FN(140516c90);
     // TLS tag word at +0x768 of the current thread's slot; saved and restored by TagScope_140516c90
-    unsigned int* tlsTagWord = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned int* tlsTagWord = &tls_memContext;  // src: GUESS (medium)
     TagScope_140516c90 tagScope(tlsTagWord);  // src: GUESS (medium) restores the tag word on exit
 
     ReleaseSlot(&(*(void**)&NiPointer_NiNode_BGSTerrainManager_spTreeNode));

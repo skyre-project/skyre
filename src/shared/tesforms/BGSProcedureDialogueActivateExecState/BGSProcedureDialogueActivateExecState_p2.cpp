@@ -1,6 +1,7 @@
 // BGSProcedureDialogueActivateExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogueActivateExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureDialogueActivateExecState.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
@@ -23,7 +24,6 @@ static_assert(sizeof(Struct_140462f70_owner) == 0x10, "Struct_140462f70_owner la
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(void* a1, float a2);  // 140448940
 extern "C" float DAT_141820e34;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct HandlePtr {
@@ -39,19 +39,6 @@ struct HandlePtr {
                 ((NiRefObject*)refBase)->DeleteThis();
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -73,7 +60,7 @@ void BGSProcedureDialogueActivateExecState::Init(unsigned* handle /* src: GUESS 
     HandlePtr resolved;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &resolved.p);
     if (resolved.p) {
-        TagScope tag(0x73);
+        AutoMemContext tag(MC_AI_PROCESS);
         {
             HandlePtr objRef(resolved.p);  // src: GUESS (medium)
             this->waitLocation = (IAIWorldLocation*)BGSAIWorldLocationRefRadius_Allocate(&objRef.p, kFloat_128);

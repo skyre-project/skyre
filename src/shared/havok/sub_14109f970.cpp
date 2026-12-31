@@ -1,5 +1,7 @@
 // name: bhkMouseSpringAction::Create  // src: GUESS (confidence: low) (TLS tag 0x31 and vtable chain in the file header)
 // Allocates and constructs a bhk action object (vtable chain bhkAction -> bhkUnaryAction -> bhkMouseSpringAction) under TLS tag 0x31.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkAction.h"
 #include "types/bhkMouseSpringAction.h"
 #include "types/MemoryManager.h"
@@ -19,21 +21,8 @@ struct MemoryManager;
 extern "C" int DAT_143338790;
 
 
-namespace {
-struct TlsTagGuard {
-    int* p;  // src: GUESS (medium)
-    int saved;  // src: GUESS (medium)
-    TlsTagGuard() {
-        p = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        saved = *p;
-        *p = 0x31;
-    }
-    ~TlsTagGuard() { *p = saved; }
-};
-}
-
 extern "C" bhkMouseSpringAction* sub_14109f970() {
-    TlsTagGuard g;  // src: GUESS (low)
+    AutoMemContext g(MC_HAVOK_ACTION);  // src: GUESS (low)
     // allocation goes through the MemoryManager (sub_140cde250)
     bhkAction* action = (bhkAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (action) {

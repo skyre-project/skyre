@@ -1,5 +1,6 @@
 // NiBoolTimelineInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBoolTimelineInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiBoolInterpolator.h"
 #include "types/NiBoolTimelineInterpolator.h"
@@ -67,7 +68,7 @@ struct TagScope_140f761f0 {
 // Allocates and initializes an NiBoolTimelineInterpolator under a TLS tag scope, calls sub_140f75760, returns the object.
 NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::Create(void* initData /* src: GUESS (low) */) {
     SKD_FN(140f760b0);
-    TagScope tg((int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768), 0x3F);  // src: GUESS (low)
+    TagScope tg((int*)&tls_memContext, 0x3F);  // src: GUESS (low)
     NiBoolTimelineInterpolator* memBlock = (NiBoolTimelineInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     NiBoolTimelineInterpolator* interp = memBlock;  // src: GUESS (medium)
     if (memBlock) {

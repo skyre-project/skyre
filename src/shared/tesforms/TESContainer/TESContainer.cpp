@@ -1,5 +1,6 @@
 // TESContainer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESContainer.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1401dff00.h"
 #include "types/_nested.h"
@@ -100,12 +101,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" long long ContainerItemExtra_InitItem(void* a, void* b);  // 140155dd0
 namespace {
 // Sets the TLS alloc tag for the lifetime of the scope and restores the previous value on exit.
-struct TagScope_1401e0360 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1401e0360(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1401e0360() { *slot = old; }
-};
 }
 extern "C" float TESWeightForm_GetFormWeight(TESForm* form /* src: GUESS (medium) */, unsigned int bits /* src: GUESS (low) */);  // 1401f37b0
 extern "C" char vtbl_1417efb40[];
@@ -305,7 +300,7 @@ TESBoundObject* TESContainer::InitItem(TESBoundObject* ctx /* src: GUESS (low) *
 // sub_1401e0360: free every entry of a pointer array (count at +0x10) under TLS alloc tag 0x65, then free the array.
 void TESContainer::ClearContainerObjects() {
     SKD_FN(1401e0360);
-    TagScope_1401e0360 tag(&tls_memContext, 0x65);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium)
     for (unsigned i = 0; i < this->numContainerObjects; ++i) {  // src: GUESS (high)
         ContainerObject* entry = this->containerObjects[i];  // src: GUESS (medium)
         if (entry) {
@@ -323,8 +318,7 @@ void TESContainer::ClearContainerObjects() {
 // sub_1401e0610: TLS-tagged insert of a 2-dword record into a pointer array (grows via MM alloc)
 void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
     SKD_FN(1401e0610);
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     ContainerObject* result;  // src: GUESS (medium)
     if (record) {
         ContainerObject* alloc = (ContainerObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
@@ -377,7 +371,6 @@ void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
     } else {
         result = 0;
     }
-    tls_memContext = savedTlsTag;
     return result;
 }
 

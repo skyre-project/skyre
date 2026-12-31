@@ -1,5 +1,6 @@
 // TESShout: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESShout.h
+#include "mem_context.h"
 #include "types/BGSEquipType.h"
 #include "types/TESForm.h"
 #include "types/TESShout.h"
@@ -55,7 +56,6 @@ struct Holder {
     char pad2[6];
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
@@ -64,15 +64,6 @@ extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 140
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -184,7 +175,7 @@ bool TESShout::Load(TESFile* mod /* src: GUESS (high) */) {
     for (unsigned int subTag = mod->GetCurrentSubRecordType(); subTag != 0; subTag = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium) -- current subrecord type
         switch (subTag) {
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_1403879a0_p* p = (Opaque_1403879a0_p*)buf.ptr;  // src: GUESS (medium) -- editor ID buffer
             mod->ReadData(p, 0x200u);

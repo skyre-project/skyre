@@ -2,6 +2,7 @@
 // The original has two small functions per setting. The compiler made them from a global object with a constructor and
 // a destructor; the files in src/static_init hold them one by one.
 #pragma once
+#include "mem_context.h"
 #include "types/GameSettingCollection.h"
 #include "types/INISettingCollection.h"
 #include "types/INIPrefSettingCollection.h"
@@ -14,13 +15,6 @@ extern "C" INIPrefSettingCollection* SettingT_INIPrefSettingCollection_InitColle
 extern "C" char SettingT_GameSettingCollection_vftable[];
 extern "C" char SettingT_INIPrefSettingCollection_vftable[];
 extern "C" char SettingT_INISettingCollection_vftable[];
-extern "C" __declspec(thread) unsigned int tls_memContext;  // which part of the game allocates memory on this thread
-
-struct AllocTagScope {
-    unsigned int old;
-    AllocTagScope(unsigned int tag) { old = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope() { tls_memContext = old; }
-};
 
 struct GameSettings {
     static void Add(void* setting) { GameSettingCollection_GetSingleton()->Add(setting); }
@@ -40,7 +34,7 @@ struct IniPrefSettings {
 
 // the part of the constructor that is left in the start function
 template <class Collection> __forceinline void AddSetting(void* setting) {
-    AllocTagScope scope(0x66);
+    AutoMemContext scope(MC_GAME_SETTINGS);
     Collection::Add(setting);
 }
 

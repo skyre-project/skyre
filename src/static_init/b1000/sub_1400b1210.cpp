@@ -4,6 +4,7 @@
 // (sub_140eb0f90), then under the allocation-tag scope (module-TLS +0x768 := 0x74) makes sure the manager table at
 // 0x143254340 (thread-safe function-local static, guard 0x1432543a0) is constructed against its real shared
 // symbols, registers the descriptor 0x1420b9ff0 with it (sub_1408108f0), restores the tag and atexit()s 0x1417a2de0.
+#include "mem_context.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -51,20 +52,12 @@ extern char DAT_143254340[0x68];
 }
 
 // per-thread allocation-tag word at module-TLS +0x768 (single slot in retail)
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-// scope guard: sets the tag, restores on scope exit (gives the -2 EH frame)
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 extern "C" void sub_1400b1210()
 {
     BSFixedString_ctor_b0f90(DAT_1420b9ff8, str_TargetUnreachableDistance);
     {
-        TagScope s(0x74);
+        AutoMemContext s(MC_AI_COMBAT);
         if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
             _Init_thread_header(&CombatBlackboardKey_ctor_f3270_guard);
             if (CombatBlackboardKey_ctor_f3270_guard == -1) {

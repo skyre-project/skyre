@@ -1,7 +1,8 @@
 // bhkCapsuleShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCapsuleShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkConvexShape.h"
@@ -52,26 +53,18 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
 struct TagScope {
-    unsigned int* p;
-    unsigned int old;
-    explicit TagScope(unsigned int* q) : p(q), old(*q) { *p = 0x35; }
+    unsigned* p;
+    unsigned old;
+    explicit TagScope(unsigned* q) : p(q), old(*q) { *p = 0x35; }
     ~TagScope() { *p = old; }
 };
 }
 extern "C" void bhkCapsuleShape_GetCapsuleData(bhkRefObject* self, unsigned long long* p);  // 141088f50
 extern "C" unsigned int DAT_1433378e4;
 namespace {
-struct TagScope_1410885f0 {
+struct TagScope_1410886e0 {
     unsigned* slot;
     unsigned old;
-    TagScope_1410885f0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410885f0() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410886e0 {
-    int* slot;
-    int old;
     ~TagScope_1410886e0() { *slot = old; }
 };
 }
@@ -79,7 +72,6 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpCapsuleShape_ctor_3b6e0(void* obj, void* a, void* b, float radius);  // 140b3b6e0
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -117,7 +109,7 @@ void** bhkCapsuleShape::Destruct(__int64 deleteFlags /* src: GUESS (low) */) {
 void* bhkCapsuleShape::AllocateAndDispatch(void* arg /* src: GUESS (low) */) {
     SKD_FN(141088490);
     // Per-thread slot whose field at +0x768 is tagged for the duration of the call.
-    unsigned int* tagSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     bhkCapsuleShape* allocated = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkCapsuleShape* result;  // src: GUESS (medium)
@@ -150,8 +142,7 @@ unsigned int bhkCapsuleShape::CopyMembers(bhkShape* extra /* src: GUESS (low) */
 // sub_1410885f0  name: bhkCapsuleShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 bhkSerializable* bhkCapsuleShape::GetOrCreateSerializable(bool* out) {
     SKD_FN(1410885f0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread block base)
-    TagScope_1410885f0 tag((unsigned*)&tls->memContext, 0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     bhkSerializable* existing = this->serializable;  // src: GUESS (high) (value of this->serializable)
     *out = (existing == 0);
     if (!existing) {
@@ -170,21 +161,12 @@ bhkSerializable* bhkCapsuleShape::GetOrCreateSerializable(bool* out) {
     return this->serializable;
 }
 
-namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410886e0 {
-    unsigned int previous;
-    AllocTagScope1410886e0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope1410886e0() { tls_memContext = previous; }
-};
-}
-
 // sub_1410886e0  name: bhkCapsuleShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2b of bhkSerializable; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
 // sub_1410886e0: sets TLS tag 0x35, releases heap at a1+0x18 if a2 set, restores tag.
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkCapsuleShape::KillCinfo(bool releaseSerializable /* src: GUESS (low) */) {
     SKD_FN(1410886e0);
-    AllocTagScope1410886e0 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     if (releaseSerializable && this->serializable) {
         void* object = this->serializable;
         MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)object);
@@ -211,15 +193,15 @@ long long bhkCapsuleShape::Init(float* capsuleDesc /* src: GUESS (medium) */) {
     ptA[3] = capsuleDesc[7];
     float radius = capsuleDesc[1];  // src: GUESS (high) read from desc+0x4
 
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved to restore after alloc
-    tls_memContext = 0x35;
-    void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) allocator router
-    hkpCapsuleShape* mem = (hkpCapsuleShape*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (medium) raw block for hkpCapsuleShape; class: RECORDED (receiver seen in the original game)
-    mem->memSizeAndFlags = 0x50;
-    void* shape = hkpCapsuleShape_ctor_3b6e0(mem, ptA, ptB, radius);  // src: GUESS (medium) constructed capsule
-    this->SetReferencedObject((hkReferencedObject*)shape);  // vtbl 025 SetReferencedObject
-    hkReferencedObject_RemoveReference((RefObj*)shape);
-    tls_memContext = oldTag;
+    {
+        AutoMemContext tag(MC_HAVOK_SHAPE);
+        void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) allocator router
+        hkpCapsuleShape* mem = (hkpCapsuleShape*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (medium) raw block for hkpCapsuleShape; class: RECORDED (receiver seen in the original game)
+        mem->memSizeAndFlags = 0x50;
+        void* shape = hkpCapsuleShape_ctor_3b6e0(mem, ptA, ptB, radius);  // src: GUESS (medium) constructed capsule
+        this->SetReferencedObject((hkReferencedObject*)shape);  // vtbl 025 SetReferencedObject
+        hkReferencedObject_RemoveReference((RefObj*)shape);
+    }
     return ((long long (*)(void*, void*))(*(const bhkCapsuleShape_vtbl**)this)->PostInit)(this, capsuleDesc);  // vtbl 031, unnamed slot
 }
 

@@ -1,5 +1,6 @@
 // DisguiseEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DisguiseEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/ProcessLists.h"
@@ -246,9 +247,8 @@ DisguiseEffect* DisguiseEffect::DeletingDtor(unsigned int flags /* src: GUESS (h
 // static
 DisguiseEffect* DisguiseEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c5f80);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     int* tagSlot = (int*)(*(((char**)__readgsqword(0x58))) + 0);  // src: GUESS (low) TLS tag slot
-    tagSlot = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium) per-thread tag slot
+    tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag slot
     TagScope ts(tagSlot);
     DisguiseEffect* effect = (DisguiseEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) DisguiseEffect allocation
     if (effect) {

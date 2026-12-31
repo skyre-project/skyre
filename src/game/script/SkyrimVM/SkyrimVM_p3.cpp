@@ -1,6 +1,7 @@
 // SkyrimVM: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimVM.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with SkyrimVM.cpp.
+#include "mem_context.h"
 #include "module_tls.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
@@ -187,7 +188,6 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct SpinLockGuard_1409d8b30 {
     unsigned* lock;
@@ -207,17 +207,6 @@ struct SpinLockGuard_1409d8b30 {
                 }
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -253,17 +242,6 @@ namespace {
 struct RefObj {
     void** vtbl;
     volatile long refCount;
-};
-
-struct TagScope_1409d9120 {
-    unsigned old;
-    __forceinline TagScope_1409d9120(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409d9120() {
-        tls_memContext = old;
-    }
 };
 
 struct SpinLockGuard_1409d9120 {
@@ -340,16 +318,6 @@ struct TagScope_1409d92a0 {
 }
 extern "C" unsigned int SkyrimVM_RemoveQueuedUpdateEvent(void* heap, void* entry);  // 1409eb820
 namespace {
-struct TagScope_1409d95b0 {
-    unsigned old;
-    __forceinline TagScope_1409d95b0(unsigned tag /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409d95b0() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_1409d95b0 {
     unsigned* lock;
@@ -383,11 +351,6 @@ extern "C" float DAT_1418d56d0;
 extern "C" float DAT_1419929d0;
 extern "C" unsigned SkyrimVM_GetCurrentVMDaysPassed(SkyrimVM* self);  // 1409e37f0
 namespace {
-struct TagScope_1409d96a0 {
-    unsigned saved;
-    TagScope_1409d96a0() : saved(tls_memContext) { tls_memContext = 0x14; }
-    ~TagScope_1409d96a0() { tls_memContext = saved; }
-};
 
 struct LockGuard {
     int* p;
@@ -437,19 +400,6 @@ struct AllocFunctor {
 }
 extern "C" void BSTArrayBase_ReleaseAndRemoveRange(char* self, unsigned int startIdx, unsigned int count);  // 1409f7560
 namespace {
-
-struct TagScope_1409d9fa0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1409d9fa0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1409d9fa0() {
-        *slot = old;
-    }
-};
 
 struct SpinLock {
     volatile long owner;
@@ -523,19 +473,6 @@ struct Array {
 extern "C" char BSTScatterTable_Insert_4f8c0(long long param_1, long long* param_2);  // 14014f8c0
 namespace {
 
-struct TagScope_1409da150 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1409da150(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1409da150() {
-        *slot = old;
-    }
-};
-
 struct SpinLock_1409da150 {
     volatile long owner;
     volatile long count;
@@ -599,16 +536,6 @@ struct SpinLockGuard_1409da3a0 {
     }
 };
 
-struct TagScope_1409da3a0 {
-    unsigned old;
-    __forceinline TagScope_1409da3a0(unsigned tag /* src: GUESS (low) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409da3a0() {
-        tls_memContext = old;
-    }
-};
 }
 namespace {
 // Struct_1409da5f0_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -705,7 +632,6 @@ __forceinline void Notify(char* owner /* src: GUESS (medium) */, void* key /* sr
 
 __forceinline void ProcessBucketSet(char* owner /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */,
                                     unsigned lockOff, unsigned setOff, unsigned tblOff, unsigned cntOff, unsigned endOff) {
-    unsigned* tag = &tls_memContext;  // src: GUESS (high) (TLS allocation tag)
     void* sinkArg = key;  // src: GUESS (medium) (pointer passed by address to set remove)
     AutoLock lk(owner + lockOff);
     int hash;  // src: GUESS (medium) (hash of key)
@@ -717,11 +643,11 @@ __forceinline void ProcessBucketSet(char* owner /* src: GUESS (medium) */, void*
         bool done = ((Struct_ProcessBucketSet_ProcessBucketSet*)b)->unk08 == 0;
         while (!done) {
             if ((void*)b[0] == key) {
-                unsigned saved = *tag;  // src: GUESS (high) (previous tag, restored after)
-                *tag = 0x14;
-                BSTHashMap_Erase_f6380(owner + setOff, &sinkArg);
-                Notify(owner, key);
-                *tag = saved;
+                {
+                    AutoMemContext tag(MC_VM_SYSTEM);
+                    BSTHashMap_Erase_f6380(owner + setOff, &sinkArg);
+                    Notify(owner, key);
+                }
                 break;
             }
             b = (unsigned long long*)((Struct_ProcessBucketSet_ProcessBucketSet*)b)->unk08;
@@ -757,16 +683,6 @@ extern "C" char* DAT_143259748;
 extern "C" int DAT_143259750;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
-
-struct TagScope_1409e12d0 {
-    unsigned old;
-    __forceinline TagScope_1409e12d0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409e12d0() {
-        tls_memContext = old;
-    }
-};
 
 struct InitGuard {
     int* g;
@@ -827,15 +743,6 @@ extern "C" int DAT_143259770;
 extern "C" void BSFixedString_Release_On_adcd0();  // 1417adcd0
 // 1417adcd0
 namespace {
-struct TagScope_1409e1560 {
-    unsigned old;
-    __forceinline TagScope_1409e1560(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409e1560() {
-        tls_memContext = old;
-    }
-};
 
 struct ActorPtr {
     char* p;
@@ -887,15 +794,6 @@ extern "C" int DAT_143259780;
 extern "C" void BSFixedString_Release_On_adce0();  // 1417adce0
 // 1417adce0
 namespace {
-struct TagScope_1409e1720 {
-    unsigned old;
-    __forceinline TagScope_1409e1720(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1409e1720() {
-        tls_memContext = old;
-    }
-};
 
 struct SingleBoolArg {
     void* vftable;
@@ -1018,19 +916,6 @@ extern "C" void BSStorage_dtor(void** self);  // 140ec1680
 extern "C" unsigned int BSCounterStorage_GetSize(char* a);  // 140ec1850
 // 141499d90
 namespace {
-
-struct TagScope_1409e21e0 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1409e21e0(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1409e21e0() {
-        *slot = old;
-    }
-};
 
 struct CounterStorage {
     void* vtbl;
@@ -1462,7 +1347,7 @@ void SkyrimVM::RemoveHashEntry(uint64_t* key /* src: GUESS (medium) */) {
     }
     void* obj = e->val;
     {
-        TagScope tagScope(0x14);
+        AutoMemContext tagScope(MC_VM_SYSTEM);
         if (obj) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         }
@@ -1524,8 +1409,7 @@ __int64 SkyrimVM::WaitRealTime(float timeoutSeconds /* src: GUESS (medium) */, u
         clampedMs = timeoutMsRaw;
     int totalTimeoutMs = clampedMs + (int)SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (low)
     // Per-thread TLS block; the tag slot at +0x768 is saved and restored around the call.
-    char* tlsBlock = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope_1409d8e40 tag((unsigned*)(tlsBlock + 0x768), 0x14);
+    TagScope_1409d8e40 tag(&tls_memContext, 0x14);
     Struct_1409d8e40_lockPtr* lockPtr = (Struct_1409d8e40_lockPtr*)&this->queuedWaitEventLock;  // src: GUESS (medium) (recursive lock, owner at +0 and count at +4)
     BSRecursiveLock_Lock((unsigned*)lockPtr, 0);
     Args args;
@@ -1563,7 +1447,7 @@ void SkyrimVM::QueueDelayedEvent(float delaySec /* src: GUESS (medium) */, unsig
     if (delaySec > 0.0f) {
         float dueTime /* src: GUESS (low) */ = (Calendar_GetDaysPassedExact(Calendar_pInstance) + delaySec * kFloat_0p04166667) * kFloat_1000;
         int timeMs /* src: GUESS (medium) */ = (int)(int64_t)dueTime;
-        TagScope_1409d9120 tagScope /* src: GUESS (low) */ (0x14);
+        AutoMemContext tagScope(MC_VM_SYSTEM);
         SpinLockGuard_1409d9120 lockGuard /* src: GUESS (low) */ ((unsigned*)&this->queuedWaitEventLock);
         QueuedItem item /* src: GUESS (medium) */ (timeMs, eventType, target);
         SkyrimVM_PushWaitCall(&this->queuedWaitGameCalls, (char*)&item);
@@ -1694,7 +1578,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
 // sub_1409d95b0: queries table at a1+0x730 under lock a1+0x724 and invokes vfunc +0x50 on a1+0x338 if flagged
 void SkyrimVM::UnregisterForUpdate(void* key /* src: GUESS (low) */) {
     SKD_FN(1409d95b0);
-    TagScope_1409d95b0 tagScope /* src: GUESS (medium) */ (0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
     SpinLockGuard_1409d95b0 lockGuard /* src: GUESS (medium) */ ((unsigned*)&this->queuedOnUpdateEventLock);
     QueryPair query;  // src: GUESS (medium)
     query.ptr = key;
@@ -1715,7 +1599,7 @@ void SkyrimVM::RegisterForUpdateGameTime(float seconds /* src: GUESS (medium) */
     SKD_FN(1409d96a0);
     float mx = seconds > kFloat_0p01666667 ? seconds : kFloat_0p01666667;  // src: GUESS (medium)
     int dur = (int)(long long)(mx * kFloat_41p66667);  // src: GUESS (medium)
-    TagScope_1409d96a0 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
     LockGuard lk((char*)&this->queuedOnUpdateEventLock);  // src: GUESS (medium)
     EntryRef ref;  // src: GUESS (medium)
     void** arr = (void**)&this->queuedOnUpdateGameEvents;  // BSTArray<Entry_1409d96a0*>: data +0, cap +8, size +0x10
@@ -1779,7 +1663,7 @@ void SkyrimVM::RegisterForUpdateGameTime(float seconds /* src: GUESS (medium) */
 // sub_1409d9fa0: removes all entries matching a2 from the array at +0x708 and notifies +0x338 vfunc +0x50
 void SkyrimVM::RemoveEntriesByKey(uint64_t key /* src: GUESS (medium) */) {
     SKD_FN(1409d9fa0);
-    TagScope_1409d9fa0 tag(0x14);  // src: GUESS (low) (scoped TLS tag swap)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) (scoped TLS tag swap)
     LockGuard_1409d9fa0 lock((SpinLock*)&this->queuedLOSEventCheckLock);  // src: GUESS (medium) (guard for +0x700 lock)
     SmartPtr cur;  // src: GUESS (medium) (holds the entry currently inspected)
 
@@ -1831,7 +1715,7 @@ void SkyrimVM::RegisterEventKey(long long key /* src: GUESS (medium) */) {
 
 not_found: {
     // Scoped TLS tag so the insert below is attributed to this path
-    TagScope_1409da150 tag(0x14);  // src: GUESS (medium)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
     BSTScatterTable_Insert_4f8c0((long long)((char*)SCATTER_BODY(&this->registeredSleepEvents)), &key);
     BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (medium)
     subObj->PersistHandle(key);
@@ -1860,7 +1744,7 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
         }
     }
 insert_item: {
-    TagScope_1409da3a0 tagScope(0x14);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (low)
     BSTScatterTable_Insert_4f8c0((long long)((char*)SCATTER_BODY(&this->registeredStatsEvents)), &handle);
     BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (low)
     subObj->PersistHandle(handle);
@@ -1962,9 +1846,8 @@ unsigned long SkyrimVM::ReleaseRecursiveLock_1409da960(unsigned long long key /*
 // one set at +0x8958), notifying the listener at +0x338 where needed, under allocation-tag 0x14.
 unsigned SkyrimVM::UnregisterObjectHandle(void* key /* src: GUESS (medium) */) {
     SKD_FN(1409da9f0);
-    unsigned* tag = &tls_memContext;  // src: GUESS (high) (TLS allocation tag)
-    unsigned saved = *tag;  // src: GUESS (high) (previous tag, restored below)
-    *tag = 0x14;
+    unsigned saved = tls_memContext;  // src: GUESS (high) (previous tag, restored below)
+    tls_memContext = MC_VM_SYSTEM;
     {
         AutoLock lk((char*)&this->queuedOnUpdateEventLock);
         Req req1;  // src: GUESS (medium) (request for first set)
@@ -1974,7 +1857,7 @@ unsigned SkyrimVM::UnregisterObjectHandle(void* key /* src: GUESS (medium) */) {
         if (req1.flag)
             Notify((char*)this, key);
     }
-    *tag = 0x14;
+    tls_memContext = MC_VM_SYSTEM;
     {
         AutoLock lk((char*)&this->queuedOnUpdateEventLock);
         Req req2;  // src: GUESS (medium) (request for second set)
@@ -1984,7 +1867,7 @@ unsigned SkyrimVM::UnregisterObjectHandle(void* key /* src: GUESS (medium) */) {
         if (req2.flag)
             Notify((char*)this, key);
     }
-    *tag = saved;
+    tls_memContext = saved;
     this->RemoveEntriesByKey((uint64_t)key);
     ProcessBucketSet((char*)this, key, offsetof(SkyrimVM, registeredSleepEventsLock), offsetof(SkyrimVM, registeredSleepEvents), offsetof(SkyrimVM, registeredSleepEvents.entries), offsetof(SkyrimVM, registeredSleepEvents.capacity), offsetof(SkyrimVM, registeredSleepEvents.sentinel));
     ProcessBucketSet((char*)this, key, offsetof(SkyrimVM, registeredStatsEventsLock), offsetof(SkyrimVM, registeredStatsEvents), offsetof(SkyrimVM, registeredStatsEvents.entries), offsetof(SkyrimVM, registeredStatsEvents.capacity), offsetof(SkyrimVM, registeredStatsEvents.sentinel));
@@ -2136,7 +2019,7 @@ void SkyrimVM::SendAnimationEventUnregisteredEvent(uint64_t handle /* src: GUESS
                     ig.g = nullptr;
                 }
             }
-            TagScope_1409e12d0 scope(0x14);
+            AutoMemContext scope(MC_VM_SYSTEM);
             BSScript__IVirtualMachine* vm = this->impl;
             AnimationEventArguments args((void*)ref, eventArgs, vm);
             vm->SendEvent(handle, &g_strOnAnimationEventUnregistered, &args);
@@ -2215,7 +2098,7 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
         }
     }
 
-    TagScope_1409e1560 tag(0x14);  // src: GUESS (low)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
 
     void* policy = &this->handlePolicy;  // src: GUESS (medium) handle policy at this+0x338
     unsigned char formType = form->formType;  // src: GUESS (high) TESForm formType at +0x1A
@@ -2244,7 +2127,7 @@ void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* sr
         }
     }
 
-    TagScope_1409e1720 tag(0x14);  // src: GUESS (low) scoped TLS alloc tag for the event dispatch
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) scoped TLS alloc tag for the event dispatch
 
     void* policy = &this->handlePolicy;  // src: GUESS (medium) handlePolicy sub-object
     unsigned char formType = form->formType;  // src: GUESS (medium) form type byte
@@ -2404,7 +2287,7 @@ void SkyrimVM::ReloadScripts(void* reloadList__p, bool saveState /* src: GUESS (
     SKD_FN(1409e21e0);
     Opaque_1409e21e0_reloadList* reloadList /* src: GUESS (low) */ = (Opaque_1409e21e0_reloadList*)reloadList__p;
     SkyrimVM* const self = this;  // src: GUESS (medium) same object as this
-    TagScope_1409e21e0 tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
     bool success = false;  // src: GUESS (high) reported by MsgGuard as SUCCESS/FAILED
     MsgGuard msgGuard{(char*)&this->logger, &success};
 

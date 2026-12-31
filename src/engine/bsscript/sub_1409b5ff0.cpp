@@ -1,5 +1,7 @@
 // name: BSScript::ObjectCache::GetOrCreateEntry  // src: GUESS (confidence: low) (looks up keyed cache at self+0xE0, allocates refcounted 0x38 object on miss, swaps into outRef, inse)
 // sub_1409b5ff0: test-and-set refcounted slot under TLS tag 0x18; returns previous tag word.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
@@ -57,22 +59,12 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1420bc9fc[];
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" long long sub_1409b5ff0(Struct_1409b5ff0_self* self /* src: GUESS (medium) */, int key /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */) {
     long long retVal;  // src: GUESS (medium)
     int keyCopy = key;  // src: GUESS (medium)
     retVal = BSTHashMap_Lookup_b7790((char*)&self->entryMap, &keyCopy, outRef);  // src: GUESS (low)
     if (!(char)retVal || !*outRef) {
-        unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-        TagScope tag(tagSlot, 0x18);  // src: GUESS (low)
+        AutoMemContext tag(MC_VM_BINDING);  // src: GUESS (low)
         Struct_1409b5ff0_newObj* newObj = (Struct_1409b5ff0_newObj*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         char* savedObj = (char*)newObj;  // src: GUESS (low)
         if (newObj) {
@@ -107,7 +99,7 @@ extern "C" long long sub_1409b5ff0(Struct_1409b5ff0_self* self /* src: GUESS (me
             }
         }
         BSTScatterTable_Insert_b68a0(&self->entryTable, &keyCopy, outRef, &savedObj);
-        retVal = tag.old;
+        retVal = tag.iOldMemContext;
     }
     return retVal;  // src: GUESS (low)
 }

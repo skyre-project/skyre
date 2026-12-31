@@ -1,7 +1,8 @@
 // bhkRagdollLimitsConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollLimitsConstraint.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkConstraint.h"
@@ -37,68 +38,18 @@ extern "C" char DAT_141864f78[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, void* b, void* c);  // 141091ca0
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_141a8f778[];
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
-namespace {
-// Saves and sets a per-thread tag slot for the call's duration; restores it on exit.
-struct TagScope_1410ba570 {
-    unsigned int* slot;  // src: GUESS (medium)
-    unsigned int old;  // src: GUESS (medium)
-    TagScope_1410ba570() {
-        slot = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        old = *slot;
-        *slot = 0x32;
-    }
-    ~TagScope_1410ba570() { *slot = old; }
-};
-}
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_1410ba660 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_1410ba660(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1410ba660() { *slot = old; }
-};
-}
-namespace {
-// marks the thread-local allocation tag for a scope
-struct MemTagScope {
-    unsigned old;
-    MemTagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~MemTagScope() { tls_memContext = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
-struct TagScope_1410ba3a0 {
-    int* slot;
-    int old;
-    TagScope_1410ba3a0(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1410ba3a0() { *slot = old; }
-};
-}
-namespace {
 struct TagScope_1410ba720 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_1410ba720(int* s) : slot(s), old(*s) { *s = 0x32; }
+    unsigned* slot;  // src: GUESS (medium)
+    unsigned old;  // src: GUESS (medium)
+    TagScope_1410ba720(unsigned* s) : slot(s), old(*s) { *s = 0x32; }
     ~TagScope_1410ba720() { *slot = old; }
 };
 }
@@ -124,9 +75,7 @@ void** bhkRagdollLimitsConstraint::Destruct() {
 // sub_1410ba470: allocate+construct bhkRagdollLimitsConstraint under TLS tag 0x32, attach to a1
 void** bhkRagdollLimitsConstraint::CreateAndAttachRuntimeObject(void* context /* src: GUESS (low) */) {
     SKD_FN(1410ba470);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
-    TagScope tag(tagSlot, 0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
 
 
     bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
@@ -151,7 +100,7 @@ void** bhkRagdollLimitsConstraint::CreateAndAttachRuntimeObject(void* context /*
 // sub_1410ba570: lazily creates hkRagdollLimitsConstraintCinfo at this+0x18 under a TLS tag guard; returns this->+0x18.
 __int64 bhkRagdollLimitsConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */) {
     SKD_FN(1410ba570);
-    TagScope_1410ba570 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium)
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *wasNull = (existing == nullptr);
     if (!existing) {
@@ -173,12 +122,6 @@ __int64 bhkRagdollLimitsConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410ba660 {
-    unsigned int previous;
-    explicit AllocTagScope1410ba660(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410ba660() { tls_memContext = previous; }
-};
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410ba660 {
     char unk00;
@@ -195,7 +138,7 @@ struct ScrapElem1410ba660 : ScrapVtbl1410ba660, ScrapElemTail1410ba660 {};
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkRagdollLimitsConstraint::KillCinfo(bool releaseSerializable /* src: GUESS (low) */) {
     SKD_FN(1410ba660);
-    AllocTagScope1410ba660 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (releaseSerializable) {
         ScrapElemTail1410ba660* serializable = (ScrapElemTail1410ba660*)this->serializable;
         if (serializable) {
@@ -239,8 +182,7 @@ bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::DeletingDtor(unsigned in
 // static
 bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::Create_1410ba3a0() {
     SKD_FN(1410ba3a0);
-    int* tlsSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) (per-thread MM tag slot)
-    TagScope_1410ba3a0 tag(tlsSlot, 0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     bhkRagdollLimitsConstraint* constraint = (bhkRagdollLimitsConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (0x20-byte allocation)
     if (constraint) {
         constraint->Construct();
@@ -273,6 +215,6 @@ struct NewObject_1410ba720 {
 // body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::Create_1410ba720() {
     SKD_FN(1410ba720);
-    MemTagScope tag(0x32);  // thread-local allocation tag
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // thread-local allocation tag
     return (bhkRagdollLimitsConstraint*)new NewObject_1410ba720;
 }

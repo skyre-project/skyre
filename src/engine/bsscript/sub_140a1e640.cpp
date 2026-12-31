@@ -2,6 +2,7 @@
 // sub_140a1e640: register the papyrus SoundCategory natives with the VM (a1 -> VM): Pause, UnPause, Mute, UnMute
 // (NativeFunction0<BGSSoundCategory,void>) and SetVolume, SetFrequency (NativeFunction1<...,void,float>).
 // Each is a 0x58-byte function object allocated under tag 0x19 and registered via VM vfunc +0xC0.
+#include "mem_context.h"
 #include "types/NativeFunction1.h"
 #include "types/NativeFunction0.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -22,7 +23,6 @@ struct Opaque_140a1e5a0_arg2;
 // Opaque_140a1e4a0_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a1e4a0_unusedArg;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14199cf90[];  // NativeFunction0<BGSSoundCategory,void>
 extern "C" char vtbl_14199d050[];  // NativeFunction1<BGSSoundCategory,void,float>
 #include <stdint.h>
@@ -60,20 +60,17 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "SoundCategory", 0, 0);
         *(const void**)d = vtbl_14199cf90;
         ((NativeFunction0*)d)->stub = fn;
-        unsigned old = tls_memContext;  // src: GUESS (high)
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(unsigned long long*)((NativeFunction0*)d)->_retType = 0;
-        tls_memContext = old;
     }
     // one float parameter
     __forceinline NF(const char* name /* src: GUESS (high) */, void* fn /* src: GUESS (high) */, int) {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "SoundCategory", 0, 1);
         *(const void**)d = vtbl_14199d050;
         ((NativeFunction1*)d)->stub = fn;
-        unsigned old = tls_memContext;  // src: GUESS (high)
-        tls_memContext = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         *(unsigned long long*)((NativeFunction1*)d)->_retType = 0;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(4);
-        tls_memContext = old;
     }
 };
 }
@@ -84,7 +81,7 @@ typedef void (*RegFn)(void*, void*);
 extern "C" void sub_140a1e640(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;  // src: GUESS (high)
     outer.old = tls_memContext;
-    tls_memContext = 0x19;
+    tls_memContext = MC_VM_GAME;
     NF* f;  // src: GUESS (high)
     f = new NF("Pause", (void*)Papyrus_SoundCategory_Pause);
     REG(f);

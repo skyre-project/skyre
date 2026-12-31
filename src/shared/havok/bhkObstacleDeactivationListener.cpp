@@ -1,5 +1,6 @@
 // bhkObstacleDeactivationListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkObstacleDeactivationListener.h
+#include "mem_context.h"
 #include "types/NavMeshObstacleManager.h"
 #include "types/bhkObstacleDeactivationListener.h"
 #include "types/hkpWorldObject.h"
@@ -47,8 +48,7 @@ void bhkObstacleDeactivationListener::entityDeactivatedCallback(hkpWorldObject* 
     SKD_FN(1404d11e0);
     char* item = (char*)worldObj->userData;  // src: GUESS (medium) payload stored at +0x18
     if (item) {
-        char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) TLS block base
-        unsigned* slot = (unsigned*)(((char**)tls)[(size_t)g_tls_index] + 0x768);  // src: GUESS (medium) per-thread tag slot
+        unsigned* slot = &tls_memContext;  // src: GUESS (medium) per-thread tag slot
         TagScope tag(slot);
         NavMeshObstacleManager* owner = (NavMeshObstacleManager*)NavMeshObstacleManager_pInstance;  // src: GUESS (medium) global object owning the array at +0xA0
         BSRecursiveLock_Lock(&g_TESForm_AppendToArray_lock, 0);

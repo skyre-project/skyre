@@ -1,5 +1,6 @@
 // name: bhkCharacterPointCollector_CreateSpherePhantom  // src: GUESS (confidence: medium) (makes a bhkSphereShape of the given radius and a bhkSimpleShapePhantom with it at +0x220)
 // sub_1403ff650: creates a bhkSphereShape and bhkSimpleShapePhantom and stores the phantom at +0x220
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -41,7 +42,6 @@ extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -169,12 +169,12 @@ extern "C" void sub_1403ff650(Struct_1403ff650_a1* self /* src: GUESS (medium) *
 
     unsigned* tlsSlot = &tls_memContext;
     unsigned oldTag = *tlsSlot;
-    *tlsSlot = 0x35;
+    *tlsSlot = MC_HAVOK_SHAPE;
 
     SphereShape* shape = new SphereShape(radius);
     cinfo.shape = shape->hkObj;
 
-    *tlsSlot = 0x34;
+    *tlsSlot = MC_HAVOK_PHANTOM;
 
     SimpleShapePhantom* phantom = new SimpleShapePhantom(&cinfo);
 

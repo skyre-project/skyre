@@ -1,6 +1,7 @@
 // ProcessLists: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ProcessLists.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with ProcessLists.cpp.
+#include "mem_context.h"
 #include "types/SyncQueueObj.h"
 #include "polymorphic_object.h"
 #include "types/TESFullName.h"
@@ -354,17 +355,6 @@ extern "C" HANDLE DAT_14324e9d0;
 extern "C" float DAT_14324ea18;
 extern "C" float DAT_143275608;
 namespace {
-
-struct TagScope_14077b470 {
-    unsigned old;
-    __forceinline TagScope_14077b470(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14077b470() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -1311,7 +1301,7 @@ __forceinline void StartFarUpdate() {
 void ProcessLists::UpdateProcessLists() {
     SKD_FN(14077b470);
     using namespace process_update;
-    const TagScope_14077b470 tag(0x73);
+    const AutoMemContext tag(MC_AI_PROCESS);
     if (!this->runSchedules) return;
 
     NoteTime();

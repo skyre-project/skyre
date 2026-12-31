@@ -1,12 +1,12 @@
 // BGSWaterAudio: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSWaterAudio.h
+#include "mem_context.h"
 #include "types/BGSWaterAudio.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include <windows.h>
 #include <stddef.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESDataHandler.h"
 #include "types/BSAudioManager.h"
 #include "types/TESForm.h"
@@ -19,13 +19,7 @@ extern "C" unsigned DAT_1420b3660;
 extern "C" unsigned DAT_1420b36d8;
 extern "C" unsigned char DAT_143203fb8;
 extern "C" void* DAT_143203fe0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct SmallArrayFunctor {
     void* vtbl;  // src: GUESS (medium)
@@ -59,17 +53,6 @@ struct BSSpinLock {
 }
 extern "C" BSSpinLock DAT_143203fd0;
 namespace {
-
-struct TagScope_140523d60 {
-    unsigned oldTag;
-    __forceinline TagScope_140523d60(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140523d60() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct SpinLockGuard {
     BSSpinLock* lock;
@@ -192,7 +175,7 @@ void* BGSWaterAudio::Construct_140523200() {
     SKD_FN(140523200);
     Opaque_140523200_handle* handle /* src: GUESS (low) */ = (Opaque_140523200_handle*)this;
     BGSWaterAudio_pInstance = handle;
-    TagScope tag(0x2C);
+    AutoMemContext tag(MC_AUDIO_SOUND);
     {
         SmallArrayFunctor func(&g_BGSWaterAudio_data);  // src: GUESS (medium)
         BSTArrayBase_SetAllocSize(&g_InitStaticRecordAndUpdate_BSTArrayBase, &func, g_BGSWaterAudio_data & 0x7FFFFFFFu, uWaterAudioSamplePointsToUse_Audio + 1, 0xC);
@@ -208,7 +191,7 @@ void* BGSWaterAudio::Construct_140523200() {
 void BGSWaterAudio::UnRegisterWaterAudioEmitter(unsigned long long key /* src: GUESS (high) */) {
     SKD_FN(140523d60);
     (void)((void*)this);
-    TagScope_140523d60 tagScope(0x2C);
+    AutoMemContext tagScope(MC_AUDIO_SOUND);
     SpinLockGuard lockGuard(&g_BGSWaterAudio_data_2);
 
     unsigned keyHash;  // src: GUESS (medium)
@@ -288,8 +271,7 @@ done_remove:
 // sub_140524080: TLS-tagged scope; if a2 begin/update path, else end path; then walks a container of guards.
 __int64 BGSWaterAudio::SetUnderWater(char begin /* src: GUESS (high) */) {
     SKD_FN(140524080);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140524080 tag(tagSlot);
     alignas(8) char scratch[8];  // sub_140cd48e0 stores a qword  // src: GUESS (high)
     if (begin) {

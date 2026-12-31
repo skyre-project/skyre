@@ -1,6 +1,7 @@
 // IAnimationGraphManagerHolder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IAnimationGraphManagerHolder.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with IAnimationGraphManagerHolder.cpp.
+#include "mem_context.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "ref_release.h"
 #include "types/BShkbAnimationGraph.h"
@@ -8,7 +9,6 @@
 #include <stddef.h>
 #include <intrin.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
@@ -49,17 +49,6 @@ struct Visitor {
     }
     __forceinline ~Visitor() {
         BSFixedString_Release((char**)&str);
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -129,17 +118,6 @@ struct Visitor_1405557c0 {
     }
 };
 
-struct TagScope_1405557c0 {
-    unsigned old;
-    __forceinline TagScope_1405557c0(unsigned tag /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1405557c0() {
-        tls_memContext = old;
-    }
-};
-
 struct LockGuard_1405557c0 {
     volatile long* lock;
     __forceinline LockGuard_1405557c0(volatile unsigned long* l /* src: GUESS (medium) */) {
@@ -175,7 +153,7 @@ bool IAnimationGraphManagerHolder::SetGraphVariableFloat_140555650(void* const* 
         Target* t = ref.p;  // src: GUESS (medium) target acquired above
         {
             // Tag 0x3A is set for the duration of the listener walk.
-            TagScope tag(0x3A);  // src: GUESS (low)
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low)
             LockGuard lg(t->lock);  // src: GUESS (medium) guards listener array
             for (uint32_t i = 0; i < t->size; ++i) {  // src: GUESS (high) loop index
                 char** base = (char**)&t->data;  // src: GUESS (medium) inline vs heap storage
@@ -210,7 +188,7 @@ bool IAnimationGraphManagerHolder::sub_1405557c0(void* const* srcList /* src: GU
         Visitor_1405557c0 vis(srcList, vec);  // src: GUESS (medium) (per-call visitor state)
         Target_1405557c0* t = ref.p;  // src: GUESS (medium) (target for the loop)
         {
-            TagScope_1405557c0 tag(0x3A);  // src: GUESS (medium) (scoped TLS alloc tag)
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium) (scoped TLS alloc tag)
             LockGuard_1405557c0 lg(t->lock);  // src: GUESS (medium) (lock held over the loop)
             for (uint32_t i = 0; i < t->size; ++i) {  // src: GUESS (high) (loop index)
                 void** base = (void**)&t->data;  // src: GUESS (medium) (element array base)

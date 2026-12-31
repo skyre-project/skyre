@@ -1,5 +1,7 @@
 // NiFloatExtraDataController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatExtraDataController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraDataController.h"
 #include "types/NiFloatExtraDataController.h"
@@ -9,7 +11,6 @@
 #include <stdint.h>
 #include <windows.h>
 #include "types/NiBlendFloatInterpolator.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,8 +25,8 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a550c0[];
 namespace {
 struct TagRestore {
-    int* slot;
-    int old;
+    unsigned* slot;
+    unsigned old;
     ~TagRestore() { *slot = old; }
 };
 }
@@ -40,9 +41,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 namespace {
 struct TagScope {
-    volatile int* slot;
-    int old;
-    TagScope(volatile int* s) : slot(s), old(*s) { *s = 0x3F; }
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x3F; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -52,9 +53,9 @@ struct TagScope {
 NiFloatExtraDataController* NiFloatExtraDataController::CreateClone(char* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f68f90);
     // Per-thread tag set while allocating; restored by TagRestore on return.
-    int* slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low)
+    unsigned* slot = &tls_memContext;  // src: GUESS (low)
     int old = *slot;  // src: GUESS (low)
-    *slot = 0x3F;
+    *slot = MC_GB_ANIMATION;
     TagRestore g = {slot, old};  // src: GUESS (low)
     NiFloatExtraDataController* obj = (NiFloatExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (obj) {
@@ -206,9 +207,7 @@ NiFloatExtraDataController* NiFloatExtraDataController::DeletingDtor(unsigned in
 // static
 NiFloatExtraDataController* NiFloatExtraDataController::CreateObject() {
     SKD_FN(140f690c0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's block
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block
-    volatile int* tagSlot = (volatile int*)&tlsBlock->memContext;  // src: GUESS (medium) tag word inside the thread block
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) tag word inside the thread block
     TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII guard that sets the tag for the duration of the call and restores it
     NiExtraDataController* tracker = (NiExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) new object, 0x60 bytes
     if (tracker) {

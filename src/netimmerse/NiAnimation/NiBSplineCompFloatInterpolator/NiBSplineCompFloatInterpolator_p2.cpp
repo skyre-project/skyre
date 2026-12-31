@@ -1,6 +1,8 @@
 // NiBSplineCompFloatInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompFloatInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBSplineCompFloatInterpolator.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBSplineFloatInterpolator.h"
 #include "types/NiBSplineCompFloatInterpolator.h"
 #include "types/MemoryManager.h"
@@ -20,10 +22,10 @@ struct TagScope {
     char* base;
     unsigned old;
     TagScope() : base(((char**)__readgsqword(0x58))[g_tls_index]) {
-        old = *(unsigned*)(base + 0x768);
-        *(unsigned*)(base + 0x768) = 0x3F;
+        old = tls_memContext;
+        tls_memContext = MC_GB_ANIMATION;
     }
-    ~TagScope() { *(unsigned*)(base + 0x768) = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

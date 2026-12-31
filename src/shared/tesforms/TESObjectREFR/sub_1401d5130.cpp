@@ -4,6 +4,7 @@
 // count * DAT_143275608), otherwise erase the handle from the map. The magic-static getter body is inlined at each use
 // (alloc tag 0x59 held around it). Iteration is NiTMap-style: the chain, then the next non-empty bucket found with the
 // map's own hash (vtable slot 0x8); erase uses slots 0x10 (equal), 0x20 (destroy value), 0x30 (free node).
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "engine_slots.h"
 #include <intrin.h>
@@ -101,7 +102,6 @@ struct Struct_1401d5130_ref {
 static_assert(sizeof(Struct_1401d5130_ref) == 0x30, "Struct_1401d5130_ref layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1421a37a0[];
 extern "C" int DAT_1421a37c0;
@@ -129,15 +129,9 @@ inline char*& buckets() { return ((Struct_1401d5130_buckets_DAT_1421a37a0*)g_NiT
 inline unsigned& nbuckets() { return ((Struct_1401d5130_nbuckets_DAT_1421a37a0*)g_NiTMapBase_20_6_int)->unk08; }
 inline int& nitems() { return ((Struct_1401d5130_nitems_DAT_1421a37a0*)g_NiTMapBase_20_6_int)->unk18; }
 
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-
 // inlined sub_1401d6d50 body
 inline void ensureMap() {
-    TagScope tag(0x59);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     if (Destructible_QDestructibleObjects_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Destructible_QDestructibleObjects_guard);
         if (Destructible_QDestructibleObjects_guard == -1) {

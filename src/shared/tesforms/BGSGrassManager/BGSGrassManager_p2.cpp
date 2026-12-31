@@ -1,6 +1,7 @@
 // BGSGrassManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSGrassManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSGrassManager.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BGSGrassManager.h"
 #include "types/Struct_140206b80.h"
@@ -35,7 +36,6 @@ struct Struct_1402067f0_tableBase {
 };
 static_assert(sizeof(Struct_1402067f0_tableBase) == 0x28, "Struct_1402067f0_tableBase layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct IAllocatorFunctor;
 extern "C" {
 void BSReadWriteLock_ctor(void* p);
@@ -232,9 +232,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
         BSTArrayBase_InitialReserve(&self->attachQueueCount, (IAllocatorFunctor*)&allocFunctor, 0x40, 8);  // src: GUESS (low)
     }
     self->grassNode = 0;
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned savedTag = *tlsSlot;  // src: GUESS (high)
-    *tlsSlot = 0x22;
+    AutoMemContext tag(MC_RENDER_GRASS);
     bool useFlag = false;  // src: GUESS (low)
     if (bDrawShaderGrass_Grass) useFlag = fGrassStartFadeDistance_Grass >= (fGrassMinStartFadeDistance_Grass + 0.5f);
     self->enabled = useFlag;
@@ -283,7 +281,6 @@ Struct_140206b80* BGSGrassManager::Construct() {
     g_ShadowSceneNode_float_3 = fGrassWindMagnitudeMax_Grass;
     self->generateDataFiles = bGenerateGrassDataFiles_Grass;
     BGSGrassManager_CreateCellGrassDirectory(self);  // src: GUESS (low)
-    *tlsSlot = savedTag;
     return self;  // src: GUESS (low)
 }
 
@@ -295,7 +292,7 @@ unsigned BGSGrassManager::ProcessAttachQueue() {
     SKD_FN(140208b00);
     Struct_140206b80* self = (Struct_140206b80*)this;
     unsigned saved = tls_memContext;  // src: GUESS (high) previous alloc tag, restored on exit
-    tls_memContext = 0x22;
+    tls_memContext = MC_RENDER_GRASS;
     volatile long* spinLock = (volatile long*)&self->attachQueueLock;  // src: GUESS (medium) lock at this+0x40
     while (_InterlockedCompareExchange(spinLock, 1, 0))
         Sleep(0);
@@ -341,7 +338,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
     SKD_FN(140206d40);
     Struct_140206d40_a3* abCancel /* name src: FO4_PDB */ = (Struct_140206d40_a3*)abCancel__p;
     unsigned saved = tls_memContext;
-    tls_memContext = 0x22;
+    tls_memContext = MC_RENDER_GRASS;
     if (!abCancel->isCancelled) {
         Opaque_140206d40_g1* createGuard = 0;
         BSAutoLock_BSSpinLock_ctor((void**)&createGuard, (volatile unsigned long*)&arCell->grassCreateLock);

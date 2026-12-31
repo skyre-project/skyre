@@ -1,5 +1,6 @@
 // BGSDialogueBranch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDialogueBranch.h
+#include "mem_context.h"
 #include "types/TESTopic.h"
 #include "types/TESForm.h"
 #include "types/BGSDialogueBranch.h"
@@ -17,7 +18,6 @@ extern "C" char DAT_141853b18[];
 struct TESQuest;
 extern "C" void TESQuest_RemoveBranch(TESQuest* tableOwner, int tableIndex, unsigned long long key);  // 1403dad50
 extern "C" void TESTopic_SetOwnerBranch(char* a, char* b);  // 1403efd70
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -25,16 +25,6 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuffer {
     unsigned long long ptr;
@@ -105,7 +95,7 @@ bool BGSDialogueBranch::Load(TESFile* mod /* src: GUESS (high) */) {
     for (unsigned subRecordType = mod->GetCurrentSubRecordType(); subRecordType != 0; subRecordType = mod->GetCurrentSubRecordType()) {
         switch (subRecordType) {
         case 0x44494445: {  // EDID
-            TagScope scope(0x65);  // src: GUESS (medium) (scoped TLS alloc tag for EDID buffer)
+            AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium) (scoped TLS alloc tag for EDID buffer)
             ScrapBuffer scrap(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer sized to chunk)
             Opaque_14038caf0_editorIdBuf* editorIdBuf = (Opaque_14038caf0_editorIdBuf*)scrap.ptr;  // src: GUESS (medium) (EDID text buffer)
             mod->ReadData(editorIdBuf, 0x200);

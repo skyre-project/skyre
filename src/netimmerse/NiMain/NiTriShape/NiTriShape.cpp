@@ -1,5 +1,7 @@
 // NiTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTriShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiTriShape.h"
 #include <windows.h>
@@ -11,16 +13,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include <stddef.h>
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -38,14 +30,6 @@ extern "C" int DAT_14369a278;
 extern "C" NiTriBasedGeom* NiTriBasedGeom_ctor_1f450(NiTriBasedGeom* self /* src: GUESS (low) */);
 // 140f1f450
 namespace {
-struct TagScope_140f17be0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f17be0(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f17be0() { *slot = old; }
-};
-}
-namespace {
 struct TagScope_140f18420 {
     unsigned* p;
     unsigned old;
@@ -58,7 +42,7 @@ struct TagScope_140f18420 {
 // sub_140f17ab0: TLS-tagged allocate + construct of a 0x138-byte NiTriShape-style object, then init helper.
 NiObject* NiTriShape::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f17ab0);
-    TagScope tag(0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     NiTriBasedGeom* raw = (NiTriBasedGeom*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
     NiTriBasedGeom* result;  // src: GUESS (medium)
     if (raw) {
@@ -143,9 +127,7 @@ void** NiTriShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 // static
 void* NiTriShape::CreateObject() {
     SKD_FN(140f17be0);
-    ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
-    TagScope_140f17be0 tagGuard(tagSlot, 0x3d);  // src: GUESS (medium)
+    AutoMemContext tagGuard(MC_GB_SYSTEM);  // src: GUESS (medium)
     Opaque_140f17be0_memBlock* memBlock = (Opaque_140f17be0_memBlock*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
     void** object = (void**)memBlock;  // src: GUESS (medium)
     if (object) {

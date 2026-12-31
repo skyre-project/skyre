@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "game_memory.h"
+#include "mem_context.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/_enums.h"
 
@@ -181,7 +182,7 @@ __forceinline NativeFunction* CreateFunction(const Native& native, const char* c
         BSScript_NF_util_NativeFunctionBase_ctor(function, native.name, className, isStatic, parameterCount);
         function->vtable = signature.vtable;
         function->handler = native.handler;
-        game::AllocationTag tag(0x14);
+        AutoMemContext tag(MC_VM_SYSTEM);
         function->resultType = TypeId(signature.result, *vm);
         for (unsigned int i = 0; i < parameterCount; ++i)
             function->parameters[i].type = TypeId(signature.parameters[i], *vm);
@@ -205,6 +206,5 @@ __forceinline void BindNatives(VirtualMachine** vm, const char* className, bool 
     }
 }
 
-const unsigned int kBindingTag = 0x19;  // the allocation tag of all Bind...ToScript functions
 
 }  // namespace papyrus

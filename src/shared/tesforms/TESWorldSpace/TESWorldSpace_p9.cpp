@@ -1,5 +1,6 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
+#include "mem_context.h"
 #include "types/ShadowSceneNode.h"
 #include "types/TES.h"
 #include "types/TESWorldSpace.h"
@@ -24,14 +25,6 @@ extern "C" void sub_1402925b0(char* a1, int gridX, int gridY);
 extern "C" TES* DAT_1432303b8;
 extern "C" int DAT_14207b628;
 extern "C" int DAT_142079eb0;
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) alloc tag to install */) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 typedef long long (*fn_t)(void*, int, void*);
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
@@ -50,16 +43,6 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 extern "C" char BSTHashMap_Insert_13ed0(char* a1, unsigned* a2, unsigned long long* a3);  // 140313ed0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 namespace {
-
-struct TagScope_140311120 {
-    unsigned old;
-    __forceinline TagScope_140311120(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140311120() {
-        tls_memContext = old;
-    }
-};
 
 struct Entry {
     unsigned int key;
@@ -95,16 +78,6 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" bool BSTScatterTable_Insert_14060(Map* m, const unsigned long long* key, const Val* val);  // 140314060
 namespace {
 
-struct TagScope_1403130e0 {
-    unsigned old;
-    __forceinline TagScope_1403130e0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1403130e0() {
-        tls_memContext = old;
-    }
-};
-
 struct Entry_1403130e0 {
     unsigned long long key;
     void* val;
@@ -134,7 +107,7 @@ struct NodeObj {
 // sub_1402921f0  name: TESWorldSpace::LoadGridAroundPlayer  // src: GUESS (confidence: medium) (walks an n x n cell grid centred on player grid position, calling a per-cell handler)
 long long TESWorldSpace::LoadGridAroundPlayer(char all /* src: GUESS (medium) */) {
     SKD_FN(1402921f0);
-    TagScope guard(0x6b);  // src: GUESS (high) restores the previous alloc tag on exit
+    AutoMemContext guard(MC_GAME_WORLD);  // src: GUESS (high) restores the previous alloc tag on exit
     long long loadResult = TES_GetWorldSpace((char*)g_tes);  // src: GUESS (medium) status of the initial check
     if (loadResult) {
         if (all)
@@ -188,8 +161,7 @@ long long TESWorldSpace::AttachPortalGraph() {
 // Lazy-init a 0x148-byte object into a1+0x88 under a TLS tag scope; returns a1+0x88.
 TESObjectCELL* TESWorldSpace::CreatePersistentCell() {
     SKD_FN(140310830);
-    char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer)
-    int* tagSlot = (int*)(*(char**)(threadLocal + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (per-thread tag word)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) (per-thread tag word)
     TagScope_140310830 g(tagSlot);
     if (!this->persistentCell) {
         TESObjectCELL* alloc = (TESObjectCELL*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium) (raw allocation before construction)
@@ -209,7 +181,7 @@ TESObjectCELL* TESWorldSpace::CreatePersistentCell() {
 // Inserts or erases a 32-bit keyed entry in the scatter table at +0x108 under TLS tag 0x6B.
 void TESWorldSpace::SetLocationForCellKey(unsigned int key /* src: GUESS (medium) */, BGSLocation* value /* src: GUESS (medium) */) {
     SKD_FN(140311120);
-    TagScope_140311120 scope(0x6B);  // src: GUESS (low)
+    AutoMemContext scope(MC_GAME_WORLD);  // src: GUESS (low)
     if (value) {
         // Non-zero value: insert through the helper.
         typedef char (*InsertFn)(char*, unsigned*, unsigned long long*, char*);
@@ -361,7 +333,7 @@ bool TESWorldSpace::GetMaxHeightAtPoint(float* center /* src: GUESS (medium) */,
 void* TESWorldSpace::CreateOffsetData(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(1403130e0);
     TESFile* cur = apFile;
-    TagScope_1403130e0 scope(0x6B);
+    AutoMemContext scope(MC_GAME_WORLD);
     unsigned long long key = (unsigned long long)apFile;
     while (cur) {
         if (!TESFile_GetThreadSafeParent((char*)cur))

@@ -1,5 +1,6 @@
 // BSLODMultiIndexTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLODMultiIndexTriShape.h
+#include "mem_context.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSFadeNode.h"
 #include "types/MemoryManager.h"
@@ -14,22 +15,7 @@
 
 // Opaque_140fe3940_planeResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe3940_planeResult;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141b4fcb0[];
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
 extern "C" void BSMultiIndexTriShape_ctor_75020(BSMultiIndexTriShape* self, unsigned* sourceShape);  // 141575020
 extern "C" unsigned DAT_14369a278;
 extern "C" bool BSLODMultiIndexTriShape_HasDrawableLOD(BSGeometry* self, unsigned flagsFirst, unsigned flagsSecond, unsigned a4, bool checkSecond);  // 14158a710
@@ -51,7 +37,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // the byte at +0x108.
 BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::CreateClone(void* cloning) {
     SKD_FN(14158a470);
-    TagScope tag(0x3d);  // src: GUESS (high) (RAII alloc-tag scope)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (high) (RAII alloc-tag scope)
     BSLODMultiIndexTriShape* clone = (BSLODMultiIndexTriShape*)MemoryManager::Instance().Allocate(0x1f0, 0, false);  // src: GUESS (medium) (new object; copied from this)
     if (clone) {
         clone->Construct();

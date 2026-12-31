@@ -1,5 +1,6 @@
 // BSLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLight.h
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/_nested.h"
 #include "types/NiCamera.h"
@@ -343,7 +344,6 @@ struct Struct_141578590_wrapper {
 static_assert(sizeof(Struct_141578590_wrapper) == 0x18, "Struct_141578590_wrapper layout");
 }
 extern "C" void* BSLight_UpdateGeometryForShadowLight_Recurse(Struct_141578590_list* list, Struct_141578590_node* node);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Node {
     Node* next;
@@ -857,9 +857,7 @@ float BSLight::ComputeLuminance(const float* point /* src: GUESS (medium) */) {
 void BSLight::AddAffectedGeometry() {
     SKD_FN(141577100);
     // Save the TLS alloc tag and switch it to 0x1F for the duration of the list update.
-    unsigned* tlsTag = &tls_memContext; // src: GUESS (medium)
-    unsigned prevTag = *tlsTag; // src: GUESS (high)
-    *tlsTag = 0x1F;
+    AutoMemContext tag(MC_RENDER_PRIMITIVE);
 
     // Node at +0x30 is the element being prepended to the list at +0x18 (head) / +0x20 (tail).
     Node* newNode = (Node*)this->geomList.unk18; // src: GUESS (medium)
@@ -872,7 +870,6 @@ void BSLight::AddAffectedGeometry() {
         ++this->geomList.unk10; // list element count
         this->geomList.unk00 = newNode;
         this->geomListFence = newNode;
-        *tlsTag = prevTag;
         return;
     }
     // Empty list: the node becomes both head and tail.
@@ -881,7 +878,6 @@ void BSLight::AddAffectedGeometry() {
     this->geomList.unk08 = newNode;
     this->geomList.unk00 = newNode;
     this->geomListFence = newNode;
-    *tlsTag = prevTag;
 }
 
 // sub_1415786f0  name: BSLight::~BSLight  // src: GUESS (confidence: medium) (frees array at offset 0, destroys member at +0x10 via guard, tail-calls base teardown)

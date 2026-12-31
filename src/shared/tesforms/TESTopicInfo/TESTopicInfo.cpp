@@ -1,5 +1,6 @@
 // TESTopicInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTopicInfo.h
+#include "mem_context.h"
 #include "tes_sub_record.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/TESTopicKeyEntry.h"
@@ -79,19 +80,7 @@ extern "C" void BSTScatterTable_Insert_f38c0(char* a1, void* a2, void* a3, void*
 extern "C" void* DAT_1431e0a00;
 extern "C" char DAT_14209deb0[];
 extern "C" char DAT_14209df40[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RNAMStr {
     char* data;
@@ -325,7 +314,7 @@ __forceinline void ReadOldData(TESFile* file, clib::TOPIC_INFO_DATA& data) {
 }
 
 __forceinline void ReadEditorID(TESTopicInfo* info, TESFile* file) {
-    TagScope tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     const subrecord::Buffer text(file);
     file->ReadData(text.data, 0x200);
     info->SetFormEditorID(text.data);

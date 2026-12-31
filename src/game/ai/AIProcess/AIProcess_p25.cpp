@@ -1,5 +1,6 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
+#include "mem_context.h"
 #include "types/HighProcessData.h"
 #include "polymorphic_object.h"
 #include "types/_nested.h"
@@ -68,16 +69,6 @@ extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(void*, Actor*, int,
 extern "C" void* DAT_1431e0b30;
 extern "C" void* DAT_1431df300;
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned v) {
-        p = &tls_memContext;
-        old = *p;
-        *p = v;
-    }
-    ~TagScope() { *p = old; }
-};
 struct LockG {
     char* l;
     LockG(void* o) { BSAutoLock_BSSpinLock_ctor(this, o); }
@@ -116,9 +107,7 @@ bool AIProcess::LoadAnimationAndSetupCallbackOrPlayIdle(Actor* auxPtr /* src: GU
     bool accepted = false;  // src: GUESS (medium)
     if (this->high) {
         // Tag scope 0x3a covers the whole submission path; restored on every exit.
-        unsigned* tagSlot = &tls_memContext;  // src: GUESS (high)
-        unsigned savedTag = *tagSlot;  // src: GUESS (high)
-        *tagSlot = 0x3a;
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         if (!g_pAnimationFileManagerSingleton) {
             accepted = (*(BGSActionData_vtbl**)(actionData))->Process(actionData);
         } else {
@@ -148,7 +137,6 @@ bool AIProcess::LoadAnimationAndSetupCallbackOrPlayIdle(Actor* auxPtr /* src: GU
                 if (!job) accepted = (*(BGSActionData_vtbl**)(actionData))->Process(actionData);
             }
         }
-        *tagSlot = savedTag;
     }
     return accepted;  // src: GUESS (low)
 }

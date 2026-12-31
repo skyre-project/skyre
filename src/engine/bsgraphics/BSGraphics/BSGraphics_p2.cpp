@@ -1,6 +1,7 @@
 // BSGraphics: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGraphics.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSGraphics.cpp.
+#include "mem_context.h"
 #include "types/BSGraphics.h"
 #include "placeholder_slots.h"
 #include "types/NiRefObject.h"
@@ -25,7 +26,6 @@
 #include "types/MemoryManager.h"
 #include "types/NiStream.h"
 #include <string.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSGraphicsBufferPairRecord.h"
 #include <stddef.h>
 #include "types/ScrapHeap.h"
@@ -1029,7 +1029,7 @@ void BSGraphics::SetupBufferedScreenshot(void* slot__p, unsigned int mode /* src
 // static
 long BSGraphics::Create3DTexture(char* table /* src: GUESS (medium) */, unsigned slot /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) */, int width /* src: GUESS (medium) */, int height /* src: GUESS (medium) */, int depth /* src: GUESS (medium) */, int usage /* src: GUESS (medium) */, int format /* src: GUESS (medium) */) {
     SKD_FN(14100abb0);
-    TagScope tag(0x28);  // src: GUESS (low)
+    AutoMemContext tag(MC_RESOURCE_TEXTURE);  // src: GUESS (low)
     Tex3DDesc texDesc;  // src: GUESS (medium)
     u64 bits = 0;  // src: GUESS (medium)
     texDesc.width = width;
@@ -1163,7 +1163,7 @@ void BSGraphics::UpdatePerFrameConstants(s64 a1, char flags /* src: GUESS (mediu
 void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: GUESS (medium) */, size_t stride /* src: GUESS (low) */, int count /* src: GUESS (low) */, unsigned int dataCount /* src: GUESS (low) */) {
     SKD_FN(14100b530);
     Struct_14100b530_ctx* ctx /* src: GUESS (low) */ = (Struct_14100b530_ctx*)ctx__p;
-    TagScope_14100b530 tag((int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (low)
+    TagScope_14100b530 tag((int*)&tls_memContext);  // src: GUESS (low)
     unsigned int bufBytes = (unsigned int)count * ((4u * (unsigned char)stride) & 0x3Cu);  // src: GUESS (medium)
     unsigned long long count64 = dataCount;  // src: GUESS (medium)
 
@@ -1215,8 +1215,7 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
 BSGraphicsBufferPairRecord* BSGraphics::CreateVertexIndexBuffers(void* owner__p, const void* vertexSrc /* src: GUESS (medium) */, unsigned int vertexBytes /* src: GUESS (medium) */, __int64 userData /* src: GUESS (low) */, const void* indexSrc /* src: GUESS (medium) */, unsigned int indexCount /* src: GUESS (medium) */) {
     SKD_FN(14100b770);
     Struct_14100b770_owner* owner /* src: GUESS (high) */ = (Struct_14100b770_owner*)owner__p;
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_14100b770 tag((int*)&tlsBlock->memContext, 0x1F);
+    TagScope_14100b770 tag((int*)&tls_memContext, 0x1F);
 
     BSGraphicsBufferPairRecord* record = (BSGraphicsBufferPairRecord*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     *(long long*)&record->indexBuffer = userData;

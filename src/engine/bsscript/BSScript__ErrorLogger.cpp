@@ -1,10 +1,11 @@
 // BSScript__ErrorLogger: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ErrorLogger.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__ErrorLogger.h"
 #include <new>
 #include "pex1_common.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_141499f20.h"
 #include <windows.h>
 #include <intrin.h>
@@ -120,14 +121,6 @@ struct Rec {
 extern "C" void BSScript_ErrorLogger_PostError_99f20(void* self, const char* file, const char* msg, unsigned int sev);  // 141499f20
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141b23e5c[];
-namespace {
-struct TagScope_14149a140 {
-    unsigned* p;
-    unsigned old;
-    TagScope_14149a140(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope_14149a140() { *p = old; }
-};
-}
 namespace {
 // Struct_14149a790_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149a790_entry_2 {
@@ -282,7 +275,7 @@ BSScript__ErrorLogger* BSScript__ErrorLogger::Destruct_14149b6d0(unsigned flags 
 void BSScript__ErrorLogger::PostError(const char* file /* src: GUESS (high) */, const char* msg /* src: GUESS (high) */, unsigned sev /* src: GUESS (high) */) {
     SKD_FN(141499f20);
     Struct_141499f20_self* self = (Struct_141499f20_self*)this;
-    TagScope tag(0x14);  // src: GUESS (low) allocation tag for the format buffer
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) allocation tag for the format buffer
     FS0 name;  // src: GUESS (medium) severity name string holder
     BSScript_ErrorLogger_SeverityAsString(sev, &name.p);
     char buf[0x400];  // src: GUESS (high) formatted "file : severity: msg" line
@@ -326,8 +319,7 @@ void BSScript__ErrorLogger::PostError(const char* file /* src: GUESS (high) */, 
 void BSScript__ErrorLogger::PostError_14149a140(const char* file /* src: GUESS (medium) */, int line /* src: GUESS (medium) */, const char* msg /* src: GUESS (medium) */, unsigned sev /* src: GUESS (low) */) {
     SKD_FN(14149a140);
     Struct_141499f20* self = (Struct_141499f20*)this;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_14149a140 g((unsigned*)&tls->memContext, 0x14);  // RAII restore of the TLS error-context tag
+    AutoMemContext g(MC_VM_SYSTEM);  // RAII restore of the TLS error-context tag
     char buf[1024];  // src: GUESS (medium)
     ((int (*)(char* dst, unsigned long long cap, const char* fmt, ...))crt_sprintf_s_18990)(buf, 0x400, str_SU, file, line);
     BSScript_ErrorLogger_PostError_99f20(self, buf, msg, sev);

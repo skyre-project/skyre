@@ -1,6 +1,8 @@
 // BSNavmesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmesh.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSNavmesh.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
 #include <math.h>
@@ -126,11 +128,6 @@ static_assert(sizeof(Struct_1411e4c50_row) == 0x10, "Struct_1411e4c50_row layout
 }
 struct IAllocatorFunctor;
 namespace {
-struct TagScope_1411e4c50 {
-    unsigned old;
-    TagScope_1411e4c50() : old(tls_memContext) { tls_memContext = 0x4C; }
-    ~TagScope_1411e4c50() { tls_memContext = old; }
-};
 struct Functor {
     void* vt;
     void* p;
@@ -155,16 +152,6 @@ static inline char* lookup(char* self, unsigned long long idx /* src: GUESS (med
 }
 extern "C" void BSNavmesh_DeleteExtraEdgeInfo(BSNavmesh* self, unsigned short removeIdx);  // 1411df120
 namespace {
-struct TagScope_1411e4de0 {
-    unsigned old;
-    __forceinline TagScope_1411e4de0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1411e4de0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void (**vtbl)(RefObj*, uint32_t);
@@ -439,12 +426,12 @@ CombatNavmeshEdge* BSNavmesh::FindOrCreateEntry(unsigned short id /* src: GUESS 
     SKD_FN(1411e4c50);
     long long kind = (int)kindArg;  // src: GUESS (high) slot kind 0..2
     unsigned long long idx = id;  // src: GUESS (high) per-id row index
-    TagScope_1411e4c50 outer;
+    AutoMemContext outer(MC_NM_DATA);
     Struct_1411e4c50_e* e = (Struct_1411e4c50_e*)lookup((char*)this, idx, kind);  // src: GUESS (medium) found or null entry
     if (!e) {
         unsigned allocResult;  // src: GUESS (medium) new entry index or 0xFFFFFFFF
         {
-            TagScope_1411e4c50 inner;
+            AutoMemContext inner(MC_NM_DATA);
             Functor functor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&this->extraEdgeInfo);  // src: GUESS (medium) allocator functor
             allocResult = BSTArrayBase_AddUninitialized(&this->extraEdgeInfo.size, &functor, this->extraEdgeInfo.capacity, 0xC);
         }
@@ -469,7 +456,7 @@ CombatNavmeshEdge* BSNavmesh::FindOrCreateEntry(unsigned short id /* src: GUESS 
 // Updates an edge on a navmesh and its portal-linked neighbor navmesh.
 void BSNavmesh::ClearPortal(uint16_t triIdx /* src: GUESS (medium) */, int32_t edgeIdx /* src: GUESS (medium) */) {
     SKD_FN(1411e4de0);
-    TagScope_1411e4de0 tag(0x4C);  // src: GUESS (low)
+    AutoMemContext tag(MC_NM_DATA);  // src: GUESS (low)
     SmartPtr neighborPtr;  // src: GUESS (medium)
     uint16_t adjTri = 0xFFFF;  // src: GUESS (medium)
     uint32_t adjEdge = 0xFFFFFFFF;  // src: GUESS (medium)
@@ -500,12 +487,12 @@ void BSNavmesh::ClearPortal(uint16_t triIdx /* src: GUESS (medium) */, int32_t e
 // Loop over 3 slots: TLS-scratch-guarded lookup with refcounted temp; returns saved TLS word.
 unsigned int BSNavmesh::ResetSearchSlots(unsigned short key /* src: GUESS (low) */) {
     SKD_FN(1411e4f60);
-    unsigned int* tlsWord = (unsigned int*)(*(char**)(__readgsqword(0x58) + g_tls_index * 8) + 0x768);  // src: GUESS (medium) (TLS block + 0x768 scratch word)
+    unsigned int* tlsWord = &tls_memContext;  // src: GUESS (medium) (TLS block + 0x768 scratch word)
     unsigned int savedWord = *tlsWord;  // src: GUESS (medium) (restored at loop end)
     int slot = 0;  // src: GUESS (medium) (loop counter 0..2)
     unsigned long long offset = ((unsigned long long)key << 4) + 6;  // src: GUESS (low) (byte offset into table at this+0x28)
     do {
-        *tlsWord = 0x4C;
+        *tlsWord = MC_NM_DATA;
         BSNavmesh* lookupRef = 0;  // src: GUESS (medium) (refcounted object returned by lookup)
         BSNavmesh* tempRef = 0;  // src: GUESS (medium) (holds temp with extra reference)
         unsigned short outA = 0xFFFF;  // src: GUESS (low)
@@ -530,7 +517,7 @@ unsigned int BSNavmesh::ResetSearchSlots(unsigned short key /* src: GUESS (low) 
         BSNavmesh_DeleteExtraEdgeInfo(this, *(unsigned short*)(offset + (char*)this->triangles.data));
         if (lookupRef && _InterlockedExchangeAdd((volatile long*)&lookupRef->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(const BSNavmesh_vtbl**)tempRef)->__vecDelDtor)(tempRef, 1);
-        *tlsWord = 0x4C;
+        *tlsWord = MC_NM_DATA;
         ++slot;
         offset += 2;
     } while (slot < 3);

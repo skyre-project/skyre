@@ -1,3 +1,4 @@
+#include "mem_context.h"
 #include <cmath>
 #include <cstdlib>
 // TESEffectShader: the methods of the class, one per function of the original (docs/code-layout.md).
@@ -87,7 +88,6 @@ extern "C" void EffectShaderData_SetDefaults(char* self);  // 14026ab40
 extern "C" char DAT_141810b78[];
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void TESForm_dtor_e3350(TESForm* self);  // 1401e3350
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -98,15 +98,6 @@ extern "C" unsigned int OldEffectShaderFlags_MapParticleFlag(unsigned int mask);
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -208,18 +199,6 @@ struct AlphaProp : RefObj {
     static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
 };
 
-struct TagScope_14026b820 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14026b820(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14026b820() {
-        *slot = old;
-    }
-};
 }
 extern "C" NiSourceTexture* DAT_143336448;
 extern "C" float DAT_141b5bdc8;
@@ -414,16 +393,6 @@ extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* guardRef /* sr
 extern "C" void BSParticleShaderProperty_UpdateGeometryBounds(Struct_141533780* obj /* src: GUESS (low) */);
 namespace {
 
-struct TagScope_14026d020 {
-    unsigned old;
-    __forceinline TagScope_14026d020(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14026d020() {
-        tls_memContext = old;
-    }
-};
-
 struct RefGuard {
     RefObj_14026d020* p;
     __forceinline RefGuard(RefObj_14026d020* obj) : p(obj) {
@@ -562,7 +531,7 @@ bool TESEffectShader::Load(TESFile* mod /* src: GUESS (medium) */) {
             this->LoadObjectBound(mod);
             break;
         case 0x44494445: {
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize, 8);
             Opaque_14026b3f0_p* p = (Opaque_14026b3f0_p*)buf.ptr;  // src: GUESS (low)
             mod->ReadData(p, 0x200);
@@ -612,7 +581,7 @@ unsigned int TESEffectShader::InitItemImpl_14026b760() {
 // sub_14026b820: creates and attaches BSParticleShaderGeometry, NiAlphaProperty, and particle shader node
 void* TESEffectShader::PrepareParticleShader(NiSourceTexture* texture /* src: GUESS (low) */, NiSourceTexture* otherTexture /* src: GUESS (low) */, bool reuseCached /* src: GUESS (medium) */) {
     SKD_FN(14026b820);
-    TagScope_14026b820 tag(0x5F);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (low)
 
     RefObj* outObj;  // src: GUESS (medium)
     if (!reuseCached || (outObj = (RefObj*)this->cachedParticleShaderProperty, this->cachedParticleShaderGeometry == nullptr)) {
@@ -1182,7 +1151,7 @@ float TESEffectShader::AnimateValue(float curVal, float dt, float elapsed, bool 
 // static
 void TESEffectShader::UpdateSharedParticleSystems() {
     SKD_FN(14026d020);
-    TagScope_14026d020 tagScope(0x5F);  // src: GUESS (medium) TLS tag held for the whole purge
+    AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (medium) TLS tag held for the whole purge
     Struct_14026d020_manager* manager = (Struct_14026d020_manager*)(*(void**)&g_pNiNode);  // src: GUESS (medium) singleton manager
     if (manager) {
         uint32_t entryIndex = 0;  // src: GUESS (medium) entry index

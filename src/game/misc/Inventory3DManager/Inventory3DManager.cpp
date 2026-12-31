@@ -1,5 +1,6 @@
 // Inventory3DManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Inventory3DManager.h
+#include "mem_context.h"
 #include "types/_enums.h"
 #include "types/NiAVObject.h"
 #include "types/NiUpdateData.h"
@@ -163,7 +164,6 @@ struct LockGuard {
 };
 }
 extern "C" unsigned char DAT_143257cd8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* sub_14093e6b0(char* self, TESForm* obj);
 extern "C" void ExtraDataList_SetCount(char* p, int a);  // 140160760
 extern "C" void ProcessLists_KillInterfaceTempEffects(ProcessLists* self);  // 140785240
@@ -184,13 +184,6 @@ extern "C" char DAT_14180b9f8[];
 extern "C" char DAT_14180ba98[];
 extern "C" char DAT_141977920[];
 extern "C" char DAT_1419779c0[];
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" IOManager* DAT_14331f570;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void BaseExtraList_RemoveAll(char* self, unsigned char flag);  // 140156a90
@@ -583,13 +576,13 @@ __forceinline void LoadInBackground(Inventory3DManager* manager, TESForm* form, 
 unsigned Inventory3DManager::LoadInventoryItem(TESForm* form /* src: GUESS (medium) */, char* extra /* src: GUESS (medium) */) {
     SKD_FN(14093de00);
     using namespace item_models;
-    const TagScope tag(0x46);
-    if (!bShowInventory3D_Interface || !form) return tag.old;
-    if (this->loadTask && LoadTask::Of(this->loadTask)->item == form) return tag.old;  // is on its way
+    const AutoMemContext tag(MC_UI_SYSTEM);
+    if (!bShowInventory3D_Interface || !form) return tag.iOldMemContext;
+    if (this->loadTask && LoadTask::Of(this->loadTask)->item == form) return tag.iOldMemContext;  // is on its way
 
     TESForm* const model = (TESForm*)sub_14093e6b0((char*)this, form);
     TESObjectREFR* const reference = this->tempRef && !IsMagic(form) ? PrepareReference(this, model) : nullptr;
-    if (!model) return tag.old;
+    if (!model) return tag.iOldMemContext;
 
     const unsigned int numLoaded = this->loadedModelCount;
     const unsigned int found = FindModel(this, model, numLoaded);
@@ -599,7 +592,7 @@ unsigned Inventory3DManager::LoadInventoryItem(TESForm* form /* src: GUESS (medi
         if (isShown) {
             ProcessLists_KillInterfaceTempEffects((ProcessLists*)qword_14219e570);
             Inventory3DManager_SetupItemForDisplay((char*)this, (char*)form, extra);
-            return tag.old;
+            return tag.iOldMemContext;
         }
     }
 
@@ -609,7 +602,7 @@ unsigned Inventory3DManager::LoadInventoryItem(TESForm* form /* src: GUESS (medi
         char temporary[40];
         MemSwapViaTemp(&Models(this)[found], &Models(this)[this->loadedModelCount - 1], temporary, sizeof(LoadedModel));
         Inventory3DManager_SetupItemForDisplay((char*)this, (char*)form, extra);
-        return tag.old;
+        return tag.iOldMemContext;
     }
     char* const path = ((TESObject*)model)->GetModelFileName(reference);
     CachedModel cached;
@@ -617,7 +610,7 @@ unsigned Inventory3DManager::LoadInventoryItem(TESForm* form /* src: GUESS (medi
         ShowCopy(this, form, model, reference, extra);
     else
         LoadInBackground(this, form, model, reference, extra);
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_14093e1c0  name: Inventory3DManager::UnloadInventoryItem  // src: COMMONLIB (CommonLibSSE-po3)

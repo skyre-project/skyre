@@ -1,5 +1,6 @@
 // ScrapBuf: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScrapBuf.h
+#include "mem_context.h"
 #include "types/ScrapBuf.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
@@ -8,17 +9,7 @@
 struct ScrapHeap;
 typedef uint64_t u64;
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf_140637750 {
     u64* data;
@@ -39,7 +30,7 @@ void ScrapBuf::EnsureCapacity(unsigned int minCap /* src: GUESS (high) */) {
             buf->heap = nullptr;
         }
         buf->cap = minCap;
-        TagScope tag(0x5B);  // src: GUESS (medium) (RAII allocation tag, restored on scope exit)
+        AutoMemContext tag(MC_GAME_SAVELOAD);  // src: GUESS (medium) (RAII allocation tag, restored on scope exit)
         ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (scrap heap handle from manager)
         buf->heap = (char*)heap;
         buf->data = heap->Allocate(minCap, 8);

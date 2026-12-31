@@ -1,6 +1,7 @@
 // Sky: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Sky.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Sky.cpp.
+#include "mem_context.h"
 #include "types/TESTexture.h"
 #include "engine_slots.h"
 #include "ref_release.h"
@@ -252,18 +253,6 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 extern "C" char DAT_1420e4a58[];
 extern "C" char DAT_1420db9f8[];
-namespace {
-struct TagScope_140414f00 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140414f00(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_140414f00() { *slot = old; }
-};
-}
 extern "C" char DAT_141b58020[];
 extern "C" long long Stars_LoadGeometry(Stars* self, char* name);  // 14041aa00
 extern "C" int BSFixedString_length(char* const* self);  // 140eb1380
@@ -709,7 +698,7 @@ bool Sky::IsDaytime() {
 // sub_140414f00: TLS-tagged cache update of +0x40 with a TESClimate cast; flag bits at +0x1DC.
 TESClimate* Sky::SetCurrentClimate(TESForm* climateArg /* src: GUESS (low) */, bool forceUpdate /* src: GUESS (medium) */) {
     SKD_FN(140414f00);
-    TagScope_140414f00 tag(0x5D);  // src: GUESS (low) -- allocation tag held for the whole update
+    AutoMemContext tag(MC_GAME_SKY);  // src: GUESS (low) -- allocation tag held for the whole update
     void* ret = (void*)__readgsqword(0x58);  // src: GUESS (low)
     TESClimate* climate = (TESClimate*)climateArg;  // src: GUESS (medium)
     if (!climate) {
@@ -1355,8 +1344,7 @@ void Sky::UnloadAllTextures() {
 //   * finally point the +0x78 object at the sky name (sub_14041aa00).
 void Sky::ReloadAllTextures() {
     SKD_FN(1404173f0);
-    unsigned oldTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x5d;
+    AutoMemContext tag(MC_GAME_SKY);
 
     if (this->clouds && !((pSaveLoadGame->globalFlags >> 1) & 1)) {
         TESWeather* x = this->lastWeather;  // src: GUESS (low)
@@ -1414,7 +1402,6 @@ void Sky::ReloadAllTextures() {
         char* r = (char*)sub->GetModel();  // src: GUESS (medium)
         Stars_LoadGeometry(this->stars, r);
     }
-    tls_memContext = oldTag;
 }
 
 // sub_1404178d0  name: Sky::ActivateWeatherSounds  // src: LE_MAP (?ActivateWeatherSounds@Sky@@QAEXPBVTESWeather@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

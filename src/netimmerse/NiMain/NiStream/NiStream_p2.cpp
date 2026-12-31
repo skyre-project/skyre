@@ -1,5 +1,6 @@
 // NiStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStream.h
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
@@ -65,19 +66,9 @@ struct Stream_140edcbf0 {
     unsigned (*read)(Stream_140edcbf0*, void*, unsigned, unsigned*, unsigned);
 };
 struct hkReferencedObject;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 // 1410cf960
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Stream_1410cf600 {
     void* pad0;
@@ -331,7 +322,7 @@ hkReferencedObject* NiStream::ReadHavokObject() {
     SKD_FN(1410cf600);
     BSStream* bsStream = (BSStream*)this;
     NiStream* const self_ = bsStream;
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     hkReferencedObject* result = nullptr;
     NiBinaryStream* stream = self_->iStr;
     int size = 4;

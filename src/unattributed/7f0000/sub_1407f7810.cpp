@@ -4,6 +4,7 @@
 // ref-counted assignment; then run sub_140803ec0 over the two uint arrays (a1+8/+0x18 and
 // a1+0x20/+0x30) until it returns something other than 1, release the four BSTArray-like
 // members (+8, +0x20, +0x38, +0x58) and clear DAT_1421a36d0.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407f7810.h"
 #include <intrin.h>
@@ -17,7 +18,6 @@ struct Struct_1407f7810_globalRef {
 static_assert(sizeof(Struct_1407f7810_globalRef) == 0x8, "Struct_1407f7810_globalRef layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1432529a0[];
 extern "C" char DAT_143252998[];
@@ -59,24 +59,24 @@ inline void FreeMember(
 }  // namespace
 
 extern "C" void sub_1407f7810(Struct_1407f7810* self /* src: GUESS (medium) */) {
-    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved alloc tag
-    tls_memContext = 0x35;
+    {
+        AutoMemContext tag(MC_HAVOK_SHAPE);
 
-    // Tag 0x35 is active only while the global chain is cleared.
-    Struct_1407f7810_globalRef* globalRef = (Struct_1407f7810_globalRef*)g_Projectile_ShutdownSharedReferences_ptr_3;  // src: GUESS (medium)
-    void* cur = globalRef->heldRef;  // src: GUESS (medium)
-    if (cur) {
-        globalRef->heldRef = 0;
-        ReleaseRef(cur);
-        cur = globalRef->heldRef;
+        // Tag 0x35 is active only while the global chain is cleared.
+        Struct_1407f7810_globalRef* globalRef = (Struct_1407f7810_globalRef*)g_Projectile_ShutdownSharedReferences_ptr_3;  // src: GUESS (medium)
+        void* cur = globalRef->heldRef;  // src: GUESS (medium)
+        if (cur) {
+            globalRef->heldRef = 0;
+            ReleaseRef(cur);
+            cur = globalRef->heldRef;
+        }
+        AssignRef((void**)g_Projectile_ShutdownSharedReferences_pNiRefObject, (NiRefObject*)cur);
+        cur = *(void**)g_Projectile_ShutdownSharedReferences_pNiRefObject;
+        AssignRef((void**)g_Projectile_ShutdownSharedReferences_ptr_2, (NiRefObject*)cur);
+        cur = *(void**)g_Projectile_ShutdownSharedReferences_ptr_2;
+        AssignRef((void**)g_Projectile_ShutdownSharedReferences_ptr, (NiRefObject*)cur);
+
     }
-    AssignRef((void**)g_Projectile_ShutdownSharedReferences_pNiRefObject, (NiRefObject*)cur);
-    cur = *(void**)g_Projectile_ShutdownSharedReferences_pNiRefObject;
-    AssignRef((void**)g_Projectile_ShutdownSharedReferences_ptr_2, (NiRefObject*)cur);
-    cur = *(void**)g_Projectile_ShutdownSharedReferences_ptr_2;
-    AssignRef((void**)g_Projectile_ShutdownSharedReferences_ptr, (NiRefObject*)cur);
-
-    tls_memContext = oldTag;
 
     unsigned count = self->unk18;  // src: GUESS (medium)
     if (count) {

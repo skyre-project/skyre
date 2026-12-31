@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include "mem_context.h"
 #include "types/NiCamera.h"
 #include "types/DoorTeleportData.h"
 #include "types/BSHandleRefObject.h"
@@ -2597,8 +2598,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
         }
 
         if (canTestPhantom) {
-            unsigned savedTag = tls_memContext;
-            tls_memContext = 0x35;
+            AutoMemContext tag(MC_HAVOK_SHAPE);
 
             bhkSphereShape* sphereMem = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, false);
             if (sphereMem) {
@@ -2707,7 +2707,6 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
                     hkContainerHeapAllocator_s_alloc, cinfo.propData, freeBytes);
             }
 
-            tls_memContext = savedTag;
         }
 
         hitCollector.vftable = vtbl_1417fde48;
@@ -2752,7 +2751,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
 bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS (medium) */, int grabType /* src: GUESS (high) */, float distance /* src: GUESS (high) */, bool forceGrab /* src: GUESS (medium) */) {
     SKD_FN(140752630);
     unsigned savedTag = tls_memContext;
-    tls_memContext = 0x31;
+    tls_memContext = MC_HAVOK_ACTION;
 
     bhkMouseSpringAction* action = nullptr;  // hkRefPtr-style local, released on the way out  // src: GUESS (high)
     bhkSerializable* ret = nullptr;  // src: GUESS (high)

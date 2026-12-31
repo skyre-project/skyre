@@ -1,5 +1,6 @@
 // InventoryChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/_A0x3f954fdf__CollectUsedUniqueIDsVisitor.h"
 #include "types/BSHandleRefObject.h"
@@ -295,11 +296,11 @@ struct TagScope_14022b760 {
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope_14022b760(unsigned v) {
         tls = ((char**)__readgsqword(0x58))[g_tls_index];
-        old = *(unsigned*)(tls + 0x768);
-        *(unsigned*)(tls + 0x768) = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
     __forceinline ~TagScope_14022b760() {
-        *(unsigned*)(tls + 0x768) = old;
+        tls_memContext = old;
     }
 };
 }
@@ -504,19 +505,6 @@ extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* from, void* t
 // 1415a97da
 namespace {
 
-struct TagScope_140236360 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_140236360(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_140236360() {
-        *p = old;
-    }
-};
-
 struct ExtraListNode {
     void* item;
     ExtraListNode* next;
@@ -626,14 +614,6 @@ struct TESBoundObject;
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned int n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void* TESObjectREFR_AddBoundObjectItem(char* target /* src: GUESS (low) */, TESBoundObject* entryForm /* src: GUESS (low) */, void* extraList /* src: GUESS (low) */, unsigned itemCount /* src: GUESS (low) */, long long e /* src: GUESS (low) */);  // 1402e7c40
 // 1402e7c40
-namespace {
-struct TagScope_14023bee0 {
-    unsigned old;
-    TagScope_14023bee0() : old(tls_memContext) { tls_memContext = 0x62; }
-    ~TagScope_14023bee0() { tls_memContext = old; }
-};
-}
-
 // sub_14022b5a0  name: InventoryChanges::GetWornMask  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14022b5a0 -- run a GetWornMask visitor over an inventory and return the accumulated mask.
 unsigned InventoryChanges::GetWornMask() {
@@ -1289,7 +1269,7 @@ void InventoryChanges::SendContainerChangedEvent(BaseExtraList* srcRef /* src: G
 void* InventoryChanges::GetBestArmor(TESForm* candidate /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (high) */, bool preferExisting /* src: GUESS (low) */) {
     SKD_FN(140236360);
     InvChanges* invChanges /* src: GUESS (high) */ = (InvChanges*)this;
-    TagScope_140236360 tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     float bestRating = kFloat_NegMax;
     Owner* result = nullptr;
     Owner* bestEntry = nullptr;
@@ -1453,7 +1433,7 @@ long long InventoryChanges::AddObjectsToReference(void* inv__p, TESForm* target 
     SKD_FN(14023bee0);
     Struct_14023bee0_inv* inv /* src: GUESS (high) */ = (Struct_14023bee0_inv*)inv__p;
     long long result = 0;  // src: GUESS (high)
-    TagScope_14023bee0 tag;  // src: GUESS (high)
+    AutoMemContext tag(MC_GAME_INVENTORY);  // src: GUESS (high)
 
     if (target) {
         unsigned entryCount = inv->entryCount;  // src: GUESS (high)

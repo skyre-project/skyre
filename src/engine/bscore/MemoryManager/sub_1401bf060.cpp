@@ -129,7 +129,7 @@ __forceinline void Release(NiRefObject* object) {
 }
 
 __forceinline void StopScripts() {
-    TagScope tag(kTagScripts);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSScript__IVirtualMachine* machine = GameVM_pInstance->impl;  // src: GUESS (high)
     volatile long* references = (volatile long*)&machine->_refCount;
     if (machine)
@@ -157,7 +157,7 @@ __forceinline void ClearImageSpaceModifiers(TES* world) {
 }
 
 __forceinline void ResetWorld() {
-    TagScope tag(kTagWorld);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     g_tes->ClearAllCells(0, 0);
     g_tes->worldSpace = nullptr;
     ClearImageSpaceModifiers(g_tes);
@@ -360,7 +360,7 @@ __forceinline void UnloadPlugins(const clib::BSTArray<TESFile*>& files) {
 }  // namespace
 
 extern "C" bool sub_1401bf060(TESDataHandler* self) {
-    TagScope tag(kTagForms);
+    AutoMemContext tag(MC_GAME_FORMS);
     self->clearingData = true;
     StopScripts();
     const unsigned char oldFlag = g_TESDataHandler_ClearData_flag;  // src: GUESS (high)

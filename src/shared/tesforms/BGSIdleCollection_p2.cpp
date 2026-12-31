@@ -1,6 +1,7 @@
 // BGSIdleCollection: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSIdleCollection.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSIdleCollection.cpp.
+#include "mem_context.h"
 #include "types/BGSIdleCollection.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -10,7 +11,6 @@
 #include "global_names.h"  // global names
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417f7ee8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct BaseFormComponent {
     void* vtbl;
@@ -27,15 +27,12 @@ struct BGSIdleCollection_1401d7620 : BaseFormComponent {
 
     __forceinline ~BGSIdleCollection_1401d7620() {
         vtbl = vtbl_1417f7ee8;
-        unsigned* tagPtr = &tls_memContext;
-        unsigned oldTag = *tagPtr;
-        *tagPtr = 0x65;
+        AutoMemContext tag(MC_GAME_FORMS);
         void* idleArray = idles;  // src: GUESS (high)
         // MemoryManager::Deallocate
         MemoryManager::Instance().Deallocate(idleArray, false);
         count = 0;
         idles = nullptr;
-        *tagPtr = oldTag;
     }
 };
 }
@@ -51,18 +48,6 @@ static_assert(sizeof(Struct_1401d7e60_self) == 0xA, "Struct_1401d7e60_self layou
 // Opaque_1401d7e60_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d7e60_elem;
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct PtrElem {
     void* val;
@@ -94,7 +79,7 @@ void BGSIdleCollection::InsertIdleAtIndex(void* elem__p, unsigned int index /* s
     SKD_FN(1401d7e60);
     MemoryManager* self = (MemoryManager*)this;
     Opaque_1401d7e60_elem* elem /* src: GUESS (high) */ = (Opaque_1401d7e60_elem*)elem__p;
-    TagScope scope(0x65);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
     if (elem) {
         unsigned char count = ((Struct_1401d7e60_self*)self)->idleCount;  // src: GUESS (medium)
         if (!count) {

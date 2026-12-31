@@ -1,5 +1,7 @@
 // NiTextKeyExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTextKeyExtraData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/MemoryManager.h"
 #include "types/NiTextKeyExtraData.h"
@@ -43,10 +45,10 @@ struct TagScope {
     unsigned old;  // src: GUESS (low)
     TagScope() {
         tls = ((char**)__readgsqword(0x58))[g_tls_index];
-        old = ((ModuleTls*)tls)->memContext;
-        ((ModuleTls*)tls)->memContext = 0x3f;
+        old = tls_memContext;
+        tls_memContext = MC_GB_ANIMATION;
     }
-    ~TagScope() { ((ModuleTls*)tls)->memContext = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void* sub_140f98660(void* a1, NiStream* ioStream);

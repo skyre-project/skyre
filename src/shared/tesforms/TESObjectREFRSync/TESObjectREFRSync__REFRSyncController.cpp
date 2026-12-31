@@ -1,5 +1,6 @@
 // TESObjectREFRSync__REFRSyncController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFRSync__REFRSyncController.h
+#include "mem_context.h"
 #include "types/bhkRigidBody.h"
 #include "types/Struct_140305860.h"
 #include "types/TESObjectREFR.h"
@@ -113,22 +114,6 @@ struct SyncRef {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_1403051d0_opts: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403051d0_opts;
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag) {
-        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-        slot = tlsSlot;
-        old = *tlsSlot;
-        *tlsSlot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
 struct MemoryManager;
 struct NiAVObject;
 struct TESObjectREFRSync__REFRSyncController;
@@ -138,19 +123,6 @@ extern "C" char TESObjectREFRSync_REFRSyncController_Remove(NiAVObject* target /
 extern "C" TESObjectREFRSync__REFRSyncController* TESObjectREFRSync_REFRSyncController_ctor(TESObjectREFRSync__REFRSyncController* self, void* a2 /* src: GUESS (low) */, void* a3 /* src: GUESS (low) */, void* a4 /* src: GUESS (low) */, void* a5 /* src: GUESS (low) */, void* a6 /* src: GUESS (low) */, void* a7 /* src: GUESS (low) */);  // 140305860
 // 140305860
 namespace {
-struct TagScope_140305550 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_140305550(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_140305550() {
-        *slot = old;
-    }
-};
 
 struct SyncObjA {
     char data[0x98];
@@ -330,7 +302,7 @@ long long TESObjectREFRSync__REFRSyncController::CopyMembers(NiTimeController* p
     SKD_FN(1403051d0);
     NiTimeController* dst /* src: GUESS (medium) */ = this;
     Opaque_1403051d0_opts* arCloneData /* name src: FO4_PDB */ = (Opaque_1403051d0_opts*)arCloneData__p;
-    TagScope scope(0x3F);  // src: GUESS (medium)  // RAII: tag is restored on return
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)  // RAII: tag is restored on return
     return dst->CopyMembers(pDest, (clib::BSTScatterTable*)arCloneData);
 }
 
@@ -348,7 +320,7 @@ void* TESObjectREFRSync__REFRSyncController::Add(int* srcA /* src: GUESS (low) *
                 bhkWorldObject* ownerObj = collisionHandle->body;  // src: GUESS (medium)
                 bhkRigidBody* syncChild = ownerObj->AsBhkRigidBody();  // src: GUESS (medium)
                 if (syncChild) {
-                    TagScope_140305550 scope(0x3F);
+                    AutoMemContext scope(MC_GB_ANIMATION);
                     TESObjectREFRSync_REFRSyncController_Remove((NiAVObject*)target);
                     int valueA = *srcA;  // src: GUESS (low)
                     int valueB = *srcB;  // src: GUESS (low)
@@ -356,7 +328,7 @@ void* TESObjectREFRSync__REFRSyncController::Add(int* srcA /* src: GUESS (low) *
                 }
             }
         } else {
-            TagScope_140305550 scope(0x3F);
+            AutoMemContext scope(MC_GB_ANIMATION);
             if (target) {
                 NiTransformController* existingSlot = (NiTransformController*)target->GetController(TESObjectREFRSync_REFRSyncController_ms_RTTI);  // src: GUESS (medium)
                 if (existingSlot)

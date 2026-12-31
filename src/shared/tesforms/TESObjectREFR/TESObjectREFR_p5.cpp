@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include "types/TESObject.h"
@@ -425,23 +426,9 @@ extern "C" char DAT_1417ea098[];
 struct LN;
 extern "C" long long BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(LN* head, unsigned int* pKey, long long (*callback)(LN*, void*), Opaque_14017f180_callbackArg* callbackArg);
 extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 14017fa30
-namespace {
-struct TagScope_14016b900 {
-    unsigned old;
-    __forceinline TagScope_14016b900(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14016b900() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_1417ea558[];
 extern "C" void BSTArrayBase_RemoveRange_7f2e0(long long, int, int);  // 14017f2e0
 extern "C" void BSTArray_unsigned_int_Add(long long, int*);  // 14017e070
-namespace {
-struct TagScope_14016cf10 {
-    unsigned old;
-    __forceinline TagScope_14016cf10(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14016cf10() { tls_memContext = old; }
-};
-}
 namespace {
 // Struct_14016d310_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016d310_holder {
@@ -519,14 +506,6 @@ extern "C" void TESObjectREFR_RemoveOutfitItems(char*, char*);  // 1402e7ea0
 void* ExtraDataList_GetInventoryChanges(void*);
 }
 namespace {
-struct TagScope_14022b060 {
-    unsigned old;
-    __forceinline TagScope_14022b060(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_14022b060() { tls_memContext = old; }
-};
 static __forceinline char* AsActor(char* f) { return f[0x1a] == 0x3e ? f : 0; }
 
 struct Pair {
@@ -547,7 +526,7 @@ struct Extra {
     static void* operator new(unsigned long long n) { return MemoryManager_Allocate_0b9f0(n); }
     static void operator delete(void*) {}
     __forceinline Extra(char* r) {
-        TagScope_14022b060 t(0x62);
+        AutoMemContext t(MC_GAME_INVENTORY);
         ref = r;
         pair = new Pair();
         f14 = f10;
@@ -821,20 +800,6 @@ extern "C" char DAT_141b58020[];
 extern "C" long long DAT_14219e550;
 extern "C" int DAT_14219e558;
 extern "C" __declspec(thread) int _Init_thread_epoch;
-namespace {
-struct TagScope_1402e64f0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_1402e64f0(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1402e64f0() {
-        *p = old;
-    }
-};
-}
 extern "C" char TESDataHandler_IsFormIDCreated(void* g, unsigned v);  // 1401c3680
 extern "C" char ExtraDataList_HasExtra(void* p, int a);  // 1402410c0
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -978,7 +943,7 @@ extern "C" void BSPointerHandle_AssignSmartPointer(unsigned* id, long long* pp);
 // inside the TLS alloc-tag scope (tag=0x61). self+0x18 is a lock object.
 void TESObjectREFR::SetExtraDecalGroup(long long groupPtr /* src: GUESS (medium) */) {
     SKD_FN(140166b20);
-    TagScope tag(0x61);  // src: GUESS (low) (alloc-tag scope)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (alloc-tag scope)
     LockGuard lock((char*)&this->inGameFormFlags);  // src: GUESS (medium) (lock at this+0x18)
 
     if (groupPtr != 0) {
@@ -1020,7 +985,7 @@ void TESObjectREFR::SetExtraDecalGroup(long long groupPtr /* src: GUESS (medium)
 // swap; create holder (ctor sub_140184e80) if absent. tag(0x61)+lock. Sibling of 16a8a0.
 void TESObjectREFR::SetEnableStateParentRef_14016aa50(BSOcclusionShape* newRef /* src: GUESS (medium) ref to store in the enable-state-parent extra */) {
     SKD_FN(14016aa50);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&this->inGameFormFlags);
 
     if (newRef == 0) {
@@ -1043,7 +1008,7 @@ void TESObjectREFR::SetEnableStateParentRef_14016aa50(BSOcclusionShape* newRef /
 // if absent (inline vtbl init). tag(0x61)+lock. Sibling of 16a8a0.
 void TESObjectREFR::SetExtraRoom(BSMultiBoundRoom* newRoom /* src: GUESS (medium) */) {
     SKD_FN(14016ad90);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&this->inGameFormFlags);
 
     if (newRoom == 0) {
@@ -1069,7 +1034,7 @@ void TESObjectREFR::SetExtraRoom(BSMultiBoundRoom* newRoom /* src: GUESS (medium
 // sub_14016b900: remove entry from extra data 0x77 list and clean up if empty
 void TESObjectREFR::RemoveItemFromExtraList(unsigned int* item /* src: GUESS (medium) */) {
     SKD_FN(14016b900);
-    TagScope_14016b900 tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     // lookup of extra type 0x77 on this reference
     ExtraRoomRefData* extra = (ExtraRoomRefData*)((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)this, 0x77);  // src: GUESS (medium)
     if (extra) {
@@ -1090,7 +1055,7 @@ void TESObjectREFR::RemoveItemFromExtraList(unsigned int* item /* src: GUESS (me
 // param_2; clear when default. tag(0x61)+lock. Sibling of 16c330.
 void TESObjectREFR::SetLightScale(float scale /* src: GUESS (medium) */, long long unused3 /* src: GUESS (low) */, long long unused4 /* src: GUESS (low) */) {
     SKD_FN(14016c830);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock((char*)&this->inGameFormFlags);
 
     ExtraLightData* existing;  // src: GUESS (medium)
@@ -1128,7 +1093,7 @@ void TESObjectREFR::SetLightScale(float scale /* src: GUESS (medium) */, long lo
 void TESObjectREFR::ClearExtraDataArray() {
     SKD_FN(14016cf10);
     // Tag the TLS allocator for the duration of the extra lookup and clear.
-    TagScope_14016cf10 tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ExtraReflectorRefs* extraEntry = (ExtraReflectorRefs*)((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)this, 0x62);  // src: GUESS (medium)
     if (extraEntry) {
         // Array pointer sits at entry+0x10; free it and reset the count stored after it.
@@ -1197,7 +1162,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool keep /* src: GUESS (medium) */)
                 InventoryChanges* extra = 0;  // src: GUESS (medium)
                 ExtraDataList* extraContainer = (ExtraDataList*)(&this->extraList);  // 0x70: inline extraList container on the ref (src: GUESS (low))
                 if (extraContainer && this->GetContainer() && (extra = (InventoryChanges*)ExtraDataList_GetInventoryChanges(extraContainer /* src: GUESS (low) */)) == 0) {
-                    TagScope_14022b060 t(0x62);
+                    AutoMemContext t(MC_GAME_INVENTORY);
                     extra = (InventoryChanges*)(new Extra((char*)this));
                     extraContainer->SetOrCreateTyped(extra);  // src: GUESS (low)
                 }
@@ -2017,7 +1982,7 @@ char TESObjectREFR::GetOriginalOpenByDefaultState() {
 // Returns a BSFixedString pointer from extra data / base form or a static "Default" fallback.
 void* TESObjectREFR::GetMapNameForLocation() {
     SKD_FN(1402e64f0);
-    TagScope_1402e64f0 scope(0x46);
+    AutoMemContext scope(MC_UI_SYSTEM);
     // cell is untyped here: TESObjectCELL is incomplete, and fields are read by byte offset
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium)
     if (cell) {

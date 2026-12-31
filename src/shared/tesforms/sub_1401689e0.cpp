@@ -1,5 +1,7 @@
 // name: ExtraDataList::SetActivateRefFlag  // src: GUESS (confidence: medium) (locks self+0x18, finds or creates an extra type 0x52, sets or clears bit 0 at extra+0x20, passes sel)
 // Sets/clears ExtraActivateRef flag bit under lock at self+0x18, creating the extra if absent.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraActivateRef.h"
 #include "types/MemoryManager.h"
@@ -27,18 +29,9 @@ extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long l
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* q, int v) : p(q), old(*q) { *p = v; }
-    ~TagScope() { *p = old; }
-};
-}
-
 extern "C" void* sub_1401689e0(Struct_1401689e0_self* self, bool setFlag /* src: GUESS (medium) */) {
     // Temporarily tags the thread-local slot for the duration of the call; restored on exit.
-    TagScope tag((int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x61);  // src: GUESS (medium) (scope guard restores old value)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (scope guard restores old value)
     char* lock = (char*)&self->_lock;  // src: GUESS (medium) (self+0x18 passed to lock/unlock)
     BSReadWriteLock_LockForWrite(lock);
     BSExtraData* resultExtra = BaseExtraList_GetExtraByType(self, 0x52);  // src: GUESS (low) (returned to caller)

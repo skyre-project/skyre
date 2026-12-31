@@ -1,8 +1,8 @@
 // name: `anonymous namespace'::AnimationEventArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_1409ee060: populates a 2-element BSScript::Variable array from (obj, type) and a BSFixedString
+#include "mem_context.h"
 #include <stdint.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Arr {
@@ -22,15 +22,6 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct FixedStr {
     void* p;
@@ -77,7 +68,7 @@ struct Input {
 }
 
 extern "C" bool sub_1409ee060(Input* object /* src: GUESS (low) */, Arr* argArray /* src: GUESS (medium) */) {
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize(argArray, 2u);
     {
         Variant v = MakeObjVariant(object->obj, object->type);

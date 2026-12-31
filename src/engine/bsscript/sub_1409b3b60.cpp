@@ -1,5 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::AddOrUpdateStringPairEntry  // src: GUESS (confidence: low) (locks self+0xA0, finds or creates refcounted scatter-table node by key, then swaps in a new payload )
 // sub_1409b3b60: looks up or creates a refcounted entry in a scatter table under lock and assigns a pair of BSFixedStrings.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
@@ -28,7 +29,6 @@ struct Struct_1409b3b60_tbl {
 static_assert(sizeof(Struct_1409b3b60_tbl) == 0x78, "Struct_1409b3b60_tbl layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
@@ -139,7 +139,7 @@ struct ScatterEntry {
 extern "C" void sub_1409b3b60(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, unsigned int key /* src: GUESS (medium) */, void* const* str1Src /* src: GUESS (medium) */, void* const* str2Src /* src: GUESS (medium) */) {
     unsigned* tlsPtr = &tls_memContext;
     unsigned oldTag = *tlsPtr;
-    *tlsPtr = 0x18;
+    *tlsPtr = MC_VM_BINDING;
 
     {
         LockGuard lock((unsigned*)&self->unk0A0);

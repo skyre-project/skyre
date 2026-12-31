@@ -1,5 +1,6 @@
 // SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor.h
+#include "mem_context.h"
 #include "types/BSStorage.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -62,7 +63,6 @@ static_assert(sizeof(Struct_140a43b40_stream) == 0x18, "Struct_140a43b40_stream 
 
 // Opaque_140a43770_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a43770_src;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(char* flag, long long** pobj);  // 140555f80
@@ -97,17 +97,6 @@ struct GraphMgrPtr {
     }
 };
 
-struct TagScope {
-    unsigned oldTag;  // src: GUESS (medium) (saved TLS alloc tag)
-    __forceinline TagScope(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct SpinLockGuard {
     volatile long* lock;  // src: GUESS (medium) (lock acquired by sub_140199fa0)
     __forceinline SpinLockGuard(volatile unsigned long* l) {
@@ -137,7 +126,7 @@ struct RagdollAddCtx {
 
 template <typename Fn, typename Ctx>
 __forceinline void VisitGraphs(char* mgr, Fn fn, Ctx* ctx) {
-    TagScope tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     SpinLockGuard guard((volatile unsigned long*)(mgr + 0xA0));
     int res = 1;  // src: GUESS (medium) (visitor return, 1 = continue)
     unsigned count = *(unsigned*)(mgr + 0x50);  // src: GUESS (medium) (graph count)

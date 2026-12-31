@@ -1,5 +1,6 @@
 // name: CullJob_SetupDeferredAppend  // src: COMMUNITY (CrashLogger; the code agrees: job copies culling state and enables deferred append flag)
 // Acquires a ring-buffer entry under TLS alloc tag 0x20, marks +0x301D5, and dispatches by mode.
+#include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "types/NiCullingProcess.h"
 #include "types/NiCamera.h"
@@ -19,7 +20,6 @@ struct Struct_14152b930_self {
 static_assert(sizeof(Struct_14152b930_self) == 0x62, "Struct_14152b930_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char* DAT_1433d4dd0[];
 extern "C" char* DAT_1433d51d0[];
@@ -30,20 +30,8 @@ extern "C" void BSCullingProcess_ProcessObjectArray(void* self, void* a2, NiCame
 extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(BSGeometryListCullingProcess* a1, void* cullingProcess, char a3);  // 140ff5c90
 extern "C" NiCullingProcess* BSCullingProcess_CopyCullingState(int mode, void* src, void* dst);  // 14152be10
 
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}  // namespace
-
 extern "C" void sub_14152b930(NiCullingProcess* self /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, unsigned int index /* src: GUESS (low) */) {
-    TagScope scope(0x20);  // src: GUESS (medium) RAII restore of the TLS alloc tag
+    AutoMemContext scope(MC_RENDER_ACCUMULATOR);  // src: GUESS (medium) RAII restore of the TLS alloc tag
 
     char* entry;  // src: GUESS (medium)
     if (*(char*)&self->planes.cullingPlanes[2].normal.x) {  // src: GUESS (confidence: medium) (read off the code: member none)

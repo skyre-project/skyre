@@ -1,5 +1,6 @@
 // BSPSysRecycleBoundModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysRecycleBoundModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiAVObject.h"
 #include "types/MemoryManager.h"
@@ -44,14 +45,8 @@ struct Struct_140fbf040_oldObj {
 };
 static_assert(sizeof(Struct_140fbf040_oldObj) == 0xC, "Struct_140fbf040_oldObj layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(void* self);  // 140fbf270
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct Obj50 {
     char pad[0x50];
@@ -95,14 +90,6 @@ __forceinline char* lookup_fbf830(char* map /* src: GUESS (medium) */, unsigned 
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140fbf1d0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fbf1d0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fbf1d0() { *slot = old; }
-};
-}
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope_140fbf930 {
@@ -118,7 +105,7 @@ struct TagScope_140fbf930 {
 NiObject* BSPSysRecycleBoundModifier::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140fbeeb0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x42);  // src: GUESS (medium) (RAII restore of the alloc tag)
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium) (RAII restore of the alloc tag)
     BSPSysRecycleBoundModifier* dst = (BSPSysRecycleBoundModifier*)(new Obj50());  // src: GUESS (medium) (new clone object)
     this->CopyMembers(dst, cloning);
     // copy the subclass float block as raw dwords (no float conversion)
@@ -346,7 +333,7 @@ unsigned int BSPSysRecycleBoundModifier::CopyMembers_140fbefa0(BSPSysRecycleBoun
 // static
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::CreateObject() {
     SKD_FN(140fbf1d0);
-    TagScope_140fbf1d0 tag(&tls_memContext, 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     // 0x50-byte block is sized for BSPSysRecycleBoundModifier
     BSPSysRecycleBoundModifier* allocation = static_cast<BSPSysRecycleBoundModifier*>(MemoryManager::Instance().Allocate(0x50, 0, false));  // src: GUESS (medium)
     if (allocation)
@@ -359,7 +346,7 @@ BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::CreateObject() {
 // static
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::Create() {
     SKD_FN(140fbf930);
-    unsigned* threadTag = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    unsigned* threadTag = &tls_memContext;  // src: GUESS (medium)
     // Temporarily tag the thread-local slot while the allocation runs; restored by TagScope_140fbf930.
     TagScope_140fbf930 scope(threadTag, 0x42);
     BSPSysRecycleBoundModifier* allocated = (BSPSysRecycleBoundModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)

@@ -1,5 +1,6 @@
 // tag_ref8_spin_array_move.h -- helpers shared by the bsa57 reconstructions (own dir).
 #pragma once
+#include "mem_context.h"
 #include "slots.h"
 #include <intrin.h>
 
@@ -7,14 +8,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, int);  // 140ce0980
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
-struct TagScope {
-  unsigned old;
-  TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  ~TagScope() { tls_memContext = old; }
-};
 // recursive thread-id lock guard (word0 = owner tid, word1 = recursion count); acquire via sub_140199fa0
 struct SpinG {
   unsigned* l;

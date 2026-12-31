@@ -1,6 +1,7 @@
 // Pathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Pathing.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Pathing.cpp.
+#include "mem_context.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESWorldSpace.h"
 #include "mem_tag_handle_ref_spin_guard.h"
@@ -341,15 +342,6 @@ static_assert(sizeof(Struct_1404dafd0_unk3) == 0x18, "Struct_1404dafd0_unk3 layo
 }
 // 14030e860
 namespace {
-struct TagScope_1404dafd0 {
-    unsigned old;
-    __forceinline TagScope_1404dafd0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1404dafd0() {
-        tls_memContext = old;
-    }
-};
 
 struct CellKey {
     int worldId;
@@ -363,21 +355,6 @@ struct Struct_1404db170_altObj {
     int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404db170_altObj) == 0x18, "Struct_1404db170_altObj layout");
-}
-namespace {
-struct TagScope_1404db170 {
-    unsigned* p;
-    unsigned old;
-    // Installs a TLS alloc tag for the call's duration and restores the previous one on exit.
-    __forceinline TagScope_1404db170(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1404db170() {
-        *p = old;
-    }
-};
 }
 namespace {
 // Struct_1404db6f0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -533,21 +510,20 @@ bool Pathing::FindPointOnNavMesh(TESWorldSpace* auxA /* src: GUESS (low) */, TES
 long long Pathing::MakePathingLocation_1404d7630(long long outHandle /* src: GUESS (medium) */, float* pos /* src: GUESS (high) */) {
     SKD_FN(1404d7630);
     long long handle = 0;  // src: GUESS (medium) local handle released by RelGuard
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) thread-local alloc tag slot
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium) restored after the lookup
-    *tlsTag = 0x4B;  // tag used while the record is looked up
-    int key[2] = {0, 0};  // src: GUESS (medium) lookup key
-    long long rec0 = 0, rec1 = 0;  // src: GUESS (low) lookup results
-    RelGuard refGuard{handle};  // src: GUESS (low)
-    BGSWorldLocation_GetCellOrWorld(pos, &rec1, &rec0);
-    if (rec0) {
-        key[0] = ((Struct_1404d7630_rec0*)rec0)->formID;
-        key[1] = TESWorldSpace_GetKeyForWorldCoord(pos);
-    } else {
-        key[1] = ((Struct_1404d7630_rec0*)rec1)->formID;
+    {
+        AutoMemContext tag(MC_NM_SYSTEM);
+        int key[2] = {0, 0};  // src: GUESS (medium) lookup key
+        long long rec0 = 0, rec1 = 0;  // src: GUESS (low) lookup results
+        RelGuard refGuard{handle};  // src: GUESS (low)
+        BGSWorldLocation_GetCellOrWorld(pos, &rec1, &rec0);
+        if (rec0) {
+            key[0] = ((Struct_1404d7630_rec0*)rec0)->formID;
+            key[1] = TESWorldSpace_GetKeyForWorldCoord(pos);
+        } else {
+            key[1] = ((Struct_1404d7630_rec0*)rec1)->formID;
+        }
+        this->GetPathingCell(key, &handle);
     }
-    this->GetPathingCell(key, &handle);
-    *tlsTag = savedTag;
     BSPathingLocation_ctor_b6810((unsigned*)outHandle, (const NiPoint3*)pos, &handle);  // src: GUESS (low)
     return outHandle;  // src: GUESS (low)
 }
@@ -1136,7 +1112,7 @@ char Pathing::CheckNavmeshesConnected(Struct_1404dab30* lhs /* src: GUESS (mediu
 bool Pathing::GetPathingCell_1404dafd0(float* pos, void* unk3__p, s64* outParam) {
     SKD_FN(1404dafd0);
     const Struct_1404dafd0_unk3* unk3 = (const Struct_1404dafd0_unk3*)unk3__p;
-    TagScope_1404dafd0 scope(0x4B);
+    AutoMemContext scope(MC_NM_SYSTEM);
     CellKey key;
     key.cellCoord = 0;
     key.worldId = (const int)unk3->worldId;
@@ -1147,7 +1123,7 @@ bool Pathing::GetPathingCell_1404dafd0(float* pos, void* unk3__p, s64* outParam)
 // sub_1404db170  name: Pathing::GetPathingCell  // src: FO4_PDB (Pathing::GetPathingCell, grow rv6 G3)
 bool Pathing::GetPathingCell_1404db170(float* pos /* src: GUESS (medium) */, s64* outParam /* src: GUESS (low) */) {
     SKD_FN(1404db170);
-    TagScope_1404db170 scope(0x4B);
+    AutoMemContext scope(MC_NM_SYSTEM);
     int searchKey[2] = {0, 0};  // src: GUESS (medium)
     Struct_1404db170_altObj* hitObj = 0;  // src: GUESS (low)
     Struct_1404db170_altObj* altObj = 0;  // src: GUESS (low)

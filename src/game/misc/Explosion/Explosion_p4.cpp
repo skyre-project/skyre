@@ -1,6 +1,7 @@
 // Explosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with Explosion.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/Explosion.h"
 #include "types/TESObjectREFR.h"
@@ -9,22 +10,9 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct TESObjectREFR;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned DAT_14219e55c;
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Entry {
     unsigned key;
@@ -53,7 +41,7 @@ struct ListNode {
 // sub_1407e5d00: finds or allocates a list entry in self+0xC8 for handle of a2 and updates bit flags
 void* Explosion::FindOrAddTargetEntry(TESObjectREFR* ref /* src: GUESS (high) */, bool setFlag1 /* src: GUESS (medium) */, bool setFlag2 /* src: GUESS (medium) */) {
     SKD_FN(1407e5d00);
-    TagScope tag(0x60);  // src: GUESS (low) RAII guard over the TLS alloc tag
+    AutoMemContext tag(MC_GAME_EXPLOSION);  // src: GUESS (low) RAII guard over the TLS alloc tag
     ListNode* head = (ListNode*)&this->targetList;  // src: GUESS (medium) list head at owner+0xC8
     ListNode* cur = head;  // src: GUESS (medium) list walk cursor
 

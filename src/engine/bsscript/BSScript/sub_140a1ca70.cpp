@@ -1,6 +1,7 @@
 // name: SkyrimScript::BindBGSReferenceEffectToScript  // src: LE_MAP (BindBGSReferenceEffectToScript@SkyrimScript, matched by hand, confidence: high: the natives of that script class; follows its ...TypeToScript in the exe)
 // Reconstructed: builds Play/Stop VisualEffect NativeFunction objects and dispatches them via vfunc +0xC0 under a TLS tag scope.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -61,18 +62,17 @@ extern "C" char DAT_14199c6d8[];
 
 namespace {
 struct TagRestore {
-    int* p;
-    int old;
+    unsigned* p;
+    unsigned old;
     ~TagRestore() { *p = old; }
 };
 }
 
 extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);
     // TLS tag slot at +0x768; saved and restored by the guard below
-    int* tlsTag = (int*)&tlsArr[g_tls_index]->memContext;  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagRestore tagGuard = {tlsTag, *tlsTag};  // src: GUESS (low)
-    *tlsTag = 0x19;
+    *tlsTag = MC_VM_GAME;
 
     Struct_140a1ca70_stopFn* playFn = (Struct_140a1ca70_stopFn*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     long long tmp16 = (long long)playFn;  // src: GUESS (low)
@@ -83,7 +83,7 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
         playFn->_refCount = BSScript_float_TESObjectREFR_Ptr_vftable;
         playFn->callback = (void*)Papyrus_VisualEffect_Play;
         int savedTag = *tlsTag;  // src: GUESS (low)
-        *tlsTag = 0x14;
+        *tlsTag = MC_VM_SYSTEM;
         playFn->returnType = 0;
         playFn->stopParams->unk08 = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp14, (BSScript__IVirtualMachine*)*frame);
         tmp15 = 0;
@@ -104,7 +104,7 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
         stopFn->_refCount = BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_Ptr_vftable;
         stopFn->callback = (void*)Papyrus_VisualEffect_Stop;
         int savedTag2 = *tlsTag;  // src: GUESS (low)
-        *tlsTag = 0x14;
+        *tlsTag = MC_VM_SYSTEM;
         stopFn->returnType = 0;
         Struct_140a1ca70_stopParams* stopParams = (Struct_140a1ca70_stopParams*)stopFn->stopParams;  // src: GUESS (low)
         stopParams->paramType = *(long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&tmp16, (BSScript__IVirtualMachine*)*frame);

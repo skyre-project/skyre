@@ -1,6 +1,7 @@
 // NiBoolTimelineInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBoolTimelineInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBoolTimelineInterpolator.cpp.
+#include "mem_context.h"
 #include "types/NiBoolTimelineInterpolator.h"
 #include "types/MemoryManager.h"
 #include "types/NiBoolInterpolator.h"
@@ -16,9 +17,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope() {
-        unsigned idx = g_tls_index;
-        char* tls = (char*)__readgsqword(0x58);
-        slot = (unsigned*)(((char**)tls)[(unsigned long long)idx] + 0x768);
+        slot = &tls_memContext;
         old = *slot;
         *slot = 0x3F;
     }
@@ -26,17 +25,6 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct AllocTag140f764e0 {
-    unsigned old;
-    AllocTag140f764e0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~AllocTag140f764e0() { tls_memContext = old; }
-};
-}
 namespace {
 struct FactoryBlock140f764e0 {
     unsigned char bytes[0x38];
@@ -60,6 +48,6 @@ struct FactoryBlock140f764e0 {
 // body: MUDCRAB (unmapped/support/FreeFunction_f761f0.cpp)
 NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::Create_140f764e0() throw(...) {
     SKD_FN(140f764e0);
-    AllocTag140f764e0 tag(0x3f);  // thread-local allocation tag
+    AutoMemContext tag(MC_GB_ANIMATION);  // thread-local allocation tag
     return (NiBoolTimelineInterpolator*)new FactoryBlock140f764e0;
 }

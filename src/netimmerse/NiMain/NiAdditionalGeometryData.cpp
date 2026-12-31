@@ -1,5 +1,7 @@
 // NiAdditionalGeometryData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiAdditionalGeometryData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -98,21 +100,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 extern "C" NiObject* NiObject_ctor(NiObject* self /* src: GUESS (high) */);
 extern "C" unsigned DAT_14369a278;
-namespace {
-// Saves the current TLS slot value and restores it on scope exit.
-struct TlsTag {  // src: GUESS (medium)
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    __forceinline TlsTag(unsigned tagValue /* src: GUESS (medium) */) {
-        unsigned idx = g_tls_index;  // src: GUESS (medium)
-        char* base = *(char**)(__readgsqword(0x58) + idx * 8);
-        slot = (int*)(base + 0x768);
-        old = *slot;
-        *slot = tagValue;
-    }
-    ~TlsTag() { *slot = old; }
-};
-}
 // sub_140f1c210: update cached buffer slot (size at +0x20, ptr at +0x28, owned flag at +0x30) and return 1
 extern "C" long long crt_NiMalloc(long long id);
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);
@@ -128,19 +115,9 @@ struct Struct_140f1c390_cursor {
 };
 static_assert(sizeof(Struct_140f1c390_cursor) == 0xC, "Struct_140f1c390_cursor layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4fc40[];
 // 140edcbc0
 namespace {
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiAdditionalGeometryData_140f1d3c0 {
     void* vftable;
@@ -445,7 +422,7 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::DeletingDtor(unsigned int fl
 // static
 NiAdditionalGeometryData* NiAdditionalGeometryData::CreateObject() {
     SKD_FN(140f1c040);
-    TlsTag tag(0x3D);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium)
     NiObject* geomData = (NiObject*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (!geomData)
         return nullptr;
@@ -574,6 +551,6 @@ void NiAdditionalGeometryData::SetDataStreamCount(unsigned int newCount /* src: 
 // static
 void* NiAdditionalGeometryData::Create() {
     SKD_FN(140f1d3c0);
-    TagScope scope(0x3D);  // allocation tag held for the duration of the new
+    AutoMemContext scope(MC_GB_SYSTEM);  // allocation tag held for the duration of the new
     return new NiAdditionalGeometryData_140f1d3c0();
 }

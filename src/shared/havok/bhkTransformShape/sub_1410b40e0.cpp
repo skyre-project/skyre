@@ -1,5 +1,6 @@
 // name: bhkTransformShape::ReleaseWrappedShape  // src: GUESS (confidence: low) (walks self->referencedObject chain +0x28, +0x10, atomically decrements refcount, destroys at zero)
 // sub_1410b40e0: decrements refcount of nested object at +0x10/+0x28/+0x10 and destroys it if zero
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -32,18 +33,9 @@ struct Struct_1410b40e0_inner {
 static_assert(sizeof(Struct_1410b40e0_inner) == 0x18, "Struct_1410b40e0_inner layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}  // namespace
 
 extern "C" void sub_1410b40e0(bhkTransformShape* self /* src: GUESS (high) */) throw(...) {
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     hkReferencedObject* referenced = self->referencedObject;  // src: GUESS (low)
     if (referenced) {
         // +0x28 of the referenced object holds the next owner in the chain

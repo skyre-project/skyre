@@ -1,5 +1,6 @@
 // BGSMusicType: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMusicType.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "placeholder_slots.h"
 #include "types/BSIMusicTrack.h"
@@ -79,16 +80,6 @@ extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
-struct TagScope_140327a40 {
-    unsigned old;
-    __forceinline TagScope_140327a40(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140327a40() {
-        tls_memContext = old;
-    }
-};
 
 struct Functor : IAllocatorFunctor {
     __forceinline Functor(void* a) {
@@ -224,7 +215,7 @@ int BGSMusicType::DoUpdate() {
 unsigned int BGSMusicType::DoPrepare_140327a40() {
     SKD_FN(140327a40);
     unsigned int* self = (unsigned int*)this;
-    TagScope_140327a40 tag(0x2E);
+    AutoMemContext tag(MC_AUDIO_MUSIC);
     unsigned int trackIdx = 0;  // src: GUESS (medium) loop index filling the order array
     self[0x12] = 0;
     unsigned int flagBits = self[2] >> 2;  // src: GUESS (low) bit 0 gates the shuffle
@@ -457,7 +448,7 @@ bool BGSMusicType::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                TagScope scope(0x65);
+                AutoMemContext scope(MC_GAME_FORMS);
                 ScrapBuf buf(mod->actualChunkSize, 8);
                 Opaque_1403280e0_p* p = (Opaque_1403280e0_p*)buf.p;
                 mod->ReadData(p, 0x200);

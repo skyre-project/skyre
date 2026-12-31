@@ -1,5 +1,6 @@
 // BSShadowFrustumLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShadowFrustumLight.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSCullingProcess.h"
 #include "types/NiCamera.h"
@@ -100,7 +101,6 @@ extern "C" void* BSShadowLight_ctor(void* self);  // 14155c4b0
 extern "C" void BSShadowLight_dtor_5c590(void* self);  // 14155c590
 extern "C" void BSShadowLight_SetShadowMapCount(char* self, unsigned n);  // 14155c850
 extern "C" char vtbl_141b4efe0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
@@ -147,9 +147,7 @@ struct ShadowFrustumLight : BaseLight {
     __forceinline ShadowFrustumLight(float fov /* src: GUESS (medium) */, float falloff /* src: GUESS (low) */,
                                      float nearDist /* src: GUESS (medium) */, float farDist /* src: GUESS (medium) */) {
         *(void**)this = vtbl_141b4efe0;
-        unsigned* tagPtr = &tls_memContext;
-        unsigned oldTag = *tagPtr;
-        *tagPtr = 0x1D;
+        AutoMemContext tag(MC_RENDER_SHADOWS);
 
         char* self = (char*)this;
         BSShadowLight_SetShadowMapCount(self, 1);
@@ -211,7 +209,6 @@ struct ShadowFrustumLight : BaseLight {
 
         NiCamera_SetViewFrustum(camPtr, &frustum);
 
-        *tagPtr = oldTag;
     }
 };
 

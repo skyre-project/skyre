@@ -19,7 +19,7 @@ extern "C" void sub_1400c3430() {
     bool r = (kFloat_1_copy5 == kFloat_1_copy10);
     bSaveOnTravel = r;
     {
-        TagScope s(0x66);
+        AutoMemContext s(MC_GAME_SETTINGS);
         RegistryRegister(SettingT_INIPrefSettingCollection_InitCollection(), desc_1420bc7b8);
     }
     atexit(dtor_1417acf80);

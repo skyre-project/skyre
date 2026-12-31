@@ -1,6 +1,7 @@
 // BGSConstructFormsInAllFilesMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSConstructFormsInAllFilesMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSConstructFormsInAllFilesMap.cpp.
+#include "mem_context.h"
 #include "types/BGSConstructFormsInAllFilesMap.h"
 #include "types/TESFaction.h"
 #include "types/MemoryManager.h"
@@ -41,7 +42,6 @@ struct Struct_1401fb790_node {
 };
 static_assert(sizeof(Struct_1401fb790_node) == 0x48, "Struct_1401fb790_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420791fc[];
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);
 extern "C" void BGSConstructFormsInFileMap_AddForm(void* bucket, TESForm* form, int a3);
@@ -55,16 +55,6 @@ struct Bucket {
     unsigned long long key;
     char* val;
     Bucket* next;
-};
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() { *slot = old; }
 };
 }
 
@@ -97,7 +87,7 @@ void BGSConstructFormsInAllFilesMap::AddForm(TESFaction* form /* src: GUESS (hig
         }
     }
     {
-        TagScope scope(0x59);  // src: GUESS (medium) (RAII alloc tag 0x59 for the bucket allocation)
+        AutoMemContext scope(MC_GAME_SYSTEM);  // src: GUESS (medium) (RAII alloc tag 0x59 for the bucket allocation)
         node = (Struct_1401fb790_node*)MemoryManager::Instance().Allocate(0x48, 0, false);
         u.node = (unsigned long long)node;
         if (node) {

@@ -1,6 +1,7 @@
 // BSStripPSysData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSStripPSysData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSStripPSysData.cpp.
+#include "mem_context.h"
 #include <stddef.h>
 #include "types/BSStripPSysData.h"
 #include "skd_ints.h"
@@ -85,18 +86,9 @@ struct Strip {  // StripData
 static_assert(sizeof(Strip) == 0x28, "retail layout");
 
 }  // namespace strip_update
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" char DAT_141a675c0[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140fbdb20  name: BSStripPSysData::UpdatePoints  // src: LE_MAP (?UpdatePoints@BSStripPSysData@@QAEXGMPAVNiPoint3@@PAVNiColorA@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // A particle that draws a strip behind it, like the trail of an arrow: the strip gets a new point where the particle is now, and loses the points that are too
 // old. The last point moves on toward the next one as it dies, so the end doesn't jump. The points are in a ring.
@@ -154,7 +146,7 @@ BSStripPSysData* BSStripPSysData::Create() {
     SKD_FN(140fbe300);
     try {
         // Scope restores the previous alloc tag on exit, including the throw path.
-        TagScope scope(0x42);  // src: GUESS (medium)
+        AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (medium)
         BSStripPSysData* strip = (BSStripPSysData*)MemoryManager::Instance().Allocate(0xc0, 0, false);  // src: GUESS (medium)
         if (strip) {
             strip->NiPSysData::Construct();  // src: GUESS (low)

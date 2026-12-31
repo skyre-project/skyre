@@ -1,4 +1,5 @@
 // name: Unattributed_SingletonInit  // src: GUESS (confidence: low) (stores self in a global, sets flags and a sub-object at +0x18, returns self; looks like a singleton )
+#include "mem_context.h"
 #include "types/Struct_140376100.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -18,7 +19,7 @@ extern "C" Struct_140376100* sub_140432580(Struct_140376100* self /* src: GUESS 
         self->unk5C = 0;
         self->unk60 = 0;
         // TLS slot at +0x768 of the per-thread block is read and written back unchanged
-        unsigned int* tlsSlot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+        unsigned int* tlsSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned int tlsValue = *tlsSlot;  // src: GUESS (medium)
         self->unk04 = uiNumActorsAllowedToMorph_FaceGen;
         *tlsSlot = tlsValue;

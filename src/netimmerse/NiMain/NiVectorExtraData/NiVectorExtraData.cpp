@@ -1,5 +1,6 @@
 // NiVectorExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiVectorExtraData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "types/NiBinaryStream.h"
@@ -13,18 +14,8 @@
 
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4f670[];
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 // Local mirror of the NiVectorExtraData_140f19ea0 layout (the public header is not included to avoid a name clash).
 struct NiVectorExtraData_140f19ea0 {
@@ -56,21 +47,12 @@ struct VecIn {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-namespace {
-struct TagScope_140f1a210 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f1a210(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f1a210() { *slot = old; }
-};
-}
-
 // sub_140f19ea0  name: NiVectorExtraData::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a4f670 (RTTI NiVectorExtraData) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiVectorExtraData::CreateClone
 NiObject* NiVectorExtraData::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140f19ea0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x3E);  // src: GUESS (low)
+    AutoMemContext scope(MC_GB_EXTRADATA);  // src: GUESS (low)
     NiVectorExtraData* clone = (NiVectorExtraData*)new NiVectorExtraData_140f19ea0();  // src: GUESS (medium)
     NiExtraData_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
     (*(int*)&clone->vectorX) = this->vectorX;
@@ -217,7 +199,7 @@ bool NiVectorExtraData::IsEqual_140f1a1d0(const float* other /* src: GUESS (high
 // static
 NiVectorExtraData* NiVectorExtraData::Create_140f1a210() {
     SKD_FN(140f1a210);
-    TagScope_140f1a210 g(&tls_memContext, 0x3e);  // src: GUESS (low) (RAII restore of alloc tag)
+    AutoMemContext g(MC_GB_EXTRADATA);  // src: GUESS (low) (RAII restore of alloc tag)
     // MemoryManager::GetThreadScrapHeap allocates the raw 0x28-byte block
     NiVectorExtraData* obj = (NiVectorExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (obj) {

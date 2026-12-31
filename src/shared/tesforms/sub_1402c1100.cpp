@@ -1,5 +1,6 @@
 // name: TESForm::AllocEntryNode  // src: GUESS (confidence: low) (locks self+0x120, allocates 16-byte node via MemoryManager, registers it in self+0x90, returns it)
 // sub_1402c1100: TLS-tagged, lock-guarded allocation of a 16-byte node registered via sub_1402ceac0; returns node.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -49,7 +50,7 @@ struct TagScope {
 }
 
 extern "C" void* sub_1402c1100(Struct_1402c1100_self* self /* src: GUESS (medium) */) {
-    TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (low)
+    TagScope tag(&tls_memContext);  // src: GUESS (low)
     Struct_1402c1100_spinLock* spinLock = (Struct_1402c1100_spinLock*)&self->lock;  // src: GUESS (medium)
     unsigned long long* node;  // src: GUESS (medium)
     unsigned long long** nodeRef;  // src: GUESS (medium)

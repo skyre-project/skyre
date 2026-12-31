@@ -1,5 +1,6 @@
 // BGSProcedurePatrolExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedurePatrolExecState.h
+#include "mem_context.h"
 #include "types/AutoRegisterCreator.h"
 #include "types/IProcedureTreeExecState.h"
 #include "types/TESBoundObject.h"
@@ -80,7 +81,6 @@ extern "C" char vtbl_1418c5d00[];
 extern "C" char vtbl_1418c5d70[];
 extern "C" char vtbl_1418c5de0[];
 extern "C" char vtbl_1418c5e50[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* PackageTarget_ctor(char* obj /* src: GUESS (low) */);  // 1404a5820
 extern "C" void* PatrolActorPackageData_ctor(void* mem /* src: GUESS (low) */);  // 1407bc0f0
 namespace {
@@ -106,18 +106,6 @@ struct MM40 {
     }
 };
 
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 }
 typedef unsigned long long u64;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
@@ -200,7 +188,7 @@ BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::Construct() {
 
     {
         // tag the allocation for the core1 heap while constructing unk10
-        TagScope scope(0x73);  // src: GUESS (medium)
+        AutoMemContext scope(MC_AI_PROCESS);  // src: GUESS (medium)
         this->patrolData = (PatrolActorPackageData*)new MM40();
     }
 

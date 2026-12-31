@@ -1,5 +1,6 @@
 // BGSStoryManagerNodeBase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryManagerNodeBase.h
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BGSStoryManagerBranchNode.h"
 #include "types/BGSStoryManagerNodeBase.h"
@@ -67,22 +68,12 @@ extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
 extern "C" unsigned int TESDataHandler_GetClearingData(char* a);  // 1401c2280
 extern "C" char BGSStoryManagerBranchNode_RemoveChild(BGSStoryManagerBranchNode* a, void* b, int c);  // 1405357a0
 extern "C" char* DAT_14219ded8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" char TESCondition_LoadCompact(void** self, TESFile* file);  // 1404a6980
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -179,7 +170,7 @@ bool BGSStoryManagerNodeBase::Load(TESFile* mod) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // 'EDID' -- editor ID string
-            TagScope ts(0x65);  // src: GUESS (medium) (scoped TLS alloc tag)
+            AutoMemContext ts(MC_GAME_FORMS);  // src: GUESS (medium) (scoped TLS alloc tag)
             ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer for the string)
             Opaque_140536180_subrecordBuf* subrecordBuf = (Opaque_140536180_subrecordBuf*)buf.ptr;  // src: GUESS (medium) (raw subrecord payload)
             mod->ReadData(subrecordBuf, 0x200);

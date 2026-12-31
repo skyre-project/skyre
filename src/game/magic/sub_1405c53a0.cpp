@@ -1,5 +1,6 @@
 // name: CureEffect::Create  // src: GUESS (confidence: medium) (allocates 0x98 bytes via MemoryManager, runs base ctor, sets CureEffect vtable, returns object or nu)
 // sub_1405c53a0: allocate and construct CureEffect (0x98 bytes) under TLS tag scope; returns object or null.
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/ActiveEffect.h"
 #include "types/CureEffect.h"
@@ -11,7 +12,6 @@
 
 #include <stdint.h>
 #include "global_names.h"
-extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768  // global names
 struct MemoryManager;
 
 extern "C" unsigned int DAT_14369a278;
@@ -27,12 +27,6 @@ struct TagScope {
 }
 
 namespace {
-// the memory tag of the thread for the scope
-struct CureMemTagScope {
-    unsigned int old;
-    CureMemTagScope(unsigned int tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~CureMemTagScope() { tls_memContext = old; }
-};
 // the object being built: its memory comes from the game's heap
 struct CureEffectPart {
     static void* operator new(size_t size) {
@@ -53,6 +47,6 @@ struct CureEffectPart {
 }
 // body: MUDCRAB (unmapped/support/CureAddiction_5c53a0.cpp)
 extern "C" CureEffect* sub_1405c53a0(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* owner /* src: GUESS (low) */, long long extraArg /* src: GUESS (low) */) throw(...) {
-    CureMemTagScope tagScope(0x5F);
+    AutoMemContext tagScope(MC_GAME_EFFECTS);
     return (CureEffect*)new CureEffectPart(initArg, owner, (void*)extraArg);
 }

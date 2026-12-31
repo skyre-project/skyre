@@ -1,6 +1,7 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__Internal__VirtualMachine.cpp.
+#include "mem_context.h"
 #include "types/BSScript__IStackCallbackFunctor.h"
 #include "ref_release.h"
 #include "types/BSScript__IFunctionArguments.h"
@@ -149,7 +150,6 @@ struct Opaque_1414b40e0_defVal;
 
 // Opaque_1414b5160_oldBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b5160_oldBuf;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420d65f0[];
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3f00
@@ -174,19 +174,6 @@ __forceinline void UnlockSpinLock(unsigned* lock) noexcept {
         }
     }
 }
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct SpinLockGuard {
     unsigned* lock;
@@ -558,14 +545,6 @@ struct ScrapVariantArray : ScrapArray {
 };
 }
 extern "C" void sub_1414cb210(char* self, void* item);
-namespace {
-struct TagScope_1414b4d10 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1414b4d10(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1414b4d10() { *slot = old; }
-};
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
@@ -647,7 +626,7 @@ struct DummyEH {
 void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char* a2__p, char* a3) {
     clib::BSTScatterTable* reloadSet = (clib::BSTScatterTable*)a2__p;
     SKD_FN(1414b1a80);
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     SpinLockGuard outer((unsigned*)&this->typeInfoLock);
     Locals loc((char*)this, (char*)reloadSet, a3);
     {
@@ -694,9 +673,7 @@ void BSScript__Internal__VirtualMachine::CalculateFullReloadList_1414b1a80(char*
 // Reconstructs sub_1414b2de0: sets a Papyrus property value on a script object, handling type coercion and read-only checks.
 unsigned int BSScript__Internal__VirtualMachine::SetPropertyValue_1414b2de0(unsigned long long* objVar /* src: GUESS (medium) */, const char* propName /* src: GUESS (medium) */, unsigned long long* valueIn /* src: GUESS (medium) */) {
     SKD_FN(1414b2de0);
-    unsigned* tlsPtr = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tlsPtr;  // src: GUESS (medium)
-    *tlsPtr = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     bool result = false;  // src: GUESS (high)
 
     Struct_1414b40e0* obj = (Struct_1414b40e0*)*objVar;  // src: GUESS (medium)
@@ -753,7 +730,6 @@ unsigned int BSScript__Internal__VirtualMachine::SetPropertyValue_1414b2de0(unsi
         BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, buf, 2);
     }
 
-    *tlsPtr = oldTag;
     return (unsigned int)(bool)(result);
 }
 
@@ -764,9 +740,7 @@ unsigned int BSScript__Internal__VirtualMachine::SetPropertyValue_1414b2de0(unsi
 // virtual at +0x138 once per collected object (this, &obj, a3, a4, &outRef) and drop the references.
 void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned long long key /* src: GUESS (medium) */, unsigned long long eventPayload /* src: GUESS (low) */, unsigned long long eventContext /* src: GUESS (low) */) {
     SKD_FN(1414b3800);
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (low)
-    unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
 
     ScrapArr collected;  // src: GUESS (medium)
     collected.alloc = 0;
@@ -872,7 +846,6 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
         collected.size = 0;
     }
     BSTArrayBase_dtor_e0ca0();
-    *tlsTag = savedTag;
 }
 
 // sub_1414b40e0  name: BSScript::Internal::VirtualMachine::DispatchMethodCall  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x27 of BSScript::IVirtualMachine; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
@@ -907,9 +880,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
                 }
                 res = true;
             } else {
-                unsigned* tlsSlot = &tls_memContext;
-                unsigned oldTag = *tlsSlot;
-                *tlsSlot = 0x14;
+                AutoMemContext tag(MC_VM_SYSTEM);
                 {
                     ScrapVariantArray arr;
                     if (((bool (*)(void*, ScrapArray*))(*(const BSScript__IFunctionArguments_vtbl**)argsSrc)->operator_)(argsSrc, &arr)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -936,7 +907,6 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
                         }
                     }
                 }
-                *tlsSlot = oldTag;
             }
         }
     }
@@ -947,7 +917,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
 // sub_1414b4d10: sets TLS tag word to 0x14 around sub_1414cb210(a1+0x28, a2), restoring it after.
 void BSScript__Internal__VirtualMachine::RemoveHandlerEntryScoped(void* payload /* src: GUESS (low) */) {
     SKD_FN(1414b4d10);
-    TagScope_1414b4d10 g(&tls_memContext, 0x14);
+    AutoMemContext g(MC_VM_SYSTEM);
     sub_1414cb210((char*)&this->sinks, payload);
 }
 
@@ -959,8 +929,7 @@ void BSScript__Internal__VirtualMachine::RemoveHandlerEntryScoped(void* payload 
 void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* tagged /* src: GUESS (high) */, unsigned long long key /* src: GUESS (high) */, unsigned char flag /* src: GUESS (high) */) {
     SKD_FN(1414b5160);
     if (!*tagged) return;
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x18;
+    AutoMemContext tag(MC_VM_BINDING);
     unsigned* lock = (unsigned*)&this->frozenStacks;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
 
@@ -1067,7 +1036,6 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
             }
         }
     }
-    tls_memContext = oldTag;
 }
 
 // sub_1414b5680  name: BSScript::Internal::VirtualMachine::RemoveAllDiskLoadedBoundObjects  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSScript::IVMObjectBindInterface; the LE vtable of the same class and base has the same number of slots (11) and this function there)
@@ -1085,8 +1053,7 @@ void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned lo
     *(unsigned long long*)&sv = 0;  // n = 0, pad = 0
     char flag;  // src: GUESS (low)
     if (((unsigned char (*)(char* m, unsigned long long* k, void* o))BSTHashMap_GetAt_ca280)((char*)&outer->attachedScripts, &key, &sv)) {
-        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x18;
+        AutoMemContext tag(MC_VM_BINDING);
         unsigned i = 0;  // src: GUESS (high)
         unsigned n = sv.n;  // src: GUESS (high)
         if (n) {
@@ -1110,7 +1077,6 @@ void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned lo
             BSScatterTable_Insert_c5c50(&this->attachedScriptsLock, &key, &sv, &flag);
         else
             BSTHashMap_Erase_ccd70(&outer->attachedScripts, &key);
-        tls_memContext = oldTag;
     }
     if (sv.n == 1) {
         sv.d &= ~1ull;
@@ -1137,12 +1103,9 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
     SKD_FN(1414b5fc0);
     Struct_1414b5fc0_a1* machine = (Struct_1414b5fc0_a1*)this;
     DummyEH eh;
-    unsigned* tlsSlot = &tls_memContext;
-    unsigned oldTag = *tlsSlot;
-    *tlsSlot = 0x16;
+    AutoMemContext tag(MC_VM_OBJECT);
 
     if (!*holder) {
-        *tlsSlot = oldTag;
         return 0;
     }
 
@@ -1397,6 +1360,5 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
     }
 
     BSScript_Variable_Cleanup((Variant_1414b2de0*)&argVal);
-    *tlsSlot = oldTag;
     return 1;
 }

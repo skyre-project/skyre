@@ -1,5 +1,6 @@
 // name: PlayReferenceEffect_Execute  // src: EXE (script command table entry 14208bab0 "PlayReferenceEffect": its execute function)
 // Reconstruct sub_140369370: script command handler for image space modifier / effect shader application
+#include "mem_context.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -28,7 +29,6 @@ static_assert(sizeof(Struct_140369370_obj) == 0x38, "Struct_140369370_obj layout
 // Opaque_140369370_outRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140369370_outRef;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" float DAT_1417e2820;
 extern "C" long long DAT_1432303b8;
@@ -36,18 +36,6 @@ extern "C" char* DAT_143230778;
 
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
@@ -66,7 +54,7 @@ extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         if (fn(target)) {
             Struct_140369370_obj* obj = (Struct_140369370_obj*)effectSet;  // src: GUESS (medium) (effect set record)
             if (obj) {
-                TagScope scope(0x5F);
+                AutoMemContext scope(MC_GAME_EFFECTS);
 
                 Opaque_140369370_outRef* ref = outRef;  // src: GUESS (medium) (optional shader ref)
                 if (ref) {

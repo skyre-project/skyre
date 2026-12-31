@@ -1,5 +1,6 @@
 // AnimationSystemUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationSystemUtils.h
+#include "mem_context.h"
 #include "types/AnimationSystemUtils.h"
 #include "types/Struct_1405466d0.h"
 #include <stdint.h>
@@ -82,17 +83,6 @@ extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  /
 extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);  // 140ec1280
 // 140ec1280
 namespace {
-
-struct TagScope_1405466d0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1405466d0(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1405466d0() {
-        *slot = old;
-    }
-};
 
 struct TempFixedStr {
     char* p;
@@ -426,7 +416,7 @@ extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStrea
 // static
 bool AnimationSystemUtils::QueueAnimationsForProject(const char* path, BSAutoQueuedResourceCollection* ctx /* src: GUESS (medium) */, long long* out /* src: GUESS (low) */) {
     SKD_FN(1405466d0);
-    TagScope_1405466d0 tag(0x3A);  // src: GUESS (medium) (scoped TLS tag for the whole call)
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium) (scoped TLS tag for the whole call)
     bool result = false;  // src: GUESS (high) (returned at the end)
 
     // ctx owns a manager whose first slot receives the path registration

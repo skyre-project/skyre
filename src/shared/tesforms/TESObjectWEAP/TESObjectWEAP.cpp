@@ -1,5 +1,7 @@
 // TESObjectWEAP: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectWEAP.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/PlayerCharacter.h"
 #include "types/AIProcess.h"
 #include "polymorphic_object.h"
@@ -195,7 +197,6 @@ __forceinline void initStats(char* aArg) {
     a->criticalData.flags = 1;
 }
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char vtbl_1417efb40[];
@@ -346,12 +347,6 @@ __forceinline void RdF(Holder& h, char* end, float& out) {
     }
 }
 
-struct TagScope {
-    unsigned saved;
-    __forceinline TagScope() : saved(tls_memContext) { tls_memContext = 0x65; }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
-
 struct TempBuf {  // sub_140cddf40 / sub_140cddfd0 scratch block
     unsigned long long p;
     __forceinline TempBuf(unsigned long long size) { MemoryManager_AutoScrapBuffer_ctor(&p, size, 8); }
@@ -454,11 +449,6 @@ extern "C" char desc_1420df648[];
 extern "C" char desc_1420df6e0[];
 extern "C" void OBJ_WEAP_SetupBowData(long long* self, float* a2);  // 140288df0
 namespace {
-struct TagScope_14028b6c0 {
-    unsigned old;
-    __forceinline TagScope_14028b6c0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14028b6c0() { tls_memContext = old; }
-};
 
 struct Obj1B8 {
     void* pad[6];
@@ -488,25 +478,7 @@ struct Arg {
     ~Arg() {}
 };
 }
-namespace {
-struct TagScope_14028bb50 {
-    unsigned old;
-    __forceinline TagScope_14028bb50(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14028bb50() { tls_memContext = old; }
-};
-}
 struct TESObjectWEAP;
-namespace {
-struct TagScope_14028bcb0 {
-    unsigned old;
-    __forceinline TagScope_14028bcb0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14028bcb0() {
-        tls_memContext = old;
-    }
-};
-}
 namespace {
 // Struct_14028bd80_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028bd80_object {
@@ -521,14 +493,6 @@ struct TagScope_14028bd80 {
     unsigned old;
     TagScope_14028bd80(char* tp) : p(tp), old(*(unsigned*)(tp + 0x768)) { *(unsigned*)(tp + 0x768) = 0x65; }
     ~TagScope_14028bd80() { *(unsigned*)(p + 0x768) = old; }
-};
-}
-namespace {
-struct TagScope_14028be50 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14028be50(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14028be50() { *slot = old; }
 };
 }
 extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(int a, void* p, int b);  // 14041ec50
@@ -634,10 +598,10 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
 // sub_1402895c0: reset actor-state block at a1 (+0x168..+0x1b2), release +0x1b8, alloc 0x14 into +0xe8.
 void TESObjectWEAP::InitializeData() {
     SKD_FN(1402895c0);
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (low)
-    tls_memContext = 0x65;
-    operator_delete_sized(this->weaponData.rangedData, 0x1c);
-    tls_memContext = savedTlsTag;
+    {
+        AutoMemContext tag(MC_GAME_FORMS);
+        operator_delete_sized(this->weaponData.rangedData, 0x1c);
+    }
     this->weaponData.rangedData = 0;
     *(void**)&this->weaponData.speed = 0;
     this->weaponData.minRange = 500.0f;
@@ -651,8 +615,7 @@ void TESObjectWEAP::InitializeData() {
     this->criticalData.effect = nullptr;
     this->criticalData.damage = 0;
     this->criticalData.flags = 1;
-    unsigned savedTlsTagEnd = tls_memContext;  // src: GUESS (low)
-    tls_memContext = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     TESModel* scopeArt = (TESModel*)(this->scopeArt);
     if (scopeArt) {
         scopeArt->Destruct();
@@ -672,7 +635,6 @@ void TESObjectWEAP::InitializeData() {
     this->soundLevel = 1;
     TESForm* allocated = BGSDefaultObjectManager_GetDefaultObject(0x14);  // src: GUESS (medium) (result stored into equipSlot)
     *(void**)&this->equipSlot = allocated;
-    tls_memContext = savedTlsTagEnd;
     return (void)((allocated));  // src: GUESS (low)
 }
 
@@ -682,8 +644,7 @@ void TESObjectWEAP::InitializeData() {
 void TESObjectWEAP::ClearData() {
     SKD_FN(140289750);
     if (this->scopeArt) {
-        unsigned prevTag = tls_memContext;  // src: GUESS (high) saved allocation tag, restored at end
-        tls_memContext = 0x65;
+        AutoMemContext tag(MC_GAME_FORMS);
         BaseFormComponent* artPtr = (BaseFormComponent*)this->scopeArt;  // src: GUESS (medium) object loaded before the virtual call
         artPtr->ClearDataComponent();
         TESModel* artPtrReload = (TESModel*)(this->scopeArt);  // src: GUESS (medium) re-read in case the vcall changed it
@@ -692,7 +653,6 @@ void TESObjectWEAP::ClearData() {
             operator_delete_sized(artPtrReload, 0x30);
         }
         this->scopeArt = 0;
-        tls_memContext = prevTag;
     }
     return (void)(BSFixedString_assign_b11e0((char**)&this->embeddedNode, (char**)InputEvent_QUserEvent_7eed0()));
 }
@@ -725,7 +685,7 @@ bool TESObjectWEAP::Load(TESFile* mod) {
             break;
         case 0x33444f4d:  // MOD3
             if (mod->actualChunkSize) {
-                TagScope tag;
+                AutoMemContext tag(MC_GAME_FORMS);
                 Mod3Obj((char*)this);
                 TempBuf buf(mod->actualChunkSize);
                 char* p = (char*)buf.p;
@@ -753,7 +713,7 @@ bool TESObjectWEAP::Load(TESFile* mod) {
             this->LoadObjectBound(mod);
             break;
         case 0x44494445: {  // EDID
-            TagScope tag;
+            AutoMemContext tag(MC_GAME_FORMS);
             TempBuf buf(mod->actualChunkSize);
             char* p = (char*)buf.p;
             mod->ReadData(p, 0x200);
@@ -988,7 +948,7 @@ bool TESObjectWEAP::Load(TESFile* mod) {
             break;
         }
         case 0x54334f4d: {  // MO3T
-            TagScope tag;
+            AutoMemContext tag(MC_GAME_FORMS);
             TESModel* obj = (TESModel*)Mod3Obj((char*)this);
             TESModel_LoadModelChildDataChunk(obj, (long long)mod);
             break;
@@ -1138,7 +1098,7 @@ void TESObjectWEAP::CopyHelper(TESObjectWEAP* srcForm /* src: GUESS (medium) */)
     SKD_FN(14028b6c0);
     BSFixedString_assign_b11e0((char**)&this->embeddedNode, (char**)&srcForm->embeddedNode);
     if (srcForm->scopeArt) {
-        TagScope_14028b6c0 scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         void* scopeArt = this->scopeArt;  // src: GUESS (high) read back from the field
         if (!scopeArt) {
             scopeArt = new Obj1B8();
@@ -1277,7 +1237,7 @@ void TESObjectWEAP::SetLazyBlockFloat(float value /* src: GUESS (low) */) {
     SKD_FN(14028bb50);
     // 0x168 falls inside the raw weaponData block, so it is addressed by offset.
     if (value != (*(float*)&g_TESFile_LoadDNAMData_float) && !this->weaponData.rangedData) {
-        TagScope_14028bb50 scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);
     }
     float* subBlock = (float*)this->weaponData.rangedData;  // src: GUESS (medium)
@@ -1306,7 +1266,7 @@ void TESObjectWEAP::SetLazyFloatBlockValue(float value /* src: GUESS (low) */) {
     SKD_FN(14028bcb0);
     // Block at +0x168 is allocated once, on first non-default store
     if (value != (*(float*)&g_TESFile_LoadDNAMData_float_4) && this->weaponData.rangedData == nullptr) {
-        TagScope_14028bcb0 scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);
     }
     float* block = (float*)this->weaponData.rangedData;  // src: GUESS (medium)
@@ -1338,8 +1298,7 @@ void* TESObjectWEAP::SetWeaponDataValue(float value /* src: GUESS (medium) */) {
     if (value != (*(float*)&g_TESFile_LoadDNAMData_float_3) && this->weaponData.rangedData == 0) {
         Struct_14028be50* allocated;  // src: GUESS (medium)
         {
-            ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-            TagScope_14028be50 slotGuard(&tls->memContext, 0x65);  // src: GUESS (low)
+            AutoMemContext slotGuard(MC_GAME_FORMS);  // src: GUESS (low)
             allocated = (Struct_14028be50*)MemoryManager::Instance().Allocate(0x1c, 0, 0);
         }
         this->weaponData.rangedData = allocated;

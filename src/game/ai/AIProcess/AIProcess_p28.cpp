@@ -1,5 +1,6 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
+#include "mem_context.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BGSProcedureBase.h"
 #include "polymorphic_object.h"
@@ -29,7 +30,6 @@ struct ScrapArray {
 };
 typedef int (*CmpFn)(const void*, const void*);
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1418d2e80[];
 extern "C" float DAT_1418f8898;
 extern "C" unsigned int DAT_1420b6ec8;
@@ -131,9 +131,7 @@ struct VisitorGuard {
 // sub_1406e75c0: evaluates actor packages, initializes package location/state, and updates AI process
 void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium) */, char forceUpdate /* src: GUESS (low) */) {
     SKD_FN(1406e75c0);
-    unsigned int* tlsPtr = &tls_memContext;
-    unsigned int oldTag = *tlsPtr;
-    *tlsPtr = 0x72;
+    AutoMemContext tag(MC_AI_LOW);
 
     if (actor && actor->GetCurrentScene() == nullptr) {
         ScrapArrGuard arr;
@@ -347,5 +345,4 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
     }
 
     this->lowProcessFlags &= 0x7f;
-    *tlsPtr = oldTag;
 }

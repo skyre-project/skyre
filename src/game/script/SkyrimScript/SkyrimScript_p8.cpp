@@ -60,6 +60,6 @@ constexpr Native kNatives[] = {
 void SkyrimScript::BindTESFormToScript(void* vm__p) {
     SKD_FN(140a37fe0);
     VirtualMachine** vm = (VirtualMachine**)vm__p;
-    game::AllocationTag tag(kBindingTag);
+    AutoMemContext tag(MC_VM_GAME);
     BindNatives(vm, "Form", false, kNatives);
 }

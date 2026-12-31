@@ -1,4 +1,5 @@
 // name: ConstructRecordWithOwner  // src: GUESS (confidence: low) (sets id, value, and zeroed fields, allocates a 0x18 object, stores it at record+0 as a vptr-like slo)
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESFullName.h"
 #include <windows.h>
@@ -51,7 +52,7 @@ extern "C" char* sub_140999120(Struct_140999120_record* record /* src: GUESS (me
     record->unk30 = 1;
     {
         // per-thread tag slot; scope restores the previous tag on exit
-        volatile int* tlsTag = (volatile int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+        volatile int* tlsTag = (volatile int*)&tls_memContext;  // src: GUESS (medium)
         TagScope scope(tlsTag);
         TESFullName* obj = (TESFullName*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (obj)

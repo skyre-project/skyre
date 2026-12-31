@@ -1,6 +1,7 @@
 // BSResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with BSResource.cpp.
+#include "mem_context.h"
 #include "types/BSResource.h"
 #include "types/BSResourceCacheSlot.h"
 #include "types/MemoryManager.h"
@@ -36,7 +37,6 @@ struct Stream {
     void* vftable;
     uint64_t pad[197];
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_14331d7c0;
 extern "C" void* vtbl_1417eedc8;
 extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0
@@ -47,18 +47,6 @@ extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 extern "C" unsigned char BSStream_Load(BSStream* self, const char* path, NiBinaryStream* obj);  // 140fd1530
 // 140fd1530
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Holder14 {
     long long data[7];
@@ -161,14 +149,6 @@ extern "C" BSResource___A0xac99f91c__EventSources* BSResource_EventSources_ctor(
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance();  // 140ec3870
 extern "C" char BSTaskletManager_CreateTaskGroup(BSTaskletManager*, void*);  // 140ec39f0
 namespace {
-struct TagScope_140ece070 {
-    unsigned old;
-    TagScope_140ece070(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140ece070() { tls_memContext = old; }
-};
 struct NullStream {
     static void* operator new(size_t n) {
         return MemoryManager::Instance().Allocate(n, 0, 0);
@@ -198,17 +178,6 @@ struct Struct_140edb770_DAT_14331c420 {
 static_assert(sizeof(Struct_140edb770_DAT_14331c420) == 0x30, "Struct_140edb770_DAT_14331c420 layout");
 }
 extern "C" char* DAT_14331c418;
-namespace {
-struct TagScope_140edb770 {  // src: GUESS (medium) (RAII swap of the thread-local alloc tag)
-    unsigned old;  // src: GUESS (low) (saved previous tag)
-    TagScope_140edb770(unsigned v /* src: GUESS (low) (new alloc tag value) */) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140edb770() { tls_memContext = old; }
-};
-}
-
 // sub_140507880  name: BSResource::LoadDistantObjectBlock  // src: GUESS (confidence: medium) (opens a BSStream by path, allocates 0x18 bytes, constructs via sub_140505220 named BGSDistantObjectB)
 // Opens a BSStream from a path, allocates and constructs a 0x18-byte object from it, and cleans up stream state.
 // static
@@ -216,7 +185,7 @@ void BSResource::LoadDistantObjectBlock(void* unusedArg /* src: GUESS (high) */,
     SKD_FN(140507880);
     Struct_140507880_outTarget* outTarget /* src: GUESS (low) */ = (Struct_140507880_outTarget*)outTarget__p;
     (void)unusedArg;
-    TagScope tag(0x58);
+    AutoMemContext tag(MC_LOD_OBJECTS);
     Holder14 pathHolder(resourceKey);  // src: GUESS (low)
     StreamGuard guard;  // src: GUESS (low)
     BGSDistantObjectBlock* result = nullptr;  // src: GUESS (medium) [retyped result -> BGSDistantObjectBlock: GUESS (confidence: medium), read off the code]
@@ -251,7 +220,7 @@ void BSResource::LoadDistantObjectBlock(void* unusedArg /* src: GUESS (high) */,
 // static
 char BSResource::Initialize(unsigned char rootFlag /* src: GUESS (low) */) {
     SKD_FN(140ece070);
-    TagScope_140ece070 ts(8);  // src: GUESS (medium) -- RAII restore of the alloc tag
+    AutoMemContext ts(MC_FILE_SYSTEM);  // src: GUESS (medium) -- RAII restore of the alloc tag
     BSResource_InitEntryDB();
     if (!g_pBSResource_Location_7) {
         *(void**)(g_BSResource_GlobalLocations) = vtbl_141a44c08;
@@ -322,7 +291,7 @@ void BSResource::InitReadAheadArena() {
         _ReadWriteBarrier();
         ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk28 = 0;
         {
-            TagScope_140edb770 ts(8);  // src: GUESS (medium) (alloc-tag scope guarding the arena allocation)
+            AutoMemContext ts(MC_FILE_SYSTEM);  // src: GUESS (medium) (alloc-tag scope guarding the arena allocation)
             char* arenaBase = (char*)MemoryManager::Instance().Allocate(0x4000000, 0x80, true);  // src: GUESS (medium) (block returned by MemoryManager aligned alloc)
             ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->arenaBegin = arenaBase;
             if (arenaBase) {

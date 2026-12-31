@@ -1,5 +1,6 @@
 // BGSRefAliasInstanceData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRefAliasInstanceData.h
+#include "mem_context.h"
 #include "types/BGSRefAliasInstanceData.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSBaseAlias.h"
@@ -11,9 +12,6 @@ struct BGSBaseAlias;
 struct TESForm;
 // Opaque_1401873a0_found: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401873a0_found;
-namespace {
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 extern "C" BGSBaseAlias* TESQuest_GetAlias(void* quest, int key);  // 1403d31f0
@@ -24,15 +22,6 @@ extern "C" unsigned int DAT_14209a444;
 extern "C" void* DAT_14209a450;
 extern "C" void* DAT_14209a460;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScatterEntry {
     void* key;
@@ -66,7 +55,7 @@ extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuff
 void BGSRefAliasInstanceData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1401873a0);
     BGSRefAliasInstanceData* outPair /* src: GUESS (medium) */ = this;
-    TagScope scope(0x61);
+    AutoMemContext scope(MC_GAME_EXTRADATA);
     Opaque_1401873a0_found* found = nullptr;  // src: GUESS (medium)
     int formId = 0;  // src: GUESS (medium)
     stream->ReadTag3(&formId);

@@ -1,6 +1,7 @@
 // name: NativeFunction1<Actor,bool,SpellItem*>::NativeFunction1  // src: GUESS (confidence: medium) (base ctor call, vtable store, TLS tag save/restore, and unwind calling base dtor)
 // sub_140a0bc70: NativeFunction1<Actor,bool,SpellItem*> ctor: base init, vtable, TLS tag scope while the bool
 // return slot and the one object parameter slot are filled.  Unwind: restore tag, then base dtor.
+#include "mem_context.h"
 #include "types/Struct_140a0bc70.h"
 #include <cstddef>
 #include "skd_ints.h"
@@ -16,7 +17,6 @@ struct Struct_140a0bc70_slotObj {
 };
 static_assert(sizeof(Struct_140a0bc70_slotObj) == 0x10, "Struct_140a0bc70_slotObj layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419965a8[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340: function-object base dtor
@@ -29,7 +29,7 @@ extern "C" Struct_140a0bc70* sub_140a0bc70(Struct_140a0bc70* self /* src: GUESS 
         self->unk50 = boundPtr;
         unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = 0x14;
+        *tagSlot = MC_VM_SYSTEM;
         try {
             u64 tagValue = 0;  // src: GUESS (medium)
             *(unsigned*)&tagValue = 5;

@@ -1,5 +1,6 @@
 // name: QueueUIMessage  // src: GUESS (confidence: medium) (allocates a record, fills payload and flag, then enqueues it via AddMessage sub_1401b47f0)
 // sub_14098e0d0: sets TLS tag 0x46 around a conditional record alloc + enqueue via sub_1401b47f0.
+#include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include "types/BGSLocation.h"
@@ -37,8 +38,7 @@ struct TagScope {
 
 // UIMessageQueue::AddMessage is sub_1401b47f0; the tag is restored by TagScope on exit.
 extern "C" void sub_14098e0d0(int messageType /* src: GUESS (medium) */, BGSLocation* payload /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
-    char* threadTls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)(((char**)threadTls)[g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x46);  // src: GUESS (low)
     if (g_pUIMessageQueue) {
         Struct_14098e0d0_record* record = (Struct_14098e0d0_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->loadingMenuData);  // src: GUESS (medium)

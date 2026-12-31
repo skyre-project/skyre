@@ -1,16 +1,11 @@
 // alloc_tag_vslot_path_helpers.h -- helpers shared by the bsa38 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 extern "C" void** DAT_143275ae0;                                               // global allocator (vtable at +0)
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
-struct TagScope {
-  unsigned old;
-  TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  ~TagScope() { tls_memContext = old; }
-};
 static __forceinline void MMFree(void* p) {
   MemoryManager::Instance().Deallocate(p, false);
 }

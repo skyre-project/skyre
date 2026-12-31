@@ -1,5 +1,6 @@
 // NiPosData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPosData.h
+#include "mem_context.h"
 #include "types/NiPosDataKey.h"
 #include "types/NiPosData.h"
 #include "types/NiBinaryStream.h"
@@ -28,18 +29,10 @@ extern "C" char DAT_141a54250[];
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14331e730[];
 extern "C" long DAT_14331c620;
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiObject;
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 // 140edcbc0: src: GUESS (low)
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (high)
-    TagScope(unsigned v /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 // Opaque_140f718f0_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f718f0_buf;
 // sub_140f71940: copy this+0x18 into a local, call sub_140f606c0(1, this->+0x20, &local, this+0x10, a2, a3), store local back to this+0x18.
@@ -59,14 +52,6 @@ extern "C" void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*,
 struct NiPosData;
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, unsigned int, float, float, void*, void*);
 // 140edcbc0
-namespace {
-struct TagScope_140f71af0 {
-    unsigned old;
-    TagScope_140f71af0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f71af0() { tls_memContext = old; }
-};
-}
-
 // sub_140f67140  name: NiPosData::`scalar deleting destructor'  // src: LE_MAP (??_GNiPosData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPosData; was: NiPosData::~NiPosData (src: FNV_XBOX_PDB))
 NiPosData* NiPosData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f67140);
@@ -195,7 +180,7 @@ void NiPosData::ReplaceAnim(void* dataPtr /* src: GUESS (medium) */, int uiNumKe
 NiPosData* NiPosData::CreateObject() {
     SKD_FN(140f71740);
     try {
-        TagScope scope(0x3f);  // src: GUESS (high)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (high)
         NiPosData* colorData = (NiPosData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (colorData) {
             NiObject_ctor(colorData);  // src: GUESS (low)
@@ -307,7 +292,7 @@ long long NiPosData::GetSequenceData(float scaleY /* src: GUESS (low) */, float 
 NiPosData* NiPosData::Create() {
     SKD_FN(140f71af0);
     try {
-        TagScope_140f71af0 scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiPosData* posData = (NiPosData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (posData) {
             NiObject_ctor(posData);  // src: GUESS (low)

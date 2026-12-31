@@ -1,5 +1,6 @@
 // NiBlendColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendColorInterpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -9,7 +10,6 @@
 
 // Opaque_140f6cfe0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6cfe0_cloning;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a56638[];
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -19,16 +19,6 @@ struct NiStream;
 extern "C" __m128 DAT_1420cf2d0;
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);  // 140f5ccf0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ColorA {
     float r, g, b, a;
@@ -64,7 +54,7 @@ NiObject* NiBlendColorInterpolator::CreateClone(void* cloningProcess__p /* src: 
     SKD_FN(140f731b0);
     Opaque_140f6cfe0_cloning* cloningProcess = (Opaque_140f6cfe0_cloning*)cloningProcess__p;
     NiBlendInterpolator* self = this;
-    TagScope scope(0x3F);  // src: GUESS (low) RAII tag save/restore around allocation
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low) RAII tag save/restore around allocation
     NiBlendColorInterpolator_140f731b0* clone = new NiBlendColorInterpolator_140f731b0();  // src: GUESS (high) new object is the clone
     self->CopyMembers((char*)clone, (char*)cloningProcess);
     // source object: colour at +0x48, valid flag at +0x58

@@ -43,7 +43,7 @@ struct SpinHold {
 void AnimationObjects::ReleaseAnimationObjectForRef(unsigned* key /* src: GUESS (high) */) {
     SKD_FN(1407d82b0);
     Struct_1407d7dc0* self /* src: GUESS (high) */ = (Struct_1407d7dc0*)this;
-    TagScope tag(0x68);  // alloc-tag scope for the array storage
+    AutoMemContext tag(MC_GAME_ACTOR);  // alloc-tag scope for the array storage
     SpinHold hold((volatile long*)&self->unk20);  // spin lock guarding the array
     bool removed = false;  // src: GUESS (high) -- set when any element was erased
     unsigned i = 0;  // src: GUESS (high) -- scan index into the element array

@@ -1,5 +1,6 @@
 // TitleSequenceMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TitleSequenceMenu.h
+#include "mem_context.h"
 #include "types/GFxMovieView.h"
 #include "types/UIMessage.h"
 #include "types/BSScaleformManager.h"
@@ -36,18 +37,6 @@ struct OutRec {
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140984f00  name: TitleSequenceMenu::TitleSequenceMenu  // src: LE_MAP (??0TitleSequenceMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // TitleSequenceMenu ctor: base init, vtable store, register "Titles" menu with manager, set state byte.
 TitleSequenceMenu* TitleSequenceMenu::Construct() {
@@ -120,7 +109,7 @@ TitleSequenceMenu* TitleSequenceMenu::DeletingDtor(unsigned int flags /* src: GU
 // static
 TitleSequenceMenu* TitleSequenceMenu::Create() {
     SKD_FN(140985270);
-    TagScope tag;  // src: GUESS (low) RAII guard that saves and restores the TLS alloc tag
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low) RAII guard that saves and restores the TLS alloc tag
     GMemoryHeap* factory = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator object held in global
     TitleSequenceMenu* menu = (TitleSequenceMenu*)((void* (*)(void*, unsigned int, int))factory->vtbl->Alloc_A)(factory, 0x30, 0);  // src: GUESS (medium) menu storage
     if (menu) {

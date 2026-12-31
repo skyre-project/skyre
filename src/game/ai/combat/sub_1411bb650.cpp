@@ -1,5 +1,6 @@
 // name: BSPathing::ComputeLineOfSightMap  // src: FO4_PDB (order: between 1411bb0d0 and 1411bb8d0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 611, here 624)
 // Reconstruct sub_1411bb650
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/Pathing.h"
 #include <intrin.h>
@@ -71,7 +72,6 @@ struct Struct_1411bb650_items {
 static_assert(sizeof(Struct_1411bb650_items) == 0x20, "Struct_1411bb650_items layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 
 extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* self, void** losMapOut);  // 141200650
@@ -81,19 +81,6 @@ extern "C" long long BSPathingLOSMap_dtor(char* self);  // 141202c70
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) noexcept {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        *slot = old;
-    }
-};
 
 struct Vec3 {
     unsigned int x;
@@ -156,7 +143,7 @@ struct VolumePtr {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1411bb650(Pathing* self /* src: GUESS (low) */, Struct_1411bb650_srcRef* srcRef /* src: GUESS (medium) */, Struct_1411bb650_items* items /* src: GUESS (medium) */, Struct_1411bb650_weights* weights /* src: GUESS (low) */) {
-    TagScope tag(0x4E);  // src: GUESS (medium)
+    AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium)
     bool result;  // src: GUESS (high)
     if (srcRef->ptr->unk70 > 0.0f) {
         VolumePtr vol(new VolumeObj((char*)srcRef->ptr));  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // HighActorCuller: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HighActorCuller.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with HighActorCuller.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSMultiBoundNode.h"
 #include "types/MemoryManager.h"
@@ -11,7 +12,6 @@
 #include <intrin.h>
 #include <stddef.h>
 struct ProcessLists;
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSMultiBound;
@@ -24,16 +24,6 @@ extern "C" BSMultiBound* BSMultiBound_ctor(void* self);  // 140fcd890
 extern "C" BSMultiBoundSphere* BSMultiBoundSphere_ctor(BSMultiBoundSphere* obj /* src: GUESS (medium) */);  // 140fe5490
 extern "C" BSMultiBoundNode* BSMultiBoundNode_ctor_f2c90(BSMultiBoundNode* self);  // 140ff2c90
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -81,7 +71,7 @@ extern "C" ProcessLists* DAT_14219e570;
 // sub_14073c350: initializes refcounted sub-objects (+0x138, +0x140, +0x148) under alloc tag 0x70
 void HighActorCuller::Init(NiCamera* apCamera /* name src: FO4_PDB */) {
     SKD_FN(14073c350);
-    TagScope scope(0x70);
+    AutoMemContext scope(MC_AI_HIGH);
     this->culler.unk18 = apCamera;
     NiCullingProcess_SetFrustum((NiCullingProcess*)&this->culler, &apCamera->viewFrustum);
 

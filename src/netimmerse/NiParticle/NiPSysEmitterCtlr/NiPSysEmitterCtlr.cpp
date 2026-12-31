@@ -1,5 +1,6 @@
 // NiPSysEmitterCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterCtlr.h
+#include "mem_context.h"
 #include "engine_views.h"
 #include "types/NiBlendInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
@@ -266,17 +267,9 @@ extern "C" char DAT_14331f1a0[];
 extern "C" void NiSingleInterpController_TargetIsRequiredType(char* a);  // 140f63140
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiPSysModifierCtlr;
 // 140fa0cf0
-namespace {
-struct TagScope_140f9a970 {
-    unsigned old;
-    TagScope_140f9a970(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f9a970() { tls_memContext = old; }
-};
-}
 // sub_140f9b770: returns DAT_1420cf3f8 for index 0, DAT_1420cf400 for index 1, or nullptr.
 struct Opaque_140f9b770_a1;
 namespace {
@@ -304,14 +297,6 @@ struct RefObj {
 };
 }
 // 140fa0cf0
-namespace {
-struct TagScope_140f9bf90 {
-    unsigned old;
-    TagScope_140f9bf90(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f9bf90() { tls_memContext = old; }
-};
-}
-
 // sub_140f9a270  name: NiPSysEmitterCtlr::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // Allocates and initializes a 0x90-byte emitter controller under a TLS tag scope; seeds a random float field.
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateClone(void* cloning /* src: GUESS (medium) */) {
@@ -955,7 +940,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::DeletingDtor(unsigned int freeMemory /* sr
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateObject() {
     SKD_FN(140f9a970);
     try {
-        TagScope_140f9a970 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysEmitterCtlr* ctlr = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
         if (ctlr) {
             ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)ctlr);  // src: GUESS (low)
@@ -1023,7 +1008,7 @@ void NiPSysEmitterCtlr::SetInterpolator_140f9b820(void* obj__p, unsigned short i
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::Create() {
     SKD_FN(140f9bf90);
     try {
-        TagScope_140f9bf90 scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysEmitterCtlr* emitter = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
         if (emitter) {
             ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)emitter);  // src: GUESS (low)

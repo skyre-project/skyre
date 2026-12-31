@@ -1,20 +1,12 @@
 // MagicItemList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicItemList.h
+#include "mem_context.h"
 #include "types/MagicItemList.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESBoundObject.h"
 #include <stdint.h>
 #include <stddef.h>
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, TESBoundObject*);  // 14098dea0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void FreeBlockAndNull(void* pp);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, void* o, unsigned int start, int count);
@@ -65,7 +57,7 @@ struct Holder {
 // sub_140956ef0: sets the TLS alloc tag to 0x46 around sub_14098dea0(a2, 0) and flags a1+0x50.
 long long MagicItemList::Update_Impl(TESObjectREFR* updateTarget /* src: GUESS (low) */) {
     SKD_FN(140956ef0);
-    TagScope t(&tls_memContext, 0x46);
+    AutoMemContext t(MC_UI_SYSTEM);
     this->isUpdatePending = true;
     return SendUIMessage_SendInventoryUpdateMessage(updateTarget, 0);
 }

@@ -1,5 +1,7 @@
 // BSXAudio2DataSrc: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2DataSrc.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSXAudio2DataSrc.h"
 #include <stdint.h>
@@ -68,48 +70,46 @@ void BSXAudio2DataSrc::Destruct() {
     SKD_FN(140cdb5a0);
     try {
         *((void**)this) = BSXAudio2DataSrc_vftable;
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-        int* tlsSlot = (int*)((char*)((void**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (low)
-        int savedSlot = *tlsSlot;  // src: GUESS (low)
-        *tlsSlot = 0x2d;  // marks TLS state while tearing down
-        BSResource__AsyncStream* held = (BSResource__AsyncStream*)this->stream;  // src: GUESS (low)
-        if (held) {
-            _m_prefetchw(&held->flags);
-            long seen;  // src: GUESS (low)
-            do {
-                seen = held->flags;
-            } while (seen != _InterlockedCompareExchange((volatile long*)&held->flags, seen & 0xFFFFFFF1, seen));
-            held->DoClose();  // src: GUESS (confidence: low) (read off the code: vcall BSResource__AsyncStream)
-            BSResource__AsyncStream* inner = (BSResource__AsyncStream*)this->stream;  // src: GUESS (low)
-            if (inner) {
-                this->stream = nullptr;
-                long seen2 = inner->flags;  // src: GUESS (low)
-                long old, desired;  // src: GUESS (low)
+        {
+            AutoMemContext tag(MC_AUDIO_VOICE);
+            BSResource__AsyncStream* held = (BSResource__AsyncStream*)this->stream;  // src: GUESS (low)
+            if (held) {
+                _m_prefetchw(&held->flags);
+                long seen;  // src: GUESS (low)
                 do {
-                    old = seen2;
-                    desired = seen2 - 0x1000;
-                    seen2 = _InterlockedCompareExchange((volatile long*)&inner->flags, seen2 - 0x1000, seen2);
-                } while (seen2 != old);
-                if ((desired & 0xFFFFF000) == 0)
-                    ((PolymorphicObject*)inner)->DeletingDtor(1);
+                    seen = held->flags;
+                } while (seen != _InterlockedCompareExchange((volatile long*)&held->flags, seen & 0xFFFFFFF1, seen));
+                held->DoClose();  // src: GUESS (confidence: low) (read off the code: vcall BSResource__AsyncStream)
+                BSResource__AsyncStream* inner = (BSResource__AsyncStream*)this->stream;  // src: GUESS (low)
+                if (inner) {
+                    this->stream = nullptr;
+                    long seen2 = inner->flags;  // src: GUESS (low)
+                    long old, desired;  // src: GUESS (low)
+                    do {
+                        old = seen2;
+                        desired = seen2 - 0x1000;
+                        seen2 = _InterlockedCompareExchange((volatile long*)&inner->flags, seen2 - 0x1000, seen2);
+                    } while (seen2 != old);
+                    if ((desired & 0xFFFFF000) == 0)
+                        ((PolymorphicObject*)inner)->DeletingDtor(1);
+                }
             }
-        }
-        Struct_140cdb5a0_owner* owner = (Struct_140cdb5a0_owner*)(void*)this->extPayload;  // src: GUESS (low)
-        if (owner) {
-            _InterlockedDecrement((volatile long*)owner);
-        } else {
-            char* mem = (char*)(void*)this->asyncBufferPacketBuffer;  // src: GUESS (low)
-            if (mem) {
-                MemoryManager::Instance().Deallocate(mem, false);
+            Struct_140cdb5a0_owner* owner = (Struct_140cdb5a0_owner*)(void*)this->extPayload;  // src: GUESS (low)
+            if (owner) {
+                _InterlockedDecrement((volatile long*)owner);
             } else {
-                mem = (char*)this->audioData;
-                MemoryManager::Instance().Deallocate(mem, false);
+                char* mem = (char*)(void*)this->asyncBufferPacketBuffer;  // src: GUESS (low)
+                if (mem) {
+                    MemoryManager::Instance().Deallocate(mem, false);
+                } else {
+                    mem = (char*)this->audioData;
+                    MemoryManager::Instance().Deallocate(mem, false);
+                }
             }
+            char* lastMem = (char*)this->decodedPacketCumulativeBytes;  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate(lastMem, false);
+            --(*(int*)&g_BSXAudio2DataSrc_count);
         }
-        char* lastMem = (char*)this->decodedPacketCumulativeBytes;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(lastMem, false);
-        --(*(int*)&g_BSXAudio2DataSrc_count);
-        *tlsSlot = savedSlot;
         *((void**)this) = BSAudioDataSrc_BSXAudio2DataSrc_vftable;
         BSResource__AsyncStream* tail = (BSResource__AsyncStream*)this->stream;  // src: GUESS (low)
         if (tail) {

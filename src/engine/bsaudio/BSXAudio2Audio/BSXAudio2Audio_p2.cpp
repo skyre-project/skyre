@@ -81,7 +81,7 @@ struct EffectChain {
 // mastering voice, X3DAudio instance, the reverb submix voice and the global effect chain).
 unsigned long long BSXAudio2Audio::Init() {
     SKD_FN(140cd7090);
-    TagScope tag(0x2b);
+    AutoMemContext tag(MC_AUDIO_SYSTEM);
     unsigned long long dev[0x460 / 8];  // src: GUESS (medium)
     unsigned char fx[56];  // src: GUESS (low)
     unsigned* d = (unsigned*)dev;  // src: GUESS (medium)

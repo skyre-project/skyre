@@ -1,5 +1,6 @@
 // ContainerMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ContainerMenu.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/ContainerMenu.h"
 #include "types/ContainerMenuItemEntry.h"
@@ -69,7 +70,6 @@ struct BSStr {
     ~BSStr();
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a42f8;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" Inventory3DManager* DAT_1432309f8;
@@ -93,17 +93,6 @@ BSStr::~BSStr() {
         MemoryManager::Instance().Deallocate(p, false);
     }
 }
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct GFxValue {
     void* unk0;
@@ -181,7 +170,7 @@ void ContainerMenu::UpdatePlayerInfo() {
 // Reconstruct sub_1409136a0: item inspection / container activate handler
 void ContainerMenu::DoItemEquip(long long ctx /* src: GUESS (low) */, Struct_1406dd100* refData /* src: GUESS (medium) */) {
     SKD_FN(1409136a0);
-    TagScope tagScope(0x46);
+    AutoMemContext tagScope(MC_UI_SYSTEM);
 
     if (!refData)
         return;

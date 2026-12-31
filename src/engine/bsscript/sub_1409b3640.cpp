@@ -1,6 +1,6 @@
 // name: BSScript_ReplaceRefcountedSnapshot  // src: GUESS (confidence: low) (allocates 0x18-byte refcounted object, swaps it into holder+8 under spin-lock, releases old ref)
 // Refcounted object swap under a TLS-tagged scope with a spin-lock handoff (sub_1409b3640).
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
@@ -85,8 +85,7 @@ struct TagScope {
 }
 
 extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */, unsigned kind /* src: GUESS (low) */, Opaque_1409b3640_srcA* srcA /* src: GUESS (low) */, Opaque_1409b3640_srcB* srcB /* src: GUESS (low) */) {
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &tls[g_tls_index]->memContext;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     Struct_1409b3640_lockWord* lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;  // src: GUESS (medium)
     // BSRecursiveLock::Lock on the object's lock word

@@ -1,5 +1,6 @@
 // BSScript__UnlinkedTypes__InstructionStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes__InstructionStream.h
+#include "mem_context.h"
 #include "types/BSScript__UnlinkedTypes__InstructionStream.h"
 #include "types/BSScript__Variable.h"
 #include "types/_nested.h"
@@ -7,7 +8,6 @@
 #include "types/ScrapHeap.h"
 #include <windows.h>
 #include <stdint.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1414d7570.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -70,14 +70,6 @@ struct Struct_1414d7400_block {
     Struct_1414d7400_unk18_el* entries;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d7400_block) == 0x20, "Struct_1414d7400_block layout");
-}
-namespace {
-struct TagScope_1414d7400 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1414d7400() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x17; }
-    __forceinline ~TagScope_1414d7400() { *slot = old; }
-};
 }
 namespace {
 // Struct_1414d7570_tmp: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -383,7 +375,7 @@ void BSScript__UnlinkedTypes__InstructionStream::Destruct_1414d7400() {
     SKD_FN(1414d7400);
     BSScript__UnlinkedTypes__InstructionStream* self = this;
     {
-        TagScope_1414d7400 tag;
+        AutoMemContext tag(MC_VM_TYPES);
         Struct_1414d7400_block* block = (Struct_1414d7400_block*)self->head;  // src: GUESS (high) (first block of the list at +0x30)
         if (block) {
             do {
@@ -405,8 +397,7 @@ void BSScript__UnlinkedTypes__InstructionStream::Destruct_1414d7400() {
 unsigned char BSScript__UnlinkedTypes__InstructionStream::Clear() {
     SKD_FN(1414d7570);
     Struct_1414d7570* rec /* src: GUESS (medium) record swapped with the local block */ = (Struct_1414d7570*)this;
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
-    TagScope_1414d7570 tg(&tls[g_tls_index]->memContext);  // src: GUESS (medium) tag scope guard
+    TagScope_1414d7570 tg((unsigned*)&tls_memContext);  // src: GUESS (medium) tag scope guard
     unsigned long long tmp[9];  // src: GUESS (low) local swap buffer
     tmp[0] = (unsigned long long)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     tmp[1] = 0;
@@ -557,7 +548,7 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
     Struct_1414d7570* self /* src: GUESS (medium) */ = (Struct_1414d7570*)this;
     unsigned* tag = &tls_memContext;
     unsigned savedTls = *tag;  // src: GUESS (high) restored before return
-    *tag = 0x17;
+    *tag = MC_VM_TYPES;
     int memberBits = self->memberVarBitCount;
     int localBits = self->localVarBitCount;
     CountInfo ci;
@@ -830,7 +821,7 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
     SKD_FN(1414d8e40);
     BSScript__UnlinkedTypes__InstructionStream* self = this;
     Opaque_1414d8e40_value* arArgument /* name src: FO4_PDB */ = (Opaque_1414d8e40_value*)arArgument__p;
-    TagScope tag(0x17);  // src: GUESS (low) (scope tag id, purpose not evident)
+    AutoMemContext tag(MC_VM_TYPES);  // src: GUESS (low) (scope tag id, purpose not evident)
     Struct_1414d8e40_block* block = (Struct_1414d8e40_block*)self->current;  // src: GUESS (medium)
     if (!block || block->used == 0x20) {
         // Tail block is missing or full (0x20 values): allocate and link a new one.

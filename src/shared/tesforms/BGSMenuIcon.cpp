@@ -1,5 +1,6 @@
 // BGSMenuIcon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMenuIcon.h
+#include "mem_context.h"
 #include "types/TESIcon.h"
 #include "types/TESForm.h"
 #include "types/BGSMenuIcon.h"
@@ -22,7 +23,6 @@ extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void TESForm_LoadForm(TESForm* a, TESFile* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
@@ -89,7 +89,7 @@ bool BGSMenuIcon::Load(TESFile* mod) {
             case 0x44494445:
                 // temporarily set the TLS tag around the buffer read
                 savedTag = *tlsTag;
-                *tlsTag = 0x65;
+                *tlsTag = MC_GAME_FORMS;
                 MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
                 mod->ReadData(buf, 0x200);
                 this->SetFormEditorID((const char*)buf);

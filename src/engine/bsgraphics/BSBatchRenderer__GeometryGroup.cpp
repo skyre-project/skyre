@@ -1,5 +1,6 @@
 // BSBatchRenderer__GeometryGroup: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBatchRenderer__GeometryGroup.h
+#include "mem_context.h"
 #include "types/BSBatchRenderer__GeometryGroup.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14155dec0.h"
@@ -28,20 +29,9 @@ struct Struct_14155dd70_self {
 };
 static_assert(sizeof(Struct_14155dd70_self) == 0x28, "Struct_14155dd70_self layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" BSBatchRenderer* BSBatchRenderer_ctor(void* self, int passType);  // 14155e1c0
 // 14155e1c0
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct SubContainer {
     char pad[0x108];
@@ -149,7 +139,7 @@ void BSBatchRenderer__GeometryGroup::RegisterPass(void* item__p, bool atHead /* 
     SKD_FN(14155dd70);
     Struct_14155dec0* self /* src: GUESS (medium) */ = (Struct_14155dec0*)this;
     BSRenderPass* item /* src: GUESS (medium) */ = (BSRenderPass*)item__p;
-    TagScope tag(0x20);  // src: GUESS (medium) -- scopes the TLS alloc tag for this insert
+    AutoMemContext tag(MC_RENDER_ACCUMULATOR);  // src: GUESS (medium) -- scopes the TLS alloc tag for this insert
     // flag bit 0 at +0x26: list is linked inline (head at +0x8, tail at +0x10) vs. delegated to a sub-container
     if ((self->groupFlags & 1) != 0) {
         if (atHead) {
@@ -238,22 +228,21 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
             if (!owner->ownsPasses) return;
             Struct_14155df50_pooled* pooled = (Struct_14155df50_pooled*)owner->pooled;  // src: GUESS (medium) (pooled node chain)
             if (pooled) {
-                unsigned* tlsTag = &tls_memContext;  // src: GUESS (low)
                 do {
                     char* nextPtr = (char*)&pooled->next;  // src: GUESS (low)
                     pooled = (Struct_14155df50_pooled*)*(char**)nextPtr;
                     *(char**)nextPtr = 0;
                     Struct_14155df50_node* node = (Struct_14155df50_node*)owner->pooled;
-                    unsigned savedTag = *tlsTag;  // src: GUESS (low)
-                    *tlsTag = 0x20;
                     {
-                        void* lock;
-                        BSAutoLock_BSSpinLock_ctor(&lock, g_BSBatchRenderer_RegisterPassCommon_data);
-                        ReleaseGuard guard = {&lock};
-                        node->next = g_BSBatchRenderer_GeometryGroup_Render_data;
-                        g_BSBatchRenderer_GeometryGroup_Render_data = node;
+                        AutoMemContext tag(MC_RENDER_ACCUMULATOR);
+                        {
+                            void* lock;
+                            BSAutoLock_BSSpinLock_ctor(&lock, g_BSBatchRenderer_RegisterPassCommon_data);
+                            ReleaseGuard guard = {&lock};
+                            node->next = g_BSBatchRenderer_GeometryGroup_Render_data;
+                            g_BSBatchRenderer_GeometryGroup_Render_data = node;
+                        }
                     }
-                    *tlsTag = savedTag;
                     owner->pooled = (char*)pooled;
                 } while (pooled);
             }

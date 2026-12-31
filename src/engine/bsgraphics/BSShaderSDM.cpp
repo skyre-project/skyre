@@ -1,5 +1,6 @@
 // BSShaderSDM: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderSDM.h
+#include "mem_context.h"
 #include "types/BSShaderSDM.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -17,17 +18,6 @@ extern "C" void BSLightingShaderMaterial_CreateDefault() throw(...);
 extern "C" void* DAT_1432309d8;
 extern "C" char DAT_143698a00;
 extern "C" char DAT_143698a10[];
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void BSFadeNode_KillSDM(void);
 extern "C" void ReleaseCachedGlobals(void);
 extern "C" void sub_1415758c0(void);
@@ -43,7 +33,7 @@ extern "C" __int64 BSLightingShaderMaterial_DestroyDefault(void);
 // static
 void BSShaderSDM::InitSDM() {
     SKD_FN(141562320);
-    TagScope guard(0x1a);
+    AutoMemContext guard(MC_RENDER_SYSTEM);
     if (!bShaderInitialized) {
         BSFadeNode_InitSDM();
         BSShaderUtil_InitSDM();

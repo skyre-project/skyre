@@ -9,7 +9,7 @@
 // static
 void* BSXAudio2::AllocateBlock() {
     SKD_FN(140cdc630);
-    game::AllocationTag tag(kAudioTag);
+    AutoMemContext tag((MEM_CONTEXT)kAudioTag);
     spinlock::Lock(&g_BSXAudio2_data_2);
     const spinlock::ScopedUnlock unlock = {&g_BSXAudio2_data_2};
     AudioBlock* block;

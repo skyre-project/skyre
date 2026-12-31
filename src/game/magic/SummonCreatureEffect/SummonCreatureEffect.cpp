@@ -1,5 +1,7 @@
 // SummonCreatureEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SummonCreatureEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectCELL.h"
@@ -116,14 +118,6 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long kind, void* from, void* to,
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void Actor_InitCommandedActor(char* self, char* apCommander, void* apActiveEffect);  // 1406d87a0
 extern "C" void ProcessLists_AddTempEffect(void* a, BSTempEffect* b);  // 140784ad0
 extern "C" char AIProcess_SetCommandingActor(AIProcess* a, int* b, void* c, void* d);  // 140726ce0
@@ -402,10 +396,7 @@ long long SummonCreatureEffect::SaveGame_1405e41d0(BGSSaveGameBuffer* buf /* src
 // sub_1405e4330: TLS-tagged actor/form record setup; dynamic_cast to Actor, vtbl dispatch, refcounted slot swap at self+0xB0.
 unsigned SummonCreatureEffect::LoadGame_1405e4330(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1405e4330);
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer)
-    char* tlsBase = *(char**)(tlsBlock + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread base)
-    unsigned* tlsTagSlot = (unsigned*)(tlsBase + 0x768);  // src: GUESS (medium) (tag slot restored on exit)
-    TagScope g(tlsTagSlot, 0x5F);
+    AutoMemContext g(MC_GAME_EFFECTS);
 
     this->ActiveEffect::LoadGame(buf);
     buf->LoadDataEndian(&this->placement, 1);
@@ -447,7 +438,7 @@ unsigned SummonCreatureEffect::LoadGame_1405e4330(BGSLoadGameBuffer* buf /* src:
             }
         }
     }
-    return g.old;
+    return g.iOldMemContext;
 }
 
 // sub_1405e4540  name: SummonCreatureEffect::FinishLoadGame  // src: COMMONLIB (vtable slot 0xa: void FinishLoadGame(BGSLoadFormBuffer* a_buf) override)

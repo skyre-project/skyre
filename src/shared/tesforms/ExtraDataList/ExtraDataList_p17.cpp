@@ -1,6 +1,7 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
 // Part 17: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
+#include "mem_context.h"
 #include "types/ExtraDataList.h"
 #include "types/BSExtraData.h"
 #include "types/BGSEncounterZone.h"
@@ -77,16 +78,6 @@ struct TESForm;
 struct TESObjectREFR;
 extern "C" void BGSLoadGameSubBuffer_LoadHavokData(TESObjectREFR* payload, TESForm* v);
 namespace {
-struct TagScope_1401700f0 {
-    unsigned old;
-    TagScope_1401700f0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1401700f0() { tls_memContext = old; }
-};
-}
-namespace {
 struct AutoLock {
     void* p;
     explicit AutoLock(void* l) : p(l) { BSReadWriteLock_LockForWrite(l); }
@@ -102,7 +93,7 @@ void ExtraDataList::SetEncounterZone(BGSEncounterZone* encounterZone /* src: GUE
     SKD_FN(14016a0d0);
     BaseExtraList* self = (BaseExtraList*)this;
     ListLock lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     if (encounterZone == 0) {
         // null value removes the existing ExtraEncounterZone (type 0x70)
         self->RemoveExtraByType(0x70);
@@ -123,7 +114,7 @@ void ExtraDataList::SetEncounterZone(BGSEncounterZone* encounterZone /* src: GUE
 void ExtraDataList::SetRadius(float value /* src: GUESS (medium) */) {
     SKD_FN(14016c1f0);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     ListLock lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
     if (value == 0.0f) {
         // zero radius means "no ExtraRadius"; remove the existing extra
@@ -143,7 +134,7 @@ void ExtraDataList::SetRadius(float value /* src: GUESS (medium) */) {
 void ExtraDataList::SetNavMeshPortal(BSExtraData* source /* src: GUESS (medium) */) {
     SKD_FN(14016fc20);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope tag(0x61);  // src: GUESS (low) -- scope tag for the add
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) -- scope tag for the add
     ListLock lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) -- lock on the extra list
     BSExtraData* existing = self->GetExtraByType(0x57);  // src: GUESS (medium) -- lookup of an existing portal
     if (existing == 0) {
@@ -156,7 +147,7 @@ void ExtraDataList::SetNavMeshPortal(BSExtraData* source /* src: GUESS (medium) 
 bool ExtraDataList::RestoreSavedHavokData(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1401700f0);
     BaseExtraList* self = (BaseExtraList*)this;
-    TagScope_1401700f0 tag(0x61);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     AutoLock lock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
     ExtraSavedHavokData* node = (ExtraSavedHavokData*)self->GetExtraByType(0x3c);  // src: GUESS (medium)
     if (node != 0) {

@@ -1,7 +1,7 @@
 // bhkHingeConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkHingeConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/hkConstraintCinfo.h"
 #include "types/MemoryManager.h"
 #include "types/bhkHingeConstraint.h"
@@ -70,7 +70,7 @@ struct TagScope_1410a0160 {
     int* p;
     int old;
     TagScope_1410a0160() {
-        p = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+        p = (int*)&tls_memContext;
         old = *p;
         *p = 0x32;
     }
@@ -125,8 +125,7 @@ void* bhkHingeConstraint::Destruct() {
 // Allocates a 0x20-byte bhkHingeConstraint under a TLS tag guard, runs sub_141091ca0 on it, and returns it (null on alloc failure).
 bhkHingeConstraint* bhkHingeConstraint::Create(void* param2 /* src: GUESS (low) */) {
     SKD_FN(14109ff70);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (low)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
     TagScope guard(tagSlot);  // src: GUESS (medium)
     bhkHingeConstraint* hinge = (bhkHingeConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (hinge) {
@@ -217,10 +216,8 @@ bhkHingeConstraint* bhkHingeConstraint::Create_14109fea0() {
 // static
 bhkHingeConstraint* bhkHingeConstraint::Create_1410a0220() {
     SKD_FN(1410a0220);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     // per-thread flag at TLS slot + 0x768, set to 0x32 and restored on exit
-    int* tlsFlag = (int*)&tls[tlsIndex]->memContext;  // src: GUESS (medium)
+    int* tlsFlag = (int*)&tls_memContext;  // src: GUESS (medium)
     int savedFlag = *tlsFlag;  // src: GUESS (medium)
     *tlsFlag = 0x32;
     TlsRestore guard = {tlsFlag, savedFlag};  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // TESLandTexture: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESLandTexture.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESLandTexture.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -10,14 +11,8 @@ struct MemoryManager;
 
 // Opaque_1402b6fa0_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402b6fa0_item;
-extern "C" __declspec(thread) unsigned tls_memContext;
 // MemoryManager::GetThreadScrapHeap
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct Node {
     void* item;
     Node* next;
@@ -33,7 +28,7 @@ struct Node {
 // sub_1402b6fa0: adds a unique item to the BSSimpleList at +0x40 on TESLandTexture
 void TESLandTexture::AddGrass(Opaque_1402b6fa0_item* item /* src: GUESS (medium) */) {
     SKD_FN(1402b6fa0);
-    TagScope scope(0x65);  // src: GUESS (medium) (RAII tag set for the allocations below)
+    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium) (RAII tag set for the allocations below)
     if (!item)
         return;
     // BSSimpleList at +0x40 is walked as an intrusive singly linked list of Nodes

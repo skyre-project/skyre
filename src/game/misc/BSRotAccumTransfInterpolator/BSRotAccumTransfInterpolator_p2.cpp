@@ -1,6 +1,7 @@
 // BSRotAccumTransfInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSRotAccumTransfInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSRotAccumTransfInterpolator.cpp.
+#include "mem_context.h"
 #include "types/NiTransformInterpolator.h"
 #include <intrin.h>
 #include "types/BSRotAccumTransfInterpolator.h"
@@ -9,7 +10,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" long long NiTransformInterpolator_CopyMembers(NiTransformInterpolator* self, NiTransformInterpolator* pkDest, long long kCloning);  // 140f63370
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a5ca78[];
 extern "C" __m128 DAT_1420cf010;
 struct MemoryManager;
@@ -19,16 +19,6 @@ struct NiTransformInterpolator;
 extern "C" NiTransformInterpolator* NiTransformInterpolator_ctor_63730(NiTransformInterpolator* self, NiTransformData* data);
 // 140f63730
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct BSRotAccumTransfInterpolator_140f8c170 {
     void* vftable;
@@ -67,7 +57,7 @@ long long BSRotAccumTransfInterpolator::CopyMembers(BSRotAccumTransfInterpolator
 void* BSRotAccumTransfInterpolator::CreateClone_140f8c170(long long cloningProcess /* src: GUESS (high) */) {
     SKD_FN(140f8c170);
     BSRotAccumTransfInterpolator_140f8c170* self = (BSRotAccumTransfInterpolator_140f8c170*)this;
-    TagScope scope(0x3f);
+    AutoMemContext scope(MC_GB_ANIMATION);
     BSRotAccumTransfInterpolator_140f8c170* clone = new BSRotAccumTransfInterpolator_140f8c170();
     ((unsigned int (*)(NiTransformInterpolator* a1, NiTransformInterpolator* cloningProcess, NiCloningProcess* a3))NiTransformInterpolator_CopyMembers)((NiTransformInterpolator*)self, (NiTransformInterpolator*)clone, (NiCloningProcess*)cloningProcess);
     _mm_storeu_ps(clone->field48, _mm_loadu_ps(self->field48));

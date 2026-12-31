@@ -1,5 +1,6 @@
 // name: NiAVObject::CloneAndAttachConstraints  // src: GUESS (confidence: medium) (called by NiAVObject::SetRigidBodyFlagRecursive; filters children by nirtti bhkConstraint; creates constraint )
 // sub_141059e80: clones and attaches child objects in a node's array using a temporary BSScrapArray
+#include "mem_context.h"
 #include "types/bhkWorld.h"
 #include "types/bhkSerializable.h"
 #include "types/hkpWorld.h"
@@ -76,7 +77,6 @@ struct IAllocatorFunctor {
 };
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -114,18 +114,6 @@ struct ScrapArray {
 };
 }
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *p = old;
-    }
-};
 
 struct ScrapFunctor : IAllocatorFunctor {
     __forceinline ScrapFunctor(void* a) {
@@ -150,7 +138,7 @@ struct HeapFunctor : IAllocatorFunctor {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (medium) */, bool isActive /* src: GUESS (medium) */) {
-    TagScope tag(0x33);
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
 
     if (((worldObject->flags >> 2) & 1) != 0)
         return;

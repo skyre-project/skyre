@@ -1,5 +1,7 @@
 // Explosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkShapeCollection.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkShape.h"
@@ -18,7 +20,6 @@
 #include "types/NiObject.h"
 #include "types/NiControllerSequence.h"
 #include "types/TESBoundObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1401eeb10.h"
 #include "types/NonActorMagicCaster.h"
 #include "types/bhkSerializable.h"
@@ -509,18 +510,9 @@ struct Explosion_1407e3d50 : ExplosionBase {
 };
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void Explosion_FreeChildNodes(void* self, int v);  // 1407e99a0
 extern "C" void ClearSinglyLinkedList_e9a20(void* self, int v);  // 1407e9a20
 extern "C" void NiPointer_Release_9adc0(void* self);  // 14019adc0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x60; }
-    ~TagScope() { *slot = old; }
-};
-}
 typedef uint32_t undefined4;
 typedef uint64_t undefined8;
 typedef uint8_t undefined;
@@ -531,16 +523,6 @@ extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c)
 extern "C" undefined8 DAT_14219ded8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 namespace {
-
-struct TagScope_1407e45b0 {
-    unsigned old;
-    __forceinline TagScope_1407e45b0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1407e45b0() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -617,20 +599,6 @@ __forceinline void WriteHandle(char* s, unsigned long long other) {
 extern "C" void Explosion_Manager_Add(char* self, TESObjectREFR* obj);  // 1407e3610
 extern "C" char* DAT_143211948;
 extern "C" long long* ClearNodeList_e9fd0(long long* list, long long (*destroy)(long long, long long), long long a3);  // 1407e9fd0
-namespace {
-struct TagScope_1407e5750 {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope_1407e5750(unsigned int tag /* src: GUESS (high) (alloc tag value set for the duration of Revert) */) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1407e5750() {
-        *slot = old;
-    }
-};
-}
 namespace {
 struct RefNode {
     char pad[0x1A];
@@ -864,17 +832,6 @@ struct RefGuard_1407e86d0 {
     }
 };
 
-struct TagScope_1407e86d0 {
-    unsigned oldTag;
-    __forceinline TagScope_1407e86d0(unsigned tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1407e86d0() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct Entry {
     int id;
     float val;
@@ -899,15 +856,6 @@ extern "C" void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* self, char*
 extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_1407e8b70 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1407e8b70(unsigned* pp, unsigned v) : p(pp), old(*pp) { *pp = v; }
-    ~TagScope_1407e8b70() { *p = old; }
-};
-}
-
 // sub_1407e3be0  name: Explosion::Explosion  // src: FO4_PDB (order: between 1407e3b80 and 1407e4090; position, no other candidate close, 1 direct neighbour paired; FO4 size 387, here 355)
 // Explosion object constructor: base init, vtable stores, field defaults, float globals; returns this.
 Explosion* Explosion::Construct_1407e3be0() {
@@ -978,7 +926,7 @@ void** Explosion::ReleaseMembers() {
     (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = Explosion_vftable_BSTEventSink;
     (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = Explosion_vftable_IAnimationGraphManagerHolder;
     {
-        TagScope tag;  // src: GUESS (low)
+        AutoMemContext tag(MC_GAME_EXPLOSION);  // src: GUESS (low)
         // list head lives at targetList; drained below
         unsigned long long* listHead = (unsigned long long*)&this->targetList;  // src: GUESS (medium)
     LABEL_2:
@@ -1041,7 +989,7 @@ void** Explosion::ReleaseMembers() {
 // Registers and initializes the handle/object associated with self.
 void Explosion::Initialize() {
     SKD_FN(1407e45b0);
-    TagScope_1407e45b0 tagScope(0x60);  // src: GUESS (medium) scoped TLS allocation tag
+    AutoMemContext tagScope(MC_GAME_EXPLOSION);  // src: GUESS (medium) scoped TLS allocation tag
 
     LocalDesc desc;  // src: GUESS (low) descriptor passed to the name lookup
     desc.f0 = 0;
@@ -1295,7 +1243,7 @@ void Explosion::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: 
 void Explosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1407e5750);
     BGSLoadFormBuffer* buf = apLoadGameBuffer;
-    TagScope_1407e5750 tag(0x60);
+    AutoMemContext tag(MC_GAME_EXPLOSION);
     this->TESObjectREFR::Revert(buf);
     this->flags = 0;
     ActorCause* obj = this->actorCause;  // src: GUESS (high) (object released at +0x108)
@@ -2203,7 +2151,7 @@ void Explosion::CheckLimbTarget(unsigned* refHandle /* src: GUESS (medium) */, v
             NiNode* vres = (NiNode*)((NiObject*)provider)->AsNode();  // src: GUESS (medium)
             int key = Actor_GetDamageLocation((char*)form, (char*)vres);  // src: GUESS (medium)
             if (key != -1) {
-                TagScope_1407e86d0 tag(0x60);
+                AutoMemContext tag(MC_GAME_EXPLOSION);
                 int count2 = 0;  // src: GUESS (medium)
                 Entry* best2 = nullptr;  // src: GUESS (medium)
                 ListNode_1407e86d0* cur2 = head;  // src: GUESS (medium)
@@ -2248,9 +2196,8 @@ long long Explosion::Release3DRelatedData() {
     this->TESObjectREFR::Release3DRelatedData();
     NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium)
     if (obj3D) {
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-        unsigned* tlsTag = &tls[g_tls_index]->memContext;  // src: GUESS (low)
-        TagScope_1407e8b70 tg(tlsTag, 0x60);  // src: GUESS (medium) RAII restore of the TLS tag on scope exit
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (low)
+        AutoMemContext tg(MC_GAME_EXPLOSION);  // src: GUESS (medium) RAII restore of the TLS tag on scope exit
         NiNode* rootNode = obj3D->AsNode();  // src: GUESS (medium)
         if (rootNode && TESObjectREFR_HasAddonFlags(rootNode))
             TESObjectREFR_RemoveMasterParticleAddonNodes(rootNode);
@@ -2273,7 +2220,7 @@ long long Explosion::Release3DRelatedData() {
             if (cell->GetbhkWorld())
                 bhkWorld_RemoveObjects(obj3D, 1, 0);
         }
-        *tlsTag = 0x34;
+        *tlsTag = MC_HAVOK_PHANTOM;
         bhkSerializable* unkC0Obj = (bhkSerializable*)*(char**)&(*(uint64_t*)&this->phantom);  // src: GUESS (low)
         if (unkC0Obj)
             ((void (*)(char*))(*(const bhkSerializable_vtbl**)unkC0Obj)->RemoveFromCurrentWorld)((char*)unkC0Obj);
@@ -2283,7 +2230,7 @@ long long Explosion::Release3DRelatedData() {
             if (_InterlockedExchangeAdd((volatile long*)&unkC0Ref->_refCount, -1) == 1)
                 unkC0Ref->DeleteThis();
         }
-        return tg.old;
+        return tg.iOldMemContext;
     }
     return (long long)obj3D;
 }

@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::UpdateTaggedString  // src: LE_MAP (?UpdateTaggedString@?A0x5ac1a06b@@YAXAAVBSFixedString@@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14020d150 -- assign BSFixedString (*a1) from str (preserving "<ID=" 13-char prefix if present) under alloc tag 0x64
+#include "mem_context.h"
 #include <string.h>
 #include "global_names.h"  // global names
 
@@ -14,21 +15,8 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" void BSFixedStringCS_Set(void* param_1, void* param_2, int param_3);  // 140eb1430: BSFixedStringCS::Set
 
 extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned oldTag;
-    unsigned newTag;
-    __forceinline TagScope(unsigned tag) {
-        oldTag = tls_memContext;
-        newTag = tag;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long p;
@@ -42,7 +30,7 @@ struct ScrapBuf {
 }
 
 extern "C" void sub_14020d150(const char** fixedStr /* src: GUESS (high) */, const char* str /* src: GUESS (high) */) {
-    TagScope tag(0x64);  // src: GUESS (medium) RAII alloc-tag override for this scope
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (medium) RAII alloc-tag override for this scope
     const char* s = str_Empty_19;  // src: GUESS (medium) empty-string fallback
     if (str)
         s = str;

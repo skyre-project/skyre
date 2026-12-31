@@ -1,5 +1,6 @@
 // BipedAnim: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BipedAnim.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BipedAnim.h"
 #include "types/TESObjectREFR.h"
@@ -122,13 +123,6 @@ extern "C" void BSFadeNode_SetLODMultType(void*, int);  // 1414e6a10
 extern "C" void BipedAnim_AttachEquipmentNode(void*, void*, void*, void*, int);  // 14021f3b0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void*);  // 14020aea0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14020ade0
-namespace {
-struct TagScope_14021c5f0 {
-  unsigned old;
-  __forceinline TagScope_14021c5f0(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope_14021c5f0() { tls_memContext = old; }
-};
-}
 namespace {
 struct Ref {
   void** vt;
@@ -334,7 +328,7 @@ void BipedAnim::Release() {
 // static
 NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* self, int slot /* src: GUESS (medium) */, TESObjectREFR* actor /* src: GUESS (medium) */, void** biped /* src: GUESS (medium) */, void** root /* src: GUESS (medium) */) {
     SKD_FN(14021c5f0);
-  TagScope_14021c5f0 ts(0x3a);
+  AutoMemContext ts(MC_HAVOK_BEHAVIOR);
   if (!self || !actor) return 0;
   const char* path = CallSlot<const char*>(&TESModel_vtbl::GetModel, self);  // src: GUESS (medium)
   if (!path || !*path) return 0;

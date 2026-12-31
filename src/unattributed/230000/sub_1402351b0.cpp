@@ -7,6 +7,7 @@
 // 3. best found: new 0x18-byte entry {obj, extra lists, count}: copy the found change entry's object and its FIRST
 //    extra list into a new list node, count = delta (or delta + container count unless that extra list is "worn",
 //    sub_14015f0b0(list, 1)); no change entry: count = |container count|. Returns the entry (or null).
+#include "mem_context.h"
 #include "types/TESContainer.h"
 #include "types/InventoryChanges.h"
 #include "types/MemoryManager.h"
@@ -35,7 +36,6 @@ static_assert(sizeof(Struct_1402351b0_co) == 0x10, "Struct_1402351b0_co layout")
 
 // Opaque_1402351b0_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402351b0_first;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned char ExtraDataList_HasLeveledItem(void* extraList);  // 140164840
 extern "C" unsigned char TESContainer_HasItem(char* container, void* obj);  // 1401e0a10
@@ -64,8 +64,7 @@ static __forceinline bool KindOk(char* o /* src: GUESS (medium) */, unsigned cha
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* src: GUESS (medium) */) {
-    unsigned oldTag = tls_memContext;  // src: GUESS (medium) (saved TLS alloc tag)
-    tls_memContext = 0x62;
+    AutoMemContext tag(MC_GAME_INVENTORY);
     float best = 3.402823466e+38f;  // FLT_MAX  // src: GUESS (high) (lowest +0x11c seen so far)
     TESBoundObject* found = 0;  // src: GUESS (high) (chosen AMMO object) [retyped found -> TESBoundObject: GUESS (confidence: medium), read off the code]
     {
@@ -212,6 +211,5 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
             c = -c;
         out->delta = c;
     }
-    tls_memContext = oldTag;
     return out;
 }

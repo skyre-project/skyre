@@ -1,4 +1,5 @@
 // name: CreateMenuMovieObject  // src: GUESS (confidence: low) (allocates 0x50 object, sets vtable, calls LoadMovie into +0x10, returns it)
+#include "mem_context.h"
 #include "types/BSScaleformManager.h"
 #include "types/GMemoryHeap.h"
 #include "types/IMenu.h"
@@ -20,21 +21,9 @@ extern "C" char* BSTArrayBase_ctor(void* sub /* src: GUESS (low) (sub-object at 
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* objs /* src: GUESS (medium) (object pointer array) */, unsigned int count /* src: GUESS (medium) (array length, passed as 3) */, unsigned int flags /* src: GUESS (low) (passed as 0x10) */);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* sub /* src: GUESS (low) (sub-object at +0x30) */);  // 140ce0cb0
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TlsTagScope {
-    unsigned old;  // src: GUESS (medium) (saved previous TLS tag)
-    TlsTagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TlsTagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" TweenMenu* sub_140989000() {
-    TlsTagScope tag;  // src: GUESS (medium) (RAII scope that sets the TLS alloc tag)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (medium) (RAII scope that sets the TLS alloc tag)
     char* memoryManager = *(char**)GMemory_pGlobalHeap;  // src: GUESS (medium) (global manager loaded from DAT_143275ae0)
     TweenMenu* movie = (TweenMenu*)((void* (*)(void*, unsigned int, int))(*(const GMemoryHeap_vtbl**)memoryManager)->Alloc_A)(memoryManager, 0x50, 0);  // src: GUESS (medium) (0x50-byte object returned to caller)
     if (movie) {

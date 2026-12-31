@@ -1,6 +1,7 @@
 // QueuedCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedCharacter.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with QueuedCharacter.cpp.
+#include "mem_context.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
@@ -68,9 +69,8 @@ extern "C" char vtbl_1417ef560[];
 // (tag 0x53), then re-resolve for the character post-step (sub_1406d63e0) and chain sub_1401939e0.
 void QueuedCharacter::FinishLoad() {
     SKD_FN(140198db0);
-    unsigned* tlsTag = &tls_memContext;  // src: GUESS (high) (TLS alloc-tag pointer)
-    unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium) (value restored at exit)
-    *tlsTag = this->context;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium) (value restored at exit)
+    tls_memContext = this->context;
 
     unsigned handle[2];
     handle[0] = this->refHandle;
@@ -87,8 +87,7 @@ void QueuedCharacter::FinishLoad() {
             _InterlockedExchangeAdd((long*)dbHandle, 1);
 
         if (dbHandle == 0) {
-            unsigned previousTag = *tlsTag;
-            *tlsTag = 0x68;
+            AutoMemContext tag(MC_GAME_ACTOR);
             BipedAnim* nd = (BipedAnim*)MMAlloc(0x2778);
             long long* made = 0;
             if (nd != 0)
@@ -109,7 +108,6 @@ void QueuedCharacter::FinishLoad() {
             }
             dbHandle = nv;
             ((TESObjectREFR*)ref)->SetBiped(&dbHandle);
-            *tlsTag = previousTag;
         }
 
         if (dbHandle != 0) {
@@ -134,8 +132,7 @@ void QueuedCharacter::FinishLoad() {
                 unsigned keyv = (this->taskKey >> 0x10) & 0xff;
                 char buf70[8];
                 unsigned* pk = TESObjectREFR_GetHandle_f60c0(ref, buf70);
-                unsigned savedHeadTag = *tlsTag;
-                *tlsTag = 0x53;
+                AutoMemContext tag(MC_FG_MESH);
                 long long* qn = (long long*)MMAlloc(0x50);
                 long long* headFile = 0;
                 if (qn != 0) {
@@ -166,13 +163,12 @@ void QueuedCharacter::FinishLoad() {
                     if ((int)prev == 1)
                         ((PolymorphicObject*)headFile)->DeletingDtor(1);
                 }
-                *tlsTag = savedHeadTag;
             }
         }
 
         // second resolve + character post-step
-        unsigned savedPostTag = *tlsTag;
-        *tlsTag = this->context;
+        unsigned savedPostTag = tls_memContext;
+        tls_memContext = this->context;
         unsigned handle2[2];
         handle2[0] = this->refHandle;
         Actor* ref2 = 0;
@@ -190,7 +186,7 @@ void QueuedCharacter::FinishLoad() {
                 ((BSHandleRefObject*)base)->DeleteThis();
             }
         }
-        *tlsTag = savedPostTag;
+        tls_memContext = savedPostTag;
 
         if (dbHandle != 0) {
             long prev = _InterlockedExchangeAdd((long*)dbHandle, -1);
@@ -208,5 +204,5 @@ void QueuedCharacter::FinishLoad() {
             ((BSHandleRefObject*)base)->DeleteThis();
         }
     }
-    *tlsTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
 }

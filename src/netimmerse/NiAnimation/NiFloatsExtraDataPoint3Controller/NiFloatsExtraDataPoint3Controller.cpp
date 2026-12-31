@@ -1,5 +1,6 @@
 // NiFloatsExtraDataPoint3Controller: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatsExtraDataPoint3Controller.h
+#include "mem_context.h"
 #include "types/NiInterpolator.h"
 #include "types/NiFloatExtraData.h"
 #include "types/NiBinaryStream.h"
@@ -29,15 +30,6 @@ static_assert(sizeof(Struct_140f7d2e0_node) == 0x10, "Struct_140f7d2e0_node layo
 struct BSStringPool__Entry;
 extern "C" char DAT_141a59378[];
 extern "C" void NiExtraDataController_CopyMembers(void* self, void* p, void* arg);  // 140f96db0
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" long long NiExtraDataController_dtor_96f40(NiExtraDataController*);  // 140f96f40
 extern "C" float DAT_141a53190;
@@ -78,7 +70,7 @@ struct TagScope_140f7cfa0 {
 // sub_140f7cd60: TLS-tag-guarded alloc+construct of NiFloatsExtraDataPoint3Controller, then init from a1
 NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7cd60);
-    TagScope tag(0x3F);  // src: GUESS (low) (RAII guard around the allocation)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (low) (RAII guard around the allocation)
     NiFloatsExtraDataPoint3Controller* obj = (NiFloatsExtraDataPoint3Controller*)MemoryManager::Instance().Allocate(0x70u, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->CControlRectTracker();  // src: GUESS (low)
@@ -326,7 +318,7 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::DeletingDt
 // static
 NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::CreateObject() {
     SKD_FN(140f7cfa0);
-    unsigned* tagSlot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (low)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (low)
     TagScope_140f7cfa0 scope(tagSlot);
     NiFloatsExtraDataPoint3Controller* ctrl = (NiFloatsExtraDataPoint3Controller*)MemoryManager::Instance().Allocate(0x70ULL, 0u, false);  // src: GUESS (medium)
     if (ctrl) {

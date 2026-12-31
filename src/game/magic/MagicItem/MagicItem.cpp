@@ -637,7 +637,7 @@ bool MagicItem::Load(TESFile* mod) {
         do {
             switch (type) {
             case 0x44494445: {  // 'EDID'
-                TagScope tag(0x65);
+                AutoMemContext tag(MC_GAME_FORMS);
                 ScopedBuf buf(mod->actualChunkSize);  // src: GUESS (medium) buffer for editor id
                 mod->ReadData(buf.p, 0x200);
                 this->SetFormEditorID((const char*)buf.p);
@@ -770,7 +770,7 @@ void MagicItem::Preload() {
     if (*(RefObj**)&self->preloadedItem != 0)
         return;
 
-    TagScope tag(0x5a);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_MISC);  // src: GUESS (medium)
     TESForm* src = self->GetAVEffect();  // src: GUESS (medium)
     RefObj* q = (RefObj*)new QueuedMagicItem((char*)self, (char*)src);  // src: GUESS (medium)
     ResCollection coll(q);  // src: GUESS (medium)

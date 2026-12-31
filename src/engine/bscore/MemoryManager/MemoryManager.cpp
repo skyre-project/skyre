@@ -1,5 +1,6 @@
 // MemoryManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MemoryManager.h
+#include "mem_context.h"
 #include "types/BSSmallBlockAllocator.h"
 #include "try_catch_rethrow_wrapper.h"
 #include "types/ScrapHeap.h"
@@ -119,14 +120,6 @@ struct MemoryStatusEx {  // MEMORYSTATUSEX
     unsigned long long ullAvailExtendedVirtual;
 };
 
-struct TagScope_140cde810 {  // restores the alloc tag on exit
-    unsigned saved;
-    explicit TagScope_140cde810(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140cde810() { tls_memContext = saved; }
-};
 }
 namespace {
 // Struct_140cdd180_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -392,7 +385,7 @@ void MemoryManager::OneTimeInit(volatile int* once /* src: GUESS (high) */) {
         *(unsigned int*)&this->timeOfLastMemoryProblemPass = 0;
         this->defaultHeap = nullptr;
         {
-            TagScope_140cde810 scope(0);  // src: GUESS (medium)  -- clears alloc tag during init
+            AutoMemContext scope(MC_CORE_SYSTEM);  // src: GUESS (medium)  -- clears alloc tag during init
             MemoryStatusEx ms;  // src: GUESS (medium)  -- MEMORYSTATUSEX out-param
             ms.dwLength = 0x40;
             if (GlobalMemoryStatusEx(&ms) && ms.ullAvailPageFile < 0x20000000ULL) {

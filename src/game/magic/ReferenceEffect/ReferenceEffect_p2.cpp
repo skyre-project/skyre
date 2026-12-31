@@ -62,7 +62,7 @@ void ReferenceEffect::InstantiateHitEffects(ReferenceEffectController* self_1405
     SKD_FN(1405db1a0);
     ActiveEffectReferenceEffectController* self /* src: GUESS (medium) */ = (ActiveEffectReferenceEffectController*)self_1405db1a0;
     Node* list /* src: GUESS (medium) */ = (Node*)list__p;
-    TagScope tag(0x5f);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     if (CallSlot<bool>(&ActiveEffectReferenceEffectController_vtbl::GetGoryVisuals, (char*)self) && bDisableAllGore_General) return;  // class: GUESS (confidence: medium) (read, not recorded)
     Opaque_1405db1a0_target* target = (Opaque_1405db1a0_target*)CallSlot<void*>(&ActiveEffectReferenceEffectController_vtbl::GetTargetReference, (char*)self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     if (CallSlot<void*>(&ActiveEffectReferenceEffectController_vtbl::GetHitEffectArt, (char*)self) && (!Main_iSceneIsComplex || (target && target == TESObjectREFR_pPlayerRefr))) {  // class: GUESS (confidence: medium) (read, not recorded)

@@ -1,5 +1,6 @@
 // name: MemoryManager::DeallocateTagged  // src: GUESS (confidence: medium) (sets a TLS tag word, runs once-init, calls MemoryManager::Deallocate with the pointer, restores tag)
 // sub_140fd7d40: set TLS tag word (+0x768) to 0xC around a once-guarded init and a mm call, then restore.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -13,7 +14,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void sub_140fd7d40(Opaque_140fd7d40_p* p /* src: GUESS (low) */) {
     int* tlsTag;  // src: GUESS (medium) TLS slot word at +0x768, set to 0xC during the call
     int savedTag;  // src: GUESS (high) previous value of the tag, restored on exit and on throw
-    tlsTag = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
+    tlsTag = (int*)&tls_memContext;
     savedTag = *tlsTag;
     *tlsTag = 0xC;
     try {

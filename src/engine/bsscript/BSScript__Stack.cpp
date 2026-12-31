@@ -1,5 +1,6 @@
 // BSScript__Stack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Stack.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IProfilePolicy.h"
 #include "types/BSScript__IMemoryPagePolicy.h"
@@ -68,13 +69,7 @@ extern "C" char BSScript_Stack_PopFrame(void*);  // 14149e420
 extern "C" void BSScript_Stack_DecRefAndFree(void*);  // 1414a1f00
 extern "C" void BSScript_Variable_Cleanup(void*);  // 141491a00
 extern "C" void BSScript_Stack_ClearEntries(void*);  // 1414a1290
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = saved; }
-};
 struct Shared {
     void** vtbl;
     long rc;
@@ -133,13 +128,6 @@ extern "C" void BSScript_StackFrame_Clear(BSScript__StackFrame* node);  // 1414a
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* node);  // 14149e7f0
 extern "C" void BSTSmallArray_PopBack(void* self);  // 1414a2000
 // 1414a2000
-namespace {
-struct TagScope_14149e420 {
-    unsigned saved;
-    TagScope_14149e420() : saved(tls_memContext) { tls_memContext = 0x14; }
-    ~TagScope_14149e420() { tls_memContext = saved; }
-};
-}
 struct BSScript__StackFrame;
 namespace {
 // Struct_14149e660_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -394,19 +382,6 @@ extern "C" char BSScript_Internal_CodeTasklet_LoadTasklet(BSScript__Internal__Co
 // 1414cf3e0
 namespace {
 
-struct TagScope_14149f7c0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14149f7c0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14149f7c0() {
-        *slot = old;
-    }
-};
-
 struct SmartPtr {
     void* p;
     __forceinline SmartPtr() : p(nullptr) {}
@@ -594,7 +569,7 @@ extern "C" char DAT_141b598f4[];
 void BSScript__Stack::Dtor() {
     SKD_FN(14149e350);
     {
-        TagScope allocTagScope(0x14);  // src: GUESS (medium) -- RAII guard for the TLS alloc tag
+        AutoMemContext allocTagScope(MC_VM_SYSTEM);  // src: GUESS (medium) -- RAII guard for the TLS alloc tag
         while (BSScript_Stack_PopFrame(this) != 0) {
         }
     }
@@ -676,7 +651,7 @@ struct Struct_14149e420_v26_a {
 char BSScript__Stack::PopFrame() {
     SKD_FN(14149e420);
     Struct_14149c7d0* self /* src: GUESS (medium) */ = (Struct_14149c7d0*)this;
-    TagScope_14149e420 tag;
+    AutoMemContext tag(MC_VM_SYSTEM);
     char result = 0;
     if (self->frameCount) {
         if (self->pageCount) {
@@ -1101,7 +1076,7 @@ after2:
 bool BSScript__Stack::LoadStack(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* vm /* src: GUESS (low) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */, void* loader /* src: GUESS (low) */, bool* okOut /* src: GUESS (medium) */) {
     SKD_FN(14149f7c0);
     Struct_14149c7d0* stack /* src: GUESS (medium) */ = (Struct_14149c7d0*)this;
-    TagScope_14149f7c0 tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
 
     unsigned char b = 0;  // src: GUESS (medium) last header byte read
     bool isKindValid = false;  // src: GUESS (medium) first byte valid

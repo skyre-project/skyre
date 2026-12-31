@@ -1,5 +1,6 @@
 // CreditsMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CreditsMenu.h
+#include "mem_context.h"
 #include "types/Struct_140929620.h"
 #include "types/GFxValue.h"
 #include "types/UIMessage.h"
@@ -235,17 +236,6 @@ struct TargetObj {
     char* slot2;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 struct BSResourceNiBinaryStream_140929a80;
 extern "C" char DAT_1419744f8[];
 extern "C" int DAT_1420bab60;
@@ -430,7 +420,7 @@ void CreditsMenu::SendCreditsText(void* target__p, void* path /* src: GUESS (med
 // Allocates and initializes a CreditsMenu object under a TLS tag guard; returns it or null.
 CreditsMenu* CreditsMenu::Construct_140929e90() {
     SKD_FN(140929e90);
-    TagScope guard;
+    AutoMemContext guard(MC_UI_SYSTEM);
     CreditsMenu* menu = (CreditsMenu*)((void* (*)(void*, int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x40, 0);  // src: GUESS (medium)
     if (!menu)
         return nullptr;

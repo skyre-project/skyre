@@ -1,5 +1,6 @@
 // mem_ref_hold_crc_array_swap.h -- helpers shared by the bsa69 reconstructions (own dir).
 #pragma once
+#include "mem_context.h"
 #include "slots.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -10,14 +11,8 @@ extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);  // 140ce25f0
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module-TLS +0x768
 
 namespace {
-struct TagScope {
-  unsigned old;
-  explicit TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  ~TagScope() { tls_memContext = old; }
-};
 // refcounted intrusive object: rc at +8, vtbl[1] = deleting dtor
 struct RefHold {
   char* p;

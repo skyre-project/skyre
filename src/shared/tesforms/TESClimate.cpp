@@ -1,6 +1,7 @@
 // TESClimate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESClimate.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESTexture.h"
 #include "types/TESForm.h"
@@ -62,18 +63,8 @@ extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f
 extern "C" void TESWeatherList_LoadWeatherListChunk(__int64* a1, TESFile* a2, TESClimate* a3);  // 14030a5d0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" volatile long DAT_14332dedc;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -167,7 +158,7 @@ bool TESClimate::Load(TESFile* mod) {
             } else if (sig == 0x44414D56) {
                 this->LoadVMData(mod);
             } else if (sig == 0x44494445) {
-                TagScope tag(0x65);  // src: GUESS (low) (scoped TLS alloc tag for editor ID)
+                AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) (scoped TLS alloc tag for editor ID)
                 ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (low) (scratch buffer for editor ID)
                 Opaque_1402a59f0_p* p = (Opaque_1402a59f0_p*)buf.ptr;  // src: GUESS (medium) (editor ID string buffer)
                 mod->ReadData(p, 0x200u);
@@ -200,13 +191,11 @@ void TESClimate::InitializeData() {
 // sub_1402a5c30: initialise Sky sun/stars/weather state block at a1 (TLS-guarded loads, list free, TESWeather cast).
 TESWeather* TESClimate::MakeDefault() {
     SKD_FN(1402a5c30);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    volatile int* tlsGuard = (volatile int*)&tlsBase->memContext;  // src: GUESS (low)
+    unsigned* tlsGuard = &tls_memContext;  // src: GUESS (low)
     int savedGuard = *tlsGuard;  // src: GUESS (low)
-    *tlsGuard = 0x65;
+    *tlsGuard = MC_GAME_FORMS;
     BSFixedString_write((u64*)(&this->skyObjects[0].textureName.data), "Sky\\Sun.dds");
-    *tlsGuard = 0x65;
+    *tlsGuard = MC_GAME_FORMS;
     BSFixedString_write((u64*)(&this->skyObjects[1].textureName.data), "Sky\\SunGlare.dds");
     *tlsGuard = savedGuard;
     ((TESModel*)&this->nightSky)->SetModel("Sky\\Stars.nif");

@@ -1,5 +1,6 @@
 // NiShadeProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiShadeProperty.h
+#include "mem_context.h"
 #include "types/NiShadeProperty.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -13,23 +14,12 @@ struct Node;
 extern "C" void* NiObjectNET_dtor_eabc0(void* self);  // 140eeabc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct NiObjectNET;
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" void* vtbl_141a4c690[];
 extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
 extern "C" void NiProperty_CopyMembers(void* aw1, void* aw2, void* aw3);  // 140ef2650
 // 140ef2650
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiShadePropertyClone {
     void* vftable;
@@ -69,7 +59,7 @@ NiShadeProperty* NiShadeProperty::DeletingDtor(unsigned int flags) {
 // sub_140f0ed10: NiShadeProperty::CreateClone
 void* NiShadeProperty::CreateClone_140f0ed10(NiCloningProcess* cloneContext /* src: GUESS (high) */) {
     SKD_FN(140f0ed10);
-    TagScope scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     NiShadePropertyClone* obj = new NiShadePropertyClone();
     NiProperty_CopyMembers(this, obj, cloneContext);
     return obj;

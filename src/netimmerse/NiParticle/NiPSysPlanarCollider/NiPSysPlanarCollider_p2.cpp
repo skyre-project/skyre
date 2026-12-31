@@ -1,6 +1,7 @@
 // NiPSysPlanarCollider: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysPlanarCollider.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysPlanarCollider.cpp.
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysPlanarCollider.h"
@@ -8,7 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
@@ -17,11 +17,6 @@ extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;
 extern "C" float DAT_1420ced60;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct NiPoint3 {
     float x, y, z;
@@ -41,7 +36,7 @@ struct PlanarCollider {
 NiObject* NiPSysPlanarCollider::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140fb58f0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x42);  // tag the allocation for the clone's lifetime (src: GUESS (low))
+    AutoMemContext scope(MC_GB_PARTICLES);  // tag the allocation for the clone's lifetime (src: GUESS (low))
     NiPSysPlanarCollider* mem = (NiPSysPlanarCollider*)(PlanarCollider::operator new(0x118));  // src: GUESS (high)
     NiPSysPlanarCollider* clone = nullptr;  // src: GUESS (high)
     if (mem) {

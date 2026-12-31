@@ -5,6 +5,7 @@
 // the image-creator style helper (+0x20, set as loader state 5), a logger (state 4), two more helpers (states 0x13 / 0x15),
 // calls sub_141170800 and then builds the BSScaleformTranslator (+0x38, loader state 3) from "Interface\Translate_<language>.txt".
 // Returns a1.
+#include "mem_context.h"
 #include "types/Struct_14116f630.h"
 #include "types/GSysAllocMemoryMap.h"
 #include "types/MemoryManager.h"
@@ -74,18 +75,6 @@ static_assert(sizeof(Struct_14116f630_z) == 0x18, "Struct_14116f630_z layout");
 }
 typedef unsigned long long u64;
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-namespace {
-struct TagScope {
-    unsigned old;
-    explicit TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" GMemoryHeap* DAT_143275ae0;  // allocator object, vslot 0x50 = allocate(size, align)
 extern "C" char* DAT_14369b060;  // the manager singleton
@@ -155,7 +144,7 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUE
     manager->imageCreator = 0;
     manager->unk28 = 0;
     manager->unk30 = 0;
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
 
     char* mapper = g_pBSScaleformAllocatorPaged;
     if (!mapper) {

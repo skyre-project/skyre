@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1401ecdc0_idPtr) == 0x8, "Struct_1401ecdc0_idPtr lay
 // tag 0x65. Returns false on a truncated/oversized entry, true otherwise.
 bool TESModelTextureSwap::UnpackTextureSwapChunkData(unsigned* data /* src: GUESS (medium) */, unsigned blobSize /* src: GUESS (high) */, unsigned version /* src: GUESS (medium) */) {
     SKD_FN(1401ecdc0);
-    TagScopeP tag(0x65);  // src: GUESS (low) (allocation tag scope for the parse)
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) (allocation tag scope for the parse)
     if (data && blobSize > 4) {
         unsigned count = *data;  // src: GUESS (high) (leading u32 record count)
         unsigned* cursor = data + 1;  // src: GUESS (medium)

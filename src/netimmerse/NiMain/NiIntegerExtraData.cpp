@@ -1,5 +1,7 @@
 // NiIntegerExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiIntegerExtraData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include <stdint.h>
@@ -9,7 +11,6 @@
 #include "types/NiIntegerExtraData.h"
 #include "types/NiCloningProcess.h"
 #include "types/BSDecalPlacementVectorExtraData.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -24,21 +25,10 @@ struct Struct_140f12100_self {
 };
 static_assert(sizeof(Struct_140f12100_self) == 0x20, "Struct_140f12100_self layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4da08[];
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiIntegerExtraData_140f11ff0 {
     void* vftable;
@@ -62,14 +52,6 @@ struct NiIntegerExtraData_140f11ff0 {
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // 140ef9a70
 namespace {
-struct TagScope_140f12200 {
-    unsigned old;
-    TagScope_140f12200(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f12200() { tls_memContext = old; }
-};
 struct Obj {
     void* vt;
     char base[0x10];
@@ -88,23 +70,13 @@ struct Obj {
 }
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a4da08[];
-namespace {
-struct TagScope_140f122c0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f122c0(unsigned* slotPtr /* src: GUESS (high) */, unsigned tagValue /* src: GUESS (high) */)
-        : slot(slotPtr), old(*slotPtr) { *slotPtr = tagValue; }
-    ~TagScope_140f122c0() { *slot = old; }
-};
-}
-
 // sub_140f11ff0  name: NiIntegerExtraData::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // NiIntegerExtraData::CreateClone
 NiObject* NiIntegerExtraData::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f11ff0);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)kCloning;
     NiIntegerExtraData* self = this;
-    TagScope scope(0x3e);  // src: GUESS (medium) (RAII tag save/restore around allocation)
+    AutoMemContext scope(MC_GB_EXTRADATA);  // src: GUESS (medium) (RAII tag save/restore around allocation)
     NiIntegerExtraData_140f11ff0* clone = new NiIntegerExtraData_140f11ff0();  // src: GUESS (medium) (new object being cloned into)
     NiExtraData_CopyMembers(self, (NiExtraData*)clone, cloningProcess);
     // source value sits at struct offset 0x18 (the 'value' member)
@@ -169,7 +141,7 @@ unsigned int NiIntegerExtraData::CopyMembers(BSDecalPlacementVectorExtraData* pD
 // static
 void* NiIntegerExtraData::Create() {
     SKD_FN(140f12200);
-    TagScope_140f12200 t(0x3e);
+    AutoMemContext t(MC_GB_EXTRADATA);
     return new Obj;
 }
 
@@ -178,10 +150,8 @@ void* NiIntegerExtraData::Create() {
 // static
 void* NiIntegerExtraData::Create_140f122c0() {
     SKD_FN(140f122c0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
     // Tag 0x3E marks the allocation scope for the memory manager.
-    TagScope_140f122c0 tag((unsigned*)&tls->memContext, 0x3E);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_EXTRADATA);  // src: GUESS (medium)
     NiIntegerExtraData* extraData = (NiIntegerExtraData*)MemoryManager::Instance().Allocate(0x20ULL, 0u, false);  // src: GUESS (high)
     NiIntegerExtraData* result;  // src: GUESS (medium)
     if (extraData) {

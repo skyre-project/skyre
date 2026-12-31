@@ -51,7 +51,7 @@ extern "C" bool sub_140765930(s64* self, unsigned idx, long long* out) {
     BSTArrayBase_InitialReserve(&hdr, &allocFunctor, 2, 8);
     BSAnimationGraphManager* container = (BSAnimationGraphManager*)(*self);  // src: GUESS (medium) (object whose lock and array are used)
     if (container) {
-        TagScope tagScope(0x3a);  // src: GUESS (low) (debug tag for the locked section)
+        AutoMemContext tagScope(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) (debug tag for the locked section)
         SpinG lock((char*)&container->updateLock);  // src: GUESS (medium) (spin lock at +0xa0)
         for (unsigned i = 0; i < (unsigned int)(int32_t)container->graphs.size; ++i) {
             char* slotBase = (char*)&container->graphs.data;  // src: GUESS (medium) (inline or heap array base)

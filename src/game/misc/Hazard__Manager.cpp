@@ -1,5 +1,6 @@
 // Hazard__Manager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Hazard__Manager.h
+#include "mem_context.h"
 #include "types/Hazard__Manager.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -11,8 +12,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-}
 namespace {
 // Struct_1407ed000_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed000_hdr {
@@ -29,16 +28,7 @@ extern "C" unsigned int* BSPointerHandleManager_TESObjectREFR_CreateHandle(void*
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* alloc, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
 extern "C" int DAT_14219e55c;
 extern "C" char DAT_1417e16e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Functor {
     void* vtbl;
     void* arr;
@@ -125,7 +115,7 @@ struct HandleRef {
 void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object whose id is resolved */) {
     SKD_FN(1407ed000);
     Hazard__Manager* self = this;
-    TagScope tag(0x5e);  // src: GUESS (medium) -- alloc-tag scope guard
+    AutoMemContext tag(MC_GAME_HAZARD);  // src: GUESS (medium) -- alloc-tag scope guard
     if (!key) return;
     int id;  // src: GUESS (medium) -- resolved unique id
     if (!(key->_refCount & 0x3ff)) {

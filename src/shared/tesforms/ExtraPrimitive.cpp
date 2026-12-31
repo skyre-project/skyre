@@ -55,7 +55,7 @@ ExtraPrimitive* ExtraPrimitive::DeletingDtor(unsigned int freeFlag /* src: GUESS
 void ExtraPrimitive::Destruct_14016d700(BGSPrimitiveBox* val /* src: GUESS (medium) */) {
     SKD_FN(14016d700);
     ExtraDataList* self = (ExtraDataList*)this;
-    TagScope tag(0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     ListLock lk((char*)&self->_lock);  // src: GUESS (medium)
     if (val) {
         E_14016d700* e = new E_14016d700((long long)val);  // src: GUESS (medium)

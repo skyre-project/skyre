@@ -1,6 +1,7 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
 // Part 20: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
+#include "mem_context.h"
 #include "types/BSExtraData.h"
 #include "types/BaseExtraList.h"
 #include "extra_list_compare_helpers.h"
@@ -352,15 +353,6 @@ static_assert(sizeof(Struct_140165ad0_found) == 0x20, "Struct_140165ad0_found la
 extern "C" void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(char* self, unsigned* a, int b, Opaque_14017f180_callbackArg* c);
 // 140ce3520
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_140165ad0 {
-    unsigned old;
-    TagScope_140165ad0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140165ad0() { tls_memContext = old; }
-};
-}
-namespace {
 // Struct_1401664d0_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401664d0_handleObj {
     unsigned char _pad_0[0x20];
@@ -451,14 +443,6 @@ extern "C" void ExtraDataList_RemoveExtraDataIfPresent(void* self);  // 14016df1
 extern "C" bool DialogueItem_FirstResponse(DialogueItem* v);  // 1405ec750
 extern "C" void sub_140186f70(void* node, void* v);
 namespace {
-struct TagScope_14016ddf0 {
-    unsigned old;
-    TagScope_14016ddf0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14016ddf0() { tls_memContext = old; }
-};
 struct AutoLock {
     void* p;
     explicit AutoLock(void* l) : p(l) { BSReadWriteLock_LockForWrite(l); }
@@ -516,14 +500,6 @@ struct Struct_1401734d0_rec {
 static_assert(sizeof(Struct_1401734d0_rec) == 0x20, "Struct_1401734d0_rec layout");
 }
 // module TLS +0x768
-namespace {
-struct TagScope_1401736d0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1401736d0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope_1401736d0() { *slot = old; }
-};
-}
 extern "C" long long* ExtraDataList_dtor_c6f30(long long* list, unsigned flags) noexcept;  // 1401c6f30
 
 // sub_140157480  name: ExtraDataList::IsCopyableExtra  // src: FO4_PDB (order: between 140157470 and 14015b040; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 280, here 254)
@@ -611,7 +587,7 @@ bool ExtraDataList::CompareListForContainer(void* b__p, char ignore21) {
 // param 3 is the load context (vcall +0x150 = "skip reference data?").
 void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
     SKD_FN(14015b040);
-    TagScope tagScope(0x61);
+    AutoMemContext tagScope(MC_GAME_EXTRADATA);
     int tag = file->GetCurrentSubRecordType();
     switch (tag) {
     case 0x4d4e5458: {  // 'XTNM'
@@ -1039,7 +1015,7 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
                     TESRegionList_Add(regions, rg);
             }
             {
-                TagScope tag2(0x61);
+                AutoMemContext tag2(MC_GAME_EXTRADATA);
                 WLock lk((char*)&this->_lock._writerThread);
                 char* x = (char*)BaseExtraList_GetExtraByType(((char*)this), 4);
                 if (regions == 0) {
@@ -1342,7 +1318,7 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
             file->ReadData((void*)&v, 4);
             if (SW((char*)file)) v = BSWAP(v);
             unsigned id = v;
-            TagScope tag2(0x61);
+            AutoMemContext tag2(MC_GAME_EXTRADATA);
             char* x = (char*)BaseExtraList_GetExtraByType(((char*)this), 0x62);
             if (x == 0) {
                 ExtraReflectorRefs* m = (ExtraReflectorRefs*)MMAlloc(0x28);
@@ -1619,7 +1595,7 @@ void* ExtraDataList::GetLastFinishedSequence() {
 void ExtraDataList::RemoveEnableStateChild(unsigned* requestFlags /* src: GUESS (low) */) {
     SKD_FN(140165ad0);
     ExtraDataList* self /* src: GUESS (high) */ = this;
-    TagScope_140165ad0 tag(0x61);  // src: GUESS (medium) (scope tag value 0x61 set for the duration)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium) (scope tag value 0x61 set for the duration)
     BSReadWriteLock_LockForWrite(&self->_lock);
     if (*requestFlags) {
         Struct_140165ad0_found* found = (Struct_140165ad0_found*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x37);  // src: GUESS (medium)
@@ -1640,8 +1616,7 @@ void ExtraDataList::RemoveEnableStateChild(unsigned* requestFlags /* src: GUESS 
 void ExtraDataList::RemoveDroppedItem(long long handleRef /* src: GUESS (low) */) {
     SKD_FN(1401664d0);
     ExtraDataList* self /* src: GUESS (medium) */ = this;
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagField = &tlsSlots[g_tls_index]->memContext;  // src: GUESS (low)
+    unsigned* tagField = &tls_memContext;  // src: GUESS (low)
     TagScope_1401664d0 tagGuard(tagField);  // src: GUESS (low)
     LockGuard lockGuard;  // src: GUESS (low)
     lockGuard.l = (char*)&self->_lock;
@@ -1685,7 +1660,7 @@ int* ExtraDataList::GetLinkedPlaneRef(int* out /* src: GUESS (high) */, int inde
 unsigned long long ExtraDataList::SetLinkedPlaneRef(int* value /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
     SKD_FN(14016af70);
     long long refr /* src: GUESS (medium) */ = (long long)this;
-    TagScope_14016af70 tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));
+    TagScope_14016af70 tag((int*)&tls_memContext);
     ExtraOcclusionPlaneRefData* slot = (ExtraOcclusionPlaneRefData*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)((void*)refr, 0x72);  // src: GUESS (medium)
     if ((!slot || !slot->data) && *value) {
         Struct_14016af70_block* block = (Struct_14016af70_block*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
@@ -1765,7 +1740,7 @@ bool ExtraDataList::GetRoomIsLinked(unsigned int* key /* src: GUESS (medium) */)
 void ExtraDataList::SetExtraSayToTopicDialogueItem(DialogueItem* extraValue /* src: GUESS (medium) */) {
     SKD_FN(14016ddf0);
     ExtraDataList* self = this;
-    TagScope_14016ddf0 tag(0x61);  // src: GUESS (high)  // alloc tag 0x61 for the duration of the set
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (high)  // alloc tag 0x61 for the duration of the set
     AutoLock lock((char*)&self->_lock);  // src: GUESS (high)  // list lock
     if (extraValue == 0) {
         ExtraDataList_RemoveExtraDataIfPresent(self);
@@ -1893,7 +1868,7 @@ bool ExtraDataList::GetGIDBuffer(u64* outQword /* src: GUESS (medium) */, unsign
 unsigned int ExtraDataList::SetAddGrassTask(QueuedFile* newRef /* src: GUESS (medium) */) {
     SKD_FN(1401736d0);
     ExtraDataList* obj /* src: GUESS (medium) */ = this;
-    TagScope_1401736d0 ts(0x22);  // src: GUESS (medium)
+    AutoMemContext ts(MC_RENDER_GRASS);  // src: GUESS (medium)
     char* lockPtr = (char*)&obj->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lockPtr);
     ExtraCellGrassData* entry = (ExtraCellGrassData*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(obj, 0xA7);  // src: GUESS (low)
@@ -1917,7 +1892,7 @@ unsigned int ExtraDataList::SetAddGrassTask(QueuedFile* newRef /* src: GUESS (me
     }
     if (lockPtr)
         BSReadWriteLock_UnlockForWrite(lockPtr);
-    return ts.old;
+    return ts.iOldMemContext;
 }
 
 // sub_1401c6f30  name: ExtraDataList::~ExtraDataList  // src: GUESS (confidence: medium) (recursively unlinks and destroys nested list nodes; bit-0 frees header; InventoryEntryData callers)

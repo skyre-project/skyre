@@ -3,6 +3,7 @@
 // pre-update the ragdoll controllers in list a3, step the penetration utils in list a2 up to DAT_1420d1798
 // seconds in DAT_1420d1748 slices, re-sync the world's entity lists, then post-update list a3.
 // The owner object's lock at (*(owner+0x430))+0xc598 (owner = vfunc +0x140) is held across the body.
+#include "mem_context.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpWorld.h"
 #include "types/bhkMemorySystem.h"
@@ -53,7 +54,6 @@ struct Struct_14104f260_record {
 static_assert(sizeof(Struct_14104f260_record) == 0x30, "Struct_14104f260_record layout");
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void bhkCharacterController_SetWorld(long long* self, bhkWorld* x);  // 141064570
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
@@ -78,8 +78,7 @@ extern "C" char DAT_143336690[];
 extern "C" char DAT_14325a844[];
 
 extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_14104f260_penetrationUtils* penetrationUtils /* src: GUESS (medium) */, Struct_14104f260_penetrationUtils* ragdollControllers /* src: GUESS (medium) */) {
-    unsigned savedAllocTag = tls_memContext;  // src: GUESS (high) restored at end
-    tls_memContext = 0x2f;
+    AutoMemContext tag(MC_HAVOK_SYSTEM);
     hkpWorld* havokWorld = world->GetWorld1();  // src: GUESS (medium) hkpWorld from GetWorld1
     if (havokWorld) {
         for (unsigned controllerIdx = 0; controllerIdx < ragdollControllers->ragdollCount; ++controllerIdx)
@@ -143,5 +142,4 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
                 BSReadWriteLock_UnlockForWrite(ownerLock + 0xc598);
         }
     }
-    tls_memContext = savedAllocTag;
 }

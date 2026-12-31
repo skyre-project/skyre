@@ -1,6 +1,8 @@
 // BaseExtraList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BaseExtraList.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with BaseExtraList.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -104,18 +106,6 @@ extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" void ExtraDataList_RemoveExtra(BaseExtraList* self, void* a, bool b);  // 14017fa30
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-namespace {
-struct TagScope_140163a10 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140163a10() {
-        slot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = 0x61;
-    }
-    ~TagScope_140163a10() { *slot = old; }
-};
-}
 extern "C" void* ExtraFriendHits_GetHitCount(Struct_140185180* p);  // 140185260
 namespace {
 // Struct_140164a40_out: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -338,7 +328,7 @@ BSExtraData* BaseExtraList::GetComponentByTypeId(int id) {
 // Sets TLS tag 0x61, takes lock at self+0x18, looks up/creates an ExtraFromAlias entry for self (a2/a3 attach), releases lock, restores tag.
 long long BaseExtraList::SetFromAlias(TESQuest* alias /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140163a10);
-    TagScope_140163a10 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     char* lock = (char*)&((ExtraDataList*)this)->_lock;  // src: GUESS (high)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     long long* found = (long long*)this->GetExtraByType(0x95);  // src: GUESS (medium)

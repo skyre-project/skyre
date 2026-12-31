@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::VMInitThread::ThreadProc  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSThread; 4 of 4 other functions with a known name in this slot have it)
 // sub_1406641f0: TLS tag-scope wrapper; lazy-inits a singleton, dispatches, restores tag, returns 0.
+#include "mem_context.h"
 #include "types/SkyrimVM.h"
 #include "types/MemoryManager.h"
 #include "types/BSThread.h"
@@ -28,9 +29,8 @@ struct TagScope {
 
 extern "C" __int64 sub_1406641f0(_A0xd351a927__MInitThread* self /* src: GUESS (medium) */) {
     EmptyFunction_e4240(self, 3);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     // per-thread slot for the tag value, indexed by DAT_14369a278
-    int* tagSlot = (int*)(((char**)tlsBase)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot);  // src: GUESS (medium)
     if (GameVM_pInstance == 0)
         GameVM_pInstance = BSTSingletonSDMOpStaticBuffer_GameVM_QBuffer_cBuffer.Construct();

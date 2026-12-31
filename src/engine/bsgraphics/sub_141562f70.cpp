@@ -1,6 +1,7 @@
 // name: BSGraphics::QueueCommandNode  // src: GUESS (confidence: low) (allocates 0x18-byte node, spin-locks list at +4, appends to tail, sets TLS state 0x1C and restores i)
 // Pushes a 0x18-byte {next=NULL,a4,a3} node onto a spin-locked list at *a2 while holding a TLS state word at +0x768 (restored on exit).
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -42,19 +43,17 @@ extern "C" unsigned int DAT_14369a278;
 
 namespace {
 struct TlsRestore {
-    unsigned int* p;
-    unsigned int v;
+    unsigned* p;
+    unsigned v;
     ~TlsRestore() { *p = v; }
 };
 }
 
 extern "C" unsigned int sub_141562f70(Struct_141562f70_list* list /* src: GUESS (low) */, Struct_141562f70_listHead* listHead /* src: GUESS (medium) */, int nodeTag /* src: GUESS (low) */, u64 payload /* src: GUESS (medium) */) {
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
-    unsigned int* tlsState = &tlsBlock[tlsSlot]->memContext;  // src: GUESS (medium)
+    unsigned int* tlsState = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedState = *tlsState;  // src: GUESS (medium)
     TlsRestore restore = {tlsState, savedState};  // src: GUESS (low)
-    *tlsState = 0x1C;
+    *tlsState = MC_RENDER_SHADER;
     Struct_141562f70_node* node = (Struct_141562f70_node*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (node) {
         node->next = 0;

@@ -1,4 +1,6 @@
 // name: ReleaseInnerRefChain  // src: GUESS (confidence: low) (reads self+0x10, walks owner chain via sub_140b9ddf0, drops refcount with interlocked decrement and )
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -28,11 +30,11 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long long hkpCharacterProxy_getShapePhantom(void* a);  // 140b9ddf0
 
 extern "C" unsigned int sub_1410dedd0(Struct_1410dedd0_self* self /* src: GUESS (medium) */) {
-    unsigned* tlsTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag;  // src: GUESS (high)
     try {
         savedTag = *tlsTag;
-        *tlsTag = 0x36;
+        *tlsTag = MC_HAVOK_CONTROLLER;
         Opaque_1410dedd0_innerRef* innerRef = (Opaque_1410dedd0_innerRef*)self->innerRef;  // src: GUESS (medium)
         if (innerRef) {
             Struct_1410dedd0_owner* owner = (Struct_1410dedd0_owner*)(hkpCharacterProxy_getShapePhantom(innerRef));  // src: GUESS (medium)

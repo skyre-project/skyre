@@ -1,5 +1,6 @@
 // NiStringPalette: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStringPalette.h
+#include "mem_context.h"
 #include "types/NiStream.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStringPalette.h"
@@ -127,7 +128,7 @@ NiStringPalette* NiStringPalette::DeletingDtor(unsigned int deleteFlags /* src: 
 // static
 NiStringPalette* NiStringPalette::Create() {
     SKD_FN(140f885a0);
-    int* slot = (int*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+    int* slot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(slot);  // src: GUESS (low)
     void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {

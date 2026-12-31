@@ -1,6 +1,7 @@
 // BSMultiIndexTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMultiIndexTriShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSMultiIndexTriShape.cpp.
+#include "mem_context.h"
 #include "types/BSTriShape.h"
 #include <windows.h>
 #include <intrin.h>
@@ -49,18 +50,7 @@ extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" int DAT_14331c600;
 extern "C" unsigned char DAT_1420cedf4;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct CloneMap1 {
     int pad0;
@@ -144,7 +134,7 @@ struct MultiIndexTriShape : BaseTriShape {
         *(uint64_t*)((char*)this + 0x1bc) = 0;
         *(uint64_t*)((char*)this + 0x1c4) = 0;
 
-        TagScope tag(0x26);
+        AutoMemContext tag(MC_RENDER_MULTIINDEX);
         CloningProcess cp;
         src->CopyMembers((BSTriShape*)this, (NiCloningProcess*)&cp);
 

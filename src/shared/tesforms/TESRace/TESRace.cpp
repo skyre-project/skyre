@@ -1,5 +1,6 @@
 // TESRace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRace.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/TESRace__FaceRelatedData.h"
 #include "types/BGSKeywordForm.h"
@@ -967,7 +968,6 @@ static_assert(sizeof(Struct_1403e7d10_nodeOut) == 0x8, "Struct_1403e7d10_nodeOut
 }
 struct NPC;
 struct ScrapArray;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" const char* DAT_1418beda0;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" void* DAT_14219e5e0;
@@ -1010,19 +1010,6 @@ namespace {
 __forceinline void* MMAlloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
-
-struct TagGuard {
-    unsigned* slot;
-    unsigned oldVal;
-    __forceinline TagGuard(unsigned tag) {
-        slot = &tls_memContext;
-        oldVal = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagGuard() {
-        *slot = oldVal;
-    }
-};
 
 struct FixedStringTemp {
     char* data;
@@ -2155,7 +2142,7 @@ unsigned int TESRace::CreateHead(void* nodeOut__p, TESNPC* npc /* src: GUESS (lo
         return (bool)(false);
     }
 
-    TagGuard tagGuard(0x51);
+    AutoMemContext tagGuard(MC_FG_SYSTEM);
 
     BSFaceGenAnimationData* animDataMem = (BSFaceGenAnimationData*)MMAlloc(0x230);  // src: GUESS (low)
     Struct_1403e7d10_animData* animData = (Struct_1403e7d10_animData*)(animDataMem ? animDataMem->Construct() : nullptr);  // src: GUESS (medium)

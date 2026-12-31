@@ -1,5 +1,6 @@
 // RegSettingCollection: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RegSettingCollection.h
+#include "mem_context.h"
 #include "types/Struct_140fc2530.h"
 #include "types/RegSettingCollection.h"
 #include <windows.h>
@@ -26,20 +27,7 @@ extern "C" int Setting_DataSize(Setting* self);  // 140fc2530
 extern "C" int Setting_DataType(const void* name);  // 140fc25d0
 extern "C" __declspec(dllimport) int strcpy_s(char*, size_t, const char*);
 extern "C" Setting* Setting_assign(void* self, const char* value);  // 140fc2390
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = 0x66;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 // sub_140ffb0a0: classify sub_140fc25d0(a1->[0x10]) -> 0:3, 6:1, other:4
 namespace {
 // Struct_140ffb0a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -174,7 +162,7 @@ bool RegSettingCollection::Open() {
 // sub_140662f00: tag-scoped string copy into a1+8, then vtable-driven validate/commit/finish; returns the validate result.
 long long RegSettingCollection::LoadSubKey(const char* srcKey /* src: GUESS (medium) */) {
     SKD_FN(140662f00);
-    TagScope ts;  // src: GUESS (low) (RAII tag scope guard)
+    AutoMemContext ts(MC_GAME_SETTINGS);  // src: GUESS (low) (RAII tag scope guard)
     if (srcKey) {
         char* keyDst = this->subKey;  // src: GUESS (medium)
         if (srcKey != keyDst)

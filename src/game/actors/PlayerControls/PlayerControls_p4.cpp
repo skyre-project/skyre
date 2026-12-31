@@ -1,5 +1,6 @@
 // PlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerControls.h
+#include "mem_context.h"
 #include "types/INISettingCollection.h"
 #include "types/HeldStateHandler.h"
 #include "types/PlayerControls.h"
@@ -219,11 +220,6 @@ extern "C" char vtbl_1419354e8[];
 extern "C" char vtbl_141935528[];
 extern "C" char vtbl_141935568[];
 namespace {
-struct TagScope_1407b0920 {
-    unsigned old;
-    __forceinline TagScope_1407b0920(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    __forceinline ~TagScope_1407b0920() { tls_memContext = old; }
-};
 
 struct MMBase {
     static __forceinline void* operator new(size_t sz) {
@@ -734,7 +730,7 @@ void PlayerControls::HandleMovementInput() {
 // each with sub_1407af240 under TLS alloc tag 0x59.
 void PlayerControls::RegisterHandlers() {
     SKD_FN(1407b0920);
-    TagScope_1407b0920 tg(0x59);
+    AutoMemContext tg(MC_GAME_SYSTEM);
 
     *(void**)&this->movementHandler = new HMovement();
     *(void**)&this->lookHandler = new HLook();

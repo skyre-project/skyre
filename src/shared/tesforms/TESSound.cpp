@@ -80,7 +80,7 @@ bool TESSound::Load(TESFile* mod) {
                 this->LoadObjectBound(mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                TagScope scope(0x65);  // src: GUESS (medium) (alloc tag scope for scrap buffer)
+                AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium) (alloc tag scope for scrap buffer)
                 ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) (scratch buffer for EDID text)
                 Opaque_140388640_p* p = (Opaque_140388640_p*)buf.p;  // src: GUESS (medium) (editor ID string pointer)
                 mod->ReadData(p, 0x200);

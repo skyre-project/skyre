@@ -1,5 +1,6 @@
 // name: BShkbAnimationGraph::ResetPhysicsWorld  // src: GUESS (confidence: low) (under allocation tag 0x3A resets the attached object by a virtual call; returns whether there is a behaviour graph)
 // sub_140bcecb0 -- (TLS tag 0x3a scope) flush/reset attached object via virtual call; returns whether a target exists.
+#include "mem_context.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/BShkbAnimationGraph.h"
 
@@ -33,16 +34,7 @@ struct Struct_140bcecb0_p {
 static_assert(sizeof(Struct_140bcecb0_p) == 0x18, "Struct_140bcecb0_p layout");
 }
 extern "C" void hkbContext_ctor(void*, void*, void*, void*, void*);  // 140acae30
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned saved;
-    __forceinline TagScope(unsigned t) {
-        saved = tls_memContext;
-        tls_memContext = t;
-    }
-    __forceinline ~TagScope() { tls_memContext = saved; }
-};
 // sub_140acae30 initialises a 0x50-byte record (stores up to +0x48: owner, 5 zero qwords, a byte at +0x30, a3/a4/a5
 // at +0x38/+0x40/+0x48); a 32-byte local let it overwrite the saved registers and return address.
 struct Loc {
@@ -55,7 +47,7 @@ struct Loc {
 static_assert(sizeof(Loc) == 0x50, "Loc is 0x50 bytes");
 }
 extern "C" bool sub_140bcecb0(BShkbAnimationGraph* self) {
-    TagScope scope(0x3a);
+    AutoMemContext scope(MC_HAVOK_BEHAVIOR);
     bool r = false;
     if (self->behaviorGraph != nullptr) {
         *(char*)&self->numAnimBones = 1;

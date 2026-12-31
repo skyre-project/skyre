@@ -8,6 +8,7 @@
 // (copy the fallback string). The buffer is regrown (sub_140cddf40/sub_140cddfd0, swap into *buf) when the needed
 // size exceeds bufCap. When DAT_1420795e0 is set, a "<ID=%08X>" prefix (13 chars) is prepended. Retail returns nothing
 // meaningful (eax = the restored alloc-tag word); the result is in *buf. Requested by hosts2.
+#include "mem_context.h"
 #include "types/LocalizedStringTable.h"
 #include "types/BSResource__Stream.h"
 #include <intrin.h>
@@ -39,19 +40,8 @@ extern "C" char DAT_1417ffd30[];  // "%s%08X%c%s"
 extern "C" char DAT_1417ff830[];  // "<ID="
 extern "C" char DAT_141b58020[];  // ""
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
 struct Lock {
     unsigned tid;
     volatile long count;
@@ -91,7 +81,7 @@ __forceinline void Grow(char** buf, unsigned n) {
 }
 
 extern "C" void sub_140211980(LocalizedStringTable* table /* src: GUESS (high) */, unsigned id /* src: GUESS (high) */, void** buf /* src: GUESS (high) */, unsigned bufCap /* src: GUESS (high) */) {
-    TagScope tag(0x64);
+    AutoMemContext tag(MC_GAME_MASTERFILE);
     if (!id) {
         if (1 > bufCap) Grow((char**)buf, 1);
         *(char*)*buf = 0;

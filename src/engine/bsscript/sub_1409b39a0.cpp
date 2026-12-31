@@ -1,6 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::AddEventSubscription  // src: GUESS (confidence: low) (locks self+0xa0, allocates a refcounted 0x18-byte record, inserts it into a node list, then releases)
 // sub_1409b39a0: TLS-tagged lock-guarded factory/insert of a 0x18-byte refcounted record, with lock release.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
@@ -87,8 +87,7 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
                                   int flags /* src: GUESS (low) */,
                                   Opaque_1409b39a0_srcA* srcA /* src: GUESS (low) */,
                                   Opaque_1409b39a0_srcB* srcB /* src: GUESS (low) */) {
-    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope ts((unsigned*)&threadBlock->memContext);
+    TagScope ts((unsigned*)&tls_memContext);
     Struct_1409b39a0_lock* lock = (Struct_1409b39a0_lock*)&self->unk0A0;
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     Opaque_1409b39a0_node* node = nullptr;  // src: GUESS (low)

@@ -2,6 +2,7 @@
 // sub_14104b780 -- one-time Havok/bhk system init (under alloc tag 0x30), skipped when DAT_14325ba68 is set:
 // builds the Havok memory system in static storage, initialises the base system, registers the
 // bhk* NiObject factories, then constructs three further singletons in static storage on demand.
+#include "mem_context.h"
 #include <windows.h>
 #include <stddef.h>
 #include "types/Struct_140bcb290.h"
@@ -9,7 +10,6 @@
 #include "types/bhkMemorySystem.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned char DAT_14325ba68;  // "already initialised / disabled" flag
 extern "C" unsigned int DAT_1420d1774;  // memory-system config value
@@ -94,14 +94,6 @@ extern "C" void sub_14109de30();
 extern "C" void bhkPoseArray_Create_c3310();  // 1410c3310
 
 namespace {
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct Cfg {
     unsigned int v;
 };
@@ -122,7 +114,7 @@ typedef void (*TickFn)(void*);
 }
 
 extern "C" void sub_14104b780() {
-    TagScope tag(0x30);
+    AutoMemContext tag(MC_HAVOK_WORLD);
     if (!hkBaseSystemIsInitialized) {
         Cfg cfg;
         sub_140abfa70(&cfg, DAT_1420d1774);

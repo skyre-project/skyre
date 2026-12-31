@@ -1,5 +1,6 @@
 // name: BGSImpactManager::ResizeAndInit  // src: GUESS (confidence: medium) (folder BGSImpactManager; resizes 0x20-stride array)
 // Resizes and initializes the 0x20-stride array under lock and TLS tag 7 if not yet initialized.
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -19,7 +20,6 @@ struct Struct_1406436a0_self {
 static_assert(sizeof(Struct_1406436a0_self) == 0x30, "Struct_1406436a0_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
@@ -47,22 +47,13 @@ struct LockGuard {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }  // namespace
 
 // Offsets 0x8/0x10 hold capacity/size, 0x18 the lock, 0x28 the init flag; not all are in the header.
 extern "C" void sub_1406436a0(Struct_1406436a0_self* self /* src: GUESS (high) */, unsigned int wantCount /* src: GUESS (medium) */) {
     LockGuard lockGuard((unsigned*)&self->lock);  // src: GUESS (medium)
     if (!self->isInitialized) {
-        TagScope tagScope(7);  // src: GUESS (medium)
+        AutoMemContext tagScope(MC_DEBUG_DATA);  // src: GUESS (medium)
         if (wantCount != 0) {
             unsigned int curSize = self->count;  // src: GUESS (medium)
             if (wantCount != curSize) {

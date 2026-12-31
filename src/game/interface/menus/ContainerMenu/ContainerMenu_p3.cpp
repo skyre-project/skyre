@@ -1,6 +1,8 @@
 // ContainerMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ContainerMenu.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ContainerMenu.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ContainerItemEntry.h"
 #include "types/Struct_140926900.h"
 #include "types/UIMessageQueue.h"
@@ -60,15 +62,6 @@ struct MemoryManager;
 extern "C" float TESObjectREFR_GetHealth(TESObjectREFR* self);
 extern "C" char Menu_AddListEntry(void* a, void* b, void* c);
 // 140904df0
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1409116b0  name: ContainerMenu::ItemTransfer  // src: EXE (FxDelegate callback "ItemTransfer" registered by sub_140910e90, vtable slot of that class)
 // sub_1409116b0: resolves a per-actor target via sub_1409120d0 and dispatches to sub_140905930 or sub_1401b47f0.
 // static
@@ -126,10 +119,7 @@ char ContainerMenu::AddDroppedItem(void* handle__p) {
         else
             ok = owner->GetPlayable();
         if (ok) {
-            unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-            char* teb = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-            char* tls = ((char**)teb)[(unsigned long long)tlsIndex];  // src: GUESS (low)
-            TagScope tagScope((unsigned*)(tls + 0x768), 0x46);  // src: GUESS (low)
+            AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (low)
             InventoryEntryData* allocMem = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
             BaseExtraList* entry = (BaseExtraList*)(allocMem ? (char*)InventoryEntryData_ctor(allocMem, owner, 1u) : 0);  // src: GUESS (medium)
             if (!*(void**)entry->data) {

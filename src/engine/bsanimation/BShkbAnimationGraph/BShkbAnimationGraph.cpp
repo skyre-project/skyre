@@ -1,5 +1,6 @@
 // BShkbAnimationGraph: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BShkbAnimationGraph.h
+#include "mem_context.h"
 #include "types/bhkSerializable.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -3156,7 +3157,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
 char BShkbAnimationGraph::DeactivateImpl() {
     SKD_FN(140bd2f20);
     Struct_140bcd150* self /* src: GUESS (medium) */ = (Struct_140bcd150*)this;
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagGuard tagRestore(tagSlot);  // restores the TLS tag on return (src: GUESS (low))
     if (self->unk208) {
         BShkbAnimationGraph_ResetRagdollState((BShkbAnimationGraph*)self);

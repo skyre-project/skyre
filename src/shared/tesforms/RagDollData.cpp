@@ -1,5 +1,6 @@
 // RagDollData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RagDollData.h
+#include "mem_context.h"
 #include "types/RagDollData.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -194,16 +195,7 @@ extern "C" void ForceNoSyncRecursive(void* node, void* out);  // 14024c340
 extern "C" void BSFadeNode_SetFirstChildLocalRotation(NiObject* obj, void* arg);  // 14024c450
 extern "C" float DAT_14331c458[3];
 extern "C" char DAT_1420ced98[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct LockGuard {
     volatile long* p;
     __forceinline ~LockGuard() {
@@ -237,7 +229,7 @@ __forceinline char visitChildren(char* a2Arg, VisitFn fn) {
     typedef char (*GetFn)(void*, void*);
     if (((GetFn)(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*a2))->GetAnimationGraphManagerImpl)(&static_cast<IAnimationGraphManagerHolder&>(*a2), &obj)) {  // class: GUESS (confidence: medium) (read, not recorded)
         {
-            TagScope tag(0x3a);
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
             LockGuard g;
             BSAutoLock_BSSpinLock_ctor((void**)&g.p, (volatile unsigned long*)((Struct_14024b620_visitChildren_obj*)obj)->unkA0);
             unsigned r = 1;

@@ -68,7 +68,7 @@ bool TESGlobal::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                TagScope scope(0x65);  // src: GUESS (medium) (alloc tag scope for editor ID)
+                AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium) (alloc tag scope for editor ID)
                 ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) (scrap buffer for EDID data)
                 Opaque_1403409a0_editorIdBuf* editorIdBuf = (Opaque_1403409a0_editorIdBuf*)buf.p;  // src: GUESS (medium)
                 mod->ReadData(editorIdBuf, 0x200);

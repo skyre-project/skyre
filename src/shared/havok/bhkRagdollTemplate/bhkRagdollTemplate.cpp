@@ -1,5 +1,7 @@
 // bhkRagdollTemplate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollTemplate.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
@@ -59,29 +61,7 @@ static_assert(sizeof(Struct_14109dbb0_field18) == 0x18, "Struct_14109dbb0_field1
 extern "C" char DAT_14331d820[];
 extern "C" void* NiExtraData_SetName(NiExtraData* object /* src: GUESS (low) */, void* table /* src: GUESS (low) */);
 // 140ef9b50
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    __forceinline TagScope()
-        : slot((int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768)), old(*slot) {
-        *slot = 0x36;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
 // 140cde250
-namespace {
-struct TagScope_14109ded0 {
-    unsigned old;
-    __forceinline TagScope_14109ded0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_14109ded0() { tls_memContext = old; }
-};
-}
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);
 extern "C" void NiExtraData_dtor_f9b00(NiExtraData* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -274,7 +254,7 @@ bhkRagdollTemplate* bhkRagdollTemplate::DeletingDtor(unsigned int freeMemory /* 
 // static
 bhkRagdollTemplate* bhkRagdollTemplate::Create_14109dbb0() {
     SKD_FN(14109dbb0);
-    TagScope g;  // src: GUESS (low)
+    AutoMemContext g(MC_HAVOK_CONTROLLER);  // src: GUESS (low)
     bhkRagdollTemplate* object;  // src: GUESS (medium)
     bhkRagdollTemplate* obj = (bhkRagdollTemplate*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (obj) {
@@ -300,7 +280,7 @@ bhkRagdollTemplate* bhkRagdollTemplate::Create_14109dbb0() {
 // static
 void* bhkRagdollTemplate::Create_14109ded0() {
     SKD_FN(14109ded0);
-    TagScope_14109ded0 tag(0x36);
+    AutoMemContext tag(MC_HAVOK_CONTROLLER);
     RagdollTemplate* p = new RagdollTemplate;
     ((void* (*)(NiExtraData* self, void* name))NiExtraData_SetName)((NiExtraData*)p, g_EmptyFS);
     return p;

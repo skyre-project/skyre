@@ -76,7 +76,6 @@ __forceinline const ModuleTlsBlock* ModuleTls() {
     return static_cast<const ModuleTlsBlock*>(((void**)__readgsqword(0x58))[_tls_index]);
 }
 
-const unsigned int kAllocationTag = 0x6A;
 const unsigned int kDeleted = 0x20;  // TESForm::formFlags
 const unsigned int kDisabled = 0x800;
 const unsigned int kReflectedByWater = 0x10000000;
@@ -139,7 +138,7 @@ __forceinline void MoveFromOldCell(TESObjectCELL* cell, TESObjectREFR* reference
 }
 
 __forceinline void AddPathReference(TESObjectCELL* cell, unsigned int handle) {
-    const game::AllocationTag tag(kAllocationTag);
+    const AutoMemContext tag(MC_GAME_CELL);
     refhandle::ReferencePointer reference;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &reference.object);
     const unsigned int kLoading = 2;
@@ -216,7 +215,7 @@ __forceinline void Update3D(TESObjectCELL* cell, TESObjectREFR* reference, bool 
 
 __forceinline void AddLoadedActor(TESObjectCELL* cell, Actor* actor) {
     if (cell->loadedData && (cell->formFlags & kCellUnk2000)) {
-        const game::AllocationTag tag(kAllocationTag);
+        const AutoMemContext tag(MC_GAME_CELL);
         unsigned int handle;
         BSTArray_int_PushBackUnique(LoadedActors(cell), actor->GetHandle(&handle));
     }
@@ -252,7 +251,7 @@ __forceinline void AddToReflected(const TESObjectREFR* reference, unsigned int h
 // loaded, attaches its 3D or orders it to be loaded. An actor who leaves the loaded cells loses his 3D.
 void TESObjectCELL::AddReference(TESObjectREFR* reference, unsigned char unk3) {
     SKD_FN(1402d6f80);
-    const game::AllocationTag tag(kAllocationTag);
+    const AutoMemContext tag(MC_GAME_CELL);
     if (!reference || !reference->data.objectReference)
         return;
     unsigned int handle;

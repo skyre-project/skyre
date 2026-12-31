@@ -1,6 +1,7 @@
 // InventoryChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with InventoryChanges.cpp.
+#include "mem_context.h"
 #include "types/TESActionData.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryChanges__IItemChangeVisitor.h"
@@ -242,14 +243,6 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 namespace {
-struct TagScope_14022c310 {
-    unsigned old;
-    __forceinline TagScope_14022c310(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_14022c310() { tls_memContext = old; }
-};
 
 struct ChangeRec {
     void* a;
@@ -557,14 +550,6 @@ extern "C" void* DAT_143242650;
 extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
 namespace {
-struct TagScope_140231280 {
-    unsigned old;
-    __forceinline TagScope_140231280(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_140231280() { tls_memContext = old; }
-};
 
 __forceinline void* mmAlloc_140231280(unsigned long long n) {
     return MemoryManager::Instance().Allocate(n, 0, 0);
@@ -1208,7 +1193,7 @@ unsigned char InventoryChanges::HasItem_e0a10(TESBoundObject* key /* src: GUESS 
 //   through sub_140241aa0()/sub_1402411a0 when the owner is an actor (0x3e). TLS alloc-tag 0x62.
 void InventoryChanges::AddItem(TESForm* baseForm /* src: GUESS (high) */, void** extraList /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, TESObjectREFR* fromRef /* src: GUESS (low) */) {
     SKD_FN(14022c310);
-    TagScope_14022c310 tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     this->changed = true;
     int prevCount = 0;  // src: GUESS (medium)
     TESObjectREFR* owner = this->owner;
@@ -1933,7 +1918,7 @@ void InventoryChanges::SendItemChangeEvents(long long* sharedRef /* src: GUESS (
 //   (0x1A, 0x1F, 0x29 ammo-like, 0x2A) and notifies the actor. TLS alloc-tag 0x62.
 void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUESS (high) */, int count /* src: GUESS (high) */, Actor* actor /* src: GUESS (high) */, void** extraList /* src: GUESS (medium) */, unsigned char equipIndex /* src: GUESS (low) */, unsigned char setFlag /* src: GUESS (low) */, char checkFlag /* src: GUESS (low) */) {
     SKD_FN(140231280);
-    TagScope_140231280 tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     InventoryEntryData* newRec = 0;  // src: GUESS (medium)
 
     // ---- find the entry for baseForm ----
@@ -4586,7 +4571,7 @@ void* InventoryChanges::SaveGame(void* buf__p) {
 int* InventoryChanges::LoadGame(void* invChanges__p) {
     SKD_FN(14023eb70);
     Struct_14023eb70_invChanges* invChanges /* src: GUESS (medium) */ = (Struct_14023eb70_invChanges*)invChanges__p;  // src: GUESS (confidence: medium) (read off the code: this -> InventoryChanges)
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_14023eb70 tag(tagSlot, 0x62);  // src: GUESS (low)
     TESForm* savedOwner = BGSLoadFormData_GetForm((char*)&invChanges->formID);  // src: GUESS (low)
     int savedField40 = invChanges->changeFlags;  // src: GUESS (low)

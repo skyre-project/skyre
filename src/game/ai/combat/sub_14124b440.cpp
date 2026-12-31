@@ -1,5 +1,6 @@
 // name: BSNavmeshObstacleManager::ApplyObstacle  // src: GUESS (confidence: medium) (resets pools, builds 0xC0 undo record, cuts triangles on navmesh, flags and applies or reverts)
 // sub_14124b440: BSNavmeshObstacleManager obstacle cut / BSNavmeshObstacleUndoData builder
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -343,7 +344,6 @@ extern float DAT_1420d4d68;
 extern float DAT_1420d4d80;
 extern volatile long DAT_14331c620;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 char* BSTArrayBase_ctor(char* a);
 char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
@@ -377,18 +377,6 @@ __declspec(dllimport) void _invalid_parameter_noinfo(void);
 }
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 // Drops one reference; the last release calls the object's vtable slot 1 (destroy).
 __forceinline void ReleaseRef(volatile long* obj) {
@@ -401,7 +389,7 @@ __forceinline void ReleaseRef(volatile long* obj) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium) */, uint64_t navmesh /* src: GUESS (medium) */, volatile long** refSlot /* src: GUESS (medium) */, Opaque_1411e5ef0_ctxC* context /* src: GUESS (medium) */) {
     // TLS allocation tag 0x4C for the whole call; restored on return
-    TagScope tlsScope(0x4C);
+    AutoMemContext tlsScope(MC_NM_DATA);
 
     cutBuilder->navmesh = navmesh;
     volatile long* oldRef = (volatile long*)cutBuilder->obstacleData;
@@ -678,7 +666,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* cutBuilder /* src: GUESS (medium
 
     result = NavMesh_CreateTrianglesFromOpenEdges(cutBuilder);
     if (!result) {
-        TagScope innerTls(0x4C);
+        AutoMemContext innerTls(MC_NM_DATA);
         BSTArray_Resize_c0f60((void*)(cutBuilder->navmesh + 0x10), cutBuilder->undoData->originalVertexCount);
         uint32_t want = *(uint32_t*)&cutBuilder->undoData->originalTriangleCount;
         Struct_14124b440_nav* nav = (Struct_14124b440_nav*)cutBuilder->navmesh;

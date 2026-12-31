@@ -1,5 +1,6 @@
 // BGSImpactDataSet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSImpactDataSet.h
+#include "mem_context.h"
 #include "tls_block.h"
 #include "types/BGSImpactData.h"
 #include "types/Struct_14031e890.h"
@@ -59,15 +60,7 @@ extern "C" char DAT_141831938[];
 extern "C" char DAT_141831b18[];
 extern "C" char DAT_14207e260[];
 extern "C" void EmptyFunction_1f740();  // 14031f740
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() : saved(tls_memContext) { tls_memContext = 0x65; }
-    ~TagScope() { tls_memContext = saved; }
-};
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -85,13 +78,6 @@ struct TagScope_14031e3c0 {
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" long long sub_14031edf0(char* self, unsigned char slotIndex, long long* a3);
 extern "C" char* DAT_14219ded8;
-namespace {
-struct TagScope_14031e5f0 {
-    unsigned old;
-    __forceinline explicit TagScope_14031e5f0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    __forceinline ~TagScope_14031e5f0() { tls_memContext = old; }
-};
-}
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 typedef uint64_t u64;
 extern "C" unsigned int _tls_index;
@@ -200,7 +186,7 @@ BGSImpactDataSet* BGSImpactDataSet::Construct() {
 // sub_14031e300: TLS-tagged teardown of an entry array at obj+0x50 (count at +0x34), updates +0x38/+0x3c.
 void BGSImpactDataSet::ClearData() {
     SKD_FN(14031e300);
-    TagScope ts;
+    AutoMemContext ts(MC_GAME_FORMS);
     Struct_14031e300_p* p = (Struct_14031e300_p*)this->impactMap.entries;
     int n;
     if (p) {
@@ -242,7 +228,7 @@ __forceinline Form* ResolveForm(TESFile* file, unsigned int& fileFormID, unsigne
 
 __forceinline void LoadEditorID(BGSImpactDataSet* self, TESFile* file) {
     const unsigned int kMaxBytes = 0x200;
-    TagScope tag;
+    AutoMemContext tag(MC_GAME_FORMS);
     ScrapBuffer text(file->actualChunkSize);
     file->ReadData((char*)text.block, kMaxBytes);
     self->SetFormEditorID((const char*)text.block);
@@ -273,7 +259,7 @@ __forceinline void LoadImpact(BGSImpactDataSet* self, TESFile* file) {
 // Reads the form from a plugin file. False if the record in the file is of another type.
 bool BGSImpactDataSet::Load(TESFile* file) {
     SKD_FN(14031e3c0);
-    TagScope tag;
+    AutoMemContext tag(MC_GAME_FORMS);
     if ((int)file->GetTESForm() != 0x65)  // FormType::kImpactDataSet
         return false;
     TESForm_LoadForm((char*)this, (char*)file);  // what all forms have
@@ -296,7 +282,7 @@ bool BGSImpactDataSet::Load(TESFile* file) {
 // global table DAT_14219ded8 (sub_14031edf0, kind 0x63), then finalize.
 unsigned int BGSImpactDataSet::InitItemImpl_14031e5f0() {
     SKD_FN(14031e5f0);
-    TagScope_14031e5f0 tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     unsigned int result = this->formFlags >> 3;
     if ((this->formFlags & 8) == 0) {
         long long mapSlot = (long long)(&this->impactMap);
@@ -487,7 +473,7 @@ BGSImpactDataSet* BGSImpactDataSet::DeletingDtor(unsigned int deleteFlags /* src
 // static
 char BGSImpactDataSet::CreateDefaultImpactDataSet() {
     SKD_FN(14031e1e0);
-    TagScope_14031e1e0 tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (high) (RAII guard that sets and restores the TLS tag)
+    TagScope_14031e1e0 tag((int*)&tls_memContext);  // src: GUESS (high) (RAII guard that sets and restores the TLS tag)
     TESForm* form = (TESForm*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(0x276), 0, TESForm_TypeDescriptor, BGSImpactDataSet_TypeDescriptor, 0);  // src: GUESS (medium)
     BGSImpactDataSet_pDefaultImpactDataSet = form;
     if (!form) {

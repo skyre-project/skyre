@@ -41,7 +41,7 @@ extern "C" undefined4* sub_1401bbef0(undefined8 handler /* src: GUESS (low) */, 
     float dirY;  // src: GUESS (medium)
     float dirZ;  // src: GUESS (medium)
 
-    TagScope tag(0x67);
+    AutoMemContext tag(MC_GAME_REF);
     *outID = 0;
     if (ref != (longlong*)0x0) {
         posX = *pos;

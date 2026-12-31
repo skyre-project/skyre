@@ -82,7 +82,7 @@ ExtraFriendHits* ExtraFriendHits::Destruct_14017ca80(char freeMemory /* src: GUE
 void ExtraFriendHits::AddHit() {
     SKD_FN(140185180);
     Struct_140185180* self = (Struct_140185180*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ExtraFriendHits_RemoveOldHits(self);
     float now = AITimer_fTimer;  // src: GUESS (medium) current time global
     // Append a timestamp only when the array is empty or enough time has passed since the last entry.
@@ -100,7 +100,7 @@ void ExtraFriendHits::AddHit() {
 unsigned ExtraFriendHits::GetHitCount() {
     SKD_FN(140185260);
     Struct_140185180* self = (Struct_140185180*)this;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     ((void (*)(Struct_140185180* self))ExtraFriendHits_RemoveOldHits)(self);
     return self->hitCount;
 }

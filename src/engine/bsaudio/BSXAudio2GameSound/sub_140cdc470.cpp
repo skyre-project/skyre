@@ -16,7 +16,7 @@ static __forceinline void AddToPool(AudioBlock* block) {
 }
 
 extern "C" void sub_140cdc470(AudioBlock* block) {
-    game::AllocationTag tag(kAudioTag);
+    AutoMemContext tag((MEM_CONTEXT)kAudioTag);
     spinlock::Lock(&g_BSXAudio2_data_2);
     if (g_BSXAudio2_data.size < kMaxPooledBlocks)
         AddToPool(block);

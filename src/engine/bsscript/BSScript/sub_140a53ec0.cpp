@@ -1,6 +1,7 @@
 // name: BSScript::NF_util::NativeFunction1<TESObjectREFR,float,TESObjectREFR*>::NativeFunction1  // src: GUESS (confidence: high) (calls NativeFunctionBase ctor, sets vtable, stores target, fills return type 4 and parameter, unwind)
 // sub_140a53ec0: NativeFunction1<TESObjectREFR,float,TESObjectREFR*> ctor: base init, vtable, TLS tag scope while
 // the return type (float=4) and the one object parameter slot are filled.  Unwind: restore tag, then base dtor.
+#include "mem_context.h"
 #include "types/Struct_140a53ec0.h"
 #include "skd_ints.h"
 struct BSScript__IVirtualMachine;
@@ -16,7 +17,6 @@ struct Struct_140a53ec0_payload {
 };
 static_assert(sizeof(Struct_140a53ec0_payload) == 0x10, "Struct_140a53ec0_payload layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419ad300[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340: function-object base dtor
@@ -29,7 +29,7 @@ extern "C" void* sub_140a53ec0(Struct_140a53ec0* self /* src: GUESS (high) */, c
         self->unk50 = target;
         unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = 0x14;
+        *tagSlot = MC_VM_SYSTEM;
         try {
             unsigned long long typeWord = 0;  // src: GUESS (low)
             *(unsigned*)&typeWord = 4;  // return type code: float

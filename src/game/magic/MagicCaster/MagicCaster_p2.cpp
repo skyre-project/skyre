@@ -1,6 +1,7 @@
 // MagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicCaster.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MagicCaster.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"
 #include "ref_release.h"
@@ -194,7 +195,6 @@ extern char vtbl_141868420[];
 extern char vtbl_141868408[];
 extern char vtbl_1418f8888[];
 extern char vtbl_1418f8768[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -271,7 +271,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
     SKD_FN(1405caca0);
     MagicCaster* self = this;
     unsigned savedTag = tls_memContext;
-    tls_memContext = 0x5f;
+    tls_memContext = MC_GAME_EFFECTS;
 
     char spec[0xd0];  // rbp+0x260
     memset(spec, 0, sizeof(spec));

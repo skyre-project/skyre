@@ -1,6 +1,7 @@
 // TESDataHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESDataHandler.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
+#include "mem_context.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSTextureSet.h"
 #include "types/BGSEncounterZone.h"
@@ -179,7 +180,6 @@ extern "C" char desc_1420df758[];
 // TESNPC
 namespace {
 
-const unsigned kFormsTag = 0x65;  // allocation tag
 const uint32_t kMarkerFlag = 0x800000;  // a form shown in the editor only
 const unsigned kWorldSpaceList = 71;  // TESDataHandler::formArrays, by form type
 
@@ -239,7 +239,7 @@ __forceinline void Name(T*& form, unsigned formID, const char* editorID) {
 }
 
 __forceinline void SetFullName(TESFullName* form, const char* text) {
-    TagScope tag(kFormsTag);
+    AutoMemContext tag(MC_GAME_FORMS);
     UpdateTaggedString((const char**)&form->fullName.data, text);
 }
 
@@ -472,7 +472,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
     SKD_FN(1401b6ea0);
     Struct_1401b6ea0_handler* handler /* src: GUESS (medium) */ = (Struct_1401b6ea0_handler*)this;
     if (pKill == 0) return;
-    TagScope outer(0x65);  // src: GUESS (high) -- allocation tag scope for the whole removal
+    AutoMemContext outer(MC_GAME_FORMS);  // src: GUESS (high) -- allocation tag scope for the whole removal
     TESForm* slot = pKill;  // src: GUESS (medium) -- slot pointer handed to the bucket remover
     switch (pKill->formType) {
     case 0x12:
@@ -483,7 +483,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
         BSTArrayBase_RemoveFirstMatch(((Struct_1401b6ea0_handler_el*)handler)[(ulonglong)pKill->formType].formArrays, (void**)&slot);
         break;
     case 0x3c: {
-        TagScope inner(0x6a);  // src: GUESS (high) -- cell removal tag scope
+        AutoMemContext inner(MC_GAME_CELL);  // src: GUESS (high) -- cell removal tag scope
         TESObjectCELL* cell = (TESObjectCELL*)FormCast(pKill, desc_1420de160);  // src: GUESS (medium) -- cell form
         if (cell != 0) {
             if (((byte)cell->cellFlags & 1) == 0) {
@@ -521,7 +521,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
     case 0x61:
         break;
     case 0x47: {
-        TagScope inner(0x6a);  // src: GUESS (high) -- array removal tag scope
+        AutoMemContext inner(MC_GAME_CELL);  // src: GUESS (high) -- array removal tag scope
         BSTArrayBase_RemoveFirstMatch(&handler->addonForms, (void**)&slot);
         break;
     }
@@ -534,7 +534,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
     case 0x5e: {
         Struct_1401b6ea0_node* node = (Struct_1401b6ea0_node*)FormCast(pKill, desc_1420df600);  // src: GUESS (medium) -- addon node
         if (node != 0) {
-            TagScope inner(0x65);  // src: GUESS (high) -- addon slot tag scope
+            AutoMemContext inner(MC_GAME_FORMS);  // src: GUESS (high) -- addon slot tag scope
             uint slotIndex = node->slotIndex;  // src: GUESS (medium) -- index into the +0xd28 table
             if (slotIndex < *(ushort*)&handler->addonSize) {
                 long long old = ((long long*)handler->addonNodes)[(ulonglong)slotIndex];  // src: GUESS (medium) -- previous slot value
@@ -556,7 +556,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
 // time globals and so on. A form the loaded plugins have is used as it is; a missing one is created with a plain default.
 void TESDataHandler::GenerateDefaultObjects() {
     SKD_FN(1401b72e0);
-    TagScope tag(kFormsTag);
+    AutoMemContext tag(MC_GAME_FORMS);
     pDoorMarker = nullptr;
     pBoundMarker = nullptr;
     pXMarker = nullptr;
@@ -692,7 +692,7 @@ void TESDataHandler::GenerateDefaultObjects() {
 // destroys it. Returns false if the handler doesn't know the file.
 bool TESDataHandler::RemoveFile(TESFile* file) {
     SKD_FN(1401bd7e0);
-    h11::TagScope tag(100);
+    AutoMemContext tag(MC_GAME_MASTERFILE);
     bslist::List<TESFile*>* previous = nullptr;  // src: GUESS (high)
     for (bslist::List<TESFile*>* node = &this->files; node && node->item; previous = node, node = node->next) {
         if (node->item != file)
@@ -725,9 +725,9 @@ bool TESDataHandler::RemoveFile(TESFile* file) {
 // position scaled by the process radius).  Runs under allocation tag 0x62.
 void TESDataHandler::CreateBarterContainer(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1401c22f0);
-    TagScope tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     if (FLD<void*>(this, 0xdb8) == 0) {
-        tls_memContext = 0x65;
+        tls_memContext = MC_GAME_FORMS;
         InventoryChanges* mem = (InventoryChanges*)MMAlloc(0x20);  // src: GUESS (medium)
         long long tracker = 0;  // src: GUESS (medium)
         if (mem != 0) tracker = (long long)mem->Ctor(0);
@@ -735,7 +735,7 @@ void TESDataHandler::CreateBarterContainer(TESObjectREFR* ref /* src: GUESS (med
     } else if (FLD<void*>(this, 0xdb8) != 0) {
         InventoryChanges_ClearAllChangeItems(FLD<void*>(this, 0xdb8));
     }
-    tls_memContext = 0x62;
+    tls_memContext = MC_GAME_INVENTORY;
     InventoryChanges_CreateCopyofList(ExtraDataList_GetInventoryChanges(&ref->extraList), FLD<void*>(this, 0xdb8), ref, 0);
 
     // formType byte at 0x1A; '>' (0x3E) is the actor form type

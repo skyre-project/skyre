@@ -1,8 +1,9 @@
 // name: Projectile::AddUniqueHandleToHitList  // src: GUESS (confidence: medium) (takes ref handle under recursive lock, checks three handle arrays for duplicates, appends to the thi)
 // sub_1407f7ab0 -- with TLS alloc tag 0x6d: take ref's handle (sub_14064c930, null if ref is dead) and, under
 // the recursive lock at self+0x50, append it to the third handle list (+0x38) unless it is already present in
-// any of the three lists (+0x08, +0x20, +0x38). EH unwind map: TagScope sub_140147420, lock guard
+// any of the three lists (+0x08, +0x20, +0x38). EH unwind map: AutoMemContext sub_140147420, lock guard
 // sub_14017b5d0, alloc functor sub_14010fd00.
+#include "mem_context.h"
 #include "types/Projectile__Manager.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -17,7 +18,6 @@ struct Struct_1407f7ab0_self {
 };
 static_assert(sizeof(Struct_1407f7ab0_self) == 0x40, "Struct_1407f7ab0_self layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" int DAT_14219e55c;
 extern "C" void* vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
@@ -26,14 +26,6 @@ extern "C" unsigned int* BSPointerHandleManagerInterface_CreateHandle(void*, TES
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct RecLockGuard {
     unsigned* l;
     __forceinline RecLockGuard(void* p) { BSAutoLock_BSSpinLock_ctor(this, p); }
@@ -79,7 +71,7 @@ struct Functor {
 };
 }
 extern "C" void sub_1407f7ab0(Projectile__Manager* self /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) -- hit ref whose handle is recorded */) {
-    TagScope allocTag(0x6d);  // src: GUESS (medium) -- TLS alloc tag scope
+    AutoMemContext allocTag(MC_GAME_PROJECTILE);  // src: GUESS (medium) -- TLS alloc tag scope
     if (!ref) return;
     int handle;  // src: GUESS (high) -- ref's handle from sub_14064c930
     if ((ref->_refCount & 0x3ff) == 0)

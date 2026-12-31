@@ -2,6 +2,7 @@
 // sub_140523470: the sound of rivers, lakes and the sea. Each frame one point of a grid around the listener is looked at; the points on water are kept. There
 // are two sounds in the middle of them, one with a direction and one from everywhere: the more water, the more of the second.
 // locals: src: GUESS (confidence: high) (named from their use)
+#include "mem_context.h"
 #include <float.h>
 #include <intrin.h>
 #include "types/BGSSoundDescriptorForm.h"
@@ -12,7 +13,6 @@
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1418e4030[];
 extern "C" char DAT_1420b3638[];  // the sound from where the water is (BSSoundHandle)
 extern "C" char DAT_1420b3648[];  // the sound from everywhere
@@ -53,12 +53,6 @@ extern "C" char BSSoundHandle_FadeInPlay(void* self, unsigned short a2);  // 140
 namespace {
 
 typedef clib::NiPoint3 Point3;
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 struct WaterPoints {
     static __forceinline int State() { return *(const int*)g_BGSWaterAudio_data; }  // the capacity, negative while the points are in the array itself
@@ -170,7 +164,7 @@ __forceinline void PlayAt(Point3 middle, BGSSoundDescriptorForm* sound, bool flo
 }  // namespace
 
 extern "C" void sub_140523470() {
-    const MemoryTag tag(0x2C);
+    const AutoMemContext tag(MC_AUDIO_SOUND);
     TESWorldSpace* const world = (TESWorldSpace*)TES_GetWorldSpace((char*)g_tes);
     if (!bExtWaterAudEnabled || g_tes->interiorCell || !world) {
         EndSoundsIfPlaying();

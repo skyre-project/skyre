@@ -1,5 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSMultiBoundNode.h"
 #include "types/hkMemoryAllocator.h"
@@ -287,9 +289,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14219e5f0;
 namespace {
 struct TagScope_1402b79e0 {
-    int* slot;
-    int old;
-    TagScope_1402b79e0(char* t) : slot((int*)(t + 0x768)), old(*slot) { *slot = 0x6A; }
+    unsigned* slot;
+    unsigned old;
+    TagScope_1402b79e0(char* t) : slot((unsigned*)(t + 0x768)), old(*slot) { *slot = 0x6A; }
     ~TagScope_1402b79e0() { *slot = old; }
 };
 }
@@ -350,16 +352,6 @@ static __forceinline void releaseArray(char* holderOff, char* sizeOff) {
     BSTArrayHeapAllocator_dtor(h);
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(size_t size);  // 14010b9f0
-namespace {
-struct TagScope_1402bcbf0 {
-    unsigned old;
-    TagScope_1402bcbf0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402bcbf0() { tls_memContext = old; }
-};
-}
 extern "C" unsigned DAT_14219e55c;
 extern "C" void* DAT_1431df240;
 extern "C" void* DAT_1431df250;
@@ -378,19 +370,6 @@ extern "C" long long TESObjectREFR_GetMultiBound(unsigned* id);  // 140301b00
 extern "C" void* TESObjectREFR_GetMultiBoundRoom(int* key);  // 140301be0
 extern "C" void* BSMultiBoundNode_ctor_f2c90(long long* self);  // 140ff2c90
 namespace {
-
-struct TagScope_1402da3d0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1402da3d0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1402da3d0() {
-        *slot = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -459,16 +438,6 @@ extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(long 
 extern "C" char BSTScatterTable_Insert_dc2d0(Set* s, char** pk);  // 1402dc2d0
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 namespace {
-
-struct TagScope_1402dafa0 {
-    unsigned old;
-    __forceinline TagScope_1402dafa0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402dafa0() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void ReleaseRef(char* p) {
     char* rcObj = p + 0x20;
@@ -556,7 +525,7 @@ unsigned long long TESObjectCELL::SetCellNodeFlag0(unsigned char setFlag /* src:
 // (0x2f) around the per-node fix-ups.
 void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUESS (medium) */, GridCellArray* cellGrid /* src: GUESS (medium) */) {
     SKD_FN(1401b5930);
-    TagScope outer(0x30);
+    AutoMemContext outer(MC_HAVOK_WORLD);
     if (this == 0) return;
     bhkWorld* owner = this->GetbhkWorld();  // src: GUESS (medium) -- GetbhkWorld result
     if (owner == 0) return;
@@ -597,7 +566,7 @@ void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUE
         this->UpdateManagedNodeTransforms();
 
     {
-        TagScope inner(0x2f);
+        AutoMemContext inner(MC_HAVOK_SYSTEM);
         Struct_1401b5930_holder* holder = (Struct_1401b5930_holder*)(char*)owner->GetWorld2();  // src: GUESS (medium)
         if (holder != 0 && holder->havokWorld != 0)
             bhkWorld_LockForWrite(holder->havokWorld);
@@ -800,9 +769,8 @@ void* TESObjectCELL::ReleaseMembers() {
     *(void**)&static_cast<TESFullName&>(*this) = TESObjectCELL_vftable_TESFullName;
 
     // Module-TLS allocation tag; saved and restored around the teardown
-    unsigned* tlsSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    unsigned oldTag = *tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = 0x6a;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = MC_GAME_CELL;
 
     this->ClearPortalGraph();
     CellGrassArray* firstEntry = (CellGrassArray*)ExtraDataList_GetGrassHandleArray(&this->extraList, 0);  // src: GUESS (low)
@@ -846,7 +814,7 @@ void* TESObjectCELL::ReleaseMembers() {
     if ((TESWaterSystem_pInstance->lastWaterCell) == this)
         TESWaterSystem_pInstance->lastWaterCell = nullptr;
 
-    *tlsSlot = 0x6a;
+    tls_memContext = MC_GAME_CELL;
     ((ExtraDataList*)&this->extraList)->RemoveNonPersistentCellData();
     TESObjectLAND* dataBlock = *(TESObjectLAND**)&this->cellData;  // src: GUESS (medium)
     if (*(unsigned char*)&this->cellFlags & 1) {
@@ -856,7 +824,7 @@ void* TESObjectCELL::ReleaseMembers() {
     }
     *(void**)&this->cellData = 0;
     this->lightingTemplate = nullptr;
-    *tlsSlot = oldTag;
+    tls_memContext = oldTag;
 
     releaseArray((char*)&this->waterfallObjects.data, (char*)&this->waterfallObjects.size);
     ReleaseRefArrayContents(&this->waterObjects);
@@ -885,9 +853,7 @@ void* TESObjectCELL::ReleaseMembers() {
 // the data-block pointer (+0x68) and the cached lighting-template pointer (+0x138). Returns 0.
 int TESObjectCELL::ClearData_1402b8200() {
     SKD_FN(1402b8200);
-    unsigned* tlsTagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    unsigned prevTlsTag = *tlsTagSlot;  // src: GUESS (medium)
-    *tlsTagSlot = 0x6a;
+    AutoMemContext tag(MC_GAME_CELL);
     ((ExtraDataList*)&this->extraList)->RemoveNonPersistentCellData();
     TESObjectLAND* cellDataBlock = *(TESObjectLAND**)&this->cellData;  // src: GUESS (medium)
     if (*(unsigned char*)&this->cellFlags & 1) {
@@ -897,14 +863,13 @@ int TESObjectCELL::ClearData_1402b8200() {
     }
     *(TESObjectLAND**)&this->cellData = nullptr;
     this->lightingTemplate = nullptr;
-    *tlsTagSlot = prevTlsTag;
     return 0;
 }
 
 // sub_1402bcbf0  name: TESObjectCELL::GetLand  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1402bcbf0 -- lazily create + cache this->+0x70 (skipped when flag byte +0x40 bit0, or u32 +0x10 bits 10/13 are set):
 // under alloc-tag scope 0x6c allocate 0x48 bytes (sub_14010b9f0), construct (null-checked sub_1402a8ff0), store at +0x70,
-// then sub_1402ad240(node, (TESObjectCELL*)this); returns the cached pointer (0 if skipped). Compile: -EHs + TagScope. (src: GUESS (low))
+// then sub_1402ad240(node, (TESObjectCELL*)this); returns the cached pointer (0 if skipped). Compile: -EHs + AutoMemContext. (src: GUESS (low))
 TESObjectLAND* TESObjectCELL::GetLand() {
     SKD_FN(1402bcbf0);
     TESObjectLAND* cached = 0;  // src: GUESS (medium)
@@ -913,7 +878,7 @@ TESObjectLAND* TESObjectCELL::GetLand() {
         if (!((flags >> 10) & 1) && !((flags >> 13) & 1)) {
             cached = this->cellLand;
             if (!cached) {
-                TagScope_1402bcbf0 tag(0x6c);  // src: GUESS (low)
+                AutoMemContext tag(MC_GAME_TERRAIN);  // src: GUESS (low)
                 TESObjectLAND* rawMem = (TESObjectLAND*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (medium)
                 TESObjectLAND* node = 0;  // src: GUESS (medium)
                 if (rawMem) node = (TESObjectLAND*)rawMem->Construct();
@@ -933,7 +898,7 @@ TESObjectLAND* TESObjectCELL::GetLand() {
 // sub_1402da3d0: resolves or creates a portal/room node for a reference handle and registers it in the manager tables
 void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
     SKD_FN(1402da3d0);
-    TagScope_1402da3d0 tagScope(0x6A);
+    AutoMemContext tagScope(MC_GAME_CELL);
 
     HandleGuard refGuard;
     BSPointerHandleManagerInterface_GetSmartPointer(handlePtr, &refGuard.p);
@@ -1092,7 +1057,7 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
 void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1402dafa0);
     TESObjectCELL* container /* src: GUESS (medium) */ = this;
-    TagScope_1402dafa0 tagScope(0x6A);  // src: GUESS (low) -- TLS alloc tag restored on exit
+    AutoMemContext tagScope(MC_GAME_CELL);  // src: GUESS (low) -- TLS alloc tag restored on exit
 
     volatile long* rcPtr = (volatile long*)&ref->_refCount;  // src: GUESS (medium) -- refcount slot
     unsigned handle;  // src: GUESS (low) -- out handle for owner lookup

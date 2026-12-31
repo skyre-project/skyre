@@ -1,5 +1,6 @@
 // NativeFunction0: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction0.h
+#include "mem_context.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -21,16 +22,9 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1419ad180[];
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 namespace {
-struct TagScope_140a53cb0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140a53cb0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope_140a53cb0() { *slot = old; }
-};
 struct Slot {
     unsigned long long q;
 };
@@ -59,7 +53,7 @@ NativeFunction0* NativeFunction0::Construct_140a53cb0(const char* name /* src: G
     BSScript_NF_util_NativeFunctionBase_ctor(self, name, cls, false, 0);
     *(void**)self = vtbl_1419ad180;
     this->stub = owner;
-    TagScope_140a53cb0 tag(0x14);  // src: GUESS (low) -- TLS alloc-tag scope for the lookup
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) -- TLS alloc-tag scope for the lookup
     BSScript__IVirtualMachine* vfuncOwner = (BSScript__IVirtualMachine*)*ownerSlot;  // src: GUESS (medium)
     ownerSlot = 0;
     char lookupOk = vfuncOwner->GetScriptObjectType2(0x68, &ownerSlot);  // src: GUESS (high)

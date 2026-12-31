@@ -1,5 +1,6 @@
 // NiCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCamera.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -135,14 +136,6 @@ struct Obj {
         return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
 };
-struct TagScope_140eeeed0 {
-    unsigned old;
-    __forceinline TagScope_140eeeed0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_140eeeed0() { tls_memContext = old; }
-};
 }
 extern "C" void NiStream_ReadLinkID(void*);  // 140ee50f0
 extern "C" void NiStream_ReadMultipleLinkIDs(void*);  // 140ee51a0
@@ -200,14 +193,6 @@ extern "C" char* DAT_1431eeb80;
 extern "C" char BSResource_DrainDeferredQueue_083f0(char* obj, char drain);  // 1405083f0
 extern "C" long long sub_140506700(char* list, void** a2);
 struct MemoryManager;
-namespace {
-struct TagScope_140eef900 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140eef900(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140eef900() { *slot = old; }
-};
-}
 // sub_140eefae0: copy a 0x19-byte settings block (a2) into this+0x150..+0x168; the float at
 // +0x160 is a2+0x10 clamped below by a2+0x14 / this[+0x170] and then by this[+0x16c].
 namespace {
@@ -232,15 +217,6 @@ using namespace ni_math;
 struct NiCamera;
 // 140eef9a0
 namespace {
-struct TagScope_140ef1980 {
-    unsigned old;
-    __forceinline TagScope_140ef1980(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140ef1980() {
-        tls_memContext = old;
-    }
-};
 
 struct Obj188 {
     char data[0x188];
@@ -402,7 +378,7 @@ void NiCamera::CaptureSharedState() {
 // +0x150..+0x184). Returns the clone.
 NiObject* NiCamera::CreateClone(void* arg /* src: GUESS (low) */) {
     SKD_FN(140eeeed0);
-    TagScope_140eeeed0 tag(0x3d);  // src: GUESS (medium) (RAII guard for the allocation tag)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (RAII guard for the allocation tag)
     Obj* raw = new Obj;  // src: GUESS (medium) (freshly allocated 0x188-byte clone storage)
     NiCamera* dst = (NiCamera*)(raw ? (char*)NiCamera_ctor(raw) : 0);  // src: GUESS (medium) (clone object pointer)
     this->CopyMembers(dst, arg);
@@ -638,7 +614,7 @@ NiCamera* NiCamera::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium)
 // static
 NiCamera* NiCamera::CreateObject() {
     SKD_FN(140eef900);
-    TagScope_140eef900 g(&tls_memContext, 0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     NiCamera* camera = static_cast<NiCamera*>(MemoryManager::Instance().Allocate(0x188, 0, 0));  // src: GUESS (medium) (raw allocation typed as the object it becomes)
     if (camera)
         camera = camera->Construct();  // src: GUESS (low)
@@ -695,7 +671,7 @@ void NiCamera::ViewPointToRay(float x, float y, void* origin__p, void* direction
 // static
 void* NiCamera::Create() {
     SKD_FN(140ef1980);
-    TagScope_140ef1980 scope(0x3D);
+    AutoMemContext scope(MC_GB_SYSTEM);
     return new Obj188();
 }
 

@@ -1,5 +1,6 @@
 // name: NiGlobalStringTable::InsertStringPointer  // src: GUESS (confidence: medium) (hashes string to bucket, locks table critical section, links pointer into 0x18-byte bucket entry)
 // sub_140f1ab10: insert string pointer into string table bucket
+#include "mem_context.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -30,18 +31,9 @@ extern "C" unsigned int NiTPrimitiveArray_T_AddFirstEmpty_1afd0(void* a, void* p
 
 extern "C" u64 DAT_14331dbe0;
 extern "C" u64 DAT_14331dbd8;
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 
 extern "C" void sub_140f1ab10(Struct_140f1ab10_table* table /* src: GUESS (medium) string table base */, u64* pv /* src: GUESS (medium) string pointer slot */, u64 len /* src: GUESS (medium) string length */) throw(...) {
-    TagScope guard(0x3D);  // src: GUESS (high) scoped TLS allocation tag for this insert
+    AutoMemContext guard(MC_GB_SYSTEM);  // src: GUESS (high) scoped TLS allocation tag for this insert
     unsigned bucket = ComputeStringHashMod513(table, (const char*)*pv, len);  // src: GUESS (medium) bucket index from hash
     EnterCriticalSection((LPCRITICAL_SECTION)&table->lock);
     Struct_140f1ab10_slot* slot = &((Struct_140f1ab10_slot*)table)[(u64)bucket];  // src: GUESS (medium) bucket entry, 0x18 bytes each

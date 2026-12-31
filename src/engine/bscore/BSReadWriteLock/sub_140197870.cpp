@@ -61,7 +61,7 @@ extern "C" long long DAT_14219dee8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 
 extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, char drain /* src: GUESS (medium) */, Opaque_140197870_param_3* param_3, Opaque_140197870_param_4* userData /* src: GUESS (medium) */) {
-    TagScope ts(0xd);
+    AutoMemContext ts((MEM_CONTEXT)13);
     Struct_140197870_queues* queues = (Struct_140197870_queues*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium) render queue block
 
     if (drain == 0 && pSaveLoadGame != 0 &&

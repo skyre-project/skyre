@@ -1,5 +1,6 @@
 // BSFaceGenUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenUtils.h
+#include "mem_context.h"
 #include "types/BSFaceGenUtils.h"
 #include "types/BSHandleRefObject.h"
 #include "types/CombatAimController.h"
@@ -1010,15 +1011,15 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     }
 
     unsigned filledCount = 0;  // src: GUESS (medium)
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x21;
-    Opaque_14043c530_oldBufA* oldBufA = (Opaque_14043c530_oldBufA*)tintSlot->bufA;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(oldBufA, false);
-    Opaque_14043c530_oldBufB* oldBufB = (Opaque_14043c530_oldBufB*)tintSlot->bufB;  // src: GUESS (low)
-    MemoryManager::Instance().Deallocate(oldBufB, false);
-    tintSlot->bufB = MemoryManager::Instance().Allocate(0x100, 0, false);
-    tintSlot->bufferCapacity = 0x10;
-    tls_memContext = savedTag;
+    {
+        AutoMemContext tag(MC_RENDER_IMAGESPACE);
+        Opaque_14043c530_oldBufA* oldBufA = (Opaque_14043c530_oldBufA*)tintSlot->bufA;  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(oldBufA, false);
+        Opaque_14043c530_oldBufB* oldBufB = (Opaque_14043c530_oldBufB*)tintSlot->bufB;  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(oldBufB, false);
+        tintSlot->bufB = MemoryManager::Instance().Allocate(0x100, 0, false);
+        tintSlot->bufferCapacity = 0x10;
+    }
 
     for (unsigned i = 0; i < sourceEntries->unk10; ++i) {
         volatile long* texRef = 0;  // src: GUESS (medium)

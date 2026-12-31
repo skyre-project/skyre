@@ -1,5 +1,6 @@
 // bhkPointToPathConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPointToPathConstraint.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
@@ -53,16 +54,7 @@ struct TagScope_141103cd0 {
     ~TagScope_141103cd0() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_141103dc0 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_141103dc0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_141103dc0() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
@@ -92,8 +84,7 @@ void** bhkPointToPathConstraint::Destruct() {
 // sub_141103bd0: TLS-tagged alloc+init of bhkPointToPathConstraint, attach via sub_141091ca0, restore tag.
 void* bhkPointToPathConstraint::CreateAndAttachChild(void* arg /* src: GUESS (low) */) {
     SKD_FN(141103bd0);
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x32);
     bhkConstraint* alloc = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);  // src: GUESS (medium)
     bhkConstraint* obj = alloc;  // src: GUESS (medium) [retyped obj -> bhkConstraint: GUESS (confidence: medium), read off the code]
@@ -117,8 +108,7 @@ void* bhkPointToPathConstraint::CreateAndAttachChild(void* arg /* src: GUESS (lo
 // sub_141103cd0: TLS-tagged lazy alloc of 0x28-byte constraint object at a1+0x18; sets *a2 = was-null; returns it.
 long long bhkPointToPathConstraint::GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */) {
     SKD_FN(141103cd0);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    TagScope_141103cd0 tag((int*)&base->memContext);  // src: GUESS (medium)
+    TagScope_141103cd0 tag((int*)&tls_memContext);  // src: GUESS (medium)
     u64 serialBits = (u64)this->serializable;  // src: GUESS (medium)
     *wasNull = (serialBits == 0);
     if (serialBits == 0) {
@@ -144,7 +134,7 @@ long long bhkPointToPathConstraint::GetOrCreateSerializable(bool* wasNull /* src
 // sub_141103dc0: TLS-tag-scoped release of a heap-held object at a1+0x18 (vtbl dtor, heap free, clear slot).
 void bhkPointToPathConstraint::ReleaseSerializable(char release /* src: GUESS (medium) */) {
     SKD_FN(141103dc0);
-    TagScope_141103dc0 tag(0x32);  // src: GUESS (medium) RAII TLS tag, restored on scope exit
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) RAII TLS tag, restored on scope exit
     if (release) {
         char* serializableObj = (char*)this->serializable;  // src: GUESS (medium)
         if (serializableObj) {

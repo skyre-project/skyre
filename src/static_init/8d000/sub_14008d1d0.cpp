@@ -3,6 +3,7 @@
 // Under the allocation-tag scope (module-TLS +0x768 := 0x59) runs the event-system prelude
 // (sub_140530140), fetches the event registry (sub_14036dc90) and registers the "Kill Actor Event"
 // event with it (sub_1405330a0); the returned event id is stored in the global at 0x1420b3a60.
+#include "mem_context.h"
 #include "global_names.h"  // global names
 extern "C" {
 void  BGSKillActorEvent_CreateMembers();
@@ -14,18 +15,10 @@ extern char DAT_143204098[];             // event descriptor storage
 }
 
 // per-thread allocation-tag word at module-TLS +0x768 (single slot in retail)
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-// scope guard: sets the tag, restores on scope exit (gives the -2 EH frame)
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 
 extern "C" void sub_14008d1d0()
 {
-    TagScope s(0x59);
+    AutoMemContext s(MC_GAME_SYSTEM);
     BGSKillActorEvent_CreateMembers();
     BGSKillActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Kill Actor Event", str_KILL, BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSKillActorEvent_MemberArray, false);
 }

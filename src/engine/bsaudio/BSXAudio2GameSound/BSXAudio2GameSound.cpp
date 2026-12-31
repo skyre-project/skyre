@@ -1,10 +1,10 @@
 // BSXAudio2GameSound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2GameSound.h
+#include "mem_context.h"
 #include "public_slots.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
 #include "types/LipSynchAnimDB__LipAudioInterface.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSResource__AsyncStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSGameSound.h"
@@ -218,7 +218,6 @@ struct Struct_140cda2e0_soundGlobals {
 };
 static_assert(sizeof(Struct_140cda2e0_soundGlobals) == 0x28, "Struct_140cda2e0_soundGlobals layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a21110[];
 extern "C" char vtbl_141a211e0[];
 extern "C" int DAT_143273b08;
@@ -262,14 +261,6 @@ struct TagScope_140cd9380 {
 }
 extern "C" char DAT_1420cc908;
 extern "C" bool BSXAudio2DataSrc_DoFinishAsyncOpen(char* self);  // 140cdbd80
-namespace {
-struct TagScope_140cd9510 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140cd9510(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope_140cd9510() { *slot = old; }
-};
-}
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" unsigned char BSXAudio2DataSrc_InitWithExternalData(void* obj, unsigned long long v);  // 140cdbff0
 extern "C" void sub_140cd95f0_dummy_unused_guard();
@@ -279,11 +270,6 @@ extern "C" uint32_t BSXAudio2DataSrc_SamplesToMilliseconds(BSXAudio2DataSrc* sel
 extern "C" void* BSXAudio2Audio_GetCompatableSourceVoice(BSXAudio2Audio* mgr /* src: GUESS (low) */, char* fmt /* src: GUESS (low) */, char* cb /* src: GUESS (low) */, char* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */);  // 140cd7630
 extern "C" unsigned long long* BSXAudio2_AllocateBlock();  // 140cdc630
 namespace {
-struct TagScope_140cd9790 {
-    unsigned old;
-    __forceinline TagScope_140cd9790(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_140cd9790() { tls_memContext = old; }
-};
 
 struct FloatElem {
     float v;
@@ -294,13 +280,6 @@ struct FloatElem {
 }
 extern "C" void BSGameSound_Copy(char* self, char* other, bool flag);  // 140cd5910
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-namespace {
-struct TagScope_140cd9940 {
-    unsigned old;
-    __forceinline TagScope_140cd9940(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_140cd9940() { tls_memContext = old; }
-};
-}
 extern "C" long long BSGameSound_SetVolume(float* self, float v);  // 140cd5ab0
 extern "C" unsigned long long GetGlobal_d7620();  // 140cd7620
 extern "C" uint16_t sub_140cd48a0(float v);
@@ -383,9 +362,7 @@ struct GameSound : BaseSound {
         *reinterpret_cast<void**>(this) = vtbl_141a21110;
         vtbl_c8 = vtbl_141a211e0;
 
-        unsigned* tagPtr = &tls_memContext;
-        unsigned oldTag = *tagPtr;
-        *tagPtr = 0x2c;
+        AutoMemContext tag(MC_AUDIO_SOUND);
 
         --(*(volatile long*)&g_BSXAudio2GameSound_count);
 
@@ -410,7 +387,6 @@ struct GameSound : BaseSound {
             }
         }
 
-        *tagPtr = oldTag;
     }
 };
 
@@ -432,8 +408,7 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     this->sourceVoice = nullptr;
     this->dataOffset = 0;
     ++g_BSXAudio2GameSound_count;
-    unsigned oldTag /* src: GUESS (medium) */ = tls_memContext;
-    tls_memContext = 0x2C;
+    AutoMemContext tag(MC_AUDIO_SOUND);
     ((Struct_140cd8e00_this*)this)->curvePointCount = 6;
     *(char**)&this->volumeCurve = (char*)this->curvePoints;
     // inline 6-entry level/curve table at +0xEC
@@ -494,7 +469,6 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     this->lastUpdateTime = 0;
     this->streamPackets[0] = nullptr;
     this->streamPackets[1] = nullptr;
-    tls_memContext = oldTag;
     return this;  // src: GUESS (low)
 }
 
@@ -507,33 +481,31 @@ void BSXAudio2GameSound::Destruct() {
     Frame f;
     ((QW*)voice)[0] = (QW)BSXAudio2GameSound_vftable;
     ((QW*)voice)[0x19] = (QW)BSXAudio2GameSound_vftable_IXAudio2VoiceCallback;
-    ModuleTlsBlock** tlsarr = (ModuleTlsBlock**)__readgsqword(0x58);
-    int* tag = (int*)&tlsarr[g_tls_index]->memContext;
-    int saved = *tag;
-    *tag = 0x2c;
-    --g_BSXAudio2GameSound_count;
-    BSXAudio2GameSound* p = voice->sourceVoice;
-    if (p) {
-        BSXAudio2Audio_ReleaseSourceVoice((BSXAudio2Audio*)BSXAudio2GameSound_pAudioImplementation, p);
-        voice->sourceVoice = 0;
+    {
+        AutoMemContext tag(MC_AUDIO_SOUND);
+        --g_BSXAudio2GameSound_count;
+        BSXAudio2GameSound* p = voice->sourceVoice;
+        if (p) {
+            BSXAudio2Audio_ReleaseSourceVoice((BSXAudio2Audio*)BSXAudio2GameSound_pAudioImplementation, p);
+            voice->sourceVoice = 0;
+        }
+        Struct_140cd90c0_o* o = (Struct_140cd90c0_o*)voice->src;
+        if (o) {
+            voice->src = 0;
+            if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
+                ((PolymorphicObject*)o)->DeletingDtor(1);
+        }
+        Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
+        MemoryManager::Instance().Deallocate(q, false);
+        QW* packetSlot = (QW*)&voice->streamPackets[0];
+        int n = 2;
+        do {
+            if (*packetSlot)
+                BSXAudio2_FreeBlock((char*)*packetSlot);
+            ++packetSlot;
+            --n;
+        } while (n);
     }
-    Struct_140cd90c0_o* o = (Struct_140cd90c0_o*)voice->src;
-    if (o) {
-        voice->src = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
-            ((PolymorphicObject*)o)->DeletingDtor(1);
-    }
-    Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
-    MemoryManager::Instance().Deallocate(q, false);
-    QW* packetSlot = (QW*)&voice->streamPackets[0];
-    int n = 2;
-    do {
-        if (*packetSlot)
-            BSXAudio2_FreeBlock((char*)*packetSlot);
-        ++packetSlot;
-        --n;
-    } while (n);
-    *tag = saved;
     Struct_140cd90c0_o2* srcRef = (Struct_140cd90c0_o2*)voice->src;
     if (srcRef && _InterlockedExchangeAdd((volatile long*)&srcRef->refCount, -1) == 1)
         ((PolymorphicObject*)srcRef)->DeletingDtor(1);
@@ -544,9 +516,7 @@ void BSXAudio2GameSound::Destruct() {
 // sub_140cd9220: TLS-tagged state update on an object with a refcounted sub-object at +0xD0; then sub_140cd53d0.
 unsigned long long BSXAudio2GameSound::SyncOpen_140cd9220() {
     SKD_FN(140cd9220);
-    unsigned long long idx = g_tls_index;  // src: GUESS (medium) (TLS slot index)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + idx * 8);  // src: GUESS (medium) (per-thread TLS block)
-    TagScope tag((int*)&tls->memContext, 0x2C);  // src: GUESS (low) (restores the tag slot on exit)
+    TagScope tag((int*)&tls_memContext, 0x2C);  // src: GUESS (low) (restores the tag slot on exit)
     unsigned char playFlag = 0;  // src: GUESS (low) (passed as 'on' to sub_140cd53d0)
     this->flags |= 0x1000u;
     BSXAudio2DataSrc* newSrc = (BSXAudio2DataSrc*)MemoryManager::Instance().Allocate(0xC0, 0, 0);  // src: GUESS (medium) (new data source from MemoryManager)
@@ -577,8 +547,7 @@ unsigned long long BSXAudio2GameSound::SyncOpen_140cd9220() {
 // sub_140cd9380  name: BSXAudio2GameSound::StartAsyncOpen  // src: COMMONLIB (vtable slot 0x7: bool StartAsyncOpen() override)
 unsigned int BSXAudio2GameSound::StartAsyncOpen_140cd9380() {
     SKD_FN(140cd9380);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (per-thread block from gs:0x58)
-    TagScope_140cd9380 tag((int*)&tls->memContext);  // src: GUESS (medium) (scoped tag written at TLS+0x768)
+    TagScope_140cd9380 tag((int*)&tls_memContext);  // src: GUESS (medium) (scoped tag written at TLS+0x768)
     unsigned char linked = 0;  // src: GUESS (medium) (return flag, set when handle is linked)
 
 
@@ -628,7 +597,7 @@ bool BSXAudio2GameSound::TestAsyncOpenReady() {
 // sub_140cd9510: BSXAudio2GameSound flag refresh from the source object at +0xD0, under alloc tag 0x2C.
 unsigned long long BSXAudio2GameSound::FinishAsyncOpen_140cd9510() {
     SKD_FN(140cd9510);
-    TagScope_140cd9510 allocTagScope(0x2C);  // src: GUESS (medium) scoped alloc tag for the call
+    AutoMemContext allocTagScope(MC_AUDIO_SOUND);  // src: GUESS (medium) scoped alloc tag for the call
     unsigned char on = 0;  // src: GUESS (medium) set when the source is accepted
     BSXAudio2DataSrc* src = this->src;  // src: GUESS (medium) source object from +0xD0
     if (src && BSXAudio2DataSrc_DoFinishAsyncOpen((char*)src)) {
@@ -650,9 +619,7 @@ unsigned long long BSXAudio2GameSound::FinishAsyncOpen_140cd9510() {
 // sub_140cd95f0: TLS-tagged init/attach routine; swaps a refcounted object at a1+0xd0 and logs on failure.
 unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
     SKD_FN(140cd95f0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
-    TagScope tag((int*)&tlsBase->memContext, 0x2C);
+    TagScope tag((int*)&tls_memContext, 0x2C);
 
     unsigned char loaded = 0;  // src: GUESS (medium)
     BSXAudio2DataSrc* newSrc = 0;  // src: GUESS (medium) [retyped newSrc -> BSXAudio2DataSrc: GUESS (confidence: medium), read off the code]
@@ -702,7 +669,7 @@ unsigned long long BSXAudio2GameSound::HandleExternalOpen_140cd95f0() {
 // Allocates channel buffer array and creates the underlying hardware source voice.
 unsigned int BSXAudio2GameSound::Prepare_140cd9790() {
     SKD_FN(140cd9790);
-    TagScope_140cd9790 scope(0x2C);  // src: GUESS (medium) RAII tag restore
+    AutoMemContext scope(MC_AUDIO_SOUND);  // src: GUESS (medium) RAII tag restore
     unsigned char ok = 0;  // src: GUESS (medium) success flag returned in al
     BSXAudio2GameSound* res = (BSXAudio2GameSound*)(this->src);  // src: GUESS (medium) raw data source bytes
     unsigned int dataSize = BSXAudio2DataSrc_GetTotalSamples((BSXAudio2DataSrc*)res);  // src: GUESS (low) size read from source
@@ -746,7 +713,7 @@ unsigned int BSXAudio2GameSound::Prepare_140cd9790() {
 void BSXAudio2GameSound::Copy(BSGameSound* other__p, bool reinit /* src: GUESS (medium) */) {
     SKD_FN(140cd9940);
     BSXAudio2GameSound* other = (BSXAudio2GameSound*)other__p;
-    TagScope_140cd9940 scope(0x2C);  // src: GUESS (low)
+    AutoMemContext scope(MC_AUDIO_SOUND);  // src: GUESS (low)
     BSGameSound_Copy((char*)this, (char*)other, true);
     this->sourceVoice = nullptr;
     ((Struct_140cd9940_this*)this)->curvePointCount = ((Struct_140cd9940_this*)other)->curvePointCount;

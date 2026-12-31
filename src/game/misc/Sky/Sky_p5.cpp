@@ -1,5 +1,6 @@
 // Sky: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Sky.h
+#include "mem_context.h"
 #include "types/NiAVObject.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
@@ -75,7 +76,6 @@ extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
 extern "C" void NiRefObject_DeleteThis(void*** a);  // 140eebf20
 extern "C" void* BSMultiBoundNode_ctor_f2c90(long long* self);  // 140ff2c90
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417ff478[];
 extern "C" unsigned char DAT_14209e840;
 extern "C" float DAT_1420d8fc0;
@@ -84,20 +84,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 __forceinline void* MMAlloc(size_t sz) {
     return MemoryManager::Instance().Allocate(sz, 0, false);
@@ -247,7 +233,7 @@ extern "C" float DAT_1431e0d9c;
 void Sky::Initialize(Opaque_140411970_rootOverride__p* rootOverride__p, NiFogProperty* renderCtx /* src: GUESS (low) */) {
     SKD_FN(140411970);
     RefObj* rootOverride /* src: GUESS (medium) */ = (RefObj*)rootOverride__p;
-    TagScope tagScope(0x5D);
+    AutoMemContext tagScope(MC_GAME_SKY);
 
     // Drop the old root (and its child hook) before rebuilding it.
     RefObj* cur = (RefObj*)this->root;

@@ -1,5 +1,6 @@
 // BGSDebris: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDebris.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14025f830.h"
 #include "types/MemoryManager.h"
@@ -114,7 +115,6 @@ struct ListNode {
 };
 
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf40();  // 1401eaf40
@@ -124,16 +124,6 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuffer {
     unsigned long long ptr;
@@ -351,7 +341,7 @@ bool BGSDebris::Load(TESFile* mod /* src: GUESS (high) */) {
         do {
             switch (chunkSig) {
             case 0x44494445: {  // 'EDID'
-                TagScope tag(0x65);
+                AutoMemContext tag(MC_GAME_FORMS);
                 ScrapBuffer buf(mod->actualChunkSize);
                 Opaque_14025f530_edidBuf* edidBuf = (Opaque_14025f530_edidBuf*)buf.ptr;  // src: GUESS (medium) editor ID text buffer
                 mod->ReadData(edidBuf, 0x200);

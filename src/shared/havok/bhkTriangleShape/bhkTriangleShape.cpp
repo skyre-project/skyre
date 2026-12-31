@@ -1,5 +1,6 @@
 // bhkTriangleShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkTriangleShape.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/MemoryManager.h"
@@ -73,14 +74,13 @@ struct TagScope {
 };
 }
 extern "C" __int64 bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410b1f80 {
     int old;
     TagScope_1410b1f80() {
         old = tls_memContext;
-        tls_memContext = 0x35;
+        tls_memContext = MC_HAVOK_SHAPE;
     }
     ~TagScope_1410b1f80() { tls_memContext = old; }
 };
@@ -95,17 +95,6 @@ extern "C" float DAT_1420c288c;
 extern "C" void* vtbl_1419ea130[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 // hkReferencedObject::RemoveReference
-namespace {
-struct TagScope_1410b2030 {
-    unsigned old;
-    __forceinline TagScope_1410b2030(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1410b2030() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* shape /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (low) */);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -133,23 +122,6 @@ static_assert(sizeof(Struct_1410b23c0_triangle) == sizeof(hkpTriangleShape), "St
 }
 struct MemoryManager;
 // module TLS +0x768
-namespace {
-struct TagScope_1410b1c80 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_1410b1c80() : old(tls_memContext) { tls_memContext = 0x35; }
-    ~TagScope_1410b1c80() { tls_memContext = old; }
-};
-}
-namespace {
-struct TagScope_1410b24a0 {
-    unsigned old;
-    __forceinline TagScope_1410b24a0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope_1410b24a0() { tls_memContext = old; }
-};
-}
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
@@ -178,7 +150,7 @@ void** bhkTriangleShape::Destruct(__int64 flags /* src: GUESS (medium) */) {
 // sub_1410b1d20: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 Struct_1410b2530* bhkTriangleShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410b1d20);
-    unsigned int* tlsTag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsTag);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
     Struct_1410b2530* allocated = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     Struct_1410b2530* obj;  // src: GUESS (medium)
@@ -208,22 +180,13 @@ __int64 bhkTriangleShape::GetScaledTransform(bhkShape* unusedArg /* src: GUESS (
     return bhkShape_CopyMembers(this, unusedArg, ctx);
 }
 
-namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b1f80 {
-    unsigned int previous;
-    explicit AllocTagScope1410b1f80(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope1410b1f80() { tls_memContext = previous; }
-};
-}
-
 // sub_1410b1f80  name: bhkTriangleShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b1f80: cloned from sub_1410acfd0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1f80: TLS-tagged teardown of a1->+0x18 via the 0x14369a810 manager (sets tag 0x35 for the duration).
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkTriangleShape::KillCinfo(bool teardown /* src: GUESS (low) */) {
     SKD_FN(1410b1f80);
-    AllocTagScope1410b1f80 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     if (teardown) {
         void* serializable = this->serializable;
         if (serializable) {
@@ -237,7 +200,7 @@ void bhkTriangleShape::KillCinfo(bool teardown /* src: GUESS (low) */) {
 // Allocates and initializes an hkpTriangleShape and passes it to the receiver virtuals.
 __int64 bhkTriangleShape::Init(uint32_t* srcData /* src: GUESS (low) */) {
     SKD_FN(1410b2030);
-    TagScope_1410b2030 scope(0x35);  // src: GUESS (medium) -- RAII tag restore
+    AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (medium) -- RAII tag restore
 
     hkMemoryRouter* tlsSlot = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* router = tlsSlot->heap;  // src: GUESS (low)
@@ -397,7 +360,7 @@ void bhkTriangleShape::CopyCinfo(void* record__p) {
 // static
 bhkTriangleShape* bhkTriangleShape::Create_1410b1c80() {
     SKD_FN(1410b1c80);
-    TagScope_1410b1c80 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
     Struct_1410b2530* block = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (block)
         block = (Struct_1410b2530*)((void* (*)(void* p /* src: GUESS (medium) */))bhkTriangleShape_ctor)(block);  // src: GUESS (low)
@@ -410,7 +373,7 @@ bhkTriangleShape* bhkTriangleShape::Create_1410b1c80() {
 // static
 Struct_1410b2530* bhkTriangleShape::Create_1410b24a0() {
     SKD_FN(1410b24a0);
-    TagScope_1410b24a0 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     Struct_1410b2530* wrapper = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (wrapper)
         wrapper = (Struct_1410b2530*)((void* (*)(void* self))bhkTriangleShape_ctor)(wrapper);  // src: GUESS (low)

@@ -1,6 +1,7 @@
 // ControlMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ControlMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ControlMap.cpp.
+#include "mem_context.h"
 #include "types/ControlMap.h"
 #include "types/UserEvents.h"
 #include "skd_ints.h"
@@ -90,7 +91,6 @@ __forceinline unsigned int FindByKey(const Mappings& mappings, int key) {
 // resulting key code is inserted (sorted by sub_140cf1770) into the context's array.
 // Opaque_140cf17d0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cf17d0_ctx;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, char** ctx);
 extern "C" void* memset(void* dst, int c, unsigned long long n);
 #pragma intrinsic(memset)
@@ -121,17 +121,6 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 // BSTArrayBase::IAllocatorFunctor::vftable
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 
 struct Stream {
     void** vt;
@@ -273,7 +262,7 @@ bool ControlMap::DoRemapButton(const clib::BSFixedString* eventID /* src: GUESS 
 void ControlMap::DoLoadControlMapFile(const char* path /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */) {
     SKD_FN(140cf17d0);
     Owner* owner /* src: GUESS (medium) */ = (Owner*)this;
-    TagScope tag(0x59);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (low)
     Stream s(path);  // src: GUESS (medium)
     if (s.Good()) {
         char line[0x400];  // src: GUESS (medium)

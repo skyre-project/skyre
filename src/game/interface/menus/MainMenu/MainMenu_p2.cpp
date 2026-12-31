@@ -1,6 +1,8 @@
 // MainMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MainMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MainMenu.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSVirtualKeyboardDevice.h"
 #include "types/Struct_14095b130.h"
 #include "types/GFxCallArgList.h"
@@ -315,10 +317,10 @@ struct TagScope {
     TagScope() {
         char** tlsp = (char**)__readgsqword(0x58);
         blk = tlsp[g_tls_index];
-        old = ((ModuleTls*)blk)->memContext;
-        ((ModuleTls*)blk)->memContext = 0x46;
+        old = tls_memContext;
+        tls_memContext = MC_UI_SYSTEM;
     }
-    ~TagScope() { ((ModuleTls*)blk)->memContext = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" unsigned int GetGlobal_7b9b0(long long);  // 14057b9b0

@@ -1,5 +1,6 @@
 // hkBallAndSocketConstraintCinfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkBallAndSocketConstraintCinfo.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkBallAndSocketConstraintCinfo.h"
 #include "types/HavokConstraintCinfoRecord.h"
@@ -16,21 +17,10 @@ struct Struct_1410b5d30_a1 {
 };
 static_assert(sizeof(Struct_1410b5d30_a1) == 0x10, "Struct_1410b5d30_a1 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpBallAndSocketConstraintData_ctor(char* self);
 // 140b65b50
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObj70 {
     char pad[0x70];
@@ -63,7 +53,7 @@ struct HkObj70 {
 // sub_1410b5d30: lazy-init 0x70-byte hkReferencedObject at *(this+8) under TLS alloc tag 0x32
 __int64 hkBallAndSocketConstraintCinfo::CreateData_1410b5d30() {
     SKD_FN(1410b5d30);
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     if (!(((Struct_1410b5d30_a1*)this)->constraintData)) {
         (((Struct_1410b5d30_a1*)this)->constraintData) = new HkObj70();
     }

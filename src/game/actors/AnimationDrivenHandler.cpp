@@ -1,6 +1,7 @@
 // AnimationDrivenHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AnimationDrivenHandler.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/IMovementInterface.h"
 #include "types/IMovementMotionDrivenControl.h"
 #include "types/Actor.h"
@@ -12,17 +13,6 @@ struct Actor;
 struct IMovementMotionDrivenControl;
 extern "C" unsigned int DAT_14369a278;
 extern "C" IMovementMotionDrivenControl* GetControlFromActor(Actor* a);  // 1407d7720
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -30,8 +20,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Sets TLS tag +0x768 to 0x50 around sub_1407d7720(a2) and releases its non-null result via vtable+0x18; returns 1.
 char AnimationDrivenHandler::executeHandler(Actor* target /* src: GUESS (low) */) {
     SKD_FN(1407ce7e0);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock->memContext, 0x50);  // restores tag at scope exit  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_NM_MOVEMENT);  // restores tag at scope exit  // src: GUESS (medium)
     IMovementInterface* helperResult = GetControlFromActor(target);  // src: GUESS (medium)
     if (helperResult)
         ((IMovementMotionDrivenControl*)helperResult)->SetAnimationDriven();

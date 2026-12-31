@@ -1,6 +1,7 @@
 // name: AnimatableObject::InitHavokSkeletonAndPose  // src: GUESS (confidence: low) (builds hkaSkeleton vtbl_141a07ce0 and pose arrays from queued nodes, stored at a1+0x358)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141073a30: initializes hkaSkeleton and hkaPose on an animatable object from bone/node queues
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140aa0150.h"
@@ -112,21 +113,8 @@ extern "C" char vtbl_141a07ce0[];
 extern "C" void** DAT_1420bce08;
 extern "C" char DAT_1420d1f7c[];
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct Queue1 {
     ScrapHeap* scrap;
@@ -167,7 +155,7 @@ static_assert(offsetof(LocalObj, f4) == 4 && offsetof(LocalObj, f10) == 0x10 && 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
-    TagScope tag(0x36);
+    AutoMemContext tag(MC_HAVOK_CONTROLLER);
 
     NiNode* unk68 = (NiNode*)ragdollController->rootNode;
     if (!unk68)

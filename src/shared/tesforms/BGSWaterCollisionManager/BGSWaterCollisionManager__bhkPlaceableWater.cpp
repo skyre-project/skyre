@@ -1,5 +1,6 @@
 // BGSWaterCollisionManager__bhkPlaceableWater: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSWaterCollisionManager__bhkPlaceableWater.h
+#include "mem_context.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140525e50.h"
 #include "skd_ints.h"
@@ -127,21 +128,8 @@ struct BaseGuard {
     }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 namespace {
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        ptr = &tls_memContext;
-        old = *ptr;
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 // retail packs this 4-byte (field_14 at +0x14): natural alignment put it at +0x18 and shifted the fields after it
 #pragma pack(push, 4)
@@ -242,7 +230,7 @@ BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlacea
 // Query collision object and invoke visitor if hit fraction < 1.0f
 void BGSWaterCollisionManager__bhkPlaceableWater::CastRayAndVisitHit(Opaque_140525e50_origin* origin /* src: GUESS (low) */, Struct_140525e50* ctx /* src: GUESS (low) */, void* visitor /* src: GUESS (medium) */) {
     SKD_FN(140525e50);
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
 
     Struct_140525e50_hitList* hitList = (Struct_140525e50_hitList*)ctx->unk18;  // src: GUESS (low)
     if (hitList) {

@@ -1,5 +1,7 @@
 // BGSIdleCollection: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSIdleCollection.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -32,20 +34,7 @@ struct Opaque_1401d82b0_out__p;
 // Opaque_1401d77a0_newIdles: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d77a0_newIdles;
 extern "C" char vtbl_1417f7ee8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 __forceinline void MMFree(void* p) noexcept {
     MemoryManager::Instance().Deallocate(p, false);
@@ -56,20 +45,6 @@ extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a9
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1420dfd38[];
 extern "C" char DAT_1420db9a8[];
-namespace {
-struct TagScope_1401d77a0 {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_1401d77a0(unsigned tagValue) {  // src: GUESS (medium)
-        unsigned idx = g_tls_index;  // src: GUESS (medium)
-        char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium)
-        slot = (unsigned*)(tls + 0x768);
-        old = *slot;
-        *slot = tagValue;
-    }
-    ~TagScope_1401d77a0() { *slot = old; }
-};
-}
 extern "C" TESFile* TESForm_GetFile(TESForm* form, long long n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -77,13 +52,6 @@ extern "C" void BGSIdleCollection_RemoveIdleAtIndex(char* self, unsigned int ind
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dfd60[];
 // TESIdleForm
-namespace {
-struct TagScope_1401d7900 {
-    unsigned old;
-    __forceinline explicit TagScope_1401d7900(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1401d7900() { tls_memContext = old; }
-};
-}
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void TESFileChunkBuffer_dtor(void** p);  // 1401cec10
@@ -145,14 +113,11 @@ struct BGSIdleCollection_1401d84c0 : BaseFormComponent_1401d84c0 {
 
     ~BGSIdleCollection_1401d84c0() noexcept {
         vftable = vtbl_1417f7ee8;
-        unsigned* tagPtr = &tls_memContext;
-        unsigned oldTag = *tagPtr;
-        *tagPtr = 0x65;
+        AutoMemContext tag(MC_GAME_FORMS);
         void* p = idles;
         MemoryManager::Instance().Deallocate(p, false);
         count = 0;
         idles = nullptr;
-        *tagPtr = oldTag;
     }
 };
 
@@ -184,7 +149,7 @@ void BGSIdleCollection::InitializeDataComponent() {
 // Frees the buffer at a1 + 0x10 under TLS tag 0x65 and clears count and pointer fields.
 void BGSIdleCollection::ClearDataComponent() {
     SKD_FN(1401d7700);
-    TagScope scope(0x65);
+    AutoMemContext scope(MC_GAME_FORMS);
     MMFree(this->idles);
     this->idleCount = 0;
     this->idles = nullptr;
@@ -194,7 +159,7 @@ void BGSIdleCollection::ClearDataComponent() {
 // Copies a dynamic-array component from a2 into a1 after an RTTI cast, under a TLS tag scope.
 long long BGSIdleCollection::CopyComponent_1401d77a0(BaseFormComponent* rhs /* src: COMMONLIB (vtable slot 0x3 param a_rhs) */) {
     SKD_FN(1401d77a0);
-    TagScope_1401d77a0 tagScope(0x65);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_GAME_FORMS);  // src: GUESS (low)
     BGSIdleCollection* src = (BGSIdleCollection*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, BGSIdleCollection_TypeDescriptor, 0);  // src: GUESS (medium)
     long long returnValue = (long long)src;  // src: GUESS (low)
     if (src) {
@@ -238,7 +203,7 @@ void BGSIdleCollection::InitItem(BGSIdleMarker* loadFile /* src: GUESS (medium) 
         if (!idleForm) {
             BGSIdleCollection_RemoveIdleAtIndex((char*)this, index);
         } else if (!idleForm->CheckIdleEvent()) {
-            TagScope_1401d7900 tag(0x65);
+            AutoMemContext tag(MC_GAME_FORMS);
             unsigned count = *(unsigned char*)&this->idleCount;  // src: GUESS (high) entry count
             if (index < count) {
                 if ((unsigned char)count == 1) {
@@ -295,9 +260,7 @@ void BGSIdleCollection::Load(TESFile* file /* src: GUESS (high) */) {
             *(unsigned int*)&form->timerCheckForIdle = _byteswap_ulong((*(unsigned*)&form->timerCheckForIdle));
         return;
     case 0x434C4449: {  // IDLC
-        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) TLS alloc tag slot
-        unsigned savedTag = *tagSlot;  // src: GUESS (high) restored at end
-        *tagSlot = 0x65;
+        AutoMemContext contextScope(MC_GAME_FORMS);
         if (file->actualChunkSize == 1) {
             file->ReadData(&form->idleCount, 1);
         } else {
@@ -318,7 +281,6 @@ void BGSIdleCollection::Load(TESFile* file /* src: GUESS (high) */) {
             *(void**)&this->idles = newArr;
             memset(newArr, 0, 8ull * *(unsigned char*)&this->idleCount);
         }
-        *tagSlot = savedTag;
         return;
     }
     case 0x414C4449: {  // IDLA

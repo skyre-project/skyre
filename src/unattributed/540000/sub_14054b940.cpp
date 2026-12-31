@@ -74,7 +74,7 @@ struct Query {  // the captures of the caller's function object  src: SHAPE
 }
 
 extern "C" void sub_14054b940(Graph* self, const Query* const* query) {
-    game::AllocationTag tag(0x3A);
+    AutoMemContext tag(MC_HAVOK_BEHAVIOR);
     spinlock::ScopedUnlock guard;
     BSAutoLock_BSSpinLock_ctor(&guard.lock, &self->lock);
     for (unsigned i = 0; i < self->nodeCount; ++i) {

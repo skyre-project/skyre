@@ -1,5 +1,6 @@
 // NiPSysAgeDeathModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAgeDeathModifier.h
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifier.h"
@@ -33,20 +34,9 @@ struct Struct_140fa6950_entry {
 };
 static_assert(sizeof(Struct_140fa6950_entry) == 0x18, "Struct_140fa6950_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a61ba0[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysAgeDeathModifier_140fa63e0 {
     void* vftable;
@@ -110,7 +100,7 @@ struct TagScope_140fa66b0 {
 NiObject* NiPSysAgeDeathModifier::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140fa63e0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     NiPSysAgeDeathModifier_140fa63e0* clone = new NiPSysAgeDeathModifier_140fa63e0();  // src: GUESS (high)
     this->CopyMembers((NiPSysModifier*)clone, cloning);  // src: GUESS (low)
     clone->bSpawnOnDeath = *(unsigned char*)&this->spawnOnDeath;
@@ -308,7 +298,7 @@ long long NiPSysAgeDeathModifier::CopyMembers_140fa64c0(NiPSysAgeDeathModifier* 
 // static
 NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateObject() {
     SKD_FN(140fa66b0);
-    TagScope_140fa66b0 t((unsigned*)(((char*)((char**)__readgsqword(0x58))[(unsigned)g_tls_index]) + 0x768));
+    TagScope_140fa66b0 t(&tls_memContext);
     Struct_140fa66b0_p* p = (Struct_140fa66b0_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);

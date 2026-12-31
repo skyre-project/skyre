@@ -1,5 +1,7 @@
 // bhkCharacterController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkCharacterState.h"
 #include "types/bhkShapeCollection.h"
@@ -9,7 +11,6 @@
 #include "types/hkpCdBody.h"
 #include "types/hkpEntity.h"
 #include "types/hkpCollidable.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/bhkCharacterControllerCinfo.h"
 #include "types/Struct_141051b10.h"
 #include "types/Struct_141067e90.h"
@@ -425,7 +426,6 @@ static_assert(sizeof(Struct_141067e90_queryBytes) == 0x40, "Struct_141067e90_que
 }
 extern "C" float DAT_1417fde5c;
 extern "C" long long bhkWorldObject_SetCollisionGroup(bhkRefObject*, int);  // 141048300
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" char DAT_14325a8e0[];
 extern "C" char DAT_141a7cd38[];
@@ -525,14 +525,6 @@ extern "C" char DAT_141921700[];
 extern "C" char DAT_141a75390[];
 extern "C" void EmptyFunction_6a700();  // 14106a700
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope {
-    unsigned int* p;  // src: GUESS (medium) tag slot being restored
-    unsigned int old;  // src: GUESS (medium) tag value saved on entry
-    TagScope(unsigned int* slot /* src: GUESS (high) */, unsigned int v /* src: GUESS (high) */) : p(slot), old(*slot) { *slot = v; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" char IsDynamicMotionType(int* p);  // 14105a590
 extern "C" float bhkRigidBody_GetInverseMass(void* p);  // 140b4f4b0
 extern "C" float DAT_1433376d0;
@@ -540,11 +532,6 @@ extern "C" void* DAT_143336e28;
 extern "C" void bhkCharacterController_SetShapes(char* self, const char* desc);  // 141067540
 extern "C" void* bhkQuadOrientationController_ctor(void* p);  // 1410c9c50
 namespace {
-struct TagScope_141067390 {
-    unsigned old;
-    __forceinline TagScope_141067390(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_141067390() { tls_memContext = old; }
-};
 
 struct SubObj {
     char pad[0x60];
@@ -963,7 +950,7 @@ int bhkCharacterController::Move(char* sd) {
     SKD_FN(141064d20);
     Struct_141064d20_self* self = (Struct_141064d20_self*)this;
     unsigned savedTag = tls_memContext;  // src: GUESS (high) (restored before return)
-    tls_memContext = 0x36;
+    tls_memContext = MC_HAVOK_CONTROLLER;
     int ret = 0;  // src: GUESS (high) (state code returned to caller)
     char* st = (char*)&self->context;  // src: GUESS (medium) (state sub-object)
     const float k = 0.014287499710917473f;  // src: GUESS (medium) (velocity-to-position scale)
@@ -1464,10 +1451,8 @@ void* bhkCharacterController::ApplyRotation(const float* vec /* src: GUESS (medi
 // sub_1410667c0: TLS-tagged teardown of the 0x40-stride slot array at a1+0x2F8 (count a1+0x2DC), zeroing counters.
 __int64 bhkCharacterController::ClearHurtfulHits() {
     SKD_FN(1410667c0);
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    unsigned int* tagSlot = &tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag word
-    TagScope ts(tagSlot, 0x32);  // src: GUESS (medium) RAII tag set for this teardown
-    s64 savedTag = ts.old;  // src: GUESS (medium) value restored on return
+    AutoMemContext ts(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) RAII tag set for this teardown
+    s64 savedTag = ts.iOldMemContext;  // src: GUESS (medium) value restored on return
     Struct_1410667c0_entry* entry = (Struct_1410667c0_entry*)this->damageImpacts.entries;  // src: GUESS (medium) current 0x40-byte slot
     unsigned int remaining;  // src: GUESS (medium) slots left to visit
     if (entry) {
@@ -1487,7 +1472,7 @@ __int64 bhkCharacterController::ClearHurtfulHits() {
                 ++entry;
             } while (remaining);
             remaining = this->damageImpacts.capacity;
-            savedTag = ts.old;
+            savedTag = ts.iOldMemContext;
         }
     } else {
         this->damageImpacts.capacity = 0;
@@ -1521,7 +1506,7 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
     const bhkCharacterControllerCinfo* desc = (bhkCharacterControllerCinfo*)desc__p;
     SKD_FN(141067390);
     // Scope sets the allocation tag for the whole init.
-    TagScope_141067390 scope(0x36);  // src: GUESS (medium)
+    AutoMemContext scope(MC_HAVOK_CONTROLLER);  // src: GUESS (medium)
 
     // Flag bits copied from descriptor +0x74 into self +0x218.
     if ((((const unsigned int)desc->controllerFlags >> 25) & 1) != 0)

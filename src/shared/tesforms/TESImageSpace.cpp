@@ -1,5 +1,6 @@
 // TESImageSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESImageSpace.h
+#include "mem_context.h"
 #include "types/TESImageSpace.h"
 #include <windows.h>
 #include <stdint.h>
@@ -32,18 +33,7 @@ extern "C" void sub_141536ef0(void* s);
 extern "C" void ImageSpaceBaseData_ByteSwapDWordQuad(void* s);  // 141536f20
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -148,7 +138,7 @@ bool TESImageSpace::Load(TESFile* mod) {
     for (unsigned tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium) subrecord tag
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             ScrapBuf buf(mod->actualChunkSize);
             Opaque_1402a62b0_p* p = (Opaque_1402a62b0_p*)buf.ptr;  // src: GUESS (medium) editor ID text buffer
             mod->ReadData(p, 0x200);

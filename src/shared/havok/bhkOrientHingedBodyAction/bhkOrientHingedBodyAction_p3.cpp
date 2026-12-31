@@ -1,6 +1,7 @@
 // bhkOrientHingedBodyAction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkOrientHingedBodyAction.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkOrientHingedBodyAction.cpp.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkOrientHingedBodyAction.h"
 #include <windows.h>
@@ -20,20 +21,10 @@ struct Struct_1410c0620_serialData {
 static_assert(sizeof(Struct_1410c0620_serialData) == 0x38, "Struct_1410c0620_serialData layout");
 }
 struct RefObj;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" DWORD DAT_14325a844;
 extern "C" void* hkOrientHingedBodyAction_ctor(void* self, void* a2, const void* hingeAxis, const void* hingePoint, int a5, int a6, void* flag);  // 1410ee090
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HkObj {
     char pad[0x80];
@@ -53,7 +44,7 @@ struct HkObj {
 // sub_1410c0620: creates hkpOrientHingedBodyAction from serialized data and registers it
 long long bhkOrientHingedBodyAction::CreateFromSerialized(char* serialData /* src: GUESS (medium) */) {
     SKD_FN(1410c0620);
-    TagScope scope(0x31);  // src: GUESS (medium) (tag set for the duration of the call)
+    AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (medium) (tag set for the duration of the call)
     char* raw = (char*)new HkObj;  // src: GUESS (medium)
     RefObj* obj = (RefObj*)hkOrientHingedBodyAction_ctor(  // src: GUESS (medium)
         raw,

@@ -54,7 +54,7 @@ struct WrG {
 // the object).  The unlinked entry is back-filled from its successor via a checked copy.
 void TESWorldSpace::ReleaseCell(TESObjectCELL* obj) {
     SKD_FN(14030ebe0);
-    TagScope tag(0x6b);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (medium)
     if (obj && !((*(unsigned char*)&obj->cellFlags) & 1)) {
         int hi;  // sub_1402bc660 stores dwords (low words used)  // src: GUESS (medium)
         unsigned lo;  // src: GUESS (medium)

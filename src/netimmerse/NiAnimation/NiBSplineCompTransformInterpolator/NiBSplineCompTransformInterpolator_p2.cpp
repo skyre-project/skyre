@@ -1,6 +1,7 @@
 // NiBSplineCompTransformInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompTransformInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBSplineCompTransformInterpolator.cpp.
+#include "mem_context.h"
 #include "types/NiBSplineCompTransformInterpolator.h"
 #include "types/MemoryManager.h"
 #include "types/NiBSplineTransformInterpolator.h"
@@ -10,21 +11,12 @@
 struct NiBSplineTransformInterpolator;
 struct NiCloningProcess;
 extern "C" unsigned int NiBSplineTransformInterpolator_CopyMembers(NiBSplineTransformInterpolator* self, void* pkDest, NiCloningProcess* a3);  // 140f7b320
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiBSplineBasisData;
 struct NiBSplineData;
 extern "C" char DAT_141a582c0[];
 extern "C" NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_7b710(NiBSplineTransformInterpolator* self, NiBSplineData* a2, int a3, int a4, int a5, NiBSplineBasisData* a6);
 // 140f7b710
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f79a30  name: NiBSplineCompTransformInterpolator::CopyMembers  // src: FO4_PDB (NiBSplineCompTransformInterpolator::CopyMembers, exact hash of the masked bytes, unique on both sides)
 long long NiBSplineCompTransformInterpolator::CopyMembers(NiBSplineCompTransformInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f79a30);
@@ -46,7 +38,7 @@ long long NiBSplineCompTransformInterpolator::CopyMembers(NiBSplineCompTransform
 NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::Create() {
     SKD_FN(140f7a1a0);
     try {
-        TagScope scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (interp) {
             NiBSplineTransformInterpolator_ctor_7b710((NiBSplineTransformInterpolator*)interp, 0, 0xffff, 0xffff, 0xffff, 0);  // src: GUESS (low)

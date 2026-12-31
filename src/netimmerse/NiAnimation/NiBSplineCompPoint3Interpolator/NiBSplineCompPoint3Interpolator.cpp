@@ -1,5 +1,6 @@
 // NiBSplineCompPoint3Interpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplineCompPoint3Interpolator.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/NiBSplinePoint3Interpolator.h"
@@ -45,16 +46,7 @@ struct NiBSplineInterpolator;
 extern "C" void* NiBSplineInterpolator_dtor(NiBSplineInterpolator* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" char vtbl_141a58030[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope_140f79790 {
-    unsigned old;
-    TagScope_140f79790(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f79790() { tls_memContext = old; }
-};
 struct Obj {
     union {
         NiBSplineCompPoint3Interpolator interp;
@@ -209,6 +201,6 @@ NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator::Destruct_140f7
 // static
 void* NiBSplineCompPoint3Interpolator::CreateObject_140f79790() {
     SKD_FN(140f79790);
-    TagScope_140f79790 g(0x3f);
+    AutoMemContext g(MC_GB_ANIMATION);
     return new Obj;
 }

@@ -1,6 +1,7 @@
 // BSFaceGenNiNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenNiNode.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenNiNode.cpp.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BSShaderProperty.h"
@@ -98,7 +99,6 @@ extern "C" char DAT_1431e76c0[];
 extern "C" char DAT_1431e76c8[];
 extern "C" char DAT_1431e76d0[];
 extern "C" char DAT_1417e16e8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct BSFaceGenMorphDataHead;
 struct NiObjectNET;
 struct BSDynamicTriShape;
@@ -134,15 +134,12 @@ BSFaceGenNiNode* BSFaceGenNiNode::Construct() {
 // releases the handle's reference (object+0x28 count, destroy through vtbl slot 1 of object+0x20).
 void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (high) */) {
     SKD_FN(14043a4e0);
-    unsigned savedTag = tls_memContext;  // src: GUESS (high) (restored on every exit)
-    tls_memContext = 0x54;
+    AutoMemContext tag(MC_FG_ANIM);
     if (*(char*)&this->flags & 1) {
-        tls_memContext = savedTag;
         return;
     }
     BSFaceGenAnimationData* faceGen = this->animationData;  // src: GUESS (medium) (face-gen animation object P)
     if (!faceGen || (!(updateRecord[4] & 1) && !faceGen->isUpdatePending)) {
-        tls_memContext = savedTag;
         return;
     }
 
@@ -258,7 +255,6 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         if ((_InterlockedDecrement((volatile long*)&actor->_refCount) & 0x3ff) == 0)
             static_cast<BSHandleRefObject&>(*actor).DeleteThis();
     }
-    tls_memContext = savedTag;
 }
 
 // sub_14043a310  name: BSFaceGenNiNode::ResetFaceBaseMorphData  // src: FO4_PDB (?ResetFaceBaseMorphData@BSFaceGenNiNode@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 9.3)

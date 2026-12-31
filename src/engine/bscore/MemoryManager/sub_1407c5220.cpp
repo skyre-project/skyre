@@ -1,5 +1,7 @@
 // name: DoDetectionJob  // src: COMMUNITY (CrashLogger; the code agrees: time-sliced job computing detection formula and updating detection states)
 // sub_1407c5220: processes priority-queued items with ref-counted resources and spin-lock synchronization
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Actor.h"
 #include "types/DetectionState.h"
 #include "types/ActorKnowledge.h"
@@ -14,7 +16,6 @@
 #include <new>
 #include "types/ProcessLists.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -116,9 +117,8 @@ extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) */) {
     unsigned int tlsIdx = _tls_index;
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];
-    unsigned int oldTag = tlsBase->memContext;
-    tlsBase->memContext = 0x73;
+    unsigned int oldTag = tls_memContext;
+    tls_memContext = MC_AI_PROCESS;
 
     ScrapHeap* scrap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     ScrapHeap_SetKeepPages((char*)scrap);
@@ -365,7 +365,6 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
     ScrapHeap* scrapEnd = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     ScrapHeap_ClearKeepPages((char*)scrapEnd);
 
-    ModuleTlsBlock* tlsBaseEnd = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];
-    tlsBaseEnd->memContext = oldTag;
+    tls_memContext = oldTag;
     return oldTag;
 }

@@ -1,6 +1,7 @@
 // BSShaderManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShaderManager.cpp.
+#include "mem_context.h"
 #include "types/BSShaderManager.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1414edb70.h"
@@ -28,7 +29,6 @@ struct Opaque_14151ed40_arg2;
 struct Opaque_14151e890_node;
 // Opaque_1414ea2d0_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ea2d0_slot;
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" long long NiPointer_BSShaderAccumulator_dtor(volatile long** refHolder);  // 140202350
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -224,17 +224,6 @@ __forceinline void AssignRef(void** dst, void* src) {
     }
 }
 
-struct TagScope {
-    unsigned int oldTag;
-    __forceinline TagScope(unsigned int tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
-
 struct StreamGuard {
     void* data[4];
     __forceinline StreamGuard(const char* path) {
@@ -301,7 +290,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // static
 void BSShaderManager::Initialize() {
     SKD_FN(1414ea2d0);
-    TagScope mainTag(0x1A);
+    AutoMemContext mainTag(MC_RENDER_SYSTEM);
 
     if (!g_BSShaderManager_flag) {
         if (!g_BSShaderManager_Free_ptr) {
@@ -338,7 +327,7 @@ void BSShaderManager::Initialize() {
         BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_8, stream.data);
 
         {
-            TagScope subTag(0x21);
+            AutoMemContext subTag(MC_RENDER_IMAGESPACE);
             g_pBSIStream = stream.data;
             ImageSpaceManager_pInstance = new MMNewObj<0x220, ImageSpaceManager_ctor>();
         }

@@ -1,6 +1,6 @@
 // name: NiPSysGravityModifier::Create  // src: GUESS (confidence: low) (0x60-byte allocation matches the struct size)
 // Sets TLS tag 0x42 around a 0x60-byte MM allocation, then calls sub_140f9d550 (NiPSysGravityModifier ctor) on success.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/NiPSysGravityModifier.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -21,8 +21,7 @@ struct TagScope {
 }
 
 extern "C" NiPSysGravityModifier* sub_140f9d5c0() {
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (high)
+    TagScope tagScope((unsigned*)&tls_memContext);  // src: GUESS (high)
     NiPSysGravityModifier* instance = (NiPSysGravityModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) [retyped instance -> NiPSysGravityModifier: GUESS (confidence: low), read off the code]
     if (instance)
         instance = instance->Construct_140f9d550();  // src: GUESS (low)

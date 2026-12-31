@@ -1,5 +1,6 @@
 // name: CreateNodeCollisionObject  // src: GUESS (confidence: medium) (allocates a bhkNiCollisionObject, calls SetBody on the node's attach target, then clears flag bits)
 // sub_1403fac90: allocates and attaches a bhkCollisionObject to a node if sub_1403fb930 is non-null
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/Container.h"
 #include "types/bhkSimpleShapePhantom.h"
@@ -11,7 +12,6 @@
 struct MemoryManager;
 struct NiNode;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141828388[];
 
 extern "C" void* sub_1403fb930(void* self);
@@ -19,15 +19,6 @@ extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6ae10(bhkNiCollisionO
 extern "C" void bhkNiCollisionObject_SetWorldObject(bhkNiCollisionObject* self, void* nw);  // 14106af20: bhkNiCollisionObject::SetBody
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct CollisionObj {
     void* vftable;
@@ -36,7 +27,7 @@ struct CollisionObj {
     char pad2[0x0E];
 
     static void* operator new(size_t size) {
-        TagScope scope(0x45);
+        AutoMemContext scope(MC_GB_COLLISION);
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
@@ -49,7 +40,7 @@ struct CollisionObj {
 }
 
 extern "C" void sub_1403fac90(Container* node /* src: GUESS (medium) */, s64 ctorArg /* src: GUESS (low) */) {
-    TagScope scope(0x33);
+    AutoMemContext scope(MC_HAVOK_RIGIDBODY);
     if (sub_1403fb930(node)) {
         CollisionObj* obj = new CollisionObj(ctorArg);  // src: GUESS (medium)
         bhkSimpleShapePhantom* attachTarget = (bhkSimpleShapePhantom*)sub_1403fb930(node);  // src: GUESS (medium)

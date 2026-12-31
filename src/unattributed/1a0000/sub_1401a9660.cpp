@@ -1,4 +1,6 @@
 // name: ShutdownGameSubsystems  // src: GUESS (confidence: medium) (sequentially tears down globals and subsystems, nulls their pointers, ends with a final teardown cal)
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESIdleForm.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -25,23 +27,8 @@ extern "C" void* DAT_14219e7d8;
 extern "C" void* DAT_14219e7e0;
 extern "C" void* DAT_1421a05f0;
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) {
-        slot = s;
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" void sub_1401a9660() {
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    unsigned* tagSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium) per-thread tag word
-    TagScope guard(tagSlot, 0x59);  // src: GUESS (medium) RAII restore of tag
+    AutoMemContext guard(MC_GAME_SYSTEM);  // src: GUESS (medium) RAII restore of tag
 
     void* fileObj = g_TES_SystemInit_ptr;  // src: GUESS (medium) first owned file object
     g_TES_SystemInit_ptr = 0;

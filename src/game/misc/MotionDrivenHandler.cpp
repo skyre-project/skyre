@@ -1,5 +1,6 @@
 // MotionDrivenHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MotionDrivenHandler.h
+#include "mem_context.h"
 #include "types/IMovementInterface.h"
 #include "types/IMovementMotionDrivenControl.h"
 #include "types/Actor.h"
@@ -9,16 +10,6 @@
 struct Actor;
 struct IMovementMotionDrivenControl;
 extern "C" IMovementMotionDrivenControl* GetControlFromActor(Actor* a);  // 1407d7720
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    explicit TagScope(unsigned tag /* src: GUESS (high) */) : slot(&tls_memContext), old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];
 
@@ -26,7 +17,7 @@ extern "C" char DAT_141937e30[];
 // sub_1407ce770: TLS scope-guard (tag word +0x768 = 0x50) around sub_1407d7720 result's vfunc+0x20 call; returns 1.
 char MotionDrivenHandler::executeHandler(Actor* arg /* src: GUESS (low) */) {
     SKD_FN(1407ce770);
-    TagScope t(0x50);  // src: GUESS (low)
+    AutoMemContext t(MC_NM_MOVEMENT);  // src: GUESS (low)
     IMovementInterface* obj = GetControlFromActor(arg);  // src: GUESS (medium)
     if (obj)
         // vtable slot at +0x20 on the returned object; class unknown, so called through a raw pointer

@@ -1,5 +1,6 @@
 // DualValueModifierEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DualValueModifierEffect.h
+#include "mem_context.h"
 #include "types/MagicItem.h"
 #include "types/Actor.h"
 #include "types/ValueModifierEffect.h"
@@ -30,21 +31,6 @@ struct Obj;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" void ActiveEffect_AdjustForPerks(Obj* self, Obj* a, Obj* b);  // 1405baed0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScopePtr {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScopePtr(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScopePtr() {
-        *slot = old;
-    }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct ActiveEffect;
 struct EffectSetting;
@@ -97,7 +83,7 @@ void DualValueModifierEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* na
 // sub_1405c6950: serialize base and 4-byte field at +0x98 under TLS alloc tag 0x5F
 void DualValueModifierEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1405c6950);
-    TagScopePtr tag(0x5F);  // src: GUESS (high) -- RAII guard setting the TLS alloc tag for the scope
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (high) -- RAII guard setting the TLS alloc tag for the scope
     this->ActiveEffect::LoadGame(apLoadGameBuffer);
     // 4-byte float at +0x98 is secondaryAVWeight
     apLoadGameBuffer->LoadDataEndian(&this->secondaryAVWeight, 4);

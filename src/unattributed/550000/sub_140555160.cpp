@@ -1,7 +1,8 @@
 // name: BShkbAnimationGraph::GetGraphVariableFloatLocked  // src: GUESS (confidence: low) (takes a spinlock on owner+0xa0, indexes an entry array, then calls GetGraphVariableFloat on the entr)
 // Guarded vtable-dispatched callback with TLS flag save/restore and refcount release.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
 #include <intrin.h>
@@ -71,10 +72,7 @@ extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opa
     Struct_140555160_obj* obj = 0;  // src: GUESS (low) out-param filled by vtable slot 0x10
     if ((*(unsigned char (**)(void*, void**))(*(char**)self + 0x10))(self, (void**)&obj)) {
         Struct_140555160_owner* owner = (Struct_140555160_owner*)obj;  // src: GUESS (low)
-        ModuleTlsBlock** tlsData = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block
-        int* threadFlag = (int*)&tlsData[g_tls_index]->memContext;  // src: GUESS (low)
-        int savedFlag = *threadFlag;  // src: GUESS (medium) saved for restore
-        *threadFlag = 0x3a;  // marks this scope as active
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         {
             // Guard releases the spinlock on scope exit
             Guard g;
@@ -88,7 +86,6 @@ extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opa
                     result = BShkbAnimationGraph_GetGraphVariableFloat(entry, variableName, value);
             }
         }
-        *threadFlag = savedFlag;  // restore the TLS flag saved above
     }
     void** released = (void**)obj;  // src: GUESS (low)
     // drop the reference taken by the out-param; call the release slot when it hits zero

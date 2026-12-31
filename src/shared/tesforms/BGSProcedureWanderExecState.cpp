@@ -1,5 +1,6 @@
 // BGSProcedureWanderExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWanderExecState.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ActorValueOwner.h"
 #include "types/TESForm.h"
@@ -154,7 +155,6 @@ extern "C" char DAT_141839e64[];
 extern "C" char DAT_1432303b8[];
 extern "C" Pathing* DAT_1431df208;
 extern "C" char DAT_1431e7768[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 inline float F(unsigned u) {
     union {
@@ -497,7 +497,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     float x = h * F(0x3fa00000);
                     float arg = x + x;
                     unsigned saved = tls_memContext;
-                    tls_memContext = 0x4e;
+                    tls_memContext = MC_NM_PATH;
                     MakeEffect(((char*)this));
                     BSPathingRequest* pathHolder = (BSPathingRequest*)*(char**)&this->pathRequest;
                     AddRef((char*)pathHolder);
@@ -594,7 +594,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
         r = BGSProcedureBase_MountOrDismountHorse((char**)actorHandle, flag);
         if (!r) {
             unsigned saved = tls_memContext;
-            tls_memContext = 0x4e;
+            tls_memContext = MC_NM_PATH;
             MakeEffect(((char*)this));
             BSPathingRequest* effectRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
             AddRef((char*)effectRequest);
@@ -643,9 +643,7 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
     }
 
     // Temporarily set the TLS alloc tag for this section, restored at the end.
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
-    unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored at end)
-    *tlsSlot = 0x4E;
+    AutoMemContext tag(MC_NM_PATH);
 
     IAIWorldLocation* sourceRef2 = this->location;  // src: GUESS (low)
     clib::NiPoint3* sourcePos = ((clib::NiPoint3 * (*)(void*))(*(IAIWorldLocation_vtbl**)sourceRef2)->GetLocationCoord)(sourceRef2);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -697,7 +695,6 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
         this->delayTimer = AiFormulas_ComputeTimeTillNextWander(avValue);
     }
 
-    *tlsSlot = oldTag;
 }
 
 // sub_1404961b0  name: BGSProcedureWanderExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureWanderExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureWanderExecState)

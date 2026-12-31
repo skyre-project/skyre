@@ -1,5 +1,6 @@
 // QueuedPromoteLargeReferencesTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedPromoteLargeReferencesTask.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/SynchronizedQueue.h"
 #include "types/SynchronizedPriorityQueue.h"
@@ -75,7 +76,6 @@ extern "C" unsigned int DAT_14207b628;
 extern "C" float DAT_1420d666c;
 extern "C" TES* DAT_1432303b8;
 extern "C" unsigned int DAT_143275610;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefGuard {
@@ -110,16 +110,6 @@ struct LockGuard {
                 }
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -306,7 +296,7 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
 
     if (world) {
         int key = this->gridKey;  // src: GUESS (low) lookup key
-        TagScope tag(0x6B);
+        AutoMemContext tag(MC_GAME_WORLD);
         BSTHashMap_Erase_951b0((char*)&world->pendingLargeRefPromotions, &key);
     }
 }

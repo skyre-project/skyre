@@ -1,6 +1,7 @@
 // BSPathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathing.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSPathing.cpp.
+#include "mem_context.h"
 #include "types/BSPathing.h"
 #include "types/Struct_1411b6600.h"
 #include "types/MemoryManager.h"
@@ -50,7 +51,6 @@ struct Struct_1411be0f0_arr {
 };
 static_assert(sizeof(Struct_1411be0f0_arr) == 0x18, "Struct_1411be0f0_arr layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1420d3d60;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
@@ -71,19 +71,6 @@ extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void*
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 // 1411b6ab0
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct SplineObj {
     volatile long refCount;
@@ -147,7 +134,7 @@ bool BSPathing::MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p) {
     InputArray* nodes /* src: GUESS (medium) */ = (InputArray*)nodes__p;
     SplineObj** splineSlot /* src: GUESS (medium) */ = (SplineObj**)splineSlot__p;
     (void)((void*)this);
-    TagScope tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     if (nodes->count <= 1)
         return false;
 

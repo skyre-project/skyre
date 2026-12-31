@@ -120,7 +120,7 @@ static_assert(sizeof(Struct_1401a8650_newColl) == 0x5C, "Struct_1401a8650_newCol
 void TES::LoadEffectModels() {
     SKD_FN(1401a8650);
     if ((u64)this->preloadedDefaultModels != 0) return;
-    TagScope tag(0x5f);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     if (_Init_thread_epoch < TES_LoadEffectModels_guard) {
         _Init_thread_header(&TES_LoadEffectModels_guard);
         if (TES_LoadEffectModels_guard == -1) {
@@ -199,8 +199,7 @@ void TES::LoadEffectModels() {
 // static
 void TES::SystemInit() {
     SKD_FN(1401a93f0);
-    constexpr unsigned kWorldTag = 0x59;  // allocation tag
-    TagScope tag(kWorldTag);
+    AutoMemContext tag(MC_GAME_SYSTEM);
     InitFaceGen();
     if (!TESIdleManager_pInstance)
         TESIdleManager_pInstance = sub_1403b8390(g_TES_SystemInit_data);

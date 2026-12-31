@@ -1,6 +1,7 @@
 // BSPathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathing.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSPathing.cpp.
+#include "mem_context.h"
 #include "types/BSPathing.h"
 #include "types/Pathing.h"
 #include "mem_tag_ref_rwlock_guards.h"
@@ -20,13 +21,6 @@ extern "C" unsigned char BSPathing_CheckLineOfSight_bae60(Pathing* self, void* f
 extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* out, const float* pos, void* ref);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 namespace {
-struct TagScope_1411bda50 {
-    unsigned old;  // src: GUESS (high) saved tag value
-    __forceinline TagScope_1411bda50() : old(tls_memContext) { tls_memContext = 0x4B; }
-    __forceinline ~TagScope_1411bda50() { tls_memContext = old; }
-};
-}
-namespace {
 // 0x2c-byte navmesh position record {x, y, z, ...}, destroyed through sub_1411b6ab0
 struct Rec {
     union {
@@ -41,7 +35,7 @@ struct Rec {
 // locals: src: GUESS (confidence: medium) (named from their use)
 float* BSPathing::ComputeFinalTangentForActor(float* out /* src: GUESS (high) result buffer (a2) */, float angle /* src: GUESS (high) heading (a3) */, void* pos /* src: GUESS (high) pathing position record (a4) */, float sideWidth /* src: GUESS (medium) sideways probe offset (a5) */) {
     SKD_FN(1411bda50);
-    TagScope_1411bda50 outer;
+    AutoMemContext outer(MC_NM_SYSTEM);
 
     __m128 sc = sincosf_a8050(angle);
     float cosAngle = _mm_cvtss_f32(sc);  // src: GUESS (medium) cos(angle)
@@ -104,7 +98,7 @@ float* BSPathing::ComputeFinalTangentForActor(float* out /* src: GUESS (high) re
     BSPathingLocation_ctor_b6950((unsigned*)leftFarLoc.b, leftFar, start.b);
     unsigned char blocked1;  // src: GUESS (medium) left sweep hit flag
     {
-        TagScope_1411bda50 t;
+        AutoMemContext t(MC_NM_SYSTEM);
         blocked1 = BSPathing_CheckLineOfSight_bae60(((Pathing*)this), leftStartLoc.b, leftFarLoc.b, hit.b, 0);
     }
     if (!blocked1) {
@@ -127,7 +121,7 @@ float* BSPathing::ComputeFinalTangentForActor(float* out /* src: GUESS (high) re
     BSPathingLocation_ctor_b6950((unsigned*)rightFarLoc.b, rightFar, start.b);
     unsigned char blocked2;  // src: GUESS (medium) right sweep hit flag
     {
-        TagScope_1411bda50 t;
+        AutoMemContext t(MC_NM_SYSTEM);
         blocked2 = BSPathing_CheckLineOfSight_bae60(((Pathing*)this), rightStartLoc.b, rightFarLoc.b, hit.b, 0);
     }
     if (!blocked2) {

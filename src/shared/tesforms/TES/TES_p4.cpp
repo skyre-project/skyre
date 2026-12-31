@@ -1,6 +1,7 @@
 // TES: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TES.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
+#include "mem_context.h"
 #include "types/ProcessLists.h"
 #include "types/Struct_14030db20.h"
 #include "types/Struct_1401bbc80.h"
@@ -282,18 +283,6 @@ extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, void* req);  // 140fc
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
-struct TagScope_1401a8ce0 {
-    unsigned int old;
-    __forceinline TagScope_1401a8ce0(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401a8ce0() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
 struct Struct_1401a9080_next;
 }
 namespace {
@@ -362,8 +351,6 @@ struct NiAVObject;
 struct NiUpdateData;
 struct TESObjectCELL;
 struct TESDataHandler;
-namespace {
-}
 extern "C" void GridCellArray_AttachToWorld(void* grid, void* val, unsigned int x, unsigned int y);  // 140227710
 extern "C" void bhkWorld_IncRefCount(void* p);  // 14104df50
 extern "C" void sub_14104e020(void* p);
@@ -375,8 +362,6 @@ extern "C" long long TESWorldSpace_AttachPortalGraph(void* p);  // 14030fc40
 extern "C" long long TESWorldSpace_DetachPortalGraph(void* p);  // 14030fca0
 extern "C" void NiAVObject_Update(NiAVObject* obj, NiUpdateData* out);  // 140ee0930
 struct TESObjectLAND;
-namespace {
-}
 namespace {
 // Struct_1401abad0_gridSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401abad0_gridSlot {
@@ -1510,7 +1495,7 @@ void TES::SetupTemporaryParticleCache() {
     SKD_FN(1401a8ce0);
     // one-time guard: set before any work so re-entry is skipped
     if (!TES_SetupTemporaryParticleCache_bdoOnce) {
-        TagScope_1401a8ce0 tag(0x5F);
+        AutoMemContext tag(MC_GAME_EFFECTS);
         TES_SetupTemporaryParticleCache_bdoOnce = 1;
         ResPtr result;  // src: GUESS (medium)
         if (TES_SetupTemporaryParticleCache_guard > _Init_thread_epoch) {
@@ -1592,13 +1577,12 @@ void TES::SetNavMeshInfoMap(void* newValue__p) {
     Opaque_1401a9350_newValue* newValue /* src: GUESS (medium) */ = (Opaque_1401a9350_newValue*)newValue__p;
     if (this->navMeshInfoMap) {
         // Set the TLS tag around the old object's release, then restore it.
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x4d;
-        NavMeshInfoMap* oldObj = this->navMeshInfoMap;  // src: GUESS (medium)
-        if (oldObj)
-            ((void (*)(void*, int))(*(NavMeshInfoMap_vtbl**)oldObj)->__vecDelDtor)(oldObj, 1);
-        *tlsTag = savedTag;
+        {
+            AutoMemContext tag(MC_NM_METADATA);
+            NavMeshInfoMap* oldObj = this->navMeshInfoMap;  // src: GUESS (medium)
+            if (oldObj)
+                ((void (*)(void*, int))(*(NavMeshInfoMap_vtbl**)oldObj)->__vecDelDtor)(oldObj, 1);
+        }
         *(void**)&this->navMeshInfoMap = newValue;
     } else {
         *(void**)&this->navMeshInfoMap = newValue;

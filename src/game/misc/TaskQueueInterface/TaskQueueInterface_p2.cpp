@@ -1,6 +1,7 @@
 // TaskQueueInterface: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TaskQueueInterface.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TaskQueueInterface.cpp.
+#include "mem_context.h"
 #include "types/TaskQueueInterface.h"
 #include <stdarg.h>
 #include <intrin.h>
@@ -545,7 +546,7 @@ void TaskQueueInterface::QueueWeaponFire(TESObjectWEAP* data /* src: GUESS (low)
 unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* queuedNode /* src: GUESS (medium) */, char useAltSet /* src: GUESS (medium) */) {
     SKD_FN(1406676f0);
     unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x59;
+    tls_memContext = MC_GAME_SYSTEM;
     if (bTaskletCellTransformsUpdate_General) {
         if (TaskQueueInterface_QueueCellTransformChildTask_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&TaskQueueInterface_QueueCellTransformChildTask_guard);

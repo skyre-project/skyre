@@ -1,5 +1,6 @@
 // TESModelTextureSwap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModelTextureSwap.h
+#include "mem_context.h"
 #include "engine_slots.h"
 #include "types/BSMapBase.h"
 #include "types/MemoryManager.h"
@@ -94,22 +95,12 @@ extern "C" unsigned long long TESForm_GetFile(TESForm*, unsigned);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(int*, TESFile*);  // 1401e6d00
 extern "C" void* TESForm_GetFormByNumericID(int);  // 1401e5860
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbaf0[];
 extern "C" void* sub_1401edc30(char* p);
 extern "C" void TESModelTextureSwap_AlternateTexture_dtor(char* p);  // 1401edd70
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srctype, void* targettype, int isReference);  // 1415a97da
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct AlternateTexture {
     void* model;
@@ -132,17 +123,6 @@ struct AlternateTexture {
 }
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-namespace {
-
-struct TagScope_1401ed430 {
-    unsigned old;
-    TagScope_1401ed430() {
-        old = tls_memContext;
-        tls_memContext = 0x65;
-    }
-    ~TagScope_1401ed430() { tls_memContext = old; }
-};
-}
 extern "C" {
 extern int DAT_14332dedc;
 extern char vtbl_1417fb440[];  // BSScrapMap<int,TEX_SWAP*>::vftable
@@ -195,29 +175,6 @@ struct Struct_1401ecf20_buf {
 static_assert(sizeof(Struct_1401ecf20_buf) == 0x8, "Struct_1401ecf20_buf layout");
 }
 extern "C" bool ReturnFalse_eadd0();  // 1401eadd0
-namespace {
-struct TagScopePtr {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScopePtr(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScopePtr() {
-        *slot = old;
-    }
-};
-
-struct TagScopeVal {
-    unsigned old;
-    __forceinline TagScopeVal(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScopeVal() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_1401ecd30  name: BGSModelMaterialSwap::~BGSModelMaterialSwap  // src: FO4_PDB (BGSModelMaterialSwap::~BGSModelMaterialSwap, confidence: high; stands at the same place in 2 paired functions; 2 neighbours of the same source file paired; size 0.56; callees same 1, other 0)
 // sub_1401ecd30 -- TESModelTextureSwap destructor body: set the vtable, destroy the swap list
 // (sub_1401ed430), the texture-swap payload (sub_1401eabc0), then tail into the TESModel dtor.
@@ -247,7 +204,7 @@ void TESModelTextureSwap::ClearDataComponent() {
 // re-examines the moved-in entry. Runs under alloc tag 0x65.
 void TESModelTextureSwap::InitItem(BGSHeadPart* owningFile /* src: GUESS (medium) */) {
     SKD_FN(1401ed110);
-    TagScope7 tag(0x65);  // src: GUESS (high) alloc tag scope for the resolve pass
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (high) alloc tag scope for the resolve pass
     unsigned idx = 0;  // src: GUESS (high) loop index over swap entries
     unsigned count = this->numAlternateTextures;  // src: GUESS (high) entry count
     if (count > 0) {
@@ -281,7 +238,7 @@ void TESModelTextureSwap::InitItem(BGSHeadPart* owningFile /* src: GUESS (medium
 void TESModelTextureSwap::CopyComponent(BaseFormComponent* rhs /* src: GUESS (high) */) {
     SKD_FN(1401ed240);
     // scope tag is restored on exit so the copy's allocations are attributed correctly
-    TagScope scope(0x65);  // src: GUESS (medium)
+    AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
     this->CopyComponent_1401eacb0(rhs);
     unsigned i = 0;  // src: GUESS (high)
     // RTTI lookup: the source component must be a TESModelTextureSwap to copy from
@@ -312,7 +269,7 @@ void TESModelTextureSwap::CopyComponent(BaseFormComponent* rhs /* src: GUESS (hi
 // Clears a vector-of-18-byte-elements owner at +0x28: destroys elements, frees block, resets count at +0x30 under TLS tag 0x65.
 long long TESModelTextureSwap::ClearTexSwapList() {
     SKD_FN(1401ed430);
-    TagScope_1401ed430 tag;
+    AutoMemContext tag(MC_GAME_FORMS);
     char* elementData = (char*)this->alternateTextures;  // src: GUESS (medium)
     if (elementData) {
         // element count is stored 8 bytes before the element data
@@ -384,7 +341,7 @@ TESModelTextureSwap* TESModelTextureSwap::DeletingDtor(unsigned int freeSelf /* 
 void TESModelTextureSwap::LoadModelTextureSwapChunk(TESFile* file /* src: GUESS (high) */) {
     SKD_FN(1401ecf20);
     TESModel* self /* src: GUESS (medium) */ = this;
-    TagScopePtr scope1(0x65);  // src: GUESS (low) (RAII tag around the whole load)
+    AutoMemContext scope1(MC_GAME_FORMS);  // src: GUESS (low) (RAII tag around the whole load)
     if (file && self) {
         // Sub-record types MO2S / MO3S / MO4S / MODS carry texture swap data
         unsigned sig = file->GetCurrentSubRecordType();  // src: GUESS (medium)
@@ -393,7 +350,7 @@ void TESModelTextureSwap::LoadModelTextureSwapChunk(TESFile* file /* src: GUESS 
             Struct_1401ecf20_buf* buf = (Struct_1401ecf20_buf*)(alloca(size));  // src: GUESS (medium)
             file->ReadData(buf, size);
             uint16_t ver = file->currentform.formVersion;  // src: GUESS (medium)
-            TagScopeVal scope2(0x65);  // src: GUESS (low) (RAII tag around texture parsing)
+            AutoMemContext scope2(MC_GAME_FORMS);  // src: GUESS (low) (RAII tag around texture parsing)
             unsigned char* p = (unsigned char*)buf;  // src: GUESS (medium)
             if (p && size > 4) {
                 unsigned count = *(unsigned*)p;  // src: GUESS (medium)

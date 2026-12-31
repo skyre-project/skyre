@@ -1,5 +1,6 @@
 // bhkWorldObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWorldObject.h
+#include "mem_context.h"
 #include "types/hkEntityCinfo.h"
 #include "types/hkpShape.h"
 #include "types/hkpWorldObject.h"
@@ -111,19 +112,6 @@ struct Struct_1410477d0_hdr {
 static_assert(sizeof(Struct_1410477d0_hdr) == 0x28, "Struct_1410477d0_hdr layout");
 }
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : ptr(&tls_memContext), old(*ptr) {
-        *ptr = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
-}
 struct NiStream_141047890;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void bhkUtilFunctions_ShrinkConvexShape(NiExtraData* o, bool f);  // 141053a40
@@ -185,17 +173,6 @@ extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* 
 extern "C" unsigned long long ByteSwapDWordArray(void* buffer, int byteCount, void* a3);  // 141095180
 // 141095180
 namespace {
-struct TagScope_141047980 {
-    unsigned old;
-    __forceinline TagScope_141047980(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141047980() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
 // Struct_141047be0_other: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141047be0_other {
     unsigned char _pad_0[0x10];
@@ -228,14 +205,6 @@ static_assert(sizeof(Struct_141047be0_state) == 0x28, "Struct_141047be0_state la
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable*, bhkSerializable*, void*);  // 141082860
 // 141082860
 namespace {
-
-struct TagScope_141047be0 {
-    unsigned old;  // src: GUESS (low)
-    explicit TagScope_141047be0(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_141047be0() { tls_memContext = old; }
-};
-}
-namespace {
 // Struct_141048300_inner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141048300_inner_2 {
     unsigned char _pad_0[0x20];
@@ -265,7 +234,7 @@ static_assert(sizeof(Struct_141048380_self) == 0x24, "Struct_141048380_self layo
 // Reads and byte-swaps Havok serialized header fields
 void bhkWorldObject::LoadBinary(NiStream* stream) {
     SKD_FN(1410477d0);
-    TagScope tag(0x30);
+    AutoMemContext tag(MC_HAVOK_WORLD);
     NiStream_ReadLinkID((char*)stream);
     this->bhkSerializable::LoadBinary(stream);
 
@@ -415,7 +384,7 @@ long long bhkWorldObject::AdjustRefCount(unsigned char increment /* src: GUESS (
     } else {
         // release path: detach from the current world first, under the TLS tag guard
         (*(*(const bhkWorldObject_vtbl**)this)->RemoveFromCurrentWorld)(this);
-        unsigned int* tag = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
+        unsigned int* tag = &tls_memContext;  // src: GUESS (medium)
         TagScope_1410483b0 guard(tag);  // src: GUESS (medium)
         char* node = (char*)this->referencedObject;  // src: GUESS (medium)
         char* p = node ? (char*)&((ahkpCharacterRigidBody*)node)->character : nullptr;  // src: GUESS (medium)
@@ -474,8 +443,7 @@ bhkWorldObject* bhkWorldObject::DeletingDtor(unsigned int flags /* src: GUESS (m
 // end pointer recomputed from the size each step. Reached through sub_14105c290 after loading the pawelos4 save.
 void bhkWorldObject::UpdateConstraints(char add /* src: GUESS (low) */) {
     SKD_FN(14105a190);
-    unsigned savedTag = tls_memContext;  // src: GUESS (medium)  -- restored at exit
-    tls_memContext = 0x33;
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     if ((((char*)this)[0x20] >> 2) & 1) {
         ahkpWorld* owner = (ahkpWorld*)this->bhkWorldObject::GetWorld1();  // src: GUESS (medium)
         long long world = owner ? (long long)owner->userData : 0;  // src: GUESS (medium)
@@ -512,7 +480,6 @@ void bhkWorldObject::UpdateConstraints(char add /* src: GUESS (low) */) {
             *(unsigned short*)&this->world &= 0xfffb;
         }
     }
-    tls_memContext = savedTag;
 }
 
 // sub_141047980  name: bhkWorldObject::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
@@ -520,7 +487,7 @@ void bhkWorldObject::UpdateConstraints(char add /* src: GUESS (low) */) {
 // sub_141047980: serializes a Havok object into a NiStream, handling endianness and array cleanup
 void bhkWorldObject::SaveBinary(NiStream* stream) {
     SKD_FN(141047980);
-    TagScope_141047980 scope(0x30);
+    AutoMemContext scope(MC_HAVOK_WORLD);
 
     bool flag = false;
     Struct_141047980_v6* object = (Struct_141047980_v6*)this->CreateCinfo(&flag);
@@ -553,7 +520,7 @@ unsigned long long bhkWorldObject::GetCollisionFilterInfo(hkWorldObjectCinfo* ou
     SKD_FN(1410484b0);
     bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;
     unsigned saved = tls_memContext;  // src: GUESS (medium) saved TLS alloc tag
-    tls_memContext = 0x30;
+    tls_memContext = MC_HAVOK_WORLD;
     long long obj = (long long)self->referencedObject;  // src: GUESS (medium) referenced object address
     hkpLinkedCollidable* collidable = obj ? &((hkpWorldObject*)obj)->collidable : nullptr;
     if (collidable) {
@@ -579,7 +546,7 @@ unsigned long long bhkWorldObject::GetCollisionFilterInfo(hkWorldObjectCinfo* ou
 __int64 bhkWorldObject::CopyMembers_47be0(bhkSerializable* context /* src: GUESS (low) */, NiCloningProcess* other /* src: GUESS (low) */) {
     SKD_FN(141047be0);
     bhkSerializable* self = (bhkSerializable*)this;
-    TagScope_141047be0 ts(0x30);  // src: GUESS (low)
+    AutoMemContext ts(MC_HAVOK_WORLD);  // src: GUESS (low)
     Opaque_141047be0_slot* slot;  // src: GUESS (low)
     Struct_141047be0_state* state /* src: GUESS (low) */ = (Struct_141047be0_state*)self->CreateCinfo((bool*)&slot);
     state->unk20 = 0;

@@ -1,5 +1,6 @@
 // name: InsertNestedMapEntry  // src: GUESS (confidence: low) (three-level keyed insert keyA, keyB, keyC under spinlock at table+0x30, ref-counted nodes)
 // sub_1409b2b40: inserts a pair of ref-counted entries into a nested two-level map under a spinlock
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -67,7 +68,6 @@ struct Struct_1409b2b40_old2 {
 static_assert(sizeof(Struct_1409b2b40_old2) == 0x18, "Struct_1409b2b40_old2 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1420bc9f8[];
 extern "C" char DAT_1420bc9fc[];
@@ -234,9 +234,7 @@ extern "C" void sub_1409b2b40(
     unsigned keyC /* src: GUESS (medium) */,
     void* const* srcA /* src: GUESS (medium) */,
     void* const* srcB /* src: GUESS (medium) */) {
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) saved TLS alloc tag
-    unsigned oldTag1 = *tlsSlot;  // src: GUESS (medium) previous tag, restored on exit
-    *tlsSlot = 0x18;
+    AutoMemContext contextScope(MC_VM_BINDING);
 
     {
         SpinLockGuard lockGuard((unsigned*)&table->lock);  // src: GUESS (medium) guards the map at +0x30
@@ -244,8 +242,7 @@ extern "C" void sub_1409b2b40(
         unsigned key1 = keyA;  // src: GUESS (medium) first-level key
 
         if (!BSTHashMapBase_GetAt_b7860((char*)table, &key1, (long**)&levelOneRef.p) || !levelOneRef.p) {
-            unsigned oldTag2 = *tlsSlot;  // src: GUESS (medium) nested tag save
-            *tlsSlot = 0x18;
+            AutoMemContext tag(MC_VM_BINDING);
 
             SubNode1* freshNodeA = new SubNode1();  // src: GUESS (medium) new first-level node
             if (freshNodeA) {
@@ -270,7 +267,6 @@ extern "C" void sub_1409b2b40(
 
             u64 dummy1;  // src: GUESS (low) out-param, value unused
             BSTHashMap_Insert_b6a90((char*)&table->outerMap, &key1, &levelOneRef.p, &dummy1);
-            *tlsSlot = oldTag2;
         }
 
         Ptr2 levelTwoRef;
@@ -306,5 +302,4 @@ extern "C" void sub_1409b2b40(
         BSScatterTable_Insert_b64f0((char*)((Struct_1409b2b40_p_2*)levelTwoRef.p)->leafMap, &keyC, (volatile long**)&leafRef.p, &dummy3);
     }
 
-    *tlsSlot = oldTag1;
 }

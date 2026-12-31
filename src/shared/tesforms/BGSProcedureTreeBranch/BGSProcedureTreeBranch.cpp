@@ -1,5 +1,6 @@
 // BGSProcedureTreeBranch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTreeBranch.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BGSTypedItem.h"
 #include "types/IProcedureTreeItem.h"
@@ -102,7 +103,6 @@ extern "C" unsigned int DAT_1431eaad4;
 extern "C" void* DAT_1431eaad8;
 extern "C" char* DAT_1431eade0;
 extern "C" int DAT_1431eade8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void TESCondition_Copy(char** self, char** srcList, char* a3);  // 1404a6ab0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -129,17 +129,6 @@ struct PushFunctor {
     void* allocator;
     __forceinline PushFunctor(void* a) : vftable(((void**)vtbl_1417e16e8)), allocator(a) {}
     __forceinline ~PushFunctor() { vftable = vtbl_1417e1408; }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
 };
 
 struct ExtraData10 {
@@ -346,7 +335,7 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
     if (res) {
         Opaque_14048a990_extra* extra = nullptr;
         if ((*(void* (**)(char*))(*(char**)apCopy + 0x68))(apCopy)) {
-            TagScope scope(0x73);
+            AutoMemContext scope(MC_AI_PROCESS);
             ExtraData10* p = new ExtraData10();
             extra = (Opaque_14048a990_extra*)p;
             Opaque_14048a990_srcExtra* srcExtra = (Opaque_14048a990_srcExtra*)(*(void* (**)(char*))(*(char**)apCopy + 0x68))(apCopy);

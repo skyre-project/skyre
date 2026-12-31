@@ -57,7 +57,7 @@ ExtraPromotedRef* ExtraPromotedRef::DeletingDtor(unsigned int flags /* src: GUES
 // alloc-tag 0x61. self: BSTArray<void*> {data +0x10, size +0x20}.
 void ExtraPromotedRef::RemoveOwner(TESForm* item /* src: GUESS (medium) */) {
     SKD_FN(140188fd0);
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     GlobalSpinLock();
 
     unsigned found = 0xffffffff;  // src: GUESS (high) sentinel for "not found"

@@ -15,10 +15,9 @@ extern "C" Actor* sub_1406b5f30(Actor* actor, bool skipOwn);  // the nearest act
 extern "C" void sub_14078cf30(void* interaction);  // queues it
 
 namespace {
-const unsigned int kInteractionTag = 0x68;
 
 __forceinline void StartMounting(Actor* rider, Actor* mount) {
-    game::AllocationTag tag(kInteractionTag);
+    AutoMemContext tag(MC_GAME_ACTOR);
     MountInteraction* interaction = (MountInteraction*)game::Allocate(sizeof(MountInteraction));
     if (interaction)
         interaction = interaction->Construct_14073ca00(rider, mount);

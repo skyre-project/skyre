@@ -1,6 +1,7 @@
 // NiFloatExtraDataController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiFloatExtraDataController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiFloatExtraDataController.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraDataController.h"
 #include <windows.h>
@@ -11,7 +12,6 @@
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a550c0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
@@ -27,7 +27,7 @@ struct TagScope {
 // static
 void* NiFloatExtraDataController::CreateClone_140f69440() {
     SKD_FN(140f69440);
-    TagScope g((int*)((char*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
+    TagScope g((int*)&tls_memContext);
     NiFloatExtraDataController* ret;  // src: GUESS (medium) return value
     // allocation of sizeof(NiFloatExtraDataController) == 0x60
     NiFloatExtraDataController* ctrl = (NiFloatExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)

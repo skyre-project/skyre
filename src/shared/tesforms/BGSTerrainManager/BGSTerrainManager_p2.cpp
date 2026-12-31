@@ -1,6 +1,7 @@
 // BGSTerrainManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTerrainManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSTerrainManager.cpp.
+#include "mem_context.h"
 #include "types/BSResource__IEntryDB.h"
 #include "types/BGSTerrainNode.h"
 #include "types/NiNode.h"
@@ -48,18 +49,7 @@ extern void** DAT_1431eeb80;
 extern void** DAT_1431f4e38;
 extern NiNode* DAT_143203520;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagHold {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagHold(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagHold() { *slot = old; }
-};
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 }
 
@@ -69,7 +59,7 @@ struct TagHold {
 // trims trailing empty slots of the global slot array and renumbers the remaining entries.
 void BGSTerrainManager::UnloadAll(bool resetState /* src: GUESS (medium) */, unsigned char levelIndex /* src: GUESS (low) */) {
     SKD_FN(1405169f0);
-    TagHold tag(0x55);  // src: GUESS (medium)
+    AutoMemContext tag(MC_LOD_SYSTEM);  // src: GUESS (medium)
     if (this->hasLOD) {
         unsigned levelFlags = 0x10u * levelIndex + 0x2f;  // src: GUESS (low)
         BGSTerrainNode* rootNode = this->rootNode;  // src: GUESS (medium)

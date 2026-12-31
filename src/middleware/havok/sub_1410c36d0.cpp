@@ -17,7 +17,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned DAT_14325a844;
 extern "C" hkpGenericConstraintData* hkpGenericConstraintData_ctor_78760(hkpGenericConstraintData*);  // 140b78760
 extern "C" int sub_1410c36d0(char* t) {
-    TagScope tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (((Struct_1410c36d0_a0*)t)->constraintData == 0) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* a = tls->heap;

@@ -1,6 +1,7 @@
 // bhkListShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkListShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkListShape.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkListShape.h"
@@ -18,20 +19,7 @@ extern "C" char vtbl_141a7fcb0[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338b50;
 extern "C" int DAT_143338938;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct ListShapeBase {
     void* vt;
@@ -72,7 +60,7 @@ struct ListShape : ListShapeBase {
 // sub_1410b4b00: allocates bhkListShape and invokes virtual +0x190 on self
 NiObject* bhkListShape::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(1410b4b00);
-    TagScope tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     ListShape* clone = new ListShape();  // src: GUESS (medium)
     SpinLock_Acquire();
     // slot 0x32 (+0x190) is the clone-finishing virtual on the source

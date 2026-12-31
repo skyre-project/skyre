@@ -1,5 +1,6 @@
 // name: InitHavokAndErrorHandler  // src: GUESS (confidence: medium) (HavokSystem::Init, then makes the 0x138-byte HavokError handler and registers it; Main::Init calls it)
 // sub_1403fd650: TLS-tagged init; allocs two objects, copies cwd tail after "TES4"/"tes4", registers callbacks.
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/HavokError.h"
@@ -26,7 +27,6 @@ struct Struct_1403fd650_q {
 static_assert(sizeof(Struct_1403fd650_q) == 0x10, "Struct_1403fd650_q layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void HavokSystem_Init(unsigned int);  // 1410952f0
 extern "C" void bhkWorld_GarbageCollectHavokMemory();  // 14104be40
@@ -48,22 +48,9 @@ extern "C" void* DAT_14325a8a0;
 extern "C" void (*DAT_143337860)();
 extern "C" void (*DAT_143337868)();
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_1403fd650() {
-    TagScope tag(0x2f);
+    AutoMemContext tag(MC_HAVOK_SYSTEM);
     HavokSystem_Init(g_tls_index);
 
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

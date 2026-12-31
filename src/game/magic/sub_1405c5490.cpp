@@ -1,5 +1,7 @@
 // name: CureEffect::Create  // src: GUESS (confidence: medium) (allocates 0x98-byte object via MemoryManager, runs base ctor, sets CureEffect vtable and fields at 0)
 // sub_1405c5490: allocate and construct CureEffect (0x98 bytes) under TLS tag 0x5F scope; returns object or 0.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ActiveEffect.h"
 #include "types/CureEffect.h"
 #include "types/MemoryManager.h"
@@ -15,19 +17,9 @@ struct MemoryManager;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_1418f6b88[];
 
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // Restores the TLS tag slot on scope exit.
 extern "C" CureEffect* sub_1405c5490(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* source /* src: GUESS (low) */, long long extraArg /* src: GUESS (low) */) {
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope g(tagSlot, 0x5F);  // src: GUESS (low)
+    AutoMemContext g(MC_GAME_EFFECTS);  // src: GUESS (low)
     CureEffect* cure = (CureEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
     CureEffect* result;  // src: GUESS (medium) [retyped result -> CureEffect: GUESS (confidence: low), read off the code]
     if (cure) {

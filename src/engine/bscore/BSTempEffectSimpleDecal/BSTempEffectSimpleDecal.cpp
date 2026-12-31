@@ -1,5 +1,6 @@
 // BSTempEffectSimpleDecal: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectSimpleDecal.h
+#include "mem_context.h"
 #include "types/BSShaderMaterial.h"
 #include "ref_release.h"
 #include "types/ShadowSceneNode.h"
@@ -508,7 +509,7 @@ extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* self, unsigned char prio, Que
 // 140fc7900
 namespace {
 __forceinline int* tlsTag() {
-    return (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
+    return (int*)&tls_memContext;
 }
 struct TagScope {
     int* p;
@@ -521,7 +522,6 @@ struct ProcessLists;
 namespace {
 struct IAllocatorFunctor;
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" float DAT_14219e5f0;
 extern "C" char DAT_1421a3e10[];
@@ -543,12 +543,6 @@ extern "C" NiNode* NiNode_Ctor(NiNode* memory, unsigned short childCount);  // 1
 namespace {
 
 const unsigned kPlaced = 7;  // BSTempEffectSimpleDecal::state; src: GUESS (medium)
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 struct IAllocatorFunctor {
     const char* vtable;
@@ -1268,7 +1262,7 @@ void BSTempEffectSimpleDecal::PreloadDecalData() {
 // locals: src: GUESS (confidence: high) (named from their use)
 bool BSTempEffectSimpleDecal::FinalizeGeometry() {
     SKD_FN(1404b1ec0);
-    MemoryTag tag(0x23);
+    AutoMemContext tag(MC_RENDER_DECAL);
     if (!this->effect3D) {
         this->state = kPlaced;
         return false;

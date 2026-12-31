@@ -1,6 +1,7 @@
 // name: SynchronizedQueue_AllocateTable  // src: GUESS (confidence: medium) (allocates and clears a table with the given number of 16-byte entries under its allocation tag)
 // sub_14059d9a0: cloned from sub_14019a6e0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Initialises a count-sized 16-byte-entry table at a1 (count, ptr, TLS slot), zeroing entries.
+#include "mem_context.h"
 #include "types/Struct_14019a5f0.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -17,21 +18,9 @@ static_assert(sizeof(Struct_14059d9a0_q) == 0x10, "Struct_14059d9a0_q layout");
 }
 
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 4;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_14019a5f0* sub_14059d9a0(Struct_14019a5f0* table /* src: GUESS (medium) */, unsigned count /* src: GUESS (low) */) {
-    TagScope tag;
+    AutoMemContext tag(MC_CORE_TASK);
     table->slotCount = 0;
     table->slotCapacity = count;
     unsigned long long size = (unsigned long long)count * 0x10ull;

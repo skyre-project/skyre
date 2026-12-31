@@ -1,5 +1,6 @@
 // name: CombatBehaviorTreeManager::Init  // src: COMMUNITY (CrashLogger; the code agrees: initializes then validates every combat behavior tree)
 // Two-pass walk over a 0x18-stride entry array at +0x28 (count at +0xC) under a TLS tag scope; returns array end.
+#include "mem_context.h"
 #include "types/CombatBehaviorTree.h"
 #include <windows.h>
 #include <stdint.h>
@@ -27,24 +28,8 @@ static_assert(sizeof(Struct_140874720_self) == 0x30, "Struct_140874720_self layo
 
 extern "C" bool CombatBehaviorTree_ValidateTree(void*) throw(...);  // 140874030
 
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope() : slot(&tls_memContext), old(*slot) { *slot = 0x74; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 
 namespace {
-struct TreeScope_874720 {
-    unsigned int old;
-    TreeScope_874720() : old(tls_memContext) { tls_memContext = 0x74; }
-    ~TreeScope_874720() { tls_memContext = old; }
-};
 struct TreeEntry_874720 {
     void* key;                  // 00
     void* tree;                 // 08
@@ -90,7 +75,7 @@ struct TreeIterator_874720 {
 
 // body: MUDCRAB (unmapped/support/CombatBehaviorTreeManager_874720.cpp)
 extern "C" void sub_140874720(Struct_140874720_self* owner /* src: GUESS (low) */) throw(...) {
-    TreeScope_874720 scope;
+    AutoMemContext scope(MC_AI_COMBAT);
     TreeTable_874720* table = (TreeTable_874720*)owner;
     for (TreeIterator_874720 it(*table); it.current != table->End(); it.advance()) {
         void* obj = it.get();

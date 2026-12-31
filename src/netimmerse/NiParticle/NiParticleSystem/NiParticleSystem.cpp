@@ -1,5 +1,6 @@
 // NiParticleSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticleSystem.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiParticles.h"
 #include "types/NiStream.h"
@@ -110,15 +111,6 @@ static_assert(sizeof(Struct_140f99390_otherNode) == 0x18, "Struct_140f99390_othe
 }
 extern "C" void NiParticles_IsEqual();  // 140f05370
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* p);  // 140f99cb0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 namespace {
 // Struct_140f99510_resetData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f99510_resetData {
@@ -344,14 +336,6 @@ extern "C" void NiParticles_dtor_05520(void*);  // 140f05520
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct NiParticleSystem;
 namespace {
-struct TagScope_140f99ff0 {
-    unsigned old;
-    TagScope_140f99ff0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140f99ff0() { tls_memContext = old; }
-};
 struct Obj {
     union {
         NiParticleSystem d;
@@ -548,7 +532,7 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 // static
 NiParticleSystem* NiParticleSystem::CreateObject() {
     SKD_FN(140f99460);
-    TagScope tag(&tls_memContext, 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     // Raw allocation from MM; the object is constructed in place below.
     NiParticleSystem* particleSystem = static_cast<NiParticleSystem*>(MemoryManager::Instance().Allocate(0x198, 0, false));  // src: GUESS (medium)
     if (particleSystem)
@@ -956,6 +940,6 @@ NiParticleSystem* NiParticleSystem::Destruct_140f9a140(char deleteFlags /* src: 
 // static
 void* NiParticleSystem::Create() {
     SKD_FN(140f99ff0);
-    TagScope_140f99ff0 g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj;
 }

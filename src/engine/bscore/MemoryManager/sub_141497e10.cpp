@@ -1,5 +1,6 @@
 // name: MemoryManager::CreateRefCountedPtr  // src: GUESS (confidence: medium) (allocates 0x18 bytes via sub_140cde250 under a TLS tag, constructs, then swaps into a smart pointer )
 // Allocates and initializes a 24-byte ref-counted object and assigns it to a smart pointer.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_141498a40.h"
 #include <stdint.h>
@@ -13,25 +14,9 @@ struct Opaque_141497e10_initData;
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" int* BSScript_BoundScript_ctor(void* self, void* a2, unsigned int a3, unsigned int a4, void* srcEntries);  // 141498a40
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}  // namespace
 
 extern "C" void sub_141497e10(int** smartPtr /* src: GUESS (medium) */, Opaque_141497e10_initData* initData /* src: GUESS (low) */, unsigned int initFlags /* src: GUESS (low) */) {
-    TagScope tag(0x18);  // scoped TLS alloc tag for this allocation  // src: GUESS (medium)
+    AutoMemContext tag(MC_VM_BINDING);  // scoped TLS alloc tag for this allocation  // src: GUESS (medium)
     Struct_141498a40* mem = (Struct_141498a40*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     int* obj = mem ? BSScript_BoundScript_ctor(mem, initData, initFlags, 0, nullptr) : nullptr;  // src: GUESS (medium)
     int* oldObj = *smartPtr;  // src: GUESS (medium)

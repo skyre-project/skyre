@@ -1,5 +1,6 @@
 // ImageSpaceEffectWorldMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectWorldMap.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceManager.h"
@@ -57,7 +58,6 @@ static_assert(sizeof(Struct_14156a140_descr) == 0x20, "Struct_14156a140_descr la
 }
 extern "C" char DAT_141b4ae20[];
 extern "C" __int64 ImageSpaceEffect_dtor_53a30(ImageSpaceEffect* self);  // 141553a30
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420d91b0;
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
 extern "C" void* crt_NiMalloc(long long);  // 140eac790
@@ -177,20 +177,19 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
         srcBase->isEnabled = 1;
         int bufM = srcBase->bufM;  // src: GUESS (low)
         int bufNm1 = srcBase->vsConstantCount - 1;  // src: GUESS (low)
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x21;
-        MMFree(passTarget->vertexConstantGroup);
-        MMFree(passTarget->pixelConstantGroup);
-        if (bufNm1 > 0) {
-            passTarget->vertexConstantGroup = new Cell[4 * bufNm1];
-            passTarget->vertexConstantGroupSize = bufNm1;
+        {
+            AutoMemContext tag(MC_RENDER_IMAGESPACE);
+            MMFree(passTarget->vertexConstantGroup);
+            MMFree(passTarget->pixelConstantGroup);
+            if (bufNm1 > 0) {
+                passTarget->vertexConstantGroup = new Cell[4 * bufNm1];
+                passTarget->vertexConstantGroupSize = bufNm1;
+            }
+            if (bufM > 0) {
+                passTarget->pixelConstantGroup = new Cell[4 * bufM];
+                passTarget->pixelConstantGroupSize = bufM;
+            }
         }
-        if (bufM > 0) {
-            passTarget->pixelConstantGroup = new Cell[4 * bufM];
-            passTarget->pixelConstantGroupSize = bufM;
-        }
-        *tlsTag = savedTag;
         Struct_14153d860* paramSlot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
         if (this->effectParams.freeIdx) {
             if (!paramSlot->unk00)

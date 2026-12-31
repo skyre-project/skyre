@@ -1,5 +1,6 @@
 // ItemList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ItemList.h
+#include "mem_context.h"
 #include "types/ItemList.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
@@ -9,16 +10,6 @@
 #include "global_names.h"  // global names
 struct TESBoundObject;
 struct TESObjectREFR;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, const TESBoundObject* b);  // 14098dea0
 struct ItemList;
 extern "C" long long ItemList_GetSelectedItem(ItemList* a1 /* src: GUESS (low) */);
@@ -51,7 +42,7 @@ struct EhGuard {
 // Sets TLS tag 0x46 around a call to sub_14098dea0, marks a1+0x50, restores the tag.
 void ItemList::Update_Impl(TESObjectREFR* msg /* src: GUESS (low) */) {
     SKD_FN(140905930);
-    TagScope s(0x46);
+    AutoMemContext s(MC_UI_SYSTEM);
     this->updatePending = true;  // marks the list as updated
     SendUIMessage_SendInventoryUpdateMessage(msg, 0);
 }

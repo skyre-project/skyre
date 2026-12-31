@@ -1,5 +1,6 @@
 // CombatManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatManager.h
+#include "mem_context.h"
 #include "types/CombatManager.h"
 #include "types/NiTPrimitiveArray.h"
 #include <windows.h>
@@ -90,17 +91,6 @@ extern "C" void CombatThreatMap_UpdateThreats(void* tracker /* src: GUESS (low) 
 extern "C" float DAT_143275608;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_1431a5720;
-namespace {
-struct TagScope_140851910 {
-    unsigned int saved;
-    explicit TagScope_140851910(unsigned int tag) : saved(tls_memContext) {
-        tls_memContext = tag;
-    }
-    ~TagScope_140851910() {
-        tls_memContext = saved;
-    }
-};
-}
 struct TESForm;
 namespace {
 // Struct_140851a00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -242,16 +232,6 @@ struct CombatController;
 struct MemoryManager;
 extern "C" bool CombatGroup_SplitGroup(void* key, void* cur);  // 1408198e0
 extern "C" void CombatGroup_RemoveAllMembers(void* cur);  // 140819730
-namespace {
-struct TagScope_1408521a0 {
-  unsigned old;
-  TagScope_1408521a0(unsigned v) {
-    old = tls_memContext;
-    tls_memContext = v;
-  }
-  ~TagScope_1408521a0() { tls_memContext = old; }
-};
-}
 extern "C" void CombatGroup_RemoveTarget_18bd0(CombatGroup*, TESObjectREFR*);  // 140818bd0
 namespace {
 // Struct_140852560_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -903,7 +883,7 @@ void CombatManager::Update(bool skipCallbacks /* src: GUESS (low) */) throw(...)
     SKD_FN(140851910);
     Struct_140851910_self* self /* src: GUESS (medium) */ = (Struct_140851910_self*)this;
     // Tag 0x74 is active for every call made below.
-    TagScope_140851910 scope(0x74);  // src: GUESS (medium)
+    AutoMemContext scope(MC_AI_COMBAT);  // src: GUESS (medium)
     if (!skipCallbacks) {
         // Count is a 16-bit field at +0x12; entries live in the array at +0x08.
         for (unsigned int i = 0; i < self->combatGroupCount; ++i) {  // src: GUESS (medium)
@@ -1078,9 +1058,7 @@ void CombatManager::UpdateLowMovement() {
 void* CombatManager::AddCombatant(Actor* actor /* src: GUESS (high) */, Actor* checkParam /* src: GUESS (low) */) {
     SKD_FN(140852060);
     NiTPrimitiveArray* ctx /* src: GUESS (low) */ = (NiTPrimitiveArray*)this;
-  unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium)
-  unsigned savedAllocTag = *allocTagSlot;  // src: GUESS (medium)
-  *allocTagSlot = 0x74;
+  AutoMemContext tag(MC_AI_COMBAT);
   CombatController* existingChild = actor->combatController;  // src: GUESS (medium)
   CombatController* result = 0;  // src: GUESS (medium)
   if (existingChild) {
@@ -1097,7 +1075,6 @@ void* CombatManager::AddCombatant(Actor* actor /* src: GUESS (high) */, Actor* c
       ((void (*)(void*, unsigned long long))operator_delete_sized)(node, 0xe0);
     }
   }
-  *allocTagSlot = savedAllocTag;
   return result;
 }
 
@@ -1107,7 +1084,7 @@ void* CombatManager::AddCombatant(Actor* actor /* src: GUESS (high) */, Actor* c
 // otherwise, when sub_140818f00 permits, allocate and construct a new one via sub_14055fee0.
 long long* CombatManager::AddGroupMember(Actor* self /* src: GUESS (high) */, void* key /* src: GUESS (medium) */) {
     SKD_FN(1408521a0);
-  TagScope_1408521a0 tag(0x74);  // src: GUESS (medium)
+  AutoMemContext tag(MC_AI_COMBAT);  // src: GUESS (medium)
   long long* obj = (long long*)self->combatController;  // src: GUESS (medium)
   if (obj == 0) {
     if (((char (*)(void* key, TESObjectREFR* self))CombatGroup_AddMember)(key, self) != 0) {
@@ -1674,7 +1651,7 @@ void CombatManager::Init() {
     if (pCombatManager)
         return;
     unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved alloc tag, restored at end
-    tls_memContext = 0x74;
+    tls_memContext = MC_AI_COMBAT;
     Struct_140851710_obj* obj = (Struct_140851710_obj*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) combat-group manager object
     if (obj) {
         obj->unk10 = 0;

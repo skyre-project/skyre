@@ -1,7 +1,7 @@
 // ChainExplosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ChainExplosion.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Actor.h"
 #include "types/ChainExplosion.h"
 #include "types/BGSLoadFormBuffer.h"  // sigunify retype: slot parameter type
@@ -210,19 +210,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-namespace {
-struct TagScope_14064bba0 {
-    unsigned old;
-    __forceinline TagScope_14064bba0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14064bba0() {
-        tls_memContext = old;
-    }
-};
-}
 namespace {
 struct IAllocatorFunctor {
     void* vtbl;
@@ -610,9 +598,7 @@ long long ChainExplosion::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name s
 // Serializes a form record: TLS-tagged field writes, RTTI form lookup, array resize/zero-fill, per-element sub-record emit.
 long long ChainExplosion::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(14064b980);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
-    TagScope tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tls_memContext);  // src: GUESS (medium)
 
     this->Explosion::LoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&this->effectiveness, 4);
@@ -686,7 +672,7 @@ long long ChainExplosion::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name s
 void ChainExplosion::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(14064bba0);
     BGSLoadFormBuffer* buf = buf__p;  // src: GUESS (confidence: low) (read off the code: buf -> BGSLoadFormBuffer)
-    TagScope_14064bba0 tagScope(0x60);  // src: GUESS (high) RAII restore of the TLS alloc tag
+    AutoMemContext tagScope(MC_GAME_EXPLOSION);  // src: GUESS (high) RAII restore of the TLS alloc tag
     this->Explosion::Revert(buf);
     if (this->pastTargets.data != nullptr) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->pastTargets);

@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::PerkFragmentArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/_A0x025735f6__PerkFragmentArguments.h"
 #include "types/TESForm.h"
 #include <intrin.h>
@@ -26,10 +27,7 @@ extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* ou
 extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(void* out /* src: GUESS (low) */, void* v /* src: GUESS (low) */, void* n /* src: GUESS (low) */);  // 1409e88d0: BSScript::Internal::VirtualMachine::GetPropertyValue
 
 extern "C" char sub_1409eeb60(_A0x025735f6__PerkFragmentArguments* self /* src: GUESS (medium) */, Struct_1409eeb60_dst* dst /* src: GUESS (medium) */) {
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block base
-    int* tlsTag = (int*)&tlsBase->memContext;  // src: GUESS (medium) thread tag slot
-    int savedTag = *tlsTag;  // src: GUESS (high) saved to restore on exit
-    *tlsTag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize(dst, 2);
     unsigned long long tmp[4];  // src: GUESS (medium) scratch value
     BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(tmp, (void*)*(long long*)&self->targetRef, (void*)*(long long*)&self->virtualMachine);
@@ -52,6 +50,5 @@ extern "C" char sub_1409eeb60(_A0x025735f6__PerkFragmentArguments* self /* src: 
             BSScript_Variable_Assign((unsigned long long*)((long long)dst->elements + 0x10), emptyVal);
         }
     }
-    *tlsTag = savedTag;  // restore previous TLS tag
     return 1;
 }

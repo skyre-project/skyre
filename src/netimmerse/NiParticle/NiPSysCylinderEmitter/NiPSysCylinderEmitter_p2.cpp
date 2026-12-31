@@ -1,6 +1,7 @@
 // NiPSysCylinderEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysCylinderEmitter.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysCylinderEmitter.cpp.
+#include "mem_context.h"
 #include "types/NiPSysCylinderEmitter.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysVolumeEmitter.h"
@@ -9,18 +10,9 @@
 #include "global_names.h"  // global names
 struct NiPSysVolumeEmitter;
 extern "C" unsigned int NiPSysVolumeEmitter_CopyMembers(NiPSysVolumeEmitter*, NiPSysVolumeEmitter*, void*);  // 140fc0300
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 extern "C" char DAT_141a5ff68[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f9f3a0  name: NiPSysCylinderEmitter::CopyMembers  // src: FO4_PDB (NiPSysCylinderEmitter::CopyMembers, exact hash of the masked bytes, unique on both sides)
 unsigned int NiPSysCylinderEmitter::CopyMembers(NiPSysCylinderEmitter* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f9f3a0);
@@ -37,7 +29,7 @@ unsigned int NiPSysCylinderEmitter::CopyMembers(NiPSysCylinderEmitter* pkDest /*
 NiPSysCylinderEmitter* NiPSysCylinderEmitter::Create() {
     SKD_FN(140f9f960);
     try {
-        TagScope scope(0x42);
+        AutoMemContext scope(MC_GB_PARTICLES);
         NiPSysCylinderEmitter* obj = (NiPSysCylinderEmitter*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (obj) {
             obj->Construct_140fc05f0();  // src: GUESS (low)

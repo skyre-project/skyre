@@ -1,5 +1,7 @@
 // bhkRefObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRefObject.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/bhkShape.h"
 #include "placeholder_slots.h"
 #include "types/bhkShapeCollection.h"
@@ -322,45 +324,13 @@ extern "C" char vtbl_141a83508[];
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_141082620 {
-    int* slot;
-    int old;
-    __forceinline TagScope_141082620() {
-        slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x2F;
-    }
-    __forceinline ~TagScope_141082620() { *slot = old; }
-};
-}
 extern "C" char DAT_141a83508[];
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-// Sets the TLS tag for the lifetime of the scope, restores it on exit.
-struct TagScope_141082690 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_141082690(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope_141082690() { *slot = old; }
-};
-}
 extern "C" void bhkShape_GetCinfo(bhkRefObject* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 141082fb0
 extern "C" float DAT_1433378e4;
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
-namespace {
-// restores the previous alloc tag when the scope ends
-struct TagScope_141092320 {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope_141092320(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
-    ~TagScope_141092320() { *slot = old; }
-};
-}
 namespace {
 // Struct_1405266e0_subObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405266e0_subObj_2 {
@@ -757,7 +727,7 @@ void bhkRefObject::SetReferencedObject(hkReferencedObject* object) {
 // sub_141082620: sets TLS tag +0x768 to 0x2F, calls obj->+0x10 release/addref helper by flag, restores tag.
 void bhkRefObject::AdjustRefCount(char increment /* src: GUESS (high) */) {
     SKD_FN(141082620);
-    TagScope_141082620 g;
+    AutoMemContext g(MC_HAVOK_SYSTEM);
     if (this->referencedObject) {
         if (increment)
             this->referencedObject->AddReference();
@@ -772,7 +742,7 @@ bhkRefObject* bhkRefObject::DeletingDtor(int freeFlags /* src: GUESS (medium) */
     SKD_FN(141082690);
     (*(void**)this) = bhkRefObject_vftable;
     {
-        TagScope_141082690 tagScope(0x2F);  // src: GUESS (medium) release under tag 0x2F
+        AutoMemContext tagScope(MC_HAVOK_SYSTEM);  // src: GUESS (medium) release under tag 0x2F
         hkReferencedObject* ref = this->referencedObject;  // src: GUESS (medium) held reference at +0x10
         if (ref)
             hkReferencedObject_RemoveReference(ref);
@@ -811,7 +781,7 @@ void bhkRefObject::CopyCachedCinfo(char* dst /* src: GUESS (high) */) {
         ((Struct_141092320_dst*)dst)->priority = record->priority;
     } else {
         {
-            TagScope_141092320 t(0x32);
+            AutoMemContext t(MC_HAVOK_CONSTRAINT);
             if (((Struct_141092320_dst*)dst)->constraintData) {
                 ((Struct_141092320_unk08*)(((Struct_141092320_dst*)dst)->constraintData))->userData = 0;
                 hkReferencedObject_RemoveReference(((Struct_141092320_dst*)dst)->constraintData);
@@ -888,9 +858,9 @@ void** bhkRefObject::Destruct_141082540() {
     SKD_FN(141082540);
     bhkSerializable* self /* src: GUESS (medium) */ = (bhkSerializable*)this;
     (*(void**)self) = bhkRefObject_vftable;
-    unsigned int* slot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned int* slot = &tls_memContext;  // src: GUESS (medium)
     unsigned int old = *slot;  // src: GUESS (medium)
-    *slot = 0x2F;
+    *slot = MC_HAVOK_SYSTEM;
     hkReferencedObject* ref = self->referencedObject;
     if (ref) {
         try {

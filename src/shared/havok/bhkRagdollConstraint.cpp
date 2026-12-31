@@ -1,5 +1,7 @@
 // bhkRagdollConstraint: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkRagdollConstraint.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRagdollConstraint.h"
@@ -38,37 +40,10 @@ extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
 namespace {
 // RAII: sets a per-thread tag slot and restores its previous value on scope exit
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }  // src: GUESS (medium)
-    ~TagScope() { *slot = old; }
-};
 }
 typedef unsigned long long u64;
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 141092320
 extern "C" char DAT_141a8a4f8[];
-namespace {
-struct TagGuard {
-    int* slot;
-    int old;
-    TagGuard(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagGuard() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_1410b9b00 {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope_1410b9b00() {
-        unsigned idx = g_tls_index;  // src: GUESS (medium)
-        slot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8) + 0x768);
-        old = *slot;
-        *slot = 0x32;
-    }
-    ~TagScope_1410b9b00() { *slot = old; }
-};
-}
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */) throw(...);  // 141082510
 namespace {
@@ -81,9 +56,9 @@ struct TagScope_1410b9840 {
 }
 namespace {
 struct TagScope_1410b9bc0 {
-    int* slot;
-    int old;
-    __forceinline TagScope_1410b9bc0(int* s) : slot(s), old(*s) { *s = 0x32; }
+    unsigned* slot;
+    unsigned old;
+    __forceinline TagScope_1410b9bc0(unsigned* s) : slot(s), old(*s) { *s = 0x32; }
     ~TagScope_1410b9bc0() { *slot = old; }
 };
 }
@@ -112,8 +87,7 @@ void** bhkRagdollConstraint::Destruct() {
 // sub_1410b9910: TLS-tagged allocate+construct of bhkRagdollConstraint (0x20 bytes), then attach to arg.
 bhkRagdollConstraint* bhkRagdollConstraint::Create(void* arg /* src: GUESS (medium) */) {
     SKD_FN(1410b9910);
-    int* tlsTag = (int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope tag(tlsTag, 0x32);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium)
     bhkRagdollConstraint* obj = (bhkRagdollConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
@@ -136,7 +110,7 @@ bhkRagdollConstraint* bhkRagdollConstraint::Create(void* arg /* src: GUESS (medi
 // sub_1410b9a10: lazily allocates and caches an hkPrismaticConstraintCinfo at self+0x18 under a TLS tag scope; returns the cached pointer.
 __int64 bhkRagdollConstraint::GetOrCreateCinfo(bool* outWasNull /* src: GUESS (medium) */) {
     SKD_FN(1410b9a10);
-    TagGuard g((int*)((*((char**)__readgsqword(0x58) + (unsigned)g_tls_index)) + 0x768), 0x32);  // src: GUESS (low)
+    AutoMemContext g(MC_HAVOK_CONSTRAINT);  // src: GUESS (low)
     bhkSerializable* cachedSerializable = this->serializable;  // src: GUESS (medium)
     *outWasNull = cachedSerializable == 0;
     if (!cachedSerializable) {
@@ -157,18 +131,9 @@ __int64 bhkRagdollConstraint::GetOrCreateCinfo(bool* outWasNull /* src: GUESS (m
     return (long long)this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct ScrapElem1410b9b00 {
     virtual ~ScrapElem1410b9b00() noexcept(false);
-};
-struct AllocTag1410b9b00 {
-    unsigned old;
-    AllocTag1410b9b00(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~AllocTag1410b9b00() { tls_memContext = old; }
 };
 }
 
@@ -177,7 +142,7 @@ struct AllocTag1410b9b00 {
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkRagdollConstraint::ReleaseSerializable(char flag /* src: GUESS (medium) */) throw(...) {
     SKD_FN(1410b9b00);
-    AllocTag1410b9b00 tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     if (flag && this->serializable) {
         // object base sits 8 bytes before the serializable interface
         char* obj = (char*)this->serializable - 8;  // src: GUESS (medium)
@@ -193,9 +158,9 @@ void bhkRagdollConstraint::ReleaseSerializable(char flag /* src: GUESS (medium) 
 bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9840() {
     SKD_FN(1410b9840);
     // per-thread TLS slot holding the current allocation tag; restored on scope exit
-    unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope_1410b9840 tagScope(tagSlot);  // src: GUESS (high)
-    *tagSlot = 0x32;
+    *tagSlot = MC_HAVOK_CONSTRAINT;
     void** constraint = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (constraint) {
         bhkRefObject_ctor((bhkRefObject*)constraint);  // src: GUESS (low)
@@ -210,16 +175,6 @@ bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9840() {
     return (bhkRagdollConstraint*)constraint;  // src: GUESS (low)
 }
 
-namespace {
-struct AllocTag1410b9bc0 {
-    unsigned old;
-    AllocTag1410b9bc0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~AllocTag1410b9bc0() { tls_memContext = old; }
-};
-}
 namespace {
 struct FactoryBlock1410b9bc0 {
     unsigned char bytes[0x20];
@@ -245,6 +200,6 @@ struct FactoryBlock1410b9bc0 {
 // body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9bc0() throw(...) {
     SKD_FN(1410b9bc0);
-    AllocTag1410b9bc0 tag(0x32);  // thread-local allocation tag
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // thread-local allocation tag
     return (bhkRagdollConstraint*)new FactoryBlock1410b9bc0;
 }

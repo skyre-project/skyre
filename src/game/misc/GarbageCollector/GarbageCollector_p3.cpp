@@ -47,7 +47,7 @@ extern "C" __declspec(thread) unsigned char tls_collectGarbage;
 // sub_14064e660  name: GarbageCollector::QueueRefForDeferredRelease  // src: GUESS (confidence: low) (locks owner, conditionally appends a ref-counted pointer to owner's BSTArray, then unlocks)
 void GarbageCollector::QueueRefForDeferredRelease(char** refSlot /* src: GUESS (medium) */) {
     SKD_FN(14064e660);
-    TagScope tag(0x59);  // src: GUESS (low) allocation tag scope
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (low) allocation tag scope
     BSRecursiveLock_Lock(this->garbageCollection, 0);
     if (tls_collectGarbage != 0) {
         char* bstArray = (char*)((Struct_14064e660_garbageCollection*)this->garbageCollection)->queuedRefs;  // src: GUESS (medium) BSTArray at +0x98
@@ -68,7 +68,7 @@ void GarbageCollector::QueueRefForDeferredRelease(char** refSlot /* src: GUESS (
 // sub_14064e780  name: GarbageCollector::QueueDeferredRelease  // src: GUESS (confidence: low) (takes a ref under a TLS flag, appends it to the owner's BSTArray with an interlocked increment, then)
 void GarbageCollector::QueueDeferredRelease_14064e780(char** pp /* src: GUESS (medium) */) {
     SKD_FN(14064e780);
-    TagScope tag(0x59);  // src: GUESS (low) RAII scope for alloc tag 0x59
+    AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (low) RAII scope for alloc tag 0x59
     BSRecursiveLock_Lock(this->garbageCollection, 0);
     if (tls_collectGarbage != 0) {
         char* arr = (char*)((Struct_14064e780_garbageCollection*)this->garbageCollection)->releaseQueue;  // src: GUESS (medium) owner's BSTArray block

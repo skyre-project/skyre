@@ -1,5 +1,6 @@
 // SoulTrapEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SoulTrapEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -9,7 +10,6 @@
 #include "types/SoulTrapEffect.h"
 #include <intrin.h>
 #include <windows.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
 #include <stdint.h>
@@ -176,8 +176,7 @@ SoulTrapEffect* SoulTrapEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 // static
 SoulTrapEffect* SoulTrapEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, long long initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405e2820);
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array)
-    unsigned* tag = &tlsArr[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread tag slot)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope g(tag);  // src: GUESS (medium) (RAII restore of tag)
     ActiveEffect* soulTrap = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (high) (allocated 0x90-byte object)
     if (soulTrap) {

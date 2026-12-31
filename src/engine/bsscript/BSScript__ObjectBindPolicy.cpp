@@ -1,5 +1,6 @@
 // BSScript__ObjectBindPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ObjectBindPolicy.h
+#include "mem_context.h"
 #include "bst_array_push.h"
 #include "bs_spin_lock.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
@@ -14,15 +15,7 @@
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (high) saved previous alloc tag
-    TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_1420d6498[];
 extern "C" char DAT_1420d649c[];
 extern "C" void BSScript_BoundScript_DecRef(void* p);  // 140630200
@@ -55,7 +48,7 @@ unsigned pow2(unsigned n, int& budget) {
 // its own arguments on (Hex-Rays shows the call with `this` only).
 void* BSScript__ObjectBindPolicy::BindObject_141489bb0(void* objectSlot /* src: GUESS (medium) */, unsigned long long handle /* src: GUESS (medium) */, unsigned long long flag /* src: GUESS (medium) */) {
     SKD_FN(141489bb0);
-    TagScope s(0x18);  // src: GUESS (high) RAII restore of alloc tag for the call
+    AutoMemContext s(MC_VM_BINDING);  // src: GUESS (high) RAII restore of alloc tag for the call
     BSScript__IVMObjectBindInterface* obj = this->bindInterface;
     if (obj)
         return ((void* (*)(void*, void*, unsigned long long, unsigned long long))(*(BSScript__IVMObjectBindInterface_vtbl**)obj)->HandleLoadedBinding)(obj, objectSlot, handle, flag);
@@ -197,12 +190,6 @@ __forceinline void FillPairs(PairTable* all, OwnTable* own, const Scripts& ownSc
     }
 }
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
-
 }  // namespace
 
 // sub_14148ae90  name: BSScript::ObjectBindPolicy::GetBoundInfoImpl  // src: FO4_PDB (?GetBoundInfoImpl@ObjectBindPolicy@BSScript@@AEBAX_K_NAEAV?$BSScrapArray@VMergedBoundScript@BSScript@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 13.8)
@@ -215,8 +202,7 @@ void BSScript__ObjectBindPolicy::RebindHandle(long long handle /* src: GUESS (hi
     pairs->Clear();
     BSScript__IObjectHandlePolicy* const policy = (BSScript__IObjectHandlePolicy*)this->vm->GetObjectHandlePolicy1();
     if (handle == (long long)policy->EmptyHandle()) return;
-    const unsigned kScriptTag = 0x18;
-    const MemoryTag tag(kScriptTag);
+    const AutoMemContext tag(MC_VM_BINDING);
     long long form = (long long)policy->GetParentHandle((uint64_t)handle);
     spinlock::ScopedUnlock lock;
     BSAutoLock_BSSpinLock_ctor(&lock, &this->attachedScriptsLock);

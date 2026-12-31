@@ -15,7 +15,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // node (sub_1401d13a0 + sized free of 0x10) or clearing the link when the list is empty.
 void TESFile::CloseGroup() {
     SKD_FN(1401ccc80);
-    TagScope tag(0x64);
+    AutoMemContext tag(MC_GAME_MASTERFILE);
     Struct_1401cac40* record = this->grouplist;  // src: GUESS (medium) -- 0x1c-byte block at grouplist
     if (record != 0) {
         Struct_1401cc930* listHead = (Struct_1401cc930*)*(long long**)&this->grouplistNext;  // src: GUESS (medium) -- list head node

@@ -1,5 +1,6 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShape.h"
 #include "types/bhkNiCollisionObject.h"
@@ -994,7 +995,6 @@ struct Projectile_1407f8a50 : RefrBase {
 };
 #pragma pack(pop)
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a5720;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -1011,11 +1011,6 @@ extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 extern "C" bool BSSoundHandle_NonForwardingRelease(int* self);  // 140cc9dd0
 extern "C" bool TESDataHandler_GetClearingData(void* p);  // 1401c2280
 namespace {
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 // Drop one reference (count at +8); destroy through vtable slot 1 when it reaches zero.
 __forceinline void ReleaseRef(char* p /* src: GUESS (high) */) {
@@ -1253,13 +1248,6 @@ extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" char DAT_141943120[];
 // sub_1407fbcf0: resets a large object's fields and refs, sets TLS tag 0x6d around the body, returns the previous tag word.
 struct Owner;
-namespace {
-struct TagScope_1407fbcf0 {
-    unsigned old;
-    explicit TagScope_1407fbcf0(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1407fbcf0() { tls_memContext = old; }
-};
-}
 extern "C" void BGSAudio_PlayOneShot_598c0(BGSSoundDescriptorForm* a, int b, void* c, BSFadeNode*);  // 1405598c0
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
@@ -1315,13 +1303,6 @@ struct Aabb {
     float max[4];
 };
 
-}
-namespace {
-struct TagScope_1407fcf80 {
-    unsigned old;
-    __forceinline TagScope_1407fcf80(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1407fcf80() { tls_memContext = old; }
-};
 }
 struct Actor;
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
@@ -1809,7 +1790,7 @@ void Projectile::Destruct_1407f8e30() {
     ((Struct_1407f8e30_this*)this)->projectileVtbl = Projectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = Projectile_vftable_IAnimationGraphManagerHolder;
     {
-        TagScope outer(0x6d);  // src: GUESS (low)
+        AutoMemContext outer(MC_GAME_PROJECTILE);  // src: GUESS (low)
         InventoryEntryData* helper = this->inventoryEntryData;  // src: GUESS (medium)
         if (helper) {
             InventoryEntryData_dtor(helper);
@@ -1817,7 +1798,7 @@ void Projectile::Destruct_1407f8e30() {
         }
         this->inventoryEntryData = nullptr;
         {
-            TagScope inner(0x34);  // src: GUESS (low)
+            AutoMemContext inner(MC_HAVOK_PHANTOM);  // src: GUESS (low)
             DetachRef((char*)&this->collisionObject);
         }
         {
@@ -1937,23 +1918,22 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                     PhantomCinfo cinfo(filterInfo, (void*)shape->referencedObject);  // src: GUESS (medium)
 
-                    unsigned int* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-                    unsigned int oldTag = *tlsSlot;  // src: GUESS (medium)
-                    *tlsSlot = 0x34;
+                    {
+                        AutoMemContext tag(MC_HAVOK_PHANTOM);
 
-                    bhkSimpleShapePhantomObj* newPhantom = new bhkSimpleShapePhantomObj(&cinfo);  // src: GUESS (medium)
+                        bhkSimpleShapePhantomObj* newPhantom = new bhkSimpleShapePhantomObj(&cinfo);  // src: GUESS (medium)
 
-                    bhkRefObject* oldPhantom = this->collisionObject;  // src: GUESS (medium)
-                    if ((bhkSimpleShapePhantomObj*)oldPhantom != newPhantom) {
-                        if (newPhantom)
-                            _InterlockedIncrement(&newPhantom->refCount);
-                        *(bhkSimpleShapePhantomObj**)&this->collisionObject = newPhantom;
-                        if (oldPhantom && _InterlockedExchangeAdd(&*(volatile long*)&oldPhantom->_refCount, -1) == 1) {
-                            oldPhantom->DeleteThis();
+                        bhkRefObject* oldPhantom = this->collisionObject;  // src: GUESS (medium)
+                        if ((bhkSimpleShapePhantomObj*)oldPhantom != newPhantom) {
+                            if (newPhantom)
+                                _InterlockedIncrement(&newPhantom->refCount);
+                            *(bhkSimpleShapePhantomObj**)&this->collisionObject = newPhantom;
+                            if (oldPhantom && _InterlockedExchangeAdd(&*(volatile long*)&oldPhantom->_refCount, -1) == 1) {
+                                oldPhantom->DeleteThis();
+                            }
                         }
-                    }
 
-                    *tlsSlot = oldTag;
+                    }
 
                     bhkSerializable* phantomObj = (bhkSerializable*)this->collisionObject;  // src: GUESS (medium)
                     phantomObj->MoveToWorld(world);
@@ -2415,7 +2395,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
 // sub_1407fbcf0  name: Projectile::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
 unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
     SKD_FN(1407fbcf0);
-    TagScope_1407fbcf0 tagScope(0x6d);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_GAME_PROJECTILE);  // src: GUESS (medium)
     this->TESObjectREFR::Revert((BGSLoadFormBuffer*)buf);
     this->ClearImpacts();
     this->flags = 0;
@@ -2472,7 +2452,7 @@ unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
         Projectile_RequestArt(this);
         this->flags |= 0x10000u;
     }
-    return tagScope.old;
+    return tagScope.iOldMemContext;
 }
 
 // sub_1407fc340  name: Projectile::TurnOff  // src: COMMONLIB (vtable slot 0xb3: virtual bool TurnOff(Actor* a_owner, bool a_noDeactivateSound))
@@ -2581,7 +2561,7 @@ bool Projectile::TestProjectileInTriggerZone() {
 // sub_1407fcf80: cleanup object members at +0x120 and +0x148 under TLS alloc tag 0x6d
 void Projectile::CleanUpPointersOnDisable() {
     SKD_FN(1407fcf80);
-    TagScope_1407fcf80 tag(0x6d);  // src: GUESS (low) TLS tag scope guard
+    AutoMemContext tag(MC_GAME_PROJECTILE);  // src: GUESS (low) TLS tag scope guard
     this->ClearImpacts();
     ActorCause* actorCauseRaw = this->actorCause;  // src: GUESS (medium) raw pointer of actorCause
     if (actorCauseRaw) {
@@ -3173,12 +3153,6 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
 
 namespace {
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
-
 __forceinline void* Allocate(unsigned size) {
     return MemoryManager::Instance().Allocate(size, 0, 0);
 }
@@ -3299,7 +3273,7 @@ __forceinline void AddToImpacts(Projectile* projectile, Projectile__ImpactData* 
 long long Projectile::AddImpact(TESObjectREFR* touched /* src: GUESS (high) */, int* location /* src: GUESS (high) */, int* normal /* src: GUESS (high) */,
                                 long long collidableData /* src: GUESS (high) */, unsigned shapeKey /* src: GUESS (high) */, int isSpellCast /* src: FO4_PDB */) {
     SKD_FN(140800410);
-    MemoryTag tag(0x6d);
+    AutoMemContext tag(MC_GAME_PROJECTILE);
     const hkpCollidable* const collidable = (const hkpCollidable*)collidableData;
     Projectile__ImpactData* const impact = NewImpact();
     impact->collisionLayer = collidable ? collidable->broadPhaseHandle.collisionFilterInfo & 0x7F : 0;

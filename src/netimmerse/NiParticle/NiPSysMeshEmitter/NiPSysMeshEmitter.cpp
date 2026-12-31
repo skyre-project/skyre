@@ -1,5 +1,6 @@
 // NiPSysMeshEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysMeshEmitter.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/NiTObjectArray.h"
 #include "types/NiCloningProcess.h"
@@ -78,17 +79,7 @@ static_assert(sizeof(Struct_140fb2be0_clone) == 0xB8, "Struct_140fb2be0_clone la
 extern "C" char* NiPSysMeshEmitter_ctor_b3780(void* self);  // 140fb3780
 extern "C" unsigned int NiPSysEmitter_CopyMembers(char* src, char* dst, __int64 aw3);  // 140f9fdc0
 extern "C" long long NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0(NiTObjectArray* self, unsigned int newCount);  // 140fb51c0
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct ClonedObj {
     char pad[0xB8];
@@ -169,7 +160,7 @@ struct TagScope_140fb32b0 {
 // sub_140fb2be0: allocates and clones a 0xB8-byte NiObject derivative under TLS alloc tag 0x42.
 void* NiPSysMeshEmitter::CreateClone(__int64 cloneArg /* src: GUESS (low) */) {
     SKD_FN(140fb2be0);
-    TagScope scope(0x42);
+    AutoMemContext scope(MC_GB_PARTICLES);
     Struct_140fb2be0_clone* clone = (Struct_140fb2be0_clone*)(new ClonedObj());  // src: GUESS (high)
     NiPSysEmitter_CopyMembers((char*)this, (char*)clone, cloneArg);  // src: GUESS (low)
     NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0((NiTObjectArray*)&clone->geomEmitterArray, this->geomEmitterArray.freeIdx);  // src: GUESS (low)
@@ -481,8 +472,7 @@ NiPSysMeshEmitter* NiPSysMeshEmitter::DeletingDtor(unsigned int flags /* src: GU
 // static
 NiPSysMeshEmitter* NiPSysMeshEmitter::CreateObject() {
     SKD_FN(140fb32b0);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high)
-    int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_140fb32b0 tagScope(tagSlot);  // src: GUESS (medium)
     NiPSysMeshEmitter* obj = (NiPSysMeshEmitter*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (low)
     if (obj)

@@ -1,9 +1,10 @@
 // bhkCylinderShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCylinderShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkCylinderShape.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include <intrin.h>
 #include "types/bhkCylinderShape.h"
@@ -27,14 +28,6 @@ extern "C" void* hkpCylinderShape_ctor_42980(void* mem, const void* a, const voi
 extern "C" unsigned long DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 extern "C" float DAT_1420c288c;
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (high)
-    unsigned old;  // src: GUESS (high)
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
@@ -48,8 +41,7 @@ extern "C" int DAT_1433388a8;
 // sub_1410b0020: TLS-tagged factory alloc via vtable, call sub_140b42980, dispatch on a1 vtbl+0x128, release.
 void bhkCylinderShape::Init(void* dataA /* src: GUESS (low) */, void* dataB /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(1410b0020);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (low)
-    TagScope tag((unsigned*)&tlsBlock->memContext, 0x35);  // src: GUESS (medium) (RAII restore of TLS tag)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) (RAII restore of TLS tag)
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = ctx->heap;  // src: GUESS (medium)
     hkpCylinderShape* mem = (hkpCylinderShape*)allocator->blockAlloc(0x70);  // src: GUESS (medium)

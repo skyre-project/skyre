@@ -1,5 +1,6 @@
 // name: LockFreeQueue::Push  // src: GUESS (confidence: medium) (enqueues a node via CAS on tail, hazard pointers, copies payload value, spin-lock guard at self+0x34)
 // sub_14059e7e0: lock-free hazard-pointer queue push
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/SynchronizedQueue.h"
 #include <windows.h>
@@ -25,7 +26,6 @@ static_assert(sizeof(Struct_14059e7e0_vtbl) == 0x18, "Struct_14059e7e0_vtbl layo
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* self);  // 14059e280
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Node {
@@ -89,9 +89,7 @@ extern "C" void sub_14059e7e0(SynchronizedQueue* self /* src: GUESS (medium) */,
     ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(self);  // src: GUESS (medium)
 
     // Tag the TLS slot while pushing so the allocator can see this path.
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = 4;
+    AutoMemContext tag(MC_CORE_TASK);
 
     unsigned spins = 0;  // src: GUESS (high)
     Node* volatile tail = nullptr;  // src: GUESS (high)
@@ -133,5 +131,4 @@ extern "C" void sub_14059e7e0(SynchronizedQueue* self /* src: GUESS (medium) */,
     _mm_mfence();
     *rec->hp0 = nullptr;
     *rec->hp1 = nullptr;
-    *tagSlot = oldTag;
 }

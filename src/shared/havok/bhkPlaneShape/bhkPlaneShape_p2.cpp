@@ -1,7 +1,7 @@
 // bhkPlaneShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkPlaneShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkPlaneShape.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/bhkShape.h"
 #include "types/bhkPlaneShape.h"
 #include "types/MemoryManager.h"
@@ -42,11 +42,8 @@ struct TagScope_1410b19f0 {
 // static
 bhkPlaneShape* bhkPlaneShape::Create_1410b11d0() {
     SKD_FN(1410b11d0);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBlock = (char*)tlsBase[tlsIndex];  // src: GUESS (medium)
     // Tag the per-thread slot at +0x768 for the duration of the allocation; restored on exit.
-    TagScope tagScope((unsigned*)(tlsBlock + 0x768));  // src: GUESS (medium)
+    TagScope tagScope(&tls_memContext);  // src: GUESS (medium)
 
 
     bhkShape* shape = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
@@ -67,15 +64,8 @@ bhkPlaneShape* bhkPlaneShape::Create_1410b11d0() {
     return (bhkPlaneShape*)result;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope1410b19f0 {
-    unsigned int previous;
-    AllocTagScope1410b19f0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
-    ~AllocTagScope1410b19f0() { tls_memContext = previous; }
-};
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject1410b19f0 {
     unsigned char unk00[0x28];
@@ -103,6 +93,6 @@ struct NewObject1410b19f0 {
 // body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkPlaneShape* bhkPlaneShape::Create_1410b19f0() {
     SKD_FN(1410b19f0);
-    AllocTagScope1410b19f0 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     return (bhkPlaneShape*)new NewObject1410b19f0;
 }

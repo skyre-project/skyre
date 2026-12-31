@@ -1,5 +1,6 @@
 // NiPSysColorModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysColorModifier.h
+#include "mem_context.h"
 #include "types/NiColorData.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -15,19 +16,9 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a62638[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiPSysColorModifier_140faa1a0 {
     void* vftable;
@@ -65,14 +56,6 @@ struct MemoryManager;
 struct NiPSysModifier;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
-struct TagScope_140faa420 {
-    unsigned old;
-    TagScope_140faa420(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140faa420() { tls_memContext = old; }
-};
 struct Obj {
     char d[0x40];
     static void* operator new(size_t n) {
@@ -95,7 +78,7 @@ NiObject* NiPSysColorModifier::CreateClone(void* cloning__p /* src: GUESS (mediu
     SKD_FN(140faa1a0);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     NiPSysModifier* self = this;
-    TagScope scope(0x42);  // src: GUESS (low)  -- saves/restores the TLS alloc tag around the clone
+    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low)  -- saves/restores the TLS alloc tag around the clone
     NiPSysColorModifier* dst = (NiPSysColorModifier*)(new NiPSysColorModifier_140faa1a0());  // src: GUESS (medium)
     self->CopyMembers(dst, cloning);
     dst->SetColorData((volatile long*)this->colorData);
@@ -206,6 +189,6 @@ NiPSysColorModifier* NiPSysColorModifier::DeletingDtor(unsigned int flags /* src
 // static
 void* NiPSysColorModifier::CreateObject() {
     SKD_FN(140faa420);
-    TagScope_140faa420 g(0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     return new Obj;
 }

@@ -1,6 +1,7 @@
 // InventoryMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryMenu.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with InventoryMenu.cpp.
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/InventoryEntryData.h"
 #include "types/ItemList.h"
@@ -69,7 +70,6 @@ struct BSStr {
 struct Matrix3x4 {
     float m[3][4];
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a42f8;
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
@@ -80,19 +80,6 @@ extern "C" const float* Inventory3DManager_GetModelTranslate(Inventory3DManager*
 extern "C" const Matrix3x4* Inventory3DManager_GetModelRotation(void* self, void* a2);  // 14093e3d0
 extern "C" float Inventory3DManager_GetModelScale(Inventory3DManager* self);  // 14093e430
 namespace {
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        ptr = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 struct BSStrGuard : BSStr {
     __forceinline BSStrGuard() {
@@ -163,7 +150,7 @@ long long InventoryMenu::PerformPartialUpdate() {
 void InventoryMenu::DoItemSelect(long long equipSlot /* src: GUESS (medium) */) {
     SKD_FN(140945bf0);
     char outHandle[8];  // src: GUESS (medium)  out buffer for player virtual call
-    TagScope tag(0x46);  // src: GUESS (low)
+    AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low)
 
     InventoryEntryData* item = ItemList_GetSelectedEntry(this->itemList);  // src: GUESS (medium)
     if (!item)

@@ -1,5 +1,6 @@
 // name: TESForm::ProcessScatterRefs  // src: GUESS (confidence: low) (walks scatter table at +0xB0 under spinlock +0x120, ref-counts each entry, calls sub_14017fcd0 on ma)
 // Iterates the scatter table at +0x94/+0xB0 under spinlock +0x120 and TLS tag 0x6A, invoking sub_14017fcd0 on matching entries.
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -21,7 +22,6 @@ struct Struct_1402c8400_self {
 static_assert(sizeof(Struct_1402c8400_self) == 0x128, "Struct_1402c8400_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431df300;
 
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
@@ -29,16 +29,6 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* a);  // 1402e4ac0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard {
     unsigned* lock;
@@ -81,7 +71,7 @@ struct Entry {
 }  // namespace
 
 extern "C" void sub_1402c8400(Struct_1402c8400_self* self /* src: GUESS (medium) */) {
-    TagScope tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     SpinLockGuard lock((unsigned*)&self->lock);
 
     // scan for the first entry with a non-null next link

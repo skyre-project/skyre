@@ -1,6 +1,8 @@
 // TESActorBaseData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESActorBaseData.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESActorBaseData.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include "slot_call.h"
@@ -92,20 +94,6 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de380[];
 extern "C" char DAT_1420df6b8[];
 extern "C" char DAT_1420e0118[];
-namespace {
-struct TagScope_1401dc840 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1401dc840() {
-        unsigned idx = g_tls_index;
-        char* tls = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)idx * 8);
-        p = (unsigned*)(tls + 0x768);
-        old = *p;
-        *p = 0x65;
-    }
-    ~TagScope_1401dc840() { *p = old; }
-};
-}
 extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char vtbl_1417efb40[];
@@ -188,7 +176,7 @@ void** TESActorBaseData::Destruct() {
 // Clears/re-resolves form-reference entries at a1+0x40 and fields +0x20/+0x28/+0x30 under a TLS tag (0x65).
 void TESActorBaseData::InitComponent(TESNPC* ctx) {
     SKD_FN(1401dc840);
-    TagScope_1401dc840 tag;
+    AutoMemContext tag(MC_GAME_FORMS);
     long long ctxFile = 0;  // src: GUESS (medium)
     if (ctx)
         ctxFile = (long long)TESForm_GetFile(ctx, -1);
@@ -275,7 +263,7 @@ void TESActorBaseData::InitComponent(TESNPC* ctx) {
 // (sub_1406ad970) and re-initialised (sub_1406c57f0).
 void TESActorBaseData::CalcTemplateForRef(void** ref, bool keepState) {
     SKD_FN(1401dcba0);
-    TagScope tag(0x67);
+    AutoMemContext tag(MC_GAME_REF);
     if (!ref) return;
     TESForm* levForm = this->baseTemplateForm;  // src: GUESS (medium)
     if (!levForm || (char)levForm->formType != ',') return;
@@ -325,7 +313,7 @@ unlocked:
     TESForm* baseForm = (TESForm*)((Struct_1401dcba0_ref_v*)ref)->baseForm;  // ref's base form  // src: GUESS (medium)
     TESForm* npc;
     {
-        TagScope tag2(0x67);
+        AutoMemContext tag2(MC_GAME_REF);
         unsigned char old = *(unsigned char*)&tls_threadSpecificFlags;
         tls_threadSpecificFlags |= 1;  // temporary NPC is created with flag bit 0 set
         npc = (TESForm*)TESDataHandler_CreateFormOfType(baseForm->formType);

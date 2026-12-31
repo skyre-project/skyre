@@ -1,5 +1,7 @@
 // BSLagBoneController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLagBoneController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include "types/BSLagBoneController.h"
@@ -12,7 +14,6 @@
 #include <intrin.h>
 #include <math.h>
 #include "types/NiObjectNET.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -85,7 +86,6 @@ struct Struct_141004350_parent {
 };
 static_assert(sizeof(Struct_141004350_parent) == 0xB0, "Struct_141004350_parent layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141a73658[];
 extern "C" char DAT_1420cf010[];
 extern "C" float DAT_14331c458;
@@ -115,30 +115,9 @@ static_assert(sizeof(Struct_141003f30_dst) == 0x4C, "Struct_141003f30_dst layout
 }
 // Opaque_141003f30_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141003f30_cloning;
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 // NiStream in sub_141003fe0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 struct NiStream;
 namespace {
-
-struct TagScope_141003fe0 {
-    unsigned old;
-    __forceinline TagScope_141003fe0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141003fe0() {
-        tls_memContext = old;
-    }
-};
 
 struct NiBinaryStream_141003fe0 {
     void* vtbl;
@@ -156,29 +135,6 @@ __forceinline void Read4(NiBinaryStream_141003fe0* bs, void* dst) {
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 // 140cde250
-namespace {
-struct TlsTag {
-    int* slot;
-    int old;
-    __forceinline TlsTag(int* s, int v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TlsTag() { *slot = old; }
-};
-}
-namespace {
-struct TagScope_141004b20 {
-    unsigned* slot;  // src: GUESS (medium) per-thread tag slot at TLS block + 0x768
-    unsigned old;  // src: GUESS (medium) tag value saved on entry, restored on exit
-    TagScope_141004b20() {
-        unsigned idx = g_tls_index;  // src: GUESS (medium) TLS index for this module
-        char* tlsBlock = ((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium) current thread's TLS block
-        slot = (unsigned*)(tlsBlock + 0x768);
-        old = *slot;
-        *slot = 0x3f;
-    }
-    ~TagScope_141004b20() { *slot = old; }
-};
-}
-
 // sub_141003e20  name: BSLagBoneController::CreateClone  // src: FO4_PDB (BSLagBoneController::CreateClone, vttail_end sim 0.61)
 // sub_141003e20: BSLagBoneController::CreateClone(NiCloningProcess&) -- allocate a 0x70-byte controller under alloc
 // tag 0x3F, construct it (sub_1410042e0), copy the base members (sub_140ef7cf0(this, clone, process)) and the
@@ -192,10 +148,10 @@ NiObject* BSLagBoneController::CreateClone(void* cloning__p /* src: GUESS (mediu
     Opaque_141003e20_cloning* cloning = (Opaque_141003e20_cloning*)cloning__p;
     unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-    *tlsTag = 0x3F;
+    *tlsTag = MC_GB_ANIMATION;
     BSLagBoneController* allocation = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     BSLagBoneController* clone = allocation ? (BSLagBoneController*)allocation->Construct_1410042e0() : nullptr;  // src: GUESS (high)
-    *tlsTag = 0x3F;
+    *tlsTag = MC_GB_ANIMATION;
     this->CopyMembers(clone, (clib::BSTScatterTable*)cloning);
     clone->linVelocity = this->linVelocity;
     clone->rotVelocity = this->rotVelocity;
@@ -484,7 +440,7 @@ BSLagBoneController* BSLagBoneController::DeletingDtor(unsigned int flags /* src
 void BSLagBoneController::CopyMembers_141003f30(BSLagBoneController* dst /* src: GUESS (medium) */, void* cloning__p) {
     SKD_FN(141003f30);
     Opaque_141003f30_cloning* cloning /* src: GUESS (low) */ = (Opaque_141003f30_cloning*)cloning__p;
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     this->CopyMembers(dst, (clib::BSTScatterTable*)cloning);
     dst->linVelocity = this->linVelocity;
     dst->rotVelocity = this->rotVelocity;
@@ -502,7 +458,7 @@ void BSLagBoneController::CopyMembers_141003f30(BSLagBoneController* dst /* src:
 // sub_141003fe0: LoadBinary method reading base class and three 4-byte fields (+0x64, +0x68, +0x6C) from NiStream
 void BSLagBoneController::LoadBinary(NiStream* stream) {
     SKD_FN(141003fe0);
-    TagScope_141003fe0 scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     this->NiTimeController::LoadBinary(stream);
 
     NiBinaryStream_141003fe0** pStream = (NiBinaryStream_141003fe0**)&((NiStream*)stream)->iStr;
@@ -517,9 +473,8 @@ void BSLagBoneController::LoadBinary(NiStream* stream) {
 BSLagBoneController* BSLagBoneController::CreateObject() {
     SKD_FN(141004240);
     // per-thread block looked up through the TLS index in DAT_14369a278
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     // restores the previous tag value when the function returns
-    TlsTag tlsGuard((int*)&tlsBlock->memContext, 0x3F);  // src: GUESS (medium)
+    AutoMemContext tlsGuard(MC_GB_ANIMATION);  // src: GUESS (medium)
     BSLagBoneController* allocated = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     if (allocated)
         allocated = allocated->Construct_1410042e0();  // src: GUESS (low)
@@ -531,7 +486,7 @@ BSLagBoneController* BSLagBoneController::CreateObject() {
 // static
 BSLagBoneController* BSLagBoneController::Create() {
     SKD_FN(141004b20);
-    TagScope_141004b20 tag;
+    AutoMemContext tag(MC_GB_ANIMATION);
     // Run the one-time init for the allocator before the first use.
     BSLagBoneController* allocated = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70ULL, 0, false);  // src: GUESS (medium) 0x70-byte block from the memory manager
     if (allocated)

@@ -1,5 +1,6 @@
 // name: RemoveRefHandleFromArray  // src: GUESS (confidence: medium) (scans handle array for hash matching the object's handle, then removes the found index via sub_1407e)
 // sub_1407e3710: searches handle array for object and removes matching entry
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -8,19 +9,9 @@
 extern "C" unsigned* TESObjectREFR_GetOrCreateRefHandle(unsigned* out, TESObjectREFR* obj);  // 1407e9d90
 extern "C" void sub_1407e39d0(void* table, unsigned int idx);
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14219e55c;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct HandleArr {
     void* pad0;
@@ -31,7 +22,7 @@ struct HandleArr {
 }  // namespace
 
 extern "C" void sub_1407e3710(HandleArr* handles /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */) {
-    TagScope scope(0x60);
+    AutoMemContext scope(MC_GAME_EXPLOSION);
     if (obj) {
         unsigned int idx = 0xFFFFFFFF;
         unsigned int n = handles->size;

@@ -1,5 +1,6 @@
 // name: BGSPrimitiveLine::BGSPrimitiveLine  // src: LE_MAP (??0BGSPrimitiveLine@@QAE@XZ, matched by the vtables it references: BGSPrimitiveLine)
 // sub_140212df0: allocates and initializes a BGSPrimitiveLine object
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -9,21 +10,11 @@ struct MemoryManager;
 // Opaque_140212df0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140212df0_owner;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141800078;
 extern "C" float DAT_142079630;
 
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 #pragma pack(push, 4)  // retail allocates 0x18 (f0C at +0xc); 8-aligned it was 0x20
 struct BGSPrimitiveLine {
@@ -48,7 +39,7 @@ struct BGSPrimitiveLine {
 }
 
 extern "C" void* sub_140212df0(float x /* src: GUESS (low) */, Opaque_140212df0_owner* owner /* src: GUESS (low) */) {
-    TagScope scope(0x1F);  // src: GUESS (medium)  // sets the alloc tag for this scope only
+    AutoMemContext scope(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)  // sets the alloc tag for this scope only
     BGSPrimitiveLine* line = new BGSPrimitiveLine();  // src: GUESS (medium)
     float bounds[3];  // src: GUESS (medium)
     bounds[0] = x;

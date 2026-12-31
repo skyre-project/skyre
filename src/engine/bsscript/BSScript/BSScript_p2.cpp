@@ -1,12 +1,12 @@
 // BSScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript.cpp.
+#include "mem_context.h"
 #include "types/BSScript.h"
 #include <stddef.h>
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" volatile int DAT_1433d38a8;
 extern "C" long long DAT_1433d38a0;
@@ -19,14 +19,6 @@ extern "C" void crt_Init_thread_footer(volatile int* guard);
 extern "C" void crt_Init_thread_header(volatile int* guard);
 // 1415a7d0c
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct Str {
     char* p;
     ~Str() { BSFixedString_Release(this); }
@@ -65,7 +57,7 @@ void BSScript::FormatError_14149b120(char* message /* src: GUESS (medium) */, in
         }
     }
     if (out) {
-        TagScope scope(0x14);  // src: GUESS (medium) scoped alloc tag for the severity string
+        AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) scoped alloc tag for the severity string
         Str s;  // src: GUESS (medium) severity text returned by GetSeverityString
         s.p = 0;
         BSScript_ErrorLogger_SeverityAsString(severity, &s);

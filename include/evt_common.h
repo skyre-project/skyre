@@ -1,5 +1,5 @@
 // evt_common.h -- shared by the Papyrus/AI "event with typed argument list" static-init functions.
-// Shape: TagScope(0x59); for each argument: emplace a 0x18-byte slot in a global BSTArray (via the
+// Shape: AutoMemContext(MC_GAME_SYSTEM); for each argument: emplace a 0x18-byte slot in a global BSTArray (via the
 // stack allocator-functor), then init the slot (type, name, desc); finally register the event with
 // the dispatcher and keep the returned id in a global.
 #pragma once

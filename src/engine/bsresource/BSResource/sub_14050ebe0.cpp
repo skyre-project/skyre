@@ -1,5 +1,6 @@
 // name: BSResourceEntry::LoadModel  // src: GUESS (confidence: medium) (opens stream from entry+0x20, builds binary stream, stores new object at entry+0x28, then initialize)
 // Reconstructs sub_14050ebe0: loads and initializes a stream-backed resource entry on a slot.
+#include "mem_context.h"
 #include "types/Struct_14050ebe0.h"
 #include "types/BSResource__Stream.h"
 #include "polymorphic_object.h"
@@ -49,7 +50,6 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420b3358[];
 extern "C" char DAT_1420b3354[];
 extern "C" int DAT_1431f4de0;
@@ -168,16 +168,6 @@ struct NewObj {
 };
 #pragma pack(pop)
 
-struct TagScope {
-    unsigned int* ptr;
-    unsigned int old;
-    __forceinline TagScope(unsigned int* p, unsigned int tag) : ptr(p), old(*p) {
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
-    }
-};
 
 }  // namespace
 
@@ -216,8 +206,7 @@ extern "C" unsigned int sub_14050ebe0(Struct_14050ebe0* loader /* src: GUESS (lo
             ((void(__fastcall*)(long long, long long*))(*(const BSResource__Stream_vtbl**)ptrGuard.p)->DoGetName)(ptrGuard.p, &strGuard.s);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         {
-            unsigned int* tlsPtr = &tls_memContext;
-            TagScope tag1(tlsPtr, 0x57);
+            AutoMemContext tag1(MC_LOD_TREE);
             StreamGuard streamBuf /* src: GUESS (medium) */ (&ptrGuard.p, 1, 0);
             int extraFlags /* src: GUESS (low) */ = info->refCount;
             s64 formData /* src: GUESS (low) */ = (long long)info->owner;
@@ -226,7 +215,7 @@ extern "C" unsigned int sub_14050ebe0(Struct_14050ebe0* loader /* src: GUESS (lo
             BGSDistantTreeBlock_Read(obj, (NiBinaryStream*)streamBuf.buf);
             BSResourceEntryRecord* entryObj /* src: GUESS (medium) */ = (BSResourceEntryRecord*)*(long long*)&entry->treeBlock;
             {
-                TagScope tag2(tlsPtr, 0x57);
+                AutoMemContext tag2(MC_LOD_TREE);
                 entryObj->flags = 1;
                 Struct_14050ebe0_shapeData* shapeData /* src: GUESS (low) */ = (Struct_14050ebe0_shapeData*)entryObj->refCount;
                 mode = (int16_t)shapeData->cellY;

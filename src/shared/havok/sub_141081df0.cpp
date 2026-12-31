@@ -1,5 +1,6 @@
 // name: ListRemoveRefItem  // src: GUESS (confidence: low) (walks circular list at owner+0x10 for node whose val matches item, unlinks it, decrements item refco)
 // sub_141081df0: remove and release refcounted item from list at +0x10
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -24,14 +25,8 @@ struct Struct_141081df0_owner {
 static_assert(sizeof(Struct_141081df0_owner) == 0x18, "Struct_141081df0_owner layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct RefObj {
     Struct_141081df0_vtbl* vtbl;
@@ -54,7 +49,7 @@ struct NodePtrGuard {
 }
 
 extern "C" void sub_141081df0(Struct_141081df0_owner* owner /* src: GUESS (medium) */, RefObj* item /* src: GUESS (medium) */) {
-    TagScope tag(0x38);  // allocator tag for the release path  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_LISTENER);  // allocator tag for the release path  // src: GUESS (medium)
     if ((unsigned int)item->refCount > 0) {
         Node* head = (Node*)owner->listHead;  // src: GUESS (medium)
         Node* cur = head ? head->next : nullptr;  // src: GUESS (medium)

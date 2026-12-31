@@ -1,5 +1,6 @@
 // BarrierProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BarrierProjectile.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/MagicTarget.h"
 #include "types/NiRefObject.h"
@@ -562,7 +563,7 @@ void BarrierProjectile::InitHavok() {
         hef[3] = 0.0f;
 
         unsigned tag = tls_memContext;
-        tls_memContext = 0x35;
+        tls_memContext = MC_HAVOK_SHAPE;
         hkpBoxShape* boxMem = (hkpBoxShape*)HkAlloc(0x40);
         boxMem->memSizeAndFlags = 0x40;
         Opaque_1407def90_box* box = (Opaque_1407def90_box*)hkpBoxShape_ctor(boxMem, &he, hkConvexShapeDefaultRadius);
@@ -587,12 +588,10 @@ void BarrierProjectile::InitHavok() {
         NiAVObject* root = this->Get3D2();
         Struct_1407def90_helper* helper = (Struct_1407def90_helper*)root->GetExtraData((long long*)BSXFlags_TagS);
         if (!helper) {
-            unsigned tag2 = tls_memContext;
-            tls_memContext = 0x3e;
+            AutoMemContext contextScope(MC_GB_EXTRADATA);
             BSXFlags* mem = (BSXFlags*)MmAlloc(0x20);
             helper = (Struct_1407def90_helper*)(mem ? (char*)mem->Construct_140fd2ec0() : 0);
             NiObjectNET_AddExtraData_ead40(node, helper);
-            tls_memContext = tag2;
         }
         helper->value |= 2;
 
@@ -651,8 +650,7 @@ void BarrierProjectile::InitHavok() {
                     child.p = 0;
                 }
                 if (child.p) {
-                    unsigned tag3 = tls_memContext;
-                    tls_memContext = 0x45;
+                    AutoMemContext contextScope(MC_GB_COLLISION);
                     bhkSPCollisionObject* co = (bhkSPCollisionObject*)MmAlloc(0x28);
                     if (co) {
                         co->Construct_14106ae10((NiNode*)child.p);
@@ -664,7 +662,6 @@ void BarrierProjectile::InitHavok() {
                     bhkWorldObject_SetAVObject((char*)ph, child.p, 0);
                     if (ph)
                         ((void (*)(char*, void*))(*(const bhkSimpleShapePhantom_vtbl**)ph)->MoveToWorld)((char*)ph, world);
-                    tls_memContext = tag3;
                 }
                 i = next;
                 // child released here (NodePtr dtor)
@@ -673,10 +670,8 @@ void BarrierProjectile::InitHavok() {
             } while (along < this->width);
         }
 
-        unsigned tag4 = tls_memContext;
-        tls_memContext = 0x35;
+        AutoMemContext contextScope(MC_HAVOK_SHAPE);
         hkReferencedObject_RemoveReference(bvShape);
-        tls_memContext = tag4;
     }
     LOADED_REF_DATA* loaded = this->loadedData;
     if (loaded)

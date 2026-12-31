@@ -19,7 +19,7 @@ struct IdPair {
 // +0x14, or a fallback record at +0x60, sub-id via sub_14030e860(obj+0x54)) and hand it to sub_1404db240.
 unsigned char Pathing::GetPathingCell(TESObjectREFR* obj, void* callbackData /* src: GUESS (low) */) {
     SKD_FN(1404dae30);
-    TagScope tag(0x4b);
+    AutoMemContext tag(MC_NM_SYSTEM);
     unsigned char result = 0;  // src: GUESS (medium)
     int recordId = 0;  // src: GUESS (medium)
     IdPair idPair;  // src: GUESS (medium)

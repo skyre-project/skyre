@@ -1,5 +1,6 @@
 // MovementAvoidBoxManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAvoidBoxManager.h
+#include "mem_context.h"
 #include "types/MovementAvoidBoxManager.h"
 #include "bs_spin_lock.h"
 #include "polymorphic_object.h"
@@ -364,7 +365,7 @@ unsigned long MovementAvoidBoxManager::Update() {
     SKD_FN(141210f20);
     Struct_141210f20* obj /* src: GUESS (medium) */ = (Struct_141210f20*)this;
     Struct_141210f20* self = obj;  // src: GUESS (high)
-    unsigned* tls = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tls = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tls);  // src: GUESS (medium) RAII restore of the TLS tag
     unsigned processed = 0;  // src: GUESS (medium) items drained so far, capped by DAT_1420d4300
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->lockOwnerThread, 0);

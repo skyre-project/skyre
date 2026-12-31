@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::HavokThreadMemorySink::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSTEventSink<BSThreadEvent::ThreadEvent>; 1 of 1 other sourced functions in this slot have the name)
 // sub_141095aa0: BSTEventSink<BSThreadEvent> teardown: resets TLS-guarded sink list, releases entries, optional delete (a2&1).
+#include "mem_context.h"
 #include "types/_A0xd74036dd__HavokThreadMemorySink.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -22,21 +23,11 @@ extern "C" void* DAT_143338718;
 extern "C" int DAT_143337afc;
 extern "C" int DAT_143337b00;
 extern "C" int DAT_143337b04;
-extern "C" __declspec(thread) unsigned int tls_memContext;  // TLS slot at offset 0x768
 
 extern "C" void sub_140ceb3b0(void* tlsObj /* src: GUESS (low) */) throw(...);
 extern "C" void EmptyFunction_95d50(void*, void*);  // 141095d50 (noexcept: entry release callback cannot throw)
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void HavokThread_dtor(void* refCountObj /* src: GUESS (low) */) throw(...);  // 1410a0ea0
-
-namespace {
-// sets the thread's allocation tag for a scope; the destructor restores the previous tag
-struct AllocTagScope141095aa0 {
-    unsigned int saved;  // src: GUESS (medium) (previous tag value)
-    explicit AllocTagScope141095aa0(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope141095aa0() { tls_memContext = saved; }
-};
-}
 
 // body: MUDCRAB (unmapped/support/FreeFunction_1095aa0.cpp)
 extern "C" _A0xd74036dd__HavokThreadMemorySink* sub_141095aa0(_A0xd74036dd__HavokThreadMemorySink* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) noexcept {
@@ -44,7 +35,7 @@ extern "C" _A0xd74036dd__HavokThreadMemorySink* sub_141095aa0(_A0xd74036dd__Havo
     int count;  // src: GUESS (medium) (remaining entry count)
     {
         // the thread's allocation tag is 0x2F while the sinks are released; the scope restores it
-        AllocTagScope141095aa0 tag(0x2F);  // src: GUESS (medium) (scoped tag guard)
+        AutoMemContext tag(MC_HAVOK_SYSTEM);  // src: GUESS (medium) (scoped tag guard)
         Struct_141095aa0_entry* entry = (Struct_141095aa0_entry*)g_InitStaticTableAndRegisterAtexit_pEntry_2;  // src: GUESS (medium) (sink list head)
         if (entry) {
             int left = g_InitStaticTableAndRegisterAtexit_qword;

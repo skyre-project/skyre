@@ -1,5 +1,6 @@
 // SkyrimVM: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimVM.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__DelayFunctor.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -27,24 +28,12 @@ struct Variant {
     unsigned long long d0;
     unsigned long long d1;
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1420ccad4;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct QueuedItem {
     Struct_1409e7df0_vftable* vftable;
@@ -135,7 +124,7 @@ struct AutoLock {
 // sub_1409e7df0: drain/dispatch queued items within a time budget
 void SkyrimVM::DispatchFunctors(void** srcQueue /* src: GUESS (medium) */, void** dstQueue /* src: GUESS (medium) */, unsigned* queueLock /* src: GUESS (medium) */, float budgetScale /* src: GUESS (medium) */) {
     SKD_FN(1409e7df0);
-    TagScope tag(0x14);  // src: GUESS (medium)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
     ItemPtr item;  // src: GUESS (medium)
     ScopedVariant val;  // src: GUESS (medium)
 

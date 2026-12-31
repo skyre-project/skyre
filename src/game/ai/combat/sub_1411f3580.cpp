@@ -1,6 +1,8 @@
 // name: BSPathManager::GetRayCastPath  // src: LE_MAP (matched by reading the code, confidence: high: finds the request's PathingTaskData under the lock and forwards to its GetRayCastPath; LE map signature agrees)
 // sub_1411f3580: TLS-tagged locked hash lookup of key *a2, then call sub_1411f4b40 on the found entry
 // (held by a refcounted smart pointer) while the table lock is held.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411f3580.h"
 #include <windows.h>
@@ -43,15 +45,6 @@ extern "C" unsigned int PathingTaskData_GetRayCastPath(void* obj, void* key0, vo
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
-struct TagScope {
-    int* slot;
-    int saved;
-    TagScope(int* s, int v) : slot(s) {
-        saved = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = saved; }
-};
 struct RefHolder {
     char* p;
     ~RefHolder() {
@@ -73,8 +66,7 @@ extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium)
                                       long long rayOrigin /* src: GUESS (low) */,
                                       long long rayDirection /* src: GUESS (low) */,
                                       Struct_1411f6c20* rayResult /* src: GUESS (low) */) {
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
-    TagScope tag((int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768), 0x4E);  // src: GUESS (medium) scoped TLS flag override
+    AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium) scoped TLS flag override
     Struct_1411f3580* owner = (Struct_1411f3580*)*ownerPtr;  // src: GUESS (medium)
     RefHolder entryRef = {0};  // src: GUESS (medium) holds a refcounted entry
     unsigned int result = 2;  // src: GUESS (medium) default return value

@@ -1,5 +1,6 @@
 // ImageSpaceEffectRadialBlur: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectRadialBlur.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14153d860.h"
 #include "types/MemoryManager.h"
@@ -36,7 +37,6 @@ struct Opaque_14150b630_oldPixelGroup;
 struct Opaque_14150b630_oldVertexGroup;
 extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned int n);  // 141553df0
 extern "C" unsigned DAT_1420d9130;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // saturating 4 * (int64)(4 * n) allocation size
 __forceinline unsigned long long ArrSize(int n) {
@@ -132,23 +132,23 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
             obj = 0;
         int countA = obj->countA;  // src: GUESS (low)
         int countB = obj->unk148 - 1;  // src: GUESS (low)
-        unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x21;
-        Opaque_14150b630_oldVertexGroup* oldBuf30 = (Opaque_14150b630_oldVertexGroup*)pass->vertexConstantGroup;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(oldBuf30, 0);
-        Opaque_14150b630_oldPixelGroup* oldBuf40 = (Opaque_14150b630_oldPixelGroup*)pass->pixelConstantGroup;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(oldBuf40, 0);
-        if (countB > 0) {
-            unsigned long long sz = ArrSize(countB);
-            pass->vertexConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
-            pass->vertexConstantGroupSize = countB;
+        {
+            AutoMemContext tag(MC_RENDER_IMAGESPACE);
+            Opaque_14150b630_oldVertexGroup* oldBuf30 = (Opaque_14150b630_oldVertexGroup*)pass->vertexConstantGroup;  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate(oldBuf30, 0);
+            Opaque_14150b630_oldPixelGroup* oldBuf40 = (Opaque_14150b630_oldPixelGroup*)pass->pixelConstantGroup;  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate(oldBuf40, 0);
+            if (countB > 0) {
+                unsigned long long sz = ArrSize(countB);
+                pass->vertexConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
+                pass->vertexConstantGroupSize = countB;
+            }
+            if (countA > 0) {
+                unsigned long long sz = ArrSize(countA);
+                pass->pixelConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
+                pass->pixelConstantGroupSize = countA;
+            }
         }
-        if (countA > 0) {
-            unsigned long long sz = ArrSize(countA);
-            pass->pixelConstantGroup = MemoryManager::Instance().Allocate(sz, 0, 0);
-            pass->pixelConstantGroupSize = countA;
-        }
-        tls_memContext = savedTag;
         char* subObj = (char*)&obj->unk90;  // src: GUESS (low)
         if (!obj)
             subObj = 0;

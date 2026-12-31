@@ -92,7 +92,7 @@ void bhkRigidBody::Activate(long long callArgFirst /* src: GUESS (low) */, long 
 // or DAT_143337aa0, append obj to this->+0x28 pointer array (heap allocator) and add-ref it.
 void bhkRigidBody::AddLinkedObject(bhkConstraint* obj) {
     SKD_FN(141059220);
-    TagScope tag(0x33);
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     if (obj) {
         bool hit = false;  // src: GUESS (high) (set when either class is found in the chain)
         for (RType* t = (RType*)obj->GetRTTI(); t; t = t->parent) {  // src: GUESS (medium) (RTTI walk cursor)

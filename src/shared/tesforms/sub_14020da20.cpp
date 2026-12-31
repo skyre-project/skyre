@@ -1,5 +1,6 @@
 // name: TESFile::ReadLocalizedString  // src: GUESS (confidence: medium) (branches on localized flag, reads a 4-byte id, looks up string table or reads raw chunk into output )
 // sub_14020da20: load localized string or raw string from stream
+#include "mem_context.h"
 #include "types/TESFile.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -14,7 +15,6 @@ struct Opaque_14020da20_empty;
 // Opaque_14020da20_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14020da20_ptr;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_142079578[];
 extern "C" const char* DAT_142079530;
@@ -49,7 +49,7 @@ struct ScrapBuf {
 extern "C" void sub_14020da20(char** out /* src: GUESS (low) */, TESFile* file /* src: GUESS (medium) */) {
     unsigned* tlsTagPtr = &tls_memContext;  // src: GUESS (medium) TLS slot holding the current tag
     unsigned savedTag = *tlsTagPtr;  // src: GUESS (medium) restored on exit; tag is overridden while reading
-    *tlsTagPtr = 0x64;
+    *tlsTagPtr = MC_GAME_MASTERFILE;
 
     if (TESFile_QDelocalized(file)) {
         unsigned int id;  // src: GUESS (high) 4-byte id read from the stream
@@ -60,7 +60,7 @@ extern "C" void sub_14020da20(char** out /* src: GUESS (low) */, TESFile* file /
         unsigned int idVal = id;  // src: GUESS (medium) byte-swapped id
         unsigned innerOld = *tlsTagPtr;  // src: GUESS (low) unused tag snapshot
         (void)innerOld;
-        *tlsTagPtr = 0x64;
+        *tlsTagPtr = MC_GAME_MASTERFILE;
         if (idVal == 0) {
             Opaque_14020da20_empty* empty = (Opaque_14020da20_empty*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium) default empty string
             BSFixedString_assign_b11e0(out, empty);

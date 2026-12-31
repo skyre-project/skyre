@@ -28,6 +28,6 @@ struct Obj {
 };
 }
 extern "C" NiObject* /* src: FO4_PDB */ sub_140f02e10() {
-    TagScope ts(0x3d);
+    AutoMemContext ts(MC_GB_SYSTEM);
     return (NiObject*)(new Obj());
 }

@@ -1,5 +1,6 @@
 // QueuedPromoteQuestTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedPromoteQuestTask.h
+#include "mem_context.h"
 #include "types/SynchronizedPriorityQueue.h"
 #include "polymorphic_object.h"
 #include "types/TESQuest.h"
@@ -157,7 +158,6 @@ static_assert(sizeof(Struct_1403df6e0_tlsSlot) == 0x18, "Struct_1403df6e0_tlsSlo
 }
 extern "C" void sub_1403de3e0(void* p);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -167,11 +167,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArray_unsigned_int_ctor_ddb70(char* dst, char* srcArr);  // 1403ddb70
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Functor {
     void* vt;
     void* arr;
@@ -247,7 +242,7 @@ QueuedPromoteQuestTask* QueuedPromoteQuestTask::DeletingDtor(unsigned int flag /
 // indexes the array with the unsigned index.
 unsigned QueuedPromoteQuestTask::AddValueToKeyedArray(int value /* src: GUESS (medium) */, BGSLocation* key /* src: GUESS (medium) */) {
     SKD_FN(1403def40);
-    TagScope tg(0x67);
+    AutoMemContext tg(MC_GAME_REF);
     Struct_1403def40_entry* entry = 0;  // src: GUESS (high)
     unsigned count = this->locationReferencesArray.size;  // src: GUESS (medium)
     unsigned slot = 0;  // src: GUESS (medium)
@@ -357,7 +352,7 @@ int* QueuedPromoteQuestTask::Run_1403e0a50() {
     QueuedPromoteQuestReferencesTask* self = (QueuedPromoteQuestReferencesTask*)this;
     unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned saved = *slot;  // src: GUESS (medium) (previous tag, restored at end)
-    *slot = 0x67;
+    *slot = MC_GAME_REF;
     unsigned i = 0;  // src: GUESS (high) (record loop index)
     if (((QueuedPromoteQuestTask*)self)->locationReferencesArray.size) {
         do {

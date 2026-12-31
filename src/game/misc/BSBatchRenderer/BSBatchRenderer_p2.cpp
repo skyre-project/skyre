@@ -1,6 +1,7 @@
 // BSBatchRenderer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBatchRenderer.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSBatchRenderer.cpp.
+#include "mem_context.h"
 #include "types/BSBatchRenderer.h"
 #include <stdint.h>
 
@@ -22,17 +23,6 @@ struct Struct_14155ee00_entry {
 static_assert(sizeof(Struct_14155ee00_entry) == 0x10, "Struct_14155ee00_entry layout");
 }
 extern "C" void EmptyFunction_62020(void*, void*);  // 141562020
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x20;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 namespace {
 // Struct_14155efa0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155efa0_data_el {
@@ -57,23 +47,11 @@ struct Struct_14155efa0_renderPass {
 };
 static_assert(sizeof(Struct_14155efa0_renderPass) == 0x38, "Struct_14155efa0_renderPass layout");
 }
-namespace {
-struct TagScope_14155efa0 {
-    unsigned int old;
-    __forceinline TagScope_14155efa0(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14155efa0() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_14155ee00  name: BSBatchRenderer::ClearGroupEntries  // src: GUESS (confidence: low) (clears entry slots, resets count fields at 0x2c/0x30/0x34)
 // Clears entry slots of the array at a1+0x48 under a TLS tag scope, then resets count fields.
 void BSBatchRenderer::ClearGroupEntries() {
     SKD_FN(14155ee00);
-    TagScope tag;  // src: GUESS (low) (RAII tag scope around the clear loop)
+    AutoMemContext tag(MC_RENDER_ACCUMULATOR);  // src: GUESS (low) (RAII tag scope around the clear loop)
     Struct_14155ee00_entry* entry = (Struct_14155ee00_entry*)*(char**)&this->renderPassMapEntries;  // src: GUESS (medium) (array base at +0x48, 0x10-byte entries)
     int finalCount;  // src: GUESS (low) (value written to both count fields)
     if (entry) {
@@ -106,7 +84,7 @@ void BSBatchRenderer::ClearGroupEntries() {
 void BSBatchRenderer::RegisterPassUnsorted_14155efa0(void* renderPass__p, unsigned int techniqueID /* src: GUESS (medium) */) {
     SKD_FN(14155efa0);
     Struct_14155efa0_renderPass* renderPass /* src: GUESS (medium) */ = (Struct_14155efa0_renderPass*)renderPass__p;
-    TagScope_14155efa0 scope(0x20);  // src: GUESS (low) -- RAII restore of the TLS alloc tag around the insert
+    AutoMemContext scope(MC_RENDER_ACCUMULATOR);  // src: GUESS (low) -- RAII restore of the TLS alloc tag around the insert
     unsigned int bucketIndex = 0;  // src: GUESS (low)
     int groupIndex = 0;  // src: GUESS (low)
     this->RegisterPassCommon(&bucketIndex, &groupIndex, (char*)renderPass, techniqueID);

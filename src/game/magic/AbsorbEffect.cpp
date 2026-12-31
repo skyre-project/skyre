@@ -1,5 +1,6 @@
 // AbsorbEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AbsorbEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/ValueModifierEffect.h"
 #include "types/AbsorbEffect.h"
@@ -129,8 +130,7 @@ AbsorbEffect* AbsorbEffect::DeletingDtor(unsigned flags /* src: GUESS (medium) *
 // static
 AbsorbEffect* AbsorbEffect::Instantiate_1405b9d90(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(1405b9d90);
-    unsigned idx = g_tls_index;  // src: GUESS (medium)
-    unsigned* slot = (unsigned*)(*((char**)__readgsqword(0x58) + idx) + 0x768);  // src: GUESS (medium)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(slot);
     ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
     if (obj) {

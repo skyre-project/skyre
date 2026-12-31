@@ -1,5 +1,6 @@
 // Main: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Main.h
+#include "mem_context.h"
 #include "module_tls.h"
 #include "types/ImageSpaceModifierInstance.h"
 #include "types/MovementControllerNPC.h"
@@ -503,7 +504,6 @@ extern "C" void TaskQueueInterface_Instantiate(void* a, void* b);  // 1406697c0
 extern "C" void SetThreadName_aed40(unsigned id, const char* name);  // 140eaed40
 extern "C" char* BSWin32GamerProfile_GetSingleton();  // 140cfac80
 extern "C" void BSTEventSource_BSGamerProfileEvent_RegisterSink(void* a, void* b);  // 1405b9800
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct FS {
     void* p;
@@ -627,16 +627,6 @@ extern "C" char DAT_143231080[];
 extern "C" char DAT_143231430[];
 extern "C" float DAT_143275600;
 namespace {
-
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Obj2C0 {
     char pad[0x2C0];
@@ -908,16 +898,6 @@ extern "C" BGSMoviePlayer* DAT_1433508d0;
 extern "C" float(__fastcall* DAT_1433d3d08)(unsigned int, unsigned char);
 namespace {
 
-struct TagScope_140658870 {
-    unsigned old;
-    __forceinline TagScope_140658870(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_140658870() {
-        tls_memContext = old;
-    }
-};
-
 struct __declspec(align(64)) AlignedObj40 {
     char buf[0x80];
     __forceinline AlignedObj40() { CompactingStore_BatchDeallocateOperation_ctor(buf); }
@@ -1030,12 +1010,6 @@ extern "C" NiNode* DAT_143230760;
 extern "C" void* DAT_143230768;
 // 140ee0930
 namespace {
-struct TagScope_14065c0f0 {
-    unsigned* slot;  // src: GUESS (high) (ctor arg s)
-    unsigned old;  // src: GUESS (high) (saved tag value)
-    TagScope_14065c0f0(unsigned* s /* src: GUESS (high) */, unsigned v /* src: GUESS (high) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14065c0f0() { *slot = old; }
-};
 __forceinline void release_ref(long* rc /* src: GUESS (high) */, void* obj /* src: GUESS (high) */) {
     if (_InterlockedExchangeAdd(rc, -1) == 1)
         ((NiRefObject*)obj)->DeleteThis();
@@ -1094,90 +1068,90 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     *(short*)&this->onIdle = 0;
     *(char*)&this->freezeTime = 0;
     g_fCameraFOV = 0.0f;
-    unsigned savedTag = tls_memContext;  // src: GUESS (low)
-    tls_memContext = 0x20;
+    {
+        AutoMemContext tag(MC_RENDER_ACCUMULATOR);
 
-    RefSwap(g_pBSShaderAccumulator_3, NewObj180(0x63));
-    RefSwap(g_pBSShaderAccumulator_2, NewObj180(0x63));
-    RefSwap(g_Main_ctor_pNiRefObject, NewObj180(0x63));
-    ((Struct_1406514e0_DAT_143436260*)g_Main_ctor_pNiRefObject)->unk148 = 0;
-    RefSwap(g_pRefObj_10, NewObj180(0x63));
-    ((Struct_1406514e0_DAT_143436230*)g_pBSShaderAccumulator_3)->unk178 = 1;
-    ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->renderMode = 0xC;
-    ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->renderMode = 0x10;
-    ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->unk12C = 0;
-    ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->unk12D = 0;
-    ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->unk12C = 0;
-    ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->unk12D = 1;
+        RefSwap(g_pBSShaderAccumulator_3, NewObj180(0x63));
+        RefSwap(g_pBSShaderAccumulator_2, NewObj180(0x63));
+        RefSwap(g_Main_ctor_pNiRefObject, NewObj180(0x63));
+        ((Struct_1406514e0_DAT_143436260*)g_Main_ctor_pNiRefObject)->unk148 = 0;
+        RefSwap(g_pRefObj_10, NewObj180(0x63));
+        ((Struct_1406514e0_DAT_143436230*)g_pBSShaderAccumulator_3)->unk178 = 1;
+        ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->renderMode = 0xC;
+        ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->renderMode = 0x10;
+        ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->unk12C = 0;
+        ((Struct_1406514e0_DAT_143436228*)g_pRefObj_10)->unk12D = 0;
+        ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->unk12C = 0;
+        ((Struct_1406514e0_DAT_143436228*)g_pBSShaderAccumulator_2)->unk12D = 1;
 
-    Opaque_1406514e0_sub140* sub140 = (Opaque_1406514e0_sub140*)NewSub140();
-    for (unsigned i = 0; i < g_BSCullingProcess_GatherRenderableRoots_index; ++i) {
-        Struct_1406514e0_proc* proc = (Struct_1406514e0_proc*)NewProc();
-        proc->unk30190 = sub140;
-        proc->unk301F8 = 0;
-        proc->unk11C = 0x101;
-        {
-            Functor f(&g_pBSCullingProcess);
-            unsigned idx = BSTArrayBase_AddUninitialized(g_ReinitStaticHolder_BSTArrayBase_2, &f, g_Main_ctor_int_4, 8);
-            if (idx != 0xFFFFFFFFu) ((char**)g_pBSCullingProcess)[idx] = (char*)proc;
-        }
-        {
-            Functor f(&g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator);
-            unsigned idx = BSTArrayBase_AddUninitialized(g_AtExit_CullingJobArrays_BSTArrayBase, &f, g_Main_ctor_int_3, 0x18);
-            if (idx != 0xFFFFFFFFu) {
-                Struct_1406514e0_e* e = &((Struct_1406514e0_e*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator)[idx];
-                BSTArrayHeapAllocator_ctor(e);
-                BSTArrayBase_ctor(&e->count);
+        Opaque_1406514e0_sub140* sub140 = (Opaque_1406514e0_sub140*)NewSub140();
+        for (unsigned i = 0; i < g_BSCullingProcess_GatherRenderableRoots_index; ++i) {
+            Struct_1406514e0_proc* proc = (Struct_1406514e0_proc*)NewProc();
+            proc->unk30190 = sub140;
+            proc->unk301F8 = 0;
+            proc->unk11C = 0x101;
+            {
+                Functor f(&g_pBSCullingProcess);
+                unsigned idx = BSTArrayBase_AddUninitialized(g_ReinitStaticHolder_BSTArrayBase_2, &f, g_Main_ctor_int_4, 8);
+                if (idx != 0xFFFFFFFFu) ((char**)g_pBSCullingProcess)[idx] = (char*)proc;
+            }
+            {
+                Functor f(&g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator);
+                unsigned idx = BSTArrayBase_AddUninitialized(g_AtExit_CullingJobArrays_BSTArrayBase, &f, g_Main_ctor_int_3, 0x18);
+                if (idx != 0xFFFFFFFFu) {
+                    Struct_1406514e0_e* e = &((Struct_1406514e0_e*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator)[idx];
+                    BSTArrayHeapAllocator_ctor(e);
+                    BSTArrayBase_ctor(&e->count);
+                }
             }
         }
-    }
 
-    g_pVirtualReleaseObj = NewProc();
-    ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk30190 = NewSub140();
-    ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk301F8 = 0;
-    ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk11D = 1;
-    Struct_1406514e0_p40* geometryCullProc = (Struct_1406514e0_p40*)NewProc();
-    g_pBSGeometryListCullingProcess = (char*)geometryCullProc;
-    geometryCullProc->unk301F8 = 0;
-    ((Struct_1406514e0_DAT_143436040*)g_pBSGeometryListCullingProcess)->unk11C = 1;
-    ((Struct_1406514e0_DAT_143436230*)g_pBSShaderAccumulator_3)->unk160 = 0xFFFF;
+        g_pVirtualReleaseObj = NewProc();
+        ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk30190 = NewSub140();
+        ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk301F8 = 0;
+        ((Struct_1406514e0_DAT_143436048*)g_pVirtualReleaseObj)->unk11D = 1;
+        Struct_1406514e0_p40* geometryCullProc = (Struct_1406514e0_p40*)NewProc();
+        g_pBSGeometryListCullingProcess = (char*)geometryCullProc;
+        geometryCullProc->unk301F8 = 0;
+        ((Struct_1406514e0_DAT_143436040*)g_pBSGeometryListCullingProcess)->unk11C = 1;
+        ((Struct_1406514e0_DAT_143436230*)g_pBSShaderAccumulator_3)->unk160 = 0xFFFF;
 
-    RefSwap(g_pBSShaderAccumulator_4, NewObj180(0x63));
-    ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->renderMode = 0x16;
-    ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->unkB9 = 1;
-    ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->unk178 = 1;
-    RefSwap(g_pBSShaderAccumulator_5, NewObj180(0x63));
-    ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->renderMode = 0xC;
-    ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unkB9 = 1;
-    ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unk12C = 0;
-    ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unk12D = 0;
-    RefSwap(g_pBSShaderAccumulator_6, NewObj180(0x64));
-    ((Struct_1406514e0_DAT_143436250*)g_pBSShaderAccumulator_6)->renderMode = 0x17;
-    RefSwap(g_pBSShaderAccumulator_7, NewObj180(0x63));
-    this->isDrawingFrozenWorld = 0;
-    {
-        void* p = MMAlloc(0x188);
-        RefSwap(g_pNiCamera_2, p ? (char*)NiCamera_ctor(p) : 0);
-    }
-    {
-        FS cullingLabel("SceneListAccumCulling");
-        void* p = MMAlloc(8);
-        char* r = 0;
-        if (p) {
-            CreateTaskGroup((void**)p, &cullingLabel, 0, g_BSCullingProcess_GatherRenderableRoots_index, g_BSCullingProcess_GatherRenderableRoots_index, 0, 1, 0, 0LL, 0);
-            r = (char*)p;
+        RefSwap(g_pBSShaderAccumulator_4, NewObj180(0x63));
+        ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->renderMode = 0x16;
+        ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->unkB9 = 1;
+        ((Struct_1406514e0_DAT_143436240*)g_pBSShaderAccumulator_4)->unk178 = 1;
+        RefSwap(g_pBSShaderAccumulator_5, NewObj180(0x63));
+        ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->renderMode = 0xC;
+        ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unkB9 = 1;
+        ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unk12C = 0;
+        ((Struct_1406514e0_DAT_143436248*)g_pBSShaderAccumulator_5)->unk12D = 0;
+        RefSwap(g_pBSShaderAccumulator_6, NewObj180(0x64));
+        ((Struct_1406514e0_DAT_143436250*)g_pBSShaderAccumulator_6)->renderMode = 0x17;
+        RefSwap(g_pBSShaderAccumulator_7, NewObj180(0x63));
+        this->isDrawingFrozenWorld = 0;
+        {
+            void* p = MMAlloc(0x188);
+            RefSwap(g_pNiCamera_2, p ? (char*)NiCamera_ctor(p) : 0);
         }
-        g_pHeapHolder = r;
-        FS registerLabel("SceneListAccumRegister");
-        p = MMAlloc(8);
-        r = 0;
-        if (p) {
-            CreateTaskGroup((void**)p, &registerLabel, 0, 2, 2, 0, 1, 0, 0LL, 0);
-            r = (char*)p;
+        {
+            FS cullingLabel("SceneListAccumCulling");
+            void* p = MMAlloc(8);
+            char* r = 0;
+            if (p) {
+                CreateTaskGroup((void**)p, &cullingLabel, 0, g_BSCullingProcess_GatherRenderableRoots_index, g_BSCullingProcess_GatherRenderableRoots_index, 0, 1, 0, 0LL, 0);
+                r = (char*)p;
+            }
+            g_pHeapHolder = r;
+            FS registerLabel("SceneListAccumRegister");
+            p = MMAlloc(8);
+            r = 0;
+            if (p) {
+                CreateTaskGroup((void**)p, &registerLabel, 0, 2, 2, 0, 1, 0, 0LL, 0);
+                r = (char*)p;
+            }
+            g_pHeapHolder_2 = r;
         }
-        g_pHeapHolder_2 = r;
     }
-    tls_memContext = savedTag;
 
     TaskQueueInterface_Instantiate(taskQueue, secondaryTaskQueue);
     if (ReleaseSemaphore(this->taskQueue.semaphore.handle, 1, 0)) _InterlockedIncrement((volatile long*)&this->taskQueue.semaphore.size);
@@ -1189,26 +1163,26 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     this->threadHandle = 0;
     SetThreadName_aed40(threadId, "Main");
 
-    unsigned tag2 = tls_memContext;
-    tls_memContext = 0x46;
-    BSDirectInputManager* t = g_pBSDirectInputManager;
-    if (!t) {
-        g_Main_ctor_qword_4 = 0;
-        t = (BSDirectInputManager*)g_Main_ctor_pBSDirectInputManager;
-        *(char**)&g_pBSDirectInputManager = g_Main_ctor_pBSDirectInputManager;
+    {
+        AutoMemContext tag(MC_UI_SYSTEM);
+        BSDirectInputManager* t = g_pBSDirectInputManager;
+        if (!t) {
+            g_Main_ctor_qword_4 = 0;
+            t = (BSDirectInputManager*)g_Main_ctor_pBSDirectInputManager;
+            *(char**)&g_pBSDirectInputManager = g_Main_ctor_pBSDirectInputManager;
+        }
+        BSInputDeviceManager_InitDirectInput(t, (void*)hInstance);
+        long long g = g_Main_ctor_ptr;
+        if (!g) {
+            g = BSInputDeviceManager_ctor(g_BSInputDeviceManager);
+            g_Main_ctor_ptr = g;
+        }
+        Struct_1406514e0_o* o = (Struct_1406514e0_o*)ReturnZero_f9890(g);
+        if (o) sub_140663130(&o->unk70, BSWin32SystemUtility_func());
+        Console_InitModifierKeyCodes();
+        if (!g_pMenuControls) g_pMenuControls = (long long)g_MenuControls.Construct();
+        if (!PlayerControls_pInstance) PlayerControls_pInstance = (long long)g_PlayerControls.Ctor();
     }
-    BSInputDeviceManager_InitDirectInput(t, (void*)hInstance);
-    long long g = g_Main_ctor_ptr;
-    if (!g) {
-        g = BSInputDeviceManager_ctor(g_BSInputDeviceManager);
-        g_Main_ctor_ptr = g;
-    }
-    Struct_1406514e0_o* o = (Struct_1406514e0_o*)ReturnZero_f9890(g);
-    if (o) sub_140663130(&o->unk70, BSWin32SystemUtility_func());
-    Console_InitModifierKeyCodes();
-    if (!g_pMenuControls) g_pMenuControls = (long long)g_MenuControls.Construct();
-    if (!PlayerControls_pInstance) PlayerControls_pInstance = (long long)g_PlayerControls.Ctor();
-    tls_memContext = tag2;
 
     BSTEventSource* eventSource = (BSTEventSource*)g_Main_ctor_pBSTEventSource;  // src: GUESS (confidence: medium)
     if (!eventSource) {
@@ -1254,55 +1228,55 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
         g_pBGSAnimSoundStateManager = (long long)g_BGSAnimSoundStateManager;
     }
 
-    unsigned tag3 = tls_memContext;
-    tls_memContext = 0x2b;
     {
-        Cfg cfg;
-        BSFixedString_ctor_b1040(&cfg, InputEvent_QUserEvent_7eed0());
-        cfg.p102 = 0;
-        cfg.str103 = 0;
-        cfg.fn104 = 0;
-        cfg.fn105 = 0;
-        const char* nm = sAudioAPI_Audio;
+        AutoMemContext tag(MC_AUDIO_SYSTEM);
         {
-            FS tmp(nm);
-            if (!nm) BSFixedString_assign_b11e0(&tmp, InputEvent_QUserEvent_7eed0());
-            BSFixedString_assign_b11e0(&cfg, &tmp);
+            Cfg cfg;
+            BSFixedString_ctor_b1040(&cfg, InputEvent_QUserEvent_7eed0());
+            cfg.p102 = 0;
+            cfg.str103 = 0;
+            cfg.fn104 = 0;
+            cfg.fn105 = 0;
+            const char* nm = sAudioAPI_Audio;
+            {
+                FS tmp(nm);
+                if (!nm) BSFixedString_assign_b11e0(&tmp, InputEvent_QUserEvent_7eed0());
+                BSFixedString_assign_b11e0(&cfg, &tmp);
+            }
+            cfg.a3 = this->wnd.unk00;
+            cfg.b10 = bEnableAudio_Audio == 0;
+            cfg.c11 = bEnableAudioCache_Audio;
+            cfg.i96 = uiInitialCacheSize_Audio;
+            cfg.i97 = uiMaxAudioCacheSize_Audio;
+            cfg.i99 = uiAudioHWThread_Audio;
+            cfg.i98 = uMaxSizeForCachedSound_Audio;
+            cfg.i100 = uStreamingThreshold_Audio;
+            cfg.f101 = fDefaultMasterVolume_Audio;
+            {
+                FS tmp2(sMissingAssetSoundFile_Audio);
+                BSFixedString_MoveAssign(&cfg.str103, &tmp2);
+            }
+            cfg.p102 = GetGlobal_42e80();
+            cfg.fn104 = (void*)BGSAudio_ResolveSoundID;
+            cfg.fn105 = (void*)BGSAudio_ResolveSoundName;
+            cfg.fn106 = (void*)sub_1405597c0;
+            BSAudioManager_InitSDM();
+            BSAudioManager_Initialize(BSAudioManager_GetSingleton_ca610(), &cfg);
+            unsigned lim = uAsyncReadPriorityThreshold_Audio;
+            unsigned v = 0xFF;
+            if (lim < v) v = lim;
+            ((Struct_1406514e0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->asyncReadPriorityThreshold = v;
+            BSFixedString_Release((clib::BSFixedString*)&cfg.str103);
+            BSFixedString_Release((clib::BSFixedString*)&cfg);
         }
-        cfg.a3 = this->wnd.unk00;
-        cfg.b10 = bEnableAudio_Audio == 0;
-        cfg.c11 = bEnableAudioCache_Audio;
-        cfg.i96 = uiInitialCacheSize_Audio;
-        cfg.i97 = uiMaxAudioCacheSize_Audio;
-        cfg.i99 = uiAudioHWThread_Audio;
-        cfg.i98 = uMaxSizeForCachedSound_Audio;
-        cfg.i100 = uStreamingThreshold_Audio;
-        cfg.f101 = fDefaultMasterVolume_Audio;
-        {
-            FS tmp2(sMissingAssetSoundFile_Audio);
-            BSFixedString_MoveAssign(&cfg.str103, &tmp2);
+        long long musicManager = g_pBSMusicManager;
+        if (!musicManager) {
+            musicManager = BSMusicManager_InitSDM(g_BSMusicManager);
+            g_pBSMusicManager = musicManager;
         }
-        cfg.p102 = GetGlobal_42e80();
-        cfg.fn104 = (void*)BGSAudio_ResolveSoundID;
-        cfg.fn105 = (void*)BGSAudio_ResolveSoundName;
-        cfg.fn106 = (void*)sub_1405597c0;
-        BSAudioManager_InitSDM();
-        BSAudioManager_Initialize(BSAudioManager_GetSingleton_ca610(), &cfg);
-        unsigned lim = uAsyncReadPriorityThreshold_Audio;
-        unsigned v = 0xFF;
-        if (lim < v) v = lim;
-        ((Struct_1406514e0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->asyncReadPriorityThreshold = v;
-        BSFixedString_Release((clib::BSFixedString*)&cfg.str103);
-        BSFixedString_Release((clib::BSFixedString*)&cfg);
+        sub_1406632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, musicManager);
+        BSAudioManager_InitAudioPlatform();
     }
-    long long musicManager = g_pBSMusicManager;
-    if (!musicManager) {
-        musicManager = BSMusicManager_InitSDM(g_BSMusicManager);
-        g_pBSMusicManager = musicManager;
-    }
-    sub_1406632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, musicManager);
-    BSAudioManager_InitAudioPlatform();
-    tls_memContext = tag3;
     ::BSTEventSource_BSGamerProfileEvent_RegisterSink(BSWin32GamerProfile_GetSingleton() + 8, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
     return this;
 }
@@ -1317,7 +1291,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
 
     char* obj = nullptr;
     {
-        TagScope scope1(0x59);
+        AutoMemContext scope1(MC_GAME_SYSTEM);
         Main_pSky = (char*)Sky::GetInstance();
         NiNode* arg2Ptr = (NiNode*)Main_pObjectLOD;  // src: GUESS (low)
         Struct_140655580_arg3Ptr* arg3Ptr = (Struct_140655580_arg3Ptr*)Main_pLandLOD;  // src: GUESS (low)
@@ -1345,7 +1319,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
     }
 
     {
-        TagScope scope2(0x23);
+        AutoMemContext scope2(MC_RENDER_DECAL);
         if (!BGSDecalManager_pInstance) {
             BGSDecalManager_pInstance = BGSDecalManager_ctor(g_BGSDecalManager);
         }
@@ -1370,7 +1344,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
     }
 
     unsigned int old3 = tls_memContext;
-    tls_memContext = 0x6B;
+    tls_memContext = MC_GAME_WORLD;
     void* listHandle = nullptr;  // src: GUESS (low)
     NiAVObject_Update((void**)sceneRoot, &listHandle);
     tls_memContext = old3;
@@ -2040,7 +2014,7 @@ main_body:
     }
 
     {
-        TagScope_140658870 tagScope1(0x20);
+        AutoMemContext tagScope1(MC_RENDER_ACCUMULATOR);
         NiCamera* cameraNode = (NiCamera*)(*(char**)&Main_spWorldRoot->camera);
         TES_ResetAllMultiBoundNodes(((TES*)g_tes), *((char**)g_pBSCullingProcess), (char*)1, true);
         ShadowSceneNode_UpdateOcclusionPlaneVisibility((char*)g_pMainShadowSceneNode, cameraNode);
@@ -2104,7 +2078,7 @@ main_body:
         fUnkSoundUpdate();
         sub_14055a0d0();
         {
-            TagScope_140658870 tagScope2(0x4E);
+            AutoMemContext tagScope2(MC_NM_PATH);
             if (!this->freezeTime) {
                 BSPathManager_Update((Struct_1411f2e50*)BSPathManager_GetSingleton(), 0);
             }
@@ -2322,12 +2296,10 @@ long long Main::OnIdle_UpdateProcessLists(void* unused__p) {
 void Main::OnIdle_UpdatePathingAndNavMesh(void* arg__p) {
     SKD_FN(140659a50);
     Opaque_140659a50_arg* arg /* src: GUESS (low) */ = (Opaque_140659a50_arg*)arg__p;
-    unsigned old = tls_memContext;  // src: GUESS (high) (saved tag, restored at end)
-    tls_memContext = 0x4E;
+    AutoMemContext tag(MC_NM_PATH);
     // freezeTime (+0x16) gates the dispatch; when clear, dispatch the call
     if (!this->freezeTime)
         ((void (*)(void* a1, void* a2))BSPathManager_Update)(((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)(), arg);
-    tls_memContext = old;
 }
 
 // sub_14065c0f0  name: Main::InitSky  // src: FO4_PDB (order: between 14065c000 and 14065c310; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 528, here 525)
@@ -2335,7 +2307,7 @@ void Main::OnIdle_UpdatePathingAndNavMesh(void* arg__p) {
 // static
 unsigned Main::InitSky() {
     SKD_FN(14065c0f0);
-    TagScope_14065c0f0 scope(&tls_memContext, 0x5D);  // src: GUESS (high) (RAII tag restore)
+    AutoMemContext scope(MC_GAME_SKY);  // src: GUESS (high) (RAII tag restore)
 
     (*(Sky**)&Main_pSky)->Initialize((Opaque_140411970_rootOverride__p*)Main_spSkyRoot, (NiFogProperty*)Main_spFog);
     {
@@ -2399,7 +2371,7 @@ unsigned Main::InitSky() {
     Opaque_14065c0f0_updateOutB* updateOutB = 0;  // src: GUESS (low) (out-param for NiAVObject::Update)
     ((void (*)(NiAVObject* self /* src: GUESS (high) */, NiUpdateData* arg /* src: GUESS (high) */))NiAVObject_Update)(Main_spWeatherRoot, (NiUpdateData*)&updateOutB);
 
-    return scope.old;
+    return scope.iOldMemContext;
 }
 
 // sub_14065c3e0  name: Main::PumpMessages  // src: GUESS (confidence: medium) (PeekMessageA/TranslateMessage/DispatchMessageA loop in Main dir)

@@ -1,5 +1,6 @@
 // BGSEquipSlot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSEquipSlot.h
+#include "mem_context.h"
 #include "types/BGSEquipSlot.h"
 #include "skd_ints.h"
 #include <stdint.h>
@@ -56,14 +57,6 @@ struct BGSEquipSlotObj : BaseForm {
 
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope_14038f490 {
-    unsigned old;
-    explicit TagScope_14038f490(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_14038f490() { tls_memContext = old; }
-};
-}
 struct MemoryManager;
 extern "C" void* MemoryManager_func_0b9b0();  // 14010b9b0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -77,16 +70,6 @@ extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_14038f7d0 {
-    unsigned old;  // src: GUESS (medium) saved tag word
-    TagScope_14038f7d0() {
-        old = tls_memContext;
-        tls_memContext = 0x65;
-    }
-    ~TagScope_14038f7d0() { tls_memContext = old; }
-};
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int k);  // 140154440
 extern "C" char BGSEquipSlot_CheckForSlotConflict(void* p, void* k);  // 14038f910
 #pragma optimize("t", on)
@@ -94,17 +77,6 @@ extern "C" bool BGSEquipSlot_UsesSlot(BGSEquipSlot* node, BGSEquipSlot* target);
 extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
 // 1415a743c
 namespace {
-
-struct TagScope_14038fb00 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_14038fb00(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope_14038fb00() {
-        *slot = old;
-    }
-};
 
 struct TESFormBase {
     void* vtbl;
@@ -148,7 +120,7 @@ struct BGSEquipSlot_14038fb00 : TESFormBase {
 
     __forceinline ~BGSEquipSlot_14038fb00() {
         vtbl = ((char*)vtbl_141854f98);
-        TagScope_14038fb00 scope(0x65);
+        AutoMemContext scope(MC_GAME_FORMS);
         arr.Clear();
     }
 };
@@ -168,7 +140,7 @@ void* BGSEquipSlot::Construct() {
 // Sets TLS tag word to 0x65 for the scope; if this->+0x20 is non-null, releases it and clears this->+0x30.
 void BGSEquipSlot::ClearData() {
     SKD_FN(14038f490);
-    TagScope_14038f490 t(0x65);  // src: GUESS (low) (RAII tag guard for the scope)
+    AutoMemContext t(MC_GAME_FORMS);  // src: GUESS (low) (RAII tag guard for the scope)
     // parentSlots (BSTArray) lives at +0x20; its first word is the data pointer
     Struct_14038f490_holder* holder = (Struct_14038f490_holder*)&this->parentSlots;  // src: GUESS (medium) (address of parentSlots)
     if (*(void**)holder) {
@@ -183,7 +155,7 @@ void BGSEquipSlot::ClearData() {
 // buffer, endian-swapped, then copied into the 8-byte-element BSTArray at +0x20, growing it first).
 bool BGSEquipSlot::Load(TESFile* mod) {
     SKD_FN(14038f510);
-    TagScope outer(0x65);
+    AutoMemContext outer(MC_GAME_FORMS);
     if (mod == 0 || mod->GetTESForm() != 0x78) return false;
     TESForm_LoadForm(this, mod);
     int tag = mod->GetCurrentSubRecordType();
@@ -222,7 +194,7 @@ bool BGSEquipSlot::Load(TESFile* mod) {
                 this->LoadObjectBound(mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                TagScope scope(0x65);
+                AutoMemContext scope(MC_GAME_FORMS);
                 ScrapBuf buf(mod->actualChunkSize, 8);
                 Opaque_14038f510_p* p = (Opaque_14038f510_p*)buf.p;
                 mod->ReadData(p, 0x200);
@@ -248,7 +220,7 @@ bool BGSEquipSlot::Load(TESFile* mod) {
 // sub_14038f7d0: scoped TLS-tag wrapper; compacts/replaces entries in a->+0x20 array (count at +0x30) and finalizes via sub_1401e60b0 when bit 3 of +0x10 is clear.
 unsigned long long BGSEquipSlot::InitItemImpl_14038f7d0() {
     SKD_FN(14038f7d0);
-    TagScope_14038f7d0 tag;  // src: GUESS (medium) allocation-tag guard for this call
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) allocation-tag guard for this call
     unsigned long long ret = this->formFlags >> 3;  // src: GUESS (medium) returned value
     if (!(this->formFlags & 8)) {
         unsigned count = this->parentSlots.size;  // src: GUESS (medium) parent slot count

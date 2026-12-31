@@ -1,5 +1,6 @@
 // name: BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSScript::MergedBoundScript,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString,BSScript::MergedBoundScript,BSTScatterTableDefaultKVStorage> >,8> >::ForEachImpl<BSScript::`anonymous namespace'::ConvertScriptMapToList>  // src: FO4_PDB (??$ForEachImpl@VConvertScriptMapToList@?A0x7d72c9c7@BSScript@@@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@VMergedBoundScript@BSScript@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@V?$BSTScatterTableScrapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@VMergedBoundScript@BSScript@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBAXAEAVConvertScriptMapToList@?A0x7d72c9c7@BSScript@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 23.3, 11.6 above the next one)
 // Walks a table of 0x20-byte entries; for each live entry whose sub-call returns 3 (or a2+8 flag set), appends a 16-byte record with two ref-counted pointers into a2's array.
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -114,7 +115,7 @@ extern "C" long long sub_14148c190(Struct_14148c190_table* table /* src: GUESS (
     if ((char*)cursor_end == table_end_copy)
         return 1;
 
-    tls_slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
+    tls_slot = (int*)&tls_memContext;
     do {
         saved_tls_value = *tls_slot;
         *tls_slot = 0x18;

@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/_nested.h"
 #include "types/ShadowSceneNode.h"
@@ -273,18 +274,7 @@ struct Struct_1402ec7b0_shape {
 };
 static_assert(sizeof(Struct_1402ec7b0_shape) == 0x18, "Struct_1402ec7b0_shape layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_1402ec7b0 {
-    unsigned old;
-    explicit TagScope_1402ec7b0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402ec7b0() { tls_memContext = old; }
-};
-}
 extern "C" void NiAVObject_Update(NiAVObject* o, void* v);  // 140ee0930
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(float* m, float x, float y, float z);  // 140ede280
 extern "C" float TESNPC_GetScaledHeight(void* o);  // 1403c65c0
@@ -364,16 +354,6 @@ static_assert(sizeof(Struct_1402ed6a0_callbackShape) == 0x20, "Struct_1402ed6a0_
 // Opaque_1402ed6a0_boxShape: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402ed6a0_boxShape;
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_1402ed6a0 {
-    unsigned old;
-    explicit TagScope_1402ed6a0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402ed6a0() { tls_memContext = old; }
-};
-}
 extern "C" void* hkpBoxShape_ctor(hkpBoxShape* mem, float* halfExt, float radius);  // 140b36fe0
 extern "C" void hkReferencedObject_RemoveReference(void* shape);  // 140aa2770
 extern "C" void bhkWorldObject_ctor(void* p);  // 141047aa0
@@ -924,7 +904,7 @@ char TESObjectREFR::TracksLoadEvents() {
 // Finally (tag 0x3e) a helper object (flag |= 2, sub_140eead40), sub_1402f6800(this, slot, root) and slot->vfunc[0x148](controller).
 void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     SKD_FN(1402ec7b0);
-    TagScope_1402ec7b0 outer(0x34);
+    AutoMemContext outer(MC_HAVOK_PHANTOM);
     BGSPrimitiveBox* primBox = ((BGSPrimitiveBox * (*)(void* p)) ExtraDataList_GetPrimitive)(&this->extraList);  // src: GUESS (medium)
     TESObjectCELL* parentCell = this->parentCell;
     if (!parentCell)
@@ -1011,7 +991,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
         }
     } else {
         {
-            TagScope_1402ec7b0 t35(0x35);
+            AutoMemContext t35(MC_HAVOK_SHAPE);
             int shapeType = primBox->primitiveType;  // src: GUESS (medium)
             if (shapeType == 1) {
                 float boxX = primBox->halfExtent.x;  // src: GUESS (medium)
@@ -1107,7 +1087,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     }
 
     {
-        TagScope_1402ec7b0 t3e(0x3e);
+        AutoMemContext t3e(MC_GB_EXTRADATA);
         BSXFlags* helperMem = (BSXFlags*)mmAlloc(0x20);  // src: GUESS (medium)
         if (helperMem)
             helper = helperMem->Construct_140fd2ec0();
@@ -1125,11 +1105,6 @@ namespace {
 
 const float kHavokScale = 0.0142874997f;  // Havok's units in one of the game's
 
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 __forceinline void* AllocateObject(unsigned size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
@@ -1174,7 +1149,7 @@ bhkShape* MakeShape(const BGSPrimitiveBox* primitive) {
            kSphere = 2,
            kPlane = 3 };  // src: FO4_PDB (BGSPrimitive::PRIMITIVE_TYPE)
     const float kPlaneThickness = 0.000142874997f;
-    MemoryTag tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     switch (primitive->primitiveType) {
     case kBox: return MakeBoxShape(primitive->halfExtent.x * kHavokScale, primitive->halfExtent.y * kHavokScale, primitive->halfExtent.z * kHavokScale);
     case kSphere: return MakeSphereShape(primitive->halfExtent.x);
@@ -1205,7 +1180,7 @@ __forceinline unsigned CollisionFilterOf(TESObjectREFR* reference) {
 // Says that something below this node has to do with Havok.
 __forceinline void MarkAsHavok(TESObjectREFR* reference) {
     const unsigned kHavok = 1 << 1;
-    MemoryTag tag(0x3E);
+    AutoMemContext tag(MC_GB_EXTRADATA);
     BSXFlags* const memory = (BSXFlags*)AllocateObject(sizeof(BSXFlags));
     BSXFlags* const flags = memory ? (BSXFlags*)memory->Construct_140fd2ec0() : nullptr;
     *(unsigned*)&flags->value |= kHavok;
@@ -1223,7 +1198,7 @@ __forceinline void PlaceBody(bhkRigidBody* body, TESObjectREFR* reference) {
 }
 
 __forceinline void AddCollisionObject(bhkRigidBody* body, TESObjectREFR* reference) {
-    MemoryTag tag(0x45);
+    AutoMemContext tag(MC_GB_COLLISION);
     bhkNiCollisionObject* const object = (bhkNiCollisionObject*)AllocateObject(sizeof(bhkNiCollisionObject));
     if (object) {
         object->Construct_14106ae10((NiNode*)reference->Get3D2());
@@ -1239,7 +1214,7 @@ __forceinline void AddCollisionObject(bhkRigidBody* body, TESObjectREFR* referen
 // locals: src: GUESS (confidence: high) (named from their use)
 void TESObjectREFR::InitHavokForCollisionObject() {
     SKD_FN(1402ed130);
-    MemoryTag tag(0x33);
+    AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     const BGSPrimitiveBox* const primitive = (const BGSPrimitiveBox*)ExtraDataList_GetPrimitive(&this->extraList);
     bhkWorld* const world = this->parentCell ? (bhkWorld*)this->parentCell->GetbhkWorld() : nullptr;
     if (!world || !primitive) return;
@@ -1280,7 +1255,7 @@ void TESObjectREFR::InitHavokForCollisionObject() {
 // (sub_14106af20, sub_1402f6800, rigid-body vfunc[0x148](controller)) and free the cinfo's hkArray storage.
 void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     SKD_FN(1402ed6a0);
-    TagScope_1402ed6a0 outer(0x33);
+    AutoMemContext outer(MC_HAVOK_RIGIDBODY);
     BGSPrimitiveBox* primitive = ((BGSPrimitiveBox * (*)(void* p)) ExtraDataList_GetPrimitive)(&this->extraList);  // src: GUESS (medium)
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (low)
     if (!cell)
@@ -1302,7 +1277,7 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     Opaque_1402ed6a0_boxShape* boxShape;  // src: GUESS (medium)
     hkpBvShape* shapeList;  // src: GUESS (low)
     {
-        TagScope_1402ed6a0 t35(0x35);
+        AutoMemContext t35(MC_HAVOK_SHAPE);
         hkpBoxShape* mem = (hkpBoxShape*)hkAlloc(0x40);  // src: GUESS (low)
         mem->memSizeAndFlags = 0x40;
         boxShape = (Opaque_1402ed6a0_boxShape*)hkpBoxShape_ctor(mem, halfExtents, hkConvexShapeDefaultRadius);
@@ -1348,12 +1323,12 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     hkReferencedObject_RemoveReference(shapeList);
 
     {
-        TagScope_1402ed6a0 t3e(0x3e);
+        AutoMemContext t3e(MC_GB_EXTRADATA);
         BSXFlags* helper = (BSXFlags*)mmAlloc_1402ed6a0(0x20);  // src: GUESS (low)
         BSXFlags* helperObj = (BSXFlags*)(helper ? (char*)helper->Construct_140fd2ec0() : nullptr);  // src: GUESS (low)
         *(unsigned int*)&helperObj->value |= 2u;
         NiObjectNET_AddExtraData_ead40(this->Get3D2(), helperObj);
-        tls_memContext = 0x45;
+        tls_memContext = MC_GB_COLLISION;
         bhkCollisionObject* collObj = (bhkCollisionObject*)mmAlloc_1402ed6a0(0x28);  // src: GUESS (low)
         if (collObj) {
             collObj->Construct_14106ae10((NiNode*)this->Get3D2());

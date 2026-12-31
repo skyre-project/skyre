@@ -1,5 +1,6 @@
 // name: PlayMagicEffectVisuals_Execute  // src: EXE (script command table entry 1420845d0 "PlayMagicEffectVisuals": its execute function)
 // sub_14035dbc0: script command handler that applies shader/art effects from an effect setting onto a reference
+#include "mem_context.h"
 #include "types/TESObjectCELL.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
@@ -37,25 +38,12 @@ struct Struct_14035dbc0_effectData {
 static_assert(sizeof(Struct_14035dbc0_effectData) == 0x30, "Struct_14035dbc0_effectData layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" long long DAT_1432303b8;
 extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 
 extern "C" bool sub_14035dbc0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (medium) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* extra4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedOut /* src: GUESS (low) */, unsigned* offset /* src: GUESS (high) */) {
     Struct_14035dbc0_effectObj* effectObj = nullptr;  // src: GUESS (medium) receives the effect setting from the parser
@@ -73,7 +61,7 @@ extern "C" bool sub_14035dbc0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
     if (TES_IsCellLoaded((TES*)g_tes, ref->parentCell, 0)) {
         void* (*checkFn)(void*) = *(void* (**)(void*))(*(char**)ref + 0x380);  // src: GUESS (low) vtable slot 0x380 check
         if (checkFn(ref)) {
-            TagScope scope(0x5F);  // tags allocations made while applying the visuals
+            AutoMemContext scope(MC_GAME_EFFECTS);  // tags allocations made while applying the visuals
 
             Struct_14035dbc0_effectObj* effect = effectObj;  // src: GUESS (medium) effect setting being applied
             Struct_14035dbc0_effectData* effectData = (Struct_14035dbc0_effectData*)effect->effectData;  // src: GUESS (medium) optional override data on the setting

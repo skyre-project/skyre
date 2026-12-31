@@ -1,5 +1,6 @@
 // BGSAcousticSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSAcousticSpace.h
+#include "mem_context.h"
 #include "types/BGSAcousticSpace.h"
 #include "types/TESBoundObject.h"
 #include "types/TESForm.h"
@@ -12,19 +13,12 @@ struct TESFile;
 struct TESForm;
 struct TESObject;
 extern "C" char DAT_14182c5f8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(TESForm* form, TESFile* file);  // 1401e6900
 extern "C" unsigned int TESForm_SetInitialized(TESForm* form, void* flag);  // 1401e60b0
 extern "C" bool TESFile_ReadData(TESFile* file, void* dst, unsigned int n);  // 1401cdd10
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* buf);  // 140cddfd0
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned tag) : slot(&tls_memContext), old(tls_memContext) { *slot = tag; }
-    ~TagScope() { *slot = old; }
-};
 struct ScrapBuf {
     char* p;
     ScrapBuf(unsigned size) { MemoryManager_AutoScrapBuffer_ctor(this, size, 8); }
@@ -81,7 +75,7 @@ bool BGSAcousticSpace::Load(TESFile* mod) {
                     ((TESForm*)this)->LoadVMData(mod);
                     break;
                 case 0x44494445: {
-                    TagScope scope(0x65);
+                    AutoMemContext scope(MC_GAME_FORMS);
                     ScrapBuf buf(mod->actualChunkSize);
                     mod->ReadData(buf.p, 0x200);
                     this->SetFormEditorID(buf.p);

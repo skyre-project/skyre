@@ -1,6 +1,7 @@
 // NavMeshInfoMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshInfoMap.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NavMeshInfoMap.cpp.
+#include "mem_context.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "types/NavMesh.h"
 #include "types/Struct_1407b5a30.h"
@@ -76,7 +77,6 @@ struct Struct_1404c5d80_e {
 };
 static_assert(sizeof(Struct_1404c5d80_e) == 0x18, "Struct_1404c5d80_e layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417efb40[];
 extern "C" void* vtbl_1417e1408[];
 extern "C" char DAT_1431ecc58[];
@@ -174,7 +174,7 @@ void NavMeshInfoMap::CheckMap() {
     SKD_FN(1404c5d80);
     unsigned flags = 0;  // retail rbp+0x2d0: live NiPointer temporaries
     unsigned oldTag = tls_memContext;
-    tls_memContext = 0x4d;
+    tls_memContext = MC_NM_METADATA;
     ScrapArr dead;
     Init(&dead, 0x20);
     Struct_1404c5d80_it* it = 0;
@@ -429,35 +429,35 @@ void NavMeshInfoMap::CheckMap() {
     }
     for (unsigned k = 0; k < dead.size; ++k) {
         unsigned key = *(unsigned*)dead.data[k];
-        unsigned t = tls_memContext;
-        tls_memContext = 0x4d;
-        char* lock = (char*)&this->mapLock;
-        BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-        unsigned hash;
-        BSCRC32_CRC_4Bytes(&hash, key);
-        char* ents2 = ((char*)this->infoMap.entries);
-        if (ents2) {
-            Struct_1404c5d80_e* e = (Struct_1404c5d80_e*)(ents2 + (unsigned long long)((this->infoMap.capacity - 1) & hash) * 0x18);
-            if (e->next) {
-                for (;;) {
-                    if (e->key == key) {
-                        Opaque_1404c5d80_val* val = (Opaque_1404c5d80_val*)e->navmeshInfo;
-                        u64 out = 0;
-                        BSTHashMap_Pop_c8110(&this->infoMap, &key, &out);
-                        if (this->ckNavMeshInfoMap.capacity != this->ckNavMeshInfoMap.free)
-                            this->RemoveNavMeshInfo((char*)val);
-                        this->SetAltered(true);
-                        break;
+        {
+            AutoMemContext tag(MC_NM_METADATA);
+            char* lock = (char*)&this->mapLock;
+            BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
+            unsigned hash;
+            BSCRC32_CRC_4Bytes(&hash, key);
+            char* ents2 = ((char*)this->infoMap.entries);
+            if (ents2) {
+                Struct_1404c5d80_e* e = (Struct_1404c5d80_e*)(ents2 + (unsigned long long)((this->infoMap.capacity - 1) & hash) * 0x18);
+                if (e->next) {
+                    for (;;) {
+                        if (e->key == key) {
+                            Opaque_1404c5d80_val* val = (Opaque_1404c5d80_val*)e->navmeshInfo;
+                            u64 out = 0;
+                            BSTHashMap_Pop_c8110(&this->infoMap, &key, &out);
+                            if (this->ckNavMeshInfoMap.capacity != this->ckNavMeshInfoMap.free)
+                                this->RemoveNavMeshInfo((char*)val);
+                            this->SetAltered(true);
+                            break;
+                        }
+                        e = (Struct_1404c5d80_e*)e->next;
+                        if ((char*)e == *(char**)((char*)this + offsetof(NavMeshInfoMap, infoMap.sentinel)))
+                            break;
                     }
-                    e = (Struct_1404c5d80_e*)e->next;
-                    if ((char*)e == *(char**)((char*)this + offsetof(NavMeshInfoMap, infoMap.sentinel)))
-                        break;
                 }
             }
+            if (lock)
+                BSReadWriteLock_UnlockForWrite(lock);
         }
-        if (lock)
-            BSReadWriteLock_UnlockForWrite(lock);
-        tls_memContext = t;
         char* d = (char*)dead.data[k];
         if (d) {
             sub_1404c28a0(d);

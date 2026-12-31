@@ -1,5 +1,6 @@
 // DecalCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DecalCaster.h
+#include "mem_context.h"
 #include "types/DecalCaster.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpCdBodyPairCollector.h"
@@ -139,7 +140,6 @@ extern "C" int DAT_143337898;
 extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" char DAT_1420bce08[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 #pragma pack(push, 1)
 namespace {
 struct SphereInit {
@@ -301,7 +301,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
     ((Struct_14105e320_ci*)ci)->unk68 = 0;
 
     unsigned savedTag = tls_memContext;  // src: GUESS (high) -- restored at the end
-    tls_memContext = 0x35;
+    tls_memContext = MC_HAVOK_SHAPE;
     bhkSphereShape* shape = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) -- bhkSphereShape
     if (shape) {
         shape->bhkRefObject::Construct();
@@ -321,7 +321,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
         shape->Init((char*)&init);
     }
     ((Struct_14105e320_ci*)ci)->shape = (unsigned long long)shape->referencedObject;
-    tls_memContext = 0x34;
+    tls_memContext = MC_HAVOK_PHANTOM;
     bhkSimpleShapePhantom* ph = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) -- phantom object
     if (ph) {
         ph->Construct();

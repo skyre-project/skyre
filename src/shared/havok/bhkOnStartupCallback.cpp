@@ -1,5 +1,7 @@
 // bhkOnStartupCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkOnStartupCallback.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_1410a1030.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -30,15 +32,6 @@ struct LockGuard {
     LockGuard() { EnterCriticalSection((LPCRITICAL_SECTION)g_InitStaticCriticalSectionAndTable_data); }
     ~LockGuard() { LeaveCriticalSection((LPCRITICAL_SECTION)g_InitStaticCriticalSectionAndTable_data); }
 };
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope() { *slot = old; }
-};
 }
 extern "C" void BSTaskletManagerCallback_dtor(void* a);  // 140ec39b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -52,8 +45,7 @@ void bhkOnStartupCallback::operator()() {
     int slotIndex = g_InitStaticCriticalSectionAndTable_count;  // src: GUESS (medium)
     if (slotIndex < 0x10) {
         // TLS word for this thread's slot table, tagged while the slot is set up
-        int* tlsWord = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-        TagScope tagGuard(tlsWord, 0x2f);  // src: GUESS (medium)
+        AutoMemContext tagGuard(MC_HAVOK_SYSTEM);  // src: GUESS (medium)
         Struct_1410486a0_slot* slot = &((Struct_1410486a0_slot*)g_InitStaticCriticalSectionAndTable_data_2)[(long long)slotIndex];  // src: GUESS (medium)
         Struct_1410a1030* block = (Struct_1410a1030*)MemoryManager::Instance().Allocate(0x258, 0, 0);  // src: GUESS (medium)
         if (block) {

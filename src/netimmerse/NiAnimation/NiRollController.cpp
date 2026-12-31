@@ -1,5 +1,7 @@
 // NiRollController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiRollController.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_140f6ecb0.h"
 #include "types/NiFloatController.h"
 #include "types/NiRollController.h"
@@ -12,7 +14,6 @@
 #include "types/NiTimeController.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct NiFloatController;
@@ -32,21 +33,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_14331c4a8[];
 struct MemoryManager;
 struct NiTimeController;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a5b180[];
 extern "C" NiTimeController* NiTimeController_ctor(NiTimeController* self);
 // 140ef8230
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiRollController_140f85f80 {
     char pad[0x58];
@@ -69,23 +59,7 @@ struct NiRollController_140f85f80 {
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a5b180[];
 // 140cde250
-namespace {
-struct TagScope_140f860c0 {
-    unsigned* slot;  // src: GUESS (medium) pointer to the thread's allocation tag
-    unsigned old;  // src: GUESS (medium) tag value to restore on exit
-    TagScope_140f860c0(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f860c0() { *slot = old; }
-};
-}
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_140f86410 {
-    unsigned old;
-    TagScope_140f86410(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f86410() { tls_memContext = old; }
-};
-}
-
 // sub_140f86180  name: NiRollController::Update  // src: GAMEBRYO_SRC (NiTimeController virtual Update, NiRollController override; slot 0x27 of vtbl_141a5b180)
 // When the controller is active (flag bit 3) and the time changed (or the force bit 7 is set): computes the scaled
 // time (vfunc +0x158, when bit 6 is set), clears bit 7, interpolates the roll angle from the float keys
@@ -180,7 +154,7 @@ bool NiRollController::TargetIsRequiredType() {
 void* NiRollController::CreateClone_140f85f80(NiCloningProcess* cloningProcess) {
     SKD_FN(140f85f80);
     NiFloatController* floatController = (NiFloatController*)this;
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiRollController_140f85f80* p = new NiRollController_140f85f80();
     floatController->CopyMembers((NiFloatController*)p, cloningProcess);
     return p;
@@ -191,9 +165,7 @@ void* NiRollController::CreateClone_140f85f80(NiCloningProcess* cloningProcess) 
 // static
 NiRollController* NiRollController::CreateObject() {
     SKD_FN(140f860c0);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's heap table
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) per-thread block from TEB
-    TagScope_140f860c0 tagScope((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium) allocation tag, restored on exit
+    AutoMemContext tagScope(MC_GB_ANIMATION);  // src: GUESS (medium) allocation tag, restored on exit
     NiFloatController* rollController = (NiFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high) allocation of 0x58 bytes
     if (rollController) {
         rollController->Construct();  // src: GUESS (low)
@@ -210,7 +182,7 @@ NiRollController* NiRollController::CreateObject() {
 // static
 NiRollController* NiRollController::Create() {
     SKD_FN(140f86410);
-    TagScope_140f86410 t(0x3F);  // src: GUESS (low) (RAII allocation tag scope)
+    AutoMemContext t(MC_GB_ANIMATION);  // src: GUESS (low) (RAII allocation tag scope)
     NiFloatController* obj = (NiFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) (new object being constructed)
     if (obj) {
         obj->Construct();  // base controller ctor (NiTimeController::Construct)

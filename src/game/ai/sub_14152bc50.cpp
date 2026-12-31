@@ -1,5 +1,6 @@
 // name: InitAIGlobalTables  // src: GUESS (confidence: low) (fills two 128-entry globals with MemoryManager allocations under a TLS tag scope)
 // Fills two 128-entry global tables via alloc+init under a TLS tag scope; returns last slot value.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSParabolicCullingProcess.h"
 #include "types/BSCullingProcess.h"
@@ -26,8 +27,7 @@ struct TagScope {
 }
 
 extern "C" BSCullingProcess* sub_14152bc50() {
-    char* tlsBase = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block base indexed by DAT_14369a278
-    TagScope tagScope((int*)(tlsBase + 0x768));  // src: GUESS (medium) sets a tag while the tables are filled
+    TagScope tagScope((int*)&tls_memContext);  // src: GUESS (medium) sets a tag while the tables are filled
 
     void** firstTable = (void**)g_InitAIGlobalTables_data;  // src: GUESS (medium) first 128-entry global table
     unsigned firstCount = 0x80;  // src: GUESS (high) loop count of 128

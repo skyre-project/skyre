@@ -1,6 +1,7 @@
 // name: BSFaceGenDB::FG::DBTraits::Create  // src: FO4_PDB (order: between 140427d10 and 140428a20; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 231, here 301)
 // Save TLS word at +0x768, build temp "FRFG0001" string, swap refcounted slot *a4 with lookup result, restore TLS word.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include <intrin.h>
 struct Opaque_140428530_a3;
 struct Opaque_140428530_lookupA;
@@ -27,7 +28,6 @@ extern "C" void* LoadFaceGenNode(void* a, const char* b, void* c);  // 1404292a0
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 extern "C" char DAT_1418bea10[];
 extern "C" char DAT_141b5c0d0[];
-extern "C" unsigned int _tls_index;  // TLS index slot
 
 namespace {
 struct Str {
@@ -54,11 +54,9 @@ struct Str {
 extern "C" unsigned int sub_140428530(Opaque_140428530_lookupA* lookupA /* src: GUESS (low) */, Opaque_140428530_lookupB* lookupB /* src: GUESS (low) */,
                                       Opaque_140428530_a3* spareSlot /* src: GUESS (low) */, volatile long** slot /* src: GUESS (medium) */) {
     (void)spareSlot;
-    unsigned int idx = _tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
-    unsigned int* tlsWord = &tlsBase->memContext;  // src: GUESS (medium)
+    unsigned int* tlsWord = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedWord = *tlsWord;  // src: GUESS (medium)
-    *tlsWord = 0x53;  // marker value set while the lookup runs
+    *tlsWord = MC_FG_MESH;  // marker value set while the lookup runs
     {
         Str name;  // src: GUESS (low)
         _mm_storeu_si128((__m128i*)&name.size, _mm_load_si128((const __m128i*)kInt4_0_0_f_0));

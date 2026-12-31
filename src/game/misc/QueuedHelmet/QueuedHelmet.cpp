@@ -217,7 +217,7 @@ void QueuedHelmet::DoRequestHandles() {
 void QueuedHelmet::DoOnCollectionFinished() {
     SKD_FN(140192b90);
     QueuedHelmet* const self_ = this;
-    TagScope ts(0x68);
+    AutoMemContext ts(MC_GAME_ACTOR);
     if (self_->taskState == 6)
         return;
 

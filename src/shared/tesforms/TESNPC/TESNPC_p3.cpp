@@ -1,6 +1,7 @@
 // TESNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESNPC.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESNPC.cpp.
+#include "mem_context.h"
 #include "types/TESFullName.h"
 #include "types/BSShaderProperty.h"
 #include "types/Struct_140ef51b0.h"
@@ -588,11 +589,6 @@ extern "C" int DAT_14209caa0;
 extern "C" float DAT_1420a8f60;
 extern "C" float DAT_1420a8f78;
 namespace {
-struct TagScope_1403c66f0 {
-    unsigned old;
-    __forceinline explicit TagScope_1403c66f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1403c66f0() { tls_memContext = old; }
-};
 
 // stat-list node: {u32 id; u32 value; node* prev; node* next}, kept sorted by value (insert before the first
 // node whose value is <= the new node's value)
@@ -693,17 +689,6 @@ struct Struct_1401ddfe0_arr {
 static_assert(sizeof(Struct_1401ddfe0_arr) == 0x18, "Struct_1401ddfe0_arr layout");
 }
 extern "C" char BSTArray_CopyTo(const void* src, void* dst) throw(...);  // 1401de0b0
-namespace {
-struct TagScope_1401ddfe0 {
-    unsigned old;
-    __forceinline TagScope_1401ddfe0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1401ddfe0() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" const char* TESRace_GetModel(TESRace* obj, unsigned v);  // 1403e3650
 extern "C" char DAT_141b58020[];
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
@@ -1925,7 +1910,7 @@ void TESNPC::CopyHeadPartsFrom(Struct_1403c5b80* src__p) {
 // nodes in a scratch buffer) and computes the NPC's derived values through sub_1403cc200.
 void TESNPC::AutoCalcSkillsAttributes() {
     SKD_FN(1403c66f0);
-    TagScope_1403c66f0 tag(0x68);
+    AutoMemContext tag(MC_GAME_ACTOR);
     char* statBuf = NPCAutoCalc_GetAVWeightPairPool();  // src: GUESS (medium) scratch buffer holding the stat nodes
     int seedA = g_TESNPC_AutoCalcSkillsAttributes_int;  // src: GUESS (low) global seed, clamped below
     if (seedA < 0)
@@ -2236,12 +2221,12 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
 // Clears embedded array at +0x40 and copies from rhs+0x40 under TLS alloc tag 0x65
 void TESNPC::CopyTemplateArray(const char* rhs /* src: GUESS (medium) */) {
     SKD_FN(1401ddfe0);
-    TagScope_1401ddfe0 scope(0x65);  // RAII guard: restores the previous alloc tag on exit
+    AutoMemContext scope(MC_GAME_FORMS);  // RAII guard: restores the previous alloc tag on exit
     Struct_1401ddfe0_arr* arr = (Struct_1401ddfe0_arr*)&this->actorData.level;  // src: GUESS (medium)
     if (arr->entries) {
         arr->unk10 = 0;
     }
-    tls_memContext = 0x65;
+    tls_memContext = MC_GAME_FORMS;
     BSTArray_CopyTo(&((TESActorBaseData*)rhs)->factions.data, arr);
 }
 

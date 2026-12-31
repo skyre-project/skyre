@@ -1,6 +1,6 @@
 // name: SynchronizedQueue::Reset  // src: GUESS (confidence: medium) (frees the a1+0x28 table and a1+8 list, then rebuilds them when rebuild is false; sole caller is the )
 // Teardown and rebuild of the a1+0x28 table and a1+8 list (TLS-guarded), sub_14059ec00.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/SynchronizedQueueNode.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_14059e680.h"
@@ -71,8 +71,7 @@ struct TagScope {
 
 extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (medium) */, bool rebuild /* src: GUESS (medium) */) {
     long long ret;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    TagScope tag((int*)&tlsBlock->memContext);  // src: GUESS (low)
+    TagScope tag((int*)&tls_memContext);  // src: GUESS (low)
     Struct_14059ec00_table* table = (Struct_14059ec00_table*)self->table;  // src: GUESS (medium)
     unsigned count = table->count;  // src: GUESS (medium)
     unsigned long long newTable = 0;  // src: GUESS (medium)

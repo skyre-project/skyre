@@ -1,8 +1,9 @@
 // BSLightingShaderPropertyColorController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLightingShaderPropertyColorController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSLightingShaderPropertyColorController.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSLightingShaderPropertyColorController.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "types/NiPoint3InterpController.h"
 #include <windows.h>
@@ -17,9 +18,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b4d330[];
 namespace {
 struct TagScope {
-    int* p;
-    int old;
-    __forceinline TagScope(int* q, int o) : p(q), old(o) {}
+    unsigned* p;
+    unsigned old;
+    __forceinline TagScope(unsigned* q, unsigned o) : p(q), old(o) {}
     __forceinline ~TagScope() { *p = old; }
 };
 }
@@ -38,12 +39,10 @@ unsigned int BSLightingShaderPropertyColorController::CopyMembers(BSLightingShad
 // static
 void* BSLightingShaderPropertyColorController::Create() {
     SKD_FN(14157ba60);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread storage block
-    unsigned int idx = g_tls_index;  // src: GUESS (medium) per-thread slot index
-    int* tagSlot = (int*)&tls[idx]->memContext;  // src: GUESS (medium) per-thread allocation tag word
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) per-thread allocation tag word
     int savedTag = *tagSlot;  // src: GUESS (medium) value restored on scope exit
     TagScope g(tagSlot, savedTag);  // src: GUESS (medium) RAII restore of the tag word
-    *tagSlot = 0x3D;
+    *tagSlot = MC_GB_SYSTEM;
     BSLightingShaderPropertyColorController* allocation = (BSLightingShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) raw 0x58-byte block
     BSLightingShaderPropertyColorController* result;  // src: GUESS (medium) return value
     if (allocation) {

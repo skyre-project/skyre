@@ -1,5 +1,6 @@
 // ActorStateManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorStateManager.h
+#include "mem_context.h"
 #include "types/ActorStateManager.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/ActorValueOwner.h"
@@ -27,7 +28,6 @@ struct IAllocatorFunctor {
     ~IAllocatorFunctor() {}
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141835d38[];
 extern "C" char* DAT_1431a5478;
 extern "C" char* DAT_1431df300;
@@ -71,15 +71,6 @@ extern "C" char* sub_1408f98f0(char* a, char* b);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 // 140ce0a20
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefPtr {
     void* p;
@@ -402,7 +393,7 @@ struct Ref72 {
 void ActorStateManager::SetStates(TESActionData* data, bool isStart) {
     SKD_FN(1406e2250);
     using namespace set_states;
-    TagScope tagScope(0x68);
+    AutoMemContext tagScope(MC_GAME_ACTOR);
     Actor* const actor = ActorOf(data->source);
     if (!actor) return;
     if (isStart) {

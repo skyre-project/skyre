@@ -1,5 +1,6 @@
 // name: CreateSphereTriggerPhantoms  // src: GUESS (confidence: low) (builds one bhkSphereShape and two bhkSimpleShapePhantoms, stores them into a two-slot smart-pointer )
 // sub_140557e40: creates a bhkSphereShape and two bhkSimpleShapePhantom objects for a pair of smart pointers
+#include "mem_context.h"
 #include "types/bhkSphereShape.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -35,7 +36,6 @@ extern "C" int DAT_1433378e0;
 extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -193,13 +193,13 @@ extern "C" void sub_140557e40(SimpleShapePhantomAlloc** phantoms /* src: GUESS (
 
     unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = 0x35;
+    *tlsSlot = MC_HAVOK_SHAPE;
 
     SphereShapeAlloc* sphere = new SphereShapeAlloc(radius);
     cinfo2.shape = sphere->hkpObj;
     cinfo1.shape = sphere->hkpObj;
 
-    *tlsSlot = 0x34;
+    *tlsSlot = MC_HAVOK_PHANTOM;
 
     SimpleShapePhantomAlloc* phantom2 = new SimpleShapePhantomAlloc(&cinfo2);  // src: GUESS (medium)
     SimpleShapePhantomAlloc* old1 = phantoms[1];  // src: GUESS (medium)

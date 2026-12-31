@@ -1,5 +1,6 @@
 // MenuOpenHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuOpenHandler.h
+#include "mem_context.h"
 #include "types/InputEvent.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
@@ -114,7 +115,6 @@ static_assert(sizeof(Struct_140961580_procObj) == 0x48, "Struct_140961580_procOb
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418f02e0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 struct AIProcess;
@@ -138,19 +138,6 @@ extern "C" UserEvents* DAT_1432048d0;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned char DAT_1432583c8;
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -284,7 +271,7 @@ MenuOpenHandler* MenuOpenHandler::DeletingDtor(unsigned int flags /* src: GUESS 
 // locals: src: GUESS (confidence: high) (named from their use)
 unsigned int MenuOpenHandler::ProcessButton_140961580(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(140961580);
-    TagScope tagScope(0x46);
+    AutoMemContext tagScope(MC_UI_SYSTEM);
     const bool justPressed = event->value != 0.0f && event->heldDownSecs == 0.0f;
     bool handled = false;
     if (justPressed && (!IsMenuOpen(g_pInterfaceStrings->faderMenu) || IsMenuOpen(g_pInterfaceStrings->statsMenu)))

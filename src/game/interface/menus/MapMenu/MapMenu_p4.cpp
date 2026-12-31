@@ -1,5 +1,7 @@
 // MapMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MapMenu.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MenuControls.h"
 #include "types/MenuEventHandler.h"
 #include "types/UIMessageQueue.h"
@@ -84,11 +86,11 @@ MapLookHandler* MapMenu::RegisterHandlers(char enable /* src: GUESS (medium) */,
     MapLookHandler* lookHandler = this->lookHandler;
     lookHandler->isLookModeHeld = 0;
     if (enable) {
-        unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low) thread-local tag slot
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (low) thread-local tag slot
         TagRestore tagGuard;  // src: GUESS (medium) restores the tag slot on scope exit
         tagGuard.p = tagSlot;
         tagGuard.old = *tagSlot;
-        *tagSlot = 0x46;
+        *tagSlot = MC_UI_SYSTEM;
         this->menuFlags |= 4u;
         ((GFxMovieView*)this->uiMovie)->vtbl->SetMouseCursorCount((GFxMovieView*)this->uiMovie, 1);
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->cursorMenu, 1, 0);

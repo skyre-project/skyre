@@ -1,12 +1,13 @@
 // NiColorInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiColorInterpolator.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiColorInterpolator.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiColorData.h"
 #include "types/NiColorInterpolator.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 struct NiKeyBasedInterpolator;
@@ -16,15 +17,6 @@ struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a53958[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    TagScope(unsigned* s /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140f62400  name: NiColorInterpolator::CopyMembers  // src: FO4_PDB (NiColorInterpolator::CopyMembers, obj order: same position between paired neighbours, sim 0.78)
 // Copies 16-byte block @+0x18, swaps refcounted ptr @+0x28 (incref new / release old), copies dword @+0x30; returns it.
 unsigned int NiColorInterpolator::CopyMembers(NiColorInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */) {
@@ -82,8 +74,7 @@ bool NiColorInterpolator::GetChannelPosed_140f629c0() {
 // static
 NiColorInterpolator* NiColorInterpolator::Create() {
     SKD_FN(140f62c40);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope tag((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium)
     NiColorInterpolator* result;  // src: GUESS (low)
     NiColorInterpolator* obj = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     result = obj;

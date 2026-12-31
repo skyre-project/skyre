@@ -1,23 +1,14 @@
 // name: QueryObjectFlag  // src: GUESS (confidence: low) (builds a query context with owner, flag index and a string from queryObj+0x10, calls sub_14108b900, )
 // sub_14108b330: queries a flag via sub_14108b900 with a temporary string copy and TLS alloc tag 0x35
+#include "mem_context.h"
 #include <stdint.h>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long sub_14108b900(void* self, void* a2) throw(...);
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct TempStr {
     void* p;
@@ -41,7 +32,7 @@ struct QueryCtx {
 
 // Query context lives on the stack; sub_14108b900 writes the result back into it.
 extern "C" unsigned char sub_14108b330(void* ownerRef /* src: GUESS (low) */, char* queryObj /* src: GUESS (low) */, int flagIndex /* src: GUESS (low) */) throw(...) {
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     QueryCtx ctx(ownerRef, queryObj, flagIndex);
     sub_14108b900(queryObj, &ctx);
     return ctx.result;

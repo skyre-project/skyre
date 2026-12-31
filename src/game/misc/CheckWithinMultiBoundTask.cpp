@@ -1,5 +1,6 @@
 // CheckWithinMultiBoundTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CheckWithinMultiBoundTask.h
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSFadeNode.h"
 #include "types/SynchronizedPriorityQueue.h"
@@ -208,16 +209,6 @@ struct MapItem {
     unsigned int val;
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct RefGuard_1402f6d40 {
     char* p;
     __forceinline RefGuard_1402f6d40() : p(nullptr) {}
@@ -233,7 +224,7 @@ struct RefGuard_1402f6d40 {
 };
 
 __forceinline void EnsureMapInit() {
-    TagScope tag(0x67);
+    AutoMemContext tag(MC_GAME_REF);
     if (GetStaticFormTable_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&GetStaticFormTable_guard);
         if (GetStaticFormTable_guard == -1) {
@@ -352,7 +343,7 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
 // the object's reference belongs to the reference of the multi-bound.
 void CheckWithinMultiBoundTask::PostProcess() {
     SKD_FN(1402f6b40);
-    game::AllocationTag tag(0x67);
+    AutoMemContext tag(MC_GAME_REF);
     if (!this->within)
         return;
     TESObjectREFR* reference = ReferenceOf(this->sp3D);  // src: GUESS (high)

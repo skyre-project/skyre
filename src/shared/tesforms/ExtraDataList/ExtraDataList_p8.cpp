@@ -1,6 +1,7 @@
 // ExtraDataList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDataList.h
 // Part 8: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
+#include "mem_context.h"
 #include "types/ExtraLock.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraDataList.h"
@@ -17,15 +18,8 @@ extern "C" ExtraLock* ExtraLock_ctor(void* a, void* b);  // 140180e90
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) int tls_memContext;
 // module TLS +0x768
 namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 struct UnlockGuard {
     char* p;
     ~UnlockGuard() {
@@ -38,7 +32,7 @@ struct UnlockGuard {
 // Reconstructed sub_14015f920: TLS-tagged lookup/insert of a slot at self+0x18 under a lock.
 ExtraLock* ExtraDataList::SetLockPtr(REFR_LOCK* target /* src: GUESS (medium) (stored in ExtraLock::lock) */) {
     SKD_FN(14015f920);
-    TagScope tag(&tls_memContext, 0x61);  // src: GUESS (low) RAII tag set for this scope
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) RAII tag set for this scope
     UnlockGuard ug{(char*)&this->_lock};  // src: GUESS (medium) releases _lock on every exit
     BSReadWriteLock_LockForWrite(&this->_lock);
     ExtraLock* r = (ExtraLock*)BaseExtraList_GetExtraByType(this, 0x2A);  // src: GUESS (low)

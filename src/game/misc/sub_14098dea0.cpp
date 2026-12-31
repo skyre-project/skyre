@@ -1,7 +1,7 @@
 // name: SendUIMessage::SendInventoryUpdateMessage  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14098dea0 -- under alloc-tag scope 0x46: if (global cfg+0x164 != 0 && DAT_143258ac8 == 0 && a) allocate a queue
 // node (sub_14062e6a0 on pool+0x58), fill id (+0x10, from a's handle if refcount bits set else the default) and
-// optional b (+0x18), then post it via sub_1401b47f0(queue, pool+0xd0, 8, node). Compile: -EHs + TagScope.
+// optional b (+0x18), then post it via sub_1401b47f0(queue, pool+0xd0, 8, node). Compile: -EHs + AutoMemContext.
 #include "types/UI.h"
 #include "types/IUIMessageData.h"
 #include "types/UIMessageQueue.h"
@@ -31,7 +31,7 @@ extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_
 extern "C" unsigned int* CreateRefHandle(void* out, TESObjectREFR* obj);  // 14017e640
 
 extern "C" void sub_14098dea0(TESObjectREFR* self, TESBoundObject* extra /* src: GUESS (low) */) {
-    TagScope tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     if (((UI*)UI_pInstance)->numItemMenus > 0 && g_ContainerMenu_TransferAllItems_flag == 0 && self) {
         Struct_14098dea0_node* node = (Struct_14098dea0_node*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->inventoryUpdateData);  // src: GUESS (medium)
         int formId;  // src: GUESS (medium)

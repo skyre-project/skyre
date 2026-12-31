@@ -425,7 +425,7 @@ void BSFile::CheckIsGood() {
     } else {
         self->isGood = true;
         if ((int)*(long long*)&self->bufferAllocSize != 0 && (long long)self->buffer == 0) {
-            TagScope ts(10);
+            AutoMemContext ts(MC_FILE_BUFFER);
             int size = *(long long*)&self->bufferAllocSize;  // src: GUESS (medium) stored size, -1 means not yet queried
             int allocSize = size;  // src: GUESS (medium) size to pass to the buffer allocator
             if (size == -1) {

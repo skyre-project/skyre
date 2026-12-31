@@ -1,5 +1,6 @@
 // TESIdleForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESIdleForm.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "engine_slots.h"
 #include "types/MemoryManager.h"
@@ -117,7 +118,6 @@ static __forceinline long long map_lookup_(char* map /* src: GUESS (medium) */, 
     if (!value) value = key;
     return value;  // src: GUESS (low)
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESIdleManager_AddLoadedIdle(char* self, char* form);  // 1403b8480
@@ -129,20 +129,6 @@ namespace {
 static __forceinline void ReleaseFixedString(char** p) {
     BSFixedString_Release((clib::BSFixedString*)p);
 }
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -445,7 +431,7 @@ bool TESIdleForm::Load(TESFile* mod /* src: GUESS (high) */) {
     for (unsigned tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);  // src: GUESS (medium)
+            AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
             ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium)
             Opaque_1403b6f40_p* p = (Opaque_1403b6f40_p*)buf.ptr;  // src: GUESS (medium)
             mod->ReadData(p, 0x200);

@@ -1,5 +1,6 @@
 // PathManagerPositionPlayerAdapter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathManagerPositionPlayerAdapter.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140650a90.h"
 #include "types/PathManagerPositionPlayerAdapter.h"
@@ -52,15 +53,7 @@ struct TagScope_140650b50 {
     ~TagScope_140650b50() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope_140650bb0 {
-    unsigned saved;
-    __forceinline TagScope_140650bb0() : saved(tls_memContext) { tls_memContext = 0x4B; }
-    __forceinline ~TagScope_140650bb0() { tls_memContext = saved; }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_14190f918[];
 extern "C" char DAT_14190f900[];
@@ -72,9 +65,7 @@ extern "C" char DAT_1417f3e58[];
 // sub_140650a10: TLS-tagged dispatch on *a2 (1: set flag+9, 2: helper then clear flag+9); returns 0.
 BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(PositionPlayerEvent* cmd /* src: GUESS (medium) */) {
     SKD_FN(140650a10);
-    unsigned slot = g_tls_index;  // TLS slot index for this module (src: GUESS (low))
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((void**)__readgsqword(0x58) + slot);  // src: GUESS (low)
-    int* tagSlot = (int*)&tlsBase->memContext;  // per-thread tag word, saved and restored by TagScope (src: GUESS (low))
+    int* tagSlot = (int*)&tls_memContext;  // per-thread tag word, saved and restored by TagScope (src: GUESS (low))
     TagScope scope(tagSlot);  // src: GUESS (low)
     if (*((int*)cmd) == 1) {
         // command 1: mark the singleton's flag byte on
@@ -104,7 +95,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent_140650a90() 
 // sub_140650af0: TLS tag scope (set 0x4B at TLS+0x768), call sub_1404d45c0, clear result+9, restore tag.
 BSEventNotifyControl PathManagerPositionPlayerAdapter::HandleEvent() {
     SKD_FN(140650af0);
-    unsigned* slot = (unsigned*)(*((char**)__readgsqword(0x58) + (g_tls_index)) + 0x768);  // src: GUESS (medium) TLS tag slot
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) TLS tag slot
     TagScope_140650af0 tagScope(slot);  // src: GUESS (medium) RAII guard restoring the tag
     // sub_1404d45c0 is PathingManager::GetSingleton (known name from the caller list)
     Struct_140650a90* pathingManager = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) PathingManager singleton
@@ -127,7 +118,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessTESWaitStartEvent(
 // Sets TLS tag 0x4b around sub_1404d45c0(), clears byte +9 of its result, restores tag; returns 0.
 BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent_140650bb0() {
     SKD_FN(140650bb0);
-    TagScope_140650bb0 scope;
+    AutoMemContext scope(MC_NM_SYSTEM);
     Struct_140650a90* result = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) returned object; byte +9 is cleared
     result->isPaused = 0;
     return BSEventNotifyControl::kContinue;

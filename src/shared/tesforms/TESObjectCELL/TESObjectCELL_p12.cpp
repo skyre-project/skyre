@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
 #include "types/DECAL_CREATION_DATA.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
@@ -340,7 +341,6 @@ struct MemoryManager;
 struct M3 {
     float m[3][3];
 };
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -351,20 +351,6 @@ extern "C" float DAT_1418121c8;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de160[];
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned prev;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        prev = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = prev;
-    }
-};
 
 struct ScrapBuf {
     char* p;
@@ -493,19 +479,6 @@ extern "C" unsigned long BSPortalGraph_AttachAlwaysRenderChild(char* self, long 
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(char* self, char* p);  // 140fda4e0
 extern "C" bool BSOcclusionPlane_TestIntersection(float* self, float* point);  // 140fe9860
 namespace {
-
-struct TagScope_1402c9b90 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1402c9b90(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1402c9b90() {
-        *slot = old;
-    }
-};
 
 struct RefPtr {
     char* p;
@@ -645,16 +618,6 @@ extern "C" void* bhkWindListener_ctor(void* self);  // 14105d830
 extern "C" bhkWorldM* bhkWorldM_ctor(char* self, char* base, V16* p3, V16* p4);  // 141082060
 // 141082060
 namespace {
-
-struct TagScope_1402cc880 {
-    unsigned old;
-    __forceinline TagScope_1402cc880(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402cc880() {
-        tls_memContext = old;
-    }
-};
 
 struct WorldCinfo {
     void* vptr;
@@ -1082,16 +1045,6 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void sub_141749210();
 namespace {
 
-struct TagScope_1402d8c20 {
-    unsigned old;
-    __forceinline TagScope_1402d8c20(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402d8c20() {
-        tls_memContext = old;
-    }
-};
-
 struct NiObj {
     void** vt;
     volatile long rc;
@@ -1151,7 +1104,7 @@ struct Map {
 
 // Lazily creates the global map under the one-time init guard.
 __forceinline Map* GetMap() {
-    TagScope_1402d8c20 ts(0x6A);
+    AutoMemContext ts(MC_GAME_CELL);
     if (GetQueuedAttachMap_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&GetQueuedAttachMap_guard);
         if (GetQueuedAttachMap_guard == -1) {
@@ -1826,7 +1779,7 @@ void TESObjectCELL::LoadRenderFailureData(void* stream__p, void* list__p) {
     SKD_FN(1402c6db0);
     Stream* stream = (Stream*)stream__p;
     ListNode* list = (ListNode*)list__p;
-    TagScope tag(0x6A);
+    AutoMemContext tag(MC_GAME_CELL);
 
     if (!stream || !list || !stream->vtbl->Open(stream, 0, 0))
         return;
@@ -2159,7 +2112,7 @@ void* TESObjectCELL::DecCriticalQueuedRefCount() {
 bool TESObjectCELL::TestObjectAgainstRoom(TESObjectREFR* objectRef /* src: GUESS (medium) */, NiAVObject* objectNode /* src: GUESS (medium) */, TESObjectREFR* portalRef /* src: GUESS (medium) */, bool* wasPlaced /* src: GUESS (medium) */, bool allowAttach /* src: GUESS (medium) */) {
     SKD_FN(1402c9b90);
     TESObjectCELL* const self_ = this;
-    TagScope_1402c9b90 tagScope(0x6A);
+    AutoMemContext tagScope(MC_GAME_CELL);
 
     float pos[3];
     pos[0] = objectNode->worldBound.center.x;
@@ -2469,7 +2422,7 @@ unsigned int TESObjectCELL::KillStatics() {
 // static
 bhkWorld* TESObjectCELL::CreateWorld(const float* pos /* src: GUESS (medium) */, TESObjectCELL* src /* src: GUESS (medium) */) {
     SKD_FN(1402cc880);
-    TagScope_1402cc880 tag(0x30);
+    AutoMemContext tag(MC_HAVOK_WORLD);
 
     bool flag = src && (*(const char*)&src->cellFlags & 1) != 0;
 
@@ -2886,7 +2839,7 @@ void* TESObjectCELL::ActorNode() {
 // static
 void TESObjectCELL::PerformQueuedChildAttaches() {
     SKD_FN(1402d8c20);
-    TagScope_1402d8c20 outerTag(0x6A);
+    AutoMemContext outerTag(MC_GAME_CELL);
     Map* attachMap = (Map*)GetQueuedAttachMap();  // src: GUESS (medium) (global map returned by accessor)
     MapItem* item = nullptr;
     unsigned int i = 0;
@@ -2908,7 +2861,7 @@ void TESObjectCELL::PerformQueuedChildAttaches() {
             QueuedAttach queued;  // src: GUESS (medium) (holds the dequeued attach entry)
             {
                 // Same guarded init as GetMap(), inlined under a nested tag scope.
-                TagScope_1402d8c20 innerTag(0x6A);
+                AutoMemContext innerTag(MC_GAME_CELL);
                 if (GetQueuedAttachMap_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&GetQueuedAttachMap_guard);
                     if (GetQueuedAttachMap_guard == -1) {

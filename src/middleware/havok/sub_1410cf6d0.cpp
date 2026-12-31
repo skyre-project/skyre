@@ -1,5 +1,6 @@
 // name: bhkConstraintManager::SaveBinary  // src: GUESS (confidence: medium) (saves the wrapped constraint's data)
 // Queries type ID (+0x58) on a2, creates wrapper, writes ID to stream at +0x2a0, saves (+0x18), and deletes wrapper.
+#include "mem_context.h"
 #include <stdint.h>
 
 namespace {
@@ -22,27 +23,11 @@ struct Struct_1410cf6d0_stream {
 static_assert(sizeof(Struct_1410cf6d0_stream) == 0x20, "Struct_1410cf6d0_stream layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
-}
-
 extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* saveCtx /* src: GUESS (medium) */, char* newChild /* src: GUESS (medium) */) {
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     int id = (*(int (**)(void*))(*(char**)newChild + 0x58))(newChild);
     char* wrapper = (char*)bhkConstraintManager_GetInfo(id);
     hkConstraintCinfo_SetData(wrapper, newChild);

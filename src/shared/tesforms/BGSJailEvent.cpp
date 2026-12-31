@@ -1,14 +1,12 @@
 // BGSJailEvent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSJailEvent.h
+#include "mem_context.h"
 #include "types/BGSJailEvent.h"
 #include "types/TESObjectREFR.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" int DAT_14219e55c;
 struct BGSStoryEventManager;
@@ -83,9 +81,7 @@ char* BGSJailEvent::Construct_140530c20(TESObjectREFR* refr /* src: GUESS (mediu
 long long BGSJailEvent::CreateMembers(s64 ret /* src: GUESS (low) */, void* recordData__p, char* tagName /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1405313c0);
     Opaque_14052fe10_recordArg* recordData /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)recordData__p;
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium) per-thread block
-    TagScope tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium) saves and restores the tag
+    TagScope tagScope((unsigned*)&tls_memContext);  // src: GUESS (medium) saves and restores the tag
 
     IAllocatorFunctor allocFunctor;  // src: GUESS (high) IAllocatorFunctor
     unsigned slot;  // src: GUESS (medium) array index returned by sub_140ce0a20

@@ -1,5 +1,6 @@
 // SettingCollectionList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SettingCollectionList.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/SettingCollectionList.h"
 #include "types/INISettingCollection.h"
@@ -46,7 +47,6 @@ struct Struct_140192450_node {
 };
 static_assert(sizeof(Struct_140192450_node) == 0x10, "Struct_140192450_node layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -58,11 +58,6 @@ struct Node {
     void* item;
     Node* next;
 };  // src: GUESS (medium) (BSSimpleList node: item + next)
-struct TagScope {
-    unsigned saved;  // src: GUESS (medium) (previous alloc tag, restored on exit)
-    explicit TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope() { tls_memContext = saved; }
-};
 }
 typedef void* (*Fn_14019e0f0_cb)(void*, void*);
 extern "C" void* SettingCollectionList_Setting_Clear(char* obj, Fn_14019e0f0_cb callback, Opaque_14019e0f0_callbackArg* arg);
@@ -87,11 +82,6 @@ struct Node_1401924c0 {
     void* item;
     Node_1401924c0* next;
 };
-struct TagScope_1401924c0 {
-    unsigned saved;
-    explicit TagScope_1401924c0(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope_1401924c0() { tls_memContext = saved; }
-};
 }
 extern "C" void* SettingCollectionList_Setting_dtor(SettingCollection*);  // 14019afb0
 
@@ -104,7 +94,7 @@ extern "C" void* SettingCollectionList_Setting_dtor(SettingCollection*);  // 140
 void SettingCollectionList::InsertSetting(char* apSetting /* name src: FO4_PDB */) {
     SKD_FN(140192240);
     INISettingCollection* self = (INISettingCollection*)this;
-    TagScope tag(0x66);  // src: GUESS (medium) (scoped alloc tag for the node allocation)
+    AutoMemContext tag(MC_GAME_SETTINGS);  // src: GUESS (medium) (scoped alloc tag for the node allocation)
     Node* head = (Node*)&self->settings;  // src: GUESS (high) (list head at +0x118)
     if (head->next || head->item) {
         for (Node* n = head; n; n = n->next) {  // src: GUESS (high) (walk the list for a duplicate name)
@@ -189,7 +179,7 @@ unsigned int SettingCollectionList::WriteAllSettings() {
 unsigned int SettingCollectionList::ReadAllSettings() {
     SKD_FN(1401924c0);
     INISettingCollection* self /* src: GUESS (high) */ = (INISettingCollection*)this;
-    TagScope_1401924c0 tag(0x66);  // src: GUESS (medium) -- RAII guard for the alloc tag
+    AutoMemContext tag(MC_GAME_SETTINGS);  // src: GUESS (medium) -- RAII guard for the alloc tag
     INISettingCollection* handle = self->handle;  // src: GUESS (high) -- open handle; null means not open
     bool ok = handle != 0;  // src: GUESS (medium) -- running AND of the read results
     if (handle) {

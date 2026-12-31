@@ -1,4 +1,5 @@
 // name: ReconcileNodeListAgainstSnapshot  // src: GUESS (confidence: low) (walks list at +0x20, keeps nodes present in a snapshot array, frees the rest, rewrites count at +0x1)
+#include "mem_context.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -64,7 +65,7 @@ struct TagScope {
 
 extern "C" void sub_14059dd40(Struct_14059dd40_list* list /* src: GUESS (low) */) {
     if (list->keptCount) {
-        int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+        int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
         do {
             TagScope tag(tagSlot);  // src: GUESS (low)
             unsigned int count = 2 * *(unsigned int*)list->tracker->unk28;  // src: GUESS (medium)

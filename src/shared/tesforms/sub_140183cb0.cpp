@@ -1,6 +1,7 @@
 // name: BGSListForm::CopyFrom  // src: GUESS (confidence: medium) (Same-type guard via vtable+8 form type, frees the destination entry list, then copies source entries)
 // sub_140183cb0 -- when param_1 and param_2 are the same extra-data type, free param_1's entry
-// list and copy param_2's entries into it (dedup, push-front). TagScope(0x61) + nested per-step.
+// list and copy param_2's entries into it (dedup, push-front). AutoMemContext(0x61) + nested per-step.
+#include "mem_context.h"
 #include "mem_tag_ref_rwlock_spin_assign.h"
 #include "skd_ints.h"
 
@@ -28,7 +29,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (medium) */,
                               long long* srcList /* src: GUESS (medium) */) {
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     int typeDst = (*(long long (**)(long long*))(dstList->vtbl + 8))((long long*)dstList);  // src: GUESS (medium)
     int typeSrc = (*(long long (**)(long long*))(*srcList + 8))(srcList);  // src: GUESS (medium)
@@ -36,8 +37,7 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
         Struct_140183cb0_curNode* head = (Struct_140183cb0_curNode*)((long long*)dstList + 2);  // src: GUESS (medium) sentinel head of entry list
         {
             // Save the global alloc tag and switch to 0x61 while freeing the old entries.
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x61;
+            AutoMemContext contextScope(MC_GAME_EXTRADATA);
             long long nextNode = dstList->nextNode;  // src: GUESS (medium)
             while (nextNode != 0) {
                 long long* nextLink = (long long*)(nextNode + 8);  // src: GUESS (medium)
@@ -51,15 +51,13 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
                 dstList->nextNode = nextNode;
             }
             head->storedItem = 0;
-            tls_memContext = savedTag;
         }
         // Walk the source list and push each non-duplicate entry onto the destination.
         for (Struct_140183cb0_curNode* srcLink = (Struct_140183cb0_curNode*)(srcList + 2);  // src: GUESS (medium)
              srcLink != 0 && (srcLink->next != 0 || srcLink->storedItem != 0);
              srcLink = (Struct_140183cb0_curNode*)srcLink->next) {
             s64 entry = srcLink->storedItem;  // src: GUESS (medium)
-            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x61;
+            AutoMemContext contextScope(MC_GAME_EXTRADATA);
             bool isDup = false;  // src: GUESS (medium)
             for (Struct_140183cb0_curNode* scan = head; scan != 0; scan = (Struct_140183cb0_curNode*)scan->next) {  // src: GUESS (medium)
                 if (scan->storedItem == entry) {
@@ -79,7 +77,6 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
                 }
                 head->storedItem = entry;
             }
-            tls_memContext = savedTag;
         }
     }
 }

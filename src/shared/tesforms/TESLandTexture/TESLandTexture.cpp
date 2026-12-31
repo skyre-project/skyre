@@ -1,5 +1,7 @@
 // TESLandTexture: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESLandTexture.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSTextureSet.h"
 #include "types/BGSMaterialType.h"
 #include "types/TESLandTexture.h"
@@ -58,15 +60,9 @@ typedef uint64_t u64;
 typedef void (*DelFn)(void*, void*);
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void ClearSinglyLinkedList_b74e0(u64* list, void* del, Opaque_1402b74e0_arg* arg);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct ListNode {
     u64 item;
     ListNode* next;
@@ -78,18 +74,6 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_1402b6cc0 {
-    unsigned* slot;
-    unsigned saved;
-    __forceinline TagScope_1402b6cc0() {
-        slot = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        saved = *slot;
-        *slot = 0x65;
-    }
-    __forceinline ~TagScope_1402b6cc0() { *slot = saved; }
-};
-}
 extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet* self, unsigned id, QueuedFile* extra, unsigned char flag);  // 14032dad0
 extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
 extern "C" void* sub_1402b7320(void* chainHead);
@@ -109,9 +93,7 @@ struct TESLandTexture_1402b73e0 : Base {
     Node list;
     ~TESLandTexture_1402b73e0() noexcept {
         vftbl = vtbl_1418211b0;
-        unsigned* tag = &tls_memContext;
-        unsigned old = *tag;
-        *tag = 0x65;
+        AutoMemContext tag(MC_GAME_FORMS);
         for (Node* i = list.next; i; list.next = i) {
             Node** pnext = &i->next;
             i = *pnext;
@@ -119,7 +101,6 @@ struct TESLandTexture_1402b73e0 : Base {
             delete list.next;
         }
         list.item = 0;
-        *tag = old;
     }
     static void operator delete(void* p, size_t) noexcept { operator_delete_sized((__int64)p); }
 };
@@ -175,7 +156,7 @@ void TESLandTexture::InitializeData() {
 // sub_1402b68f0: clears the BSSimpleList<TESGrass*> on TESLandTexture (+0x40)
 void TESLandTexture::ClearData() {
     SKD_FN(1402b68f0);
-    TagScope tagScope(0x65);  // src: GUESS (low) -- allocation tag held while freeing nodes
+    AutoMemContext tagScope(MC_GAME_FORMS);  // src: GUESS (low) -- allocation tag held while freeing nodes
     // The list head is embedded in the object at textureGrassList (+0x40).
     ListNode* listHead = (ListNode*)&this->textureGrassList;  // src: GUESS (medium)
     for (ListNode* node = listHead->next; node; listHead->next = node) {  // src: GUESS (low)
@@ -192,7 +173,7 @@ void TESLandTexture::ClearData() {
 // sub_1402b6cc0: TLS-tagged teardown of a1's 0x40 link tree and 0x20/0x30 slots, then sub_1401e60b0(a1,1).
 __int64 TESLandTexture::InitItemImpl_1402b6cc0() {
     SKD_FN(1402b6cc0);
-    TagScope_1402b6cc0 tag;
+    AutoMemContext tag(MC_GAME_FORMS);
     unsigned formKey;  // src: GUESS (medium) (key passed to AddCompileIndex and lookup)
     __int64 retval = this->formFlags >> 3;  // src: GUESS (low) (return value of the teardown)
     if ((this->formFlags & 8) == 0) {

@@ -1,5 +1,6 @@
 // PathingTaskData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingTaskData.h
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/BSPathingSolution.h"
 #include "ref_release.h"
@@ -219,7 +220,6 @@ struct PathingTaskData_1411f4070 : Base_1411f4070 {
     }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void PathingRequestClosestGoal_dtor(void** self);  // 1404f3660
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -227,19 +227,6 @@ extern "C" void BSWin32TaskletData_dtor_c3e00(char* self);  // 140ec3e00
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct ArrHolder {
     void* data;
@@ -381,7 +368,7 @@ struct PathingTaskData_1411f41b0 : BaseTask {
 
     __forceinline ~PathingTaskData_1411f41b0() {
         vtbl = ((void**)vtbl_141ac1108);
-        TagScope tag(0x4e);
+        AutoMemContext tag(MC_NM_PATH);
         for (unsigned i = 0; i < arr50.size; ++i) {
             Elem50* e50 = ((Elem50**)arr50.h.data)[i];
             if (e50) {
@@ -470,14 +457,6 @@ extern "C" BSPathingSearchRayCast* BSPathingSearchRayCast_ctor(void*);  // 14123
 extern "C" long long BSPathingSearchRayCast_dtor(void*);  // 14123fdd0
 extern "C" unsigned int BSPathingSearchRayCast_BuildPath(void*, void*, void*);  // 14123fe30
 namespace {
-struct TagScope_1411f49c0 {
-    unsigned old;
-    __forceinline TagScope_1411f49c0(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    __forceinline ~TagScope_1411f49c0() { tls_memContext = old; }
-};
 
 struct LockGuard {
     volatile unsigned* l;
@@ -597,14 +576,6 @@ namespace {
 struct Functor {
     void* vtbl;
     void* arr;
-};
-struct TagScope_1411f4b40 {
-    unsigned old;
-    __forceinline TagScope_1411f4b40() {
-        old = tls_memContext;
-        tls_memContext = 0x4e;
-    }
-    __forceinline ~TagScope_1411f4b40() { tls_memContext = old; }
 };
 __forceinline void Unlock(char* lock) {
     _mm_lfence();
@@ -756,7 +727,7 @@ void PathingTaskData::Destruct() {
 unsigned PathingTaskData::Process_1411f44d0() {
     SKD_FN(1411f44d0);
     unsigned savedTag /* src: GUESS (medium) */ = tls_memContext;
-    tls_memContext = 0x4E;
+    tls_memContext = MC_NM_PATH;
     BSPathManager_GetSingleton();
     Struct_1411f44d0_holder* holder /* src: GUESS (medium) */ = (Struct_1411f44d0_holder*)*BSPathManager_GetSingleton();
     BSRecursiveLock_Lock((unsigned*)&holder->lock, 0);
@@ -827,7 +798,7 @@ PathingTaskData* PathingTaskData::DeletingDtor(unsigned int deleteFlags /* src: 
 void PathingTaskData::ComputeRayCasts() {
     SKD_FN(1411f49c0);
     Search* s /* src: GUESS (medium) */ = (Search*)this;
-    TagScope_1411f49c0 tag(0x4E);  // src: GUESS (medium) -- scoped alloc tag
+    AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium) -- scoped alloc tag
     if (s->running) {
         LockGuard g(s->lock);  // src: GUESS (medium) -- spin lock guard
         unsigned i = 0;  // src: GUESS (high) -- query index
@@ -861,7 +832,7 @@ void PathingTaskData::ComputeRayCasts() {
 // Returns the state (0 = new / dirty flag at +8 set, 1 = forwarded to sub_1411f6c20, 2 = other).
 unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (medium) */, Struct_141207fd0* key1 /* src: GUESS (medium) */, Struct_1411f6c20* forwardArg /* src: GUESS (low) */) {
     SKD_FN(1411f4b40);
-    TagScope_1411f4b40 tag;
+    AutoMemContext tag(MC_NM_PATH);
     BSRecursiveLock_Lock((unsigned*)&this->rayCastLock, 0);
     unsigned i = 0;
     unsigned state;
@@ -955,8 +926,7 @@ not_found:
 // BSTArrays (+0x50 / +0x68), with the TLS alloc tag set to 0x4e for the duration.
 unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (low) */, Struct_141207fd0* srcRec /* src: GUESS (medium) */, Struct_1411f6c20* payload /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1411f4e90);
-    unsigned prevTag = tls_memContext;  // save TLS tag, restored on exit (src: GUESS (low))
-    tls_memContext = 0x4E;
+    AutoMemContext tag(MC_NM_PATH);
 
     BSRecursiveLock_Lock((unsigned*)&this->rayCastLock, 0);
     unsigned idx = 0;  // src: GUESS (medium)
@@ -1035,7 +1005,6 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
         this->waitingForRayCasts = 1;
         ret = 0;
     }
-    tls_memContext = prevTag;
     return ret;  // src: GUESS (low)
 }
 

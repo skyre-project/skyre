@@ -1,5 +1,6 @@
 // name: ReleaseHandleAndRemoveAt  // src: GUESS (confidence: low) (frees a handle-table entry via generation-checked free list, then memmove-shrinks the array at index)
 // sub_1407e39d0: releases handle at index in array and removes the slot via swap-from-end
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -15,7 +16,6 @@ struct Struct_1407e39d0_obj {
 static_assert(sizeof(Struct_1407e39d0_obj) == 0x10, "Struct_1407e39d0_obj layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" uint32_t DAT_1421a426c;
 extern "C" uint32_t DAT_1421a4270;
@@ -27,18 +27,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0: BSReadW
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520: BSReadWriteLock::UnlockForWrite
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct LockGuard {
     volatile unsigned long* lock;
@@ -65,7 +53,7 @@ struct HandleArray {
 }  // namespace
 
 extern "C" void sub_1407e39d0(HandleArray* table /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
-    TagScope tag(0x60);  // src: GUESS (low) scope object that tags allocations for this call
+    AutoMemContext tag(MC_GAME_EXPLOSION);  // src: GUESS (low) scope object that tags allocations for this call
 
     uint32_t* slot = &table->data[index];  // src: GUESS (medium) pointer to the handle word at index
     if (*slot != 0) {

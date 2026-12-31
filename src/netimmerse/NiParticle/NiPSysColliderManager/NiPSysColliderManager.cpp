@@ -1,5 +1,7 @@
 // NiPSysColliderManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysColliderManager.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiCloningProcess.h"
@@ -13,7 +15,6 @@
 #include "types/BSStream.h"
 #include <stdint.h>
 #include "types/NiPSysData.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stddef.h>
 #include "global_names.h"  // global names
 
@@ -85,20 +86,6 @@ struct Opaque_140fa9da0_v5;
 struct Opaque_140fa9ff0_cloning;
 
 extern "C" char DAT_141a62418[];
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream_140fa9b90;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
@@ -111,14 +98,6 @@ struct MemoryManager;
 struct NiPSysModifier;
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);
 // 140fa12b0
-namespace {
-struct TagScope_140fa9ce0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fa9ce0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fa9ce0() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_140faa060 {
@@ -133,7 +112,7 @@ struct TagScope_140faa060 {
 // sub_140fa99c0: TLS-tagged allocation of a 0x38 NiPSysColliderManager-like object, then refcounted source attach.
 NiPSysColliderManager* NiPSysColliderManager::CreateClone(char* cloning /* src: GUESS (medium) */) {
     SKD_FN(140fa99c0);
-    TagScope ts(0x42);
+    AutoMemContext ts(MC_GB_PARTICLES);
     NiPSysColliderManager* created = (NiPSysColliderManager*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (created) {
         created->Construct_140fa12b0();  // src: GUESS (low)
@@ -335,8 +314,7 @@ NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int deleteFl
 // static
 NiPSysColliderManager* NiPSysColliderManager::CreateObject() {
     SKD_FN(140fa9ce0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-    TagScope_140fa9ce0 tag((unsigned*)&tls->memContext, 0x42);
+    AutoMemContext tag(MC_GB_PARTICLES);
     void** p = (void**)MemoryManager::Instance().Allocate(0x38ull, 0u, false);
     if (p) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)p);
@@ -348,12 +326,6 @@ NiPSysColliderManager* NiPSysColliderManager::CreateObject() {
 }
 
 namespace {
-// sets the thread's allocation tag for a scope
-struct AllocTagScope140faa060 {
-    unsigned int previous;
-    explicit AllocTagScope140faa060(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
-    ~AllocTagScope140faa060() { tls_memContext = previous; }
-};
 struct NewColliderManager140faa060 {
     char bytes[0x38];
     static void* operator new(size_t size) throw() {
@@ -375,6 +347,6 @@ struct NewColliderManager140faa060 {
 // body: MUDCRAB (leaves/EhContextCreateDerived3.cpp)
 NiPSysColliderManager* NiPSysColliderManager::Create() {
     SKD_FN(140faa060);
-    AllocTagScope140faa060 tag(0x42);  // src: GUESS
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS
     return (NiPSysColliderManager*)(new NewColliderManager140faa060);
 }

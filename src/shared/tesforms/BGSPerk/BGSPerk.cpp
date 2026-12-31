@@ -1,5 +1,6 @@
 // BGSPerk: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPerk.h
+#include "mem_context.h"
 #include "types/BGSPerkEntry.h"
 #include "types/MemoryManager.h"
 #include "types/BGSPerk.h"
@@ -72,7 +73,6 @@ extern "C" long long TESCondition_InitItem(void** self, TESForm* apOwner);  // 1
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int flags);  // 1415a97da
 extern "C" char desc_1420dc168[];
 extern "C" char desc_1420db9f8[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_141857280[];
@@ -260,15 +260,14 @@ bool BGSPerk::Load(TESFile* mod) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* savedTagSlot = &tls_memContext;  // src: GUESS (medium)
-            unsigned saved = *savedTagSlot;
-            *savedTagSlot = 0x65;
-            unsigned long long buf;
-            MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
-            mod->ReadData((void*)buf, 0x200);
-            this->SetFormEditorID((const char*)buf);
-            MemoryManager_AutoScrapBuffer_dtor(&buf);
-            *savedTagSlot = saved;
+            {
+                AutoMemContext tag(MC_GAME_FORMS);
+                unsigned long long buf;
+                MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
+                mod->ReadData((void*)buf, 0x200);
+                this->SetFormEditorID((const char*)buf);
+                MemoryManager_AutoScrapBuffer_dtor(&buf);
+            }
             break;
         }
         case 0x4C4C5546:  // FULL

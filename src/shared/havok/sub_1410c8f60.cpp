@@ -5,6 +5,7 @@
 // bhkCharControllerShape), a 0x90 hkCharControllerShape is built from {arr1.data, arr1.size, stride 0x10}, arr2 and the
 // global radius, installed through vtbl +0x128, and the wrapper is configured through vtbl +0x188 with the info block.
 // Returns the wrapper (or null).
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/_nested.h"
 #include "types/bhkCharControllerShape.h"
@@ -44,7 +45,6 @@ extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
 extern "C" int DAT_143338890;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct HkArr {
@@ -71,8 +71,7 @@ __forceinline void freeData(void* data, unsigned cap) {
 }
 
 extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /* src: GUESS (high) */) {
-    unsigned oldTag = tls_memContext;
-    tls_memContext = 0x36;
+    AutoMemContext contextScope(MC_HAVOK_CONTROLLER);
 
     void** result = 0;  // src: GUESS (medium) returned wrapper, or null
     Locals L;
@@ -102,21 +101,21 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
             ++g_bhkConvexVerticesShape_count;
             *(void**)wrapper = vtbl_141a92a38;
 
-            unsigned savedTag = tls_memContext;
-            tls_memContext = 0x36;
-            StridedVerts sv;
-            sv.count = L.arr1.size;
-            sv.stride = 0x10;
-            sv.ptr = L.arr1.data;
-            void** memRouter = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) allocator router from TLS
-            Struct_1410c8f60_charShape* charShape = (Struct_1410c8f60_charShape*)(char*)((hkMemoryAllocator*)memRouter)->blockAlloc(0x90);  // src: GUESS (medium) hkCharControllerShape; class: RECORDED (receiver seen in the original game)
-            charShape->memSizeAndFlags = 0x90;
-            hkpConvexVerticesShape_ctor_3a870(charShape, &sv, &L.arr2, L.radius);
-            charShape->vtbl = hkCharControllerShape_vftable;
-            wrapper->SetReferencedObject((hkReferencedObject*)charShape);
-            hkReferencedObject_RemoveReference((hkReferencedObject*)charShape);
-            wrapper->PostInit((char*)&L);
-            tls_memContext = savedTag;
+            {
+                AutoMemContext tag(MC_HAVOK_CONTROLLER);
+                StridedVerts sv;
+                sv.count = L.arr1.size;
+                sv.stride = 0x10;
+                sv.ptr = L.arr1.data;
+                void** memRouter = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) allocator router from TLS
+                Struct_1410c8f60_charShape* charShape = (Struct_1410c8f60_charShape*)(char*)((hkMemoryAllocator*)memRouter)->blockAlloc(0x90);  // src: GUESS (medium) hkCharControllerShape; class: RECORDED (receiver seen in the original game)
+                charShape->memSizeAndFlags = 0x90;
+                hkpConvexVerticesShape_ctor_3a870(charShape, &sv, &L.arr2, L.radius);
+                charShape->vtbl = hkCharControllerShape_vftable;
+                wrapper->SetReferencedObject((hkReferencedObject*)charShape);
+                hkReferencedObject_RemoveReference((hkReferencedObject*)charShape);
+                wrapper->PostInit((char*)&L);
+            }
             ++g_bhkConvexVerticesShape_count;
             result = (void**)wrapper;
         }
@@ -131,6 +130,5 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
     if ((int)L.arr1.cap >= 0)
         freeData(L.arr1.data, L.arr1.cap);
 
-    tls_memContext = oldTag;
     return (bhkCharControllerShape*)result;
 }

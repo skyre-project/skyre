@@ -1,5 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::ReplaceRefCountedPair  // src: GUESS (confidence: low) (recursive lock at +0xD8, builds a 0x18-byte refcounted pair from two sources, swaps it into a slot, )
 // sub_1409b4a70: sets TLS tag, takes recursive lock at +0xD8, swaps refcounted pair object at out-slot, releases lock, restores tag.
+#include "mem_context.h"
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -47,8 +48,7 @@ struct TagScope {
 }
 
 extern "C" unsigned int sub_1409b4a70(char* self /* src: GUESS (medium) */, unsigned mode /* src: GUESS (low) */, void* const* srcA /* src: GUESS (low) */, void* const* srcB /* src: GUESS (low) */) {
-    char** tlsBlock /* src: GUESS (medium) */ = (char**)__readgsqword(0x58);
-    unsigned* tagSlot /* src: GUESS (medium) */ = (unsigned*)(*(tlsBlock + g_tls_index) + 0x768);
+    unsigned* tagSlot /* src: GUESS (medium) */ = &tls_memContext;
     TagScope tag /* src: GUESS (medium) */ (tagSlot);
     unsigned* lock /* src: GUESS (medium) */ = (unsigned*)(self + 0xD8);
     BSRecursiveLock_Lock(lock, 0);

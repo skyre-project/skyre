@@ -21,7 +21,6 @@ extern "C" char* BSTArrayBase_ctor(void* base);  // 140ce0970: BSTArrayBase()
 extern "C" char* BSTArrayHeapAllocator_ctor(void* allocator);  // 140ce0cb0: BSTArrayHeapAllocator()
 
 namespace {
-const unsigned int kAllocationTag_Havok = 0x34;  // src: GUESS (confidence: low) (Havok objects are made under it)
 const unsigned char kMotion_Keyframed = 4;  // src: COMMONLIB (hkpMotion::MotionType)
 
 // src: SHAPE (no RTTI layout; the class is known only by its vtable)
@@ -71,7 +70,7 @@ __forceinline __m128 HalfExtentsOf(const hkAabb& box) {
 }
 
 extern "C" void sub_14108e4e0(Struct_14108e4e0_avoidBox* self /* src: GUESS (high) */) {
-    game::AllocationTag tag(kAllocationTag_Havok);
+    AutoMemContext tag(MC_HAVOK_PHANTOM);
     hkpBoxShape* shape = NewBoxShape(HalfExtentsOf(self->aabb));  // src: GUESS (high)
     havok::RigidBodyInfo info;  // src: GUESS (high)
     info.hk.motionType = kMotion_Keyframed;

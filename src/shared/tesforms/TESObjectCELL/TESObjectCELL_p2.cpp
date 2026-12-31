@@ -1,6 +1,8 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/TESObjectCELL__IDecalRefFunctor.h"
 #include "tes_sub_record.h"
 #include "types/TESDataHandler.h"
@@ -742,16 +744,6 @@ extern "C" float* DAT_143230778;
 extern "C" char* DAT_143242650;
 namespace {
 
-struct TagScope_1402b9750 {
-    unsigned old;
-    __forceinline TagScope_1402b9750(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402b9750() {
-        tls_memContext = old;
-    }
-};
-
 struct RefGuard {
     char* p;
     __forceinline RefGuard() : p(nullptr) {}
@@ -847,16 +839,6 @@ extern "C" unsigned long long ExtraDataList_GetEditorID(void* self);  // 1401704
 extern "C" const char* DAT_14207b9c8;
 extern "C" char DAT_141b58020[];
 extern "C" void ExtraDataList_SetEditorID(void* dst, const char* s);  // 140170390
-namespace {
-struct TagScope_1402bb0c0 {
-    unsigned old;
-    TagScope_1402bb0c0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402bb0c0() { tls_memContext = old; }
-};
-}
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" void* ExtraDataList_GetEncounterZone(BaseExtraList* self);  // 14016a0a0
 extern "C" long long ExtraDataList_GetLocation(long long);  // 14016a1f0
@@ -919,16 +901,6 @@ extern "C" void NavMeshObstacleManager_QueueUpdateAllObstacle(char* a);  // 1404
 extern "C" void BGSAutoWater_LoadCellFlowMap(void* mgr, TESObjectCELL* cell, BSGeometry* geometry);  // 1405212f0
 extern "C" void ShadowSceneNode_SetPortalGraph(char* self, char* ctx);  // 141511980
 namespace {
-
-struct TagScope_1402bcef0 {
-    unsigned old;
-    __forceinline TagScope_1402bcef0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402bcef0() {
-        tls_memContext = old;
-    }
-};
 
 struct CellAttachEvent {
     char* cell;
@@ -1018,17 +990,6 @@ struct RefObj {
     volatile long rc;
 };
 
-struct TagScope_1402bd4b0 {
-    unsigned old;
-    __forceinline TagScope_1402bd4b0(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402bd4b0() {
-        tls_memContext = old;
-    }
-};
-
 struct FixedStr {
     char* data;
     __forceinline FixedStr(const char* s) {
@@ -1050,16 +1011,6 @@ extern "C" void BSRagdollContactListenerModifierInterface_ProcessQueue(void* p);
 extern "C" void ExtraDataList_SetbhkWorld(void* self, long long* newRef);  // 14016f000
 extern "C" void* DAT_1431def30;
 extern "C" void* DAT_1421a05d8;
-namespace {
-struct TagScope_1402be420 {
-    unsigned old;
-    TagScope_1402be420(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1402be420() { tls_memContext = old; }
-};
-}
 extern "C" void ExtraDataList_SetDetachTime(BaseExtraList* self, int val);  // 140169820
 extern "C" void ExtraDataList_SetOwnership(ExtraDataList* self, TESForm* extra);  // 14015fda0
 extern "C" char DAT_1421a05d0[];
@@ -1295,15 +1246,6 @@ struct RefPtr_1402bfe20 {
             }
         }
     }
-};
-}
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-struct TagScope_1402c01d0 {
-    unsigned old;
-    explicit TagScope_1402c01d0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1402c01d0() { tls_memContext = old; }
 };
 }
 extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, ...);  // 14021fe70
@@ -1579,17 +1521,6 @@ __forceinline void dropRef(char* o /* src: GUESS (medium) */) {
     }
 }
 }
-namespace {
-struct TagScope_1402c3060 {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1402c3060(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1402c3060() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" long long sub_1402d1e70(long long* ctx /* src: GUESS (medium) */, long long* entry /* src: GUESS (medium) */);
 extern "C" char DAT_14207baa0[];
 extern "C" float DAT_1417f6ba4;
@@ -1679,13 +1610,6 @@ struct TagScope_1402c8330 {
 extern "C" float ExtraDataList_GetNorthRotation(void* self);  // 14016e440
 extern "C" bool SeenData_UpdateSeenData(char* self, float* aCoord, float* aSeenStart);  // 140666480
 extern "C" float DAT_14207b9e0;
-namespace {
-struct TagScope_1402c89c0 {
-    unsigned old;
-    __forceinline TagScope_1402c89c0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1402c89c0() { tls_memContext = old; }
-};
-}
 extern "C" char* TESWorldSpace_GetCellFromWorldCoord(TESWorldSpace*, void*);  // 14030e8d0
 namespace {
 struct Obj_1402cb870;
@@ -1766,19 +1690,6 @@ extern "C" void BSTArray_NiPointer_T_push_back(char* self, long long* src);  // 
 extern "C" char* TESObjectREFR_GetMultiBoundRef(char* a);  // 140301da0
 extern "C" void* TESWorldSpace_GetOverlappedMultiBoundRefs(char* self, void* a);  // 14030eef0
 namespace {
-
-struct TagScope_1402cbf50 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_1402cbf50(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_1402cbf50() {
-        *p = old;
-    }
-};
 
 struct AllocObj {
     char pad[0x180];
@@ -1873,28 +1784,6 @@ __forceinline void releaseRef(char* ref /* src: GUESS (medium) */) {
 }
 extern "C" char ExtraDataList_HasExtra(char* self, unsigned a);  // 1402410c0
 extern "C" void BSTArray_int_PushBackUnique(int** arr, int* val);  // 1402db830
-namespace {
-struct TagScope_1402d9010 {
-    unsigned old;
-    TagScope_1402d9010(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope_1402d9010() { tls_memContext = old; }
-};
-}
-namespace {
-struct TagScope_1402d9100 {
-    unsigned int* slot;
-    unsigned int old;
-    TagScope_1402d9100()
-        : slot((unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768)),
-          old(*slot) {
-        *slot = 0x6A;
-    }
-    ~TagScope_1402d9100() { *slot = old; }
-};
-}
 extern "C" void TESObjectCELL_IDecalRefFunctor_dtor(void** a);  // 1402bfca0
 extern "C" char DAT_1418250c8[];
 extern "C" void SetGlobal_4df40(unsigned char a);  // 14104df40
@@ -1911,19 +1800,6 @@ struct DecalGuard {
 }
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 namespace {
-
-struct TagScope_1402dac90 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1402dac90(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1402dac90() {
-        *slot = old;
-    }
-};
 
 struct RefObj_1402dac90 {
     void** vtbl;
@@ -2140,7 +2016,7 @@ template <class T>
 __forceinline void* AllocateFor() { return MMObj::operator new(sizeof(T)); }
 
 __forceinline void MakeData(TESObjectCELL* cell) {
-    const TagScope tag(0x6A);
+    const AutoMemContext tag(MC_GAME_CELL);
     void*& data = cell->cellData.unk00;
     if (data) {
         if (IsInterior(cell))
@@ -2240,7 +2116,7 @@ __forceinline void ReadPlace(TESObjectCELL* cell, TESFile* file) {
 }
 
 __forceinline void ReadEditorID(TESObjectCELL* cell, TESFile* file) {
-    const TagScope tag(0x65);
+    const AutoMemContext tag(MC_GAME_FORMS);
     const subrecord::Buffer text(file);
     file->ReadData(text.data, 0x200);
     cell->SetFormEditorID(text.data);
@@ -2356,7 +2232,7 @@ bool TESObjectCELL::Load(TESFile* file) {
     SKD_FN(1402b82b0);
     using namespace cell_load;
     using subrecord::Tag;
-    const TagScope tag(0x6A);
+    const AutoMemContext tag(MC_GAME_CELL);
     const unsigned char kCell = 60;  // src: COMMONLIB (FormType)
     if ((unsigned char)file->GetTESForm() != kCell) return false;
     const unsigned int offset = TESFile_GetMaster(file) ? file->fileOffset : 0;
@@ -2416,7 +2292,7 @@ void TESObjectCELL::InitItemImpl() {
 // Reconstructs sub_1402b9750: updates scene node state and processes proximity handle array.
 void TESObjectCELL::UpdateLightingAndProximity(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1402b9750);
-    TagScope_1402b9750 tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
 
     this->UpdateActivateParents();
 
@@ -2618,7 +2494,7 @@ const char* TESObjectCELL::GetFormEditorID() {
 // non-empty, assign it to the editor-id string field at +0x48. Always returns true.
 bool TESObjectCELL::SetFormEditorID(const char* edid /* src: GUESS (high) */) {
     SKD_FN(1402bb0c0);
-    TagScope_1402bb0c0 tag(0x65);  // src: GUESS (medium) allocation tag scope for the string write
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) allocation tag scope for the string write
     u64 n = -1;  // src: GUESS (medium) strlen counter
     do
         ++n;
@@ -2797,7 +2673,7 @@ bool TESObjectCELL::ReplaceNavmesh(void** formRef /* src: GUESS (low) */, void**
 // sub_1402bcef0: attaches a TESObjectCELL, processes its actor references, and sends attach events
 void TESObjectCELL::AttachToWorld(NiNode* parentNode /* src: GUESS (medium) */) {
     SKD_FN(1402bcef0);
-    TagScope_1402bcef0 tag(0x6A);
+    AutoMemContext tag(MC_GAME_CELL);
 
     if (g_pTES) {
         CellAttachEvent ev;
@@ -3187,7 +3063,7 @@ __forceinline NiNode* NewSharedPortalNode() {
 NiNode* TESObjectCELL::Load3D() {
     SKD_FN(1402bd4b0);
     using namespace cell_model;
-    const TagScope_1402bd4b0 tag(0x6A);
+    const AutoMemContext tag(MC_GAME_CELL);
     NiNode* root = this->loadedData ? Data(this).cell3D : nullptr;
     if (!root) {
         enum { kBeginning = 3,
@@ -3221,7 +3097,7 @@ NiNode* TESObjectCELL::Load3D() {
         this->cellState = kLoaded;
     }
     {
-        const TagScope_1402bd4b0 portalTag(0x1A);
+        const AutoMemContext portalTag(MC_RENDER_SYSTEM);
         if (!Data(this).portalGraph) MakePortalGraph(this);
     }
     if (BSPortalGraph* const graph = Data(this).portalGraph)
@@ -3236,7 +3112,7 @@ NiNode* TESObjectCELL::Load3D() {
 // the three counters of the object at +0x130 (null-checking each time) and clear the busy flags.
 void TESObjectCELL::Clear3D() {
     SKD_FN(1402be420);
-    TagScope_1402be420 tag(0x6a);
+    AutoMemContext tag(MC_GAME_CELL);
     // extraList (+0x48) is the sub-object handed to the manager and the update steps
     void** subObject = (void**)ExtraDataList_GetbhkWorld((BaseExtraList*)&this->extraList);  // src: GUESS (medium)
     if (subObject != 0 && TESObjectCELL_pIslandListener != 0) {
@@ -3381,8 +3257,7 @@ unsigned char TESObjectCELL::GetLandHeight(void* b /* src: GUESS (low) */, unsig
 // sub_1402bec60: TLS-tagged lazy getter; returns cached object at a1+0x48, creating it via MM pool when a2 is set.
 TESRegionList* TESObjectCELL::GetRegionList(bool create /* src: GUESS (medium) */) {
     SKD_FN(1402bec60);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_1402bec60 ts((int*)&tls->memContext);  // src: GUESS (medium)
+    TagScope_1402bec60 ts((int*)&tls_memContext);  // src: GUESS (medium)
     TESRegionList* result;  // src: GUESS (medium)
     if (*(char*)&this->cellFlags & 1) {
         result = 0;
@@ -3787,7 +3662,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR* ref /* src: GUESS (medium) */
 // sub_1402c01d0: sets TLS tag 0x6a, resolves a handle into a ref-counted object, releases it, restores tag.
 unsigned int TESObjectCELL::RemoveReference(int* handle /* src: GUESS (low) */) {
     SKD_FN(1402c01d0);
-    TagScope_1402c01d0 ts(0x6a);  // src: GUESS (medium)
+    AutoMemContext ts(MC_GAME_CELL);  // src: GUESS (medium)
     TESObjectREFR* resolved = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)handle, (char**)&resolved);
     TESObjectREFR* refObj = resolved;  // src: GUESS (medium)
@@ -3798,7 +3673,7 @@ unsigned int TESObjectCELL::RemoveReference(int* handle /* src: GUESS (low) */) 
             static_cast<BSHandleRefObject&>(*refObj).DeleteThis();
         }
     }
-    return ts.old;
+    return ts.iOldMemContext;
 }
 
 // sub_1402c02b0  name: TESObjectCELL::GetMaxHeightAtPoint  // src: LE_MAP (?GetMaxHeightAtPoint@TESObjectCELL@@QBE_NABVNiPoint3@@AAM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -4307,7 +4182,7 @@ void TESObjectCELL::UpdateActivateParents() {
 // Visits valid entries in the scatter table at +0x90 with sub_1402d1e70 under TLS tag 0x67.
 void TESObjectCELL::Visit(long long visitContext /* src: GUESS (low) */) {
     SKD_FN(1402c3060);
-    TagScope_1402c3060 tag(0x67);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_REF);  // src: GUESS (medium)
 
     // Recursive-style owner lock at +0x120: word[0] = owner thread id, word[1] = depth.
     unsigned* ownerLock = (unsigned*)&this->spinLock;  // src: GUESS (medium)
@@ -4870,8 +4745,7 @@ unsigned long long TESObjectCELL::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
 // Flag-driven object init/dispatch under a TLS tag scope (0x6A/0x65).
 long long TESObjectCELL::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high) */) {
     SKD_FN(1402c80e0);
-    unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium)
-    int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_1402c80e0 tag(tagSlot);  // src: GUESS (medium)
 
     this->TESForm::LoadGame((BGSLoadFormBuffer*)loadBuf);
@@ -4939,8 +4813,7 @@ long long TESObjectCELL::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high
 void TESObjectCELL::Revert(BGSLoadFormBuffer* record__p /* src: GUESS (medium) */) {
     SKD_FN(1402c8330);
     BGSLoadFormBuffer* record = record__p;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium) TLS block of this thread
-    TagScope_1402c8330 tag((unsigned*)&tls->memContext);  // src: GUESS (medium) scoped TLS tag guard
+    TagScope_1402c8330 tag((unsigned*)&tls_memContext);  // src: GUESS (medium) scoped TLS tag guard
 
     TESForm_Revert((char*)this);
     this->cellGameFlags = 0;
@@ -4968,7 +4841,7 @@ void TESObjectCELL::Revert(BGSLoadFormBuffer* record__p /* src: GUESS (medium) *
 //    virtual slots 0x58/0x50.
 void TESObjectCELL::UpdateSeenData(float* pos) {
     SKD_FN(1402c89c0);
-    TagScope_1402c89c0 guard(0x6a);
+    AutoMemContext guard(MC_GAME_CELL);
     if (*(char*)&this->cellFlags & 1) {
         float P[3];
         P[0] = pos[0];
@@ -5247,7 +5120,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
 // sub_1402cbf50: processes pending refs/handles, updates parent links, and syncs state under lock
 void TESObjectCELL::CreateLoadedData() {
     SKD_FN(1402cbf50);
-    TagScope_1402cbf50 tag(0x6A);
+    AutoMemContext tag(MC_GAME_CELL);
 
     if (!this->loadedData) {
         *(void**)&this->loadedData = new AllocObj();
@@ -5375,7 +5248,7 @@ TESObjectCELL* TESObjectCELL::DeletingDtor(unsigned int deleteFlags /* src: GUES
 unsigned TESObjectCELL::ClearRefCountedArrays() {
     SKD_FN(1402d6dc0);
     TESObjectCELL* self /* src: GUESS (medium) */ = this;
-    TagScope_1402d6dc0 g((unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8) + 0x768));
+    TagScope_1402d6dc0 g(&tls_memContext);
     unsigned long long lockState;  // src: GUESS (low)
     TESObjectCELL* current = self;  // src: GUESS (low)
     TESObjectCELL_Lock((char*)self);
@@ -5430,11 +5303,7 @@ unsigned TESObjectCELL::ClearRefCountedArrays() {
 // sub_1402d8ef0  name: TESObjectCELL::AddMovingRef  // src: LE_MAP (?AddMovingRef@TESObjectCELL@@QAE_NV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.8, gap 7.4)
 bool TESObjectCELL::AddMovingRef(int* lookupKey /* src: GUESS (low) */) {
     SKD_FN(1402d8ef0);
-    unsigned tlsSlot = g_tls_index;  // TLS index for this thread's slot table (src: GUESS (low))
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
-    int* tlsFlag = (int*)&tlsBase->memContext;  // thread-local flag, saved and restored below (src: GUESS (low))
-    int savedTlsFlag = *tlsFlag;  // src: GUESS (low)
-    *tlsFlag = 0x6A;
+    AutoMemContext tag(MC_GAME_CELL);
     TESObjectREFR* lookupResult = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)lookupKey, (char**)&lookupResult);
     TESObjectREFR* target = lookupResult;  // src: GUESS (low)
@@ -5449,7 +5318,6 @@ bool TESObjectCELL::AddMovingRef(int* lookupKey /* src: GUESS (low) */) {
     // drop the reference taken by the lookup; release the holder when the count hits zero
     if (target && (_InterlockedDecrement((volatile long*)&target->_refCount) & 0x3FF) == 0)
         static_cast<BSHandleRefObject&>(*target).DeleteThis();
-    *tlsFlag = savedTlsFlag;
     return result;
 }
 
@@ -5457,7 +5325,7 @@ bool TESObjectCELL::AddMovingRef(int* lookupKey /* src: GUESS (low) */) {
 // sub_1402d9010 -- under alloc tag 0x6a, remove first element equal to *key from the int array in the sub-object at +0x130
 void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
     SKD_FN(1402d9010);
-    TagScope_1402d9010 tg(0x6a);
+    AutoMemContext tg(MC_GAME_CELL);
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium) (lighting template sub-object, fields read by offset)
     if (lighting) {
         // element count at +0x128, int array pointer at +0x118
@@ -5489,7 +5357,7 @@ void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
 // sub_1402d9100: TLS-tagged lookup of an object via sub_14017ebe0, conditional list-node insert on float threshold, then refcount release.
 unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
     SKD_FN(1402d9100);
-    TagScope_1402d9100 tag;  // src: GUESS (medium) RAII TLS tag restore
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) RAII TLS tag restore
     TESObjectREFR* found = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)key, (char**)&found);
     TESObjectREFR* obj = found;  // src: GUESS (medium) resolved object
@@ -5525,7 +5393,7 @@ unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
         if (((prevRefs - 1) & 0x3FF) == 0)
             ((BSHandleRefObject*)&(((Struct_1402d9100_obj_2*)obj)->handleRef))->DeleteThis();
     }
-    return tag.old;
+    return tag.iOldMemContext;
 }
 
 // sub_1402da2e0  name: TESObjectCELL::UpdateAllDecals  // src: GUESS (confidence: medium) (builds UpdateAllDecalsRefFunctor and passes it to VisitLightingRefs, then destroys it)
@@ -5560,7 +5428,7 @@ void TESObjectCELL::VisitDecalRefs() {
 // sub_1402dac90: iterates cell map entries and dispatches vfunc +0x1A8 for entries with null +0x30
 void TESObjectCELL::AttachMultiBoundNodes() {
     SKD_FN(1402dac90);
-    TagScope_1402dac90 tag(0x6A);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium)
     NiNode* cell = TESObjectCELL_Get3D(this);  // src: GUESS (medium)
     if (!cell)
         return;

@@ -92,7 +92,7 @@ typedef void (*DelFn)(void*, int);
 static __forceinline void RemoveType(ExtraList* list, unsigned T, unsigned presByte) {
     WLock inner(list->lock);
     if (list->presence != 0 && (list->presence[presByte] & 1) != 0) {
-        TagScope tag(0x61);
+        AutoMemContext tag(MC_GAME_EXTRADATA);
         ExtraCache& c = h8_tlsExtraCache;
         ExtraNode* prev = 0;
         ExtraNode* n = list->head;
@@ -119,7 +119,7 @@ static __forceinline void RemoveType(ExtraList* list, unsigned T, unsigned presB
 
 extern "C" void sub_14015eb00(ExtraList* list, TESObjectREFR* ref) {
     WLock outer(list->lock);
-    TagScope outerTag(0x61);
+    AutoMemContext outerTag(MC_GAME_EXTRADATA);
     BSReadWriteLock_LockForRead(list->lock);
     ExtraNode* n = list->head;
     if (list->lock) BSReadWriteLock_UnlockForRead(list->lock);
@@ -138,7 +138,7 @@ extern "C" void sub_14015eb00(ExtraList* list, TESObjectREFR* ref) {
                 else
                     id = BSUntypedPointerHandle_16_10_hNull;
                 {
-                    TagScope tag(0x61);
+                    AutoMemContext tag(MC_GAME_EXTRADATA);
                     char* other = (char*)link;
                     WLock lk((char*)&((Struct_14015eb00_other_2*)other)->extraLock[0]);
                     Struct_14015eb00_arr* arr;

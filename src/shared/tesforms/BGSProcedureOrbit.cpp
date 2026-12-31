@@ -1,5 +1,6 @@
 // BGSProcedureOrbit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureOrbit.h
+#include "mem_context.h"
 #include "types/IAIWorldLocation.h"
 #include "polymorphic_object.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
@@ -168,14 +169,7 @@ extern "C" float DAT_1420b1898;
 extern "C" float DAT_1420b18b0;
 extern "C" char* DAT_1431e7768;
 extern "C" char DAT_143350988[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 struct RequestObject {  // a BSPathingRequest or a movement controller: counted at +8
     void** vtable;
@@ -207,7 +201,6 @@ struct PathFollower {
     Table* table;
 };
 
-const int kPathingMemory = 0x4E;
 
 // Whether a new round has to be planned: not while the last one is still being flown.
 __forceinline bool NeedsNewRound(Actor* actor, PathRequestRecord* state, Struct_140477f70* context) {
@@ -266,7 +259,7 @@ __forceinline float Smaller(float a, float b) { return _mm_cvtss_f32(_mm_min_ss(
 __forceinline float Larger(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b))); }
 
 void PlanRound(BGSProcedureOrbit* orbit, Struct_140477f70* context, Actor* actor, PathRequestRecord* state) {
-    MemoryTag tag(kPathingMemory);
+    AutoMemContext tag(MC_NM_PATH);
     BGSAIOperationsMeter_LogPathing(BGSAIOperationsMeter_pInstance);
     PathingRequestFlyOrbit* const memory = (PathingRequestFlyOrbit*)MemoryManager_Allocate_0b9f0(sizeof(PathingRequestFlyOrbit));
     PathingRequestFlyOrbit* const request = memory ? memory->Construct_1404f7310() : nullptr;
@@ -369,21 +362,6 @@ struct RefPtr {
                 ((PolymorphicObject*)p)->DeletingDtor(1);
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -652,7 +630,7 @@ void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */)
         }
     }
 
-    TagScope tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     char* paramBase = (char*)&((BGSProcedureBase*)this)->parameters;  // src: GUESS (low) base of a parameter table
     Struct_1404786a0_param1* param2 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 2, ((Struct_1404786a0_unk00*)ctx->actorSlot)->parameterContext);  // src: GUESS (medium) lookup type 2
     Struct_1404786a0_param1* param1 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 1, ((Struct_1404786a0_unk00*)ctx->actorSlot)->parameterContext);  // src: GUESS (medium) lookup type 1

@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 13: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "game_memory.h"
 #include "types/BSHandleRefObject.h"
 #include "ref_handle.h"
@@ -1086,12 +1087,6 @@ extern "C" char* DAT_14219e5d0;
 extern "C" long long DAT_1432441b8;
 namespace {
 
-struct TagScope {
-    unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-
 // Files that are wanted together; they are put into the queue at the end.
 struct QueuedFiles {
     const void* vtable = vtbl_1417f41d0;
@@ -1766,12 +1761,6 @@ extern "C" unsigned long long PlayerCharacter_GetNumberOfFollowers(void* self); 
 extern "C" bool PlayerCharacter_IsPlayerFollower(void* unused, TESObjectREFR* form);  // 140755560
 // 1415a743c
 namespace {
-
-struct TagScope_14072bb00 {
-    unsigned old;
-    __forceinline TagScope_14072bb00(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_14072bb00() { tls_memContext = old; }
-};
 
 struct RefPtr_14072bb00 {
     char* p;
@@ -3863,7 +3852,7 @@ bool AIProcess::SetCurrentWeapon(long long* weaponEntry /* src: GUESS (high) */,
     InventoryEntryData* const entry = (InventoryEntryData*)weaponEntry;
     const bool isPlayer = g_pPlayer && g_pPlayer->currentProcess == this;
     if (!this->middleHigh) return false;
-    TagScope tag(0x71);
+    AutoMemContext tag(MC_AI_MIDDLEHIGH);
     if (EntryOf(this, isLeftHand) != entry) ChangeWeapon(this, entry, isLeftHand, isPlayer);
     SetModel(this, model, isPlayer);
     return true;
@@ -4060,9 +4049,7 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
         char* prop = (char*)&static_cast<IAnimationGraphManagerHolder&>(*knockedActor);
         if (((IAnimationGraphManagerHolder*)prop)->GetAnimationGraphManagerImpl(&animGraphRef.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_140723ff0_v6* animGraphMgr = (Struct_140723ff0_v6*)animGraphRef.p;  // src: GUESS (confidence: medium)
-            unsigned* tlsSlot = &tls_memContext;
-            unsigned oldTag = *tlsSlot;
-            *tlsSlot = 0x3a;
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);
 
             {
                 SpinLockGuard lockGuard(&animGraphMgr->lock);
@@ -4080,7 +4067,6 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
                 }
             }
 
-            *tlsSlot = oldTag;
         }
     }
 
@@ -4670,7 +4656,7 @@ void AIProcess::UpdateMountDismountTimer(Actor* actor /* src: GUESS (high) (pass
 // sub_14072bb00: AIProcess package step & state dispatcher
 void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
     SKD_FN(14072bb00);
-    TagScope_14072bb00 tagScope(0x71);
+    AutoMemContext tagScope(MC_AI_MIDDLEHIGH);
 
     if (!actor)
         return;

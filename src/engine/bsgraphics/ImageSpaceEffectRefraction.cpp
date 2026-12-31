@@ -1,5 +1,6 @@
 // ImageSpaceEffectRefraction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectRefraction.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "types/Struct_14153d860.h"
@@ -15,7 +16,6 @@ extern "C" char DAT_141b4a7b0[];
 extern "C" unsigned long long sub_1415550a0(char* a);
 extern "C" void ImageSpaceTexture_ClearTexture(char* handle);  // 1415550d0
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
 extern "C" void* crt_NiMalloc(long long);  // 140eac790
 #include <stdint.h>
@@ -174,20 +174,19 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
         ownerBase->isActive = 1;
         int altCount = ownerBase->altCount;  // src: GUESS (low)
         int bufCount = ownerBase->vertexRegisterCount - 1;  // src: GUESS (low)
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tlsTag;  // src: GUESS (medium)
-        *tlsTag = 0x21;
-        MMFree(target->vertexConstantGroup);
-        MMFree(target->pixelConstantGroup);
-        if (bufCount > 0) {
-            target->vertexConstantGroup = new Cell[4 * bufCount];
-            target->vertexConstantGroupSize = bufCount;
+        {
+            AutoMemContext tag(MC_RENDER_IMAGESPACE);
+            MMFree(target->vertexConstantGroup);
+            MMFree(target->pixelConstantGroup);
+            if (bufCount > 0) {
+                target->vertexConstantGroup = new Cell[4 * bufCount];
+                target->vertexConstantGroupSize = bufCount;
+            }
+            if (altCount > 0) {
+                target->pixelConstantGroup = new Cell[4 * altCount];
+                target->pixelConstantGroupSize = altCount;
+            }
         }
-        if (altCount > 0) {
-            target->pixelConstantGroup = new Cell[4 * altCount];
-            target->pixelConstantGroupSize = altCount;
-        }
-        *tlsTag = savedTag;
         Struct_14153d860* paramSlot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
         if (this->effectParams.freeIdx) {
             if (!paramSlot->unk00)

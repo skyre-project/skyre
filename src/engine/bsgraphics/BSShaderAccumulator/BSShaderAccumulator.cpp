@@ -1,5 +1,6 @@
 // BSShaderAccumulator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderAccumulator.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/NiObject.h"
@@ -314,8 +315,8 @@ struct FadeNodeMap {  // NiTPointerMap
 struct AllocTagScope {
     ModuleTlsBlock* block;
     unsigned saved;
-    __forceinline explicit AllocTagScope(unsigned tag) : block(((ModuleTlsBlock**)__readgsqword(0x58))[_tls_index]), saved(block->memContext) { block->memContext = tag; }
-    __forceinline ~AllocTagScope() { block->memContext = saved; }
+    __forceinline explicit AllocTagScope(unsigned tag) : block(((ModuleTlsBlock**)__readgsqword(0x58))[_tls_index]), saved(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~AllocTagScope() { tls_memContext = saved; }
 };
 
 __forceinline void* Allocate(size_t bytes) {

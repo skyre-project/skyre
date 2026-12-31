@@ -1,6 +1,8 @@
 // bhkWorld: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWorld.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkWorld.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "ref_release.h"
 #include "types/BGSAcousticSpaceListener.h"
 #include "types/hkpMotion.h"
@@ -150,7 +152,6 @@ struct Struct_14104ac30_v18 {
 static_assert(sizeof(Struct_14104ac30_v18) == 0x3E8, "Struct_14104ac30_v18 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" bool ReturnFalse_824e0();  // 1410824e0
@@ -219,18 +220,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity* obj, int mode /* src: GUESS (low) */, int flag /* src: GUESS (low) */);  // 140b56fd0
 extern "C" void hkpWorld_updateCollisionFilterOnPhantom(hkpWorld* self, long long* object /* src: GUESS (low) */, int add /* src: GUESS (low) */);  // 140b57710
 namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    explicit TagScope(int tagValue /* src: GUESS (medium) */) {
-        slot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = tagValue;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-namespace {
 // Struct_14104f0a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104f0a0_self {
     unsigned char _pad_0[0xC6EC];
@@ -243,14 +232,6 @@ static_assert(sizeof(Struct_14104f0a0_self) == 0xC6F8, "Struct_14104f0a0_self la
 extern "C" void hkpWorld_addConstraint(void*, void*);  // 140b55940
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 namespace {
-struct TagScope_14104f0a0 {
-    unsigned old;
-    TagScope_14104f0a0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_14104f0a0() { tls_memContext = old; }
-};
 struct Ctx {
     char pad[0x430];
     char* lockBase;
@@ -296,8 +277,7 @@ struct Owner {
 // a2 bit0 suppresses the final per-frame listener pass.
 unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
     SKD_FN(14104ac30);
-    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium) (restored on exit)
-    tls_memContext = 0x30;
+    AutoMemContext tag(MC_HAVOK_WORLD);
     gbInUpdate = 1;
     unsigned char stepped = 0;  // src: GUESS (medium) (set once a step ran)
     g_bhkWorld_float_2 = 0;
@@ -506,17 +486,10 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
     if (this->pendingRemoveEntityCount)
         this->RemoveBatchedEntitiesPartial();
     gbInUpdate = 0;
-    tls_memContext = savedTlsTag;
     return (unsigned int)(unsigned char)(stepped);
 }
 
 namespace {
-
-struct MemoryTag {
-    unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~MemoryTag() { tls_memContext = old; }
-};
 
 __forceinline bhkRigidBodyT* AsBodyWithPlace(NiObject* body) {
     struct Type {  // NiRTTI
@@ -623,7 +596,7 @@ struct Visit {  // for every collision object below the root
 // locals: src: GUESS (confidence: high) (named from their use)
 unsigned int bhkWorld::InitHavok(NiAVObject* sceneObject /* src: COMMONLIB */, NiAVObject* root /* src: COMMONLIB */) {
     SKD_FN(14104c3f0);
-    const MemoryTag tag(0x33);
+    const AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     if (!sceneObject || !root) return false;
     const unsigned kHasHavok = 1 << 1;  // src: COMMONLIB (BSXFlags)
     const Struct_1404059c0* const flags = (const Struct_1404059c0*)NiObjectNET_GetTypedExtraData(root);  // BSXFlags
@@ -659,7 +632,7 @@ unsigned int bhkWorld::InitHavok(NiAVObject* sceneObject /* src: COMMONLIB */, N
 void bhkWorld::UpdateCollisionFilter(bhkRefObject* refObject /* src: GUESS (high) */) {
     SKD_FN(14104fb60);
     bhkSerializable* self = (bhkSerializable*)this;
-    TagScope tag(0x30);
+    AutoMemContext tag(MC_HAVOK_WORLD);
     ahkpWorld* world = self->GetWorld2();  // src: GUESS (medium) world from self
     hkpEntity* target = (hkpEntity*)*(char**)&refObject->referencedObject;  // src: GUESS (medium) raw object behind refObject
     if (world && target && (&target->collidable)) {
@@ -691,7 +664,7 @@ void bhkWorld::UpdateCollisionFilter(bhkRefObject* refObject /* src: GUESS (high
 void bhkWorld::AddBatchedConstraints() {
     SKD_FN(14104f0a0);
     Owner* self = (Owner*)this;
-    TagScope_14104f0a0 tag(0x32);  // src: GUESS (medium) (scopes the alloc tag for the flush)
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) (scopes the alloc tag for the flush)
     unsigned& count = ((Struct_14104f0a0_self*)self)->pendingConstraintCount;  // src: GUESS (medium) (pending entry count)
     if (count && ((Struct_14104f0a0_self*)self)->pendingAddEntityCount == 0) {
         if (count >= 200) count = 200;

@@ -1,5 +1,7 @@
 // NightEyeEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NightEyeEffect.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MagicItem.h"
 #include "types/Actor.h"
 #include "types/ValueModifierEffect.h"
@@ -19,19 +21,6 @@ extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 extern "C" char vtbl_1418f98e0[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope() {
-        slot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
-        old = *slot;
-        *slot = 0x5F;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1405d8b30  name: NightEyeEffect::NightEyeEffect  // src: FO4_PDB (NightEyeEffect::NightEyeEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
 // sub_1405d8b30: NightEyeEffect constructor (base ctor call, set vptr, return this)
 NightEyeEffect* NightEyeEffect::Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
@@ -83,7 +72,7 @@ NightEyeEffect* NightEyeEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 // static
 ValueModifierEffect* NightEyeEffect::Instantiate_1405d8b60(Actor* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, Struct_1405baa30* initArg2 /* src: GUESS (low) */) {
     SKD_FN(1405d8b60);
-    TagScope tg;  // src: GUESS (low)
+    AutoMemContext tg(MC_GAME_EFFECTS);  // src: GUESS (low)
     NightEyeEffect* result;  // src: GUESS (high)
     NightEyeEffect* obj = (NightEyeEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
     if (obj) {

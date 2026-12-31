@@ -1,5 +1,6 @@
 // bhkObstacleRemovalListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkObstacleRemovalListener.h
+#include "mem_context.h"
 #include "types/hkpWorldObject.h"
 #include "types/NiRefObject.h"
 #include "types/NavMeshObstacleManager.h"
@@ -49,7 +50,6 @@ struct Struct_1404d1360_inner {
 };
 static_assert(sizeof(Struct_1404d1360_inner) == 0x18, "Struct_1404d1360_inner layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1421a05a8;
 extern "C" char* DAT_1431df208;
 extern "C" char DAT_1431ecc80[];
@@ -60,16 +60,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 // BSReadWriteLock::UnlockForWrite
 namespace {
-
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct LockScope {
     char* lock;  // src: GUESS (medium)
@@ -118,7 +108,7 @@ void bhkObstacleRemovalListener::entityRemovedCallback(char* keyHolder__p /* src
         return;
 
     NavMeshObstacleManager* mgr = (NavMeshObstacleManager*)NavMeshObstacleManager_pInstance;  // src: GUESS (medium)
-    TagScope tag(0x4F);  // tag the allocations made while the table is walked
+    AutoMemContext tag(MC_NM_OBSTACLE);  // tag the allocations made while the table is walked
     LockScope lock(UpdateLock);
 
     Struct_1404d1360_held* held = nullptr;  // src: GUESS (medium)

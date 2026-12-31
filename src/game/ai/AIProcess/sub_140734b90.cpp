@@ -3,6 +3,7 @@
 // TLS tag 0x3a and the collection's lock (+0xa0, acquired by sub_1401b4d80) feed each stored 8-byte item (inline
 // or heap storage selected by the sign of the capacity word at +0x40, count at +0x50) to sub_140555fd0(p2, item)
 // until one returns != 1; then release the lock and the collection ref (lock xadd; destroy via vtbl[0](1)).
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
@@ -48,8 +49,7 @@ extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self /* src: GUESS (
     char found = VF_(char (*)(void*, void*), self, 0x10)(self, &collectionRef.p);  // src: GUESS (medium)
     Struct_140734b90_collection* collection = (Struct_140734b90_collection*)collectionRef.p;  // src: GUESS (medium)
     if (found != 0) {
-        unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x3a;  // TLS tag held while walking the items
+        AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         unsigned* collectionLock = (unsigned*)((long long*)collection + 0x14);  // src: GUESS (medium)
         BSRecursiveLock_Lock(collectionLock, 0);
         int rc = 1;
@@ -73,6 +73,5 @@ extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self /* src: GUESS (
                 _InterlockedDecrement((long*)&collection->lockCount);
             }
         }
-        tls_memContext = savedTlsTag;
     }
 }

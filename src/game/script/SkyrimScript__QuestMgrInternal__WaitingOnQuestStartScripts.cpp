@@ -1,5 +1,6 @@
 // SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts.h
+#include "mem_context.h"
 #include "types/SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -80,7 +81,6 @@ struct Variant {
 };
 }
 extern "C" char* DAT_1432590b0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" char TESQuest_SetStage(char* self, unsigned short stageID);  // 1403d0dc0
 extern "C" bool GameScript_QuestCallbackMgr_WaitForQuestStage(char* self, unsigned int key, unsigned int a3, unsigned int a4, void* a5);  // 1409c6480
@@ -136,17 +136,6 @@ struct RefPtr {
     }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct ScopedVariant {
     Variant v;
     __forceinline ScopedVariant(bool b) {
@@ -199,7 +188,7 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
                     bool found = SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks((char*)map, &key, &item.p);
                     volatile Struct_1409c83f0_p* p = (Struct_1409c83f0_p*)item.p;
                     if (found && p) {
-                        TagScope tag(0x14);
+                        AutoMemContext tag(MC_VM_SYSTEM);
                         RemoveEntryByValue((char*)p, stageId, latentId);
                         if (*(unsigned int*)&p->capacity == *(unsigned int*)&p->freeCount) {
                             BSTHashMap_Erase_cc6d0((char*)map, &key);

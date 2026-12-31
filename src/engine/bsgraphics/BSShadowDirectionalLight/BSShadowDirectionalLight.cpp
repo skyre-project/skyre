@@ -343,7 +343,7 @@ struct Light : LightVt {
     int g5b4;
     __forceinline Light(unsigned count) {
         g5b4 = 1;
-        TagScope tag(0x1d);
+        AutoMemContext tag(MC_RENDER_SHADOWS);
         if (g_BSShadowDirectionalLight_ctor_float < 0.0f) {
             float t = fSunUpdateThreshold_Display;
             t = t > 0.0f ? t : 0.0f;

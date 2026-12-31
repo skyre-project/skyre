@@ -1,5 +1,7 @@
 // name: SkyrimScript::AnimCallbackMgr::AddEvent  // src: GUESS (confidence: high) (finds or makes the CallbackList for reference and event, then CallbackList::AddEvent; Papyrus RegisterForAnimationEvent uses it)
 // sub_1409af400: refcounted lookup/cache fetch with TLS re-entry guard, then dispatch to sub_1409b1300.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1409af0d0.h"
 #include "types/MemoryManager.h"
@@ -66,9 +68,7 @@ extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, un
         Opaque_1409af400_createdOut* createdOut /* src: GUESS (low) */ = nullptr;
         if (!innerOk || !cached) {
             // Save and set the per-thread slot so re-entry is detected.
-            int* threadSlot /* src: GUESS (medium) */ = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-            int savedSlot /* src: GUESS (medium) */ = *threadSlot;
-            *threadSlot = 0x14;
+            AutoMemContext tag(MC_VM_SYSTEM);
             Opaque_1409af400_createdOut* newObj /* src: GUESS (medium) */ = (Opaque_1409af400_createdOut*)MemoryManager::Instance().Allocate(0x70, 0, false);
             createdOut = newObj;
             if (newObj)
@@ -91,7 +91,6 @@ extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, un
                 }
             }
             BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(&entry->callbackListBody, keyTail, &cached, &createdOut);
-            *threadSlot = savedSlot;
         }
         SkyrimScript_Internal_CallbackList_AddEvent((SkyrimScript__Internal__CallbackList*)current, dispatchArg);
         if (current) {

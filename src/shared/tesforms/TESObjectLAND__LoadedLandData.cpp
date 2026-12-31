@@ -1,5 +1,6 @@
 // TESObjectLAND__LoadedLandData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLAND__LoadedLandData.h
+#include "mem_context.h"
 #include "types/TESObjectLAND__LoadedLandData.h"
 #include "types/BSTextureSet.h"
 #include "types/MemoryManager.h"
@@ -77,13 +78,7 @@ extern "C" const char* DAT_14207b810;
 extern "C" const char* DAT_14207b828;
 extern "C" float DAT_14207b868;
 extern "C" char DAT_14181fe60[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 __forceinline void* mmAlloc(unsigned long long size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
@@ -146,7 +141,7 @@ static_assert(sizeof(Struct_1402b3ce0_p) == 0xC, "Struct_1402b3ce0_p layout");
 // static
 void TESObjectLAND__LoadedLandData::InitSDM() {
     SKD_FN(1402b3ce0);
-    TagScope guard(0x6c);  // src: GUESS (medium) RAII restore of the alloc tag
+    AutoMemContext guard(MC_GAME_TERRAIN);  // src: GUESS (medium) RAII restore of the alloc tag
     if (pDefText)
         return;
 
@@ -293,8 +288,7 @@ void TESObjectLAND__LoadedLandData::InitSDM() {
 // static
 void TESObjectLAND__LoadedLandData::Release(Struct_1402b4ad0* record) {
     SKD_FN(1402b4ad0);
-    unsigned previousTag = tls_memContext;
-    tls_memContext = kCellDataTag;
+    AutoMemContext tag(MC_GAME_TERRAIN);
     if (record) {
         spinlock::Lock(&g_TESObjectLAND_GetPooledLoadedData_data);
         if (g_TESObjectLAND_LoadedLandData_count + g_TESObjectLAND_LoadedLandData_count_2 < kMaxRecords)
@@ -304,5 +298,4 @@ void TESObjectLAND__LoadedLandData::Release(Struct_1402b4ad0* record) {
         --g_TESObjectLAND_LoadedLandData_count_2;
         spinlock::Unlock(&g_TESObjectLAND_GetPooledLoadedData_data);
     }
-    tls_memContext = previousTag;
 }

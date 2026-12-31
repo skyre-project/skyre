@@ -1,8 +1,9 @@
 // BSScript__ParentTypeCheck: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ParentTypeCheck.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__ParentTypeCheck.h"
 #include "types/Struct_141492010.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -70,17 +71,13 @@ long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (med
         guard.p = (char*)refHeld;
     }
     if (!BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->linker, func, refHeld, 0)) {
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        int* errState = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
-        int prevState = *errState;  // src: GUESS (medium)
-        *errState = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
         const char* parentName = (const char*)refHeld->unk08;  // src: GUESS (medium)
         const char* childName = *(const char**)(((char*)ctx->entryB) + 8);  // src: GUESS (medium)
         const char** funcNamePtr = (const char**)(*(const char* (**)(char*))(*(char**)func + 8))(func);  // src: GUESS (medium)
         crt_sprintf_s_18990(errorMsg, 0x400, "Error: Overridden function \"%s\" in object \"%s\" does not have the same signature as in parent object \"%s\".", *funcNamePtr, childName, parentName);
         BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linker->unk10, errorMsg, 2);
         ctx->hasError = 1;
-        *errState = prevState;
     }
     return 1;
 }

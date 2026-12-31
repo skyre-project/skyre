@@ -1,5 +1,6 @@
 // name: TESObjectWEAP::Data::Data_FromRecordB  // src: GUESS (confidence: medium) (as sub_140288a60, from the other file layout: weapon data record, rare-data block only when a value differs from the defaults)
 // Reconstruct sub_140288c30: copy alternate-layout fields and lazily allocate +0x00 sub-struct (0x1C bytes).
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -103,15 +104,6 @@ extern "C" float DAT_14207b168;
 extern "C" float DAT_1431a56a4;
 extern "C" uint8_t DAT_14207b170;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}  // namespace
 
 extern "C" char* sub_140288c30(Struct_140288c30_self* self /* src: GUESS (medium) */, const Struct_140288c30_src* src /* src: GUESS (medium) */) {
     Struct_140288c30_sub* sub = (Struct_140288c30_sub*)self->rangedData;  // src: GUESS (medium) lazily allocated +0x00 sub-struct
@@ -127,7 +119,7 @@ extern "C" char* sub_140288c30(Struct_140288c30_self* self /* src: GUESS (medium
         g_TESFile_LoadDNAMData_float_5 != *(const float*)((const char*)src + 0x4c) ||
         (const uint8_t)src->unk22 != g_BGSProjectile_GetPreCloneCount_flag) {
         {
-            TagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             self->rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);  // src: GUESS (low)
         }
         sub = (Struct_140288c30_sub*)self->rangedData;

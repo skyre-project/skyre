@@ -1,9 +1,9 @@
 // name: bhkConstraintManager::GetInfo  // src: GUESS (confidence: medium) (makes the construction info of a constraint for its type)
 // sub_1410cf960: constraint-cinfo factory: allocate a 0x28-byte cinfo object (under alloc tag 0x32) for constraint type a1 and set its vtable.
+#include "mem_context.h"
 #include <stddef.h>
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a7db48[];
 extern "C" char vtbl_141941550[];
 extern "C" char vtbl_141a82c08[];
@@ -17,14 +17,6 @@ extern "C" char vtbl_141a900f8[];
 extern "C" char vtbl_141a85b00[];
 
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 
 template <char* VT>
 struct Cinfo {
@@ -48,7 +40,7 @@ struct Cinfo {
 }
 
 extern "C" void* sub_1410cf960(int cinfoType /* src: GUESS (medium) */) {
-    TagScope tag(0x32);
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
     switch (cinfoType) {
     case 0: return new Cinfo<vtbl_141a7db48>();
     case 1: return new Cinfo<vtbl_141941550>();

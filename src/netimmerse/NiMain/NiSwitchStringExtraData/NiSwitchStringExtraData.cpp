@@ -1,5 +1,6 @@
 // NiSwitchStringExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSwitchStringExtraData.h
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -12,7 +13,6 @@
 #include <windows.h>
 #include "types/NiCloningProcess.h"
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -27,22 +27,11 @@ struct Struct_140f16660_dst {
 };
 static_assert(sizeof(Struct_140f16660_dst) == 0x30, "Struct_140f16660_dst layout");
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void* vtbl_141a4e950[];
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src /* src: GUESS (low) */, char* dst /* src: GUESS (low) */, NiCloningProcess* aw3 /* src: GUESS (low) */);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self /* src: GUESS (low) */);  // 140ef9a70
 namespace {
-
-struct TagScope {
-    unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = prev;
-    }
-};
 
 struct NiSwitchStringExtraData_140f16660 {
     void** vftable;  // src: GUESS (medium)
@@ -92,7 +81,7 @@ struct TagGuard {
 NiObject* NiSwitchStringExtraData::CreateClone(void* cloningProcess__p /* src: GUESS (medium) */) {
     SKD_FN(140f16660);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)cloningProcess__p;
-    TagScope scope(0x3E);  // scoped TLS alloc tag for the clone allocations  // src: GUESS (medium)
+    AutoMemContext scope(MC_GB_EXTRADATA);  // scoped TLS alloc tag for the clone allocations  // src: GUESS (medium)
     NiSwitchStringExtraData_140f16660* clone = new NiSwitchStringExtraData_140f16660();  // src: GUESS (high)
     Struct_140f16660_dst* dst = (Struct_140f16660_dst*)clone;  // src: GUESS (high)
     NiExtraData_CopyMembers((char*)this, (char*)dst, cloningProcess);
@@ -294,8 +283,7 @@ NiSwitchStringExtraData* NiSwitchStringExtraData::DeletingDtor(unsigned int dele
 // static
 NiSwitchStringExtraData* NiSwitchStringExtraData::CreateObject_140f16bb0() {
     SKD_FN(140f16bb0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);
-    unsigned* tag = &tls->memContext;
+    unsigned* tag = &tls_memContext;
     TagGuard g(tag);
     NiSwitchStringExtraData* p = (NiSwitchStringExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (p) {

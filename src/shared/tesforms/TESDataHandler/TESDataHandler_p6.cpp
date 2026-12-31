@@ -281,7 +281,7 @@ void LoadGameSetting(TESFile* file) {
     constexpr unsigned kEditorId = 0x44494445;  // 'EDID'
     constexpr int kReadSetting = 0xA;  // slot
     typedef void (*ReadSetting)(GameSettingCollection* settings, TESFile* file, const char* name);
-    const game::AllocationTag tag(0x66);
+    const AutoMemContext tag(MC_GAME_SETTINGS);
     if (file->GetCurrentSubRecordType() != kEditorId)
         return;
     auto* name = (char*)_alloca(file->actualChunkSize);
@@ -312,7 +312,7 @@ __forceinline TESObjectCELL* AddCell(TESDataHandler* handler, TESObjectCELL* cel
 }
 
 __forceinline void LoadCell(TESDataHandler* handler, TESFile* file, TESObjectCELL* cell) {
-    const game::AllocationTag tag(0x6A);
+    const AutoMemContext tag(MC_GAME_CELL);
     const bool isNew = !cell;
     if (isNew) {
         auto* memory = AllocateFor<TESObjectCELL>();
@@ -401,7 +401,7 @@ __forceinline void PlaceReference(TESFile* file, TESObjectREFR* reference, bool 
 }
 
 __forceinline void LoadReference(TESDataHandler* handler, TESFile* file, TESObjectREFR* reference, unsigned char type) {
-    const game::AllocationTag tag(0x67);
+    const AutoMemContext tag(MC_GAME_REF);
     bool isNewInCell = true;
     if (reference) {
         _InterlockedIncrement((volatile long*)&reference->_refCount);
@@ -425,7 +425,7 @@ __forceinline void LoadReference(TESDataHandler* handler, TESFile* file, TESObje
 }
 
 __forceinline void LoadWorldSpace(TESDataHandler* handler, TESFile* file, TESWorldSpace* world) {
-    const game::AllocationTag tag(0x6A);
+    const AutoMemContext tag(MC_GAME_CELL);
     if (world) {
         TESDataHandler::LoadForm(world, file);
     } else {
@@ -441,7 +441,7 @@ __forceinline void LoadWorldSpace(TESDataHandler* handler, TESFile* file, TESWor
 __forceinline void LoadLand(TESFile* file) {
     if (!pLastLoadedCell)
         return;
-    const game::AllocationTag tag(0x6C);
+    const AutoMemContext tag(MC_GAME_TERRAIN);
     TESObjectLAND* land = pLastLoadedCell->GetLand();
     if (!land) {
         auto* memory = AllocateFor<TESObjectLAND>();
@@ -473,7 +473,7 @@ __forceinline void AddToItsCell(NavMesh* mesh) {
 }
 
 __forceinline void LoadNavMesh(TESFile* file, TESForm* form) {
-    const game::AllocationTag tag(0x4C);
+    const AutoMemContext tag(MC_NM_DATA);
     if ((int)file->currentform.flags < 0)
         return;
     if (form) {
@@ -488,7 +488,7 @@ __forceinline void LoadNavMesh(TESFile* file, TESForm* form) {
 }
 
 __forceinline void LoadTopic(TESDataHandler* handler, TESFile* file, TESForm* form) {
-    const game::AllocationTag tag(0x75);
+    const AutoMemContext tag(MC_AI_DIALOGUE);
     if (form) {
         TESDataHandler::LoadForm(form, file);
         return;
@@ -506,7 +506,7 @@ __forceinline void LoadTopic(TESDataHandler* handler, TESFile* file, TESForm* fo
 }
 
 __forceinline bool LoadTopicInfo(TESFile* file, TESTopicInfo* info) {
-    const game::AllocationTag tag(0x68);
+    const AutoMemContext tag(MC_GAME_ACTOR);
     if (!info) {
         auto* memory = AllocateFor<TESTopicInfo>();
         info = memory ? memory->Construct() : nullptr;
@@ -524,7 +524,7 @@ __forceinline bool LoadByType(TESDataHandler* handler, TESFile* file, unsigned t
         LoadGameSetting(file);
         return true;
     case FormType::kNavigation: {
-        const game::AllocationTag tag(0x4D);
+        const AutoMemContext tag(MC_NM_METADATA);
         if (!form)
             form = g_tes->GetNavMeshInfoMap();
         TESDataHandler::LoadForm(form, file);
@@ -615,7 +615,6 @@ extern "C" volatile long DAT_14332dedc;
 extern "C" unsigned int _tls_index;
 namespace compile_files {
 
-const unsigned int kTag = 100;  // of the memory
 const unsigned int kFirstFreeID = 0xff000800;  // for forms that the game makes itself
 
 typedef clib::BSSimpleList<TESFile*> FileList;  // a node of the list, and the list itself is the first one
@@ -688,7 +687,7 @@ __forceinline void LoadForms(TESDataHandler* self, const FileList* files) {
 // Cells, world spaces and topics become the current ones, which the records after them refer to. Returns whether the record was used.
 bool TESDataHandler::ConstructObject(TESFile* file, bool onlyGameForms, TESForm* form, bool allowsNoCell) {
     SKD_FN(1401c1050);
-    const game::AllocationTag tag(0x65);
+    const AutoMemContext tag(MC_GAME_FORMS);
     const LoadingFlag loading;
     const unsigned type = file->TESFile::GetTESForm();
     UpdateSettingsState(this, type);
@@ -721,7 +720,7 @@ bool TESDataHandler::CompileFiles(char flag /* src: LE_MAP: bool */) {
     SKD_FN(1401bec90);
     using namespace compile_files;
     const bool isReload = flag != 0;
-    const game::AllocationTag tag(kTag);
+    const AutoMemContext tag(MC_GAME_MASTERFILE);
     const LoadingScope loading;
     TES_ClearAllCells(g_tes, 0, 0);
     if (!isReload) g_tes->worldSpace = nullptr;

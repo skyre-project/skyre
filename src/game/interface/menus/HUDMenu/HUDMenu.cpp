@@ -1,5 +1,7 @@
 // HUDMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HUDMenu.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/HUDObject.h"
 #include "types/MemoryManager.h"
 #include "types/UIMessageQueue.h"
@@ -110,7 +112,6 @@ extern char vtbl_1419768f0[];
 extern char vtbl_141976920[];
 extern char vtbl_141976950[];
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern char* DAT_14331f570;
 extern char* DAT_14369b060;
@@ -213,14 +214,6 @@ extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
 extern "C" unsigned DAT_1432566c4;
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
-struct TagScope_1409359b0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1409359b0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_1409359b0() { *slot = old; }
-};
-}
-namespace {
 // Struct_140934e20_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140934e20_container {
     unsigned char _pad_0[0x40];
@@ -259,8 +252,7 @@ HUDMenu* HUDMenu::Construct() {
     this->root.type = 0;
     this->wasSwimming = 0;
 
-    unsigned oldTag1 = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x46;
+    AutoMemContext contextScope(MC_UI_SYSTEM);
 
     IOManager_Pause(pIOManager);
 
@@ -445,8 +437,7 @@ HUDMenu* HUDMenu::Construct() {
         uiLastLocations = nullptr;
         FloatingQuestMarker_Init(item10);
 
-        unsigned oldTag2 = tls_memContext;  // src: GUESS (medium)
-        tls_memContext = 0x46;
+        AutoMemContext tag(MC_UI_SYSTEM);
 
         HUDData* msg = ((UIMessageQueue*)g_pUIMessageQueue)->CreateUIMessageData((void**)&((InterfaceStrings*)g_pInterfaceStrings)->hudData.data);  // src: GUESS (medium)
         if (msg) {
@@ -454,7 +445,6 @@ HUDMenu* HUDMenu::Construct() {
             ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage((char*)&((InterfaceStrings*)g_pInterfaceStrings)->hudMenu.data, 0, msg);
         }
 
-        tls_memContext = oldTag2;
     }
 
     this->menuFlags = 0x18902;
@@ -463,7 +453,6 @@ HUDMenu* HUDMenu::Construct() {
     sub_14093c990(g_Main_ctor_ptr + 0x98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
     IOManager_Resume(pIOManager);
 
-    tls_memContext = oldTag1;
     return this;
 }
 
@@ -599,7 +588,7 @@ BSEventNotifyControl HUDMenu::ProcessEvent() {
 // static
 void HUDMenu::ShowLocationName(const char* text /* src: GUESS (medium) */) {
     SKD_FN(1409359b0);
-    TagScope_1409359b0 tag((unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768), 0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     unsigned id = 0;  // src: GUESS (medium)
     // hash of the message text, used as the dedup key
     BSCRC32_GenerateCRC_e2240(&id, text, 0);

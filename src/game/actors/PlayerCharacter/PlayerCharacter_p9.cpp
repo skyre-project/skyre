@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include "mem_context.h"
 #include "types/BGSEntryPointFunctionData.h"
 #include "polymorphic_object.h"
 #include "types/NiCamera.h"
@@ -2272,7 +2273,7 @@ __int64 PlayerCharacter::RemoveQuestObjectives(__int64 key /* src: GUESS (medium
 unsigned PlayerCharacter::RefreshQuestTargets() {
     SKD_FN(14074afa0);
     unsigned oldTag = tls_memContext;
-    tls_memContext = 0x69;
+    tls_memContext = MC_GAME_PLAYER;
     Opaque_14074afa0_guard* guard = 0;
     ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&this->questTargetsLock);
 

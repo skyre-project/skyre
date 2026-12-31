@@ -1,6 +1,7 @@
 // Explosion: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Explosion.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Explosion.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/ActorCause.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -34,7 +35,6 @@ struct Struct_1407e53d0_sub {
 };
 static_assert(sizeof(Struct_1407e53d0_sub) == 0x18, "Struct_1407e53d0_sub layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420df648[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -43,20 +43,6 @@ extern "C" NonActorMagicCaster* NonActorMagicCaster_ctor_d8d90(NonActorMagicCast
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned int n, int);  // 140637e70
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        slot = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct SubObj68 {
     char pad[0x68];
@@ -77,7 +63,7 @@ struct SubObj68 {
 // sub_1407e53d0: loads/deserializes projectile state from stream (tag 0x60)
 void Explosion::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1407e53d0);
-    TagScope tag(0x60);
+    AutoMemContext tag(MC_GAME_EXPLOSION);
 
     this->TESObjectREFR::LoadGame(buf);
     BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->age, 4, 4);

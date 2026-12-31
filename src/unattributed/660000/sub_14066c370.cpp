@@ -1,5 +1,6 @@
 // name: BSDeferredRefQueue::FlushPendingReleases  // src: GUESS (confidence: medium) (drains two queues under spinlock, decrements refcounts and frees entries at zero via vtable slot 8)
 // sub_14066c370: drains and clears the two scatter tables at 0x1420b64f8 and 0x1420b6528 under BSSpinLock 0x143242660
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,7 +16,6 @@ struct Struct_14066c370_vtable {
 static_assert(sizeof(Struct_14066c370_vtable) == 0x10, "Struct_14066c370_vtable layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1420b64f8[];
 extern "C" unsigned int DAT_1420b64fc;
@@ -36,16 +36,6 @@ extern "C" void EmptyFunction_6cc40();  // 14066cc40
 extern "C" void BSJobs_JobList_AddJob(char** self, void* a, void* b);  // 140ebb070
 
 namespace {
-
-struct TagScope {
-    unsigned int oldTag;
-    __forceinline TagScope(unsigned int tag) : oldTag(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
 
 struct RefObj {
     Struct_14066c370_vtable* vtable;
@@ -109,7 +99,7 @@ extern "C" void sub_14066c370(char** owner /* src: GUESS (medium) */) {
     if ((g_StaticInit_TaskQueueMap512_int - g_StaticInit_TaskQueueMap512_int_2) + (g_StaticInit_TaskQueueMap64_int - g_StaticInit_TaskQueueMap64_int_2) == 0)
         return;
 
-    TagScope tagScope(0x6A);
+    AutoMemContext tagScope(MC_GAME_CELL);
     SpinLockGuard lockGuard(&g_TaskQueueInterface_QueueCellTransformChildTask_data_2);
 
     char*** visitor = &owner;  // src: GUESS (medium) passed to table visitor

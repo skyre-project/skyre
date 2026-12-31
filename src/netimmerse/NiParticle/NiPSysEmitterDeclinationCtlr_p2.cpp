@@ -1,7 +1,7 @@
 // NiPSysEmitterDeclinationCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterDeclinationCtlr.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysEmitterDeclinationCtlr.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/NiPSysEmitterDeclinationCtlr.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -27,8 +27,7 @@ struct TagScope {
 // static
 NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateClone_140fadee0() {
     SKD_FN(140fadee0);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
-    TagScope tag((unsigned*)&tls->memContext);
+    TagScope tag((unsigned*)&tls_memContext);
     void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium) (raw 0x60-byte allocation)
     void** result;  // src: GUESS (high) (returned to caller)
     if (ctlr) {

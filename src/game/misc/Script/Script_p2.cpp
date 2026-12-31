@@ -125,7 +125,7 @@ bool Script::Load(TESFile* mod /* src: GUESS (high) */) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // 'EDID'
-                TagScope scope(0x65);  // src: GUESS (low) scoped tag for the editor ID read
+                AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (low) scoped tag for the editor ID read
                 ScrapBuf buf(FLD<int>(mod, 0x2a0), 8);  // src: GUESS (medium) scratch buffer
                 void* p = buf.p;  // src: GUESS (medium) editor ID text
                 mod->ReadData(p, 0x200);

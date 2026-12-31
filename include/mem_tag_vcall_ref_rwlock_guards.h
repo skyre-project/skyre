@@ -1,9 +1,9 @@
 // mem_tag_vcall_ref_rwlock_guards.h -- helpers shared by bsa22 reconstructions.
 #pragma once
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "slots.h"
 #include <intrin.h>
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 namespace {
 // virtual call helper: object's vtable slot at byte offset 'off'
 #define VSLOT(o, off) (*(void***)(o))[(off) / 8]
@@ -35,10 +35,5 @@ struct ListLock2 {
   void* p;
   __forceinline ListLock2(void* q) { p = q; BSReadWriteLock_LockForRead(q); }
   __forceinline ~ListLock2() { if (p) BSReadWriteLock_UnlockForRead(p); }
-};
-struct TagScope {
-  unsigned old;
-  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
-  __forceinline ~TagScope() { tls_memContext = old; }
 };
 }

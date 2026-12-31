@@ -1,6 +1,7 @@
 // NavMeshInfoMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshInfoMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NavMeshInfoMap.cpp.
+#include "mem_context.h"
 #include "types/NavMeshInfoMap.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -15,7 +16,6 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" bool BSTHashMap_u32_NavMeshInfo_insert_or_assign(Map* m, const unsigned* key, const unsigned long long* value);  // 1404c7250
@@ -113,9 +113,7 @@ struct LockGuard {
 // sub_1404c45c0: remaps keys in two scatter tables on a1 (+0x88 and +0xB8) via visitor a2
 void NavMeshInfoMap::RemapKeys(char* visitor /* src: GUESS (medium) */) {
     SKD_FN(1404c45c0);
-    unsigned* tlsPtr = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tlsPtr;  // src: GUESS (medium)
-    *tlsPtr = 0x4D;
+    AutoMemContext tag(MC_NM_METADATA);
 
     {
         AutoScrapArray<8> vals1;  // src: GUESS (medium)
@@ -346,7 +344,6 @@ void NavMeshInfoMap::RemapKeys(char* visitor /* src: GUESS (medium) */) {
         }
     }
 
-    *tlsPtr = oldTag;
 }
 
 // sub_1404c4f70  name: NavMeshInfoMap::Find  // src: GUESS (confidence: medium) (takes a read lock at +0xE0, looks up a key in the map at +0x80, returns found bool)

@@ -1,5 +1,6 @@
 // name: BSResource::EntryDB::LoadEntry  // src: GUESS (confidence: medium) (state-machine spin-lock on entry+0xC, stream acquire, file open via sub_140fd1530, builds BGSDistant)
 // Reconstruct sub_140507d00: BSResource::EntryDB / BSStream resource loader routine
+#include "mem_context.h"
 #include "types/BSResourceCacheSlot.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
@@ -94,7 +95,6 @@ extern "C" unsigned char BSStream_Load(char* self, const char* path, void** obj)
 
 extern "C" char vtbl_1417eedc8[];
 extern "C" void* DAT_14331d7c0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -134,19 +134,6 @@ struct FixedStr {
     __forceinline FixedStr() : s(nullptr) {}
     __forceinline ~FixedStr() {
         BSFixedString_Release(&s);
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -298,7 +285,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
                 }
 
                 {
-                    TagScope tagGuard(0x58);
+                    AutoMemContext tagGuard(MC_LOD_OBJECTS);
                     Temp46 tmp46(&streamPtr, 1, 0);
                     BSStreamObj bsStream;
 

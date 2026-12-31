@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include "mem_context.h"
 #include "types/MagicItem.h"
 #include "types/IAIWorldLocation.h"
 #include "ai_world_location.h"
@@ -1157,7 +1158,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
     if (self_->middleHigh) {
         unsigned* tlsSlot = &tls_memContext;
         unsigned oldTag = *tlsSlot;
-        *tlsSlot = 0x71;
+        *tlsSlot = MC_AI_MIDDLEHIGH;
 
         ActorPackage_FinishLoadGame((char*)&self_->middleHigh->runOncePackage, (char*)loadBuffer);
         ActiveEffect_FinishLoadActiveEffectList(loadBuffer, (void**)self_->middleHigh->activeEffects);

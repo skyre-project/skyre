@@ -1,5 +1,6 @@
 // BGSHeadPart: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSHeadPart.h
+#include "mem_context.h"
 #include "types/Struct_1403ca230.h"
 #include "types/BaseFormComponent.h"
 #include "types/TESModel.h"
@@ -167,7 +168,6 @@ void BSTArrayBase_dtor_e0ca0(void* a);
 extern char vtbl_1417efb40[];
 extern char vtbl_1417e16e8[];
 extern char vtbl_1417e1408[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -457,15 +457,15 @@ bool BGSHeadPart::Load(TESFile* mod) {
             TESModel_LoadModelChunk(this ? (char*)&static_cast<TESModelTextureSwap&>(*this) : 0, (char*)mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
-            tls_memContext = 0x65;
-            unsigned long long edidHolder;  // src: GUESS (low)
-            MemoryManager_AutoScrapBuffer_ctor(&edidHolder, mod->actualChunkSize, 8);
-            char* editorId = (char*)edidHolder;  // src: GUESS (medium)
-            mod->ReadData(editorId, 0x200);
-            this->SetFormEditorID(editorId);
-            MemoryManager_AutoScrapBuffer_dtor(&edidHolder);
-            tls_memContext = savedTlsTag;
+            {
+                AutoMemContext tag(MC_GAME_FORMS);
+                unsigned long long edidHolder;  // src: GUESS (low)
+                MemoryManager_AutoScrapBuffer_ctor(&edidHolder, mod->actualChunkSize, 8);
+                char* editorId = (char*)edidHolder;  // src: GUESS (medium)
+                mod->ReadData(editorId, 0x200);
+                this->SetFormEditorID(editorId);
+                MemoryManager_AutoScrapBuffer_dtor(&edidHolder);
+            }
             break;
         }
         case 0x444E424F:  // OBND

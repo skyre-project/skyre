@@ -4,6 +4,7 @@
 // header (0x28-byte records kept in the array at +0x318), revert the forms changed by the previous game
 // (sub_140615690), load the global data tables and finally the data of every change form (vfunc +0x78).
 // Alloc tag 0x5B for the whole function. Returns 1 when the game was loaded.
+#include "mem_context.h"
 #include "types/BGSSaveLoadChangesMap.h"
 #include "types/TESFaction.h"
 #include "types/TESForm.h"
@@ -78,7 +79,6 @@ struct Opaque_140618970_a5;
 
 // Opaque_140618970_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140618970_data;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417f63c0[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417e1408[];
@@ -158,16 +158,6 @@ extern "C" int BGSSaveLoadManager_GetFullFileName(void* self, const char* apFile
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() { *slot = old; }
-};
 struct Log {  // retail 0x18 bytes (rsp+0xe0, rsp+0xf8)
     char b[0x18];
     __forceinline Log() { BGSSaveLoadHistory_ctor(b); }
@@ -231,7 +221,7 @@ __forceinline const char* TypeName(unsigned t) { return *(const char**)(formEnum
 }  // namespace
 
 extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (low) */, BSSaveDataSystemUtilityFile* saveFile /* src: GUESS (low) */, bool allowFailure /* src: GUESS (low) */, unsigned startFlags /* src: GUESS (low) */, Opaque_140618970_a5* pluginInfo /* src: GUESS (low) */, bool skipPluginCheck /* src: GUESS (low) */) {
-    TagScope tag(0x5b);
+    AutoMemContext tag(MC_GAME_SAVELOAD);
     Log log1;
     char* logs = (char*)&saveGame->history;
     BGSSaveLoadHistory_Swap(logs, log1.b);

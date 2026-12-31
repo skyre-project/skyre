@@ -1,6 +1,7 @@
 // ExtraPromotedRef: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraPromotedRef.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ExtraPromotedRef.cpp.
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/ExtraPromotedRef.h"
 #include "global_spin_lock.h"
@@ -27,8 +28,7 @@ struct AllocFunctor {
 // self: BSTArray<void*> {data +0x10, size +0x20}. Returns true when found.
 bool ExtraPromotedRef::BSTArray_Contains(TESForm* item /* src: GUESS (medium) */) {
     SKD_FN(140188c70);
-    unsigned prevTag = tls_memContext;  // src: GUESS (medium) saved TLS tag, restored on exit
-    tls_memContext = 0x61;
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     GlobalSpinLock();
 
     unsigned matchIndex = 0xffffffff;  // src: GUESS (high) -1 means no match
@@ -47,7 +47,6 @@ bool ExtraPromotedRef::BSTArray_Contains(TESForm* item /* src: GUESS (medium) */
     bool contains = matchIndex != 0xffffffff;  // src: GUESS (high) result of the search
 
     GlobalSpinUnlock();
-    tls_memContext = prevTag;
     return contains;  // src: GUESS (low)
 }
 
@@ -57,7 +56,7 @@ bool ExtraPromotedRef::BSTArray_Contains(TESForm* item /* src: GUESS (medium) */
 // self: BSTArray<void*> {data +0x10, capacity +0x18, size +0x20}.
 void ExtraPromotedRef::sub_140188e00(TESForm* item /* src: GUESS (medium) */) {
     SKD_FN(140188e00);
-    TagScope tag(0x61);  // src: GUESS (low) (alloc-tag RAII guard)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (alloc-tag RAII guard)
     GlobalSpinLock();
 
     Struct_140188e00_arr* arr = (Struct_140188e00_arr*)&this->promotedRefOwners;  // src: GUESS (medium) (BSTArray header at +0x10)

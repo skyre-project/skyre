@@ -1,5 +1,7 @@
 // ConfirmLevelUpAttributeCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ConfirmLevelUpAttributeCallback.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ActorValueOwner.h"
 #include "types/UIMessageQueue.h"
 #include "types/PlayerCharacter.h"
@@ -35,11 +37,11 @@ struct TagScope {
     __forceinline TagScope() {
         unsigned int idx = g_tls_index;  // src: GUESS (medium)
         tls = *(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
-        old = *(unsigned int*)(tls + 0x768);
-        *(unsigned int*)(tls + 0x768) = 0x46;
+        old = tls_memContext;
+        tls_memContext = MC_UI_SYSTEM;
     }
     __forceinline ~TagScope() {
-        *(unsigned int*)(tls + 0x768) = old;
+        tls_memContext = old;
     }
 };
 }

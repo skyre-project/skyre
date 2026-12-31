@@ -1,5 +1,7 @@
 // NiPSysEmitterDeclinationCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterDeclinationCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -7,7 +9,6 @@
 #include <windows.h>
 #include "types/NiPSysModifierFloatCtlr.h"
 #include "types/NiPSysModifierCtlr.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 
 namespace {
@@ -66,7 +67,6 @@ struct Struct_140fade20_item {
 };
 static_assert(sizeof(Struct_140fade20_item) == 0x18, "Struct_140fade20_item layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a63050[];
@@ -74,32 +74,17 @@ extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
 // Restores the previous TLS tag when the scope exits.
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
 }
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_140fadd10 {
-    int* p;
-    int old;
-    TagScope_140fadd10(int* q /* src: GUESS (high) */, int v /* src: GUESS (high) */) : p(q), old(*q) { *p = v; }
-    ~TagScope_140fadd10() { *p = old; }
-};
-}
-
 // sub_140fadbe0  name: NiPSysEmitterDeclinationCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterDeclinationCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fadbe0: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fadbe0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysEmitterDeclinationCtlr::CreateClone(NiCloningProcess* initArg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fadbe0);
-    TagScope g(&tls_memContext, 0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     void** alloc = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (alloc) {
@@ -184,10 +169,8 @@ NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::DeletingDtor(unsigne
 NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateObject() {
     SKD_FN(140fadd10);
     // per-thread block selected by the TLS index
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
     // restores the previous tag when the scope ends
-    TagScope_140fadd10 tagGuard(tagSlot, 0x42);  // src: GUESS (medium)
+    AutoMemContext tagGuard(MC_GB_PARTICLES);  // src: GUESS (medium)
     NiPSysEmitterDeclinationCtlr* result;  // src: GUESS (medium) [retyped result -> NiPSysEmitterDeclinationCtlr: GUESS (confidence: low), read off the code]
     NiPSysEmitterDeclinationCtlr* mem = (NiPSysEmitterDeclinationCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (high)
     result = mem;

@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::MemoryManagerFileFactory::Create  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IMemoryManagerFileFactory; the LE vtable of the class has the same number of slots and this function there)
 // Allocates a 0x18-byte MemoryManagerFile object, constructs it via sub_140ebfd70, stores it to *a3, returns non-null-ness.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Struct_14060a920.h"
 #include "types/MemoryManagerFile.h"
 #include "types/MemoryManager.h"
@@ -23,18 +24,8 @@ extern "C" char DAT_141914a50[];
 
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 extern "C" bool sub_140665080(_A0x3b6c7024__MemoryManagerFileFactory* ctx /* src: GUESS (low) unused by body */, Struct_14060a920* initArg /* src: GUESS (low) forwarded to constructor */, Struct_140665080_outPtr* outPtr /* src: GUESS (high) receives new object */) {
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (high) thread-local base
-    TagScope tag((unsigned*)&tls->memContext, 8);  // src: GUESS (medium) scoped memory tag
+    AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium) scoped memory tag
     MemoryManagerFile* file = (MemoryManagerFile*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) MemoryManagerFile allocation
     if (file) {
         *(void**)file = MemoryManagerFile_vftable;

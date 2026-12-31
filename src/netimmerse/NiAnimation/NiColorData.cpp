@@ -1,5 +1,7 @@
 // NiColorData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiColorData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiColorData.h"
 #include "types/NiBinaryStream.h"
@@ -32,14 +34,6 @@ static_assert(sizeof(Struct_140f61e40_obj) == 0x28, "Struct_140f61e40_obj layout
 }
 extern "C" unsigned long DAT_14369a278;
 // 140edcbc0
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : p(s), old(*s) { *s = v; }
-    ~TagScope() { *p = old; }
-};
-}
 struct Opaque_140f61ff0_data;
 namespace {
 struct BufferObj {
@@ -99,17 +93,8 @@ struct SmartPtr {
     }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct NiObject;
 // 140edcbc0
-namespace {
-struct TagScope_140f621f0 {
-    unsigned old;  // src: GUESS (medium)
-    TagScope_140f621f0(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f621f0() { tls_memContext = old; }
-};
-}
-
 // sub_1402a8a80  name: NiColorData::NiColorData  // src: FO4_PDB (NiColorData::NiColorData, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.935), agrees with candidate rank 1)
 // sub_1402a8a80: NiColorData constructor (base init, vftable store, zero fields); returns this
 NiColorData* NiColorData::Construct() {
@@ -240,8 +225,7 @@ long long NiColorData::ReplaceAnim(void* pkKeys /* name src: FO4_PDB */, int uiN
 void* NiColorData::CreateObject() {
     SKD_FN(140f61e40);
     // per-thread allocation tag slot (TLS block + 0x768)
-    unsigned* tlsTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
-    TagScope tagGuard(tlsTag, 0x3F);  // restores the previous tag on return (src: GUESS (low))
+    AutoMemContext tagGuard(MC_GB_ANIMATION);  // restores the previous tag on return (src: GUESS (low))
     NiColorData* rawAlloc = (NiColorData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     Struct_140f61e40_obj* obj = (Struct_140f61e40_obj*)rawAlloc;  // src: GUESS (medium)
     if (rawAlloc) {
@@ -327,7 +311,7 @@ NiColorData* NiColorData::Create() {
     SKD_FN(140f621f0);
     try {
         // Tag scope restores the previous alloc tag on every exit path.
-        TagScope_140f621f0 scope(0x3f);  // src: GUESS (medium)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)
         NiColorData* colorData = (NiColorData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (colorData) {
             ((NiObject * (*)(NiObject * self /* src: GUESS (low) */)) NiObject_ctor)(colorData);  // src: GUESS (low)

@@ -1,5 +1,6 @@
 // TESCombatStyle: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESCombatStyle.h
+#include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/TESCombatStyle.h"
 #include <intrin.h>
@@ -80,22 +81,11 @@ struct BaseGuard {
 };
 }
 static inline bool bit3(unsigned x /* src: GUESS (low) */) { return (unsigned char)(x >> 3) & 1; }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ScrapBuf {
     unsigned long long ptr;
@@ -258,7 +248,7 @@ bool TESCombatStyle::Load(TESFile* mod /* src: GUESS (high) */) {
     while (tag != 0) {
         switch (tag) {
         case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);  // src: GUESS (medium)
+            AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
             ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium)
             Opaque_140269e90_p* p = (Opaque_140269e90_p*)buf.ptr;  // src: GUESS (medium)
             mod->ReadData(p, 0x200u);

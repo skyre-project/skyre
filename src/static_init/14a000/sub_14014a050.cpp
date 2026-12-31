@@ -185,7 +185,7 @@ extern "C" bool sub_14014a050(EffectSetting* self, TESFile* mod) {
                 TESCondition_Load((char*)&self->conditions, (char*)mod);
                 break;
             case 0x44494445: {                                     // 'EDID'
-                TagScope tag(0x65);
+                AutoMemContext tag(MC_GAME_FORMS);
                 ScopedBuf buf(mod->actualChunkSize);
                 mod->ReadData(buf.p, 0x200);
                 self->SetFormEditorID((const char*)buf.p);

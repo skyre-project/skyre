@@ -1,5 +1,6 @@
 // name: TESObjectREFR::EnsureLockedComponentInit  // src: GUESS (confidence: low) (write-locks self+0x18, looks up keyed 0xAD entry, conditionally initializes it, then unlocks)
 // sub_140165fe0: sets TLS tag 0x61, runs lock/lookup/init sequence on a1+0x18 and a2, restores tag.
+#include "mem_context.h"
 #include "types/ExtraAttachRefChildren.h"
 #include "types/ExtraDataList.h"
 #include <stdint.h>
@@ -15,20 +16,10 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(void* self, void* a, int b, Opaque_14017f180_callbackArg* c);
 
-extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
-
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 
 // Runs under TLS tag 0x61; the lock lives at self+0x18 and the guarded lookup is keyed by 0xAD.
 extern "C" void sub_140165fe0(ExtraDataList* self /* src: GUESS (medium) */, int* flagPtr /* src: GUESS (low) */) {
-    TagScope tag(&tls_memContext, 0x61);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     char* lock = (char*)&self->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     if (*flagPtr) {

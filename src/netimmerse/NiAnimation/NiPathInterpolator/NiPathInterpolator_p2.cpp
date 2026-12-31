@@ -1,6 +1,7 @@
 // NiPathInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPathInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPathInterpolator.cpp.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiRefObject.h"
 #include "types/NiPosData.h"
@@ -79,7 +80,6 @@ struct Struct_140f66f50_subObj {
 };
 static_assert(sizeof(Struct_140f66f50_subObj) == 0x18, "Struct_140f66f50_subObj layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141a54380[];
 extern "C" char DAT_14331ec90[];
 extern "C" float DAT_1420cf2c0;
@@ -87,14 +87,6 @@ extern "C" float DAT_1420cf2c4;
 struct MemoryManager;
 extern "C" float DAT_1420cf2c8;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned old;  // src: GUESS (medium)  // previous alloc tag, restored on exit
-    TagScope(unsigned v /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_140f64680  name: NiPathInterpolator::CopyMembers  // src: FO4_PDB (NiPathInterpolator::CopyMembers, name bridge: our GUESS name, sim 0.68, call graph consistent)
 long long NiPathInterpolator::CopyMembers(NiPathInterpolator* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f64680);
@@ -560,7 +552,7 @@ unsigned int NiPathInterpolator::ReadUInt32FromStream(unsigned int* outValue /* 
 NiPathInterpolator* NiPathInterpolator::Create() {
     SKD_FN(140f66d10);
     try {
-        TagScope scope(0x3f);
+        AutoMemContext scope(MC_GB_ANIMATION);
         NiPathInterpolator* inst = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (inst) {
             inst->Construct_140f6e9c0();  // src: GUESS (low)

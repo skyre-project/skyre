@@ -1,5 +1,6 @@
 // name: BGSWaterAudio::RegisterWaterAudioEmitter  // src: LE_MAP (?RegisterWaterAudioEmitter@BGSWaterAudio@@QAEXPAVNiNode@@PBVBGSSoundDescriptorForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140523ac0: populates a cached BSTArray<unsigned> of sound handles per object in a scatter table
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSAudioManager.h"
 #include <windows.h>
@@ -42,7 +43,6 @@ struct Obj140ccb320;
 struct IAllocatorFunctor;
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -79,20 +79,6 @@ struct AllocFunctorScope {
     }
     __forceinline ~AllocFunctorScope() {
         f.vtbl = vtbl_1417e1408;
-    }
-};
-
-struct TagScope {
-    unsigned* ptr;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        unsigned* p = &tls_memContext;
-        ptr = p;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *ptr = old;
     }
 };
 
@@ -157,7 +143,7 @@ struct Bucket {
 }  // namespace
 
 extern "C" void sub_140523ac0(Opaque_140523ac0_ctx* ctx /* src: GUESS (low) */, Struct_140523ac0_owner* owner /* src: GUESS (low) */, char* target /* src: GUESS (low) */) {
-    TagScope tag(0x2C);
+    AutoMemContext tag(MC_AUDIO_SOUND);
     if (owner && target) {
         SpinLockGuard guard(&g_BGSWaterAudio_data_2);
         SoundHandle sound_handle;  // src: GUESS (medium)

@@ -12,7 +12,7 @@ struct Opaque_1406a5a40_rot;
 extern "C" void AIProcess_AddAvoidNodesForActor(AIProcess*, Actor*, void*);  // 1406f41d0
 extern "C" unsigned char ActorMover_SetGoalAndAngle_90180(ActorMover*, TESObjectREFR*, float, float, void*);  // 140790180
 extern "C" void sub_1406a5a40(Actor* self, TESObjectREFR* pos /* src: GUESS (low) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, Opaque_1406a5a40_rot* rot /* src: GUESS (low) */) {
-    TagScope tag(0x4e);
+    AutoMemContext tag(MC_NM_PATH);
     AIProcess_AddAvoidNodesForActor(self->currentProcess, self, &rot);
     ActorMover* mountRoot = self->GetCurrentActorMover();  // src: GUESS (medium)
     ActorMover_SetGoalAndAngle_90180(mountRoot, pos, x, y, rot);

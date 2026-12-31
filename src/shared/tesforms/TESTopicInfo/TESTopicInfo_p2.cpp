@@ -1,6 +1,7 @@
 // TESTopicInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTopicInfo.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESTopicInfo.cpp.
+#include "mem_context.h"
 #include "types/Struct_1403f4700.h"
 #include "types/TESResponse.h"
 #include "types/Struct_1403f3300.h"
@@ -40,7 +41,6 @@ extern "C" long long DAT_14209ded0;
 extern "C" unsigned DAT_14209deb4;
 extern "C" long long DAT_14209dec0;
 extern "C" int DAT_14209deb8;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431e0a30;
 extern "C" char* DAT_1431e0a38;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -56,17 +56,6 @@ extern "C" void TESTopicInfo_ClearResponseList(void** head);  // 1403f1010
 extern "C" void TESTopicInfo_ClearResponseNodes(char* self);  // 1403f3710
 extern "C" void AppendToLinkedList(void** head, char* node);  // 1403f4700
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct ResponseNodeInlined {
     char pad[0x48];
@@ -162,7 +151,7 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
             Struct_1403f3300_newNode* prevNode = nullptr;  // src: GUESS (medium) previously built node
             if (respIter) {
                 do {
-                    TagScope scope(0x5A);
+                    AutoMemContext scope(MC_GAME_MISC);
                     char* newNode = (char*)(new ResponseNodeInlined());  // src: GUESS (medium)
                     TESTopicInfo_ResponseData_assign(newNode, (char*)respIter);
                     if (prevNode) {
@@ -201,7 +190,7 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
                     do {
                         switch (subType) {
                         case 0x54445254: {
-                            TagScope scope(0x5A);
+                            AutoMemContext scope(MC_GAME_MISC);
                             curNode = (TESResponse*)(new ResponseNodeOutline());
                             TESResponse_Load((char*)curNode, respFile);
                             TESResponse_InitItem((int*)curNode, (long long)rootInfo);

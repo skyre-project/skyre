@@ -1,5 +1,6 @@
 // Moon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Moon.h
+#include "mem_context.h"
 #include "types/Stars.h"
 #include "types/NiObject.h"
 #include "ref_release.h"
@@ -70,7 +71,6 @@ extern "C" void* SkyObject_ctor(void* self);  // 14041a150
 extern "C" void* SkyObject_dtor_1a180(void* self);  // 14041a180
 extern "C" void QueuedHelmet_DoOnCollectionFinished(void* pp);  // 140192b90
 extern "C" void* vtbl_1418687e0[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObj {
@@ -110,17 +110,6 @@ struct BSString {
     ~BSString() { FreeBlockAndNull((void**)this); }
 };
 
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-
 struct Moon_14040d500 : Mid {
     SmartPtr p10;  // moonNode (NiPointer<NiNode>) at 0x10 // src: GUESS (medium)
     SmartPtr p18;  // shadowNode at 0x18 // src: GUESS (medium)
@@ -138,7 +127,7 @@ struct Moon_14040d500 : Mid {
     uint32_t lastPosUpdate;             // D0, initialised to 0x7F7FFFFF sentinel // src: GUESS (low)
 
     __forceinline Moon_14040d500(const char* name, float angleFadeStart /* src: GUESS (medium) */, float angleFadeEnd /* src: GUESS (medium) */, float angleShadowEarlyFade /* src: GUESS (medium) */, float speed /* src: GUESS (medium) */, float zOffset /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
-        TagScope scope(0x5D);
+        AutoMemContext scope(MC_GAME_SKY);
         const char* fmt = "Data/Textures/Sky/%s_%s.dds";
         FormatString_27190(&strs[4], fmt, name, "new");
         FormatString_27190(&strs[3], fmt, name, "one_wan");
@@ -408,7 +397,7 @@ __forceinline void PlaceInTheNorth(NiAVObject* mesh) {
 unsigned int Moon::Init_14040d930(NiNode* root) {
     SKD_FN(14040d930);
     using namespace moon_model;
-    const TagScope tag(0x5D);
+    const AutoMemContext tag(MC_GAME_SKY);
     Square moon, shadow;
     this->SkyObject::Init(root);
     const float halfSize = (float)(int)this->size;
@@ -449,7 +438,7 @@ unsigned int Moon::Init_14040d930(NiNode* root) {
 unsigned int Moon::Update_14040e0f0(Sky* sky /* src: GUESS (high) */) {
     SKD_FN(14040e0f0);
     unsigned int savedTag = tls_memContext;
-    tls_memContext = 0x5d;
+    tls_memContext = MC_GAME_SKY;
     SkyObject_Update((char*)this, (char*)sky);
 
     float last = this->lastPosUpdate;

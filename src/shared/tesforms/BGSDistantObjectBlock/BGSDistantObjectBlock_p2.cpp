@@ -1,6 +1,7 @@
 // BGSDistantObjectBlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDistantObjectBlock.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSDistantObjectBlock.cpp.
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/NiNode.h"
 #include "types/BGSDistantObjectBlock.h"
@@ -22,17 +23,6 @@ struct Opaque_1405057e0_payloadPtr;
 extern "C" char* DAT_1431eeb80;
 extern "C" char BSResource_DrainDeferredQueue_083f0(char* obj, char drain);
 extern "C" long long sub_140506700(char* list, void** a2);
-namespace {
-struct TagScope_1405057e0 {
-    unsigned old;
-    __forceinline TagScope_1405057e0(unsigned tag) noexcept : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1405057e0() noexcept {
-        tls_memContext = old;
-    }
-};
-}
 namespace {
 struct Payload {
     uint64_t h;
@@ -59,7 +49,7 @@ long long BGSDistantObjectBlock::GetMesh(unsigned int* auiMesh /* name src: FO4_
 // static
 long long BGSDistantObjectBlock::UpdateMultiBoundVisibility(NiCamera* self, BSCullingProcess* handle /* src: GUESS (high) */) {
     SKD_FN(1405057e0);
-    TagScope_1405057e0 scope(0x58);  // src: GUESS (low) RAII tag restore around the submit
+    AutoMemContext scope(MC_LOD_OBJECTS);  // src: GUESS (low) RAII tag restore around the submit
     Payload payload;  // src: GUESS (medium)
     payload.h = (uint64_t)handle;
     payload.x = self->world.translate.x;

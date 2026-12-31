@@ -1,5 +1,6 @@
 // BSDynamicTriShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDynamicTriShape.h
+#include "mem_context.h"
 #include "types/IRendererResourceManager.h"
 #include "types/Struct_14100c2f0.h"
 #include "types/BSGeometry.h"
@@ -26,22 +27,9 @@ extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);  // 140efc040
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4a408[];
 extern "C" void* DAT_14331d7c0;
 namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() {
-        *p = old;
-    }
-};
 
 struct DynTriShape {
     char pad[0x180];
@@ -141,7 +129,7 @@ extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 // BSDynamicTriShape::CreateClone
 BSDynamicTriShape* BSDynamicTriShape::CreateClone(NiCloningProcess* cloningProcess) {
     SKD_FN(140efd000);
-    TagScope tag(0x3D);  // src: GUESS (medium) (TLS allocation tag scope)
+    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium) (TLS allocation tag scope)
     BSDynamicTriShape* clone = (BSDynamicTriShape*)new DynTriShape();  // src: GUESS (high)
     BSGeometry_CopyMembers(this, clone, cloningProcess);
 

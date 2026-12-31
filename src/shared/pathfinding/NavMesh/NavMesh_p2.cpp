@@ -1,6 +1,7 @@
 // NavMesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMesh.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NavMesh.cpp.
+#include "mem_context.h"
 #include "types/TES.h"
 #include "types/Struct_1404c3b90.h"
 #include "types/NavMeshInfoMap.h"
@@ -20,17 +21,8 @@ void MemoryManager_AutoScrapBuffer_dtor(void* p);
 void BSNavmesh_Read(void* navmesh, void* stream);
 void BSNavmeshInfo_SetNavMesh(void* info, void* navmesh);
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // retail module TLS +0x768
 namespace {
-struct TagScope {
-    unsigned saved;
-    explicit TagScope(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
 struct Scrap {
     char* p;
     explicit Scrap(unsigned n) { MemoryManager_AutoScrapBuffer_ctor(&p, n, 8); }
@@ -57,7 +49,7 @@ struct MasterFileRead {  // PathingStreamMasterFileRead : BSPathingStreamRead
 // missing -> sub_1404b9990(this). Returns true.
 bool NavMesh::Load(TESFile* mod) {
     SKD_FN(1404c13a0);
-    TagScope tag(0x4c);  // src: GUESS (low) alloc tag scope for this load
+    AutoMemContext tag(MC_NM_DATA);  // src: GUESS (low) alloc tag scope for this load
     TESForm_LoadForm(this, mod);
     if ((this->formFlags >> 5) & 1) return false;
     if ((unsigned char)mod->TESFile::GetTESForm() != 0x49) return false;
@@ -67,7 +59,7 @@ bool NavMesh::Load(TESFile* mod) {
         if (sig == 0x44414d56) {  // VMAD
             TESForm_LoadVMData(this, mod);
         } else if (sig == 0x44494445) {  // EDID
-            TagScope t2(0x65);  // src: GUESS (medium) scoped tag for editor ID read
+            AutoMemContext t2(MC_GAME_FORMS);  // src: GUESS (medium) scoped tag for editor ID read
             Scrap s(mod->actualChunkSize);  // src: GUESS (medium) scrap buffer for EDID
             mod->ReadData(s.p, 0x200);
             this->SetFormEditorID(s.p);

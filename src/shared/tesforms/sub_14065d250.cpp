@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::Main_CreatePlayerCharacter  // src: FO4_PDB (`anonymous namespace'::Main_CreatePlayerCharacter, grow rv6 G1)
 // sub_14065d250: initializes global actor instance (DAT_143230778) and controller (DAT_1421a36f0)
+#include "mem_context.h"
 #include "types/BGSPlayerMusicChanger.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
@@ -16,7 +17,6 @@ struct TESForm;
 struct TESObjectREFR;
 struct TESWaterSystem;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" void* DAT_1421a36f0;
@@ -33,19 +33,6 @@ extern "C" long long BGSPlayerMusicChanger_SetPlayer(void* musicChanger /* src: 
 extern "C" PlayerCharacter* PlayerCharacter_ctor(void* self /* src: GUESS (medium) */);  // 14073f670
 
 namespace {
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 struct ActorObj {
     char pad[0xbf0];
@@ -85,7 +72,7 @@ struct SmartPtr {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14065d250() {
-    TagScope tag(0x69);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GAME_PLAYER);  // src: GUESS (medium)
 
     // Allocate the actor and swap it into the global, keeping refcounts balanced.
     char* obj = (char*)(new ActorObj());  // src: GUESS (medium)

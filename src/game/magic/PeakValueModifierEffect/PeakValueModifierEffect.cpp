@@ -1,5 +1,6 @@
 // PeakValueModifierEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PeakValueModifierEffect.h
+#include "mem_context.h"
 #include "types/EffectSetting.h"
 #include "types/MagicItem.h"
 #include "types/Actor.h"
@@ -67,19 +68,6 @@ __forceinline bool test_bit18(unsigned int v) {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned v) : slot(&tls_memContext) {
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_1405d9e40  name: PeakValueModifierEffect::PeakValueModifierEffect  // src: FO4_PDB (PeakValueModifierEffect::PeakValueModifierEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.820), agrees with candidate rank 1)
 // PeakValueModifierEffect ctor: base ctor, zero +0x98, set vptr, return this
 PeakValueModifierEffect* PeakValueModifierEffect::Construct_1405d9e40(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
@@ -277,7 +265,7 @@ PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(unsigned int flag
 // static
 PeakValueModifierEffect* PeakValueModifierEffect::Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Struct_1405baa30* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9f60);
-    TagScope tag(0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
     PeakValueModifierEffect* effect = (PeakValueModifierEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
     if (effect) {
         effect->Construct(apCaster, apSpell, (long long)apEffect);  // src: GUESS (low)

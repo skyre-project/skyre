@@ -1,6 +1,7 @@
 // RefrInteraction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RefrInteraction.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with RefrInteraction.cpp.
+#include "mem_context.h"
 #include "types/RefrInteraction.h"
 #include "types/BSHandleRefObject.h"
 #include "types/MountInteraction.h"
@@ -295,7 +296,7 @@ unsigned RefrInteraction::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     SKD_FN(14078d190);
     unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagPtr;  // src: GUESS (medium)
-    *tagPtr = 0x68;
+    *tagPtr = MC_GAME_ACTOR;
 
     unsigned key;  // src: GUESS (medium)
     stream->LoadDataEndian(&key, 4);

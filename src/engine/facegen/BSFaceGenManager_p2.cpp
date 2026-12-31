@@ -56,7 +56,7 @@ struct Zero {
 bool BSFaceGenManager::CreateFaceGenHead(void* self__p, BSFaceGenNiNode* ctx /* src: GUESS (low) */, TESNPC* state /* src: GUESS (low) */) {
     SKD_FN(140432b90);
     Struct_140432b90_self* self = (Struct_140432b90_self*)self__p;
-    TagScope tag(0x51);  // src: GUESS (low) allocation-tag scope guard
+    AutoMemContext tag(MC_FG_SYSTEM);  // src: GUESS (low) allocation-tag scope guard
     unsigned count = self->count;  // src: GUESS (medium) array length at +0x18
     if (count) {
         void** entry = (void**)self->headParts;  // src: GUESS (medium) array base at +8
@@ -75,7 +75,7 @@ bool BSFaceGenManager::CreateFaceGenHead(void* self__p, BSFaceGenNiNode* ctx /* 
 void BSFaceGenManager::PrepareHeadForShaders(void* self__p, BSFaceGenNiNode* b /* src: GUESS (medium) */, TESNPC* c /* src: GUESS (medium) */) {
     SKD_FN(140433050);
     Struct_140433050_self* self = (Struct_140433050_self*)self__p;
-    TagScope tag(0x51);
+    AutoMemContext tag(MC_FG_SYSTEM);
     if (b) {
         unsigned count = self->count;  // src: GUESS (medium)
         if (count) {

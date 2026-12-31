@@ -87,7 +87,7 @@ void ExtraDismemberedLimbs::Dismember(void* graph__p, unsigned long long sinkId 
     SKD_FN(1401806a0);
     Struct_1401806a0* owner /* src: GUESS (medium) */ = (Struct_1401806a0*)this;
     Struct_1401806a0_graph* graph /* src: GUESS (medium) */ = (Struct_1401806a0_graph*)graph__p;
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
 
     // Skip if this sink id is already registered (bit set in owner's mask at +0x10).
     if ((owner->dismemberedLimbsMask >> ((unsigned)sinkId & 0x1f) & 1) == 0) {

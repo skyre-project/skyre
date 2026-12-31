@@ -1,5 +1,7 @@
 // BGSDynamicPersistenceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDynamicPersistenceManager.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/InventoryChanges.h"
 #include "types/TESObjectCELL.h"
@@ -79,15 +81,6 @@ static_assert(sizeof(Struct_140204ba0_dst) == 0x10, "Struct_140204ba0_dst layout
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" unsigned _tls_index;
 namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope {
-    unsigned old;  // src: GUESS (medium) (saved previous alloc tag)
-    TagScope(unsigned t /* src: GUESS (medium) */) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct KeyRef {
     char* p;  // src: GUESS (low) (refcounted object pointer, release via vtbl slot 1)
     ~KeyRef() {
@@ -115,18 +108,6 @@ extern "C" void ExtraDataList_AddPromotedRefOwner(void* self, TESForm* key);  //
 extern "C" bool BGSSaveLoadGame_LoadForm_160b0(void* a, char* b);  // 1406160b0
 extern "C" void TESForm_ForceChange(char* self, unsigned flags);  // 1401e5680
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
-namespace {
-struct TagScope_1402049c0 {
-    int* slot;
-    int old;
-    TagScope_1402049c0() {
-        slot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = 0x67;
-    }
-    ~TagScope_1402049c0() { *slot = old; }
-};
-}
 extern "C" char ExtraDataList_RemovePromotedRefOwner(long long*, TESForm*);  // 1401730a0
 extern "C" void BGSSaveLoadGame_UnloadForm(long long, long long*, int);  // 140616430
 extern "C" void GarbageCollector_Add_4dab0(long long, long long*, int);  // 14064dab0
@@ -421,7 +402,7 @@ static_assert(sizeof(Struct_140205410_entry) == 0x10, "Struct_140205410_entry la
 void BGSDynamicPersistenceManager::DemoteReferences(char* keyArray__p /* src: GUESS (medium) */, TESForm* context /* src: GUESS (low) */) {
     clib::BSTArray<void>* keyArray = (clib::BSTArray<void>*)keyArray__p;
     SKD_FN(1402048d0);
-    TagScope guard(0x67);  // src: GUESS (medium) (allocations below are tagged 0x67)
+    AutoMemContext guard(MC_GAME_REF);  // src: GUESS (medium) (allocations below are tagged 0x67)
     for (unsigned i = 0; i < keyArray->size; ++i) {  // src: GUESS (high) (loop index over array count)
         unsigned key = ((unsigned int*)keyArray->data)[i];  // src: GUESS (medium) (handle read from array slot)
         KeyRef keyRef;  // src: GUESS (medium) (RAII release of resolved ref)
@@ -435,7 +416,7 @@ void BGSDynamicPersistenceManager::DemoteReferences(char* keyArray__p /* src: GU
 // sub_1402049c0: TLS-tagged critical section enter/leave with per-thread lock and array remove.
 bool BGSDynamicPersistenceManager::PromoteReference(TESForm* self, TESForm* key /* src: GUESS (medium) */) {
     SKD_FN(1402049c0);
-    TagScope_1402049c0 tag;
+    AutoMemContext tag(MC_GAME_REF);
     bool result = false;  // src: GUESS (high)
     if (((TESObjectREFR*)self)->GetAllowPromoteToPersistent()) {
         // Enter the global lock; the form is promoted only while it is held.

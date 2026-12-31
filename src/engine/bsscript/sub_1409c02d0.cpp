@@ -1,5 +1,6 @@
 // name: SkyrimScript::`anonymous namespace'::ConvertPropertyFunctor::operator()  // src: LE_MAP (??RConvertPropertyFunctor@?A0x0effeb4f@SkyrimScript@@QAE?AW4ForEachResult@BSContainer@@ABVBSFixedStringCI@@ABVSimpleValue@BoundScript@BSScript@@@Z, matched by unique string "Property %s on script %s attached to %s cannot b...")
 // sub_1409c02d0: BSScript property binding & value conversion visitor
+#include "mem_context.h"
 #include "types/PropertyBindContext.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
@@ -75,7 +76,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" bool SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(PropertyBindContext* context, void* value, uint64_t type, void** property, bool isElement, Variant* result);  // 1409c0dc0
 extern "C" void BSTScatterTable_Insert_bf8f0(void* a1, void** a2, Variant* a3, void* a4);  // 1409bf8f0
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -140,19 +140,6 @@ struct TypeInfoPtr {
                 operator_delete_sized(p, 0x38);
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope() {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = 0x16;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
     }
 };
 
@@ -278,7 +265,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
     }
 
     {
-        TagScope tagGuard;
+        AutoMemContext tagGuard(MC_VM_OBJECT);
         lowByte = info.type;
         lowDword = info.type;
 

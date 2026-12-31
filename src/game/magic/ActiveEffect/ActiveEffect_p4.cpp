@@ -1,6 +1,8 @@
 // ActiveEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActiveEffect.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with ActiveEffect.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MagicItem.h"
 #include "types/Effect.h"
@@ -295,7 +297,7 @@ bool ActiveEffect::ShouldUpdate() {
 // sub_1405bb7f0  name: ActiveEffect::InstantiateHitEffects  // src: FO4_PDB (order: between 1405bb750 and 1405bb9d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 255, here 277)
 void ActiveEffect::InstantiateHitEffects() {
     SKD_FN(1405bb7f0);
-    TagScope tag(0x5f);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (low)
     ListHdr* hdr = (ListHdr*)this->hitEffects;  // src: GUESS (medium)
     if (hdr == 0) {
         // no header yet: allocate one and store it in the list slot
@@ -386,9 +388,9 @@ void ActiveEffect::GetDescription(void* outStr__p, void* ctxA /* src: GUESS (low
     SKD_FN(1405bcc20);
     BSStr* outStr /* src: GUESS (low) */ = (BSStr*)outStr__p;
     // TLS slot tag, saved and restored around the build so the state is unwound on throw
-    int* tag = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
     int savedTag = *tag;  // src: GUESS (medium)
-    *tag = 0x5F;
+    *tag = MC_GAME_EFFECTS;
     try {
         Tmp tmp;  // src: GUESS (medium)
         tmp.s = 0;

@@ -43,6 +43,6 @@ struct NiNodeObj : NodeMid {
 }
 
 extern "C" NiObject* /* src: FO4_PDB */ sub_140ee1860() {
-    TagScope tag(0x3d);
+    AutoMemContext tag(MC_GB_SYSTEM);
     return (NiObject*)(new NiNodeObj());
 }

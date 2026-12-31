@@ -1,6 +1,7 @@
 // NiBlendQuaternionInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendQuaternionInterpolator.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiBlendQuaternionInterpolator.cpp.
+#include "mem_context.h"
 #include "types/NiKeyBasedInterpolator.h"
 #include "types/NiBlendInterpolator.h"
 #include <windows.h>
@@ -44,19 +45,7 @@ using ni_blend::Quaternion;
 namespace {
 const unsigned char kManagerControlled = 1;  // src: GUESS (medium) (with this flag every item brings its own time)
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
-namespace {
-struct TagScope_140f74ce0 {
-    unsigned old;
-    TagScope_140f74ce0() {
-        old = tls_memContext;
-        tls_memContext = 0x3F;
-    }
-    ~TagScope_140f74ce0() { tls_memContext = old; }
-};
-}
-
 // sub_140f74830  name: NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator  // src: FO4_PDB (order: between 140f74700 and 140f74940; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 69, here 44)
 // NiBlendQuaternionInterpolator ctor: base ctor, set vptr, copy 16-byte default at +0x48, return this.
 NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::Construct_140f74830(char baseFlag /* src: GUESS (low) */, float baseFloat /* src: GUESS (low) */, unsigned char baseByte /* src: GUESS (low) */) {
@@ -185,7 +174,7 @@ bool NiBlendQuaternionInterpolator::BlendValues_140f74a20(float time /* src: GUE
 // static
 NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator::CreateObject_140f74ce0() {
     SKD_FN(140f74ce0);
-    TagScope_140f74ce0 tag;
+    AutoMemContext tag(MC_GB_ANIMATION);
     NiBlendQuaternionInterpolator* obj = (NiBlendQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f5ccf0();

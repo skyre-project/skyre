@@ -1,6 +1,7 @@
 // name: ResetParticleUpdates  // src: FO4_PDB (?ResetParticleUpdates@@YAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 2.5 above the next one)
 // Saves/sets TLS tag 0x768 to 0x42, releases a refcounted pointer array, calls obj vfunc 0x1e8, clears flags, restores tag.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiNode.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -26,11 +27,9 @@ struct Restore {
 }
 
 extern "C" void sub_1402cd740() {
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index into the per-thread TLS table
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-    unsigned* tlsFlag = &tlsBlock[tlsSlot]->memContext;  // src: GUESS (medium) per-thread flag word
+    unsigned* tlsFlag = &tls_memContext;  // src: GUESS (medium) per-thread flag word
     Restore tagRestore = {tlsFlag, *tlsFlag};  // src: GUESS (high) restores the old flag on scope exit
-    *tlsFlag = 0x42;
+    *tlsFlag = MC_GB_PARTICLES;
 
     void** refArray = (void**)g_QueueParticleUpdate_data;  // src: GUESS (medium) array of refcounted pointers
     if (refArray) {

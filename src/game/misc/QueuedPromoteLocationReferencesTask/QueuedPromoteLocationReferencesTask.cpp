@@ -1,5 +1,6 @@
 // QueuedPromoteLocationReferencesTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedPromoteLocationReferencesTask.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BGSLocation.h"
 #include "types/QueuedPromoteReferencesTask.h"
@@ -8,7 +9,6 @@
 #include <stdint.h>
 struct QueuedPromoteReferencesTask;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void QueuedPromoteReferencesTask_Finish(QueuedPromoteReferencesTask* a);  // 140204320
 extern "C" char BGSLocation_FinishLoadingLocation_9bd10(void* self, void* dst);  // 14029bd10
 namespace {
@@ -17,31 +17,8 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag /* src: GUESS (high) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 }
 extern "C" bool QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* self);  // 140204160
-namespace {
-struct TagScope_14029dff0 {
-    unsigned int old;
-    __forceinline TagScope_14029dff0(unsigned int tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14029dff0() {
-        tls_memContext = old;
-    }
-};
-}
-
 // sub_14029cd40  name: QueuedPromoteLocationReferencesTask::~QueuedPromoteLocationReferencesTask  // src: GUESS (confidence: high) (vtbl slot 0 __vecDelDtor, frees 0x58-byte object)
 // sub_14029cd40: scalar deleting wrapper - runs base routine, conditionally frees 0x58-byte object, returns this
 QueuedPromoteLocationReferencesTask* QueuedPromoteLocationReferencesTask::DeletingDtor(unsigned int flags) {
@@ -59,7 +36,7 @@ void QueuedPromoteLocationReferencesTask::Reset() {
     QueuedPromoteReferencesTask_Finish(this);
     BGSLocation* owner = this->location;  // src: GUESS (low) (sub-object pointer at +0x50, kept as char* for offset math)
     if (owner->promoteRefsTask) {
-        TagScope scope(0x6B);  // src: GUESS (medium) (RAII guard restoring the previous alloc tag)
+        AutoMemContext scope(MC_GAME_WORLD);  // src: GUESS (medium) (RAII guard restoring the previous alloc tag)
         BGSLocation_FinishLoadingLocation_9bd10(&owner->promoteRefsTask->promotedRefsArray, &owner->promotedRefs);
         RefObj* ref = (RefObj*)owner->promoteRefsTask;  // src: GUESS (medium) (refcounted object at +0xA8)
         if (ref) {
@@ -75,7 +52,7 @@ void QueuedPromoteLocationReferencesTask::Reset() {
 // sub_14029dff0: forwards [a1+0x50] and a1+0x18 to sub_140299ca0 under TLS tag 0x67, then calls sub_140204160
 void QueuedPromoteLocationReferencesTask::Run() {
     SKD_FN(14029dff0);
-    TagScope_14029dff0 scope(0x67);  // src: GUESS (medium) RAII restore of the TLS alloc tag
+    AutoMemContext scope(MC_GAME_REF);  // src: GUESS (medium) RAII restore of the TLS alloc tag
     this->location->LoadPersistentRefChunk(&this->refDataArray);
     return (void)(QueuedPromoteReferencesTask_Run(this));
 }

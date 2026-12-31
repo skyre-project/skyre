@@ -1,6 +1,8 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 38: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140218000.h"
@@ -321,7 +323,6 @@ struct Struct_1406a6cb0_refData {
 };
 static_assert(sizeof(Struct_1406a6cb0_refData) == 0xB8, "Struct_1406a6cb0_refData layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void AnimationSystemUtils_GetMotionStateFunctor_call(void* self, void* a2);  // 140549320
 // 140549320
@@ -334,11 +335,6 @@ struct RefGuard {
             (*(void (**)(char*, uint32_t))(*(char**)p))(p, 1);
         }
     }
-};
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct LockGuard {
     volatile uint32_t* lock;
@@ -1123,7 +1119,7 @@ uint8_t Actor::VisitActiveSlotLocked(void* visitorArg__p) {
         vis.res = 0;
         Struct_1406a6cb0_refData* refData = (Struct_1406a6cb0_refData*)ref.p;  // src: GUESS (medium)
         {
-            TagScope tag(0x3A);  // src: GUESS (low)
+            AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low)
             {
                 LockGuard lg((volatile unsigned long*)&refData->lock);  // src: GUESS (low)
                 uint32_t idx = refData->index;  // src: GUESS (medium)
@@ -1454,9 +1450,7 @@ unsigned int* Actor::GetBleedoutAttacker(unsigned int* out /* src: GUESS (medium
 void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
     SKD_FN(1406d4d40);
     Struct_1406d4d40_self* self /* src: GUESS (medium) */ = (Struct_1406d4d40_self*)this;
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (address of the TLS tag)
-    unsigned old = *slot;  // src: GUESS (medium) (saved tag to restore on exit)
-    *slot = 0x5F;
+    AutoMemContext tag(MC_GAME_EFFECTS);
 
     Node* cur = (Node*)self->next;  // src: GUESS (medium) (head of the node list)
     Node* prev = nullptr;  // src: GUESS (medium) (node preceding cur)
@@ -1468,7 +1462,6 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
             prev = cur;
             cur = next;
             if (!next) {
-                *slot = old;
                 return;
             }
         }
@@ -1478,7 +1471,6 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
             self->next = cur->next;
         operator_delete_sized((__int64)cur, 0x18);
     }
-    *slot = old;
 }
 
 // sub_1406d84d0  name: Actor::GetWardState  // src: FO4_PDB (Actor::GetWardState, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
@@ -1582,9 +1574,9 @@ unsigned long long Actor::UpdateRagdollConstraints() {
             returnValue = (unsigned char)static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&refObj);
             if ((unsigned char)returnValue) {
                 Struct_1407dc760_owner* owner = (Struct_1407dc760_owner*)refObj;  // src: GUESS (medium) object owning the list at +0x48
-                unsigned int* tlsWord = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread word
+                unsigned int* tlsWord = &tls_memContext;  // src: GUESS (medium) per-thread word
                 unsigned int savedWord = *tlsWord;  // src: GUESS (medium) saved value restored below
-                *tlsWord = 0x3A;
+                *tlsWord = MC_HAVOK_BEHAVIOR;
                 {
                     LockHold hold((char*)&owner->lock);  // src: GUESS (medium) scoped lock guard
                     int walkResult = 1;  // src: GUESS (medium) result of last step

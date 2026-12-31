@@ -1,6 +1,8 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/CachedValues.h"
 #include "types/IMovementQueryPathingState.h"
 #include "polymorphic_object.h"
@@ -38,7 +40,6 @@
 #include "global_names.h"  // global names
 #include "types/PlayerCharacter.h"
 #include "types/TESFaction.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <stddef.h>
 #include <string.h>
 #include <new>
@@ -329,14 +330,6 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" bool ActorMover_SetGoal_8fca0(ActorMover*, void*);  // 14078fca0
 // retail module TLS +0x768 (same name as module_tls_alloc_fields.h)
 namespace {
-struct TagScope_1406a56b0 {
-    unsigned saved;
-    explicit TagScope_1406a56b0(unsigned v) {
-        saved = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1406a56b0() { tls_memContext = saved; }
-};
 struct RC {
     char pad[0x18];
     long rc;
@@ -379,11 +372,11 @@ struct TagScope_1406a5ec0 {
     int old;
     __forceinline TagScope_1406a5ec0() {
         tls = ((char**)__readgsqword(0x58))[g_tls_index];
-        old = *(int*)(tls + 0x768);
-        *(int*)(tls + 0x768) = 0x4E;
+        old = tls_memContext;
+        tls_memContext = MC_NM_PATH;
     }
     __forceinline ~TagScope_1406a5ec0() {
-        *(int*)(tls + 0x768) = old;
+        tls_memContext = old;
     }
 };
 }
@@ -392,13 +385,6 @@ extern "C" float DAT_1420b6a30;
 extern "C" float DAT_1418215d4;
 extern "C" float DAT_14191c7b0;
 extern "C" void ActorMover_ClearPath(ActorMover* self);  // 140790790
-namespace {
-struct TagScope_1406a61f0 {
-    unsigned prev;
-    __forceinline TagScope_1406a61f0(unsigned tag) : prev(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1406a61f0() { tls_memContext = prev; }
-};
-}
 extern "C" bool ActorMover_IsPathValid(ActorMover*);  // 140791db0
 extern "C" bool ActorMover_IsPathingComplete(ActorMover*);  // 140791800
 extern "C" unsigned char ActorMover_IsWaitingOnPath(ActorMover*);  // 140791b50
@@ -447,23 +433,11 @@ extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
 // Opaque_1406a6ea0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6ea0_context;
 extern "C" __int64 ActorMover_ComputeDistanceFromPathAndGoal(char* self, Struct_1411b6f20* a2, Opaque_1406a6ea0_context* a3);  // 140792160
-namespace {
-struct TagScope_1406a6ea0 {
-    unsigned old;
-    __forceinline TagScope_1406a6ea0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1406a6ea0() { tls_memContext = old; }
-};
-}
 // Opaque_1406a6f20_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6f20_arg3;
 // Opaque_1406a6f20_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6f20_arg4;
 namespace {
-struct TagScope_1406a6f20 {
-    unsigned old;
-    __forceinline TagScope_1406a6f20(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1406a6f20() { tls_memContext = old; }
-};
 struct TempObj {
     char buf[0x30];
     // Builds the pathing location temp; torn down by the destructor.
@@ -1050,7 +1024,7 @@ ActorMover* Actor::GetCurrentActorMover() {
 bool Actor::SetPathfindingGoal(void* holder__p) {
     SKD_FN(1406a56b0);
     Struct_1406a56b0_holder* holder /* src: GUESS (low) */ = (Struct_1406a56b0_holder*)holder__p;
-    TagScope_1406a56b0 scope(0x4e);
+    AutoMemContext scope(MC_NM_PATH);
     if (holder->pathingRequest != nullptr && this->currentProcess != 0) {
         RC* replacement = (RC*)((Struct_1406a56b0_unk00*)holder->pathingRequest)->avoidNodes;  // src: GUESS (medium) (preloaded current object)
         AIProcess_AddAvoidNodesForActor(this->currentProcess, this, &replacement);
@@ -1198,7 +1172,7 @@ unsigned Actor::CalcRestrictions(float v /* src: GUESS (low) */) {
 // sub_1406a61f0 -- run a helper under alloc-tag scope 0x4e.
 void Actor::ClearPath() {
     SKD_FN(1406a61f0);
-    TagScope_1406a61f0 t(0x4e);  // RAII: previous alloc tag restored on return
+    AutoMemContext t(MC_NM_PATH);  // RAII: previous alloc tag restored on return
     ActorMover_ClearPath(this->GetCurrentActorMover());
 }
 
@@ -1304,7 +1278,7 @@ int Actor::GetCurrentMovementType() {
 __int64 Actor::ComputeDistanceFromPathAndGoal(Struct_1411b6f20* data /* src: GUESS (low) */, void* context__p) {
     SKD_FN(1406a6ea0);
     Opaque_1406a6ea0_context* context /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)context__p;
-    TagScope_1406a6ea0 tag(0x4E);
+    AutoMemContext tag(MC_NM_PATH);
     // GetMountRoot returns the actor that owns the mount root; casts are pointer-only
     Actor* target = (Actor*)this->GetCurrentActorMover();  // src: GUESS (low)
     return ActorMover_ComputeDistanceFromPathAndGoal((char*)target, data, context);
@@ -1318,12 +1292,12 @@ uint8_t Actor::ComputeDistanceFromPathAndGoal(void* arg2 /* src: GUESS (low) */,
     Opaque_1406a6f20_arg3* arg3 /* src: GUESS (low) */ = (Opaque_1406a6f20_arg3*)arg3__p;
     Opaque_1406a6f20_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1406a6f20_arg4*)arg4__p;
     Opaque_1406a6ea0_context* pathContext /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)arg5__p;
-    TagScope_1406a6f20 outerTag(0x4E);
+    AutoMemContext outerTag(MC_NM_PATH);
     TempObj tmp(arg2, (void*)arg3, (void*)arg4);
     uint8_t result;  // src: GUESS (medium)
     {
         // Mount root is resolved under the same tag before the pathing call.
-        TagScope_1406a6f20 innerTag(0x4E);
+        AutoMemContext innerTag(MC_NM_PATH);
         ActorMover* target = this->GetCurrentActorMover();  // src: GUESS (medium)
         result = ((__int64 (*)(char* a1, void* a2, void* a3))ActorMover_ComputeDistanceFromPathAndGoal)((char*)target, tmp.buf, pathContext);
     }
@@ -1484,7 +1458,7 @@ unsigned* Actor::GetActorHandle(unsigned* out) {
 unsigned char Actor::Dismount(unsigned n /* src: GUESS (low) */) {
     SKD_FN(1406d3660);
     PlayerCharacter* self = (PlayerCharacter*)this;
-    TagScope tag(0x68);  // src: GUESS (low)
+    AutoMemContext tag(MC_GAME_ACTOR);  // src: GUESS (low)
     unsigned char result = 0;  // src: GUESS (medium)
     if (Actor_IsOnHorse(self)) {
         Holder h;  // src: GUESS (medium)

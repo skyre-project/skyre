@@ -593,7 +593,7 @@ BSFaceGenAnimationData* BSFaceGenAnimationData::DeletingDtor(unsigned int delete
 void BSFaceGenAnimationData::SetChannelValues(const float* vals) {
     SKD_FN(1404246c0);
     Obj* self = (Obj*)this;
-    TagScope tag(0x54);  // src: GUESS (low)
+    AutoMemContext tag(MC_FG_ANIM);  // src: GUESS (low)
     if (self->disabled || !vals) {
         BSFaceGenAnimationData_ReleaseTransitionTargetKeyFrame(self);
         return;

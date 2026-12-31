@@ -1,5 +1,7 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__IStackCallbackFunctor.h"
 #include "types/BSScript__ObjectBindPolicy.h"
@@ -737,7 +739,6 @@ extern "C" void BSScript_FormatError_9b120(char* src, unsigned kind, void* out, 
 extern "C" void BSTHashMap_GetAt_c9f60(char* self, int* a, void* b);  // 1414c9f60
 extern "C" void BSScript_FormatError_9ab10(long long param_1, char* param_2, unsigned param_3, char* param_4, unsigned param_5);  // 14149ab10
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSTScatterTable_SetAt_c56a0(char* self, long long* key, int* id, char* tmp);  // 1414c56a0
 extern "C" void BSTScatterTable_Insert_c5500(char* self, int* id, long long* key, char* tmp);  // 1414c5500
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
@@ -745,13 +746,6 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char BSScript_Internal_VirtualMachine_GetObjectTypeImpl(BSScript__Internal__VirtualMachine* self, void** key, volatile long** slot);  // 1414bc440
 namespace {
@@ -762,15 +756,6 @@ struct Hnd {
 };
 }
 namespace {
-struct TagScope_1414b0f80 {
-    unsigned old;
-    __forceinline TagScope_1414b0f80(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414b0f80() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_1414b0f80 {
     unsigned* lock;
@@ -796,15 +781,6 @@ struct SpinLockGuard_1414b0f80 {
 }
 extern "C" unsigned char BSTHashMap_GetAt_ca0d0(clib::BSTScatterTable* self, void** key, volatile long** ref);  // 1414ca0d0
 namespace {
-struct TagScope_1414b11e0 {
-    unsigned old;
-    __forceinline TagScope_1414b11e0(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414b11e0() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_1414b11e0 {
     unsigned* lock;
@@ -832,15 +808,6 @@ extern "C" unsigned char BSTHashMap_Find_ca030(void* map /* src: GUESS (medium) 
                                                unsigned long long* key /* src: GUESS (medium) */,
                                                int* status /* src: GUESS (low) */);
 namespace {
-struct TagScope_1414b1300 {
-    unsigned old;
-    __forceinline TagScope_1414b1300(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414b1300() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_1414b1300 {
     unsigned* lock;
@@ -932,19 +899,6 @@ struct SpinLockGuard_1414b15b0 {
     }
 };
 
-struct TagScope_1414b15b0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1414b15b0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1414b15b0() {
-        *slot = old;
-    }
-};
-
 struct Bucket {
     uint64_t key;
     uint64_t val;
@@ -953,17 +907,6 @@ struct Bucket {
 
 }
 extern "C" unsigned DAT_14369a278;
-namespace {
-struct TagScope_1414b18e0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1414b18e0(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_1414b18e0() { *slot = old; }
-};
-}
 namespace {
 struct RefRelease {
     char* p;  // src: GUESS (medium)
@@ -1024,11 +967,6 @@ struct LockRelease {
 extern "C" void BSTHashMap_Insert_c5840(void* table, void* key, void** val, void* scratch);  // 1414c5840
 extern "C" unsigned char BSScript_ObjectTypeInfo_BindNativeFunction(void* rec, void* apFunction, long long arErrorLogger);  // 141494c60
 namespace {
-struct TagScope_1414b1ff0 {
-    unsigned old;  // src: GUESS (medium) saved previous alloc tag
-    TagScope_1414b1ff0(unsigned v /* src: GUESS (medium) new alloc tag */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1414b1ff0() { tls_memContext = old; }
-};
 
 __forceinline void ReleaseRecord(volatile long* rec /* src: GUESS (medium) ref-counted record */) {
     if (_InterlockedExchangeAdd(rec, -1) == 1) {
@@ -1214,11 +1152,6 @@ extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
 extern "C" char BSScript_Internal_VirtualMachine_GetProperty(void* a1, Owner** owner, const char* memberName, void* a4, Rec* outRec);  // 1414b9360
 extern "C" char vtbl_141b29dd0[];
 namespace {
-struct TagScope_1414b3300 {
-    unsigned old;
-    __forceinline TagScope_1414b3300() : old(tls_memContext) { tls_memContext = 0x14; }
-    __forceinline ~TagScope_1414b3300() { tls_memContext = old; }
-};
 
 struct FixedStr {
     void* data;
@@ -1523,17 +1456,6 @@ struct RefGuard_1414b4460 {
     }
 };
 
-struct TagScope_1414b4460 {
-    unsigned old;
-    __forceinline TagScope_1414b4460(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414b4460() {
-        tls_memContext = old;
-    }
-};
-
 struct EntryPair {
     void* p;
     unsigned count;
@@ -1632,37 +1554,12 @@ struct ObjPtr_1414b4840 {
     }
 };
 
-struct TagScope_1414b4840 {
-    unsigned old;
-    __forceinline TagScope_1414b4840(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414b4840() {
-        tls_memContext = old;
-    }
-};
-
 }
 extern "C" long long sub_1414cb0a0(void* p /* src: GUESS (low) */, void* a2 /* src: GUESS (low) */);
-namespace {
-
-struct TagScope_1414b4c30 {
-    unsigned* slot;  // src: GUESS (medium) (points at the TLS tag word)
-    unsigned old;  // src: GUESS (medium) (tag value saved on entry)
-    explicit TagScope_1414b4c30(unsigned v) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = v;
-    }
-    ~TagScope_1414b4c30() { *slot = old; }
-};
-}
 extern "C" long long sub_1414cda10(char* target /* src: GUESS (low) */, void* arg /* src: GUESS (medium) */);
 namespace {
 __forceinline unsigned* TlsTagWord() {
-    char* tls = *(char**)(__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
-    return (unsigned*)(tls + 0x768);
+    return &tls_memContext;
 }
 struct TagScope_1414b4ca0 {
     unsigned* slot;  // src: GUESS (medium)
@@ -1673,17 +1570,6 @@ struct TagScope_1414b4ca0 {
 }
 extern "C" int64_t sub_1414cdb90(void* self, void* a2) throw(...);
 namespace {
-struct TagScope_1414b4d70 {
-    unsigned old;  // src: GUESS (medium) (saved previous TLS tag)
-    __forceinline TagScope_1414b4d70(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414b4d70() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
 struct TlsRestore {
     int* p;
     int v;
@@ -1691,18 +1577,6 @@ struct TlsRestore {
 };
 }
 namespace {
-struct TagScope_1414b4fb0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1414b4fb0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1414b4fb0() {
-        *slot = old;
-    }
-};
 
 struct Node_1414b4fb0 {
     volatile long rc;
@@ -1870,35 +1744,11 @@ extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  
 typedef unsigned long long u64;
 extern "C" void BSScript_Internal_WritableStringTable_Clear(u64* self);  // 1414ab2f0
 extern "C" void BSScript_Internal_WritableTypeTable_Clear(long long* self);  // 1414aca40
-namespace {
-struct TagScope_1414b7d10 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1414b7d10(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1414b7d10() {
-        *slot = old;
-    }
-};
-}
 extern "C" void BSTScatterTableBase_KillTable_c4f10(char* self, void (*clearEntry)(char*, char*), bool releaseBuffer);  // 1414c4f10
 extern "C" void BSTScatterTableBase_KillTable_c4ff0(char* table, void (*clearFn)(char*, void**), bool releaseBlock);  // 1414c4ff0
 extern "C" void EmptyFunction_ca950(char*, char*);  // 1414ca950
 extern "C" void EmptyFunction_ca960(char*, void**);  // 1414ca960
 namespace {
-struct TagScope_1414b7d90 {
-    unsigned old;
-    __forceinline TagScope_1414b7d90(unsigned tag /* src: GUESS (high) */) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_1414b7d90() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard_1414b7d90 {
     volatile unsigned* lock;
@@ -2395,7 +2245,7 @@ long long BSScript__Internal__VirtualMachine::ReportStackMessage(const char* fmt
 unsigned int BSScript__Internal__VirtualMachine::RegisterNameID(int id /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     SKD_FN(1414b0c30);
     int idCopy = id;  // src: GUESS (medium) (address taken for the ID table insert)
-    TagScope tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned char inserted = 0;  // src: GUESS (medium) (set to 1 when the pair is new or found)
     long long nameHandle;  // src: GUESS (medium) (string handle built from name)
     long long newHandle[2];  // src: GUESS (medium) (second handle for the new entry)
@@ -2529,7 +2379,7 @@ unsigned int BSScript__Internal__VirtualMachine::RebindObjectHandle(int key /* s
 // sub_1414b0f80: locks self+0xC0 with TLS alloc tag 0x14 and forwards to sub_1414bc440
 unsigned int BSScript__Internal__VirtualMachine::GetScriptObjectType(char* request /* src: GUESS (low) */, volatile long** handle /* src: GUESS (low) */) {
     SKD_FN(1414b0f80);
-    TagScope_1414b0f80 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     SpinLockGuard_1414b0f80 guard((unsigned*)&this->typeInfoLock);
     return (unsigned int)(unsigned char)(BSScript_Internal_VirtualMachine_GetObjectTypeImpl(this, (void**)request, handle));
 }
@@ -2598,7 +2448,7 @@ unsigned int BSScript__Internal__VirtualMachine::RebindTypeInfoRef(int key /* sr
 // sub_1414b11e0: looks up entry in self+0x158 under lock and releases it if state bits (+0x20 & 3) != 3
 unsigned int BSScript__Internal__VirtualMachine::FindValidObjectEntry(unsigned long long* key /* src: GUESS (low) */, volatile long** outEntry /* src: GUESS (medium) */) {
     SKD_FN(1414b11e0);
-    TagScope_1414b11e0 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     SpinLockGuard_1414b11e0 guard((unsigned*)&this->typeInfoLock);
     if (!BSTHashMap_GetAt_ca0d0(&this->objectTypeMap, (void**)key, outEntry) || !*outEntry || ((*outEntry)[8] & 3) != 3) {
         // Lookup failed or the entry is not in the expected state: drop our reference and free it on last release.
@@ -2618,7 +2468,7 @@ unsigned int BSScript__Internal__VirtualMachine::FindValidObjectEntry(unsigned l
 // sub_1414b1300: locks self+0xC0 with TLS alloc tag 0x14 and calls sub_1414ca030 on self+0x1B8
 unsigned int BSScript__Internal__VirtualMachine::FindEntryLocked(unsigned long long* key /* src: GUESS (low) */, int* status /* src: GUESS (low) */) {
     SKD_FN(1414b1300);
-    TagScope_1414b1300 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     SpinLockGuard_1414b1300 guard((unsigned*)&this->typeInfoLock);
     return (unsigned int)(unsigned char)(BSTHashMap_Find_ca030(&this->objectTypeToTypeID, key, status));
 }
@@ -2628,7 +2478,7 @@ unsigned int BSScript__Internal__VirtualMachine::FindEntryLocked(unsigned long l
 unsigned int BSScript__Internal__VirtualMachine::FindFirstAncestorInTable(char* query /* src: GUESS (low) */, void* result__p) {
     SKD_FN(1414b15b0);
     NodePtr* result /* src: GUESS (medium) */ = (NodePtr*)result__p;
-    TagScope_1414b15b0 tag(0x14);  // src: GUESS (medium)
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
     result->Reset();
 
     bool found = false;  // src: GUESS (high)
@@ -2699,8 +2549,7 @@ unsigned int BSScript__Internal__VirtualMachine::IsScriptLoaded(const char* str 
     }
     if ((*(unsigned char (**)(void*, void*))(*(char**)&this->linker + 0x18))(&this->linker, &fixedName)) {
         // TLS-tagged scope: thread slot 0x768 is set to 0x14 for the duration of the query
-        unsigned* tlsSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-        TagScope_1414b18e0 tagScope(tlsSlot, 0x14);  // src: GUESS (low)
+        AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (low)
         char* scopedName;  // src: GUESS (medium)
         volatile int* refHolder = nullptr;  // src: GUESS (medium)
         BSFixedString_ctor_b0f90(&scopedName, str);
@@ -2830,7 +2679,7 @@ L8:
 // under the lock at a1+0xc0 and alloc tag 0x17, then run sub_141494c60 on it. Holds a ref on a2 for the call.
 unsigned long long BSScript__Internal__VirtualMachine::GetOrCreateHandleRecord(volatile long* obj /* src: GUESS (medium) */) {
     SKD_FN(1414b1ff0);
-    TagScope_1414b1ff0 tagScope(0x17);  // src: GUESS (medium) alloc tag held for the whole call
+    AutoMemContext tagScope(MC_VM_TYPES);  // src: GUESS (medium) alloc tag held for the whole call
     if (obj)
         _InterlockedIncrement(obj + 2);
     Opaque_1414b1ff0_key* key = (Opaque_1414b1ff0_key*)((void* (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)obj)->GetObjectTypeName)(obj);  // src: GUESS (medium) key from vtbl slot 2; class: GUESS (confidence: medium) (read, not recorded)
@@ -3250,7 +3099,7 @@ done:
 // sub_1414b3300: Papyrus VM property get (resolve property info and invoke getter with ZeroArguments)
 unsigned int BSScript__Internal__VirtualMachine::GetPropertyValue_1414b3300(void** objSlot /* src: GUESS (medium) */, const char* propName /* src: GUESS (high) */, void* outValue /* src: GUESS (low) */) {
     SKD_FN(1414b3300);
-    TagScope_1414b3300 tag;  // src: GUESS (medium) scoped TLS tag override
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) scoped TLS tag override
     bool ok = false;  // src: GUESS (medium) result of property get
     Struct_1414b40e0* object = (Struct_1414b40e0*)*objSlot;  // src: GUESS (medium) bound script object
     if (object) {
@@ -3394,10 +3243,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchStaticCall_1414b3ca0(vo
     bool result = false;  // src: GUESS (medium)
     TypeInfoPtr typeInfo;
     if (this->GetScriptObjectType1(className, &typeInfo.p)) {
-        char** tlsBase = (char**)__readgsqword(0x58);
-        int* tagPtr = (int*)(tlsBase[(g_tls_index)] + 0x768);
-        int oldTag = *tagPtr;
-        *tagPtr = 0x14;
+        AutoMemContext tag(MC_VM_SYSTEM);
 
         RefPtr_1414b3ca0 func;
         BSScript_ObjectTypeInfo_GetStaticFunction((Struct_141492010*)typeInfo.p, funcName, (void**)&func.p, 1);
@@ -3441,7 +3287,6 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchStaticCall_1414b3ca0(vo
                 }
             }
         }
-        *tagPtr = oldTag;
     }
     return (unsigned int)(bool)(result);
 }
@@ -3509,7 +3354,7 @@ char BSScript__Internal__VirtualMachine::FindOrCreateObject(void* handle /* src:
                     ((void(__fastcall*)(char*, char**, void*, bool))((const BSScript__IVMObjectBindInterface_vtbl*)vt)->BindObject)((char*)&static_cast<BSScript__IVMObjectBindInterface&>(*this), &found.p, handle, true);  // class: GUESS (confidence: medium) (read, not recorded)
                     SkyrimScript__ObjectBindPolicy* scriptObj = (SkyrimScript__ObjectBindPolicy*)this->objectBindPolicy;  // src: GUESS (low)
                     ((void (*)(char*, void*, char**, char**))(*(const BSScript__ObjectBindPolicy_vtbl**)((char*)scriptObj))->Unk_0A)((char*)scriptObj, handle, &found.p, inRef);
-                    TagScope_1414b4460 ts(0x18);
+                    AutoMemContext ts(MC_VM_BINDING);
                     EntryPair ep(found.p);
                     sub_1414c8ca0((char*)&this->queuedUnbinds, (char*)&ep);
                 }
@@ -3579,7 +3424,7 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
             BSScript_Variable_Assign((unsigned long long*)&stack->returnValue[0], retValue);
             this->ResumeStackFrame(stack, 1, 0);
         } else {
-            TagScope_1414b4840 ts(0x14);
+            AutoMemContext ts(MC_VM_SYSTEM);
             char buf1[1024];
             char buf2[1024];
             crt_sprintf_s_18990(buf1, 0x400, "Received a latent return for stack %d, but stack is not waiting on a latent - ignoring.", stackId);
@@ -3587,7 +3432,7 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
             this->errorLogger->RecordError(buf2, 2);
         }
     } else {
-        TagScope_1414b4840 ts(0x14);
+        AutoMemContext ts(MC_VM_SYSTEM);
         char buf3[1024];
         crt_sprintf_s_18990(buf3, 0x400, "error: Received a latent return for stack %d, but stack is no longer running - ignoring.", stackId);
         this->errorLogger->RecordError(buf3, 2);
@@ -3598,7 +3443,7 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
 // sub_1414b4c30: sets TLS tag word to 0x14 around call to sub_1414cb0a0(a1->+0x80 + 8), restores on exit.
 long long BSScript__Internal__VirtualMachine::sub_1414b4c30(void* logMessage /* src: GUESS (low) */) {
     SKD_FN(1414b4c30);
-    TagScope_1414b4c30 t(0x14);
+    AutoMemContext t(MC_VM_SYSTEM);
     return sub_1414cb0a0(&this->errorLogger->sinks, logMessage);
 }
 
@@ -3614,7 +3459,7 @@ long long BSScript__Internal__VirtualMachine::CallWithTlsTag(void* arg /* src: G
 // Calls BSScript::Internal::VirtualMachine::RemoveTrackedEntry (sub_1414cdb90) on self+0x28 with the alloc tag set to 0x14.
 int64_t BSScript__Internal__VirtualMachine::sub_1414b4d70(void* arg /* src: GUESS (low) */) {
     SKD_FN(1414b4d70);
-    TagScope_1414b4d70 scope(0x14);  // src: GUESS (medium) (RAII guard for the tag)
+    AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) (RAII guard for the tag)
     return sub_1414cdb90(&this->sinks, arg);
 }
 
@@ -3684,7 +3529,7 @@ void BSScript__Internal__VirtualMachine::BindHandleObjects(char** owner /* src: 
     if (!*owner)
         return;
 
-    TagScope_1414b4fb0 tag(0x18);  // src: GUESS (medium) (RAII alloc tag for the duration of the bind)
+    AutoMemContext tag(MC_VM_BINDING);  // src: GUESS (medium) (RAII alloc tag for the duration of the bind)
     ((void (*)(char*, char**, void*, unsigned char))(*(const BSScript__IVMObjectBindInterface_vtbl**)this)->HandleLoadedBinding)(((char*)this), owner, arg, conditional);
 
     NodePtr_1414b4fb0 cur(*(Node_1414b4fb0**)&((BSScript__Object*)(*owner))->type);  // src: GUESS (medium) (owning reference to the current list node)
@@ -3723,10 +3568,9 @@ void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key 
     BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x10);
     BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */ = this;
     Opaque_1414b54d0_keyCopy* keyCopy = (Opaque_1414b54d0_keyCopy*)key;  // src: GUESS (medium) (copy whose address is passed to sub_1414ccf20)
-    int* tlsWord = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) (TLS slot 0x768)
-    int savedTls = *tlsWord;  // src: GUESS (medium) (TLS word before the lock)
-    int tlsSnapshot = *tlsWord;  // src: GUESS (medium) (second read of the same TLS word)
-    *tlsWord = 0x18;
+    int savedTls = tls_memContext;  // src: GUESS (medium) (TLS word before the lock)
+    int tlsSnapshot = tls_memContext;  // src: GUESS (medium) (second read of the same TLS word)
+    tls_memContext = MC_VM_BINDING;
     Struct_1414b54d0_lockWord* lockWord = (Struct_1414b54d0_lockWord*)&outer->attachedScriptsLock.owningThread;  // src: GUESS (medium) (recursive lock: owner at +0, count at +4)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     // Small array of 0x18 bytes: {u64 count; 2 inline slots, or a heap pointer in slot 0}.
@@ -3787,9 +3631,9 @@ void BSScript__Internal__VirtualMachine::RemoveAndReleaseKeyedEntries(void* key 
         } else {
             _InterlockedDecrement((volatile long*)&lockWord->lockCount);
         }
-        *tlsWord = tlsSnapshot;
+        tls_memContext = tlsSnapshot;
     } else {
-        *tlsWord = savedTls;
+        tls_memContext = savedTls;
     }
 }
 
@@ -3809,8 +3653,7 @@ void BSScript__Internal__VirtualMachine::RemoveObjectBindings(long long key /* s
     } sa = {0};  // src: GUESS (medium)
     long long& count = sa.n;  // src: GUESS (medium)
     long long(&slots)[2] = sa.e;  // src: GUESS (medium)
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tag = (unsigned*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low)
+    unsigned* tag = &tls_memContext;  // src: GUESS (low)
     TagScope_1414b5820 scope(tag);
     unsigned* lock = &self->frozenStacks;  // src: GUESS (medium)
 
@@ -3887,7 +3730,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
     SKD_FN(1414b5e10);
     BSScript__Internal__VirtualMachine* self = (BSScript__Internal__VirtualMachine*)((char*)this - 0x10);  // `this` is the BSScript::IVMObjectBindInterface part
     // RAII guard: saves the per-thread tag and restores it on every return path
-    TagScope_1414b5e10 threadTagGuard((int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768), 0x16);  // src: GUESS (low)
+    TagScope_1414b5e10 threadTagGuard((int*)&tls_memContext, 0x16);  // src: GUESS (low)
     void* handles[3];  // src: GUESS (medium)
     void* built = nullptr;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)
@@ -4210,7 +4053,7 @@ long long BSScript__Internal__VirtualMachine::MarkSaveInvalid_b7c80(char* stream
 // Initialises fields at +0x94b4, +0x94c0, and +0x94f0 under TLS alloc tag 0x14.
 void BSScript__Internal__VirtualMachine::InitializeFields() {
     SKD_FN(1414b7d10);
-    TagScope_1414b7d10 tag(0x14);
+    AutoMemContext tag(MC_VM_SYSTEM);
     *(u64*)(((char*)this) + 0x94b4) = 0;
     BSScript_Internal_WritableStringTable_Clear((u64*)(((char*)this) + 0x94c0));
     BSScript_Internal_WritableTypeTable_Clear((long long*)(((char*)this) + 0x94f0));
@@ -4220,7 +4063,7 @@ void BSScript__Internal__VirtualMachine::InitializeFields() {
 // Clears tables at +0x9438 and +0x9468 and resets base at -0x18 under spinlock +0x9428 and alloc tag 0x14.
 void BSScript__Internal__VirtualMachine::ResetState() {
     SKD_FN(1414b7d90);
-    TagScope_1414b7d90 tag(0x14);  // src: GUESS (medium) alloc tag held for the reset
+    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) alloc tag held for the reset
     SpinLockGuard_1414b7d90 lockGuard((unsigned*)(((char*)this) + 0x9428));  // src: GUESS (medium) guards the reset
     BSTScatterTableBase_KillTable_c4ff0((char*)&this->objectsAwaitingReset.size, EmptyFunction_ca960, true);
     BSTScatterTableBase_KillTable_c4f10((char*)&this->objectTable.allocPad, EmptyFunction_ca950, true);
@@ -4365,12 +4208,6 @@ unsigned int BSScript__Internal__VirtualMachine::ReleaseHandleAndRelookup(int lo
 
 extern "C" void* BSScript_Internal_CodeTasklet_ctor(void* self, void* stack, void* vm, void* owner) throw(...);  // 1414ce5e0: CodeTasklet::CodeTasklet
 namespace {
-// marks the thread-local allocation tag for a scope
-struct MemTagScope_1414b8eb0 {
-    unsigned old;
-    MemTagScope_1414b8eb0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    ~MemTagScope_1414b8eb0() { tls_memContext = old; }
-};
 // the tasklet, as far as this function needs it: memory from the MemoryManager singleton, ref count at +8
 struct CodeTasklet_1414b8eb0 {
     void** vtbl;               // 00  slot 0 is the deleting destructor
@@ -4411,7 +4248,7 @@ struct CodeTaskletPointer_1414b8eb0 {
 // body: MUDCRAB (bsscript/VirtualMachine14b8eb0.cpp)
 bool BSScript__Internal__VirtualMachine::CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */) {
     SKD_FN(1414b8eb0);
-    MemTagScope_1414b8eb0 memTag(0x15);  // src: GUESS (low)
+    AutoMemContext memTag(MC_VM_TASKLET);  // src: GUESS (low)
     *(CodeTaskletPointer_1414b8eb0*)outPtr = NewCodeTasklet_1414b8eb0(src, (char*)this);
     return true;
 }

@@ -1,5 +1,6 @@
 // name: bhkThreadPool::InitForCurrentThread  // src: GUESS (confidence: medium) (on the first call notes the thread and makes the job queue and the thread pool; bhkWorld::Update calls it)
 // sub_1410a1c10: initializes job queue and thread pool on first call
+#include "mem_context.h"
 #include "types/hkJobQueue.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkCpuJobThreadPool.h"
@@ -31,7 +32,6 @@ struct Struct_1410a1c10_a1 {
 static_assert(sizeof(Struct_1410a1c10_a1) == 0x38, "Struct_1410a1c10_a1 layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_1420bce08;
 
@@ -44,19 +44,6 @@ extern "C" long long hkbBehaviorJobQueueUtils_registerWithJobQueue(long long job
 extern "C" char* HavokWorkerThreadInfo_ctor(char* self);  // 1410e4c60
 
 namespace {
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 
 __forceinline void* hkTlsAlloc(unsigned int sz) {
     void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -140,7 +127,7 @@ struct Obj420 {
 extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* jobState /* src: GUESS (low) */) {
     DWORD tid = GetCurrentThreadId();
     if (jobState->tid == 0) {
-        TagScope tag(0x2F);
+        AutoMemContext tag(MC_HAVOK_SYSTEM);
         jobState->tid = tid;
 
         CInfo1 ci1;

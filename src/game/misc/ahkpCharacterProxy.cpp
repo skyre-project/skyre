@@ -1,5 +1,6 @@
 // ahkpCharacterProxy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ahkpCharacterProxy.h
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/ahkpCharacterProxy.h"
 #include <windows.h>
@@ -23,7 +24,6 @@ struct Struct_1410deb70_self {
 };
 static_assert(sizeof(Struct_1410deb70_self) == 0x28, "Struct_1410deb70_self layout");
 }
-extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void hkpEntity_removeEntityListener(hkpEntity* s, hkpEntityListener* key);
 extern "C" void* hkpPhantom_removePhantomListener(hkpPhantom* s, void* key);
 extern "C" void bhkWorld_LockForWrite(void* a);
@@ -48,18 +48,6 @@ struct LockGuard {
     }
 };
 
-struct TagScope {
-    unsigned int* slot;  // src: GUESS (medium) thread-local tag slot
-    unsigned int old;  // src: GUESS (medium) saved tag value
-    __forceinline TagScope(unsigned int tag /* src: GUESS (medium) */) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope() {
-        *slot = old;
-    }
-};
 }
 
 // sub_1410deed0  name: ahkpCharacterProxy::~ahkpCharacterProxy  // src: COMMONLIB (vtable slot 0x0: ~ahkpCharacterProxy() override)
@@ -94,7 +82,7 @@ __int64 ahkpCharacterProxy::RemoveEntityListeners() {
         char* lockTarget = (char*)((bhkSerializable*)self)->GetWorld2();  // src: GUESS (low) object locked by vfunc +0x140
         LockGuard lockGuard(lockTarget);  // src: GUESS (low)
         hkpCharacterProxy* referenced = (hkpCharacterProxy*)self->referencedObject;  // src: GUESS (low)
-        TagScope tagScope(0x36);  // src: GUESS (low)
+        AutoMemContext tagScope(MC_HAVOK_CONTROLLER);  // src: GUESS (low)
 
         int i = 0;  // src: GUESS (medium) loop index over first array
         if (referenced->bodies.size > 0) {

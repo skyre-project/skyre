@@ -1,4 +1,5 @@
 // name: SAttach::QAttachMap  // src: GUESS (confidence: high) (function-static map from reference handle to multibound handle, cleared by AttachMapManager::KillSDM; LE and FO4 name)
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -30,7 +31,7 @@ struct TagScope {
 extern "C" long long* sub_1402fb710() {
     // per-thread block selected by the TLS index; holds the tag slot at +0x768
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(((char*)__readgsqword(0x58)) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((int*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagScope tag((int*)&tls_memContext);  // src: GUESS (medium)
     if (GetStaticFormTable_guard > tlsBlock->initThreadEpoch) {
         crt_Init_thread_header(&GetStaticFormTable_guard);
         // init guard reached -1: build the table once

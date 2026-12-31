@@ -1,27 +1,17 @@
 // name: FaceGenMatrix::FaceGenMatrix  // src: GUESS (confidence: medium) (placement-new copy constructor of float grid with w/h, copies rows under tag 0x51; FaceGen caller)
 // sub_1415a3b50: copy constructor for a 2D float grid (vector<float> + width/height) under TLS alloc tag 0x51
+#include "mem_context.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
 #include <new>
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char* ResizeUInt32Vector(char** vec, unsigned long long newCount);  // 14043dd90
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);  // 1415a97ec
 extern "C" void dtor_1415a3bf8(void*);
 
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct VecBase {
     char* first;
@@ -36,7 +26,7 @@ struct Grid : VecBase {
     unsigned int h;
 
     __forceinline Grid(const Grid& rhs) : VecBase(), w(rhs.w), h(rhs.h) {
-        TagScope tag(0x51);
+        AutoMemContext tag(MC_FG_SYSTEM);
         ResizeUInt32Vector(&this->first, (unsigned int)(this->h * this->w));
         if ((uintptr_t)(this->last - this->first) >= 4u &&
             (uintptr_t)(rhs.last - rhs.first) >= 4u) {

@@ -1,5 +1,6 @@
 // name: TESForm::AppendToArray  // src: GUESS (confidence: low) (appends uint64 to array at self+0xA0 via ReserveSlot under spinlock)
 // sub_1404ca9a0: appends an element to the BSTArray at self + 0xA0 under spinlock DAT_1431ecc90.
+#include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -26,7 +27,6 @@ struct Struct_1404ca9a0_arr {
 static_assert(sizeof(Struct_1404ca9a0_arr) == 0x18, "Struct_1404ca9a0_arr layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_1431ecc90;
 extern "C" volatile long DAT_1431ecc94;
 extern "C" void* vtbl_1417e16e8[];
@@ -44,15 +44,6 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SpinLockGuard {
     unsigned* lock;
@@ -76,7 +67,7 @@ struct SpinLockGuard {
 }
 
 extern "C" void sub_1404ca9a0(Struct_1404ca9a0_self* self /* src: GUESS (high) */, u64 value /* src: GUESS (medium) */) {
-    TagScope tag(0x4F);  // src: GUESS (low) tag scope value
+    AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low) tag scope value
     SpinLockGuard lock(&g_TESForm_AppendToArray_lock);  // src: GUESS (low) guards the array append
 
     Struct_1404ca9a0_arr* arr = (Struct_1404ca9a0_arr*)&self->items;  // src: GUESS (medium) BSTArray embedded at +0xA0

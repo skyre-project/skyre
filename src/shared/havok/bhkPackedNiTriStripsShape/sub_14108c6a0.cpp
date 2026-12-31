@@ -1,4 +1,5 @@
 // name: bhkPackedNiTriStripsShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte shape and runs its constructors)
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkPackedNiTriStripsShape.h"
@@ -29,7 +30,7 @@ extern "C" int DAT_1433379d0;
 
 }  // namespace
 extern "C" void** sub_14108c6a0() {
-    Opaque_14108c6a0_tls* tls = (Opaque_14108c6a0_tls*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    Opaque_14108c6a0_tls* tls = (Opaque_14108c6a0_tls*)&tls_memContext;  // src: GUESS (medium)
     TagScope g((unsigned*)tls);
     // Allocation failure: return null without constructing.
     bhkPackedNiTriStripsShape* p = (bhkPackedNiTriStripsShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)

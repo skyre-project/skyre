@@ -4,6 +4,7 @@
 // MemoryManager and, when the allocation succeeded, runs the BSOrderedNode ctor (sub_141570530)
 // and returns its result (the object).
 // 0x140 matches sizeof(BSOrderedNode) (last member at 0x13C, 4 bytes).
+#include "mem_context.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/BSOrderedNode.h"
@@ -11,16 +12,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned t) {
-        old = tls_memContext;
-        tls_memContext = t;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct OrderedNode {
     char d[0x140];
     void* operator new(size_t n) {
@@ -31,7 +23,7 @@ struct OrderedNode {
 };
 }
 extern "C" NiObject* /* src: FO4_PDB */ sub_141570490() {
-    TagScope guard(0x3d);
+    AutoMemContext guard(MC_GB_SYSTEM);
     BSOrderedNode* node = (BSOrderedNode*)OrderedNode::operator new(sizeof(OrderedNode));  // src: GUESS (medium) raw allocation, later the BSOrderedNode
     if (node) node = node->Construct_141570530();  // src: GUESS (low)
     return node;  // src: GUESS (low)

@@ -1,7 +1,8 @@
 // bhkConvexVerticesShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkConvexVerticesShape.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkConvexVerticesShape.cpp.
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkReferencedObject.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkConvexVerticesShape.h"
@@ -38,12 +39,6 @@ extern "C" unsigned long DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
 struct Info {
     long long p;
     int a;
@@ -66,8 +61,7 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::Construct_1410af440(char* shapeI
     ++bhkConvexShape_iCount;
     (*(void**)this) = bhkConvexVerticesShape_vftable;
     {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
-        TagScope g((unsigned*)&tls->memContext, 0x35);  // src: GUESS (low) RAII guard restoring TLS slot
+        AutoMemContext g(MC_HAVOK_SHAPE);  // src: GUESS (low) RAII guard restoring TLS slot
         Info info;  // src: GUESS (low) shape-info record passed to the shape factory
         info.a = ((Struct_1410af440_shapeInfo*)shapeInfo)->vertexCount;
         info.b = 0x10;

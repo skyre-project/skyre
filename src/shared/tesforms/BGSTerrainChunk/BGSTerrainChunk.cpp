@@ -1,9 +1,10 @@
 // BGSTerrainChunk: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTerrainChunk.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "array_element.h"
 #include "types/BGSTerrainManager.h"
 #include "ref_release.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiObject.h"
 #include "types/Struct_140511890.h"
 #include "types/BGSTerrainNode.h"
@@ -90,7 +91,6 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_8e2d0();  // 14178e2d0
 extern "C" void BSFixedString_Release_On_8e2e0();  // 14178e2e0
 extern "C" void BSFixedString_Release_On_8e2f0();  // 14178e2f0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned int DAT_1431fd090;
 extern "C" char* DAT_1431fd0b8;
@@ -131,17 +131,6 @@ struct SmartPtr {
                 ((NiRefObject*)old)->DeleteThis();
             }
         }
-    }
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
     }
 };
 
@@ -187,26 +176,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" void* DAT_143203528;
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
-namespace {
-struct TagScope_1405111e0 {
-    unsigned* p;
-    unsigned old;
-    TagScope_1405111e0(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope_1405111e0() { *p = old; }
-};
-}
 extern "C" NiNode* DAT_143203538;
-namespace {
-
-struct TagScope_140511400 {
-    unsigned old;
-    explicit TagScope_140511400(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_140511400() { tls_memContext = old; }
-};
-}
 extern "C" unsigned char DAT_1420b37a8;
 extern "C" unsigned char DAT_1420b37d8;
 namespace {
@@ -248,7 +218,7 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
 
     ++BGSTerrainChunk_iChunkCount;
 
-    TagScope tagGuard(0x56);
+    AutoMemContext tagGuard(MC_LOD_LAND);
 
     RefObj* srcNode = *(RefObj**)niStream->topObjects.data;
 
@@ -351,8 +321,7 @@ void BGSTerrainChunk::Dtor() {
 void BGSTerrainChunk::Attach() {
     SKD_FN(1405111e0);
     BGSTerrainChunk* const self = this;  // src: GUESS (high)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (size_t)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_1405111e0 tag((unsigned*)&tlsBlock->memContext, 0x56);  // src: GUESS (medium)
+    AutoMemContext tag(MC_LOD_LAND);  // src: GUESS (medium)
 
     if ((char)this->doneLoading && !(char)this->attached && self->chunk) {
         NiNode* lodRoot = BGSTerrainManager::GetLODLandRootForLevel((((BGSTerrainNode*)this->terrainNode)->nodeState >> 0x15) & 0x3FC);  // src: GUESS (medium)
@@ -395,10 +364,10 @@ void BGSTerrainChunk::Attach() {
 }
 
 // sub_140511400  name: BGSTerrainChunk::Detach  // src: COMMONLIB (CommonLibSSE-po3)
-// Flushes the object's pending-callback table under TLS tag 0x56 (TagScope guard), then clears the dirty flag at +0x21.
+// Flushes the object's pending-callback table under TLS tag 0x56 (AutoMemContext guard), then clears the dirty flag at +0x21.
 long long BGSTerrainChunk::Detach() {
     SKD_FN(140511400);
-    TagScope_140511400 tag(0x56);
+    AutoMemContext tag(MC_LOD_LAND);
     long long result = 0;
     if (this->chunk || this->landMesh) {
         result = *(long long*)this;
@@ -446,7 +415,7 @@ long long BGSTerrainChunk::Detach() {
 unsigned int BGSTerrainChunk::Prepare() {
     SKD_FN(140511960);
     unsigned prevTag = tls_memContext;  // src: GUESS (medium) saved alloc tag, restored on exit
-    tls_memContext = 0x56;
+    tls_memContext = MC_LOD_LAND;
     if (!*(unsigned char*)&this->prepared) {
         bool needsArray = true;  // src: GUESS (high) cleared when there is no array object
         BSGeometry* mesh = this->landMesh;  // src: GUESS (low)

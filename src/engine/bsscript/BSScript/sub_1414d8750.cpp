@@ -1,4 +1,5 @@
 // name: BSScript::UnlinkedTypes::InstructionStream::ReadFromStorage  // src: LE_MAP (?ReadFromStorage@InstructionStream@UnlinkedTypes@BSScript@@QAE_NABVReadableStringTable@Internal@3@ABVBSStorage@@EE_NPBDAAVErrorLogger@3@@Z, matched by unique string "Function call has %u parameters, and we only sup...")
+#include "mem_context.h"
 #include "types/BSScript__IStore.h"
 #include "types/Struct_141499f20.h"
 #include "types/CompiledScriptStringTable.h"
@@ -27,7 +28,6 @@ static_assert(sizeof(Struct_1414d8750_ent) == 0x20, "Struct_1414d8750_ent layout
 // N name (identifier converted to a string Value), L label, u unsigned literal, '*' variadic: a u32 count Value that is
 // read but not stored). Arguments are appended to the instruction cursor (sub_1414d91b0); sub_1414d8fc0 commits it.
 // Problems are reported through the ErrorLogger (sev 2/3) and clear the result. TLS alloc tag is 0x17 for the duration.
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" {
 extern unsigned DAT_1433d3978[];
 extern char DAT_141b24ee0[];
@@ -63,12 +63,6 @@ struct Val {
     }
 };
 #pragma pack(pop)
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x17; }
-    __forceinline ~TagScope() { *slot = old; }
-};
 struct FS {
     char* h;
     __forceinline FS() { BSFixedString_ctor_b1040(&h, InputEvent_QUserEvent_7eed0()); }
@@ -99,7 +93,7 @@ extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream
                               const char* name, Struct_141499f20* logger) {
     char dest[1024];
     char buf[1088];
-    TagScope tag;
+    AutoMemContext tag(MC_VM_TYPES);
     bool ok = true;
     unsigned idx = 0;
     if (stream->numInstructions) {

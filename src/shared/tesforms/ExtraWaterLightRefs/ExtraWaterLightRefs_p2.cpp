@@ -1,5 +1,7 @@
 // ExtraWaterLightRefs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraWaterLightRefs.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/ExtraWaterLightRefs.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
@@ -30,18 +32,8 @@ struct Struct_140183e60_self {
 static_assert(sizeof(Struct_140183e60_self) == 0x20, "Struct_140183e60_self layout");
 }
 typedef void (*Callback)(void*, void*);
-extern "C" __declspec(thread) unsigned tls_memContext;
 // 1415a743c
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Node {
     long long item;
@@ -122,7 +114,7 @@ void** ExtraWaterLightRefs::Destruct() {
 void ExtraWaterLightRefs::ClearReferenceData() {
     SKD_FN(140183e60);
     Struct_140183e60_self* self = (Struct_140183e60_self*)this;
-    TagScope allocTag(0x61);  // src: GUESS (low) RAII tag restore
+    AutoMemContext allocTag(MC_GAME_EXTRADATA);  // src: GUESS (low) RAII tag restore
     Node** listHead = (Node**)&self->nextNode;  // src: GUESS (medium) list head slot
     for (Node* node = *listHead; node; *listHead = node) {  // src: GUESS (medium) walk cursor
         Node** nextField = &node->next;  // src: GUESS (medium) next link of node
@@ -140,9 +132,9 @@ void ExtraWaterLightRefs::ClearReferenceData() {
 long long* ExtraWaterLightRefs::AddReference(s64 key /* src: GUESS (medium) */) {
     SKD_FN(140184030);
     Struct_140184030_list* list /* src: GUESS (medium) */ = (Struct_140184030_list*)this;
-    int* tlsFlag = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    unsigned* tlsFlag = &tls_memContext;  // src: GUESS (medium)
     int savedFlag = *tlsFlag;  // src: GUESS (medium)
-    *tlsFlag = 0x61;
+    *tlsFlag = MC_GAME_EXTRADATA;
     Struct_140184030_insertedNode* sentinel = (Struct_140184030_insertedNode*)&list->refList;  // src: GUESS (medium)
     Struct_140184030_insertedNode* node = (Struct_140184030_insertedNode*)&list->refList;  // src: GUESS (medium)
     long long* newNode;  // src: GUESS (medium)

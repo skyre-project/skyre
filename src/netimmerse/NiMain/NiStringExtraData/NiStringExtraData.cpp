@@ -1,5 +1,6 @@
 // NiStringExtraData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStringExtraData.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include "types/NiStringExtraData.h"
@@ -7,7 +8,6 @@
 #include "types/NiStream.h"
 #include <stdint.h>
 #include "types/NiCloningProcess.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiCloningProcess;
@@ -15,7 +15,6 @@ struct NiExtraData;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* kCloning);  // 140ef9840
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" char vtbl_141a49908[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
@@ -45,8 +44,7 @@ struct TagScope {
 // sub_140ef6fb0: NiStringExtraData clone factory: under alloc tag 0x3e allocate 0x20 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiStringExtraData* NiStringExtraData::CreateClone(void* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(140ef6fb0);
-    unsigned oldTag = tls_memContext;  // this: GUESS (high) (saved and restored around the allocation)
-    tls_memContext = 0x3e;
+    AutoMemContext tag(MC_GB_EXTRADATA);
     NiStringExtraData* clone = (NiStringExtraData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // this: GUESS (medium) (newly allocated clone)
     if (clone) {
         clone->Construct_140ef9a70();  // this: GUESS (low)
@@ -57,7 +55,6 @@ NiStringExtraData* NiStringExtraData::CreateClone(void* cloningProcess /* src: G
     }
     NiExtraData_CopyMembers(this, clone, (NiCloningProcess*)cloningProcess);  // this: GUESS (low)
     BSFixedString_assign_b11e0(&clone->value, &this->value);  // this: GUESS (low)
-    tls_memContext = oldTag;
     return clone;  // this: GUESS (low)
 }
 
@@ -132,8 +129,7 @@ void* NiStringExtraData::InitRTTI() {
 // static
 NiStringExtraData* NiStringExtraData::Create() {
     SKD_FN(140ef7310);
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) (TEB TLS array)
-    int* tagSlot = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread int tagged around the allocation)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) (per-thread int tagged around the allocation)
     TagScope guard(tagSlot);
     NiStringExtraData* result;  // src: GUESS (medium) (returned object or null)
     NiStringExtraData* allocation = (NiStringExtraData*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (0x20-byte allocation from MemoryManager::GetThreadScrapHeap)

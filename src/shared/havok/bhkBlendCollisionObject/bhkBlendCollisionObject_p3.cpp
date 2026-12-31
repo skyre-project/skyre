@@ -1,6 +1,7 @@
 // bhkBlendCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBlendCollisionObject.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkBlendCollisionObject.cpp.
+#include "mem_context.h"
 #include "types/NiCloningProcess.h"
 #include "types/bhkWorldM.h"
 #include "types/bhkBlendCollisionObject.h"
@@ -11,19 +12,8 @@
 extern "C" long long bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(void*, void*, void*);  // 14105cd50
 extern "C" void bhkBlendCollisionObject_ForceUpdateWorldData(bhkNiCollisionObject* self);  // 14108d570
 extern "C" void sub_14108d610(bhkBlendCollisionObject* self);
-extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
-}
 extern "C" char vtbl_141a85198[];
 extern "C" int DAT_1433379e8;
 
@@ -55,7 +45,7 @@ void bhkBlendCollisionObject::AddRef() {
 // static
 bhkBlendCollisionObject* bhkBlendCollisionObject::Create_14108d860() {
     SKD_FN(14108d860);
-    TagScope tag(0x45);  // src: GUESS (medium) -- scoped allocation tag for this create
+    AutoMemContext tag(MC_GB_COLLISION);  // src: GUESS (medium) -- scoped allocation tag for this create
     bhkBlendCollisionObject* obj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_14106add0();

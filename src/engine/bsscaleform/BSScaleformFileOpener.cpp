@@ -1,5 +1,7 @@
 // BSScaleformFileOpener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScaleformFileOpener.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/GMemoryHeap.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411760b0.h"
@@ -12,7 +14,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "field_vcall_ref_lock_dyn_cast.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
 // Struct_141174150_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -75,15 +76,6 @@ static_assert(sizeof(Struct_141174150_memFile) == 0x38, "Struct_141174150_memFil
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a9b450[];
 extern "C" char DAT_1432766e0[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_14333bd10;
 extern "C" char** DAT_143275ae0;
 extern "C" char vtbl_141a9aed0[];
@@ -106,31 +98,12 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);  // 140ecd760
 extern "C" void BSResource_FlushDeferredQueue(void*, unsigned char) throw(...);  // 141176780
 // 141176780
-namespace {
-struct TagScope_141174580 {
-    unsigned saved;
-    TagScope_141174580() {
-        saved = tls_memContext;
-        tls_memContext = 0x47;
-    }
-    ~TagScope_141174580() { tls_memContext = saved; }
-};
-}
 // Opaque_1411745e0_registrySlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411745e0_registrySlot;
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int, void*);  // 140ece880
 extern "C" int DAT_14333bd04;
 extern "C" int DAT_14333bcf4;
 extern "C" int DAT_14369a278;
-namespace {
-struct TagScope_1411745e0 {
-    unsigned* slot;  // src: GUESS (medium) pointer to the tag word
-    unsigned old;  // src: GUESS (medium) value saved on entry
-    TagScope_1411745e0(unsigned* p /* src: GUESS (high) */, unsigned v /* src: GUESS (high) */) : slot(p), old(*p) { *p = v; }
-    ~TagScope_1411745e0() { *slot = old; }
-};
-}
-
 // sub_141174070  name: BSScaleformFileOpener::BSScaleformFileOpener  // src: FO4_PDB (order: between 141173430 and 1411740d0; same size, bytes alike, no other candidate close; FO4 size 48, here 48)
 // sub_141174070: BSScaleformFileOpener ctor (Scaleform state id 0xA); clears the global DAT_1432766e0.
 BSScaleformFileOpener* BSScaleformFileOpener::Construct() {
@@ -148,7 +121,7 @@ BSScaleformFileOpener* BSScaleformFileOpener::Construct() {
 // sub_1411740d0: set TLS tag 0x47, call vtable slot 0x18 with (a1,a2,0,a3,a4), restore tag.
 __int64 BSScaleformFileOpener::OpenFile(__int64 handle /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, int mode /* src: GUESS (low) */) {
     SKD_FN(1411740d0);
-    TagScope tagScope(&tls_memContext, 0x47);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_UI_FILE);  // src: GUESS (medium)
     return ((__int64 (*)(void*, __int64, unsigned, unsigned, int))(*(const BSScaleformFileOpener_vtbl**)this)->vf3)(this, handle, 0, flags, mode);
 }
 
@@ -159,7 +132,7 @@ char* BSScaleformFileOpener::OpenFileEx(const char* path /* src: GUESS (high) */
     SKD_FN(141174150);
     unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTlsTag = *tlsTagSlot;  // src: GUESS (medium)
-    *tlsTagSlot = 0x47;
+    *tlsTagSlot = MC_UI_FILE;
     char cacheKey[16];  // src: GUESS (medium)
     BSResource_ID_ctor(cacheKey, path);
     char* result = 0;  // src: GUESS (medium)
@@ -271,7 +244,7 @@ BSScaleformFileOpener* BSScaleformFileOpener::DeletingDtor(unsigned int flags /*
 // static
 void BSScaleformFileOpener::FlushReleases(unsigned char flag) {
     SKD_FN(141174580);
-    TagScope_141174580 guard;
+    AutoMemContext guard(MC_UI_FILE);
     BSResource_FlushDeferredQueue((*(void**)&BSResource_EntryDB_ScaleformFil_pInstance), flag);
 }
 
@@ -283,8 +256,7 @@ void BSScaleformFileOpener::KillSDM() {
     Opaque_1411745e0_registrySlot* registrySlot;  // src: GUESS (low)
     BSResource_RemoveEntryByKey(g_BSScaleformFileOpener_InitSDM_int_2, &registrySlot);
     BSResource_RemoveEntryByKey(g_BSScaleformFileOpener_InitSDM_int, &registrySlot);
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) TLS block base
     // Tag 0x47 is set for the call and restored when the guard leaves scope.
-    TagScope_1411745e0 tagGuard((unsigned*)&base->memContext, 0x47);  // src: GUESS (medium) RAII tag guard
+    AutoMemContext tagGuard(MC_UI_FILE);  // src: GUESS (medium) RAII tag guard
     ((void (*)(void* param_1, char param_2))BSResource_FlushDeferredQueue)((*(void**)&BSResource_EntryDB_ScaleformFil_pInstance), 1);
 }

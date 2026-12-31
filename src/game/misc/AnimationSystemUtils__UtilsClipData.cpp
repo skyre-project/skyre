@@ -2,8 +2,6 @@
 // Layout: types/AnimationSystemUtils__UtilsClipData.h
 #include "types/AnimationSystemUtils__UtilsClipData.h"
 // sub_140547760: zero the two qwords at a1 (a 16-byte {ptr, ptr} pair) under the thread's alloc-tag save/restore.
-namespace {
-}
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 // sub_140547760  name: AnimationSystemUtils::UtilsClipData::~UtilsClipData  // src: FO4_PDB (order: between 140546ec0 and 1405492f0; same size, bytes alike, no other candidate close; FO4 size 43, here 43)

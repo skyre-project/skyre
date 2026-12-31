@@ -1,8 +1,9 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__Stack.h"
 #include "types/BSScript__StackFrame.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction2.h"
 #include <stdint.h>
@@ -513,11 +514,8 @@ NativeFunction2* NativeFunction2::Construct_TESObjectREFR(const char* name /* sr
     SKD_FN(140a54420);
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, 0, 2);
     ((void**)this)[0] = BSScript_NativeFunction2_TESObjectREFR_bool_int_bool_vftable;  // vtable pointer (slot 0 of the object)
-    ModuleTlsBlock** threadTls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block from gs:[0x58]
     this->stub = userData;  // user data stored past the header's last member
-    unsigned int* stateFlag = &threadTls[g_tls_index]->memContext;  // src: GUESS (medium) per-thread flag
-    unsigned int savedState = *stateFlag;  // src: GUESS (medium) saved for restore at end
-    *stateFlag = 0x14;
+    AutoMemContext tag(MC_VM_SYSTEM);
     unsigned long long slotValue = 0;  // src: GUESS (medium) 64-bit temp holding a 32-bit tag
     *(unsigned int*)&slotValue = 5;
     *(void**)this->_retType = (void*)slotValue;
@@ -527,7 +525,6 @@ NativeFunction2* NativeFunction2::Construct_TESObjectREFR(const char* name /* sr
     slotValue = 0;
     *(unsigned int*)&slotValue = 5;
     *(unsigned long long*)&((Struct_1409fdbf0*)(*(void**)this->_descTable))->unk18 = slotValue;
-    *stateFlag = savedState;
     return this;
 }
 

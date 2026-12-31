@@ -1,5 +1,6 @@
 // BSWaterShaderProperty: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSWaterShaderProperty.h
+#include "mem_context.h"
 #include "shader_flags.h"
 #include "types/BSShaderProperty__ForEachVisitor.h"
 #include "types/BSShaderLightData.h"
@@ -124,15 +125,6 @@ struct TagScope {
     int old;
     TagScope(int* s) : slot(s), old(*s) { *s = 0x3D; }
     ~TagScope() { *slot = old; }
-};
-}
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope_14152d3c0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14152d3c0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14152d3c0() { *slot = old; }
 };
 }
 struct BSGeometry;
@@ -572,8 +564,7 @@ __int64 BSWaterShaderProperty::CopyMembers_14152c1d0(BSWaterShaderProperty* dst 
 // static
 BSWaterShaderProperty* BSWaterShaderProperty::CreateObject() {
     SKD_FN(14152c480);
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)(*(char**)(tlsBlock + (size_t)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
     BSWaterShaderProperty* allocated = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (high)
     if (allocated)
@@ -586,7 +577,7 @@ BSWaterShaderProperty* BSWaterShaderProperty::CreateObject() {
 // static
 BSWaterShaderProperty* BSWaterShaderProperty::Create() {
     SKD_FN(14152d3c0);
-    TagScope_14152d3c0 g(&tls_memContext, 0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     BSWaterShaderProperty* r = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
     if (r)
         r = r->Construct_14152c530();

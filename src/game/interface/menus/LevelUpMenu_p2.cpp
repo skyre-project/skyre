@@ -1,6 +1,7 @@
 // LevelUpMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LevelUpMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LevelUpMenu.cpp.
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ConfirmLevelUpAttributeCallback.h"
 #include "types/MemoryManager.h"
@@ -257,18 +258,6 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" void GFxMovieView_Invoke(void* self, const char* name, void* def);  // 140d00200
-extern "C" __declspec(thread) unsigned tls_memContext;
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_14094b0d0  name: LevelUpMenu::ShowConfirmAttributeMessageBox  // src: GUESS (confidence: medium) (formats actor value name into message, builds Yes/No array, opens MessageBoxMenu with callback to se)
 // sub_14094b0d0: displays the confirm level-up attribute message box with Yes/No options
 void LevelUpMenu::ShowConfirmAttributeMessageBox(unsigned int actorValue /* src: GUESS (medium) */) {
@@ -298,7 +287,7 @@ void LevelUpMenu::ShowConfirmAttributeMessageBox(unsigned int actorValue /* src:
 // LevelUpMenu factory: TLS-tagged scope guard, MM alloc 0x38, ctor/init, returns menu or null.
 IMenu* LevelUpMenu::Construct_14094af20() {
     SKD_FN(14094af20);
-    TagScope tagScope;  // src: GUESS (high) (RAII restore of TLS alloc tag)
+    AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (high) (RAII restore of TLS alloc tag)
     IMenu* result = 0;  // src: GUESS (medium) (returned menu or null)
     IMenu* alloc = (IMenu*)((void* (*)(void*, unsigned int, unsigned int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x38, 0);
     IMenu* menu = alloc;  // src: GUESS (medium) (new menu object)

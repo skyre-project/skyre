@@ -1,5 +1,6 @@
 // BGSProcedureBase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureBase.h
+#include "mem_context.h"
 #include "types/IPackageData.h"
 #include "types/IProcedure.h"
 #include "types/IAIWorldLocation.h"
@@ -47,7 +48,6 @@ struct Struct_14045bf20_records {
 };
 static_assert(sizeof(Struct_14045bf20_records) == 0x18, "Struct_14045bf20_records layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSTArray_SetSize(char* list, unsigned newCount);  // 14045d540
 namespace {
 
@@ -138,9 +138,7 @@ extern "C" char Actor_InitiateMountPackage(Actor* self, Actor* horse);  // 1406a
 void BGSProcedureBase::Load(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(14045ba80);
     // Tag the thread-local slot for the duration of the load, restored at the end.
-    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = 0x73;
+    AutoMemContext contextScope(MC_AI_PROCESS);
 
     if (apFile->GetCurrentSubRecordType() == 0x4D414E46u) {
         apFile->ReadData(&this->flags, 4u);
@@ -242,7 +240,6 @@ void BGSProcedureBase::Load(TESFile* apFile /* name src: FO4_PDB */) {
         obj->b0 = 2;
     }
 
-    *tlsSlot = oldTag;
 }
 
 // sub_14045be70  name: BGSProcedureBase::SetParameterListToPointerMode  // src: LE_MAP (?SetParameterListToPointerMode@BGSProcedureBase@@UAEXABVBGSPackageDataList@@_N@Z, matched by vtable slot 0x1d of BGSProcedureBase +66 more)

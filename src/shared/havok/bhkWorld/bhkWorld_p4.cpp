@@ -1,6 +1,7 @@
 // bhkWorld: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWorld.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with bhkWorld.cpp.
+#include "mem_context.h"
 #include "types/hkpAction.h"
 #include "types/bhkWorldObject.h"
 #include "slot_call.h"
@@ -160,16 +161,7 @@ void BSReadWriteLock_UnlockForWrite(void*);
 void hkpWorld_addAction(void*, void*);
 void hkReferencedObject_RemoveReference(void*);
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {  // src: GUESS (medium) alloc tag value
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 struct WorldLock_14104ee70 {
     char* cell;
     int mode;
@@ -576,7 +568,7 @@ bool bhkWorld::Remove(hkpConstraintInstance* item /* src: GUESS (medium) */) {
 //   and the count reset.
 void bhkWorld::AddBatchedActions() {
     SKD_FN(14104ee70);
-    TagScope tag(0x31);  // src: GUESS (medium) alloc tag scope
+    AutoMemContext tag(MC_HAVOK_ACTION);  // src: GUESS (medium) alloc tag scope
     unsigned& count = this->pendingActionCount;  // src: GUESS (medium) pending-removal count
     if (!count) return;
     if (count >= 100) count = 100;

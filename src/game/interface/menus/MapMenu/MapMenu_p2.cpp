@@ -1,6 +1,8 @@
 // MapMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MapMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MapMenu.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/GFxMovieView.h"
 #include "types/MenuOpenCloseEvent.h"
@@ -409,14 +411,13 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
         self->isJournalClosed = (a_event->opening == 0);
         if (!a_event->opening) {
             // TLS-held per-thread slot; value is saved and restored around the call
-            int* threadState = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
-            int savedState = *threadState;  // src: GUESS (medium)
-            *threadState = 0x46;
-            ((Struct_14099d000_self_b*)self)[-1].menuFlags |= 4u;
-            char* vmObj = *(char**)&((Struct_14099d000_self_b*)self)[-1].movie;  // src: GUESS (medium)
-            ((GFxMovieView*)vmObj)->vtbl->SetMouseCursorCount((GFxMovieView*)vmObj, 1);  // class: GUESS (confidence: medium) (read, not recorded)
-            UIMessageQueue_AddMessage(g_pUIMessageQueue, &g_pInterfaceStrings->cursorMenu, 1, 0);
-            *threadState = savedState;
+            {
+                AutoMemContext tag(MC_UI_SYSTEM);
+                ((Struct_14099d000_self_b*)self)[-1].menuFlags |= 4u;
+                char* vmObj = *(char**)&((Struct_14099d000_self_b*)self)[-1].movie;  // src: GUESS (medium)
+                ((GFxMovieView*)vmObj)->vtbl->SetMouseCursorCount((GFxMovieView*)vmObj, 1);  // class: GUESS (confidence: medium) (read, not recorded)
+                UIMessageQueue_AddMessage(g_pUIMessageQueue, &g_pInterfaceStrings->cursorMenu, 1, 0);
+            }
             self->isCursorRequested = (self->isLocalMapShown == 0);
         }
     }

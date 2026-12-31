@@ -1,6 +1,7 @@
 // BGSProcedureFollowExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFollowExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureFollowExecState.cpp.
+#include "mem_context.h"
 #include "types/DetectionState.h"
 #include "types/IMovementParameters.h"
 #include "types/MovementControllerNPC.h"
@@ -144,7 +145,6 @@ extern "C" char DAT_14209fe48[];
 extern "C" char DAT_14209fe58[];
 extern "C" char DAT_1420a0de8[];
 extern "C" char vtbl_1418cc528[];
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
@@ -272,15 +272,6 @@ struct alignas(16) Tmp30 {
 };
 struct V3 {
     float x, y, z;
-};
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 }
@@ -677,7 +668,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                 }
                                 bool okp;
                                 {
-                                    TagScope tag(0x4e);
+                                    AutoMemContext tag(MC_NM_PATH);
                                     void* m = MemoryManager_Allocate_0b9f0(0x100);
                                     char* R = m ? PathingRequest_ctor_e3260(m) : 0;  // rbp+0xd0
                                     if (R)
@@ -725,7 +716,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                     // retail +0x1302 (not following)
                     if (!BGSProcedureBase_MountOrDismountHorse((char**)ctx, forceFlag)) {
                         if (BGSAIOperationsMeter_CheckAndLogPermissionForPathing(*(unsigned**)BGSAIOperationsMeter_pInstance)) {
-                            TagScope tag(0x4e);
+                            AutoMemContext tag(MC_NM_PATH);
                             void* m = MemoryManager_Allocate_0b9f0(0x100);
                             char* R = m ? PathingRequest_ctor_e3260(m) : 0;  // rbp+0xc8
                             if (R)

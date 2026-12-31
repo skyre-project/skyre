@@ -1,5 +1,7 @@
 // bhkTriSampledHeightFieldBvTreeShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkTriSampledHeightFieldBvTreeShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
@@ -19,7 +21,6 @@
 #include "types/BSStream.h"
 #include "types/NiStream.h"
 #include "types/hkpCompressedSampledHeightFieldShape.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
 namespace {
@@ -121,20 +122,10 @@ extern "C" char DAT_141866068[];
 extern "C" int DAT_143337ab0;
 extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* self, bhkMoppBvTreeShape* a2, void* a3);  // 14108a0e0
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __m128 DAT_14181fe60;
 extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* self, void* a2);  // 14108a330
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct SubObj60 {
     char pad[0x60];
@@ -160,19 +151,6 @@ struct SubObj60 {
 };
 }
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_141093740 {
-    int* slot;
-    int old;
-    __forceinline TagScope_141093740(int v) {
-        char** tlsp = (char**)__readgsqword(0x58);
-        slot = (int*)(tlsp[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope_141093740() { *slot = old; }
-};
-}
 // Builds a height-field shape with three TLS-allocated objects, then dispatches vtable hooks on the shape.
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
@@ -214,16 +192,6 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 // 141082ca0
 namespace {
-
-struct TagScope_141093470 {
-    unsigned old;
-    __forceinline TagScope_141093470(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_141093470() {
-        tls_memContext = old;
-    }
-};
 
 struct ShapeObj {
     void* vftable;
@@ -291,7 +259,7 @@ long long bhkTriSampledHeightFieldBvTreeShape::CopyMembers(bhkMoppBvTreeShape* c
 // sub_1410935d0: lazily allocates and initializes the 0x60-byte structure at self+0x18
 bhkSerializable* bhkTriSampledHeightFieldBvTreeShape::GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */) {
     SKD_FN(1410935d0);
-    TagScope scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     bhkSerializable* existing = this->serializable;  // src: GUESS (high)
     *isNew = (existing == nullptr);
     if (!existing) {
@@ -322,7 +290,7 @@ bhkSerializable* bhkTriSampledHeightFieldBvTreeShape::GetOrCreateSerializable(bo
 // sub_141093740  name: bhkTriSampledHeightFieldBvTreeShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2b of bhkSerializable; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
 void bhkTriSampledHeightFieldBvTreeShape::KillCinfo(bool freeBlock /* src: GUESS (low) */) {
     SKD_FN(141093740);
-    TagScope_141093740 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     if (freeBlock) {
         // +0x18 holds the serializable block handle; it is released through the heap below
         u64 blockHandle = (u64)this->serializable;  // src: GUESS (medium)
@@ -339,9 +307,7 @@ void bhkTriSampledHeightFieldBvTreeShape::KillCinfo(bool freeBlock /* src: GUESS
 void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium) */) {
     SKD_FN(1410937f0);
     Struct_1410937f0_srcBytes* srcBytes = (Struct_1410937f0_srcBytes*)src;  // src: GUESS (medium)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    unsigned int savedState = tls->memContext;  // src: GUESS (low)
-    tls->memContext = 0x35;
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     ShapeBuf buf;  // src: GUESS (medium)
     hkpSampledHeightFieldShape_ctor(&buf, &srcBytes->shapeInfo, 2);
     buf.vt = hkBSHeightFieldShape_vftable;
@@ -376,7 +342,6 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     hkReferencedObject_RemoveReference((RefObj*)shapeB);
     this->PostInit((char*)src);
     hkBaseObject_dtor_46df0((void**)&buf);
-    tls->memContext = savedState;
     return 0;
 }
 
@@ -445,7 +410,7 @@ void bhkTriSampledHeightFieldBvTreeShape::LoadWithEndianSwap(NiStream* streamInf
 void* bhkTriSampledHeightFieldBvTreeShape::CreateClone_141093470(void* cloningProcess__p) {
     SKD_FN(141093470);
     Opaque_141093470_a2* cloningProcess /* src: GUESS (medium) */ = (Opaque_141093470_a2*)cloningProcess__p;
-    TagScope_141093470 scope(0x35);
+    AutoMemContext scope(MC_HAVOK_SHAPE);
     ShapeObj* obj = new ShapeObj();
     SpinLock_Acquire();
     this->CopyMembers((bhkShape*)obj, cloningProcess);

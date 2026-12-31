@@ -1,6 +1,8 @@
 // TESTopic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTopic.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESTopic.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "bst_array_push.h"
 #include "types/TESCondition.h"
 #include "types/Struct_1403ef8f0.h"
@@ -424,14 +426,14 @@ void TESTopic::RemoveTopicInfo(TESTopicInfo* item /* src: GUESS (medium) */) {
 
 // sub_1403ef230  name: TESTopic::CreateDialogueItem  // src: FO4_PDB (TESTopic::CreateDialogueItem, name bridge: our GUESS name, sim 0.66, call graph consistent)
 // sub_1403ef230 -- build a node: if (!p4) p4 = sub_1403ef3c0((TESTopic*)p1, &p4, p2, p3, 1, p5, p6); if (p4) { under alloc-tag scope 0x5a allocate 0x48 bytes
-// from the MemoryManager and construct (null-checked sub_1405ec490(mem, p1->+0x40, p1, p4, p2)) }; return the node or 0. Compile: -EHs + TagScope. (src: GUESS (low))
+// from the MemoryManager and construct (null-checked sub_1405ec490(mem, p1->+0x40, p1, p4, p2)) }; return the node or 0. Compile: -EHs + AutoMemContext. (src: GUESS (low))
 DialogueItem* TESTopic::CreateDialogueItem(Actor* apSpeaker /* name src: FO4_PDB */, Actor* apTarget /* name src: FO4_PDB */, void* item /* src: GUESS (low) */, TESTopic* apPreviousTopic /* name src: FO4_PDB */, Struct_1403ef3c0* apConversationList /* name src: FO4_PDB */) {
     SKD_FN(1403ef230);
     // Reuse the caller's item if one was passed in; otherwise look up the best topic info.
     if (item == 0) item = TESTopic_GetBestTopicInfo(this, (uint8_t*)&item, apSpeaker, apTarget, 1, apPreviousTopic, apConversationList);
     DialogueItem* node = 0;  // src: GUESS (high)
     if (item != 0) {
-        TagScope tag(0x5a);
+        AutoMemContext tag(MC_GAME_MISC);
         DialogueItem* mem = (DialogueItem*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
         if (mem) node = mem->Ctor(this->ownerQuest, this, (TESTopicInfo*)item, (char*)apSpeaker);  // src: GUESS (low)
     }
@@ -756,7 +758,7 @@ bool TESTopic::GetHasSameOwnerQuest(TESTopic* rhs /* src: FO4_PDB */ /* src: GUE
 void* TESTopic::InitSDM() {
     SKD_FN(1403efe80);
     // thread-local tag slot, restored by TagScope_1403efe80 on exit
-    unsigned* tag = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
     TagScope_1403efe80 scope(tag, 0x65);
     Ent* entry = (Ent*)(g_TESTopic_data_2 - 0x20);  // src: GUESS (medium)
     s64 remaining = 0x67;  // src: GUESS (high)
@@ -786,7 +788,7 @@ void* TESTopic::InitSDM() {
             ((Struct_1403efe80_nodeMem*)node)->defaultText = (void*)entry->name;
             node[0] = SettingT_GameSettingCollection_vftable;
             unsigned savedTag = *tag;  // src: GUESS (high)
-            *tag = 0x66;
+            *tag = MC_GAME_SETTINGS;
             GameSettingCollection* owner = (GameSettingCollection*)GameSettingCollection_GetSingleton();  // src: GUESS (low)
             owner->Add(nodeMem);
             *tag = savedTag;

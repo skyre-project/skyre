@@ -1,6 +1,6 @@
 // bhkBlendController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkBlendController.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiTimeController.h"
 #include "types/bhkBlendController.h"
@@ -32,14 +32,6 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-struct TagScope_1410c1540 {
-    unsigned old;
-    TagScope_1410c1540(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_1410c1540() { tls_memContext = old; }
-};
-}
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // 140cde250
@@ -65,9 +57,7 @@ struct TagScope_1410c1820 {
 // Allocates a bhkBlendController (0x48 bytes) under the TLS tag guard, runs sub_140ef7cf0 on it, and returns it.
 bhkBlendController* bhkBlendController::CreateClone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410c1400);
-    unsigned idx = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
+    TagScope tag((unsigned*)&tls_memContext);  // src: GUESS (medium)
     bhkBlendController* clone = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48ull, 0u, false);  // src: GUESS (medium)
     if (clone) {
         // NiTimeController base ctor, then install the vtable
@@ -85,7 +75,7 @@ bhkBlendController* bhkBlendController::CreateClone(void* cloning /* src: GUESS 
 // sub_1410c1540: set TLS tag 0x3f, call sub_140ef7e30, read a count via vtable, then read 12-byte records in a loop.
 void bhkBlendController::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410c1540);
-    TagScope_1410c1540 tag(0x3F);
+    AutoMemContext tag(MC_GB_ANIMATION);
     this->NiTimeController::LoadBinary(stream);
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (stream's input stream field)
     unsigned recordCount = 0;  // src: GUESS (medium) (out count for first read)
@@ -153,9 +143,7 @@ bhkBlendController* bhkBlendController::DeletingDtor(unsigned int deleteFlags /*
 // static
 bhkBlendController* bhkBlendController::CreateInstance() {
     SKD_FN(1410c16c0);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) per-thread TLS block base
-    unsigned long long idx = g_tls_index;  // src: GUESS (low) TLS slot index
-    volatile int* tagFlags = (volatile int*)(*(char**)(tls + idx * 8) + 0x768);  // src: GUESS (low) per-thread tag slot
+    volatile int* tagFlags = (volatile int*)&tls_memContext;  // src: GUESS (low) per-thread tag slot
     TagScope_1410c16c0 tagScope(tagFlags);  // src: GUESS (high) RAII restore of tag slot
     bhkBlendController* block = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high) 0x48 == sizeof(bhkBlendController)
     if (block) {
@@ -171,9 +159,7 @@ bhkBlendController* bhkBlendController::CreateInstance() {
 // static
 bhkBlendController* bhkBlendController::Create() {
     SKD_FN(1410c1820);
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned long long idx = g_tls_index;  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)(*(char**)(tls + idx * 8) + 0x768);  // src: GUESS (medium)
+    volatile int* tagSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
     TagScope_1410c1820 g(tagSlot);  // src: GUESS (low)
     bhkBlendController* alloc = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
     bhkBlendController* result = alloc;  // src: GUESS (high)

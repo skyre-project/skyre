@@ -1,6 +1,8 @@
 // BSPSysHavokUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysHavokUpdateModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPSysHavokUpdateModifier.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiPSysRotationModifier.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -26,15 +28,6 @@ struct MemoryManager;
 extern "C" int DAT_14369a278;
 extern "C" unsigned long long DAT_14331f160;
 extern "C" char DAT_141a5f580[];
-namespace {
-struct TagScope {
-    unsigned* slot;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
-
 // sub_140f9d8e0  name: BSPSysHavokUpdateModifier::CopyMembers  // src: FO4_PDB (BSPSysHavokUpdateModifier::CopyMembers, obj order: same position between paired neighbours, sim 0.94)
 long long BSPSysHavokUpdateModifier::CopyMembers(BSPSysHavokUpdateModifier* dest /* src: GUESS (medium) */, long long arg /* src: GUESS (low) */) {
     SKD_FN(140f9d8e0);
@@ -65,7 +58,7 @@ long long BSPSysHavokUpdateModifier::CopyMembers(BSPSysHavokUpdateModifier* dest
 // static
 BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::Create_140f9e1f0() {
     SKD_FN(140f9e1f0);
-    TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768), 0x42);  // src: GUESS (medium)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (medium)
     // MemoryManager::GetThreadScrapHeap allocation; the 0x58-byte block is the modifier
     BSPSysHavokUpdateModifier* modifier = (BSPSysHavokUpdateModifier*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (modifier) {

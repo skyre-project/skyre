@@ -1,5 +1,6 @@
 // sub_140ec8080 -- archive-index entry (re)initialise
 // name: BSResource::ArchiveIndex::InitEntry  // src: GUESS (confidence: low) (only shape known, no header types)
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BPlusTreeCursorState.h"
 #include "types/MemoryManager.h"
@@ -81,19 +82,10 @@ extern "C" unsigned long long BTree_InsertIntoBlockList(void* owner, void* block
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" char* DAT_14331b4c0;
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
 namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope() { tls_memContext = old; }
-};
 struct Rec {
     char pad[0x28];
     __forceinline Rec(unsigned* a2, int** a3, unsigned a4, unsigned a5, void* a6, unsigned char a7, char a8) {
@@ -144,7 +136,7 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
                     else
                         entry->flagsA = flagsA;
                 } else {
-                    TagScope tag(8);
+                    AutoMemContext tag(MC_FILE_SYSTEM);
                     Struct_140ec8080_resA* resA = (Struct_140ec8080_resA*)self->resA;  // src: GUESS (medium)
                     Struct_140ec8080_refCounted* refCounted = (Struct_140ec8080_refCounted*)(resA->reference);  // src: GUESS (low)
                     if (refCounted) {
@@ -166,7 +158,7 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
             }
         }
     }
-    TagScope tag(8);
+    AutoMemContext tag(MC_FILE_SYSTEM);
     Holder h;
     h.p = new Rec(key, owner, flagsA, bits, nameStr, mode, flagB);
     BTree_InsertIntoBlockList(((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->tree, cursorBase, &h, &self->resA, 0);

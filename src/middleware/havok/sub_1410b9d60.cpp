@@ -1,5 +1,6 @@
 // name: hkRagdollLimitsConstraintCinfo::CloneData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
 // Populates or allocates a 0xD0-byte object from *(this+8) and calls sub_1410910a0.
+#include "mem_context.h"
 #include "types/hkRagdollLimitsConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -49,17 +50,11 @@ struct Struct_1410b9d60_src {
 static_assert(sizeof(Struct_1410b9d60_src) == 0xC8, "Struct_1410b9d60_src layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14325a844;
 extern "C" void* hkpRagdollLimitsData_ctor_775b0(void* self, bool a2);  // 140b775b0
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct HkObjD0 {
     char pad[0xD0];
@@ -77,7 +72,7 @@ struct HkObjD0 {
 
 extern "C" void sub_1410b9d60(hkRagdollLimitsConstraintCinfo* self /* src: GUESS (medium) */, Struct_1410b9d60_a2* clone /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */) {
     (void)unusedArg;
-    TagScope scope(0x32);
+    AutoMemContext scope(MC_HAVOK_CONSTRAINT);
     Struct_1410b9d60_src* src = (Struct_1410b9d60_src*)self->unk08;
     if (!clone) {
         clone = (Struct_1410b9d60_a2*)(new HkObjD0());

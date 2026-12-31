@@ -1,6 +1,6 @@
 // TESRegionDataManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionDataManager.h
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/TESRegionDataManager.h"
 #include "types/TESRegionDataMap.h"
@@ -24,21 +24,10 @@ struct TagGuard {
     ~TagGuard() { *tagSlot = savedTag; }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431a5380;
 extern "C" void ByteSwapUInt32_4fe60(void* data);  // 14024fe60
 // MemoryManager::OneTimeInit
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ListNode {
     void* item;
@@ -61,10 +50,8 @@ extern "C" char DAT_141809918[];
 void* TESRegionDataManager::ConstructRegionData(int aType /* name src: FO4_PDB */) {
     SKD_FN(140251670);
     (void)((void*)this);
-    unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)
     TagGuard tagGuard;  // src: GUESS (medium)
-    tagGuard.tagSlot = &tlsBlock->memContext;
+    tagGuard.tagSlot = &tls_memContext;
     tagGuard.savedTag = *tagGuard.tagSlot;
     // Mark the thread with tag 0x65 while the region data is built; restored by the guard.
     *tagGuard.tagSlot = 0x65;
@@ -148,7 +135,7 @@ TESRegionData* TESRegionDataManager::AsRegionDataSound(TESRegionData* data) {
 // Reconstructed sub_1402519f0 of SkyrimSE.exe 1.7.104.0
 bool TESRegionDataManager::LoadRegionData(TESFile* file /* src: COMMONLIB (vtable slot 0x9 a_file) */, TESRegion* region /* src: COMMONLIB (vtable slot 0x9 a_region) */) {
     SKD_FN(1402519f0);
-    TagScope tag(0x65);  // src: GUESS (low) scoped allocation tag for the nodes built below
+    AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) scoped allocation tag for the nodes built below
 
     if (!file || !region) {
         return false;

@@ -1,6 +1,7 @@
 // ActorMagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMagicCaster.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ActorMagicCaster.cpp.
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
 #include "types/ActorMagicCaster.h"
@@ -32,7 +33,6 @@ extern "C" void ActorMagicTargetList_RemoveHandle(char* smallArray /* src: GUESS
 
 }
 struct IAllocatorFunctor_1405c1e50;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417efb40[];
 extern "C" void* vtbl_141802f70[];
 extern "C" void* vtbl_1418f6330[];
@@ -46,16 +46,6 @@ struct IAllocatorFunctor_1405c1e50 {
     __forceinline ~IAllocatorFunctor_1405c1e50() {}
 };
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct ChannelName {
     void* data;
@@ -154,7 +144,7 @@ bool ActorMagicCaster::CreateAnimationChannels(Opaque_1405c1e50_animGraphChannel
     // `this` is the SimpleAnimationGraphManagerHolder sub-object at +0x48 (retail: ActorMagicCaster's vtable for SimpleAnimationGraphManagerHolder, slot 0xa); the object is `outer`
     ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x48);
     ScrapArray* animGraphChannels /* src: GUESS (high) */ = (ScrapArray*)animGraphChannels__p;
-    TagScope tag(0x5F);  // src: GUESS (medium) allocation tag scope for the channel allocation
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) allocation tag scope for the channel allocation
     // target pointer sits at +0x70, inside the castingArtData blob (no named member)
     if (outer->actor) {
         WardHealthChannel* ch = new WardHealthChannel(  // src: GUESS (medium) new ward health channel

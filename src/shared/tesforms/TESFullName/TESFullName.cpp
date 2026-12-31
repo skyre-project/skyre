@@ -1,5 +1,6 @@
 // TESFullName: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFullName.h
+#include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESFullName.h"
 #include <new>
@@ -119,8 +120,7 @@ extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420db9d0[];
 namespace {
 __forceinline unsigned* TagSlot() {
-    char** tls = (char**)__readgsqword(0x58);
-    return (unsigned*)(tls[(unsigned)g_tls_index] + 0x768);
+    return &tls_memContext;
 }
 struct TagScope_1401e82d0 {
     unsigned* slot;
@@ -168,14 +168,6 @@ struct TagScope_14036dd20 {
 }
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 namespace {
-struct TagScope_140190aa0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140190aa0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140190aa0() { *slot = old; }
-};
-}
-namespace {
 // Struct_1401e8370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e8370_self {
     unsigned char _pad_0[0x8];
@@ -195,8 +187,7 @@ extern "C" bool BGSLocalizedString_GetEquals(void* self, void* target);  // 1402
 void TESFullName::InitializeDataComponent() {
     SKD_FN(1401e81f0);
     // allocation tag is overridden for the call and restored before returning
-    unsigned savedTag = tls_memContext;  // src: GUESS (high)
-    tls_memContext = 0x65;
+    AutoMemContext tag(MC_GAME_FORMS);
     if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
@@ -208,7 +199,6 @@ void TESFullName::InitializeDataComponent() {
         }
     }
     Opaque_1401e81f0_result* result = (Opaque_1401e81f0_result*)BSFixedString_assign_b11e0((char**)&this->fullName, (char**)g_BGSLocalizedString);  // src: GUESS (medium)
-    tls_memContext = savedTag;
     return;
 }
 
@@ -331,7 +321,7 @@ TESFullName* TESFullName::Construct(TESFullName* other /* src: GUESS (high) */) 
 // Sets TLS tag 0x65 around sub_14020d150(a1+8, a2) and restores the previous tag.
 __int64 TESFullName::LoadWithAllocTag(__int64 arg /* src: GUESS (low) */) {
     SKD_FN(140190aa0);
-    TagScope_140190aa0 g(&tls_memContext, 0x65);  // tag held only for the duration of the call
+    AutoMemContext g(MC_GAME_FORMS);  // tag held only for the duration of the call
     return ((__int64 (*)(void* a, __int64 b))UpdateTaggedString)(&(*(TESFile**)&this->fullName.data), arg);  // passes the address of the +0x08 field
 }
 

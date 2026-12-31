@@ -1,5 +1,7 @@
 // GiftMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GiftMenu.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/GRefCountImplCore.h"
 #include "polymorphic_object.h"
 #include "types/UIMessage.h"
@@ -155,14 +157,7 @@ struct FxRespArgs2 {
     uint32_t pad;
 };
 
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    __forceinline ~TagScope() { *slot = old; }
-};
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417e16e8[];
 extern "C" double DAT_141839ea8;
 extern "C" void* vtbl_14196f398[];
@@ -246,17 +241,6 @@ struct Struct_14092fb30_owner {
 };
 static_assert(sizeof(Struct_14092fb30_owner) == 0x78, "Struct_14092fb30_owner layout");
 }
-namespace {
-struct TagScope_14092fb30 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14092fb30(unsigned* s, unsigned v) : slot(s) {
-        old = *s;
-        *s = v;
-    }
-    ~TagScope_14092fb30() { *slot = old; }
-};
-}
 extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* p);  // 140905370
 extern "C" void* DisableHeavyItemsFunc_ctor(void* out, void* a, void* b);  // 14090f790
 extern "C" char DisableHeavyItemsFunc_IsItemTooHeavy(void* self, TESForm* a, int v, char f, void* p);  // 14090f7d0
@@ -269,16 +253,6 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141975580[];
 extern "C" char DAT_1418f4e60[];
 extern "C" char DAT_14196f460[];
-namespace {
-struct TagScope_140931020 {
-    unsigned old;
-    TagScope_140931020() {
-        old = tls_memContext;
-        tls_memContext = 0x46;
-    }
-    ~TagScope_140931020() { tls_memContext = old; }
-};
-}
 struct Inventory3DManager;
 namespace {
 // Struct_14092f9b0_itemData: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -356,7 +330,7 @@ void GiftMenu::Destruct() {
 __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) message payload */) {
     SKD_FN(14092ed20);
     GiftMenu* const self_ = this;
-    TagScope tag(&tls_memContext, 0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     unsigned int res = 0;
 
     switch (message->type) {
@@ -771,8 +745,8 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
 
     {
         Struct_14092fb30_ownerActor* ownerActor = owner->ownerActor;  // src: GUESS (low) actor owning the cache
-        unsigned* tag = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low) TLS slot pointer
-        TagScope_14092fb30 ts(tag, 0x46);  // src: GUESS (low) RAII guard; TLS tag 0x46 held across the call
+        unsigned* tag = &tls_memContext;  // src: GUESS (low) TLS slot pointer
+        AutoMemContext ts(MC_UI_SYSTEM);  // src: GUESS (low) RAII guard; TLS tag 0x46 held across the call
         ownerActor->updatePending = 1;
         SendUIMessage_SendInventoryUpdateMessage(ctx, 0);
     }
@@ -796,7 +770,7 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
 GiftMenu* GiftMenu::Create() {
     SKD_FN(140931020);
     // Tag TLS allocations made by this factory; restored on scope exit.
-    TagScope_140931020 tag;
+    AutoMemContext tag(MC_UI_SYSTEM);
 
     GiftMenu* gift;  // src: GUESS (medium) (returned GiftMenu object)
     GMemoryHeap* memMgr = GMemory_pGlobalHeap;  // src: GUESS (medium) (allocator via vtbl slot 0x50)

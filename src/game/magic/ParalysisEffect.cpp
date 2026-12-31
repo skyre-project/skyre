@@ -1,5 +1,6 @@
 // ParalysisEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ParalysisEffect.h
+#include "mem_context.h"
 #include "types/MagicTarget.h"
 #include "types/MagicItem.h"
 #include "types/Actor.h"
@@ -34,16 +35,6 @@ extern "C" bhkCharacterController* Actor_GetCharController(Actor* a /* src: GUES
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* effect /* src: GUESS (low) */);  // 1405e7570
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
-
 // sub_1405d9b50  name: ParalysisEffect::ParalysisEffect  // src: FO4_PDB (ParalysisEffect::ParalysisEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
 // sub_1405d9b50: ParalysisEffect constructor (calls base ctor, sets vtable, returns this)
 ParalysisEffect* ParalysisEffect::Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
@@ -129,7 +120,7 @@ ParalysisEffect* ParalysisEffect::DeletingDtor(unsigned int deleteFlags /* src: 
 // static
 ParalysisEffect* ParalysisEffect::Instantiate_1405d9b80(Actor* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, Struct_1405baa30* initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405d9b80);
-    TagScope tag(0x5F);  // src: GUESS (high) (RAII tag restore)
+    AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (high) (RAII tag restore)
     ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) (allocated effect instance)
     if (obj) {
         obj->Construct(initArg1, initArg2, (long long)initArg3);

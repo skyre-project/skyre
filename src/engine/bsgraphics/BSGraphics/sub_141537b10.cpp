@@ -1,5 +1,6 @@
 // name: Main::RenderFirstPersonView  // src: COMMUNITY (CrashLogger; the code agrees: renders accumulator using fFirstPersonFarDepthRange, called from Main render)
 // sub_141537b10: renders and updates scene/image-space pass state with TLS alloc tag guards
+#include "mem_context.h"
 #include "types/BSShaderAccumulator.h"
 #include "types/NiRefObject.h"
 #include "types/NiBillboardNode.h"
@@ -11,7 +12,6 @@
 #include "global_names.h"  // global names
 struct BSShaderAccumulator;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfcb0;
@@ -37,16 +37,6 @@ extern "C" void* BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
 extern "C" void BSCullingProcess_Process_2b740(void* self, int mode, unsigned int a3);  // 14152b740
 
 namespace {
-
-struct TagScope {
-    unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefObj {
     void** vtbl;
@@ -129,7 +119,7 @@ extern "C" void sub_141537b10(bool bit4Flag /* src: GUESS (low) */, bool useAltB
     g_pBSFadeNode_2->flags &= ~1u;
 
     {
-        TagScope tag(0x69);
+        AutoMemContext tag(MC_GAME_PLAYER);
 
         float savedFloats[2];  // src: GUESS (medium) saved pair restored after the blend step
         sub_14101d730(g_BSGraphics_State, savedFloats);
@@ -155,7 +145,7 @@ extern "C" void sub_141537b10(bool bit4Flag /* src: GUESS (low) */, bool useAltB
     }
 
     {
-        TagScope tagInner(0x21);
+        AutoMemContext tagInner(MC_RENDER_IMAGESPACE);
         g_pBSShaderAccumulator_4->RenderBatches_141520a10((NiCamera*)g_pNiCamera_2);
     }
 

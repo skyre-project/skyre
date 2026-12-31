@@ -1,5 +1,6 @@
 // BGSPackageDataObjectList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPackageDataObjectList.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
@@ -124,20 +125,10 @@ struct RefPtr {  // NiPointer<TESObjectREFR>: BSHandleRefObject at +0x20, count 
     }
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1420a0280;
 extern "C" float TESObjectREFR_GetRadius(char* self);  // 1402ffd70
 extern "C" void* BGSAIWorldLocationRefRadius_Allocate(char** slot /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */);  // 140448940
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct RefGuard {
     char* p;
@@ -152,13 +143,6 @@ struct RefGuard {
             refs::Release((BSHandleRefObject*)rcObj);
         }
     }
-};
-}
-namespace {
-struct TagScope_140451cf0 {
-    unsigned old;
-    TagScope_140451cf0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140451cf0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -351,7 +335,7 @@ char BGSPackageDataObjectList::Validate(Opaque_140451b00_context* arContext /* n
 // Reconstructed sub_140451ba0 (SkyrimSE 1.7.104.0)
 void* BGSPackageDataObjectList::AllocateLocation(void** handleSlot /* src: GUESS (low) */) {
     SKD_FN(140451ba0);
-    TagScope tag(0x73);  // src: GUESS (low)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (low)
     BGSAIWorldLocationRefRadius* result = nullptr;  // src: GUESS (medium)
     if (this->unk30 != 0) {
         RefGuard keepAlive(((char*)*handleSlot));  // src: GUESS (medium)
@@ -383,7 +367,7 @@ void* BGSPackageDataObjectList::AllocateLocation(void** handleSlot /* src: GUESS
 // context and the reference (rdx, r8) reach the vfunc untouched (ObjectListItem::IsRefAtLocation 140450f40 reads both).
 char BGSPackageDataObjectList::IsRefAtLocation(Opaque_140451cf0_context* context /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(140451cf0);
-    TagScope_140451cf0 tagScope(0x73);  // src: GUESS (low)
+    AutoMemContext tagScope(MC_AI_PROCESS);  // src: GUESS (low)
     char refAtLocation = 0;  // src: GUESS (medium)
     if (this->unk30) {
         ObjectListItem* obj = this->array;

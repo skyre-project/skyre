@@ -1,5 +1,7 @@
 // BSPSysHavokUpdateModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPSysHavokUpdateModifier.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiPSysRotationModifier.h"
 #include "types/Struct_140fa1eb0.h"
@@ -79,14 +81,6 @@ extern "C" void NiPSysMeshUpdateModifier_CopyMembers(void* a, void* b, void* c);
 extern "C" unsigned DAT_14369a278;
 extern "C" void* DAT_14331f160;
 extern "C" char DAT_141a5f580[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" unsigned char NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* a, NiPSysMeshUpdateModifier* b);  // 140fa19c0
@@ -134,8 +128,8 @@ extern "C" long long NiSmartPointerRelease(void* p);
 // Builds a BSPSysHavokUpdateModifier (0x58 bytes), wires it via a vfunc, and swaps the refcounted ref at +0x50.
 BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::CreateClone(Opaque_140f9d7c0_arg* arg /* src: GUESS (low) */) {
     SKD_FN(140f9d7c0);
-    unsigned* slot = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (low)
-    TagScope tag(slot, 0x42);  // src: GUESS (low) - scoped TLS tag while cloning
+    unsigned* slot = &tls_memContext;  // src: GUESS (low)
+    AutoMemContext tag(MC_GB_PARTICLES);  // src: GUESS (low) - scoped TLS tag while cloning
     BSPSysHavokUpdateModifier* result = (BSPSysHavokUpdateModifier*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (result) {
         result->Construct_140fa1b60((const char*)BSPSysHavokUpdateModifier_HavokUpdateModTagS);

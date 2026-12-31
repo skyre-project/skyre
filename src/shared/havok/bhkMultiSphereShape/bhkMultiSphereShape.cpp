@@ -1,5 +1,7 @@
 // bhkMultiSphereShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkMultiSphereShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
@@ -105,33 +107,10 @@ struct CallGuard {
 extern "C" __int64 bhkShape_CopyMembers(bhkShape*, bhkShape*, __int64);  // 141082e70
 typedef unsigned long long u64;
 extern "C" void bhkMultiSphereShape_CopySphereArray(bhkRefObject* self, char* owner);  // 1410b0e40
-extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned old;
-    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope() { tls_memContext = old; }
-};
-}
 typedef uint64_t u64;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TagScope_1410b09a0 {
-    unsigned* slot;  // src: GUESS (low)
-    unsigned old;  // src: GUESS (low)
-    __forceinline TagScope_1410b09a0() {
-        u64* tls = (u64*)__readgsqword(0x58);  // src: GUESS (low)
-        slot = (unsigned*)((char*)tls[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x35;
-    }
-    __forceinline ~TagScope_1410b09a0() {
-        *slot = old;
-    }
-};
-}
 namespace {
 struct RefObj;
 }
@@ -139,13 +118,6 @@ extern "C" DWORD DAT_14325a844;
 extern "C" void* hkpMultiSphereShape_ctor(void* mem, void* data, unsigned int count);  // 140b45b50
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 // RemoveReference on the new object
-namespace {
-struct TagScope_1410b0aa0 {
-    unsigned old;
-    __forceinline TagScope_1410b0aa0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b0aa0() { tls_memContext = old; }
-};
-}
 extern "C" unsigned long long ByteSwapDWordArray(long long buffer, int byteCount, __m128i* saved);  // 141095180
 extern "C" long long ReadVector4ArrayEndianAware(NiStream* a, void* b);  // 141094580
 typedef unsigned __int64 U64;
@@ -195,13 +167,6 @@ static_assert(sizeof(Struct_1410b0660_shape) == 0x24, "Struct_1410b0660_shape la
 }
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 namespace {
-struct TagScope_1410b0660 {
-    unsigned saved;  // src: GUESS (low) previous TLS tag value
-    TagScope_1410b0660() : saved(tls_memContext) { tls_memContext = 0x35; }
-    ~TagScope_1410b0660() { tls_memContext = saved; }
-};
-}
-namespace {
 // Struct_1410b0e40_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b0e40_owner {
     unsigned char _pad_0[0x8];
@@ -235,13 +200,6 @@ struct ArrData {
 extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);  // 141082fb0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 // 140aa36f0
-namespace {
-struct TagScope_1410b0e40 {
-    unsigned old;
-    __forceinline TagScope_1410b0e40(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1410b0e40() { tls_memContext = old; }
-};
-}
 namespace {
 struct TagScope_1410b0f40 {
     unsigned* slot;  // src: GUESS (medium)
@@ -325,7 +283,7 @@ __int64 bhkMultiSphereShape::CopyMembers(bhkShape* context /* src: GUESS (low) (
 // sub_1410b08c0: lazily allocates a 0x18-byte record at self+0x18 under a TLS tag scope, reports whether it was null in *out, returns the record.
 bhkSerializable* bhkMultiSphereShape::GetOrCreateSerializable(bool* out /* src: GUESS (medium) (receives whether the record was just created) */) {
     SKD_FN(1410b08c0);
-    TagScope tag(0x35);  // src: GUESS (low) (TLS alloc tag scope)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low) (TLS alloc tag scope)
     bhkSerializable* existing = this->serializable;  // src: GUESS (low)
     *out = (existing == 0);
     if (!existing) {
@@ -345,7 +303,7 @@ bhkSerializable* bhkMultiSphereShape::GetOrCreateSerializable(bool* out /* src: 
 // sub_1410b09a0  name: bhkMultiSphereShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 void bhkMultiSphereShape::ReleaseSerializedData(char doRelease /* src: GUESS (medium) */) {
     SKD_FN(1410b09a0);
-    TagScope_1410b09a0 tag;  // src: GUESS (low)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (low)
     if (doRelease) {
         Struct_1410b09a0_record* record = (Struct_1410b09a0_record*)this->serializable;  // src: GUESS (medium)
         if (record) {
@@ -368,7 +326,7 @@ void bhkMultiSphereShape::ReleaseSerializedData(char doRelease /* src: GUESS (me
 // sub_1410b0aa0: constructs a 0xB0-byte Havok shape/object and registers it via vfunc +0x128 and +0x188
 void bhkMultiSphereShape::Init_1410b0aa0(char* initInfo /* src: GUESS (low) (+0x8 data ptr, +0x10 count) */) {
     SKD_FN(1410b0aa0);
-    TagScope_1410b0aa0 scope(0x35);  // src: GUESS (medium) (RAII restore of allocation tag)
+    AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (medium) (RAII restore of allocation tag)
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (TLS block lookup)
     hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (medium) (allocator slot in TLS block)
     hkpMultiSphereShape* shapeMem = (hkpMultiSphereShape*)allocator->blockAlloc(0xB0);  // src: GUESS (low)
@@ -478,7 +436,7 @@ bhkMultiSphereShape* bhkMultiSphereShape::DeletingDtor_1410b10e0(int flags /* sr
 // static
 bhkMultiSphereShape* bhkMultiSphereShape::CreateClone_1410b0660() {
     SKD_FN(1410b0660);
-    TagScope_1410b0660 ts;  // src: GUESS (low) RAII guard that restores the TLS tag
+    AutoMemContext ts(MC_HAVOK_SHAPE);  // src: GUESS (low) RAII guard that restores the TLS tag
     void** shape;  // src: GUESS (medium) result slot, returned to caller
     void** allocated = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) raw allocation
     shape = allocated;
@@ -503,7 +461,7 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
     SKD_FN(1410b0e40);
     bhkRefObject* self = (bhkRefObject*)this;
     Struct_1410b0e40_owner* owner /* src: GUESS (low) */ = (Struct_1410b0e40_owner*)owner__p;
-    TagScope_1410b0e40 scope(0x35);  // src: GUESS (low) (RAII tag for core1 allocations)
+    AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (low) (RAII tag for core1 allocations)
     bhkShape_GetCinfo(self, owner);
     Struct_1410b0e40_refObj* refObj = (Struct_1410b0e40_refObj*)self->referencedObject;  // src: GUESS (medium)
     int count = refObj ? refObj->sphereCount : 0;  // src: GUESS (medium)

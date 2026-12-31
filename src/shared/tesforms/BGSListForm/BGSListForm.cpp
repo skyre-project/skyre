@@ -1,6 +1,7 @@
 // BGSListForm -- the form list (FLST): a BSTArray of forms loaded from the plugin plus, at run time, form IDs added
 // by scripts (scriptAddedTempForms, scriptAddedFormCount). Class file: one method per retail function, each with
 // its address tag and SKD_FN marker (docs/code-layout.md). Layout: types/BGSListForm.h (CommonLib).
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/Struct_140320210.h"
@@ -9,7 +10,7 @@
 #include "types/BGSListForm.h"
 #include "types/TESForm.h"
 #include "types/TESFile.h"
-#include "form_create_load_mem_field.h"  // TagScope, ScrapBuf, the form-load helpers
+#include "form_create_load_mem_field.h"  // AutoMemContext, ScrapBuf, the form-load helpers
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -93,14 +94,6 @@ BGSListForm* BGSListForm::Construct() {
 }
 
 namespace {
-struct AllocTag14031fd40 {
-    unsigned old;
-    AllocTag14031fd40(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~AllocTag14031fd40() { tls_memContext = old; }
-};
 struct ListBuffer14031fd40 {
     void* data;
     unsigned int capacity;
@@ -127,7 +120,7 @@ struct FormList14031fd40 : ListBuffer14031fd40, ListCount14031fd40 {
 // body: MUDCRAB (skyrim_shared/forms/BGSListForm_31fd40.cpp)
 void BGSListForm::ClearData() throw(...) {
     SKD_FN(14031fd40);
-    AllocTag14031fd40 tag(0x65);  // thread-local allocation tag
+    AutoMemContext tag(MC_GAME_FORMS);  // thread-local allocation tag
     ((FormList14031fd40*)&forms)->Clear();
     scriptAddedFormCount = 0;
     delete (FormList14031fd40*)scriptAddedTempForms;
@@ -138,7 +131,7 @@ void BGSListForm::ClearData() throw(...) {
 // Subrecords VMAD, EDID, OBND and LNAM (one form ID per record, appended to forms).
 bool BGSListForm::Load(TESFile* mod) {
     SKD_FN(14031fe00);
-    TagScope outer(0x65);
+    AutoMemContext outer(MC_GAME_FORMS);
     TESForm_LoadForm(this, mod);
     TESForm_SetInitialized(this, 0);
     int tag = mod->GetCurrentSubRecordType();
@@ -149,7 +142,7 @@ bool BGSListForm::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                TagScope scope(0x65);
+                AutoMemContext scope(MC_GAME_FORMS);
                 ScrapBuf buf(mod->actualChunkSize, 8);
                 Opaque_14031fe00_editorID* editorID = (Opaque_14031fe00_editorID*)buf.p;
                 mod->ReadData(editorID, 0x200);
@@ -182,7 +175,7 @@ bool BGSListForm::Load(TESFile* mod) {
 // Resolves the form IDs Load stored in forms to forms; IDs that resolve to nothing are erased.
 void BGSListForm::InitItemImpl() {
     SKD_FN(14031fff0);
-    TagScope tag(0x65);
+    AutoMemContext tag(MC_GAME_FORMS);
     if ((formFlags & 8) == 0) {
         unsigned count = forms.size;
         unsigned* it = nullptr;  // entry as form ID (low dword of the 8-byte slot)
@@ -491,16 +484,6 @@ TESForm* BGSListForm::FindItemAtIndex(unsigned index) {
 // The destructor chain the compiler inlined into the scalar deleting destructor, as retail's members see it.
 extern "C" void* TESForm_dtor_e3350(void** form);  // 1401e3350: TESForm::~TESForm
 namespace {
-struct SlotTagScope {  // the alloc-tag guard through a pointer to the TLS slot
-    unsigned* slot;
-    unsigned old;
-    __forceinline SlotTagScope(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~SlotTagScope() { *slot = old; }
-};
 struct ArrayView {
     void* data;
     uint64_t alloc;
@@ -532,7 +515,7 @@ struct ListFormView : FormView {
     __forceinline ~ListFormView() {
         vtbl = BGSListForm_vftable;
         {
-            SlotTagScope scope(0x65);
+            AutoMemContext scope(MC_GAME_FORMS);
             forms.Clear();
             scriptAddedFormCount = 0;
             if (scriptAddedTempForms) {

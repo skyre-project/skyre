@@ -1,6 +1,8 @@
 // BSGraphics__Renderer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGraphics__Renderer.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSGraphics__Renderer.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSGraphics__Renderer.h"
 #include "public_slots.h"
 #include "d3d11_slots.h"
@@ -247,15 +249,6 @@ struct Opaque_14100bac0_buf2;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 // 140cde250
-namespace {
-struct TagScope {
-    int* p;
-    int old;
-    TagScope(int* s, int v) : p(s), old(*s) { *s = v; }
-    ~TagScope() { *p = old; }
-};
-
-}
 namespace {
 // Struct_14100d7e0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100d7e0_result {
@@ -909,8 +902,7 @@ void BSGraphics__Renderer::SetClearColor(float r /* src: GUESS (high) */, float 
 SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData /* src: GUESS (medium) */, long long payload /* src: GUESS (low) */, const void* indexData /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(14100bac0);
     BSGraphics__Renderer* owner /* src: GUESS (low) */ = this;
-    int* tlsTagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope tagScope(tlsTagSlot, 0x1F);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_RENDER_PRIMITIVE);  // src: GUESS (medium)
 
     SkinPartitionIndexBuffer* record = (SkinPartitionIndexBuffer*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     record->vertexDesc = payload;

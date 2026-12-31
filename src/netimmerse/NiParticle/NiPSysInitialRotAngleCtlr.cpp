@@ -1,5 +1,6 @@
 // NiPSysInitialRotAngleCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysInitialRotAngleCtlr.h
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -52,20 +53,11 @@ struct Struct_140fb1e20_entry {
 };
 static_assert(sizeof(Struct_140fb1e20_entry) == 0x18, "Struct_140fb1e20_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a64f98[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f478[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" int DAT_14369a278;
@@ -84,7 +76,7 @@ struct TagScope_140fb1d10 {
 // sub_140fb1be0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb1be0);
-    TagScope g(&tls_memContext, 0x42);  // tag allocations for the duration of the call
+    AutoMemContext g(MC_GB_PARTICLES);  // tag allocations for the duration of the call
     void** obj = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (obj) {
@@ -169,7 +161,7 @@ NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::DeletingDtor(unsigned int 
 // static
 NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::CreateObject() {
     SKD_FN(140fb1d10);
-    TagScope_140fb1d10 tag((int*)((char*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8) + 0x768));  // src: GUESS (low) RAII thread-slot tag restorer
+    TagScope_140fb1d10 tag((int*)&tls_memContext);  // src: GUESS (low) RAII thread-slot tag restorer
     void** ctlr;  // src: GUESS (medium) result object, returned to caller
     void** mem = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) raw 0x60-byte allocation
     ctlr = mem;

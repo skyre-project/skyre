@@ -1,6 +1,8 @@
 // BGSLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLocation.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSLocation.cpp.
+#include "mem_context.h"
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
@@ -107,11 +109,6 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 namespace {
-struct TagScope_140299ca0 {
-    unsigned old;
-    __forceinline TagScope_140299ca0() : old(tls_memContext) { tls_memContext = 0x6b; }
-    __forceinline ~TagScope_140299ca0() { tls_memContext = old; }
-};
 struct AllocFunctor {  // retail's {BSTArrayAllocatorFunctor vtable, array}
     void* vt;
     void* owner;
@@ -124,28 +121,10 @@ extern "C" char DAT_1417eeea8[];
 extern "C" char DAT_1417fe698[];
 extern "C" char DAT_14181d290[];
 extern "C" volatile long DAT_14331f568;
-namespace {
-struct TagScope_14029a0d0 {
-    unsigned old;
-    __forceinline TagScope_14029a0d0() : old(tls_memContext) { tls_memContext = 0x6b; }
-    __forceinline ~TagScope_14029a0d0() { tls_memContext = old; }
-};
-}
 extern "C" void BSTaskManager_CancelTask(void*, IOTask*, int);  // 140fc2e10
 extern "C" IOManager* DAT_14331f570;
 extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
 extern "C" char BGSLocation_FinishLoadingLocation_9bd10(void* src, void* dst);  // 14029bd10
-namespace {
-struct TagScope_14029a380 {
-    unsigned old;
-    __forceinline TagScope_14029a380(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14029a380() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" bool TESQuest_IsFormReserved(unsigned a1);  // 1403d5810
 extern "C" unsigned char BGSLocation_IsRefDisabled(unsigned id);  // 14029ade0
 extern "C" unsigned char Actor_ShouldReset(Actor* self, unsigned a, char flag);  // 1406a0e40
@@ -173,16 +152,6 @@ struct Elem {
     unsigned pos;  // src: GUESS (medium) packed cell position
     unsigned pad;  // src: GUESS (low) padding
 };
-struct TagScope_14029abb0 {
-    unsigned* slot;  // src: GUESS (medium) TLS allocation tag slot
-    unsigned old;  // src: GUESS (medium) previous tag value
-    __forceinline TagScope_14029abb0() {
-        slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x6b;
-    }
-    __forceinline ~TagScope_14029abb0() { *slot = old; }
-};
 }
 extern "C" void* LocationCleared_GetEventSource(void* p);  // 14029d2a0
 extern "C" void BSTEventSource_Event_SendEvent_9d060(void* r, void* buf);  // 14029d060
@@ -197,7 +166,7 @@ extern "C" void BSTEventSource_Event_SendEvent_9d060(void* r, void* buf);  // 14
 // appended. Returns whether out ended up non-empty. Runs under alloc tag 0x6B.
 bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name src: FO4_PDB */) {
     SKD_FN(140299ca0);
-    TagScope_140299ca0 guard;  // src: GUESS (low)
+    AutoMemContext guard(MC_GAME_WORLD);  // src: GUESS (low)
     if (aOutArray->data) {
         BSTArrayHeapAllocator_Deallocate(aOutArray);
         aOutArray->size = 0;
@@ -333,7 +302,7 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
 // parent location at +0x48. Runs under alloc tag 0x6B; returns the saved tag.
 unsigned int BGSLocation::LoadLocation() {
     SKD_FN(14029a0d0);
-    TagScope_14029a0d0 guard;  // src: GUESS (medium)
+    AutoMemContext guard(MC_GAME_WORLD);  // src: GUESS (medium)
     // pending counter at +0xC8 (loadedCount); only the first bump builds the task
     if (_InterlockedIncrement((volatile long*)&this->loadedCount) == 1) {
         QueuedPromoteLocationReferencesTask* task = (QueuedPromoteLocationReferencesTask*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
@@ -366,14 +335,14 @@ unsigned int BGSLocation::LoadLocation() {
     BGSLocation* parent = this->parentLoc;  // src: GUESS (medium)
     if (parent)
         parent->LoadLocation();  // recurse up the parent chain (same first-bump rule applies)
-    return guard.old;
+    return guard.iOldMemContext;
 }
 
 // sub_14029a270  name: BGSLocation::UnloadLocation  // src: LE_MAP (?UnloadLocation@BGSLocation@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14029a270 -- counted-object release (rc at +0xc8) under TLS tag 0x6b; frees handle at +0xa8, table at +0xb0, recurses on +0x48.
 void BGSLocation::UnloadLocation() {
     SKD_FN(14029a270);
-    TagScope g(0x6b);  // src: GUESS (low) (scope guard for TLS tag)
+    AutoMemContext g(MC_GAME_WORLD);  // src: GUESS (low) (scope guard for TLS tag)
     // last reference dropped: release promoted-refs task and table
     if (_InterlockedExchangeAdd((volatile long*)&this->loadedCount, -1) == 1) {
         if (this->promoteRefsTask) {
@@ -402,7 +371,7 @@ void BGSLocation::UnloadLocation() {
 void BGSLocation::FinishLoadingLocation() {
     SKD_FN(14029a380);
     if (this->promoteRefsTask != nullptr) {
-        TagScope_14029a380 scope(0x6b);  // src: GUESS (medium)
+        AutoMemContext scope(MC_GAME_WORLD);  // src: GUESS (medium)
         BGSLocation_FinishLoadingLocation_9bd10(&this->promoteRefsTask->promotedRefsArray, &this->promotedRefs);
         QueuedPromoteLocationReferencesTask* obj = this->promoteRefsTask;  // src: GUESS (medium)
         if (obj) {
@@ -501,7 +470,7 @@ unsigned char BGSLocation::IsRefAtLocation(TESObjectREFR* ref /* src: GUESS (med
 // (sub_14029ded0); otherwise (or when no entry matched) a new entry is appended via sub_140ce0a20.
 void BGSLocation::AddSpecialRef(TESObjectREFR* refr /* src: GUESS (medium) */) {
     SKD_FN(14029abb0);
-    TagScope_14029abb0 tag;  // src: GUESS (low) RAII allocation tag scope
+    AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (low) RAII allocation tag scope
     if (!refr)
         return;
     unsigned* sizePtr = &this->specialRefs.size;  // src: GUESS (high) entry count at +0x80

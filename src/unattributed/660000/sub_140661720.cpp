@@ -4,7 +4,8 @@
 // "<base path>data/<name>.ini" into a 0x104 buffer and, under alloc-tag 0x66, copy it into
 // the INI settings object (sub_14019d780) at +8, then vfunc +0x28(0) and, if it succeeds,
 // vfuncs +0x48 and +0x30.  Always returns 1.
-// EH: state 0 -> sub_140147420(&saved tag) (the inline TagScope restore).
+// EH: state 0 -> sub_140147420(&saved tag) (the inline AutoMemContext restore).
+#include "mem_context.h"
 #include "types/BSGameDataSystemUtility.h"
 #include <string.h>
 #include "global_names.h"  // global names
@@ -20,17 +21,8 @@ extern "C" char DAT_1417f6b84[];  // ".ESP"
 extern "C" char DAT_1417f6b8c[];  // ".ESM"
 extern "C" char DAT_1417f6b94[];  // ".ESL"
 extern "C" char DAT_1419144e8[];  // "%sdata/%s.ini"
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned saved;
-    TagScope() {
-        saved = tls_memContext;
-        tls_memContext = 0x66;
-    }
-    ~TagScope() { tls_memContext = saved; }
-};
 
 struct Settings {
     virtual void v00();
@@ -79,7 +71,7 @@ extern "C" int sub_140661720(Opaque_140661720_ctx* ctx /* src: GUESS (low) */, c
     crt_sprintf_s_18990(path, 0x104, str_SDataSIni, ((char*)BSGameDataSystemUtility_QInstance()) + 0x454, name);
     Settings* s = (Settings*)SettingT_INISettingCollection_InitCollection();  // src: GUESS (medium) INI settings object
     {
-        TagScope tag;  // src: GUESS (medium) alloc-tag scope
+        AutoMemContext tag(MC_GAME_SETTINGS);  // src: GUESS (medium) alloc-tag scope
         if (path != s->path) strcpy_s(s->path, 0x104, path);
         if (s->Open(0)) {
             s->Read();

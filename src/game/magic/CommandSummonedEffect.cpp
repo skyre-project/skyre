@@ -1,5 +1,6 @@
 // CommandSummonedEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CommandSummonedEffect.h
+#include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/ActiveEffect.h"
 #include "types/CommandSummonedEffect.h"
@@ -7,7 +8,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <stdint.h>
@@ -102,8 +102,7 @@ CommandSummonedEffect* CommandSummonedEffect::DeletingDtor(unsigned int flags) {
 // static
 CommandSummonedEffect* CommandSummonedEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c4ed0);
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tg(tagSlot);  // src: GUESS (medium) (RAII guard restoring the TLS tag on exit)
     ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     if (effect) {

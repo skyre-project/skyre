@@ -1,5 +1,6 @@
 // name: TESForm::RemoveKeywordByName  // src: GUESS (confidence: low) (converts string key to a 32-bit id, finds it in the self+0x10 array, erases the match)
 // sub_140183470: convert key via sub_1402f60c0, find in array at +0x10 and erase via sub_14017f2e0
+#include "mem_context.h"
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 
@@ -12,19 +13,9 @@ struct Struct_140183470_self {
 static_assert(sizeof(Struct_140183470_self) == 0x18, "Struct_140183470_self layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long BSTArrayBase_RemoveRange_7f2e0(void* array, int index, int removeCount);  // 14017f2e0
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Arr32 {
     unsigned int* data;
@@ -53,7 +44,7 @@ __forceinline unsigned int Find(Arr32* arr /* src: GUESS (high) */, const unsign
 
 extern "C" void sub_140183470(Struct_140183470_self* self, TESObjectREFR* key /* src: GUESS (medium) */) {
     // Lookup runs under allocation tag 0x61; the scope restores the previous tag on exit.
-    TagScope tag(0x61);
+    AutoMemContext tag(MC_GAME_EXTRADATA);
     if (key) {
         unsigned int keyStorage;  // src: GUESS (medium)
         unsigned int* keyId = key->GetHandle(&keyStorage);  // src: GUESS (medium)

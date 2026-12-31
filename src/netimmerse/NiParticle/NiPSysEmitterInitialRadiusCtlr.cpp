@@ -1,5 +1,7 @@
 // NiPSysEmitterInitialRadiusCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterInitialRadiusCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -65,37 +67,16 @@ struct Struct_140fae620_entry {
 };
 static_assert(sizeof(Struct_140fae620_entry) == 0x18, "Struct_140fae620_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a63550[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-namespace {
-struct TagScope_140fae510 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fae510() {
-        slot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
-        old = *slot;
-        *slot = 0x42;
-    }
-    ~TagScope_140fae510() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_140fae6e0 {
@@ -111,7 +92,7 @@ struct TagScope_140fae6e0 {
 // sub_140fae3e0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysEmitterInitialRadiusCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae3e0);
-    TagScope g(&tls_memContext, 0x42);  // restores the TLS alloc tag when the scope exits
+    AutoMemContext g(MC_GB_PARTICLES);  // restores the TLS alloc tag when the scope exits
     void** block = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
     void** clone;  // src: GUESS (medium) constructed object returned to caller
     if (block) {
@@ -189,7 +170,7 @@ NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::DeletingDtor(uns
 // static
 NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::CreateObject() {
     SKD_FN(140fae510);
-    TagScope_140fae510 tag;
+    AutoMemContext tag(MC_GB_PARTICLES);
     void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)

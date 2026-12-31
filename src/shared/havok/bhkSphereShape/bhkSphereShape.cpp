@@ -1,7 +1,8 @@
 // bhkSphereShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkSphereShape.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/hkMemoryRouter.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpSphereShape.h"
@@ -63,46 +64,19 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
 struct TagScope {
-    unsigned int* p;
-    unsigned int old;
-    explicit TagScope(unsigned int* q) : p(q), old(*q) { *p = 0x35; }
+    unsigned* p;
+    unsigned old;
+    explicit TagScope(unsigned* q) : p(q), old(*q) { *p = 0x35; }
     ~TagScope() { *p = old; }
 };
 }
 typedef uint64_t u64;
 extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, void* rec);  // 141083d00
 extern "C" float DAT_1433378e4;
-namespace {
-extern "C" __declspec(thread) unsigned tls_memContext;
-
-struct TagScope_141089b80 {
-    unsigned old;
-    explicit TagScope_141089b80(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_141089b80() { tls_memContext = old; }
-};
-}
 typedef unsigned long long u64;
-namespace {
-struct TagScope_141089c60 {
-    int* slot;
-    int old;
-    TagScope_141089c60(int* s, int v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_141089c60() { *slot = old; }
-};
-}
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkpSphereShape_ctor(hkpSphereShape* mem, float radius);  // 140b3a8f0
 extern "C" void hkReferencedObject_RemoveReference(void* refObject);  // 140aa2770
-namespace {
-struct TagScope_141089d10 {
-    unsigned saved;
-    explicit TagScope_141089d10(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope_141089d10() { tls_memContext = saved; }
-};
-}
 extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
@@ -171,7 +145,7 @@ void** bhkSphereShape::Destruct(void* flags /* src: GUESS (medium) */) {
 // sub_141089a50: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkSphereShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(141089a50);
-    unsigned int* tagSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) (TLS tag field at +0x768)
+    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium) (TLS tag field at +0x768)
     TagScope tag(tagSlot);  // src: GUESS (medium) (RAII tag set and restore)
     Struct_141089e70* allocated = (Struct_141089e70*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation before init)
     bhkSphereShape* obj;  // src: GUESS (medium) (result of the init helper, or null) [retyped obj -> bhkSphereShape: GUESS (confidence: medium), read off the code]
@@ -201,7 +175,7 @@ void bhkSphereShape::GetScaledBounds(bhkSphereShape* destShape /* src: GUESS (lo
 // sub_141089b80: TLS-tagged lazy allocation of a {int,float} record cached at this+0x18; reports whether it was just created via *out.
 bhkSerializable* bhkSphereShape::GetOrCreateSerializable(bool* outCreated /* src: GUESS (high) */) {
     SKD_FN(141089b80);
-    TagScope_141089b80 ts(0x35);
+    AutoMemContext ts(MC_HAVOK_SHAPE);
     bhkSerializable* serializable = this->serializable;
     *outCreated = (serializable == 0);
     if (!serializable) {
@@ -221,8 +195,7 @@ bhkSerializable* bhkSphereShape::GetOrCreateSerializable(bool* outCreated /* src
 // sub_141089c60: if flag set and a1->+0x18 non-null, init-once and release it via heap; TLS tag 0x35 scoped.
 void bhkSphereShape::ReleaseSerializable(char flag /* src: GUESS (medium) */) {
     SKD_FN(141089c60);
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + g_tls_index * 8);  // src: GUESS (low) -- per-thread block
-    TagScope_141089c60 tagScope((int*)&tls->memContext, 0x35);  // src: GUESS (medium) -- scoped TLS tag
+    AutoMemContext tagScope(MC_HAVOK_SHAPE);  // src: GUESS (medium) -- scoped TLS tag
     if (flag) {
         u64 serial = (u64)this->serializable;  // src: GUESS (medium) -- serializable handle at +0x18
         if (serial) {
@@ -240,7 +213,7 @@ void bhkSphereShape::ReleaseSerializable(char flag /* src: GUESS (medium) */) {
 // (sub_140aa2770) and finish with this->vfunc +0x188(cinfo).
 void bhkSphereShape::Init_141089d10(char* cinfo /* src: GUESS (medium) */) {
     SKD_FN(141089d10);
-    TagScope_141089d10 tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
     hkMemoryRouter* tlsRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* heapAlloc = tlsRouter->heap;  // src: GUESS (medium)
     hkpSphereShape* shapeMem = (hkpSphereShape*)heapAlloc->blockAlloc(0x38);  // src: GUESS (medium)

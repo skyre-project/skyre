@@ -1,5 +1,6 @@
 // BGSLocalizedStrings: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSLocalizedStrings.h
+#include "mem_context.h"
 #include "types/BGSLocalizedStrings.h"
 #include "types/Struct_1401d00f0.h"
 #include "types/Struct_1401cba10.h"
@@ -26,19 +27,11 @@ extern "C" const char* DAT_142079530;
 extern "C" char DAT_142079548[];
 extern "C" char DAT_142079578[];
 extern "C" unsigned char DAT_1420795b0, DAT_1420795c8;
-namespace {
-struct TagScope_14020dee0 {
-    unsigned saved;
-    explicit TagScope_14020dee0(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
-    ~TagScope_14020dee0() { tls_memContext = saved; }
-};
-}
-
 // sub_14020dee0  name: BGSLocalizedStrings::Precache  // src: LE_MAP (?Precache@BGSLocalizedStrings@@YAXABVTESFile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
 void BGSLocalizedStrings::Precache(TESFile* self) {
     SKD_FN(14020dee0);
-    TagScope_14020dee0 tag(0x64);  // restores the previous allocation tag on exit
+    AutoMemContext tag(MC_GAME_MASTERFILE);  // restores the previous allocation tag on exit
     FS name;  // src: GUESS (medium) -- BSFixedString of the plugin file name
     BSFixedString_ctor_b0f90(&name.p, self->fileName);
     PersistentStringInfo_ctor(&name.p, pStringsFileExtC);

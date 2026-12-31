@@ -1,5 +1,7 @@
 // bhkCompressedMeshShapeData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCompressedMeshShapeData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiBinaryStream.h"
 #include "types/hkMemoryAllocator.h"
 #include "stored_function.h"
@@ -324,7 +326,6 @@ extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
 extern "C" unsigned int ReadVector4ArrayEndianAware(NiStream* self, char* arr);  // 141094580
 extern "C" void ReadHkArrayInt16(NiStream* self, char* arr);  // 1410aaa40
 extern "C" void ReadCountedByteArray(NiStream* self, char* arr);  // 1410aa910
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14181fe60[];
 namespace {
@@ -444,11 +445,6 @@ __forceinline void reserveFor_1410a8810(char* arr, int n, unsigned elem) {
 }
 }
 namespace {
-struct AllocTagScope {
-    unsigned saved;
-    __forceinline explicit AllocTagScope(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~AllocTagScope() { tls_memContext = saved; }
-};
 
 using Chunk = hkpCompressedMeshShape__Chunk;
 using ConvexPiece = hkpCompressedMeshShape__ConvexPiece;
@@ -530,28 +526,7 @@ extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  /
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // module TLS +0x768
-namespace {
-struct TagScope {
-    unsigned int* slot;
-    unsigned int old;
-    explicit TagScope(unsigned int tag /* src: GUESS (high) */) {
-        unsigned long long tlsIndex = g_tls_index;  // src: GUESS (medium)
-        slot = (unsigned int*)(*(char**)(__readgsqword(0x58) + tlsIndex * 8) + 0x768);
-        old = *slot;
-        *slot = tag;
-    }
-    ~TagScope() { *slot = old; }
-};
-}
 // module TLS +0x768
-namespace {
-struct TagScope_1410aa2a0 {
-    unsigned* p;  // src: GUESS (medium)
-    unsigned old;  // src: GUESS (medium)
-    TagScope_1410aa2a0(unsigned* q /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : p(q), old(*q) { *q = v; }
-    ~TagScope_1410aa2a0() { *p = old; }
-};
-}
 namespace {
 // Struct_1410ab5f0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ab5f0_base {
@@ -594,7 +569,7 @@ __forceinline void FreeArr(char* obj /* src: GUESS (medium) */, int dataOff /* s
 void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a6150);
     unsigned savedTag = tls_memContext;  // src: GUESS (medium) restored on exit
-    tls_memContext = 0x35;
+    tls_memContext = MC_HAVOK_SHAPE;
 
     rd((char*)stream, &this->bitsPerIndex, 4);
     rd((char*)stream, &this->bitsPerWIndex, 4);
@@ -608,7 +583,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
 
     // ---- dword array at +0x50 ----
     unsigned outerTag = tls_memContext;  // src: GUESS (medium) tag to restore after the array
-    tls_memContext = 0x2f;
+    tls_memContext = MC_HAVOK_SYSTEM;
     hkArrFree<4>((char*)&this->materials);
     int materialCount = 0;  // src: GUESS (medium) element count of materials
     rd((char*)stream, &materialCount, 4);
@@ -1023,7 +998,7 @@ void* bhkCompressedMeshShapeData::ClearData() {
 // locals: src: GUESS (confidence: high) (named from their use)
 void bhkCompressedMeshShapeData::CopyTo(hkpCompressedMeshShape* shape /* src: GUESS (high) */) {
     SKD_FN(1410a8810);
-    AllocTagScope tag(0x35);
+    AutoMemContext tag(MC_HAVOK_SHAPE);
 
     shape->bitsPerIndex = this->bitsPerIndex;
     shape->bitsPerWIndex = this->bitsPerWIndex;
@@ -1071,7 +1046,7 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Destruct_1410abf90(unsig
 // static
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create() {
     SKD_FN(1410a7b80);
-    TagScope tagScope(0x35);  // src: GUESS (medium)
+    AutoMemContext tagScope(MC_HAVOK_SHAPE);  // src: GUESS (medium)
     bhkCompressedMeshShapeData* allocation = (bhkCompressedMeshShapeData*)MemoryManager::Instance().Allocate(0x100, 0x10, true);  // src: GUESS (high)
     if (allocation)
         allocation = allocation->Construct();  // src: GUESS (low)
@@ -1083,7 +1058,7 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create() {
 // static
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create_1410aa2a0() {
     SKD_FN(1410aa2a0);
-    TagScope_1410aa2a0 tag(&tls_memContext, 0x35);  // src: GUESS (medium)
+    AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
     // Allocation is post-processed only when it succeeds; the tag scope restores on every return.
     bhkCompressedMeshShapeData* block = (bhkCompressedMeshShapeData*)MemoryManager::Instance().Allocate(0x100, 0x10, true);  // src: GUESS (medium)
     if (block)

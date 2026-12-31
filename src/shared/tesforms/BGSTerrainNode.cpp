@@ -1,5 +1,6 @@
 // BGSTerrainNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSTerrainNode.h
+#include "mem_context.h"
 #include "types/Struct_140519810.h"
 #include "types/Struct_140519350.h"
 #include "types/BGSTerrainManager.h"
@@ -140,7 +141,6 @@ struct Struct_140517aa0_unk00 {
 };
 static_assert(sizeof(Struct_140517aa0_unk00) == 0xA8, "Struct_140517aa0_unk00 layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TES* DAT_1432303b8;
 extern "C" unsigned int DAT_14320358c;
 extern "C" unsigned int DAT_143203590;
@@ -152,17 +152,6 @@ extern "C" void BGSTerrainNode_UpdateBlockVisibility(Struct_140517800* self);  /
 extern "C" char BGSTerrainNode_CheckNodeVisible(char* self, TESObjectCELL* cell, char a3);  // 140519e30
 extern "C" void QueuedHandleSmartPtr_Assign_1a180(void* dstSlot, void* srcSlot);  // 14051a180
 // QueuedHandleSmartPtr_Assign_14051a180
-namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
-}
 extern "C" void BGSTerrainNode_Update(Struct_140517800* self, NiPoint3* aViewPos, TESObjectCELL* apCurrentCell, unsigned int aeUpdateWhat);  // 140517aa0
 namespace {
 // Struct_140517da0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -197,20 +186,6 @@ extern "C" void QueuedHandleSmartPtr_Assign_1a3f0(Struct_1405108c0* dst, void* s
 extern "C" float BGSTerrainNode_GetRangeSq(Struct_140517800* self, float* point);  // 14051a6e0
 extern "C" unsigned char BGSTerrainUpdateManager_RequestExistence(char* a, char* b, char* c);  // 14051b540
 namespace {
-struct TagScope_140517da0 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_140517da0(unsigned tag) {
-        p = &tls_memContext;
-        old = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope_140517da0() {
-        *p = old;
-    }
-};
-}
-namespace {
 // Struct_140518070_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140518070_owner {
     unsigned char _pad_0[0x8];
@@ -226,14 +201,6 @@ extern "C" float DAT_143203570;
 extern "C" float DAT_143203574;
 extern "C" float DAT_143203578;
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
-namespace {
-struct TagScope_140518070 {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope_140518070(unsigned tag) : p(&tls_memContext), old(*p) { *p = tag; }
-    __forceinline ~TagScope_140518070() { *p = old; }
-};
-}
 extern "C" void BGSDistantTreeBlock_Detach_Thunk(char* obj);  // 14050b540
 extern "C" void BSResourceDeferredQueue_Flush(char* self, unsigned char flag);  // 14050e550
 extern "C" void BGSDistantTreeBlock_UpdateTreeVisibility(char* self);  // 14050bc80
@@ -242,13 +209,6 @@ extern "C" long long BGSBttDB_Request(void* a1, char* a2, int a3, unsigned short
 extern "C" void sub_14051a7e0(char* old);
 extern "C" float DAT_14320357c;
 extern "C" char* DAT_1431f4e38;
-namespace {
-struct TagScope_1405183c0 {
-    unsigned old;
-    __forceinline TagScope_1405183c0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1405183c0() { tls_memContext = old; }
-};
-}
 namespace {
 // Struct_1405186a0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405186a0_holder {
@@ -267,22 +227,6 @@ static_assert(sizeof(Struct_1405186a0_holder3) == 0x10, "Struct_1405186a0_holder
 }
 extern "C" void BSResource_ReleaseEntry_09980(char* holder /* src: GUESS (low) */);  // 140509980
 extern "C" void BSResource_ReleaseEntryRef_14e00(char* holder /* src: GUESS (low) */);  // 140514e00
-namespace {
-
-struct TagScope_1405186a0 {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope_1405186a0(unsigned tag) {
-        slot = &tls_memContext;
-        old = *slot;
-        *slot = tag;
-    }
-    __forceinline ~TagScope_1405186a0() {
-        *slot = old;
-    }
-};
-
-}
 // sub_140518ad0: recursive lookup over a1 (self, two cached slots, then up to 4 child records at +0x30 stride 0x50)
 // Opaque_140518ad0_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140518ad0_child;
@@ -550,13 +494,6 @@ struct IAllocatorFunctor;
 extern "C" SpatialQuadNode* BGSTerrainManager_AllotChildNodes(BGSTerrainManager* owner);  // 140517290
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
-namespace {
-struct TagScope_1405175a0 {
-    unsigned old;
-    __forceinline TagScope_1405175a0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope_1405175a0() { tls_memContext = old; }
-};
-}
 namespace {
 struct HeapAllocFunctor {
     void* vtbl;
@@ -829,7 +766,7 @@ set_flag2:
 
     if (aeUpdateWhat == 0x20) {
         if ((self->nodeState & 0x8000u) != 0) {
-            TagScope scope(0x58);
+            AutoMemContext scope(MC_LOD_OBJECTS);
             unsigned int curFlags = self->nodeState;  // src: GUESS (medium)
             int curSpan = (curFlags >> 0x15) & 0x3FC;  // src: GUESS (medium)
             if ((curFlags & 0x100u) == 0) {
@@ -890,7 +827,7 @@ set_flag2:
 bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */, bool abNodeVisibleStrict /* name src: FO4_PDB */, bool abNodeVisibleLoose /* name src: FO4_PDB */) {
     SKD_FN(140517da0);
     Struct_140517800* self /* src: GUESS (medium) */ = (Struct_140517800*)this;
-    TagScope_140517da0 scope(0x56);  // src: GUESS (medium)
+    AutoMemContext scope(MC_LOD_LAND);  // src: GUESS (medium)
     bool result = false;  // src: GUESS (high)
     unsigned int nodeFlags = self->nodeState;  // src: GUESS (medium)
     unsigned int lodLevel = (nodeFlags >> 21) & 0x3FC;  // src: GUESS (medium)
@@ -991,7 +928,7 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
 bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */, bool updateFlag /* src: GUESS (low) */, bool refreshFlag /* src: GUESS (low) */) {
     SKD_FN(140518070);
     Struct_140517800* self /* src: GUESS (medium) */ = (Struct_140517800*)this;
-    TagScope_140518070 tagScope(0x58);
+    AutoMemContext tagScope(MC_LOD_OBJECTS);
     bool res = false;
     unsigned int flags = self->nodeState;  // src: GUESS (medium)
     unsigned int level = (flags >> 21) & 0x3FC;  // src: GUESS (medium)
@@ -1191,7 +1128,7 @@ __forceinline void Show(BGSTerrainNode* node, TreeEntry* const& trees) {
 char BGSTerrainNode::UpdateTrees(float* aViewPosition /* name src: FO4_PDB */, long long abNodeVisibleStrict /* name src: FO4_PDB */, char abNodeVisibleLoose /* name src: FO4_PDB */) {
     SKD_FN(1405183c0);
     using namespace terrain_trees;
-    const TagScope_1405183c0 tag(0x57);
+    const AutoMemContext tag(MC_LOD_TREE);
     const unsigned int level = Level(this);
     const bool isNear = BGSTerrainNode_GetRangeSq((Struct_140517800*)this, aViewPosition) < g_BGSTerrainManager_CacheDistanceThresholds_float_2;
     if (level < this->manager->treeLevel) return false;
@@ -1227,7 +1164,7 @@ char BGSTerrainNode::UpdateTrees(float* aViewPosition /* name src: FO4_PDB */, l
 void BGSTerrainNode::UnloadData(unsigned char aeDataToUnload /* name src: FO4_PDB */) {
     SKD_FN(1405186a0);
     Struct_140517800* self /* src: GUESS (medium) */ = (Struct_140517800*)this;
-    TagScope_1405186a0 scope(0x55);
+    AutoMemContext scope(MC_LOD_SYSTEM);
 
     if (aeDataToUnload & 1) {
         if ((self->nodeState & 0x7F800000u) <= 0x4000000u) {
@@ -1770,7 +1707,7 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
     self->childCount = 0;
     _ReadWriteBarrier();
 
-    TagScope_1405175a0 tag(0x55);
+    AutoMemContext tag(MC_LOD_SYSTEM);
 
     // owner's id counter at +0xC8 hands out self node's id
     Struct_1405175a0_own* own = (Struct_1405175a0_own*)self->terrainManager;  // src: GUESS (medium) owning tree object
@@ -1864,7 +1801,7 @@ char BGSTerrainNode::Destruct_140517800() {
     SKD_FN(140517800);
     Struct_140517800* handles /* src: GUESS (medium) */ = (Struct_140517800*)this;
     unsigned saved = tls_memContext;  // src: GUESS (medium)
-    tls_memContext = 0x55;
+    tls_memContext = MC_LOD_SYSTEM;
     char result = ((char (*)(Struct_140517800* self, unsigned flags))BGSTerrainNode_UnloadData)(handles, 0x3F);  // src: GUESS (low)
     tls_memContext = saved;
     Struct_140518070* handle;  // src: GUESS (medium)

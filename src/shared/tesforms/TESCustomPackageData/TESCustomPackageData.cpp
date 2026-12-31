@@ -1,5 +1,7 @@
 // TESCustomPackageData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESCustomPackageData.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/Character.h"
 #include "types/PackageTarget.h"
 #include "types/Struct_14049ed10.h"
@@ -201,9 +203,9 @@ extern "C" long long BSTArray_dtor_9fd40(void* holder);  // 14049fd40
 extern "C" void BGSPackageDataNameMap_Load(char* a, TESFile* b);  // 14044cfe0
 namespace {
 struct TagScope {
-    int* slot;
-    int old;
-    explicit TagScope(int* s) : slot(s), old(*s) { *s = 0x73; }
+    unsigned* slot;
+    unsigned old;
+    explicit TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x73; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -212,19 +214,6 @@ extern "C" BGSTypedItem* BSTCreateFactoryManager_Create(unsigned long long* keyP
 extern "C" void BSTSmartPointer_TESCustomPackageData_SharedData_assign(void* dst, void* src);  // 14049fe00
 extern "C" void BSTSmartPointer_assign_9fe60(void* dst, void* v);  // 14049fe60
 extern "C" void BGSPackageDataNameMap_Copy(void* dst, void* src);  // 14044cc70
-namespace {
-struct TagScope_14049ef00 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14049ef00() {
-        char* tls = (char*)__readgsqword(0x58);
-        slot = (unsigned*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x768);
-        old = *slot;
-        *slot = 0x73;
-    }
-    ~TagScope_14049ef00() { *slot = old; }
-};
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
@@ -353,7 +342,7 @@ TESCustomPackageData* TESCustomPackageData::Construct_14049ed10(TESFile* source 
     this->procedureTree = nullptr;
     this->nameMap = nullptr;
     this->templateParent = nullptr;
-    int* tagSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + g_tls_index * 8) + 0x768);  // src: GUESS (low)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (low)
     TagScope ts(tagSlot);
     this->version = loadData->unk08;
     BGSPackageDataList_Load((char*)&this->data, source, loadData->unk00);
@@ -383,7 +372,7 @@ TESCustomPackageData* TESCustomPackageData::Construct_14049ed10(TESFile* source 
 // sub_14049ef00: copy-assign object a2 into a1 under a TLS tag scope (0x73), returns shr/call result.
 long long TESCustomPackageData::Copy_14049ef00(TESPackageData* package, TESForm* form) {
     SKD_FN(14049ef00);
-    TagScope_14049ef00 tag;  // src: GUESS (medium)
+    AutoMemContext tag(MC_AI_PROCESS);  // src: GUESS (medium)
     long long result = __readgsqword(0x58);
     if (package) {
         *(long long*)&this->templateParent = ((Struct_14049ef00_package*)package)->templateParent;

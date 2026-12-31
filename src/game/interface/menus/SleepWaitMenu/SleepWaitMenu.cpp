@@ -1,5 +1,6 @@
 // SleepWaitMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SleepWaitMenu.h
+#include "mem_context.h"
 #include "types/BSScaleformManager.h"
 #include "types/UIBlurManager.h"
 #include "types/IMenu.h"
@@ -108,7 +109,6 @@ extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" long long UIMessageQueue_HasMessage(void* self, void* key, int id);  // 14116e0d0
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" double DAT_141839ea8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420bb900;
@@ -141,44 +141,9 @@ struct GFxValue_140974e00 {
     }
 };
 
-struct TagScope {
-    unsigned int oldTag;
-    __forceinline TagScope(unsigned int tag) {
-        oldTag = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = oldTag;
-    }
-};
-
 }
 extern "C" long long SendUIMessage_6eb60(char* self, int a, unsigned char b);  // 14116eb60
 // 14116eb60
-namespace {
-
-struct TagScope_1409753a0 {
-    unsigned old;
-    TagScope_1409753a0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1409753a0() {
-        tls_memContext = old;
-    }
-};
-}
-namespace {
-struct TagScope_1409757b0 {
-    unsigned old;
-    explicit TagScope_1409757b0(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    ~TagScope_1409757b0() { tls_memContext = old; }
-};
-}
-
 // sub_140974c80  name: SleepWaitMenu::SleepWaitMenu  // src: EXE (RTTI SleepWaitMenu; constructor stores vtbl_14197f4e8)
 // SleepWaitMenu::SleepWaitMenu() -- ctor: base init, field setup, UI register, flag, vtable hook
 SleepWaitMenu* SleepWaitMenu::Construct() {
@@ -329,7 +294,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
                     ((*(unsigned char*)&this->root.type) & 0x8F) == 8);
                 unsigned int hours = (g_pPlayer->sleepSeconds + 0xE0Fu) / 0xE10u;
                 if (hours == 0) {
-                    TagScope scope(0x46);
+                    AutoMemContext scope(MC_UI_SYSTEM);
                     *(unsigned int*)&this->timer = 0;  // src: GUESS (confidence: low) (read off the code: member SleepWaitMenu)
                     ((char*)this)[0x51] = 0;
                     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->sleepWaitMenu, 3, nullptr);
@@ -363,7 +328,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
 // static
 long long SleepWaitMenu::ToggleOpenSleepWaitMenu(unsigned char choice /* src: GUESS (low) */) {
     SKD_FN(1409753a0);
-    TagScope_1409753a0 ts(0x46);  // src: GUESS (low) (RAII guard restoring the TLS tag on exit)
+    AutoMemContext ts(MC_UI_SYSTEM);  // src: GUESS (low) (RAII guard restoring the TLS tag on exit)
     s64 callResult;  // src: GUESS (medium) (return value of the second helper, only set on that path) [retyped callResult -> s64: GUESS (confidence: low), read off the code]
     if (UI_GetMenuOpen_69530((*(void**)&UI_pInstance), &g_pInterfaceStrings->sleepWaitMenu)) {
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->sleepWaitMenu, 3, 0);
@@ -379,7 +344,7 @@ long long SleepWaitMenu::ToggleOpenSleepWaitMenu(unsigned char choice /* src: GU
 // Allocates and initialises a SleepWaitMenu object under the TLS tag-0x768 scope guard.
 SleepWaitMenu* SleepWaitMenu::Construct_1409757b0() {
     SKD_FN(1409757b0);
-    TagScope_1409757b0 tag(0x46);
+    AutoMemContext tag(MC_UI_SYSTEM);
     SleepWaitMenu* obj = (SleepWaitMenu*)((void* (*)(void*, unsigned, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x58, 0);  // src: GUESS (medium)
     if (obj) {
         obj->IMenu::Construct();

@@ -1,5 +1,6 @@
 // BSScript__Internal__CodeTasklet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__CodeTasklet.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
@@ -236,7 +237,6 @@ struct OW {
     uint64_t b;
 };
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned long long DAT_143259160;
@@ -293,17 +293,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_1417ad9c0(void);
 namespace {
-
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct Op {
     unsigned type;
@@ -902,7 +891,7 @@ BSScript__Internal__CodeTasklet* BSScript__Internal__CodeTasklet::CodeTasklet(vo
 // Papyrus bytecode VM instruction dispatch and step loop (sub_1414ce660)
 void BSScript__Internal__CodeTasklet::RunOpcodes() {
     SKD_FN(1414ce660);
-    TagScope tag(0x15);
+    AutoMemContext tag(MC_VM_TASKLET);
 
     OW cursor;  // src: GUESS (medium) (bytecode read cursor, bit position in p/b)
     cursor.p = 0;
@@ -1387,9 +1376,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
     if (result) {
         if (advanceCursor)
             BSScript_ByteCode_Argument_SkipBitStream((__int64*)&cursor, widthA, widthB);
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (high) alloc tag slot
-        unsigned savedTag = *tlsTag;  // src: GUESS (high) tag to restore
-        *tlsTag = 0x17;  // element alloc tag
+        AutoMemContext tag(MC_VM_TYPES);
         BSScript_ByteCode_Argument_GetStringLiteral(&head, outName);
         BSTArray_T_SetSize(elemArray, elemCount);
         unsigned i = 0;
@@ -1403,7 +1390,6 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
             tok_release(elemTok);
             ++i;
         } while (result);
-        *tlsTag = savedTag;
     }
     tok_release(head);
     return result;

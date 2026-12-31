@@ -5,6 +5,7 @@
 //   builds/merges an 0x20 extra-data-list object (v17) for it, removes it again if the entry becomes
 //   empty, then fires a change record through sub_140241aa0()/sub_1402411a0 when the owner is an
 //   actor (0x3e) and flag +0x19 is clear. Runs under TLS alloc-tag 0x62.
+#include "mem_context.h"
 #include "types/TESObjectWEAP.h"
 #include "types/InventoryEntryData.h"
 #include "types/TESBoundObject.h"
@@ -103,17 +104,8 @@ extern "C" void* Inventory_GetEventSource();  // 140241aa0
 extern "C" void BSTEventSource_T_SendEvent_411a0(void*, void*);  // 1402411a0
 extern "C" PlayerCharacter* DAT_143230778;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        old = tls_memContext;
-        tls_memContext = v;
-    }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct ChangeRec {
     void* a;
@@ -161,7 +153,7 @@ __forceinline void pushFront(void** head, void* item) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, Opaque_14022b990_a4* a4, char keepFlag /* src: GUESS (low) */) {
-    TagScope tag(0x62);
+    AutoMemContext tag(MC_GAME_INVENTORY);
     Struct_14022b990_actor* actor = 0;  // src: GUESS (medium) -- owner when it is an actor (0x3e)
     int oldCount = 0;  // src: GUESS (medium) -- entry count before this add
     self->changed = true;

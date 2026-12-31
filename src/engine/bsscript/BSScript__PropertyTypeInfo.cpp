@@ -1,10 +1,11 @@
 // BSScript__PropertyTypeInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__PropertyTypeInfo.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/BSScript__PropertyTypeInfo.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140383dd0.h"
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSScript__Internal__AutoPropGetFunction.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -140,9 +141,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
         }
     } else if (self->autoVarIndex != -1) {
         // Allocate a new node; temporarily tag the thread's slot so the allocator sees the expected id.
-        ModuleTlsBlock** tls_block = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        unsigned int tls_index = g_tls_index;  // src: GUESS (medium)
-        unsigned* tag_slot = &tls_block[tls_index]->memContext;  // src: GUESS (medium)
+        unsigned* tag_slot = &tls_memContext;  // src: GUESS (medium)
         TagScope tag_scope(tag_slot);  // src: GUESS (medium)
         BSScript__Internal__AutoPropGetFunction* node = (BSScript__Internal__AutoPropGetFunction*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (medium)
         if (node) {
@@ -191,10 +190,9 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
         }
     } else if (self->autoVarIndex != -1) {
         // Save the TLS allocator flag and set it while allocating, restored at the end.
-        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        unsigned int* tlsGuard = &tlsBase->memContext;  // src: GUESS (medium)
+        unsigned int* tlsGuard = &tls_memContext;  // src: GUESS (medium)
         unsigned int savedGuard = *tlsGuard;  // src: GUESS (medium)
-        *tlsGuard = 0x14;
+        *tlsGuard = MC_VM_SYSTEM;
         BSScript__Internal__AutoPropSetFunction* newObj = (BSScript__Internal__AutoPropSetFunction*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (newObj) {
             int tag = self->autoVarIndex;  // src: GUESS (low)

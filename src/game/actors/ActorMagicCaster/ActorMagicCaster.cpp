@@ -1,5 +1,6 @@
 // ActorMagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMagicCaster.h
+#include "mem_context.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESModel.h"
 #include "types/BSQueuedResourceCollection.h"
@@ -269,7 +270,6 @@ struct TESForm;
 struct MagicCaster;
 struct BGSLoadGameBuffer;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbd30[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -277,16 +277,6 @@ extern "C" unsigned long long BGSLoadGameSubBuffer_LoadGame(void* self, BGSLoadG
 extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 // 1415a97da
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) {
-        old = tls_memContext;
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline void FreeStr(void** slot) noexcept {
     void* p = *slot;
@@ -987,7 +977,7 @@ NiNode* ActorMagicCaster::GetMagicNode() {  // return type src: LE_MAP
 // sub_1405c1480: loads ModelReferenceEffect state from BGSLoadGameBuffer
 void ActorMagicCaster::LoadGame(BGSLoadGameBuffer* buf) {
     SKD_FN(1405c1480);
-    TagScope tag(0x5F);
+    AutoMemContext tag(MC_GAME_EFFECTS);
 
     this->MagicCaster::LoadGame(buf);
     buf->LoadDataEndian(&this->costCharged, 4);

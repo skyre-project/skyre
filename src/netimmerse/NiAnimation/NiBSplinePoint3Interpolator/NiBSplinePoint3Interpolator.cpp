@@ -1,5 +1,6 @@
 // NiBSplinePoint3Interpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSplinePoint3Interpolator.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -12,16 +13,10 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a587f0[];
 extern "C" void* NiBSplineInterpolator_CopyMembers(char* self, char* a2, void* kCloning);  // 140f97450
 extern "C" void* NiBSplineInterpolator_ctor(void* self, void* a2, void* a3);  // 140f97aa0
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 // local mirror of the class; the shared types/NiBSplinePoint3Interpolator_140f7aa50.h is not included to avoid a name clash
 struct NiBSplinePoint3Interpolator_140f7aa50 {
@@ -54,13 +49,6 @@ extern "C" void NiBSplineData_GetValueDegree3(long long, float, void*, unsigned,
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140f7ad10 {
-    unsigned old;  // src: GUESS (low)
-    TagScope_140f7ad10(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
-    ~TagScope_140f7ad10() { tls_memContext = old; }
-};
-}
 // sub_140f7afc0: the number of values per control point of a channel: 3 (a point) for channel 0, which is the only one.
 // Virtual (slot 59 of NiBSplinePoint3Interpolator and NiBSplineCompPoint3Interpolator); reached only through the vtable, from the B-spline animation code.
 struct NiBSplinePoint3Interpolator;
@@ -80,7 +68,7 @@ const unsigned int kCubic = 3;
 // NiBSplinePoint3Interpolator::CreateClone (sub_140f7aa50)
 NiObject* NiBSplinePoint3Interpolator::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(140f7aa50);
-    TagScope scope(0x3F);
+    AutoMemContext scope(MC_GB_ANIMATION);
     NiBSplinePoint3Interpolator_140f7aa50* clone = new NiBSplinePoint3Interpolator_140f7aa50();  // src: GUESS (high)
     NiBSplineInterpolator_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
     clone->field30 = *(uint32_t*)&this->point3Value.x;
@@ -214,7 +202,7 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::DeletingDtor(unsigned 
 NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::CreateObject() {
     SKD_FN(140f7ad10);
     try {
-        TagScope_140f7ad10 scope(0x3f);  // src: GUESS (low)
+        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low)
         NiBSplinePoint3Interpolator* obj = (NiBSplinePoint3Interpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
         if (obj) {
             obj->Construct_140f97aa0(0, 0);  // src: GUESS (low)

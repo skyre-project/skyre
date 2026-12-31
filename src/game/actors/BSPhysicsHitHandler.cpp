@@ -1,5 +1,6 @@
 // BSPhysicsHitHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPhysicsHitHandler.h
+#include "mem_context.h"
 #include "types/BSPhysicsHitHandler.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -93,10 +94,7 @@ static_assert(sizeof(Struct_1407dc2e0_obj) == 0xA4, "Struct_1407dc2e0_obj layout
 }
 // Opaque_1407dc2e0_guard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407dc2e0_guard;
-namespace {
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420b8ba8;
 extern "C" unsigned DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
@@ -172,8 +170,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                             char ok = 0;
                             obj = 0;
                             if (comp->GetAnimationGraphManagerImpl(&obj)) {
-                                unsigned oldTag = tls_memContext;
-                                tls_memContext = 0x3A;
+                                AutoMemContext tag(MC_HAVOK_BEHAVIOR);
                                 Opaque_1407dc2e0_guard* guard;
                                 BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&obj->lock);
                                 int r = 1;
@@ -183,7 +180,6 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                                     r = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(&ok, &((long long**)arr)[i]);
                                 }
                                 UnlockGuard(guard);
-                                tls_memContext = oldTag;
                             }
                             if (obj) {
                                 if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)

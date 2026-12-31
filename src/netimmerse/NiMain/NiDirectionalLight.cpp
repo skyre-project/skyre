@@ -1,5 +1,6 @@
 // NiDirectionalLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiDirectionalLight.h
+#include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/NiLight.h"
 #include "types/NiDirectionalLight.h"
@@ -11,19 +12,9 @@
 struct MemoryManager;
 struct NiLight;
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4af98[];
 extern "C" NiLight* NiLight_ctor(NiLight* self);  // 140eed140
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 struct NiDirectionalLightDummy {
     char pad[0x158];
@@ -44,20 +35,11 @@ struct NiDirectionalLightDummy {
 extern "C" char DAT_141a4af98[];
 extern "C" void NiLight_dtor_ed1f0(NiLight* a);  // 140eed1f0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-struct TagScope_140f044a0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140f044a0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140f044a0() { *slot = old; }
-};
-}
-
 // sub_140f042e0  name: NiDirectionalLight::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // NiDirectionalLight::CreateClone
 NiObject* NiDirectionalLight::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f042e0);
-    TagScope scope(0x3d);  // this: GUESS (medium)
+    AutoMemContext scope(MC_GB_SYSTEM);  // this: GUESS (medium)
     NiDirectionalLight* clone = (NiDirectionalLight*)new NiDirectionalLightDummy();  // this: GUESS (medium)
     this->CopyMembers((char*)clone, cloning);  // this: GUESS (low)
     clone->worldDir.x = this->worldDir.x;
@@ -125,7 +107,7 @@ unsigned int NiDirectionalLight::CopyMembers_140f04400(void* dst, NiCloningProce
 // static
 NiLight* NiDirectionalLight::CreateObject() {
     SKD_FN(140f044a0);
-    TagScope_140f044a0 g(&tls_memContext, 0x3d);
+    AutoMemContext g(MC_GB_SYSTEM);
     NiDirectionalLight* light = (NiDirectionalLight*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (medium)
     if (light) {
         // Offsets 0x140+ lie past the NiLight base (NiDirectionalLight fields), so they stay raw.

@@ -1,5 +1,6 @@
 // BSCullingProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSCullingProcess.h
+#include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14021fd70.h"
 #include "types/MemoryManager.h"
@@ -361,15 +362,9 @@ struct IAllocatorFunctor_140fee400;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void* DefaultAllocator_Allocate(Struct_14021fd70* self, unsigned long long size);  // 140ce3e60
-extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_uint64_t_bool_InsertOrAssign(void* table, const unsigned long long* key, const void* val, void* out);  // 140feeb30
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
-    __forceinline ~TagScope() { tls_memContext = old; }
-};
 
 struct ScatterEntry {
     unsigned long long key;
@@ -395,17 +390,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSCullingProcess_Destroy_BSCullingProcess_On();  // 1417c1d40
 extern "C" void BSParabolicCullingProcess_Destroy_BSParabolicCullingProcess_On();  // 1417c1d50
-namespace {
-struct TagScope_14152b740 {
-    unsigned old;
-    __forceinline TagScope_14152b740(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope_14152b740() {
-        tls_memContext = old;
-    }
-};
-}
 namespace {
 // Struct_14065e610_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e610_v50 {
@@ -884,7 +868,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
 // Inserts a 64-bit key into the scatter table at +0x30168 if not already present.
 bool BSCullingProcess::AddShared(BSPortalSharedNode* key) {
     SKD_FN(140fee7d0);
-    TagScope tag(0x1Au);  // src: GUESS (low) allocation tag scope for the table op
+    AutoMemContext tag(MC_RENDER_SYSTEM);  // src: GUESS (low) allocation tag scope for the table op
 
     unsigned hash;  // src: GUESS (medium) key hash selects the bucket
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
@@ -940,7 +924,7 @@ unsigned int BSCullingProcess::TestBaseVisibility3(float* bound /* src: GUESS (h
 // Thread-safe static buffer initialization and mode dispatch under TLS alloc tag 0x20.
 void BSCullingProcess::Process(int mode /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14152b740);
-    TagScope_14152b740 scope(0x20);  // src: GUESS (medium) (RAII restore of TLS alloc tag)
+    AutoMemContext scope(MC_RENDER_ACCUMULATOR);  // src: GUESS (medium) (RAII restore of TLS alloc tag)
 
     if (BSCullingProcess_Process_2b740_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSCullingProcess_Process_2b740_guard);
@@ -1008,9 +992,7 @@ int64_t BSCullingProcess::TestBaseVisibility(BSMultiBoundOBB* bound /* src: GUES
 // static
 void BSCullingProcess::GatherRenderableRoots() {
     SKD_FN(14065e610);
-    unsigned* allocTag = &tls_memContext;  // src: GUESS (high) TLS allocation tag slot
-    unsigned savedTag = *allocTag;  // src: GUESS (high) restored on exit
-    *allocTag = 0x1a;
+    AutoMemContext tag(MC_RENDER_SYSTEM);
 
     BSCullingProcess* cullProcess = (BSCullingProcess*)(*g_pBSCullingProcess);  // src: GUESS (medium) culling process from global
     ShadowSceneNode* worldRoot = g_pMainShadowSceneNode;  // src: GUESS (medium) world node root
@@ -1280,7 +1262,6 @@ void BSCullingProcess::GatherRenderableRoots() {
         if (avObject && !Culled((char*)avObject))
             BSTArray_NiPointer_NiAVObject_Add(g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_2, avObject);
     }
-    *allocTag = savedTag;
 }
 
 // sub_140feea70  name: BSCullingProcess::TakeCachedInstance  // src: GUESS (confidence: medium) (returns the cached global pointer and clears it after two table-driven calls)

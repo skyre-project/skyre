@@ -1,5 +1,6 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteStacksFunctor::operator()  // src: LE_MAP (??RWriteStacksFunctor@?A0x961a2929@Internal@BSScript@@QAE?AW4ForEachResult@BSContainer@@IABV?$BSTSmartPointer@VStack@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1414c43f0: writes Papyrus VM stack table entries to a save game stream
+#include "mem_context.h"
 #include <intrin.h>
 #include <stdint.h>
 struct BSStorage;
@@ -59,7 +60,6 @@ struct Table {
 };
 }  // namespace
 
-extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
@@ -67,15 +67,6 @@ extern "C" bool BSScript_Stack_SaveStack(void* self, BSStorage* arkStorage, void
 extern "C" bool BSScript_Stack_SaveEmptyStack(void* arkStorage, void* akSaveLoadInterface, void* akStackCallbackSaveInterface);  // 14149f530
 
 namespace {
-struct TagScope {
-    unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
-};
 
 __forceinline bool WriteUInt32(SaveContext* ctx, unsigned int val) {
     bool res;
@@ -141,7 +132,7 @@ extern "C" bool sub_1414c43f0(Table* table, SaveContext* ctx) {
             bool ok = w && BSScript_Stack_SaveStack(cur->val, (BSStorage*)ctx->stream, ctx->unk10, ctx->logger, ctx->unk20);
             ctx->ok = ok;
             if (!ok) {
-                TagScope scope(0x14);
+                AutoMemContext scope(MC_VM_SYSTEM);
                 char buf[0x400];
                 crt_sprintf_s_18990(buf, 0x400, "Failed to write stack %u to save game", key);
                 typedef void (*LogFn)(SaveLogger*, const char*, unsigned int);

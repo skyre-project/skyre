@@ -1,5 +1,6 @@
 // name: BSScript::Internal::`anonymous namespace'::ValidateSignatureAndFixupNones  // src: LE_MAP (?ValidateSignatureAndFixupNones@?A0x961a2929@Internal@BSScript@@YA_NABV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AAV?$BSScrapArray@VVariable@BSScript@@@@PADI@Z, matched by unique string "Incorrect number of arguments passed. Expected %...")
 // sub_1414cdd10: Papyrus VM argument validation and type coercion check
+#include "mem_context.h"
 #include "types/BSScript__IFunction.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -48,23 +49,8 @@ extern "C" void BSScript_Variable_FromObject_908f0(void* self, void* src, void* 
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
-extern "C" __declspec(thread) unsigned int tls_memContext;
 
 namespace {
-
-struct TagScope {
-    unsigned int* slot;
-    unsigned int oldVal;
-    __forceinline TagScope(unsigned int tag) noexcept {
-        unsigned int* p = &tls_memContext;
-        slot = p;
-        oldVal = *p;
-        *p = tag;
-    }
-    __forceinline ~TagScope() noexcept {
-        *slot = oldVal;
-    }
-};
 
 struct ScrapGuard {
     void* ptr;
@@ -135,7 +121,7 @@ extern "C" unsigned int sub_1414cdd10(
     Struct_1414cdd10_sigInfo* sigInfo /* src: GUESS (low) */,
     char* errOut /* src: GUESS (medium) */,
     unsigned int errOutSize /* src: GUESS (medium) */) {
-    TagScope tagScope(0x14);
+    AutoMemContext tagScope(MC_VM_SYSTEM);
     uint8_t ok = 1;  // src: GUESS (high)
 
     char defaultBuf[256];

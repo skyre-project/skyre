@@ -1,6 +1,7 @@
 // name: bhkMultithreadedSystem::bhkMultithreadedSystem  // src: LE_MAP (??0bhkMultithreadedSystem@@QAE@XZ, matched by unique string "iNumThreads:HAVOK")
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Initializes the INI setting-collection object at arg, runs a TLS-tagged virtual init call, zeroes trailing fields, returns arg.
+#include "mem_context.h"
 #include "types/Struct_140bcb290.h"
 #include "types/INISettingCollection.h"
 #include "types/SettingT.h"
@@ -39,7 +40,7 @@ extern "C" Struct_140bcb290* sub_1410a1a60(Struct_140bcb290* collection) {
     collection->unk10 = 1;
     *unk08 = SettingT_INISettingCollection_vftable;
     {
-        TagScope g((unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));
+        TagScope g(&tls_memContext);
         INISettingCollection* obj = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
         obj->InsertSetting(unk08);
     }

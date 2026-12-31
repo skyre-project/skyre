@@ -1,5 +1,7 @@
 // NiPSysEmitterLifeSpanCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterLifeSpanCtlr.h
+#include "mem_context.h"
+#include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -66,33 +68,16 @@ struct Struct_140faea20_entry {
 };
 static_assert(sizeof(Struct_140faea20_entry) == 0x18, "Struct_140faea20_entry layout");
 }
-extern "C" __declspec(thread) unsigned tls_memContext;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a637d0[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    __forceinline TagScope(unsigned* slot, unsigned v) : p(slot), old(*slot) { *slot = v; }
-    __forceinline ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
-namespace {
-struct TagScope_140fae910 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_140fae910(unsigned* s /* src: GUESS (low) tag slot pointer */, unsigned v /* src: GUESS (low) tag value to set */) : slot(s), old(*s) { *s = v; }
-    ~TagScope_140fae910() { *slot = old; }
-};
-}
 namespace {
 struct TagScope_140faeae0 {
     unsigned* slot;
@@ -108,7 +93,7 @@ struct NiPSysModifierFloatCtlr;
 // sub_140fae7e0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysEmitterLifeSpanCtlr::CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae7e0);
-    TagScope g(&tls_memContext, 0x42);
+    AutoMemContext g(MC_GB_PARTICLES);
     void** obj = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (obj) {
@@ -188,10 +173,7 @@ NiPSysEmitterLifeSpanCtlr* NiPSysEmitterLifeSpanCtlr::DeletingDtor(unsigned int 
 // static
 NiPSysModifierFloatCtlr* NiPSysEmitterLifeSpanCtlr::CreateObject() {
     SKD_FN(140fae910);
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index from global
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base from gs:[0x58]
-    unsigned* threadTag = (unsigned*)(*(char**)(tlsBlock + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) per-thread tag field at +0x768
-    TagScope_140fae910 tagScope(threadTag, 0x42);  // src: GUESS (medium) RAII restore of the thread tag
+    AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (medium) RAII restore of the thread tag
 
 
     NiPSysEmitterLifeSpanCtlr* obj = (NiPSysEmitterLifeSpanCtlr*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) raw allocation before construction
