@@ -18,18 +18,13 @@ struct Struct_1408f1840_oldObj {
 }
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141968808[];
 
 // Allocates a 0x118-byte object, then swaps it into the refcounted slot *handle, releasing the old one.
 extern "C" __int64 sub_1408f1840(s64* handle /* src: GUESS (medium) */) {
     CombatPathingRequestStandard* obj;  // src: GUESS (medium)
     __int64 oldObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingRequestStandard* mem = (CombatPathingRequestStandard*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, false);  // src: GUESS (medium)
+    CombatPathingRequestStandard* mem = (CombatPathingRequestStandard*)MemoryManager::Instance().Allocate(0x118, 0, false);  // src: GUESS (medium)
     obj = mem;
     if (mem) {
         // copy-construct the new object from the source request in *handle

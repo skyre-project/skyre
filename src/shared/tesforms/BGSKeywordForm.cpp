@@ -19,12 +19,9 @@ struct Struct_14041e180_a0 {
 }
 extern "C" char DAT_1417f7fe0[];
 extern "C" char DAT_1417df548[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void* RTDynamicCast_a97da(void* p, long long k, void* from, void* to, int f);  // 1415a97da
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbac8[];
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -57,14 +54,10 @@ struct TagScope {
 struct Elem {
     void* val;
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -83,9 +76,7 @@ void** BGSKeywordForm::Destruct() {
         *((void**)this) = BGSKeywordForm_vftable;
         BGSKeywordForm* component = (BGSKeywordForm*)this->keywords;  // src: GUESS (medium) (owned component at +8)
         if (component) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(component, false);
+            MemoryManager::Instance().Deallocate(component, false);
             *((void**)this) = BaseFormComponent_vftable;
             return (void**)BaseFormComponent_vftable;
         }
@@ -111,9 +102,7 @@ BGSKeywordForm* BGSKeywordForm::CopyComponent_1401d86b0(BaseFormComponent* rhs) 
             u64 hi;
             unsigned long long lo = _umul128(8, count, &hi);
             u64 allocSize = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium) saturated byte size
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            result = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+            result = (unsigned long long)MemoryManager::Instance().Allocate(allocSize, 0, false);
             *(unsigned long long*)&this->keywords = result;
             if (this->numKeywords) {
                 do {
@@ -161,9 +150,7 @@ long long BGSKeywordForm::ClearKeywords() {
     tls_memContext = 0x65;
     BGSKeyword** keywords = this->keywords;
     if (keywords) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(keywords, false);
+        MemoryManager::Instance().Deallocate(keywords, false);
         this->keywords = nullptr;
     }
     this->numKeywords = 0;
@@ -178,9 +165,7 @@ BGSKeywordForm* BGSKeywordForm::DeletingDtor(unsigned int freeFlags /* src: GUES
     (*(void**)this) = BGSKeywordForm_vftable;
     BGSKeyword** keywordBuf = this->keywords;  // src: GUESS (medium) owned buffer at +8
     if (keywordBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(keywordBuf, false);
+        MemoryManager::Instance().Deallocate(keywordBuf, false);
     }
     (*(void**)this) = BaseFormComponent_vftable;
     if (freeFlags & 1)
@@ -261,9 +246,7 @@ void BGSKeywordForm::AddKeyword(void* item /* src: GUESS (medium) */) {
 
     // Free the old array and swap in the new one.
     Opaque_1401d8b70_oldData* oldData = (Opaque_1401d8b70_oldData*)self->data;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+    MemoryManager::Instance().Deallocate(oldData, false);
 
     self->data = dst;
     ++self->count;

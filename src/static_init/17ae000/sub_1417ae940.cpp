@@ -6,16 +6,12 @@
 struct Opaque_1417ae940_p;
 
 extern "C" void* DAT_143259c98;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1417ae940() {
   try {
     Opaque_1417ae940_p* p = (Opaque_1417ae940_p*)(Papyrus_Message_Show_static_ptr);
     if (p) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(p, false);
+      MemoryManager::Instance().Deallocate(p, false);
       Papyrus_Message_Show_static_ptr = 0;
     }
   } catch (...) {

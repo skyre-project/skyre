@@ -10,11 +10,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiBlendFloatInterpolator* NiBlendFloatInterpolator_ctor_689d0(void* a1, ...);  // 140f689d0
 extern "C" NiBlendBoolInterpolator* NiBlendBoolInterpolator_ctor_72bc0(void* self, ...);  // 140f72bc0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ObjA {
@@ -31,9 +28,7 @@ struct ObjA {
 struct ObjB {
     char pad[0x50];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline ObjB(unsigned char b, float f, unsigned char c) {

@@ -175,10 +175,7 @@ struct IAllocatorFunctor {
 };
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void DebugText_SetColor(void* self, __int64 a2);  // 141179a10
@@ -226,9 +223,7 @@ struct SpinLockGuard {
 struct HeapObj48 {
     char pad[0x48];
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
     __forceinline HeapObj48() {
@@ -805,9 +800,7 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
 
         DebugText_SetColor(newNode, extra);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        EntrySlot* slot = (EntrySlot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        EntrySlot* slot = (EntrySlot*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         slot->node = newNode;
         slot->state = 1;
         slot->a6 = val6;
@@ -860,9 +853,7 @@ DebugText* DebugText::Instance(char allocate /* src: GUESS (medium) */) {
     TagScope_1411784f0 ts;
     DebugText* obj = (DebugText*)DebugText_pInstance;  // src: GUESS (medium) cached instance
     if (!obj && allocate) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        obj = (DebugText*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (low)
+        obj = (DebugText*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
         if (obj)
             obj = obj->Construct();  // src: GUESS (low)
         DebugText_pInstance = obj;
@@ -934,13 +925,11 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
         if (found) break;
     }
     if (!found) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_141179e80* rawMem = (Struct_141179e80*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) raw allocation
+        Struct_141179e80* rawMem = (Struct_141179e80*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) raw allocation
         Struct_141179e80* newStr = 0;  // src: GUESS (medium) new string holder
         if (rawMem) newStr = (Struct_141179e80*)((void* (*)(void* p))DebugTextData_ctor)(rawMem);
         ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&newStr->str18, src, 0);
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        unsigned* newEntry = (unsigned*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) keyed record
+        unsigned* newEntry = (unsigned*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) keyed record
         newEntry[3] = id;
         *(void**)newEntry = newStr;
         newEntry[2] = 0;

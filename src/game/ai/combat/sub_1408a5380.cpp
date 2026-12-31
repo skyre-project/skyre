@@ -43,8 +43,6 @@ struct Struct_1408a5380_v10 {
 static_assert(sizeof(Struct_1408a5380_v10) == 0x108, "Struct_1408a5380_v10 layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195ddc8[];
@@ -52,7 +50,6 @@ extern "C" char DAT_14195ddc8[];
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -65,9 +62,7 @@ extern "C" CombatPathBuilderT* sub_1408a5380(PathingRequest* pathingRequest, Opa
     Struct_1408a5380_v10* releasedRequest;
 
     if (((((Struct_1408a5380_a1*)pathingRequest)->pathFlags) & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        result = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);
+        result = MemoryManager::Instance().Allocate(0x1A0, 0, 0);
         if (result) {
             heldRequest = (long long)pathingRequest;
             _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
@@ -93,9 +88,7 @@ extern "C" CombatPathBuilderT* sub_1408a5380(PathingRequest* pathingRequest, Opa
             ((PolymorphicObject*)releasedRequest)->DeletingDtor(1);
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        result = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);
+        result = MemoryManager::Instance().Allocate(0xD8, 0, 0);
         if (result) {
             curPathingRequest = (long long)pathingRequest;
             _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);

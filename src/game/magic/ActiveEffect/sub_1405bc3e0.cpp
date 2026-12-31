@@ -39,15 +39,12 @@ extern "C" int sub_1405d3e00(void*, void*);
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned int n, int count);  // 140637e70
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* disp, ActiveEffect* obj);  // 140668f70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
 
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba60[];
 extern "C" void* DAT_143242650;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -58,10 +55,7 @@ struct ListNode {
     __forceinline ListNode(void* a_item) : item(a_item), next(nullptr) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {

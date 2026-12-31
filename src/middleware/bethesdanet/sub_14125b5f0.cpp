@@ -4,8 +4,6 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b5b7cc[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
@@ -32,9 +30,7 @@ extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int kind /* 
         folderText = (const char*)t.p;
     BSPlatform_ContentId_Set(self, kind, hasInnerFolder, folderText);
     if (textBuffer) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(textBuffer, false);
+        MemoryManager::Instance().Deallocate(textBuffer, false);
     }
     return self;
 }

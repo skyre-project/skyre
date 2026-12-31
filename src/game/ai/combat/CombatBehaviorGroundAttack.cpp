@@ -118,8 +118,6 @@ extern "C" unsigned int DAT_143255344;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
 extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
@@ -133,7 +131,6 @@ extern "C" char* CombatDisableActionController_ctor(char* self, char* target);  
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  // 1408d9320
 extern "C" void* CombatPathUtilities_CreateLandingPath(void* self, float* pos, float a3, float a4, int a5, int a6);  // 1408eda70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
@@ -199,10 +196,7 @@ struct SmallArray128 {
 struct HandlerObj {
     char pad[0x18];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline HandlerObj(char* arg) {

@@ -13,11 +13,8 @@ extern "C" long long DAT_14332e1f8;
 extern "C" char DAT_14332e208[];
 extern "C" unsigned DAT_14332e200;
 extern "C" long DAT_14332e210;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSIOStreamTraits_Read(char* src /* src: GUESS (low) */, void* dst /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */);  // 140fe45a0
 namespace {
@@ -39,9 +36,7 @@ unsigned long long BSMultiStreamInstanceTriShape::AddGroupQueued(char* srcRecord
     record.q = 0;
 
     BSIOStreamTraits_Read(srcRecord + 8, &record, 0x24);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMultiBoundAABB* entryAlloc = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    BSMultiBoundAABB* entryAlloc = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     BSMultiBoundAABB* entry;  // src: GUESS (medium)
     if (entryAlloc) {
         entry = ((BSMultiStreamInstanceTriShape__InstanceGroup*)entryAlloc)->InstanceGroup((int*)&record, (int*)((char*)&record + 0xC), 1, record.e0, record.e1, srcRecord, record.e2);

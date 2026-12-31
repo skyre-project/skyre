@@ -24,12 +24,9 @@ struct Struct_140a31e60_functor {
 static_assert(sizeof(Struct_140a31e60_functor) == 0x28, "Struct_140a31e60_functor layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419a29e0[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250: known name: MemoryManager::GetThreadScrapHeap
 extern "C" bool SkyrimVM_QueueRenderSafeCall(void* g, void** slot);  // 1409dad40: known name: VirtualMachine::CanAssignObject
 
 namespace {
@@ -50,9 +47,7 @@ extern "C" unsigned int sub_140a31e60(BSScript__Internal__VirtualMachine* self /
     unsigned tmpA, tmpB;  // src: GUESS (low)
     slots[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
     SlotRelease holder = {slots};  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a31e60_functor* functor = (Struct_140a31e60_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    Struct_140a31e60_functor* functor = (Struct_140a31e60_functor*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     slots[2] = functor;
     if (functor) {
         unsigned* outA = srcA->GetHandle(&tmpA);  // src: GUESS (low)

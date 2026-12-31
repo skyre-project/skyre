@@ -74,13 +74,10 @@ struct Rel {
     }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419606b0[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);  // 1408752f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_1408a93b0  name: CombatBehaviorTakeoff::Enter  // src: FO4_PDB (?Enter@CombatBehaviorTakeoff@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 5.4 above the next one)
 // sub_1408a93b0: TLS-resolved actor lookup, call sub_1406a42f0, then release refcounted holder at +0x20.
@@ -120,9 +117,7 @@ CombatBehaviorTreeNode* CombatBehaviorTakeoff::Create() {
     SKD_FN(1408aed60);
     void** node;  // src: GUESS (medium) freshly allocated CombatBehaviorTakeoff node
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+        node = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
         if (!node)
             return nullptr;
         node[0] = 0;

@@ -20,11 +20,8 @@ extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" NiObject* BSStream_GetObjectReference(void* a, void* b);  // 140fd2a70
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" void NiStream_SaveCString(NiStream*, long long);  // 140ee48e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 struct NiObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self /* src: GUESS (low) */) throw(...);
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 
@@ -95,10 +92,7 @@ bool BSReference::IsEqual(BSReference* apObject /* name src: FO4_PDB */) {
 BSReference* BSReference::CreateObject() {
     SKD_FN(141000220);
     try {
-        // one-time init of the MemoryManager singleton, guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSReference* reference = (BSReference*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) allocated BSReference
+        BSReference* reference = (BSReference*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) allocated BSReference
         if (!reference)
             return nullptr;
         NiObject_ctor(reference);  // src: GUESS (low)
@@ -116,17 +110,13 @@ void BSReference::SetName(const char* apName /* name src: FO4_PDB */) {
     SKD_FN(1410002a0);
     // this+0x10 holds the owned string buffer; it is released before being replaced
     void* oldBuf = this->name;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+    MemoryManager::Instance().Deallocate(oldBuf, false);
     this->name = 0;
     if (apName) {
         u64 len = ~0ull;  // src: GUESS (high) strlen(s) computed by wrap-around count
         do ++len;
         while (apName[len]);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, false);  // src: GUESS (medium)
+        char* newBuf = (char*)MemoryManager::Instance().Allocate(len + 1, 0, false);  // src: GUESS (medium)
         this->name = newBuf;
         if (newBuf)
             strcpy_s(newBuf, len + 1, apName);
@@ -138,16 +128,13 @@ namespace {
 struct NewObject_1410006b0 {
     unsigned char unk00[0x18];
     static void* operator new(unsigned long long size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, 0);
     }
     static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewObject_1410006b0() { NiObject_ctor((NiObject*)this); *(void**)this = BSReference_vftable; ((void**)this)[2] = 0; }
 };
 }
 
-// sub_1410006b0  name: BSReference::Create  // src: GUESS (confidence: medium) (lazy-inits MemoryManager, allocates 0x18 bytes, sets vtable and zeroes a slot, returns the new objec)
 // sub_1410006b0: lazy-init MM singleton, allocate 0x18-byte BSReference, construct it (returns nullptr on failure)
 // static
 // body: MUDCRAB (leaves/EhCreateDerived3.cpp)

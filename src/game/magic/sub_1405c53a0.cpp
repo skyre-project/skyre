@@ -13,11 +13,8 @@
 #include "global_names.h"
 extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418f6b88[];
 
 namespace {
@@ -39,14 +36,10 @@ struct CureMemTagScope {
 // the object being built: its memory comes from the game's heap
 struct CureEffectPart {
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     unsigned char bytes[0x98];
     CureEffectPart(TESObjectREFR* initArg, MagicItem* owner, void* extraArg) {

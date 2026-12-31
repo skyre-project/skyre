@@ -42,10 +42,7 @@ static_assert(sizeof(Struct_1403dde90_self) == 0x28, "Struct_1403dde90_self layo
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431e0778;
 extern "C" void* DAT_1431df268;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 
 namespace {
@@ -65,9 +62,7 @@ struct RefPtr {
 struct AllocObj {
     char pad[0xA0];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

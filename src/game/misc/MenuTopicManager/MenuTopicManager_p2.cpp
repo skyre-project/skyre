@@ -120,8 +120,7 @@ struct N16 {
     long long b;
 };
 __forceinline void* MMAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 __forceinline void RelRef(char* p) {
     if (((_InterlockedExchangeAdd((volatile long*)(p + 0x28), -1) - 1) & 0x3ff) == 0)

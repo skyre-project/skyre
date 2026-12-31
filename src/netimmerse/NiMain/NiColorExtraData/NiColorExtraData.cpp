@@ -25,11 +25,8 @@ struct Struct_140f10bf0_this {
 static_assert(sizeof(Struct_140f10bf0_this) == 0x28, "Struct_140f10bf0_this layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4d288[];
 extern "C" __m128 DAT_1420ceee0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
 namespace {
@@ -50,9 +47,7 @@ struct NiColorExtraDataObj {
     uint64_t colorHi;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -173,9 +168,7 @@ bool NiColorExtraData::IsEqual_140f10ab0(const float* other /* src: GUESS (mediu
 NiColorExtraData* NiColorExtraData::CreateObject_140f10af0() {
     SKD_FN(140f10af0);
     TagScope_140f10af0 g(&tls_memContext, 0x3e);  // src: GUESS (low) (RAII restore of the alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiColorExtraData* extra = (NiColorExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    NiColorExtraData* extra = (NiColorExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (extra) {
         extra->Construct_140ef9a70();
         (*(void**)extra) = NiColorExtraData_vftable;

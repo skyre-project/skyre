@@ -85,9 +85,6 @@ extern "C" float DAT_1433d3d48;
 extern "C" float DAT_1433d3d4c;
 extern "C" float DAT_1433d3d50;
 extern "C" float DAT_1433d3d54;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void BSFixedString_Release(char** self);
 extern "C" void* NiNode_Ctor(void* self, unsigned short n);
@@ -144,9 +141,7 @@ struct FixedStr {
 struct Alloc1A0 {
     char pad[0x1A0];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Alloc1A0(void* arg) {
@@ -157,9 +152,7 @@ struct Alloc1A0 {
 struct Alloc128 {
     char pad[0x128];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Alloc128() {

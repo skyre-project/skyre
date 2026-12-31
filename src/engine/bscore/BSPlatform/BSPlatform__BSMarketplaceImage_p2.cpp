@@ -36,12 +36,9 @@ struct Struct_1412eacb0_a4 {
 };
 static_assert(sizeof(Struct_1412eacb0_a4) == 0x40, "Struct_1412eacb0_a4 layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141ad1568[];
 extern "C" char vtbl_141ae4070[];
 extern "C" char vtbl_141ae3f88[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void std_shared_ptr_dtor_84e80(void* self);
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);
 extern "C" BSPlatform__BSAsyncRequestBase* BSAsyncRequestBase_ctor(BSPlatform__BSAsyncRequestBase* self, void* arg2);
@@ -173,10 +170,7 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
     req.field28 = 4;
     req.field30 = 1;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    uint64_t* chunk = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    uint64_t* chunk = (uint64_t*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (chunk) {
         size_t sz = sub_1412b71a0();
         chunk[0] = 0;
@@ -186,10 +180,7 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
         chunk[4] = 0;
         chunk[5] = 0;
         chunk[7] = sz;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        chunk[6] = (uint64_t)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        chunk[6] = (uint64_t)MemoryManager::Instance().Allocate(sz, 0, false);
     } else {
         chunk = nullptr;
     }
@@ -235,10 +226,7 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
 
         handle = res.handle;
         if (handle != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            uint64_t* asyncReq = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            uint64_t* asyncReq = (uint64_t*)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((BSPlatform__BSAsyncRequestBase*)asyncReq, &res);
                 asyncReq[0] = (uint64_t)vtbl_141ae3f88;

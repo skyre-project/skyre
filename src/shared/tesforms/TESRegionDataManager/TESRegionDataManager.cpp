@@ -16,10 +16,7 @@
 #include <stdint.h>
 #include "types/TESRegionDataSound.h"
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagGuard {
     unsigned* tagSlot;  // src: GUESS (medium)
@@ -50,10 +47,7 @@ struct ListNode {
     __forceinline ListNode(void* it) : item(it), next(nullptr) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -76,24 +70,19 @@ void* TESRegionDataManager::ConstructRegionData(int aType /* name src: FO4_PDB *
     *tagGuard.tagSlot = 0x65;
     TESRegionData* result = 0;  // src: GUESS (medium)
     if (aType == 3) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESRegionDataWeather* pooled = (TESRegionDataWeather*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        TESRegionDataWeather* pooled = (TESRegionDataWeather*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (pooled) result = pooled->Construct_140253a80();
     } else if (aType == 4) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESRegionDataMap* pooled = (TESRegionDataMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        TESRegionDataMap* pooled = (TESRegionDataMap*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (pooled) result = pooled->Construct_140251cb0();
     } else if (aType == 5) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESRegionDataLandscape* pooled = (TESRegionDataLandscape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        TESRegionDataLandscape* pooled = (TESRegionDataLandscape*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (pooled) result = pooled->Construct_140250630();
     } else if (aType == 6) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESRegionDataGrass* pooled = (TESRegionDataGrass*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        TESRegionDataGrass* pooled = (TESRegionDataGrass*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (pooled) result = pooled->Construct_14024ff60();
     } else if (aType == 7) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESRegionDataSound* pooled = (TESRegionDataSound*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        TESRegionDataSound* pooled = (TESRegionDataSound*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (pooled) result = (TESRegionData*)pooled->Construct_140252bb0();
     }
     return result;

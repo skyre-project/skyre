@@ -31,10 +31,7 @@ struct Struct_140f8a460_node {
 static_assert(sizeof(Struct_140f8a460_node) == 0x10, "Struct_140f8a460_node layout");
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a5c0e0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiBoolInterpController_CopyMembers();  // 140f98760
 namespace {
 struct TagScope {
@@ -69,9 +66,7 @@ NiVisController* NiVisController::Clone(void* kCloning /* name src: FO4_PDB */) 
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
     int* tagSlot = (int*)&tlsBase[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag word
     TagScope tag(tagSlot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiVisController* ctlr = (NiVisController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ull, 0u, false);  // src: GUESS (medium) allocated controller
+    NiVisController* ctlr = (NiVisController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium) allocated controller
     if (ctlr) {
         ctlr->Construct();  // src: GUESS (low)
         *(void**)ctlr = NiVisController_vftable;
@@ -214,9 +209,7 @@ NiVisController* NiVisController::DeletingDtor(unsigned int deleteFlags /* src: 
 NiVisController* NiVisController::CreateObject() {
     SKD_FN(140f8a260);
     TagScope_140f8a260 tag;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolInterpController* controller = (NiBoolInterpController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50ull, 0u, false);  // src: GUESS (medium)
+    NiBoolInterpController* controller = (NiBoolInterpController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium)
     if (controller) {
         controller->Construct();  // src: GUESS (low)
         *(void**)controller = NiVisController_vftable;

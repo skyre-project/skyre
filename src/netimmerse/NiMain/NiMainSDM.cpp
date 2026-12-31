@@ -22,8 +22,6 @@ extern "C" void* DAT_14331dc28;
 extern "C" void* DAT_14331dc30;
 extern "C" void* DAT_14331dc40;
 extern "C" void* DAT_14331dc48;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_140f062f0  name: NiMainSDM::NiMainSDM  // src: FO4_PDB (NiMainSDM::NiMainSDM, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.836), agrees with candidate rank 1)
 // body: MUDCRAB (unmapped/support/Ownerf062f0_f062f0.cpp)
@@ -119,9 +117,7 @@ long long NiMainSDM::Shutdown() {
         if (pendingHead1) {
             do {
                 nextNode1 = (void**)*pendingHead1;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(pendingHead1, 0);
+                MemoryManager::Instance().Deallocate(pendingHead1, 0);
                 pendingHead1 = nextNode1;
             } while (nextNode1);
         }
@@ -133,9 +129,7 @@ long long NiMainSDM::Shutdown() {
         if (pendingHead2) {
             do {
                 nextNode2 = (void**)*pendingHead2;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(pendingHead2, 0);
+                MemoryManager::Instance().Deallocate(pendingHead2, 0);
                 pendingHead2 = nextNode2;
             } while (nextNode2);
         }

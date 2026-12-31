@@ -217,9 +217,6 @@ extern unsigned DAT_1433d3e90;
 extern char* DAT_1433d3e80;  // table of 16-byte entries, pointer at +8
 extern unsigned DAT_1420d9008;
 extern float DAT_1420d9020;
-extern MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern int DAT_14369ac98;  // MemoryManager once-init state
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void NiCamera_SetViewFrustum(char* self, const char* src);
 void NiAVObject_Update(void* self, void* arg);
 float crt_powf(float a, float b);
@@ -320,7 +317,6 @@ struct Struct_14155d110_slot {
 static_assert(sizeof(Struct_14155d110_slot) == 0x250, "Struct_14155d110_slot layout");
 }
 
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_1433d3e90;
 extern "C" char* DAT_1433d3e80;
 extern "C" void** BSShaderAccumulator_ctor(void** p, unsigned long long param_2, unsigned long long param_3, unsigned long long param_4);  // 14151dea0
@@ -418,9 +414,7 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
         float frameZy = lightFrame->frameZy;  // src: GUESS (low)
         Struct_14155ca00_slot* slot = (Struct_14155ca00_slot*)&((Struct_14155ca00_this_el*)this)[slotIndex];  // src: GUESS (high)
         if (slot->camera == nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            NiCamera* camMem = (NiCamera*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);  // src: GUESS (medium)
+            NiCamera* camMem = (NiCamera*)MemoryManager::Instance().Allocate(0x188, 0, false);  // src: GUESS (medium)
             NiCamera* newCam = (NiCamera*)(camMem ? (char*)camMem->Construct() : 0);  // src: GUESS (medium)
             NiRefObject* oldCam = (NiRefObject*)slot->camera;  // src: GUESS (medium)
             if (((char*)oldCam) != (char*)newCam) {
@@ -567,9 +561,7 @@ void BSShadowLight::UpdateShadowSlots() {
         slot->isEnabled = 1;
         Struct_14155d110_obj* obj = (Struct_14155d110_obj*)slot->accumulator;  // src: GUESS (low)
         if (!obj) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            volatile int* created = (volatile int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (medium)
+            volatile int* created = (volatile int*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (medium)
             if (created)
                 created = (volatile int*)BSShaderAccumulator_ctor((void**)created, 0x63, 0, 0);
             NiRefObject* prev = (NiRefObject*)slot->accumulator;  // src: GUESS (medium)

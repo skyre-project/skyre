@@ -45,9 +45,6 @@ struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
 extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_1408db7a0(char* self, BGSSaveGameBuffer* buf /* src: GUESS (medium) */);
 extern "C" long long CombatPathRequestFlyingAttack_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db7e0
 namespace {
@@ -108,14 +105,10 @@ CombatPathingRequestAdapter* CombatPathT_FlyingAttack_None::InitPathingRequestAd
     CombatPathingRequestAdapter* primary;  // src: GUESS (medium) 0x120-byte allocation
     PathingRequestFlyAction* secondary;  // src: GUESS (medium) 0x160-byte allocation
     void* oldObj;  // src: GUESS (medium) refcounted pointer currently at this+0x38
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    built = (CombatPathingRequestAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, 0);  // src: GUESS (low)
+    built = (CombatPathingRequestAdapter*)MemoryManager::Instance().Allocate(0x120, 0, 0);  // src: GUESS (low)
     primary = built;
     if (built) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        secondary = (PathingRequestFlyAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, 0);
+        secondary = (PathingRequestFlyAction*)MemoryManager::Instance().Allocate(0x160, 0, 0);
         if (secondary)
             secondary = secondary->Construct_1404f58b0();
         built = primary->Construct(secondary);  // src: GUESS (low)

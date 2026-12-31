@@ -7,13 +7,10 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14331c458[];
 struct MemoryManager;
 struct NiHalfSpaceBV;
 extern "C" char DAT_1420ced58[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiHalfSpaceBV* NiHalfSpaceBV_ctor(NiHalfSpaceBV* obj, void* a, void* b);
 
 // sub_140f39dd0  name: NiHalfSpaceBV::SetPlane  // src: FO4_PDB (NiHalfSpaceBV::SetPlane, obj order: same position between paired neighbours, sim 0.77)
@@ -49,10 +46,7 @@ NiHalfSpaceBV* NiHalfSpaceBV::CreateFromStream(long long arg /* src: GUESS (low)
     SKD_FN(140f39cc0);
     try {
         NiHalfSpaceBV* obj;  // src: GUESS (medium)
-        // one-time init of the memory manager guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiHalfSpaceBV* mem = (NiHalfSpaceBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        NiHalfSpaceBV* mem = (NiHalfSpaceBV*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (mem)
             obj = NiHalfSpaceBV_ctor(mem, NiPoint3_ZERO, NiPoint3_UNIT_Y);
         else

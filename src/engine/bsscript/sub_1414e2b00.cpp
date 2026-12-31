@@ -27,9 +27,6 @@ struct Struct_1414e2b00_base {
 static_assert(sizeof(Struct_1414e2b00_base) == 0x28, "Struct_1414e2b00_base layout");
 }
 extern "C" char DAT_1420d6588[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" char* sub_1414e2b00(Struct_1414e2b00_self* self /* src: GUESS (medium) */) {
     // Fields live at offset +8 from the object; keep that base for the stores below.
@@ -38,8 +35,7 @@ extern "C" char* sub_1414e2b00(Struct_1414e2b00_self* self /* src: GUESS (medium
     base->lastFreeIndex = 0;
     base->sentinel = g_BSScript_StackFrame_LoadFrame_data;
     // One-time init guard for the global manager.
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    base->heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    base->heap = MemoryManager::Instance().GetThreadScrapHeap(0);
     base->entries = 0;
     return (char*)self;  // src: GUESS (low)
 }

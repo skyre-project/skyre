@@ -12,9 +12,6 @@
 struct NiExtraDataController;
 extern "C" void* NiExtraDataController_CopyMembers(NiExtraDataController*, NiExtraDataController*, void*);  // 140f96db0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a59378[];
 namespace {

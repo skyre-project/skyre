@@ -66,17 +66,12 @@ extern "C" unsigned long long DAT_143699170;
 extern "C" unsigned DAT_143699178;
 extern "C" char DAT_141b4ed08[];
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
 extern "C" void* crt_NiMalloc(long long);  // 140eac790
 extern "C" void crt_NiFree(void* p);  // 140eaca30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }
 extern "C" void sub_141555130(char* a, unsigned int b);

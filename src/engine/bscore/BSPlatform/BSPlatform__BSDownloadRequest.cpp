@@ -17,8 +17,6 @@ static_assert(sizeof(Struct_1412b27b0_this) == 0xC0, "Struct_1412b27b0_this layo
 // Opaque_1412b27b0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412b27b0_block;
 extern "C" char DAT_141ad9298[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void* pp) throw(...);  // 14010d6a0
 extern "C" __int64 BSPlatform_BSAsyncRequestBase_dtor_b35d0(void* self);  // 1412b35d0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -39,9 +37,7 @@ __int64 BSPlatform__BSDownloadRequest::Destruct_1412b27b0() {
         ((PolymorphicObject*)pendingB)->DeletingDtor(1);
     Opaque_1412b27b0_block* block = (Opaque_1412b27b0_block*)this->unk88;  // src: GUESS (medium) heap block freed via MemoryManager
     if (block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     return BSPlatform_BSAsyncRequestBase_dtor_b35d0(this);
 }
@@ -80,9 +76,7 @@ struct Buffer_1412b38c0 {
     ~Buffer_1412b38c0() {
         Opaque_1412b27b0_block* const block = ptr00;
         if (block) {
-            if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
         }
     }
 };

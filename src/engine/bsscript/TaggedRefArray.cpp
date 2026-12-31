@@ -7,9 +7,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TaggedRefArray_1414c9920 {
     union {
@@ -40,10 +37,7 @@ void TaggedRefArray::Clear() {
             BSScript_Object_ReleaseHeld(elem);
         }
         uintptr_t* ptr = self->heapEntries;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
         self->header = 0;
     } else {
         self->header = 0;

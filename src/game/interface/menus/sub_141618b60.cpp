@@ -139,7 +139,6 @@ using u64 = unsigned long long;
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" long long std_vector_T_Emplace_reallocate_37f30(long long* v, char* where, long long* val);  // 140137f30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void MarketplaceContent_dtor_bdb80(char* self) noexcept;  // 1415bdb80
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
@@ -152,8 +151,6 @@ extern "C" void LoadOrderArchive_AskToLoadLoadOrder(void* self);  // 141617d00
 extern "C" void LoadOrderArchive_AskToSaveLoadOrder(void* self);  // 141617d90
 
 extern "C" void* DAT_14369aea8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char vtbl_141b59880[];
 extern "C" char vtbl_141b599b8[];
@@ -170,9 +167,7 @@ namespace {
 struct ObjA8 {
     char pad[0xA8];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ObjA8(void* a1, const Rect16* r) {
@@ -183,9 +178,7 @@ struct ObjA8 {
 struct ObjF8 {
     char pad[0xF8];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ObjF8(const Rect* r) {

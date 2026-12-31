@@ -36,8 +36,6 @@ static_assert(sizeof(Struct_140632550_array) == 0x28, "Struct_140632550_array la
 }
 
 extern "C" void EmptyFunction_32620();  // 140632620
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140632550(Struct_140632550_array* array /* src: GUESS (medium) */) {
     Struct_140632550_entries* entries = (Struct_140632550_entries*)array->entries;  // src: GUESS (medium) buffer at +0x20
@@ -56,10 +54,8 @@ extern "C" void sub_140632550(Struct_140632550_array* array /* src: GUESS (mediu
             entries = (Struct_140632550_entries*)array->entries;
         }
         // one-time init of the memory manager guard
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // release the entry buffer (MemoryManager::Deallocate)
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(uint64_t*)&array->count = 0;
         array->entries = 0;
         array->good = 0;

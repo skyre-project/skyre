@@ -66,8 +66,6 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArrFunctor {
@@ -138,9 +136,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
             do {
                 Opaque_140575240_blk* blk = (Opaque_140575240_blk*)e->blk;
                 if (blk) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(blk, false);
+                    MemoryManager::Instance().Deallocate(blk, false);
                 }
                 FreeBlockAndNull(e);
                 FreeBlockAndNull((char*)e - 0x10);

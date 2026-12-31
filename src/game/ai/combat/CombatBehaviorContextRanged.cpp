@@ -102,10 +102,7 @@ static_assert(sizeof(Struct_14055d650_mainCtx) == 0x6A8, "Struct_14055d650_mainC
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned long long CombatInventoryItemRanged_QAmmo(char* a);  // 14082d6e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* Actor_GetFireNode_92260(Actor* a, TESObjectWEAP* b);  // 140692260
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_1420a1c00;
 namespace {
@@ -167,9 +164,7 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
     TESAmmo* ammo = (TESAmmo*)CombatInventoryItemRanged_QAmmo((char*)invItem);  // src: GUESS (medium)
     Struct_14055d650_projectileObj* projectileObj = nullptr;  // src: GUESS (medium)
     if (ammo && ammo->data_110.projectile) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatProjectileAimController* allocated = (CombatProjectileAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0, 0, false);  // src: GUESS (medium)
+        CombatProjectileAimController* allocated = (CombatProjectileAimController*)MemoryManager::Instance().Allocate(0xD0, 0, false);  // src: GUESS (medium)
         if (allocated) {
             SpellItem* itemModel = (SpellItem*)itemForm->itemModel;  // src: GUESS (low)
             BGSProjectile* projectile = (BGSProjectile*)(*(char**)&ammo->data_110.projectile);  // src: GUESS (low)

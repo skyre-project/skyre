@@ -188,8 +188,6 @@ __forceinline void DropRef(void** slot /* src: GUESS (high) */) {
     }
 }
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417ff478[];
 extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int align);  // 140efb480
 extern "C" void* NiGeometryData_AllocateColors(void** self, unsigned n, int a3);  // 140efb560
@@ -198,7 +196,6 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* BSTriShape_Create(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6,
                                    long long a7, long long a8, long long a9, long long a10, long long a11, int* a12,
                                    long long a13, long long a14, long long a15);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSSkyShaderProperty_ctor(char* self);  // 141553390
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
 extern "C" unsigned long long BSShaderManager_GetTexture(char* Source, char a2, void** a3, char a4);  // 1414ec0a0
@@ -333,9 +330,7 @@ __forceinline Indices* NewIndices() { return (Indices*)crt_NiMalloc(sizeof(Indic
 __forceinline void FillWithTwoTriangles(Indices* indices) { *indices = {{0, 1, 2, 2, 1, 3}}; }
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 template <class T>

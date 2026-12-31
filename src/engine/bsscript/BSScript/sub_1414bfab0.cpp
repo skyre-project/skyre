@@ -73,8 +73,6 @@ extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -108,9 +106,7 @@ struct ArrayPtr {
         if (p && _InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
             volatile int* tmp = p;
             BSScript_Array_dtor((long long)tmp);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)tmp, false);
+            MemoryManager::Instance().Deallocate((void*)tmp, false);
         }
     }
 };

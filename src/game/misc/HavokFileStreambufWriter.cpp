@@ -18,9 +18,6 @@ struct Opaque_1403fdee0_buf;
 struct Opaque_1403fdee0_data;
 struct BSFile;
 extern "C" char DAT_141866cd8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
@@ -36,10 +33,8 @@ HavokFileStreambufWriter* HavokFileStreambufWriter::Construct(const char* name /
     (*(void**)this) = HavokFileStreambufWriter_vftable;
     this->owned = true;
     // one-time init guard for the memory manager (state 2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocate the 0x180-byte stream buffer from the memory manager
-    BSFile* file = (BSFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);  // src: GUESS (high) (allocation result)
+    BSFile* file = (BSFile*)MemoryManager::Instance().Allocate(0x180, 0, false);  // src: GUESS (high) (allocation result)
     if (file) {
         file = (BSFile*)file->Construct_140ebe730(name, 1, 0x2800, 0);
     }

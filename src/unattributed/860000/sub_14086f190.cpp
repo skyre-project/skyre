@@ -27,8 +27,6 @@ struct Struct_14086f190_self {
 };
 static_assert(sizeof(Struct_14086f190_self) == 0x28, "Struct_14086f190_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_6f510(void* node, void* sub);  // 14086f510
 extern "C" void BSFixedString_Release(void* node);  // 140eb1100
 
@@ -52,8 +50,7 @@ extern "C" void sub_14086f190(Struct_14086f190_self* self) {
             } while (remaining != 0);
             bucket = (Struct_14086f190_bucket*)self->bucket;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(bucket, 0);
+        MemoryManager::Instance().Deallocate(bucket, 0);
         *(long long*)&self->capacity = 0;
         self->bucket = 0;
         self->freeCursor = 0;

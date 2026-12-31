@@ -100,9 +100,7 @@ struct HeapNode {
     uint64_t f18[6];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -204,10 +202,7 @@ struct GrassNode {
     char rest[0x18];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

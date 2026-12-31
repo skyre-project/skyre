@@ -982,9 +982,7 @@ bool NavMesh::InitNavMeshInfo() {
         NavMeshInfo_CreateFromNavMesh(existing, this);
         flagsObj = (Struct_1404b9990_flagsObj*)this->navmeshInfo;
     } else {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1404c3b90* rawMem = (Struct_1404c3b90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        Struct_1404c3b90* rawMem = (Struct_1404c3b90*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (rawMem)
             flagsObj = (Struct_1404b9990_flagsObj*)NavMeshInfo_ctor_c2880(rawMem);
         else

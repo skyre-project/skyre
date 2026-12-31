@@ -103,8 +103,6 @@ extern "C" long long* DAT_143242650;
 extern "C" unsigned DAT_141a41400;
 extern "C" unsigned DAT_141a41404;
 extern "C" char DAT_142078210[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool TESDataHandler_IsFormIDCreated(void* a, unsigned key);  // 1401c3680
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -157,7 +155,6 @@ extern "C" long long TaskQueueInterface_RunQueuedTasks(long long* self);  // 140
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned char TESDataHandler_CompareActivePluginsToSaved(void* a1, void* saved);  // 140a69c40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void ScrapHeap_Deallocate(void* heap, unsigned long long p);  // 140cdfc60
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned elemSize);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -314,8 +311,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     Seek((char*)saveFile, here, kInt32_0);
     saveGame->oldChangesMap = saveGame->changesMap;
     {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+        void* p = MemoryManager::Instance().Allocate(0x38, 0, false);
         if (p) p = BGSSaveLoadChangesMap_ctor(p);
         saveGame->changesMap = (BGSSaveLoadChangesMap*)p;
     }
@@ -335,8 +331,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     saveGame->globalFlags |= 1;
     FormBuf buf;
     for (unsigned i = 0; i < hdr[9]; ++i) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140618970_rec* rec = (Struct_140618970_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        Struct_140618970_rec* rec = (Struct_140618970_rec*)MemoryManager::Instance().Allocate(0x28, 0, false);
         if (rec) rec = (Struct_140618970_rec*)BGSLoadFormData_ctor((char*)rec);
         BGSLoadFormData_LoadHeader((char*)rec, saveFile);
         unsigned type = BGSSaveLoadFormInfo_GetFormType((char*)((Struct_140618970_rec_2*)rec)->formInfo);

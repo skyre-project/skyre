@@ -32,8 +32,6 @@ struct BSStringPool__Entry;
 extern "C" void EmptyFunction_ca930(void*, void*);  // 1414ca930
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414c7680(Struct_1414c7680_self* self /* src: GUESS (medium) */) {
     unsigned long long* arrayEntry = (unsigned long long*)self->arrayEntry;  // src: GUESS (medium)
@@ -58,9 +56,7 @@ extern "C" void sub_1414c7680(Struct_1414c7680_self* self /* src: GUESS (medium)
             } while (remainingCount);
             arrayEntry = (unsigned long long*)self->arrayEntry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arrayEntry, false);
+        MemoryManager::Instance().Deallocate(arrayEntry, false);
         *(unsigned long long*)&self->remainingCount = 0;
         self->arrayEntry = 0;
         self->lastFree = 0;

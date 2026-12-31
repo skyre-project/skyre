@@ -117,13 +117,10 @@ extern "C" char DAT_1419ba670[];
 extern "C" char DAT_14209e308[];
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325a844[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" bool LoadedAreaBound_ComputeWorldBounds(void* a1, TESObjectCELL* targetCell, GridArray* grid, __m128* outBounds);
 extern "C" unsigned sub_140400e30(LoadedAreaBound* self, TESObjectCELL* refr, float* queryBox);
 extern "C" void* LoadedAreaBound_ResetObjectsInBounds(LoadedAreaBound* self);
 extern "C" void EmptyFunction_03550(char* entry, char* value);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int n);
 extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, void* p, int n);
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);
@@ -308,9 +305,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
     local.t.free = 0;
     local.t.good = 0;
     local.t.sentinel = fHitCasterSizeLarge + 0x10;
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    local.t.allocator = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    local.t.allocator = MemoryManager::Instance().GetThreadScrapHeap(0);
     local.t.entries = 0;
 
     // Per-slot flag: slot is "active" when the world flag bit is set or this is slot 0.

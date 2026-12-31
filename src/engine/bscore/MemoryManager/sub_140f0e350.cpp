@@ -5,10 +5,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct WeightEntry {
@@ -18,17 +15,11 @@ struct WeightEntry {
     __forceinline WeightEntry() : index(0), weight(0.0f) {}
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete[](void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -74,10 +65,7 @@ extern "C" bool sub_140f0e350(OuterContainer* self /* src: GUESS (high) */, cons
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
 
         self->elements[i].entries = newEntries;
         self->elements[i].count = (uint16_t)validCount;

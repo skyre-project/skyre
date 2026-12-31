@@ -10,5 +10,4 @@ extern "C" void  ScrapHeap_Deallocate(void*, void*);  // 140cdfc60: heap free (h
 extern "C" void* ScrapHeap_Allocate(void*, unsigned long long, int);  // 140cdf660: heap alloc (heap, size, align)
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MemoryManager lazy init
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(void*, int);  // 140cdd7e0: MemoryManager: get heap
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int   DAT_14369ac98;
+#include "types/MemoryManager.h"

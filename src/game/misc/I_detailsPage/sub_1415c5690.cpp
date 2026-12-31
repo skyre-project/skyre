@@ -89,8 +89,6 @@ extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned a2, void* fir
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char DAT_141b58020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void** DAT_14369ae78;
 extern "C" uint32_t DAT_14369ae88;
 
@@ -172,10 +170,7 @@ struct ScrapGuard : ScrapAllocGuard {
                 do {
                     char* s = p->data;
                     if (s) {
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Instance_cbuffer.Deallocate(s, false);
+                        MemoryManager::Instance().Deallocate(s, false);
                         p->data = nullptr;
                     }
                     ++p;

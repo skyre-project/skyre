@@ -117,15 +117,12 @@ struct TempStr {
 
 extern "C" char DAT_1420c5cdc[];
 extern "C" char DAT_1420c5cd8[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14326ff10[];
 extern "C" unsigned int DAT_14325a844;
 // the Havok allocator OBJECT (first qword = vtable), not a pointer to it
 extern "C" char DAT_1420bce00[];
 
 extern "C" void BShkbUtils_BuildClipTriggers(char* stringData, void* bindingSet, void* loader, void* loadContext, void* eventTable, unsigned long long skeleton);  // 140be54f0
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" char* BSConvertStringData(char* s);  // 140b2d8b0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -193,9 +190,7 @@ extern "C" void sub_140be5db0(
     table1.freeOffset = cap1;
     table1.sentinel = DAT_1420c5cdc;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* heap1 = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, nullptr);
+    void* heap1 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     table1.allocator = heap1;
 
     Struct_140be5db0_entries1* entries1;
@@ -238,9 +233,7 @@ extern "C" void sub_140be5db0(
     void* sentinel2 = DAT_1420c5cd8;
     table2.sentinel = sentinel2;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, nullptr);
+    void* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     table2.allocator = heap2;
 
     Struct_140be5db0_entries2* entries2;

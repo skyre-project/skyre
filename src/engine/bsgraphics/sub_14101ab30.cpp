@@ -6,6 +6,7 @@
 // sub_141015ca0, creates the vertex buffer on the renderer (DAT_143331f40), frees the scratch blocks, stores the
 // vertex count in the partition object (+0x20) and for every partition builds its index buffer (triangles @e+0x28,
 // count @e+0x3a), attaches it (sub_140f07550) and stores the vertex descriptor at e+0. Returns the descriptor.
+#include "types/MemoryManager.h"
 #include "types/Struct_14100bac0.h"
 #include "types/NiGeometryData.h"
 #include "types/BSLODTriShape.h"
@@ -62,8 +63,6 @@ unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned a1, long lo
                                                             long long a7, long long a8, long long a9, int* a10, long long a11, long long a12,
                                                             long long a13, long long a14, unsigned* a15, unsigned short* a16, unsigned a17,
                                                             long long a18, unsigned a19);
-void MemoryManager_OneTimeInit(char* mm, volatile int* once);
-void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mm, void* p);
 void NiSkinPartition_Partition_MakeGlobalIndex(char* part);
 long long NiSkinPartition_SetVertexBuffer(void* self, void* p);
 char* sub_140f1c2c0(char* a, char* b);
@@ -72,8 +71,6 @@ void* sub_14100bac0(char* a1, long long* a2, long long a3, const void* a4, unsig
 unsigned sub_14100c010(void* a1, char* a2);
 void DestroySkinPartitionNode(void* a1, long long* node);
 
-extern int DAT_14369ac98;
-extern char DAT_14369a810[];
 extern char DAT_143331f40[];
 }
 
@@ -104,9 +101,7 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     Struct_14101ab30_skin* skin = (Struct_14101ab30_skin*)self_->spSkinInstance->skinPartition;  // src: GUESS (medium)
     char* parts = (char*)skin->parts;  // src: GUESS (medium)
     unsigned int numParts = skin->numParts;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = (ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* heap = (ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     unsigned int count = self_->spModelData->vertices;  // src: GUESS (high)
     unsigned long long wsize = (unsigned long long)count << 4;  // src: GUESS (medium)
     unsigned long long bsize = (unsigned long long)count * 4;  // src: GUESS (medium)

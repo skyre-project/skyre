@@ -1,5 +1,6 @@
 // name: Papyrus_Message_Show  // src: EXE (Papyrus native registration "Message"."Show")
 // sub_140a19850: Papyrus Message::Show implementation (formats text, displays messagebox or notification)
+#include "types/MemoryManager.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSScript__IVirtualMachine.h"
@@ -51,7 +52,6 @@ struct BSStr {
     uint16_t cap;
     uint32_t pad;
 };
-struct MemoryManager;
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
@@ -91,9 +91,6 @@ extern "C" unsigned int TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
 extern "C" void SkyrimScript_LogFormError(BGSScene* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -123,8 +120,6 @@ extern "C" int DAT_143259ca8;
 extern "C" BSStr DAT_143259cb0;
 extern "C" int DAT_143259cc0;
 extern "C" unsigned int _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, BGSScene* sceneForm /* src: GUESS (low) */, float fmtFirst /* src: GUESS (low) */, float fmtSecond /* src: GUESS (low) */, float fmtThird /* src: GUESS (low) */, float fmtFourth /* src: GUESS (low) */, float fmtFifth /* src: GUESS (low) */, float fmtSixth /* src: GUESS (low) */, float fmtSeventh /* src: GUESS (low) */, float fmtEighth /* src: GUESS (low) */, float fmtNinth /* src: GUESS (low) */) {
     Guard ehGuard;
@@ -182,10 +177,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
         if (Papyrus_Message_Show_guard > epoch) {
             crt_Init_thread_header(&Papyrus_Message_Show_guard);
             if (Papyrus_Message_Show_guard == -1) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                char* mem = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, two, 0, false);
+                char* mem = (char*)MemoryManager::Instance().Allocate(two, 0, false);
                 Papyrus_Message_Show_static_ptr.data = mem;
                 uint16_t cap = mem ? 2 : 0;
                 Papyrus_Message_Show_static_ptr.cap = cap;
@@ -260,10 +252,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
                     BSString_Set_0d710(elem, td ? td : defStr, 0);
 
                     if (td) {
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, td, false);
+                        MemoryManager::Instance().Deallocate(td, false);
                         tempStr.data = nullptr;
                     }
                     noButtons = false;
@@ -302,10 +291,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        Struct_140a19850_cb* cb = (Struct_140a19850_cb*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        Struct_140a19850_cb* cb = (Struct_140a19850_cb*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (cb) {
             cb->refCount = 0;
             cb->vtbl = vtbl_14199b750;
@@ -368,17 +354,11 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
     }
 
     if (descStr.data) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, descStr.data, false);
+        MemoryManager::Instance().Deallocate(descStr.data, false);
         descStr.data = nullptr;
     }
     if (msgStr.data) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, msgStr.data, false);
+        MemoryManager::Instance().Deallocate(msgStr.data, false);
     }
 
     return 1;

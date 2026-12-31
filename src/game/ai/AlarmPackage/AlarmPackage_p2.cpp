@@ -12,20 +12,16 @@ struct Opaque_14017f600_arg;
 
 // Opaque_1407b81c0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b81c0_key;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 struct Node {
     long long v;  // src: GUESS (low)
     long long next;  // src: GUESS (low)
     Node(long long x /* src: GUESS (low) */) : v(x), next(0) {}
     static void* operator new(unsigned long long sz /* src: GUESS (low) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
     static void operator delete(void*) {}
 };

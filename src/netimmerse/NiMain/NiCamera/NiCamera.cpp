@@ -132,8 +132,7 @@ namespace {
 struct Obj {
     char d[0x188];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
 };
 struct TagScope_140eeeed0 {
@@ -249,9 +248,7 @@ struct Obj188 {
         NiCamera_ctor(this);
     }
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -642,9 +639,7 @@ NiCamera* NiCamera::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium)
 NiCamera* NiCamera::CreateObject() {
     SKD_FN(140eef900);
     TagScope_140eef900 g(&tls_memContext, 0x3d);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiCamera* camera = static_cast<NiCamera*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x188, 0, 0));  // src: GUESS (medium) (raw allocation typed as the object it becomes)
+    NiCamera* camera = static_cast<NiCamera*>(MemoryManager::Instance().Allocate(0x188, 0, 0));  // src: GUESS (medium) (raw allocation typed as the object it becomes)
     if (camera)
         camera = camera->Construct();  // src: GUESS (low)
     return camera;  // src: GUESS (low)

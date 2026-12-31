@@ -30,8 +30,7 @@ struct Prim {
     float ext[3];
 };
 static __forceinline Prim* NewPrim(void* vt, int kind) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Prim* p = (Prim*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Prim* p = (Prim*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (p) {
         *(long long*)&p->ext[0] = 0;
         p->ext[2] = 0.0f;

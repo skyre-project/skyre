@@ -24,8 +24,6 @@ struct Struct_1412024c0_self {
 static_assert(sizeof(Struct_1412024c0_self) == 0x28, "Struct_1412024c0_self layout");
 }
 extern "C" void EmptyFunction_02840(void*, void*);  // 141202840
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1412024c0(Struct_1412024c0_self* self /* src: GUESS (medium) */) {
     void** entryArray = (void**)self->entryArray;  // src: GUESS (medium) array base at +0x20
@@ -43,9 +41,7 @@ extern "C" void sub_1412024c0(Struct_1412024c0_self* self /* src: GUESS (medium)
             } while (entryCount);
             entryArray = (void**)self->entryArray;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
+        MemoryManager::Instance().Deallocate(entryArray, false);
         *(long long*)&self->entryCount = 0;
         self->entryArray = 0;
         self->unk0C = 0;

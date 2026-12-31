@@ -52,15 +52,6 @@ struct Struct_1414e5460_entry {
 static_assert(sizeof(Struct_1414e5460_entry) == 0x10, "Struct_1414e5460_entry layout");
 }
 
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
 // Opaque_1414e5600_def: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414e5600_def;
 
@@ -320,10 +311,8 @@ BSScript__Internal__ScriptFunction* BSScript__Internal__ScriptFunction::Destruct
     // reset vptr to the base ScriptFunction vtable before releasing members
     (*(void**)this) = BSScript_Internal_ScriptFunction_vftable;
     Opaque_1414e5250_buffer* lineNumbers = (Opaque_1414e5250_buffer*)this->lineNumbers;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::Deallocate on the line-number table
-    MemoryManager_Instance_cbuffer.Deallocate(lineNumbers, false);
+    MemoryManager::Instance().Deallocate(lineNumbers, false);
     BSFixedString_Release(&this->sourceFileName);
     BSFixedString_Release(&this->docString);
     BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)&this->instructions);
@@ -345,10 +334,8 @@ void** BSScript__Internal__ScriptFunction::Destruct_1414e5250() {
     // set vptr to the ScriptFunction vtable before members are torn down
     ((void**)this)[0] = BSScript_Internal_ScriptFunction_vftable;
     Opaque_1414e5250_buffer_1414e5250* buffer = (Opaque_1414e5250_buffer_1414e5250*)((void**)this)[0xF];  // src: GUESS (medium) heap block freed below (+0x78)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::Deallocate on the +0x78 buffer
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
+    MemoryManager::Instance().Deallocate(buffer, 0);
     // BSFixedString::Release on string members
     ((void (*)(void* str))BSFixedString_Release)((char*)this + 0x68);
     ((void (*)(void* str))BSFixedString_Release)((char*)this + 0x60);

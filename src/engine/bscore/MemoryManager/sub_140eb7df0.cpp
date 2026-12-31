@@ -26,8 +26,6 @@ struct Opaque_140eb7df0_listHead;
 extern "C" char DAT_141a423f0[];
 extern "C" char DAT_141a42490[];
 extern "C" char DAT_1417fffb8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 
 extern "C" void Archive_DeleteDirectoryStringArray(Archive* self);  // 140eb92d0
@@ -45,14 +43,10 @@ extern "C" NiFile* sub_140eb7df0(Archive* self /* src: GUESS (high) */) {
             // Free each entry in the list through the MemoryManager, then the list block itself.
             for (size_t entryIndex = 0; (unsigned)entryIndex < self->directories; entryIndex = (unsigned)entryIndex + 1) {
                 Opaque_140eb7df0_entryPtr* entryPtr = (Opaque_140eb7df0_entryPtr*)*(void**)((char*)self->directoryEntries + entryIndex * 0x18 + 0x10);  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entryPtr, 0);
+                MemoryManager::Instance().Deallocate(entryPtr, 0);
             }
             Opaque_140eb7df0_listHead* listHead = (Opaque_140eb7df0_listHead*)self->directoryEntries;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(listHead, 0);
+            MemoryManager::Instance().Deallocate(listHead, 0);
         }
         self->directoryEntries = 0;
     }

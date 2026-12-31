@@ -67,9 +67,6 @@ struct Struct_141518dd0_volumetricShadowUtilityPasses {
 }
 
 namespace {
-}
-
-namespace {
 // Struct_141518b80_mat: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518b80_mat {
     unsigned char _pad_0[0x78];
@@ -138,12 +135,9 @@ struct Struct_141518dd0_colorBlock {
 };
 static_assert(sizeof(Struct_141518dd0_colorBlock) == 0x10, "Struct_141518dd0_colorBlock layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSShaderProperty_SetFlags(BSShaderProperty* self, char bit, char on);  // 1414e7ef0
 extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* self);  // 141518dd0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -160,9 +154,7 @@ struct ClonedObj {
     char pad[0x160];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p) noexcept {
@@ -187,7 +179,6 @@ struct NiStream;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141836258[];
 extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* NiObject_ctor(void** self);  // 140edcbc0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
@@ -432,16 +423,12 @@ unsigned int BSLightingShaderProperty::LinkObject_141518970(NiStream* kStream /*
     this->SetMaterial(prevMaterial, false);
     if (prevMaterial) {
         ((PolymorphicObject*)prevMaterial)->DeletingDtor(0);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         heap->Deallocate((u64)prevMaterial);
     }
     if ((*(unsigned int*)&this->flags & 0x1000000) == 0) {
         if (!((BSShaderProperty*)this->material)->material) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSShaderTextureSet* mem = (BSShaderTextureSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58u, 0, false);  // src: GUESS (medium)
+            BSShaderTextureSet* mem = (BSShaderTextureSet*)MemoryManager::Instance().Allocate(0x58u, 0, false);  // src: GUESS (medium)
             BSShaderTextureSet* newObj = mem;  // src: GUESS (medium)
             if (mem) {
                 memset(mem, 0, 0x58u);
@@ -567,10 +554,8 @@ BSLightingShaderProperty* BSLightingShaderProperty::Construct() {
     self->lightingLightData.activeLightMask = 0;
     *(unsigned char*)&self->lightingLightData.lightListChanged = 0;
     ((BSShaderProperty*)self)->SetMaterial((BSShaderMaterial*)BSLightingShaderMaterialBase_pLightingDefault, 0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocate 0xC-byte color block, stored as emissiveColor
-    Struct_141518dd0_colorBlock* colorBlock = (Struct_141518dd0_colorBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC, 0, 0);  // src: GUESS (low)
+    Struct_141518dd0_colorBlock* colorBlock = (Struct_141518dd0_colorBlock*)MemoryManager::Instance().Allocate(0xC, 0, 0);  // src: GUESS (low)
     if (colorBlock) {
         colorBlock->colorRedGreen = NiColor_BLACK;
         colorBlock->colorBlue = g_TESObjectLIGH_GenDynamic_float;
@@ -1796,8 +1781,7 @@ unsigned int BSLightingShaderProperty::CopyMembers_141518700(BSLightingShaderPro
 BSLightingShaderProperty* BSLightingShaderProperty::CreateObject() {
     SKD_FN(1415187c0);
     TagScope_1415187c0 g(0x3d);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x160, 0, 0));  // src: GUESS (medium)
+    BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(MemoryManager::Instance().Allocate(0x160, 0, 0));  // src: GUESS (medium)
     if (instance) instance = instance->Construct();  // src: GUESS (low)
     return instance;  // src: GUESS (low)
 }
@@ -1830,9 +1814,7 @@ unsigned int BSLightingShaderProperty::DetermineUtilityShaderDecl() {
 BSLightingShaderProperty* BSLightingShaderProperty::Create() {
     SKD_FN(14151d260);
     TagScope_14151d260 scope(0x3D);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x160u, 0, false));  // src: GUESS (medium)
+    BSLightingShaderProperty* instance = static_cast<BSLightingShaderProperty*>(MemoryManager::Instance().Allocate(0x160u, 0, false));  // src: GUESS (medium)
     if (instance)
         instance = instance->Construct();  // src: GUESS (low)
     return instance;  // src: GUESS (low)

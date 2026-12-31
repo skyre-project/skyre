@@ -11,8 +11,7 @@ struct Opaque_140245630_inner;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // Frees one owned buffer through the memory manager, initialising the manager on first use.
 static __forceinline void MMFree23(void* buf /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buf, 0);
+    MemoryManager::Instance().Deallocate(buf, 0);
 }
 extern "C" Struct_140243af0* sub_140245630(Struct_140243af0* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     // The block at +0x10 is freed after its first qword, which is a second owned pointer.

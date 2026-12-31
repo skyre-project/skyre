@@ -120,8 +120,6 @@ extern "C" char DAT_141b48800[];
 extern "C" char DAT_141b487e0[];
 extern "C" char DAT_141b487c0[];
 extern "C" char DAT_141b32938[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);
@@ -325,9 +323,7 @@ ImageSpaceEffect* ImageSpaceEffect::DeletingDtor(unsigned int flags /* src: GUES
         unsigned long long byteOffset = 8ULL * index;  // src: GUESS (medium)
         Opaque_141554d20_entry* entry = (Opaque_141554d20_entry*)*(void**)(byteOffset + (char*)this->effectInputs.data);  // src: GUESS (medium)
         if (entry) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
             char* table;  // src: GUESS (medium)
             if (index < this->effectInputs.freeIdx) {
                 table = (char*)this->effectInputs.data;

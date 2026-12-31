@@ -143,21 +143,17 @@ struct Handle {
     }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14219e55c;
 extern "C" char DAT_141803418[];
 extern "C" char DAT_141827da8[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1417ed510[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long* BaseExtraList_GetExtraByType(long long list, unsigned long long type);  // 14017e840
 extern "C" void ExtraDataList_Add(long long list, void* extra);  // 14017e0e0
 namespace {
 __forceinline void* MMAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 }
 namespace {

@@ -23,12 +23,9 @@ extern "C" void* DAT_1431e0138;
 extern "C" char DAT_141addef8[];
 extern "C" char DAT_141addbf8[];
 extern "C" char DAT_141addc20[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
@@ -107,8 +104,7 @@ extern "C" long long sub_1412ba6e0(long long* menu /* src: GUESS (low) */, Struc
         f.v15 = nullptr;
         result = f.out[1];
         if (result != -1LL) {
-            if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* r = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void* r = MemoryManager::Instance().Allocate(0x88, 0, false);
             f.v30 = (long long*)r;
             void** asyncRequest;
             if (r)

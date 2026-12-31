@@ -15,13 +15,10 @@ extern "C" char DAT_1418d5768[];
 extern "C" char DAT_1418d5730[];
 extern "C" char DAT_1420f9430[];
 extern "C" char DAT_1420f9458[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char* PackageLocation_ctor_a3370(char* obj /* src: GUESS (medium) (allocated object being initialised) */);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" void PackageLocation_SaveGame(long long, BGSSaveGameBuffer*);  // 1404a5300
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -53,9 +50,7 @@ __int64 TESAmbushPackageData::Copy(char* src /* src: GUESS (medium) */) {
             this->ambushLocation = nullptr;
         }
         if (src_rtti->ambushLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_14049e950_allocated* allocated = (Opaque_14049e950_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (0x18-byte allocation)
+            Opaque_14049e950_allocated* allocated = (Opaque_14049e950_allocated*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte allocation)
             if (allocated)
                 newObj = (PackageLocation*)PackageLocation_ctor_a3370((char*)allocated);
             this->ambushLocation = newObj;
@@ -106,9 +101,7 @@ void TESAmbushPackageData::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium
     buf->LoadDataEndian(&bhasLocation, 1);
     if (bhasLocation) {
         // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PackageLocation* obj = (PackageLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) -- 0x18-byte object
+        PackageLocation* obj = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) -- 0x18-byte object
         if (obj)
             obj = (PackageLocation*)PackageLocation_ctor_a3370((char*)obj);
         this->ambushLocation = obj;

@@ -14,8 +14,6 @@
 struct BSStr;
 extern "C" char DAT_141858140[];  // BGSRagdoll
 extern "C" char DAT_141858320[];  // its TESModel part
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e8f60[];
 extern "C" char DAT_1420de3d0[];
@@ -41,8 +39,6 @@ extern "C" void SKD_MAY_THROW(14039e8b0)(void* self) throw(...);  // BGSRagdoll:
 extern "C" void BSTArray_resize_9ec80(void* self, unsigned count) throw(...);  // 14039ec80
 extern "C" void BSTArray_resize_9ed60(void* self, unsigned count) throw(...);  // 14039ed60
 extern "C" void BSTArray_resize_9ee30(void* self, unsigned count) throw(...);  // 14039ee30
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, int* fence) throw(...);  // 140cde810
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* block, bool aligned) throw(...);  // 140cde6a0
 extern "C" void* MemoryManager_AutoScrapBuffer_ctor(void* self, unsigned long long size, unsigned long long align) throw(...);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* self) throw(...);  // 140cddfd0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* self, unsigned want, int elemSize) throw(...);  // 140ce0cd0
@@ -63,9 +59,7 @@ template <class T> __forceinline void FreeArray(clib::BSTArray<T>& array) {
 struct IKObject {  // what the first list of each IK part points to; the class is not known
     char unk00;
     static __forceinline void operator delete(void* object) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 

@@ -67,9 +67,6 @@ struct Tmp {
 }
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" char DAT_1418dd850[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* sub_140267820(char* a);
 extern "C" void* DoorLock_SetFromDoorRef(char* self, TESObjectREFR* ref);  // 140267920
@@ -195,9 +192,7 @@ unsigned int PathingLockData::GetTypeID() {
 PathingLockData* PathingLockData::Clone() {
     SKD_FN(1404e25f0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingLockData* obj = (PathingLockData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        PathingLockData* obj = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (obj) {
             obj->_refCount = 0;
             (*(const PathingLockData_vtbl**)(obj)) = (const PathingLockData_vtbl*)PathingLockData_vftable;  // vtable install

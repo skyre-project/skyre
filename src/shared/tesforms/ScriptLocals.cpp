@@ -37,15 +37,10 @@ struct Struct_1403420d0_newItem {
 static_assert(sizeof(Struct_1403420d0_newItem) == 0x10, "Struct_1403420d0_newItem layout");
 }
 extern "C" void ScriptLocals_ClearActionList(Struct_140341ed0* a1) throw(...);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 // 16-byte node from the MemoryManager pool (lazy one-time init on first use)
 __forceinline void* mm_alloc16() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    return MemoryManager::Instance().Allocate(0x10, 0, 0);
 }
 }
 struct Opaque_1403422f0_ret;
@@ -114,8 +109,6 @@ extern "C" long long* sub_140346940(TESContainerEntryNode* p, unsigned int flag)
 // Opaque_140341fd0_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140341fd0_node;
 extern "C" long long* sub_1403469d0(void* chain /* src: GUESS (low) list head to release */, unsigned int freeFlag /* src: GUESS (low) passed as 1 */);
-namespace {
-}
 namespace {
 // Struct_140342340_active: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140342340_active {
@@ -588,9 +581,7 @@ void ScriptLocals::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
     char hasBuffer = 0;  // src: GUESS (medium)
     BGSLoadGameBuffer_LoadDataEndian(stream, &hasBuffer, 1, 1);
     if (hasBuffer) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140353010* buffer = (Struct_140353010*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium)
+        Struct_140353010* buffer = (Struct_140353010*)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium)
         *(long long*)&this->scriptEffectData = (__int64)buffer;
         BGSLoadGameBuffer_LoadDataEndian(stream, buffer, 8, 1);
     }

@@ -35,11 +35,8 @@ static_assert(sizeof(Struct_14063a310_oldBlock) == 0x18, "Struct_14063a310_oldBl
 }
 
 extern "C" char DAT_14190c498[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized();  // 1415a743c
 struct BSStorage;
 extern "C" void* DAT_14190c4c0;
@@ -73,9 +70,7 @@ SaveStorageWrapper* SaveStorageWrapper::Construct(char* src /* src: GUESS (mediu
         storedIndex = ((Struct_14063a310_src*)src)->unk170;
     *(int*)&this->unk28 = storedIndex;
     this->swapBytes = false;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14063a310_oldBlock* newBlock = (Struct_14063a310_oldBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte wrapper block
+    Struct_14063a310_oldBlock* newBlock = (Struct_14063a310_oldBlock*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) 0x18-byte wrapper block
     Struct_14063a310_oldBlock* resultBlock = newBlock;  // src: GUESS (low)
     if (newBlock) {
         newBlock->capacity = 0x500000;

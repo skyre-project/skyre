@@ -15,11 +15,8 @@
 extern "C" char DAT_1418f8250[];
 extern "C" unsigned char REFR_LOCK_SetLocked(char* self, char on);  // 140180d30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -84,9 +81,7 @@ LockEffect* LockEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (low) (per-thread block)
     TagScope tag((unsigned*)&tlsBase->memContext);  // sets thread tag 0x5F for the scope
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the allocator
-    ActiveEffect* obj = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90ULL, 0u, false);  // src: GUESS (medium) (LockEffect instance)
+    ActiveEffect* obj = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90ULL, 0u, false);  // src: GUESS (medium) (LockEffect instance)
     if (obj) {
         obj->Construct(apCaster, apSpell, (void*)apEffect);  // construct the effect in place
         *(void**)obj = LockEffect_vftable;  // set vtable

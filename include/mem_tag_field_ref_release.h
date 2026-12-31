@@ -1,5 +1,6 @@
 // mem_tag_field_ref_release.h -- helpers shared by the bsa80 reconstructions (own dir).
 #pragma once
+#include "types/MemoryManager.h"
 #include "slots.h"
 #include "engine_views.h"  // CountedObject, HandleObject, SpinLockWords
 #include <stddef.h>
@@ -9,10 +10,6 @@
 
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
@@ -29,7 +26,6 @@ static __forceinline void RelRef(void* obj) {
   }
 }
 static __forceinline void* MMAlloc(size_t n) {
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, n, 0, 0);
+  return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 }

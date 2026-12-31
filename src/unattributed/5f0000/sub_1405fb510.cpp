@@ -27,11 +27,8 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 extern "C" void* vtbl_1418fff38[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -110,9 +107,7 @@ struct RefCountImageResp {
     ImageRequestResponse storage;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);  // MemoryManager::GetThreadScrapHeap
+        return MemoryManager::Instance().Allocate(sz, 0, false);  // MemoryManager::GetThreadScrapHeap
     }
     static void operator delete(void*) noexcept {}
 

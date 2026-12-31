@@ -26,22 +26,14 @@ struct Struct_14158f4c0_self {
 static_assert(sizeof(Struct_14158f4c0_self) == 0x28, "Struct_14158f4c0_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14158f4c0(Struct_14158f4c0_self* self /* src: GUESS (medium) */) {
     Opaque_14158f4c0_mmBlockA* mmBlockA = (Opaque_14158f4c0_mmBlockA*)self->mmBlockA;  // src: GUESS (medium) (MM-owned block at +0x8)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(mmBlockA, 0);
+    MemoryManager::Instance().Deallocate(mmBlockA, 0);
     Opaque_14158f4c0_mmBlockB* mmBlockB = (Opaque_14158f4c0_mmBlockB*)self->mmBlockB;  // src: GUESS (medium) (MM-owned block at +0x10)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(mmBlockB, 0);
+    MemoryManager::Instance().Deallocate(mmBlockB, 0);
     Opaque_14158f4c0_mmBlockC* mmBlockC = (Opaque_14158f4c0_mmBlockC*)self->mmBlockC;  // src: GUESS (medium) (MM-owned block at +0x18)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(mmBlockC, 0);
+    MemoryManager::Instance().Deallocate(mmBlockC, 0);
     NiRefObject* refCounted = (NiRefObject*)self->refObject;  // src: GUESS (medium) (refcounted object at +0x20)
     if (refCounted) {
         // refcount lives at +0x10 of the object; drop it and destroy on last release

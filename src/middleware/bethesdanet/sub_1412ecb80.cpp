@@ -6,6 +6,7 @@
 // copy of the key to the array a3 (16-byte elements, +0x10 = size) and records key -> value in the global table
 // (sub_1412ed340 lookup, else a new 0x20-byte {key, value} entry pushed to the array at DAT_143356568).
 // Returns whether a3 holds any element afterwards.
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -62,8 +63,6 @@ extern "C" void vector_Tidy_Thunk(void* vec);  // 14010ca40
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* FindByName_ed340(char* name);  // 1412ed340
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
@@ -76,8 +75,6 @@ extern "C" char DAT_143356568[];  // BSTArray<entry*> (data@0, cap@8, size@0x10 
 extern "C" unsigned DAT_143356570;
 extern "C" char DAT_143356578[];
 extern "C" const char* DAT_1420779f0;  // current language name
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 namespace {
 struct Node {
@@ -189,9 +186,7 @@ extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const
                         if (x) {
                             BSString_Set_0d710((char*)&x->text, val, 0);
                         } else {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            Struct_1412ecb80_obj* obj = (Struct_1412ecb80_obj*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+                            Struct_1412ecb80_obj* obj = (Struct_1412ecb80_obj*)MemoryManager::Instance().Allocate(0x20, 0, false);
                             if (obj) {
                                 obj->key = 0;
                                 obj->keyLength = 0;

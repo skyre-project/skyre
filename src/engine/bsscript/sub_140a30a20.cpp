@@ -45,10 +45,7 @@ extern "C" char vtbl_1419a28a0[];  // NativeFunction2<StaticFunctionTag,float,fl
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" unsigned DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void Papyrus_Math_abs();  // 140a31a50
 extern "C" float Papyrus_Math_acos(BSScript__Internal__VirtualMachine* apVM, unsigned auiStackID, Opaque_140a30740_unused* a3, float value);
 extern "C" float Papyrus_Math_asin(BSScript__Internal__VirtualMachine* apVM, unsigned int auiStackID, Opaque_140a30790_unused* a3, float a4);
@@ -78,8 +75,7 @@ __forceinline unsigned long long Var(unsigned ty /* src: GUESS (medium) */) {
 struct NF {
     char d[0x58];  // src: GUESS (medium) (raw NativeFunction storage)
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p /* src: GUESS (medium) */, size_t) noexcept { operator_delete_sized(p, 0x58); }
     __forceinline NF(const char* name /* src: GUESS (high) */, const void* vt /* src: GUESS (medium) */,

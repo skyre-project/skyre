@@ -34,8 +34,6 @@ struct Struct_1401fd730_self {
 static_assert(sizeof(Struct_1401fd730_self) == 0x28, "Struct_1401fd730_self layout");
 }
 extern "C" void EmptyFunction_fdc20(void*, void*) throw(...);  // 1401fdc20
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArrGuard {
@@ -72,9 +70,7 @@ struct Table1401fd730 {
             }
             if (releaseStorage) {
                 Entry1401fd730* storage = entries;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+                MemoryManager::Instance().Deallocate(storage, false);
                 capacity = 0;
                 freeCount = 0;
                 entries = 0;

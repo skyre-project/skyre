@@ -42,9 +42,6 @@ struct Opaque_1402a8120_dst;
 // Opaque_1402a8e70_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402a8e70_a;
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_ctor_a35b0(void*, void*, float, float, void*);  // 1402a35b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_1432303b8;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -57,8 +54,7 @@ struct TagScope {
     __forceinline ~TagScope() { tls_memContext = old; }
 };
 __forceinline void* mmAlloc(unsigned long long sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 struct Obj {
     void** vtbl;  // set by sub_1402a35b0 (retail vtable); slot +8 = release
@@ -578,9 +574,7 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
         return 1;
     }
     if (ownerHolder->ref == nullptr) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiColorData* newOwner = (NiColorData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        NiColorData* newOwner = (NiColorData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         NiColorData* newRef = newOwner;  // src: GUESS (medium)
         if (newOwner) {
             NiObject_ctor(newOwner);

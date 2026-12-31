@@ -74,8 +74,6 @@ struct Struct_1408a01f0_ctx {
 static_assert(sizeof(Struct_1408a01f0_ctx) == 0xD8, "Struct_1408a01f0_ctx layout");
 }
 extern "C" unsigned _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_1420a3580;
 extern "C" float DAT_1420a3598;
@@ -92,7 +90,6 @@ extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
 extern "C" void* CombatPath_SetSearchRadius(void* self, float value);  // 1408d9ca0
 extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // 1415a743c: operator delete
 namespace {
@@ -163,9 +160,7 @@ struct Temp813 {
 
 struct MMBase {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
 };
@@ -251,12 +246,8 @@ struct Pair16 {
 };
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
-namespace {
-}
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 __forceinline void RefSwap(char** slot /* src: GUESS (medium) */, char* nv /* src: GUESS (medium) */) {
@@ -306,9 +297,7 @@ void CombatBehaviorFleeToCover::Enter() {
     }
     Actor* targetPtr = (Actor*)ptrVal;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatCoverSearch* mem88 = (CombatCoverSearch*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
+    CombatCoverSearch* mem88 = (CombatCoverSearch*)MemoryManager::Instance().Allocate(0x88, 0, false);
     float fMax = kFloat_Max;
     RefObj* obj1 = nullptr;
     if (mem88) {
@@ -318,9 +307,7 @@ void CombatBehaviorFleeToCover::Enter() {
     }
     AssignRef(&coverNode[1], obj1);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatCoverSearchResult* mem20 = (CombatCoverSearchResult*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    CombatCoverSearchResult* mem20 = (CombatCoverSearchResult*)MemoryManager::Instance().Allocate(0x20, 0, false);
     RefObj* obj2 = nullptr;
     if (mem20) {
         obj2 = (RefObj*)CombatCoverSearchResult_ctor(mem20, coverNode[1]);
@@ -346,9 +333,7 @@ void CombatBehaviorFleeToCover::Enter() {
     u25.s.w4 = 0;
     u25.s.b11 = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408a01f0_mem60* mem60 = (Struct_1408a01f0_mem60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    Struct_1408a01f0_mem60* mem60 = (Struct_1408a01f0_mem60*)MemoryManager::Instance().Allocate(0x60, 0, false);
     RefObj* obj3 = (RefObj*)mem60;
     if (mem60) {
         Del0Guard dg{nullptr};
@@ -476,9 +461,7 @@ CombatProjectileAimController* CombatBehaviorFleeToCover::LoadGame(BGSLoadGameBu
 CombatBehaviorTreeNodeObject* CombatBehaviorFleeToCover::Create() {
     SKD_FN(1408a5f60);
     CombatBehaviorTreeNodeObject* node;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    node = (CombatBehaviorTreeNodeObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+    node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
     if (!node)
         return nullptr;
     // zero the node's five pointer fields before the base ctor runs

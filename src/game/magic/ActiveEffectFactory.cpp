@@ -38,11 +38,8 @@ struct Struct_1405d0c20_info {
 };
 static_assert(sizeof(Struct_1405d0c20_info) == 0xC4, "Struct_1405d0c20_info layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int ActiveEffect_SetEnchantmentSource(ActiveEffect* p, TESObjectARMO* q, char r);  // 1405bb320
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_143211470[];
 namespace {
 struct TagScope {
@@ -163,9 +160,7 @@ ActiveEffect* ActiveEffectFactory::Activate(TESObjectREFR* ctx /* src: GUESS (lo
         if (handler) {
             result = (ActiveEffect*)handler(ctx, aux, source);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ActiveEffect* allocated = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium)
+            ActiveEffect* allocated = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
             if (allocated)
                 result = allocated->Construct(ctx, aux, source);
         }

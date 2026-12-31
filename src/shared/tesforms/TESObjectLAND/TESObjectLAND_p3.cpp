@@ -226,10 +226,7 @@ struct Q {
     char tail[0x10];  // +0x40..0x50: sub_1402aeef0 writes to +0x4e (retail room 0x50)
 };
 static_assert(sizeof(Q) == 0x50, "retail size");
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void TESObjectLAND_RemoveTextureFromArrays(unsigned int block, unsigned int slot, void* grid);  // 1402b5d50
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" int TESObjectLAND_FindFreeLayerSlot(TESObjectLAND* self, unsigned char quadrant);  // 1402aad90
 extern "C" float TESObjectLAND_GetTexturePercent(TESObjectLAND* self, unsigned char quad, unsigned short vert, unsigned short layer);  // 1402aaf00
 extern "C" void TESObjectLAND_AdjustTextureArrays(TESObjectLAND* self);  // 1402aafe0
@@ -258,7 +255,6 @@ extern "C" float TESObjectLAND_GetWorldCellY(TESObjectLAND* self);  // 1402ad1c0
 extern "C" float TESObjectLAND_GetWorldCellX(TESObjectLAND* self);  // 1402ad160
 extern "C" float TESWorldSpace_GetDefaultLandHeight(TESWorldSpace* self) throw(...);  // 14030de30
 extern "C" void* BSGraphics_CreateLines(int lineCount, void* indices, unsigned vertexCount, float* positions, long long uvs, long long uvs2, long long normals, long long tangents, long long bitangents, void* colors, long long weights, Opaque_1410184e0_a12* boneIndices, long long extra0, long long extra1, long long extra2);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(char* self);  // 141529a00
 extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, char bit, char on);  // 1414e7ef0
@@ -428,9 +424,7 @@ struct BigObj {
     void* next;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -761,9 +755,7 @@ void TESObjectLAND::AdjustTextureArrays() {
             ++compactIndex;
         } while (compactIndex < activeSlots);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* allocHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+        ScrapHeap* allocHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
         float* sums = (float*)allocHeap->Allocate(4LL * activeSlots + 4, 8);  // src: GUESS (medium) (per-slot float totals)
         memset(sums, 0, 4LL * activeSlots + 4);
         for (unsigned short k = 0; k < 0x121u; ++k) {
@@ -838,9 +830,7 @@ void TESObjectLAND::AdjustTextureArrays() {
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* freeHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+        ScrapHeap* freeHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
         freeHeap->Deallocate((unsigned long long)sums);  // src: GUESS (low)
         slotPtrOffset += 0x30;
         tableOffset += 0x6c6;
@@ -1038,8 +1028,7 @@ __forceinline BSGeometry* MakeRim(TESObjectLAND* land, float cellX, float cellY,
 }
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 __forceinline NiAlphaProperty* MakeAlphaProperty() {
     NiAlphaProperty* const alpha = (NiAlphaProperty*)Allocate(0x38);

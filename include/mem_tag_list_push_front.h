@@ -1,11 +1,7 @@
 // bsa47 shared helpers (file-local per TU via anonymous namespace).
 #pragma once
+#include "types/MemoryManager.h"
 extern "C" {
-struct MemoryManager; extern MemoryManager DAT_14369a810;   // MemoryManager singleton
-extern int DAT_14369ac98;      // its lazy-init once flag
-void MemoryManager_OneTimeInit(void*, int*);
-void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);
-void MemoryManager_Deallocate_de6a0(void*, void*, int);
 }
 extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
 
@@ -16,12 +12,10 @@ struct TagScope {
     __forceinline ~TagScope() { tls_memContext = old; }
 };
 __forceinline void* mmAlloc(unsigned long long n) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 __forceinline void mmFree(void* p) {
-    if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    MemoryManager_Deallocate_de6a0(&DAT_14369a810, p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 // BSSimpleList node {item, next}; class-scope new through the MemoryManager.
 struct Node {

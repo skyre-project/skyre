@@ -47,16 +47,12 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_141b58020;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 __forceinline BSStr::~BSStr() {
     char* p = data;
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         data = nullptr;
     }
 }

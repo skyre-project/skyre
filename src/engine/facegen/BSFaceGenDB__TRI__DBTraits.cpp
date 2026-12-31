@@ -19,10 +19,7 @@ void BSFaceGenDB_TRI_TriData_Release(void*);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void operator_delete_sized(void*, size_t);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char str_1418bea00[];
 extern char vtbl_1418bdef8[];
 }
@@ -77,9 +74,7 @@ struct Node {
         BSFaceGenDB_TRI_TriData_ctor(this, &o, name, extra);
     }
     static void* operator new(size_t bytes /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+        return MemoryManager::Instance().Allocate(bytes, 0, 0);
     }
 };
 

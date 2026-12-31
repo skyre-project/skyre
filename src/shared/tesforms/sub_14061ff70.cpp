@@ -7,8 +7,6 @@
 
 // Opaque_14061ff70_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14061ff70_ptr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
 extern "C" void sub_14061ff70(clib::BSTArray<void>* array /* src: GUESS (medium) */, bool releaseHolder /* src: GUESS (low) */) {
@@ -21,9 +19,7 @@ extern "C" void sub_14061ff70(clib::BSTArray<void>* array /* src: GUESS (medium)
                 do {
                     Opaque_14061ff70_ptr* ptr = (Opaque_14061ff70_ptr*)*cur;  // src: GUESS (medium)
                     // lazy-init the MM singleton once
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+                    MemoryManager::Instance().Deallocate(ptr, false);
                     ++cur;
                 } while (cur != end);
             }

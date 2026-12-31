@@ -56,14 +56,6 @@ static_assert(sizeof(Struct_1409ccc50_IsMissing_shelf_p) == 0x10, "Struct_1409cc
 }
 
 namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-namespace {
 struct Rec;
 struct Variant {
     uint64_t a;
@@ -100,8 +92,6 @@ extern "C" int DAT_1432590f8;
 extern "C" char* DAT_143259100;
 extern "C" int DAT_143259108;
 extern "C" void* DAT_1433d3750;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct FixedStr {
@@ -126,9 +116,7 @@ struct ObjPtr {
     __forceinline ~ObjPtr() {
         if (p && !BSScript_Object_DecRef(p)) {
             BSScript_Object_Dtor((Rec*)p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

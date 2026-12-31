@@ -7,8 +7,6 @@
 #include <intrin.h>
 
 extern "C" unsigned DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1417e9ed8[];
 
 extern "C" BSExtraData* ExtraDataList_Add(void* self, BSExtraData* arg);  // 14017e0e0
@@ -26,7 +24,6 @@ struct Struct_1401689e0_self {
 static_assert(sizeof(Struct_1401689e0_self) == 0x20, "Struct_1401689e0_self layout");
 }
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
@@ -47,9 +44,7 @@ extern "C" void* sub_1401689e0(Struct_1401689e0_self* self, bool setFlag /* src:
     BSExtraData* resultExtra = BaseExtraList_GetExtraByType(self, 0x52);  // src: GUESS (low) (returned to caller)
     ExtraActivateRef* activateRef = (ExtraActivateRef*)resultExtra;  // src: GUESS (medium) (ExtraActivateRef entry)
     if (!activateRef && setFlag) {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        activateRef = (ExtraActivateRef*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        activateRef = (ExtraActivateRef*)MemoryManager::Instance().Allocate(0x28, 0, 0);
         if (activateRef) {
             activateRef->next = 0;
             *(char**)activateRef = ExtraActivateRef_vftable;

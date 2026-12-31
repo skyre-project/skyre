@@ -53,9 +53,7 @@ static_assert(sizeof(Struct_140eb2570_bucketLock) == 0x8, "Struct_140eb2570_buck
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern int DAT_14369ac98;
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;
 }
 namespace {
 struct SpinLock {
@@ -115,7 +113,6 @@ struct Entry {
     unsigned flags;
 };
 }
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ClearSlot {
@@ -156,8 +153,7 @@ void BSStringPool__Entry::release8() {
                             if (!node) break;
                             if (node == entry) {
                                 *link = node->next;
-                                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                MemoryManager_Instance_cbuffer.Deallocate(node, 0);
+                                MemoryManager::Instance().Deallocate(node, 0);
                                 break;
                             }
                             link = &node->next;
@@ -246,9 +242,7 @@ long long BSStringPool__Entry::release16() {
                         break;
                     if (node == (long long*)entry) {
                         *link = *node;
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(node, 0);
+                        MemoryManager::Instance().Deallocate(node, 0);
                         break;
                     }
                 }

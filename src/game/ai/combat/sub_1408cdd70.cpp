@@ -23,14 +23,11 @@ struct Opaque_1408cdd70_ctxArg;
 // Opaque_1408cdd70_ownerArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408cdd70_ownerArg;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195b1b0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct CombatPathBuilderStandard;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct CleanupGuard {
@@ -57,9 +54,7 @@ extern "C" CombatPathBuilderT* sub_1408cdd70(Opaque_1408cdd70_ownerArg* ownerArg
                                              Opaque_1408cdd70_ctxArg* ctxArg /* src: GUESS (low) passed through to ctor */) {
     CleanupGuard guard;  // src: GUESS (medium) RAII release of the two refs on failure
     guard.flags = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathBuilder* builder = (CombatPathBuilder*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1a0, 0, 0);  // src: GUESS (medium) 0x1A0-byte CombatPathBuilder allocation
+    CombatPathBuilder* builder = (CombatPathBuilder*)MemoryManager::Instance().Allocate(0x1a0, 0, 0);  // src: GUESS (medium) 0x1A0-byte CombatPathBuilder allocation
     if (builder) {
         guard.ownerRef = ownerArg;
         if (ownerArg)

@@ -138,11 +138,8 @@ extern "C" char DAT_141a84f60[];
 extern "C" int DAT_1433379d0;
 extern "C" long long bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkShape_GetCinfo(bhkRefObject* self, void* p);  // 141082fb0
 extern "C" void sub_141086d10(void* a, void* b);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141829440[];
 namespace {
@@ -170,7 +167,6 @@ struct TagScope_14108c260 {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope_14108c400 {
     unsigned old;
@@ -230,9 +226,7 @@ struct ShapeObj {
     uint32_t pad24;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) {}
 
@@ -367,9 +361,7 @@ __int64 bhkPackedNiTriStripsShape::GetOrCreateRecord(bool* outIsEmpty /* src: GU
     u64 cachedRecord = (u64)this->serializable;  // src: GUESS (medium)
     *outIsEmpty = (cachedRecord == 0);
     if (!cachedRecord) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* block = heap->Allocate(0x30, 0x10);  // src: GUESS (medium)
         Struct_141086d10* record = (Struct_141086d10*)block;  // src: GUESS (medium)
         if (record) {
@@ -431,17 +423,11 @@ int bhkPackedNiTriStripsShape::LoadCInfo(char* owner__p /* src: GUESS (low) */) 
     TagScope_14108c400 scope(0x35);  // src: GUESS (low)
     int bufSize = ((int (*)(void*))(*(const bhkPackedNiTriStripsShape_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (medium)
     unsigned long long sz = (long long)bufSize;  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    Opaque_14108c400_buf* buf = (Opaque_14108c400_buf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);  // src: GUESS (medium)
+    Opaque_14108c400_buf* buf = (Opaque_14108c400_buf*)MemoryManager::Instance().Allocate(sz, 0, false);  // src: GUESS (medium)
     NiBinaryStream* stream = owner->iStr;  // src: GUESS (low)
     int res = (((int (*)(void*, void*, unsigned int, unsigned int, int))stream->_readFn))(stream, buf, sz, 0, 0);  // src: GUESS (low)
     *(int*)&stream->_absoluteCurrentPos += res;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(buf, false);
+    MemoryManager::Instance().Deallocate(buf, false);
     return (unsigned int)sz;
 }
 
@@ -461,9 +447,7 @@ unsigned bhkPackedNiTriStripsShape::KillCinfo(bool releaseSerializable /* src: G
             NiRefObject* ref2 = (NiRefObject*)*(volatile long**)&ser->_refCount;  // src: GUESS (low) re-read of +8 after clearing
             if (ref2 && _InterlockedExchangeAdd((volatile long*)&ref2->_refCount, -1) == 1)
                 ref2->DeleteThis();
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) ScrapHeap from manager
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) ScrapHeap from manager
             heap->Deallocate((u64)ser);
             this->serializable = 0;  // clears the slot once the block is freed
         }

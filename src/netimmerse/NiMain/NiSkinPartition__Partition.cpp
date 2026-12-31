@@ -59,8 +59,6 @@ typedef unsigned short u16;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" unsigned int NiSkinPartition_Partition_GetStripLengthSum(void* self);  // 140f08160
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331d7c0;
 namespace {
 __forceinline void Xfer(char* s, void* dst, u64 n, int w) {
@@ -90,7 +88,6 @@ struct Struct_140f07b20_triSource {
 };
 static_assert(sizeof(Struct_140f07b20_triSource) == 0x30, "Struct_140f07b20_triSource layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 namespace {
 struct StreamBase {
@@ -263,10 +260,8 @@ void NiSkinPartition__Partition::LoadBinary(NiStream* stream /* src: GUESS (medi
     }
     if (version >= 0x64) {
         Xfer((char*)stream, self, 8, 8);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         u64 heapSize = 6ULL * (u16)self->triangleCount;  // src: GUESS (low)
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) -- ScrapHeap for the allocation
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) -- ScrapHeap for the allocation
         u64* idxBuf = heap->Allocate(heapSize, 8);  // src: GUESS (low)
         Xfer((char*)stream, idxBuf, 6ULL * (u16)self->triangleCount, 2);
         char* obj = (char*)IRendererResourceManager_pInstance;  // src: GUESS (low) -- factory/manager object used for the virtual calls below
@@ -281,9 +276,7 @@ void NiSkinPartition__Partition::LoadBinary(NiStream* stream /* src: GUESS (medi
             ((void (*)(char*, unsigned long long))(*(const IRendererResourceManager_vtbl**)obj)->IncRefTriShape)(obj, newData);
         obj = (char*)IRendererResourceManager_pInstance;
         ((void (*)(char*, unsigned long long))(*(const IRendererResourceManager_vtbl**)obj)->DecRefTriShape)(obj, newData);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heapRelease = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) -- same manager, released below
+        ScrapHeap* heapRelease = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) -- same manager, released below
         heapRelease->Deallocate((u64)idxBuf);
     }
 }
@@ -388,10 +381,7 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
     out->Write(self, 8, sizes, 1);
 
     Struct_140f07b20_triSource* triSource = (Struct_140f07b20_triSource*)*(char**)&self->rendererTriShape;  // src: GUESS (low) sub-object holding triangle data
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Struct_140f07b20_tempBuf* tempBuf = (Struct_140f07b20_tempBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) 16-byte scratch block
+    Struct_140f07b20_tempBuf* tempBuf = (Struct_140f07b20_tempBuf*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) 16-byte scratch block
     tempBuf->vertexDesc = triSource->vertexDesc;
     uint64_t triPtr = triSource->triPtr;  // src: GUESS (medium) triangle data pointer
     tempBuf->triPtr = triPtr;

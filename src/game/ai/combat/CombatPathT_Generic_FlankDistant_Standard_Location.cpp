@@ -125,10 +125,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195c818[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathingRequest_ctor_87c50(void* self, void* other);  // 140887c50
 extern "C" char DAT_14195c7a8[];
 extern "C" void operator_delete_sized(void* self, unsigned int size) throw(...);  // 1415a743c
@@ -249,9 +246,7 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
     SKD_FN(140894220);
     Struct_140894220_request* request;  // ((char*)this): GUESS (medium) (new CombatPathingRequest, or null on alloc failure)
     // lazy-init of the memory manager singleton
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingRequest* alloc = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // ((char*)this): GUESS (medium) (raw allocation)
+    CombatPathingRequest* alloc = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // ((char*)this): GUESS (medium) (raw allocation)
     request = (Struct_140894220_request*)alloc;
     if (alloc) {
         alloc->Construct();
@@ -285,9 +280,7 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
 // Lazy-init, allocate and copy-construct a CombatPathingRequestGeneric (0x148 bytes), then swap it into self+0x38 with refcount release.
 void* CombatPathT_Generic_FlankDistant_Standard_Location::CopyOnWriteRequest() {
     SKD_FN(140894340);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140894340_request* request = (Struct_140894340_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // src: GUESS (medium) MemoryManager allocation
+    Struct_140894340_request* request = (Struct_140894340_request*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium) MemoryManager allocation
     if (request) {
         Struct_140894340_source* source = (Struct_140894340_source*)this->request;  // src: GUESS (medium) current held request
         CombatPathingRequest_ctor_87c50(request, source);  // src: GUESS (low)

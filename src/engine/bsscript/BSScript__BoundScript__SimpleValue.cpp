@@ -96,17 +96,10 @@ struct Struct_141497640_variant {
 static_assert(sizeof(Struct_141497640_variant) == 0x10, "Struct_141497640_variant layout");
 }
 // sub_141497680: variant of type 4 -> out = float at +8, else 0.
-namespace {
-}
 // sub_1414976a0: if *(u16*)a1==2 -> sub_140eb11e0(a2,a1+8) else sub_140eb11e0(a2,sub_14017eed0())
-namespace {
-}
 // Opaque_1414976a0_fallback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414976a0_fallback;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 struct BSStringPool__Entry;
 extern "C" void MemoryManager_Free_0bac0(void* p);
@@ -487,9 +480,7 @@ void BSScript__BoundScript__SimpleValue::ConstructArray(unsigned int count /* sr
             u64 byteHi;  // src: GUESS (low)
             unsigned long long byteLo = _umul128(8, count, &byteHi);
             u64 allocSize = byteHi ? ~0ull : byteLo;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* buffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+            void* buffer = MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             memset(buffer, 0, (size_t)8 * count);
             self->allowOtherContextAllocs = buffer;
             return;
@@ -497,9 +488,7 @@ void BSScript__BoundScript__SimpleValue::ConstructArray(unsigned int count /* sr
         u64 byteHi2;  // src: GUESS (low)
         unsigned long long byteLo2 = _umul128(8, count, &byteHi2);
         u64 allocSize2 = byteHi2 ? ~0ull : byteLo2;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* buffer2 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize2, 0, 0);  // src: GUESS (medium)
+        void* buffer2 = MemoryManager::Instance().Allocate(allocSize2, 0, 0);  // src: GUESS (medium)
         if (*(unsigned short*)self != 0xC) {
             memset(buffer2, 0, (size_t)8 * count);
             self->allowOtherContextAllocs = buffer2;
@@ -538,9 +527,7 @@ void BSScript__BoundScript__SimpleValue::DestructValue(VariantBufferDescriptor* 
                 } while (remaining);
             }
             void* store = obj->allowOtherContextAllocs;  // src: GUESS (medium) pointer slot released below
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(store, false);
+            MemoryManager::Instance().Deallocate(store, false);
         } else {
             MemoryManager_Free_0bac0(obj->allowOtherContextAllocs);
         }

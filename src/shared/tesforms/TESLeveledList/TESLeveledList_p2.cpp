@@ -105,9 +105,6 @@ struct Struct_1401e90f0_e {
 static_assert(sizeof(Struct_1401e90f0_e) == 0x10, "Struct_1401e90f0_e layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_array_sized(void* p, size_t size);  // 1415a7f50
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstsz, const void* src, size_t n);  // 14010c240
@@ -128,9 +125,7 @@ struct Rec {
         operator_delete_sized(d, 0x18);
     }
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
     static void operator delete[](void* p, size_t sz) { operator_delete_array_sized(p, sz); }
 };
@@ -175,9 +170,7 @@ struct Elem {
     }
 
     static void* operator new[](size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         ((void (*)(__int64 aw1))operator_delete_array_sized)((__int64)p);
@@ -377,14 +370,10 @@ struct TagScope_1401e9ff0 {
     __forceinline ~TagScope_1401e9ff0() { *p = old; }
 };
 __forceinline void* mm_alloc(unsigned long long sz) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 __forceinline void mm_free(void* p) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 }
 extern "C" void TESLeveledList_RemoveAllScriptAddedLeveledObjects();  // 1401e9ff0
@@ -889,16 +878,14 @@ void TESLeveledList::AppendPointerToScriptAddedList(void* value__p) {
     const Opaque_1401e97f0_oldArray* oldArray = (Opaque_1401e97f0_oldArray*)guard.p;  // src: GUESS (medium)
     unsigned long long newCount = (unsigned long long)(owner->scriptAddedCount) + 1ULL;  // src: GUESS (medium)
     unsigned long long allocSize = (unsigned long long)(new Q8[newCount]);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_1401e97f0_newArray* newArray = (Opaque_1401e97f0_newArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+    Opaque_1401e97f0_newArray* newArray = (Opaque_1401e97f0_newArray*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
     ((void (*)(void* dst, unsigned long long dstSize, const void* src, unsigned long long count))crt_memcpy_s_0c240)(newArray, 8ULL * owner->scriptAddedCount + 8ULL, oldArray,
                                                                                                                      8ULL * owner->scriptAddedCount);
     ((unsigned long long*)newArray)[owner->scriptAddedCount] = (unsigned long long)value;
     (owner->scriptAddedCount)++;
     owner->scriptAddedEntries = newArray;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 }
 
 // sub_1401e98e0  name: TESLeveledList::AddCalcedObject  // src: FO4_PDB (TESLeveledList::AddCalcedObject, grow rv6 G1)

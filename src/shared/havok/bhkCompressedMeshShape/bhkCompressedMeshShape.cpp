@@ -162,15 +162,12 @@ extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338b50;
 extern "C" int DAT_143338818;
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141a7faf0[];
 extern "C" char vtbl_141a8b820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -198,9 +195,7 @@ struct bhkCompressedMeshShapeObj {
     uint64_t f28;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -220,7 +215,6 @@ struct bhkCompressedMeshShapeObj {
 }
 // sub_1410a9d30: lazily allocates/attaches a 0x30-byte record at owner[3] under a TLS tag scope; reports whether it was null in *wasNull.
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkShape_GetCinfo(u64* self /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);  // 141082fb0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141829440[];
@@ -439,9 +433,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
     u64 cached = (u64)owner->serializable;  // src: GUESS (medium)
     *wasNull = cached == 0;
     if (!cached) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_1410a9d30_block* block = (Struct_1410a9d30_block*)heap->Allocate(0x30, 0x10);  // src: GUESS (medium)
         if (block) {
             block->unk00 = 0;
@@ -567,9 +559,7 @@ void bhkCompressedMeshShape::KillCinfo(char releaseSerializable /* src: GUESS (h
         bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium) raw serializable pointer
         if (serializableRaw) {
             bhkCompressedMeshShape_ClearDataRef(serializableRaw);  // ClearDataRef
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) heap returned by manager lookup
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap returned by manager lookup
             heap->Deallocate((unsigned long long)serializableRaw);  // ScrapHeap::Deallocate
             this->serializable = nullptr;
         }
@@ -616,9 +606,7 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::Create() {
     SKD_FN(1410a9340);
     // Set the per-thread allocation tag for the duration of this call, restored on exit.
     TagScope_1410a9340 tag((unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned)(*(int*)&g_tls_index) * 8) + 0x768), 0x35);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkCompressedMeshShape* obj = (bhkCompressedMeshShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30ull, 0u, false);  // src: GUESS (high)
+    bhkCompressedMeshShape* obj = (bhkCompressedMeshShape*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         obj->serializable = nullptr;
@@ -643,9 +631,7 @@ bhkCompressedMeshShape* bhkCompressedMeshShape::Create_1410aa340() {
     SKD_FN(1410aa340);
     // Sets the per-thread allocation tag for the duration of the allocation.
     TagScope_1410aa340 tag((int*)(((char*)((char**)__readgsqword(0x58))[g_tls_index]) + 0x768), 0x35);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkCompressedMeshShape* shape = (bhkCompressedMeshShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    bhkCompressedMeshShape* shape = (bhkCompressedMeshShape*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     if (shape) {
         shape->Construct();  // src: GUESS (low)
         shape->serializable = nullptr;

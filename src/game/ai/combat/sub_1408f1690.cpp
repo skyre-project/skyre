@@ -44,20 +44,15 @@ struct Struct_1408f1690_src {
 static_assert(sizeof(Struct_1408f1690_src) == 0x120, "Struct_1408f1690_src layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141968878[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char* sub_1408f1690(Struct_1408f1690_slot* slot /* src: GUESS (medium) */) {
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingRequestAdapter* rawMem = (CombatPathingRequestAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, false);  // src: GUESS (medium)
+    CombatPathingRequestAdapter* rawMem = (CombatPathingRequestAdapter*)MemoryManager::Instance().Allocate(0x120, 0, false);  // src: GUESS (medium)
     CombatPathingRequestAdapter* adapter = rawMem;  // src: GUESS (medium)
     if (rawMem) {
         Struct_1408f1690_src* src = (Struct_1408f1690_src*)slot->adapter;  // src: GUESS (medium)

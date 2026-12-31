@@ -99,9 +99,6 @@ extern "C" char DAT_141a8c688[];
 extern "C" int DAT_143338890;
 extern "C" void* bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -118,7 +115,6 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1433378e4;
 extern "C" void** DAT_1420bce08;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, float* out);  // 141083d00
 extern "C" long long hkpConvexVerticesShape_getOriginalVertices(char* self, char* verticesOut);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(char* a);  // 140c3ac90
@@ -277,9 +273,7 @@ void* bhkConvexVerticesShape::Clone(void* cloning /* src: GUESS (low) */) {
     // Per-thread tag slot; TagScope restores the previous value on exit
     unsigned int* tlsTag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tag(tlsTag);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConvexVerticesShape* block = (bhkConvexVerticesShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkConvexVerticesShape* block = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkConvexVerticesShape* object;  // src: GUESS (medium)
     if (block)
         object = block->Construct_1410af580();  // src: GUESS (low)
@@ -313,10 +307,7 @@ void* bhkConvexVerticesShape::GetCachedGeometry(bool* created /* src: GUESS (hig
     bhkSerializable* cur = this->serializable;
     *created = (cur == nullptr);
     if (!cur) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         CachedGeom* geom = (CachedGeom*)heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         geom->field00 = 0;
         geom->field04 = g_bhkConvexVerticesShape_Create_af070_float;
@@ -375,9 +366,7 @@ void bhkConvexVerticesShape::ReleaseSerializedData(char release /* src: GUESS (m
         bhkSerializable* block = this->serializable;  // src: GUESS (medium) serialized ptr at +0x18, released below
         if (block) {
             bhkConvexVerticesShape_ClearArrays((uint64_t)block);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) heap owning the block
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) heap owning the block
             heap->Deallocate((uint64_t)block);
             this->serializable = nullptr;
         }
@@ -552,9 +541,7 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::Create() {
         savedTag = *tlsTag;
         *tlsTag = 0x35;
         // Lazily initialise the memory manager singleton.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        allocated = (bhkConvexVerticesShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+        allocated = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
         if (allocated)
             allocated = allocated->Construct_1410af580();  // src: GUESS (low) constructor runs on the block
         *tlsTag = savedTag;
@@ -571,8 +558,7 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::Create() {
 bhkConvexVerticesShape* bhkConvexVerticesShape::Create_1410af300() {
     SKD_FN(1410af300);
     TagScope_1410af300 g(0x35);  // src: GUESS (low) (RAII guard restoring the TLS alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConvexVerticesShape* shape = (bhkConvexVerticesShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (raw allocation before ctor)
+    bhkConvexVerticesShape* shape = (bhkConvexVerticesShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (raw allocation before ctor)
     if (shape) shape = shape->Construct_1410af580();  // src: GUESS (low)
     return shape;  // src: GUESS (low)
 }

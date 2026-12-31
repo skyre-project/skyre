@@ -120,10 +120,7 @@ static_assert(sizeof(Struct_1402a16c0_entries) == 0x18, "Struct_1402a16c0_entrie
 // Opaque_1402a16c0_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402a16c0_entries;
 extern "C" char DAT_14207b7a8[];
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" void* DAT_1431a57b8;
 extern "C" void ExteriorCellLoader_ClearData(void*);  // 1402a2940
@@ -422,9 +419,7 @@ char* ExteriorCellLoader::Construct() {
     table->queuedCellMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
     table->queuedCellMap.free = capacity;
     table->queuedCellMap.good = capacity;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1402a16c0_entries* entries = (Opaque_1402a16c0_entries*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, false);  // src: GUESS (medium) entry array
+    Opaque_1402a16c0_entries* entries = (Opaque_1402a16c0_entries*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, false);  // src: GUESS (medium) entry array
     table->queuedCellMap.entries = entries;
     if (entries) {
         int remaining = table->queuedCellMap.capacity;  // src: GUESS (medium) entries left to zero
@@ -713,9 +708,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         unsigned* tlsSlot = &tlsbase->memContext;  // src: GUESS (medium)
         unsigned savedSlot = *tlsSlot;  // src: GUESS (low)
         *tlsSlot = 0x6A;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CellLoaderTask* task = (CellLoaderTask*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+        CellLoaderTask* task = (CellLoaderTask*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
         CellLoaderTask* taskRef = task;  // src: GUESS (medium)
         CellLoaderTask* taskOut = task;  // src: GUESS (low)
         if (task) {

@@ -15,8 +15,6 @@ static_assert(sizeof(Struct_14159dc30_this) == 0x10, "Struct_14159dc30_this layo
 
 // Opaque_14159dc30_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14159dc30_p;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b522d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -29,9 +27,7 @@ void BSSystemUtilitiesStrings::ReleaseEntries() {
     do {
         Opaque_14159dc30_p* p = (Opaque_14159dc30_p*)*slot;  // src: GUESS (medium) entry to release
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             *slot = nullptr;
         }
         ++slot;

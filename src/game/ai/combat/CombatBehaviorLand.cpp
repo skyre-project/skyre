@@ -70,8 +70,6 @@ struct Struct_1408ab2d0_posPtr {
 };
 static_assert(sizeof(Struct_1408ab2d0_posPtr) == 0x8, "Struct_1408ab2d0_posPtr layout");
 }
-namespace {
-}
 extern "C" unsigned* ExtraDataList_GetForcedLandingMarker(void* list, unsigned* out);  // 1401722a0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -83,14 +81,11 @@ extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void* CombatPathUtilities_CreateLandingPath_ed8d0(char* self, char* ref, unsigned a3, int a4);  // 1408ed8d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float DAT_1417ed6a8;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned int DAT_143255340;
 extern "C" unsigned int DAT_143255344;
 extern "C" unsigned int _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
@@ -110,9 +105,7 @@ struct RefGuard {
 struct HeapObj {
     char data[0x18];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -194,8 +187,6 @@ __forceinline char* TlsBase() {
 }
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0

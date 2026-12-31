@@ -12,13 +12,10 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiBSBoneLODController;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" long long NiBSBoneLODController_ResizeBoneArray(NiBSBoneLODController* self, unsigned int count);  // 140fed580
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct SubArray {
@@ -29,9 +26,7 @@ struct SubArray {
     __forceinline SubArray() : data(nullptr), capacity(0), size(0) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

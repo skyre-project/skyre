@@ -487,10 +487,7 @@ static_assert(sizeof(Struct_1403d9200_e) == 0x18, "Struct_1403d9200_e layout");
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 struct IAllocatorFunctor;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* sub_140398e00(void* mem /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool TESQuest_HasJournalEntry(TESQuest* form /* src: GUESS (medium) */);  // 1403d8b60
@@ -507,9 +504,7 @@ struct Entry {
 };
 
 char* make_collector(int mode /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40ull, 0u, false);  // src: GUESS (medium)
+    void* mem = MemoryManager::Instance().Allocate(0x40ull, 0u, false);  // src: GUESS (medium)
     if (mem) return (char*)sub_140398e00(mem, mode);
     return nullptr;
 }
@@ -592,8 +587,7 @@ struct HeapFunctor {
 };
 
 inline void* mmAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline bool swapped(char* a2) { return (char)((TESFile*)a2)->isBigEndian != 0; }
@@ -2028,9 +2022,7 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
             } while (cap1);
             entries1 = (Struct_1403d28a0_entries1*)this->refAliasMap.entries;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(entries1, false);
+        MemoryManager::Instance().Deallocate(entries1, false);
         this->refAliasMap.entries = nullptr;
     }
     this->refAliasMap.capacity = 0;
@@ -2050,9 +2042,7 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
             } while (cap2);
             entries2 = (Struct_1403d28a0_entries2*)this->aliasedLocMap.entries;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(entries2, false);
+        MemoryManager::Instance().Deallocate(entries2, false);
         this->aliasedLocMap.entries = nullptr;
     }
     this->aliasedLocMap.capacity = 0;
@@ -2212,9 +2202,7 @@ void TESQuest::ClearAliases() {
             } while (cap);
             arrC8 = (Struct_1403d28a0_entries2*)self_->aliasedLocMap.entries;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(arrC8, false);
+        MemoryManager::Instance().Deallocate(arrC8, false);
         self_->aliasedLocMap.entries = nullptr;
     }
     self_->aliasedLocMap.capacity = 0;

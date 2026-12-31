@@ -76,7 +76,6 @@ extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" void BSPathingLOSGridMap_Setup(char* self, void* arr);  // 1412010e0
 extern "C" void* DAT_1431eccb8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char BSTScatterTable_Insert_022c0(char* a1, unsigned* a2, unsigned long long* a3, ...);  // 1412022c0
 extern "C" __int64 BSPathingLocation_Read(char* self, char* aStream);  // 1411b81e0
@@ -84,8 +83,6 @@ extern "C" void EmptyFunction_02840(char* a1, char* a2);  // 141202840
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* vtbl_141ac1de8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct SubArr {
@@ -106,9 +103,7 @@ struct BSPathingLOSGrid {
     unsigned long long unk20;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         operator_delete_sized(p, 0x28);
@@ -345,9 +340,7 @@ char BSPathingLOSGridMap::Setup(Struct_1412010e0* refs /* src: GUESS (medium) */
             }
             if (!found) {
                 // table miss: allocate and insert a new entry
-                if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                Struct_1412010e0_newEntry* newEntry = (Struct_1412010e0_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+                Struct_1412010e0_newEntry* newEntry = (Struct_1412010e0_newEntry*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
                 char* entryOut = (char*)newEntry;  // src: GUESS (medium)
                 if (newEntry) {
                     newEntry->vtbl = BSPathingLOSGrid_vftable;

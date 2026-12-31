@@ -79,14 +79,11 @@ static_assert(sizeof(Struct_1410b6990_blk) == 0x48, "Struct_1410b6990_blk layout
 extern "C" void bhkSerializable_Kill(void** self);  // 141082b90
 extern "C" char DAT_141a8e688[];
 extern "C" int DAT_143338968;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337a68;
 extern "C" int DAT_14333acc8;
 extern "C" char DAT_141864f78[];
 extern "C" char DAT_141a8e490[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -102,7 +99,6 @@ struct TagScope {
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_141a8e658[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_1410ed6c0(bhkRefObject* self, void* block /* src: GUESS (medium) new cinfo record */);
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
 namespace {
@@ -152,9 +148,7 @@ void** bhkBallSocketConstraintChain::CreateChainData(void* owner /* src: GUESS (
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsArray[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII tag set for the scope
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
         bhkRefObject_ctor(obj);
         obj[3] = 0;
@@ -186,9 +180,7 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
     bhkSerializable* cur = this->serializable;  // src: GUESS (high) existing cinfo at +0x18
     *created = cur == 0;
     if (!cur) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) scrap heap of the thread
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) scrap heap of the thread
         Struct_1410b6990_blk* blk = (Struct_1410b6990_blk*)heap->Allocate(0x48, 0x10);  // src: GUESS (medium) new record block
         Struct_1410b6990_ci* ci = (Struct_1410b6990_ci*)&blk->cinfo;  // src: GUESS (medium) cinfo pointer stored at +0x18
         int i = 0;  // src: GUESS (high) pivot copy index
@@ -259,9 +251,7 @@ void bhkBallSocketConstraintChain::ReleaseSerializable(char releaseFlag /* src: 
     if (releaseFlag && this->serializable) {
         ScrapObject1410b6b70* object = (ScrapObject1410b6b70*)((char*)this->serializable - 8);
         object->~ScrapObject1410b6b70();
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)object);
         this->serializable = 0;
     }
 }
@@ -304,9 +294,7 @@ struct AllocTagScope1410b6d10 {
 struct NewObject1410b6d10 {
     unsigned char unk00[0x20];
     static void* operator new(unsigned long long size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewObject1410b6d10() {

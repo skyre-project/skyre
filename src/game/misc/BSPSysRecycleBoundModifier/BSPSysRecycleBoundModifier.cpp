@@ -45,9 +45,6 @@ struct Struct_140fbf040_oldObj {
 static_assert(sizeof(Struct_140fbf040_oldObj) == 0xC, "Struct_140fbf040_oldObj layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(void* self);  // 140fbf270
 namespace {
 struct TagScope {
@@ -60,9 +57,7 @@ struct Obj50 {
     char pad[0x50];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -352,10 +347,8 @@ unsigned int BSPSysRecycleBoundModifier::CopyMembers_140fbefa0(BSPSysRecycleBoun
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::CreateObject() {
     SKD_FN(140fbf1d0);
     TagScope_140fbf1d0 tag(&tls_memContext, 0x42);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // 0x50-byte block is sized for BSPSysRecycleBoundModifier
-    BSPSysRecycleBoundModifier* allocation = static_cast<BSPSysRecycleBoundModifier*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false));  // src: GUESS (medium)
+    BSPSysRecycleBoundModifier* allocation = static_cast<BSPSysRecycleBoundModifier*>(MemoryManager::Instance().Allocate(0x50, 0, false));  // src: GUESS (medium)
     if (allocation)
         allocation = allocation->Construct();  // constructs the object in the 0x50-byte block (src: GUESS (low))
     return allocation;  // src: GUESS (low)
@@ -369,9 +362,7 @@ BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::Create() {
     unsigned* threadTag = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     // Temporarily tag the thread-local slot while the allocation runs; restored by TagScope_140fbf930.
     TagScope_140fbf930 scope(threadTag, 0x42);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSPSysRecycleBoundModifier* allocated = (BSPSysRecycleBoundModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    BSPSysRecycleBoundModifier* allocated = (BSPSysRecycleBoundModifier*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (allocated)
         allocated = allocated->Construct();  // src: GUESS (low)
     return allocated;  // src: GUESS (low)

@@ -16,8 +16,6 @@
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiGeometry_CopyMembers_Thunk();  // 140f1f360
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a4f418[];
 namespace {
 struct TagScope {
@@ -52,9 +50,7 @@ void* NiTriStrips::Clone(void* kCloning /* name src: FO4_PDB */) {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium) TLS tag slot
     TagScope tag(tagSlot);  // src: GUESS (low) RAII restore of the TLS tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTriStrips* mem = (NiTriStrips*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138ULL, 0u, false);  // src: GUESS (medium) allocation of 0x138 bytes
+    NiTriStrips* mem = (NiTriStrips*)MemoryManager::Instance().Allocate(0x138ULL, 0u, false);  // src: GUESS (medium) allocation of 0x138 bytes
     void** obj;  // src: GUESS (medium) constructed NiTriStrips
     if (mem) {
         obj = (void**)mem;
@@ -74,9 +70,7 @@ NiTriStrips* NiTriStrips::Create(unsigned short initFlags /* src: GUESS (low) */
     try {
         NiTriStripsData* strips;  // src: GUESS (high) -- NiTriStrips object, 0x88 bytes
         // one-time MM init guard
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        strips = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+        strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);
         if (strips)
             strips = strips->Construct_140f18a70(initFlags, initParam, ptrArg4, ptrArg5, shortArg6, shortArg7, ptrArg8, ptrArg9);
         this->Construct_140f1f420((NiSkinInstance*)strips);  // base ctor; src: GUESS (low)
@@ -95,7 +89,7 @@ NiTriStrips* NiTriStrips::Construct_140f19770(unsigned short vertexCount /* src:
     SKD_FN(140f19770);
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)unk_14369a810)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         NiTriStripsData* alloc = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte block
         if (alloc)
             alloc = alloc->Construct_140f18b00(vertexCount, point, normals, colors, texcoords, triangleCount, stripCount, stripLengths, stripLists);  // NiTriStripsData ctor in place
@@ -113,9 +107,7 @@ NiTriStrips* NiTriStrips::Construct_140f19770(unsigned short vertexCount /* src:
 NiTriStrips* NiTriStrips::Construct_140f19870(unsigned short vertexCount /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, short triangleCount /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, long long stripLengths /* src: GUESS (low) */, long long stripLists /* src: GUESS (low) */) {
     SKD_FN(140f19870);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiTriStripsData* mem = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+        NiTriStripsData* mem = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         // Base ctor runs even if the pool allocation returned null; only the data build is skipped.
         if (mem)
             mem = NiTriStripsData_ctor_18b90(mem, vertexCount, vertices, colors, triangleCount, stripCount, stripLengths, stripLists);
@@ -133,7 +125,7 @@ NiTriStrips* NiTriStrips::Construct_140f19960(unsigned short vertexCount /* src:
     SKD_FN(140f19960);
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)unk_14369a810)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         NiTriStripsData* object = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x88, 0, false);  // src: GUESS (low)
         if (object)
             object = object->Construct_140f18c20(vertexCount, point, normals, colors, texcoords, triangleCount, stripCount, stripLengths, stripLists);
@@ -151,9 +143,7 @@ NiTriStrips* NiTriStrips::Construct_140f19960(unsigned short vertexCount /* src:
 NiTriStrips* NiTriStrips::Construct_140f19a60(unsigned short numVertices /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, long long normals /* src: GUESS (low) */, short numTriangles /* src: GUESS (low) */, short numStrips /* src: GUESS (low) */, long long stripLengths /* src: GUESS (low) */, long long points /* src: GUESS (low) */) {
     SKD_FN(140f19a60);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiTriStripsData* strips = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+        NiTriStripsData* strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         if (strips)
             strips = NiTriStripsData_ctor_18ca0(strips, numVertices, vertices, normals, numTriangles, numStrips, stripLengths, points);
         this->Construct_140f1f420((NiSkinInstance*)strips);
@@ -170,9 +160,7 @@ NiTriStrips* NiTriStrips::Construct_140f19a60(unsigned short numVertices /* src:
 NiTriStrips* NiTriStrips::Create_140f19b50(unsigned short flags16 /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, int arg5 /* src: GUESS (low) */, short triangleCount /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, long long stripLengths /* src: GUESS (low) */, long long stripLists /* src: GUESS (low) */) {
     SKD_FN(140f19b50);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* obj /* src: GUESS (high) (raw allocation, passed to the constructor) */ = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+        void* obj /* src: GUESS (high) (raw allocation, passed to the constructor) */ = MemoryManager::Instance().Allocate(0x88, 0, 0);
         if (obj)
             obj = NiTriStripsData_ctor_18d20(obj, flags16, vertices, normals, arg5, triangleCount, stripCount, stripLengths, stripLists);
         this->Construct_140f1f420((NiSkinInstance*)obj);
@@ -188,10 +176,8 @@ NiTriStrips* NiTriStrips::Create_140f19b50(unsigned short flags16 /* src: GUESS 
 NiTriStrips* NiTriStrips::Create_140f19c50(unsigned short numPoints /* src: GUESS (low) */, NiPoint3* dataPtr /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, unsigned short triangleCount /* src: GUESS (low) */, void* stripLengths /* src: GUESS (low) */, void* stripLists /* src: GUESS (low) */) {
     SKD_FN(140f19c50);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         NiTriStripsData* strips;  // src: GUESS (medium)
-        strips = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+        strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);
         if (strips)
             strips = sub_140f18da0(strips, numPoints, dataPtr, stripCount, triangleCount, stripLengths, stripLists);
         this->Construct_140f1f420((NiSkinInstance*)strips);
@@ -236,10 +222,8 @@ NiTriStrips* NiTriStrips::CreateObject() {
     SKD_FN(140f194a0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)];  // src: GUESS (medium)
     TagScope_140f194a0 tag((int*)&base->memContext);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::GetThreadScrapHeap
-    NiTriStrips* triStrips = (NiTriStrips*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium)
+    NiTriStrips* triStrips = (NiTriStrips*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
     if (triStrips) {
         triStrips->Construct_140f1f450();
         (*(void**)triStrips) = NiTriStrips_vftable;

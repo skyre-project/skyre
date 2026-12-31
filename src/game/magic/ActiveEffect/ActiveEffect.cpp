@@ -325,8 +325,6 @@ struct ListNode {
 }
 // Opaque_1405bdc20_arrRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405bdc20_arrRef;
-namespace {
-}
 struct ScrapArray {
     void* pad0;
     uint16_t* data;
@@ -919,9 +917,7 @@ __int64 ActiveEffect::InRange() {
                     hitList->item = 0;
                 } else {
                     // Lazily create the list head on first use.
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    clib::BSSimpleList<ReferenceEffect*>* newList = (clib::BSSimpleList<ReferenceEffect*>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    clib::BSSimpleList<ReferenceEffect*>* newList = (clib::BSSimpleList<ReferenceEffect*>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     if (newList) {
                         newList->item = 0;
                         newList->next = 0;

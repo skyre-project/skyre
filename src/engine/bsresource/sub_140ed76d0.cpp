@@ -25,8 +25,7 @@ struct RealTagScope {
 
 extern "C" bool sub_140ed76d0(void* unused, s64* a, s64* b, char flag) {
     RealTagScope tag(8);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    long long block = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x400, 0x80, 1);  // src: GUESS (medium)
+    long long block = (long long)MemoryManager::Instance().Allocate(0x400, 0x80, 1);  // src: GUESS (medium)
     *a = block;
     *b = block;
     return block != 0;

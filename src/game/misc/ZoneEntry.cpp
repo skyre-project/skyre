@@ -60,10 +60,7 @@ extern "C" char DAT_141863ee8[];
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141863eb8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_141863ec8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void**);  // 1415a743c
 extern "C" char vtbl_141863ee8[];
 namespace {
@@ -76,9 +73,6 @@ static_assert(sizeof(Struct_1403f6f90_node) == 0x18, "Struct_1403f6f90_node layo
 }
 // Opaque_1403f6f90_next: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403f6f90_next;
-namespace {
-}
-
 // sub_1403f6d00  name: ZoneEntry::~ZoneEntry  // src: FO4_PDB (ZoneEntry::~ZoneEntry, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.843), agrees with candidate rank 1)
 // ZoneEntry dtor body: free linked list at +0x28 via vfunc0(node,1), reset vptr, return new vtable.
 void** ZoneEntry::Destruct() {
@@ -111,9 +105,7 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
     if (found)
         return found;  // src: GUESS (low)
     // one-time init of the allocator guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1403f6d60_alloc* alloc = (Struct_1403f6d60_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);  // src: GUESS (medium)
+    Struct_1403f6d60_alloc* alloc = (Struct_1403f6d60_alloc*)MemoryManager::Instance().Allocate(0x60, 0x10, true);  // src: GUESS (medium)
     Struct_1403f6d60_result* result = (Struct_1403f6d60_result*)alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->targetHandle = *key;

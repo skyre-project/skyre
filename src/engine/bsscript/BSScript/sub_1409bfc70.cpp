@@ -38,11 +38,8 @@ static_assert(sizeof(Struct_1409bfc70_map) == 0x28, "Struct_1409bfc70_map layout
 }
 typedef unsigned long long u64;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bca24[];
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" char* sub_1409bfc70(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned int entryCount /* src: GUESS (medium) */) {
     Struct_1409bfc70_map* map = (Struct_1409bfc70_map*)((Struct_1409bfc70_self*)self)->hashMap;  // embedded hash map at +8 of the owner (src: GUESS (low))
@@ -61,9 +58,7 @@ extern "C" char* sub_1409bfc70(clib::BSTScatterTable* self /* src: GUESS (medium
     self->sentinel = g_ObjectBindPolicy_DispatchEvent_data;
     self->free = capacity;
     self->good = capacity;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* defaultHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* defaultHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     map->defaultHeap = defaultHeap;
     Struct_1409bfc70_buckets* buckets;  // src: GUESS (medium)
     if (entryCount)

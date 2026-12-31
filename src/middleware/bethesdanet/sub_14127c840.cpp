@@ -39,15 +39,12 @@ static_assert(sizeof(Struct_14127c840_p) == 0x88, "Struct_14127c840_p layout");
 struct Rec;
 
 extern "C" char* DAT_1431e0138;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141ad1cd8[];
 extern "C" char DAT_141ad19c0[];
 extern "C" char DAT_141ad1940[];
 extern "C" char DAT_141ad18f0[];
 
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" unsigned char BSPlatform_ContentId_IsEmpty(void* p);  // 14125b030
 extern "C" unsigned long long BSPlatform_ContentId_ToNumber_AndRelease(void* p);  // 14125b260
@@ -103,9 +100,7 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
             RB(-0x78) = 0;
             result = lookupRec[1];
             if (result != 0xFFFFFFFFFFFFFFFFULL) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_14127c840_p* p = (Struct_14127c840_p*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+                Struct_14127c840_p* p = (Struct_14127c840_p*)MemoryManager::Instance().Allocate(0x88, 0, 0);
                 asyncRequest = (unsigned long long*)p;
                 if (p) {
                     BSAsyncRequestBase_ctor((void**)p, lookupRec);

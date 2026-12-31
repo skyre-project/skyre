@@ -17,7 +17,6 @@ struct Struct_1412a6360_aCallback {
 static_assert(sizeof(Struct_1412a6360_aCallback) == 0x40, "Struct_1412a6360_aCallback layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab690(void** a1, void* owner, char* source);  // 1412ab690
@@ -30,8 +29,6 @@ extern "C" void* sub_141310da0(void* out_res, void* ctx, unsigned long long para
 extern "C" char vtbl_141ad83f0[];
 extern "C" char vtbl_141ad8c20[];
 extern "C" void* DAT_1433516e0;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ResultObj {
@@ -102,10 +99,7 @@ extern "C" unsigned long long sub_1412a6360(void** owner /* src: GUESS (medium) 
 
         handle = res.handle;
         if (handle != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void* mem = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void* mem = MemoryManager::Instance().Allocate(0x88, 0, false);
             void** asyncRequest = nullptr;
             if (mem) {
                 asyncRequest = BSPlatform_BSAsyncRequest_ctor_ab690((void**)mem, &res, (char*)aCallback);

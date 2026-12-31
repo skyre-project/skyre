@@ -41,8 +41,6 @@ static_assert(sizeof(Struct_140a54850_self) == 0x28, "Struct_140a54850_self layo
 
 extern "C" void EmptyFunction_b1840(void*, void*);  // 1409b1840
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0: MemoryManager::Deallocate
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct ScopeGuard {
@@ -74,9 +72,7 @@ extern "C" __int64 sub_140a54850(Struct_140a54850_self* self /* src: GUESS (medi
             } while (remaining);
             entry = (Struct_140a54850_entry*)self->entries;
         }
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        result = ((__int64 (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entry, false);
+        result = ((__int64 (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), entry, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->lastFree = 0;

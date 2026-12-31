@@ -30,12 +30,9 @@ extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 struct MemoryManager;
 struct NiObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140edcbc0
 namespace {
 struct TagScope {
@@ -167,9 +164,7 @@ NiBSplineData* NiBSplineData::DeletingDtor(unsigned int deleteFlags /* src: GUES
 NiBSplineData* NiBSplineData::CreateObject() {
     SKD_FN(140f76df0);
     TagScope tag(0x3F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** p = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    void** p = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (p) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)p);
         p[0] = NiBSplineData_vftable;
@@ -187,9 +182,7 @@ NiBSplineData* NiBSplineData::CreateObject() {
 NiBSplineData* NiBSplineData::Create() {
     SKD_FN(140f776d0);
     TagScope_140f776d0 tag((int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768), 0x3F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBSplineData* allocated = (NiBSplineData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) (raw allocation returned by MemoryManager)
+    NiBSplineData* allocated = (NiBSplineData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation returned by MemoryManager)
     if (allocated) {
         void** obj = (void**)allocated;  // src: GUESS (medium) (object base, 8-byte slots)
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)((NiObject*)obj);

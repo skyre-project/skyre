@@ -73,10 +73,7 @@ static_assert(sizeof(Struct_1415f9ba0_record) == 0x30, "Struct_1415f9ba0_record 
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* __cdecl crt_memmove(void** dst, const void** src, size_t size);  // 1415a97f2
 extern "C" __int64 RemovePointerFromArray_e7470(char* self, void* item);  // 1415e7470
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long* std_vector_T_Emplace_reallocate_34660(long long* v, long long* pos, long long* val);  // 140134660
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141b5a2a8[];
 // Opaque_1415f9340_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415f9340_a2;
@@ -367,9 +364,7 @@ long long Sizing__mpSizer::SetSize(int value /* src: GUESS (medium) */) {
 char* Sizing__mpSizer::InsertSizeNode(unsigned int insertIndex /* src: GUESS (high) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, int keyA /* src: GUESS (low) */, int keyB /* src: GUESS (low) */, int keyC /* src: GUESS (low) */) {
     SKD_FN(1415f98a0);
     unsigned long long index = insertIndex;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1415f9ad0* node = (Struct_1415f9ad0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    Struct_1415f9ad0* node = (Struct_1415f9ad0*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     char* nodeOrNull = (char*)node;  // src: GUESS (medium)
     if (node) {
         node->unk00 = 0;
@@ -406,10 +401,8 @@ char* Sizing__mpSizer::InsertSizeNode(unsigned int insertIndex /* src: GUESS (hi
 // sub_1415f9ad0: lazy-init pool alloc of a 0x30 record, fill fields, append pointer to a1's vector (grow via sub_140134660 when full).
 char* Sizing__mpSizer::AddEntry(float valueX /* src: GUESS (low) */, float valueY /* src: GUESS (low) */, int kindA /* src: GUESS (low) */, int slotA /* src: GUESS (low) */, int slotB /* src: GUESS (low) */) {
     SKD_FN(1415f9ad0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // 0x30-byte pool record; fields are written at fixed offsets below
-    Struct_1415f9ad0* record = (Struct_1415f9ad0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    Struct_1415f9ad0* record = (Struct_1415f9ad0*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     if (record) {
         record->unk08 = slotA;
         record->unk10 = slotB;
@@ -436,9 +429,7 @@ char* Sizing__mpSizer::AddEntry(float valueX /* src: GUESS (low) */, float value
 // sub_1415f9ba0: allocate 0x30-byte record, initialise from args, append pointer to list at a1+0x60 (grow via sub_140134660 when full)
 long long Sizing__mpSizer::AddRecord(char* src /* src: GUESS (low) */, int tag /* src: GUESS (low) */, int extraId /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1415f9ba0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1415f9ba0_record* record = (Struct_1415f9ba0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    Struct_1415f9ba0_record* record = (Struct_1415f9ba0_record*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     long long recordValue = (long long)record;  // src: GUESS (low)
     long long ret = (long long)record;  // src: GUESS (low)
     // record layout: +0 src ptr, +8 extraId, +0xC tag, +0x10 flags, +0x14 copy of src+0xC, +0x28 owner this

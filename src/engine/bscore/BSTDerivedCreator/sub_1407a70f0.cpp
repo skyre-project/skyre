@@ -5,12 +5,9 @@
 #include "types/MovementMessageMovementTypeChange.h"
 #include "types/MemoryManager.h"
 struct Opaque_1407a70f0_unusedArg;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* vtbl_1419310a0[];
 
 namespace {
@@ -25,9 +22,7 @@ __forceinline void InitBlock(char* b) {  // 5 qwords, a dword, 3 x FLT_MAX
 }
 
 extern "C" MovementMessageMovementTypeChange* sub_1407a70f0(Opaque_1407a70f0_unusedArg* /*creator*/) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementMessageMovementTypeChange* p = (MovementMessageMovementTypeChange*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    MovementMessageMovementTypeChange* p = (MovementMessageMovementTypeChange*)MemoryManager::Instance().Allocate(0x90, 0, false);
     if (!p)
         return p;
     p->_refCount = 0;

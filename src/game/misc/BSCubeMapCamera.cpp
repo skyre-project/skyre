@@ -13,7 +13,6 @@
 #include "types/NiNode.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" NiCamera* NiCamera_ctor(char* self);  // 140eef9a0
@@ -22,8 +21,6 @@ extern "C" void** BSShaderAccumulator_ctor(void** p, unsigned long long param_2,
 extern "C" char vtbl_141b49000[];
 extern "C" float DAT_1417f6ba4;
 extern "C" float DAT_141b5be28;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {
@@ -35,9 +32,7 @@ struct Node180 : RefObj {
     char pad[0x180 - sizeof(RefObj)];
 
     static __forceinline void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 
@@ -50,9 +45,7 @@ struct Cam188 : RefObj {
     char pad[0x188 - sizeof(RefObj)];
 
     static __forceinline void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 

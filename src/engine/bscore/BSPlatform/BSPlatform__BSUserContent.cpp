@@ -1,5 +1,6 @@
 // BSPlatform__BSUserContent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPlatform__BSUserContent.h
+#include "types/MemoryManager.h"
 #include "types/BSPlatform__BSUserContent.h"
 #include "bnet_mods.h"
 #include <new>
@@ -263,15 +264,11 @@ extern "C" unsigned char sub_1405895f0(void* self);
 extern "C" long long MissingContent_DownloadNext(void);  // 140598e00
 extern "C" void BSPlatform_NotifyCreationsAllDownloaded(void);  // 14059b480
 extern "C" int* GetInstalledContentVersion(void* a1, void* out, void* rec);  // 140a68d70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* mm, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* mm, void* once);  // 140cde810
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" bool IsVersionOlder(void* a, void* b);  // 140ce8230
 extern "C" Struct_140599c40_node* DAT_143210eb8;
 extern "C" char* DAT_1421a36f8;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 // memory manager init state
 namespace {
 __forceinline void CopyString(Struct_140599c40_string* dst, const Struct_140599c40_string* src) {
@@ -282,9 +279,7 @@ __forceinline void CopyString(Struct_140599c40_string* dst, const Struct_140599c
 
 __forceinline void AppendRecord(const Struct_140599c40_rec* rec) {
     Struct_140599c40_node* tail = g_MissingContent_CancelAndClear_pNode;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit((MemoryManager*)MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
-    Struct_140599c40_node* node = (Struct_140599c40_node*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    Struct_140599c40_node* node = (Struct_140599c40_node*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (node) {
         BSPlatform_ContentId_ContentId_Copy(node, rec);
         node->next = nullptr;

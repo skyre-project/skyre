@@ -64,8 +64,6 @@ struct MemoryManager;
 
 extern "C" void* DAT_1431dfb70;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
@@ -85,10 +83,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }

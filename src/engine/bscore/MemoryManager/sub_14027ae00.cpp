@@ -24,8 +24,6 @@ struct Map {
 }
 extern "C" {
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern int DAT_14369ac98;  // its init state (2 = ready)
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -34,10 +32,6 @@ void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, si
 void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);
 }
 
-static __forceinline void InitMemoryManager() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-}
 
 // an empty slot, searched backwards from the last one taken
 static __forceinline Entry* GetNewEntry(Map* table, Entry* entries) {
@@ -62,8 +56,7 @@ extern "C" void sub_14027ae00(Map* self) {
     Entry* oldEntries = (Entry*)self->entries;
     const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
 
-    InitMemoryManager();
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCapacity, 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * newCapacity, 0, false);
 
     self->entries = newEntries;
     self->cap = newCapacity;
@@ -115,7 +108,6 @@ extern "C" void sub_14027ae00(Map* self) {
             }
             ++old;
         }
-        InitMemoryManager();
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

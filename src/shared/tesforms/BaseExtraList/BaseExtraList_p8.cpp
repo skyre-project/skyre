@@ -346,9 +346,7 @@ long long BaseExtraList::SetFromAlias(TESQuest* alias /* src: GUESS (medium) */,
     long long result = (long long)found;  // src: GUESS (high)
     if (alias) {
         if (!found) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ExtraFromAlias* newEntry = (ExtraFromAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+            ExtraFromAlias* newEntry = (ExtraFromAlias*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             extra = (ExtraFromAlias*)newEntry;
             if (newEntry) {
                 newEntry->next = 0;

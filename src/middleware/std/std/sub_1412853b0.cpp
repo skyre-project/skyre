@@ -4,15 +4,11 @@
 #include "types/_Ref_count_resource.h"
 #include "global_names.h"  // global names
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1412853b0(_Ref_count_resource* resource /* src: GUESS (medium) */) {
     void* p = resource->resource;
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     } catch (...) {
         throw;
     }

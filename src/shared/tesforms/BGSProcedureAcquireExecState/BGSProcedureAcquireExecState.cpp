@@ -47,10 +47,7 @@ extern "C" char DAT_1418c5d70[];
 extern "C" char DAT_1418c5de0[];
 extern "C" char DAT_1418c5e50[];
 extern "C" int DAT_14219e55c;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* PackageTarget_ctor(char* a);  // 1404a5820
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 typedef unsigned long long u64;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
@@ -98,9 +95,7 @@ BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::Construct() {
     packageDataRef->vtbl = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
     *(void**)&this->unk30 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
     this->targetWrapperPointer = nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_14045e110_allocated* allocated = (Opaque_14045e110_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Opaque_14045e110_allocated* allocated = (Opaque_14045e110_allocated*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     char* initResult = 0;  // src: GUESS (medium)
     if (allocated)
         initResult = PackageTarget_ctor((char*)allocated);

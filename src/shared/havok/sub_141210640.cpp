@@ -32,7 +32,6 @@ static_assert(sizeof(Struct_141210640_self) == 0x38, "Struct_141210640_self layo
 }
 
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
@@ -63,8 +62,6 @@ extern "C" float DAT_1433378e4;
 extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" int DAT_143337960;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -125,10 +122,7 @@ struct BoxShape {
     uint32_t f24;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void* p) noexcept {
         hkContainerHeapAllocator_Allocator_bufFree(&MemoryManager_Instance_cbuffer, p, 0);
@@ -156,10 +150,7 @@ struct SimpleShapePhantom {
     uint8_t pad29[7];
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void* p) noexcept {
         hkContainerHeapAllocator_Allocator_bufFree(&MemoryManager_Instance_cbuffer, p, 0);

@@ -95,8 +95,6 @@ extern "C" float DAT_14324430c;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float BGSWorldLocation_GetDistanceSquared(void* self, void* pos2);  // 1402a0ef0
@@ -108,8 +106,6 @@ extern "C" RefObj* DetectionState_ctor(void* mem);  // 1407c6510
 extern "C" void DetectionState_SetState(RefObj* self, unsigned int detection, unsigned char a3, unsigned char hasPos0, int a5, float* pos0, NiPoint3* pos1);  // 1407c6600
 extern "C" void DetectionState_Reset(RefObj* self);  // 1407c66b0
 extern "C" void sub_1407c6760(RefObj* self, RefObj* src);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void ScrapHeap_SetKeepPages(char* a);  // 140cdfe00
 extern "C" void ScrapHeap_ClearKeepPages(char* a);  // 140cdfe10
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -124,10 +120,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
     unsigned int oldTag = tlsBase->memContext;
     tlsBase->memContext = 0x73;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap* scrap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* scrap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     ScrapHeap_SetKeepPages((char*)scrap);
 
     long long startTime = BSPrecisionTimer_GetTimer();
@@ -278,10 +271,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                     ReleaseRef(((RefObj**)self->freeStates.data)[self->freeStates.size - 1]);
                     --self->freeStates.size;
                 } else {
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    }
-                    DetectionState* mem = (DetectionState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+                    DetectionState* mem = (DetectionState*)MemoryManager::Instance().Allocate(0x48, 0, false);
                     RefObj* w = mem ? DetectionState_ctor(mem) : nullptr;
                     if (w) {
                         _InterlockedIncrement(&w->refCount);
@@ -372,10 +362,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
         tlsIdx = _tls_index;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap* scrapEnd = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* scrapEnd = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     ScrapHeap_ClearKeepPages((char*)scrapEnd);
 
     ModuleTlsBlock* tlsBaseEnd = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];

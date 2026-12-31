@@ -19,9 +19,6 @@
 // Opaque_141570750_updateData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570750_updateData;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSNiNode_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 141005030
 extern "C" BSOrderedNode* BSOrderedNode_ctor_70530(void* self);  // 141570530
 namespace {
@@ -34,9 +31,7 @@ struct TagScope {
 struct BSSubIndexTriShape {
     char pad[0x140];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline BSSubIndexTriShape() {
@@ -69,8 +64,7 @@ struct TagScope_141570910 {
 struct OrderedNode {
     char d[0x140];
     void* operator new(size_t n /* src: GUESS (high) */) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     void operator delete(void*) {}
     OrderedNode() {}

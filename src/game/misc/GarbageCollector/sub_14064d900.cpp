@@ -5,8 +5,6 @@
 #include <intrin.h>
 
 extern "C" char DAT_14190efa0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" GarbageCollector* DAT_14219e5d0;
 extern "C" void (*DAT_143230360)();
@@ -21,7 +19,6 @@ extern "C" void (*DAT_143230390)();
 struct MemoryManager;
 extern "C" void (*DAT_143230398)();
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void GarbageCollector_PopLastRef();  // 14064f3d0
 extern "C" void GarbageCollector_PopBack();  // 14064f500
 extern "C" void GarbageCollector_ReleaseLastQueuedEntry();  // 14064f600
@@ -55,9 +52,7 @@ extern "C" GarbageCollector* sub_14064d900(GarbageCollector* self /* src: GUESS 
         g_pGarbageCollector = 0;
     *(char**)self = GarbageCollector_vftable;
     TagScope ts;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    GarbageCollector* block = (GarbageCollector*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xe8, 0, false);  // src: GUESS (medium)
+    GarbageCollector* block = (GarbageCollector*)MemoryManager::Instance().Allocate(0xe8, 0, false);  // src: GUESS (medium)
     if (block)
         handle = block->Construct();
     *(void**)&self->garbageCollection = handle;

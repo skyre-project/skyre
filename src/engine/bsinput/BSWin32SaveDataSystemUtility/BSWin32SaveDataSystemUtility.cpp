@@ -89,12 +89,9 @@ struct BSFile;
 extern "C" __declspec(dllimport) int _access(const char* path, int mode);
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, u32 want);  // 14019ebc0
 extern "C" void BSString_Assign_30430(void* self, const char* src, u32 want);  // 140630430
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSSaveDataRequest_Ctor(char* a, char* b, char* c, char* d);  // 14159b3b0
 extern "C" void* vtbl_141b521a0[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ScopedEntry {
@@ -111,10 +108,7 @@ struct Win32FileObj {
     char pad[0xbe8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

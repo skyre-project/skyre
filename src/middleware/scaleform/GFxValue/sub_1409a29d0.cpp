@@ -40,8 +40,6 @@ struct Struct_1409a29d0_a3 {
 static_assert(sizeof(Struct_1409a29d0_a3) == 0x18, "Struct_1409a29d0_a3 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -60,9 +58,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }

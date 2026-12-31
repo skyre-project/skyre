@@ -45,8 +45,6 @@ struct Struct_1401f96b0_newNode {
 };
 static_assert(sizeof(Struct_1401f96b0_newNode) == 0x30, "Struct_1401f96b0_newNode layout");
 }
-namespace {
-}
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned int TESObjectCELL_GetGroupBlockKey(TESObjectCELL* cell);  // 1402b9650
 struct Actor;
@@ -55,15 +53,12 @@ struct TESForm;
 struct TESObjectCELL;
 struct TESObjectREFR;
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(TESObjectREFR* a);  // 1402e4b10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" long long BGSConstructFormsMap_AddForm(void* obj, TESForm* form, int a4, int a5);  // 1401f8d60
 extern "C" char BSTHashMap_Insert_fcc60(void* self, void* key, void* out1, void* out2);  // 1401fcc60
 extern "C" unsigned int BGSConstructCellsMap_AddCellForm_f9210(void* obj, TESForm* form, Actor* a3, unsigned int a4, unsigned int a5);  // 1401f9210
 extern "C" char DAT_142079200[];
 extern "C" char DAT_1420791f8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1401f96b0  name: BGSConstructCellBlocksMap::AddCellForm  // src: LE_MAP (?AddCellForm@BGSConstructCellBlocksMap@@QAEXPAVTESObjectCELL@@PAVTESForm@@II@Z, best candidate within its source file (tools: small pool), confidence: medium: score 12.2, 2.5 above the next one)
 // sub_1401f96b0: cached-lookup dispatcher (virtual getter, lazy 0x38 alloc, hash-bucket find / 0x30 node create).
@@ -106,9 +101,7 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
         entry = (char*)node->cellsMap;
     } else {
     LABEL_16:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1401f96b0_newNode* newNode = (Struct_1401f96b0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) MemoryManager alloc
+        Struct_1401f96b0_newNode* newNode = (Struct_1401f96b0_newNode*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) MemoryManager alloc
         hashValue = (unsigned long long)newNode;
         entry = (char*)newNode;
         if (newNode) {

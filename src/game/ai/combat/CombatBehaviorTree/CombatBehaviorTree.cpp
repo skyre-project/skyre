@@ -226,9 +226,7 @@ struct CondNode {
     char pad39[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -400,9 +398,7 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* name /* src: G
     char nameBuf[272];  // src: GUESS (high) formatted name buffer
     *(void**)condData = (void*)RollRandomChance;
     _mm_storeu_si128((__m128i*)&((Struct_140880fb0_condData*)condData)->sourcePair[0], _mm_loadu_si128((const __m128i*)src));
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (high)
+    char* alloc = (char*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (high)
     node = (Struct_140880fb0_node*)alloc;
     result = (CombatBehaviorTree*)alloc;
     if (alloc) {
@@ -436,9 +432,7 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* nodeId /* src:
     fixedName = (__int64)this;
     *(void**)callbackBlock = (void*)RollRandomChance;
     _mm_storeu_si128((__m128i*)&((Struct_140880fb0_condData*)callbackBlock)->sourcePair[0], _mm_loadu_si128((const __m128i*)callbackData));
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    node = (Struct_1408810e0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+    node = (Struct_1408810e0_node*)MemoryManager::Instance().Allocate(0x48, 0, 0);
     fixedName = (__int64)node;
     if (node) {
         ((char* (*)(char* a))CombatBehaviorTreeNode_ctor)((char*)node);
@@ -489,9 +483,7 @@ CombatBehaviorTreeLinkNode* CombatBehaviorTree::CreateLink(const char* apLinkNam
     SKD_FN(1408740f0);
     Tmp guard;  // src: GUESS (medium)
     guard.ownsName = 0;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** node = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    void** node = (void**)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (node) {
         char** nameStr = (char**)((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(&guard.nameSlot, apLinkName);  // src: GUESS (medium)
         guard.ownsName = 1;

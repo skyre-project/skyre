@@ -300,7 +300,6 @@ extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* table, void* nod
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(long long* self);  // 1404ea080
 extern "C" NavSearchNodePage* PagePool_Allocate(char* self);  // 1404ea810
 extern "C" void AStarSearch_GetPathToNode(void*, char* node, char* out20, char* out18);  // 1404efcf0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" void BSPathingLocation_ctor_b6600(char* self, void* arg);  // 1411b6600
@@ -310,16 +309,12 @@ extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70
 extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* self, void** losMapOut);  // 141200650
 extern "C" char* BSPathingLOSMap_ctor(char* self, unsigned int* a2, float value);  // 141202bd0
 extern "C" float DAT_141824804;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Obj78 {
     char data[0x78];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, size_t s) noexcept {
         operator_delete_sized(p, s);

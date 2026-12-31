@@ -12,10 +12,7 @@ struct MemoryManager;
 struct NiLight;
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4af98[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiLight* NiLight_ctor(NiLight* self);  // 140eed140
 namespace {
 struct TagScope {
@@ -31,9 +28,7 @@ struct TagScope {
 struct NiDirectionalLightDummy {
     char pad[0x158];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline NiDirectionalLightDummy() {
@@ -131,9 +126,7 @@ unsigned int NiDirectionalLight::CopyMembers_140f04400(void* dst, NiCloningProce
 NiLight* NiDirectionalLight::CreateObject() {
     SKD_FN(140f044a0);
     TagScope_140f044a0 g(&tls_memContext, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiDirectionalLight* light = (NiDirectionalLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);  // src: GUESS (medium)
+    NiDirectionalLight* light = (NiDirectionalLight*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (medium)
     if (light) {
         // Offsets 0x140+ lie past the NiLight base (NiDirectionalLight fields), so they stay raw.
         light->Construct();

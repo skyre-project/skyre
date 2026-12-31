@@ -138,9 +138,6 @@ static_assert(sizeof(Struct_141058fb0_referencedObject) == 0x158, "Struct_141058
 }
 
 namespace {
-}
-
-namespace {
 // Struct_14105c530_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c530_subobj {
     unsigned char _pad_0[0x10];
@@ -263,9 +260,6 @@ struct Struct_1410589b0_helper {
     void* vfn;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410589b0_helper) == 0x438, "Struct_1410589b0_helper layout");
-}
-
-namespace {
 }
 
 namespace {
@@ -654,9 +648,6 @@ struct TagScope_141056de0 {
     ~TagScope_141056de0() { *slot = old; }
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 // Struct_14105a3e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105a3e0_entry {
@@ -1662,9 +1653,7 @@ unsigned int bhkRigidBody::CalculateTotalCenterOfMass(long long self /* src: GUE
 bhkRigidBody* bhkRigidBody::CreateObject() {
     SKD_FN(141056de0);
     TagScope_141056de0 tag;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkRigidBody* allocation = (bhkRigidBody*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40ULL, 0u, false);  // src: GUESS (medium)
+    bhkRigidBody* allocation = (bhkRigidBody*)MemoryManager::Instance().Allocate(0x40ULL, 0u, false);  // src: GUESS (medium)
     if (allocation)
         allocation = allocation->Construct_14105c530();  // src: GUESS (low)
     return allocation;  // src: GUESS (low)

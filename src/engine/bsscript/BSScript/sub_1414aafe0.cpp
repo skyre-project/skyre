@@ -25,16 +25,12 @@ static_assert(sizeof(Struct_1414aafe0_list) == 0x3C, "Struct_1414aafe0_list layo
 }
 typedef unsigned long long u64;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d65e4[];
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct ScrapHeap;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
@@ -60,8 +56,7 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
     ScrapHeap* heap;  // src: GUESS (medium) heap returned by sub_140cdd7e0
     u64 found;  // src: GUESS (low) return value
     if (!table) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         fresh = heap->Allocate(0x38, 8);
         table = fresh;
         if (fresh) {
@@ -74,8 +69,7 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
             *(u64*)&((Struct_1414aafe0_table*)table)->capacity = 0;
             ((Struct_1414aafe0_table*)table)->unk14 = 0;
             table[3] = (u64)g_BSScriptHashTable_FindOrInsert_data;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            table[4] = (u64)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+            table[4] = (u64)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
             table[5] = 0;
         } else {
             table = nullptr;
@@ -102,8 +96,7 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
 LABEL_18:
     list = (u64*)container->stringTable;
     if (!list) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        list = (u64*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        list = (u64*)MemoryManager::Instance().Allocate(0x40, 0, false);
         hashOut = list;
         if (list) {
             MemoryManager_GetThreadScrapHeap_e3f00(list);

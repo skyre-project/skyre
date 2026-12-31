@@ -63,10 +63,7 @@ struct Struct_1410c2af0_poseEntry {
 static_assert(sizeof(Struct_1410c2af0_poseEntry) == 0x18, "Struct_1410c2af0_poseEntry layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -79,10 +76,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct TagScope {
@@ -393,9 +387,7 @@ bhkPoseArray* bhkPoseArray::Create() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (high) (index into TLS slot table)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) (per-thread data block)
     TagScope_1410c2c30 tagGuard((unsigned*)&tlsBlock->memContext, 0x3d);  // src: GUESS (medium) (restores previous tag on exit)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkPoseArray* pose = (bhkPoseArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
+    bhkPoseArray* pose = (bhkPoseArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)
     if (pose) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(pose);  // src: GUESS (low)
         (*(const bhkPoseArray_vtbl**)(pose)) = (const bhkPoseArray_vtbl*)bhkPoseArray_vftable;
@@ -416,8 +408,7 @@ bhkPoseArray* bhkPoseArray::Create() {
 bhkPoseArray* bhkPoseArray::Create_1410c3310() {
     SKD_FN(1410c3310);
     TagScope_1410c3310 g(0x3d);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkPoseArray* obj = (bhkPoseArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    bhkPoseArray* obj = (bhkPoseArray*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (obj) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
         (*(void**)obj) = bhkPoseArray_vftable;

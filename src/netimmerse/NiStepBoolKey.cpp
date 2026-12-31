@@ -7,9 +7,6 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);
 extern "C" __int64 NiBoolKey_GenInterpDefault(float a1, __int64 a2, unsigned int a3, unsigned int a4, unsigned char a5);
 extern "C" char* ReturnArgument_920e0(char* a);
@@ -24,9 +21,7 @@ struct Elem8 {
     Elem8() { ReturnArgument_920e0((char*)this); }
     ~Elem8() { EmptyFunction_920f0(this); }
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         operator_delete_array_sized((__int64)p);

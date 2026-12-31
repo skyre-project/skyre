@@ -84,11 +84,8 @@ extern "C" unsigned long long DAT_143204678;
 struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void** BSLimbIKModifierCastInfo_ctor(void** a);  // 140baf0c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418eab48[];
 extern "C" char DAT_1418e9d60[];
 extern "C" DWORD DAT_14325a844;
@@ -117,9 +114,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
     __m128* inMin /* src: GUESS (medium) */ = (__m128*)inMin__p;
     __m128* inMax /* src: GUESS (medium) */ = (__m128*)inMax__p;
     bool result = false;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLimbIKModifierUtilityCastInfo* allocated = (BSLimbIKModifierUtilityCastInfo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high)
+    BSLimbIKModifierUtilityCastInfo* allocated = (BSLimbIKModifierUtilityCastInfo*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
     BSLimbIKModifierUtilityCastInfo* handle = allocated;  // src: GUESS (medium)
     BSLimbIKModifierUtilityCastInfo* handleSlot = allocated;  // src: GUESS (low)
     if (allocated) {

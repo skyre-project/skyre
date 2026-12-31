@@ -153,12 +153,9 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
 extern "C" void Actor_GetLevel(Actor* a);  // 1406797a0
 extern "C" bool MagicUtilities_CanBeReanimated(Actor* p);  // 1405d5800
 extern "C" bool ActiveEffectFactory_CheckTargetLevelMagnitude(int, MagicTargetRefHandle* p);  // 1405ba950
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
 extern "C" char DAT_1418fa1a8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -396,9 +393,7 @@ ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: G
     int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot);  // src: GUESS (medium)
     // lazy one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ReanimateEffect* reanimateEffect = (ReanimateEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (high)
+    ReanimateEffect* reanimateEffect = (ReanimateEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (high)
     if (reanimateEffect) {
         // CommandEffect base constructor runs on the fresh allocation
         reanimateEffect->Construct(caster, spell, (long long)effectItem);  // src: GUESS (low)

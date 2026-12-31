@@ -16,8 +16,6 @@ static_assert(sizeof(Struct_1402d11b0_self) == 0x8, "Struct_1402d11b0_self layou
 }
 
 extern "C" void EmptyFunction_d49c0(void*, void*);  // 1402d49c0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1402d11b0(clib::BSTScatterTableBody* self) {
     try {
@@ -37,9 +35,7 @@ extern "C" void sub_1402d11b0(clib::BSTScatterTableBody* self) {
                 } while (remaining);
                 entries = (int*)self->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(long long*)((Struct_1402d11b0_self*)self)->unk04 = 0;
             self->entries = 0;
             self->good = 0;

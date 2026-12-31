@@ -62,11 +62,8 @@ static_assert(sizeof(Struct_140f002d0_entry) == 0x18, "Struct_140f002d0_entry la
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a4ab00[];
 extern "C" char DAT_1420cf08c[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void NiCloningProcess_AddCloneMapping_Thunk_0a8f0();  // 140f0a8f0
 namespace {
@@ -132,9 +129,7 @@ NiDefaultAVObjectPalette* NiDefaultAVObjectPalette::CreateClone(void* cloning /*
     SKD_FN(140eff690);
     TagScope tag(g_tls_index);
     NiDefaultAVObjectPalette* palette;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    palette = (NiDefaultAVObjectPalette*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (low)
+    palette = (NiDefaultAVObjectPalette*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (low)
     if (palette) {
         NiObject_ctor(palette);  // src: GUESS (low)
         // vtable pointer lives at offset 0 of the palette
@@ -151,9 +146,7 @@ NiDefaultAVObjectPalette* NiDefaultAVObjectPalette::CreateClone(void* cloning /*
         palette->paletteMap.free = slotCount;
         palette->paletteMap.good = slotCount;
         palette->paletteMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiAVObjectPaletteEntry* slotArray = (NiAVObjectPaletteEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * slotCount, 0, 0);  // src: GUESS (medium)
+        NiAVObjectPaletteEntry* slotArray = (NiAVObjectPaletteEntry*)MemoryManager::Instance().Allocate(0x18ULL * slotCount, 0, 0);  // src: GUESS (medium)
         palette->paletteMap.entries = slotArray;
         if (slotArray) {
             int remaining = palette->paletteMap.capacity;  // src: GUESS (medium)

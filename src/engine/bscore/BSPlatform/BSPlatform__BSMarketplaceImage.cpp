@@ -29,7 +29,6 @@ struct Struct_1412ea910_chunk {
 static_assert(sizeof(Struct_1412ea910_chunk) == 0x20, "Struct_1412ea910_chunk layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void* req);  // 1412b1fc0
@@ -43,8 +42,6 @@ extern "C" void* vtbl_141ad47d8[];
 extern "C" char str_141ae3f60[];
 extern "C" void* vtbl_141ae4020[];
 extern "C" char DAT_141b58020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct StdFunc {
@@ -141,10 +138,7 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
         req.f28 = 1;
         req.f30 = 2;
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Struct_1412ea910_chunk* chunk = (Struct_1412ea910_chunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) 32-byte buffer descriptor
+        Struct_1412ea910_chunk* chunk = (Struct_1412ea910_chunk*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 32-byte buffer descriptor
         if (chunk) {
             uint64_t cap = sub_1412b71a0();  // src: GUESS (low) capacity value
             chunk->buffer = payload;

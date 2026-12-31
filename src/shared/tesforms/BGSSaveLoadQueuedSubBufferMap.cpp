@@ -43,8 +43,6 @@ static_assert(sizeof(Struct_140638900_slotRecord) == 0x30, "Struct_140638900_slo
 // Opaque_140638900_livePtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140638900_livePtr;
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct TESForm;
 namespace {
 struct Map;
@@ -155,9 +153,7 @@ void BGSSaveLoadQueuedSubBufferMap::Destruct_140638900() {
                     --entryCount;
                     if (*entryCursor) {
                         Opaque_140638900_livePtr* livePtr = (Opaque_140638900_livePtr*)RECORD_OF(HashTableSlot, next, entryCursor)->value;  // src: GUESS (medium) pointer to release
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(livePtr, false);
+                        MemoryManager::Instance().Deallocate(livePtr, false);
                         *entryCursor = 0;
                     }
                     entryCursor += 3;
@@ -256,9 +252,7 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(unsigned long long key 
                     next->next = 0;
                 }
                 ++*(int*)bucket;  // bucket entry count
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)val, false);
+                MemoryManager::Instance().Deallocate((void*)val, false);
             }
         }
     LABEL_19:

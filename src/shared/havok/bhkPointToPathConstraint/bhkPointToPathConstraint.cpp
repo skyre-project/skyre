@@ -28,12 +28,9 @@ struct Struct_141103cd0_blockBase {
 static_assert(sizeof(Struct_141103cd0_blockBase) == 0x28, "Struct_141103cd0_blockBase layout");
 }
 extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, void* obj, void* arg);  // 141091ca0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141864f78[];
 extern "C" int DAT_143337a68;
@@ -47,7 +44,6 @@ struct TagScope {
 }
 typedef unsigned long long u64;
 extern "C" char DAT_141a93200[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 namespace {
 struct TagScope_141103cd0 {
@@ -99,9 +95,7 @@ void* bhkPointToPathConstraint::CreateAndAttachChild(void* arg /* src: GUESS (lo
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x32);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* alloc = (bhkConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ull, 0u, false);  // src: GUESS (medium)
+    bhkConstraint* alloc = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);  // src: GUESS (medium)
     bhkConstraint* obj = alloc;  // src: GUESS (medium) [retyped obj -> bhkConstraint: GUESS (confidence: medium), read off the code]
     if (alloc) {
         alloc->Construct();
@@ -128,9 +122,7 @@ long long bhkPointToPathConstraint::GetOrCreateSerializable(bool* wasNull /* src
     u64 serialBits = (u64)this->serializable;  // src: GUESS (medium)
     *wasNull = (serialBits == 0);
     if (serialBits == 0) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* block = heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         u64 blockBase = (u64)block;  // src: GUESS (medium)
         ((Struct_141103cd0_blockBase*)blockBase)->unk08 = 0;
@@ -159,9 +151,7 @@ void bhkPointToPathConstraint::ReleaseSerializable(char release /* src: GUESS (m
             // object header sits 8 bytes before the serializable pointer
             char* block = serializableObj - 8;  // src: GUESS (medium)
             ((PolymorphicObject*)block)->DeletingDtor(0);
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high) ScrapHeap from MemoryManager::GetThreadScrapHeap
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high) ScrapHeap from MemoryManager::GetThreadScrapHeap
             heap->Deallocate((u64)block);
             this->serializable = nullptr;
         }
@@ -198,9 +188,7 @@ bhkPointToPathConstraint* bhkPointToPathConstraint::Create_141103b00() {
     SKD_FN(141103b00);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
     TagScope_141103b00 tag((unsigned*)&tlsBlock->memContext, 0x32);  // src: GUESS (medium) (scoped allocation tag)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkPointToPathConstraint* obj = (bhkPointToPathConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkPointToPathConstraint* obj = (bhkPointToPathConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
         obj->serializable = 0;

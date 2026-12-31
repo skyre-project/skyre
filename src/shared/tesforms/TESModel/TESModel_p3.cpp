@@ -9,8 +9,6 @@
 #include "global_names.h"  // global names
 extern "C" char vtbl_1417faf50[];
 extern "C" char vtbl_1417df548[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsigned long long, void (*)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 extern "C" void dtor_1401ec230(void*);
@@ -52,16 +50,14 @@ struct E8m {
     __forceinline E8m() { v = 0; }
     ~E8m() {}
     static void* operator new[](size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
 };
 // raw 4-byte block from the MemoryManager
 struct W4 {
     unsigned v;
     static void* operator new[](size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
 };
 }
@@ -85,8 +81,7 @@ void TESModel::Destruct() {
         this->textures = 0;
         this->numTextures = 0;
         void* blk = this->addons;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(blk, 0);
+        MemoryManager::Instance().Deallocate(blk, 0);
         this->addons = 0;
         *((char*)&this->numAddons) = 0;
     }
@@ -164,8 +159,7 @@ long long TESModel::LoadModelChildDataChunkIntoArrays(void* entries__p, unsigned
             }
             oldValueCount = valueCount->valueCount;
             Opaque_1401eaf50_oldValueBlock* oldValueBlock = (Opaque_1401eaf50_oldValueBlock*)*valueBlock;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldValueBlock, 0);
+            MemoryManager::Instance().Deallocate(oldValueBlock, 0);
             *valueBlock = grownValues;
         }
     }

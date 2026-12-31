@@ -89,9 +89,6 @@ typedef unsigned long long u64;
 struct ScrapArray;
 extern "C" char DAT_141abc9f0[];
 extern "C" char DAT_141abc950[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 typedef uint64_t u64;
@@ -109,9 +106,7 @@ namespace {
 
 struct ScrapHeapAlloc {
     static __forceinline void* alloc(size_t sz /* src: GUESS (high) */) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         return heap->Allocate(sz, 8);
     }
 };
@@ -172,9 +167,7 @@ void** TrianglePathWaterAndLedgeSplitter::Destruct() {
         char* elem = ((char**)this->generators)[(u64)firstIdx];  // src: GUESS (medium)
         ((PolymorphicObject*)elem)->DeletingDtor(0);
         u64 firstData = this->generators;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         heap->Deallocate(((u64*)firstData)[(u64)firstIdx]);
     }
     // second array (count at +0x40, data at +0x30): same release pattern
@@ -182,9 +175,7 @@ void** TrianglePathWaterAndLedgeSplitter::Destruct() {
         char* elem = ((char**)this->validators)[(u64)secondIdx];  // src: GUESS (medium)
         ((PolymorphicObject*)elem)->DeletingDtor(0);
         u64 secondData = this->validators;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         heap->Deallocate(((u64*)secondData)[(u64)secondIdx]);
     }
     // free each array's storage if it was allocated, otherwise just reset its embedded container

@@ -21,13 +21,10 @@ extern "C" char DAT_141b48800[];
 extern "C" char DAT_141b487e0[];
 extern "C" char DAT_141b487c0[];
 extern "C" char DAT_141b32938[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_NiFree(const char* obj /* src: GUESS (medium) */);  // 140eaca30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 // Struct_141554480_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141554480_node {
@@ -53,9 +50,7 @@ void ImageSpaceEffect::Destruct() {
         u64 slotOffset = 8ULL * slotIndex;  // src: GUESS (medium)
         Opaque_141553a30_effect* effect = (Opaque_141553a30_effect*)*(void**)((char*)this->effectInputs.data + slotOffset);  // src: GUESS (medium)
         if (effect) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(effect, false);
+            MemoryManager::Instance().Deallocate(effect, false);
             // slot count bookkeeping: shrink count if slot is still occupied, else grow it
             if (slotIndex < this->effectInputs.freeIdx) {
                 if (*(void**)((char*)this->effectInputs.data + slotOffset))
@@ -86,9 +81,7 @@ void* ImageSpaceEffect::SetEffectInputs(unsigned index /* src: GUESS (medium) */
     u64 idx = index;  // src: GUESS (medium)
     int* record;  // src: GUESS (medium)
     void** slots;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8ull, 0u, false);  // src: GUESS (low)
+    record = (int*)MemoryManager::Instance().Allocate(8ull, 0u, false);  // src: GUESS (low)
     record[0] = valueA;
     record[1] = valueB;
     slots = this->effectInputs.data;
@@ -111,9 +104,7 @@ void* ImageSpaceEffect::SetEffectInputs(unsigned index /* src: GUESS (medium) */
 void* ImageSpaceEffect::SetEffectInputs(unsigned int index /* src: GUESS (medium) */, int word0 /* src: GUESS (low) */, int word2 /* src: GUESS (low) */, int word1 /* src: GUESS (low) */, int word3 /* src: GUESS (low) */) {
     SKD_FN(141554310);
     unsigned int idx = index;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_141554310_record* record = (Opaque_141554310_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    Opaque_141554310_record* record = (Opaque_141554310_record*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     int* words = (int*)record;  // src: GUESS (low)
     words[1] = word1;
     words[3] = word3;
@@ -138,9 +129,7 @@ void* ImageSpaceEffect::SetEffectInputs(unsigned int index /* src: GUESS (medium
 // Allocates a 0x20-byte node from the global pool, fills its fields, and inserts it into the indexed table at self+0x60.
 unsigned long long ImageSpaceEffect::AddEffectInput(unsigned int index /* src: GUESS (medium) */, int field00 /* src: GUESS (low) */, int field08 /* src: GUESS (low) */, int field10 /* src: GUESS (low) */, int field14 /* src: GUESS (low) */, int field18 /* src: GUESS (low) */, int field1C /* src: GUESS (low) */, int field04 /* src: GUESS (low) */, int field0C /* src: GUESS (low) */) {
     SKD_FN(141554480);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_141554480_node* node = (Struct_141554480_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Struct_141554480_node* node = (Struct_141554480_node*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     node->unk04 = field04;
     node->unk0C = field0C;
     node->unk10 = field10;
@@ -170,9 +159,7 @@ __int64 ImageSpaceEffect::AddEffectInput_141554550(unsigned int index /* src: GU
     SKD_FN(141554550);
     ptrdiff_t indexWide = index;  // src: GUESS (low)
     // one-time init of the memory manager guard
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    int* record = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28u, 0, false);  // src: GUESS (low)
+    int* record = (int*)MemoryManager::Instance().Allocate(0x28u, 0, false);  // src: GUESS (low)
     record[1] = field1;
     record[3] = field3;
     record[4] = field4;

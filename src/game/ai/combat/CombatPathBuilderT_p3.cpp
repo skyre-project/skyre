@@ -38,11 +38,8 @@ struct Struct_1408c6500_self {
 };
 static_assert(sizeof(Struct_1408c6500_self) == 0x230, "Struct_1408c6500_self layout");
 }
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141964648[];
 extern "C" CombatNavmeshSearch* CombatNavmeshSearch_ctor(CombatNavmeshSearch* self, void* actor, void* navmeshRef);  // 1408e1d60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathingRequestGeneric* CombatPathingGoalPolicySearchWander_Setup(void* p, CombatNavmeshSearchT* q);  // 1408c9eb0
 extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* p, void* q);  // 1408e4420
 
@@ -51,9 +48,7 @@ extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSea
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander() {
     SKD_FN(1408c6500);
     // One-time init guard for the memory manager.
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    char* alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x230, 0, false);  // src: GUESS (low)
+    char* alloc = (char*)MemoryManager::Instance().Allocate(0x230, 0, false);  // src: GUESS (low)
     Struct_1408c6500_self* self = (Struct_1408c6500_self*)alloc;  // src: GUESS (medium) (object being constructed)
     if (alloc) {
         CombatNavmeshSearch_ctor((CombatNavmeshSearch*)alloc, this, &this->request);  // src: GUESS (low)

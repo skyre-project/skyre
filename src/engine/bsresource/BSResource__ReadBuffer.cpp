@@ -18,8 +18,6 @@ struct Struct_140edb870_cached {
 static_assert(sizeof(Struct_140edb870_cached) == 0x10, "Struct_140edb870_cached layout");
 }
 extern "C" char* DAT_14331c418;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
 // Struct_140edba70_blockData: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -49,9 +47,7 @@ void BSResource__ReadBuffer::KillSDM() {
             Opaque_140edb870_payload* payload = (Opaque_140edb870_payload*)cached->buffer;  // src: GUESS (low)
             if (payload) {
                 // run the one-time init guard before first use of the MM
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(payload, true);
+                MemoryManager::Instance().Deallocate(payload, true);
             }
             g_BSResource_InitReadAheadArena_pBSResourceArenaBlock = 0;
         }

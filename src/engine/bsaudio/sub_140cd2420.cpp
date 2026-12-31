@@ -6,8 +6,6 @@
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_d34d0(void* key, void* value) throw(...);  // 140cd34d0
 
 namespace {
@@ -28,9 +26,7 @@ struct KillableTable {
 
     __forceinline void ReleaseEntries() {
         Entry* storage = entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
 
     // destroys the occupied entries and, if asked, returns the storage to the heap

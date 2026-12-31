@@ -33,10 +33,7 @@ extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* 
 struct BGSLoadGameBuffer;
 struct MemoryManager;
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long CombatBehaviorThread_Load(BGSLoadGameBuffer* a, long long b);  // 1408734d0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 
 extern "C" long long sub_1408b1790(Struct_1408b1790_self* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
@@ -46,9 +43,7 @@ extern "C" long long sub_1408b1790(Struct_1408b1790_self* self /* src: GUESS (me
     unsigned slot = g_tls_index;  // src: GUESS (medium) TLS slot index
     char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (high) TLS array from gs:0x58
     Struct_1408b1790_threadCtx* threadCtx = (Struct_1408b1790_threadCtx*)*(long long*)(*(char**)(tlsArray + (unsigned long long)slot * 8) + 0x6a0);  // src: GUESS (low) per-thread context
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0);  // src: GUESS (medium) 0x198-byte object
+    void* obj = MemoryManager::Instance().Allocate(0x198, 0, 0);  // src: GUESS (medium) 0x198-byte object
     if (obj)
         obj = CombatBehaviorThread_ctor((void**)obj, threadCtx->controller, threadCtx);
     self->childThread = obj;

@@ -7,6 +7,5 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void sub_140ce3eb0(Struct_14021eab0* unused, Struct_140218000* block /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, 0);  // MemoryManager::Deallocate(MM, block, 0)
+    MemoryManager::Instance().Deallocate(block, 0);  // MemoryManager::Deallocate(MM, block, 0)
 }

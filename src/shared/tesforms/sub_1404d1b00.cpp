@@ -39,8 +39,6 @@ static_assert(sizeof(Struct_1404d1b00_refObj) == 0xC, "Struct_1404d1b00_refObj l
 // Opaque_1404d1b00_arrayBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404d1b00_arrayBase;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1404d1b00(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, long long (*releaseFn)(void*, void*) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (medium) */) {
     long long lastResult = 0;  // src: GUESS (low)
@@ -67,9 +65,7 @@ extern "C" long long sub_1404d1b00(clib::BSTScatterTableBody* self /* src: GUESS
         }
         if (freeArray) {
             Opaque_1404d1b00_arrayBase* arrayBase = (Opaque_1404d1b00_arrayBase*)self->entries;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
+            MemoryManager::Instance().Deallocate(arrayBase, false);
             self->capacity = 0;
             self->entries = 0;
             remaining = 0;

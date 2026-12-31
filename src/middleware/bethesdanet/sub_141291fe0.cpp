@@ -16,8 +16,6 @@ static_assert(sizeof(Struct_141291fe0_a1) == 0x10, "Struct_141291fe0_a1 layout")
 extern "C" int DAT_1420d50e0;
 extern "C" const char* DAT_1420d50f8;
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 struct BSStr {
     void* p;
@@ -46,8 +44,6 @@ extern "C" void sub_141291fe0(Struct_141291fe0_a1* self /* src: GUESS (medium) *
         BSString_Set_0d710((BSStr*)&self->folderName, folderText, 0);
     }
     if (textBuffer) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(textBuffer, 0);
+        MemoryManager::Instance().Deallocate(textBuffer, 0);
     }
 }

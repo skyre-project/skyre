@@ -41,14 +41,11 @@ struct Struct_1406f4070_rec {
 static_assert(sizeof(Struct_1406f4070_rec) == 0x38, "Struct_1406f4070_rec layout");
 }
 
-extern "C" char DAT_14369ac98[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct Actor;
 struct MemoryManager;
 struct TESObjectREFR;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void TESObjectREFR_SetTargeted(TESForm* obj, bool flag);  // 1402e4920
 extern "C" unsigned char Actor_IsPathing(Actor*);  // 1406a6980
 extern "C" unsigned char Actor_InitiateAvoidPackage(Actor* a, TESObjectREFR* b, float c);  // 1406809a0
@@ -57,9 +54,7 @@ typedef char (*fn_1406a6980_t)(void*);
 
 extern "C" void sub_1406f4070(AIProcess* holder /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, int* pos /* src: GUESS (medium) */, float valueA /* src: GUESS (low) */, float maxDist /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */) {
     if (holder->high) {
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        Struct_1406f4070_alloc* alloc = (Struct_1406f4070_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        Struct_1406f4070_alloc* alloc = (Struct_1406f4070_alloc*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         Struct_1406f4070_rec* rec = (Struct_1406f4070_rec*)alloc;  // src: GUESS (medium)
         if (alloc) {
             alloc->unk00 = 0;

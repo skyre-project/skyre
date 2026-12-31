@@ -31,8 +31,6 @@ static_assert(sizeof(Struct_1409d2180_vm) == 0x8, "Struct_1409d2180_vm layout");
 
 // BSScript::ObjectTypeInfo in sub_1409d2180: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BSScript_ObjectBindPolicy_BindObject(BSScript__ObjectBindPolicy* a, void* b, void* c);  // 141489b40
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
@@ -120,9 +118,7 @@ extern "C" long long* sub_1409d2180(long long* ret /* src: GUESS (medium) */,
         }
         if (objOut && !BSScript_Object_DecRef((BSScript__Object*)objOut)) {
             BSScript_Object_Dtor(objOut);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(objOut, false);
+            MemoryManager::Instance().Deallocate(objOut, false);
         }
         return ret;  // src: GUESS (low)
     } catch (...) {

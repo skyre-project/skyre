@@ -31,8 +31,6 @@ extern "C" void* DAT_1431deef0;
 extern "C" void* DAT_1431deef8;
 extern "C" void* DAT_1431def00;
 extern "C" void* DAT_1431def08;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefCounted {
@@ -60,10 +58,7 @@ __forceinline void ClearRefPtr(RefCounted*& ptr) {
 }
 
 __forceinline void FreeMM(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct Node {

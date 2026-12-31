@@ -497,8 +497,6 @@ struct Var {
 };
 
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char** DAT_1433d3750;
 extern "C" long long* BSScript_Variable_AsArrayReference(unsigned* variant);  // 1414909a0
 extern "C" char** BSScript_Variable_AsStringReference(unsigned* variant);  // 141490600
@@ -515,9 +513,7 @@ struct ArrRef {
     void Release() {
         if (p && _InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
             BSScript_Array_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+            MemoryManager::Instance().Deallocate(p, 0);
         }
     }
 };

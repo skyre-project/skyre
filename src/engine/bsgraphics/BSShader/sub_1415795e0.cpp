@@ -16,8 +16,6 @@ static_assert(sizeof(Struct_1415795e0_self) == 0x8, "Struct_1415795e0_self layou
 
 // sub_140cde6a0 = MemoryManager::Deallocate, sub_140cde810 = MemoryManager::OneTimeInit
 extern "C" void EmptyFunction_797e0(void*, void*);  // 1415797e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1415795e0(BSShader* self /* src: GUESS (high) */) {
     try {
@@ -41,9 +39,7 @@ extern "C" void sub_1415795e0(BSShader* self /* src: GUESS (high) */) {
             } while (remaining);
             entries = *(int***)&self->shaderType;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)&((Struct_1415795e0_self*)self)->capacity = 0;
         *(long long*)&self->shaderType = 0;
         *(uint32_t*)&self->unk0C = 0;

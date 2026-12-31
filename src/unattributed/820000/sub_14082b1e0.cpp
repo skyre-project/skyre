@@ -14,7 +14,6 @@ struct Struct_Holder_cap_el {
 };
 }
 extern "C" char DAT_1420b9818[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -68,8 +67,6 @@ struct Struct_14082b1e0_table {
 };
 static_assert(sizeof(Struct_14082b1e0_table) == 0x28, "Struct_14082b1e0_table layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSTScatterTable_Insert_2a650(char* table, void* key, void* value);  // 14082a650
 
 extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium) */, clib::BSTScatterTable* src /* src: GUESS (medium) */) {
@@ -93,9 +90,7 @@ extern "C" char* sub_14082b1e0(Struct_14082b1e0_self* self /* src: GUESS (medium
     table->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_14;
     Struct_14082b1e0_data* data;  // src: GUESS (medium) (entry array of the new table)
     if (used) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        data = (Struct_14082b1e0_data*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * cap, 0, false);
+        data = (Struct_14082b1e0_data*)MemoryManager::Instance().Allocate(0x18ull * cap, 0, false);
     } else {
         data = 0;
     }

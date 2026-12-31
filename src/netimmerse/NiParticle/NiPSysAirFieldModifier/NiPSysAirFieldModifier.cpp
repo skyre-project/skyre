@@ -31,11 +31,8 @@ struct Struct_140fa5670_node {
 static_assert(sizeof(Struct_140fa5670_node) == 0x18, "Struct_140fa5670_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 struct TagScope {
@@ -48,9 +45,7 @@ struct CloneObj {
     char pad[0x88];
 
     static void* operator new(size_t sz /* src: GUESS (medium) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -336,9 +331,7 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::DeletingDtor(unsigned int flags 
 NiPSysAirFieldModifier* NiPSysAirFieldModifier::CreateObject() {
     SKD_FN(140fa4e50);
     TagGuard tagGuard;  // src: GUESS (medium) RAII restore of the TLS tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysAirFieldModifier* allocated = (NiPSysAirFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte block
+    NiPSysAirFieldModifier* allocated = (NiPSysAirFieldModifier*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte block
     if (allocated)
         allocated = allocated->Construct_140fa5750();  // src: GUESS (low)
     return allocated;  // src: GUESS (low)

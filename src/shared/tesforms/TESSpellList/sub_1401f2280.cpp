@@ -12,15 +12,12 @@
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srctype, void* targettype, int isreference);  // 1415a97da
 
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba18[];
 extern "C" char desc_1420e0570[];
 extern "C" char desc_1420e0598[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -37,14 +34,10 @@ struct SpellSlot {
 struct MMSlot {
     void* p;
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

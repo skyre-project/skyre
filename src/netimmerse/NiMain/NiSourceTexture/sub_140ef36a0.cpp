@@ -8,17 +8,12 @@
 struct MemoryManager;
 
 // sub_140ef36a0: allocate/init a 0x58-byte record from a path string, set flags from ext "ddx", and register via vfunc +0xD0.
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_14331d7c0;
 
 extern "C" NiSourceTexture* sub_140ef36a0(clib::BSFixedString* path /* src: GUESS (high) */, clib::BSTArray<void>* placement /* src: GUESS (low) */, unsigned char setBit3 /* src: GUESS (low) */, unsigned char setBit4 /* src: GUESS (low) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSourceTexture* allocation = (NiSourceTexture*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58u, 0, 0);  // src: GUESS (high)
+    NiSourceTexture* allocation = (NiSourceTexture*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (high)
     const char* extension = 0;  // src: GUESS (high)
     NiSourceTexture* record;  // src: GUESS (medium)
     if (allocation)

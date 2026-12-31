@@ -18,9 +18,6 @@ struct Struct_141001970_apObject {
 };
 static_assert(sizeof(Struct_141001970_apObject) == 0x3C, "Struct_141001970_apObject layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifier_CopyMembers(char* src, char* dst);  // 140fa0f00
 extern "C" char DAT_141a72958[];
 extern "C" float DAT_14331c458;
@@ -42,9 +39,7 @@ struct MemoryManager;
 BSParentVelocityModifier* BSParentVelocityModifier::CreateClone(NiCloningProcess* cloning /* src: GUESS (low) */) {
     SKD_FN(1410017c0);
     // lazy-init the memory manager singleton before first use
-    if (*(volatile int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSParentVelocityModifier* mem = (BSParentVelocityModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58u, 0, false);  // src: GUESS (high) raw allocation
+    BSParentVelocityModifier* mem = (BSParentVelocityModifier*)MemoryManager::Instance().Allocate(0x58u, 0, false);  // src: GUESS (high) raw allocation
     BSParentVelocityModifier* obj;  // src: GUESS (medium) new object constructed in mem
     if (mem)
         obj = mem->Construct_141001a30();  // src: GUESS (low) constructor wrapper
@@ -168,10 +163,8 @@ unsigned int BSParentVelocityModifier::CopyMembers_141001860(BSParentVelocityMod
 BSParentVelocityModifier* BSParentVelocityModifier::CreateObject() {
     SKD_FN(1410019c0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0x58 == sizeof(BSParentVelocityModifier) from the header prefix
-        BSParentVelocityModifier* block = (BSParentVelocityModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (high)
+        BSParentVelocityModifier* block = (BSParentVelocityModifier*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
         if (block)
             return block->Construct_141001a30();
         return nullptr;

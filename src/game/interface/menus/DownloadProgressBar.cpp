@@ -72,12 +72,9 @@ void SharedPtrControlBlock_Decref(void* ctl);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void* self, int* a, void* fn, int* b);
 void sub_1415c3780();
 extern unsigned char* DAT_14369aea8;
-extern unsigned DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char vtbl_141b58208[];
 extern char vtbl_141b59880[];
 extern const float DAT_141b5beb4;
@@ -111,8 +108,7 @@ struct Ctrl {
     __forceinline Ctrl(int* a, FuncImpl* f, int* b) { MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(this, a, f, b); }
     // sub_140cde250 = MemoryManager::GetThreadScrapHeap, guarded by one-time init sub_140cde810 (MemoryManager::OneTimeInit)
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
 };

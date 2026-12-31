@@ -55,8 +55,6 @@ static_assert(sizeof(Struct_140bd72c0_v20) == 0x30, "Struct_140bd72c0_v20 layout
 }
 
 extern "C" unsigned long DAT_14325a844;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
@@ -64,7 +62,6 @@ extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb
 extern "C" void hkbGeneratorOutput_InitTrackDescriptors(unsigned a, unsigned b, unsigned c, long long unused, unsigned short e, int n, char* out);  // 140aeca80
 extern "C" int hkbGeneratorOutput_ComputeSize(unsigned n, char* p);  // 140aecb30
 extern "C" void hkbGeneratorOutput_BuildHeader(unsigned p1, int n, char* src, unsigned* dst);  // 140aecbb0
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* ScrapHeap_Allocate(char* heap, unsigned long long size, unsigned long long align);  // 140cdf660
 extern "C" unsigned hkbBehaviorGraph_getNumAttributes(unsigned long long a);  // 140acd730
 extern "C" void hkLifoAllocator_slowBlockFree(char* self, char* p, unsigned n);  // 140aa3430
@@ -117,9 +114,7 @@ extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* characte
             self->isExternalBuffer = 1;
         } else {
             self->isExternalBuffer = 0;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* h = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+            void* h = MemoryManager::Instance().GetThreadScrapHeap(0);
             outputBuf = (char*)ScrapHeap_Allocate((char*)h, 0x10LL * (outputComputeSize >> 4), 0x10);
             self->outputBuffer = outputBuf;
         }

@@ -41,9 +41,7 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList::Construct_140181b00() {
     try {
         this->next = 0;
         (*(void**)(this)) = ExtraPlayerCrimeList_vftable;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140181b00* listBlock = (Struct_140181b00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (allocated 16-byte list block)
+        Struct_140181b00* listBlock = (Struct_140181b00*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (allocated 16-byte list block)
         if (listBlock) {
             listBlock->item = 0;
             listBlock->next = 0;

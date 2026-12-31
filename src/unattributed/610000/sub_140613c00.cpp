@@ -37,8 +37,6 @@ static_assert(sizeof(Struct_140613c00_self) == 0x28, "Struct_140613c00_self layo
 }
 
 extern "C" void EmptyFunction_13d50();  // 140613d50
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 
 extern "C" void sub_140613c00(Struct_140613c00_self* arr /* src: GUESS (medium) */) {
     try {
@@ -58,9 +56,7 @@ extern "C" void sub_140613c00(Struct_140613c00_self* arr /* src: GUESS (medium) 
                 elemData = (Struct_140613c00_elemData*)self->elemData;
             }
             // Ensure the allocator's one-time init has completed before freeing.
-            if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(elemData, false);
+            MemoryManager::Instance().Deallocate(elemData, false);
             *(uint64_t*)&self->count = 0;
             self->elemData = 0;
             self->good = 0;

@@ -121,10 +121,7 @@ struct IAllocatorFunctor;
 extern "C" char DAT_141ac1e08[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" MemoryManager DAT_14369a810;
 struct Struct_141203070;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size /* src: GUESS (low) */, IAllocatorFunctor* alloc /* src: GUESS (low) */, unsigned cap /* src: GUESS (low) */, unsigned arg /* src: GUESS (low) */);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp /* src: GUESS (low) */, void*** alloc /* src: GUESS (low) */, unsigned cur /* src: GUESS (low) */, unsigned req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);  // 140ce0c10
@@ -306,9 +303,7 @@ unsigned long long BSPathingLOSGrid::Setup(void** srcRef /* src: GUESS (low) */)
         unsigned i = 0;  // src: GUESS (high)
         if (cellCount) {
             do {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                BSPathingLOSGridCell* cell = (BSPathingLOSGridCell*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0, false);  // src: GUESS (medium)
+                BSPathingLOSGridCell* cell = (BSPathingLOSGridCell*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium)
                 if (cell) {
                     char* pathData = (char*)BSNavmesh_QNavmeshInfo((char*)*srcRef);  // src: GUESS (low)
                     *(void**)cell = BSPathingLOSGridCell_vftable;
@@ -513,8 +508,7 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
     if (copy) {
         do {
             Struct_141201a60_slot* slot = (Struct_141201a60_slot*)(*(char**)arr + 8ull * index);
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            Struct_141201a60_o* o = (Struct_141201a60_o*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+            Struct_141201a60_o* o = (Struct_141201a60_o*)MemoryManager::Instance().Allocate(0x38, 0, 0);
             char* unk00 = (char*)o;
             if (o) {
                 o->vtbl = BSPathingLOSGridCell_vftable;

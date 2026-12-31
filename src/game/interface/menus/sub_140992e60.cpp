@@ -10,12 +10,8 @@ struct Opaque_140992e60_block;
 // Opaque_140992e60_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140992e60_unused;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_140992e60(Opaque_140992e60_unused* unused /* src: GUESS (low) */, Opaque_140992e60_block* block /* src: GUESS (medium) */) {
     // once-flag == 2 means MM is already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }

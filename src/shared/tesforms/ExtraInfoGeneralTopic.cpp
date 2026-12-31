@@ -19,12 +19,9 @@ struct Opaque_1401817b0_infoData;
 // Opaque_1401817b0_payloadMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401817b0_payloadMem;
 extern "C" char DAT_1417ed3b0[];
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* sub_1405ed6b0(void* p);
 extern "C" char DAT_1417e5f20[];
 extern "C" void sub_1405edc00(void*);
@@ -39,9 +36,7 @@ ExtraInfoGeneralTopic* ExtraInfoGeneralTopic::Construct() {
         this->next = 0;
         (*(void**)(this)) = ExtraInfoGeneralTopic_vftable;
         // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1401817b0_payloadMem* payloadMem = (Opaque_1401817b0_payloadMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+        Opaque_1401817b0_payloadMem* payloadMem = (Opaque_1401817b0_payloadMem*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
         if (payloadMem)
             infoData = (Opaque_1401817b0_infoData*)sub_1405ed6b0(payloadMem);
         this->infoGen = infoData;

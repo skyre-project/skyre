@@ -13,8 +13,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 namespace {
-}
-namespace {
 // Struct_1401fa0b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fa0b0_entry {
     unsigned int key;  // 00  src: GUESS (medium)
@@ -69,13 +67,10 @@ struct Struct_1401fa3f0_map {
 };
 static_assert(sizeof(Struct_1401fa3f0_map) == 0x10, "Struct_1401fa3f0_map layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420791f0[];
 extern "C" char DAT_1420791f4[];
 extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* self, TESObjectCELL* a2, Actor* form, int a4, int a5);  // 1401f96b0
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(char* a1, unsigned int* a2, unsigned long long* a3);  // 1401fcad0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140ce2570
 namespace {
 
@@ -92,9 +87,7 @@ struct SubTable {
     char pad39[7];
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -111,9 +104,7 @@ struct MapTable {
     void* entries;
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

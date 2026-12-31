@@ -17,8 +17,6 @@
 struct TESFile;
 struct TESForm;
 struct TESGlobal;
-namespace {
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
@@ -50,11 +48,8 @@ struct Struct_1401dff00_srcRec {
 static_assert(sizeof(Struct_1401dff00_srcRec) == 0x18, "Struct_1401dff00_srcRec layout");
 }
 extern "C" char DAT_14369a278[];
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* ContainerItemExtra_ctor(void* a);  // 140155d10
 extern "C" void ContainerItemExtra_Copy(void* a, void* b);  // 140155ed0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -138,9 +133,7 @@ char ContainerObject::Copy(void* apCopy__p) {
         if (child) {
             result = ContainerItemExtra_IsDefault(child);
             if (!result) {
-                if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-                char* subObj = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+                char* subObj = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
                 if (subObj)
                     subObj = ContainerItemExtra_ctor(subObj);
                 dst->itemExtra = subObj;

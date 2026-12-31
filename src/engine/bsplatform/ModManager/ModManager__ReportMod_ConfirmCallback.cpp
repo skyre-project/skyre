@@ -22,8 +22,6 @@ static_assert(sizeof(Struct_1405b78e0_entry) == 0x10, "Struct_1405b78e0_entry la
 // sub_1405b78e0: when mode==1, build mod-manager record (slot table fill, category callback holder, refcounted swap).
 struct BSStr;
 struct IAllocatorFunctor;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1420ae930;
 extern "C" char DAT_1420b46e8[];
 extern "C" void* DAT_1420b46e0;
@@ -34,7 +32,6 @@ extern "C" char DAT_1417e1408[];
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1418f4840[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -49,8 +46,7 @@ void ModManager__ReportMod_ConfirmCallback::Execute(char mode /* src: GUESS (med
     SKD_FN(1405b78e0);
     if (mode != 1) return;
     long long allocArgs[10];  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MessageBoxData* rawMem = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    MessageBoxData* rawMem = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     MessageBoxData* record;  // src: GUESS (medium)
     if (rawMem)
         record = rawMem->Construct_1405821b0();  // src: GUESS (low)
@@ -77,8 +73,7 @@ void ModManager__ReportMod_ConfirmCallback::Execute(char mode /* src: GUESS (med
     BSTArray_AppendStringSlot(&record->buttonText, g_pszReportModCatInvalidAbuse);  // src: GUESS (low)
     BSTArray_AppendStringSlot(&record->buttonText, sCancel);  // src: GUESS (low)
     record->warningType = 0x19;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ModManager__ReportMod_CategoryCallback* holder = (ModManager__ReportMod_CategoryCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    ModManager__ReportMod_CategoryCallback* holder = (ModManager__ReportMod_CategoryCallback*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (holder) {
         holder->_refCount = 0;
         *(void**)holder = ModManager_ReportMod_CategoryCallback_vftable;

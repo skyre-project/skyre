@@ -15,8 +15,6 @@ extern "C" void MemoryManager_CleanCompactingStore(MemoryManager* self, unsigned
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" SkyrimVM DAT_1432316d0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1421a36e0;
 
 namespace {
@@ -36,9 +34,7 @@ extern "C" __int64 sub_1406641f0(_A0xd351a927__MInitThread* self /* src: GUESS (
     TagScope tagScope(tagSlot);  // src: GUESS (medium)
     if (GameVM_pInstance == 0)
         GameVM_pInstance = BSTSingletonSDMOpStaticBuffer_GameVM_QBuffer_cBuffer.Construct();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
     BSThread_Close(self);
     return 0;
 }

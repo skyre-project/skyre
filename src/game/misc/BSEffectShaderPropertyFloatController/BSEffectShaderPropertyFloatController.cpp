@@ -35,10 +35,7 @@ static_assert(sizeof(Struct_14157c0a0_node) == 0x10, "Struct_14157c0a0_node layo
 
 // Opaque_14157bba0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14157bba0_ctx;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFloatInterpController_CopyMembers(void* self, void* dst, void* ctx);  // 140f97ed0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b4d5f0[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
@@ -85,9 +82,7 @@ struct TagScope_14157bdf0 {
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::CreateClone(Opaque_14157bba0_ctx* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157bba0);
     TagScope guard(0x3D);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSEffectShaderPropertyFloatController* newObj = (BSEffectShaderPropertyFloatController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    BSEffectShaderPropertyFloatController* newObj = (BSEffectShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (newObj) {
         newObj->NiFloatInterpController::Construct();  // base constructor
         (*(void**)newObj) = BSEffectShaderPropertyFloatController_vftable;  // set derived vtable after base ctor
@@ -241,9 +236,7 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Cr
     SKD_FN(14157bdf0);
     TagScope_14157bdf0 tag(0x3D);  // src: GUESS (medium)
     BSEffectShaderPropertyFloatController* result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatInterpController* allocated = (NiFloatInterpController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58u, 0, 0);  // src: GUESS (medium)
+    NiFloatInterpController* allocated = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (medium)
     result = (BSEffectShaderPropertyFloatController*)allocated;
     if (allocated) {
         // base constructor (NiFloatInterpController), then install this class's vtable

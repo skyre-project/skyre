@@ -18,7 +18,6 @@ struct Struct_1412cc8c0_a1 {
 static_assert(sizeof(Struct_1412cc8c0_a1) == 0x28, "Struct_1412cc8c0_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
@@ -30,8 +29,6 @@ extern "C" long long bnet_Mods_StartListCategories(long long self, long long a2,
 extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ae0d08[];
 extern "C" char vtbl_141ae0db8[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Arg2Struct {
@@ -124,10 +121,7 @@ extern "C" bool sub_1412cc8c0(Struct_1412cc8c0_a1* self /* src: GUESS (medium) *
 
     uint64_t handle = call_res.handle;
     if (handle != 0xFFFFFFFFFFFFFFFFULL) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        void** req = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+        void** req = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
         char* fn_ptr = nullptr;
         if (req) {
             call_res.func_ptr = nullptr;

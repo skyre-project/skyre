@@ -23,8 +23,6 @@ struct Struct_1414ed1c0_arr {
 };
 static_assert(sizeof(Struct_1414ed1c0_arr) == 0x28, "Struct_1414ed1c0_arr layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void EmptyFunction_ed360(void*, void*);  // 1414ed360
 
@@ -45,9 +43,7 @@ extern "C" void sub_1414ed1c0(Struct_1414ed1c0_arr* arr /* src: GUESS (medium) *
                 } while (remaining);
                 entries = (void**)arr->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(long long*)&arr->count = 0;
             arr->entries = 0;
             arr->unk0C = 0;

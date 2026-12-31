@@ -22,8 +22,6 @@ struct Rec {
 }
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
@@ -78,9 +76,7 @@ struct RecPtr {
         Rec* r = p;
         if (r && !BSScript_Object_DecRef((BSScript__Object*)r)) {
             BSScript_Object_Dtor(r);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(r, false);
+            MemoryManager::Instance().Deallocate(r, false);
         }
     }
 };

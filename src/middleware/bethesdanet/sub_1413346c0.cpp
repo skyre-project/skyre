@@ -21,17 +21,12 @@ struct Struct_1413346c0_v2 {
 };
 static_assert(sizeof(Struct_1413346c0_v2) == 0x50, "Struct_1413346c0_v2 layout");
 }
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141aefb70[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_function_ctor_34f70(char* self, char* src);  // 141334f70
 extern "C" void MemoryManager_SizedDeallocate(void* p, unsigned size);  // 14010ed20
 
 extern "C" void* sub_1413346c0(Struct_1413346c0_a1* other /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1413346c0_v2* v2 = (Struct_1413346c0_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    Struct_1413346c0_v2* v2 = (Struct_1413346c0_v2*)MemoryManager::Instance().Allocate(0x50, 0, false);
     try {
         v2->unk00 = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
         std_function_ctor_34f70((char*)&v2->callbackStorage, (char*)other);

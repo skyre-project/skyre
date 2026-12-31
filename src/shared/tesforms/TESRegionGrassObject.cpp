@@ -34,9 +34,6 @@ extern "C" TESDataHandler* DAT_14219ded8;  // class: TESDataHandler (te: singlet
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bdd0;
 extern "C" void NiPoint2_ctor(void* self);  // 140259190
 extern "C" void* TESDataHandler_GetCellFromWorldCoord(void* mgr, float x, float y, TESWorldSpace* zone, char flag);  // 1401bb480
@@ -125,10 +122,8 @@ TESRegionGrassObject* TESRegionGrassObject::Copy(TESRegionGrassObject* existing 
         if (existing)
             return existing;  // src: GUESS (low)
         // Lazily initialise the allocator once (state 2 means ready).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate the 0x18-byte record.
-        TESRegionGrassObject* record = (TESRegionGrassObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        TESRegionGrassObject* record = (TESRegionGrassObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (!record)
             return nullptr;
         Opaque_140254100_vf3Result* vf3Result = (Opaque_140254100_vf3Result*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetParentTexture)(this);  // src: GUESS (low)

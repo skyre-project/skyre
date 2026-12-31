@@ -13,9 +13,6 @@ extern "C" long long sub_1404a3040(Struct_1404a2c50* self /* src: GUESS (low) */
 struct Opaque_1404a2670_head;
 struct MemoryManager;
 struct Opaque_1404a2670_value;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Node {
     void* val;
@@ -67,9 +64,7 @@ void PackageList::AddPackage(void* value__p) {
             tail = cur;
         if (tail->val) {
             // tail slot is occupied, so link a freshly allocated node after it
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Node* newNode = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) node from MM
+            Node* newNode = (Node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) node from MM
             if (newNode) {
                 newNode->val = value;
                 newNode->next = 0;
@@ -125,9 +120,7 @@ Struct_1404a2c50* PackageList::Copy(Struct_1404a2c50* cursor /* src: GUESS (medi
                     tail = node;
                 if (tail->package) {
                     // one-time init of the memory manager slot
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    node = (Struct_1404a2c50*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+                    node = (Struct_1404a2c50*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
                     if (node) {
                         node->package = value;
                         node->next = 0;

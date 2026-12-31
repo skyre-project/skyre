@@ -21,12 +21,9 @@ struct BSScript__IVirtualMachine;
 struct BSScript__ObjectTypeInfo;
 struct MemoryManager;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self /* src: GUESS (low) */, const char* name /* src: GUESS (low) */, const char* cls /* src: GUESS (low) */, unsigned char isStatic /* src: GUESS (low) */, unsigned int np /* src: GUESS (low) */);  // 1414aa0f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */);  // 1415a743c
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p /* src: GUESS (low) */);  // 141491e00
 extern "C" long long* BSScript_TypeTraits_TESPackage_QTypeInfo(void* out /* src: GUESS (low) */, BSScript__IVirtualMachine* vm /* src: GUESS (low) */);  // 140a5f3c0
-extern "C" unsigned DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* sub_140a5f3b0(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */, char* c /* src: GUESS (low) */);
 extern "C" void* Papyrus_Package_GetTemplate(BSScript__Internal__VirtualMachine* a1, Opaque_140a5e930_arg2* a2, TESPackage* a3);
 
@@ -52,8 +49,7 @@ struct TypeRef {  // counted type record (count at +0, size 0x38) + spare slot
 struct NF {
     char d[0x58];
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p, size_t) noexcept { operator_delete_sized(p, 0x58); }
 

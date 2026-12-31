@@ -15,9 +15,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiBSPNode* NiBSPNode_ctor(char* obj /* src: GUESS (medium) */);  // 140f10830
 namespace {
 struct TagScope {
@@ -36,9 +33,7 @@ struct CloneObj148 {
     char pad2[0x10];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -222,9 +217,7 @@ NiBSPNode* NiBSPNode::Create() {
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned tlsIndex = *(unsigned*)g_tls_index;  // src: GUESS (medium)
     TagScope_140f103c0 tag((unsigned*)&threadLocals[tlsIndex]->memContext, 0x3D);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBSPNode* allocated = (NiBSPNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x148u, 0, false);  // src: GUESS (high)
+    NiBSPNode* allocated = (NiBSPNode*)MemoryManager::Instance().Allocate(0x148u, 0, false);  // src: GUESS (high)
     if (allocated)
         allocated = allocated->Construct();  // src: GUESS (low)
     return allocated;  // src: GUESS (low)
@@ -236,9 +229,7 @@ NiBSPNode* NiBSPNode::Create() {
 NiBSPNode* NiBSPNode::Create_140f107a0() {
     SKD_FN(140f107a0);
     TagScope_140f107a0 tag;  // src: GUESS (medium) (RAII scope for the allocation tag)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)  // once-guard for the MM singleton
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBSPNode* allocated = (NiBSPNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium) (allocated object)
+    NiBSPNode* allocated = (NiBSPNode*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium) (allocated object)
     if (allocated)
         allocated = allocated->Construct();  // post-init on the new object (src: GUESS (low))
     return allocated;  // src: GUESS (low)

@@ -84,10 +84,7 @@ struct Struct_1404d4b20_bucket {
 static_assert(sizeof(Struct_1404d4b20_bucket) == 0x18, "Struct_1404d4b20_bucket layout");
 }
 
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" __declspec(dllimport) int* sub_1000000000001a1(void);
 extern "C" __declspec(dllimport) void sub_1000000000001a3(void);
@@ -107,9 +104,7 @@ extern "C" void* sub_1404d4b20(clib::BSTScatterTableBody* table /* src: GUESS (m
     unsigned newCapacity = 2 * oldCapacity;  // src: GUESS (medium)
     if (!oldCapacity)
         newCapacity = 8;
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    Struct_1404d4b20_newBuckets* newBuckets = (Struct_1404d4b20_newBuckets*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCapacity, 0, 0);  // src: GUESS (medium)
+    Struct_1404d4b20_newBuckets* newBuckets = (Struct_1404d4b20_newBuckets*)MemoryManager::Instance().Allocate(0x18ULL * newCapacity, 0, 0);  // src: GUESS (medium)
     table->entries = newBuckets;
     table->capacity = newCapacity;
     table->free = newCapacity;
@@ -190,9 +185,7 @@ extern "C" void* sub_1404d4b20(clib::BSTScatterTableBody* table /* src: GUESS (m
                 }
             }
         }
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuckets, 0);
+        MemoryManager::Instance().Deallocate(oldBuckets, 0);
         return newBuckets;  // src: GUESS (low)
     }
     return newBuckets;  // src: GUESS (low)

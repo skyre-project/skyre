@@ -9,10 +9,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
@@ -40,10 +37,8 @@ struct TagScope {
 
 extern "C" NiPSysPlanarCollider* sub_140fb7070() {
     TagScope tag;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocated object is the NiPSysPlanarCollider constructed by sub_140fb5ea0.
-    NiPSysPlanarCollider* alloc = (NiPSysPlanarCollider*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, 0);  // src: GUESS (medium)
+    NiPSysPlanarCollider* alloc = (NiPSysPlanarCollider*)MemoryManager::Instance().Allocate(0x118, 0, 0);  // src: GUESS (medium)
     if (alloc) {
         float offsetHi[3] = {NiPoint3_UNIT_Y, g_BSCubeMapCamera_SetFace_float_4, g_BSCubeMapCamera_SetFace_float_5};  // src: GUESS (low)
         float offsetLo[3] = {g_BSCubeMapCamera_SetFace_float, g_BSCubeMapCamera_SetFace_float_2, g_BSCubeMapCamera_SetFace_float_3};  // src: GUESS (low)

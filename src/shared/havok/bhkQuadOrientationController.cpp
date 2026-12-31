@@ -273,8 +273,6 @@ extern "C" char DAT_141b5be28[];
 extern "C" char DAT_141b5be50[];
 extern "C" void bhkICharOrientationController_dtor(void** a) throw(...);  // 1410687d0
 extern "C" void crt_global_delete(void* p, unsigned long long size) throw(...);  // 141177a80
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void bhkQuadOrientationController_FindSupportPoint(bhkQuadOrientationController* self, bhkCharacterController* controller, int idx, void* out);
 extern "C" float atanf_a9936(float x);
 extern "C" float DAT_1418e2960;
@@ -648,9 +646,7 @@ bhkQuadOrientationController* bhkQuadOrientationController::DeletingDtor(unsigne
     // bit 2 selects the sized delete path for the fixed 0x60-byte size
     if ((flags & 4) == 0) {
         // lazily initialise the memory manager's once-guard before freeing
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(this, true);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     }
     crt_global_delete(this, 0x60);  // src: GUESS (low)

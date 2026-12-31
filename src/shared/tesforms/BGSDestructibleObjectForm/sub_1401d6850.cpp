@@ -39,8 +39,6 @@ static_assert(sizeof(Struct_1401d6850_entry) == 0x28, "Struct_1401d6850_entry la
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Destroys components, frees the items array, releases the refcounted member, and frees self if flag bit 0 is set.
 extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
@@ -58,9 +56,7 @@ extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (mediu
     }
     // Items array is freed through the memory manager, which is lazily initialised once.
     Opaque_1401d2af0_ptrArray* items = (Opaque_1401d2af0_ptrArray*)self->stagesArray;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(items, false);
+    MemoryManager::Instance().Deallocate(items, false);
     // Refcounted member: decrement at +8 and destroy when the count drops to zero.
     Struct_1401d6850_refCounted* refCounted = (Struct_1401d6850_refCounted*)(((Struct_1401d6850_self*)self)->preloadedReplacementModels);  // src: GUESS (medium)
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)

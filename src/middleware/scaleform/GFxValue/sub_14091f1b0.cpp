@@ -93,7 +93,6 @@ extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void UIUtils_PlayMenuSound_92170(char* p1);  // 140992170
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 
@@ -110,17 +109,13 @@ extern "C" float DAT_1420bab00;
 extern "C" float DAT_1420baae8;
 extern "C" float DAT_1420baad0;
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
 struct MsgBoxData {
     char pad[0x50];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline MsgBoxData() {
@@ -134,9 +129,7 @@ struct DisenchantCallback {
     uint32_t pad;
     void* menu;
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline DisenchantCallback(char* m) {

@@ -13,10 +13,7 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a58560[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiBSplineInterpolator_CopyMembers(char* self, char* a2, void* kCloning);  // 140f97450
 extern "C" void* NiBSplineInterpolator_ctor(void* self, void* a2, void* a3);  // 140f97aa0
 // NiBSplineInterpolator::NiBSplineInterpolator
@@ -34,9 +31,7 @@ struct NiBSplineFloatInterpolator_140f7a330 {
     uint32_t field34;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -75,8 +70,7 @@ struct TagScope_140f7a8f0 {
 struct Obj {
     char d[0x38];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {

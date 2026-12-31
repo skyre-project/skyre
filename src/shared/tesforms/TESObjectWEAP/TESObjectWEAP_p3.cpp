@@ -45,9 +45,7 @@ void* TESObjectWEAP::SetReach(float v /* src: GUESS (medium) */) {
     if (v != *(float*)g_TESObjectWEAP_Fire_float && this->weaponData.rangedData == 0) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         TagScope_14028bf20 tag((char*)tls, 0x65);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        this->weaponData.rangedData = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);
+        this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1c, 0, false);
     }
     Struct_14028be50* object = (Struct_14028be50*)this->weaponData.rangedData;  // src: GUESS (medium)
     if (object)

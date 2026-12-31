@@ -11,8 +11,7 @@
 
 extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;   // MemoryManager singleton
-extern "C" int  DAT_14369ac98;     // MM once guard
+#include "types/MemoryManager.h"
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 struct FixedStrings;

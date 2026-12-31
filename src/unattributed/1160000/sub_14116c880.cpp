@@ -32,8 +32,6 @@ static_assert(sizeof(Struct_14116c880_self) == 0x28, "Struct_14116c880_self layo
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void EmptyFunction_6cf50();  // 14116cf50
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14116c880(Struct_14116c880_self* self /* src: GUESS (low) */) {
     Struct_14116c880_element* element = (Struct_14116c880_element*)self->entries;  // src: GUESS (medium)
@@ -56,9 +54,7 @@ extern "C" void sub_14116c880(Struct_14116c880_self* self /* src: GUESS (low) */
             element = (Struct_14116c880_element*)self->entries;
         }
         // Make sure the MM singleton is initialised before freeing the array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(element, false);
+        MemoryManager::Instance().Deallocate(element, false);
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->freeIndex = 0;

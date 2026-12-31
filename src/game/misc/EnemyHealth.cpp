@@ -85,8 +85,6 @@ extern "C" int DAT_1420baca0;
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" unsigned int DAT_143275610;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct BSStrGuard {
@@ -98,9 +96,7 @@ struct BSStrGuard {
     }
     __forceinline ~BSStrGuard() {
         if (s.data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(s.data, false);
+            MemoryManager::Instance().Deallocate(s.data, false);
         }
     }
 };

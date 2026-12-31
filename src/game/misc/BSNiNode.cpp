@@ -16,11 +16,8 @@
 #include <new>
 #include "global_names.h"  // global names
 struct Node;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
 extern "C" void NiNode_dtor_e19d0(struct Node* self);  // 140ee19d0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a739d8[];
 namespace {
 struct Node_141005070;
@@ -165,10 +162,7 @@ struct BSNiNodeWrap : BaseNode {
             } while (name[len] != '\0');
         }
         size_t allocSize = len + 5;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+        char* buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);
         if (name) {
             strcpy_s(buf, allocSize, name);
         }
@@ -206,9 +200,7 @@ NiObject* BSNiNode::CreateClone(void* cloning) {
     SKD_FN(141004f80);
     BSNiNode* node;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSNiNode* alloc = (BSNiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium)
+        BSNiNode* alloc = (BSNiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium)
         node = alloc;
         if (alloc) {
             alloc->Ctor(0);
@@ -277,9 +269,7 @@ int BSNiNode::SetNewName(void* self__p, const char* suffix /* src: GUESS (medium
         ++suffixLen;
     while (suffix[suffixLen]);
     size_t bufSize = suffixLen + existingLen + 1;  // src: GUESS (medium) combined length plus terminator
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    char* buf = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufSize, 0, 0);  // src: GUESS (medium) new heap string from MemoryManager
+    char* buf = (char*)MemoryManager::Instance().Allocate(bufSize, 0, 0);  // src: GUESS (medium) new heap string from MemoryManager
     char* out = buf;  // src: GUESS (medium) alias of the new buffer
     if (existing)
         strcpy_s(buf, bufSize, existing);

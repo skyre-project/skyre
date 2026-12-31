@@ -33,10 +33,7 @@ static_assert(sizeof(Struct_1410c0430_refData) == 0x78, "Struct_1410c0430_refDat
 }
 typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_1419ba670;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 141090fa0
 namespace {
 
@@ -60,10 +57,7 @@ struct Block40 {
     uint64_t pad38;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         return heap->Allocate(sz, 0x10);
     }
     static void operator delete(void*, size_t) noexcept {}

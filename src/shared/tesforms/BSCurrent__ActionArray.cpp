@@ -13,15 +13,10 @@ struct Struct_140fcc280_rec_2 {
 };
 static_assert(sizeof(Struct_140fcc280_rec_2) == 0x10, "Struct_140fcc280_rec_2 layout");
 }
-namespace {
-}
 struct MemoryManager;
 extern "C" int DAT_1420cf6a8;
 // Opaque_140fcc500_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fcc500_block;
-namespace {
-}
-
 // sub_140fcc280  name: BSCurrent::ActionArray::ActionArray  // src: LE_MAP (??0ActionArray@BSCurrent@@QAE@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140fcc280: init record {ptr@0, int@8 = base+idx, u64@0xC = 0}; allocate 16*count via MM singleton; return rec.
 void* BSCurrent__ActionArray::ActionArray(int index /* src: GUESS (medium) */) {
@@ -32,9 +27,7 @@ void* BSCurrent__ActionArray::ActionArray(int index /* src: GUESS (medium) */) {
     *(unsigned long long*)((Struct_140fcc280_rec_2*)rec)->effectiveSize = 0;
     rec->bufferSize = id;
     unsigned int allocSize = 0x10 * (unsigned int)id;  // src: GUESS (medium) (16 bytes per entry)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time manager init
-    rec->buffer = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0x10u, true);  // src: GUESS (low)
+    rec->buffer = MemoryManager::Instance().Allocate(allocSize, 0x10u, true);  // src: GUESS (low)
     return rec;  // src: GUESS (low)
 }
 
@@ -44,9 +37,7 @@ struct ActionArrayHolder_140fcc500 {
     void* stored;
     ~ActionArrayHolder_140fcc500() {
         if (void* item = stored) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(item, true);
+            MemoryManager::Instance().Deallocate(item, true);
         }
     }
 };

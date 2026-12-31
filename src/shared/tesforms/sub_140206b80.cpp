@@ -29,8 +29,6 @@ static_assert(sizeof(Struct_140206b80_node) == 0x10, "Struct_140206b80_node layo
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" long long DAT_1421a05f8;
 
 extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
@@ -67,9 +65,7 @@ extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) *
             nodeTable = (Struct_140206b80_nodeTable*)self->shapeTableEntries;
             subobject = (char*)&self->shapeTable[0];
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(nodeTable, false);
+        MemoryManager::Instance().Deallocate(nodeTable, false);
         self->shapeTableEntries = 0;
     }
     self->shapeTableCapacity = 0;
@@ -80,9 +76,7 @@ extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) *
     *tlsTag = 0x22;
     char* pendingBuf = (char*)self->instanceBuffer;  // src: GUESS (medium) freed when non-null
     if (pendingBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pendingBuf, false);
+        MemoryManager::Instance().Deallocate(pendingBuf, false);
     }
     *tlsTag = savedTlsTag;
     NiNode* refObj = self->grassNode;  // src: GUESS (medium) refcounted owner

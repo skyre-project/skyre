@@ -25,7 +25,6 @@ struct Struct_1411cb570_raw {
 static_assert(sizeof(Struct_1411cb570_raw) == 0xD8, "Struct_1411cb570_raw layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" char* BSPathingSearchParameters_ctor(void* a);  // 141244c00
 extern "C" unsigned int* MovementActorAvoidanceParameters_ctor(void* self);  // 141244cf0
@@ -37,8 +36,6 @@ extern "C" float DAT_1420ced90;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -118,9 +115,7 @@ struct PathingReq {
     uint64_t qf8;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static __forceinline void operator delete(void*, size_t) noexcept {}

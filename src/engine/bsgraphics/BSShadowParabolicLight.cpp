@@ -262,7 +262,6 @@ struct Struct_1415888d0_shadowMapEntry {
 };
 static_assert(sizeof(Struct_1415888d0_shadowMapEntry) == 0x168, "Struct_1415888d0_shadowMapEntry layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiCamera* NiCamera_ctor(char* self);  // 140eef9a0
 extern "C" void NiCamera_SetViewFrustum(void* self, void* frustum);  // 140eefae0
 extern "C" char* NiFrustum_ctor_f89d0(char* a, char* b);  // 140ef89d0
@@ -273,15 +272,11 @@ extern "C" BSParabolicCullingProcess* BSParabolicCullingProcess_ctor(char* self,
 extern "C" void dtor_14155c550(void* self);
 extern "C" char vtbl_141b4f0f0[];
 extern "C" unsigned int DAT_1434869c0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct RefObj {

@@ -86,7 +86,6 @@ extern "C" BGSDistantObjectBlock* BGSDistantObjectBlock_Ctor(char* self, void* t
 extern "C" unsigned int BSResource_ResolveEntryRef(void* a1, char* a2, void* a3, Loader* a4, Ptr* a5);  // 140508cc0
 extern "C" void BSResource_ReleaseEntry_09980(char* entry);  // 140509980
 extern "C" long long BSResource_WaitForStreamReady(char** a1, char a2);  // 14050a490
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void** NiStream_ctor(void** p);  // 140ee3980
 extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
@@ -95,8 +94,6 @@ extern "C" unsigned char BSStream_Load(char* self, const char* path, void** obj)
 
 extern "C" char vtbl_1417eedc8[];
 extern "C" void* DAT_14331d7c0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
@@ -186,10 +183,7 @@ struct BSStreamObj : BSStreamBase {
 struct AllocObj {
     char data[0x18];
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj(void* a2, char* a3) {

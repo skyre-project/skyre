@@ -21,8 +21,6 @@ extern "C" void BSPlatform_ContentVersion_ctor(void* self, int id);  // 140ce793
 extern "C" void Struct_Struct_bf9b0(void* s);  // 1415bf9b0
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct EhGuard {
@@ -60,9 +58,7 @@ extern "C" char* sub_1415bfca0(NamedObjectRecord* record /* src: GUESS (medium) 
     Struct_Struct_bf9b0(record);  // src: GUESS (low) (Struct_1415bf9b0 ctor)
     char* ownedBuf = (char*)nameSlot->ownedBuffer;  // src: GUESS (medium)
     if (ownedBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-        MemoryManager_Instance_cbuffer.Deallocate(ownedBuf, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(ownedBuf, false);  // MemoryManager::Deallocate
         nameSlot->ownedBuffer = 0;
     }
     return (char*)record;  // src: GUESS (low)

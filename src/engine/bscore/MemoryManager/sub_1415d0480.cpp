@@ -37,8 +37,6 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 // sub_140cde6a0 = MemoryManager::Deallocate
 // sub_140cde810 = MemoryManager::OneTimeInit
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */, Struct_1415d0480_target* target /* src: GUESS (medium) */) {
     if (!target)
@@ -85,9 +83,7 @@ extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */,
         }
         if (bufData) {
             // one-time init of the memory manager before freeing the temp buffer
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(bufData, 0);
+            MemoryManager::Instance().Deallocate(bufData, 0);
             curName.data = 0;
         }
         if (!cmp)
@@ -96,16 +92,12 @@ extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */,
             goto noMatch;  // src: GUESS (low)
     }
     if (targetData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(targetData, 0);
+        MemoryManager::Instance().Deallocate(targetData, 0);
     }
     return 1;
 noMatch:
     if (targetData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(targetData, 0);
+        MemoryManager::Instance().Deallocate(targetData, 0);
     }
     return 0;
 }

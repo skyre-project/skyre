@@ -12,10 +12,7 @@
 #include "global_names.h"  // global names
 extern "C" void BSAnimNote_CopyMembers(void* self, BSAnimNote* pDest, long long arCloneData);  // 140f8a7b0
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a5c690[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
@@ -46,9 +43,7 @@ unsigned int BSGrabIKNote::CopyMembers(BSGrabIKNote* pDest /* name src: FO4_PDB 
 BSGrabIKNote* BSGrabIKNote::Create() {
     SKD_FN(140f8b560);
     TagScope tag(0x3F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSGrabIKNote* note = (BSGrabIKNote*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    BSGrabIKNote* note = (BSGrabIKNote*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (note) {
         NiObject_ctor(note);
         // 8-byte stores spanning type + time, and unk18 + unk1C, kept as raw pointer-sized writes

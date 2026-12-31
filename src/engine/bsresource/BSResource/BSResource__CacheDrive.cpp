@@ -92,11 +92,8 @@ struct Struct_140ed7f90_owner {
 };
 static_assert(sizeof(Struct_140ed7f90_owner) == 0x30, "Struct_140ed7f90_owner layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSThread_Initialize(BSThread* self, int stackSize);  // 140ce40a0
 extern "C" BSThread* BSThread_ctor(BSThread* self);  // 140ce3fa0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a45948[];
 extern "C" int DAT_14331c3b0;
 extern "C" int DAT_14331c3b4;
@@ -127,10 +124,6 @@ struct Struct_140ed82a0_waiter {
 };
 static_assert(sizeof(Struct_140ed82a0_waiter) == 0x40, "Struct_140ed82a0_waiter layout");
 }
-namespace {
-}
-namespace {
-}
 extern "C" void BSResource_CacheDrive_Impl_Resume(void* obj, void* owner);  // 140edb1d0
 extern "C" void BSThread_Close(void* obj);  // 140ce4190
 namespace {
@@ -142,9 +135,6 @@ static_assert(sizeof(Struct_140ed9ed0_outEntry) == 0x8, "Struct_140ed9ed0_outEnt
 }
 // Opaque_140ed9ed0_filter: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed9ed0_filter;
-namespace {
-}
-
 // sub_140ed7e60  name: BSResource::CacheDrive::CacheDrive  // src: EXE (RTTI BSResource::CacheDrive; constructor stores vtbl_141a458b0)
 // BSResource::CacheDrive ctor: init fields, store sub_140edbcc0(arg) result at +0x2D; returns this.
 BSResource__CacheDrive* BSResource__CacheDrive::CacheDrive(unsigned char arg /* src: GUESS (low) */) {
@@ -297,9 +287,7 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
     if (curDrive)
         WaitForSingleObject(*(HANDLE*)&curDrive->exitSema, 0xFFFFFFFF);
     if (owner->available) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSResource__CacheDrive__Impl* impl = (BSResource__CacheDrive__Impl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
+        BSResource__CacheDrive__Impl* impl = (BSResource__CacheDrive__Impl*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
         BSResource__CacheDrive__Impl* newDrive;  // src: GUESS (medium)
         if (impl) {
             impl->refCount = 0;

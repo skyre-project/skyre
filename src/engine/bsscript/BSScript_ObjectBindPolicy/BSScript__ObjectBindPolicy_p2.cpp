@@ -69,8 +69,6 @@ struct Struct_141489930_q {
 static_assert(sizeof(Struct_141489930_q) == 0x20, "Struct_141489930_q layout");
 }
 extern "C" char DAT_141990e70[];
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" void EmptyFunction_f1920();  // 1409f1920
@@ -144,9 +142,7 @@ void BSScript__ObjectBindPolicy::Teardown() {
             } while (count);
             entries = (Struct_141488250*)this->attachedScripts.entries;
         }
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         this->attachedScripts.entries = 0;
     }
     this->attachedScripts.capacity = 0;
@@ -181,9 +177,7 @@ void BSScript__ObjectBindPolicy::Teardown() {
             } while (secondCount);
             secondEntries = (Struct_141488250_secondEntries*)this->attachedScripts.entries;
         }
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(secondEntries, false);
+        MemoryManager::Instance().Deallocate(secondEntries, false);
         this->attachedScripts.entries = 0;
     }
     this->attachedScripts.capacity = 0;

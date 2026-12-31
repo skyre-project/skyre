@@ -3,8 +3,6 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // Frees every node of a sentinel-headed list, releasing each node's refcounted payload.
 extern "C" void** sub_1402d4350(void*** list /* src: GUESS (medium) */) {
@@ -20,9 +18,7 @@ extern "C" void** sub_1402d4350(void*** list /* src: GUESS (medium) */) {
                 if (payload && _InterlockedExchangeAdd((volatile long*)&payload->_refCount, -1) == 1)
                     payload->DeleteThis();
                 // Lazily initialise the allocator once.
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(cur, false);
+                MemoryManager::Instance().Deallocate(cur, false);
                 cur = next;
                 node = *list;
             } while (next != *list);

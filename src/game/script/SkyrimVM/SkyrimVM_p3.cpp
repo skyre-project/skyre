@@ -318,13 +318,10 @@ struct Struct_1409d92a0_newEntry {
 static_assert(sizeof(Struct_1409d92a0_newEntry) == 0x18, "Struct_1409d92a0_newEntry layout");
 }
 struct IAllocatorFunctor;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int ScriptHeap_SiftUp(void** heap, unsigned int startIndex);  // 1409f17d0
 extern "C" unsigned BSTHeap_SiftDown(clib::BSTArray<void>* heap, unsigned startIndex);  // 1409f1670
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 namespace {
@@ -1068,10 +1065,7 @@ struct MemStorage {
     void* buf;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {}
 
@@ -1084,10 +1078,7 @@ struct MemStorage {
         unk24 = 0;
         buf = nullptr;
         vtbl = vtbl_1419924f0;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        buf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        buf = MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -1295,9 +1286,7 @@ struct EntryNode {
     char set2[0x28];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         ((void (*)(void* p, size_t size))operator_delete_sized)(p, sz);
@@ -1650,9 +1639,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
             BSTHeap_SiftDown((clib::BSTArray<void>*)arr, slot);
     } else {
     LABEL_25:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1409d92a0_newEntry* newEntry = (Struct_1409d92a0_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) -- new 0x18-byte entry
+        Struct_1409d92a0_newEntry* newEntry = (Struct_1409d92a0_newEntry*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) -- new 0x18-byte entry
         callArgs[0] = newEntry;
         if (newEntry) {
             unsigned int timeBase = SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (medium)
@@ -1760,9 +1747,7 @@ void SkyrimVM::RegisterForUpdateGameTime(float seconds /* src: GUESS (medium) */
         if (found < entryCount && ScriptHeap_SiftUp(arr, found) == found)
             BSTHeap_SiftDown((clib::BSTArray<void>*)arr, found);
     } else {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Entry_1409d96a0* e = (Entry_1409d96a0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        Entry_1409d96a0* e = (Entry_1409d96a0*)MemoryManager::Instance().Allocate(0x18, 0, 0);
         if (e) {
             int t = SkyrimVM_GetCurrentVMDaysPassed(this);  // src: GUESS (medium)
             e->rc = 0;
@@ -1892,9 +1877,7 @@ void SkyrimVM::IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TES
     unsigned char found = SkyrimVM_InventoryFilter_PassesFilter(&this->InventoryEventFilterMap, &key, &nodeGuard.p);
     volatile Struct_1409da5f0_cur* cur = (Struct_1409da5f0_cur*)nodeGuard.p;  // src: GUESS (medium) current node
     if (!found || !cur) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1409da5f0_mem* mem = (Struct_1409da5f0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) new node memory
+        Struct_1409da5f0_mem* mem = (Struct_1409da5f0_mem*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) new node memory
         volatile Struct_1409da5f0_newNode* newNode = (Struct_1409da5f0_newNode*)mem;  // src: GUESS (medium) new refcounted node
         if (mem) {
             mem->refCount = 0;

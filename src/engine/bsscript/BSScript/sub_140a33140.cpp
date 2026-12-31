@@ -72,11 +72,8 @@ struct BSScript__IVirtualMachine;
 struct BSScript__ObjectTypeInfo;
 struct MemoryManager;
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* out, BSScript__IVirtualMachine* vmType);  // 1409fece0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
-extern "C" unsigned DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" bool Papyrus_Spell_Cast(BSScript__Internal__VirtualMachine* a1, int a2, SpellItem* a3, TESObjectREFR* a4, TESObjectREFR* a5);  // 140a32e90
 extern "C" bool Papyrus_Spell_RemoteCast(char* a1, int a2, char* a3, char* a4, char* a5, char* a6);  // 140a32fd0
 extern "C" bool sub_140a33f30(char* a, char* b, char* c);
@@ -111,8 +108,7 @@ struct TypeRef {  // counted type record (count at +0, size 0x38) + spare slot
 struct NF {
     char d[0x58];
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p, size_t) noexcept { operator_delete_sized(p, 0x58); }
 

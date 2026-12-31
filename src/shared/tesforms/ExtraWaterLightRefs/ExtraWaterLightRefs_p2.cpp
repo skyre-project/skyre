@@ -72,9 +72,6 @@ struct Struct_140184030_insertedNode {
 };
 static_assert(sizeof(Struct_140184030_insertedNode) == 0x10, "Struct_140184030_insertedNode layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 // sub_14017de70  name: ExtraWaterLightRefs::~ExtraWaterLightRefs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWaterLightRefs())
@@ -160,9 +157,7 @@ LABEL_4:
     if (key) {
         if (sentinel->reference) {
             // Lazily initialise the allocator's once-flag before first use.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);
             insertedNode = (Struct_140184030_insertedNode*)newNode;
             if (newNode) {
                 *newNode = sentinel->reference;

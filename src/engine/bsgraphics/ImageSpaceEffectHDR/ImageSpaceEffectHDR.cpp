@@ -51,19 +51,14 @@ static_assert(sizeof(Struct_14153d860_sky) == 0x168, "Struct_14153d860_sky layou
 struct PtrArr16;
 extern "C" void NiTArray_SetSize(void* arr, unsigned newCap);  // 14150b8f0
 extern "C" char DAT_141b443c8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d7410[];
 extern "C" char DAT_1420d7450[];
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void ImageSpaceShaderParam_SetBlurClearMode(void* p);  // 14152b1e0
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* p, int a, void* tbl, int n);  // 14152b1b0
 namespace {
 __forceinline char* NewTarget() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ImageSpaceShaderParam* mem = (ImageSpaceShaderParam*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+    ImageSpaceShaderParam* mem = (ImageSpaceShaderParam*)MemoryManager::Instance().Allocate(0x80, 0, 0);
     if (mem)
         return (char*)mem->Construct();
     return 0;

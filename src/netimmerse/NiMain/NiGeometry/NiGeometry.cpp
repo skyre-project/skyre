@@ -168,9 +168,6 @@ extern "C" void NiPointer_NiProperty_ctor(void* p);  // 140efce00
 extern "C" void NiBound_Update(float* dst, float* src, float* m);  // 140efcf20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" NiGeometry* NiGeometry_dtor_0cab0(NiGeometry* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (medium) */);  // 140f0cab0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSTriShape* BSTriShape_ctor_f2200(__int64 self, __int64 a2, __int64 a3, short vertexCount, short triangleCount);  // 140ef2200
 extern "C" unsigned long long NiTriShapeData_GetTriList(char* a);  // 140f17860
 extern "C" void NiPSysMeshEmitter_AddGeometryEmitter(void* dst, void* src);  // 140fb3540
@@ -180,10 +177,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 namespace {
 
 static __forceinline void* mm_alloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct ShortBufElem {
@@ -353,9 +347,7 @@ typedef void (*VFnRel)(char*);
 inline void* vslot(char* obj, unsigned off) { return *(void**)(*(char**)obj + off); }
 
 inline void* allocObj(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // release one reference (virtual destroy via slot 1 at zero)
@@ -1068,9 +1060,7 @@ char* NiGeometry::AllocSkinDeformationRecords() {
     u64 mulHi;  // src: GUESS (low)
     unsigned long long mulLo = _umul128(12, count, &mulHi);
     u64 allocSize = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f0c340_records* records = (Struct_140f0c340_records*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+    Struct_140f0c340_records* records = (Struct_140f0c340_records*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
     if (records) {
         char* cursor = (char*)&records->unk08;  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (medium)

@@ -118,8 +118,6 @@ struct Struct_141490a30_dst {
 static_assert(sizeof(Struct_141490a30_dst) == 0x10, "Struct_141490a30_dst layout");
 }
 // 141491a00
-namespace {
-}
 // Opaque_141490ac0_valueObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141490ac0_valueObj;
 extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
@@ -129,8 +127,6 @@ struct BSScript__ObjectTypeInfo;
 struct CompiledScriptStringTable;
 struct MemoryManager;
 struct Rec;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
@@ -187,9 +183,7 @@ struct ArrayPtr {
         volatile long* v = p;
         if (v && _InterlockedExchangeAdd(v, -1) == 1) {
             BSScript_Array_dtor((void*)v);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)v, false);
+            MemoryManager::Instance().Deallocate((void*)v, false);
         }
     }
 };
@@ -201,9 +195,7 @@ struct ObjectPtr {
         BSScript__Object* v = p;
         if (v && !v->DecRef()) {
             BSScript_Object_Dtor(v);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(v, false);
+            MemoryManager::Instance().Deallocate(v, false);
         }
     }
 };
@@ -216,8 +208,6 @@ struct Struct_1414915c0_fmtVtbl {
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414915c0_fmtVtbl) == 0x60, "Struct_1414915c0_fmtVtbl layout");
-}
-namespace {
 }
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dst, unsigned long long size, const char* src,
@@ -923,9 +913,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
             bool res = wrote && !BSStorage_Write_unsigned_int64(stream, (unsigned long long)handle);
             if (obj && !obj->DecRef()) {
                 obj->Dtor();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(obj, false);
+                MemoryManager::Instance().Deallocate(obj, false);
             }
             return res;
         }

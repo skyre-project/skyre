@@ -68,8 +68,7 @@ struct Table {
     }
     __forceinline ~Table() { BSTScrapHashMap_Entry0x18_dtor_43610(this); }
     static __forceinline void* DAT_14369a810_init() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return &MemoryManager_Instance_cbuffer;
+        return &MemoryManager::Instance();
     }
 };
 

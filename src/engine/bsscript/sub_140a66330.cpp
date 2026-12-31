@@ -10,19 +10,14 @@ struct MemoryManager;
 struct Setting;
 struct SettingCollectionList;
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* DAT_143327860;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417ee3a0[];
 
 extern "C" Setting* sub_140a66330(const char** keyPtr /* src: GUESS (medium) */) {
     INISettingCollection* singleton = (INISettingCollection*)INISettingCollection_SettingT_INISettingCollection_pCollection;  // src: GUESS (medium)
     const char* key = *keyPtr;  // src: GUESS (medium)
     if (!INISettingCollection_SettingT_INISettingCollection_pCollection) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        singleton = (INISettingCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);
+        singleton = (INISettingCollection*)MemoryManager::Instance().Allocate(0x128, 0, 0);
         if (singleton) {
             singleton->handle = nullptr;  // handle
             *(char*)&singleton->subKey = 0;  // subKey[0]

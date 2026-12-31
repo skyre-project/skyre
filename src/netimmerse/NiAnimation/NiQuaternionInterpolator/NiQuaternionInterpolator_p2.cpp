@@ -16,10 +16,7 @@
 struct NiKeyBasedInterpolator;
 extern "C" long long NiKeyBasedInterpolator_CopyMembers(NiKeyBasedInterpolator*, NiKeyBasedInterpolator*, void*);  // 140f6e5a0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a5ad80[];
 extern "C" char DAT_14331ec90[];
 namespace {
@@ -76,9 +73,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator::Create() {
     SKD_FN(140f85db0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope tag((unsigned*)&base->memContext, 0x3f);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ULL, 0u, false);  // src: GUESS (high)
+    NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x38ULL, 0u, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct_140f6e9c0();  // src: GUESS (low)
         (*(void**)obj) = NiQuaternionInterpolator_vftable;

@@ -14,8 +14,6 @@ static_assert(sizeof(Struct_141023380_slot) == 0x8, "Struct_141023380_slot layou
 // Opaque_141023380_alloc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141023380_alloc;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // MemoryManager::Deallocate is sub_140cde6a0; the call passes aligned=false.
 extern "C" void sub_141023380(Struct_141023380_slot* slot /* src: GUESS (medium) */) {
@@ -23,9 +21,7 @@ extern "C" void sub_141023380(Struct_141023380_slot* slot /* src: GUESS (medium)
         Opaque_141023380_alloc* alloc = (Opaque_141023380_alloc*)slot->alloc;  // src: GUESS (medium)
         if (alloc) {
             // 2 means the singleton is already initialised
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(alloc, 0);
+            MemoryManager::Instance().Deallocate(alloc, 0);
         }
     } catch (...) {
         throw;

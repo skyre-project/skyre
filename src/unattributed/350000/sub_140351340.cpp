@@ -33,8 +33,6 @@ extern "C" char str_14183e010[];
 extern "C" char str_14183e028[];
 extern "C" char str_141817260[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long DAT_1431dfb70;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_1420ac158;
@@ -76,9 +74,7 @@ extern "C" char sub_140351340(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                         msgText = msgBuf;
                     SendHUDMessage_ShowHUDMessage(msgText, nullptr, true);
                     if (msgBuf) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate((void*)msgBuf, false);
+                        MemoryManager::Instance().Deallocate((void*)msgBuf, false);
                     }
                 }
             } else {

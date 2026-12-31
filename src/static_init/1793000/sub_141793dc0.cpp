@@ -6,17 +6,13 @@
 struct Opaque_141793dc0_p;
 
 extern "C" void* DAT_14322fea0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 
 extern "C" void sub_141793dc0() {
   Opaque_141793dc0_p* p = (Opaque_141793dc0_p*)(g_ReleaseStaticGlobalBuffer_93dc0_data);
   if (p) {
     try {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(p, false);
+      MemoryManager::Instance().Deallocate(p, false);
     } catch (...) {
       throw;
     }

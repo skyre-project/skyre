@@ -53,7 +53,6 @@ extern "C" void BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(void* src, 
 extern "C" void* LoadGameMissingContentCallBack_dtor_2e0a0(void* self, char flags);  // 14062e0a0
 extern "C" void FormatStringArrayToBSString(void* arr, void* out, bool clearFirst);  // 140630f40
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -75,8 +74,6 @@ extern "C" BSTArr DAT_14322ffc0;
 extern "C" BSTArr DAT_14322ffd8;
 extern "C" BSTArr DAT_14322fff0;
 extern "C" Main* DAT_143230530;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct BSStringGuard {
     BSStr s;
@@ -86,9 +83,7 @@ struct BSStringGuard {
     }
     __forceinline ~BSStringGuard() {
         if (s.data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(s.data, false);
+            MemoryManager::Instance().Deallocate(s.data, false);
             s.data = nullptr;
         }
     }
@@ -102,9 +97,7 @@ struct BSStringGuardNoZero {
     }
     __forceinline ~BSStringGuardNoZero() {
         if (s.data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(s.data, false);
+            MemoryManager::Instance().Deallocate(s.data, false);
         }
     }
 };
@@ -174,14 +167,10 @@ struct CallbackObj {
     uint32_t pad1C;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline CallbackObj(char* a1) {

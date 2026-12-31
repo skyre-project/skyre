@@ -16,8 +16,6 @@ static_assert(sizeof(Struct_141561d70_self) == 0x8, "Struct_141561d70_self layou
 }
 
 extern "C" void EmptyFunction_62020(void*, void*);  // 141562020
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_141561d70(clib::BSTScatterTableBody* self /* src: GUESS (high) */) {
     char* entries = (char*)self->entries;  // src: GUESS (medium) array base at +0x20
@@ -36,9 +34,7 @@ extern "C" void sub_141561d70(clib::BSTScatterTableBody* self /* src: GUESS (hig
         }
         entries = (char*)self->entries;
         // One-time init of the allocator state before freeing the array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(entries, false);  // MemoryManager::Deallocate
         *(long long*)((Struct_141561d70_self*)self)->unk04 = 0;
         self->entries = 0;
         self->good = 0;

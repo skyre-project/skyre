@@ -125,8 +125,6 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" char DAT_14181dcf0[];
 extern "C" char DAT_14181df70[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
@@ -154,9 +152,7 @@ struct Str {  // BSString: {char* data; u16 len; u16 cap}
     __forceinline ~Str() {
         char* p = data;
         if (p) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = 0;
         }
     }
@@ -170,7 +166,6 @@ extern "C" NiSourceTexture* DAT_143336448;
 extern "C" char vtbl_14181def8[];
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
@@ -207,10 +202,6 @@ inline unsigned Rand(unsigned n) {
         }
     }
     return BSRandom_UnsignedInt(g_MersenneTwister, n);
-}
-inline void EnsureMM() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 }
 inline void Release(char* p) {
     if (p && _InterlockedExchangeAdd((volatile long*)(p + 8), -1) == 1)
@@ -266,9 +257,7 @@ long long BGSShaderParticleGeometryData::Construct() {
             FormatString_27190(&fmtResult, str_BGSShaderParticleGeometryDataUndefinedData, (void*)(unsigned long long)typeIndex, 0);
             long long ptrResult = fmtResult.a;  // src: GUESS (low)
             if (ptrResult) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)ptrResult, false);
+                MemoryManager::Instance().Deallocate((void*)ptrResult, false);
                 fmtResult.a = 0;
             }
         }
@@ -435,14 +424,10 @@ void BGSShaderParticleGeometryData::ClearData() {
 // (Rain type != 1, Snow type 1) with its random seed table, and publishes the shape through outShape.
 void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUESS (low) */, float rotAngle /* src: GUESS (low) */, void** outShape /* src: GUESS (medium) */) {
     SKD_FN(14029f4e0);
-    EnsureMM();
-    Opaque_14029f4e0_posBuf* posBuf = (Opaque_14029f4e0_posBuf*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0xBB80, 8);  // src: GUESS (medium)
-    EnsureMM();
-    Opaque_14029f4e0_uvBuf* uvBuf = (Opaque_14029f4e0_uvBuf*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0x7D00, 8);  // src: GUESS (medium)
-    EnsureMM();
-    Opaque_14029f4e0_vecBuf* vecBuf = (Opaque_14029f4e0_vecBuf*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0xFA00, 8);  // src: GUESS (medium)
-    EnsureMM();
-    unsigned short* indexBuf = (unsigned short*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2EE0, 0, false);  // src: GUESS (medium)
+    Opaque_14029f4e0_posBuf* posBuf = (Opaque_14029f4e0_posBuf*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0xBB80, 8);  // src: GUESS (medium)
+    Opaque_14029f4e0_uvBuf* uvBuf = (Opaque_14029f4e0_uvBuf*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0x7D00, 8);  // src: GUESS (medium)
+    Opaque_14029f4e0_vecBuf* vecBuf = (Opaque_14029f4e0_vecBuf*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0xFA00, 8);  // src: GUESS (medium)
+    unsigned short* indexBuf = (unsigned short*)MemoryManager::Instance().Allocate(0x2EE0, 0, false);  // src: GUESS (medium)
 
     Struct_14029f4e0_dataBase* dataBase = (Struct_14029f4e0_dataBase*)this->data.data;  // src: GUESS (medium)
     float cellSize = U2F(dataBase->boxSize);  // src: GUESS (low)
@@ -561,16 +546,11 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
                                                        0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium)
     shape->flags |= 0x800;
     shape->worldBound.radius = 1.0f;
-    EnsureMM();
-    MemoryManager_Instance_cbuffer.Deallocate(indexBuf, false);
-    EnsureMM();
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)posBuf);
-    EnsureMM();
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)uvBuf);
-    EnsureMM();
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)vecBuf);
-    EnsureMM();
-    BSParticleShaderProperty* emitterMem = (BSParticleShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);  // src: GUESS (medium)
+    MemoryManager::Instance().Deallocate(indexBuf, false);
+    MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)posBuf);
+    MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)uvBuf);
+    MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)vecBuf);
+    BSParticleShaderProperty* emitterMem = (BSParticleShaderProperty*)MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium)
     BSParticleShaderProperty* emitter = 0;  // src: GUESS (medium)
     if (emitterMem)
         emitter = (BSParticleShaderProperty*)emitterMem->Construct();
@@ -611,15 +591,13 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUE
     BSParticleShaderSnowEmitter* emitterObj;  // src: GUESS (medium)
     unsigned type = ((Struct_14029f4e0_data*)this->data.data)->particleType;  // src: GUESS (medium)
     if (type == 1) {
-        EnsureMM();
-        emitterObj = (BSParticleShaderSnowEmitter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFE0, 0, false);
+        emitterObj = (BSParticleShaderSnowEmitter*)MemoryManager::Instance().Allocate(0xFE0, 0, false);
         if (emitterObj) {
             BSParticleShaderCubeEmitter_ctor(emitterObj, 3);
             (*(void**)emitterObj) = vtbl_14181def8 + 0x50;
         }
     } else {
-        EnsureMM();
-        emitterObj = (BSParticleShaderSnowEmitter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFE0, 0, false);
+        emitterObj = (BSParticleShaderSnowEmitter*)MemoryManager::Instance().Allocate(0xFE0, 0, false);
         if (emitterObj) {
             BSParticleShaderCubeEmitter_ctor(emitterObj, 4);
             (*(void**)emitterObj) = vtbl_14181def8 + 0x28;

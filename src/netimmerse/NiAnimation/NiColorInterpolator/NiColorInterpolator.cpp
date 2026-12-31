@@ -20,10 +20,7 @@
 // Opaque_140f622e0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f622e0_cloning;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a53958[];
 extern "C" char DAT_1420cf2d0[];
 namespace {
@@ -66,9 +63,7 @@ NiColorInterpolator* NiColorInterpolator::CreateClone(void* cloning__p /* src: C
     SKD_FN(140f622e0);
     Opaque_140f622e0_cloning* cloning = (Opaque_140f622e0_cloning*)cloning__p;
     TagScope tag;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiColorInterpolator* clone = (NiColorInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0, false);  // src: GUESS (medium) new object
+    NiColorInterpolator* clone = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium) new object
     if (clone) {
         clone->Construct_140f6e9c0();  // src: GUESS (low)
         (*(void**)(clone)) = NiColorInterpolator_vftable;
@@ -268,9 +263,7 @@ NiColorInterpolator* NiColorInterpolator::DeletingDtor(unsigned int flags) {
 NiColorInterpolator* NiColorInterpolator::CreateObject() {
     SKD_FN(140f62610);
     TagScope_140f62610 tag(&tls_memContext, 0x3f);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiColorInterpolator* obj = (NiColorInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    NiColorInterpolator* obj = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f6e9c0();  // src: GUESS (low)
         *(void**)obj = NiColorInterpolator_vftable;

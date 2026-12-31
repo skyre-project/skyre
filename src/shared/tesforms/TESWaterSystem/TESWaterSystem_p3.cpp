@@ -66,11 +66,8 @@ static_assert(sizeof(Struct_14052d5b0_ref) == 0x60, "Struct_14052d5b0_ref layout
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool NiTMapBase_NiTPointerAllocator_BSPointerHandle_WadingWaterData_GetAt(void** self, unsigned* key, long long* out);  // 14052f7b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_14331c658[];
 extern "C" char DAT_14331c65c[];
 extern "C" char DAT_14331c458[];
@@ -190,8 +187,7 @@ void TESWaterSystem::UpdateActorInWater(unsigned* handle, bool track) {
         if (NiTMapBase_NiTPointerAllocator_BSPointerHandle_WadingWaterData_GetAt((void**)map, &refKey, &foundEntry)) {
             entry = (Struct_14052d5b0_entry*)foundEntry;
         } else {
-            if (*(int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            entry = (Struct_14052d5b0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);  // src: GUESS (medium) (allocation of entry)
+            entry = (Struct_14052d5b0_entry*)MemoryManager::Instance().Allocate(0x1c, 0, false);  // src: GUESS (medium) (allocation of entry)
             if (entry) {
                 entry->posX = 0;
                 entry->posZ = 0;

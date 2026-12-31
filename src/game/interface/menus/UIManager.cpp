@@ -70,10 +70,7 @@ struct DetailsPage {
 static_assert(sizeof(DetailsPage) == 0x98, "DetailsPage layout");
 }
 extern "C" long long Options_Build(void* a, unsigned b);  // 1416054b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char vtbl_141b58240[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369acb8;
 extern "C" int DAT_1420db8a4;
 extern "C" float DAT_1420db8b8;
@@ -82,8 +79,7 @@ struct BottomBar {
     unsigned char unk00[0x90];
 
     static void* operator new(unsigned long long size) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, 0);
     }
     static void operator delete(void* bar) { MemoryManager_Instance_cbuffer.Deallocate(bar, false); }
     explicit BottomBar(void* owner) { UI_bottomBar_ctor(this, owner); }

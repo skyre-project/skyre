@@ -93,7 +93,6 @@ struct Struct_1404396a0_ext {
 static_assert(sizeof(Struct_1404396a0_ext) == 0x38, "Struct_1404396a0_ext layout");
 }
 struct Node;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" char DAT_1418c0628[];
 extern "C" char DAT_1420ced98[];
@@ -101,8 +100,6 @@ extern "C" char DAT_1420ceda8[];
 extern "C" int DAT_1420cedb8;
 extern "C" int DAT_14219e55c;
 extern "C" char DAT_1420b07e8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -289,9 +286,7 @@ struct RefRelease {
 BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(140439270);
     TagScope tag(((char**)__readgsqword(0x58))[g_tls_index]);  // src: GUESS (low) (RAII guard for TLS tag 0x768)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140439270_clone* clone = (Struct_140439270_clone*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, 0);  // src: GUESS (medium)
+    Struct_140439270_clone* clone = (Struct_140439270_clone*)MemoryManager::Instance().Allocate(0x168, 0, 0);  // src: GUESS (medium)
     if (clone) {
         NiNode_Ctor((Node*)clone, 0);  // src: GUESS (low)
         clone->vtbl = BSFaceGenNiNode_vftable;

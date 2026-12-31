@@ -25,8 +25,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) */) {
     // Refcount dropped to zero: release owned entries, then free the object.
@@ -40,13 +38,9 @@ extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) *
                 do {
                     // Each entry holds two tagged pointers (low bit is a flag); free both.
                     uint64_t ptrHi = entries[2] & ~1ULL;  // src: GUESS (low)
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-                    MemoryManager_Instance_cbuffer.Deallocate((void*)ptrHi, false);  // MemoryManager::Deallocate
+                    MemoryManager::Instance().Deallocate((void*)ptrHi, false);  // MemoryManager::Deallocate
                     uint64_t ptrLo = *entries & ~1ULL;  // src: GUESS (low)
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-                    MemoryManager_Instance_cbuffer.Deallocate((void*)ptrLo, false);  // MemoryManager::Deallocate
+                    MemoryManager::Instance().Deallocate((void*)ptrLo, false);  // MemoryManager::Deallocate
                     entries += 5;
                     --remaining;
                 } while (remaining);

@@ -834,10 +834,7 @@ void* BGSDestructibleObjectForm::AddStage(char* entry /* src: GUESS (medium) */)
         sub = obj->sub;
     }
     Opaque_1401d31e0_oldItems* oldItems = (Opaque_1401d31e0_oldItems*)sub->items;  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(oldItems, false);
+    MemoryManager::Instance().Deallocate(oldItems, false);
     obj->sub->count = newCount;
     SubObj* res = obj->sub;  // src: GUESS (medium)
     res->items = newItems;
@@ -984,10 +981,8 @@ long long BGSDestructibleObjectForm::ClearStages() {
             record->numStages = 0;
             allocation = (long long)node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member DestructibleObjectData)
             // one-time init of the memory manager guard before freeing
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             // MemoryManager::Deallocate(payload, unaligned)
-            MemoryManager_Instance_cbuffer.Deallocate((void*)allocation, false);
+            MemoryManager::Instance().Deallocate((void*)allocation, false);
             record = node->data;
             // unlink the payload from the record
             record->stagesArray = 0;

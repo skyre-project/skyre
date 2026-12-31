@@ -26,21 +26,16 @@ static_assert(sizeof(Struct_140f1a830_entry) == 0x1A, "Struct_140f1a830_entry la
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" __declspec(dllimport) void InitializeCriticalSection(void*);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl NiTPrimitiveArray_char_ctor(void* p);  // 140f1af10
 extern "C" void __cdecl sub_140f1aee0(void* p);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331dbe8;
 
 extern "C" unsigned short* sub_140f1a830() {
     Struct_140f1a830_entry* entry;  // src: GUESS (low)
     Struct_140f1a830_block* block;  // src: GUESS (medium)
     u64 remaining;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    entry = (Struct_140f1a830_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x3100, 0, 0);  // src: GUESS (low)
+    entry = (Struct_140f1a830_entry*)MemoryManager::Instance().Allocate(0x3100, 0, 0);  // src: GUESS (low)
     block = (Struct_140f1a830_block*)entry;
     if (entry) {
         remaining = 0x201;

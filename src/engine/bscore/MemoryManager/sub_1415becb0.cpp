@@ -29,8 +29,6 @@ struct Opaque_1415becb0_keyData;
 
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_14369ad10;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -61,9 +59,7 @@ struct A1Release {
     ~A1Release() {
         char* held = *p;  // src: GUESS (medium) value read from the handle
         if (held) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            MemoryManager::Instance().Deallocate(held, false);
             *p = nullptr;
         }
     }

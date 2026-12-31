@@ -11,8 +11,6 @@ extern "C" char* DAT_143220e70;
 extern "C" char DAT_141b58020[];  // ""
 extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
-extern "C" MemoryManager DAT_14369a810;  // MemoryManager
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeField, void* functor, unsigned int capacity, unsigned int elemSize);  // 140ce0a20
 extern "C" void* BSFixedString_ctor_b0f90(void* str, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -43,9 +41,7 @@ struct HeapString {
     HeapString() : data(0), lenCap(0) {}
     ~HeapString() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };

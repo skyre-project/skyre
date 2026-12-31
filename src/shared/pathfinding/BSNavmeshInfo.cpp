@@ -54,13 +54,8 @@ static_assert(sizeof(Struct_1411ea0e0_o) == 0xC, "Struct_1411ea0e0_o layout");
 struct Opaque_1411ea0e0_nw;
 // Opaque_1411ea0e0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ea0e0_p;
-namespace {
-}
 struct ScrapArray;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -226,10 +221,6 @@ struct TempSubObj {
 }
 // Visitor dispatch over two arrays of this+0x18 / this+0x10, then tail-call on this+0x38.
 namespace {
-}
-namespace {
-}
-namespace {
 // Struct_1411eaa10_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eaa10_dest {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
@@ -248,8 +239,6 @@ __forceinline void Rel(char* obj /* src: GUESS (medium) */) {
 struct Opaque_1411eab00_attach;
 struct Opaque_1411eab00_newObj;
 struct MemoryManager;
-namespace {
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSCompressedNavmeshBounds_dtor(void* p);  // 1411ecb70
 // Opaque_1404c5d80_ids: an object the code only passes on; src: SHAPE (class not known)
@@ -359,9 +348,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         unsigned long long hi;
         unsigned long long allocBytes = _umul128(cnt, 4, &hi);
         if (hi) allocBytes = 0xFFFFFFFFFFFFFFFFull;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1411ea0e0_p* p = (Opaque_1411ea0e0_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);
+        Opaque_1411ea0e0_p* p = (Opaque_1411ea0e0_p*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);
         rec->adjacentMeshes = p;
         if (firstCount)
             crt_memcpy_s_0c240(p, 4ull * rec->adjacentMeshCount, adjacentArray[1], 4ull * firstCount);
@@ -398,9 +385,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         if (hi) doorBytes = 0xFFFFFFFFFFFFFFFFull;
         u64 doorAllocBytes = doorBytes + 8;
         if (doorAllocBytes < doorBytes) doorAllocBytes = 0xFFFFFFFFFFFFFFFFull;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** doorBlock = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, doorAllocBytes, 0, 0);
+        void** doorBlock = (void**)MemoryManager::Instance().Allocate(doorAllocBytes, 0, 0);
         void** doorList;
         if (doorBlock) {
             *(unsigned long long*)doorBlock = doorTotal;
@@ -430,9 +415,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         unsigned char boundsBuffer[96];
         BSNavmeshBounds_ctor(boundsBuffer);
         BSNavmeshBounds_Read(boundsBuffer, arc);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1411ecb00* compressedMemory = (Struct_1411ecb00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        Struct_1411ecb00* compressedMemory = (Struct_1411ecb00*)MemoryManager::Instance().Allocate(0x30, 0, 0);
         Struct_1411ecb00* compressedBounds = compressedMemory ? BSCompressedNavmeshBounds_ctor(compressedMemory) : 0;
         rec->bounds = compressedBounds;
         BSCompressedNavmeshBounds_FromBSNavmeshBounds((char*)compressedBounds, (char*)boundsBuffer);
@@ -652,9 +635,7 @@ long long BSNavmeshInfo::SetBounds(void* attach__p) {
         operator_delete_sized(oldObj, 0x30);  // retail frees (p, size); this was sub_1415a743c() with no arguments
     }
     if (attach) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1411eab00_newObj* newObj = (Opaque_1411eab00_newObj*)(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false));  // src: GUESS (medium)
+        Opaque_1411eab00_newObj* newObj = (Opaque_1411eab00_newObj*)(MemoryManager::Instance().Allocate(0x30, 0, false));  // src: GUESS (medium)
         if (newObj)
             newObj = (Opaque_1411eab00_newObj*)(((void* (*)(void* p))BSCompressedNavmeshBounds_ctor)(newObj));
         self->bounds = newObj;
@@ -692,9 +673,7 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
             if (index < cap)
                 self->unk40 = cap - 1;
             Opaque_1404c5d80_ids* oldData = (Opaque_1404c5d80_ids*)self->adjacentMeshesA;  // src: GUESS (medium)
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(oldData, false);  // MemoryManager::Deallocate
             self->adjacentMeshesA = newData;
             self->adjacentMeshCount = newCount;
         }

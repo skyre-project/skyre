@@ -43,8 +43,6 @@ struct BSStr;
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418ffdd0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArray_BSString_ctor(void* self, const void* src);  // 1405ac9f0
@@ -52,7 +50,6 @@ extern "C" char* BSTArray_BSString_ctor(void* self, const void* src);  // 1405ac
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BNETRequester_QueueResponse(void* self, void* ref);  // 1405f7ea0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct RefRelease {
@@ -74,9 +71,7 @@ extern "C" void sub_1405f8e60(Struct_1405f8e60_self* self /* src: GUESS (medium)
     const char* name = str_Empty_19;  // src: GUESS (medium) -- chosen string
     if (srcRequest->unk08)
         name = (char*)srcRequest->unk08;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f8e60_response* request = (Struct_1405f8e60_response*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) -- new response object
+    Struct_1405f8e60_response* request = (Struct_1405f8e60_response*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) -- new response object
     Struct_1405f8e60_response* response = request;  // src: GUESS (medium) -- same object, kept for later offsets
     char* refPtr;  // src: GUESS (medium) -- response + 0x10, handed out as a ref
     void* refPair[2];  // src: GUESS (medium) -- {refPtr, response} pair for sub_1405f7ea0

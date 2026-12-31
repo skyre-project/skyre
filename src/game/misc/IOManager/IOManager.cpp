@@ -74,9 +74,6 @@ extern "C" char DAT_1420cf61c;
 typedef int (*IFn)();
 typedef void (*VFn)();
 typedef void (*PFn)(float);
-static __forceinline void MMGuard() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 extern "C" long long Container_ResetElements(long long arg);  // 140fc7610
 extern "C" char IOManager_Shutdown(void*);  // 140fc34a0
 typedef void (*Fn)();
@@ -213,9 +210,7 @@ IOManager* IOManager::Construct() {
     this->loadQueuedPriorityCallback = nullptr;
     this->pauseCallback = nullptr;
     this->resumeCallback = nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (SynchronizedPriorityQueue*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    block = (SynchronizedPriorityQueue*)MemoryManager::Instance().Allocate(0x18, 0, 0);
     if (block)
         handler = block->Construct(6, 0x11, 8);
     this->postProcessQueue = handler;
@@ -276,10 +271,8 @@ char IOManager::AddTask(char* request /* src: GUESS (low) */) {
 void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
     SKD_FN(140fc6be0);
     if (this->loadingQueuedPriority == 7) return;
-    MMGuard();
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
-    MMGuard();
-    MemoryManager_CleanPools(&MemoryManager_Instance_cbuffer);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
+    MemoryManager_CleanPools(&MemoryManager::Instance());
     BSTaskThread_sDoUpdateSleep = 0;
     int busy = ((int (*)(void*))(*(const BSTaskManager_vtbl**)this)->vf10)(this);  // src: GUESS (low)
     if (busy == 0) {
@@ -322,10 +315,8 @@ void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
     this->loadingQueuedPriority = 6;
     if (*(PFn*)&this->loadQueuedPriorityCallback) (*(PFn*)&this->loadQueuedPriorityCallback)(100.0f);
     BSTaskThread_sDoUpdateSleep = 1;
-    MMGuard();
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
-    MMGuard();
-    MemoryManager_CleanPools(&MemoryManager_Instance_cbuffer);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
+    MemoryManager_CleanPools(&MemoryManager::Instance());
 }
 
 // sub_140fc7040  name: IOManager::CancelAllTasks  // src: LE_MAP (?CancelAllTasks@IOManager@@UAEXXZ, matched by vtable slot 0x14 of IOManager)

@@ -50,8 +50,6 @@ extern "C" long long BSRefCountedObject_DecRefAndFree(void* mm, void* p);  // 14
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_143331f40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Fin {
     long long* p;
@@ -125,8 +123,6 @@ void MoviePlaybackEntry::Shutdown() {
             state->holderB = 0;
         }
         // Run the one-time init guard unless it is already complete (value 2).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(state, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(state, false);  // MemoryManager::Deallocate
     }
 }

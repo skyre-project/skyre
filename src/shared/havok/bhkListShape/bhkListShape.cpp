@@ -259,10 +259,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
 extern "C" long long SaveHkArrayUInt32(NiStream* self, void* p);  // 141094710
 extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkListShape_BuildChildArrays(bhkRefObject* self, void* node);  // 1410b5490
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
@@ -326,7 +323,6 @@ struct ListShape {
 extern "C" unsigned char bhkShape_CanShare(bhkShape* self, float* a2);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self) throw(...);  // 141082510
 // module TLS +0x768
 namespace {
@@ -352,8 +348,7 @@ struct bhkListShapeObj {
     char pad29[7];
 
     static __forceinline void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static __forceinline void operator delete(void*) {}
 
@@ -664,9 +659,7 @@ long long bhkListShape::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
     bhkSerializable* serializable = this->serializable;  // src: GUESS (high)
     *wasNull = (serializable == nullptr);
     if (!serializable) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_1410b5490* node = (Struct_1410b5490*)heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         node->unk00 = 0;
         node->unk08 = 0;
@@ -705,9 +698,7 @@ void bhkListShape::KillCinfo(char freeArrays /* src: GUESS (medium) */) {
                 heap_release(*(void**)&serializable->_refCount, 8 * ((unsigned)capFlags8 & 0x3fffffff));
             *(void**)&serializable->_refCount = 0;
             ((Struct_1410b4d10_serializable*)serializable)->childCapacity = 0x80000000u;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high)
             heap->Deallocate((u64)serializable);
             this->serializable = nullptr;
         }
@@ -1023,9 +1014,7 @@ namespace {
 struct FactoryBlock1410b5730 {
     unsigned char bytes[0x30];
     static __forceinline void* operator new(size_t size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
     FactoryBlock1410b5730() {

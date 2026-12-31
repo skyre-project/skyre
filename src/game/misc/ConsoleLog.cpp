@@ -67,7 +67,6 @@ extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -87,8 +86,6 @@ extern "C" int DAT_1431e0128;
 extern "C" char DAT_14207e584[];
 extern "C" char* DAT_14219e540;
 extern "C" int DAT_14219e548;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_14090f1b0  name: ConsoleLog::PrintLine  // src: LE_MAP (?PrintLine@ConsoleLog@@QAAXPBDZZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14090f1b0 -- printf-style variadic forwarder: f(a, b, ...) { va_list ap; va_start(ap, b);
@@ -165,8 +162,7 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
             pushSink->Push(&slot);
             ++((UIMessageQueue*)history)->poolUsed;
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14090f1e0_entry* entry = (Struct_14090f1e0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+            Struct_14090f1e0_entry* entry = (Struct_14090f1e0_entry*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (entry) {
                 if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);

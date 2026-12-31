@@ -25,9 +25,6 @@
 #include "array_element.h"
 
 namespace {
-}
-
-namespace {
 // Struct_1409962b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409962b0_this {
     unsigned char _pad_0[0x44];
@@ -130,7 +127,6 @@ struct M128DU {
     }
 };
 extern "C" void* MapCameraStates_World_ctor(void* self, void* arg);  // 140997600
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char vtbl_141985f08[];
 extern "C" char vtbl_141985fa0[];
 extern "C" char vtbl_141985ff0[];
@@ -139,8 +135,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" __m128 DAT_14331d790;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefState {
@@ -149,9 +143,7 @@ struct RefState {
     unsigned int pad0C;
 
     static __forceinline void* Alloc(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void* operator new(size_t size) {

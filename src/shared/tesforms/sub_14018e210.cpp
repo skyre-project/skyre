@@ -16,7 +16,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, void*, unsigned long long);  // 14010c240
 extern "C" void BSString_Set_0d710(void*, void*, unsigned);  // 14010d710
 extern "C" void BSString_Append_497e0(void*, const char*);  // 1401497e0
@@ -35,9 +34,7 @@ __forceinline unsigned int LengthOf(const clib::BSString& string) {
 __forceinline void SetLength(clib::BSString* string, unsigned int length) { string->size = length < 0x10000 ? (unsigned short)length : 0xFFFF; }
 
 __forceinline ScrapHeap* ThreadScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 // Keeps the memory.
@@ -52,9 +49,7 @@ __forceinline void Clear(clib::BSString* string) {
         string->data[0] = '\0';
         string->size = 0;
         if (old && old != string->data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     } else if (string->data) {
         crt_memcpy_s_0c240(string->data, string->capacity, str_Empty_19, 0);

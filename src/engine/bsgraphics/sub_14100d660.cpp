@@ -20,8 +20,6 @@ static_assert(sizeof(Struct_14100d660_refObj) == 0x38, "Struct_14100d660_refObj 
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Refcount release of object at refObj (rc at +0x20); on last ref, release children, free +0x30 block, sized-delete.
 extern "C" long long sub_14100d660(void* ctx /* src: GUESS (low) */, Struct_14100d660_refObj* refObj /* src: GUESS (medium) */) {
@@ -38,9 +36,7 @@ extern "C" long long sub_14100d660(void* ctx /* src: GUESS (low) */, Struct_1410
             (*(void (**)(void*))(*(char**)owner + 0x10))(owner);
         Opaque_14100d660_block* block = (Opaque_14100d660_block*)refObj->memoryBlock;  // src: GUESS (medium)
         // lazy one-time init of the memory manager state before freeing
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         return ((long long (*)(void*, unsigned))operator_delete_sized)(refObj, 0x38);
     } catch (...) {
         throw;

@@ -11,10 +11,7 @@ extern "C" __declspec(dllimport) int* _errno(void);
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Ent {
@@ -29,8 +26,7 @@ extern "C" void sub_140ef5720(clib::BSTScatterTableBody* self /* src: GUESS (hig
     Ent* oldEnts = (Ent*)self->entries;  // src: GUESS (medium)
     unsigned newCap = 2 * oldCap;  // src: GUESS (medium)
     if (!oldCap) newCap = 8;  // empty table starts at 8 slots
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Ent* newEnts = (Ent*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap * 0x18, 0, 0);  // src: GUESS (medium)
+    Ent* newEnts = (Ent*)MemoryManager::Instance().Allocate((unsigned long long)newCap * 0x18, 0, 0);  // src: GUESS (medium)
     self->entries = newEnts;
     self->capacity = newCap;
     self->free = newCap;
@@ -117,6 +113,5 @@ extern "C" void sub_140ef5720(clib::BSTScatterTableBody* self /* src: GUESS (hig
             ++cur;
         } while (oldCap);
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldEnts, false);
+    MemoryManager::Instance().Deallocate(oldEnts, false);
 }

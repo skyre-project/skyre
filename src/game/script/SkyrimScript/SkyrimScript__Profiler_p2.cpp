@@ -133,8 +133,6 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 extern "C" long long** BSScript_Variable_AsObjectReference(void* argv);  // 141490780
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #define STEP(x) try { x; } catch (...) { throw; }
 namespace {
 struct ArgBlock {
@@ -148,10 +146,6 @@ struct Bucket {
     long long value;
     Bucket* next;
 };
-inline void ensurePool() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 }
 typedef uint64_t u64;
 struct FrameTimer;
@@ -208,10 +202,7 @@ struct RecGuard {
     __forceinline ~RecGuard() {
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -223,7 +214,6 @@ extern "C" void EmptyFunction_c58b0(void*, void*);  // 1409c58b0
 struct MemoryManager;
 struct SkyrimScript__Profiler;
 extern "C" char BSTScatterTable_InsertOrUpdate_c4d20(SkyrimScript__Profiler* a1, void* a2, void* a3);  // 1409c4d20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long PathConcat(void* entry, const char* entryName, const char* basePath, bool a4, int a5, unsigned int bufferSize);  // 140ff9ac0
 extern "C" __declspec(dllimport) int __cdecl isalnum(int c);
 extern "C" const char* off_1420bca30;
@@ -253,9 +243,7 @@ struct SpinLockGuard {
 struct LogObj {
     char pad[0x58];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline LogObj(const char* name) {
@@ -592,8 +580,7 @@ long long SkyrimScript__Profiler::DispatchEvent(long long eventName /* src: GUES
         }
         if (scriptObject && !scriptObject->DecRef()) {
             scriptObject->Dtor();
-            ensurePool();
-            MemoryManager_Instance_cbuffer.Deallocate(scriptObject, 0);
+            MemoryManager::Instance().Deallocate(scriptObject, 0);
         }
         if (vmHolder) {
             if (_InterlockedExchangeAdd((volatile long*)(vmHolder + 8), -1) == 1)
@@ -603,8 +590,7 @@ long long SkyrimScript__Profiler::DispatchEvent(long long eventName /* src: GUES
         result = 0;
     }
     if (formatted) {
-        ensurePool();
-        ScrapHeap* scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        ScrapHeap* scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);
         scrapHeap->Deallocate(formatted);
         return 0;
     }
@@ -651,10 +637,7 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
     size_t lenFunc = strlen(*functionName); // src: GUESS (medium)
     size_t totalLen = lenScript + lenFunc + lenOwner + lenStr + lenSource; // src: GUESS (medium)
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    ScrapHeap* scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr); // src: GUESS (medium)
+    ScrapHeap* scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(nullptr); // src: GUESS (medium)
     char* buf = (char*)scrapHeap->Allocate(totalLen + 0x26, 8); // src: GUESS (medium)
     *outBuf = buf;
 
@@ -694,8 +677,7 @@ void SkyrimScript__Profiler::ClearEntries() noexcept {
             } while (remaining != 0);
             elements = (Struct_1409c5280_elements*)*(long long*)&this->stackLogs.free;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
+        MemoryManager::Instance().Deallocate(elements, 0);
         *(long long*)&((Struct_1409c5280_this*)this)->capacity = zero;
         *(long long*)&this->stackLogs.free = zero;
         this->lock.lockCount = (int)zero;
@@ -725,9 +707,7 @@ void SkyrimScript__Profiler::Clear_1409c5340() {
         } while (remaining);
         entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;
       }
-      if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-      MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+      MemoryManager::Instance().Deallocate(entry, false);
       *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
       *(char**)&this->stackLogs.free = 0;
       this->lock.lockCount = 0;
@@ -762,8 +742,7 @@ void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
             } while (n != 0);
             arr = (Struct_1409c5400_arr*)*(long long*)&this->stackLogs.free;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
+        MemoryManager::Instance().Deallocate(arr, 0);
         *(long long*)&((Struct_1409c5280_this*)this)->capacity = zero;
         *(long long*)&this->stackLogs.free = zero;
         this->lock.lockCount = (int)zero;
@@ -944,9 +923,7 @@ L8:
         --remaining;
     } while (remaining);
 L18:
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    mm = (Struct_140ff9ac0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    mm = (Struct_140ff9ac0*)MemoryManager::Instance().Allocate(0x58, 0, 0);
     entryTmp = mm;
     if (mm)
         builtObj = (Struct_140ff9ac0*)PathConcat(mm, Buffer, (const char*)g_pszLogsScriptProfiling, 0, 4, 0x800);
@@ -1017,9 +994,7 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
     ++len;
   while (name.s[len]);
   unsigned nameBufSize = (unsigned)len + 5; // src: GUESS (medium)
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  ScrapHeap* al = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+  ScrapHeap* al = MemoryManager::Instance().GetThreadScrapHeap(0);
   char* debugName = (char*)al->Allocate(nameBufSize, 8); // src: GUESS (medium)
   crt_sprintf_s_18990(debugName, nameBufSize, "Obj_%s", name.s);
   unsigned nameLength = nameBufSize - 1;
@@ -1041,17 +1016,13 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
       --k;
     } while (k);
   }
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  Struct_140ff9ac0* bookkeeping = (Struct_140ff9ac0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium)
+  Struct_140ff9ac0* bookkeeping = (Struct_140ff9ac0*)MemoryManager::Instance().Allocate(0x58, 0, 0); // src: GUESS (medium)
   Struct_140ff9ac0* made = 0;
   if (bookkeeping)
     made = (Struct_140ff9ac0*)PathConcat(bookkeeping, debugName, (const char*)g_pszLogsScriptProfiling, 0, 4, 0x800);
   char out;
   BSTScatterTable_u64_u64_InsertOrAssign_c5050(objTable, &handle, &made, &out);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0), debugName);
+  ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(0), debugName);
 }
 
 // sub_1409c3e40  name: SkyrimScript::Profiler::UnregisterObjectForProfile  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; SkyrimScript::Profiler::UnregisterObjectForProfile: in the exe behind RegisterObjectForProfile; StopObjectProfiling calls it with the object's handle)

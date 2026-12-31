@@ -35,9 +35,6 @@ struct MemoryManager;
 struct TESForm;
 struct TESObjectREFR;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char DAT_141993c58[];
 
@@ -61,9 +58,7 @@ extern "C" char sub_140a01c20(BSScript__Internal__VirtualMachine* self /* src: G
         ((void (*)(char*, unsigned int, void*))((const BSScript__Internal__VirtualMachine_vtbl*)vtbl)->ReturnFromLatent)((char*)self, flags, ctx);
         return 1;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a01c20_functor* functor = (Struct_140a01c20_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (32-byte allocated functor)
+    Struct_140a01c20_functor* functor = (Struct_140a01c20_functor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (32-byte allocated functor)
     if (functor) {
         int outValue;  // src: GUESS (low) (out param of sub_140687400)
         unsigned* formId = ((Actor*)ref)->GetActorHandle((unsigned*)&outValue);  // src: GUESS (low) (id read from ref)

@@ -34,8 +34,6 @@ extern "C" char DAT_141b5a298[];
 extern "C" unsigned char DAT_14207e510;
 extern "C" unsigned int DAT_1431dfb80;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSStr {
@@ -47,9 +45,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     __forceinline const char* c_str() const {

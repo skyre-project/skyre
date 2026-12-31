@@ -171,8 +171,6 @@ extern "C" Pathing* DAT_1431df208;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct IAllocatorFunctor {
@@ -211,7 +209,6 @@ extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" unsigned* BSPointerHandleManager_TESObjectREFR_CreateHandle(unsigned* out, char* ref);  // 1405c8a80
 extern "C" Hazard* Hazard_Spawn(Desc* d);  // 1407edab0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BSPathing_BuildPath(void* self, char** movie, long** req);  // 1411b90f0
 extern "C" void* BSPathingSolution_ctor(char* self);  // 1411d7270
@@ -226,10 +223,7 @@ struct RefObj1 {
     char pad[0x100 - 0x10];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -245,10 +239,7 @@ struct RefObj2 {
     char padA4[0xb0 - 0xa4];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -620,9 +611,7 @@ GuideEffect* GuideEffect::Instantiate(TESObjectREFR* sourceId /* src: GUESS (low
     // Tag every allocation made in this scope; restored on return.
     TagScope g(0x5f);
     // Lazy one-time init of the memory manager (sentinel value 2 means ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    GuideEffect* effect = (GuideEffect*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xb8, 0, 0);  // src: GUESS (medium)
+    GuideEffect* effect = (GuideEffect*)MemoryManager::Instance().Allocate(0xb8, 0, 0);  // src: GUESS (medium)
     if (effect) {
         effect->Construct(sourceId, ownerForm, (void*)extraArg);  // src: GUESS (low)
         // Install vtable at offset 0 and clear the two pointer fields at +0x90 / +0x98.

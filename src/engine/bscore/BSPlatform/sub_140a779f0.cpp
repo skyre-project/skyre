@@ -57,13 +57,10 @@ static_assert(sizeof(Struct_140a779f0_self) == 0x20, "Struct_140a779f0_self layo
 struct Rec;
 struct IAllocatorFunctor;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -86,9 +83,7 @@ extern "C" char* sub_140a779f0(Struct_140a779f0_self* self /* src: GUESS (medium
         return (char*)self;
     do {
         // DAT_14369ac98 is a one-time init flag for the allocator
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a779f0_rec* rec = (Struct_140a779f0_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        Struct_140a779f0_rec* rec = (Struct_140a779f0_rec*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (rec) {
             Struct_140a779f0_srcRec* srcRec = (Struct_140a779f0_srcRec*)((char**)src->entries)[(unsigned long long)i];  // src: GUESS (medium)
             BSFixedString_ctor_b1040(rec, srcRec);

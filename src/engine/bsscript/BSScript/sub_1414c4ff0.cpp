@@ -27,8 +27,6 @@ struct Struct_1414c4ff0_self {
 static_assert(sizeof(Struct_1414c4ff0_self) == 0x28, "Struct_1414c4ff0_self layout");
 }
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1414c4ff0(Struct_1414c4ff0_self* self /* src: GUESS (high) */, void (*callback)(char*, void**) /* src: GUESS (medium) */, bool releaseBlock /* src: GUESS (medium) */) {
     char* entryTable = (char*)self->entryTable;  // src: GUESS (medium)
@@ -51,9 +49,7 @@ extern "C" void sub_1414c4ff0(Struct_1414c4ff0_self* self /* src: GUESS (high) *
         }
         if (releaseBlock) {
             Opaque_1414c4ff0_block* block = (Opaque_1414c4ff0_block*)self->entryTable;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             self->capacity = 0;
             liveCount = 0;
             self->entryTable = 0;

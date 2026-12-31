@@ -128,9 +128,7 @@ struct SpellItemT : SpellItemBases {
 
     // MemoryManager allocation of the SpellItem object
     static __forceinline void* operator new(size_t n) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static __forceinline void operator delete(void*) {}
 
@@ -244,9 +242,7 @@ struct BGSSceneObj : MidScene {
 
     // allocates from the scene memory pool, initialising the pool on first use
     static void* operator new(size_t sz /* src: GUESS (high) */) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p /* src: GUESS (high) */, size_t sz /* src: GUESS (high) */) noexcept { operator_delete_sized(p, sz); }
 
@@ -353,9 +349,7 @@ struct BranchNode : BranchBase {
     Pair48 p48;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -443,9 +437,7 @@ struct EventNode : BranchNode_140535df0 {
 
     // Allocates from the global memory manager heap; initialises the once-guard on first use.
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -553,9 +545,7 @@ struct QuestNode0 : NodeBase_140537d50 {
     PairSub pC8;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -599,9 +589,7 @@ struct BGSColorForm_local : Base0, Base20 {
 
     static void* operator new(size_t sz) {
         // Lazily initialise the memory manager on first allocation (state 2 = ready).
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -660,9 +648,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESIdleForm() {
     char* tmpStr;  // src: GUESS (low)
     char** strTmp;  // src: GUESS (low)
     char** src;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    idleForm = (TESIdleForm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (low)
+    idleForm = (TESIdleForm*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (low)
     if (!idleForm)
         return 0;
     idleForm->TESForm::Construct();  // src: GUESS (low)
@@ -697,9 +683,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESIdleForm() {
 TESForm* ConcreteFormFactory::CreateImpl_TESTopicInfo() {
     SKD_FN(1403f0c60);
     // Lazily initialize the memory manager once.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESTopicInfo* topicInfo = (TESTopicInfo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    TESTopicInfo* topicInfo = (TESTopicInfo*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (!topicInfo)
         return 0;
     // Base TESForm constructor runs first (sub_1401e3020 = TESForm::TESForm).

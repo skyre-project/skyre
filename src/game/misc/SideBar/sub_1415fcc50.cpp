@@ -24,7 +24,6 @@ static_assert(sizeof(Struct_1415fcc50_r) == 0x18, "Struct_1415fcc50_r layout");
 typedef uint32_t u32;
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
 extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
@@ -35,8 +34,6 @@ extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" __int64 SideBar_AdvanceSelection(__int64 self);  // 1415fbca0
 extern "C" __int64 SideBar_MoveToPrevEnabledItem(__int64 self);  // 1415fbe70
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 
 extern "C" char vtbl_141b59880[];
@@ -50,10 +47,7 @@ namespace {
 
 struct MMBase {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);

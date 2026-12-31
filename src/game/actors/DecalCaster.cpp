@@ -122,9 +122,6 @@ struct Struct_14105e320_unk220 {
 };
 static_assert(sizeof(Struct_14105e320_unk220) == 0x18, "Struct_14105e320_unk220 layout");
 }
-namespace {
-}
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);
 extern "C" char vtbl_141826ec8[];
@@ -134,8 +131,6 @@ extern "C" char vtbl_141828f00[];
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_1418286a8[];
 extern "C" char vtbl_141828848[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
@@ -307,8 +302,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
 
     unsigned savedTag = tls_memContext;  // src: GUESS (high) -- restored at the end
     tls_memContext = 0x35;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSphereShape* shape = (bhkSphereShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) -- bhkSphereShape
+    bhkSphereShape* shape = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) -- bhkSphereShape
     if (shape) {
         shape->bhkRefObject::Construct();
         shape->serializable = 0;
@@ -328,8 +322,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
     }
     ((Struct_14105e320_ci*)ci)->shape = (unsigned long long)shape->referencedObject;
     tls_memContext = 0x34;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSimpleShapePhantom* ph = (bhkSimpleShapePhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) -- phantom object
+    bhkSimpleShapePhantom* ph = (bhkSimpleShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) -- phantom object
     if (ph) {
         ph->Construct();
         *(void**)ph = vtbl_1418272c0;

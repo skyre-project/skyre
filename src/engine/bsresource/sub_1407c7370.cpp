@@ -41,7 +41,6 @@ extern "C" long long sub_1407c8800(void* self, const void* key, void* out);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTScatterTable_InsertOrAssign_c7cb0(void* self, void* keyPtr, void* valPtr);  // 1407c7cb0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSTHashMap_ctor(void* dst, void* src);  // 1407c7eb0
 extern "C" long long BSResource_ClearEntryArray_c8140(void* a1);  // 1407c8140
 
@@ -50,8 +49,6 @@ extern "C" char DAT_141b58020;
 extern "C" char DAT_1420b8aec[];
 extern "C" void* DAT_143243330;
 extern "C" char* DAT_143252080;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* vtbl_141937b18;
 
 struct RefTarget {
@@ -185,9 +182,7 @@ extern "C" uint8_t sub_1407c7370(const void** srcName /* src: GUESS (medium) */,
                 }
             }
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSResponse* mem = (BSResponse*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+            BSResponse* mem = (BSResponse*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
             RefTarget* newResp = reinterpret_cast<RefTarget*>(mem);  // src: GUESS (medium)
             if (mem) {
                 mem->_refCount = 0;

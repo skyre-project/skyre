@@ -10,10 +10,7 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" int* ScaleformFile_GetDefaultFile();  // 141177190
 
@@ -41,9 +38,7 @@ extern "C" unsigned int sub_141175c40(BSResourceLoadContext* resourceLoadContext
     if (!(*(int (**)(volatile int*))(*(char**)stream + 8))(stream)) {
         saved = 0;
         unsigned byteCount = ((unsigned*)*streamPtr)[2];
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* r = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)byteCount + 0x10, 0, 0);
+        void* r = MemoryManager::Instance().Allocate((unsigned long long)byteCount + 0x10, 0, 0);
         block = (int*)r;
         if (r) {
             *(unsigned*)r = byteCount;

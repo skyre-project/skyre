@@ -26,11 +26,8 @@ extern "C" void* ValueModifierEffect_Finish(ValueModifierEffect* p);  // 1405e75
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // Opaque_1405c5620_tls: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c5620_tls;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 // Temporarily sets a per-thread tag slot and restores it on scope exit.
@@ -122,9 +119,7 @@ DarknessEffect* DarknessEffect::Instantiate_1405c5620(Actor* initA /* src: GUESS
     Opaque_1405c5620_tls* tls = (Opaque_1405c5620_tls*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned int* slot = (unsigned int*)(*((char**)tls + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope tag(slot);  // src: GUESS (medium) (RAII guard around the allocation and init)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    DarknessEffect* alloc = (DarknessEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (medium)
+    DarknessEffect* alloc = (DarknessEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium)
     void** obj = (void**)alloc;  // src: GUESS (medium)
     if (alloc) {
         // Construct the 0x98-byte object, then install its vtable pointer.

@@ -61,8 +61,6 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void CreateImageOnBlurredBackground(unsigned long long* result, void* p, unsigned int width, int height, unsigned int frameWidth, int frameHeight);  // 14059ca00
 extern "C" long long* BSScaleformImageLoader_CreateImageFromPixels(long long self, long long* outPtr, long long a3, int a4, int a5);  // 141173510
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369b060;
 
 namespace {
@@ -127,9 +125,7 @@ extern "C" unsigned long long* sub_14059cc40(unsigned long long* imageOut /* src
                 } while (remaining);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(decodedPixels, false);
+        MemoryManager::Instance().Deallocate(decodedPixels, false);
         unk34 = imageRequest->imageWidth;
         unk14 = imageRequest->targetWidth;
         needsResize = unk34 != unk14 || imageRequest->imageHeight != imageRequest->targetHeight;

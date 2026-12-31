@@ -14,13 +14,10 @@ struct MemoryManager;
 struct Archive;
 struct ArchiveFile;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void* ArchiveFile_ctor(ArchiveFile* self, const char* name, Archive* arch, unsigned int offset, unsigned int size, int nameMode);  // 140eb9840: ArchiveFile::ArchiveFile
 extern "C" void* CompressedArchiveFile_ctor(char* t, void* fileName, void* archive, void* a4, int a5, int a6);  // 140eb9f70: CompressedArchiveFile::CompressedArchiveFile
 
 extern "C" Archive* DAT_1433017f0[18];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArchiveEntry {
@@ -50,9 +47,7 @@ struct ArchivePtr {
 struct ArchiveFile {
     char pad[0x190];
     static void* operator new(size_t sz /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ArchiveFile(const char* name /* src: GUESS (medium) */, Archive* arch /* src: GUESS (medium) */, unsigned offset /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, int nameMode /* src: GUESS (medium) */) {
@@ -64,9 +59,7 @@ namespace {
 struct CompressedArchiveFile {
     char pad[0x1b0];
     static void* operator new(size_t sz /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline CompressedArchiveFile(const char* name /* src: GUESS (medium) */, Archive* arch /* src: GUESS (medium) */, unsigned offset /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, int nameMode /* src: GUESS (medium) */) {

@@ -68,8 +68,6 @@ extern "C" void BSContainer_ClearHashMap(char* p, bool b);  // 1401fc460
 extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(char* p);  // 1401fd730
 extern "C" void sub_1401fd670(char* p);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 __forceinline void FreeRec(char* p) {
@@ -115,9 +113,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                                 innerHeader = (char*)&innerNode->tableBody;
                             }
                             // Release the inner table through the allocator.
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(innerTable, false);
+                            MemoryManager::Instance().Deallocate(innerTable, false);
                             innerNode->innerTable = 0;
                         }
                         innerNode->innerCount = 0;
@@ -134,9 +130,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
         }
         if (clearOuter) {
             Opaque_1401fc700_outerTable* outerTableCopy = (Opaque_1401fc700_outerTable*)container->outerTable;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(outerTableCopy, false);
+            MemoryManager::Instance().Deallocate(outerTableCopy, false);
             container->capacity = 0;
             container->outerTable = 0;
             outerCount = 0;

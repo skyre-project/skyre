@@ -12,8 +12,6 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned long long DAT_14219ded8;
 
 extern "C" unsigned int* ExtraDataList_GetContainerReferenceHandle(void* a, void* out);  // 140164c80
@@ -27,7 +25,6 @@ extern "C" void TESActorBaseData_CalcTemplateForRef(TESActorBaseData* self, TESO
 struct MemoryManager;
 struct TESActorBaseData;
 struct TESObjectREFR;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" unsigned long long* sub_140a47180(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned logFlags /* src: GUESS (low) */, TESObjectREFR* spawnParent /* src: GUESS (medium) */, TESNPC* actorBase /* src: GUESS (medium) */, unsigned levelMod /* src: GUESS (medium) */, BGSEncounterZone* initData /* src: GUESS (low) */) {
     int placedRefId;  // src: GUESS (low)
@@ -41,9 +38,7 @@ extern "C" unsigned long long* sub_140a47180(BSScript__Internal__VirtualMachine*
 
     try {
         if (actorBase) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            actorMem = (Character*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2b8, 0, 0);
+            actorMem = (Character*)MemoryManager::Instance().Allocate(0x2b8, 0, 0);
             if (actorMem)
                 newActor = actorMem->Construct();  // src: GUESS (low)
             else

@@ -34,8 +34,6 @@ struct Struct_140293c90_self {
 static_assert(sizeof(Struct_140293c90_self) == 0x28, "Struct_140293c90_self layout");
 }
 extern "C" void EmptyFunction_94270();  // 140294270
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140293c90(Struct_140293c90_self* self /* src: GUESS (medium) */) {
     Struct_140293c90_entry* entry = (Struct_140293c90_entry*)self->entries;  // src: GUESS (medium) first array entry
@@ -54,9 +52,7 @@ extern "C" void sub_140293c90(Struct_140293c90_self* self /* src: GUESS (medium)
             entry = (Struct_140293c90_entry*)self->entries;
         }
         // one-time init of the memory manager before freeing the buffer
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(unsigned long long*)&self->count = 0;
         self->entries = 0;
         self->good = 0;

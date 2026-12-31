@@ -34,12 +34,9 @@ struct Struct_140ff52b0_node {
 };
 static_assert(sizeof(Struct_140ff52b0_node) == 0x18, "Struct_140ff52b0_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int NiPSysEmitterCtlr_CopyMembers(char* self, NiPSysEmitterCtlr* ctlr, void* a3);  // 140f9a3f0
 extern "C" NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor_9ba70(void* self);  // 140f9ba70
 extern "C" char vtbl_141a70b88[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -60,9 +57,7 @@ struct BSPSysMultiTargetEmitterCtlr_140ff4e50 {
     char pad9A[0x6];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -342,9 +337,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::DeletingDtor(unsigne
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::CreateObject() {
     SKD_FN(140ff5120);
     TagScope_140ff5120 tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x3D);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium)
+    BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f9ba70();
         (*(void**)obj) = BSPSysMultiTargetEmitterCtlr_vftable;

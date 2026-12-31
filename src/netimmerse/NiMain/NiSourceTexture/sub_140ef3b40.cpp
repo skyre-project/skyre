@@ -7,19 +7,15 @@
 
 // Opaque_140ef3b40_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef3b40_arg;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_assign_b11e0(void* dst, void* arg);  // 140eb11e0
 extern "C" unsigned long long DAT_1420cefa0;
 extern "C" unsigned DAT_1420cefa8;
 
 extern "C" NiSourceTexture* sub_140ef3b40(Opaque_140ef3b40_arg* arg /* src: GUESS (low) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiSourceTexture* mem = (NiSourceTexture*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high)
+    NiSourceTexture* mem = (NiSourceTexture*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
     NiSourceTexture* obj = 0;  // src: GUESS (medium) (object at mem, layout of NiSourceTexture)
     try {
         if (mem) obj = mem->Construct();  // src: GUESS (low)

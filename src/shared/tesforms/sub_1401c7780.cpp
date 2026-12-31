@@ -35,9 +35,6 @@ struct Struct_1401c7780_list {
 };
 static_assert(sizeof(Struct_1401c7780_list) == 0x10, "Struct_1401c7780_list layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401c7780(Struct_1401c7780_list* list /* src: GUESS (medium) */, Struct_1401c7780_src* src /* src: GUESS (medium) */, void* (*makeCopy)(void* /* src: GUESS (low) */, void* /* src: GUESS (low) */) /* src: GUESS (medium) */, Opaque_1401c7780_ctx* ctx /* src: GUESS (low) */) {
     Opaque_1401c7780_item* item = (Opaque_1401c7780_item*)src->storedItem;  // src: GUESS (medium)
@@ -50,9 +47,7 @@ extern "C" void sub_1401c7780(Struct_1401c7780_list* list /* src: GUESS (medium)
                 list->next = makeCopy(item, ctx);
             } else {
                 // Lazily initialise the allocator once before first use.
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                void** newNode = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                void** newNode = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                 if (newNode) {
                     *newNode = src->storedItem;
                     ((Struct_1401c7780_unk00*)newNode)->next = 0;

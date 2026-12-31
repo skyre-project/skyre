@@ -75,13 +75,10 @@ struct Struct_140fb2be0_clone {
 };
 static_assert(sizeof(Struct_140fb2be0_clone) == 0xB8, "Struct_140fb2be0_clone layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* NiPSysMeshEmitter_ctor_b3780(void* self);  // 140fb3780
 extern "C" unsigned int NiPSysEmitter_CopyMembers(char* src, char* dst, __int64 aw3);  // 140f9fdc0
 extern "C" long long NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0(NiTObjectArray* self, unsigned int newCount);  // 140fb51c0
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned prev;
@@ -96,9 +93,7 @@ struct TagScope {
 struct ClonedObj {
     char pad[0xB8];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ClonedObj() {
@@ -489,9 +484,7 @@ NiPSysMeshEmitter* NiPSysMeshEmitter::CreateObject() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high)
     int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope_140fb32b0 tagScope(tagSlot);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysMeshEmitter* obj = (NiPSysMeshEmitter*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (low)
+    NiPSysMeshEmitter* obj = (NiPSysMeshEmitter*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (low)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

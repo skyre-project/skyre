@@ -29,9 +29,6 @@ static_assert(sizeof(Struct_1402d24c0_owner) == 0x1B, "Struct_1402d24c0_owner la
 typedef unsigned long long u64;
 extern "C" bool TESObjectDOOR_IsRandomDoor(void* a);  // 140284a70
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1431df298;
 extern "C" long _InterlockedIncrement(volatile long*);
 extern "C" long _InterlockedExchangeAdd(volatile long*, long);
@@ -46,9 +43,7 @@ extern "C" int sub_1402d24c0(u64** listHead /* src: GUESS (medium) */, u64* node
                 (((u64(*)(char*))TESObjectREFR_GetTeleport)((char*)node) != 0 || TESObjectDOOR_IsRandomDoor((char*)owner))) {
                 u64* head = *listHead;  // src: GUESS (medium)
                 if (!*head) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ScrapHeap* heapMgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+                    ScrapHeap* heapMgr = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
                     u64* sentinel = heapMgr->Allocate(0x18, 8);  // src: GUESS (medium)
                     *head = (u64)sentinel;
                     if (sentinel) {
@@ -57,9 +52,7 @@ extern "C" int sub_1402d24c0(u64** listHead /* src: GUESS (medium) */, u64* node
                     }
                 }
                 if (*head) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ScrapHeap* heapMgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+                    ScrapHeap* heapMgr2 = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
                     u64* newNode = heapMgr2->Allocate(0x18, 8);  // src: GUESS (medium)
                     if (newNode) {
                         newNode[2] = *nodeRef;

@@ -303,7 +303,6 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void BSGeometry_SetShaderProperty(char* self, char* obj);  // 140226a00
 extern "C" char* BGSTextureSet_GetAsShaderTextureSet(BGSTextureSet* self);  // 14032d700
 extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void** self);  // 140404ff0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
@@ -330,15 +329,11 @@ extern "C" char vtbl_1418d7ba8[];
 extern "C" float DAT_141b5be28;
 extern "C" uint64_t DAT_1420cee50;
 extern "C" uint32_t DAT_1420cee58;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct MMBase {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };
@@ -561,8 +556,7 @@ struct IAllocatorFunctor {
 };
 
 __forceinline NiNode* NewNode() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiNode* const memory = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(NiNode), 0, false);
+    NiNode* const memory = (NiNode*)MemoryManager::Instance().Allocate(sizeof(NiNode), 0, false);
     return memory ? NiNode_Ctor(memory, 0) : nullptr;
 }
 
@@ -697,7 +691,6 @@ struct ScrapHeap;
 struct IAllocatorFunctor_1404b2b90;
 extern "C" __m128 DAT_141835a30;
 extern "C" void* vtbl_1417e1408;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);  // 1415a97f8
 // 1415a97f8
@@ -1040,9 +1033,7 @@ void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GU
         return;
 
     BSGeometryRendererData* rendererData = shape->rendererData;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1404b3210_bufPair* bufPair = (Struct_1404b3210_bufPair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+    Struct_1404b3210_bufPair* bufPair = (Struct_1404b3210_bufPair*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
 
     char* vertexData = (char*)rendererData->rawVertexData;  // src: GUESS (medium)
     bufPair->vertexData = (uint64_t)vertexData;
@@ -1253,10 +1244,8 @@ void BSTempEffectSimpleDecal::PreloadDecalData() {
     SKD_FN(1404b0f70);
     if (!g_pRefObject) {
         TagScope g(tlsTag());
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // new object (0x38 bytes), then wrapped by sub_140fc7900 with prio 5
-        QueuedFile* obj = (QueuedFile*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        QueuedFile* obj = (QueuedFile*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (obj)
             obj = QueuedFile_ctor(obj, 5, 0);
         QueuedFile* prev = (QueuedFile*)g_pRefObject;  // src: GUESS (medium)
@@ -1444,9 +1433,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
         return false;
 
     if (!*(u64*)&this->planes.unk68) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* sh = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        ScrapHeap* sh = MemoryManager::Instance().GetThreadScrapHeap(0);
         *(u64**)&this->planes.unk68 = sh->Allocate(0x1800, 8);
         *(u64**)&this->buildNormals = sh->Allocate(0x1800, 8);
         *(u64**)&this->buildUVs = sh->Allocate(0x1000, 8);
@@ -1555,9 +1542,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     posBuf[voff + 1] = py;
                     posBuf[voff + 2] = pz;
 
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    VertNode* node = (VertNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0x10, true);
+                    VertNode* node = (VertNode*)MemoryManager::Instance().Allocate(0x20, 0x10, true);
                     float* savedPos = *(float**)&this->planes.unk68 + voff;
                     __m128 xy = _mm_castpd_ps(_mm_load_sd((const double*)savedPos));
                     __m128 z = _mm_load_ss(savedPos + 2);

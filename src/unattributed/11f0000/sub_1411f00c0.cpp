@@ -13,10 +13,7 @@ struct Struct_1411f00c0_listHead {
 }
 typedef unsigned long long u64;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" void sub_1411f00c0(u64* listHead /* src: GUESS (medium) */) {
     u64* head = (u64*)*listHead;  // src: GUESS (medium)
@@ -26,9 +23,7 @@ extern "C" void sub_1411f00c0(u64* listHead /* src: GUESS (medium) */) {
             u64* next;  // src: GUESS (medium)
             do {
                 next = (u64*)*node;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high)
                 heap->Deallocate((u64)node);
                 node = next;
                 head = (u64*)*listHead;
@@ -39,9 +34,7 @@ extern "C" void sub_1411f00c0(u64* listHead /* src: GUESS (medium) */) {
         *(u64*)*listHead = *listHead;
         u64 pending = *listHead;  // src: GUESS (medium)
         if (pending) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
+            ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high)
             heap2->Deallocate(pending);
             *listHead = 0;
         }

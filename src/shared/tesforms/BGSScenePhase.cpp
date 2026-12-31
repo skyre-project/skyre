@@ -40,8 +40,6 @@ struct Obj {
     }
 };
 }
-namespace {
-}
 extern "C" long long TESCondition_InitItem(long long self, TESForm* apOwner);  // 1404a6940
 namespace {
 // Struct_1403adcc0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -59,10 +57,7 @@ struct ConditionEvalContext;
 struct MemoryManager;
 struct TESCondition;
 extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* self, ConditionEvalContext* p);  // 1404a6e70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141859b68[];
 namespace {
 struct CbArg {
@@ -112,8 +107,6 @@ struct Struct_1403adff0_result {
 static_assert(sizeof(Struct_1403adff0_result) == 0xB8, "Struct_1403adff0_result layout");
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-namespace {
-}
 namespace {
 // Struct_1403adc90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403adc90_self {
@@ -200,9 +193,7 @@ char BGSScenePhase::StartPhase(BGSScene* scene /* src: GUESS (medium) */, int mo
     ConditionCheckParams_ctor_a6660(scratch, (Actor*)g_pPlayer, 0, quest);  // src: GUESS (low)
     if (TESCondition_IsTrue_a6e70((TESCondition*)self, (ConditionEvalContext*)scratch) && !self->isWaitingForScript) {
         self->isScriptDone = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        _A0xa86607c4__ScenePhaseResultsCallBack* callback = (_A0xa86607c4__ScenePhaseResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) -- refcounted callback object
+        _A0xa86607c4__ScenePhaseResultsCallBack* callback = (_A0xa86607c4__ScenePhaseResultsCallBack*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) -- refcounted callback object
         if (callback) {
             int formIdCb = scene->formID;  // src: GUESS (low)
             callback->_refCount = 0;

@@ -6,7 +6,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -18,8 +17,6 @@ extern "C" void DestroyObject_bd5a0(void*** a);  // 1412bd5a0
 extern "C" void* bnet_Mods_CheckVerifiedCreator(void* req, uint64_t ctx, void* selfPtr, void* cb);  // 1412e9f50
 
 extern "C" char* DAT_1431e0138;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_141ad47d8;
 extern "C" void* vtbl_141add9a8;
@@ -132,10 +129,7 @@ extern "C" uint64_t sub_1412b95c0(void* owner /* src: GUESS (medium) */, StdFunc
 
         result = req.handle;
         if (result != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void** asyncReq = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void** asyncReq = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
             void* leftoverImpl = nullptr;
             if (asyncReq) {
                 tempFunc.impl = nullptr;

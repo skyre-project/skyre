@@ -67,8 +67,6 @@ struct Struct_1404357a0_sub130 {
 static_assert(sizeof(Struct_1404357a0_sub130) == 0x28, "Struct_1404357a0_sub130 layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" unsigned int DAT_14331c600;
@@ -81,7 +79,6 @@ extern "C" void BSResource_EntryQueue_Push_2ee60(char* base, char* val, unsigned
 extern "C" void BSResource_Entry_DecRef(char* p);  // 14042f1b0
 extern "C" volatile signed __int32** BSTSmartPointer_assign_35c70(volatile signed __int32** smartPtr, volatile signed __int32* newObj);  // 140435c70
 extern "C" void BSFaceGenModelMeshData_Release(char* p);  // 140435d30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiObjectNET_RemoveAllExtraData_eb0f0(char* self);  // 140eeb0f0
 extern "C" void NiObjectNET_RemoveAllControllers(char* self);  // 140eeb4f0
@@ -110,9 +107,7 @@ struct DataObj {
     void* unk20;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

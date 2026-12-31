@@ -115,10 +115,7 @@ extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" void TESCondition_Load(void** self, char* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {
@@ -159,9 +156,7 @@ struct SnamObj : SnamBase {
     SnamSub sub;
     __forceinline SnamObj() : SnamBase(), sub() {}
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -171,9 +166,7 @@ struct ListNode {
     ListNode* next;
     __forceinline ListNode(SnamObj* it) : item(it), next(nullptr) {}
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -595,9 +588,7 @@ void BGSMessage::AddButton(void* node__p) {
         cur = cur->next;
     }
     if (tail->item) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140323e90_newNode* newNode = (Struct_140323e90_newNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+        Struct_140323e90_newNode* newNode = (Struct_140323e90_newNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         if (newNode) {
             newNode->item = node;
             newNode->next = 0;

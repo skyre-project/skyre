@@ -46,12 +46,9 @@ extern "C" unsigned long long BSPlatform_ContentId_ToNumber_AndRelease(void* sel
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void sub_14060c550(void* a1, const void* name, void* key, void* rec, void* s, bool b);
 extern "C" void BSPlatform_PopulateContentIDsAndResolve(void* self);  // 14060c250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -116,8 +113,7 @@ extern "C" void sub_14060bd20(Struct_14060c100* owner /* src: GUESS (medium) */,
                 Rec_ctor_e7ac0(rec2, &rec);
                 K keyCopy((const KPod&)key);
                 Struct_14060bd20_node* node;
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                node = (Struct_14060bd20_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+                node = (Struct_14060bd20_node*)MemoryManager::Instance().Allocate(0x28, 0, false);
                 if (node) {
                     char rec3[0x18];
                     Rec_ctor_e7ac0(rec3, rec2);

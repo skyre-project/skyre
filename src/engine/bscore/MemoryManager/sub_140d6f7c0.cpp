@@ -25,9 +25,6 @@ struct Struct_140d6f7c0_oldEntry {
 static_assert(sizeof(Struct_140d6f7c0_oldEntry) == 0x18, "Struct_140d6f7c0_oldEntry layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
@@ -40,8 +37,7 @@ extern "C" void sub_140d6f7c0(clib::BSTScatterTableBody* table /* src: GUESS (me
     char* oldEntries = (char*)table->entries;  // src: GUESS (medium) (entries block at +0x20)
     unsigned newCap = 2 * oldCount;  // src: GUESS (medium) (doubled capacity)
     if (!oldCount) newCap = 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140d6f7c0_newEntries* newEntries = (Struct_140d6f7c0_newEntries*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * newCap, 0, 0);  // src: GUESS (medium) (new entry block)
+    Struct_140d6f7c0_newEntries* newEntries = (Struct_140d6f7c0_newEntries*)MemoryManager::Instance().Allocate(0x18ull * newCap, 0, 0);  // src: GUESS (medium) (new entry block)
     table->entries = newEntries;
     table->capacity = newCap;
     table->free = newCap;
@@ -124,6 +120,5 @@ extern "C" void sub_140d6f7c0(clib::BSTScatterTableBody* table /* src: GUESS (me
         }
         ++oldEntry;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldEntries, 0);
+    MemoryManager::Instance().Deallocate(oldEntries, 0);
 }

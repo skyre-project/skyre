@@ -16,9 +16,6 @@ extern "C" float DAT_141a52964;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be28;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a563d0[];
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -115,9 +112,7 @@ char NiBlendBoolInterpolator::BlendValues(float time /* src: GUESS (high) */, Ni
 NiBlendBoolInterpolator* NiBlendBoolInterpolator::CreateObject() {
     SKD_FN(140f72b00);
     TagScope scope(&tls_memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (high)
+    NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (high)
     if (interp) {
         interp->Construct_140f5ccf0();  // src: GUESS (low)
         *(void**)interp = NiBlendBoolInterpolator_vftable;

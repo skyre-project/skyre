@@ -96,14 +96,11 @@ extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void CombatPath_SetSpeed_d95e0(void* p, unsigned int speedIndex);  // 1408d95e0
 extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141962b70[];
 
 namespace {
@@ -179,10 +176,7 @@ struct AllocatedObj {
     uint64_t f68;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

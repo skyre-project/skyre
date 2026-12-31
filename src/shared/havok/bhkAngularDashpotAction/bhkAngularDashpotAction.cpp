@@ -92,12 +92,9 @@ struct DecGuard {
     ~DecGuard() { --g_bhkAngularDashpotAction_count; }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_141a90450[];
 extern "C" int DAT_143337a98;
@@ -105,7 +102,6 @@ extern "C" int DAT_14333ace0;
 typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba810[4];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* ref /* src: GUESS (medium) */, void* extents /* src: GUESS (medium) */);  // 1410ede20
 namespace {
 struct TagScope {
@@ -175,9 +171,7 @@ void** bhkAngularDashpotAction::CreateClone(long long context /* src: GUESS (low
     SKD_FN(1410bc980);
     void** result;  // src: GUESS (medium) new object, or null if allocation failed
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** allocated = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+        void** allocated = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
         result = allocated;
         if (allocated) {
             bhkRefObject_ctor(allocated);  // src: GUESS (low)
@@ -209,9 +203,7 @@ bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated
     bhkSerializable* cur = this->serializable;  // src: GUESS (medium)
     *outCreated = (cur == nullptr);
     if (!cur) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_141093370* paramBlock = (Struct_141093370*)heap->Allocate(0x40, 0x10);  // src: GUESS (medium)
         paramBlock->unk00 = 0;
         paramBlock->entity = 0;
@@ -252,9 +244,7 @@ void bhkAngularDashpotAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
         // +0x18 holds a raw handle here, not the bhkSerializable* the header declares
         u64 p = (u64)this->serializable;  // src: GUESS (medium)
         if (p) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             heap->Deallocate(p);
             this->serializable = 0;
         }
@@ -367,9 +357,7 @@ bhkAngularDashpotAction* bhkAngularDashpotAction::Construct_1410bc8a0() {
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsArray[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1410bc8a0 tagGuard(tagSlot);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** instance = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    void** instance = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (instance) {
         ((bhkRefObject * (*)(bhkRefObject * self)) bhkRefObject_ctor)((bhkRefObject*)instance);  // src: GUESS (low)
         instance[3] = 0;

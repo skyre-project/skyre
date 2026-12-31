@@ -15,9 +15,6 @@ struct Struct_140995f30_payload {
 static_assert(sizeof(Struct_140995f30_payload) == 0x28, "Struct_140995f30_payload layout");
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" u64* sub_140995f30(u64** listHead /* src: GUESS (medium) */) {
     u64* head = *listHead;  // src: GUESS (medium)
@@ -35,9 +32,7 @@ extern "C" u64* sub_140995f30(u64** listHead /* src: GUESS (medium) */) {
                         refObj->DeleteThis();
                 }
                 // lazily initialise the memory manager before the heap lookup
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
                 heap->Deallocate((u64)node);
                 node = next;
                 head = *listHead;

@@ -23,8 +23,6 @@ struct Struct_1412d2400_v4 {
 };
 static_assert(sizeof(Struct_1412d2400_v4) == 0x38, "Struct_1412d2400_v4 layout");
 }
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_1412d2400(Struct_1412d2400_a1* self, char flags) {
@@ -32,9 +30,7 @@ extern "C" char* sub_1412d2400(Struct_1412d2400_a1* self, char flags) {
     if (uploadData) {
         char* unk30 = uploadData->buffer;
         if (unk30) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(unk30, false);
+            MemoryManager::Instance().Deallocate(unk30, false);
         }
         char* obj = uploadData->stream;
         if (obj)

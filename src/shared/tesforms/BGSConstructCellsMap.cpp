@@ -75,13 +75,10 @@ static_assert(sizeof(Struct_1401f9210_newNode2) == 0x38, "Struct_1401f9210_newNo
 }
 extern "C" unsigned TESObjectCELL_GetGroupSubBlockKey(char* cell);
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
 extern "C" void BSScatterTable_Insert_fcdf0(char* a, unsigned* b, char** c, unsigned long long* d);
 extern "C" void BSTScatterTable_Insert_fcf80(char* a, unsigned* b, char** c, unsigned long long* d);
 extern "C" long long BGSConstructFormsMap_AddForm(char* self, TESForm* form, int a3, int a4);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420791fc[];
 extern "C" char DAT_142079200[];
 namespace {
@@ -159,9 +156,7 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
         node1 = (Struct_1401f9210_node1*)bucket->formsMap;
     } else {
     L5:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1401f9210_newNode1* newNode1 = (Struct_1401f9210_newNode1*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+        Struct_1401f9210_newNode1* newNode1 = (Struct_1401f9210_newNode1*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
         hashWide = (unsigned long long)newNode1;
         node1 = (Struct_1401f9210_node1*)newNode1;
         if (newNode1) {
@@ -198,9 +193,7 @@ unsigned BGSConstructCellsMap::AddCellForm(TESForm* form /* src: GUESS (medium) 
         node2 = (Struct_1401f8d60*)bucket2->formsMap;
     } else {
     L19:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1401f9210_newNode2* newNode2 = (Struct_1401f9210_newNode2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low)
+        Struct_1401f9210_newNode2* newNode2 = (Struct_1401f9210_newNode2*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
         hashWide = (unsigned long long)newNode2;
         node2 = (Struct_1401f8d60*)newNode2;
         if (newNode2) {
@@ -258,9 +251,7 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
     } else {
     LABEL_5:
         // one-time init guard for the allocator
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        newNode = (Struct_1401f9440_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        newNode = (Struct_1401f9440_newNode*)MemoryManager::Instance().Allocate(0x30, 0, 0);
         nodeA = (Struct_1401f9440_nodeA*)newNode;
         if (newNode) {
             (*(unsigned long long*)&newNode->capacity) = 0;
@@ -288,9 +279,7 @@ long long BGSConstructCellsMap::AddCellForm_1401f9440(TESWorldSpace* unused2 /* 
     } else {
     LABEL_16:
         // one-time init guard for the allocator
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        newNode = (Struct_1401f9440_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+        newNode = (Struct_1401f9440_newNode*)MemoryManager::Instance().Allocate(0x38, 0, 0);
         nodeB = (Struct_1401f8d60*)newNode;
         if (newNode) {
             (*(unsigned long long*)&newNode->capacity) = 0;

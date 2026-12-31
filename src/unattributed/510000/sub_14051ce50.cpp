@@ -36,22 +36,17 @@ static_assert(sizeof(Struct_14051ce50_srcHolder) == 0x8, "Struct_14051ce50_srcHo
 // Opaque_14051ce50_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14051ce50_buffer;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* sub_14051d230(void* slot, unsigned int count);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" __int64* sub_14051ce50(__int64* result /* src: GUESS (medium) */, Struct_14051ce50_srcHolder* srcHolder /* src: GUESS (medium) */) {
     if (srcHolder && srcHolder->sharedArray) {
         // Lazy one-time init of the MM singleton; state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14051ce50_record* record = (Struct_14051ce50_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        Struct_14051ce50_record* record = (Struct_14051ce50_record*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (record) {
             Struct_14051ce50_srcRecord* srcRecord = (Struct_14051ce50_srcRecord*)srcHolder->sharedArray;  // src: GUESS (medium)
             unsigned count = srcRecord->count;  // src: GUESS (medium)

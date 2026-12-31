@@ -23,8 +23,6 @@ struct Struct_14149b5d0_self {
 };
 static_assert(sizeof(Struct_14149b5d0_self) == 0x8, "Struct_14149b5d0_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_9b760(void*, void*);  // 14149b760
 
 namespace {
@@ -53,8 +51,7 @@ extern "C" void sub_14149b5d0(clib::BSTScatterTableBody* self) {
             e = (Struct_14149b5d0_e*)self->entries;
         }
         // one-time init of the MemoryManager handle before the free
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(e, 0);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(e, 0);  // MemoryManager::Deallocate
         *(long long*)((Struct_14149b5d0_self*)self)->unk04 = 0;
         self->entries = 0;
         self->good = 0;

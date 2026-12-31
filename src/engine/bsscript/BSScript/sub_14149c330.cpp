@@ -28,8 +28,6 @@ extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);  // 141490830
 extern "C" long long* BSScript_Variable_AsArrayReference(void* p);  // 1414909a0
 extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) */);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) */) {
     BSScript__Object* pendingRelease = 0;  // src: GUESS (low) last node to release after the walk [retyped pendingRelease -> BSScript__Object: GUESS (confidence: medium), read off the code]
@@ -115,8 +113,6 @@ extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) 
 L38:
     if (pendingRelease && !pendingRelease->DecRef()) {
         BSScript_Object_Dtor(pendingRelease);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pendingRelease, false);
+        MemoryManager::Instance().Deallocate(pendingRelease, false);
     }
 }

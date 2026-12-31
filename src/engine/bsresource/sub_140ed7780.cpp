@@ -12,6 +12,5 @@ struct Opaque_140ed7780_p;
 
 extern "C" void sub_140ed7780(Opaque_140ed7780_unusedArg*, Opaque_140ed7780_p* p) {
     TagScope tag(8);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }

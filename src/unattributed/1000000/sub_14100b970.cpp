@@ -30,14 +30,11 @@ struct Struct_14100b970_owner {
 static_assert(sizeof(Struct_14100b970_owner) == 0x50, "Struct_14100b970_owner layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240: memcpy_s
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 namespace {
 struct TagScope {
@@ -63,14 +60,10 @@ extern "C" BSGraphicsBufferPairRecord* sub_14100b970(Struct_14100b970_owner* own
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (low)
     // Per-thread tag scope, restored on return.
     TagScope tagGuard((int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768));  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSGraphicsBufferPairRecord* record = (BSGraphicsBufferPairRecord*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    BSGraphicsBufferPairRecord* record = (BSGraphicsBufferPairRecord*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     record->indexBuffer = parent;
     record->vertexCount = 1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_14100b970_copyBuf* copyBuf = (Opaque_14100b970_copyBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium)
+    Opaque_14100b970_copyBuf* copyBuf = (Opaque_14100b970_copyBuf*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium)
     record->bufferHandle = copyBuf;
     crt_memcpy_s_0c240(copyBuf, size, srcData, size);
     record->gpuData = 0;

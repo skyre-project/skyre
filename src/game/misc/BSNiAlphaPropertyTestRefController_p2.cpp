@@ -9,10 +9,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b4db20[];
 namespace {
 struct TlsTagScope {
@@ -33,9 +30,7 @@ struct TlsTagScope {
 BSNiAlphaPropertyTestRefController* BSNiAlphaPropertyTestRefController::Create() {
     SKD_FN(14157cbe0);
     TlsTagScope tag;  // src: GUESS (medium) RAII guard that sets the scope tag for this call
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiFloatInterpController* obj = (NiFloatInterpController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) allocated object before construction
+    NiFloatInterpController* obj = (NiFloatInterpController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) allocated object before construction
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         *(void**)obj = BSNiAlphaPropertyTestRefController_vftable;  // installs the object's vtable pointer

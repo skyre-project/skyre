@@ -89,8 +89,6 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* obj /* src: GUESS (medium) */)
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void crt_global_delete(char*);  // 141177a80
 
 // sub_1411f2630  name: BSNavmeshObstacleData::BSNavmeshObstacleData  // src: LE_MAP (??0BSNavmeshObstacleData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -172,9 +170,7 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::DeletingDtor(unsigned int flags /*
         if (flags & 4) {
             crt_global_delete((char*)this);  // src: GUESS (low)
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate(this, true);  // src: GUESS (low)
         }
     }
     return this;  // src: GUESS (low)

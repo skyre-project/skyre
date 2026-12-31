@@ -6,8 +6,6 @@
 struct Opaque_141791000_v0;
 
 extern "C" void* DAT_143204d80;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -15,9 +13,7 @@ extern "C" void sub_141791000() {
   try {
     Opaque_141791000_v0* heapBuf = (Opaque_141791000_v0*)(DAT_143204d80);
     if (heapBuf) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(heapBuf, false);
+      MemoryManager::Instance().Deallocate(heapBuf, false);
       DAT_143204d80 = 0;
     }
   } catch (...) {

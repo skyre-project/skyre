@@ -31,8 +31,6 @@ extern "C" char DAT_1432045b8[];
 extern "C" char DAT_1420b3ba8[];
 extern "C" char DAT_1420b3bac[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char vtbl_1418e8db8[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -52,7 +50,6 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool ReadClipGeneratorData_41e60(char* self, char* records, char* a3, unsigned char* outFlag, int a5);  // 140541e60
 extern "C" bool ReadBoundAnimData_41600(char* self, char* a2, char* a3, int maxLines);  // 140541600
 extern "C" void* sub_140540780(char* a1, void* a2);
@@ -205,9 +202,7 @@ static_assert(sizeof(Project) == 0x68, "retail layout");
 struct ProjectPointer {
     Project* p;
     __forceinline ProjectPointer() {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        p = (Project*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Project), 0, false);
+        p = (Project*)MemoryManager::Instance().Allocate(sizeof(Project), 0, false);
         if (!p)
             return;
         p->refCount = 0;
@@ -492,9 +487,7 @@ void AnimationClipDataSingleton::Destruct_1405410e0() {
             } while (remaining);
             entryArray = (Struct_1405410e0_entryArray*)self->entryArray;
         }
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
+        MemoryManager::Instance().Deallocate(entryArray, false);
         *(unsigned long long*)&self->capacity = 0;
         self->entryArray = 0;
         self->freeCount = 0;

@@ -105,8 +105,6 @@ struct RefObj;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" int DAT_143337a98;
@@ -161,7 +159,6 @@ extern "C" void AttachWheelActions(Obj* a1);  // 1403f9c70
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" char* hkpUnaryAction_ctor(char* self, char* a2, char* flag);  // 140b500c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -207,9 +204,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
     bhkCollisionObject* horseCollision = (bhkCollisionObject*)NiNode_FindCollisionObject((char*)mountNode);
     if (horseCollision) {
         Node1402fa190* horseBody = bhkCollisionObject_func(horseCollision);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** action = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void** action = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (action) {
             ((bhkRefObject*)action)->bhkRefObject::Construct();
             action[3] = nullptr;
@@ -241,9 +236,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
         }
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSphereShape* sphere = (bhkSphereShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    bhkSphereShape* sphere = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if (sphere) {
         sphere->bhkRefObject::Construct();
         sphere->serializable = nullptr;

@@ -40,13 +40,10 @@ static_assert(sizeof(Struct_140870a80_self) == 0x28, "Struct_140870a80_self layo
 }
 
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
 extern "C" void* CombatBehaviorThread_ctor(void* self, CombatBehaviorNode* owner, void* ctx);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 
@@ -67,9 +64,7 @@ extern "C" void* sub_140870a80(Struct_140870a80_self* self /* src: GUESS (medium
         // Create and link one child object per slot.
         do {
             char* slots = (char*)self->slots;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);  // src: GUESS (medium)
+            void* obj = MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium)
             if (obj)
                 obj = CombatBehaviorThread_ctor(obj, (CombatBehaviorNode*)runtime->controller, runtime);
             *(void**)(slots + offset) = obj;

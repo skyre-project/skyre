@@ -173,11 +173,8 @@ struct TagScope {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a85198;
 extern "C" int DAT_1433379e8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(__int64 aw1, __int64 aw2, __int64 aw3);  // 14105cd50
 extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(char* self);  // 14106add0
 namespace {
@@ -195,17 +192,11 @@ struct BlendCollisionObj {
     char pad[0x48];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline BlendCollisionObj() {
@@ -778,9 +769,7 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         unsigned savedTlsValue = tlsBlock->memContext;  // src: GUESS (medium)  // saved so it can be restored below
         tlsBlock->memContext = 0x45;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (high)
+        bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
         if (blendObj) {
             blendObj->Construct_14106add0();  // src: GUESS (low)
             (*(void**)blendObj) = bhkBlendCollisionObject_vftable;

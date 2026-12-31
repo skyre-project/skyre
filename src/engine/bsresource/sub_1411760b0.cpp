@@ -34,8 +34,6 @@ static_assert(sizeof(Struct_1411760b0_mgr) == 0x770, "Struct_1411760b0_mgr layou
 // Opaque_1411760b0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411760b0_src;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void sub_1411768e0(void* a1, void* cacheSlot, long long path, long long cfg, unsigned** out);
@@ -46,7 +44,6 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 typedef void (*VCall)(void*, ...);
@@ -167,9 +164,7 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
         if (!((long long (*)(void*))((const BSResource__Stream_vtbl*)(VT(streamHandle)))->DoOpen)(streamHandle)) {  // class: GUESS (confidence: medium) (read, not recorded)
             long long bytesRead = 0;
             unsigned dataSize = streamHandle[2];
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned* blk = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)dataSize + 0x10, 0, 0);
+            unsigned* blk = (unsigned*)MemoryManager::Instance().Allocate((unsigned long long)dataSize + 0x10, 0, 0);
             buffer = blk;
             if (blk) {
                 *blk = dataSize;

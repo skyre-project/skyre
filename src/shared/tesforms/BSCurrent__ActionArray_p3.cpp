@@ -42,8 +42,7 @@ long long* BSCurrent__ActionArray::ActionArray_140fcc400(void* src__p, int count
     const unsigned allocBytes = (unsigned)bufferSize << 4;  // src: GUESS (medium)
     effectiveSize = count;
     actionCount = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    buffer = (void*)MemoryManager_Instance_cbuffer.Allocate(allocBytes, 0x10, true);  // src: GUESS (medium)
+    buffer = (void*)MemoryManager::Instance().Allocate(allocBytes, 0x10, true);  // src: GUESS (medium)
     crt_memcpy_s_0c240(buffer, allocBytes, src__p, copyBytes);
     Struct_140fcc400_rec* entry = (Struct_140fcc400_rec*)buffer;  // src: GUESS (low)
     if (entry) {

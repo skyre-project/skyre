@@ -46,8 +46,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void sub_14109e150(void** arrayPtr);
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 struct NiExtraData;
 namespace {
@@ -59,7 +57,6 @@ struct Struct_14109dbb0_field18 {
 static_assert(sizeof(Struct_14109dbb0_field18) == 0x18, "Struct_14109dbb0_field18 layout");
 }
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* NiExtraData_SetName(NiExtraData* object /* src: GUESS (low) */, void* table /* src: GUESS (low) */);
 // 140ef9b50
 namespace {
@@ -113,9 +110,7 @@ struct RagdollTemplate : Mid {
     ArrSize count;
     __forceinline RagdollTemplate() {}
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) { ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, n); }
 };
@@ -281,9 +276,7 @@ bhkRagdollTemplate* bhkRagdollTemplate::Create_14109dbb0() {
     SKD_FN(14109dbb0);
     TagScope g;  // src: GUESS (low)
     bhkRagdollTemplate* object;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkRagdollTemplate* obj = (bhkRagdollTemplate*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    bhkRagdollTemplate* obj = (bhkRagdollTemplate*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();
         (*(void**)obj) = bhkRagdollTemplate_vftable;

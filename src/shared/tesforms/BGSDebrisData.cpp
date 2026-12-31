@@ -10,13 +10,8 @@
 #include "global_names.h"  // global names
 #include <windows.h>
 #include <intrin.h>
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // sub_1402600f0: releases the two paired slots at +0x10/+0x20 and +0x28/+0x38 of self; frees self (0x40) when flags&1.
-namespace {
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -40,9 +35,7 @@ void BGSDebrisData::SetFileName(const char* src /* src: GUESS (medium) */) {
     Struct_14025ea10* self /* src: GUESS (medium) */ = (Struct_14025ea10*)this;
     void* old_str = self->fileName;  // src: GUESS (medium)
     if (old_str) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(old_str, 0);
+        MemoryManager::Instance().Deallocate(old_str, 0);
     }
     self->fileName = 0;
     if (src) {
@@ -51,9 +44,7 @@ void BGSDebrisData::SetFileName(const char* src /* src: GUESS (medium) */) {
         do
             ++len;
         while (src[len]);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* new_str = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, 0);  // src: GUESS (medium)
+        char* new_str = (char*)MemoryManager::Instance().Allocate(len + 1, 0, 0);  // src: GUESS (medium)
         self->fileName = new_str;
         strcpy_s(new_str, len + 1, src);
     }

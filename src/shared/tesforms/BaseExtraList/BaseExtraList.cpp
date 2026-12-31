@@ -273,10 +273,7 @@ void BaseExtraList::Destruct() {
 
     ExtraPresenceBits* pending = this->presence;  // src: GUESS (low)
     if (pending) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(pending, false);
+        MemoryManager::Instance().Deallocate(pending, false);
         this->presence = 0;
     }
 }

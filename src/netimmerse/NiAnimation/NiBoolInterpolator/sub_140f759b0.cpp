@@ -7,8 +7,6 @@
 #include "types/NiBoolInterpolator.h"
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a56fe0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -16,7 +14,6 @@ struct MemoryManager;
 struct NiKeyBasedInterpolator;
 extern "C" unsigned char DAT_141a55908;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiKeyBasedInterpolator* NiKeyBasedInterpolator_ctor(NiKeyBasedInterpolator* self);  // 140f6e9c0
 
 namespace {
@@ -34,9 +31,7 @@ extern "C" NiObject* /* src: FO4_PDB */ sub_140f759b0() {
     tagGuard.p = tagSlot;
     tagGuard.old = *tagSlot;
     *tagSlot = 0x3f;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolInterpolator* allocated = (NiBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) (raw allocation)
+    NiBoolInterpolator* allocated = (NiBoolInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (raw allocation)
     void** ret = (void**)allocated;  // src: GUESS (medium) (return value)
     if (allocated) {
         NiBoolInterpolator* interp = allocated;  // src: GUESS (high) (object layout)

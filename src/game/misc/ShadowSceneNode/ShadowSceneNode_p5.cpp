@@ -63,7 +63,6 @@
 extern "C" char DAT_143327818[];
 struct MemoryManager;
 extern "C" char DAT_14332e278[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" long long BSPortalGraphEntry_GetVisibilityFromMap(long long, long long*);
 extern "C" bool BSLight_BoundWithinLightRadius(void*, void*, long long, float);
 extern "C" void BSLight_ComputeLuminance(void*, void*);
@@ -81,9 +80,7 @@ __forceinline bool IsOfType(NiNode* node, const void* type) { return node && ((N
 }
 namespace object_lighting {
 __forceinline ScrapHeap* ThreadScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 }
 namespace object_lighting {

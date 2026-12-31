@@ -10,10 +10,7 @@ extern unsigned DAT_1420b64fc;
 extern unsigned DAT_1420b6500;
 extern unsigned DAT_1420b6504;
 extern unsigned long long* DAT_1420b6518;
-extern int DAT_14369ac98;            // MM lazy-singleton guard
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;        // MM singleton
-void* MemoryManager_Allocate_size_align_aligned(void* mm, unsigned long long size, int align, int aligned);
 void dtor_141797bb0();
 int atexit(void (*)());
 }
@@ -28,9 +25,7 @@ extern "C" void sub_1400a0380()
     g_StaticInit_TaskQueueMap512_int = n;
     g_StaticInit_TaskQueueMap512_int_2 = n;
     g_StaticInit_TaskQueueMap512_int_3 = n;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    g_StaticInit_TaskQueueMap512_pTableEntry = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)n << 4, 0, 0);
+    g_StaticInit_TaskQueueMap512_pTableEntry = (unsigned long long*)MemoryManager::Instance().Allocate((unsigned long long)n << 4, 0, 0);
     if (g_StaticInit_TaskQueueMap512_pTableEntry != 0 && g_StaticInit_TaskQueueMap512_int != 0) {
         unsigned long long* p = g_StaticInit_TaskQueueMap512_pTableEntry + 1;
         unsigned c = g_StaticInit_TaskQueueMap512_int;

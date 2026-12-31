@@ -11,9 +11,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1420cf158;
 
 // sub_140f0b0d0  name: NiGeometry::UpdatePropertyControllers  // src: FO4_PDB (NiGeometry::UpdatePropertyControllers, grow rv6 G1)
@@ -46,9 +43,7 @@ char* NiGeometry::AllocZeroedSkinRecords() {
     u64 hi;  // src: GUESS (medium)
     unsigned long long lo = _umul128(12, count, &hi);  // src: GUESS (medium)
     u64 byteSize = hi ? ~0ULL : lo;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, false);  // src: GUESS (medium)
+    char* buf = (char*)MemoryManager::Instance().Allocate(byteSize, 0, false);  // src: GUESS (medium)
     char* result = buf;  // src: GUESS (medium)
     if (buf) {
         char* rec = buf + 8;  // src: GUESS (medium)

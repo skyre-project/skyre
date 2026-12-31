@@ -14,10 +14,7 @@ extern "C" long long NiKeyBasedInterpolator_CopyMembers(NiKeyBasedInterpolator*,
 extern "C" float DAT_1420cf2d0[4];
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a53958[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -88,9 +85,7 @@ NiColorInterpolator* NiColorInterpolator::Create() {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     TagScope tag((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium)
     NiColorInterpolator* result;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiColorInterpolator* obj = (NiColorInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    NiColorInterpolator* obj = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     result = obj;
     if (obj) {
         result->Construct_140f6e9c0();

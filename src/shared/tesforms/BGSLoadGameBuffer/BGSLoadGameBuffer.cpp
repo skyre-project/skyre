@@ -624,8 +624,7 @@ void BGSLoadGameBuffer::sub_1406e4030(unsigned long long* outTable /* src: GUESS
     Init(C, n, 4);
 
     unsigned long long bytes = 4ull * ((unsigned long long)(n + 1) & 0xFFFFFFFEull);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    *outTable = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+    *outTable = (unsigned long long)MemoryManager::Instance().Allocate(bytes, 0, 0);
 
     unsigned tmp;  // src: GUESS (low)
     u64 left = n;  // src: GUESS (medium)
@@ -731,8 +730,7 @@ void BGSLoadGameBuffer::sub_1406e4460(unsigned long long* outArray /* src: GUESS
     // element count rounded up to an even number
     unsigned long long allocCount = (unsigned long long)(count + 1) & 0xFFFFFFFEull;  // src: GUESS (medium)
     u64 allocBytes = 0xCull * allocCount;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned* arr = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium)
+    unsigned* arr = (unsigned*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium)
     if (arr) {
         unsigned* cursor = arr + 2;  // src: GUESS (medium)
         for (unsigned long long k = allocCount; k; --k) {

@@ -10,14 +10,11 @@
 // Opaque_1408c1080_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c1080_mem;
 // sub_1408c1080: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct CombatPathBuilderStandard;
 extern "C" char DAT_141962710[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 // Holds up to two ref-counted pointers and releases them on scope exit.
@@ -45,9 +42,7 @@ extern "C" CombatPathBuilderT* sub_1408c1080(CombatPathingRequestGeneric* holder
     CleanupGuard guard;  // src: GUESS (medium)
     void** builder;  // src: GUESS (medium)
     // Lazily initialise the static MemoryManager slot before first use.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1408c1080_mem* mem = (Opaque_1408c1080_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, false);  // src: GUESS (medium)
+    Opaque_1408c1080_mem* mem = (Opaque_1408c1080_mem*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
     builder = (void**)mem;
     if (mem) {
         guard.ref0 = (char*)holder;

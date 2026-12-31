@@ -240,8 +240,6 @@ extern "C" char* DAT_14219dee8;
 extern "C" int DAT_1421a3e68;
 extern "C" int DAT_1421a3e6c;
 extern "C" int DAT_14331c600;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void dtor_141741f50(void);
 
@@ -256,7 +254,6 @@ extern "C" void sub_14020c310();
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" int MeshRequestQueue_QueueRequest(char* self, void* src, char* entry, char** owner, int bucket, Desc* desc);  // 14020ca20
 extern "C" int BSQueuedResourceCollection_WaitForFormLoadState(char* self, char** pp, bool flag);  // 14020cec0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
@@ -388,10 +385,7 @@ static_assert(offsetof(CloneProcess, unk40) == 0x60, "CloneProcess layout");
 static_assert(offsetof(CloneProcess, scaleX) == 0x68, "CloneProcess layout");
 
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 }
 

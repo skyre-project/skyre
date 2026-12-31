@@ -69,13 +69,10 @@ struct BSGraphicsHandleBlock;
 struct BSIStream;
 struct MemoryManager;
 extern "C" BSGraphicsHandleBlock* BSGraphics_Renderer_SetShaders(void* pool, int size, const void* name, int a, int b);  // 14100db20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSComputeShader_LoadTechniquesFromStream(BSComputeShader* shader, BSIStream* ctx);  // 141589d80
 extern "C" void* BSGraphics_FillVolumetricLightingNoise(void* self, void* a, void* b);  // 141532730
 extern "C" int crt_sprintf_s_18990(char* buf, unsigned long long size, const char* fmt, ...);  // 140118990
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_143331f40[];
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
 
@@ -118,10 +115,6 @@ extern "C" unsigned char DAT_143435f45;
 extern "C" char DAT_143435f48[];
 
 namespace {
-__forceinline void EnsureMM() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 __forceinline unsigned long long Pair(unsigned lo, unsigned hi) {
     return (unsigned long long)lo | ((unsigned long long)hi << 32);
 }
@@ -155,15 +148,13 @@ extern "C" void* sub_141530f10(Struct_141530e60* self /* src: GUESS (high) */, B
         RegisterVolumetricLightingConstants(self);
         self->repartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Repartition", 2, 0x29);
         self->inverseRepartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Inverse Repartition", 2, 0x29);
-        EnsureMM();
-        BSComputeShader* m = (BSComputeShader*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        BSComputeShader* m = (BSComputeShader*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         BSComputeShader* raymarch = 0;  // src: GUESS (medium)
         BSComputeShader* gen = 0;  // src: GUESS (medium)
         if (m)
             gen = m->Construct("ISVolumetricLightingGenerateCS");
         self->generateShader = gen;
-        EnsureMM();
-        m = (BSComputeShader*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+        m = (BSComputeShader*)MemoryManager::Instance().Allocate(0x50, 0, 0);
         if (m)
             raymarch = m->Construct("ISVolumetricLightingRaymarchCS");
         self->raymarchShader = raymarch;

@@ -20,7 +20,6 @@ static_assert(sizeof(Struct_140210ea0_MakeTree_root) == 0x400, "Struct_140210ea0
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, unsigned long long, const char*, unsigned long long);
 extern "C" char* crt_strrchr_a97fe(const char* s, int c);  // 1415a97fe: strrchr
 extern "C" int crt_sprintf_s_18990(char* buf, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** MemoryManager_AutoScrapBuffer_ctor(char** out, unsigned long long size, long long align);  // 140cddf40
 extern "C" long long MemoryManager_AutoScrapBuffer_dtor(char** p);  // 140cddfd0
 extern "C" void BSCRC32_CRC_8Bytes(int* out, long long key);  // 140ce25f0
@@ -32,8 +31,6 @@ extern "C" bool BSResource_AllocIndexNode(long long pool, long long* node, long 
 extern "C" void TagifyString(char** s, unsigned fileIdx);  // 140211ff0
 extern "C" char BTree_InsertOrReplace(void* tree, void* path, void* key, void* oldOut, char replace);  // 14020f870
 extern "C" char BSTHashMap_Insert_0e3d0(void* map, char** key, int* value);  // 14020e3d0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1421a3e88;  // the tree: (file, text ID) -> text
 extern "C" long long DAT_1421a3e78;  // where its nodes come from
 extern "C" int DAT_1421a3e80;  // the next number of a file
@@ -54,8 +51,7 @@ struct MemoryTag {
 };
 
 __forceinline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Tree {  // BSTBTree

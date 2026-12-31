@@ -44,13 +44,10 @@ struct Struct_1412bee90_payload {
 static_assert(sizeof(Struct_1412bee90_payload) == 0x60, "Struct_1412bee90_payload layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(char* self, char* a2, int* a3, long long* a4, char** a5);  // 1412c1750
 extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* self, void* item);  // 1412c1180
 
 extern "C" void* vtbl_141adec18;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct FuncBase {
@@ -107,10 +104,7 @@ extern "C" uint64_t sub_1412bee90(Struct_1412bee90_a1* owner /* src: GUESS (medi
             int zeroArg = (int)(uintptr_t)pLocal;
             zeroArg = 0;
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            char* mem = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB0, 0, false);
+            char* mem = (char*)MemoryManager::Instance().Allocate(0xB0, 0, false);
             RefBlock* blk = nullptr;
             if (mem) {
                 blk = (RefBlock*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(mem, (char*)&localFunc, &zeroArg, &val10, (char**)&name);

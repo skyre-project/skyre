@@ -34,11 +34,8 @@ struct ScatterTable_1409bb160 {
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
 extern "C" void ScatterTable_Grow_bb8a0(ScatterTable_1409bb160* self);
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Entry {
@@ -149,10 +146,7 @@ void ScatterTable::Grow() {
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;
 
     // One-time allocator init guard (state 2 = ready).
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (uint64_t)newCap, 0, false);
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * (uint64_t)newCap, 0, false);
 
     self->table = newTable;
     self->capacity = newCap;
@@ -238,9 +232,6 @@ void ScatterTable::Grow() {
             } while (oldCap);
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

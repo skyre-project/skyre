@@ -643,10 +643,7 @@ struct AllocItem {
     char pad[0x160];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1121,9 +1118,8 @@ long long* CombatManager::AddGroupMember(Actor* self /* src: GUESS (high) */, vo
   long long* obj = (long long*)self->combatController;  // src: GUESS (medium)
   if (obj == 0) {
     if (((char (*)(void* key, TESObjectREFR* self))CombatGroup_AddMember)(key, self) != 0) {
-      if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
       void* volatile spill;  // src: GUESS (low)
-      CombatController* mem = (CombatController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xe0, 0, 0);  // src: GUESS (medium) [retyped mem -> CombatController: GUESS (confidence: medium), read off the code]
+      CombatController* mem = (CombatController*)MemoryManager::Instance().Allocate(0xe0, 0, 0);  // src: GUESS (medium) [retyped mem -> CombatController: GUESS (confidence: medium), read off the code]
       spill = mem;
       if (mem != 0)
         obj = (long long*)((CombatController* (*)(CombatController* mem, Actor* self, void* key))CombatController_ctor)(mem, self, key);  // src: GUESS (low)
@@ -1686,9 +1682,7 @@ void CombatManager::Init() {
         return;
     unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved alloc tag, restored at end
     tls_memContext = 0x74;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140851710_obj* obj = (Struct_140851710_obj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) combat-group manager object
+    Struct_140851710_obj* obj = (Struct_140851710_obj*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) combat-group manager object
     if (obj) {
         obj->unk10 = 0;
         obj->combatGroupsESize = 0x10000;

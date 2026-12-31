@@ -85,7 +85,6 @@ long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned lo
 u64* std_string_append_14530(u64* self, const char* ptr, u64 count);
 struct MemoryManager;
 void* std_vector_EmplaceReallocate_2f9c0(Vec3* v, char* where, void** val);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void operator_delete_sized(void* ptr, unsigned long long size);
 u64* StringInternMap_GetOrInsert(const char* s);
 void UI_DialogYesNo_InitChildWidgets(char* a1, long long a2, long long a3, char* a4, char* a5);
@@ -100,8 +99,6 @@ extern char vtbl_141b58418[];
 extern char vtbl_141b59938[];
 extern __m128i DAT_141b5c0d0;
 extern __m128 DAT_141b5c690;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char* DAT_14369acb8;
 extern unsigned long long DAT_14369acd8;
 extern unsigned long long DAT_14369aea0;
@@ -171,9 +168,7 @@ struct DialogYesNo {
     unsigned long long field_140;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {

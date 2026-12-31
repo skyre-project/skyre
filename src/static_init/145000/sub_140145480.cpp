@@ -24,10 +24,7 @@ extern "C" char* BGSPickupPutdownSounds_ctor(char* a);  // 1401db6b0
 extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" char* TESWeightForm_ctor(char* a);  // 1401f3700
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char vtbl_1417df570[];
 extern "C" char vtbl_1417df900[];
@@ -136,9 +133,7 @@ struct AlchemyItemT : B0, B90, BC8, BD8, BF0, B100, B110, B120, VtblInit {
     M158 m158;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static __forceinline void operator delete(void* p) noexcept {

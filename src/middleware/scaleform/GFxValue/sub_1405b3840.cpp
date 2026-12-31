@@ -71,7 +71,6 @@ extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" long long ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" void LoadSaveGameMasterNames(char* stream, char* pluginNames);  // 1406478f0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -88,8 +87,6 @@ extern "C" char DAT_141b58020;
 extern "C" char* DAT_1420abc78;
 extern "C" char* DAT_1420ae900;
 extern "C" char* DAT_14219ded8;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ScopedStorage : Storage {
@@ -138,9 +135,7 @@ struct ArchiveStream {
     char pad[0x4c8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -153,9 +148,7 @@ struct MsgBoxData {
     char pad[0x50];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

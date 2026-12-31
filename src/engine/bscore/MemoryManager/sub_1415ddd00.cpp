@@ -5,10 +5,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 __forceinline uint8_t compute_y(int r /* src: GUESS (high) */, int g /* src: GUESS (high) */, int b /* src: GUESS (high) */) {
@@ -22,14 +19,10 @@ extern "C" uint8_t* sub_1415ddd00(uint8_t* data /* src: GUESS (medium) */, int i
     if (!img_n)
         return data;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    uint8_t* good = (uint8_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0, 0, false);  // src: GUESS (medium) output buffer
+    uint8_t* good = (uint8_t*)MemoryManager::Instance().Allocate(0, 0, false);  // src: GUESS (medium) output buffer
 
     if (good == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
         return nullptr;
     }
 
@@ -113,8 +106,6 @@ extern "C" uint8_t* sub_1415ddd00(uint8_t* data /* src: GUESS (medium) */, int i
         }
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(data, false);
+    MemoryManager::Instance().Deallocate(data, false);
     return good;
 }

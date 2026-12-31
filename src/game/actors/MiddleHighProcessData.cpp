@@ -271,15 +271,12 @@ __forceinline void DeleteHiddenLimbs(MiddleHighProcessData* process) {
 }
 
 }  // namespace middle_high_end
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" clib::NiPoint3 DAT_14331c458;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 struct ActorPackage;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* sub_1406e01a0(void* self);
 // 1406e0300
 namespace middle_high {
@@ -306,10 +303,8 @@ __forceinline void Construct(clib::BSTEventSource& source) {
 }
 
 __forceinline clib::BSSimpleList<ActiveEffect*>* NewEffectList() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     typedef clib::BSSimpleList<ActiveEffect*> List;
-    List* const list = (List*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(List), 0, false);
+    List* const list = (List*)MemoryManager::Instance().Allocate(sizeof(List), 0, false);
     if (list) {
         list->item = nullptr;
         list->next = nullptr;

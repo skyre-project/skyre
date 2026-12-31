@@ -45,8 +45,6 @@ static_assert(sizeof(Struct_1405fe530_v3) == 0x98, "Struct_1405fe530_v3 layout")
 
 extern "C" unsigned int DAT_143211b10;
 extern "C" void* DAT_143211b00;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -62,9 +60,7 @@ extern "C" long long sub_1405fe530() {
         if (object) {
             char* unk60 = (char*)object->buffer;
             if (unk60) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(unk60, 0);
+                MemoryManager::Instance().Deallocate(unk60, 0);
             }
             Struct_1405fe530_v5* unk88 = (Struct_1405fe530_v5*)object->fileStorage;
             if (unk88) {

@@ -5,18 +5,13 @@
 #include "types/ExtraTeleportName.h"
 #include "types/BSExtraData.h"
 #include "types/TESObjectREFR.h"
-namespace {
-}
 extern "C" {
 void* BaseExtraList_GetExtraByType(void* self, unsigned int id);
 void BaseExtraList_RemoveExtraByType(void* self, unsigned int id);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void ExtraDataList_Add(void* self, void* obj);
-extern MemoryManager DAT_14369a810;  // allocator registry object
-extern int DAT_14369ac98;  // allocator init state
 extern char vtbl_1417e9a78[];  // ExtraTeleportName::vftable
 }
 
@@ -30,8 +25,7 @@ void TESObjectREFR::SetTeleportName(long long apName /* name src: FO4_PDB */) {
     }
     BSExtraData* extra = (BSExtraData*)BaseExtraList_GetExtraByType(this, 0xa8);  // src: GUESS (medium)
     if (extra == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraTeleportName* obj = (ExtraTeleportName*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        ExtraTeleportName* obj = (ExtraTeleportName*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (obj == 0) {
             obj = 0;
         } else {

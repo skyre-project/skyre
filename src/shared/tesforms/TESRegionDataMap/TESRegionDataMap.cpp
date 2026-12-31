@@ -48,11 +48,8 @@ extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESRegionData_SetPriority(unsigned char* self, int v);  // 14024ff10
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -109,9 +106,7 @@ void** TESRegionDataMap::Construct_140251de0() {
 // Allocates a 0x18-byte TESRegionDataMap, copies the base from self, sets the vtable and copies mapName; returns it or null.
 TESRegionDataMap* TESRegionDataMap::ConstructSelf_140251e70() {
     SKD_FN(140251e70);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESRegionDataMap* obj = (TESRegionDataMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    TESRegionDataMap* obj = (TESRegionDataMap*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return nullptr;
     TESRegionData_ctor_4fe90((char*)obj, (char*)this);  // src: GUESS (low)

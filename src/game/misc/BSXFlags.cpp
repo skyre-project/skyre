@@ -19,11 +19,8 @@ extern "C" char vtbl_141a4da08[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct MemoryManager;
 struct NiExtraData;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140ef9b50
 typedef void (*sub_140ef9b50_2_t)(char*, char*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331d820[];
 
 // sub_140fd2de0  name: BSXFlags::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -84,9 +81,7 @@ void* BSXFlags::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 BSXFlags* BSXFlags::CreateObject() {
     SKD_FN(140fd2e20);
     BSXFlags* flags;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    flags = (BSXFlags*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20u, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
+    flags = (BSXFlags*)MemoryManager::Instance().Allocate(0x20u, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
     if (flags) {
         flags->Construct_140ef9a70();  // src: GUESS (low)
         flags->value = 0;

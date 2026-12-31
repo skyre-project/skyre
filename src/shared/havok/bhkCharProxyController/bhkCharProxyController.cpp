@@ -348,13 +348,10 @@ extern "C" unsigned long long hkpWorldObject_GetProperty_668a0(int key, hkpWorld
 extern "C" unsigned long long bhkCharacterController_HandleBumpedCharacter(void* self, unsigned long long obj, void* p);  // 141066f50
 extern "C" void* DAT_14324f0a0;
 extern "C" void bhkCharacterController_Init(char* self, const char* a2);  // 141067390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void* hkArrayBase_hkpConstraintChainInstance_pushBack(ahkpCharacterProxy* self, bhkCharProxyController* alloc);  // 140b9e410
 extern "C" char bhkCharacterController_SetBSReference(char* self, unsigned a2, long long a3);  // 141064b30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_1418286a8[];
@@ -624,9 +621,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
     info.filterInfo = ((Struct_1410983e0_ctorInfo*)ctorInfo)->filterInfo;
     info.shape = bodyRef->shape;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCachingShapePhantom* ph = (bhkCachingShapePhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    bhkCachingShapePhantom* ph = (bhkCachingShapePhantom*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (ph) {
         ph->Construct();
         *(void**)ph = vtbl_1418272c0;
@@ -1091,9 +1086,7 @@ bhkCharProxyController* bhkCharProxyController::DeletingDtor(unsigned int delete
             crt_global_delete(this, 0x5b0);
             return this;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
+        MemoryManager::Instance().Deallocate(this, true);
         return this;
     } catch (...) {
         throw;

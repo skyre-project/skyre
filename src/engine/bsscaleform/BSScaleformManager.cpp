@@ -256,7 +256,6 @@ struct FontInfo {
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* BSString_Append_497e0(void* self, const char* src);  // 1401497e0
 extern "C" unsigned long long BSString_GetLength_49ae0(BSStr* self);  // 140149ae0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" void GFxFontLib_AddFontsFrom(char* self, char* movieDef, char pin);  // 140e2eae0
 extern "C" char FontConfig_AddFontEntry(char* holder, const char* key_str, const char* value_str, int a4, float a5, float a6, float a7);  // 140e74650
@@ -265,8 +264,6 @@ extern "C" bool BSStreamParser_char_GetToken(char* self, BSStr* outToken, const 
 extern "C" char* GFxDrawTextManager_ctor_7ff60(char* self, char* a2, char* pheap);  // 14117ff60
 extern "C" char* GFxDrawTextManager_TextParams_ctor(char* self);  // 141180760
 extern "C" unsigned int CopyFontConfigRecord(void* self, void* record);  // 141183820
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d2fe0[];
 extern "C" char DAT_1420d2ff8[];
 extern "C" char DAT_141b5be28[];
@@ -401,9 +398,7 @@ __forceinline bool ReadToken(StreamParser* p, BSStr* out, const char* delims) {
 }
 
 __forceinline void GameFree(void* p) {
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct StrGuard {
@@ -893,9 +888,7 @@ unsigned char BSScaleformManager::LoadMovieDef(void* slot__p, const char* name /
 // function pointer stored at (stream->vfunc18())+0x10 (not a vtable slot).
 void BSScaleformManager::ParseFontConfig() {
     SKD_FN(141170800);
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (obj) {
         BSResourceNiBinaryStream_ctor_011e0(obj, *(void**)sFontConfigFile_Fonts, false, nullptr);
         obj[0] = vtbl_141a9aaa8;

@@ -75,10 +75,7 @@ struct Struct_140f9ddc0_dst {
 };
 static_assert(sizeof(Struct_140f9ddc0_dst) == 0x78, "Struct_140f9ddc0_dst layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysMeshUpdateModifier_CopyMembers(void* a, void* b, void* c);  // 140fa1510
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" void* DAT_14331f160;
 extern "C" char DAT_141a5f580[];
@@ -139,9 +136,7 @@ BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::CreateClone(Opaque_140f9d7
     SKD_FN(140f9d7c0);
     unsigned* slot = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (low)
     TagScope tag(slot, 0x42);  // src: GUESS (low) - scoped TLS tag while cloning
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysHavokUpdateModifier* result = (BSPSysHavokUpdateModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    BSPSysHavokUpdateModifier* result = (BSPSysHavokUpdateModifier*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (result) {
         result->Construct_140fa1b60((const char*)BSPSysHavokUpdateModifier_HavokUpdateModTagS);
         *(void**)result = BSPSysHavokUpdateModifier_vftable;
@@ -384,9 +379,7 @@ BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::CreateObject() {
     // Per-thread slot at +0x768 is tagged while the allocation runs.
     int* tagSlot = (int*)(*(char**)(teb + (unsigned)(*(int*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
     TagScope_140f9db10 tg(tagSlot);  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSPSysHavokUpdateModifier* obj = (BSPSysHavokUpdateModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58u, 0, 0);  // src: GUESS (medium)
+    BSPSysHavokUpdateModifier* obj = (BSPSysHavokUpdateModifier*)MemoryManager::Instance().Allocate(0x58u, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fa1b60((const char*)BSPSysHavokUpdateModifier_HavokUpdateModTagS);  // src: GUESS (low)
         (*(void**)obj) = BSPSysHavokUpdateModifier_vftable;

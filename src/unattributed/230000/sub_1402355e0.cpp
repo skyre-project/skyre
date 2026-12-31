@@ -79,21 +79,16 @@ extern "C" unsigned char ExtraDataList_HasLeveledItem(char* s);  // 140164840
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, long long key);  // 1401e0a10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int TESContainer_GetObjectCount(const void* self, const void* key);  // 1401e0b10
 
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420de2c8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1417f4248[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 inline void* AllocN(unsigned long long size) {
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 inline char* AsAmmo(void* obj) {
     return (char*)RTDynamicCast_a97da(obj, 0, desc_1420dba80, desc_1420de2c8, 0);

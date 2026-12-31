@@ -46,9 +46,6 @@ struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
 extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathRequestHover_SaveGame(char* self, BGSSaveGameBuffer* writer /* src: GUESS (medium) */);  // 1408db520
 extern "C" void* sub_1408db5c0(void* self, BGSLoadGameBuffer* r);
 namespace {
@@ -120,14 +117,10 @@ CombatPathingRequestAdapter* CombatPathT_Hover_None::UpdateRequestAdapter() {
     PathingRequestFlyHover* secondary;  // src: GUESS (medium)
     void* previous;  // src: GUESS (medium)
     // lazy one-time init guard before each allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    created = (CombatPathingRequestAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, 0);  // src: GUESS (low)
+    created = (CombatPathingRequestAdapter*)MemoryManager::Instance().Allocate(0x120, 0, 0);  // src: GUESS (low)
     primary = created;
     if (created) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        secondary = (PathingRequestFlyHover*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);
+        secondary = (PathingRequestFlyHover*)MemoryManager::Instance().Allocate(0x150, 0, 0);
         if (secondary)
             secondary = secondary->Construct();
         created = primary->Construct(secondary);  // src: GUESS (low)

@@ -10,8 +10,6 @@
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" ExtraWaterCurrentZoneData* ExtraWaterCurrentZoneData_ctor(ExtraWaterCurrentZoneData* self);
 extern "C" BSExtraData* ExtraDataList_Add(void* self, BSExtraData* arg);
 struct BSExtraData;
@@ -26,7 +24,6 @@ struct Struct_1401745c0_self {
 static_assert(sizeof(Struct_1401745c0_self) == 0x20, "Struct_1401745c0_self layout");
 }
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
 // 140ce3520
@@ -55,9 +52,7 @@ long long ExtraDataList::SetOrCreatePosition(float* pos /* src: GUESS (medium) *
         goto store;
     // Reuse the cached triple if it already matches the input position.
     if (*(float*)NiPoint3_ZERO != pos[0] || *(float*)g_HighProcessData_ctor_float != pos[1] || *(float*)g_HighProcessData_ctor_float_2 != pos[2]) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        allocated = (ExtraWaterCurrentZoneData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);
+        allocated = (ExtraWaterCurrentZoneData*)MemoryManager::Instance().Allocate(0x68, 0, 0);
         tagRecord = allocated ? (int*)ExtraWaterCurrentZoneData_ctor(allocated) : nullptr;
         extra = (long long*)ExtraDataList_Add(self, (BSExtraData*)tagRecord);
         if (tagRecord) {

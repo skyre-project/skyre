@@ -44,8 +44,6 @@ static_assert(sizeof(Struct_140293bd0_header) == 0x8, "Struct_140293bd0_header l
 // Opaque_140293bd0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140293bd0_self;
 extern "C" void EmptyFunction_94260();  // 140294260
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct HdrReset {
@@ -74,9 +72,7 @@ extern "C" void sub_140293bd0(clib::BSTScatterTableBody* header /* src: GUESS (m
             } while (remaining);
             entry = (Struct_140293bd0_entry*)*(char**)&header->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         header->entries = nullptr;
     } else {
         *(unsigned long long*)((Struct_140293bd0_header*)header)->unk04 = 0;

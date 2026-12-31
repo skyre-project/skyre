@@ -87,27 +87,19 @@ void ImageSpaceShaderParam::AllocateConstantGroups(int vertexCount /* src: GUESS
 
     // Release the old vertex group, then the old pixel group.
     Opaque_14150b630_oldVertexGroup* oldVertexGroup = (Opaque_14150b630_oldVertexGroup*)this->vertexConstantGroup;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldVertexGroup, false);
+    MemoryManager::Instance().Deallocate(oldVertexGroup, false);
 
     Opaque_14150b630_oldPixelGroup* oldPixelGroup = (Opaque_14150b630_oldPixelGroup*)this->pixelConstantGroup;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldPixelGroup, false);
+    MemoryManager::Instance().Deallocate(oldPixelGroup, false);
 
     if (vertexCount > 0) {
         u64 vertexBytes = bytesFor(vertexCount);  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        this->vertexConstantGroup = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, vertexBytes, 0, false);
+        this->vertexConstantGroup = MemoryManager::Instance().Allocate(vertexBytes, 0, false);
         this->vertexConstantGroupSize = vertexCount;
     }
     if (pixelCount > 0) {
         u64 pixelBytes = bytesFor(pixelCount);  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        this->pixelConstantGroup = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, pixelBytes, 0, false);
+        this->pixelConstantGroup = MemoryManager::Instance().Allocate(pixelBytes, 0, false);
         this->pixelConstantGroupSize = pixelCount;
     }
 }
@@ -155,17 +147,13 @@ void** ImageSpaceShaderParam::Destruct() {
     allocAt30 = (Opaque_14150b630_oldVertexGroup*)this->vertexConstantGroup;
     if (allocAt30) {
         // one-time MM init guard before freeing
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocAt30, false);
+        MemoryManager::Instance().Deallocate(allocAt30, false);
         this->vertexConstantGroup = 0;
         this->vertexConstantGroupSize = 0;
     }
     allocAt40 = (Opaque_14150b630_oldPixelGroup*)this->pixelConstantGroup;
     if (allocAt40) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocAt40, false);
+        MemoryManager::Instance().Deallocate(allocAt40, false);
         this->pixelConstantGroup = 0;
         this->pixelConstantGroupSize = 0;
     }
@@ -203,17 +191,13 @@ ImageSpaceShaderParam* ImageSpaceShaderParam::DeletingDtor(unsigned int flags /*
     *(void**)this = ImageSpaceShaderParam_vftable;
     Opaque_14150b630_oldVertexGroup* ownedAt30 = (Opaque_14150b630_oldVertexGroup*)this->vertexConstantGroup;  // src: GUESS (low)
     if (ownedAt30) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(ownedAt30, 0);
+        MemoryManager::Instance().Deallocate(ownedAt30, 0);
         this->vertexConstantGroup = 0;
         this->vertexConstantGroupSize = 0;
     }
     Opaque_14150b630_oldPixelGroup* ownedAt40 = (Opaque_14150b630_oldPixelGroup*)this->pixelConstantGroup;  // src: GUESS (low)
     if (ownedAt40) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(ownedAt40, 0);
+        MemoryManager::Instance().Deallocate(ownedAt40, 0);
         this->pixelConstantGroup = 0;
         this->pixelConstantGroupSize = 0;
     }
@@ -239,17 +223,13 @@ void ImageSpaceShaderParam::ClearConstantGroup() {
     try {
         Opaque_14152afd0_handle30* handle30 = (Opaque_14152afd0_handle30*)(this->vertexConstantGroup);  // src: GUESS (medium)
         if (handle30) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(handle30, false);
+            MemoryManager::Instance().Deallocate(handle30, false);
             this->vertexConstantGroup = nullptr;
             this->vertexConstantGroupSize = 0;
         }
         Opaque_14152afd0_handle40* handle40 = (Opaque_14152afd0_handle40*)(this->pixelConstantGroup);  // src: GUESS (medium)
         if (handle40) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(handle40, false);
+            MemoryManager::Instance().Deallocate(handle40, false);
             this->pixelConstantGroup = nullptr;
             this->pixelConstantGroupSize = 0;
         }

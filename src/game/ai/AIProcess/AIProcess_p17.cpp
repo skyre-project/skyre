@@ -849,14 +849,11 @@ struct Node {
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" {
 extern char* DAT_143230778;  // PlayerCharacter
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 bool Actor_IsTalking(void*);
 unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned targetKey, unsigned targetFlags, long long form, void* ctx, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);
 }
 namespace {
@@ -879,8 +876,7 @@ struct Request {
     void* target;
     void* resolved;
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     __forceinline Request() : type(0), sub(0), target(0), resolved(0) {}

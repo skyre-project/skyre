@@ -16,11 +16,8 @@ struct NiStream;
 // Opaque_140f6cfe0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6cfe0_cloning;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a56b08[];
 extern "C" __m128 DAT_14331ec90;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);  // 140f5ccf0
 namespace {
 
@@ -41,9 +38,7 @@ struct BlendQuatInterpInstance {  // src: GUESS (low)
     float m_kQuaternionValue[4];  // retail: +0x48 and allocates 0x58; an __m128 member was 16-aligned to +0x50 (0x60)
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

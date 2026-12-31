@@ -94,13 +94,8 @@ struct ArrGuard {
 }
 struct MemoryManager;
 struct NiNode;
-namespace {
-}
 struct Node_140fe9c20;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct BaseNode {
@@ -154,10 +149,7 @@ struct BSPortalSharedNode_140fe9c20 : MidNode {
     void* field_140;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p, size_t size) { ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, size); }

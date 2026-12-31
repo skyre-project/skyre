@@ -88,7 +88,6 @@ struct Struct_140fc3840_worker {
 };
 static_assert(sizeof(Struct_140fc3840_worker) == 0x60, "Struct_140fc3840_worker layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" BSThread* BSThread_ctor(void* p);  // 140ce3fa0
@@ -101,15 +100,10 @@ extern "C" char vtbl_141a68a38[];
 extern "C" char vtbl_141a68ae8[];
 extern "C" char vtbl_141a68bb0[];
 extern "C" char str_141a68bf8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct Arr4 {
@@ -290,13 +284,9 @@ long long BSTaskManager::Destruct() {
         } while (idx < this->workerThreadCount);
     }
     Opaque_140fc2aa0_slotArray* slotArray = (Opaque_140fc2aa0_slotArray*)this->workerThreads;  // src: GUESS (medium) (first task array, freed below)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(slotArray, false);
+    MemoryManager::Instance().Deallocate(slotArray, false);
     Struct_140196ee0* auxArray = (Struct_140196ee0*)this->bucketTaskCounts;  // src: GUESS (low) (second task array, freed below)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(auxArray, false);
+    MemoryManager::Instance().Deallocate(auxArray, false);
     sub_140fc4040((char*)&this->waitActionSource[0]);
     return SynchronizedMap_dtor((char*)this);
 }
@@ -500,13 +490,9 @@ long long BSTaskManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) 
             ((PolymorphicObject*)task)->DeletingDtor(1);
     }
     Opaque_140fc2aa0_slotArray* tasks = (Opaque_140fc2aa0_slotArray*)this->workerThreads;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(tasks, 0);
+    MemoryManager::Instance().Deallocate(tasks, 0);
     Struct_140196ee0* poolB0 = (Struct_140196ee0*)this->bucketTaskCounts;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(poolB0, 0);
+    MemoryManager::Instance().Deallocate(poolB0, 0);
     sub_140fc4040((char*)&this->waitActionSource[0]);
     SynchronizedMap_dtor((char*)this);
     if (flags & 1)

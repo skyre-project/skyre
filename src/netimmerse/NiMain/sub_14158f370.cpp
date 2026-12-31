@@ -46,9 +46,6 @@ struct Struct_14158f370_self {
 static_assert(sizeof(Struct_14158f370_self) == 0x28, "Struct_14158f370_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) */, Struct_14158f370_owner* owner /* src: GUESS (medium) */) {
     self->vertexCount = 0;
@@ -58,10 +55,7 @@ extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) 
     self->owner = owner;
     if (owner)
         _InterlockedIncrement((volatile long*)&owner->refCount);
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14158f370_table0* table0 = (Struct_14158f370_table0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xBFFF4u, 0, false);  // src: GUESS (medium)
+    Struct_14158f370_table0* table0 = (Struct_14158f370_table0*)MemoryManager::Instance().Allocate(0xBFFF4u, 0, false);  // src: GUESS (medium)
     if (table0) {
         unsigned long long count = 0xFFFF;  // src: GUESS (medium)
         char* cursor = (char*)&table0->unk08;  // src: GUESS (medium)
@@ -76,9 +70,7 @@ extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) 
         table0 = 0;
     }
     self->positions = table0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14158f370_table1* table1 = (Struct_14158f370_table1*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFFFF0u, 0, false);  // src: GUESS (medium)
+    Struct_14158f370_table1* table1 = (Struct_14158f370_table1*)MemoryManager::Instance().Allocate(0xFFFF0u, 0, false);  // src: GUESS (medium)
     if (table1) {
         unsigned long long count = 0xFFFF;  // src: GUESS (medium)
         char* cursor = (char*)&table1->unk08;  // src: GUESS (medium)
@@ -93,8 +85,6 @@ extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) 
         table1 = 0;
     }
     self->weights = table1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self->unk18 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFFFFu, 0, false);  // src: GUESS (low)
+    self->unk18 = MemoryManager::Instance().Allocate(0xFFFFu, 0, false);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

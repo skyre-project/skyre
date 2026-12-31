@@ -15,10 +15,7 @@ struct Struct_140438910_cursor {
 };
 static_assert(sizeof(Struct_140438910_cursor) == 0xC, "Struct_140438910_cursor layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 
 // sub_140438910  name: BSFaceGenBaseMorphExtraData::AllocateBaseVerts  // src: FO4_PDB (?AllocateBaseVerts@BSFaceGenBaseMorphExtraData@@IEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.5, 2.3 above the next one)
 // sub_140438910: allocate and zero (count*12) record array from MM; store ptr at obj+0x18
@@ -35,10 +32,7 @@ void* BSFaceGenBaseMorphExtraData::AllocateBaseVerts() {
     // 128-bit multiply: count * 12, saturated to ~0 on overflow
     unsigned long long mulLo = _umul128(12, remaining, &mulHi);  // src: GUESS (high)
     u64 allocSize = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium)
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* records = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+    char* records = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
     if (records) {
         Struct_140438910_cursor* cursor = (Struct_140438910_cursor*)records;  // src: GUESS (medium)
         do {

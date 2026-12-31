@@ -38,8 +38,6 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" unsigned long long* sub_140a5ebd0(unsigned long long* out /* src: GUESS (high) */, TESPackage* owner /* src: GUESS (low) */, BSScript__IVirtualMachine* vm /* src: GUESS (low) */) {
     out[0] = 0;
@@ -107,9 +105,7 @@ extern "C" unsigned long long* sub_140a5ebd0(unsigned long long* out /* src: GUE
     ScriptBoundObjectRef* obj = boundObj;  // src: GUESS (low)
     if (obj && !BSScript_Object_DecRef((BSScript__Object*)obj)) {
         BSScript_Object_Dtor(obj);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(obj, false);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
 
     return out;  // src: GUESS (low)

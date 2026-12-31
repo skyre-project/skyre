@@ -757,10 +757,7 @@ struct ArrayPtr {
         if (p) {
             if (_InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
                 BSScript_Array_dtor((Struct_14149bce0*)p);
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(p, false);
+                MemoryManager::Instance().Deallocate(p, false);
             }
         }
     }
@@ -820,9 +817,7 @@ __forceinline bool isArrayType(unsigned t) {
 __forceinline void releaseArray(long long* arr) {
     if (_InterlockedExchangeAdd((volatile long*)arr, -1) == 1) {
         BSScript_Array_dtor((Struct_14149bce0*)arr);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
+        MemoryManager::Instance().Deallocate(arr, 0);
     }
 }
 
@@ -993,9 +988,7 @@ struct ArrRef {
     __forceinline ~ArrRef() {
         if (p && _InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
             BSScript_Array_dtor((Struct_14149bce0*)p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)p, 0);
+            MemoryManager::Instance().Deallocate((void*)p, 0);
         }
     }
 };
@@ -1788,8 +1781,7 @@ struct ObjectReference {  // BSTSmartPointer<BSScript::Object>
     __forceinline ~ObjectReference() {
         if (!object || object->DecRef()) return;
         object->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)object, false);
+        MemoryManager::Instance().Deallocate((void*)object, false);
     }
 };
 
@@ -2116,9 +2108,7 @@ bool BSScript__Internal__CodeTasklet::VariantToBool(unsigned* variant /* src: GU
             result = (int)refData->unk10 != 0;
             if (_InterlockedExchangeAdd((volatile long*)refData, -1) == 1) {
                 BSScript_Array_dtor(refData);
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                MemoryManager_Instance_cbuffer.Deallocate((char*)refData, false);
+                MemoryManager::Instance().Deallocate((char*)refData, false);
             }
         }
     } else {

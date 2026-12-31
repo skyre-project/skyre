@@ -39,8 +39,6 @@ static_assert(sizeof(Struct_1409ca390_self) == 0x28, "Struct_1409ca390_self layo
 
 extern "C" void BSTArray_dtor_cac50(void* p);  // 1409cac50
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1409ca390(Struct_1409ca390_self* self /* src: GUESS (medium) */, __int64 (*releaseEntry)(__int64, __int64) /* src: GUESS (medium) */, bool freeBlock /* src: GUESS (medium) */) {
     __int64 ret = 0;  // src: GUESS (medium) return value of last release callback
@@ -75,9 +73,7 @@ extern "C" __int64 sub_1409ca390(Struct_1409ca390_self* self /* src: GUESS (medi
     }
     if (freeBlock) {
         Struct_1409ca390_block* block = (Struct_1409ca390_block*)self->entries;  // src: GUESS (medium) block to free
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         self->capacity = 0;
         remaining = 0;
         self->entries = 0;

@@ -17,14 +17,11 @@ static_assert(sizeof(Struct_1408e6f70_owner) == 0xC, "Struct_1408e6f70_owner lay
 // Opaque_1408e6f70_builder: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408e6f70_builder;
 // sub_1408e6f70: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b1b0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct CleanupGuard {
@@ -50,9 +47,7 @@ struct CleanupGuard {
 extern "C" CombatPathBuilderT* sub_1408e6f70(Struct_1408e6f70_owner* owner /* src: GUESS (medium) ref-counted owner object */, volatile int** pathArgs /* src: GUESS (low) constructor argument block */) {
     CleanupGuard guard;  // src: GUESS (high) RAII release of the two held refs
     void** result;  // src: GUESS (medium) returned builder pointer or null
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1408e6f70_builder* builder = (Opaque_1408e6f70_builder*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, false);  // src: GUESS (medium) 0x1A0-byte allocation
+    Opaque_1408e6f70_builder* builder = (Opaque_1408e6f70_builder*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium) 0x1A0-byte allocation
     result = (void**)builder;
     if (builder) {
         guard.refA = (char*)owner;

@@ -83,8 +83,6 @@ struct Struct_140993880_refr {
 };
 static_assert(sizeof(Struct_140993880_refr) == 0x5C, "Struct_140993880_refr layout");
 }
-namespace {
-}
 // Opaque_140993880_lockGuard1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140993880_lockGuard1;
 // Opaque_140993880_lockGuard2: an object the code only passes on; src: SHAPE (class not known)
@@ -120,7 +118,6 @@ extern "C" void MapMenu_AddMarkersWithoutDuplicates(TargetList* a1, InputArray* 
 extern "C" int* MapMarker_UpdatePlayerSetMarker(int* out, long long* recs);  // 140999c60
 extern "C" unsigned MapMenuMarker_GetFrame(char* self);  // 14099a3b0
 extern "C" char* sub_14099a4d0(char* a);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -151,8 +148,6 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" TES* DAT_1432303b8;
 extern "C" int DAT_143230774;
 extern "C" char* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ListNode {
@@ -312,10 +307,7 @@ void LocalMapMenu::ResetMarkers() {
                         ((NiRefObject*)refObj)->DeleteThis();
                     }
                 }
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                ScrapHeap* sh = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+                ScrapHeap* sh = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                 sh->Deallocate((u64)node);
                 node = nextNode;
                 head = listHead;

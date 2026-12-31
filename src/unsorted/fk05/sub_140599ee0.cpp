@@ -27,7 +27,6 @@ extern "C" MarketplaceContent* FindMarketplaceContent(char* obj);  // 1405869a0
 extern "C" char ContentIdVector_GetAt(Struct_140588f30* self, unsigned int idx, void* obj);  // 140588f70
 extern "C" long long MissingContent_DownloadNext();  // 140598e00
 extern "C" long long BNETRequester_SearchContentList(long long self, unsigned requestId, long long what, long long context);  // 1405f5190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -43,8 +42,6 @@ extern "C" void* vtbl_1417e16e8[];
 extern "C" char DAT_141b58020[];
 extern "C" long long DAT_1432049c0;
 extern "C" void* DAT_143210eb8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -88,9 +85,7 @@ struct Node {
     Node* next;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 

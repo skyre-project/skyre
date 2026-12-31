@@ -2,6 +2,7 @@
 #include <cstdlib>
 // TESEffectShader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESEffectShader.h
+#include "types/MemoryManager.h"
 #include "array_element.h"
 #include "types/NiAVObject.h"
 #include "ref_release.h"
@@ -149,8 +150,6 @@ struct Node_14026b820 : RefObj {
 // namespace
 extern "C" {
 
-extern char DAT_14369a810[];
-extern int DAT_14369ac98;
 extern Node_14026b820* DAT_1431a5468;
 extern void* DAT_1420d68b0;
 extern void* vtbl_141810d58[];
@@ -158,8 +157,6 @@ extern void* vtbl_1417ff478[];
 
 struct MemoryManager;
 long long BSGeometry_AttachProperty(char* self, RefObj* p);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-void MemoryManager_OneTimeInit(char* mm, volatile int* once);
 Node_14026b820* NiNode_Ctor(Node_14026b820* self, unsigned short n);
 void** NiObjectNET_ctor(void** self);
 void* BSDynamicTriShape_ctor_fd5f0(void* a1);
@@ -168,13 +165,11 @@ void sub_14026bb70(char* self, RefObj* a2, RefObj* a3, void* a4, void* a5);
 }
 namespace {
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 void* Node_14026b820::operator new(size_t sz) { return mm_alloc(sz); }
-void Node_14026b820::operator delete(void* p) { BSGeometry_AttachProperty(MemoryManager_Instance_cbuffer, (RefObj*)p); }
+void Node_14026b820::operator delete(void* p) { BSGeometry_AttachProperty((char*)&MemoryManager_Instance_cbuffer, (RefObj*)p); }
 
 struct Obj198 : RefObj {
     char pad[0x198 - sizeof(RefObj)];

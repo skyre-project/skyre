@@ -37,10 +37,7 @@ struct StreamReader {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140edcbc0
 namespace {
 struct TagScope {
@@ -174,9 +171,7 @@ NiRotData* NiRotData::CreateObject() {
     SKD_FN(140f86840);
     try {
         TagScope scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiRotData* rotData = (NiRotData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) (0x28-byte block with NiRotData field layout)
+        NiRotData* rotData = (NiRotData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (0x28-byte block with NiRotData field layout)
         if (rotData) {
             NiObject_ctor(rotData);  // src: GUESS (low)
             (*(void**)rotData) = NiRotData_vftable;
@@ -210,9 +205,7 @@ NiObject* NiRotData::Create() {
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // per-thread memory tag block
     TagScope_140f86c30 tag((unsigned*)&base->memContext);
     NiRotData* result;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiRotData* allocated = (NiRotData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    NiRotData* allocated = (NiRotData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     result = allocated;
     if (allocated) {
         NiObject_ctor(allocated);

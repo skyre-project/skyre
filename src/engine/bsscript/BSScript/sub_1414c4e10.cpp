@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_1414c4e10_self) == 0x8, "Struct_1414c4e10_self layou
 struct Opaque_1414c4e10_oldBuf;
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // Destroys every live entry (key at +0, value slot at +8) and optionally frees the backing buffer.
 extern "C" void sub_1414c4e10(clib::BSTScatterTableBody* self /* src: GUESS (medium) */,
@@ -66,9 +64,7 @@ extern "C" void sub_1414c4e10(clib::BSTScatterTableBody* self /* src: GUESS (med
         }
         if (freeBuffer) {
             Opaque_1414c4e10_oldBuf* oldBuf = (Opaque_1414c4e10_oldBuf*)self->entries;  // src: GUESS (medium) buffer to free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+            MemoryManager::Instance().Deallocate(oldBuf, false);
             self->capacity = 0;
             count = 0;
             self->entries = 0;

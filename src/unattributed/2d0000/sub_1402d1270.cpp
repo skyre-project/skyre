@@ -17,8 +17,6 @@ static_assert(sizeof(Struct_1402d1270_key) == 0x28, "Struct_1402d1270_key layout
 
 extern "C" void EmptyFunction_d49d0(void*, void*);  // 1402d49d0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Entry {
@@ -65,10 +63,7 @@ extern "C" void sub_1402d1270(Table* self) {
             } while (count);
             entry = self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(uint64_t*)&self->capacity = 0;
         self->entries = nullptr;
         self->lastFree = 0;

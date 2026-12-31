@@ -31,8 +31,6 @@ static_assert(sizeof(Struct_14062ae20_self) == 0x28, "Struct_14062ae20_self layo
 }
 
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14062ae20(Struct_14062ae20_self* self /* src: GUESS (low) */, void (*callback)(void*, void*) /* src: GUESS (medium) */, bool freeEntries /* src: GUESS (medium) */) {
     char* entries = (char*)self->entries;  // src: GUESS (medium) entry array base
@@ -55,9 +53,7 @@ extern "C" void sub_14062ae20(Struct_14062ae20_self* self /* src: GUESS (low) */
         }
         if (freeEntries) {
             Opaque_14062ae20_entries* oldEntries = (Opaque_14062ae20_entries*)self->entries;  // src: GUESS (medium) array to release
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+            MemoryManager::Instance().Deallocate(oldEntries, false);
             self->capacity = 0;
             count = 0;
             self->entries = 0;

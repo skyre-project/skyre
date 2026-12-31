@@ -527,11 +527,8 @@ __forceinline void ShareElements(clib::hkArrayOf<T>& array, const clib::hkArray&
 }
 extern "C" void bhkCompressedMeshShapeData_dtor_a7d20(bhkCompressedMeshShapeData* self) throw(...);  // 1410a7d20
 extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // module TLS +0x768
 namespace {
 struct TagScope {
@@ -1062,9 +1059,7 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Destruct_1410abf90(unsig
     bhkCompressedMeshShapeData_dtor_a7d20(this);
     if (flags & 1) {
         if (!(flags & 4)) {
-            if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, true);
+            MemoryManager::Instance().Deallocate(this, true);
         } else {
             crt_global_delete(this, 0x100);
         }
@@ -1077,9 +1072,7 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Destruct_1410abf90(unsig
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create() {
     SKD_FN(1410a7b80);
     TagScope tagScope(0x35);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkCompressedMeshShapeData* allocation = (bhkCompressedMeshShapeData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0x10, true);  // src: GUESS (high)
+    bhkCompressedMeshShapeData* allocation = (bhkCompressedMeshShapeData*)MemoryManager::Instance().Allocate(0x100, 0x10, true);  // src: GUESS (high)
     if (allocation)
         allocation = allocation->Construct();  // src: GUESS (low)
     return allocation;  // src: GUESS (low)
@@ -1091,10 +1084,8 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create() {
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create_1410aa2a0() {
     SKD_FN(1410aa2a0);
     TagScope_1410aa2a0 tag(&tls_memContext, 0x35);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Allocation is post-processed only when it succeeds; the tag scope restores on every return.
-    bhkCompressedMeshShapeData* block = (bhkCompressedMeshShapeData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0x10, true);  // src: GUESS (medium)
+    bhkCompressedMeshShapeData* block = (bhkCompressedMeshShapeData*)MemoryManager::Instance().Allocate(0x100, 0x10, true);  // src: GUESS (medium)
     if (block)
         block = block->Construct();  // src: GUESS (low)
     return block;  // src: GUESS (low)

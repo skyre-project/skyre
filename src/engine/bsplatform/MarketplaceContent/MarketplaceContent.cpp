@@ -128,12 +128,9 @@ __forceinline void RcRelease(RcObj* obj /* src: GUESS (high) */) {
 }
 struct BSStr;
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MarketplaceContent_dtor_bdb80(char* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, void* p3, void* p4);  // 1415bde20
 extern "C" bool MarketplaceContent_RefreshFromLookup(char* a1);  // 1415bd060
@@ -293,11 +290,8 @@ struct Sub78 {
     uint32_t pad84;
 
     __forceinline Sub78() : data(nullptr), len(0), cap(0) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
         uint32_t req = 1;
-        char* p = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, req, 0, false);
+        char* p = (char*)MemoryManager::Instance().Allocate(req, 0, false);
         data = p;
         uint16_t c = (p != nullptr) ? 1 : 0;
         cap = c;
@@ -432,11 +426,8 @@ struct M78 {
     __forceinline M78() {
         data = nullptr;
         *(uint32_t*)&len = 0;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
         unsigned req = 1;
-        char* p = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, req, 0, false);
+        char* p = (char*)MemoryManager::Instance().Allocate(req, 0, false);
         data = p;
         uint16_t c = (p != nullptr) ? 1 : 0;
         cap = c;
@@ -778,9 +769,7 @@ void MarketplaceContent::AssignStringField(clib::BSString* dest /* src: GUESS (m
     ok = 1;
     if (!cap) {
         // Lazily create the buffer on first use.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+        newBuf = MemoryManager::Instance().Allocate(1, 0, 0);
         *(void**)&dest->data = newBuf;
         cap = newBuf != 0;
         dest->capacity = cap;
@@ -819,9 +808,7 @@ LABEL_22:
 
 LABEL_26:
     if (oldBuf != (char*)newBuf && oldBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+        MemoryManager::Instance().Deallocate(oldBuf, 0);
     }
 }
 
@@ -1234,7 +1221,6 @@ void MarketplaceContent::PopulateScrapArray(clib::BSScrapArray<void>* scrapArray
 // two {sub_14010db70(p,1); sub_140ce0ca0(p+0x10); sub_140ce0f30(p)} sub-objects at +0x158 / +0x140,
 // a member sub_14010cf70 @+0x128, a vector<8-byte> @+0x110 (MSVC big-block-aware deallocate), a member
 // sub_140ce7b10 @+0x90, a pooled pointer @+0x80 (freed through the MemoryManager-style singleton
-// DAT_14369a810 after its lazy init guard DAT_14369ac98 == 2 via sub_140cde810), and four std::string
 // (_Tidy) members at +0x60, +0x40, +0x20, +0x00 (ptr/SSO buf, size @+0x10, cap @+0x18).
 void MarketplaceContent::Destruct_1415bdb80() noexcept {
     SKD_FN(1415bdb80);
@@ -1260,8 +1246,7 @@ void MarketplaceContent::Destruct_1415bdb80() noexcept {
     ((void (*)(void*))FreeBlockAndNull_Member08)(&self->versionNumber);
     Opaque_1415bdb80_pooled* pooled = (Opaque_1415bdb80_pooled*)self->id.data;  // src: GUESS (medium)
     if (pooled) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pooled, 0);
+        MemoryManager::Instance().Deallocate(pooled, 0);
         self->id.data = nullptr;
     }
     tidy((char*)&self->unk60);

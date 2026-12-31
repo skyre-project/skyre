@@ -1,10 +1,6 @@
 // alloc_tag_vslot_path_helpers.h -- helpers shared by the bsa38 reconstructions.
 #pragma once
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM singleton lazy init
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, bool);  // 140cde250: MM::Allocate(size, align, aligned)
-extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, bool);  // 140cde6a0: MM::Free(p, aligned)
+#include "types/MemoryManager.h"
 extern "C" void** DAT_143275ae0;                                               // global allocator (vtable at +0)
 
 extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
@@ -16,8 +12,7 @@ struct TagScope {
   ~TagScope() { tls_memContext = old; }
 };
 static __forceinline void MMFree(void* p) {
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  MemoryManager_Deallocate_de6a0(&DAT_14369a810, p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 }
 // load function-pointer slot `off` (type T) from the global allocator's vtable

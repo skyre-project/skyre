@@ -30,8 +30,6 @@ extern "C" void EmptyFunction_ddf70();  // 140bddf70
 extern "C" void BSTArrayHolder_Release(void* h);  // 140bde200
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString dtor
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140bddd30(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) {
     try {
@@ -51,10 +49,8 @@ extern "C" void sub_140bddd30(clib::BSTScatterTableBody* self /* src: GUESS (med
                 } while (remaining);
                 entry = (Struct_140bddd30_entry*)self->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // sub_140cde6a0 is MemoryManager::Deallocate
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+            MemoryManager::Instance().Deallocate(entry, false);
             *(uint64_t*)((Struct_140bddd30_self*)self)->capacityAndFree = 0;
             self->entries = 0;
             self->good = 0;

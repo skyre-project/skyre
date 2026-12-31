@@ -56,15 +56,12 @@ struct Ent {
 };
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(dllimport) int* _errno(void);
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
 struct MemoryManager;
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // name: HashTable rehash (grow buckets to doubled size)  // src: GUESS (confidence: medium) (bucket reinsert and free pattern)
 extern "C" void* sub_14066cc50(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
@@ -73,8 +70,7 @@ extern "C" void* sub_14066cc50(clib::BSTScatterTableBody* table /* src: GUESS (m
     unsigned* oldBuckets = (unsigned int*)table->entries;  // src: GUESS (medium) (old bucket array)
     unsigned newBucketCount = 2 * oldBucketCount;  // src: GUESS (medium) (doubled size)
     if (!oldBucketCount) newBucketCount = 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-    char* newBuckets = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * newBucketCount, 0, false);  // src: GUESS (medium) (new bucket array) // MemoryManager::GetThreadScrapHeap
+    char* newBuckets = (char*)MemoryManager::Instance().Allocate(0x10ULL * newBucketCount, 0, false);  // src: GUESS (medium) (new bucket array) // MemoryManager::GetThreadScrapHeap
     table->entries = newBuckets;
     table->capacity = newBucketCount;
     table->free = newBucketCount;
@@ -146,8 +142,7 @@ extern "C" void* sub_14066cc50(clib::BSTScatterTableBody* table /* src: GUESS (m
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuckets, false);  // frees old buckets: MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(oldBuckets, false);  // frees old buckets: MemoryManager::Deallocate
         return 0;
     }
     return newBuckets;  // src: GUESS (low)

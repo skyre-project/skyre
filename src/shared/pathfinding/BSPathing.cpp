@@ -278,12 +278,9 @@ extern "C" char DAT_1418dce80[];
 extern "C" char DAT_1420b32a8[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" BSPathing* BSPathing_ctor(void* sub /* src: GUESS (low) */);  // 1411b9070
 extern "C" void* MovementManager_ctor_fd4f0(void* sub /* src: GUESS (low) */);  // 1411fd4f0
 extern "C" void BSPathingRequest_InitSDM();  // 1411cba70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -2606,9 +2603,7 @@ char BSPathing::MakeSimpleRequestFromPath(void* request__p, volatile long** slot
     TagScope_1411be3c0 tagGuard(tagSlot);  // src: GUESS (low)
     char success = 0;  // src: GUESS (high)
     if (request->solution && request->solution->unk80 > 1u) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        volatile long* newObj = (volatile long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100ull, 0u, false);  // src: GUESS (medium)
+        volatile long* newObj = (volatile long*)MemoryManager::Instance().Allocate(0x100ull, 0u, false);  // src: GUESS (medium)
         if (newObj)
             newObj = (volatile long*)BSPathingRequest_ctor((BSPathingRequest*)newObj);
         volatile long* oldObj = *slot;  // src: GUESS (medium)

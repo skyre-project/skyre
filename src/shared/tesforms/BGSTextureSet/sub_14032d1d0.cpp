@@ -35,8 +35,6 @@ struct Opaque_14032d1d0_subRecBuf;
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadVMData(char* self, TESFile* form);  // 1401e6640
@@ -46,7 +44,6 @@ extern "C" void* DecalData_ctor(void* self);  // 14032dff0
 extern "C" char DecalData_Load(char* self, TESFile* file);  // 14032e070
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSTextureDB_GetDBID(const char* Source, unsigned* a2);  // 140fd3e10
 
 namespace {
@@ -74,9 +71,7 @@ struct ScrapBuf {
 struct DecalData {
     char pad[0x24];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline DecalData() {

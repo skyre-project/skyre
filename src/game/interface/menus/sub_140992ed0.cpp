@@ -9,8 +9,6 @@ struct Node {
     Node* prev; /* src: GUESS (medium) */
 };
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140992ed0(Node*** handle /* src: GUESS (low) */) {
     Node* node = **handle;  // src: GUESS (medium)
@@ -20,7 +18,5 @@ extern "C" void sub_140992ed0(Node*** handle /* src: GUESS (low) */) {
     node->prev = nullptr;
     node->next = nullptr;
     // lazily initialise the memory manager singleton
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+    MemoryManager::Instance().Deallocate(node, false);
 }

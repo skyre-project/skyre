@@ -31,15 +31,10 @@ struct Struct_1405adf80_rbx {
 };
 static_assert(sizeof(Struct_1405adf80_rbx) == 0x48, "Struct_1405adf80_rbx layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f37a8[];
 
 extern "C" void* sub_1405adf80(Struct_1405adf80_a1* source /* src: GUESS (low) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405adf80_rsi* rsi = (Struct_1405adf80_rsi*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    Struct_1405adf80_rsi* rsi = (Struct_1405adf80_rsi*)MemoryManager::Instance().Allocate(0x50, 0, 0);
     rsi->vtbl = std_BSPlatform_BSUserContent_Ref_vftable;
     Struct_1405adf80_rbx* rbx = (Struct_1405adf80_rbx*)&rsi->capture;
     rbx->callback = 0;

@@ -58,11 +58,8 @@ typedef void (*FreeSzFn)(char*, int);
 extern "C" unsigned long long sub_140efb0e0(char* a, char* b);
 extern "C" void NiPoint3_UnitizeVectors(float* normals, unsigned int count, unsigned int stride);  // 140f059e0
 extern "C" unsigned int* DAT_14331d980;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -539,9 +536,7 @@ unsigned long long NiTriStripsData::RecalcVertexNormals() {
 NiTriStripsData* NiTriStripsData::CreateObject() {
     SKD_FN(140f18900);
     TagScope tag;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiTriStripsData* obj = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
+    NiTriStripsData* obj = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140f1f020();  // src: GUESS (low)
         (*(void**)obj) = NiTriStripsData_vftable;
@@ -565,9 +560,7 @@ void* NiTriStripsData::GetStripLists() {
 unsigned short* NiTriStripsData::CreateObject_140f191c0() {
     SKD_FN(140f191c0);
     TagScope_140f191c0 tag;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiTriStripsData* data = (NiTriStripsData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+    NiTriStripsData* data = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
     if (data) {
         data->Construct_140f1f020();
         (*(void**)data) = NiTriStripsData_vftable;

@@ -17,7 +17,6 @@ struct Struct_14132b910_ctx {
 static_assert(sizeof(Struct_14132b910_ctx) == 0x8, "Struct_14132b910_ctx layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
 extern "C" void bnet_Buffer_Close_6ded0(void* self);  // 14126ded0
 extern "C" void bnet_SearchParams_Clear(void* self);  // 141281fb0
@@ -32,8 +31,6 @@ extern "C" void DestroyObject_3b750(void*** a);  // 14133b750
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* self);  // 14133d920
 extern "C" char vtbl_141ad18c8[];
 extern "C" char vtbl_141aefd30[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct IncomingCallable {
@@ -164,10 +161,7 @@ struct RetPair {
 struct HeapNode {
     char pad[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline HeapNode(void* r, char* a2) {

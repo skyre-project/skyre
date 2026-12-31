@@ -41,11 +41,7 @@ struct Struct_1414dd270_src {
 };
 static_assert(sizeof(Struct_1414dd270_src) == 0x10, "Struct_1414dd270_src layout");
 }
-namespace {
-}
 typedef unsigned long long u64;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile int DAT_1433d38f8;
 extern "C" char* DAT_1433d38e8;
 extern "C" u64 DAT_1433d38f0;

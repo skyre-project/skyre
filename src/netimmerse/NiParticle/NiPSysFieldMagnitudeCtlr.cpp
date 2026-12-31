@@ -66,12 +66,9 @@ struct Struct_140fafe20_match {
 static_assert(sizeof(Struct_140fafe20_match) == 0x18, "Struct_140fafe20_match layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a64450[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
@@ -103,9 +100,7 @@ void** NiPSysFieldMagnitudeCtlr::CreateClone(NiCloningProcess* extra /* src: FO4
     SKD_FN(140fafbe0);
     // tag the TLS slot while allocating so the allocator knows the caller's context
     TagScope g(&tls_memContext, 0x42);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** allocated = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
+    void** allocated = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (allocated) {
         ::NiPSysModifierFloatCtlr_ctor(allocated);
@@ -186,9 +181,7 @@ void** NiPSysFieldMagnitudeCtlr::CreateObject() {
     // per-thread slot at TLS+0x768, tagged 0x42 for the duration of the call
     int* tlsSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope_140fafd10 tagGuard(tlsSlot, 0x42);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);

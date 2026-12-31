@@ -61,10 +61,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" bool CombatPathManager_QueueRequest(void* mgr, void* self, void** out);  // 1408dc9d0
 extern "C" void* DAT_143254a80;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_14195c818[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathingRequest_ctor_87c50(void* self, void* other);  // 140887c50
 extern "C" char DAT_14195c7a8[];
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20

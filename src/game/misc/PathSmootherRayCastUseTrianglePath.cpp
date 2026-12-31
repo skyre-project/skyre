@@ -104,11 +104,8 @@ static_assert(sizeof(Struct_14120ac40_table) == 0x28, "Struct_14120ac40_table la
 }
 extern "C" char vtbl_141ac3880[];
 extern "C" char DAT_1420d42d4[];
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSTHashMap_Insert_0db80(void* self, unsigned long long* pEntry, unsigned* pIdx, void** pSlot);  // 14120db80
 extern "C" char sub_14120de60(void* cache, void* keyIn, void* key);
 extern "C" unsigned char CombatNavmeshSearchT_RaycastNavmesh_0c1d0(void* input, void* out, void* filter, void* result);  // 14120c1d0
@@ -163,8 +160,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     table->sentinel = g_PathSmootherRayCastUseTrianglePath_ctor_data;
     Struct_14120ac40_buckets* buckets;  // src: GUESS (medium) bucket array from the MemoryManager
     if (capacityNeeded) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        buckets = (Struct_14120ac40_buckets*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * bucketCount, 0, 0);
+        buckets = (Struct_14120ac40_buckets*)MemoryManager::Instance().Allocate(0x18ull * bucketCount, 0, 0);
     } else {
         buckets = 0;
     }

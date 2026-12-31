@@ -48,13 +48,10 @@ struct Struct_140a1ca70_stopFn {
 static_assert(sizeof(Struct_140a1ca70_stopFn) == 0x58, "Struct_140a1ca70_stopFn layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* tmp, BSScript__IVirtualMachine* v);  // 1409fece0
 extern "C" void Papyrus_VisualEffect_Play(BSScript__Internal__VirtualMachine* self, unsigned a2, BGSReferenceEffect* effect, TESObjectREFR* target, float duration, TESObjectREFR* a6);  // 140a1c850
 extern "C" int Papyrus_VisualEffect_Stop(BSScript__Internal__VirtualMachine* self, unsigned int a2, BGSReferenceEffect* a3, TESObjectREFR* target);  // 140a1c9d0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14199c600[];
 extern "C" char DAT_14199c790[];
@@ -77,9 +74,7 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
     TagRestore tagGuard = {tlsTag, *tlsTag};  // src: GUESS (low)
     *tlsTag = 0x19;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1ca70_stopFn* playFn = (Struct_140a1ca70_stopFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    Struct_140a1ca70_stopFn* playFn = (Struct_140a1ca70_stopFn*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     long long tmp16 = (long long)playFn;  // src: GUESS (low)
     s64 tmp14;  // src: GUESS (low)
     long long tmp15;  // src: GUESS (low)
@@ -102,9 +97,7 @@ extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
     BSScript__Internal__VirtualMachine* vmObj = (BSScript__Internal__VirtualMachine*)(*frame);  // src: GUESS (low) [retyped vmObj -> BSScript__Internal__VirtualMachine: GUESS (confidence: medium), read off the code]
     long long playResult = ((long long (*)(void*, void*))(*(BSScript__Internal__VirtualMachine_vtbl**)vmObj)->BindNativeMethod)(vmObj, playFn);  // src: GUESS (medium)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1ca70_stopFn* stopFn = (Struct_140a1ca70_stopFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    Struct_140a1ca70_stopFn* stopFn = (Struct_140a1ca70_stopFn*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     tmp15 = (long long)stopFn;
     if (stopFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(stopFn, str_Stop, str_VisualEffect, 0, 1);

@@ -53,10 +53,7 @@ extern "C" void ClearSharedEntryArray(void* p);  // 1409b7100
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char BSTScatterTable_Insert_b68a0(void* p, void* k, void* out, void* v);  // 1409b68a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1420bc9fc[];
 
@@ -76,9 +73,7 @@ extern "C" long long sub_1409b5ff0(Struct_1409b5ff0_self* self /* src: GUESS (me
     if (!(char)retVal || !*outRef) {
         unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
         TagScope tag(tagSlot, 0x18);  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1409b5ff0_newObj* newObj = (Struct_1409b5ff0_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        Struct_1409b5ff0_newObj* newObj = (Struct_1409b5ff0_newObj*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         char* savedObj = (char*)newObj;  // src: GUESS (low)
         if (newObj) {
             newObj->refCount = 0;

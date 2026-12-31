@@ -11,26 +11,19 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_14197b778[];
 extern "C" void* DAT_1420abcc0;
 extern "C" struct MessageBoxData* DAT_143258218;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct Callback {

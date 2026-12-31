@@ -18,11 +18,8 @@ static_assert(sizeof(Struct_1412bd890_v4) == 0x18, "Struct_1412bd890_v4 layout")
 
 struct IAllocatorFunctor;
 
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_1417e16e8[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSPlatform_BSUserContentSearcherAgent_ctor(char* a, char* b);  // 14132af60
 
@@ -37,9 +34,7 @@ struct Functor {
 extern "C" void* sub_1412bd890(void** owner /* src: GUESS (medium) */) {
     void* memory;
     char* newProvider;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    memory = MemoryManager::Instance().Allocate(0x10, 0, 0);
     if (memory)
         newProvider = BSPlatform_BSUserContentSearcherAgent_ctor((char*)memory, (char*)*owner);
     else

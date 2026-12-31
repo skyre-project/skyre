@@ -92,9 +92,6 @@ struct DispatchArg {
 extern "C" unsigned long long BGSPackageFlagOverrides_Load(char* out, TESFile* self);  // 14045b8b0
 extern "C" __int64 BGSPackageFlagOverrides_Load_DEPRECATED(char* self, TESFile* file);  // 14045b990
 extern "C" void BGSProcedureTreeBranch_Load(char* self, TESFile* mod);  // 14048aca0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
@@ -119,10 +116,7 @@ struct PfoObj {
     __forceinline PfoObj() : f0(0), f8(0), fc(0) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

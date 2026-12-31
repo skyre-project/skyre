@@ -170,8 +170,7 @@ void TESNPC::ClearHeadParts() {
     BGSHeadPart** headParts = this->headParts;
     unsigned char savedFlag = (this->numHeadParts);  // src: GUESS (low)
     if (headParts) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(headParts, 0);
+        MemoryManager::Instance().Deallocate(headParts, 0);
         this->headParts = nullptr;
         this->numHeadParts = 0;
         return;

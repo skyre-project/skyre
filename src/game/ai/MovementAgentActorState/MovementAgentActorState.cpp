@@ -100,15 +100,12 @@ static_assert(sizeof(Struct_1411ca920_self) == 0x58, "Struct_1411ca920_self layo
 
 // Opaque_1411cad90_candidate: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411cad90_candidate;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" char DAT_141abd018[];
 extern "C" char DAT_141abd088[];
 extern "C" char DAT_141abd0b0[];
 extern "C" char DAT_141abd0d0[];
 extern "C" char DAT_1418cc528[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420ced88;
 extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
@@ -220,9 +217,7 @@ MovementAgentActorState* MovementAgentActorState::Construct_1411ca500() {
     *(unsigned long long*)&this->currentFaceTargetAngleToleranceCCW = 0x7F7FFFFFULL;
     this->registerInterface = 0;
     this->state = 1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    params = (MovementParameters*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    params = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (params) {
         params->_refCount = 0;
         *(void**)params = MovementParameters_vftable;

@@ -37,8 +37,6 @@ extern "C" unsigned long long BSContainer_ClearHashMap(void* self, unsigned char
 extern "C" void sub_1401fd670(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* self);  // 1401fd730
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium) */) {
     try {
@@ -64,9 +62,7 @@ extern "C" void sub_1401f9120(Struct_1401f9120_self* self /* src: GUESS (medium)
                 slots = (Struct_1401f9120_slots*)self->slots;
             }
             // Lazily initialise the allocator guard before freeing the slot array
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(slots, false);
+            MemoryManager::Instance().Deallocate(slots, false);
             self->capacity = 0;
             self->slots = 0;
         } else {

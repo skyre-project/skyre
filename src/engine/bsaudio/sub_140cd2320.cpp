@@ -34,8 +34,6 @@ struct Struct_140cd2320_head {
 static_assert(sizeof(Struct_140cd2320_head) == 0x10, "Struct_140cd2320_head layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS (medium) */) {
     Struct_140cd2320_head* head = (Struct_140cd2320_head*)listHead->sentinel;  // src: GUESS (medium)
@@ -45,9 +43,8 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
             void** next;  // src: GUESS (medium)
             do {
                 next = (void**)*node;
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 try {
-                    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+                    MemoryManager::Instance().Deallocate(node, false);
                 } catch (...) { throw; }
                 node = next;
                 head = (Struct_140cd2320_head*)listHead->sentinel;
@@ -57,9 +54,8 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
         *(void**)listHead->sentinel = listHead->sentinel;
         Struct_140cd2320_sentinel* sentinel = listHead->sentinel;  // src: GUESS (low)
         if (sentinel) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             try {
-                MemoryManager_Instance_cbuffer.Deallocate(sentinel, false);
+                MemoryManager::Instance().Deallocate(sentinel, false);
             } catch (...) { throw; }
             listHead->sentinel = 0;
         }

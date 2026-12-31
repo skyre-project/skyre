@@ -6,16 +6,11 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char* BGSTopicSubtypeUnion_ctor(void* subobject /* src: GUESS (low) */);  // 1403ae540
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1418c73d0[];
 extern "C" int DAT_14219e55c;
 
 extern "C" BGSProcedureDialogueExecState* sub_1404597c0() {
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    BGSProcedureDialogueExecState* state = (BGSProcedureDialogueExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    BGSProcedureDialogueExecState* state = (BGSProcedureDialogueExecState*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (!state)
         return nullptr;
     *(void**)state = BGSProcedureDialogueExecState_vftable;

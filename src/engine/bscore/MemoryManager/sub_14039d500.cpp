@@ -55,14 +55,11 @@ struct Struct_14039d500_src {
 static_assert(sizeof(Struct_14039d500_src) == 0x38, "Struct_14039d500_src layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" bool BSTArray_resize_9ed60(void* p, unsigned int n);  // 14039ed60
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: GUESS (medium) */, Struct_14039d500_src* src /* src: GUESS (high) */) {
     unsigned int strIdx = 0;  // src: GUESS (medium) running index into the string table
@@ -73,9 +70,7 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
     }
     for (i = 0; i < self->count; ++i) {
         Opaque_14039d500_p* p = (Opaque_14039d500_p*)((void**)self->strings)[i];  // src: GUESS (medium) pointer from old table
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     if (self->strings) {
         BSTArrayHeapAllocator_Deallocate(&self->strings);
@@ -101,9 +96,7 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
             do
                 ++len;
             while (((char*)*(void**)((char*)src->strings + strOff))[len]);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* dst = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, false);  // src: GUESS (medium) copied string
+            char* dst = (char*)MemoryManager::Instance().Allocate(len + 1, 0, false);  // src: GUESS (medium) copied string
             strcpy_s(dst, len + 1, *(const char**)((char*)src->strings + strOff));
             *(char**)((char*)self->strings + strOff) = dst;
             strIdx = strIdx + 1;

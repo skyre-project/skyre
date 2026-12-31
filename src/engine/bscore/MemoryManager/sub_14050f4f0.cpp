@@ -6,14 +6,11 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -42,10 +39,7 @@ extern "C" void sub_14050f4f0(Table* self) {
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;
 
     // one-time init guard for the global memory manager
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap * sizeof(Entry), 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate((unsigned long long)newCap * sizeof(Entry), 0, false);
 
     self->entries = newEntries;
     self->capacity = newCap;
@@ -128,9 +122,6 @@ extern "C" void sub_14050f4f0(Table* self) {
         }
 
         // release old bucket array
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

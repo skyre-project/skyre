@@ -15,13 +15,10 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a568a0[];
 extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
 extern "C" float DAT_1420cf2c8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long NiBlendInterpolator_CopyMembers(char* self, char* a2, char* a3);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 namespace {
@@ -46,9 +43,7 @@ struct NiBlendPoint3Interpolator_140f73a00 {
     char pad2[3];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -309,9 +304,7 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::CreateObject() {
     SKD_FN(140f73c80);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_140f73c80 g((char*)tls);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (high)
+    NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
     if (interp) {
         interp->Construct_140f5ccf0();  // src: GUESS (low)
         (*(void**)interp) = NiBlendPoint3Interpolator_vftable;

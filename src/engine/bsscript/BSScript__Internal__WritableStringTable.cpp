@@ -78,12 +78,7 @@ struct Struct_1414ab7b0_obj {
 };
 static_assert(sizeof(Struct_1414ab7b0_obj) == 0x18, "Struct_1414ab7b0_obj layout");
 }
-namespace {
-}
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d65e4[];
 namespace {
 struct OldRelease {
@@ -132,7 +127,6 @@ struct Struct_1414ab6e0_node {
 static_assert(sizeof(Struct_1414ab6e0_node) == 0x40, "Struct_1414ab6e0_node layout");
 }
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);
 
 namespace {
@@ -231,9 +225,7 @@ u64* BSScript__Internal__WritableStringTable::GetReferenceMap() {
     BSScript__Internal__WritableStringTable* self = this;
     u64* cached = (u64*)self->strReferenceMap;  // src: GUESS (medium)
     if (!cached) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* block = heap->Allocate(0x38, 8);  // src: GUESS (medium)
         u64* obj = block;  // src: GUESS (medium)
         if (block) {
@@ -245,9 +237,7 @@ u64* BSScript__Internal__WritableStringTable::GetReferenceMap() {
             *(u64*)((Struct_1414ab7b0_obj*)obj)->unk0C = 0;
             ((Struct_1414ab7b0_obj*)obj)->unk14 = 0;
             obj[3] = (u64)g_BSScriptHashTable_FindOrInsert_data;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            obj[4] = (u64)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+            obj[4] = (u64)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
             obj[5] = 0;
         } else {
             obj = nullptr;
@@ -304,9 +294,7 @@ void** BSScript__Internal__WritableStringTable::GetStringTable() {
     Struct_1414aafe0* slot /* src: GUESS (medium) */ = (Struct_1414aafe0*)this;
     if (slot->stringTable)
         return (void**)slot->stringTable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    void** node = (void**)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (node) {
         MemoryManager_GetThreadScrapHeap_e3f00(node);  // src: GUESS (low)
         node[1] = 0;

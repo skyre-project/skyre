@@ -172,9 +172,6 @@ static_assert(sizeof(Struct_14121ddc0_cursor) == 0x24, "Struct_14121ddc0_cursor 
 }
 
 namespace {
-}
-
-namespace {
 // Struct_14121dd60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121dd60_self {
     unsigned char _pad_0[0x10];
@@ -303,7 +300,6 @@ extern "C" unsigned char MovementActorAvoidanceParameters_ShouldAvoidActor(Movem
 namespace {
 struct IAllocatorFunctor;
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct IAllocatorFunctor_14121e100;
 }
@@ -319,8 +315,6 @@ extern "C" float DAT_1420ced90;
 extern "C" float DAT_1420d45b0;
 extern "C" float DAT_1420d45c8;
 extern "C" void* DAT_14324f0a8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct IAllocatorFunctor_14121e100 {
@@ -348,9 +342,7 @@ struct RefArray : HeapAllocPart {
     __forceinline RefArray() : HeapAllocPart(), base(), refCount(0) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, 0x20);

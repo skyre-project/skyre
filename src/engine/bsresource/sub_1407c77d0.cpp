@@ -31,7 +31,6 @@ extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int 
 extern "C" void* BSString_Append_bacf0(void* self, const char* src);  // 1403bacf0
 extern "C" long long BSResource_ClearEntryArray_c8140(void* a1);  // 1407c8140
 extern "C" long long sub_1407c8800(void* self, const void* key, void* out);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
@@ -48,8 +47,6 @@ extern "C" long long BSTHashMap_ctor(void* dst, void* src);  // 1407c7eb0
 
 extern "C" char* DAT_143250838;
 extern "C" char* DAT_143252080;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1420b8aec[];
 extern "C" void* vtbl_141937b18[];
@@ -165,10 +162,7 @@ struct ResponseObj {
     RefObj* backup;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

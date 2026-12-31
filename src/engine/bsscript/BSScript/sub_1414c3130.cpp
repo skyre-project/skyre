@@ -40,8 +40,6 @@ extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Node {
@@ -94,9 +92,7 @@ extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) 
                         target->resolvedEntry = item;
                         if (prevEntry && !BSScript_Object_DecRef((BSScript__Object*)prevEntry)) {
                             BSScript_Object_Dtor(prevEntry);
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(prevEntry, false);
+                            MemoryManager::Instance().Deallocate(prevEntry, false);
                         }
                     }
                 } else {

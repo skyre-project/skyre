@@ -25,8 +25,6 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414cd380(Struct_1414cd380_handles* handles /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     unsigned int count = *(unsigned int*)handles;  // src: GUESS (medium) (mode tag stored in first dword)
@@ -53,9 +51,7 @@ extern "C" void sub_1414cd380(Struct_1414cd380_handles* handles /* src: GUESS (m
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
     label9:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(base, false);
+        MemoryManager::Instance().Deallocate(base, false);
         *(unsigned int*)handles = 1;
         return;
     }

@@ -16,12 +16,9 @@ extern void* vtbl_141a475d8[];  // NiTStringPointerMap<unsigned short>
 extern void* vtbl_141a47598[];  // NiTStringTemplateMap<NiTPointerMap<...>,unsigned short>
 extern void* vtbl_141a47558[];  // NiTPointerMap<char const *,unsigned short>
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;  // MemoryManager
-extern int DAT_14369ac98;  // MemoryManager lazy-init state
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* crt_NiMalloc(unsigned long long size);
 void crt_NiFree(void* p);
 void NiTMapBase_RemoveAll(void* map);
@@ -117,8 +114,7 @@ void NiStream::SaveRTTI() {
             if (!m.owns) q->key = (void*)name;
             *(unsigned short*)&q->val = idx;
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Node* nn = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+            Node* nn = (Node*)MemoryManager::Instance().Allocate(0x18, 0, 0);
             if (nn) {
                 nn->next = 0;
                 nn->key = 0;

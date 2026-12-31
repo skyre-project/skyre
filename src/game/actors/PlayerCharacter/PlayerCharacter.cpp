@@ -845,8 +845,6 @@ extern "C" void sub_140771060(char* self, void* target);
 extern "C" unsigned int sub_140778cb0(char* a);
 extern "C" char* sub_1408f79f0(char* self);
 extern "C" void PlayerCamera_SetCameraTarget(char* self, long long ref);  // 1408fb250
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -896,8 +894,6 @@ extern "C" uint32_t DAT_1420cc2f8;
 extern "C" float DAT_1420a0730;
 extern "C" int32_t DAT_1420b72c0;
 extern "C" void* DAT_1431a5728;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" ControlMap* DAT_1431a5690;  // class: ControlMap (te: singleton (methods retail calls on it))
 extern "C" void* DAT_1431df300;
 namespace {
@@ -2209,16 +2205,10 @@ char* PlayerCharacter::Construct() {
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= ~0x10u;
     this->currentLocation = nullptr;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Struct_1404e6a50* memBlock = (Struct_1404e6a50*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (low) (raw allocation for 0x48-byte struct)
+    Struct_1404e6a50* memBlock = (Struct_1404e6a50*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (low) (raw allocation for 0x48-byte struct)
     *(void**)&this->playerMarkerPath = memBlock ? TeleportPath_ctor(memBlock) : nullptr;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Struct_14073b010* memBlock2 = (Struct_14073b010*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (low) (raw allocation for 8-byte object)
+    Struct_14073b010* memBlock2 = (Struct_14073b010*)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (low) (raw allocation for 8-byte object)
     *(void**)&this->skills = memBlock2 ? sub_14073b010(memBlock2) : nullptr;
 
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &this->__vftable_BSTEventSink__2B8);
@@ -2909,9 +2899,7 @@ void PlayerCharacter::Resurrect(bool resetInventory, bool attach3D) {
         AIProcess_dtor(oldProcess);
         operator_delete_sized(oldProcess, 0x140);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* newProcess = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (medium)
+    void* newProcess = MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium)
     unsigned long long cacheKey = (unsigned long long)newProcess;  // src: GUESS (medium)
     if (newProcess)
         newProcess = AIProcess_ctor((char*)newProcess);
@@ -3079,9 +3067,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUES
     }
     sub_14039b810(objective, (char*)&scrap, 1);
     if (scrap.size != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14074a8a0_mem* mem = (Opaque_14074a8a0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        Opaque_14074a8a0_mem* mem = (Opaque_14074a8a0_mem*)MemoryManager::Instance().Allocate(0x18, 0, false);
         Val v;
         v.p = mem ? (void*)BSTArray_void_ctor(mem, (char*)&scrap) : nullptr;
         BSTScatterTable_Insert_66310((Map*)((char*)SCATTER_BODY(&this->questTargets)), &key, &v);
@@ -3869,9 +3855,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
                 hud->crosshairRef = crosshairHandle;
                 char* nameData = nameBuf.data;  // src: GUESS (medium)
                 if (nameData) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(nameData, false);
+                    MemoryManager::Instance().Deallocate(nameData, false);
                 }
             } else {
                 *(unsigned char*)&hud->show = 0;
@@ -3882,9 +3866,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->hudMenu, 0, hud);
             Opaque_140757a70_promptData* promptData = (Opaque_140757a70_promptData*)promptBuf.data;  // src: GUESS (medium)
             if (promptData) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(promptData, false);
+                MemoryManager::Instance().Deallocate(promptData, false);
             }
         }
         tls_memContext = savedTag;
@@ -5060,9 +5042,7 @@ long long PlayerCharacter::SetWeaponMagicDrawn(unsigned char flag /* src: GUESS 
 bool PlayerCharacter::ConstructAnimationGraph(void** outGraph /* src: GUESS (high) */) {
     SKD_FN(140760e90);
     IAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)(void*)this;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &(*(int*)&MemoryManager_Instance_uiinitFence));
-    BShkbAnimationGraph* resolved = (BShkbAnimationGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x250, 0x10, true);  // src: GUESS (medium)
+    BShkbAnimationGraph* resolved = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium)
     if (resolved)
         // Likely BSIRagdollDriver construction on the object at self - 0x38.
         resolved = (BShkbAnimationGraph*)BShkbAnimationGraph_ctor(resolved, (char*)self - 0x38, 0);

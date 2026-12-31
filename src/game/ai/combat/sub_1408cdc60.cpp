@@ -19,14 +19,11 @@ static_assert(sizeof(Struct_1408cdc60_owner) == 0xC, "Struct_1408cdc60_owner lay
 // Opaque_1408cdc60_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408cdc60_arg;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1419645e8[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // Known name: CombatPathBuilderOpen::CombatPathBuilderOpen (in-place constructor)
 
 namespace {
@@ -56,9 +53,7 @@ struct Guard {
 extern "C" CombatPathBuilderOpen* sub_1408cdc60(Struct_1408cdc60_owner* owner /* src: GUESS (medium) */, Opaque_1408cdc60_arg* arg /* src: GUESS (medium) */) {
     Guard g;
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathBuilderOpen* obj = (CombatPathBuilderOpen*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (high) allocated builder object
+    CombatPathBuilderOpen* obj = (CombatPathBuilderOpen*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (high) allocated builder object
     CombatPathBuilderOpen* result;  // src: GUESS (high) return value
     if (obj) {
         g.firstRef = (char*)owner;

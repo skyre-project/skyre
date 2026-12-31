@@ -8,8 +8,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 namespace {
-}
-namespace {
 struct Struct_1408c3d90_owner;
 struct Struct_1408c3d90_thread;
 }
@@ -40,9 +38,6 @@ struct Struct_1408c3d90_tlsBlock {
 };
 static_assert(sizeof(Struct_1408c3d90_tlsBlock) == 0x6A8, "Struct_1408c3d90_tlsBlock layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1408c3d90  name: CombatBehaviorContextRangedMovement::Enter  // src: FO4_PDB (?Enter@CombatBehaviorContextRangedMovement@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 9.7)
@@ -51,9 +46,7 @@ void* CombatBehaviorContextRangedMovement::Enter() {
     CombatBehaviorContextRangedMovement* slot /* src: GUESS (high) */ = this;
     CombatTrackTargetAimController* obj;  // src: GUESS (medium)
     NiRefObject* old;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    obj = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, 0);
     if (obj) {
         Opaque_1408c3d90_tlsBase* tlsBase = (Opaque_1408c3d90_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408c3d90_tlsBlock* tlsBlock = (Struct_1408c3d90_tlsBlock*)((char**)tlsBase)[g_tls_index];  // src: GUESS (medium)

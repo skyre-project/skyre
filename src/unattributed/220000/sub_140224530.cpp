@@ -26,11 +26,8 @@ static_assert(sizeof(Struct_140224530_node) == 0x128, "Struct_140224530_node lay
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: src: GUESS (low)
 extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* p, unsigned int n, bool b);  // 1414e7ef0: src: GUESS (low)
 extern "C" void sub_140224530(char* self);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_140224530(char* self) {
     BSGeometry* geometry = (BSGeometry*)(((void* (*)(void*))(*(BSGeometry_vtbl**)self)->AsGeometry)(self));  // src: GUESS (medium)
@@ -51,9 +48,7 @@ extern "C" void sub_140224530(char* self) {
         }
     } else {
         // one-time init of the memory manager slot before the first allocation
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSEffectShaderProperty* alloc = (BSEffectShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium)
+        BSEffectShaderProperty* alloc = (BSEffectShaderProperty*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
         BSEffectShaderProperty* effectProp = alloc ? alloc->Construct_141529a00() : 0;  // src: GUESS (low)
         BSShaderProperty_SetFlags(effectProp, 0x30, true);
         geometry->SetShaderProperty((BSLightingShaderProperty*)effectProp);

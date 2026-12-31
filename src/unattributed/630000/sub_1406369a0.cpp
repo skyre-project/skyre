@@ -36,8 +36,6 @@ static_assert(sizeof(Struct_1406369a0_self) == 0x28, "Struct_1406369a0_self layo
 }
 
 extern "C" void EmptyFunction_36d00();  // 140636d00
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1406369a0(Struct_1406369a0_self* self) {
     Struct_1406369a0_records* records = (Struct_1406369a0_records*)self->records;  // src: GUESS (medium) (first 0x28-byte record of the array)
@@ -54,10 +52,8 @@ extern "C" void sub_1406369a0(Struct_1406369a0_self* self) {
             } while (recordsLeft);
             records = (Struct_1406369a0_records*)self->records;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)  // one-time init guard for the memory manager
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // sub_140cde6a0 is MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(records, false);
+        MemoryManager::Instance().Deallocate(records, false);
         *(unsigned long long*)&self->recordsLeft = 0;
         self->records = 0;
         self->good = 0;

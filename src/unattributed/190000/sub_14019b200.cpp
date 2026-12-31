@@ -19,8 +19,6 @@ static_assert(sizeof(Struct_14019b200_self) == 0x10, "Struct_14019b200_self layo
 
 extern "C" void LockFreeQueue_FreeRetiredNodes(Struct_14019c840* p);  // 14019e980
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium) */) {
     unsigned index;  // src: GUESS (high)
@@ -36,9 +34,7 @@ extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium)
     }
     Opaque_14019b200_table* table = (Opaque_14019b200_table*)self->table;  // src: GUESS (medium)
     // lazily initialise the memory-manager once-flag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(table, 0);
+    MemoryManager::Instance().Deallocate(table, 0);
     // release the TLS slot index stored at +4
     return TlsFree(self->tlsIndex);
 }

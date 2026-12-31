@@ -15,7 +15,6 @@ struct Struct_1412c4c60_a1 {
 static_assert(sizeof(Struct_1412c4c60_a1) == 0x10, "Struct_1412c4c60_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
@@ -30,8 +29,6 @@ extern "C" char* bnet_StartRequest_0x23040_e5210(char* self, unsigned long long 
 
 extern "C" void* vtbl_141ad4928[];
 extern "C" void* vtbl_141ae01b0[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct FuncArgGuard {
@@ -96,9 +93,7 @@ struct CallbackObj {
 struct HeapNode {
     char data[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

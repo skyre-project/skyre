@@ -34,8 +34,6 @@ static_assert(sizeof(Struct_14120dd20_self) == 0x8, "Struct_14120dd20_self layou
 }
 
 extern "C" void EmptyFunction_0df50();  // 14120df50
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14120dd20(clib::BSTScatterTableBody* self) {
     Struct_14120dd20_entries* entries = (Struct_14120dd20_entries*)self->entries;  // src: GUESS (medium) array base of 0x18-byte entries
@@ -52,9 +50,7 @@ extern "C" void sub_14120dd20(clib::BSTScatterTableBody* self) {
             } while (count);
             entries = (Struct_14120dd20_entries*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)((Struct_14120dd20_self*)self)->capacity = 0;
         self->entries = 0;
         self->good = 0;

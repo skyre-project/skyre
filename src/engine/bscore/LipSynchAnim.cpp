@@ -96,8 +96,6 @@ namespace {
 // Struct_140242e90_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 __forceinline unsigned long long sat_mul(unsigned long long a, unsigned long long b) {
     unsigned long long hi;  // src: GUESS (high) (out-param of _umul128)
@@ -127,8 +125,6 @@ struct Struct_1402447f0_job {
 static_assert(sizeof(Struct_1402447f0_job) == 0x20, "Struct_1402447f0_job layout");
 }
 namespace {
-}
-namespace {
 // Struct_1402447f0_jobCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402447f0_jobCtx {
     void* taskPool;                        // 00  src: GUESS (medium)
@@ -137,8 +133,6 @@ struct Struct_1402447f0_jobCtx {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402447f0_jobCtx) == 0x18, "Struct_1402447f0_jobCtx layout");
-}
-namespace {
 }
 extern "C" long long BSResource_MergeSortList(char* slot, long long* outHead, long long a3);
 extern "C" void BSTaskPool_ReleaseJob(void* mgr, BSResourceEntry* job);
@@ -252,8 +246,7 @@ done:
 namespace {
 // array new of the game: the memory manager is set up on first use
 __forceinline void* GameArrayAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 struct GameRowPointer {
     float* value;

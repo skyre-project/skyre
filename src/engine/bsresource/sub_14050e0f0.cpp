@@ -6,8 +6,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -24,7 +22,5 @@ struct TagScope {
 
 extern "C" void sub_14050e0f0(Struct_14050d1c0* p /* src: GUESS (medium) passed straight through to sub_140cde6a0 */) {
     TagScope tagScope(0xC);  // src: GUESS (high) RAII guard that restores the previous TLS tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }

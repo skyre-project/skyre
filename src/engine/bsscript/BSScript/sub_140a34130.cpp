@@ -44,13 +44,10 @@ struct Struct_140a34130_stopNative {
 static_assert(sizeof(Struct_140a34130_stopNative) == 0x58, "Struct_140a34130_stopNative layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 1409fece0
 extern "C" void Papyrus_EffectShader_Play(BSScript__Internal__VirtualMachine* a1, unsigned a2, TESEffectShader* a3, TESObjectREFR* ref, float dur);  // 140a33fa0
 extern "C" void Papyrus_EffectShader_Stop();  // 140a340d0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned long DAT_14369a278;
 extern "C" char DAT_1419a3a60[];
 extern "C" char DAT_1419a3b20[];
@@ -70,9 +67,7 @@ struct TagScope {
 extern "C" long long sub_140a34130(void** argsObj /* src: GUESS (low) */) {
     TagScope tagGuard((volatile int*)((*((char**)__readgsqword(0x58) + g_tls_index)) + 0x768));  // src: GUESS (medium)
     volatile int* tagSlot = tagGuard.p;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a34130_stopNative* playNative = (Struct_140a34130_stopNative*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    Struct_140a34130_stopNative* playNative = (Struct_140a34130_stopNative*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (playNative) {
         BSScript_NF_util_NativeFunctionBase_ctor(playNative, str_Play, str_EffectShader, 0, 2);
         playNative->_refCount = BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_Ptr_float_vftable;
@@ -89,9 +84,7 @@ extern "C" long long sub_140a34130(void** argsObj /* src: GUESS (low) */) {
         playNative = nullptr;
     }
     ((BSScript__IVirtualMachine*)(*argsObj))->BindNativeMethod(playNative);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a34130_stopNative* stopNative = (Struct_140a34130_stopNative*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    Struct_140a34130_stopNative* stopNative = (Struct_140a34130_stopNative*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (stopNative) {
         BSScript_NF_util_NativeFunctionBase_ctor(stopNative, str_Stop, str_EffectShader, 0, 1);
         stopNative->_refCount = BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_Ptr_vftable;

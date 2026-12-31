@@ -10,8 +10,6 @@ extern "C" void EmptyFunction_b7ac0(void*, void*);
 extern "C" void BSTScatterTable_Clear_ec8a0(void* p);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" void operator_delete_sized(__int64 aw1);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct LeafObj {
     volatile long rc;
@@ -103,11 +101,8 @@ struct MainObj_1409ed5d0 {
                 } while (count);
                 entries = entries70;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
             // MemoryManager::Deallocate
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             count54 = 0;
             entries70 = nullptr;
         } else {

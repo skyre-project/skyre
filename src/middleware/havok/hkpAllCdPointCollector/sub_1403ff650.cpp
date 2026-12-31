@@ -19,7 +19,6 @@ struct Struct_1403ff650_a1 {
 static_assert(sizeof(Struct_1403ff650_a1) == 0x230, "Struct_1403ff650_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void** bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
@@ -42,16 +41,12 @@ extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
 static __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 #pragma pack(push, 4)  // retail lays the qword fields at 4-byte aligned offsets

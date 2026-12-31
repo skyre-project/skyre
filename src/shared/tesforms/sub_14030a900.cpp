@@ -19,9 +19,6 @@ void operator_delete_sized(void* p, unsigned long long size);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 }
 
 namespace {
@@ -105,9 +102,7 @@ extern "C" void sub_14030a900(Node* listHead /* src: GUESS (high) */, Compare co
             for (long long k = 0; k < n; ++k) {  // src: GUESS (medium) rebuild index
                 Node* node = head;  // src: GUESS (medium) node receiving arr[k]
                 if (k > 0) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    node = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                    node = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                 }
                 if (node) {
                     node->next = 0;

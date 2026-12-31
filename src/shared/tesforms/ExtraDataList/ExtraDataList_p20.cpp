@@ -337,8 +337,6 @@ struct Struct_140164ae0_entry {
 };
 static_assert(sizeof(Struct_140164ae0_entry) == 0x20, "Struct_140164ae0_entry layout");
 }
-namespace {
-}
 // Opaque_14017f180_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f180_callbackArg;
 namespace {
@@ -370,8 +368,6 @@ struct Struct_1401664d0_handleObj {
     int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401664d0_handleObj) == 0x2C, "Struct_1401664d0_handleObj layout");
-}
-namespace {
 }
 namespace {
 // Struct_1401664d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -443,8 +439,6 @@ struct Struct_14016b9c0_node {
 static_assert(sizeof(Struct_14016b9c0_node) == 0x10, "Struct_14016b9c0_node layout");
 }
 struct DialogueItem;
-namespace {
-}
 namespace {
 // Struct_14016ddf0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016ddf0_node {
@@ -520,8 +514,6 @@ struct Struct_1401734d0_rec {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401734d0_rec) == 0x20, "Struct_1401734d0_rec layout");
-}
-namespace {
 }
 // module TLS +0x768
 namespace {
@@ -1515,9 +1507,7 @@ long long ExtraDataList::SetScale(float scale /* src: GUESS (medium) */) {
             scaleRecord->scale = scale;
         }
     } else if (scale != 1.0f) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ExtraScale* newRecord = (ExtraScale*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) (allocation for new record)
+        ExtraScale* newRecord = (ExtraScale*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (allocation for new record)
         if (newRecord) {
             newRecord->next = 0;
             *(void**)newRecord = ExtraScale_vftable;
@@ -1698,9 +1688,7 @@ unsigned long long ExtraDataList::SetLinkedPlaneRef(int* value /* src: GUESS (me
     TagScope_14016af70 tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));
     ExtraOcclusionPlaneRefData* slot = (ExtraOcclusionPlaneRefData*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)((void*)refr, 0x72);  // src: GUESS (medium)
     if ((!slot || !slot->data) && *value) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14016af70_block* block = (Struct_14016af70_block*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+        Struct_14016af70_block* block = (Struct_14016af70_block*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         if (block) {
             block->unk00 = 0;
             block->unk08 = 0;
@@ -1787,9 +1775,8 @@ void ExtraDataList::SetExtraSayToTopicDialogueItem(DialogueItem* extraValue /* s
         if (node != 0) {
             sub_140186f70(node, extraValue);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* volatile spill;  // src: GUESS (low)  // keeps mem live across the ctor call
-            ExtraSayToTopicInfo* mem = (ExtraSayToTopicInfo*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // 0x40-byte node allocation  // src: GUESS (medium)
+            ExtraSayToTopicInfo* mem = (ExtraSayToTopicInfo*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // 0x40-byte node allocation  // src: GUESS (medium)
             spill = mem;
             if (mem != 0)
                 node = (Struct_14016ddf0_node*)mem->Construct_140186e70((long long)extraValue);
@@ -1859,9 +1846,7 @@ void ExtraDataList::SetForcedLandingMarker(int* ahRef /* name src: FO4_PDB */) {
         if (record) {
             record->landingMarker = *ahRef;
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ExtraForcedLandingMarker* newRecord = (ExtraForcedLandingMarker*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            ExtraForcedLandingMarker* newRecord = (ExtraForcedLandingMarker*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (newRecord) {
                 int valueCopy = *ahRef;  // src: GUESS (low)
                 newRecord->next = 0;
@@ -1913,9 +1898,7 @@ unsigned int ExtraDataList::SetAddGrassTask(QueuedFile* newRef /* src: GUESS (me
     BSReadWriteLock_LockForWrite(lockPtr);
     ExtraCellGrassData* entry = (ExtraCellGrassData*)((BSExtraData * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(obj, 0xA7);  // src: GUESS (low)
     if (!entry) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraCellGrassData* mem = (ExtraCellGrassData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
+        ExtraCellGrassData* mem = (ExtraCellGrassData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
         if (mem)
             entry = (ExtraCellGrassData*)mem->Construct();
         else

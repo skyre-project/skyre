@@ -30,10 +30,7 @@ extern "C" long long sub_1410ec430(void* a1, void* a2, void* a3);
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" long long hkpConvexVerticesShape_ctor_3a870(void* self, void* vertsIn, void* planeEquations, float radius);  // 140c3a870
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_1433378e4;
@@ -90,9 +87,7 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
 
     if ((int)source->capacity != 0) {
         sub_1410ec430(source, &L.arr2, &L.arr1);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bhkCharControllerShape* wrapper = (bhkCharControllerShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) bhkShape-derived wrapper
+        bhkCharControllerShape* wrapper = (bhkCharControllerShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) bhkShape-derived wrapper
         if (wrapper) {
             wrapper->Construct();
             wrapper->serializable = 0;

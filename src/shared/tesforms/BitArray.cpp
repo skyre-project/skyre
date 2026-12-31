@@ -13,8 +13,7 @@ struct Bits {
     ~Bits() {
         if (count > 1) {
             void* heapBlock = words;  // src: GUESS (medium) heap block owned by the bit array
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(heapBlock, 0);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(heapBlock, 0);  // MemoryManager::Deallocate
             data = 0;
         }
     }

@@ -26,22 +26,17 @@ struct Struct_14100ff30_block {
 static_assert(sizeof(Struct_14100ff30_block) == 0x40, "Struct_14100ff30_block layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* DAT_143330190;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 extern "C" void* sub_14100ff30(Opaque_14100ff30_unusedArg* unusedArg /* src: GUESS (low) */,
                                Opaque_14100ff30_arg2* shaderBytecode /* src: GUESS (low) */,
                                Opaque_14100ff30_arg3* bytecodeLength /* src: GUESS (low) */) {
     (void)unusedArg;
     // one-time init guard (state 2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14100ff30_block* block = (Struct_14100ff30_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
+    Struct_14100ff30_block* block = (Struct_14100ff30_block*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
     if (block) {
         // zero the 0x30-byte payload after the header
         block->unk10 = 0;

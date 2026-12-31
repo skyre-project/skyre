@@ -193,9 +193,6 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 #include "global_names.h"  // global names
 extern "C" char DAT_1418dd498[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
-
 // sub_1404e0e00  name: PathingDoor::PathingDoor  // src: LE_MAP (??0PathingDoor@@QAE@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // PathingDoor ctor: set vtable and fields, construct two embedded members, set flag bits.
 PathingDoor* PathingDoor::Construct(int value /* src: GUESS (low) */) {
@@ -609,9 +606,7 @@ long long PathingDoor::GetOtherSideDoor(long long* aspOutMatchingDoor /* name sr
         smartRef = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&formIdIn, (char**)&smartRef);
         if (smartRef) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            PathingDoor* newDoor = (PathingDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium) new PathingDoor
+            PathingDoor* newDoor = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium) new PathingDoor
             PathingDoor* door = newDoor;  // src: GUESS (medium) same object, refcount target
             handles[2] = (long long)newDoor;
             if (newDoor) {

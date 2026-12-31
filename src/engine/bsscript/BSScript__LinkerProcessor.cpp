@@ -91,11 +91,8 @@ struct Map;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char DAT_1433d3b50[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* self);  // 1409bffc0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -255,9 +252,7 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
     char stack_dummy;
 
     if (!cachedTypeRef || !currentType) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1414e31f0* typeBlock = (Struct_1414e31f0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+        Struct_1414e31f0* typeBlock = (Struct_1414e31f0*)MemoryManager::Instance().Allocate(0x38, 0, false);
         volatile long* newTypeInfo = typeBlock ? (volatile long*)sub_1414e31f0((char*)typeBlock, (void* const*)asName) : nullptr;
         if (newTypeInfo != currentType) {
             volatile long* oldTypeInfo = currentType;

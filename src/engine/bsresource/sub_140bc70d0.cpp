@@ -11,13 +11,10 @@ extern "C" void sub_140bc8920(void* self);
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" long long HashTable_FindSlot(void* t, void* key, void* sentinel);  // 140bc93d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 
 extern "C" long long DAT_1420c5a50[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -32,9 +29,7 @@ struct Entry {
     unsigned long long pad28;
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

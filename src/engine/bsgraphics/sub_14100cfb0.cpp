@@ -20,9 +20,6 @@ struct Struct_14100cfb0_ctx {
 static_assert(sizeof(Struct_14100cfb0_ctx) == 0x50, "Struct_14100cfb0_ctx layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
@@ -44,9 +41,7 @@ struct Rec {
 // Two dispatches share the 0x20 record; the tag scope marks allocations made during the call.
 extern "C" BSGraphicsBufferPairRecord* sub_14100cfb0(Struct_14100cfb0_ctx* ctx /* src: GUESS (low) */, s64 keyA /* src: GUESS (low) */, int valA /* src: GUESS (low) */, long long ptrA /* src: GUESS (low) */, int countA /* src: GUESS (low) */, s64 keyB /* src: GUESS (low) */, int countB /* src: GUESS (low) */) {
     TagScope tag(0x1F);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSGraphicsBufferPairRecord* rec = (BSGraphicsBufferPairRecord*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    BSGraphicsBufferPairRecord* rec = (BSGraphicsBufferPairRecord*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     *(long long*)&rec->indexBuffer = ptrA;
     rec->vertexCount = 1;
     Rec descA;  // src: GUESS (medium)

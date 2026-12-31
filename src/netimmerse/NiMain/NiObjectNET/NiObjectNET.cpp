@@ -207,11 +207,8 @@ extern "C" void BSTArrayBase_ctor(unsigned*);  // 140ce0970
 extern "C" void BSTArrayBase_InitialReserve(unsigned*, void*, unsigned, unsigned);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned*);  // 140ce0ca0
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int strcpy_s(char*, unsigned long long, const char*);
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -222,8 +219,7 @@ typedef long long (*VF)(...);
 struct Slot8 {
     void* p;  // src: GUESS (low)
     static void* operator new[](unsigned long long sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
 };
 
@@ -846,9 +842,7 @@ void NiObjectNET::EnsureGeometryHasDefaultProperty() {
     if (geometry) {
         // Already has a valid attached object at +0x120; nothing to do.
         if (geometry->alphaProperty != nullptr) return;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiObjectNET* mem = (NiObjectNET*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) allocates 0x38-byte object
+        NiObjectNET* mem = (NiObjectNET*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) allocates 0x38-byte object
         NiAlphaProperty* obj = (NiAlphaProperty*)mem;  // src: GUESS (medium) newly built object
         if (mem) {
             mem->Construct();

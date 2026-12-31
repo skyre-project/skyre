@@ -6,16 +6,12 @@
 #include "global_names.h"  // global names
 extern "C" {
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 }
 
 namespace {
 struct Blk {
     static void operator delete(void *p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+        MemoryManager::Instance().Deallocate(p, 0);
     }
 };
 }

@@ -47,10 +47,7 @@ struct SubresRecord {
 };
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_14101f0a0(unsigned int format);
 extern "C" unsigned long long GetDXGIFormatBitsPerPixel_1f150(int format);  // 14101f150
 extern "C" int CreateTextureWithSRV(void* device, int dimension, int width, int height, int depth, int a6, unsigned long long a7, int format, unsigned char a9, void* initData, void* outHolder);  // 14101f230
@@ -61,9 +58,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept
 namespace {
 struct SubresAlloc : SubresRecord {
     static void* operator new[](size_t bytes) noexcept {
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     static void operator delete[](void* p) noexcept {
         operator_delete_sized(p, 0x10);
@@ -157,9 +152,7 @@ extern "C" long long sub_14101f570(
                     --m;
                 } while (m);
             }
-            if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            tempBuf = (unsigned char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bitSize, 0, false);
+            tempBuf = (unsigned char*)MemoryManager::Instance().Allocate(bitSize, 0, false);
             const unsigned char* src = bitData;
             unsigned char* dst = tempBuf;
             u64 cw = width;
@@ -280,9 +273,7 @@ extern "C" long long sub_14101f570(
     // Retail frees the 24->32-bit conversion buffer only here (after the
     // create attempts); every earlier return leaks it.
     if (tempBuf) {
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(tempBuf, false);
+        MemoryManager::Instance().Deallocate(tempBuf, false);
     }
 
     return (unsigned int)hr;

@@ -19,8 +19,6 @@
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
 // sub_141203660: call sub_1411b65c0(this), clear qword +0x30 and byte +0x2B, return this.
-namespace {
-}
 extern "C" void BSPathingLocation_ctor_b65c0(void* self);
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);
 namespace {
@@ -50,9 +48,6 @@ static_assert(sizeof(Struct_141203770_record) == 0x38, "Struct_141203770_record 
 }
 extern "C" void BSPathingLocation_SetNavMeshInfo(HandleRefRecord* p, void* q);
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSPathingLocation_Read(void* self, PathingStreamLoadGame* aStream);
 extern "C" char sub_14079adb0(PathingStreamLoadGame* self, void* field);
 struct BSPathingStreamWrite;
@@ -81,8 +76,6 @@ struct Struct_141203c00_dst {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>::pPtr)
 };
 static_assert(sizeof(Struct_141203c00_dst) == 0x8, "Struct_141203c00_dst layout");
-}
-namespace {
 }
 namespace {
 // Struct_141203bc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -188,10 +181,8 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_1412037e0(Struct_1411b6f20* ba
     try {
         BSPathingLocation_ctor_b6600(self, baseArg);  // src: GUESS (low)
         // one-time lazy init of the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap allocates the 0x20-byte object
-        child = (MovementMessageActivateDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        child = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (child)
             child = child->Construct((Struct_1412040c0*)initArg);
         self->actionAtNode = child;
@@ -217,9 +208,7 @@ HandleRefRecord* BSVirtualPathingNode::Construct_141203890(Struct_1411b6b80* own
     unsigned char tag;  // src: GUESS (medium) (flag stored at +0x2B: 6 = no owner, 7 = owner set)
     ((void* (*)(void* self /* src: GUESS (low) */))BSPathingLocation_ctor_b65c0)(obj);  // src: GUESS (low)
     // one-time init guard for the memory manager (state 2 = ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MovementMessageActivateDoor* subObj = (MovementMessageActivateDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (32-byte ref-counted sub-object)
+    MovementMessageActivateDoor* subObj = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (32-byte ref-counted sub-object)
     if (subObj)
         subObj = subObj->Construct((Struct_1412040c0*)context);
     obj->refCountedObject = subObj;
@@ -337,9 +326,7 @@ Struct_1411b6600* BSVirtualPathingNode::Copy() {
     SKD_FN(141203aa0);
     Struct_1411b6f20* src /* src: GUESS (medium) */ = (Struct_1411b6f20*)this;
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1411b6600* obj = (Struct_1411b6600*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        Struct_1411b6600* obj = (Struct_1411b6600*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!obj)
             return nullptr;
         BSPathingLocation_ctor_b6600(obj, src);  // src: GUESS (low)

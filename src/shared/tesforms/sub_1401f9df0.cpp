@@ -48,12 +48,9 @@ struct Struct_1401f9df0_node {
 };
 static_assert(sizeof(Struct_1401f9df0_node) == 0x40, "Struct_1401f9df0_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* slot, void* out);  // 1401fcad0
 extern "C" long long sub_1401f9880(void* cache, TESWorldSpace* a2, unsigned int keyLo, unsigned int keyHi, void* form, int a6, int a7);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420791f4[];
 
 extern "C" long long sub_1401f9df0(clib::BSTScatterTable* table /* src: GUESS (medium) */, TESForm* request /* src: GUESS (low) */, unsigned rowIn /* src: GUESS (low) */, unsigned colIn /* src: GUESS (low) */, long long ctxPtr /* src: GUESS (low) */, int softHint /* src: GUESS (low) */, int hardHint /* src: GUESS (low) */) {
@@ -84,9 +81,7 @@ extern "C" long long sub_1401f9df0(clib::BSTScatterTable* table /* src: GUESS (m
     goto DONE;
 LABEL5:
     // Miss: allocate a new 0x40-byte node and insert it.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    hashOrNode = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    hashOrNode = (unsigned long long)MemoryManager::Instance().Allocate(0x40, 0, false);
     node = (Struct_1401f9df0_node*)hashOrNode;
     if (hashOrNode) {
         (*(unsigned long long*)&node->capacity) = 0;

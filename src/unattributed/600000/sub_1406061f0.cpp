@@ -12,8 +12,6 @@ struct BSScaleformManager;
 extern "C" BSScaleformManager* DAT_14369b060;  // translator singleton
 extern "C" wchar_t DAT_1432147b0[];  // 0x4000-wchar scratch (widened key)
 extern "C" char DAT_14321c7b0[];  // 0x4000-byte scratch (UTF-8 result)
-extern "C" MemoryManager DAT_14369a810;  // MemoryManager
-extern "C" int DAT_14369ac98;  // MemoryManager init-once state
 
 extern "C" __declspec(dllimport) int __cdecl mbstowcs_s(unsigned long long* converted, wchar_t* dst,
                                                         unsigned long long dstSize, const char* src,
@@ -33,7 +31,6 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240: copy
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct FixedStrW {
@@ -70,9 +67,7 @@ extern "C" bool sub_1406061f0(Struct_140605670* self /* src: GUESS (medium) */, 
             unsigned short cap = out->cap;
             char* cur = oldBuf;
             if (need > cap) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, need, 0, false);  // src: GUESS (medium) (new buffer)
+                char* newBuf = (char*)MemoryManager::Instance().Allocate(need, 0, false);  // src: GUESS (medium) (new buffer)
                 out->data = newBuf;
                 unsigned c = 0;
                 if (newBuf)
@@ -98,9 +93,7 @@ extern "C" bool sub_1406061f0(Struct_140605670* self /* src: GUESS (medium) */, 
                     out->size = n <= 0xffff ? (unsigned short)n : 0xffff;
                 }
                 if (oldBuf != out->data && oldBuf) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+                    MemoryManager::Instance().Deallocate(oldBuf, false);
                 }
             }
         } else {

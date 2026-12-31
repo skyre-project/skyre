@@ -160,11 +160,8 @@ struct Struct_14054a170_arrInfo {
 extern "C" char vtbl_1418e9ce0[];
 extern "C" char DAT_1418e9d20[];
 extern "C" char DAT_1420b3bd0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void dtor_14054a290(void*);
 namespace {
 struct Guard {
@@ -337,11 +334,8 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
     arrInfo->lastFree = capacity;
     arrInfo->sentinel = g_BGSFootIkRaycastInterfaceDB_data;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
 
-    char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, false);  // src: GUESS (medium)
+    char* buf = (char*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, false);  // src: GUESS (medium)
     arrInfo->buffer = buf;
     if (buf) {
         // Zero the 0x18-byte entries' 8-byte field at +0x10 for each element.
@@ -397,9 +391,7 @@ long long BGSFootIkRaycastInterfaceDB::Construct_14054a6e0() {
         g_BGSFootIkRaycastInterfaceDB_ctor_4a6e0_int_2 = slot_count;
         g_BGSFootIkRaycastInterfaceDB_ctor_4a6e0_int_3 = slot_count;
         g_BGSFootIkRaycastInterfaceDB_ctor_4a6e0_qword = (long long)g_BGSFootIkRaycastInterfaceDB_data;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14054a6e0_pool_block* pool_block = (Opaque_14054a6e0_pool_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * slot_count, 0, false);  // src: GUESS (medium) (24-byte slot array)
+        Opaque_14054a6e0_pool_block* pool_block = (Opaque_14054a6e0_pool_block*)MemoryManager::Instance().Allocate(0x18ULL * slot_count, 0, false);  // src: GUESS (medium) (24-byte slot array)
         g_BGSFootIkRaycastInterfaceDB_ctor_4a6e0_qword_2 = (long long)pool_block;
         if (pool_block) {
             int remaining = g_BGSFootIkRaycastInterfaceDB_ctor_4a6e0_int;  // src: GUESS (medium) (slot count left to clear)

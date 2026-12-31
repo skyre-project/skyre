@@ -47,7 +47,6 @@ struct IAllocatorFunctor {
 };
 }  // namespace
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* TESFileChunkBuffer_ctor(void* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void* p) noexcept;  // 1401cec10
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -55,8 +54,6 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
 
@@ -133,9 +130,7 @@ extern "C" void sub_1402535c0(clib::BSTArray<void>* soundArray /* src: GUESS (me
     if (count) {
         Struct_1402535c0_src* src = (Struct_1402535c0_src*)(buf + 8);  // src: GUESS (medium) (scratch read cursor)
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1402535c0_item* mem = (Struct_1402535c0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (new 16-byte sound entry)
+            Struct_1402535c0_item* mem = (Struct_1402535c0_item*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (new 16-byte sound entry)
             Struct_1402535c0_item* item = mem;  // src: GUESS (medium) (entry to store, null on failure)
             if (mem) {
                 float f = src->unk04;  // src: GUESS (low)

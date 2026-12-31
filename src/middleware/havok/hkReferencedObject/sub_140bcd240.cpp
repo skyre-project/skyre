@@ -215,8 +215,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;  // hkMemoryRouter TLS slot
 extern "C" char DAT_141b58020[];  // ""
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator::s_alloc
-extern "C" char DAT_14369a810[];  // MemoryManager
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143204670;
 extern "C" char DAT_1420c5b18;
 extern "C" char vtbl_1419c0f98[];  // hkbAnimationBindingSet
@@ -320,7 +318,6 @@ extern "C" void* hkStringPtr_assign_a7820(void* dst, const void* src);  // 140aa
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int n, int elemSize);  // 140aa36f0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 
 namespace {
@@ -771,8 +768,7 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
                     unsigned words = (*(unsigned*)&self->projectDBData->animationSlots.size + 0x1F) >> 5;
                     if (words > *(unsigned*)&bf->wordCount) {
                         if (words > 1) {
-                            if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            unsigned* newBits = (unsigned*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)words * 4, 0, 0);
+                            unsigned* newBits = (unsigned*)MemoryManager::Instance().Allocate((unsigned long long)words * 4, 0, 0);
                             *(void**)bf = newBits;
                             unsigned old = *(unsigned*)&bf->wordCount;
                             if (old == 1) {
@@ -780,12 +776,10 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
                                 *(void**)&bf->inlineWords = newBits;
                                 *newBits = w;
                             } else {
-                                if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                void* grownBits = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)words * 4, 0, 0);
+                                void* grownBits = MemoryManager::Instance().Allocate((unsigned long long)words * 4, 0, 0);
                                 *(void**)bf = grownBits;
                                 crt_memcpy_s_0c240(grownBits, old * 4, newBits, old * 4);
-                                if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(newBits, 0);
+                                MemoryManager::Instance().Deallocate(newBits, 0);
                                 *(void**)&bf->inlineWords = *(void**)bf;
                             }
                         }

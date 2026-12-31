@@ -73,8 +73,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);
 extern "C" __declspec(dllimport) int strncmp(const char*, const char*, size_t);
-namespace {
-}
 extern "C" char FileFinder_SearchCWD(void*, unsigned, unsigned);  // 140ec3f70
 extern "C" char FileFinder_SearchAlternateSubdirectories(void*, unsigned, unsigned);  // 140ec3f90
 namespace {
@@ -99,9 +97,9 @@ void FileFinder::Destruct_140eb2f00() {
                 --remaining;
                 byteOff -= 8;
                 void* entry = *(void**)(byteOff + (char*)arr->data);  // src: GUESS (medium) pointer array element
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+                if (MemoryManager_Instance_uiinitFence != 2)
                     try {
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     } catch (...) { throw; }
                 try {
                     MemoryManager_Instance_cbuffer.Deallocate(entry, false);
@@ -164,9 +162,7 @@ long long FileFinder::GetFile(const char* path /* src: GUESS (medium) */, unsign
     char* file = 0;  // src: GUESS (medium) (object returned/used for the vslot 0x40 call)
     if (FileFinder_pFinder) {
         if (mode == 1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSFile* slot = (BSFile*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x180, 0, false);  // src: GUESS (medium) (raw 0x180-byte allocation)
+            BSFile* slot = (BSFile*)MemoryManager::Instance().Allocate(0x180, 0, false);  // src: GUESS (medium) (raw 0x180-byte allocation)
             if (slot)
                 return (long long)slot->Construct_140ebe730(path, 1, size, 0);
         } else {
@@ -226,9 +222,7 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
     Struct_140eb3730_link* head = (Struct_140eb3730_link*)listHead;  // src: GUESS (medium)
     if (!listHead) {
         // Allocate a fresh 16-byte list node when the caller has none.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140eb3730_link* node = (Struct_140eb3730_link*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+        Struct_140eb3730_link* node = (Struct_140eb3730_link*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         head = node;
         if (node) {
             node->combined = 0;
@@ -263,9 +257,7 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
                 if (combined) {
                     if (head->combined) {
                         // Preserve the existing head by pushing a new node in front of it.
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        Struct_140eb3730_link* newNode /* src: GUESS (medium) */ = (Struct_140eb3730_link*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                        Struct_140eb3730_link* newNode /* src: GUESS (medium) */ = (Struct_140eb3730_link*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                         Struct_140eb3730_link* link /* src: GUESS (medium) */ = newNode;
                         if (newNode) {
                             newNode->combined = head->combined;
@@ -358,9 +350,7 @@ unsigned long long FileFinder::_AddPath(const char* path /* src: GUESS (medium) 
             while (path[pathLen]);
             // Room for the copy plus a '\' when the path does not already end in one.
             unsigned long long allocSize = (unsigned long long)(lastChar != 0x5C) + 1ULL + pathLen;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* buf = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+            char* buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             strcpy_s(buf, allocSize, path);
             if (lastChar != 0x5C)
                 *(short*)(buf + pathLenMinus) = 0x5C;
@@ -479,9 +469,7 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
             do ++nameLen;
             while (findData.cFileName[nameLen]);
             size_t bufSize = (unsigned int)(nameLen + dirPrefixLen + 1);  // src: GUESS (medium)
-            // lazy one-time init of the memory manager heap before first use
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* path = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufSize, 0, 0);  // src: GUESS (medium)
+            char* path = (char*)MemoryManager::Instance().Allocate(bufSize, 0, 0);  // src: GUESS (medium)
             crt_memcpy(path, dirPath, (size_t)(long long)(int)dirPrefixLen);
             path[(int)dirPrefixLen] = 0;
             Struct_1401f2c80* fileNameStart = (Struct_1401f2c80*)crt_strrchr_a97fe(path, 0x5c);  // src: GUESS (medium)
@@ -489,8 +477,7 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
                 strcpy_s(&fileNameStart->textAfterSeparator, (size_t)path + bufSize - (size_t)&fileNameStart->textAfterSeparator, findData.cFileName);
                 if (path) {
                     if (listHead->path) {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_140ec3fb0_listHead* node = (Struct_140ec3fb0_listHead*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                        Struct_140ec3fb0_listHead* node = (Struct_140ec3fb0_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                         if (node) {
                             node->path = listHead->path;
                             node->next = 0;

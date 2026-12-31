@@ -48,7 +48,6 @@ extern "C" unsigned BSScript_Object_IncRef(void* obj);  // 14148eeb0
 extern "C" int BSScript_Object_DecRef(void* obj);  // 14148ef60
 extern "C" void BSScript_Object_Dtor(void* obj);  // 14148e1a0
 extern "C" void* BSScript_Object_GetHandle(void* obj);  // 14148e250
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSScript_ObjectBindPolicy_GetInitialPropertyValues(void* a, void* b, void* c, void* d, int* e);  // 141488850
 extern "C" unsigned BSScript_Object_Reset(void* rec, unsigned highBits);  // 14148f680
 extern "C" void BSScript_Object_UnlockForReset(void* self);  // 14148f3f0
@@ -58,8 +57,6 @@ extern "C" void BSScript_Object_ReleaseHeld(void** pp);  // 140383b70
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" float DAT_1420ccad4;
 extern "C" char DAT_1420bca24[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     unsigned old;
@@ -70,9 +67,7 @@ struct TagScope {
 __forceinline void releaseObj(void* o) {
     if (!BSScript_Object_DecRef(o)) {
         BSScript_Object_Dtor(o);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(o, 0);
+        MemoryManager::Instance().Deallocate(o, 0);
     }
 }
 }
@@ -182,9 +177,7 @@ void BSScript__Internal__VirtualMachine::ProcessPendingObjects(float budgetScale
                     *(unsigned long long*)&((Struct_1414bb2c0_result*)result)->unk0C = 0;
                     ((Struct_1414bb2c0_result*)result)->unk14 = 0;
                     ((Struct_1414bb2c0_result*)result)->unk18 = g_ObjectBindPolicy_DispatchEvent_data;
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((Struct_1414bb2c0_result*)result)->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                    ((Struct_1414bb2c0_result*)result)->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);
                     ((Struct_1414bb2c0_result*)result)->unk28 = 0;
                     int outValue = 0;  // src: GUESS (low) (out parameter of sub_141488850)
                     BSScript_ObjectBindPolicy_GetInitialPropertyValues(self_->objectBindPolicy, typeInfo, &holder->name, result, &outValue);

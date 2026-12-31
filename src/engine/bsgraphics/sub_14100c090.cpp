@@ -82,9 +82,6 @@ struct Struct_14100c090_record {
 };
 static_assert(sizeof(Struct_14100c090_record) == 0x38, "Struct_14100c090_record layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 typedef int (*StreamReadFn)(void*, void*, unsigned, void*, int);
@@ -107,9 +104,7 @@ struct BufDesc {
     unsigned StructureByteStride;
 };
 __forceinline void* Alloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }
 

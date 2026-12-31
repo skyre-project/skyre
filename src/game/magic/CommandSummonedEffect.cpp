@@ -40,10 +40,7 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
 extern "C" long long Actor_TransferCommandedActor(Actor* a, void* b);  // 1406d8b50
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     int* slot;
@@ -108,9 +105,7 @@ CommandSummonedEffect* CommandSummonedEffect::Instantiate(TESObjectREFR* apCaste
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tg(tagSlot);  // src: GUESS (medium) (RAII guard restoring the TLS tag on exit)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium)
+    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
     if (effect) {
         effect->Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
         *(void**)effect = CommandSummonedEffect_vftable;

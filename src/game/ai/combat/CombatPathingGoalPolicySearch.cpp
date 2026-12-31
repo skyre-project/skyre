@@ -102,24 +102,17 @@ struct Struct_1408c98c0_data {
 static_assert(sizeof(Struct_1408c98c0_data) == 0x78, "Struct_1408c98c0_data layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSTSmartPointer_CombatSearchVolume_assign(char* a, char* b);  // 1408ce8f0
 extern "C" void* BSPathingLOSMap_ctor(void* self, float* v, float r);  // 141202bd0
 extern "C" void BSPathingLOSMap_dtor(void* self);  // 141202c70
 extern "C" long long BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* a, char* b);  // 141200650
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct BGSSaveGameBuffer;
-namespace {
-}
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 // 140639f00
 typedef void* (*Emit5Fn)(char*, const void*, unsigned, int, int);
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" bool BSTArray12_Resize(void* p, unsigned int n);  // 1404f88d0
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
 namespace {
@@ -139,8 +132,6 @@ struct Struct_1408c9bc0_oldRef {
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408c9bc0_oldRef) == 0x88, "Struct_1408c9bc0_oldRef layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408c9bc0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -209,8 +200,7 @@ long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src:
         }
     }
 L10:
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = (Opaque_1408c98c0_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78ULL, 0, false);
+    allocated = (Opaque_1408c98c0_allocated*)MemoryManager::Instance().Allocate(0x78ULL, 0, false);
     if (allocated) {
         Struct_1408c98c0_data* data = (Struct_1408c98c0_data*)*(char**)&self->LOSGridMap;  // src: GUESS (medium) object at self+0x8
         float pos[3];  // src: GUESS (medium) position copied from data+0x40

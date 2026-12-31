@@ -1643,9 +1643,7 @@ unsigned char TESObjectREFR::CheckChildrenLoaded() {
 BoundItemEffect* TESObjectREFR::sub_1405c34b0(MagicItem* initArg1 /* src: GUESS (low) */, long long* initArg2 /* src: GUESS (low) */) {
     SKD_FN(1405c34b0);
     TagScope_1405c34b0 tag(0x5F);  // src: GUESS (low) (alloc tag scope for the allocation)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        ((MemoryManager*)unk_14369a810)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BoundItemEffect* effect = (BoundItemEffect*)MemoryManager_Allocate_size_align_aligned(unk_14369a810, 0xB8, 0, 0);  // src: GUESS (medium) (allocated BoundItemEffect object)
+    BoundItemEffect* effect = (BoundItemEffect*)MemoryManager::Instance().Allocate(0xB8, 0, 0);  // src: GUESS (medium) (allocated BoundItemEffect object)
     if (!effect)
         return nullptr;
     effect->ActiveEffect::Construct(this, initArg1, initArg2);  // src: GUESS (low)

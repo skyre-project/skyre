@@ -46,8 +46,7 @@ extern "C" void sub_14015fda0(ExtraDataList* self, TESForm* extra /* src: GUESS 
             rec->persistentCell = (TESObjectCELL*)extra;  // cell pointer stored at +0x10
         }
     } else if (extra != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14015fda0_mem* mem = (Opaque_14015fda0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (raw node allocation)
+        Opaque_14015fda0_mem* mem = (Opaque_14015fda0_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (raw node allocation)
         BSExtraData* n = 0;  // src: GUESS (medium) (node built from the allocation)
         if (mem) n = (BSExtraData*)ExtraOwnership_ctor(mem, extra);
         self->Add(n);

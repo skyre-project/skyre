@@ -12,15 +12,12 @@
 // Opaque_14158dfd0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14158dfd0_block;
 extern "C" char DAT_141b50a30[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* BSSubIndexTriShape_dtor_f6610(BSSubIndexLandTriShape* p);  // 140ff6610
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct BSSubIndexTriShape;
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141b50a30[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSSubIndexLandTriShape_CopyTo(char* self, char* a2, void* a3) throw(...);
 extern "C" BSSubIndexTriShape* BSSubIndexTriShape_ctor_f69f0(BSSubIndexTriShape* self);
 // 140ff69f0
@@ -39,9 +36,7 @@ struct TagScope {
 struct MMInt {
     unsigned int v;
     static void* operator new[](size_t sz) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void*) noexcept {}
 };
@@ -56,9 +51,7 @@ struct BSSubIndexLandTriShape_14158dd30 {
     unsigned int* data_178;
 
     static void* operator new(size_t sz) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -89,10 +82,8 @@ void* BSSubIndexLandTriShape::Destruct() {
     // reset vptr to this class before releasing the owned buffer
     (*(void**)this) = BSSubIndexLandTriShape_vftable;
     Opaque_14158dfd0_block* block = (Opaque_14158dfd0_block*)this->segmentIds;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate(mm, block, false)
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
     return BSSubIndexTriShape_dtor_f6610(this);
 }
 
@@ -102,9 +93,7 @@ BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(unsigned int freeFl
     SKD_FN(14158e0b0);
     (*(void**)this) = BSSubIndexLandTriShape_vftable;
     Opaque_14158dfd0_block* buffer = (Opaque_14158dfd0_block*)this->segmentIds;  // src: GUESS (low) buffer owned at +0x178, released below
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);  // MemoryManager::Deallocate (known name)
+    MemoryManager::Instance().Deallocate(buffer, 0);  // MemoryManager::Deallocate (known name)
     this->BSSubIndexTriShape::Destruct();
     if ((freeFlags & 1) != 0)
         operator_delete_sized((char*)this, 0x180);  // bit 0 set: free the object itself

@@ -14,17 +14,12 @@ struct Struct_1414acb40_obj {
 static_assert(sizeof(Struct_1414acb40_obj) == 0x18, "Struct_1414acb40_obj layout");
 }
 typedef unsigned long long u64;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d65e8[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" u64* sub_1414acb40(u64* slot /* src: GUESS (medium) */) {
     if (*slot)
         return (u64*)*slot;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     u64* alloc = heap->Allocate(0x38, 8);  // src: GUESS (medium)
     u64* obj = alloc;  // src: GUESS (medium)
     if (alloc) {
@@ -38,9 +33,7 @@ extern "C" u64* sub_1414acb40(u64* slot /* src: GUESS (medium) */) {
         *(u64*)((Struct_1414acb40_obj*)obj)->unk0C = 0;
         ((Struct_1414acb40_obj*)obj)->unk14 = 0;
         obj[3] = (u64)g_BSScript_Internal_WritableTypeTable_AddToTypeTable_data;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* saveHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* saveHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         obj[4] = (u64)saveHeap;
         obj[5] = 0;
     } else {

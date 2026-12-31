@@ -68,8 +68,6 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" char* DAT_143230778;
 extern "C" void* DAT_143258198;
 extern "C" void* DAT_1432581a0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 namespace {
 
@@ -123,10 +121,7 @@ struct TempBSStr {
     __forceinline ~TempBSStr() {
         char* p = s.data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

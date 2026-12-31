@@ -38,12 +38,9 @@ struct AlchemyItemT;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void* AlchemyItem_ctor(AlchemyItem* self);
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned int TESBoundObject_CopyBoundData(TESNPC* self, void* other);
 extern "C" void BGSCreatedObjectManager_SetEffectItemData(TESForm* self, void* other);
 extern "C" void UpdateTaggedString(const void* dst, const char* src);
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" const char* DAT_1420ac890;
@@ -55,9 +52,7 @@ extern "C" const char* DAT_1420ac8a8;
 TESNPC* MagicItemCreationHelpers::CreateNewPotion(TESForm* self_ /* src: GUESS (low) */, unsigned char variant /* src: GUESS (low) */) {
     SKD_FN(140640180);
     char nameBuf[272];  // src: GUESS (medium) (formatted name buffer, 0x104 cap)
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    AlchemyItem* mem = (AlchemyItem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (medium) (raw 0x168 allocation)
+    AlchemyItem* mem = (AlchemyItem*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) (raw 0x168 allocation)
     TESNPC* obj;  // src: GUESS (medium) (0x168-byte object)
     if (mem)
         obj = (TESNPC*)AlchemyItem_ctor(mem);  // src: GUESS (low)

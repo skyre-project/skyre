@@ -39,9 +39,6 @@ struct RefRel {
     }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 struct BSTextureSet;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
@@ -98,9 +95,7 @@ void BSLightingShaderMaterialParallax::Destruct() {
 void* BSLightingShaderMaterialParallax::Create() {
     SKD_FN(141525dc0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialParallax* material = (BSLightingShaderMaterialParallax*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8u, 0, false);  // src: GUESS (medium)
+        BSLightingShaderMaterialParallax* material = (BSLightingShaderMaterialParallax*)MemoryManager::Instance().Allocate(0xA8u, 0, false);  // src: GUESS (medium)
         if (!material)
             return nullptr;
         material->BSLightingShaderMaterialBase::Construct();  // base ctor runs first (src: GUESS (low))

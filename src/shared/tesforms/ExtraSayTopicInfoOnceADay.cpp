@@ -45,9 +45,7 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::Construct_140186b80() {
     SKD_FN(140186b80);
     this->next = 0;
     (*(void**)this) = ExtraSayTopicInfoOnceADay_vftable;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    SayTopicOnceADayListNode* allocated = (SayTopicOnceADayListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    SayTopicOnceADayListNode* allocated = (SayTopicOnceADayListNode*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (allocated) {
         allocated->item = 0;
         allocated->next = 0;

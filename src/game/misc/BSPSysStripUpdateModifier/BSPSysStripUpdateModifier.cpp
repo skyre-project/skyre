@@ -11,13 +11,10 @@
 #include "types/NiStream.h"
 #include "types/NiObject.h"
 #include <stddef.h>
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a72fa8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope {
     int* p;
@@ -59,9 +56,7 @@ void* BSPSysStripUpdateModifier::CreateClone(char* ctx /* src: GUESS (low) */) {
     int* tagSlot = (int*)(tlsBase + 0x768);  // this: GUESS (low)
     TagScope tagGuard(tagSlot);  // this: GUESS (low) // sets a TLS tag for the call, restored on scope exit
     BSPSysStripUpdateModifier* result;  // this: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysStripUpdateModifier* mem = (BSPSysStripUpdateModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // this: GUESS (medium)
+    BSPSysStripUpdateModifier* mem = (BSPSysStripUpdateModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
     result = mem;
     if (mem) {
         mem->Construct_140fa12b0();
@@ -163,9 +158,7 @@ BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::CreateObject() {
     unsigned* tagSlot = &tlsp[idx]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope_141002aa0 tag(tagSlot, 0x3D);  // src: GUESS (medium) (RAII tag scope)
     BSPSysStripUpdateModifier* result;  // src: GUESS (medium) (returned object)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysModifier* mem = (NiPSysModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (raw allocation)
+    NiPSysModifier* mem = (NiPSysModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (raw allocation)
     result = (BSPSysStripUpdateModifier*)mem;
     if (mem) {
         mem->Construct_140fa12b0();

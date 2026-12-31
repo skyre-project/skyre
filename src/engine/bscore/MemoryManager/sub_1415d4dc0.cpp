@@ -54,7 +54,6 @@ struct RefObj {
 extern "C" char* vector_void_ptr_EmplaceReallocate(void*, char* where, unsigned long long* val);  // 140121b60
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
@@ -67,8 +66,6 @@ extern "C" long long stbi_load_main(long long ctx, int* outW, int* outH, int* ou
 extern "C" void* vtbl_1418ef390;
 extern "C" void* vtbl_141a9aed0;
 extern "C" void* DAT_143275ae0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369add0;
 extern "C" char* DAT_14369add8;
 extern "C" BSScaleformManager* DAT_14369b060;
@@ -135,10 +132,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
         isRgb = true;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate((void*)pixels, false);
+    MemoryManager::Instance().Deallocate((void*)pixels, false);
 
     if (isRgb) {
         long long texRef = 0;  // src: GUESS (medium)
@@ -189,10 +183,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
             info.w = image->width;
             info.h = image->height;
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            Struct_1415d5c60* raw = (Struct_1415d5c60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+            Struct_1415d5c60* raw = (Struct_1415d5c60*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
             if (raw) {
                 entry = (Struct_1415d4dc0_entry*)sub_1415d5c60((long long*)raw, path, &info.w);  // src: GUESS (low)
             }

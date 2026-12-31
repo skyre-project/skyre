@@ -81,9 +81,6 @@ static_assert(sizeof(Struct_140f55f10_unk00_el) == 0x28, "Struct_140f55f10_unk00
 }
 
 namespace {
-}
-
-namespace {
 // Struct_140f59250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f59250_unk00 {
     unsigned char _pad_0[0x10];
@@ -326,10 +323,7 @@ typedef long long (*sub_140eb1100_fn)(void*);
 extern "C" void* crt_NiMalloc(unsigned long long);  // 140eac790
 extern "C" void crt_NiFree(void*);  // 140eaca30
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -452,10 +446,7 @@ struct TargetObj {
     char pad90[0x28];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -606,9 +597,7 @@ struct Elem20 {
     ~Elem20() { NiControllerSequence_ReleaseMembers((void**)this); }
 
     static void* operator new[](size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p, size_t size) noexcept {
         ((void (*)(void* ptr, size_t size))operator_delete_array_sized)(p, size);
@@ -622,9 +611,7 @@ struct Elem28 {
     ~Elem28() { NiControllerSequence_IDTag_dtor((char*)this); }
 
     static void* operator new[](size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p, size_t size) noexcept {
         ((void (*)(void* ptr, size_t size))operator_delete_array_sized)(p, size);
@@ -1893,9 +1880,7 @@ NiControllerSequence* NiControllerSequence::CreateObject() {
     SKD_FN(140f55160);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local base)
     TagScope g((unsigned*)&tls->memContext, 0x3F);  // temporarily set the TLS tag for the allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiControllerSequence* sequence = (NiControllerSequence*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium) (raw block for NiControllerSequence)
+    NiControllerSequence* sequence = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) (raw block for NiControllerSequence)
     if (sequence)
         sequence = sequence->Construct_140f593e0();  // src: GUESS (low)
     return sequence;  // src: GUESS (low)
@@ -2163,9 +2148,7 @@ void NiControllerSequence::CompactArray() {
     if (highWordA) bytes20 = ~0ULL;
     size_t total20 = bytes20 + 8;
     if (total20 < bytes20) total20 = ~0ULL;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    uint64_t* raw20 = (uint64_t*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, total20, 0, false);
+    uint64_t* raw20 = (uint64_t*)MemoryManager::Instance().Allocate(total20, 0, false);
     Elem20* newArr20;
     if (raw20) {
         *raw20 = liveCount;
@@ -2180,9 +2163,7 @@ void NiControllerSequence::CompactArray() {
     if (highWordB) bytes28 = ~0ULL;
     size_t total28 = bytes28 + 8;
     if (total28 < bytes28) total28 = ~0ULL;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    uint64_t* raw28 = (uint64_t*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, total28, 0, false);
+    uint64_t* raw28 = (uint64_t*)MemoryManager::Instance().Allocate(total28, 0, false);
     Elem28* newArr28;
     if (raw28) {
         *raw28 = liveCount;

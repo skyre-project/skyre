@@ -63,8 +63,6 @@ static_assert(sizeof(Struct_1401fc460_inner) == 0x30, "Struct_1401fc460_inner la
 extern "C" void EmptyFunction_fdc30(void*, void*);  // 1401fdc30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void sub_1401fd7f0(void* p);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long sub_1401fc460(Struct_1401fc460_self* self /* src: GUESS (high) */, unsigned char freeArray /* src: GUESS (medium) */) {
     u64 returnValue = freeArray;  // src: GUESS (low)
@@ -111,9 +109,7 @@ extern "C" unsigned long long sub_1401fc460(Struct_1401fc460_self* self /* src: 
         }
         if ((unsigned char)returnValue) {
             Opaque_1401fc460_entryTable* outer = (Opaque_1401fc460_entryTable*)self->entryTable;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(outer, 0);
+            MemoryManager::Instance().Deallocate(outer, 0);
             self->capacity = 0;
             self->entryTable = 0;
             entryCount = 0;

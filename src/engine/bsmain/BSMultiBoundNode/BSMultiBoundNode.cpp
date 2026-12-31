@@ -57,13 +57,10 @@ struct Struct_140ff2f50_sibling {
 static_assert(sizeof(Struct_140ff2f50_sibling) == 0xF4, "Struct_140ff2f50_sibling layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141a6fce0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSNiNode_CopyMembers();  // 141005030
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream_140ff2a90;
@@ -89,8 +86,7 @@ namespace {
 struct Node {
     char d[0x138];
     static void* operator new(size_t n) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     Node() {
@@ -107,9 +103,7 @@ struct Node {
 NiObject* BSMultiBoundNode::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(140ff2880);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMultiBoundNode* clone = (BSMultiBoundNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, 0);  // src: GUESS (medium)
+    BSMultiBoundNode* clone = (BSMultiBoundNode*)MemoryManager::Instance().Allocate(0x138, 0, 0);  // src: GUESS (medium)
     if (clone) {
         clone->Construct_141005040();  // src: GUESS (low)
         *(void**)clone = BSMultiBoundNode_vftable;
@@ -447,9 +441,7 @@ BSMultiBoundNode* BSMultiBoundNode::DeletingDtor(unsigned int deleteFlags /* src
 // static
 BSMultiBoundNode* BSMultiBoundNode::CreateObject() {
     SKD_FN(140ff2c00);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** r = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x138, 0, 0);
+    void** r = (void**)MemoryManager::Instance().Allocate(0x138, 0, 0);
     if (r) {
         BSNiNode_ctor_05040((BSNiNode*)r);
         r[0] = BSMultiBoundNode_vftable;

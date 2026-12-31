@@ -23,10 +23,7 @@ struct Struct_140f77e20_clone {
 static_assert(sizeof(Struct_140f77e20_clone) == 0x34, "Struct_140f77e20_clone layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57880[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiBSplineInterpolator_CopyMembers(char* self, char* a2, void* kCloning);  // 140f97450
 extern "C" void* NiBSplineInterpolator_ctor(void* self, void* a2, void* a3);  // 140f97aa0
 namespace {
@@ -49,9 +46,7 @@ struct NiBSplineColorInterpolator_140f77e20 {
     uint32_t pad44;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -235,9 +230,7 @@ NiBSplineColorInterpolator* NiBSplineColorInterpolator::CreateObject() {
     SKD_FN(140f780d0);
     try {
         TagScope_140f780d0 scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBSplineColorInterpolator* interp = (NiBSplineColorInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (high) (allocation result is the new object)
+        NiBSplineColorInterpolator* interp = (NiBSplineColorInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high) (allocation result is the new object)
         if (interp) {
             interp->Construct_140f97aa0(0, 0);  // src: GUESS (low)
             (*(void**)interp) = NiBSplineColorInterpolator_vftable;

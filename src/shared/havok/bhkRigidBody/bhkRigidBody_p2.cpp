@@ -192,7 +192,6 @@ __forceinline bool bit(unsigned v, int n) { return ((unsigned char)(v >> n) & 1)
 }
 struct MemoryManager;
 using u64 = uint64_t;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" hkpRigidBodyCinfo* hkpRigidBodyCinfo_ctor(hkpRigidBodyCinfo* self);  // 140b69bd0
 extern "C" void bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 extern "C" void hkpRigidBody_getCinfo(const hkReferencedObject* body, hkpRigidBodyCinfo* cinfo);  // 140b4cbd0
@@ -213,9 +212,7 @@ struct TagScope_141057090 {
 
 struct StateObj : bhkRigidBodyCinfo {
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         return heap->Allocate(sz, 0x10);
     }
     static void operator delete(void*, size_t) noexcept {}
@@ -317,9 +314,7 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
     SKD_FN(141056e80);
     NiCloningProcess* ctx = (NiCloningProcess*)ctx__p;
     TagScope_141056e80 tag;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    bhkRigidBody* mem = (bhkRigidBody*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium) (0x40-byte allocation result)
+    bhkRigidBody* mem = (bhkRigidBody*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) (0x40-byte allocation result)
     unsigned childIdx = 0;  // src: GUESS (high) (loop index over this->constraints children)
     Struct_141056e80_clone* clone;  // src: GUESS (high) (cloned node returned to caller)
     if (mem)
@@ -526,9 +521,7 @@ void bhkRigidBody::KillCinfo(char releaseBuffer /* src: GUESS (medium) */) {
             }
             obj->properties.data = nullptr;
             obj->properties.capacityAndFlags = 0x80000000u;  // mark buffer as released
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((unsigned long long)obj);
             this->serializable = nullptr;
         }

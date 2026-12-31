@@ -32,8 +32,6 @@ struct Struct_1408a9550_newCtrl {
 };
 static_assert(sizeof(Struct_1408a9550_newCtrl) == 0xC, "Struct_1408a9550_newCtrl layout");
 }
-namespace {
-}
 // Opaque_1408a9550_rngState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a9550_rngState;
 namespace {
@@ -50,7 +48,6 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void NiPointerAssign_d9500(long long* p, void* ctrl);  // 1408d9500
 extern "C" CombatPathT* CombatPathUtilities_CreatePath_eca50(char* a1, float* a2, float f, unsigned a4);  // 1408eca50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_1417ff7c4;
 extern "C" char vtbl_1417fffb8[];
@@ -63,8 +60,6 @@ extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
 extern "C" volatile long DAT_14331c620;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
@@ -103,9 +98,7 @@ struct DiveBombCtrl : NiRefBase {
     unsigned h;
     int pad2;
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline DiveBombCtrl(unsigned handle) : NiRefBase() {

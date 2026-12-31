@@ -15,23 +15,18 @@ struct Struct_141612bb0_owner {
 };
 static_assert(sizeof(Struct_141612bb0_owner) == 0x70, "Struct_141612bb0_owner layout");
 }
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct UI_element;
 struct UI_listEntry;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" UI_listEntry* UI_listEntry_ctor(void* obj, UI_element* parent, void* content);  // 141624e90
 extern "C" long long Vector_InsertReallocate(const void** vec, const void* pos, void* item);  // 140140d70
 
 extern "C" long long sub_141612bb0(Struct_141612bb0_owner* owner /* src: GUESS (medium) */, Opaque_141612bb0_arg* arg /* src: GUESS (low) */) {
     try {
         // One-time init of the memory manager; state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // src: GUESS (medium)
+        void* obj = MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium)
         void* created;  // src: GUESS (medium)
         if (obj)
             created = UI_listEntry_ctor(obj, (UI_element*)owner, arg);

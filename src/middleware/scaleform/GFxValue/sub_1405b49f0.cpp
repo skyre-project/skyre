@@ -23,8 +23,6 @@ extern "C" void* DAT_1432111a8;
 extern "C" void* DAT_1432111b0;
 extern "C" char* DAT_1432111c0;
 extern "C" unsigned int DAT_1432111b8;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418f49d0[];
 
@@ -51,9 +49,7 @@ extern "C" long long sub_1405b49f0(char* src /* src: GUESS (medium) */) {
                                     "ShowDetailsPageError", (char*)&rec, 1,
                                     (g_ModManagerMenu_Call_int_2 & 0x8F) == 8);
     if (textData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)textData, 0);
+        MemoryManager::Instance().Deallocate((void*)textData, 0);
     }
     valueType = rec.b;
     long long result = valueType >> 6;

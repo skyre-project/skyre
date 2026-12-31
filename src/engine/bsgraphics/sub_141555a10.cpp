@@ -60,10 +60,7 @@ struct Struct_141555a10_pools_el {
 struct MemoryManager;
 struct Opaque_141555a10_lastSlot;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_143436660[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 
 namespace {
@@ -83,12 +80,8 @@ extern "C" void* sub_141555a10() {
     void** pools = (void**)g_BSRenderPass_DrainPendingRenderPtrs_data;  // src: GUESS (medium)
     u64 passes = 2;  // src: GUESS (medium)
     do {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((Struct_g_BSRenderPass_DrainPendingRenderPtrs_data*)pools)->unk08 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x7fff80ull, 0, false);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        *pools = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x47ffb8ull, 0, false);
+        ((Struct_g_BSRenderPass_DrainPendingRenderPtrs_data*)pools)->unk08 = MemoryManager::Instance().Allocate(0x7fff80ull, 0, false);
+        *pools = MemoryManager::Instance().Allocate(0x47ffb8ull, 0, false);
         unsigned long long entryOff = 0, nextPtr = 0x48, remaining = 0xfffe;  // src: GUESS (medium)
         do {
             ((Struct_141555a10_pools*)((char*)(*pools) + entryOff))->next = (char*)*pools + nextPtr;

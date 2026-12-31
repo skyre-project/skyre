@@ -34,7 +34,6 @@ extern "C" long long BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" void sub_1407481c0(char* a);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* p, long off, void* from, void* to, int is_ref);  // 1415a97da
 
@@ -43,8 +42,6 @@ extern "C" char desc_1420df628[];
 extern "C" void* DAT_1431a42f8;
 extern "C" char* DAT_143230778;
 extern "C" const char* DAT_1420abed0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -63,10 +60,7 @@ struct ListNode {
     char* item;
     ListNode* next;
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ListNode(char* it) : item(it), next(nullptr) {}
@@ -90,10 +84,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), len(0) {}
     __forceinline ~BSString() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate((void*)data, false);
+            MemoryManager::Instance().Deallocate((void*)data, false);
         }
     }
 };

@@ -25,23 +25,18 @@ struct Struct_1405ef120_self {
 static_assert(sizeof(Struct_1405ef120_self) == 0x30, "Struct_1405ef120_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void sub_1405ef120(Struct_1405ef120_self* self /* src: GUESS (medium) */, Opaque_1405ef120_node* node /* src: GUESS (medium) */) {
     if (!node)
         return;
     if (self->allocated) {
         // one-time init of the memory manager before allocating a link record
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_1405ef120_allocated* link;  // src: GUESS (medium)
-        Struct_1405ef120_allocated* allocated = (Struct_1405ef120_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+        Struct_1405ef120_allocated* allocated = (Struct_1405ef120_allocated*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         link = allocated;
         if (allocated) {
             // link record: [0] = previous head, [1] = previous spill chain

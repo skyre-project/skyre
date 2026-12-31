@@ -29,15 +29,12 @@ struct BSStr;
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void GetContentIdPath(void* self, void* out);  // 140588950
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0: memmove_s
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240: memcpy_s
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0: FindNamedEntry
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 extern "C" char DAT_141b58020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArgGuard {
@@ -64,9 +61,7 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
 
     // Grow the buffer when the requested length exceeds current capacity
     if ((uint16_t)copyLen > bufCap) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, copyLen, 0, false);
+        newBuf = (char*)MemoryManager::Instance().Allocate(copyLen, 0, false);
         str->buffer = newBuf;
         bufCap = (newBuf != nullptr) ? 1 : 0;
         str->bufCapacity = bufCap;
@@ -97,9 +92,7 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
         }
         // Free the previous buffer if it was replaced
         if (oldBuf != newBuf && oldBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+            MemoryManager::Instance().Deallocate(oldBuf, false);
         }
     }
 

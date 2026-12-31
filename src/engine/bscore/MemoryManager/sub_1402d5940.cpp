@@ -20,10 +20,7 @@ extern "C" {
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // MemoryManager::GetThreadScrapHeap
 void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 __declspec(dllimport) int* __cdecl _errno(void);
 __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 }
@@ -36,8 +33,7 @@ extern "C" void sub_1402d5940(Table* self) {
         _ReadWriteBarrier();
         newCapacity = 8;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (u64)newCapacity * 16, 0, 0);  // src: GUESS (high)
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate((u64)newCapacity * 16, 0, 0);  // src: GUESS (high)
     self->entries = newEntries;
     self->capacity = newCapacity;
     self->freeCount = newCapacity;
@@ -110,6 +106,5 @@ extern "C" void sub_1402d5940(Table* self) {
         }
         ++srcEntry;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldEntries, 0);
+    MemoryManager::Instance().Deallocate(oldEntries, 0);
 }

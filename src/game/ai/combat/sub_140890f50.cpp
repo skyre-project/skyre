@@ -25,9 +25,6 @@ extern "C" void CombatPathBuilderStandard_ctor(void* self, void* ref, void* arsp
 struct CombatPathBuilderOpen;
 struct MemoryManager;
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* ref, void* a2);  // 1408e1620
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195b1b0[];
 extern "C" char DAT_14195b738[];
 
@@ -48,9 +45,7 @@ extern "C" CombatPathBuilderT* sub_140890f50(CombatPathingRequestGeneric* owner 
     CombatPathingRequestGeneric* refB = 0;  // src: GUESS (low) (local ref, released on failure path)
     void* builder;  // src: GUESS (medium) (allocated builder object)
     if ((*(unsigned char*)&owner->flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);
+        builder = MemoryManager::Instance().Allocate(0x1A0, 0, 0);
         result = (CombatPathBuilder*)builder;
         if (builder) {
             refB = owner;
@@ -74,9 +69,7 @@ extern "C" CombatPathBuilderT* sub_140890f50(CombatPathingRequestGeneric* owner 
             ((void (*)(void*, int))(*(const CombatPathingRequestGeneric_vtbl**)refB)->__vecDelDtor)(refB, 1);
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);
+        builder = MemoryManager::Instance().Allocate(0xD8, 0, 0);
         result = (CombatPathBuilder*)builder;
         if (builder) {
             refSlot1 = owner;

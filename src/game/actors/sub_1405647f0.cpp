@@ -30,9 +30,7 @@ extern "C" void BSFixedString_Release(void* e) throw(...);  // 140eb1100
 namespace {
 // the process allocator; its one-time setup runs first while the state word is not yet 2
 inline MemoryManager& Instance_1405647f0() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
+    return MemoryManager::Instance();
 }
 }
 

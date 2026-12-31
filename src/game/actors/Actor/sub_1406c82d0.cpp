@@ -52,11 +52,9 @@ extern "C" InventoryEntryData* AIProcess_GetBothHands(AIProcess* self);  // 1407
 extern "C" NiAVObject* AIProcess_GetQuiverBone_21520(AIProcess* self, void* p);  // 140721520
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_143242650;
 extern "C" void* DAT_1431df300;
 extern "C" int DAT_14207a958;
-extern "C" int DAT_14369ac98;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_1406c82d0(Actor* shooter /* src: GUESS (low) */, void** searchState /* src: GUESS (low) */) {
@@ -107,9 +105,7 @@ extern "C" char sub_1406c82d0(Actor* shooter /* src: GUESS (low) */, void** sear
                                         attachNode = handler->GetObjectByName(fixedName);
                                         BSFixedString_Release(&shooter);
                                         if (formatted) {
-                                            if (MemoryManager_Instance_uiinitFence != 2)
-                                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                            MemoryManager_Instance_cbuffer.Deallocate((void*)formatted, false);
+                                            MemoryManager::Instance().Deallocate((void*)formatted, false);
                                         }
                                     }
                                     if (attachNode)

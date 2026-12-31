@@ -536,8 +536,7 @@ struct StrGuard {
 };
 
 __forceinline void* Alloc(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 }
 struct Node;
@@ -1518,9 +1517,7 @@ void BSAudioManager::SetCacheEnabled(bool enable /* src: GUESS (high) */) {
             node->next->unk08 = node->prev;
             node->prev = 0;
             node->next = 0;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(node, 0);
+            MemoryManager::Instance().Deallocate(node, 0);
             node = (Struct_140cccfc0_node*)next;
             BSXAudio2Audio* callbackObj = (BSXAudio2Audio*)(*(void**)&tPlatformInstanceS);  // src: GUESS (low)
             callbackObj->ReleaseGameSound(payload);
@@ -2268,9 +2265,7 @@ unsigned long BSAudioManager::ClearCache() {
             node->nextNode->unk08 = (char*)node->prevNode;
             node->prevNode = nullptr;
             node->nextNode = nullptr;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(node, false);
+            MemoryManager::Instance().Deallocate(node, false);
             node = (Struct_140cd0ad0_node*)nextNode;
             BSXAudio2Audio* obj = (BSXAudio2Audio*)(*(void**)&tPlatformInstanceS);  // src: GUESS (low)
             obj->ReleaseGameSound(nodeData);

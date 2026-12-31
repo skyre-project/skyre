@@ -33,13 +33,10 @@ struct Struct_140fac190_node {
 static_assert(sizeof(Struct_140fac190_node) == 0x18, "Struct_140fac190_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a62ab0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self /* src: GUESS (medium) */);  // 140fc12a0
 namespace {
 struct TagScope {
@@ -62,9 +59,7 @@ struct NiPSysDragFieldModifier_140fab6f0 {
     float f5c;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -509,9 +504,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
     SKD_FN(140fab9d0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);
     TagScope_140fab9d0 g((unsigned*)&tls->memContext, 0x42);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysDragFieldModifier* p = (NiPSysDragFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ULL, 0u, false);
+    NiPSysDragFieldModifier* p = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);
     Struct_140fab9d0_v3* modifier;
     if (p) {
         p->Construct_140fc12a0();
@@ -535,9 +528,7 @@ float* NiPSysDragFieldModifier::Create() {
     char* tls = (char*)((void**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium)
     // RAII: sets the per-thread tag at +0x768 and restores the old value on every return path
     TagScope_140fac590 tag(tls + 0x768, 0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysDragFieldModifier* obj = (NiPSysDragFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60u, 0, false);  // src: GUESS (medium)
+    NiPSysDragFieldModifier* obj = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60u, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fc12a0();
         (*(void**)obj) = NiPSysDragFieldModifier_vftable;

@@ -498,9 +498,7 @@ void TESPackage::SetPackageIdles(BaseFormComponent* child /* src: GUESS (low) */
     if (child) {
         if (!idle) {
             // Lazily construct the collection on first use.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BGSIdleCollection* mem = (BGSIdleCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+            BGSIdleCollection* mem = (BGSIdleCollection*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (mem)
                 idle = mem->Ctor();
             else
@@ -522,9 +520,7 @@ TESPackageData* TESPackage::GetOrCreateUseWeaponPackageData() {
     SKD_FN(140499ac0);
     TESPackageData* pkgData = this->data;  // src: GUESS (medium)
     if (!pkgData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        pkgData = (TESPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (low)
+        pkgData = (TESPackageData*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low)
         if (pkgData)
             pkgData = (TESPackageData*)TESUseWeaponPackageData_ctor((char*)pkgData);  // src: GUESS (low)
         this->data = pkgData;  // cache the new data object on the package
@@ -539,9 +535,7 @@ TESPackageData* TESPackage::GetOrCreateData_140499b30() {
     try {
         TESPackageData* pkgData = this->data;  // src: GUESS (medium)
         if (!pkgData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            pkgData = (TESPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+            pkgData = (TESPackageData*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
             if (pkgData)
                 pkgData = TESPatrolPackageData_ctor_a1070(pkgData);  // src: GUESS (low)
             this->data = pkgData;
@@ -560,9 +554,7 @@ TESPackageData* TESPackage::GetOrCreateData_140499ba0() {
     try {
         data = this->data;
         if (!data) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            data = (TESPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+            data = (TESPackageData*)MemoryManager::Instance().Allocate(0x18, 0, false);
             if (data)
                 data = (TESPackageData*)TESEscortPackageData_ctor_a0940((char*)data);
             this->data = data;
@@ -1364,9 +1356,7 @@ TESDialoguePackageData* TESPackage::SetDialogueTopic(char* value /* src: GUESS (
         if (packType == 0xF || packType == 0x1C) {
             slot = (Struct_140498510_slot*)this->data;
             if (!slot) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                slot = (Struct_140498510_slot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+                slot = (Struct_140498510_slot*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
                 if (slot)
                     slot = (Struct_140498510_slot*)TESDialoguePackageData_ctor_9fff0((char*)slot);  // src: GUESS (low)
                 *(char**)&this->data = (char*)slot;
@@ -1389,9 +1379,7 @@ TESDialoguePackageData* TESPackage::SetDialogueNoHeadTrack(char value /* src: GU
     if (packType == 0xF || packType == 0x1C) {
         subObject = (TESDialoguePackageData*)this->data;
         if (!subObject) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            subObject = (TESDialoguePackageData*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
+            subObject = (TESDialoguePackageData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
             if (subObject)
                 subObject = (TESDialoguePackageData*)((char* (*)(char* obj /* src: GUESS (low) */))TESDialoguePackageData_ctor_9fff0)((char*)subObject);  // src: GUESS (low)
             this->data = subObject;
@@ -1411,9 +1399,7 @@ TESDialoguePackageData* TESPackage::SetDialogueFOV(float value /* src: GUESS (me
         dataObj = (Struct_140498630_dataObj*)this->data;
         if (!dataObj) {
             // one-time init of the allocator guard before first use
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            dataObj = (Struct_140498630_dataObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+            dataObj = (Struct_140498630_dataObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
             if (dataObj)
                 dataObj = (Struct_140498630_dataObj*)TESDialoguePackageData_ctor_9fff0((char*)dataObj);  // src: GUESS (low)
             this->data = (TESPackageData*)dataObj;
@@ -1433,9 +1419,7 @@ TESDialoguePackageData* TESPackage::SetOrAllocSubDataFlag(char value /* src: GUE
         subObj = (Struct_1404986c0_subObj*)this->data;
         if (!subObj) {
             // one-time init of the allocator singleton before first use
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            subObj = (Struct_1404986c0_subObj*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (low)
+            subObj = (Struct_1404986c0_subObj*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
             if (subObj)
                 subObj = (Struct_1404986c0_subObj*)TESDialoguePackageData_ctor_9fff0((char*)subObj);  // src: GUESS (low)
             this->data = (TESPackageData*)subObj;
@@ -1455,9 +1439,7 @@ TESDialoguePackageData* TESPackage::GetOrCreatePackDataBlock(char flag /* src: G
             block = (long long)this->data;  // src: GUESS (medium) (existing pack data block, if any)
             if (!block) {
                 // allocate the 0x30-byte sub-object on first use
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                block = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+                block = (__int64)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
                 if (block)
                     block = (__int64)TESDialoguePackageData_ctor_9fff0((char*)block);  // src: GUESS (low)
                 *(__int64*)&this->data = block;

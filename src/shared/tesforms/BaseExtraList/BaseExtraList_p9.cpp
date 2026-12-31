@@ -583,9 +583,8 @@ void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (
     if (value != nullptr) {
         ExtraRoomRefData* node = (ExtraRoomRefData*)this->GetExtraByType(0x77);  // src: GUESS (medium) type-0x77 extra node
         if (node == 0 || node->data == nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* volatile spillSlot;  // src: GUESS (low) keeps the allocation live across the calls
-            Struct_14016bbf0_payload* payload = (Struct_14016bbf0_payload*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low)
+            Struct_14016bbf0_payload* payload = (Struct_14016bbf0_payload*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
             spillSlot = payload;
             unsigned int* attached = 0;  // src: GUESS (low)
             if (payload != 0) {

@@ -39,7 +39,6 @@ extern "C" void TESModel_QueueChildData(char* self, QueuedReference* ref, unsign
 extern "C" char* BGSQueuedGrassModelHandles_ctor(char* self, unsigned char aePriority, void* apParent);  // 140206560
 extern "C" void BGSQueuedGrassModelHandles_AddRequest(char* owner, void* ref, void* desc);  // 1402065d0
 extern "C" char* TESLandTexture_GetGrassList(char* a);  // 1402b6f90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -47,8 +46,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 namespace {
 struct Node {
@@ -116,9 +113,7 @@ struct JobObj {
     char pad[0x7C];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

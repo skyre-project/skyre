@@ -18,8 +18,7 @@ extern "C" void sub_1404b6580(clib::BSTScatterTableBody* self) {
     E* oldTable = (E*)self->entries;  // src: GUESS (high) entry table at +0x20
     unsigned newCapacity = (unsigned)oldCapacity * 2;  // src: GUESS (high) doubled capacity
     if (oldCapacity == 0) newCapacity = 8;  // minimum table size
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    E* newTable = (E*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCapacity * 0x18, 0, false);  // src: GUESS (high) MemoryManager::GetThreadScrapHeap allocation
+    E* newTable = (E*)MemoryManager::Instance().Allocate((unsigned long long)newCapacity * 0x18, 0, false);  // src: GUESS (high) MemoryManager::GetThreadScrapHeap allocation
     self->entries = newTable;
     self->capacity = newCapacity;
     self->free = newCapacity;
@@ -92,7 +91,6 @@ extern "C" void sub_1404b6580(clib::BSTScatterTableBody* self) {
             }
             ++src;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);  // MemoryManager::Deallocate of old table
+        MemoryManager::Instance().Deallocate(oldTable, false);  // MemoryManager::Deallocate of old table
     }
 }

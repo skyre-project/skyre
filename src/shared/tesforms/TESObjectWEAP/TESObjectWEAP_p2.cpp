@@ -421,9 +421,6 @@ char* at_off(char* base, unsigned long off) {
 }
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* TESObjectWEAP_ctor_8d970(void* p);  // 14028d970
 namespace {
 struct TagGuard {
@@ -653,9 +650,7 @@ void* TESObjectWEAP::GetOrCreateScopeArt(Opaque_14028c040_payload* payload /* sr
             unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
             int* tlsTag = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
             TagGuard guard(tlsTag);  // src: GUESS (low)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_14028c040_obj* obj = (Opaque_14028c040_obj*)(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false));  // src: GUESS (medium)
+            Opaque_14028c040_obj* obj = (Opaque_14028c040_obj*)(MemoryManager::Instance().Allocate(0x30, 0, false));  // src: GUESS (medium)
             if (obj)
                 obj = (Opaque_14028c040_obj*)(TESObjectWEAP_ctor_8d970(obj));
             this->scopeArt = obj;

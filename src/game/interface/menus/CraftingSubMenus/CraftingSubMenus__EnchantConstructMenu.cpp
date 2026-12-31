@@ -289,12 +289,9 @@ extern "C" BSExtraData* BaseExtraList_AddExtraData(char* self, char* node);  // 
 extern "C" BaseExtraList* ExtraDataList_ctor(char* self);  // 140157420
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
 extern "C" void ItemChange_AddExtraDataHead(char* self, void** newNode, bool mergeExisting);  // 140228290
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" char DAT_1417ea638[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct LockGuard {
     char* lk;
@@ -733,9 +730,7 @@ void CraftingSubMenus__EnchantConstructMenu::RenameItem_Impl(char* node__p /* sr
         // No owner given: find the first record on the node chain, or create one and attach it.
         void*** chain /* src: GUESS (medium) */ = (void***)node->extraLists;
         if (!chain || (target = (Struct_140926150_target*)*chain) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_140926150_mem* mem /* src: GUESS (medium) */ = (Opaque_140926150_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+            Opaque_140926150_mem* mem /* src: GUESS (medium) */ = (Opaque_140926150_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);
             if (mem)
                 target = (Struct_140926150_target*)ExtraDataList_ctor((char*)mem);
             else
@@ -746,10 +741,8 @@ void CraftingSubMenus__EnchantConstructMenu::RenameItem_Impl(char* node__p /* sr
     textData = ExtraDataList_GetTextData(target);
     if (!textData) {
         // Not found on the list: allocate a new display-data record and register it under the lock.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ExtraTextDisplayData* newData /* src: GUESS (medium) */ =
-            (ExtraTextDisplayData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+            (ExtraTextDisplayData*)MemoryManager::Instance().Allocate(0x38, 0, 0);
         textData = newData;
         if (newData) {
             newData->next = 0;
@@ -1042,9 +1035,7 @@ long long CraftingSubMenus__EnchantConstructMenu::DisenchantSelectedItem() {
                 ((void (*)(CraftingSubMenus__EnchantConstructMenu* a, unsigned b))CraftingSubMenus_EnchantConstructMenu_SetItemPreview)(this, 0);
                 char resolve = (((*(unsigned char*)&this->craftingMenu.type) & 0x8f) == 8) ? 1 : 0;  // src: GUESS (medium) resolve flag from 0x40 bits
                 ((unsigned char (*)(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve))GFxValue_ObjectInterface_Invoke)(this->craftingMenu.objectInterface, (char*)this->craftingMenu.value, 0, str_UpdateItemDisplay, 0, 0, resolve);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MessageBoxData* newRec = (MessageBoxData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) allocated UI record
+                MessageBoxData* newRec = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) allocated UI record
                 scratch = newRec;
                 if (newRec)
                     uiRecord = newRec->Construct_1405821b0();

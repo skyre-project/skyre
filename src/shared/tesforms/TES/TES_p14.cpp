@@ -119,9 +119,6 @@ struct Struct_1401a7660_node {
 };
 static_assert(sizeof(Struct_1401a7660_node) == 0x10, "Struct_1401a7660_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* buf, unsigned int n, unsigned int m);  // 140637e70
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int id);  // 1401e5860
 extern "C" char desc_1420db9f8[];
@@ -494,20 +491,14 @@ void TES::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     if (count != 0) {
         unsigned int k = count;
         do {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            Struct_1401a7660_node* rec = (Struct_1401a7660_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            Struct_1401a7660_node* rec = (Struct_1401a7660_node*)MemoryManager::Instance().Allocate(0x10, 0, 0);
             unsigned int id = 0;
             stream->ReadTag3((int*)&id);
             void* form = TESForm_GetFormByNumericID(id);
             rec->actorBase = (unsigned long long)__RTDynamicCast(form, 0, desc_1420db9f8, desc_1420de3d0, 0);
             BGSLoadGameBuffer_LoadDataEndian(stream, &rec->deadCount, 2, 2);
             if (this->deadCount.item != nullptr) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                Struct_1401a7660_node* node = (Struct_1401a7660_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                Struct_1401a7660_node* node = (Struct_1401a7660_node*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                 unsigned long long* pnode = (unsigned long long*)head;
                 if (node != nullptr) {
                     node->actorBase = (unsigned long long)this->deadCount.item;

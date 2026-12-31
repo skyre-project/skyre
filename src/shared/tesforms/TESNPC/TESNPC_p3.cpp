@@ -1024,9 +1024,7 @@ void TESNPC::AddRelationship(BGSRelationship* item /* src: GUESS (medium) */) {
     unsigned i = 0;  // src: GUESS (medium)
     if (!arr) {
         // Lazily create the array on first use.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        arr = (clib::BSTArray<void>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        arr = (clib::BSTArray<void>*)MemoryManager::Instance().Allocate(0x18, 0, false);
         if (arr) {
             BSTArrayHeapAllocator_ctor((char*)arr);
             BSTArrayBase_ctor((char*)&arr->size);
@@ -1150,10 +1148,8 @@ void* TESNPC::SetFaceMorphValue(int index /* src: GUESS (medium) */, float value
     Struct_1403bf230_table* table = (Struct_1403bf230_table*)this->faceData;  // src: GUESS (medium) float table at +0x258
     long long idx = index;  // src: GUESS (low) widened index
     if ((char*)table == g_TESNPC_data_2) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::GetThreadScrapHeap: allocate 0x5C bytes
-        table = (Struct_1403bf230_table*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5c, 0, 0);  // src: GUESS (low)
+        table = (Struct_1403bf230_table*)MemoryManager::Instance().Allocate(0x5c, 0, 0);  // src: GUESS (low)
         if (table) {
             // fill with FLT_MAX (0x7F7FFFFF) as the "unset" marker; tail 0x4C..0x5B is all-ones
             table->morphValues = 0x7F7FFFFF7F7FFFFFULL;
@@ -1190,9 +1186,7 @@ void* TESNPC::SetMorphPreset(int index /* src: GUESS (medium) */, int value /* s
     Struct_1403bf330_record* record = (Struct_1403bf330_record*)this->faceData;  // src: GUESS (medium) (cached 0x5c override record, faceData slot)
     long long slotIndex = index;  // src: GUESS (medium) (sign-extended slot index)
     if ((char*)record == g_TESNPC_data_2) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        record = (Struct_1403bf330_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5C, 0, 0);  // src: GUESS (low)
+        record = (Struct_1403bf330_record*)MemoryManager::Instance().Allocate(0x5C, 0, 0);  // src: GUESS (low)
         if (record) {
             record->morphValues = 0x7F7FFFFF7F7FFFFFULL;
             record->unk08 = 0x7F7FFFFF7F7FFFFFULL;
@@ -1221,9 +1215,7 @@ void** TESNPC::SetHeadRelatedData(BGSColorForm* value /* src: GUESS (low) */) {
     if (slot)
         goto LABEL_8;
     if (value) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        slot = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+        slot = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
         if (slot) {
             slot[0] = 0;
             ((Struct_TESNPC_headRelatedData*)slot)->unk08 = 0;
@@ -1244,10 +1236,8 @@ void* TESNPC::SetHeadRelatedData_1403bf760(BGSTextureSet* value /* src: GUESS (m
     void** node = (void**)this->headRelatedData;  // src: GUESS (medium)
     if (!node) {
         if (value) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // node is allocated from the MemoryManager on first use, then zeroed
-            node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+            node = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
             if (node) {
                 node[0] = 0;
                 ((Struct_TESNPC_headRelatedData*)node)->unk08 = 0;
@@ -1891,13 +1881,11 @@ void TESNPC::CopyHeadPartsFrom(long long srcEntries /* src: GUESS (medium) sourc
     long long newData;  // src: GUESS (medium) freshly allocated array
     if (*arrayData == 0) {
         unsigned long long byteSize = sat8(addCount64);  // src: GUESS (medium) saturated 8*n bytes
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newData = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, 0);
+        newData = (long long)MemoryManager::Instance().Allocate(byteSize, 0, 0);
         *arrayData = newData;
     } else {
         unsigned long long byteSize = sat8(oldCount + (unsigned)addCount);  // src: GUESS (medium) saturated (count+n)*8 bytes
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newData = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, 0);
+        newData = (long long)MemoryManager::Instance().Allocate(byteSize, 0, 0);
         unsigned long long copyIdx = 0;  // src: GUESS (high) copy loop index
         if (*arrayCount != 0) {
             do {
@@ -1907,8 +1895,7 @@ void TESNPC::CopyHeadPartsFrom(long long srcEntries /* src: GUESS (medium) sourc
             } while ((unsigned)copyIdx < *arrayCount);
         }
         long long oldData = *arrayData;  // src: GUESS (high) block to free
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)oldData, 0);
+        MemoryManager::Instance().Deallocate((void*)oldData, 0);
         *arrayData = newData;
     }
 
@@ -2536,9 +2523,7 @@ void TESNPC::CollectInheritedEntries(Struct_14027eb80* resultList /* src: GUESS 
                 Opaque_14027eb80_firstResult* weaponResult = (Opaque_14027eb80_firstResult*)((void* (*)(void*))(*(TESRace_vtbl**)obj)->InitializeData)(obj);
                 if (weaponResult) {
                     if (resultList->item) {
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        void** n = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                        void** n = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);
                         if (n) {
                             *n = resultList->item;
                             n[1] = 0;
@@ -2564,9 +2549,7 @@ void TESNPC::CollectInheritedEntries(Struct_14027eb80* resultList /* src: GUESS 
         raceModelPath = str_Empty_19;
     }
     if (resultList->item) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        void** n = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        void** n = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (n) {
             *n = resultList->item;
             n[1] = 0;
@@ -2649,9 +2632,7 @@ void TESNPC::RebuildNodeListExcludingMatch(int nodeId /* src: GUESS (high) */) {
     Opaque_1403c5eb0_oldPtr* oldPtr = (Opaque_1403c5eb0_oldPtr*)*arrPtr;  // src: GUESS (medium) previous node array
     unsigned char newCount = this->numHeadParts;  // src: GUESS (medium) count after rebuild
     if (oldPtr) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldPtr, false);
+        MemoryManager::Instance().Deallocate(oldPtr, false);
         *arrPtr = 0;
         newCount = 0;
     }

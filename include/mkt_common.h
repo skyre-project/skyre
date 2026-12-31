@@ -1,11 +1,8 @@
 // mkt_common.h -- shared helpers for the Marketplace event-registration family (anon namespace).
 #pragma once
+#include "types/MemoryManager.h"
 #include "slots.h"
 #include <stddef.h>
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void MemoryManager_OneTimeInit(void*, void*);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, size_t, int, int);  // 140cde250
 extern "C" void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void*, void*, void*, void*);  // 14012af60
 extern "C" void SharedPtrControlBlock_Decref(void*);  // 14010bd30
 extern "C" char vtbl_141b58078[];
@@ -41,8 +38,7 @@ __forceinline void* MakeNode(FnObj& f, int evt) {
   int flag = 2;
   int id = evt;
   void* volatile alloc;
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  void* p = MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, 0x58, 0, 0);
+  void* p = MemoryManager::Instance().Allocate(0x58, 0, 0);
   alloc = p;
   return p ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(p, &id, &f, &flag) : 0;
 }

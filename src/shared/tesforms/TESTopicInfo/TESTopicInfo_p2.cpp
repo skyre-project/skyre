@@ -52,8 +52,6 @@ extern "C" int DAT_14209deb8;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431e0a30;
 extern "C" char* DAT_1431e0a38;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
@@ -66,7 +64,6 @@ extern "C" long long TESResponse_InitItem(int* self, long long a2);  // 1403ecb1
 extern "C" void TESTopicInfo_ClearResponseList(void** head);  // 1403f1010
 extern "C" void TESTopicInfo_ClearResponseNodes(char* self);  // 1403f3710
 extern "C" void AppendToLinkedList(void** head, char* node);  // 1403f4700
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 struct TagScope {
@@ -83,9 +80,7 @@ struct TagScope {
 struct ResponseNodeInlined {
     char pad[0x48];
     __forceinline static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     __forceinline static void operator delete(void*, size_t) noexcept {}
     __forceinline ResponseNodeInlined() {

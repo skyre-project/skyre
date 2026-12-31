@@ -88,23 +88,18 @@ static_assert(sizeof(Struct_1405ed270_obj) == 0x40, "Struct_1405ed270_obj layout
 typedef uint64_t u64;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dfd60[];
 extern "C" char desc_1420e7c70[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct FreeGuard {
     void* p;
     ~FreeGuard() noexcept {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -195,9 +190,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
 
     if (reqSize > cap) {
         // grow the string buffer to fit the incoming text
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_141619d30* alloc = (Struct_141619d30*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, reqSize, 0, false);  // src: GUESS (medium)
+        Struct_141619d30* alloc = (Struct_141619d30*)MemoryManager::Instance().Allocate(reqSize, 0, false);  // src: GUESS (medium)
         obj->text = alloc;
         uint32_t newCap32 = alloc ? reqSize : 0;  // src: GUESS (medium)
         uint16_t newCap16 = (newCap32 <= 0xFFFF) ? (uint16_t)newCap32 : 0xFFFF;  // src: GUESS (medium)

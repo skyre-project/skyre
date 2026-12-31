@@ -13,9 +13,6 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int NiFloatKey_LoadBinary(void* self, NiStream* stream);  // 140f6eb80
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiLinFloatKey_ctor(void* p);  // 1402a8af0
@@ -32,9 +29,7 @@ struct Elem8 {
     Elem8() { ((char* (*)(char* self))NiLinFloatKey_ctor)((char*)this); }
     ~Elem8() noexcept { EmptyFunction_a8bb0(this); }
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         operator_delete_array_sized((__int64)p);
@@ -64,9 +59,7 @@ unsigned long long* NiLinFloatKey::CreateFromStream(BSStream* self /* src: GUESS
     u64 allocSize = bytes + 8;  // src: GUESS (medium)
     if (allocSize < bytes)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* raw = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+    unsigned long long* raw = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
     unsigned long long* arr;  // src: GUESS (medium)
     if (raw) {
         *raw = count64;
@@ -116,9 +109,7 @@ unsigned long long* NiLinFloatKey::CreateArray(unsigned int count /* src: GUESS 
     unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium)  // 8-byte count header
     if (allocSize < byteSize)
         allocSize = ~0ULL;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     if (!block)
         return nullptr;
     *block = elemCount;

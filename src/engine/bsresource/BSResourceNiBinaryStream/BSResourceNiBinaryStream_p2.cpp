@@ -39,8 +39,6 @@ extern "C" unsigned char BSResource_ReadBuffer_Contains(void*);  // 140edbb00
 extern "C" unsigned long long BSResource_ReadBuffer_Deallocate(void*);  // 140edba70
 extern "C" void NiBinaryStream_dtor_ae160(void*);  // 140eae160
 extern "C" char vtbl_141a4acd0[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_140f014c0  name: BSResourceNiBinaryStream::dtor  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140f014c0 - BSResourceNiBinaryStream destructor. Flushes the backing
@@ -69,9 +67,7 @@ void BSResourceNiBinaryStream::dtor() {
         char releaseFlag = BSResource_ReadBuffer_Contains(bufObj);  // src: GUESS (medium) nonzero selects pool release
         if (releaseFlag == '\0') {
             Struct_140f02100* bufHandle = this->buffer;  // src: GUESS (medium) handle passed to MM free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(bufHandle, 0);
+            MemoryManager::Instance().Deallocate(bufHandle, 0);
         } else {
             BSResource_ReadBuffer_Deallocate(this->buffer);
         }

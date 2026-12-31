@@ -9,8 +9,6 @@
 #include "types/TESObjectREFR.h"
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418fd208[];
 
 #include <stdint.h>
@@ -25,7 +23,6 @@ struct Struct_1405e7ee0_threadBlock {
 };
 static_assert(sizeof(Struct_1405e7ee0_threadBlock) == 0x76C, "Struct_1405e7ee0_threadBlock layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct TagScope {
@@ -42,9 +39,7 @@ extern "C" WerewolfFeedEffect* sub_1405e7ee0(TESObjectREFR* initArg1 /* src: GUE
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:0x58)
     Struct_1405e7ee0_threadBlock* threadBlock = (Struct_1405e7ee0_threadBlock*)tls[tlsIdx];  // src: GUESS (medium) (this thread's block)
     TagScope tagScope((unsigned*)&threadBlock->memoryContext, 0x5F);  // src: GUESS (medium) (tag restored on exit)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the allocator
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (high) (allocated object)
+    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (high) (allocated object)
     if (effect) {
         effect->Construct(initArg1, initArg2, (void*)initArg3);  // src: GUESS (low)
         *(void**)effect = WerewolfFeedEffect_vftable;  // sets the object's vtable

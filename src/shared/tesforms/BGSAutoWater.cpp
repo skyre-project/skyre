@@ -111,8 +111,6 @@ struct TagScope {
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1418000e0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -121,7 +119,6 @@ extern "C" float DAT_143203f9c;
 extern "C" float DAT_141b5be14;
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" char* TESObjectLAND_GetWorldOffsetForBlock(TESObjectLAND* a1, char* a2, int a3);  // 1402b2960
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSMultiBoundShape_ctor(char* self);  // 140fe4fb0
 extern "C" unsigned sub_140522560(char* self, char* obj);
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -149,8 +146,7 @@ inline float* endOf(Arr& a) { return a.size ? a.data + 4 * (uint64_t)a.size : nu
 
 // new BSMultiBoundAABB: 0x40 bytes, base ctor sub_140fe4fb0, vtable 0x1418000e0
 inline char* allocBox() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    return (char*)MemoryManager::Instance().Allocate(0x40, 0, false);
 }
 }
 namespace {
@@ -250,8 +246,6 @@ struct Struct_140520cb0_pool {
     unsigned char freeChunks[0x8];         // 1810  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140520cb0_pool) == 0x1818, "Struct_140520cb0_pool layout");
-}
-namespace {
 }
 namespace {
 // Struct_140520cb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)

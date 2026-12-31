@@ -40,8 +40,6 @@ extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 typedef unsigned long long u64;
 extern "C" char DAT_141826cd0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0

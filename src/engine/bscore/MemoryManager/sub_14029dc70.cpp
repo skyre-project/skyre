@@ -11,12 +11,9 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSCRC32_CRC_4Bytes(void*, unsigned long long);  // 140ce2570
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct Node {
@@ -40,8 +37,7 @@ extern "C" void* sub_14029dc70(Map* hashMap /* src: GUESS (medium) */) {
     Node* oldEntries = hashMap->entries;  // src: GUESS (medium)
     unsigned newCap = 2 * oldCap;  // src: GUESS (medium)
     if (!oldCap) newCap = 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node* newEntries = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap << 4, 0, 0);  // src: GUESS (medium)
+    Node* newEntries = (Node*)MemoryManager::Instance().Allocate((unsigned long long)newCap << 4, 0, 0);  // src: GUESS (medium)
     hashMap->entries = newEntries;
     hashMap->cap = newCap;
     hashMap->freeCount = newCap;
@@ -117,6 +113,5 @@ extern "C" void* sub_14029dc70(Map* hashMap /* src: GUESS (medium) */) {
         }
         oldIt += 1;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, oldEntries, 0);
+    return MemoryManager_Deallocate_de6a0((char*)&MemoryManager::Instance(), oldEntries, 0);
 }

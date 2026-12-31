@@ -14,14 +14,11 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1420ce981;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_1433017e0;
 extern "C" char DAT_1433016d0[];
 extern "C" int DAT_1433017d4;
 struct MemoryManager;
 extern "C" const char DAT_141b58020[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long size, const char* src);
 extern "C" char DAT_1420ce980;
 extern "C" void* DAT_1433017d8;
@@ -122,16 +119,12 @@ int ArchiveManager::Init(char flag /* src: GUESS (medium) */, const char* buffer
         while (name[++len] != 0) {
         }
         // Lazy-init the memory manager (MemoryManager::OneTimeInit) before the first allocation.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap allocates len+1 bytes for the name copy.
-        ArchiveManager_sMasterArchiveList = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, false);
+        ArchiveManager_sMasterArchiveList = (char*)MemoryManager::Instance().Allocate(len + 1, 0, false);
         strcpy_s(ArchiveManager_sMasterArchiveList, len + 1, name);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // Zero-size allocation, then store an empty string.
-        ArchiveManager_sMasterArchiveList = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0, 0, false);
+        ArchiveManager_sMasterArchiveList = (char*)MemoryManager::Instance().Allocate(0, 0, false);
         *ArchiveManager_sMasterArchiveList = 0;
     }
     // Fall back to the default source string when none is given.
@@ -152,9 +145,7 @@ void ArchiveManager::SetInvalidation(char flag /* src: GUESS (medium) */, const 
         u64 len = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (low) strlen-style counter, starts at -1 so ++ lands on index 0
         while (str[++len] != 0);
         // one-time init of the memory pool before first allocation
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ArchiveManager_sArchiveInvalidationFile = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, false);
+        ArchiveManager_sArchiveInvalidationFile = MemoryManager::Instance().Allocate(len + 1, 0, false);
         strcpy_s((char*)ArchiveManager_sArchiveInvalidationFile, len + 1, str);
     }
 }
@@ -205,8 +196,7 @@ bool ArchiveManager::OpenMasterArchives() {
         ok = true;
         do ++len;
         while (ArchiveManager_sMasterArchiveList[len]);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* pstring /* name src: FO4_PDB */ = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, 0);
+        char* pstring /* name src: FO4_PDB */ = (char*)MemoryManager::Instance().Allocate(len + 1, 0, 0);
         strcpy_s(pstring, len + 1, ArchiveManager_sMasterArchiveList);
         char fileName[0x140];
         crt_sprintf_s_18990(fileName, 0x104, str_SPluginsTxt, ((char*)str_Empty_19));
@@ -273,8 +263,7 @@ bool ArchiveManager::OpenMasterArchives() {
                     ((NiRefObject*)&((Struct_140eb4740_arc*)arc)->unk180)->DeleteThis();
             } while (*tok);
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(list, 0);
+        MemoryManager::Instance().Deallocate(list, 0);
     }
     return ok;
 }

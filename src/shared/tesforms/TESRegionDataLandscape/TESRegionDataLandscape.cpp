@@ -22,11 +22,8 @@ struct Struct_1402507f0_src {
 };
 static_assert(sizeof(Struct_1402507f0_src) == 0x18, "Struct_1402507f0_src layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 extern "C" char DAT_141809760[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -81,9 +78,7 @@ TESRegionDataLandscape* TESRegionDataLandscape::Construct_140250630() {
     SKD_FN(140250630);
     this->Construct();
     (*(const TESRegionDataLandscape_vtbl**)this) = (const TESRegionDataLandscape_vtbl*)TESRegionDataLandscape_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESTexture* alloc = (TESTexture*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (0x10-byte helper object from memory manager)
+    TESTexture* alloc = (TESTexture*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (0x10-byte helper object from memory manager)
     TESTexture* icon = 0;  // src: GUESS (medium) (TESTexture stored at +0x10)
     if (alloc)
         icon = alloc->Construct();
@@ -102,9 +97,7 @@ unsigned long long* TESRegionDataLandscape::Construct_140250710(Struct_140250710
     SKD_FN(140250710);
     TESRegionData_ctor_4fe90((char*)this, (char*)ctorArgs);
     (*(const TESRegionDataLandscape_vtbl**)(this)) = (const TESRegionDataLandscape_vtbl*)TESRegionDataLandscape_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESTexture* alloc = (TESTexture*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    TESTexture* alloc = (TESTexture*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     TESTexture* iconPtr;  // src: GUESS (medium) [retyped iconPtr -> TESTexture: GUESS (confidence: low), read off the code]
     if (alloc)
         iconPtr = alloc->Construct();
@@ -127,9 +120,7 @@ TESRegionDataLandscape* TESRegionDataLandscape::Construct_1402507f0(char* src /*
     SKD_FN(1402507f0);
     TESRegionData_ctor_4fe90((char*)this, src);
     (*(void**)this) = TESRegionDataLandscape_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESTexture* allocated = (TESTexture*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    TESTexture* allocated = (TESTexture*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (allocated)
         allocated = allocated->Construct();
     this->canopyShadowTexture = allocated;
@@ -181,17 +172,13 @@ char TESRegionDataLandscape::SetIconFileName(const char** aCanopyShadowTexture /
 // sub_140250a90  name: TESRegionDataLandscape::ConstructSelf  // src: COMMONLIB (vtable slot 0x4: void ConstructSelf() override)
 unsigned long long* TESRegionDataLandscape::ConstructSelf_140250a90() {
     SKD_FN(140250a90);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESRegionDataLandscape* record = (TESRegionDataLandscape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    TESRegionDataLandscape* record = (TESRegionDataLandscape*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     unsigned long long* result = (unsigned long long*)record;  // src: GUESS (medium)
     if (!record)
         return 0;
     TESRegionData_ctor_4fe90((char*)record, (char*)this);
     (*(void**)(record)) = TESRegionDataLandscape_vftable;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESTexture* texMem = (TESTexture*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    TESTexture* texMem = (TESTexture*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     TESTexture* newIcon;  // src: GUESS (medium)
     if (texMem)
         newIcon = texMem->Construct();
@@ -284,9 +271,7 @@ L11:
 
 L20:
     if (iconName.p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(iconName.p, 0);
+        MemoryManager::Instance().Deallocate(iconName.p, 0);
     }
     return result;
 }

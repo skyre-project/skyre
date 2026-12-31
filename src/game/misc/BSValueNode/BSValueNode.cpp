@@ -37,10 +37,7 @@ struct Struct_140fd3550_rtti {
 };
 static_assert(sizeof(Struct_140fd3550_rtti) == 0x10, "Struct_140fd3550_rtti layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSNiNode_CopyMembers();  // 141005030
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a6a828[];
 extern "C" char DAT_14331d828[];
 extern "C" char DAT_1420ced98[];
@@ -68,9 +65,7 @@ struct Obj {
     unsigned flags;
     long long value;
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) { ((void (*)(void*, unsigned long long))operator_delete_sized)(p, n); }
     Obj() {
@@ -88,10 +83,8 @@ struct Obj {
 NiObject* BSValueNode::CreateClone(void* a2__p) {
     SKD_FN(140fd3110);
     NiCloningProcess* cloningProcess = (NiCloningProcess*)a2__p;  // src: COMMONLIB (CreateClone(NiCloningProcess&))
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSValueNode* valueNode;
-    BSValueNode* p = (BSValueNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138ull, 0u, false);
+    BSValueNode* p = (BSValueNode*)MemoryManager::Instance().Allocate(0x138ull, 0u, false);
     if (p) {
         valueNode = p;
         p->Construct_141005040();
@@ -295,9 +288,7 @@ long long BSValueNode::CopyMembers_140fd3220(BSValueNode* pDest /* name src: FO4
 BSValueNode* BSValueNode::CreateObject() {
     SKD_FN(140fd3470);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSValueNode* node = (BSValueNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x138, 0, 0);  // src: GUESS (medium)
+        BSValueNode* node = (BSValueNode*)MemoryManager::Instance().Allocate(0x138, 0, 0);  // src: GUESS (medium)
         if (!node)
             return nullptr;
         node->Construct_141005040();  // src: GUESS (low)

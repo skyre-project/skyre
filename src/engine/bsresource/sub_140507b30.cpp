@@ -6,8 +6,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 
 namespace {
@@ -25,7 +23,5 @@ extern "C" void sub_140507b30(Struct_140506d40* mem /* src: GUESS (medium) */) {
     char* thread_tls = *(char**)(tls_array + (unsigned long long)tls_slot * 8);  // src: GUESS (medium)
     // tag is restored by TagScope's destructor on exit
     TagScope scope((unsigned*)(thread_tls + 0x768), 0xC);  // src: GUESS (medium) restores old tag on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
 }

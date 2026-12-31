@@ -11,12 +11,9 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void sub_140fc4970(void* a);
 extern "C" bool LockFreeHashMapIterator_Next(void* mgr, void* iter, void* outKey, void* outTask, bool flag);  // 140fc5040
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a68bd0[];
 extern "C" float DAT_1420cf630;
 extern "C" float DAT_1420ccad4;
@@ -80,10 +77,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_140fc39d0: BSTaskManagerThread worker loop
 uint32_t BSTaskManagerThread::ThreadProc() {
     SKD_FN(140fc39d0);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, "ScrapHeap TaskThread");
+    MemoryManager::Instance().GetThreadScrapHeap("ScrapHeap TaskThread");
 
     while (!*(bool*)&this->exit) {
         SyncMapIter iter;  // src: GUESS (medium) sync-map iterator passed to the task-fetch call

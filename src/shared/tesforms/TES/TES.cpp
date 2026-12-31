@@ -433,9 +433,8 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     *(u64*)&self->interiorBuffer = (u64)MMAlloc(arrBytes8((u64)(i64)(int)g_TES_int));
     Opaque_14019ef60_oldArr* oldArr = (Opaque_14019ef60_oldArr*)(void*)self->exteriorBuffer;
     if (oldArr) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate (sub_140cde6a0) frees the previous array
-        MemoryManager_Instance_cbuffer.Deallocate(oldArr, 0);
+        MemoryManager::Instance().Deallocate(oldArr, 0);
     }
     unsigned want = (uGridsToLoad_General + 2) * uGridsToLoad_General + 1;
     if (g_TES_index < want) g_TES_index = want;

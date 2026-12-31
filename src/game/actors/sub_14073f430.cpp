@@ -58,15 +58,12 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 #include <stdint.h>
 #include "global_names.h"
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 namespace {
 struct SFunc {  // retail BSTArrayAllocatorFunctor pair: {vtable, array}
@@ -96,9 +93,7 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
     }
     if (src) {
         if (!owner->records) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            long long newArray = (long long)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            long long newArray = (long long)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (newArray) {
                 BSTArrayHeapAllocator_ctor((void*)newArray);
                 BSTArrayBase_ctor((void*)(newArray + 0x10));
@@ -108,9 +103,7 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
             owner->records = newArray;
         }
         for (unsigned i = 0; i < src->size; ++i) {  // src: GUESS (high)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14073f430_newRec* newRec = (Struct_14073f430_newRec*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Struct_14073f430_newRec* newRec = (Struct_14073f430_newRec*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (newRec) {
                 newRec->unk00 = 0;
                 newRec->unk08 = -1;

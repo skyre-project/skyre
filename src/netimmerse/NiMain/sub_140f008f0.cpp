@@ -47,9 +47,7 @@ extern "C" void sub_140f008f0(Struct_140f008f0_self* self) noexcept {
             elem += 0x18;
         }
         void* block = self->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->freeCount = 0;

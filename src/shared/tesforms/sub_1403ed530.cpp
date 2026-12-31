@@ -18,8 +18,6 @@ extern "C" char DAT_1420de310[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141862388[];
 extern "C" char DAT_1418623c0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct NameRef {  // src: GUESS (medium)
@@ -56,9 +54,7 @@ extern "C" int sub_1403ed530(Opaque_1403ed530_unusedArg* unusedArg /* src: GUESS
     char* cachedName = ob.p;  // src: GUESS (medium)
     if (cachedName) {
         // Release the cached name under the global lock.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(cachedName, 0);
+        MemoryManager::Instance().Deallocate(cachedName, 0);
         return len;  // src: GUESS (low)
     }
     return len;  // src: GUESS (low)

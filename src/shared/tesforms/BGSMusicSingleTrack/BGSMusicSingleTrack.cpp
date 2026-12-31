@@ -86,12 +86,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 typedef uint64_t u64;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void QuickSortFloatArray(void* arr, void* cmp, unsigned lo, unsigned hi);  // 140326aa0
 extern "C" bool BGSMusicTrack_IsConditionChunk(char* a, char* b);  // 140326de0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" char* BSResource_PrepareName(char* dst, unsigned long long size, char* a, char* b);  // 140ecdeb0
@@ -104,9 +100,7 @@ struct LoopData {  // retail allocates 0xc (lea edx,[r9+0xc]; qword +0, dword +8
     uint32_t b;
     LoopData() : a(0), b(0) {}
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -260,9 +254,7 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
                     self_->cuePoints.size = count;
                 }
 
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                 unsigned int* tmp = (unsigned int*)heap->Allocate(byteSize, 8);
                 mod->ReadData(tmp, byteSize);
 
@@ -272,9 +264,7 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
                     ((unsigned int*)self_->cuePoints.data)[i] = tmp[i];
                 }
 
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+                ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
                 heap2->Deallocate((u64)tmp);
 
                 unsigned int total = self_->cuePoints.size;

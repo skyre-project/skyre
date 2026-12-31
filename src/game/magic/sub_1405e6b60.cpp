@@ -11,9 +11,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418fce40[];
 
@@ -31,9 +28,7 @@ extern "C" ValueAndConditionsEffect* sub_1405e6b60(Actor* caster /* src: GUESS (
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index global)
     unsigned* tagSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x768);  // src: GUESS (medium) (per-thread tag word)
     TagScope scope(tagSlot, 0x5F);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the allocator
-    ValueAndConditionsEffect* effect = (ValueAndConditionsEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium) (0xA0-byte allocation)
+    ValueAndConditionsEffect* effect = (ValueAndConditionsEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium) (0xA0-byte allocation)
     ValueAndConditionsEffect* result = 0;  // src: GUESS (high) (returned, null on alloc failure)
     if (effect) {
         effect->ValueModifierEffect::Construct(caster, spell, effectItem);

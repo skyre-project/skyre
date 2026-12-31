@@ -11,11 +11,8 @@
 #include "types/BSMultiBoundShape.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSMultiBoundShape_CopyMembers(char* self, char* out, unsigned long long p);  // 140fe4f80
 extern "C" char DAT_141a72d88[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void BSMultiBoundShape_LoadBinary();  // 140fe4f10
 extern "C" void BSMultiBoundShape_SaveBinary();  // 140fe4f50
@@ -35,9 +32,7 @@ void* BSMultiBoundCapsule::CreateClone(NiCloningProcess* extra /* src: GUESS (lo
     BSMultiBoundCapsule* capsule;  // this: GUESS (medium)
     try {
         // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSMultiBoundAABB* allocated = (BSMultiBoundAABB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // this: GUESS (medium)
+        BSMultiBoundAABB* allocated = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
         capsule = (BSMultiBoundCapsule*)allocated;
         if (allocated) {
             allocated->Construct();
@@ -161,9 +156,7 @@ BSMultiBoundCapsule* BSMultiBoundCapsule::DeletingDtor(unsigned int deleteFlags 
 BSMultiBoundCapsule* BSMultiBoundCapsule::CreateObject() {
     SKD_FN(141002670);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSMultiBoundCapsule* allocated = (BSMultiBoundCapsule*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BSMultiBoundCapsule* allocated = (BSMultiBoundCapsule*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         void** capsule = (void**)allocated;  // src: GUESS (high)
         if (capsule) {
             BSMultiBoundShape_ctor((BSMultiBoundShape*)capsule);  // src: GUESS (low)

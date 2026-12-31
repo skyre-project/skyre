@@ -24,12 +24,9 @@ struct Map {
 }
 extern "C" {
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern int DAT_14369ac98;  // its init state (2 = ready)
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);
 }
 
@@ -46,8 +43,7 @@ extern "C" void* sub_1404c7bb0(Map* map /* src: GUESS (high) */) {
     unsigned oldCap = map->cap;
     Entry* oldEntries = map->entries;  // src: GUESS (medium)
     unsigned cap = oldCap ? 2 * oldCap : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * cap, 0, 0);  // src: GUESS (medium)
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(0x18ULL * cap, 0, 0);  // src: GUESS (medium)
     map->entries = newEntries;
     map->cap = cap;
     map->free = cap;
@@ -99,7 +95,6 @@ extern "C" void* sub_1404c7bb0(Map* map /* src: GUESS (high) */) {
             slot->next = map->sentinel;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldEntries, 0);
+    MemoryManager::Instance().Deallocate(oldEntries, 0);
     return 0;
 }

@@ -43,7 +43,6 @@ extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, vo
 extern "C" void BGSDistantTreeBlock_Read(void* self, NiBinaryStream* a2);  // 14050b670
 extern "C" unsigned int BSResource_GetOrLoadEntry(void* a1, void* a2, void* a3, void* a4, void* a5);  // 14050e830
 extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(BGSTerrainManager* self, void* cellX, void* cellY);  // 140516500
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -51,8 +50,6 @@ extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResou
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420b3358[];
 extern "C" char DAT_1420b3354[];
 extern "C" int DAT_1431f4de0;
@@ -150,10 +147,7 @@ struct NewObj {
     uint8_t pad83[5];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

@@ -54,12 +54,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void* bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self);  // 141090bb0
 extern "C" char DAT_14192a358[];
 extern "C" int DAT_143338790;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkUnaryAction_CopyMembers(bhkSerializable* self, void** obj, void* a2);  // 141090d30
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];
@@ -76,7 +73,6 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_14109f870(bhkRefObject* self, unsigned long long* p);
 namespace {
 struct TagScope_14109f390 {
@@ -158,9 +154,7 @@ bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GU
     SKD_FN(14109f280);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tagScope((int*)&tls->memContext, 0x31);  // src: GUESS (medium)  // restores TLS tag on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkAction* obj = (bhkAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    bhkAction* obj = (bhkAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
         ((void**)obj)[3] = 0;
@@ -188,9 +182,7 @@ long long bhkMouseSpringAction::CreateCinfo(bool* isSerializableNull /* src: GUE
     bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (low)
     *isSerializableNull = (serializableRaw == 0);
     if (!serializableRaw) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         record = (Struct_14109f390_record*)heap->Allocate(0x40, 0x10);
         if (record) {
             ((unsigned long long*)record)[0] = 0;
@@ -231,9 +223,7 @@ void bhkMouseSpringAction::KillCinfo(char releaseBlock /* src: GUESS (medium) */
     AllocTagScope14109f4a0 tag(0x31);
     if (releaseBlock && this->serializable) {
         void* object = this->serializable;
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)object);
         this->serializable = 0;
     }
 }
@@ -327,9 +317,7 @@ bhkMouseSpringAction* bhkMouseSpringAction::Create_14109f1a0() {
     SKD_FN(14109f1a0);
     TagScope_14109f1a0 tag;
     void** obj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** alloc = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+    void** alloc = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
     obj = alloc;
     if (alloc) {
         bhkRefObject_ctor((bhkRefObject*)alloc);  // src: GUESS (low)

@@ -115,10 +115,7 @@ static_assert(sizeof(Struct_140f5e350_node) == 0x18, "Struct_140f5e350_node layo
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a52718[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiInterpController_CopyMembers(char* src, char* dst, char* a3);  // 140f5f7e0
 extern "C" void* NiBlendInterpolator_CopyMembers_Thunk(char* src, char* dst, char* a3);  // 140f67e90
 // NiAnimation::NiTimeController::NiTimeController
@@ -194,10 +191,8 @@ NiMultiTargetTransformController* NiMultiTargetTransformController::CreateClone(
     Opaque_140f5d5f0_cloning* cloning = (Opaque_140f5d5f0_cloning*)cloning__p;
     TagScope tag(0x3F);  // src: GUESS (high) (RAII restore of alloc tag)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    NiMultiTargetTransformController* clone = (NiMultiTargetTransformController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) (returned object, returned at end)
+    NiMultiTargetTransformController* clone = (NiMultiTargetTransformController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (high) (returned object, returned at end)
     if (clone) {
         clone->Construct();  // src: GUESS (low)
         *(void**)clone = NiMultiTargetTransformController_vftable;
@@ -296,9 +291,7 @@ void NiMultiTargetTransformController::DestructImpl() {
         if (*(long long*)allocBase) {
             blendInterp->__vecDelDtor(3);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(allocBase, false);
+            MemoryManager::Instance().Deallocate(allocBase, false);
         }
     }
     crt_NiFree((char*)this->targets);
@@ -468,10 +461,7 @@ NiInterpolator* NiMultiTargetTransformController::CreatePoseInterpolator(unsigne
         float ty = record->local.translate.y;  // src: GUESS (low)
         float tz = record->local.translate.z;  // src: GUESS (low)
         __m128 rotVec = _mm_loadu_ps(rot);  // src: GUESS (medium)
-        // one-time init of the memory manager slot; DAT_14369ac98 == 2 means already initialised
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiTransformInterpolator* block = (NiTransformInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+        NiTransformInterpolator* block = (NiTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
         if (!block)
             return nullptr;
         Blk blk;  // src: GUESS (medium)
@@ -585,9 +575,7 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
         u64 entryBytes = hi ? ~0ULL : lo;  // src: GUESS (medium)
         unsigned long long allocBytes = entryBytes + 8;  // src: GUESS (medium)
         if (allocBytes < entryBytes) allocBytes = ~0ULL;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f5e550_entryBlock* entryBlock = (Struct_140f5e550_entryBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (low)
+        Struct_140f5e550_entryBlock* entryBlock = (Struct_140f5e550_entryBlock*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (low)
         unsigned long long byteOffset = 0;  // src: GUESS (medium)
         NiBlendTransformInterpolator* entries;  // src: GUESS (medium)
         if (entryBlock) {
@@ -617,10 +605,8 @@ NiMultiTargetTransformController* NiMultiTargetTransformController::CreateObject
     SKD_FN(140f5d9a0);
     int* tag = (int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);
     TagScope_140f5d9a0 g(tag);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiMultiTargetTransformController* ctrl =  // src: GUESS (medium)
-        (NiMultiTargetTransformController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);
+        (NiMultiTargetTransformController*)MemoryManager::Instance().Allocate(0x60, 0, 0);
     if (ctrl) {
         ctrl->Construct();  // src: GUESS (low)
         (*(void**)ctrl) = NiMultiTargetTransformController_vftable;

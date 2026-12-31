@@ -26,8 +26,6 @@ struct ScrapGuard {
 }
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
@@ -36,7 +34,6 @@ extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" unsigned int BSString_GetLength_49ae0(void* self);  // 140149ae0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" char* crt_strchr_a97e0(const char* str, int c);  // 1415a97e0
 extern "C" char* crt_strstr_a97e6(const char* str, const char* substr);  // 1415a97e6
@@ -48,9 +45,7 @@ extern "C" __declspec(dllimport) int toupper(int c);
 namespace {
 ScrapGuard::~ScrapGuard() {
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         heap->Deallocate((u64)p);
     }
 }
@@ -76,10 +71,8 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
         return;
 
     unsigned int len = StrLen(dst);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     unsigned int allocSize = len + 1;
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     char* buf = (char*)heap->Allocate(allocSize, 8);
 
     ScrapGuard guard{buf};
@@ -93,9 +86,7 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
         uint16_t cap = dst->cap;
         char* curData = oldData;
         if (cap < 1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            curData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+            curData = (char*)MemoryManager::Instance().Allocate(1, 0, false);
             dst->data = curData;
             cap = curData ? 1 : 0;
             dst->cap = cap;
@@ -119,9 +110,7 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
                 dst->len = 0;
             }
             if (oldData != curData && oldData) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+                MemoryManager::Instance().Deallocate(oldData, false);
             }
         }
     }
@@ -157,9 +146,7 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
                 char* curData2 = oldData2;
                 unsigned int req2 = 1;
                 if (cap2 < 1) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    curData2 = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+                    curData2 = (char*)MemoryManager::Instance().Allocate(1, 0, false);
                     out->data = curData2;
                     cap2 = curData2 ? 1 : 0;
                     out->cap = cap2;
@@ -182,9 +169,7 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
                     }
                     out->len = setLen;
                     if (oldData2 != curData2 && oldData2) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(oldData2, false);
+                        MemoryManager::Instance().Deallocate(oldData2, false);
                     }
                 }
             }
@@ -251,9 +236,7 @@ extern "C" void sub_1401e1710(BSStr* dst /* src: GUESS (medium) */, BSStr* out /
     }
 
     BSString_Append_497e0(dst, cur);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     heap2->Deallocate((u64)guard.p);
     guard.p = nullptr;
 }

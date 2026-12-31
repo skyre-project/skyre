@@ -44,9 +44,6 @@ struct Struct_141497ef0_packed {
 static_assert(sizeof(Struct_141497ef0_packed) == 0x20, "Struct_141497ef0_packed layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_BoundScript_ctor(void* mem, void* name, int type, unsigned int count, void* items);  // 141498a40
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 namespace {
@@ -129,7 +126,6 @@ struct TagScope_1414982c0 {
 };
 }
 extern "C" char DAT_1420bca20[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSScript_MergeScripts(void* a, void* b, void* out);  // 141499850
 extern "C" int* BSScript_BoundScript_Create_98000(void* a, void* b, int c, void* d);  // 141498000
 extern "C" long long BSTScatterTableBase_dtor_bff00(void* p);  // 1409bff00
@@ -205,13 +201,7 @@ struct Struct_1414987c0_self_2 {
 };
 static_assert(sizeof(Struct_1414987c0_self_2) == 0x28, "Struct_1414987c0_self_2 layout");
 }
-namespace {
-}
 // sub_141498890: scan 32-byte records (count = *(u32*)(a1+0x10)>>3) for qword at +0x18 == *a2; return first index or -1.
-namespace {
-}
-namespace {
-}
 // 140eb1100
 namespace {
 struct EntryGuard {  // src: GUESS (low) (RAII guard that releases the entry string on scope exit)
@@ -235,8 +225,6 @@ struct Struct_141498960_table {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141498960_table) == 0x10, "Struct_141498960_table layout");
-}
-namespace {
 }
 extern "C" char BSTScatterTable_Insert_8cb20(char* a, char* b, char* c, char* d);  // 14148cb20
 extern "C" void EmptyFunction_c1380(void*, void*);  // 1409c1380
@@ -266,8 +254,6 @@ static_assert(sizeof(Struct_141498a40_container_el) == 0x20, "Struct_141498a40_c
 }
 // Opaque_141498a40_defaultPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141498a40_defaultPtr;
-namespace {
-}
 namespace {
 // Struct_141498a40_defaultEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141498a40_defaultEntry {
@@ -308,9 +294,7 @@ void BSScript__BoundScript::Create(volatile long** slot /* src: GUESS (medium) *
     Struct_141497ef0_packed* packed /* src: GUESS (medium) */ = (Struct_141497ef0_packed*)packed__p;
     TagScope tag(0x18);  // src: GUESS (medium)  tag scope for allocations made here
     unsigned int count = packed->byteSize >> 3;  // src: GUESS (high)  entry count from packed header
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_141498a40* mem = (Struct_141498a40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL * count + 0x18, 0, false);  // src: GUESS (high)  header + 32-byte entries
+    Struct_141498a40* mem = (Struct_141498a40*)MemoryManager::Instance().Allocate(0x20ULL * count + 0x18, 0, false);  // src: GUESS (high)  header + 32-byte entries
     volatile long* obj = nullptr;  // src: GUESS (high)  refcounted result
     if (mem) {
         void* items = count ? (void*)&packed->items : nullptr;  // src: GUESS (medium)  entries follow header
@@ -335,9 +319,7 @@ int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUES
     TagScope_141498000 scope(tlsTag);  // src: GUESS (medium) (RAII guard restoring the tag on exit)
 
     unsigned entryCount = srcArray->capacity - srcArray->free;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_141498a40* entryBuf = (Struct_141498a40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL * entryCount + 0x18, 0, 0);  // src: GUESS (medium)
+    Struct_141498a40* entryBuf = (Struct_141498a40*)MemoryManager::Instance().Allocate(0x20ULL * entryCount + 0x18, 0, 0);  // src: GUESS (medium)
     volatile int* newRef = 0;  // src: GUESS (medium)
     if (entryBuf)
         newRef = ((volatile int* (*)(void* p, long long a2, int a3, unsigned n, void* z))BSScript_BoundScript_ctor)(entryBuf, key, flags, entryCount, nullptr);
@@ -391,10 +373,8 @@ void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium)
     // count = byte size at +0x10 / 8 (one 8-byte entry per item)
     unsigned int count = table->propertyCount >> 3;  // src: GUESS (medium)
     // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // block = 0x18-byte header + 0x20 bytes per count
-    Struct_141498a40* mem = (Struct_141498a40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL * count + 0x18, 0, false);  // src: GUESS (medium)
+    Struct_141498a40* mem = (Struct_141498a40*)MemoryManager::Instance().Allocate(0x20ULL * count + 0x18, 0, false);  // src: GUESS (medium)
     volatile long* obj = nullptr;  // src: GUESS (medium)
     if (mem) {
         void* items = count ? (void*)&table->properties : nullptr;  // src: GUESS (low)
@@ -433,9 +413,7 @@ long long BSScript__BoundScript::MergeWithParent(void* dst__p, void* input__p, v
     obj.b = 0;
     obj.c = 0;
     obj.vt = g_SkyrimScript_BuildPropertyCache_data;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj.p = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    obj.p = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     obj.z = 0;
     char(&padView)[8] = vo.pad;  // src: GUESS (low)
     BSScript_MergeScripts(input, aux, &vo);
@@ -498,9 +476,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
     {
         TagScope innerTag(0x18);
         unsigned int finalCount /* src: GUESS (medium) */ = entryCount;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1414983b0_memBlock* memBlock /* src: GUESS (medium) */ = (Opaque_1414983b0_memBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL * finalCount + 0x18, 0, false);
+        Opaque_1414983b0_memBlock* memBlock /* src: GUESS (medium) */ = (Opaque_1414983b0_memBlock*)MemoryManager::Instance().Allocate(0x20ULL * finalCount + 0x18, 0, false);
         volatile long* newTable /* src: GUESS (medium) */ = nullptr;
         if (memBlock) {
             Opaque_1414983b0_items* items /* src: GUESS (medium) */ = (Opaque_1414983b0_items*)(finalCount ? scrap.data : nullptr);

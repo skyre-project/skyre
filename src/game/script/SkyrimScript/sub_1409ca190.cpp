@@ -49,8 +49,6 @@ static_assert(sizeof(Struct_1409ca190_self) == 0x28, "Struct_1409ca190_self layo
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTArray_dtor_cac50(void* p);  // 1409cac50
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long sub_1409ca190(Struct_1409ca190_self* self /* src: GUESS (high) */,
                                    long long (*releaseEntry)(void*, void*) /* src: GUESS (medium) */,
@@ -80,9 +78,7 @@ extern "C" long long sub_1409ca190(Struct_1409ca190_self* self /* src: GUESS (hi
         }
         if (clearTable) {
             Struct_1409ca190_entry* table = (Struct_1409ca190_entry*)self->table;  // src: GUESS (medium) table to free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(table, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(table, false);  // MemoryManager::Deallocate
             self->capacity = 0;
             remaining = 0;
             self->table = 0;

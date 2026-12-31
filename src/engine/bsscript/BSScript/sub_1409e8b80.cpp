@@ -56,8 +56,6 @@ static_assert(sizeof(Struct_1409e8b80_foundRefCount) == 0x10, "Struct_1409e8b80_
 typedef unsigned long long u64;
 struct Variant;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
@@ -133,9 +131,7 @@ extern "C" u64* sub_1409e8b80(u64* result /* src: GUESS (medium) */, u64 typeInf
 done:
     if (found && !BSScript_Object_DecRef((BSScript__Object*)found)) {
         BSScript_Object_Dtor((void*)found);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)found, false);
+        MemoryManager::Instance().Deallocate((void*)found, false);
     }
     return result;
 }

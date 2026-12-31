@@ -6,19 +6,14 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141988af0[];
 extern "C" char* DAT_1421a05c0;
 extern "C" char* DAT_1421a05c8;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a7610() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ModManagerData* modData = (ModManagerData*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    ModManagerData* modData = (ModManagerData*)MemoryManager::Instance().Allocate(0x18, 0, 0);
     if (modData) {
         modData->unk08 = 0;
         *(void**)modData = ModManagerData_vftable;

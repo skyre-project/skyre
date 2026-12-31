@@ -124,8 +124,6 @@ extern "C" void GFxMovieView_CreateString(GFxMovieView* view, void* value, const
 extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* self, void* fxResponseArgs);  // 14117a8a0
 extern "C" void* vtbl_14196f5d8[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct GFxVal {
@@ -190,10 +188,7 @@ struct BSStringGuard {
     __forceinline ~BSStringGuard() {
         char* p = s.data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -261,8 +256,6 @@ struct Struct_140953800_effect {
 };
 static_assert(sizeof(Struct_140953800_effect) == 0x18, "Struct_140953800_effect layout");
 }
-namespace {
-}
 extern "C" float DAT_1417e2820;
 extern "C" int TESShout_GetHighestVariation(TESShout* self);  // 140387e20
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
@@ -292,8 +285,6 @@ struct MagicFavoriteEntry;
 struct MagicFavorites;
 struct SpellItem;
 struct PlayerCharacter;
-namespace {
-}
 extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* arg);  // 140956d10
 extern "C" bool MagicFavorites_IsFavorite(MagicFavorites* a, SpellItem* b);  // 140951230
 extern "C" void MagicFavorites_RemoveFavorite(void* a, unsigned long long b);  // 140951150

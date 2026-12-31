@@ -52,13 +52,10 @@ static_assert(sizeof(Struct_1409b5c20_obj) == 0x38, "Struct_1409b5c20_obj layout
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bc9f8[];
 
 extern "C" unsigned char BSTHashMapBase_GetAt_b7860(void* self, void* key, void* outRef);  // 1409b7860
 extern "C" void ReleaseEntryArray_b7200(void* p);  // 1409b7200
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char BSTHashMap_Insert_b6a90(void* self, void* key, void* ref, void* out);  // 1409b6a90
 
@@ -81,9 +78,7 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* table /* src: GUESS (low) 
     if (!(char)ok || !*slotRef) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot table)
         TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium) (TLS tag slot)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1409b5c20_obj* obj = (Struct_1409b5c20_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (0x38-byte refcounted object)
+        Struct_1409b5c20_obj* obj = (Struct_1409b5c20_obj*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (0x38-byte refcounted object)
         outObj = (__int64)obj;
         if (obj) {
             obj->refCount = 0;

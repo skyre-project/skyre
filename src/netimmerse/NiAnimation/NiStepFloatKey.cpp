@@ -11,10 +11,7 @@
 #include <new>
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void NiFloatKey_LoadBinary(char* elem, NiStream* stream);
 extern "C" void __cdecl sub_140f92e10(void* p);
@@ -26,9 +23,7 @@ struct Elem8 {
     Elem8() { ((void (*)(void* p))sub_140f92e10)(this); }
     ~Elem8() { ((void (*)(void* p))EmptyFunction_92e20)(this); }
     static void* operator new[](size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete[](void*) {}
 };
@@ -65,9 +60,7 @@ unsigned long long* NiStepFloatKey::CreateFromStream(NiStream* ctx /* src: GUESS
     unsigned long long totalSize = size + 8;  // src: GUESS (medium) (payload plus count cookie)
     if (totalSize < size)
         totalSize = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalSize, 0, false);  // src: GUESS (medium) (raw allocation)
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, false);  // src: GUESS (medium) (raw allocation)
     unsigned long long* elements;  // src: GUESS (medium) (element base after cookie)
     if (block) {
         *block = count;
@@ -132,9 +125,7 @@ char NiStepFloatKey::Insert(float value /* src: GUESS (medium) */, void* vec__p,
     u64 allocSize = bytes + 8;  // src: GUESS (medium)
     if (allocSize < bytes)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140f92c10_mem* mem = (Struct_140f92c10_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    Struct_140f92c10_mem* mem = (Struct_140f92c10_mem*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     if (mem) {
         mem->count = newCount;
         newData = (char*)&mem->keys;

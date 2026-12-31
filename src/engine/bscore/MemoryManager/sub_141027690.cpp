@@ -6,14 +6,11 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool DirectX_DXGIToWIC(int fmt, void* guid);  // 1410208c0
 extern "C" long long sub_141020970(void* a1);
 extern "C" void* DirectX_GetWIC(void);  // 141020aa0
 
 extern "C" double DAT_141a76588;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -57,9 +54,7 @@ struct ScrapBuf {
     __forceinline ScrapBuf(void* ptr) : p(ptr) {}
     __forceinline ~ScrapBuf() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -164,9 +159,7 @@ extern "C" int sub_141027690(const ImageDesc* img, unsigned int flags, IUnknownL
         uint64_t stride = (img->width * (uint64_t)bpp + 7) >> 3;
         uint64_t slice = stride * img->height;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* temp = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, slice, 0, false);
+        void* temp = MemoryManager::Instance().Allocate(slice, 0, false);
         ScrapBuf buf(temp);
         if (!temp) {
             converter.Reset();
@@ -195,9 +188,7 @@ extern "C" int sub_141027690(const ImageDesc* img, unsigned int flags, IUnknownL
             return hr;
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(temp, false);
+        MemoryManager::Instance().Deallocate(temp, false);
         buf.p = nullptr;
 
         converter.Reset();

@@ -33,8 +33,6 @@ struct Opaque_1408ece50_goalSrc;
 struct Opaque_1408ed100_goalSrc;
 
 // sub_1408ed100: allocate CombatPathT<WeightedMultiGoal> (0x70 bytes), init in place, return it (or direct path via sub_1408ecad0).
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141969cf8[];
 
 extern "C" long long CombatPathUtilities_CreatePath_ecad0(Actor* self, void* posIn, float a3, int a4);  // 1408ecad0
@@ -46,7 +44,6 @@ struct CombatPath;
 struct CombatPathRequestDescriptor;
 struct MemoryManager;
 extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -84,9 +81,7 @@ extern "C" CombatPathT* sub_1408ed100(Actor* initSrc /* src: GUESS (low) */, Com
         Struct_1408ed100* inner = (Struct_1408ed100*)descriptor->target;  // src: GUESS (medium)
         return (CombatPathT*)CombatPathUtilities_CreatePath_ecad0(initSrc, inner, inner->unk18, extraArg);
     }
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    path = (CombatPathT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (low)
+    path = (CombatPathT*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (low)
     if (path) {
         goalsOut = (Opaque_1408ece50_goalSrc*)sub_1408eec60(&goalsBlock, descriptor);
         pathOut = BSTArray_unsigned_int_ctor_da6f0(&pathsBlock, goalSrc);

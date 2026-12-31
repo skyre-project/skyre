@@ -41,11 +41,8 @@ struct Struct_14100fc10_slots {
 };
 static_assert(sizeof(Struct_14100fc10_slots) == 0x48, "Struct_14100fc10_slots layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSIOStreamTraits_Read(void* s, void* a, unsigned int b);  // 140fe45a0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_143334ab0[];
 extern "C" void* DAT_143331ab0[];
 extern "C" void* DAT_143331b50[];
@@ -63,9 +60,7 @@ extern "C" unsigned int* sub_14100fc10(Opaque_14100fc10_ctx* ctx /* src: GUESS (
         return 0;
     unsigned int recordSize;  // src: GUESS (medium)
     BSIOStreamTraits_Read(payload, &recordSize, 4);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned int* record = (unsigned int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)recordSize + 0x68, 0, 0);  // src: GUESS (medium)
+    unsigned int* record = (unsigned int*)MemoryManager::Instance().Allocate((unsigned long long)recordSize + 0x68, 0, 0);  // src: GUESS (medium)
     record[4] = recordSize;
     BSIOStreamTraits_Read(payload, record, 4);  // src: GUESS (low)
     BSIOStreamTraits_Read(payload, record + 0x12, 8);  // src: GUESS (low)

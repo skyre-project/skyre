@@ -60,12 +60,9 @@ static_assert(sizeof(Struct_140cdbb60_owner) == 0x18, "Struct_140cdbb60_owner la
 }
 struct MemoryManager;
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char* BSResource_FileID_ctor_d3d40(void* a, void* b, void* c);
 extern "C" unsigned int BSResource_GlobalTree_ProbeRecordStream(void* a, void* b);
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_1420cc968;
 extern "C" int DAT_1420cc938;
 extern "C" char DAT_1420cc940[];
@@ -135,8 +132,7 @@ LABEL_11: {
     unsigned divisor = this->stream->minPacketSize;  // src: GUESS (low) (alignment divisor)
     unsigned bucketSize = size + 2 * divisor - size % divisor;  // src: GUESS (medium) (rounded allocation size)
     this->asyncBufferBufferSize = bucketSize;  // src: GUESS (confidence: medium) (read off the code: member BSXAudio2DataSrc members audioBufferSize (uint32_t) and unk80 (uint64_t))
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    (*(void**)&this->asyncBufferPacketBuffer) = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bucketSize, 0, false);
+    (*(void**)&this->asyncBufferPacketBuffer) = MemoryManager::Instance().Allocate(bucketSize, 0, false);
 
     BSResource__AsyncStream* owner = this->stream;  // src: GUESS (low) (object whose vtbl+0x38 is invoked)
     int ret;  // src: GUESS (low) (return from vtbl+0x38)

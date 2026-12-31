@@ -70,11 +70,8 @@ struct WorldLockGuard {
 }
 struct bhkNiCollisionObject;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" void* vtbl_141828518[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(bhkNiCollisionObject* self);
 // 14106add0
 namespace {
@@ -94,9 +91,7 @@ struct Obj {
     char pad[0x20];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -257,9 +252,7 @@ void* bhkPCollisionObject::CreateClone_141085180(NiCloningProcess* cloningProces
 void* bhkPCollisionObject::Create() {
     SKD_FN(1410852a0);
     TagScope_1410852a0 tagScope(0x45);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkPCollisionObject* obj = (bhkPCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkPCollisionObject* obj = (bhkPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkPCollisionObject* result;  // src: GUESS (medium)
     if (obj) {
         // Runs the base constructor (bhkNiCollisionObject::bhkNiCollisionObject) on the new block.
@@ -281,9 +274,7 @@ bhkNiCollisionObject* bhkPCollisionObject::Create_1410855d0() {
     // per-thread slot table lookup; tag value 0x45 is set for the scope
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     TagScope_1410855d0 t((unsigned*)&tlsBase->memContext);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkNiCollisionObject* raw = (bhkNiCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkNiCollisionObject* raw = (bhkNiCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     bhkNiCollisionObject* obj = raw;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_14106add0();  // src: GUESS (low)

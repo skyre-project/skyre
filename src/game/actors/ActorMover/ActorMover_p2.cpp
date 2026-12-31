@@ -171,9 +171,7 @@ struct AllocObj : RefObj {
     char payload[0x100 - sizeof(RefObj)];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -286,8 +284,6 @@ struct Scratch {
 struct Actor;
 struct MovementAgentPathFollowerStandard;
 struct MovementControllerAI;
-namespace {
-}
 // Opaque_1406a6ea0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6ea0_context;
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);
@@ -586,9 +582,7 @@ unsigned long long ActorMover::SetGoalAndAngle(void* goalPos /* src: GUESS (low)
     Character* actor;  // src: GUESS (high) actor from this->actor
     Struct_140790020_obj* obj;  // src: GUESS (medium) request object viewed as bytes
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    pool = (PathingRequest*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);
+    pool = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, 0);
     if (pool)
         pool = pool->Construct_1404e3260();
     req = pool;
@@ -618,9 +612,7 @@ unsigned char ActorMover::SetGoalAndAngle_140790180(TESObjectREFR* request /* sr
     TESObjectCELL* parentCell = request->parentCell;
     float floatAt50 = request->data.angle.z;  // src: GUESS (low)
     TESWorldSpace* worldSpace = request->GetWorldSpace();  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    PathingRequest* rawBlock = (PathingRequest*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (medium) [retyped rawBlock -> PathingRequest: GUESS (confidence: medium), read off the code]
+    PathingRequest* rawBlock = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium) [retyped rawBlock -> PathingRequest: GUESS (confidence: medium), read off the code]
     // splitlocal_fix: retail stack record rsp+0xc0..0xd0 {req +0x0, reqSlot +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_req[0x0 + 0x10];
     using slf_req_t0 = void*;  // src: GUESS (low)

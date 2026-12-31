@@ -72,8 +72,6 @@ extern "C" char DAT_1433d38e0[];
 extern "C" char DAT_1417f5da0[];
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -156,9 +154,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
             BSFixedString_Release(&typeName);
             if (selfObj && !selfObj->DecRef()) {
                 selfObj->Dtor();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(selfObj, 0);
+                MemoryManager::Instance().Deallocate(selfObj, 0);
             }
         } else {
             strcpy_s(Destination, 0x400, "<unknown self>.");

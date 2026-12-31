@@ -102,10 +102,7 @@ struct ScatterEntry {
     ScatterEntry* next;
 };
 }
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void ReleaseRefCountedArrayElements(int* self);  // 14071c030
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 
 // sub_1407aa3f0  name: MovementPlannerAgentWarp::BuildForwardRequest  // src: FO4_PDB (order: between 1407a9e60 and 1407aa7c0; position, no other candidate close, 1 direct neighbour paired; FO4 size 302, here 500)
@@ -189,9 +186,7 @@ done_lookup:
 void MovementPlannerAgentWarp::ResetStateToIdle() {
     SKD_FN(1407aa5f0);
     if ((int)this->state == 2) {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        Struct_1407aa5f0* newA = (Struct_1407aa5f0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        Struct_1407aa5f0* newA = (Struct_1407aa5f0*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (newA) {
             newA->unk00 = 0;
             newA->unk08 = 0x80000000;
@@ -211,9 +206,7 @@ void MovementPlannerAgentWarp::ResetStateToIdle() {
                 operator_delete_sized(oldA, 0x30);
             }
         }
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        Struct_1407a8fe0* newB = (Struct_1407a8fe0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        Struct_1407a8fe0* newB = (Struct_1407a8fe0*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (newB) {
             newB->unk00 = 0;
             newB->unk08 = 0x80000000;

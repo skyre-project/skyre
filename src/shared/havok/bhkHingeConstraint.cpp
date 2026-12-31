@@ -34,13 +34,10 @@ extern "C" char DAT_141941580[];
 extern "C" int DAT_1433387a8;
 extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141864f78[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" int DAT_143337a68;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a, bhkConstraint* b, void* c);  // 141091ca0
@@ -58,7 +55,6 @@ struct TagScope {
 // sub_1410a0070: lazily creates hkHingeConstraintCinfo at this+0x18 under a TLS tag scope; writes out-bool = (was null)
 typedef unsigned long long u64;
 extern "C" char DAT_141941550[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* v);  // 141092320
 namespace {
 struct TagScope_1410a0070 {
@@ -132,9 +128,7 @@ bhkHingeConstraint* bhkHingeConstraint::Create(void* param2 /* src: GUESS (low) 
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (low)
     TagScope guard(tagSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkHingeConstraint* hinge = (bhkHingeConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkHingeConstraint* hinge = (bhkHingeConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (hinge) {
         hinge->Construct();
         hinge->serializable = nullptr;
@@ -160,9 +154,7 @@ unsigned long long bhkHingeConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
     u64 cinfo = (u64)this->serializable;  // src: GUESS (medium)
     *wasNull = (cinfo == 0);
     if (!cinfo) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_1410a0070_hinge* hinge = (Struct_1410a0070_hinge*)heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         hinge->unk08 = 0;
         hinge->unk10 = 1;
@@ -191,9 +183,7 @@ void bhkHingeConstraint::KillCinfo(bool release /* src: GUESS (medium) */) {
             // block is the object base; the held pointer sits 8 bytes past it
             char* block = (char*)serial - 8;  // src: GUESS (low)
             ((PolymorphicObject*)block)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
             heap->Deallocate((u64)block);
             this->serializable = nullptr;
         }
@@ -209,9 +199,7 @@ bhkHingeConstraint* bhkHingeConstraint::Create_14109fea0() {
     // TLS slot index selects this thread's tag word at offset 0x768.
     unsigned* slot = (unsigned*)((char*)((char**)__readgsqword(0x58))[idx] + 0x768);  // src: GUESS (medium)
     TagScope_14109fea0 tag(slot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* o = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20ull, 0u, false);  // src: GUESS (medium)
+    bhkConstraint* o = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);  // src: GUESS (medium)
     if (o) {
         o->Construct();
         ((void**)o)[3] = 0;
@@ -236,9 +224,7 @@ bhkHingeConstraint* bhkHingeConstraint::Create_1410a0220() {
     int savedFlag = *tlsFlag;  // src: GUESS (medium)
     *tlsFlag = 0x32;
     TlsRestore guard = {tlsFlag, savedFlag};  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* obj = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         ((bhkHingeConstraint*)obj)->serializable = nullptr;

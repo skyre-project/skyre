@@ -11,7 +11,6 @@
 #include "global_names.h"  // global names
 extern "C" unsigned ChainExplosion_SetCurrentTarget(char* self, long long ref);  // 14064c130
 extern "C" void* Explosion_ctor_e3d50(void* self, char* srcRef);  // 1407e3d50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char vtbl_14190e2c8[];
@@ -20,8 +19,6 @@ extern "C" char vtbl_14190e810[];
 extern "C" char vtbl_14190e828[];
 extern "C" char vtbl_14190e8c8[];
 extern "C" float DAT_1420aaf28;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void Explosion_ReleaseMembers(void*);  // 1407e4090
 extern "C" void sub_14064c650(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -95,9 +92,7 @@ struct ChainExplosionObj : BasePart {
     uint8_t pad1a1[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
         operator_delete_sized(p, 0x1A8);
@@ -219,10 +214,7 @@ void ConcreteExplosionFactory::Destruct() {
 __int64 ConcreteExplosionFactory::Create(__int64 arData /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1407e3470);
     Guard g;
-    // one-time MM init, guarded by the DAT_14369ac98 state word (2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Explosion* alloc = (Explosion*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium)
+    Explosion* alloc = (Explosion*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
     // sub_1407e3d50 is the Explosion::Explosion constructor path, run on the fresh block
     if (alloc)
         return (__int64)alloc->Construct_1407e3d50((char*)arData);

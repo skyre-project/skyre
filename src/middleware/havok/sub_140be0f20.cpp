@@ -142,8 +142,6 @@ extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417e1408;
 extern "C" char* DAT_1432045f0;
 extern "C" char DAT_14325f8f0[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
@@ -208,9 +206,7 @@ struct TempStr {
     __forceinline ~TempStr() {
         char* p = s.data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             s.data = nullptr;
         }
     }

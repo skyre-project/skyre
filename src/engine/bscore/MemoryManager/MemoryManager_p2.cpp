@@ -56,9 +56,6 @@ static_assert(sizeof(Struct_140cde4a0_cand) == 0x8, "Struct_140cde4a0_cand layou
 // Opaque_140cde4a0_newPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cde4a0_newPtr;
 extern "C" {
-extern int DAT_14369ac98;  // MM lazy-singleton guard
-extern char DAT_14369a810[];  // MM singleton
-void MemoryManager_OneTimeInit(void*, void*);  // once-init
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* mm, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: allocate
 void* MemoryHeap_ctor(void*, unsigned, unsigned, const char*, bool, bool);  // heap ctor (default/file)
 extern "C" ZeroOverheadHeap* ZeroOverheadHeap_ctor(void*, unsigned long long, const void*, int);  // 140ce8b70: heap ctor (static)
@@ -70,8 +67,7 @@ namespace {
 struct HeapA {
     char d[0x2b0];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     __forceinline HeapA(unsigned a, unsigned b, const char* name) { MemoryHeap_ctor(this, a, b, name, false, true); }
@@ -79,8 +75,7 @@ struct HeapA {
 struct HeapB {
     char d[0x38];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     __forceinline HeapB(unsigned a, const char* name) { ZeroOverheadHeap_ctor(this, a, name, 0); }
@@ -434,8 +429,7 @@ void* MemoryManager::SpecifyMemoryLayout() {
     memset(self + 0x18, 0, 0x3f8);
     self_->numHeaps = 3;
 
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    *(void**)&self_->heaps = MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    *(void**)&self_->heaps = MemoryManager::Instance().Allocate(0x18, 0, 0);
 
     SLOT(0) = new HeapA(0x80000000, 0x5500000, str_DefaultHeap);
     ((Struct_14063b950_self*)self)->defaultHeap = SLOT(0);
@@ -690,10 +684,8 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
             queueCount2--;
         } while (queueCount2 != 0);
         bhkWorld_GarbageCollectHavokMemory();
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_CleanPools(&(*(MemoryManager*)&MemoryManager_Instance_cbuffer));
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_CleanCompactingStore(&(*(MemoryManager*)&MemoryManager_Instance_cbuffer), 0);
+        MemoryManager_CleanPools(&MemoryManager::Instance());
+        MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
         break;
     }
     default:
@@ -937,9 +929,7 @@ void MemoryManager::Destruct_140cdeaa0() {
 bhkSphereShape* MemoryManager::AllocTaggedObject0x28() {
     SKD_FN(141089de0);
     TagScope scope;  // src: GUESS (medium) RAII tag guard
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkSphereShape* obj = (bhkSphereShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&(*(MemoryManager*)&MemoryManager_Instance_cbuffer), 0x28, 0, false);  // src: GUESS (medium)
+    bhkSphereShape* obj = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     return obj;  // src: GUESS (low)
@@ -1069,10 +1059,7 @@ void MemoryManager::Shutdown_1415bb9b0() {
         Slot18* slot = (Slot18*)g_MemoryManager_Shutdown_bb9b0_pSlot18[slotIdx];  // src: GUESS (medium)
         if (slot) {
             Opaque_1415bb9b0_p0* block = (Opaque_1415bb9b0_p0*)slot->p0;
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            }
-            (*(MemoryManager*)&MemoryManager_Instance_cbuffer).Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             delete slot;
             slotLimit = g_MemoryManager_Shutdown_bb9b0_count;
         }
@@ -1182,9 +1169,7 @@ void MemoryManager::ShutdownGlobalObjects() {
         Struct_1415e34c0_obj* obj = (Struct_1415e34c0_obj*)slot->holder;  // src: GUESS (medium)
         if (obj) {
             Opaque_1415e34c0_memBlock* memBlock = (Opaque_1415e34c0_memBlock*)obj->memBlock;  // src: GUESS (low)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            (*(MemoryManager*)&MemoryManager_Instance_cbuffer).Deallocate(memBlock, false);  // Deallocate
+            MemoryManager::Instance().Deallocate(memBlock, false);  // Deallocate
             ((void (*)(void* slot /* src: GUESS (medium) */))ReleaseMenuTexture)(&obj->texture);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(obj, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             n = (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_count);

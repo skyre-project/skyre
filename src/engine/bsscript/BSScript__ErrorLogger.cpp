@@ -175,8 +175,6 @@ struct Struct_14149a790_self {
 static_assert(sizeof(Struct_14149a790_self) == 0x98, "Struct_14149a790_self layout");
 }
 extern "C" void EmptyFunction_9b760(void*, void*);  // 14149b760
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 // Opaque_14149a8a0_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14149a8a0_out;
 extern "C" int DAT_1433d3828, DAT_1433d3838, DAT_1433d3848, DAT_1433d3858, DAT_1433d3868;
@@ -356,9 +354,7 @@ unsigned int BSScript__ErrorLogger::Reset() {
             } while (count);
             entry = self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         self->entries = 0;
     }
     self->count = 0;

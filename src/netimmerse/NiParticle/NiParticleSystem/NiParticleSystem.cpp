@@ -44,13 +44,10 @@ struct Struct_140f98fe0_node {
 };
 static_assert(sizeof(Struct_140f98fe0_node) == 0x18, "Struct_140f98fe0_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned int NiStream_GetNumberOfLinkIDs(NiStream* s);  // 140ee53f0
 extern "C" void NiParticles_LinkObject(void* self, NiStream* s);  // 140f050c0
 extern "C" void* NiPointerList_Append(void* list, void* item);  // 140f9a190
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 __forceinline void AddRef(char* o) { _InterlockedIncrement((volatile long*)&((NiRefObject*)o)->_refCount); }
 __forceinline void Release(char* o) {
@@ -58,9 +55,7 @@ __forceinline void Release(char* o) {
         ((NiRefObject*)o)->DeleteThis();
 }
 __forceinline char** NewNode() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char** n = (char**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    char** n = (char**)MemoryManager::Instance().Allocate(0x18, 0, false);
     if (n) {
         n[0] = nullptr;
         n[1] = nullptr;
@@ -237,9 +232,7 @@ struct Node {
     Item* val;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -366,8 +359,7 @@ struct Obj {
     Obj() { NiParticleSystem_ctor((NiParticleSystem*)this); }
     static void operator delete(void*) {}
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 };
 }
@@ -557,10 +549,8 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 NiParticleSystem* NiParticleSystem::CreateObject() {
     SKD_FN(140f99460);
     TagScope tag(&tls_memContext, 0x42);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Raw allocation from MM; the object is constructed in place below.
-    NiParticleSystem* particleSystem = static_cast<NiParticleSystem*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false));  // src: GUESS (medium)
+    NiParticleSystem* particleSystem = static_cast<NiParticleSystem*>(MemoryManager::Instance().Allocate(0x198, 0, false));  // src: GUESS (medium)
     if (particleSystem)
         particleSystem = NiParticleSystem_ctor(particleSystem);  // src: GUESS (low)
     return particleSystem;  // src: GUESS (low)

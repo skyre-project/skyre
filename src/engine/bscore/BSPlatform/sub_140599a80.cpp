@@ -32,7 +32,6 @@ struct BSStr;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -40,8 +39,6 @@ extern "C" char ContentIdVector_GetAt(void* self, unsigned int idx, void* out); 
 extern "C" void MissingContent_DownloadNext();  // 140598e00
 extern "C" void BSPlatform_NotifyCreationsAllDownloaded(long long);  // 14059b480
 extern "C" char* DAT_143210eb8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -76,9 +73,7 @@ extern "C" long long sub_140599a80(Struct_140588f30* recordsArg /* src: GUESS (m
             BSPlatform_ContentId_ctor_5ac80(&tmp);
             if (ContentIdVector_GetAt(recordsArg, idx, &tmp)) {
                 Struct_140599a80_rec* prevTail = (Struct_140599a80_rec*)g_MissingContent_CancelAndClear_pNode;  // src: GUESS (medium) current tail of new list
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_140599a80_rec* rec = (Struct_140599a80_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) new 0x30-byte record
+                Struct_140599a80_rec* rec = (Struct_140599a80_rec*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) new 0x30-byte record
                 if (rec) {
                     rec->unk00 = tmp.a;
                     rec->unk04 = tmp.b;

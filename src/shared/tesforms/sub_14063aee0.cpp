@@ -18,10 +18,7 @@ extern "C" unsigned int BGSSaveLoadFormInfo_GetFormType(void* a);  // 140632d80
 extern "C" void BGSSaveLoadFormInfo_SetFormType(void* self, unsigned int type);  // 140632da0
 extern "C" unsigned int BGSSaveLoadUtilities_CompressBuffer(void* dst, unsigned int dstLen, void* src, unsigned int srcLen);  // 140632e60
 extern "C" void BGSSaveLoadBuffer_AllocateBuffer(void* out, unsigned int size);  // 140639260
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void SaveGameSizeToBuffer(void* p, unsigned int n, int k);  // 140614260
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char* sub_14063aee0(clib::BGSSaveLoadBuffer* recordOut /* src: GUESS (medium) */, BGSSaveFormBuffer* srcRecord /* src: GUESS (medium) */) {
     char buf[0x1000];
@@ -36,9 +33,7 @@ extern "C" char* sub_14063aee0(clib::BGSSaveLoadBuffer* recordOut /* src: GUESS 
     if (srcLen <= 0x1000) {
         packBuf = buf;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap)
+        ScrapHeap* scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap)
         packBuf = (char*)scrapHeap->Allocate(srcLen, 8);
     }
     srcBuf = packBuf;
@@ -62,9 +57,7 @@ extern "C" char* sub_14063aee0(clib::BGSSaveLoadBuffer* recordOut /* src: GUESS 
         srcData = srcBuf;
     memcpy(tail + lenWidth, srcData, payloadLen);
     if (srcBuf != buf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap)
         heap->Deallocate((u64)srcBuf);
     }
     return buf;

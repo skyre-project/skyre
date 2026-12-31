@@ -24,12 +24,9 @@ static_assert(sizeof(Struct_1411ed3a0_self) == 0x40, "Struct_1411ed3a0_self layo
 typedef uint64_t u64;
 struct ScrapArray;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct AllocBase {
@@ -64,17 +61,13 @@ extern "C" void sub_1411ed3a0(Struct_1411ed3a0_self* self /* src: GUESS (medium)
         InnerNode* node = (InnerNode*)slots[i];  // src: GUESS (medium)
         node->~InnerNode();
         u64* slotsAgain = (u64*)self->innerNodes;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         heap->Deallocate(slotsAgain[i]);
     }
     // second loop: free each raw pointer in the second array
     for (uint32_t j = 0; j < self->slotCount; ++j) {  // src: GUESS (medium)
         u64* rawSlots = (u64*)self->slots;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         heap->Deallocate(rawSlots[j]);
     }
 }

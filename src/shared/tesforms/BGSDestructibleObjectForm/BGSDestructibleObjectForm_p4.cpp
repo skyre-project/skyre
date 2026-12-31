@@ -350,10 +350,7 @@ struct Elem {
 // Frees a buffer through the MemoryManager (MemoryManager::Deallocate).
 __forceinline void MMFree(void* p) {
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     } catch (...) {
         throw;
     }
@@ -543,8 +540,7 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
                 p.b = 3;
                 p.c = 0x1010001;
                 if (!held) {
-                    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Struct_1401d5820_o* o = (Struct_1401d5820_o*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (medium) (new 0x98-byte collection)
+                    Struct_1401d5820_o* o = (Struct_1401d5820_o*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) (new 0x98-byte collection)
                     if (o) {
                         BSQueuedResourceCollectionBase_ctor_c8380((char*)o, prio, arg);
                         o->vtbl = vtbl_1417e2c48;

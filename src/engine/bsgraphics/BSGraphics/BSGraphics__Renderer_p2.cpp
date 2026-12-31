@@ -244,11 +244,8 @@ struct MemoryManager;
 struct Opaque_140feaf60_newBuf;
 // Opaque_14100bac0_buf2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100bac0_buf2;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -258,10 +255,6 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 
-__forceinline void mmOnce() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 }
 namespace {
 // Struct_14100d7e0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -919,8 +912,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
     int* tlsTagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsTagSlot, 0x1F);  // src: GUESS (medium)
 
-    mmOnce();
-    SkinPartitionIndexBuffer* record = (SkinPartitionIndexBuffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    SkinPartitionIndexBuffer* record = (SkinPartitionIndexBuffer*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     record->vertexDesc = payload;
     record->refCount = 1;
     record->data = 0;
@@ -934,21 +926,18 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
         oldBuf = (Opaque_140feaf60_newBuf*)record->data;
     }
     if (oldBuf) {
-        mmOnce();
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+        MemoryManager::Instance().Deallocate(oldBuf, false);
     }
 
     unsigned long long srcSize = srcData->byteSize;  // src: GUESS (medium)
-    mmOnce();
-    Opaque_140feaf60_newBuf* buf1 = (Opaque_140feaf60_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, srcSize, 0, false);  // src: GUESS (medium)
+    Opaque_140feaf60_newBuf* buf1 = (Opaque_140feaf60_newBuf*)MemoryManager::Instance().Allocate(srcSize, 0, false);  // src: GUESS (medium)
     record->data = buf1;
     crt_memcpy_s_0c240(buf1, srcData->byteSize, srcData->cpuCopy, srcData->byteSize);
 
     u64 hi;
     unsigned long long lo = _umul128(2, count, &hi);
     u64 allocSize = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium)
-    mmOnce();
-    Opaque_14100bac0_buf2* buf2 = (Opaque_14100bac0_buf2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    Opaque_14100bac0_buf2* buf2 = (Opaque_14100bac0_buf2*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     record->indexData = buf2;
     crt_memcpy_s_0c240(buf2, 2ULL * count, indexData, 2ULL * count);
 
@@ -974,10 +963,7 @@ void* BSGraphics__Renderer::CreateIndexBuffer_0d7e0(int scale /* src: GUESS (low
     Opaque_14100d7e0_context* ctx = context;  // src: GUESS (low) copy passed by address to the callee
     blob.b = 0;
     blob.d = 0;
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14100d7e0_result* result = (Struct_14100d7e0_result*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10u, 0, 0);  // src: GUESS (medium) allocated 0x10-byte object
+    Struct_14100d7e0_result* result = (Struct_14100d7e0_result*)MemoryManager::Instance().Allocate(0x10u, 0, 0);  // src: GUESS (medium) allocated 0x10-byte object
     char* target = (char*)self->device;  // src: GUESS (low) object whose vtable is dispatched
     ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)target)->CreateBuffer)(target, &blob, &ctx, result);
     result->refCount = 1;

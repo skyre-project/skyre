@@ -33,20 +33,15 @@ extern "C" {
 #include "global_names.h"  // global names
 struct MemoryManager;
 char* TESCamera_ctor(char* self);  // TESCamera::TESCamera
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void NiAVObject_Update(char* obj, void* updateData);  // NiAVObject::Update
 __m128 sincosf_a8050(float x);  // sincos: xmm0 = {r0, r1}
 extern char DAT_1418064b0[];  // LocalMapCamera vftable
 extern char DAT_1418064d0[];  // LocalMapCamera::DefaultState vftable
 extern float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 }
 namespace {
 __forceinline char* mmAlloc(u64 size /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return (char*)MemoryManager::Instance().Allocate(size, 0, false);
 }
 // NiPointer assignment (refcount at +8; the last release calls vfunc +8 with rcx only)
 __forceinline void assignNi(char** slot /* src: GUESS (high) */, char* p /* src: GUESS (high) */) {

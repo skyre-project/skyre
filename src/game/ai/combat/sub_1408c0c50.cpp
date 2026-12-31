@@ -32,8 +32,6 @@ struct Struct_1408c0c50_refToRelease {
 static_assert(sizeof(Struct_1408c0c50_refToRelease) == 0x108, "Struct_1408c0c50_refToRelease layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_1419626e8[];
@@ -41,7 +39,6 @@ extern "C" char DAT_1419626e8[];
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathBuilderOpen* CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
 
 extern "C" CombatPathBuilderT* sub_1408c0c50(Struct_1408c0c50_refToRelease* owner /* src: GUESS (medium) */, Opaque_1408c0c50_params* params /* src: GUESS (low) */) {
@@ -55,9 +52,7 @@ extern "C" CombatPathBuilderT* sub_1408c0c50(Struct_1408c0c50_refToRelease* owne
     Struct_1408c0c50_refToRelease* refToReleaseB;  // src: GUESS (medium) ref picked for release
 
     if ((owner->pathFlags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0x1A0, 0, 0);  // src: GUESS (low)
         if (builder) {
             refStandardB = owner;
             _InterlockedIncrement(&owner->refCount);
@@ -83,9 +78,7 @@ extern "C" CombatPathBuilderT* sub_1408c0c50(Struct_1408c0c50_refToRelease* owne
             ((PolymorphicObject*)refToReleaseB)->DeletingDtor(1);
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (low)
         if (builder) {
             refOpenB = owner;
             _InterlockedIncrement(&owner->refCount);

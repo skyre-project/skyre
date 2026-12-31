@@ -85,9 +85,6 @@ struct Struct_141004350_parent {
 };
 static_assert(sizeof(Struct_141004350_parent) == 0xB0, "Struct_141004350_parent layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141a73658[];
 extern "C" char DAT_1420cf010[];
@@ -196,9 +193,7 @@ NiObject* BSLagBoneController::CreateClone(void* cloning__p /* src: GUESS (mediu
     unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x3F;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLagBoneController* allocation = (BSLagBoneController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+    BSLagBoneController* allocation = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     BSLagBoneController* clone = allocation ? (BSLagBoneController*)allocation->Construct_1410042e0() : nullptr;  // src: GUESS (high)
     *tlsTag = 0x3F;
     this->CopyMembers(clone, (clib::BSTScatterTable*)cloning);
@@ -525,9 +520,7 @@ BSLagBoneController* BSLagBoneController::CreateObject() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     // restores the previous tag value when the function returns
     TlsTag tlsGuard((int*)&tlsBlock->memContext, 0x3F);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSLagBoneController* allocated = (BSLagBoneController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+    BSLagBoneController* allocated = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     if (allocated)
         allocated = allocated->Construct_1410042e0();  // src: GUESS (low)
     return allocated;  // src: GUESS (low)
@@ -540,9 +533,7 @@ BSLagBoneController* BSLagBoneController::Create() {
     SKD_FN(141004b20);
     TagScope_141004b20 tag;
     // Run the one-time init for the allocator before the first use.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLagBoneController* allocated = (BSLagBoneController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70ULL, 0, false);  // src: GUESS (medium) 0x70-byte block from the memory manager
+    BSLagBoneController* allocated = (BSLagBoneController*)MemoryManager::Instance().Allocate(0x70ULL, 0, false);  // src: GUESS (medium) 0x70-byte block from the memory manager
     if (allocated)
         allocated = allocated->Construct_1410042e0();  // src: GUESS (low) constructor runs on the new block
     return allocated;  // src: GUESS (low) returned as opaque pointer

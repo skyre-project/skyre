@@ -21,7 +21,6 @@ extern "C" {
 #include "polymorphic_object.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 void BSTArrayHeapAllocator_ctor(void* p);
 void BSTArrayBase_ctor(void* p);
@@ -29,16 +28,13 @@ unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned co
 extern "C" void* Archive_ctor(void* self, const void* name, long long, int a, char b);  // 140eb74b0
 extern char DAT_1420ce981;
 extern void* DAT_1433016c8;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char vtbl_1417e16e8[];
 }
 namespace {
 struct ArchiveObj {
     char pad[0x230];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     ArchiveObj(const void* name, char flag) { Archive_ctor(this, name, 0x40000, 0, flag); }
 };

@@ -18,13 +18,10 @@ extern "C" unsigned int ReadBigEndianUInt16(char* self);  // 1405a3060
 extern "C" int sub_1405a60a0(InfState* a, int parse_header);
 extern "C" long long stbi_refill_buffer_a7260(char* self);  // 1405a7260
 extern "C" void BufferedStream_Skip_a72d0(char* a1, int n);  // 1405a72d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" const char* DAT_143211020;
 extern "C" int DAT_14321102c;
 extern "C" int DAT_143211170;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1420b4670[];
 extern "C" char DAT_1420b46a0;
 extern "C" char DAT_1420b46a1;
@@ -102,15 +99,11 @@ __forceinline int err(const char* str) {
 }
 
 __forceinline void* mm_alloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void mm_free(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 }  // namespace

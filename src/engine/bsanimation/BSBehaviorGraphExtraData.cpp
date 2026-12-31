@@ -18,12 +18,9 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char DAT_141a6e4f0[];
 extern "C" char vtbl_141a6e4f0[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiExtraData;
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* NiExtraData_SetName(NiExtraData* obj, void*);
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*) throw(...);
 // 1415a743c
@@ -35,9 +32,7 @@ struct Obj {
     unsigned char flag20;  // loaded by sub_140feb050 (+0x20); without it the object was 0x20, not retail's 0x28,
     char pad21[7];  // and that load wrote into the next heap block (it corrupted the UI menu stack)
     static void* operator new(unsigned long long n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
     Obj() {
@@ -118,9 +113,7 @@ BSBehaviorGraphExtraData* BSBehaviorGraphExtraData::DeletingDtor(unsigned int fl
 BSBehaviorGraphExtraData* BSBehaviorGraphExtraData::CreateObject() {
     SKD_FN(140feb1a0);
     BSBehaviorGraphExtraData* result;  // src: GUESS (medium) (returned object, null if allocation failed)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSBehaviorGraphExtraData* alloc = (BSBehaviorGraphExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (raw 0x28-byte allocation)
+    BSBehaviorGraphExtraData* alloc = (BSBehaviorGraphExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (raw 0x28-byte allocation)
     result = alloc;
     if (alloc) {
         alloc->Construct_140ef9a70();

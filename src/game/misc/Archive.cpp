@@ -16,8 +16,6 @@
 struct Archive;
 struct BSFile;
 struct NiFile;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 extern "C" char DAT_141a423f0[];
 extern "C" char DAT_141a42490[];
@@ -39,8 +37,7 @@ struct RefPart {
     }
 };
 __forceinline void mmFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 struct Archive_140eba4d0 : FileBase {
     RefPart ref;  // +0x180
@@ -191,8 +188,8 @@ struct Opaque_140eb92d0_primaryBuffer;
 struct Opaque_140eb92d0_secondaryBuffer;
 #define MM_FREE(p) \
     try { \
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence); \
-        MemoryManager_Instance_cbuffer.Deallocate((p), 0); \
+        \
+        MemoryManager::Instance().Deallocate((p), 0); \
     } catch (...) { throw; }
 namespace {
 // Struct_140eb9500_unk1B8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -550,14 +547,10 @@ void Archive::DeleteFileData() {
         if (self->directoryEntries) {
             for (unsigned entryIndex = 0; entryIndex < self->directories; ++entryIndex) {  // src: GUESS (low)
                 Opaque_140eb9500_entry* entry = (Opaque_140eb9500_entry*)(self->directoryEntries)[(size_t)entryIndex].unk10;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+                MemoryManager::Instance().Deallocate(entry, false);
             }
             Opaque_140eb9500_last* last = (Opaque_140eb9500_last*)self->directoryEntries;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(last, false);
+            MemoryManager::Instance().Deallocate(last, false);
         }
         self->directoryEntries = 0;
     }

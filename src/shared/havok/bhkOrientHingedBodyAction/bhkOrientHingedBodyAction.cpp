@@ -63,12 +63,9 @@ struct TagScope {
 }
 extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self) throw(...);  // 141090bb0
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141865328;
 extern "C" void* vtbl_1418654c8;
 extern "C" void* vtbl_141a91230;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -90,9 +87,7 @@ struct OrientHingedBodyAction {
     void* field18;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -108,7 +103,6 @@ struct OrientHingedBodyAction {
 };
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 namespace {
 struct TagScope_1410c0570 {
     unsigned old;  // src: GUESS (medium)
@@ -226,9 +220,7 @@ void bhkOrientHingedBodyAction::KillCinfo(bool doFree /* src: GUESS (medium) */)
     if (doFree) {
         u64 p = (u64)this->serializable;  // src: GUESS (medium)
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             heap->Deallocate(p);
             this->serializable = 0;
         }
@@ -332,9 +324,7 @@ bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Create_1410c0230() {
     // TLS slot holding the per-thread tag word at +0x768
     int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
     TagScope_1410c0230 tagScope(tlsSlot);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         obj->serializable = 0;
@@ -357,9 +347,7 @@ bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Create_1410c0900() {
     unsigned idx = (*(unsigned int*)&g_tls_index);
     unsigned* tag = (unsigned*)(*((char**)__readgsqword(0x58) + idx) + 0x768);
     TagScope_1410c0900 scope(tag, 0x31);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (high)
+    bhkOrientHingedBodyAction* obj = (bhkOrientHingedBodyAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high)
     if (obj) {
         obj->Construct();
         obj->serializable = 0;

@@ -7,12 +7,9 @@
 #include "global_names.h"  // global names
 
 extern "C" int PaethPredictor_a4640(int a, int b, int c);  // 1405a4640
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a97ec
 
 extern "C" const char* DAT_143211020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1420b4414[];
 extern "C" unsigned char DAT_1420b4670[];
 
@@ -46,10 +43,7 @@ extern "C" int sub_1405a1cc0(
     int stride = x * (unsigned int)out_n;
     int img_n = s->img_n;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    a->out = (unsigned char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned int)(stride * y), 0, false);
+    a->out = (unsigned char*)MemoryManager::Instance().Allocate((unsigned int)(stride * y), 0, false);
     if (!a->out) {
         g_LoadJpegImage_a01a0_ptr = "outofmem";
         return 0;

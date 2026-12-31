@@ -59,12 +59,9 @@ struct Struct_1401c8d20_chainNode {
 };
 }
 typedef unsigned long long u64;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
 
@@ -73,8 +70,7 @@ extern "C" void* sub_1401c8d20(clib::BSTScatterTableBody* self /* src: GUESS (hi
     u64* oldEntries = (u64*)self->entries;  // src: GUESS (high)
     unsigned newCapacity = 2 * oldCapacity;  // src: GUESS (high)
     if (!oldCapacity) newCapacity = 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    u64* newEntries = (u64*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * newCapacity, 0, 0);  // src: GUESS (high)
+    u64* newEntries = (u64*)MemoryManager::Instance().Allocate(0x18ull * newCapacity, 0, 0);  // src: GUESS (high)
     self->entries = newEntries;
     self->capacity = newCapacity;
     self->free = newCapacity;
@@ -153,6 +149,5 @@ extern "C" void* sub_1401c8d20(clib::BSTScatterTableBody* self /* src: GUESS (hi
             ((Struct_1401c8d20_homeSlot*)homeSlot)->next = (u64)self->sentinel;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, oldEntries, 0);
+    return MemoryManager_Deallocate_de6a0((char*)&MemoryManager::Instance(), oldEntries, 0);
 }

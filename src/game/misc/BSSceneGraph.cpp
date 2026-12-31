@@ -27,10 +27,7 @@ void NiObjectNET_SetName(void* node, void* str);
 #include "global_names.h"  // global names
 struct MemoryManager;
 void NiAVObject_Update(void* cam, void* p);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char vtbl_141a70878[];
 extern char DAT_141914600[];
 extern char DAT_141b5c180[];
@@ -85,8 +82,7 @@ BSSceneGraph* BSSceneGraph::Construct(const char* namePrefix /* src: GUESS (high
         void* nameObj = BSFixedString_ctor_b0f90(&s.h, nameBuf);  // src: GUESS (medium)
         NiObjectNET_SetName(this, nameObj);  // src: GUESS (low)
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiNode* cameraAlloc = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (medium)
+    NiNode* cameraAlloc = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium)
     scratch = cameraAlloc;
     void* rootCameraNode;  // src: GUESS (medium)
     if (cameraAlloc)
@@ -112,8 +108,7 @@ BSSceneGraph* BSSceneGraph::Construct(const char* namePrefix /* src: GUESS (high
         }
     } else {
         // No camera supplied: build a default one and install it, releasing the previous camera.
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiCamera* defaultAlloc = (NiCamera*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, 0);  // src: GUESS (medium)
+        NiCamera* defaultAlloc = (NiCamera*)MemoryManager::Instance().Allocate(0x188, 0, 0);  // src: GUESS (medium)
         scratch = defaultAlloc;
         volatile NiCamera* newCamera = defaultAlloc;  // src: GUESS (medium)
         if (defaultAlloc) newCamera = defaultAlloc->Construct();

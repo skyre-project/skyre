@@ -879,12 +879,9 @@ struct Struct_1411d70c0_obj {
 };
 static_assert(sizeof(Struct_1411d70c0_obj) == 0xB0, "Struct_1411d70c0_obj layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void BGSMusicPaletteTrack_Init(void* p);  // 1403252b0
 extern "C" void BGSMusicPaletteTrack_dtor_25320(void* p);  // 140325320
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141833750[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141833568[];
@@ -937,9 +934,7 @@ struct BGSStandardSoundDef {
     uint32_t unk54;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1071,9 +1066,7 @@ struct BGSProcedureBase_14045cf50 {
 
 struct BGSProcedureDone : BGSProcedureBase_14045cf50 {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1165,10 +1158,7 @@ struct PathingRequestClosestGoal : BasePathingRequest {
     uint32_t pad11c;
 
     static void* operator new(size_t sz) {
-        // Lazily initialise the memory manager once; 2 means already done.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1222,9 +1212,7 @@ struct PathingRequestFlyHover : BaseObj {
     ArrObj arr;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1438,9 +1426,7 @@ struct CombatCoverSearchDebugData : PreArr {
     ArrObj_140816860 arr;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1515,9 +1501,7 @@ struct CombatTargetLocationSearch_local : PreArr_140858480 {
     char tail[0x30];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1577,9 +1561,7 @@ struct CombatPathingRequestMultiGoal {
     uint32_t pad14C;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -1674,10 +1656,7 @@ struct MessageBoxData : Base {
     uint64_t f48;
 
     static void* operator new(size_t sz) {
-        // lazy one-time init of the memory manager before first allocation
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -1703,9 +1682,7 @@ struct NullAudio {
     void* vt;
     char d[0x10];
     static void* operator new(size_t n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     NullAudio() {
         BSAudio_ctor(this);
@@ -1795,10 +1772,8 @@ struct MovementAgentActorAvoider : Base_14121d7b0 {
     uint32_t pad6C;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // sub_140cde250 is MemoryManager::GetThreadScrapHeap
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -1874,9 +1849,7 @@ struct MovementHandlerArbiter : MidObj {
     void* f78;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         (void)p;
@@ -1940,9 +1913,7 @@ struct MovementPlannerArbiter : MidObj_141224590 {
     void* f68;
 
     static void* operator new(size_t sz /* src: GUESS (medium) (allocation size) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p /* src: GUESS (low) (unused pointer) */) noexcept {
         (void)p;
@@ -2035,9 +2006,7 @@ struct MovementPathManagerAgentAvoidBox : MidObj_14122f180 {
     uint64_t pad_a8;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         (void)p;
@@ -2073,10 +2042,7 @@ extern "C" char DAT_141aca360[];
 BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicPaletteTrack() {
     SKD_FN(140324780);
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSMusicPaletteTrack* track = (BGSMusicPaletteTrack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (medium)
+        BGSMusicPaletteTrack* track = (BGSMusicPaletteTrack*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
         if (track) {
             track->Construct();  // src: GUESS (low)
             *(void**)track = BGSMusicPaletteTrack_vftable;
@@ -2112,10 +2078,7 @@ BSIMusicTrack* BSTDerivedCreator::Create_BGSMusicSilenceTrack() {
     BGSMusicTrack* mem;  // src: GUESS (high) (raw allocation result, null-checked below)
     BGSMusicSilenceTrack* obj;  // src: GUESS (high) (same pointer as mem, written with fields)
     try {
-        // One-time init of the memory manager, guarded by a state flag (2 = ready).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        mem = (BGSMusicTrack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low)
+        mem = (BGSMusicTrack*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
         obj = (BGSMusicSilenceTrack*)mem;
         if (mem) {
             mem->Construct();  // src: GUESS (low)
@@ -2145,10 +2108,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSMusicSilenceTrack(unsigned
 // Allocate and construct a 0x80-byte BGSMusicSingleTrack object; returns it or 0 on alloc failure.
 BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicSingleTrack() {
     SKD_FN(140325d50);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     TrackGuard g;
-    g.p = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+    g.p = (char*)MemoryManager::Instance().Allocate(0x80, 0, 0);
     if (g.p) {
         BGSMusicSingleTrack* track = (BGSMusicSingleTrack*)g.p;  // src: GUESS (medium) new BGSMusicSingleTrack instance
         track->Construct();  // src: GUESS (low)
@@ -2211,9 +2172,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSStandardSoundDef(unsigned 
 // sub_1404228a0: lazy-init MM singleton, allocate 0x28-byte BGShkPhonemeController, init fields, return it or 0.
 BShkNonTransformController* BSTDerivedCreator::Create_BGShkPhonemeController() {
     SKD_FN(1404228a0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGShkPhonemeController* controller = (BGShkPhonemeController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    BGShkPhonemeController* controller = (BGShkPhonemeController*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (!controller)
         return 0;
     controller->source = 0;
@@ -2240,9 +2199,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGShkPhonemeController(unsign
 IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataLocation() {
     SKD_FN(14044f8c0);
     BGSPackageDataLocation* pkg;  // src: GUESS (medium) package object being built
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14044f8c0_obj* obj = (Struct_14044f8c0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte allocation
+    Struct_14044f8c0_obj* obj = (Struct_14044f8c0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte allocation
     pkg = (BGSPackageDataLocation*)obj;
     if (obj) {
         obj->refCount = 1;
@@ -2251,9 +2208,7 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataLocation() {
         obj->vtbl = BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle_PackageLocation_RefkPackageDataL_vftable;
         obj->unk08 = BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle_PackageLocation_RefkPackageDataL_vftable_IPack;
         obj->packageLocation = 0;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_14044f8c0_subMem* subMem = (Opaque_14044f8c0_subMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation for sub-object
+        Opaque_14044f8c0_subMem* subMem = (Opaque_14044f8c0_subMem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation for sub-object
         char* subObj;  // src: GUESS (medium) sub-object at +0x18
         if (subMem)
             subObj = PackageLocation_ctor_a3370((char*)subMem);
@@ -2288,9 +2243,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTargetSelector() {
     SKD_FN(14044fa70);
     try {
         // One-time MM init guard: runs the init only until the flag reaches 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14044fa70_selector* selector = (Struct_14044fa70_selector*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        Struct_14044fa70_selector* selector = (Struct_14044fa70_selector*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         void** result = (void**)selector;  // src: GUESS (medium)
         Struct_14044e470* initResult = 0;  // src: GUESS (low)
         if (!selector)
@@ -2299,9 +2252,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTargetSelector() {
         selector->refCount = 0;
         selector->vtbl = BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
         selector->target = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14044fa70_innerObj* innerObj = (Opaque_14044fa70_innerObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+        Opaque_14044fa70_innerObj* innerObj = (Opaque_14044fa70_innerObj*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
         if (innerObj)
             initResult = (Struct_14044e470*)PackageTarget_ctor((char*)innerObj);
         ((Struct_BGSPackageDataTargetSelector_vftable*)result)->unk10 = initResult;
@@ -2336,10 +2287,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataRefOLD(unsigned
 // sub_14044fd40: lazy-init MM singleton, allocate 0x18-byte BGSPackageDataFloat, set vptr and zero fields
 IPackageData* BSTDerivedCreator::Create_BGSPackageDataFloat() {
     SKD_FN(14044fd40);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     BGSPackageDataFloat* pkgData;  // src: GUESS (medium) newly allocated BGSPackageDataFloat
-    pkgData = (BGSPackageDataFloat*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low)
+    pkgData = (BGSPackageDataFloat*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low)
     if (pkgData) {
         // zero payload, then install vtable pointer
         pkgData->nameAndFlags = 0;
@@ -2365,9 +2314,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataFloat(unsigned 
 // sub_14044fe60: lazy MM init, allocate 0x18-byte BGSPackageDataInt, set vtable, zero fields.
 IPackageData* BSTDerivedCreator::Create_BGSPackageDataInt() {
     SKD_FN(14044fe60);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IPackageData* instance = (IPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    IPackageData* instance = (IPackageData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (instance) {
         ((Struct_14044fe60_instance*)instance)->unk08 = 0;
         (*(void**)instance) = BGSPackageDataInt_vftable;
@@ -2391,9 +2338,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataInt(unsigned in
 // sub_14044ff80: allocate a BGSPackageDataBool (16 bytes) from the MM singleton, set vtable, zero +8.
 IPackageData* BSTDerivedCreator::Create_BGSPackageDataBool() {
     SKD_FN(14044ff80);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSPackageDataBool* pkg = (BGSPackageDataBool*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) allocated BGSPackageDataBool instance
+    BGSPackageDataBool* pkg = (BGSPackageDataBool*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) allocated BGSPackageDataBool instance
     if (pkg) {
         pkg->nameAndValue.data = 0;
         *(void**)pkg = BGSPackageDataBool_vftable;
@@ -2417,10 +2362,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataBool(unsigned i
 IPackageData* BSTDerivedCreator::Create_BGSPackageDataLocationWrapper() {
     SKD_FN(140450090);
     void** wrapper;  // src: GUESS (medium) allocated 0x18-byte object
-    // Lazily initialise the memory manager once; state value 2 means ready.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    wrapper = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    wrapper = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);
     if (!wrapper)
         return 0;
     wrapper[2] = 0;
@@ -2456,9 +2398,7 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
     BGSPackageDataRef* pkgRef;  // src: GUESS (medium) (0x20 object returned to caller)
     try {
         char* alloc = nullptr;  // src: GUESS (medium) (raw 0x20 allocation)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        alloc = (char*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         pkgRef = (BGSPackageDataRef*)alloc;
         if (alloc) {
             ((Struct_1404541b0_alloc*)alloc)->refCount = 1;
@@ -2467,9 +2407,7 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
             *(void**)alloc = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
             ((Struct_1404541b0_alloc*)alloc)->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
             ((Struct_1404541b0_alloc*)alloc)->packageTarget = 0;
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            Opaque_1404541b0_innerRaw* innerRaw = (Opaque_1404541b0_innerRaw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (raw 0x18 allocation)
+            Opaque_1404541b0_innerRaw* innerRaw = (Opaque_1404541b0_innerRaw*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (raw 0x18 allocation)
             char* innerObj;  // src: GUESS (medium) (inner 0x18 sub-object)
             if (innerRaw)
                 innerObj = ((char* (*)(char* rawBlock /* src: GUESS (medium) (raw block to wrap) */))PackageTarget_ctor)((char*)innerRaw);
@@ -2515,9 +2453,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataTopic(unsigned 
 // Allocates a 0x20-byte BGSPackageDataTopic-style object via MM, sets its vtable, inits subobject at +0x10.
 IPackageData* BSTDerivedCreator::Create_BGSPackageDataTopic() {
     SKD_FN(140454980);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSPackageDataTopic* object = (BGSPackageDataTopic*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    BGSPackageDataTopic* object = (BGSPackageDataTopic*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     BGSPackageDataTopic* result = object;  // src: GUESS (medium)
     if (!object)
         return 0;
@@ -2950,9 +2886,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWanderExecState(u
 long long BSTDerivedCreator::Create_BGSAIWorldLocationInteriorCell() {
     SKD_FN(140459580);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSAIWorldLocationInteriorCell* block = (BGSAIWorldLocationInteriorCell*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        BGSAIWorldLocationInteriorCell* block = (BGSAIWorldLocationInteriorCell*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (block)
             return (long long)BGSAIWorldLocationInteriorCell_ctor((BGSAIWorldLocationPointRadius*)block);
         return 0;
@@ -2967,9 +2901,7 @@ IAIWorldLocation* BSTDerivedCreator::Create_BGSAIWorldLocationPointRadius() {
     SKD_FN(1404595e0);
     try {
         // Run MM singleton init once; state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1404595e0_block* block = (Opaque_1404595e0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) 0x38-byte allocation
+        Opaque_1404595e0_block* block = (Opaque_1404595e0_block*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) 0x38-byte allocation
         if (block)
             return (IAIWorldLocation*)(BGSAIWorldLocationPointRadius_ctor(block));
         return 0;
@@ -2983,9 +2915,7 @@ IAIWorldLocation* BSTDerivedCreator::Create_BGSAIWorldLocationPointRadius() {
 IAIWorldLocation* BSTDerivedCreator::Create_BGSAIWorldLocationRefRadius() {
     SKD_FN(140459640);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140459640_mem* mem = (Opaque_140459640_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte allocation
+        Opaque_140459640_mem* mem = (Opaque_140459640_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte allocation
         if (mem)
             return (IAIWorldLocation*)(BGSAIWorldLocationRefRadius_ctor_47c90(mem));
         return 0;
@@ -2999,9 +2929,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureAcquireExecState(
     SKD_FN(1404596a0);
     try {
         // Run the one-time MemoryManager init unless the once-flag already reads 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureAcquireExecState* allocation = (BGSProcedureAcquireExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        BGSProcedureAcquireExecState* allocation = (BGSProcedureAcquireExecState*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (allocation)
             return (IProcedureTreeExecState*)(allocation->Construct());
         return 0;
@@ -3015,9 +2943,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureAcquireExecState(
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureActivateExecState() {
     SKD_FN(140459700);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureActivateExecState* mem = (BGSProcedureActivateExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) allocated BSTDerivedCreator storage
+        BGSProcedureActivateExecState* mem = (BGSProcedureActivateExecState*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) allocated BSTDerivedCreator storage
         if (mem)
             return (IProcedureTreeExecState*)(BGSProcedureActivateExecState_ctor(mem));
         return 0;
@@ -3031,9 +2957,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureActivateExecState
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureDialogueActivateExecState() {
     SKD_FN(140459760);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureDialogueActivateExecState* block = (BGSProcedureDialogueActivateExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) 0x48-byte allocation
+        BGSProcedureDialogueActivateExecState* block = (BGSProcedureDialogueActivateExecState*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) 0x48-byte allocation
         if (block)
             return (IProcedureTreeExecState*)(block->Construct());
         return 0;
@@ -3046,9 +2970,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureDialogueActivateE
 // sub_140459850: lazy-init MM singleton, allocate 8 bytes, set BGSProcedureDoneExecState vtable, return ptr.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureDoneExecState() {
     SKD_FN(140459850);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSProcedureDoneExecState* procedure = (BGSProcedureDoneExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) (8-byte object whose first word is a vtable)
+    BGSProcedureDoneExecState* procedure = (BGSProcedureDoneExecState*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) (8-byte object whose first word is a vtable)
     if (procedure)
         *(void**)procedure = BGSProcedureDoneExecState_vftable;  // sets the vtable pointer
     return (IProcedureTreeExecState*)procedure;  // src: GUESS (low)
@@ -3058,9 +2980,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureDoneExecState() {
 // sub_1404598b0: lazy-init MM singleton, allocate 0x18-byte BGSProcedureEatExecState, init fields, return it.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureEatExecState() {
     SKD_FN(1404598b0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IProcedureTreeExecState* obj = (IProcedureTreeExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    IProcedureTreeExecState* obj = (IProcedureTreeExecState*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (obj) {
         // zero the 8-byte slot, install the vtable-like pointer, clear the int and set the short flags
         ((Struct_1404598b0_obj*)obj)->targetFoodObject = 0;
@@ -3075,9 +2995,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureEatExecState() {
 // sub_140459920: lazy-init MM singleton, allocate 0x40 bytes, pass result to sub_140467130 (else null)
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureEscortExecState() {
     SKD_FN(140459920);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureEscortExecState* block = (BGSProcedureEscortExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium) raw 0x40-byte allocation from MM
+    BGSProcedureEscortExecState* block = (BGSProcedureEscortExecState*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) raw 0x40-byte allocation from MM
     if (block)
         return (IProcedureTreeExecState*)(BGSProcedureEscortExecState_ctor(block));
     return 0;
@@ -3086,9 +3004,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureEscortExecState()
 // sub_140459980  name: BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFindExecState@@VIProcedureTreeExecState@@@@UBEPAVIProcedureTreeExecState@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>::CreateImpl)
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFindExecState() {
     SKD_FN(140459980);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSProcedureFindExecState* instance = (BGSProcedureFindExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    BGSProcedureFindExecState* instance = (BGSProcedureFindExecState*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (instance) {
         instance->location = 0;
         *(void**)instance = BGSProcedureFindExecState_vftable;  // offset 0 holds the vtable pointer
@@ -3102,9 +3018,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFindExecState() {
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFleeExecState() {
     SKD_FN(1404599f0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureFleeExecState* allocated = (BGSProcedureFleeExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (high)
+        BGSProcedureFleeExecState* allocated = (BGSProcedureFleeExecState*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (high)
         if (allocated)
             return (IProcedureTreeExecState*)(allocated->Construct());
         return 0;
@@ -3118,9 +3032,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFleeExecState() {
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFlightGrabExecState() {
     SKD_FN(140459a50);
     // Init the memory manager once; state 2 means already initialised.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140459a50_block* block = (Opaque_140459a50_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) 32-byte allocation
+    Opaque_140459a50_block* block = (Opaque_140459a50_block*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) 32-byte allocation
     if (block)
         return (IProcedureTreeExecState*)(BGSProcedureFlightGrabExecState_ctor((char*)block));
     return 0;
@@ -3131,10 +3043,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFlightGrabExecSta
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFollowExecState() {
     SKD_FN(140459ab0);
     try {
-        // One-time init of the memory manager; state 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14046f7f0* block = (Struct_14046f7f0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium) 0x48-byte allocation
+        Struct_14046f7f0* block = (Struct_14046f7f0*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium) 0x48-byte allocation
         if (block)
             return (IProcedureTreeExecState*)(BGSProcedureFollowExecState_ctor(block));
         return 0;
@@ -3148,9 +3057,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureFollowExecState()
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureGuardExecState() {
     SKD_FN(140459b10);
     void** obj;  // src: GUESS (medium) freshly allocated 0x18-byte object
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    obj = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     if (obj) {
         ((Struct_BGSProcedureGuardExecState_vftable*)obj)->unk08 = 0;
         *obj = BGSProcedureGuardExecState_vftable;  // vtable pointer for BGSProcedureGuardExecState
@@ -3164,9 +3071,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureGuardExecState() 
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoldPositionExecState() {
     SKD_FN(140459b80);
     // Run the one-time MM init unless the once-flag already reads 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureHoldPositionExecState* holdPositionState = (BGSProcedureHoldPositionExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    BGSProcedureHoldPositionExecState* holdPositionState = (BGSProcedureHoldPositionExecState*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (holdPositionState) {
         // Clear the second qword, then install the vtable pointer in the first.
         holdPositionState->holdLocation = 0;
@@ -3180,9 +3085,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoldPositionExecS
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoverExecState() {
     SKD_FN(140459be0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_140459be0_allocated* allocated = (Opaque_140459be0_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block from MM
+        Opaque_140459be0_allocated* allocated = (Opaque_140459be0_allocated*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte block from MM
         if (allocated)
             return (IProcedureTreeExecState*)(BGSProcedureHoverExecState_ctor((char*)allocated));
         return 0;
@@ -3196,9 +3099,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoverExecState() 
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureKeepAnEyeOnExecState() {
     SKD_FN(140459c40);
     BGSProcedureKeepAnEyeOnExecState* obj;  // src: GUESS (medium) (allocated instance being constructed)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (BGSProcedureKeepAnEyeOnExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low)
+    obj = (BGSProcedureKeepAnEyeOnExecState*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low)
     if (obj) {
         obj->observationLoc = 0;
         *(void**)obj = BGSProcedureKeepAnEyeOnExecState_vftable;
@@ -3212,9 +3113,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureKeepAnEyeOnExecSt
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureLockUnlockExecState() {
     SKD_FN(140459cb0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140476e90* block = (Struct_140476e90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
+        Struct_140476e90* block = (Struct_140476e90*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
         if (block)
             return (IProcedureTreeExecState*)(BGSProcedureLockUnlockExecState_ctor(block));
         return 0;
@@ -3228,9 +3127,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureLockUnlockExecSta
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureOrbitExecState() {
     SKD_FN(140459d10);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140459d10_allocation* allocation = (Opaque_140459d10_allocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20-byte block from MM)
+        Opaque_140459d10_allocation* allocation = (Opaque_140459d10_allocation*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte block from MM)
         if (allocation)
             return (IProcedureTreeExecState*)(BGSProcedureOrbitExecState_ctor((char*)allocation));
         return 0;
@@ -3244,9 +3141,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureOrbitExecState() 
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedurePatrolExecState() {
     SKD_FN(140459d70);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedurePatrolExecState* alloc = (BGSProcedurePatrolExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (high)
+        BGSProcedurePatrolExecState* alloc = (BGSProcedurePatrolExecState*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (high)
         if (alloc)
             return (IProcedureTreeExecState*)(alloc->Construct());
         return 0;
@@ -3260,10 +3155,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedurePatrolExecState()
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSandboxExecState() {
     SKD_FN(140459dd0);
     try {
-        // one-time init guard: state 2 means the MemoryManager is already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureSandboxExecState* block = (BGSProcedureSandboxExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, 0);  // src: GUESS (medium)
+        BGSProcedureSandboxExecState* block = (BGSProcedureSandboxExecState*)MemoryManager::Instance().Allocate(0xB8, 0, 0);  // src: GUESS (medium)
         if (block)
             return (IProcedureTreeExecState*)(block->Construct());
         else
@@ -3278,9 +3170,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSandboxExecState(
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSayExecState() {
     SKD_FN(140459e30);
     // Run the one-time MemoryManager init unless the once-flag is already 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSProcedureSayExecState* sayExecState = (BGSProcedureSayExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    BGSProcedureSayExecState* sayExecState = (BGSProcedureSayExecState*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (sayExecState) {
         // Clear the flag byte at +8, then store the vtable pointer at +0.
         sayExecState->beganSpeaking[0] = 0;
@@ -3293,9 +3183,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSayExecState() {
 IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureShoutExecState() {
     SKD_FN(140459e90);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureShoutExecState* block = (BGSProcedureShoutExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        BGSProcedureShoutExecState* block = (BGSProcedureShoutExecState*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (block)
             return (IProcedureTreeExecState*)(block->Construct());
         return 0;
@@ -3309,9 +3197,7 @@ IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureShoutExecStat
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSitSleepExecState() {
     SKD_FN(140459ef0);
     // Run the MM singleton's one-time init unless the once-flag is already set to 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1404867e0* block = (Struct_1404867e0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    Struct_1404867e0* block = (Struct_1404867e0*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (block)
         return (IProcedureTreeExecState*)(BGSProcedureSitSleepExecState_ctor(block));
     return 0;
@@ -3323,9 +3209,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTravelExecState()
     SKD_FN(140459f50);
     try {
         // Run the one-time init unless the guard has already reached 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140488390* block = (Struct_140488390*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        Struct_140488390* block = (Struct_140488390*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (block)
             return (IProcedureTreeExecState*)(BGSProcedureTravelExecState_ctor(block));
         return 0;
@@ -3339,10 +3223,8 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTravelExecState()
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeProcedure() {
     SKD_FN(140459fb0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate the 0x18-byte block
-        BGSProcedureTreeProcedure* allocated = (BGSProcedureTreeProcedure*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        BGSProcedureTreeProcedure* allocated = (BGSProcedureTreeProcedure*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (allocated)
             return (IProcedureTreeItem*)(allocated->Construct());
         return 0;
@@ -3357,10 +3239,8 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeRandom() {
     SKD_FN(14045a010);
     try {
         // one-time MemoryManager init, state 2 means ready
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x38-byte object from MemoryManager
-        BGSProcedureTreeRandom* procedure = (BGSProcedureTreeRandom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BGSProcedureTreeRandom* procedure = (BGSProcedureTreeRandom*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!procedure)
             return 0;
         // base-class constructor (BGSProcedureTreeBranch)
@@ -3380,10 +3260,7 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeRandom() {
 IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeRandomExecState() {
     SKD_FN(14045a090);
     try {
-        // one-time init of the memory manager, guarded by the 2 "initialised" flag
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureTreeRandomExecState* state = (BGSProcedureTreeRandomExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) (object allocated from MemoryManager, 0x30 bytes)
+        BGSProcedureTreeRandomExecState* state = (BGSProcedureTreeRandomExecState*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (object allocated from MemoryManager, 0x30 bytes)
         if (!state)
             return 0;
         state->childState = 0;
@@ -3405,9 +3282,7 @@ IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeRandomExe
 // sub_14045a170: guarded allocate of 0x30-byte BGSProcedureTreeSequence, init, set vtable; null on alloc failure.
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSequence() {
     SKD_FN(14045a170);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) raw block from MemoryManager
+    void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw block from MemoryManager
     if (!mem)
         return nullptr;
     BGSProcedureTreeSequenceObj* seq = new (mem) BGSProcedureTreeSequenceObj();  // src: GUESS (medium) placement-new target
@@ -3418,9 +3293,7 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSequence() {
 // sub_14045a1f0: lazy-init MM and allocate+init BGSProcedureTreeSequenceExecState (0x18 bytes).
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeSequenceExecState() {
     SKD_FN(14045a1f0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureTreeSequenceExecState* execState = (BGSProcedureTreeSequenceExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) allocated 0x18-byte exec state
+    BGSProcedureTreeSequenceExecState* execState = (BGSProcedureTreeSequenceExecState*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) allocated 0x18-byte exec state
     if (execState) {
         // zero the 8-byte field at +0x8, store vtable-like pointer at +0x0, clear the dword at +0x10
         *(unsigned long long*)&execState->childState = 0;
@@ -3434,10 +3307,8 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeSequenceExecS
 // Allocates and constructs a BGSProcedureTreeSimultaneous (0x40 bytes) from the MM singleton; returns null on failure.
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSimultaneous() {
     SKD_FN(14045a260);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     try {
-        BGSProcedureTreeSimultaneous* proc = (BGSProcedureTreeSimultaneous*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+        BGSProcedureTreeSimultaneous* proc = (BGSProcedureTreeSimultaneous*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
         if (!proc)
             return 0;
         ((BGSProcedureTreeBranch*)proc)->Construct();  // src: GUESS (low)
@@ -3455,9 +3326,7 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSimultaneous() {
 IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeSimultaneousExecState() {
     SKD_FN(14045a2e0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureTreeSimultaneousExecState* state = (BGSProcedureTreeSimultaneousExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        BGSProcedureTreeSimultaneousExecState* state = (BGSProcedureTreeSimultaneousExecState*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (!state)
             return nullptr;
         *(void**)state = BGSProcedureTreeSimultaneousExecState_vftable;  // vtable pointer
@@ -3474,10 +3343,7 @@ IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeSimultane
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeStacked() {
     SKD_FN(14045a380);
     try {
-        // Lazily initialise the memory manager on first use.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* tree = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        void* tree = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (!tree)
             return nullptr;
         ((BGSProcedureTreeBranch*)tree)->Construct();  // src: GUESS (low)
@@ -3493,9 +3359,7 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeStacked() {
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeStackedExecState() {
     SKD_FN(14045a400);
     // one-time memory manager init; state 2 means already initialised
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureTreeStackedExecState* execState = (BGSProcedureTreeStackedExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    BGSProcedureTreeStackedExecState* execState = (BGSProcedureTreeStackedExecState*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (execState) {
         execState->childState = 0;
         *(void**)execState = BGSProcedureTreeStackedExecState_vftable;
@@ -3509,9 +3373,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeStackedExecSt
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseIdleMarkerExecState() {
     SKD_FN(14045a470);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_14048d840* block = (Struct_14048d840*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) raw 0x30-byte allocation
+        Struct_14048d840* block = (Struct_14048d840*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw 0x30-byte allocation
         if (block)
             return (IProcedureTreeExecState*)(BGSProcedureUseIdleMarkerExecState_ctor(block));
         return 0;
@@ -3525,9 +3387,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseIdleMarkerExec
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseMagicExecState() {
     SKD_FN(14045a4d0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureUseMagicExecState* block = (BGSProcedureUseMagicExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+        BGSProcedureUseMagicExecState* block = (BGSProcedureUseMagicExecState*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         if (block)
             return (IProcedureTreeExecState*)(block->Construct());
         return 0;
@@ -3540,10 +3400,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseMagicExecState
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseWeaponExecState() {
     SKD_FN(14045a530);
     try {
-        // One-time init of the memory manager when the guard is not yet set to 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureUseWeaponExecState* alloc = (BGSProcedureUseWeaponExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+        BGSProcedureUseWeaponExecState* alloc = (BGSProcedureUseWeaponExecState*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
         if (alloc)
             return (IProcedureTreeExecState*)(BGSProcedureUseWeaponExecState_ctor((char*)alloc));
         return 0;
@@ -3556,9 +3413,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureUseWeaponExecStat
 // BGSProcedureWaitExecState-style allocator: lazy MM init, alloc 0x10, set vptr and float 1.0 (-1.0f) at +8.
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureWaitExecState() {
     SKD_FN(14045a590);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureWaitExecState* allocated = (BGSProcedureWaitExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    BGSProcedureWaitExecState* allocated = (BGSProcedureWaitExecState*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (allocated) {
         // +8 holds the float 1.0f; first qword is the vtable pointer
         *(unsigned*)&allocated->unk08 = 0xBF800000u;
@@ -3571,9 +3426,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureWaitExecState() {
 IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureWanderExecState() {
     SKD_FN(14045a5f0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14045a5f0_block* block = (Opaque_14045a5f0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        Opaque_14045a5f0_block* block = (Opaque_14045a5f0_block*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (block)
             return (IProcedureTreeExecState*)(BGSProcedureWanderExecState_ctor((char*)block));
         return 0;
@@ -3615,9 +3468,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureAcquire(unsigned 
 // sub_14045ed50: lazy-init MM singleton, allocate 0x38-byte BGSProcedureAcquire, run ctor, set vtable.
 void** BSTDerivedCreator::Create_BGSProcedureAcquire() {
     SKD_FN(14045ed50);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSProcedureAcquire* acquire = (BGSProcedureAcquire*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (0x38-byte allocation, BGSProcedureAcquire)
+    BGSProcedureAcquire* acquire = (BGSProcedureAcquire*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (0x38-byte allocation, BGSProcedureAcquire)
     if (!acquire)
         return 0;
     acquire->Construct_14045eaa0();  // base ctor, src: GUESS (low)
@@ -3643,9 +3494,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureActivate() {
     SKD_FN(1404619d0);
     try {
         // Initialise the memory manager once (state 2 means ready)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureActivate* object = (BGSProcedureActivate*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BGSProcedureActivate* object = (BGSProcedureActivate*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!object)
             return nullptr;
         object->Construct_14045eaa0();
@@ -3672,10 +3521,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogue(unsigned
 void** BSTDerivedCreator::Create_BGSProcedureDialogue() {
     SKD_FN(1404625f0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap allocates the 0x38-byte object
-        BGSProcedureDialogue* dialogue = (BGSProcedureDialogue*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        BGSProcedureDialogue* dialogue = (BGSProcedureDialogue*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!dialogue)
             return nullptr;
         dialogue->Construct_14045eaa0();  // src: GUESS (low)
@@ -3700,10 +3547,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueActivate(
 IProcedure* BSTDerivedCreator::Create_BGSProcedureDialogueActivate() {
     SKD_FN(1404644a0);
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureDialogueActivate* obj = (BGSProcedureDialogueActivate*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        BGSProcedureDialogueActivate* obj = (BGSProcedureDialogueActivate*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!obj)
             return nullptr;
         obj->Construct_14045eaa0();  // src: GUESS (low)
@@ -3730,10 +3574,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEat(unsigned int 
 void** BSTDerivedCreator::Create_BGSProcedureEat() {
     SKD_FN(140465260);
     try {
-        // lazy one-time init of the memory manager (state 2 = already initialised)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureEat* obj = (BGSProcedureEat*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        BGSProcedureEat* obj = (BGSProcedureEat*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!obj)
             return nullptr;
         obj->Construct_14045eaa0();  // src: GUESS (low)
@@ -3760,10 +3601,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscort(unsigned i
 // sub_140467f10: lazy-init MM allocate 0x38 bytes, construct BGSProcedureEscort (null on failure).
 void** BSTDerivedCreator::Create_BGSProcedureEscort() {
     SKD_FN(140467f10);
-    // one-time init of the memory manager, guarded by the DAT_14369ac98 state word
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureEscort* escort = (BGSProcedureEscort*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    BGSProcedureEscort* escort = (BGSProcedureEscort*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (!escort)
         return nullptr;
     escort->Construct_14045eaa0();  // src: GUESS (low)
@@ -3785,10 +3623,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFind(unsigned int
 // sub_140469590  name: BSTDerivedCreator<BGSProcedureFind,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFind@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFind,IProcedure>::CreateImpl)
 IProcedure* BSTDerivedCreator::Create_BGSProcedureFind() {
     SKD_FN(140469590);
-    // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSTDerivedCreator* mem = (BSTDerivedCreator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    BSTDerivedCreator* mem = (BSTDerivedCreator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     BSTDerivedCreator* obj = mem;  // src: GUESS (medium)
     if (!mem)
         return nullptr;
@@ -3813,9 +3648,7 @@ void** BSTDerivedCreator::Create_BGSProcedureFlee() {
     SKD_FN(14046d330);
     try {
         // One-time MemoryManager init; the once-flag value 2 means already initialised.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureFlee* procedure = (BGSProcedureFlee*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        BGSProcedureFlee* procedure = (BGSProcedureFlee*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!procedure)
             return nullptr;
         procedure->Construct_14045eaa0();  // src: GUESS (low)
@@ -3841,10 +3674,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrab(unsign
 void** BSTDerivedCreator::Create_BGSProcedureFlightGrab() {
     SKD_FN(14046e7f0);
     try {
-        // one-time init of the memory manager; state 2 means already initialised
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureFlightGrab* grab = (BGSProcedureFlightGrab*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        BGSProcedureFlightGrab* grab = (BGSProcedureFlightGrab*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!grab)
             return nullptr;
         grab->Construct_14045eaa0();  // src: GUESS (low)
@@ -3881,10 +3711,7 @@ void** BSTDerivedCreator::Create_BGSProcedureFollow() {
     SKD_FN(140472790);
     void** follow;  // src: GUESS (medium)
     try {
-        // Lazily initialise the memory manager on first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140472790_mem* mem = (Opaque_140472790_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        Opaque_140472790_mem* mem = (Opaque_140472790_mem*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         follow = (void**)mem;
         if (!mem)
             return nullptr;
@@ -3901,10 +3728,7 @@ void** BSTDerivedCreator::Create_BGSProcedureFollow() {
 IProcedure* BSTDerivedCreator::Create_BGSProcedureFollowTo() {
     SKD_FN(140472810);
     try {
-        // One-time init of the MemoryManager singleton, skipped once state == 2.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureFollowTo* procedure = (BGSProcedureFollowTo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40ULL, 0u, false);  // src: GUESS (medium)
+        BGSProcedureFollowTo* procedure = (BGSProcedureFollowTo*)MemoryManager::Instance().Allocate(0x40ULL, 0u, false);  // src: GUESS (medium)
         if (!procedure)
             return 0;
         procedure->Construct_14045eaa0();  // src: GUESS (low)
@@ -3933,10 +3757,7 @@ void** BSTDerivedCreator::Create_BGSProcedureForceGreet() {
     SKD_FN(1404731a0);
     void** procedure;  // src: GUESS (medium)
     try {
-        // one-time init of the memory manager singleton
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1404731a0_mem* mem = (Opaque_1404731a0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        Opaque_1404731a0_mem* mem = (Opaque_1404731a0_mem*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         procedure = (void**)mem;
         if (!mem)
             return nullptr;
@@ -3963,10 +3784,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureGuard(unsigned in
 void** BSTDerivedCreator::Create_BGSProcedureGuard() {
     SKD_FN(140473f60);
     try {
-        // Lazy-init the memory manager once (state 2 means already initialised).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureGuard* guard = (BGSProcedureGuard*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BGSProcedureGuard* guard = (BGSProcedureGuard*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!guard)
             return nullptr;
         guard->Construct_14045eaa0();  // BGSProcedureBase base ctor  // src: GUESS (low)
@@ -3991,9 +3809,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHoldPosition(unsi
 void** BSTDerivedCreator::Create_BGSProcedureHoldPosition() {
     SKD_FN(1404746d0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureHoldPosition* proc = (BGSProcedureHoldPosition*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        BGSProcedureHoldPosition* proc = (BGSProcedureHoldPosition*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!proc)
             return nullptr;
         proc->Construct_14045eaa0();  // src: GUESS (low)
@@ -4019,10 +3835,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureHover(unsigned in
 IProcedure* BSTDerivedCreator::Create_BGSProcedureHover() {
     SKD_FN(140475c30);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // allocate via MemoryManager (sub_140cde250), 0x38 bytes
-        BGSProcedureHover* obj = (BGSProcedureHover*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BGSProcedureHover* obj = (BGSProcedureHover*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!obj)
             return nullptr;
         obj->Construct_14045eaa0();  // src: GUESS (low)
@@ -4048,9 +3862,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureKeepAnEyeOn(unsig
 // BGSProcedureKeepAnEyeOn allocating factory: lazy-init MM, alloc 0x38, ctor, set vtable.
 void** BSTDerivedCreator::Create_BGSProcedureKeepAnEyeOn() {
     SKD_FN(1404768b0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureKeepAnEyeOn* obj = (BGSProcedureKeepAnEyeOn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) allocated object
+    BGSProcedureKeepAnEyeOn* obj = (BGSProcedureKeepAnEyeOn*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) allocated object
     if (!obj)
         return nullptr;
     obj->Construct_14045eaa0();  // BGSProcedureBase ctor, src: GUESS (low)
@@ -4083,9 +3895,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUnlock(unsigned i
 void** BSTDerivedCreator::Create_BGSProcedureLock() {
     SKD_FN(140477a30);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureLock* lock = (BGSProcedureLock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) BGSProcedureLock allocation
+        BGSProcedureLock* lock = (BGSProcedureLock*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) BGSProcedureLock allocation
         if (!lock)
             return nullptr;
         lock->Construct_14045eaa0();  // src: GUESS (low)
@@ -4101,9 +3911,7 @@ void** BSTDerivedCreator::Create_BGSProcedureLock() {
 IProcedure* BSTDerivedCreator::Create_BGSProcedureUnlock() {
     SKD_FN(140477ab0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureUnlock* unlock = (BGSProcedureUnlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (allocated BGSProcedureUnlock)
+        BGSProcedureUnlock* unlock = (BGSProcedureUnlock*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (allocated BGSProcedureUnlock)
         if (!unlock)
             return nullptr;
         unlock->Construct_14045eaa0();  // src: GUESS (low)
@@ -4131,9 +3939,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureOrbit(unsigned in
 IProcedure* BSTDerivedCreator::Create_BGSProcedureOrbit() {
     SKD_FN(140479170);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureOrbit* orbit = (BGSProcedureOrbit*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (allocated object, 0x38 bytes)
+        BGSProcedureOrbit* orbit = (BGSProcedureOrbit*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (allocated object, 0x38 bytes)
         if (!orbit)
             return nullptr;
         orbit->Construct_14045eaa0();  // src: GUESS (low)
@@ -4159,9 +3965,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedurePatrol() {
     try {
         BGSProcedurePatrol* object;  // src: GUESS (medium) freshly allocated 0x38-byte object
         // Run the MM singleton's one-time init unless the once-flag is already set to 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        object = (BGSProcedurePatrol*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low)
+        object = (BGSProcedurePatrol*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
         if (!object)
             return nullptr;
         object->Construct_14045eaa0();  // src: GUESS (low)
@@ -4187,9 +3991,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedurePursue(unsigned i
 void** BSTDerivedCreator::Create_BGSProcedurePursue() {
     SKD_FN(14047d370);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedurePursue* pursue = (BGSProcedurePursue*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BGSProcedurePursue* pursue = (BGSProcedurePursue*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!pursue)
             return nullptr;
         pursue->Construct_14045eaa0();  // src: GUESS (low)
@@ -4216,10 +4018,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureSandbox() {
     SKD_FN(140482d70);
     BGSProcedureSandbox* obj;  // src: GUESS (medium) new 0x38-byte object allocated from the MM singleton
     try {
-        // One-time init of the memory manager; state value 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (BGSProcedureSandbox*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (low)
+        obj = (BGSProcedureSandbox*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low)
         if (!obj)
             return nullptr;
         obj->Construct_14045eaa0();  // src: GUESS (low)
@@ -4245,9 +4044,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSay(unsigned int 
 void** BSTDerivedCreator::Create_BGSProcedureSay() {
     SKD_FN(1404836b0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureSay* proc = (BGSProcedureSay*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) new BGSProcedureSay object
+        BGSProcedureSay* proc = (BGSProcedureSay*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) new BGSProcedureSay object
         if (!proc)
             return nullptr;
         proc->Construct_14045eaa0();  // src: GUESS (low)
@@ -4274,9 +4071,7 @@ void** BSTDerivedCreator::CreateImpl_BGSProcedureShout() {
     SKD_FN(140485510);
     void** shout;  // src: GUESS (medium) (BGSProcedureShout instance, returned to caller)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140485510_raw* raw = (Opaque_140485510_raw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) (MemoryManager allocation of 0x38 bytes)
+        Opaque_140485510_raw* raw = (Opaque_140485510_raw*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (MemoryManager allocation of 0x38 bytes)
         shout = (void**)raw;
         if (!raw)
             return nullptr;
@@ -4313,9 +4108,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureSleep(unsigned in
 void** BSTDerivedCreator::Create_BGSProcedureSit() {
     SKD_FN(140487d30);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));  // one-time init of the MM allocator
-        BGSProcedureSit* obj = (BGSProcedureSit*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (new instance of 0x38-byte object)
+        BGSProcedureSit* obj = (BGSProcedureSit*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (new instance of 0x38-byte object)
         if (!obj)
             return nullptr;
         obj->Construct_14045eaa0();  // src: GUESS (low) (base-class constructor, BGSProcedureBase)
@@ -4331,9 +4124,7 @@ void** BSTDerivedCreator::Create_BGSProcedureSit() {
 void** BSTDerivedCreator::Create_BGSProcedureSleep() {
     SKD_FN(140487db0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSProcedureSleep* mem = (BGSProcedureSleep*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (raw allocation from MemoryManager)
+        BGSProcedureSleep* mem = (BGSProcedureSleep*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (raw allocation from MemoryManager)
         if (!mem)
             return nullptr;
         mem->Construct_14045eaa0();  // BGSProcedureBase constructor on the new block
@@ -4357,9 +4148,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTravel(unsigned i
 // Allocate 0x38-byte BGSProcedureTravel from MM singleton, construct, set vtable; null on failure.
 void** BSTDerivedCreator::Create_BGSProcedureTravel() {
     SKD_FN(14048a0b0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BGSProcedureTravel* travel = (BGSProcedureTravel*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    BGSProcedureTravel* travel = (BGSProcedureTravel*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (!travel)
         return 0;
     travel->Construct_14045eaa0();  // src: GUESS (low)
@@ -4383,9 +4172,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarker(uns
 IProcedure* BSTDerivedCreator::Create_BGSProcedureUseIdleMarker() {
     SKD_FN(14048eca0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BGSProcedureUseIdleMarker* obj = (BGSProcedureUseIdleMarker*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) newly allocated instance
+        BGSProcedureUseIdleMarker* obj = (BGSProcedureUseIdleMarker*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) newly allocated instance
         if (!obj)
             return nullptr;
         obj->Construct_14045eaa0();  // src: GUESS (low)
@@ -4412,10 +4199,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseMagic(unsigned
 void** BSTDerivedCreator::Create_BGSProcedureUseMagic() {
     SKD_FN(140491190);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // sub_140cde250 is MemoryManager::GetThreadScrapHeap: allocates the 0x38-byte object
-        void** useMagicProc = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        void** useMagicProc = (void**)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!useMagicProc)
             return nullptr;
         ((BGSProcedureBase*)useMagicProc)->Construct_14045eaa0();  // src: GUESS (low)
@@ -4441,9 +4226,7 @@ IProcedure* BSTDerivedCreator::Create_BGSProcedureUseWeapon() {
     SKD_FN(1404943b0);
     try {
         // Run the MM init guard once; the state value 2 means already initialised.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BSTDerivedCreator* mem = (BSTDerivedCreator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) raw 0x38-byte allocation
+        BSTDerivedCreator* mem = (BSTDerivedCreator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) raw 0x38-byte allocation
         BSTDerivedCreator* obj = mem;  // src: GUESS (medium) object built in the allocation
         if (!mem)
             return nullptr;
@@ -4469,9 +4252,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWait(unsigned int
 // sub_140494950: lazy-init MM allocate 0x38 bytes, run base ctor, set BGSProcedureWait vtable, return object (or null).
 void** BSTDerivedCreator::Create_BGSProcedureWait() {
     SKD_FN(140494950);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    void** waitObj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    void** waitObj = (void**)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (!waitObj)
         return nullptr;
     ((BGSProcedureBase*)waitObj)->Construct_14045eaa0();  // src: GUESS (low)
@@ -4495,9 +4276,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureWander(unsigned i
 void** BSTDerivedCreator::Create_BGSProcedureWander() {
     SKD_FN(1404962a0);
     ScopeGuard g;  // src: GUESS (low) unused RAII guard
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-    BGSProcedureWander* wander = (BGSProcedureWander*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) newly allocated object, MemoryManager::GetThreadScrapHeap
+    BGSProcedureWander* wander = (BGSProcedureWander*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) newly allocated object, MemoryManager::GetThreadScrapHeap
     if (!wander)
         return nullptr;
     wander->Construct_14045eaa0();  // BGSProcedureBase::BGSProcedureBase  // src: GUESS (low)
@@ -4508,9 +4287,7 @@ void** BSTDerivedCreator::Create_BGSProcedureWander() {
 // sub_1404dfe60  name: BSTDerivedCreator<PathingCell,BSPathingCell>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingCell@@VBSPathingCell@@@@UBEPAVBSPathingCell@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingCell,BSPathingCell>::CreateImpl)
 BSPathingCell* BSTDerivedCreator::Create_PathingCell() {
     SKD_FN(1404dfe60);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSPathingCell* alloc = (BSPathingCell*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    BSPathingCell* alloc = (BSPathingCell*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (!alloc)
         return nullptr;
     alloc->_refCount = 0;
@@ -4535,9 +4312,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingCell(unsigned int flag
 BSPathingDoor* BSTDerivedCreator::CreateImpl_PathingDoor() {
     SKD_FN(1404e0bf0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        PathingDoor* door = (PathingDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (high) (allocation size 0x78)
+        PathingDoor* door = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (high) (allocation size 0x78)
         if (door) {
             u64 zero = 0;  // src: GUESS (medium) (zero-initialised fields)
             door->_refCount = zero;
@@ -4570,9 +4345,7 @@ BSPathingLockData* BSTDerivedCreator::Create_PathingLockData() {
     SKD_FN(1404e22f0);
     try {
         // Run the one-time init guard unless the singleton is already ready (value 2).
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        PathingLockData* lockData = (PathingLockData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+        PathingLockData* lockData = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
         if (!lockData)
             return 0;
         lockData->_refCount = 0;
@@ -4602,9 +4375,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequest() {
     SKD_FN(1404e3100);
     try {
         // One-time init of the allocator; the state word is 2 once it has run.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingRequest* request = (PathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (medium)
+        PathingRequest* request = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
         if (!request)
             return nullptr;
         BSPathingRequest_ctor((Request*)request);
@@ -4631,9 +4402,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestClosePoint() {
     SKD_FN(1404f20a0);
     try {
         PathingRequestClosePoint* obj;  // src: GUESS (medium) newly allocated PathingRequestClosePoint
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (PathingRequestClosePoint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (low)
+        obj = (PathingRequestClosePoint*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
         if (!obj)
             return 0;
         obj->Construct_1404e3260();  // PathingRequest base constructor
@@ -4683,9 +4452,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosestGoal(uns
 // sub_1404f3f80: allocate and initialise a PathingRequestCover object (0x140 bytes), returns it or null.
 BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestCover() {
     SKD_FN(1404f3f80);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    PathingRequestCover* pathingCover = (PathingRequestCover*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (medium)
+    PathingRequestCover* pathingCover = (PathingRequestCover*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium)
     if (pathingCover) {
         pathingCover->Construct_1404e3260();  // PathingRequest base init; src: GUESS (low)
         *(char**)pathingCover = PathingRequestCover_vftable;  // vtable pointer
@@ -4731,10 +4498,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlee() {
     SKD_FN(1404f4d20);
     BSPathingRequest* obj;  // src: GUESS (medium)
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj = (BSPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x108, 0, false);  // src: GUESS (low)
+        obj = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x108, 0, false);  // src: GUESS (low)
         if (!obj)
             return nullptr;
         ((PathingRequest*)obj)->Construct_1404e3260();  // src: GUESS (low)
@@ -4762,10 +4526,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFly() {
     BSPathingRequest* alloc;  // src: GUESS (medium) raw allocation result
     BSPathingRequest* obj;  // src: GUESS (medium) newly allocated object
     try {
-        // One-time init of the memory manager, guarded by a flag.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        alloc = (BSPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (low)
+        alloc = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (low)
         obj = alloc;
         if (alloc) {
             ((PathingRequest*)obj)->Construct_1404e3260();  // src: GUESS (low)
@@ -4801,10 +4562,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestFlyAction() {
     SKD_FN(1404f5700);
     PathingRequestFlyAction* request;  // src: GUESS (medium)
     try {
-        // lazy one-time init of the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        request = (PathingRequestFlyAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, false);  // src: GUESS (low)
+        request = (PathingRequestFlyAction*)MemoryManager::Instance().Allocate(0x160, 0, false);  // src: GUESS (low)
         if (request) {
             request->Construct_1404f5230();  // src: GUESS (low)
             // write the vtable pointer over offset 0
@@ -4858,10 +4616,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyHover(unsign
 // sub_1404f6b60: allocate and initialise a PathingRequestFlyLand object (0x148 bytes); returns it or null.
 BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestFlyLand() {
     SKD_FN(1404f6b60);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Raw block; fields past the known prefix (0x122) are not in the header yet, so they are written by offset.
-    PathingRequestFlyLand* request = (PathingRequestFlyLand*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // src: GUESS (medium)
+    PathingRequestFlyLand* request = (PathingRequestFlyLand*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium)
     if (request) {
         request->Construct_1404f5230();  // src: GUESS (low)
         *(void**)request = PathingRequestFlyLand_vftable;  // vtable pointer at +0
@@ -4901,11 +4657,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyOrbit(bool f
 // sub_1404f7230: PathingRequestFlyOrbit factory. Guarded MM alloc(0x140), ctor, init fields; returns object or null.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyOrbit() {
     SKD_FN(1404f7230);
-    // one-time init of the memory manager, skipped once the flag reads 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0x140-byte allocation; the header only covers the known prefix, so fields past 0x120 stay raw offsets
-    PathingRequestFlyOrbit* obj = (PathingRequestFlyOrbit*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (medium)
+    PathingRequestFlyOrbit* obj = (PathingRequestFlyOrbit*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return 0;
     // PathingRequestFly base constructor (known name: PathingRequestFly::PathingRequestFly)
@@ -4925,9 +4678,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyOrbit() {
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyTakeOff() {
     SKD_FN(1404f7720);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingRequestFlyTakeOff* object = (PathingRequestFlyTakeOff*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (medium)
+        PathingRequestFlyTakeOff* object = (PathingRequestFlyTakeOff*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium)
         if (!object)
             return nullptr;
         object->Construct_1404f5230();  // src: GUESS (low)
@@ -4955,9 +4706,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyTakeOff(unsi
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestHide() {
     SKD_FN(1404f7a10);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        PathingRequestHide* request = (PathingRequestHide*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium) allocated PathingRequestHide
+        PathingRequestHide* request = (PathingRequestHide*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium) allocated PathingRequestHide
         if (!request)
             return nullptr;
         request->Construct_1404e3260();  // src: GUESS (low)
@@ -4987,10 +4736,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestHide(unsigned i
 BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestLOS() {
     SKD_FN(1404f7e60);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::GetThreadScrapHeap allocates the 0x138-byte request block
-        PathingRequestLOS* request = (PathingRequestLOS*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium)
+        PathingRequestLOS* request = (PathingRequestLOS*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
         if (!request)
             return nullptr;
         // sub_1404e3260 is PathingRequest::PathingRequest (base ctor)
@@ -5026,9 +4773,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestLOS(unsigned in
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestOptimalLocation() {
     SKD_FN(1404f89f0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingRequestOptimalLocation* request = (PathingRequestOptimalLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x110, 0, false);  // src: GUESS (medium)
+        PathingRequestOptimalLocation* request = (PathingRequestOptimalLocation*)MemoryManager::Instance().Allocate(0x110, 0, false);  // src: GUESS (medium)
         if (!request)
             return nullptr;
         request->Construct_1404e3260();  // src: GUESS (low)
@@ -5059,9 +4804,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestRotate() {
     SKD_FN(1404f8e60);
     try {
         // One-time MM init guard; runs only until the once-flag reaches 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingRequestRotate* request = (PathingRequestRotate*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (medium)
+        PathingRequestRotate* request = (PathingRequestRotate*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
         if (!request)
             return nullptr;
         request->Construct_1404e3260();  // src: GUESS (low)
@@ -5089,9 +4832,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestRotate(unsigned
 // sub_1404f9140: allocating ctor for PathingRequestSafeStraightLine (0x148 bytes); returns nullptr on alloc failure.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestSafeStraightLine() {
     SKD_FN(1404f9140);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    PathingRequestSafeStraightLine* alloc = (PathingRequestSafeStraightLine*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // src: GUESS (high) (raw allocation result)
+    PathingRequestSafeStraightLine* alloc = (PathingRequestSafeStraightLine*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (high) (raw allocation result)
     PathingRequestSafeStraightLine* self = alloc;  // src: GUESS (medium) (object being constructed)
     if (!alloc)
         return 0;
@@ -5115,9 +4856,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestSafeStraightLin
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestStopMoving() {
     SKD_FN(1404f94a0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        PathingRequestStopMoving* alloc = (PathingRequestStopMoving*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (medium)
+        PathingRequestStopMoving* alloc = (PathingRequestStopMoving*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
         PathingRequestStopMoving* request = alloc;  // src: GUESS (medium)
         if (!alloc)
             return nullptr;
@@ -5154,10 +4893,7 @@ struct Struct_14073c7e0_fn {
 RefrInteraction* BSTDerivedCreator::CreateImpl_MountInteraction() {
     SKD_FN(14073c7e0);
     try {
-        // One-time init of the memory manager, guarded by the DAT_14369ac98 flag.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MountInteraction* mountInteraction = (MountInteraction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        MountInteraction* mountInteraction = (MountInteraction*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!mountInteraction)
             return nullptr;
         RefrInteraction_ctor_8c540(mountInteraction);  // src: GUESS (low)
@@ -5188,9 +4924,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MountInteraction(unsigned int
 // MovementParameters factory: lazy-init MM singleton, alloc 0x28, set vtable and five -1.0f fields.
 IMovementParameters* BSTDerivedCreator::Create_MovementParameters() {
     SKD_FN(14078f990);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementParameters* movementParams = (MovementParameters*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    MovementParameters* movementParams = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (movementParams) {
         movementParams->_refCount = 0;
         *(void**)movementParams = MovementParameters_vftable;
@@ -5219,9 +4953,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementParameters(unsigned i
 // Allocates and initialises a MovementParametersFixed object (0x28 bytes); returns it or null.
 IMovementParameters* BSTDerivedCreator::Create_MovementParametersFixed() {
     SKD_FN(14078faf0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementParametersFixed* movementParams = (MovementParametersFixed*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    MovementParametersFixed* movementParams = (MovementParametersFixed*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (movementParams) {
         movementParams->_refCount = 0;
         *(char**)movementParams = MovementParametersFixed_vftable;
@@ -5249,10 +4981,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementParametersFixed(unsig
 // Allocates and initializes a MovementHandlerAgentDirectControl (0x78 bytes); returns it or 0 on allocation failure.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectControl() {
     SKD_FN(1407a26d0);
-    // lazily initialise the memory manager once
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementHandlerAgentDirectControl* alloc = (MovementHandlerAgentDirectControl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (high) raw 0x78-byte allocation
+    MovementHandlerAgentDirectControl* alloc = (MovementHandlerAgentDirectControl*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (high) raw 0x78-byte allocation
     MovementHandlerAgentDirectControl* handler = alloc;  // src: GUESS (medium) the new MovementHandlerAgentDirectControl instance
     if (!handler)
         return 0;
@@ -5295,10 +5024,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirectCon
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControls() {
     SKD_FN(1407a39d0);
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MovementHandlerAgentPlayerControls* agent = (MovementHandlerAgentPlayerControls*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        MovementHandlerAgentPlayerControls* agent = (MovementHandlerAgentPlayerControls*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         if (!agent)
             return 0;
         agent->Construct();  // src: GUESS (low)
@@ -5333,9 +5059,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerCon
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControlsActionTrigger() {
     SKD_FN(1407a5510);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1407a5510_object* object = (Struct_1407a5510_object*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (allocated object)
+        Struct_1407a5510_object* object = (Struct_1407a5510_object*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (allocated object)
         if (!object)
             return 0;
         ((MovementHandlerAgent*)object)->Construct();  // base ctor; src: GUESS (low)
@@ -5364,10 +5088,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerCon
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentSprintActionTrigger() {
     SKD_FN(1407a58f0);
     try {
-        // One-time init of the memory manager before the first allocation.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MovementHandlerAgentSprintActionTrigger* trigger = (MovementHandlerAgentSprintActionTrigger*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+        MovementHandlerAgentSprintActionTrigger* trigger = (MovementHandlerAgentSprintActionTrigger*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
         if (trigger) {
             trigger->Construct();  // src: GUESS (low)
             *(void**)trigger = MovementHandlerAgentSprintActionTrigger_vftable;
@@ -5401,9 +5122,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSprintAct
 void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentStairsHelper() {
     SKD_FN(1407a64a0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MovementHandlerAgentStairsHelper* helper = (MovementHandlerAgentStairsHelper*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        MovementHandlerAgentStairsHelper* helper = (MovementHandlerAgentStairsHelper*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         if (!helper)
             return nullptr;
         helper->Construct();  // src: GUESS (low)
@@ -5431,9 +5150,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentStairsHel
 // Lazy-init the MM singleton, allocate 0x18 bytes, and construct MovementMessageActorCollision header (vtable + zeroed fields).
 MovementMessage* BSTDerivedCreator::Create_MovementMessageActorCollision() {
     SKD_FN(1407a6960);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementMessage* obj = (MovementMessage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    MovementMessage* obj = (MovementMessage*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (obj) {
         // vtable pointer followed by two zeroed fields
         obj->_refCount = 0;
@@ -5468,10 +5185,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageMovementTypeCh
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentDirectControl() {
     SKD_FN(1407a75d0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate 0x50 bytes, no alignment
-        MovementPlannerAgentDirectControl* obj = (MovementPlannerAgentDirectControl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+        MovementPlannerAgentDirectControl* obj = (MovementPlannerAgentDirectControl*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
         if (!obj)
             return 0;
         obj->Construct();  // src: GUESS (low)
@@ -5508,9 +5223,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentHorseControls()
     SKD_FN(1407a7d80);
     try {
         // Run the one-time init unless the once-flag already reads 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MovementPlannerAgentHorseControls* object = (MovementPlannerAgentHorseControls*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        MovementPlannerAgentHorseControls* object = (MovementPlannerAgentHorseControls*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (!object)
             return nullptr;
         object->Construct();  // src: GUESS (low)
@@ -5539,11 +5252,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentHorseCont
 // sub_1407a8280: allocate and construct a 0x60-byte MovementPlannerAgentKeepOffset (returns NULL on alloc failure)
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentKeepOffset() {
     SKD_FN(1407a8280);
-    // lazily initialise the memory manager once (state 2 means done)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // object layout: vtable-like ptrs at 0x00/0x18/0x20, floats at 0x3c..0x50
-    MovementPlannerAgentKeepOffset* agent = (MovementPlannerAgentKeepOffset*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    MovementPlannerAgentKeepOffset* agent = (MovementPlannerAgentKeepOffset*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (!agent)
         return 0;
     agent->Construct();  // src: GUESS (low)
@@ -5579,10 +5289,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentKeepOffse
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentWarp() {
     SKD_FN(1407a8e80);
     try {
-        // Lazy-init the MemoryManager singleton on first use (once-flag value 2 means done).
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MovementPlannerAgentWarp* block = (MovementPlannerAgentWarp*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, false);  // src: GUESS (medium)
+        MovementPlannerAgentWarp* block = (MovementPlannerAgentWarp*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (medium)
         if (block)
             return (MovementAgent*)(block->Construct_1407a8fe0());
         return 0;
@@ -5604,10 +5311,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerAgentWarp(unsi
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentAnimationDriven() {
     SKD_FN(1407aa9a0);
     try {
-        // lazy-init the memory manager guard before first use
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MovementAgent* obj = (MovementAgent*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        MovementAgent* obj = (MovementAgent*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (obj) {
             MovementTweenerAgent_ctor(obj);  // src: GUESS (low)
             (*(void**)obj) = MovementTweenerAgentAnimationDriven_vftable;
@@ -5638,11 +5342,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerAgentAnimation
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentNodeFollower() {
     SKD_FN(1407ab280);
     try {
-        // one-time init of the memory manager singleton (MemoryManager::GetThreadScrapHeap)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // 0x48-byte object; vtable pointers at +0x00, +0x18, +0x20
-        MovementTweenerAgentNodeFollower* node = (MovementTweenerAgentNodeFollower*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        MovementTweenerAgentNodeFollower* node = (MovementTweenerAgentNodeFollower*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (node) {
             node->Construct();  // src: GUESS (low)
             (*(void**)node) = MovementTweenerAgentNodeFollower_vftable;
@@ -6697,7 +6398,6 @@ AddRagdollHandler* BSTDerivedCreator::CreateImpl_AddRagdollHandler() {
 }
 
 // sub_1407d4960  name: BSTDerivedCreator<AllowRotationHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// sub_1407d4960: lazy-init MemoryManager singleton, allocate 0x10-byte AllowRotationHandler, set vtable and +8 flag to 0.
 namespace {
 // what CreateImpl_AllowRotationHandler makes: vtable and reference count, on the game heap
 struct AllowRotationHandlerObject : GameHeapObject {
@@ -6711,7 +6411,6 @@ struct AllowRotationHandlerObject : GameHeapObject {
 AllowRotationHandler* BSTDerivedCreator::CreateImpl_AllowRotationHandler() {
     SKD_FN(1407d4960);
     // src: GUESS (medium) allocated AllowRotationHandler instance
-    // Lazy-init the MemoryManager singleton once (state 2 means initialised).
     // src: GUESS (low)
     // src: GUESS (low)
     return (AllowRotationHandler*)new AllowRotationHandlerObject();
@@ -6792,7 +6491,6 @@ struct AnimationDrivenHandlerObject : GameHeapObject {
 
 AnimationDrivenHandler* BSTDerivedCreator::CreateImpl_AnimationDrivenHandler() {
     SKD_FN(1407d4ae0);
-    // one-time init of the memory manager before first allocation
     // src: GUESS (medium)
     // src: GUESS (low)
     return (AnimationDrivenHandler*)new AnimationDrivenHandlerObject();
@@ -6813,7 +6511,6 @@ struct AnimationObjectDrawHandlerObject : GameHeapObject {
 AnimationObjectDrawHandler* BSTDerivedCreator::CreateImpl_AnimationObjectDrawHandler() {
     SKD_FN(1407d4b40);
     // src: GUESS (medium) allocated AnimationObjectDrawHandler
-    // Lazily initialise the memory manager once (state 2 means done).
     // src: GUESS (low)
     // src: GUESS (low)
     return (AnimationObjectDrawHandler*)new AnimationObjectDrawHandlerObject();
@@ -6834,7 +6531,6 @@ struct AnimationObjectLoadHandlerObject : GameHeapObject {
 AnimationObjectLoadHandler* BSTDerivedCreator::CreateImpl_AnimationObjectLoadHandler() {
     SKD_FN(1407d4ba0);
     // src: GUESS (medium) newly allocated AnimationObjectLoadHandler
-    // One-time init guard for the MemoryManager singleton (state 2 = initialised).
     // src: GUESS (low)
     // vtable pointer
     // src: GUESS (low)
@@ -6916,7 +6612,6 @@ struct ArrowReleaseHandlerObject : GameHeapObject {
 ArrowReleaseHandler* BSTDerivedCreator::CreateImpl_ArrowReleaseHandler() {
     SKD_FN(1407d4d20);
     // src: GUESS (medium) (raw result of MemoryManager::GetThreadScrapHeap, 16-byte block)
-    // one-time init guard for the memory manager (state 2 means ready)
     // src: GUESS (low)
     // clear the int at +8 and store the global pointer at offset 0 (__vftable slot)
     // src: GUESS (low)
@@ -6938,7 +6633,6 @@ struct AttackStopHandlerObject : GameHeapObject {
 AttackStopHandler* BSTDerivedCreator::CreateImpl_AttackStopHandler() {
     SKD_FN(1407d4d80);
     // src: GUESS (medium) allocated AttackStopHandler instance
-    // lazy-init of the MemoryManager singleton (once flag == 2 when ready)
     // src: GUESS (low)
     // src: GUESS (low)
     return (AttackStopHandler*)new AttackStopHandlerObject();
@@ -7111,9 +6805,7 @@ void* BSTDerivedCreator::CreateImpl_BowZoomStopHandler() {
 // sub_1407d50e0: lazy-init MM singleton, allocate 0x10 bytes, construct CameraOverrideStartHandler (vptr + zero at +8).
 CameraOverrideStartHandler* BSTDerivedCreator::CreateImpl_CameraOverrideStartHandler() {
     SKD_FN(1407d50e0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    IHandlerFunctor* handler = (IHandlerFunctor*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (handler) {
         // construct: zero the trailing field, then install the vtable pointer
         *(volatile int*)&handler->_refCount = 0;
@@ -7126,10 +6818,7 @@ CameraOverrideStartHandler* BSTDerivedCreator::CreateImpl_CameraOverrideStartHan
 // Allocates a CameraOverrideStopHandler (0x10 bytes) from the MM singleton, initialising its vtable and +8 field.
 void* BSTDerivedCreator::CreateImpl_CameraOverrideStopHandler() {
     SKD_FN(1407d5140);
-    // Lazily initialise the MemoryManager allocator on first use.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CameraOverrideStopHandler* handler = (CameraOverrideStopHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    CameraOverrideStopHandler* handler = (CameraOverrideStopHandler*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (handler) {
         handler->_refCount = 0;
         *(void**)handler = CameraOverrideStopHandler_vftable;
@@ -7141,10 +6830,7 @@ void* BSTDerivedCreator::CreateImpl_CameraOverrideStopHandler() {
 void* BSTDerivedCreator::CreateImpl_CameraShakeHandler() {
     SKD_FN(1407d51a0);
     BSTDerivedCreator* allocated;  // src: GUESS (medium) (returned allocation, 16 bytes)
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = (BSTDerivedCreator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+    allocated = (BSTDerivedCreator*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
     if (allocated) {
         // zero the flag at +0x8, then install the vtable pointer at +0x0
         *(volatile int*)((Struct_1407d51a0_allocated*)allocated)->unk08 = 0;
@@ -7186,7 +6872,6 @@ struct ChairFurnitureExitHandlerObject : GameHeapObject {
 
 ChairFurnitureExitHandler* BSTDerivedCreator::CreateImpl_ChairFurnitureExitHandler() {
     SKD_FN(1407d5260);
-    // one-time init of the memory manager; state 2 means already initialised
     // src: GUESS (medium)
     // vptr of ChairFurnitureExitHandler
     // src: GUESS (low)
@@ -7194,7 +6879,6 @@ ChairFurnitureExitHandler* BSTDerivedCreator::CreateImpl_ChairFurnitureExitHandl
 }
 
 // sub_1407d52c0  name: BSTDerivedCreator<DeathEmoteHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager allocation of a DeathEmoteHandler (vtable + zeroed dword at +8).
 namespace {
 // what CreateImpl_DeathEmoteHandler makes: vtable and reference count, on the game heap
 struct DeathEmoteHandlerObject : GameHeapObject {
@@ -7272,12 +6956,9 @@ DisableCharacterBumperHandler* BSTDerivedCreator::CreateImpl_DisableCharacterBum
 }
 
 // sub_1407d5440  name: BSTDerivedCreator<DisableCharacterPitchHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager singleton, allocate 0x10 bytes, set vftable and zero +8 (DisableCharacterPitchHandler ctor).
 BSTDerivedCreator* BSTDerivedCreator::CreateImpl_DisableCharacterPitchHandler() {
     SKD_FN(1407d5440);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSTDerivedCreator* handler = (BSTDerivedCreator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) (16-byte object returned by MemoryManager::GetThreadScrapHeap)
+    BSTDerivedCreator* handler = (BSTDerivedCreator*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) (16-byte object returned by MemoryManager::GetThreadScrapHeap)
     if (handler) {
         ((Struct_1407d5440_handler*)handler)->unk08 = 0;  // +8 has no header member; zeroed by the ctor
         (*(void**)handler) = DisableCharacterPitchHandler_vftable;
@@ -7339,7 +7020,6 @@ struct EndSummonAnimationHandlerObject : GameHeapObject {
 
 EndSummonAnimationHandler* BSTDerivedCreator::CreateImpl_EndSummonAnimationHandler() {
     SKD_FN(1407d5560);
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
     // src: GUESS (medium)
     // zero the +8 field, then install the vtable pointer
     // src: GUESS (low)
@@ -7431,9 +7111,7 @@ FlightActionEntryEndHandler* BSTDerivedCreator::CreateImpl_FlightActionEntryEndH
 void* BSTDerivedCreator::CreateImpl_FlightActionGrabHandler() {
     SKD_FN(1407d5740);
     // Run the one-time MM init until the guard reaches 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSTDerivedCreator* allocated = static_cast<BSTDerivedCreator*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false));  // src: GUESS (medium)
+    BSTDerivedCreator* allocated = static_cast<BSTDerivedCreator*>(MemoryManager::Instance().Allocate(0x10, 0, false));  // src: GUESS (medium)
     if (allocated) {
         // Zero the field at +8, then install the vtable pointer at +0.
         ((Struct_1407d5440_handler*)allocated)->unk08 = 0;
@@ -7486,9 +7164,7 @@ FlightActionReleaseHandler* BSTDerivedCreator::CreateImpl_FlightActionReleaseHan
 void* BSTDerivedCreator::CreateImpl_FlightCrashLandStartHandler() {
     SKD_FN(1407d5860);
     // Run the one-time MM init unless the guard already reads 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    FlightCrashLandStartHandler* obj = (FlightCrashLandStartHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    FlightCrashLandStartHandler* obj = (FlightCrashLandStartHandler*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->_refCount = 0;
         *(void**)obj = FlightCrashLandStartHandler_vftable;  // vtable of the handler object (offset 0)
@@ -7497,7 +7173,6 @@ void* BSTDerivedCreator::CreateImpl_FlightCrashLandStartHandler() {
 }
 
 // sub_1407d58c0  name: BSTDerivedCreator<FlightCruisingHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// sub_1407d58c0: lazy-init MemoryManager, allocate 0x10 bytes, init as FlightCruisingHandler (vptr, +8 = 0).
 namespace {
 // what CreateImpl_FlightCruisingHandler makes: vtable and reference count, on the game heap
 struct FlightCruisingHandlerObject : GameHeapObject {
@@ -7662,7 +7337,6 @@ GetUpEndHandler* BSTDerivedCreator::CreateImpl_GetUpEndHandler() {
 }
 
 // sub_1407d5bc0  name: BSTDerivedCreator<GetUpStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager once-guard, allocate 0x10-byte GetUpStartHandler, set vtable and +8 = 0.
 namespace {
 // what CreateImpl_GetUpStartHandler makes: vtable and reference count, on the game heap
 struct GetUpStartHandlerObject : GameHeapObject {
@@ -7704,7 +7378,6 @@ HeadTrackingOffHandler* BSTDerivedCreator::CreateImpl_HeadTrackingOffHandler() {
 }
 
 // sub_1407d5c80  name: BSTDerivedCreator<HeadTrackingOnHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager once, allocate 0x10 bytes, construct HeadTrackingOnHandler (vptr + zeroed +8) if non-null.
 namespace {
 // what CreateImpl_HeadTrackingOnHandler makes: vtable and reference count, on the game heap
 struct HeadTrackingOnHandlerObject : GameHeapObject {
@@ -7736,7 +7409,6 @@ struct HitFrameHandlerObject : GameHeapObject {
 
 HitFrameHandler* BSTDerivedCreator::CreateImpl_HitFrameHandler() {
     SKD_FN(1407d5ce0);
-    // one-time init guard for the memory manager
     // src: GUESS (medium)
     // src: GUESS (low)
     return (HitFrameHandler*)new HitFrameHandlerObject();
@@ -7778,7 +7450,6 @@ struct IdleDialogueExitHandlerObject : GameHeapObject {
 
 IdleDialogueExitHandler* BSTDerivedCreator::CreateImpl_IdleDialogueExitHandler() {
     SKD_FN(1407d5da0);
-    // one-time init of the memory manager; state 2 means already initialised
     // src: GUESS (medium)
     // vtable pointer
     // src: GUESS (low)
@@ -7820,7 +7491,6 @@ struct JumpAnimEventHandlerObject : GameHeapObject {
 
 JumpAnimEventHandler* BSTDerivedCreator::CreateImpl_JumpAnimEventHandler() {
     SKD_FN(1407d5e60);
-    // lazy-init the MemoryManager singleton once (state 2 = ready)
     // src: GUESS (medium) (JumpAnimEventHandler instance per the summary)
     // vtable for the handler
     // src: GUESS (low)
@@ -7919,14 +7589,12 @@ struct LeftHandSpellFireHandlerObject : GameHeapObject {
 LeftHandSpellFireHandler* BSTDerivedCreator::CreateImpl_LeftHandSpellFireHandler() {
     SKD_FN(1407d6040);
     // src: GUESS (medium) allocated LeftHandSpellFireHandler, returned to caller
-    // one-time init of the MM singleton, guarded by DAT_14369ac98 == 2
     // src: GUESS (low)
     // src: GUESS (low)
     return (LeftHandSpellFireHandler*)new LeftHandSpellFireHandlerObject();
 }
 
 // sub_1407d60a0  name: BSTDerivedCreator<MTStateHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// sub_1407d60a0: lazy-init MemoryManager, allocate 0x10-byte MTStateHandler, set vtable and zero +8.
 namespace {
 // what CreateImpl_MTStateHandler makes: vtable and reference count, on the game heap
 struct MTStateHandlerObject : GameHeapObject {
@@ -8008,7 +7676,6 @@ NPCAttachHandler* BSTDerivedCreator::CreateImpl_NPCAttachHandler() {
 }
 
 // sub_1407d6220  name: BSTDerivedCreator<NPCDetachHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// sub_1407d6220: lazy-init MemoryManager singleton, allocate 0x10 bytes, construct NPCDetachHandler-like object (vptr + dword 0 at +8), return it or null.
 namespace {
 // what CreateImpl_NPCDetachHandler makes: vtable and reference count, on the game heap
 struct NPCDetachHandlerObject : GameHeapObject {
@@ -8147,7 +7814,6 @@ struct PlayerChairEnterHandlerObject : GameHeapObject {
 
 PlayerChairEnterHandler* BSTDerivedCreator::CreateImpl_PlayerChairEnterHandler() {
     SKD_FN(1407d6460);
-    // one-time init of the memory manager guard before first allocation
     // src: GUESS (medium)
     // src: GUESS (low)
     return (PlayerChairEnterHandler*)new PlayerChairEnterHandlerObject();
@@ -8174,13 +7840,9 @@ PlayerFurnitureExitHandler* BSTDerivedCreator::CreateImpl_PlayerFurnitureExitHan
 }
 
 // sub_1407d6520  name: BSTDerivedCreator<RagdollStartHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager, allocate 0x10-byte RagdollStartHandler, set vtable, zero +8; returns object or null.
 void* BSTDerivedCreator::CreateImpl_RagdollStartHandler() {
     SKD_FN(1407d6520);
-    // one-time init of the MemoryManager before the first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    RagdollStartHandler* handler = (RagdollStartHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    RagdollStartHandler* handler = (RagdollStartHandler*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (handler) {
         // +8 is zeroed; vtable pointer is stored at offset 0
         handler->_refCount = 0;
@@ -8263,7 +7925,6 @@ struct RightHandSpellFireHandlerObject : GameHeapObject {
 
 RightHandSpellFireHandler* BSTDerivedCreator::CreateImpl_RightHandSpellFireHandler() {
     SKD_FN(1407d66a0);
-    // one-time init of the memory manager, skipped once the guard reads 2
     // src: GUESS (medium)
     // src: GUESS (low)
     return (RightHandSpellFireHandler*)new RightHandSpellFireHandlerObject();
@@ -8326,7 +7987,6 @@ struct StaggeredStopHandlerObject : GameHeapObject {
 StaggeredStopHandler* BSTDerivedCreator::CreateImpl_StaggeredStopHandler() {
     SKD_FN(1407d67c0);
     // src: GUESS (medium) allocated StaggeredStopHandler
-    // one-time init of the memory manager; state 2 means already initialised
     // src: GUESS (low)
     // zero the field at +0x8, then install the vtable at +0x0
     // src: GUESS (low)
@@ -8394,7 +8054,6 @@ VoiceSpellCastHandler* BSTDerivedCreator::CreateImpl_VoiceSpellCastHandler() {
 }
 
 // sub_1407d6940  name: BSTDerivedCreator<VoiceSpellFireHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager singleton, allocate 0x10-byte VoiceSpellFireHandler, set vtable and zero +8.
 namespace {
 // what CreateImpl_VoiceSpellFireHandler makes: vtable and reference count, on the game heap
 struct VoiceSpellFireHandlerObject : GameHeapObject {
@@ -8413,7 +8072,6 @@ VoiceSpellFireHandler* BSTDerivedCreator::CreateImpl_VoiceSpellFireHandler() {
 }
 
 // sub_1407d69a0  name: BSTDerivedCreator<WeaponBeginDrawRightHandler,IHandlerFunctor<Actor,BSFixedStringCI> >::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >; the name our header has for it from CommonLib; LE: Create)
-// sub_1407d69a0: lazy-init MemoryManager guard, allocate 0x10-byte WeaponBeginDrawRightHandler, set vptr and +8 = 0.
 namespace {
 // what CreateImpl_WeaponBeginDrawRightHandler makes: vtable and reference count, on the game heap
 struct WeaponBeginDrawRightHandlerObject : GameHeapObject {
@@ -8487,7 +8145,6 @@ struct WeaponRightSwingHandlerObject : GameHeapObject {
 
 WeaponRightSwingHandler* BSTDerivedCreator::CreateImpl_WeaponRightSwingHandler() {
     SKD_FN(1407d6ac0);
-    // One-time init of the memory manager; state 2 means already initialised.
     // src: GUESS (medium)
     // src: GUESS (low)
     return (WeaponRightSwingHandler*)new WeaponRightSwingHandlerObject();
@@ -8515,9 +8172,7 @@ ZeroPitchHandler* BSTDerivedCreator::CreateImpl_ZeroPitchHandler() {
 // sub_1407db450  name: BSTDerivedCreator<BGShkMatFadeController,BShkNonTransformController>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGShkMatFadeController@@VBShkNonTransformController@@@@UBEPAVBShkNonTransformController@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGShkMatFadeController,BShkNonTransformController>::CreateImpl)
 BShkNonTransformController* BSTDerivedCreator::Create_BGShkMatFadeController() {
     SKD_FN(1407db450);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BShkNonTransformController* obj = (BShkNonTransformController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    BShkNonTransformController* obj = (BShkNonTransformController*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->source = 0;
         obj->target = 0;
@@ -8541,9 +8196,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGShkMatFadeController(unsign
 // sub_140809780  name: BSTDerivedCreator<CombatAimController,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatAimController() {
     SKD_FN(140809780);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatAimController* controller = (CombatAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    CombatAimController* controller = (CombatAimController*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (!controller)
         return 0;
     *(void**)controller = NiRefObject_vftable;
@@ -8570,10 +8223,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAimController(unsigned 
 // sub_1408098e0  name: BSTDerivedCreator<CombatTrackTargetAimController,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatTrackTargetAimController() {
     SKD_FN(1408098e0);
-    // lazy one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatObject* obj = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    CombatObject* obj = (CombatObject*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (!obj)
         return nullptr;
     // first vtable is overwritten again at the end
@@ -8602,10 +8252,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTrackTargetAimControlle
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMeleeAimController() {
     SKD_FN(140809a40);
     CombatMeleeAimController* controller;  // src: GUESS (medium)
-    // one-time init of the memory manager, guarded by the once flag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    controller = (CombatMeleeAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+    controller = (CombatMeleeAimController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
     if (!controller)
         return 0;
     // first vtable write, then fields zeroed
@@ -8647,9 +8294,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatProjectileAimController
 CombatObject* BSTDerivedCreator::CreateImpl_CombatDisableAimController() {
     SKD_FN(140809d60);
     CombatDisableAimController* controller;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    controller = (CombatDisableAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (low)
+    controller = (CombatDisableAimController*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (low)
     if (!controller)
         return 0;
     *(void**)controller = NiRefObject_vftable;
@@ -8677,9 +8322,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableAimController(un
 CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaRadius() {
     SKD_FN(14080f9b0);
     // one-time MM init guard (value 2 == initialised)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatAreaRadius* combatArea = (CombatAreaRadius*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    CombatAreaRadius* combatArea = (CombatAreaRadius*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (!combatArea)
         return 0;
     // first vtable write, overwritten below with the final vtable
@@ -8710,9 +8353,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaRadius(unsigned int
 CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaReference() {
     SKD_FN(14080fb30);
     // Run the MM singleton init once; state 2 means it is ready.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatAreaReference* combatArea = (CombatAreaReference*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    CombatAreaReference* combatArea = (CombatAreaReference*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (!combatArea)
         return 0;
     *(void**)combatArea = NiRefObject_vftable;
@@ -8748,9 +8389,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaReference(unsigned 
 // Allocates and constructs a CombatAreaStandard object (0x50 bytes) via the MM allocator; returns null on failure.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaStandard() {
     SKD_FN(14080fcc0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatAreaStandard* area = (CombatAreaStandard*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    CombatAreaStandard* area = (CombatAreaStandard*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (!area)
         return 0;
     // Successive writes to the first slot are constructor-style vtable stores (base, then derived).
@@ -8782,9 +8421,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaStandard(unsigned i
 CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaHoldPosition() {
     SKD_FN(14080fe50);
     // Init-once guard: MemoryManager is set up only when the flag is not yet 2.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatAreaHoldPosition* holdPos = (CombatAreaHoldPosition*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    CombatAreaHoldPosition* holdPos = (CombatAreaHoldPosition*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (!holdPos)
         return 0;
     // Each vtable store below is a base-class/derived-class constructor step; the last one wins.
@@ -8825,10 +8462,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearch(unsigned in
 // sub_140816570  name: BSTDerivedCreator<CombatCoverSearchResult,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatCoverSearchResult() {
     SKD_FN(140816570);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // allocate the 0x20-byte object from the memory manager
-    CombatObject* obj = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+    CombatObject* obj = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
     if (!obj)
         return nullptr;
     (*(void**)obj) = NiRefObject_vftable;
@@ -8880,9 +8515,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearchDebugData(un
 // sub_14082f360  name: BSTDerivedCreator<CombatInventoryItemMelee,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMelee() {
     SKD_FN(14082f360);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatInventoryItemMelee* item = (CombatInventoryItemMelee*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (newly allocated object being built)
+    CombatInventoryItemMelee* item = (CombatInventoryItemMelee*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (newly allocated object being built)
     if (!item)
         return 0;
     *(void**)item = NiRefObject_vftable;
@@ -8907,9 +8540,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMelee(unsi
 // sub_14082f4c0  name: BSTDerivedCreator<CombatInventoryItemRanged,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemRanged() {
     SKD_FN(14082f4c0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemRanged* item = (CombatInventoryItemRanged*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    CombatInventoryItemRanged* item = (CombatInventoryItemRanged*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (!item)
         return 0;
     // first write sets the vtable pointer, then the object is initialised and the vtable is set again
@@ -8936,9 +8567,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemRanged(uns
 // sub_14082f620  name: BSTDerivedCreator<CombatInventoryItemShield,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShield() {
     SKD_FN(14082f620);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatInventoryItemShield* item = (CombatInventoryItemShield*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    CombatInventoryItemShield* item = (CombatInventoryItemShield*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (!item)
         return nullptr;
     // first vtable is the base one; overwritten below with the shield's own vtable
@@ -8966,9 +8595,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShield(uns
 // Allocates and initializes a 0x38-byte CombatInventoryItemOneHandedBlock (NiRefObject-derived); returns null on alloc failure.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemOneHandedBlock() {
     SKD_FN(14082f780);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatInventoryItemOneHandedBlock* block = (CombatInventoryItemOneHandedBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) new 0x38-byte block from memory manager
+    CombatInventoryItemOneHandedBlock* block = (CombatInventoryItemOneHandedBlock*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) new 0x38-byte block from memory manager
     if (!block)
         return 0;
     *(char**)block = NiRefObject_vftable;
@@ -8994,9 +8621,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemOneHandedB
 // sub_14082f8e0: CombatInventoryItemTorch factory; MM alloc 0x38 + init, returns obj or null
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemTorch() {
     SKD_FN(14082f8e0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatObject* alloc_mem = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (high) raw allocation result
+    CombatObject* alloc_mem = (CombatObject*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (high) raw allocation result
     if (!alloc_mem)
         return nullptr;
     CombatObject* obj = alloc_mem;  // src: GUESS (medium) newly constructed object
@@ -9023,10 +8648,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemTorch(unsi
 // sub_140830290  name: BSTDerivedCreator<CombatMagicCasterReanimate,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterReanimate() {
     SKD_FN(140830290);
-    // one-time init of the memory manager (state 2 = ready)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatObject* obj = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    CombatObject* obj = (CombatObject*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return nullptr;
     // first vtable store is overwritten by the second below; kept as-is
@@ -9054,9 +8676,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterReanimate(un
 // sub_140830bd0  name: BSTDerivedCreator<CombatMagicCasterParalyze,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterParalyze() {
     SKD_FN(140830bd0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatObject* mem = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (raw allocation from MemoryManager)
+    CombatObject* mem = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (raw allocation from MemoryManager)
     if (mem) {
         CombatObject* obj = mem;  // src: GUESS (low) (object pointer cast for field writes)
         obj->_refCount = 0;
@@ -9082,10 +8702,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterParalyze(uns
 // sub_140831510  name: BSTDerivedCreator<CombatMagicCasterOffensive,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterOffensive() {
     SKD_FN(140831510);
-    // One-time init of the memory manager, guarded by a sentinel value of 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140831510_caster* caster = (Struct_140831510_caster*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    Struct_140831510_caster* caster = (Struct_140831510_caster*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     if (!caster)
         return 0;
     // First vtable is written, then overwritten below; the second value is the final one.
@@ -9113,9 +8730,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterOffensive(un
 // sub_140831610: lazy-init MM, allocate 0x20-byte CombatMagicCasterScript, set vtables, bump global refcount.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterScript() {
     SKD_FN(140831610);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatObject* allocation = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    CombatObject* allocation = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (allocation) {
         CombatObject* obj = allocation;  // src: GUESS (medium)
         // offset 0x8 cleared before the vtable pointers are written
@@ -9141,9 +8756,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterScript(unsig
 // sub_1408326c0  name: BSTDerivedCreator<CombatMagicCasterWard,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterWard() {
     SKD_FN(1408326c0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408326c0_ward* ward = (Struct_1408326c0_ward*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    Struct_1408326c0_ward* ward = (Struct_1408326c0_ward*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (!ward)
         return 0;
     ward->vtbl = NiRefObject_vftable;
@@ -9170,9 +8783,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterWard(unsigne
 // sub_14083b2f0  name: BSTDerivedCreator<CombatMagicCasterRestore,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterRestore() {
     SKD_FN(14083b2f0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatMagicCasterRestore* restore = (CombatMagicCasterRestore*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (allocated object, 0x30 bytes)
+    CombatMagicCasterRestore* restore = (CombatMagicCasterRestore*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (allocated object, 0x30 bytes)
     if (restore) {
         restore->_refCount = 0;
         (*(void**)restore) = NiRefObject_vftable;
@@ -9199,10 +8810,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterRestore(unsi
 // sub_14083bc90  name: BSTDerivedCreator<CombatMagicCasterSummon,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterSummon() {
     SKD_FN(14083bc90);
-    // lazy-init the memory manager once (state 2 means ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140830bd0_obj* summon = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    Struct_140830bd0_obj* summon = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (summon) {
         summon->unk08 = 0;
         summon->vtbl = NiRefObject_vftable;  // first vtable
@@ -9228,10 +8836,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterSummon(unsig
 // sub_14083cb00: lazy-init MM, allocate 0x20-byte object, set vtables, bump refcount global
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterStagger() {
     SKD_FN(14083cb00);
-    // lazy-init the memory manager once (state 2 means initialised)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatObject* obj = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+    CombatObject* obj = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
     if (obj) {
         obj->_refCount = 0;
         (*(void**)obj) = NiRefObject_vftable;
@@ -9257,9 +8862,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterStagger(unsi
 // sub_14083ef30: lazy-init MM, allocate 0x20-byte object, set NiRefObject then CombatMagicCasterDisarm vtable.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterDisarm() {
     SKD_FN(14083ef30);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatObject* creator = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) allocated object
+    CombatObject* creator = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) allocated object
     if (creator) {
         creator->_refCount = 0;
         (*(void**)creator) = NiRefObject_vftable;
@@ -9283,9 +8886,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterDisarm(unsig
 // sub_1408414b0  name: BSTDerivedCreator<CombatMagicCasterCloak,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterCloak() {
     SKD_FN(1408414b0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408414b0_cloak* cloak = (Struct_1408414b0_cloak*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    Struct_1408414b0_cloak* cloak = (Struct_1408414b0_cloak*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (cloak) {
         cloak->_refCount = 0;
         // first vtable store, then refcount++ on the NiRefObject base
@@ -9311,9 +8912,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterCloak(unsign
 // sub_140843770  name: BSTDerivedCreator<CombatMagicCasterLight,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterLight() {
     SKD_FN(140843770);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830bd0_obj* obj = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) new object from MM allocation
+    Struct_140830bd0_obj* obj = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) new object from MM allocation
     if (obj) {
         obj->unk08 = 0;
         obj->vtbl = NiRefObject_vftable;
@@ -9337,9 +8936,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterLight(unsign
 // sub_140845860  name: BSTDerivedCreator<CombatMagicCasterInvisibility,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterInvisibility() {
     SKD_FN(140845860);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140830bd0_obj* instance = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    Struct_140830bd0_obj* instance = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (instance) {
         instance->unk08 = 0;
         instance->vtbl = NiRefObject_vftable;
@@ -9367,9 +8964,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterBoundItem() {
     SKD_FN(140847bf0);
     Struct_140830bd0_obj* obj;  // src: GUESS (medium) (freshly allocated 0x20-byte item)
     // Run the one-time memory manager init unless the guard is already set (2).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+    obj = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
     if (obj) {
         obj->unk08 = 0;
         // First vtable is the base-class one; it is replaced below by the final one.
@@ -9396,9 +8991,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterBoundItem(un
 // sub_140849870: lazy-init MM alloc of 0x20-byte CombatMagicCasterArmor (NiRefObject base), bump global refcount.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterArmor() {
     SKD_FN(140849870);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140830bd0_obj* armor = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    Struct_140830bd0_obj* armor = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (armor) {
         armor->unk08 = 0;
         armor->vtbl = NiRefObject_vftable;  // vtable store
@@ -9422,9 +9015,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterArmor(unsign
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterTargetEffect() {
     SKD_FN(14084a0f0);
     Struct_140830bd0_obj* obj;  // src: GUESS (medium) newly allocated object returned to caller
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    obj = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+    obj = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
     if (obj) {
         obj->unk08 = 0;
         obj->vtbl = NiRefObject_vftable;
@@ -9449,10 +9040,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterTargetEffect
 // sub_140858320  name: BSTDerivedCreator<CombatTargetLocation,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetLocation() {
     SKD_FN(140858320);
-    // one-time init of the memory manager, state 2 means ready
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatTargetLocation* instance = (CombatTargetLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    CombatTargetLocation* instance = (CombatTargetLocation*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (!instance)
         return 0;
     // first vtable pointer, written as volatile in the original
@@ -9500,9 +9088,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocationSearch(un
 // sub_140858650: lazy-init MM singleton, allocate 0x20-byte CombatTargetLocationSearchResult, init vtables/fields.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetLocationSearchResult() {
     SKD_FN(140858650);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatTargetLocationSearchResult* searchResult = (CombatTargetLocationSearchResult*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    CombatTargetLocationSearchResult* searchResult = (CombatTargetLocationSearchResult*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (!searchResult)
         return 0;
     // vtable pointer lives at +0; it is written twice, first to the initial vtable, then the final one
@@ -9531,10 +9117,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetLocationSearchRes
 CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorStandard() {
     SKD_FN(140862c90);
     CombatTargetSelectorStandard* selector;  // src: GUESS (medium) (allocated CombatTargetSelectorStandard, 0x30 bytes)
-    // Lazy-init the memory manager singleton once (sentinel value 2 means done).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    selector = (CombatTargetSelectorStandard*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ULL, 0, 0);  // src: GUESS (low)
+    selector = (CombatTargetSelectorStandard*)MemoryManager::Instance().Allocate(0x30ULL, 0, 0);  // src: GUESS (low)
     if (!selector)
         return 0;
     // Offset 0 holds the vtable pointer; written before the fields are initialised.
@@ -9562,10 +9145,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorStandard(
 // sub_140862df0  name: BSTDerivedCreator<CombatTargetSelectorFixed,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorFixed() {
     SKD_FN(140862df0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocate from MemoryManager (MemoryManager::GetThreadScrapHeap)
-    CombatTargetSelectorFixed* selector = (CombatTargetSelectorFixed*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    CombatTargetSelectorFixed* selector = (CombatTargetSelectorFixed*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (selector) {
         // construct: zero the fields, set the base vtable, bump the ref count
         selector->_refCount = 0;
@@ -9592,9 +9173,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorFixed(uns
 CombatObject* BSTDerivedCreator::CreateImpl_CombatThreat() {
     SKD_FN(1408633b0);
     Struct_1408633b0_threat* threat;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    threat = (Struct_1408633b0_threat*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68ULL, 0u, false);  // src: GUESS (low)
+    threat = (Struct_1408633b0_threat*)MemoryManager::Instance().Allocate(0x68ULL, 0u, false);  // src: GUESS (low)
     if (!threat)
         return 0;
     threat->vtbl = NiRefObject_vftable;
@@ -9630,9 +9209,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatThreat(unsigned int fla
 // sub_14089b780  name: BSTDerivedCreator<CombatFlankingSearchData,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatFlankingSearchData() {
     SKD_FN(14089b780);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatObject* mem = (CombatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    CombatObject* mem = (CombatObject*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (!mem)
         return 0;
     Struct_14089b780_obj* obj = (Struct_14089b780_obj*)mem;  // src: GUESS (medium)
@@ -9662,9 +9239,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatFlankingSearchData(unsi
 // sub_1408aeaa0  name: BSTDerivedCreator<DiveBombSpeedController,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_DiveBombSpeedController() {
     SKD_FN(1408aeaa0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    DiveBombSpeedController* controller = (DiveBombSpeedController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) (0x18-byte object from MemoryManager::GetThreadScrapHeap)
+    DiveBombSpeedController* controller = (DiveBombSpeedController*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (0x18-byte object from MemoryManager::GetThreadScrapHeap)
     if (controller) {
         controller->_refCount = 0;
         *(void**)controller = NiRefObject_vftable;
@@ -9688,9 +9263,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_DiveBombSpeedController(unsig
 // Lazy-init MM singleton, allocate 0x18-byte CombatDisableActionController, init fields, return it (or null).
 CombatObject* BSTDerivedCreator::CreateImpl_CombatDisableActionController() {
     SKD_FN(1408bf950);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatDisableActionController* controller = (CombatDisableActionController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    CombatDisableActionController* controller = (CombatDisableActionController*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (controller) {
         controller->_refCount = 0;
         *(void**)controller = NiRefObject_vftable;
@@ -9715,9 +9288,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableActionController
 // sub_1408cbfa0  name: BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VCombatSearchLockData@@VBSPathingLockData@@@@UBEPAVBSPathingLockData@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<CombatSearchLockData,BSPathingLockData>::CreateImpl)
 BSPathingLockData* BSTDerivedCreator::Create_CombatSearchLockData() {
     SKD_FN(1408cbfa0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    PathingLockData* lockData = (PathingLockData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (high) (allocated object is returned)
+    PathingLockData* lockData = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (high) (allocated object is returned)
     if (!lockData)
         return 0;
     lockData->Construct_1404e2430();  // base init (PathingLockData ctor per known names)
@@ -9740,9 +9311,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatSearchLockData(unsigned
 BSPathingRequest* BSTDerivedCreator::Create_CombatPathingRequestStandard() {
     SKD_FN(1408e4690);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatPathingRequestStandard* request = (CombatPathingRequestStandard*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, false);  // src: GUESS (medium)
+        CombatPathingRequestStandard* request = (CombatPathingRequestStandard*)MemoryManager::Instance().Allocate(0x118, 0, false);  // src: GUESS (medium)
         if (request) {
             request->Construct_1404e3260();  // PathingRequest ctor; src: GUESS (low)
             // Default field values: +0x100 = 0, +0x108 = FLT_MAX bit pattern, +0x110 = 0.
@@ -9773,9 +9342,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestStandard(
 // sub_1408e4800: lazy-init MM allocate 0x120-byte CombatPathingRequestAdapter, ctor, init fields; returns obj or null
 BSPathingRequest* BSTDerivedCreator::Create_CombatPathingRequestAdapter() {
     SKD_FN(1408e4800);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPathingRequest* adapter = (BSPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, false);  // src: GUESS (medium) (allocated object returned by MM)
+    BSPathingRequest* adapter = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x120, 0, false);  // src: GUESS (medium) (allocated object returned by MM)
     if (adapter) {
         ((PathingRequest*)adapter)->Construct_1404e3260();  // src: GUESS (low)
         (*(unsigned long long*)&((CombatPathingRequestAdapter*)adapter)->actorHandle) = 0;
@@ -9824,10 +9391,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestMultiGoal
 // sub_1408e67f0  name: BSTDerivedCreator<CombatPathingDebugData,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingDebugData() {
     SKD_FN(1408e67f0);
-    // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingDebugData* obj = (CombatPathingDebugData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    CombatPathingDebugData* obj = (CombatPathingDebugData*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return 0;
     // vtable pointer (first pointer-sized slot)
@@ -9873,9 +9437,7 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_HUDData() {
     SKD_FN(14098cba0);
     try {
         // one-time MM init guard (state 2 = ready)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        IUIMessageData* mem = (IUIMessageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+        IUIMessageData* mem = (IUIMessageData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
         if (mem) {
             HUDObj* hud = (HUDObj*)mem;  // src: GUESS (medium)
             hud->w8 = 0;
@@ -9913,10 +9475,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_HUDData(unsigned int flags /*
 // Lazy-init MM singleton, allocate 0x30-byte ConsoleData object, initialize fields; returns null on failure.
 IUIMessageData* BSTDerivedCreator::CreateImpl_ConsoleData() {
     SKD_FN(14098ccf0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Object layout is not covered by types/BSTDerivedCreator.h (only the vtable slot is), so fields are accessed by raw offset.
-    ConsoleData* consoleData = (ConsoleData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    ConsoleData* consoleData = (ConsoleData*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (!consoleData)
         return 0;
     consoleData->unk08 = 0;
@@ -9961,9 +9521,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MessageBoxData(unsigned int f
 // sub_14098cfa0: lazily init MM singleton, allocate 0x28-byte FaderData and initialise it (NULL on failure).
 IUIMessageData* BSTDerivedCreator::CreateImpl_FaderData() {
     SKD_FN(14098cfa0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    FaderData* faderData = (FaderData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) allocated FaderData
+    FaderData* faderData = (FaderData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) allocated FaderData
     if (faderData) {
         // field initialisation of the new FaderData object
         faderData->unk08 = 0;
@@ -9992,9 +9550,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FaderData(unsigned int flags 
 IUIMessageData* BSTDerivedCreator::CreateImpl_InventoryUpdateData() {
     SKD_FN(14098d0d0);
     // Lazily initialize the MM singleton once (state 2 means ready).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    InventoryUpdateData* updateData = (InventoryUpdateData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    InventoryUpdateData* updateData = (InventoryUpdateData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (updateData) {
         updateData->unk08 = 0;
         *(void**)updateData = InventoryUpdateData_vftable;
@@ -10018,9 +9574,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_InventoryUpdateData(unsigned 
 IUIMessageData* BSTDerivedCreator::CreateImpl_RefHandleUIData() {
     SKD_FN(14098d1f0);
     // one-time init of the MM singleton; state 2 means already initialised
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    RefHandleUIData* uiData = (RefHandleUIData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    RefHandleUIData* uiData = (RefHandleUIData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (uiData) {
         uiData->unk08 = 0;
         *(void**)uiData = RefHandleUIData_vftable;
@@ -10042,9 +9596,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_RefHandleUIData(unsigned int 
 // Lazy-init MM singleton, allocate 0x18-byte TESFormUIData, zero +8 word, set vtable.
 IUIMessageData* BSTDerivedCreator::CreateImpl_TESFormUIData() {
     SKD_FN(14098d310);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESFormUIData* uiData = (TESFormUIData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    TESFormUIData* uiData = (TESFormUIData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (uiData) {
         // zero the 16-bit field at +8 before the vtable is set
         uiData->unk08 = 0;
@@ -10068,9 +9620,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_TESFormUIData(unsigned int fr
 IUIMessageData* BSTDerivedCreator::CreateImpl_LoadingMenuData() {
     SKD_FN(14098d470);
     // Initialise the MemoryManager once; guard value 2 means it is ready.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    LoadingMenuData* menuData = (LoadingMenuData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (MemoryManager allocation of 0x20 bytes)
+    LoadingMenuData* menuData = (LoadingMenuData*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (MemoryManager allocation of 0x20 bytes)
     if (menuData) {
         // +0 holds the vtable pointer; +8 is the zeroed word.
         menuData->unk08 = 0;
@@ -10095,9 +9645,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_LoadingMenuData(unsigned int 
 IUIMessageData* BSTDerivedCreator::CreateImpl_KinectStateChangeData() {
     SKD_FN(14098d600);
     // Run the MM singleton's one-time init unless the once-flag is already 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    IUIMessageData* stateData = (IUIMessageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20-byte KinectStateChangeData allocation, BSTDerivedCreator-derived)
+    IUIMessageData* stateData = (IUIMessageData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (0x20-byte KinectStateChangeData allocation, BSTDerivedCreator-derived)
     if (stateData) {
         // Zero the trailing fields; the first qword is the vftable.
         stateData->unk08 = 0;
@@ -10120,10 +9668,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KinectStateChangeData(unsigne
 // sub_14098d720  name: BSTDerivedCreator<KinectUserEventData,IUIMessageData>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IUIMessageData>; the name our header has for it from CommonLib; LE: Create)
 IUIMessageData* BSTDerivedCreator::CreateImpl_KinectUserEventData() {
     SKD_FN(14098d720);
-    // lazy one-time init of the memory manager; 2 means already initialised
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    IUIMessageData* obj = (IUIMessageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (high) returned to caller
+    IUIMessageData* obj = (IUIMessageData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high) returned to caller
     if (obj) {
         obj->unk08 = 0;
         *(void**)obj = KinectUserEventData_vftable;  // vtable pointer
@@ -10148,10 +9693,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_KinectUserEventData(unsigned 
 // sub_140bde340: lazily init the MM singleton, allocate 0x18 bytes, zero +8/+0x10, set BShkVisibilityController vtable.
 BShkNonTransformController* BSTDerivedCreator::CreateImpl_BShkVisibilityController() {
     SKD_FN(140bde340);
-    // one-time init of the memory manager, skipped once the flag reads 2
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BShkVisibilityController* controller = (BShkVisibilityController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (0x18 block set to BShkVisibilityController)
+    BShkVisibilityController* controller = (BShkVisibilityController*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18 block set to BShkVisibilityController)
     if (controller) {
         controller->source = 0;
         controller->target = 0;
@@ -10205,9 +9747,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSXAudio2Audio(unsigned int f
 BSAudio* BSTDerivedCreator::CreateImpl_BSXAudio2Audio() {
     SKD_FN(140cd86e0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140cd86e0_audio* audio = (Struct_140cd86e0_audio*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+        Struct_140cd86e0_audio* audio = (Struct_140cd86e0_audio*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
         if (!audio)
             return 0;
         ((char* (*)(char* obj /* src: GUESS (low) */))BSAudio_ctor)((char*)audio);  // src: GUESS (low)
@@ -10231,10 +9771,7 @@ BSAudio* BSTDerivedCreator::CreateImpl_BSXAudio2Audio() {
 // sub_141168e00  name: BSTDerivedCreator<BSUIScaleformData,IUIMessageData>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IUIMessageData>; the name our header has for it from CommonLib; LE: Create)
 unsigned short* BSTDerivedCreator::CreateImpl_BSUIScaleformData() {
     SKD_FN(141168e00);
-    // one-time init of the memory manager before first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned short* obj = (unsigned short*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    unsigned short* obj = (unsigned short*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj[4] = 0;
         *(void**)obj = BSUIScaleformData_vftable;
@@ -10259,9 +9796,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSUIScaleformData(unsigned in
 unsigned short* BSTDerivedCreator::CreateImpl_BSUIMessageData() {
     SKD_FN(141168f20);
     unsigned short* msgData;  // src: GUESS (medium) BSUIMessageData being constructed
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    msgData = (unsigned short*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+    msgData = (unsigned short*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
     if (!msgData)
         return 0;
     // zero the 16-bit field at +0x8 before setting the vtable and the rest
@@ -10288,11 +9823,8 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorState() {
     SKD_FN(1411ca2b0);
     MovementAgentActorState* state;  // src: GUESS (medium)
     MovementParameters* params;  // src: GUESS (medium)
-    // one-time init of the memory manager before first allocation
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // 0x78 = size of MovementAgentActorState
-    state = (MovementAgentActorState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (low)
+    state = (MovementAgentActorState*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (low)
     if (!state)
         return 0;
     state->Construct();  // src: GUESS (low)
@@ -10309,10 +9841,8 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorState() {
     *(unsigned long long*)&state->currentFaceTargetAngleToleranceCCW = 0x7F7FFFFFull;
     state->registerInterface = 0;
     state->state = 1;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // 0x28 = size of embedded MovementParameters
-    params = (MovementParameters*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    params = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (params) {
         params->_refCount = 0;
         (*(void**)params) = MovementParameters_vftable;
@@ -10359,9 +9889,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingRequest(unsigned int
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerStandard() {
     SKD_FN(1411cc460);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1411cca00* block = (Struct_1411cca00*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (medium) raw allocation from the MM
+        Struct_1411cca00* block = (Struct_1411cca00*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (medium) raw allocation from the MM
         if (block)
             return (MovementAgent*)(MovementAgentPathFollowerStandard_ctor_cca00(block));
         return 0;
@@ -10385,9 +9913,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerStan
 long long BSTDerivedCreator::Create_1411d2f90() {
     SKD_FN(1411d2f90);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MovementPathManagerArbiter* block = (MovementPathManagerArbiter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium) 0x80-byte allocation from MM
+        MovementPathManagerArbiter* block = (MovementPathManagerArbiter*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium) 0x80-byte allocation from MM
         if (block)
             return (long long)block->Construct();
         return 0;
@@ -10411,9 +9937,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerArbiter(un
 unsigned int* BSTDerivedCreator::CreateImpl_BSPathingSolution() {
     SKD_FN(1411d70c0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1411d70c0_obj* obj = (Struct_1411d70c0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (medium) (0xB0-byte allocation returned by MM)
+        Struct_1411d70c0_obj* obj = (Struct_1411d70c0_obj*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium) (0xB0-byte allocation returned by MM)
         if (!obj)
             return nullptr;
         obj->unk00 = 0;
@@ -10443,9 +9967,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingSolution(unsigned in
 // sub_141217020: one-time MM init guard, allocate 0x20 bytes, set MovementMessageActivateDoor vtables/fields.
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageActivateDoor() {
     SKD_FN(141217020);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementMessageActivateDoor* msg = (MovementMessageActivateDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) MovementMessageActivateDoor instance
+    MovementMessageActivateDoor* msg = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) MovementMessageActivateDoor instance
     if (msg) {
         msg->_refCount = 0;
         msg->door = 0;
@@ -10469,9 +9991,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageActivateDoor(u
 // sub_141217a10: allocate and init a MovementMessageWarpToLocation (0x50 bytes), returns it or nullptr.
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageWarpToLocation() {
     SKD_FN(141217a10);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementMessageWarpToLocation* msg = (MovementMessageWarpToLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    MovementMessageWarpToLocation* msg = (MovementMessageWarpToLocation*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (!msg)
         return 0;
     msg->_refCount = 0;
@@ -10499,9 +10019,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageWarpToLocation
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageWarpToMultiple() {
     SKD_FN(141217e40);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MovementMessageWarpToMultiple* msg = (MovementMessageWarpToMultiple*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        MovementMessageWarpToMultiple* msg = (MovementMessageWarpToMultiple*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (!msg)
             return nullptr;
         msg->_refCount = 0;
@@ -10529,9 +10047,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageWarpToMultiple
 // Allocates a MovementMessageBlocked (0x10 bytes) from the MM after lazy singleton init; sets vtable, zeroes +8.
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageBlocked() {
     SKD_FN(1412185b0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementMessageBlocked* block = (MovementMessageBlocked*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) (MemoryManager allocation)
+    MovementMessageBlocked* block = (MovementMessageBlocked*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) (MemoryManager allocation)
     if (block) {
         block->_refCount = 0;
         *(void**)block = MovementMessageBlocked_vftable;
@@ -10565,9 +10081,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePlayIdle(unsig
 // sub_14121abd0: lazily inits MM singleton, allocs 0x18 bytes, builds MovementMessageFreezeDirection (vtbl, +8=0, +0x10=1).
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageFreezeDirection() {
     SKD_FN(14121abd0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementMessageFreezeDirection* obj = (MovementMessageFreezeDirection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) (new 0x18-byte object)
+    MovementMessageFreezeDirection* obj = (MovementMessageFreezeDirection*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (new 0x18-byte object)
     if (obj) {
         obj->_refCount = 0;
         *(void**)obj = MovementMessageFreezeDirection_vftable;
@@ -10591,9 +10105,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageFreezeDirectio
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageSetStaticPath() {
     SKD_FN(14121aeb0);
     // one-time init guard; value 2 means already initialised
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementMessageSetStaticPath* staticPath = (MovementMessageSetStaticPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0u, false);  // src: GUESS (medium)
+    MovementMessageSetStaticPath* staticPath = (MovementMessageSetStaticPath*)MemoryManager::Instance().Allocate(0x18, 0u, false);  // src: GUESS (medium)
     if (staticPath) {
         // zero the field at +8, then store the vtable pointer at +0
         staticPath->_refCount = 0;
@@ -10615,9 +10127,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageSetStaticPath(
 // sub_14121b160  name: BSTDerivedCreator<MovementMessageJump,MovementMessage>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementMessage>; the name our header has for it from CommonLib; LE: Create)
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageJump() {
     SKD_FN(14121b160);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementMessageJump* msg = (MovementMessageJump*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    MovementMessageJump* msg = (MovementMessageJump*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (msg) {
         msg->_refCount = 0;
         *(void**)msg = MovementMessageJump_vftable;
@@ -10641,10 +10151,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageJump(unsigned 
 // Allocates and initializes a MovementPostUpdateArbiter (0x60 bytes); returns it or null.
 MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
     SKD_FN(14121b540);
-    // One-time init of the memory manager before the first allocation.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementPostUpdateArbiter* alloc = (MovementPostUpdateArbiter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    MovementPostUpdateArbiter* alloc = (MovementPostUpdateArbiter*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     MovementPostUpdateArbiter* arbiter = alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->MovementArbiter::Construct();  // src: GUESS (low)
@@ -10691,11 +10198,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPostUpdateArbiter(uns
 // sub_14121c260: allocate and initialise a 0xC0-byte MovementPathManagerAgentStaticAvoider, returns it or null.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentStaticAvoider() {
     SKD_FN(14121c260);
-    // one-time init guard for the memory manager (MemoryManager::OneTimeInit)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::GetThreadScrapHeap: allocate 0xC0 bytes
-    MovementPathManagerAgentStaticAvoider* agent = (MovementPathManagerAgentStaticAvoider*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, false);  // src: GUESS (medium)
+    MovementPathManagerAgentStaticAvoider* agent = (MovementPathManagerAgentStaticAvoider*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (medium)
     if (!agent)
         return 0;
     // MovementPathManagerAgent base constructor
@@ -10748,10 +10252,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentTranslationController()
     SKD_FN(141220ff0);
     Struct_141220ff0_creator* creator;  // src: GUESS (medium) (object returned to caller)
     try {
-        // One-time init of the memory manager, guarded by DAT_14369ac98 == 2
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        void** rawMem = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (high) (raw allocation result)
+        void** rawMem = (void**)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (high) (raw allocation result)
         creator = (Struct_141220ff0_creator*)rawMem;
         if (!rawMem)
             return nullptr;
@@ -10784,9 +10285,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentTranslati
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentFixedDelta() {
     SKD_FN(141221c80);
     // one-time MM init gate; 2 means initialised
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementTweenerAgentFixedDelta* agent = (MovementTweenerAgentFixedDelta*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (medium)
+    MovementTweenerAgentFixedDelta* agent = (MovementTweenerAgentFixedDelta*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
     if (agent) {
         agent->Construct();  // src: GUESS (low)
         *(void**)agent = MovementTweenerAgentFixedDelta_vftable;
@@ -10923,9 +10422,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPlannerArbiter(unsign
 // Allocates and constructs a 0x30-byte MovementPathManagerAgentLoadedAreaMonitor; returns null on alloc failure.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentLoadedAreaMonitor() {
     SKD_FN(1412273f0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1412273f0_monitor* monitor = (Struct_1412273f0_monitor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (allocated object, raw bytes since no header)
+    Struct_1412273f0_monitor* monitor = (Struct_1412273f0_monitor*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (allocated object, raw bytes since no header)
     if (!monitor)
         return 0;
     ((MovementPathManagerAgent*)monitor)->Construct();  // src: GUESS (low)
@@ -10950,11 +10447,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentLoade
 // sub_141227b00  name: BSTDerivedCreator<MovementAgentPathFollowerFlight,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerFlight() {
     SKD_FN(141227b00);
-    // one-time init of the MemoryManager instance
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate the 0xA8-byte object
-    MovementAgentPathFollowerFlight* self = (MovementAgentPathFollowerFlight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8, 0, 0);  // src: GUESS (high) (object the function builds)
+    MovementAgentPathFollowerFlight* self = (MovementAgentPathFollowerFlight*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (high) (object the function builds)
     if (!self)
         return 0;
     self->MovementAgent::Construct();
@@ -10990,9 +10484,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerFlig
 // sub_141229a60  name: BSTDerivedCreator<MovementAgentPathFollowerVirtual,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerVirtual() {
     SKD_FN(141229a60);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementAgent* instance = (MovementAgent*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    MovementAgent* instance = (MovementAgent*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     Struct_141229a60_obj* obj = (Struct_141229a60_obj*)instance;  // src: GUESS (medium)
     if (instance) {
         instance->MovementAgent::Construct();  // src: GUESS (low)
@@ -11027,10 +10519,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerVirt
 void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAngleController() {
     SKD_FN(14122ad80);
     EhGuard guard = {nullptr};  // src: GUESS (low)
-    // one-time init of the memory manager, guarded by the flag value 2
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    void** controller = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    void** controller = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (!controller)
         return nullptr;
     ((MovementHandlerAgent*)controller)->Construct();  // src: GUESS (low)
@@ -11056,9 +10545,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAngleGain() {
     SKD_FN(14122b430);
     void** handler;  // src: GUESS (medium) newly allocated MovementHandlerAgentAngleGain
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        handler = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+        handler = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
         if (!handler)
             return nullptr;
         ((MovementHandlerAgent*)handler)->Construct();  // src: GUESS (low)
@@ -11088,9 +10575,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentSpeedPassThrough() {
     void** handler;  // src: GUESS (medium) (new object returned to caller)
     try {
         // One-time MemoryManager init, skipped once the guard reads 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (raw allocation before construction)
+        void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (raw allocation before construction)
         handler = obj;
         if (!obj)
             return nullptr;
@@ -11119,9 +10604,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSpeedPass
 void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAnglePassThrough() {
     SKD_FN(14122c030);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MovementHandlerAgent* mem = (MovementHandlerAgent*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20u, 0, 0);  // src: GUESS (medium) [retyped mem -> MovementHandlerAgent: GUESS (confidence: medium), read off the code]
+        MovementHandlerAgent* mem = (MovementHandlerAgent*)MemoryManager::Instance().Allocate(0x20u, 0, 0);  // src: GUESS (medium) [retyped mem -> MovementHandlerAgent: GUESS (confidence: medium), read off the code]
         void** obj = (void**)mem;  // src: GUESS (medium)
         if (!mem)
             return nullptr;
@@ -11151,10 +10634,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectionPassThrough() 
     SKD_FN(14122c3a0);
     try {
         void** instance;  // src: GUESS (medium) object being constructed
-        // Lazily initialise the memory manager on first use.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        instance = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+        instance = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
         if (!instance)
             return nullptr;
         ((MovementHandlerAgent*)instance)->Construct();  // src: GUESS (low)
@@ -11221,9 +10701,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentStrafing(
 void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentLargeDeltaIdle() {
     SKD_FN(14122cd20);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        void** rawMem = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) raw allocation from MemoryManager
+        void** rawMem = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw allocation from MemoryManager
         Struct_14122cd20_handler* handler = (Struct_14122cd20_handler*)rawMem;  // src: GUESS (medium) object being constructed
         if (!rawMem)
             return nullptr;
@@ -11249,14 +10727,11 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentLargeDelt
 }
 
 // sub_14122d200  name: BSTDerivedCreator<MovementPlannerAgentNavmeshBounds,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager guard, allocate 0x318 bytes, and pass the block to sub_14122d340 (NULL if allocation fails).
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentNavmeshBounds() {
     SKD_FN(14122d200);
     MovementPlannerAgentNavmeshBounds* block;  // src: GUESS (medium)
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        block = (MovementPlannerAgentNavmeshBounds*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x318, 0, false);
+        block = (MovementPlannerAgentNavmeshBounds*)MemoryManager::Instance().Allocate(0x318, 0, false);
         if (block)
             return block->Construct();
         return 0;
@@ -11298,9 +10773,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
     SKD_FN(1412306f0);
     try {
         MovementTweenerArbiter* arbiter;  // src: GUESS (medium) MovementTweenerArbiter instance from the allocator
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
-        arbiter = (MovementTweenerArbiter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, 0);  // MemoryManager::GetThreadScrapHeap, src: GUESS (low)
+        arbiter = (MovementTweenerArbiter*)MemoryManager::Instance().Allocate(0x188, 0, 0);  // MemoryManager::GetThreadScrapHeap, src: GUESS (low)
         if (!arbiter)
             return 0;
         MovementArbiter_ctor_207f0((MovementArbiter*)arbiter);  // MovementArbiter::MovementArbiter base ctor, src: GUESS (low)
@@ -11427,10 +10900,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementStateFollowPath(unsig
 // sub_1412371b0: lazy-init MM singleton, allocate 0x18-byte MovementMessageNewPath, zero fields, set vtable.
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageNewPath() {
     SKD_FN(1412371b0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager allocation; result is the new path message
-    MovementMessage* msg = (MovementMessage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    MovementMessage* msg = (MovementMessage*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (msg) {
         msg->_refCount = 0;
         ((Struct_1412371b0_msg*)msg)->unk10 = 0;
@@ -11455,10 +10926,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageNewPath(unsign
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessagePathComplete() {
     SKD_FN(141237300);
     MovementMessagePathComplete* pathMsg;  // src: GUESS (medium) (object initialised below as MovementMessagePathComplete)
-    // Lazy-init the MemoryManager singleton on first use (once-flag is DAT_14369ac98 == 2 when done).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    pathMsg = (MovementMessagePathComplete*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+    pathMsg = (MovementMessagePathComplete*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
     if (!pathMsg)
         return 0;
     pathMsg->_refCount = 0;
@@ -11482,9 +10950,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessagePathComplete(u
 // sub_141237450  name: BSTDerivedCreator<MovementMessagePathFailed,MovementMessage>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementMessage>; the name our header has for it from CommonLib; LE: Create)
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessagePathFailed() {
     SKD_FN(141237450);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MovementMessagePathFailed* msg = (MovementMessagePathFailed*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    MovementMessagePathFailed* msg = (MovementMessagePathFailed*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (!msg)
         return 0;
     msg->_refCount = 0;

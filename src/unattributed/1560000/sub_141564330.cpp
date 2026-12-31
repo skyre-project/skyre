@@ -35,8 +35,6 @@ struct Struct_141564330_self {
 static_assert(sizeof(Struct_141564330_self) == 0x28, "Struct_141564330_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // MemoryManager::Deallocate
 extern "C" void EmptyFunction_643f0();  // 1415643f0

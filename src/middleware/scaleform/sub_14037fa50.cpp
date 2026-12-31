@@ -18,8 +18,6 @@ extern "C" int ReturnZero_b32d0(...);  // 1405b32d0
 
 extern "C" const char* DAT_1420b4760;
 extern "C" char DAT_141b58020[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSString {
@@ -29,9 +27,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), lenCap(0) {}
     __forceinline ~BSString() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };

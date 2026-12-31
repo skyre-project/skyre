@@ -47,16 +47,13 @@ extern "C" {
 extern char* DAT_1431df408;
 extern char* DAT_143230778;  // PlayerCharacter
 extern float DAT_1420d45b0;
-extern int DAT_14369ac98;
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;
 extern char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 char* MenuTopicManager_GetActorIsInDialogue(void*);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 char* BSPathingAvoidNodeArray_ctor(void*);
 void BSTArrayBase_SetAllocSize(void*, void*, unsigned, int, int);
 unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);
@@ -90,8 +87,7 @@ extern "C" void sub_1406f41d0(AIProcess* self, Actor* unused /* src: GUESS (low)
     TESObjectREFR* target = (TESObjectREFR*)MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance);  // src: GUESS (high)
     if (!target) return;
     if (!sphereList->avoidNodes) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1406f41d0_mem* mem = (Opaque_1406f41d0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Opaque_1406f41d0_mem* mem = (Opaque_1406f41d0_mem*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         Struct_1406f41d0_holder* holder = (Struct_1406f41d0_holder*)(mem ? BSPathingAvoidNodeArray_ctor(mem) : 0);  // src: GUESS (medium)
         sphereList->avoidNodes = holder;
         Functor f;

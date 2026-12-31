@@ -32,14 +32,11 @@ struct Struct_14060ef30_job {
 static_assert(sizeof(Struct_14060ef30_job) == 0x18, "Struct_14060ef30_job layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_0d700();  // a code address (was DAT_14060d700, a zero data stub)
 extern "C" void EmptyFunction_0d710();  // a code address (was DAT_14060d710, a zero data stub)
 extern "C" void EmptyFunction_0d720();  // a code address (was DAT_14060d720, a zero data stub)
 extern "C" char DAT_141905b98[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* CreateTaskGroup(void* out, void* src, unsigned char a3, unsigned int a4, int a5, int a6, unsigned int a7, bool isWorker, void* a9, bool a10);  // 140ebac00
@@ -77,9 +74,7 @@ extern "C" void* sub_14060ef30(Opaque_14060ef30_reserved* reserved /* src: GUESS
     }
 
     ArgGuard nameGuard(name);  // src: GUESS (medium) RAII string holder for the job name
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14060ef30_job* job = (Struct_14060ef30_job*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte job object
+    Struct_14060ef30_job* job = (Struct_14060ef30_job*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) 0x18-byte job object
     Struct_14060ef30_jobList* jobList = (Struct_14060ef30_jobList*)job;  // src: GUESS (medium)
     if (job) {
         CreateTaskGroup(job, nameGuard.d, flags, priority, entryCount, workerCount, 1u, true, &job->completionEvent, false);

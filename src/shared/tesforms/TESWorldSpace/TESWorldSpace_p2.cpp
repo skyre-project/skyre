@@ -139,9 +139,7 @@ struct TagScope_14030c6e0 {
 struct CellSubObj {
     char pad[0xD0];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline CellSubObj(char* cell) {
@@ -168,8 +166,7 @@ extern "C" void* crt_NiMalloc(unsigned long long size);  // 140eac790
 extern "C" char MultiBoundMarkerData_MultiBoundIntersectsCell(unsigned* handle, int gx, int gy);  // 1401912a0
 namespace {
 __forceinline void* MMAlloc(unsigned long long n /* src: GUESS (medium) */) {  // allocation size in bytes
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 template <int off, class R, class... A>
 __forceinline R VC(void* o /* src: GUESS (medium) */, A... a) {  // vtable call helper
@@ -217,10 +214,7 @@ extern "C" char* BSPortalGraph_ctor(char* self);  // 140fd9ac0
 namespace {
 
 __forceinline void* mm_alloc(size_t size) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct PortalGraph {
@@ -326,15 +320,11 @@ __forceinline int FloorCellCoord(float v) {
 }
 
 __forceinline void* MMAlloc_14030d450(unsigned long long size) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void MMFree(void* p) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct CellGridHeader {
@@ -467,10 +457,7 @@ TESWorldSpace* TESWorldSpace::CreateDuplicateForm(Opaque_14030b7a0_unused* unuse
             } while (count);
             entries = (MapEntry*)ws->cellMap.entries;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         ws->cellMap.capacity = 0;
         ws->cellMap.entries = nullptr;
     } else {
@@ -825,8 +812,7 @@ TESObjectCELL* TESWorldSpace::GetSkyCell() {
         if (parent && (*(char*)&this->parentUseFlags & 0x40)) {
             cell = parent->GetSkyCell();  // src: GUESS (low)
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1402b7ce0* rawMem = (Struct_1402b7ce0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0);  // src: GUESS (medium) raw node storage
+            Struct_1402b7ce0* rawMem = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium) raw node storage
             cell = rawMem ? (TESObjectCELL*)TESObjectCELL_ctor(rawMem) : 0;  // src: GUESS (low)
             TESObjectCELL_SetInterior(cell, 0);  // src: GUESS (low)
             cell->formFlags |= 0x2000;  // 0x2000 set on the new sky cell before its land is built

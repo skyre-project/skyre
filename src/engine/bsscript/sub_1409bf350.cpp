@@ -30,11 +30,8 @@ static_assert(sizeof(Struct_1409bf350_slot) == 0x18, "Struct_1409bf350_slot layo
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" volatile long* sub_1409bf350(unsigned int* array /* src: GUESS (medium) */, Struct_1409bf350_head* head /* src: GUESS (medium) */, volatile long** tail /* src: GUESS (medium) */) {
     unsigned int count = *array;  // src: GUESS (high)
@@ -46,9 +43,7 @@ extern "C" volatile long* sub_1409bf350(unsigned int* array /* src: GUESS (mediu
         *array = newCount;
         if (newCount > array[1]) {
             array[1] = newCount;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCount * 0x18, 0, 0);
+            buf = (char*)MemoryManager::Instance().Allocate((unsigned long long)newCount * 0x18, 0, 0);
             size_t newBytes = (size_t)newCount * 0x18;  // src: GUESS (medium)
             if (count == 1) {
                 crt_memcpy_s_0c240(buf, newBytes, data, 0x18);

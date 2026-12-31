@@ -12,11 +12,8 @@ typedef long long s64;
 extern "C" {
 extern char DAT_141b58078[];  // std::_Func_impl_no_alloc<void(*)(MARKETPLACE_EVENT_TYPE, vector<EventDetail>&, MARKETPLACE_REQUEST_RESULT)> vftable
 extern char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable
-extern MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern int DAT_14369ac98;  // MemoryManager once-guard
 #include <stdint.h>
 #include "global_names.h"  // global names
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void*, int*, void*, int*);
 void SharedPtrControlBlock_Decref(void*);  // release
 s64 BSTArray_EmplaceMove(void*, void*);  // array push_back(pair*)
@@ -61,8 +58,7 @@ struct Rel {
 struct Entry {
     char d[0x58];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     __forceinline Entry(int* t, Fn* f, int* c) { MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(this, t, f, c); }

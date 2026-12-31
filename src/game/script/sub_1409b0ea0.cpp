@@ -30,8 +30,6 @@ static_assert(sizeof(Struct_1409b0ea0_list) == 0x28, "Struct_1409b0ea0_list layo
 // sub_1409b0ea0: clear a fixed-stride array of ref-counted entries, free the buffer, reset the header.
 extern "C" void EmptyFunction_b1850(void*, void*);  // 1409b1850
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1409b0ea0(Struct_1409b0ea0_list* list /* src: GUESS (low) */) {
     // list+0x20: entry buffer, list+4: 64-bit count/capacity pair, list+0xc: flags
@@ -59,10 +57,8 @@ extern "C" void sub_1409b0ea0(Struct_1409b0ea0_list* list /* src: GUESS (low) */
         } while (remaining);
         entries = (Struct_1409b0ea0_entries*)list->entries;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // free the buffer through the memory manager (MemoryManager::Deallocate)
-    MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+    MemoryManager::Instance().Deallocate(entries, false);
     *(unsigned long long*)&list->capacity = 0;
     list->entries = 0;
     list->unk0C = 0;

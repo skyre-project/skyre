@@ -159,8 +159,7 @@ struct Link {  // singly linked list cell inside the collection: {item, next}
 __forceinline char* Collection() {
     INISettingCollection* c = (INISettingCollection*)INISettingCollection_SettingT_INISettingCollection_pCollection;  // src: GUESS (medium) collection singleton
     if (!c) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        c = (INISettingCollection*)(char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);
+        c = (INISettingCollection*)(char*)MemoryManager::Instance().Allocate(0x128, 0, 0);
         if (c) {
             c->handle = nullptr;
             *(unsigned char*)c->subKey = 0;
@@ -228,9 +227,7 @@ struct TagScope_1407b0920 {
 
 struct MMBase {
     static __forceinline void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };

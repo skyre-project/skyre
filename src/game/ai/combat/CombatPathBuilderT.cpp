@@ -5,8 +5,6 @@
 #include "types/CombatPathBuilderT.h"
 #include <windows.h>
 #include "types/CombatPathBuilder.h"
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420b9ea4[];
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -66,7 +64,6 @@ struct Struct_140894920_flank {
 static_assert(sizeof(Struct_140894920_flank) == 0x270, "Struct_140894920_flank layout");
 }
 extern "C" char DAT_14195ca00[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatNavmeshSearch* CombatNavmeshSearch_ctor(CombatNavmeshSearch* self, void* actor, void* navmeshRef);  // 1408e1d60
 extern "C" char CombatPathingGoalPolicyFindTargetLocation_Setup(void* self, void* search);  // 14085cce0
 extern "C" CombatFlankingSearchData* CombatPathingSearchPolicyFlank_Setup(CombatNavmeshSearchState* self, void* navSearch);  // 14089b040
@@ -87,9 +84,7 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank() {
     SKD_FN(140894920);
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140894920_flank* flank = (Struct_140894920_flank*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x278, 0, false);  // src: GUESS (high)
+    Struct_140894920_flank* flank = (Struct_140894920_flank*)MemoryManager::Instance().Allocate(0x278, 0, false);  // src: GUESS (high)
     Hold guard(((char*)flank));  // src: GUESS (medium) releases on scope exit
     if (flank) {
         CombatNavmeshSearch_ctor((CombatNavmeshSearch*)flank, this, &this->request);  // src: GUESS (low)

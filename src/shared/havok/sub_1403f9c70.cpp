@@ -77,7 +77,6 @@ struct Obj {};
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void sub_140b4d550(char* a, float b);
 extern "C" char* hkpUnaryAction_ctor(char* self, char* a2, char* flag);  // 140b500c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** out);  // 140eb1100
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
@@ -103,8 +102,6 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_143337678[];
 extern "C" volatile int DAT_143337a50;
 extern "C" volatile int DAT_143337a98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -187,10 +184,7 @@ struct BhkUnaryAction : BhkActionBase {
 
 struct BhkWheelAction : BhkUnaryAction {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

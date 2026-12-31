@@ -67,8 +67,6 @@ extern "C" __declspec(dllimport) int _strlwr_s(char* s, unsigned long long n);
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 }  // namespace
 extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium) */, Opaque_140a6dbd0_src* src /* src: GUESS (medium) */,
@@ -117,9 +115,7 @@ extern "C" char* sub_140a6dbd0(Struct_140a6dbd0_self* self /* src: GUESS (medium
                                          &modTime);
             BSFixedString_Release(&modTime);
             if (lowered) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(lowered, false);
+                MemoryManager::Instance().Deallocate(lowered, false);
                 str.data = nullptr;
             }
             ++i;

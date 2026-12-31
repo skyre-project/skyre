@@ -15,10 +15,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57b10[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(void* self, void* dst, void* a3);  // 140f77f10
 extern "C" NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_781a0(void* self, void* a2, int a3, void* a4);  // 140f781a0
 namespace {
@@ -39,9 +36,7 @@ struct Interpolator50 {
     uint32_t f4c;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -208,9 +203,7 @@ NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::CreateObject_140
     SKD_FN(140f787d0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     TagScope_140f787d0 g((char*)tls);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBSplineCompColorInterpolator* alloc = (NiBSplineCompColorInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    NiBSplineCompColorInterpolator* alloc = (NiBSplineCompColorInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     NiBSplineCompColorInterpolator* interp = alloc;  // src: GUESS (medium)
     if (interp) {
         interp->Construct_140f781a0(0, 0xFFFF, 0);  // src: GUESS (low)
@@ -230,9 +223,7 @@ NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::Create() {
     SKD_FN(140f78a70);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium)
     TagScope_140f78a70 ts((char*)tls);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBSplineCompColorInterpolator* mem = (NiBSplineCompColorInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    NiBSplineCompColorInterpolator* mem = (NiBSplineCompColorInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     NiBSplineCompColorInterpolator* obj = mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct_140f781a0(0, 0xFFFF, 0);

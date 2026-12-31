@@ -44,9 +44,6 @@ void* MemoryManager_Allocate_0ba30(size_t n);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern long DAT_14331c620;
 extern unsigned char DAT_1420ce980;
 extern char vtbl_141a423f0[];
@@ -83,16 +80,14 @@ struct Folder {
 };
 
 static __forceinline void* mmAlloc(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 
 struct RawFolder {
     char d[0x18];
     static void* operator new[](size_t n) { return MemoryManager_Allocate_0ba30(n); }
     static void operator delete[](void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+        MemoryManager::Instance().Deallocate(p, 0);
     }
 };
 struct HeapFolder : Folder {

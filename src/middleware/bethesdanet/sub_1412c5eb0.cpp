@@ -16,7 +16,6 @@ struct Struct_1412c5eb0_a1 {
 static_assert(sizeof(Struct_1412c5eb0_a1) == 0x10, "Struct_1412c5eb0_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
@@ -28,8 +27,6 @@ extern "C" void* sub_1412e4b70(void* result, unsigned long long account, void* a
 
 extern "C" void* vtbl_141ad61e8[];
 extern "C" void* vtbl_141ae0570[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -69,10 +66,7 @@ struct CallbackBuf {
 struct AllocTask {
     char data[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

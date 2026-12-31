@@ -59,24 +59,17 @@ extern "C" char DAT_1417fbdf8[];
 extern "C" char DAT_1417df548[];
 extern "C" char desc_1420db9a8[];
 extern "C" char desc_1420e0028[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* RTDynamicCast_a97da(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference);  // 1415a97da
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void MMFree(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct Elem0 {
@@ -222,17 +215,11 @@ static __forceinline void** alloc_ptr_array(unsigned long long count) {
     if (high) {
         bytes = ~0ULL;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return (void**)MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 
 static __forceinline void free_ptr_array(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -241,14 +228,10 @@ namespace {
 struct PtrElem {
     void* p;
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* ptr) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 
@@ -263,14 +246,10 @@ struct PtrList {
     __forceinline PtrList() : data(nullptr), f08(0), f10(0), count(0), f1c(0), f20(0) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* ptr) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 
@@ -333,8 +312,6 @@ struct Holder {
 };
 }
 struct Opaque_1401f1bb0_val;
-namespace {
-}
 struct Arr {
     void** data;
     char pad[0x10];
@@ -598,19 +575,13 @@ void* TESSpellList::ReleaseHandleBlock() {
     Opaque_1401f1440_freeRet* freeRet = 0;  // src: GUESS (low) (return value of the record free)
     if (handles) {
         long long handle0 = (long long)handles->spellsA;  // src: GUESS (medium) (first of three handles)
-        if (MemoryManager_Instance_uiinitFence != 2)  // lazy-init guard for the mm singleton
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)handle0, 0);
+        MemoryManager::Instance().Deallocate((void*)handle0, 0);
 
         long long handle1 = handles->leveledSpells;  // src: GUESS (medium) (second of three handles)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)handle1, 0);
+        MemoryManager::Instance().Deallocate((void*)handle1, 0);
 
         long long handle2 = handles->shouts;  // src: GUESS (medium) (third of three handles)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)handle2, 0);
+        MemoryManager::Instance().Deallocate((void*)handle2, 0);
 
         freeRet = (Opaque_1401f1440_freeRet*)((void* (*)(void*, unsigned))operator_delete_sized)(handles, 0x28);  // frees the 0x28-byte record
         this->actorEffects = nullptr;  // clear the handle block pointer
@@ -697,9 +668,7 @@ bool TESSpellList::AddSpell(TESShout* item /* src: GUESS (high) */) {
     unsigned long long size /* src: GUESS (medium) */ = 0;
     unsigned long long mulHigh /* src: GUESS (medium) */ = 0;
     if (!arr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        arr = (PtrArr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        arr = (PtrArr*)MemoryManager::Instance().Allocate(0x28, 0, 0);
         if (arr) {
             arr->f0 = 0;
             arr->f8 = 0;
@@ -729,9 +698,7 @@ LABEL_18:
     size = _umul128(8, arr->count + 1, &mulHigh);
     if (mulHigh)
         size = ~0ULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    newData = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    newData = (void**)MemoryManager::Instance().Allocate(size, 0, 0);
     if (((PtrArr*)this->actorEffects)->count) {
         do {
             newData[copyIndex] = ((PtrArr*)this->actorEffects)->data[copyIndex];
@@ -740,9 +707,7 @@ LABEL_18:
     }
     newData[((PtrArr*)this->actorEffects)->count] = item;
     void* oldData /* src: GUESS (high) */ = ((PtrArr*)this->actorEffects)->data;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+    MemoryManager::Instance().Deallocate(oldData, false);
     ((PtrArr*)this->actorEffects)->data = newData;
     ++((PtrArr*)this->actorEffects)->count;
     return true;
@@ -875,9 +840,7 @@ bool TESSpellList::AddSpell_1401f1740(void* item__p) {
     }
     newEntries[self->sub->count] = item;
     Opaque_1401f1740_oldEntries* oldEntries = (Opaque_1401f1740_oldEntries*)self->sub->data;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+    MemoryManager::Instance().Deallocate(oldEntries, false);
     self->sub->data = newEntries;
     ++self->sub->count;
     return true;

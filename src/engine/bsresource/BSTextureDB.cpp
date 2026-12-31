@@ -388,8 +388,7 @@ struct Forwarder {
     void* vt;
     __forceinline Forwarder() { vt = BSTextureDB_NiTextureDBForwarded_vftable; }
     static __forceinline void* operator new(size_t n) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static __forceinline void operator delete(void*) {}
 };

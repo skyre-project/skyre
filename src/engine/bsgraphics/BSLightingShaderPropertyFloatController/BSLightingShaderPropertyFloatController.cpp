@@ -49,10 +49,7 @@ struct Struct_14157aed0_node {
 static_assert(sizeof(Struct_14157aed0_node) == 0x10, "Struct_14157aed0_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141b4cdb0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiFloatInterpController_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 140f97ed0
 extern "C" void* NiFloatInterpController_ctor(void* self);  // 140f980c0
 namespace {
@@ -74,10 +71,7 @@ struct CloneObj {
     uint32_t pad_54;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -306,9 +300,7 @@ void** BSLightingShaderPropertyFloatController::CreateObject() {
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread TLS array
     unsigned* tagWord = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (low) per-thread tag word
     TagScope_14157ab40 tag(tagWord, 0x3D);  // src: GUESS (low) scoped tag restored on return
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSLightingShaderPropertyFloatController* obj = (BSLightingShaderPropertyFloatController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation
+    BSLightingShaderPropertyFloatController* obj = (BSLightingShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         (*(void**)obj) = BSLightingShaderPropertyFloatController_vftable;  // store vtable pointer at offset 0
@@ -361,9 +353,7 @@ BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController
     unsigned idx = (*(unsigned int*)&g_tls_index);
     unsigned* slot = (unsigned*)(*((char**)__readgsqword(0x58) + idx) + 0x768);
     TagScope_14157af50 g(slot, 0x3D);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSLightingShaderPropertyFloatController* obj = (BSLightingShaderPropertyFloatController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    BSLightingShaderPropertyFloatController* obj = (BSLightingShaderPropertyFloatController*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->NiFloatInterpController::Construct();  // src: GUESS (low)
         (*(void**)obj) = BSLightingShaderPropertyFloatController_vftable;  // vtable pointer at offset 0

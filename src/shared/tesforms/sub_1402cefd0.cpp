@@ -81,12 +81,9 @@ struct MemoryManager;
 struct TESObjectCELL;
 struct TESObjectREFR;
 extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* self);  // 140302bc0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" long long DAT_1431df240;
 extern "C" long long DAT_1431df250;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS (medium) */, Struct_1402cefd0_owner* owner /* src: GUESS (medium) */) {
     Struct_1402cefd0_cur* cur = 0;  // src: GUESS (medium)
@@ -131,9 +128,7 @@ extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS
                             Struct_1402cefd0_listHead* listHead = (Struct_1402cefd0_listHead*)(ownerRef->cell->unk130 + 0xF0);  // src: GUESS (medium)
                             if (*flagsOut) {
                                 if (listHead->handle) {
-                                    if (MemoryManager_Instance_uiinitFence != 2)
-                                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                    Struct_1402cefd0_listHead* node = (Struct_1402cefd0_listHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                                    Struct_1402cefd0_listHead* node = (Struct_1402cefd0_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                                     if (node) {
                                         node->handle = listHead->handle;
                                         node->next = 0;

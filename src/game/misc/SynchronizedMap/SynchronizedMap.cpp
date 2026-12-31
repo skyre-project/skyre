@@ -127,15 +127,10 @@ static_assert(sizeof(Struct_140fc4880_cursor) == 0x48, "Struct_140fc4880_cursor 
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a68a58[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* SynchronizedMap_Initialize(char* table, unsigned count);  // 140fc3e90
 namespace {
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct TagScope {
@@ -291,13 +286,9 @@ void** SynchronizedMap::DeletingDtor(bool) {
     this->Clear(true);
     Opaque_140fc4130_blockAt18* blockAt18 = (Opaque_140fc4130_blockAt18*)this->buckets;  // src: GUESS (low)
     // one-time init guard for the MM singleton (2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(blockAt18, false);
+    MemoryManager::Instance().Deallocate(blockAt18, false);
     Opaque_140fc4130_blockAt8* blockAt8 = (Opaque_140fc4130_blockAt8*)this->hazardPointers;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(blockAt8, false);
+    MemoryManager::Instance().Deallocate(blockAt8, false);
     *((void**)this) = InterfacedClass_vftable;
     return (void**)InterfacedClass_vftable;
 }
@@ -320,9 +311,7 @@ SynchronizedMap* SynchronizedMap::DeletingDtor___int64(int flags /* src: GUESS (
 void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (medium) */) {
     SKD_FN(140fc4880);
     TagScope_140fc4880 ts(4);  // src: GUESS (high) // RAII: restores the previous alloc tag on return
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140fc4880_cursor* cursor = (Struct_140fc4880_cursor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    Struct_140fc4880_cursor* cursor = (Struct_140fc4880_cursor*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (cursor) {
         unsigned bucketSlot = bucketIndex * 3;  // src: GUESS (medium) // 3 pointers per bucket
         Opaque_140fc4880_p2* bucketThird = (Opaque_140fc4880_p2*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[(bucketSlot + 2)];  // src: GUESS (medium)

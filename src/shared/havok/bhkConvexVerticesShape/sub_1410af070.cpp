@@ -8,15 +8,12 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bhkConvexVerticesShape* bhkConvexVerticesShape_ctor_af440(bhkConvexVerticesShape* self, void* shapeInfo);  // 1410af440
 extern "C" long long hkpConvexVerticesShape_BuildGeometry_Scaled(long long verts, unsigned int numVerts, void* planes, void* outArr, char scaleVerts);  // 1410ec380
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1420bce08;
 extern "C" float DAT_1433378e4;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct TagScope {
@@ -55,10 +52,7 @@ struct AllocatedObj {
     char pad[0x28];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

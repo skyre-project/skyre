@@ -22,11 +22,7 @@ struct Struct_140891cd0_elems {
 };
 static_assert(sizeof(Struct_140891cd0_elems) == 0x30, "Struct_140891cd0_elems layout");
 }
-namespace {
-}
 extern "C" void EmptyFunction_92e80(void*, void*) throw(...);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Guard {
     char* p;
@@ -56,9 +52,7 @@ struct FindAttackScatterTable {
 
     __forceinline void ReleaseEntries() {
         void* storage = entries;
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     __forceinline void Kill(bool releaseStorage) {
         Struct_140891cd0_elems* entry = entries;

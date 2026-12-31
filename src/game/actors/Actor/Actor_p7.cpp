@@ -1957,8 +1957,7 @@ struct Req {
     unsigned handle;
     unsigned char tail[0x24];
     static __forceinline void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static __forceinline void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
     __forceinline Req() { PathingRequestFlyTakeOff_ctor_f7880(this); }
@@ -2151,9 +2150,7 @@ struct TagRestore {
 };
 }
 extern "C" {
-extern int DAT_14369ac98;
 extern char vtbl_1418cc528[];  // MovementParameters::vftable
-void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // MemoryManager::GetThreadScrapHeap
 }
 namespace {
 struct TagScope_1406a6750 {
@@ -2184,8 +2181,7 @@ struct MoveParams {
     int pad0c;
     float f10, f14, f18, f1c, f20;
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     __forceinline MoveParams(char* d) {
@@ -2318,10 +2314,7 @@ struct VisitorObj {
 struct PackageLocationAlloc {
     char pad[0x18];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(char* mm, unsigned long long size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)((char*)&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline PackageLocationAlloc() {
@@ -2519,9 +2512,7 @@ extern "C" char* DAT_1431e09f8;
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return ((void* (*)(char* mm, unsigned long long size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)((char*)&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct LockGuard_1406ad3f0 {
@@ -3078,9 +3069,7 @@ struct Node {
     __forceinline Node() : key(0), val(0.0f), next(nullptr) {}
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(char* mm, unsigned long long size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)((char*)&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -6297,9 +6286,7 @@ MovementParameters* Actor::MakeMovementParametersWalk(void** paramsSlot /* src: 
     unsigned savedTag = tls->memContext;  // src: GUESS (medium)
     TagRestore guard = {(char*)tls, savedTag};  // src: GUESS (medium)
     tls->memContext = 0x4E;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementParameters* movementParams = (MovementParameters*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    MovementParameters* movementParams = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (movementParams) {
         // Inverse race scale factors; fall back to 1.0 when the value is ~0.
         float invScaleA = 1.0f;  // src: GUESS (low)
@@ -7718,9 +7705,7 @@ unsigned int Actor::ForceMovementControllerActive(bool enable /* src: GUESS (low
     MovementControllerNPC* ctrl = oldCtrl;  // src: GUESS (medium)
     int stateFlag = 0;  // src: GUESS (low)
     if (!oldCtrl) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MovementControllerNPC* ctrlMem = (MovementControllerNPC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1d0, 0, 0);  // src: GUESS (medium)
+        MovementControllerNPC* ctrlMem = (MovementControllerNPC*)MemoryManager::Instance().Allocate(0x1d0, 0, 0);  // src: GUESS (medium)
         MovementControllerNPC* newCtrl;  // src: GUESS (medium)
         if (ctrlMem)
             newCtrl = ctrlMem->Construct(this->formID);

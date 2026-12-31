@@ -117,7 +117,6 @@ struct Struct_141019c00_pair {
 static_assert(sizeof(Struct_141019c00_pair) == 0x10, "Struct_141019c00_pair layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSDynamicTriShape_LockDynamicDataForRead(char* dyn);  // 140efd6b0
 extern "C" void BSDynamicTriShape_Unlock(char* dyn);  // 140efd710
 extern "C" void NiTArray_SetSize_230c0(char* array, unsigned index, void** value);  // 140f230c0
@@ -129,8 +128,6 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -235,9 +232,7 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
         Struct_141019c00_data* data = (Struct_141019c00_data*)geom->rendererData;
         if (!data)
             goto cleanup;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        pair = (Struct_141019c00_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        pair = (Struct_141019c00_pair*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         verts = data->verts;
         pair->verts = (uint64_t)verts;
         tris = (uint16_t*)data->indices;

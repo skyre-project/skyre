@@ -6,8 +6,6 @@
 #include <intrin.h>
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1433d4dd0[];
 extern "C" char DAT_1433d51d0[];
 extern "C" int DAT_1433d55d0;
@@ -16,7 +14,6 @@ extern "C" int DAT_1433d55d0;
 struct MemoryManager;
 extern "C" int DAT_1433d55d4;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 // Sets the tag on construction and restores the previous value on scope exit.
@@ -35,9 +32,7 @@ extern "C" BSCullingProcess* sub_14152bc50() {
     void** firstTable = (void**)g_InitAIGlobalTables_data;  // src: GUESS (medium) first 128-entry global table
     unsigned firstCount = 0x80;  // src: GUESS (high) loop count of 128
     do {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSParabolicCullingProcess* allocated = (BSParabolicCullingProcess*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30230, 0, 0);  // src: GUESS (medium) alloc from MemoryManager
+        BSParabolicCullingProcess* allocated = (BSParabolicCullingProcess*)MemoryManager::Instance().Allocate(0x30230, 0, 0);  // src: GUESS (medium) alloc from MemoryManager
         if (allocated)
             allocated = allocated->Construct(0);
         *firstTable++ = allocated;
@@ -47,9 +42,7 @@ extern "C" BSCullingProcess* sub_14152bc50() {
     BSCullingProcess* lastValue;  // src: GUESS (medium) last slot value, returned
     unsigned secondCount = 0x80;  // src: GUESS (high) loop count of 128
     do {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        lastValue = (BSCullingProcess*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x301f8, 0, 0);  // src: GUESS (low)
+        lastValue = (BSCullingProcess*)MemoryManager::Instance().Allocate(0x301f8, 0, 0);  // src: GUESS (low)
         if (lastValue)
             lastValue = lastValue->Construct(0);  // src: GUESS (low)
         *secondTable++ = lastValue;

@@ -102,8 +102,6 @@ struct Struct_140984290_owner {
 };
 static_assert(sizeof(Struct_140984290_owner) == 0x8, "Struct_140984290_owner layout");
 }
-namespace {
-}
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 namespace {
@@ -175,15 +173,11 @@ extern "C" unsigned char DAT_1420bb9a8;
 extern "C" float DAT_1420bb9c0;
 extern "C" unsigned char DAT_1420bb9d8;
 extern "C" unsigned int DAT_1420bb9f0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 BSStr::~BSStr() {
     char* p = data;  // src: GUESS (medium)
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 }
 

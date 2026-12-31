@@ -265,15 +265,12 @@ __forceinline void release_pair(clib::BSTArray<void>* array /* src: GUESS (mediu
     BSTArrayHeapAllocator_dtor((char*)array);
 }
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14209a650[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BGSScenePhase_ctor(char* self);  // 1403adb30
 extern "C" bool BGSScenePhase_Load(char* self, TESFile* file);  // 1403adbc0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -290,8 +287,7 @@ struct HeapFunctor {
 };
 
 inline void* mmAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline unsigned readDword(char* a2, unsigned init) {
@@ -1328,8 +1324,7 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* oth
     unsigned int idx = 0;  // src: GUESS (medium) loop index over the child array
     if (bytes->isStopPending == 0) {
         bytes->isScriptCallbackReceived = 0;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        _A0x01a9fa1f__SceneResultsCallBack* obj = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) callback object allocated from the memory pool [retyped obj -> _A0x01a9fa1f__SceneResultsCallBack: GUESS (confidence: medium), read off the code]
+        _A0x01a9fa1f__SceneResultsCallBack* obj = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) callback object allocated from the memory pool [retyped obj -> _A0x01a9fa1f__SceneResultsCallBack: GUESS (confidence: medium), read off the code]
         if (obj != 0) {
             int tag = bytes->formID;  // src: GUESS (medium) scene form ID copied into the callback
             obj->_refCount = 0;
@@ -1462,9 +1457,7 @@ long long BGSScene::ForceSceneStart() {
         self->AddChange(0x80000000ULL);
         self->isPlaying = 1;
     }
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    callback = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    callback = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager::Instance().Allocate(0x18, 0, false);
     callbackHolder = (char*)callback;
     if (callback) {
         selfId = this->formID;

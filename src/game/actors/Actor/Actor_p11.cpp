@@ -647,7 +647,6 @@ extern "C" void AIProcess_Update3DModel_Impl(long long self, long long* actor); 
 extern "C" unsigned char AIProcess_Test3DUpdateFlags(char* a, unsigned int b);  // 140724660
 extern "C" void AIProcess_StoreDismemberedLimbNode(AIProcess* a, unsigned int b, NiNode* c);  // 1407273d0
 extern "C" NiNode* AIProcess_GetDamageNode(AIProcess* a, unsigned int b);  // 140727420
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** self);  // 140eb1100
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
@@ -660,8 +659,6 @@ extern "C" void sub_14105a3e0(char* self);
 extern "C" void bhkNiCollisionObject_ResetSim(void* p1, unsigned char p2);  // 14106b550
 extern "C" unsigned char DAT_1420b6a18;
 extern "C" const char* DAT_142099298;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -2166,8 +2163,7 @@ struct CloningProcess {  // NiCloningProcess
 static_assert(offsetof(CloningProcess, processed) == 0x30 && offsetof(CloningProcess, scale) == 0x68, "NiCloningProcess layout");
 
 __forceinline NiNode* MakeNode() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* const memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(NiNode), 0, false);
+    void* const memory = MemoryManager::Instance().Allocate(sizeof(NiNode), 0, false);
     if (memory) NiNode_Ctor((Node*)memory, 0);
     return (NiNode*)memory;
 }

@@ -51,13 +51,10 @@ struct Func {
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec /* src: GUESS (low) */, void* pos /* src: GUESS (low) */, void* val /* src: GUESS (low) */);  // 14012cb60
 extern "C" void* std_vector_T_Emplace_reallocate_38a20(void* v /* src: GUESS (low) */, void* where /* src: GUESS (low) */, void* val /* src: GUESS (low) */);  // 140138a20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* UI_element_ctor_e7a50(UI_element* self, UI_element* parent, unsigned int arg3, const void* rect);  // 1415e7a50
 extern "C" void UIButton_ResizeToFitText(void* self);  // 141609700
 extern "C" void UIMenu_CreateButtonWidget(char* button /* src: GUESS (low) */, const float* bounds /* src: GUESS (low) */, const char* text /* src: GUESS (low) */, Func* action /* src: GUESS (low) */);  // 141609850
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bf14;
 extern "C" __m128 DAT_141b5c180;
 extern "C" char vtbl_141b5ac60[];
@@ -67,9 +64,7 @@ struct UI_button2 {
     char data[0xA0];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);

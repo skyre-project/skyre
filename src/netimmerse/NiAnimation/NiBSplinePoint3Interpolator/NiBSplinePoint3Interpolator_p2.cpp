@@ -9,11 +9,8 @@
 #include "global_names.h"  // global names
 extern "C" void NiBSplineInterpolator_CopyMembers(void* self, void* a2, void* kCloning);  // 140f97450
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_141a587f0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250: MemoryManager::GetThreadScrapHeap
 namespace {
 struct TagScope {
@@ -42,9 +39,7 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::Create() {
     SKD_FN(140f7b060);
     try {
         TagScope scope(0x3f);  // src: GUESS (high) RAII restore of alloc tag
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBSplinePoint3Interpolator* interp = (NiBSplinePoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+        NiBSplinePoint3Interpolator* interp = (NiBSplinePoint3Interpolator*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
         if (interp) {
             interp->Construct_140f97aa0(0, 0);  // src: GUESS (low)
             (*(void**)interp) = NiBSplinePoint3Interpolator_vftable;

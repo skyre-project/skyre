@@ -40,9 +40,6 @@ struct Struct_140ebd020_self {
 static_assert(sizeof(Struct_140ebd020_self) == 0xA48, "Struct_140ebd020_self layout");
 }
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a42638[];
 extern "C" void* DAT_143301898;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -93,9 +90,7 @@ static_assert(sizeof(Struct_140ebde40_best) == 0x18, "Struct_140ebde40_best layo
 // ScrapHeap JobThread entry: one-time init, optional hook, wait/service loop until stop flag at +0xA74.
 uint32_t BSJobs__JobThread::ThreadProc() {
     SKD_FN(140ebab10);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, str_ScrapHeapJobThread);
+    MemoryManager::Instance().GetThreadScrapHeap(str_ScrapHeapJobThread);
     if (g_BSJobs_JobThread_ThreadProc_ptr)
         ((void (*)(char*))g_BSJobs_JobThread_ThreadProc_ptr)((char*)this);
     // Loop until the stop flag is set; each wake-up services one job state.

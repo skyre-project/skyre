@@ -30,15 +30,12 @@ struct Struct_140920e30_owner {
 static_assert(sizeof(Struct_140920e30_owner) == 0x118, "Struct_140920e30_owner layout");
 }
 struct BSStr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141973a48[];
 extern "C" void* DAT_1420afad0;
 extern "C" void* DAT_1420abc90;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420afab8;
 extern "C" bool BGSConstructibleObject_PlayerHasRequiredItems(BGSConstructibleObject* obj);  // 14025e420
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
 extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0
@@ -74,9 +71,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::ChooseItem() {
         if ((int)entryIndex < owner->recipeCount) {
             BGSConstructibleObject* entry = (BGSConstructibleObject*)(*(long long*)(owner->recipes + 0x10ULL * entryIndex));  // src: GUESS (medium)
             if (BGSConstructibleObject_PlayerHasRequiredItems(entry)) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MessageBoxData* allocRaw = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+                MessageBoxData* allocRaw = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
                 MessageBoxData* msgData;  // src: GUESS (medium)
                 if (allocRaw)
                     msgData = allocRaw->Construct_1405821b0();
@@ -85,9 +80,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::ChooseItem() {
                 BSString_Set_0d710(&msgData->bodyText, (const char*)sConstructibleMenuConfirm, 0);
                 BSTArray_AppendStringSlot(&msgData->buttonText, sYes);
                 BSTArray_AppendStringSlot(&msgData->buttonText, sNo);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback* ctxObj = (CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+                CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback* ctxObj = (CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                 CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback* ctxArg = ctxObj;  // src: GUESS (low)
                 if (ctxObj) {
                     ctxObj->_refCount = 0;

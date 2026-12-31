@@ -29,12 +29,9 @@ struct Struct_140a1dfe0_removeFn {
 static_assert(sizeof(Struct_140a1dfe0_removeFn) == 0x58, "Struct_140a1dfe0_removeFn layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BGSShaderParticleGeometryData_Apply_Native();  // 140a1df80
 extern "C" void sub_140a1dfa0();
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char vtbl_14199cdd8[];
 extern "C" char DAT_14199cdb8[];
@@ -57,9 +54,7 @@ extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
     // per-thread tag slot used to mark the registration in progress
     volatile int* tagSlot = (volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x19);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1dfe0_removeFn* applyFn = (Struct_140a1dfe0_removeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a1dfe0_removeFn* applyFn = (Struct_140a1dfe0_removeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (applyFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, str_Apply, str_ShaderParticleGeometry, 0, 1);
         applyFn->vtbl = vtbl_14199cdd8;
@@ -75,9 +70,7 @@ extern "C" long long sub_140a1dfe0(void** apVM /* name src: FO4_PDB */) {
         applyFn = nullptr;
     }
     ((BSScript__IVirtualMachine*)(*apVM))->BindNativeMethod(applyFn);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a1dfe0_removeFn* removeFn = (Struct_140a1dfe0_removeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a1dfe0_removeFn* removeFn = (Struct_140a1dfe0_removeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (removeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, str_Remove, str_ShaderParticleGeometry, 0, 1);
         removeFn->vtbl = vtbl_14199cdd8;

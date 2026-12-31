@@ -17,12 +17,9 @@ struct Struct_140f94270_block {
 };
 static_assert(sizeof(Struct_140f94270_block) == 0x10, "Struct_140f94270_block layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_140f94820(void* p);
 extern "C" void __cdecl EmptyFunction_94830(void* p);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_140f94270  name: NiTCBFloatKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBFloatKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
 // static
@@ -34,9 +31,7 @@ void* NiTCBFloatKey::CreateArray(unsigned int elementCount /* src: GUESS (high) 
     unsigned long long allocBytes = dataBytes + 8;  // src: GUESS (medium) (data plus count header)
     if (allocBytes < dataBytes)
         allocBytes = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f94270_block* block = (Struct_140f94270_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium) (raw allocation)
+    Struct_140f94270_block* block = (Struct_140f94270_block*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium) (raw allocation)
     if (!block)
         return nullptr;
     block->elementCount = elementCount;  // store count in header

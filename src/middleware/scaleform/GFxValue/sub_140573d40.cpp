@@ -23,8 +23,6 @@ struct Tmp {
 };
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418eeca0[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* unused, Tmp* t, long long p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -49,9 +47,7 @@ extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) 
         }
         BSString_Set_0d710((BSStr*)&(((Struct_140573d40_a1*)object)->defaultEmail), data, 0);
         if (oldBuffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(oldBuffer, 0);
+            MemoryManager::Instance().Deallocate(oldBuffer, 0);
         }
         Tmp t;
         t.p = nullptr;

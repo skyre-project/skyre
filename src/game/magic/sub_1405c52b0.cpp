@@ -11,12 +11,9 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418f6b88[];
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct TagScope {
@@ -32,9 +29,7 @@ extern "C" CureEffect* sub_1405c52b0(TESObjectREFR* initA /* src: GUESS (low) */
     unsigned idx = g_tls_index;  // src: GUESS (medium) (index into TLS array)
     unsigned* slot = &tls[idx]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope scope(slot, 0x5F);  // src: GUESS (medium) (RAII restore of the tag slot)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CureEffect* obj = (CureEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (high) (allocated CureEffect instance)
+    CureEffect* obj = (CureEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (high) (allocated CureEffect instance)
     if (obj) {
         obj->Construct(initA, initB, (void*)initC);
         *(void**)obj = CureEffect_vftable;

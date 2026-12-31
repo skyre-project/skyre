@@ -49,11 +49,8 @@ struct Arr {
     unsigned int lo;
     unsigned int n;
 };
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6ea10[];
 extern "C" char DAT_141a6ea00[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_NiFree(char* str);  // 140eaca30
 extern "C" void NiBSBoneLODController_FindBoneRootNodes(char* self, void* out);  // 140fec1b0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
@@ -153,9 +150,7 @@ struct ArrElem {
     __forceinline ArrElem() : data(nullptr), cap(0), size(0) {}
 
     static __forceinline void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 };
@@ -231,9 +226,7 @@ unsigned char NiBSBoneLODController::ProcessScene() {
         bool failed = false;  // src: GUESS (medium)
         for (;;) {
             NiObjectNET* source = (NiObjectNET*)(roots.data[i]);  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            NiTimeController* mem = (NiTimeController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+            NiTimeController* mem = (NiTimeController*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
             NiBSBoneLODController* obj = (NiBSBoneLODController*)mem;  // src: GUESS (medium)
             if (mem) {
                 mem->Construct();

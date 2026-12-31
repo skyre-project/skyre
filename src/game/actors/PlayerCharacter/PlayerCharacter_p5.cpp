@@ -820,9 +820,6 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, Struct_1407e16e0* param_2, Struct_1402cdb80* param_3, void* param_4);  // 1402dd7d0
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void PlayerCharacter_BuildPathToTarget(TESObjectREFR* a, Actor* obj, void* list, unsigned char flag);  // 14074b720
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1431df270;
 namespace {
 typedef void* (*Fn1)(void*);
@@ -1527,9 +1524,7 @@ struct Entry_14075cae0 {
     uint32_t f10;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, sizeof(Entry_14075cae0));
@@ -2281,9 +2276,7 @@ unsigned long long PlayerCharacter::PlaceTemporaryRef(unsigned* pos /* src: GUES
     BSPointerHandleManagerInterface_GetSmartPointer(&this->playerMapMarker, (Struct_14017be10*)&handleOut);
     rec = (Actor*)handleOut;
     if (!rec) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14074cc30_allocated* allocated = (Opaque_14074cc30_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium)
+        Opaque_14074cc30_allocated* allocated = (Opaque_14074cc30_allocated*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
         if (allocated)
             newRec = (TESObjectREFR*)((Fn1)TESObjectREFR_ctor)(allocated);
         if (newRec) {
@@ -2609,10 +2602,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
             unsigned savedTag = tls_memContext;
             tls_memContext = 0x35;
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            bhkSphereShape* sphereMem = (bhkSphereShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+            bhkSphereShape* sphereMem = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, false);
             if (sphereMem) {
                 sphereMem->bhkRefObject::Construct();
                 sphereMem->serializable = 0;
@@ -3111,9 +3101,7 @@ have_body:
             hw = nullptr;
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bhkMouseSpringAction* newAction = (bhkMouseSpringAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (high)
+        bhkMouseSpringAction* newAction = (bhkMouseSpringAction*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (high)
         if (newAction) {
             newAction->bhkRefObject::Construct();
             newAction->serializable = nullptr;
@@ -5297,10 +5285,8 @@ char PlayerCharacter::AddPerkImpl(BGSPerk* perk /* src: GUESS (medium) */, bool 
         }
     }
 
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
 
-    Struct_140761800_newEntry* newEntry = (Struct_140761800_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 16, 0, false);  // src: GUESS (medium)
+    Struct_140761800_newEntry* newEntry = (Struct_140761800_newEntry*)MemoryManager::Instance().Allocate(16, 0, false);  // src: GUESS (medium)
     if (newEntry) {
         newEntry->perk = 0;
         newEntry->rank = 1;

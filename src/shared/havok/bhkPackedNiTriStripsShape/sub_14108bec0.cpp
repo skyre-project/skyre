@@ -6,9 +6,7 @@
 #include "types/bhkPackedNiTriStripsShape.h"
 #include <intrin.h>
 
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338b50;
 extern "C" int DAT_1433379d0;
@@ -19,7 +17,6 @@ extern "C" char DAT_141a7faf0[];
 struct MemoryManager;
 extern "C" char DAT_141a84f60[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct TagScope {
@@ -36,10 +33,8 @@ extern "C" bhkPackedNiTriStripsShape* sub_14108bec0() {
     unsigned* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread memory tag)
     TagScope guard(tagSlot);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    bhkPackedNiTriStripsShape* shape = (bhkPackedNiTriStripsShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high) (0x28-byte allocation)
+    bhkPackedNiTriStripsShape* shape = (bhkPackedNiTriStripsShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) (0x28-byte allocation)
     if (shape) {
         shape->Construct();  // src: GUESS (low)
         shape->serializable = 0;

@@ -24,13 +24,10 @@ struct Struct_141284f20_a3 {
 static_assert(sizeof(Struct_141284f20_a3) == 0x40, "Struct_141284f20_a3 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141ad19f0[];
 extern "C" void* vtbl_141ad1be8[];
 extern "C" void* vtbl_141ad1568[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* sub_141281400(void* a1p, char* a2, char* a3);
 extern "C" void DestroyObject_84e30(void*** a);  // 141284e30
 // a3/a4 are the two 64-bit fields obj[0] and obj[3] (retail: mov r8,[r8] / mov r9,[r8+0x18]), not ints.
@@ -80,10 +77,7 @@ __forceinline void ReleaseRef(RefBlock* r) {
 }  // namespace
 
 extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* requestText /* src: GUESS (low) */, Struct_141284f20_a3* source /* src: GUESS (low) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    RefBlock* rb = (RefBlock*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x70, 0, false);
+    RefBlock* rb = (RefBlock*)MemoryManager::Instance().Allocate(0x70, 0, false);
     if (rb) {
         rb->uses = 1;
         rb->weaks = 1;

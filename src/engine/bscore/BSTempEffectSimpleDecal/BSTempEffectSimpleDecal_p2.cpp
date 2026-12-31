@@ -66,9 +66,6 @@ struct ScrapHeap;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14331c6a8[];
 extern "C" float DAT_14331c458[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void NiMatrix3_TransformVertices(const float* m, const float* t, unsigned long long n, const float* src, float* dst);  // 140eded80
 extern "C" char* NiPlane_ctor_f7470(char* a, char* b, float c);  // 140ef7470
 extern "C" void BSGraphics_GenerateTangentSpace(int triangleCount, const void* indices, unsigned vertexCount, long long a4, long long UV, long long a6, u64* a7, u64* a8);  // 1410196f0
@@ -359,10 +356,7 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
 
     this->ReallocPlaneBuffers();
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     u64* buf1 = heap->Allocate((u64)(*(int*)&this->planes.activePlanes) * 12, 8);
     u64* buf2 = heap->Allocate((u64)(*(int*)&this->planes.activePlanes) * 12, 8);
 

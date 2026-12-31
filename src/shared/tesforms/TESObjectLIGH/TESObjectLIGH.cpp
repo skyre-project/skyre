@@ -599,9 +599,7 @@ NiAVObject* TESObjectLIGH::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */)
         if (BSFixedString_length((char* const*)&this->model)) {
             result = NiObject_Clone_dc920(obj3D, cloningProcess);
         } else if (!result) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSFadeNode* mem = (BSFadeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);  // src: GUESS (medium) new NiAVObject allocation
+            BSFadeNode* mem = (BSFadeNode*)MemoryManager::Instance().Allocate(0x158, 0, false);  // src: GUESS (medium) new NiAVObject allocation
             if (mem)
                 result = mem->Construct_1414e5a20();
             else
@@ -696,9 +694,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
         long long text;
         long long name = ((VF)(*(const TESObjectLIGH_vtbl**)((long long*)this))->GetFormEditorID)((long long*)this);
         crt_sprintf_s_18990(desc, 0x104, "%s PtLight", name);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        text = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);
+        text = (long long)MemoryManager::Instance().Allocate(0x150, 0, 0);
         if (text == 0)
             light = 0;
         else
@@ -848,9 +844,7 @@ char* TESObjectLIGH::LoadGraphics(TESObjectREFR* apRef /* name src: FO4_PDB */) 
     if (nameLen) {
         result = (NiNode*)this->TESObject::LoadGraphics(apRef);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiNode* rawAlloc = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium)
+        NiNode* rawAlloc = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium)
         if (rawAlloc)
             result = (NiNode*)NiNode_Ctor((Node*)rawAlloc, 0);
         else
@@ -858,9 +852,7 @@ char* TESObjectLIGH::LoadGraphics(TESObjectREFR* apRef /* name src: FO4_PDB */) 
     }
 
     if (result && !((NiObject*)result)->AsNode()) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiNode* rawAlloc2 = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium)
+        NiNode* rawAlloc2 = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium)
         if (rawAlloc2)
             fallbackNode = (NiNode*)NiNode_Ctor((Node*)rawAlloc2, 0);
         fallbackNode->AttachChild(result, true);

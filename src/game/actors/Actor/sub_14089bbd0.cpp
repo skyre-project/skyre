@@ -30,10 +30,7 @@ extern "C" void CombatPathingSearchPolicyFlank_dtor(char* self);  // 14089c980
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, unsigned int speedIndex);  // 1408d95e0
 extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_14195c8d8[];
 
 namespace {
@@ -175,10 +172,7 @@ struct CombatPathFlank : CombatPathBase {
     uint32_t f104;
 
     static __forceinline void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static __forceinline void operator delete(void*, size_t) noexcept {}

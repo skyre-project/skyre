@@ -19,17 +19,13 @@ struct BSString {
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" bool Script_BuildMessageBoxStringFromParameters(void* unused, const void* data, TESObjectREFR* reference, TESObjectREFR* secondRef, Script* scriptObj, ScriptLocals* locals, void* unused2, void* offset, const char* fmt, void* out);  // 14034c7c0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Rel {
     BSString* s;
     ~Rel() {
         if (s->p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)s->p, false);
+            MemoryManager::Instance().Deallocate((void*)s->p, false);
         }
     }
 };

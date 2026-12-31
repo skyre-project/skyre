@@ -142,11 +142,8 @@ struct Actor;
 struct MemoryManager;
 struct TESObjectCELL;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSScatterTable_InsertOrAssign(void*, const void*, const void*, void*);  // 1401fd290
 extern "C" void BGSConstructFormsInFileMap_AddCellForm(void*, TESObjectCELL*, Actor*, int, int);  // 1401fa3f0
-extern "C" unsigned int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420791fc[];
 namespace {
 // Struct_1401fba60_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -347,10 +344,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
             }
             if (!found) {
                 // lazily initialise the allocator the first time a node is needed
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-                }
-                entry = (Struct_1401fb910_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+                entry = (Struct_1401fb910_entry*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
                 if (entry != 0) {
                     (*(unsigned long long*)&entry->capacity) = 0;
                     entry->lastFreeIndex = 0;
@@ -404,10 +398,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
             }
             if (!found) {
                 // one-time lazy init of the memory manager (state 2 = ready)
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-                }
-                Struct_1401fba60_newNode* newNode = (Struct_1401fba60_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+                Struct_1401fba60_newNode* newNode = (Struct_1401fba60_newNode*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
                 hash = (unsigned long long)newNode;
                 if (newNode != 0) {
                     (*(unsigned long long*)&newNode->capacity) = 0;

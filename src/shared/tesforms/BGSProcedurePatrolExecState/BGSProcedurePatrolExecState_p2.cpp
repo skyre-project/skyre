@@ -16,8 +16,6 @@ struct PathingStreamLoadGame;
 struct PatrolActorPackageData;
 typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" u64 DAT_1431ec9d0;
 extern "C" u64 DAT_1431ec960;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
@@ -25,7 +23,6 @@ extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* key
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
 extern "C" PatrolActorPackageData* PatrolActorPackageData_ctor(void* mem);  // 1407bc0f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 
 struct TagScope {
@@ -42,9 +39,7 @@ struct TagScope {
 struct Obj40 {
     char pad[0x40];
     static void* operator new(size_t s /* src: GUESS (low) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj40() {

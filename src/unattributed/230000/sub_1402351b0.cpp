@@ -36,8 +36,6 @@ static_assert(sizeof(Struct_1402351b0_co) == 0x10, "Struct_1402351b0_co layout")
 // Opaque_1402351b0_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402351b0_first;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;  // MemoryManager
-extern "C" int DAT_14369ac98;  // MemoryManager init state
 
 extern "C" unsigned char ExtraDataList_HasLeveledItem(void* extraList);  // 140164840
 extern "C" unsigned char TESContainer_HasItem(char* container, void* obj);  // 1401e0a10
@@ -45,7 +43,6 @@ extern "C" bool ExtraDataList_IsInventoryStackable(char* list, bool allowWorn); 
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned int TESContainer_GetObjectCount(const void* container, const void* obj);  // 1401e0b10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 namespace {
 struct Node {  // BSSimpleList node
@@ -58,9 +55,7 @@ struct Entry {  // InventoryEntryData
     int delta;
 };
 static __forceinline void* Alloc(unsigned long long n /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
 }
 static __forceinline bool KindOk(char* o /* src: GUESS (medium) */, unsigned char bolt /* src: GUESS (medium) */) {
     return (unsigned char)(~(*(unsigned char*)(o + 0x118) >> 2) & 1) == bolt;

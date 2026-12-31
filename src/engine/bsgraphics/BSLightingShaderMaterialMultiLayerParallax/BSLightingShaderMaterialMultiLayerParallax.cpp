@@ -16,11 +16,8 @@
 // Opaque_1415285a0_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415285a0_unusedArg;
 extern "C" char DAT_141b40388[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 namespace {
 // Swaps a refcounted NiPointer at self+off with the one at src+off, adjusting refcounts.
@@ -107,10 +104,8 @@ void BSLightingShaderMaterialMultiLayerParallax::Destruct() {
 void* BSLightingShaderMaterialMultiLayerParallax::Create() {
     SKD_FN(141528330);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0xD0 bytes = sizeof the MultiLayerParallax material (ends at CC + 4)
-        BSLightingShaderMaterialMultiLayerParallax* material = (BSLightingShaderMaterialMultiLayerParallax*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0, 0, false);  // src: GUESS (medium)
+        BSLightingShaderMaterialMultiLayerParallax* material = (BSLightingShaderMaterialMultiLayerParallax*)MemoryManager::Instance().Allocate(0xD0, 0, false);  // src: GUESS (medium)
         if (material)
             return material->Ctor();
         return 0;

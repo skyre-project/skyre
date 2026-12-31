@@ -516,8 +516,6 @@ extern "C" char vtbl_1417efb40[], vtbl_1417e1408[];
 extern "C" char PTR_vftable_1420bce08[];
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_141827460[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420d1968, DAT_1420ccad4;
 extern "C" long long _DAT_143337898, _DAT_1433378b0;
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
@@ -528,7 +526,6 @@ extern "C" unsigned long long sub_141061220(long long, void*);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" int hkaRagdollUtils_reorderForRagdoll(void*, void*);  // 1410c5b00
 extern "C" long long hkaRagdollUtils_createRagdollInstanceFromSkeleton(long long, void*, void*);  // 1410c68d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkWorld_LockForRead(long long world);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(long long world);  // 14104fcc0
 extern "C" void bhkWorldObject_ctor(long long*);  // 141047aa0
@@ -902,8 +899,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                     if (instanceRef == 0) {
                         initFailed = true;
                     } else {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_14105e8f0_puVar18* node = (Struct_14105e8f0_puVar18*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) -- room node
+                        Struct_14105e8f0_puVar18* node = (Struct_14105e8f0_puVar18*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) -- room node
                         if (node != 0) {
                             node->unk00 = 0;
                             node->instanceRef = 0;
@@ -956,8 +952,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                         cinfo.aabbMin = mn;
                         cinfo.aabbMax = mx;
 
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        long long* ph = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) -- bhkAabbPhantom
+                        long long* ph = (long long*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) -- bhkAabbPhantom
                         if (ph != 0) {
                             bhkWorldObject_ctor(ph);
                             ph[0] = (long long)vtbl_1418272c0;

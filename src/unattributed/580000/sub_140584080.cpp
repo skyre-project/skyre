@@ -28,8 +28,6 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" unsigned long long std_vector_BSString_EmplaceReallocate(void* vec, void* pos, void* out);  // 140581fb0
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TmpStr {
     char* p;
@@ -85,9 +83,7 @@ extern "C" char sub_140584080(Struct_140584080_self* self /* src: GUESS (medium)
     }
     // Release the temporary key buffer if one was allocated.
     if (newStr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(newStr, 0);
+        MemoryManager::Instance().Deallocate(newStr, 0);
     }
 ret:
     return result;

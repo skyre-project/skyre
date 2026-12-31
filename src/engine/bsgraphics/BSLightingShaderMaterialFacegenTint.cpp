@@ -16,10 +16,7 @@ struct BSShaderMaterial;
 struct MemoryManager;
 struct NiStream;
 extern "C" char vtbl_141b40130[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b40130[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* self, const BSShaderMaterial* src);  // 1415237e0
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
 extern "C" int NiColor_SaveBinary(void* field, NiStream* stream);  // 140ef2fd0
@@ -44,9 +41,7 @@ BSLightingShaderMaterialFacegenTint* BSLightingShaderMaterialFacegenTint::Create
     SKD_FN(141526e90);
     try {
         // one-time init of the MM singleton (MemoryManager::OneTimeInit) before first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialFacegenTint* alloc = (BSLightingShaderMaterialFacegenTint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) raw 0xB0-byte MM allocation (MemoryManager::GetThreadScrapHeap)
+        BSLightingShaderMaterialFacegenTint* alloc = (BSLightingShaderMaterialFacegenTint*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) raw 0xB0-byte MM allocation (MemoryManager::GetThreadScrapHeap)
         BSLightingShaderMaterialFacegenTint* mat = alloc;  // src: GUESS (medium) same allocation, kept for the return value
         if (alloc) {
             alloc->BSLightingShaderMaterialBase::Construct();  // BSLightingShaderMaterial::Construct on the fresh allocation

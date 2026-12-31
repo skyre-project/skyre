@@ -34,8 +34,6 @@ static_assert(sizeof(Struct_1410bf160_entry) == 0x18, "Struct_1410bf160_entry la
 }
 
 extern "C" void EmptyFunction_bf420(void*, void*);  // 1410bf420
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1410bf160(bhkLiquidAction* self /* src: GUESS (medium) */) {
     // Entries are released in place, then the array block itself is freed.
@@ -53,9 +51,7 @@ extern "C" void sub_1410bf160(bhkLiquidAction* self /* src: GUESS (medium) */) {
             } while (remaining);
             entry = (Struct_1410bf160_entry*)self->targetObject;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(unsigned long long*)&((Struct_1410bf160_self*)self)->entryCount = 0;
         self->targetObject = 0;
         *(uint32_t*)&self->unk0C = 0;

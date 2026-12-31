@@ -61,14 +61,11 @@ struct Struct_140ff3a00_r {
 };
 static_assert(sizeof(Struct_140ff3a00_r) == 0x30, "Struct_140ff3a00_r layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14332e3e0[];
 extern "C" char DAT_141a6fff8[];
 extern "C" char DAT_1420cf08c[];
 struct BSStringPool__Entry;
 struct NiCloningProcess;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9aa0(char* self, void* name) throw(...);  // 140ef9aa0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -178,9 +175,7 @@ namespace {
 // a new, empty bone map
 struct NewBoneMap {
     static void* operator new(size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
     NewBoneMap() {
@@ -417,9 +412,7 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
         ((int (*)(void* self, void* out))BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor)(self, &slotRef);
     } else {
         // Not found: allocate and initialise a new entry (sized 0x48), then register it.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSBoneMap* created = (BSBoneMap*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48ULL, 0u, false);  // src: GUESS (medium)
+        BSBoneMap* created = (BSBoneMap*)MemoryManager::Instance().Allocate(0x48ULL, 0u, false);  // src: GUESS (medium)
         if (created) {
             created->Construct_140ef9aa0(BSBoneMap_TagS);
             *(void**)created = BSBoneMap_vftable;

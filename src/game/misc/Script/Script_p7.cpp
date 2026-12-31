@@ -314,10 +314,7 @@ struct UIMessageNode {
     unsigned char pad19[7];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {
@@ -546,10 +543,7 @@ struct TempBSString {
     __forceinline ~TempBSString() {
         char* p = data;  // src: GUESS (high) (local copy of the string buffer pointer)
         if (p) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -817,9 +811,7 @@ namespace {
 __forceinline BSString::~BSString() {
     char* p = data;
     if (p) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 }
 
@@ -1424,9 +1416,7 @@ unsigned int Script::CopyResultScript(Script* apScriptToCopy /* name src: FO4_PD
         // release the previous text buffer before clearing it
         char* oldText = this->text;  // src: GUESS (medium)
         if (oldText) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldText, 0);
+            MemoryManager::Instance().Deallocate(oldText, 0);
         }
         this->text = nullptr;
     }

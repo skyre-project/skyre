@@ -137,10 +137,8 @@ void NiExtraData::CopyMembers(NiExtraData* pDest /* name src: FO4_PDB */, NiClon
 NiExtraData* NiExtraData::CreateObject() {
     SKD_FN(140ef99b0);
     TagScope t;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocation of 0x18-byte NiExtraData block from the tagged heap
-    NiExtraData* extra = (NiExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    NiExtraData* extra = (NiExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     NiExtraData* result;  // src: GUESS (high)
     if (extra) {
         NiObject_ctor(extra);
@@ -171,10 +169,8 @@ NiExtraData* NiExtraData::Create() {
     unsigned* tlsTag = &tlsBase[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread tag field)
     TagScope_140ef9b90 scope(tlsTag, 0x3E);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    void** obj = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x18 bytes)
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x18 bytes)
     if (obj) {
         NiObject_ctor((NiObject*)obj);  // base ctor (src: GUESS (low))
         obj[0] = NiExtraData_vftable;  // vtable pointer

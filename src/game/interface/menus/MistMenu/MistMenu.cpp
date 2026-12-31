@@ -230,8 +230,6 @@ extern "C" float DAT_1420bb5e0;
 extern "C" float DAT_1420bb5f8;
 extern "C" float DAT_1420bb610;
 extern "C" float DAT_1420bb4d8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_141b58020[];
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
@@ -239,7 +237,6 @@ extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, floa
 extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(char* self, void* a2, void* a3, unsigned int a4);  // 140556360
 struct NiUpdateData;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
 extern "C" unsigned int UI3DSceneManager_AdvanceSlotMovie(UI3DSceneManager* self, NiNode* flags);  // 14098aa30
 extern "C" void MistMenu_InitCamera(char* self, char* pathName);  // 140966320
@@ -610,8 +607,7 @@ __forceinline void ShowMist(MistMenu* self, unsigned time) {
     model()->local.translate = {fUIMistModel_TranslateX_G_Interface, fUIMistModel_TranslateY_G_Interface, fUIMistModel_TranslateZ_G_Interface};
     SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager((char*)static_cast<SimpleAnimationGraphManagerHolder*>(self), nullptr, model(), 0);
 
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiNode* const memory = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);
+    NiNode* const memory = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);
     refs::Assign<NiRefObject>(*(NiRefObject**)&self->mistModel, memory ? (NiRefObject*)memory->Ctor(0) : nullptr);
     self->mistModel->AttachChild(model(), true);
     Update(self->mistModel, {0.0f, 0});
@@ -1051,9 +1047,7 @@ long long MistMenu::InitMist() {
     block[0x1c] = fUIMistModel_TranslateY_G_Interface;
     block[0x1d] = fUIMistModel_TranslateZ_G_Interface;
     ((bool (*)(SimpleAnimationGraphManagerHolder* a, void* b, BSFadeNode* c, unsigned int d))SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager)((SimpleAnimationGraphManagerHolder*)&((Struct_140965d00_a1*)this)->animationHolder, 0, (BSFadeNode*)block, 0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiNode* newModel = (NiNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium) [retyped newModel -> NiNode: GUESS (confidence: medium), read off the code]
+    NiNode* newModel = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium) [retyped newModel -> NiNode: GUESS (confidence: medium), read off the code]
     if (newModel)
         newModel = NiNode_Ctor(newModel, 0);
     NiNode* oldModel = self_->mistModel;  // src: GUESS (medium)

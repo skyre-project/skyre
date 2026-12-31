@@ -70,8 +70,6 @@ extern "C" char AnimationClipDataSingleton_IsImportantEvent(void* a1);  // 14053
 extern "C" char BSTScatterTable_InsertOrAssign_408b0(char* tbl, void* key, void* val, void* unk);  // 1405408b0
 extern "C" char BSScatterTable_Insert_40c20(char* tbl, long long* key, int* val);  // 140540c20
 extern "C" void BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(char* self);  // 140541200
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -87,8 +85,6 @@ extern "C" __declspec(dllimport) double atof(const char*);
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" char DAT_1420b3ba4[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct BSFixedString {
@@ -305,9 +301,7 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                 tbl.lastFree = bucketCount;
                 void* sentinel = g_ReadClipGeneratorData_data;  // src: GUESS (low)
                 tbl.sentinel = g_ReadClipGeneratorData_data;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* allocator = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+                ScrapHeap* allocator = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
                 tbl.allocator = allocator;
                 ScatterEntry* table;  // src: GUESS (medium)
                 if (entryCount)
@@ -364,9 +358,7 @@ bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* recor
                     freeSlots = tbl.freeCount;
                 }
 
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_140541e60_rec* rec = (Struct_140541e60_rec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * (bucketCount - freeSlots) + 8, 0, false);  // src: GUESS (medium)
+                Struct_140541e60_rec* rec = (Struct_140541e60_rec*)MemoryManager::Instance().Allocate(0x10ULL * (bucketCount - freeSlots) + 8, 0, false);  // src: GUESS (medium)
                 char* builtRecord = nullptr;
                 if (rec) {
                     builtRecord = (char*)rec;

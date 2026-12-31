@@ -2011,10 +2011,8 @@ long long TESObjectCELL::InitStatics() {
     TagScope_1402cc620 tagScope((char*)tls);  // src: GUESS (high) (RAII guard restores tag on exit)
 
     if (!TESObjectCELL_pIslandListener) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::GetThreadScrapHeap allocates the 0x10-byte block
-        char* ptr = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+        char* ptr = (char*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
         if (ptr)
             ptr = FOIslandActivationListener_ctor(ptr);
         TESObjectCELL_pIslandListener = ptr;
@@ -2026,9 +2024,7 @@ long long TESObjectCELL::InitStatics() {
     pos[2] = g_HighProcessData_ctor_float_2;
     TESObjectCELL_iNodeCullFlags = 0;
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium)
+    void** obj = (void**)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium)
     Struct_1402cc620_refObj* refObj = (Struct_1402cc620_refObj*)obj;  // src: GUESS (low)
     if (obj) {
         refObj = (Struct_1402cc620_refObj*)TESObjectCELL_CreateWorld(pos, 0);  // src: GUESS (low)

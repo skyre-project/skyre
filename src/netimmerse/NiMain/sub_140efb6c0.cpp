@@ -15,14 +15,10 @@ static_assert(sizeof(Struct_140efb6c0_slot) == 0x8, "Struct_140efb6c0_slot layou
 // Opaque_140efb6c0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140efb6c0_obj;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140efb6c0(Struct_140efb6c0_slot* slot /* src: GUESS (high) */) {
     Opaque_140efb6c0_obj* obj = (Opaque_140efb6c0_obj*)slot->buffer;  // src: GUESS (medium) pointer previously stored in the slot
     // Run the MM lazy-init once before freeing.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(obj, true);  // MemoryManager::Deallocate
+    MemoryManager::Instance().Deallocate(obj, true);  // MemoryManager::Deallocate
     slot->buffer = nullptr;
 }

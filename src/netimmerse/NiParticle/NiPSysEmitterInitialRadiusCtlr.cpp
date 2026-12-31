@@ -66,12 +66,9 @@ struct Struct_140fae620_entry {
 static_assert(sizeof(Struct_140fae620_entry) == 0x18, "Struct_140fae620_entry layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a63550[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 namespace {
@@ -115,9 +112,7 @@ struct TagScope_140fae6e0 {
 void** NiPSysEmitterInitialRadiusCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae3e0);
     TagScope g(&tls_memContext, 0x42);  // restores the TLS alloc tag when the scope exits
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** block = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
+    void** block = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
     void** clone;  // src: GUESS (medium) constructed object returned to caller
     if (block) {
         ::NiPSysModifierFloatCtlr_ctor(block);
@@ -195,9 +190,7 @@ NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::DeletingDtor(uns
 NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::CreateObject() {
     SKD_FN(140fae510);
     TagScope_140fae510 tag;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ULL, 0u, false);  // src: GUESS (medium)
+    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0u, false);  // src: GUESS (medium)
     if (ctlr) {
         ((NiPSysModifierFloatCtlr * (*)(NiPSysModifierFloatCtlr * self)) NiPSysModifierFloatCtlr_ctor)((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysEmitterInitialRadiusCtlr_vftable;
@@ -214,10 +207,8 @@ NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::Create() {
     // TLS slot word that holds the current allocation tag
     unsigned* tlsTagSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768);  // src: GUESS (medium)
     TagScope_140fae6e0 guard(tlsTagSlot);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // raw 0x60-byte block, not yet typed
-    NiPSysModifierFloatCtlr* emitter = (NiPSysModifierFloatCtlr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysModifierFloatCtlr* emitter = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (emitter) {
         emitter->Construct();  // src: GUESS (low)
         *(void**)emitter = NiPSysEmitterInitialRadiusCtlr_vftable;

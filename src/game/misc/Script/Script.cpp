@@ -61,8 +61,6 @@ struct Opaque_140342ac0_v2;
 extern "C" __declspec(thread) char tls_systemOutput;
 extern "C" char DAT_14183ad68[];
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __int64 Script_ClearRefObjects(Script* self);  // 140346560
 extern "C" void BSSimpleList_ScriptVariable_dtor(void* self);  // 140346880
 extern "C" void ClearNodeChain(void* self);  // 140346800
@@ -91,8 +89,6 @@ extern char desc_1420dc078[];
 bool TESContainer_ContainerCanHoldType(char type);
 bool Script_GetValue(double* out, char* data, unsigned* off, long long a4, long long a5, char* script, long long ctx, char flag);
 void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isReference);
-}
-namespace {
 }
 #define HASOUT (((script->formFlags >> 3) & 1) != 0)
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -128,13 +124,9 @@ void Script::Destruct() {
     SKD_FN(140342ac0);
     *((void**)this) = Script_vftable;
     Opaque_140342ac0_v2* dataBuffer = (Opaque_140342ac0_v2*)this->data;  // src: GUESS (confidence: medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(dataBuffer, false);
+    MemoryManager::Instance().Deallocate(dataBuffer, false);
     Opaque_140342ac0_v3* textBuffer = (Opaque_140342ac0_v3*)(this->text);  // src: GUESS (confidence: medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(textBuffer, false);
+    MemoryManager::Instance().Deallocate(textBuffer, false);
     this->ClearVariables();
     Script_ClearRefObjects(this);
     BSSimpleList_ScriptVariable_dtor(&this->variables);
@@ -149,13 +141,9 @@ void Script::ClearData() {
     // Release data, then text, each under the MM guard; then run the base cleanup.
     // The guard flag DAT_14369ac98 is one-time initialised when it is not 2.
     Opaque_140342ac0_v2* data = (Opaque_140342ac0_v2*)this->data;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(data, false);
+    MemoryManager::Instance().Deallocate(data, false);
     void* text = this->text;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(text, false);
+    MemoryManager::Instance().Deallocate(text, false);
     this->ClearVariables();
     return (void)(Script_ClearRefObjects(this));
 }

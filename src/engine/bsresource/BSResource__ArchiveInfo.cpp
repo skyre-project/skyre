@@ -112,15 +112,10 @@ static_assert(sizeof(Struct_140ec8f90_unk28) == 0xC, "Struct_140ec8f90_unk28 lay
 }
 // Opaque_140ec8f90_recs: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ec8f90_recs;
-namespace {
-}
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);
 extern "C" char* sub_140ec47b0(char* a);
 extern "C" int BSBufferedStream_Read(long long* self, void* dst, void* arg, unsigned long long count, long long* outRead);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1420da470;
 extern "C" const __m128i DAT_141a43f30;
 namespace {
@@ -173,8 +168,7 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
     Struct_140ec8f90_stream* stream /* src: GUESS (low) */ = (Struct_140ec8f90_stream*)stream__p;
     sub_140ec47b0((char*)this);  // src: GUESS (low)
     this->folderRecords = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    this->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+    this->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
     this->directoryBuffer = 0;
     this->fileCount = 0;
     this->folderNames = 0;

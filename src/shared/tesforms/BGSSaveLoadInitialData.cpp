@@ -162,7 +162,6 @@ struct TESDataHandler;
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);  // 1401c3680
 extern "C" bool TESObjectREFR_IsReferenceFormType(void* a);  // 1402e3a80
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BGSSaveLoadUtilities_DecompressBuffer(void* buf, int n, void* dst, int v);  // 140632fe0
 // Opaque_1406208f0_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406208f0_out;
@@ -712,9 +711,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(NiBinaryStream* strea
             work = stackBuf;
         } else {
             // Large requests come from the shared scrap heap.
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             work = (char*)heap->Allocate(size, 8);
         }
         buf = work;
@@ -725,9 +722,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(NiBinaryStream* strea
         ret = size;
         if (buf != stackBuf) {
             // Release the heap block obtained above.
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             heap->Deallocate((u64)buf);
         }
     } else {

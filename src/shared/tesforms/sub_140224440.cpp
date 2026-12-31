@@ -29,17 +29,13 @@ struct Struct_140224440_niNode {
 };
 static_assert(sizeof(Struct_140224440_niNode) == 0x128, "Struct_140224440_niNode layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(void*);  // 141529a00
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Comp {
     char d[0xa0];
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xa0, 0, 0);
+        return MemoryManager::Instance().Allocate(0xa0, 0, 0);
     }
     static void operator delete(void* p, unsigned long long) { operator_delete_sized(p, 0xa0); }
     Comp() { BSEffectShaderProperty_ctor(this); }

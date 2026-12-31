@@ -51,11 +51,8 @@ static_assert(sizeof(Struct_140243f50_a1) == 0x28, "Struct_140243f50_a1 layout")
 
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool CompressZeroRuns(void* unusedCtx, void* src, void* sizeInOut);  // 140244500
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSIOStreamTraits_Write(void* self, void* a2, unsigned int a3);  // 140fe4600
 
 namespace {
@@ -69,15 +66,11 @@ struct ChunkHeader {
 struct ScopedBuffer {
     char* p;
     __forceinline ScopedBuffer(unsigned int size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        p = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        p = (char*)MemoryManager::Instance().Allocate(size, 0, false);
         memset(p, 0, size);
     }
     __forceinline ~ScopedBuffer() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

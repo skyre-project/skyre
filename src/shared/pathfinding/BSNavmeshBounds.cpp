@@ -25,8 +25,6 @@ static_assert(sizeof(Struct_1411ebd20_base) == 0x30, "Struct_1411ebd20_base layo
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 typedef uint64_t u64;
 typedef uint32_t u32;
 typedef uint16_t u16;
@@ -53,10 +51,7 @@ struct MeshData {
 };
 
 __forceinline ScrapHeap* get_scrap_heap() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 }
 namespace {
@@ -417,8 +412,8 @@ void BSNavmeshBounds::CopyTo(void* dst__p) {
     // free old array at dst+0x20 before replacing it
     u64 old20 = (u64)dst->vertices;  // src: GUESS (medium)
     if (old20) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             old20 = (u64)dst->vertices;
         }
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
@@ -429,8 +424,8 @@ void BSNavmeshBounds::CopyTo(void* dst__p) {
     // free old array at dst+0x18 before replacing it
     u64 old18 = (u64)dst->triangles;  // src: GUESS (medium)
     if (old18) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             old18 = (u64)dst->triangles;
         }
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
@@ -442,8 +437,8 @@ void BSNavmeshBounds::CopyTo(void* dst__p) {
     dst->numTriangles = src->numTriangles;
     uint16_t cnt18 = src->numTriangles;  // src: GUESS (medium)
     if (cnt18) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             cnt18 = src->numTriangles;
         }
         u64 bytes = (u64)cnt18 * 6;  // src: GUESS (medium)
@@ -462,8 +457,8 @@ void BSNavmeshBounds::CopyTo(void* dst__p) {
     dst->numVertices = src->numVertices;
     uint16_t cnt20 = src->numVertices;  // src: GUESS (medium)
     if (cnt20) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             cnt20 = src->numVertices;
         }
         u64 bytes = (u64)cnt20 * 12;  // src: GUESS (medium)

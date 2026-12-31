@@ -27,9 +27,6 @@ static_assert(sizeof(Struct_1415270a0_material) == 0xB0, "Struct_1415270a0_mater
 extern "C" char DAT_141b401a8[];
 extern "C" double DAT_1420cee50;
 extern "C" unsigned int DAT_1420cee58;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* self, const BSShaderMaterial* src);  // 1415237e0
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
 extern "C" int NiColor_SaveBinary(void* field, NiStream* stream);  // 140ef2fd0
@@ -51,9 +48,7 @@ BSLightingShaderMaterialHairTint* BSLightingShaderMaterialHairTint::Construct() 
 void* BSLightingShaderMaterialHairTint::Create() {
     SKD_FN(1415270a0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (medium)
+        BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
         if (!material)
             return nullptr;
         material->Construct();  // src: GUESS (low)

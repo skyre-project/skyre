@@ -19,8 +19,6 @@ extern "C" bool BSScript_Internal_CodeTasklet_SetVariable_d45c0(BSScript__Intern
 extern "C" bool BSScript_Internal_CodeTasklet_ConvertArgument(BSScript__Internal__CodeTasklet* self, unsigned* arg, void* jsonOut);  // 1414d54c0
 extern "C" long long* BSScript_Variable_AsArrayReference(void* variant);  // 1414909a0
 extern "C" void BSScript_Array_dtor(void* arr);  // 14149bce0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 
 #pragma pack(push, 4)
@@ -73,9 +71,7 @@ __forceinline bool isArrayType(unsigned t) {
 __forceinline void releaseArray(long long* arr) {
     if (_InterlockedExchangeAdd((volatile long*)arr, -1) == 1) {
         BSScript_Array_dtor(arr);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
+        MemoryManager::Instance().Deallocate(arr, 0);
     }
 }
 

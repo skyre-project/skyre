@@ -61,7 +61,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned 
 typedef uint64_t u64;
 extern "C" void TESForm_LoadVMData(char* self, TESFile* form);  // 1401e6640
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -69,8 +68,6 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int el
 extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
@@ -195,9 +192,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                     unsigned int byteSize = file->actualChunkSize;
                     if (byteSize) {
                         unsigned int dwordCount = byteSize >> 2;
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
                         unsigned int* buf = (unsigned int*)heap->Allocate(byteSize, 8);
                         file->ReadUInt32Array_1401d8e30(buf, dwordCount);
 
@@ -231,9 +226,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                         } while (nArr);
 
                         file = mod;
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                        ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(0);
                         heap2->Deallocate((u64)buf);
                         setRecord = (Struct_14031ce20_v3*)self;
                     }

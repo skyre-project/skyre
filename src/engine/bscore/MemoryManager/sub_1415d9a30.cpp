@@ -6,10 +6,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void stbi_cleanup_jpeg(void* owner);  // 1415d9e20
 extern "C" unsigned char* FillRunsFromColumns(unsigned char* out, unsigned char* in_near, unsigned char* in_far, int w, int hs);  // 1415da0b0
 extern "C" unsigned char* UpsampleRowBy2(unsigned char* dst, unsigned char* src, long long a3, int width);  // 1415da1d0
@@ -76,10 +73,7 @@ struct stbi__resample {
 };
 
 __forceinline void* mm_alloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 }  // namespace

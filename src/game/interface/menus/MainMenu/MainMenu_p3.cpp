@@ -54,7 +54,6 @@ extern "C" char MainMenu_CreateDefaultMessage(long long self);
 extern "C" void MainMenu_SendMenuProperties(MainMenu* self);
 extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);
 extern "C" bool BSSoundHandle_FadeOutAndRelease(void* p, unsigned short v);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);
 extern "C" void* vtbl_14197bb70[];
 extern "C" unsigned short DAT_1420bb2d0;
@@ -64,8 +63,6 @@ extern "C" unsigned char DAT_143258209;
 extern "C" char* DAT_143258220;
 extern "C" unsigned short DAT_143258228;
 extern "C" unsigned int DAT_14325822c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct MsgBoxData {
@@ -82,14 +79,10 @@ struct MsgBoxData {
     unsigned int pad4C;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline MsgBoxData() {
@@ -103,14 +96,10 @@ struct ErrorCallback {
     unsigned int pad0C;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline ErrorCallback() {
@@ -162,9 +151,7 @@ void MainMenu::OpenCreationClubMenu() {
 
     // Grow the text buffer to hold the message if the current one is too small.
     if (cap < 0x20u) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140959b90_newBuf* newBuf = (Opaque_140959b90_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, reqCap, 0, false);
+        Opaque_140959b90_newBuf* newBuf = (Opaque_140959b90_newBuf*)MemoryManager::Instance().Allocate(reqCap, 0, false);
         box->textData = (char*)newBuf;
         unsigned int newCap = newBuf ? reqCap : 0;
         cap = newCap;
@@ -196,9 +183,7 @@ void MainMenu::OpenCreationClubMenu() {
             finalData = box->textData;
         }
         if (oldData != finalData && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
         }
     }
 

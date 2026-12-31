@@ -40,8 +40,6 @@ struct Struct_1410687e0_self {
 static_assert(sizeof(Struct_1410687e0_self) == 0x28, "Struct_1410687e0_self layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1410687e0(Struct_1410687e0_self* self /* src: GUESS (low) */, void (*releaseFn)(void*, void*) /* src: GUESS (medium) */, bool freeBlock /* src: GUESS (medium) */) {
     Struct_1410687e0_slot* slot = (Struct_1410687e0_slot*)self->entries;  // src: GUESS (medium) slot array base
@@ -66,9 +64,7 @@ extern "C" void sub_1410687e0(Struct_1410687e0_self* self /* src: GUESS (low) */
         }
         if (freeBlock) {
             Struct_1410687e0_block* block = (Struct_1410687e0_block*)self->entries;  // src: GUESS (medium) block to free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             self->capacity = 0;
             self->entries = 0;
             count = 0;

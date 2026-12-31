@@ -9,8 +9,6 @@
 // Opaque_1412b22e0_allocation: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412b22e0_allocation;
 extern "C" char DAT_141ad9278[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long BSPlatform_BSAsyncRequestBase_dtor_b3560(void* self);  // 1412b3560
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -28,9 +26,7 @@ long long BSPlatform__BSUploadRequest::Destruct_1412b22e0() {
     // second owned allocation (+0x98) is freed through the memory manager
     Opaque_1412b22e0_allocation* allocation = (Opaque_1412b22e0_allocation*)this->upChunkBuffer;  // src: GUESS (medium) (passed to MemoryManager::Deallocate)
     if (allocation) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
     owned = (char*)this->upSource;
     if (owned)
@@ -53,9 +49,7 @@ BSPlatform__BSUploadRequest* BSPlatform__BSUploadRequest::Destruct_1412b39b0(cha
     }
     Opaque_1412b22e0_allocation* heapBlock = (Opaque_1412b22e0_allocation*)this->upChunkBuffer;  // src: GUESS (medium)
     if (heapBlock) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heapBlock, 0);
+        MemoryManager::Instance().Deallocate(heapBlock, 0);
     }
     // Re-read the owned sub-object slot; it may have been cleared above.
     void** ownedObjLate = (void**)this->upSource;  // src: GUESS (low)

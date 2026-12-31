@@ -37,9 +37,6 @@ static_assert(sizeof(Struct_1414ac460_obj) == 0x30, "Struct_1414ac460_obj layout
 }
 typedef unsigned long long u64;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d65e0[];
 
 // lazy-init: allocate 0x38-byte object (header heap ptr + vtable), publish via *slot
@@ -47,9 +44,7 @@ extern "C" void** sub_1414ac460(BSScript__Internal__ReadableTypeTable* slot /* s
     if (slot->saveTypeInfo)
         return (void**)slot->saveTypeInfo;
     // once-guard: value 2 means the init routine has already run
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
     Struct_1414ac460_rawBlock* rawBlock = (Struct_1414ac460_rawBlock*)heap->Allocate(0x38, 8);  // src: GUESS (medium)
     Struct_1414ac460_obj* obj = (Struct_1414ac460_obj*)rawBlock;  // src: GUESS (medium)
     if (rawBlock) {
@@ -61,9 +56,7 @@ extern "C" void** sub_1414ac460(BSScript__Internal__ReadableTypeTable* slot /* s
         *(u64*)((Struct_1414ac460_obj_2*)obj)->capacity = 0;
         obj->lastFreeIndex = 0;
         obj->sentinel = g_BSScript_Internal_ReadableTypeTable_data;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj->heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        obj->heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         obj->entries = 0;
     } else {
         obj = nullptr;

@@ -48,7 +48,6 @@ struct Struct_1412a5760_v2 {
 static_assert(sizeof(Struct_1412a5760_v2) == 0x40, "Struct_1412a5760_v2 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_b11d0(void*** a);  // 1412b11d0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -64,8 +63,6 @@ extern "C" char DAT_141ad8180[];
 extern "C" void* DAT_1433516e0;
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 
 extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) */, Struct_1412a5760_v2* object) {
     unsigned char F[0x4d0];
@@ -109,9 +106,7 @@ extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) *
 
         result = o[1];
         if (result != ~0ULL) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+            void* memory = MemoryManager::Instance().Allocate(0x88, 0, 0);
             long long asyncRequest;
             if (memory)
                 asyncRequest = BSPlatform_BSAsyncRequest_ctor_ab5f0(memory, o, object);

@@ -13,8 +13,6 @@ static_assert(sizeof(Struct_141521980_node) == 0x8, "Struct_141521980_node layou
 }
 extern "C" char DAT_141b3f080[];
 extern "C" char DAT_141b3f040[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct DrainGuard {
     char* self;  // src: GUESS (high) map object the guard refers to
@@ -26,7 +24,6 @@ struct DrainGuard {
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_141521980  name: BSMap<BSFadeNode const *,unsigned int>::~BSMap  // src: EXE (stores the vtables BSMap<BSFadeNode const *,unsigned int> -> BSMapBase<BSFadeNode const *,unsigned int> into its object in this order (RTTI))
 // BSMap<BSFadeNode const*,unsigned int> destructor: drain buckets via vfuncs +0x20/+0x30, reset vtable to BSMapBase, free bucket array.
@@ -54,9 +51,7 @@ void BSMap::Destruct() {
     this->unk18 = 0;
     *(void**)this = BSMapBase_BSFadeNode_Ptr_int_vftable;
     if (remaining) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(remaining, false);
+        MemoryManager::Instance().Deallocate(remaining, false);
     }
 }
 
@@ -75,7 +70,5 @@ BSMap* BSMap::ScalarDeletingDestructor(unsigned int flags /* src: GUESS (medium)
 void* BSMap::NewItem_BSFadeNode() {
     SKD_FN(141521e50);
     // once-flag == 2 means the MM singleton is already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    return MemoryManager::Instance().Allocate(0x18, 0, false);
 }

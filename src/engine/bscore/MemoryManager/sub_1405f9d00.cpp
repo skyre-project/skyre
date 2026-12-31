@@ -76,14 +76,11 @@ struct ReqRelease {
 }
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSPlatform_Vccs_BundlePreviewInfo_ctor_86690(void* self, const void* src);  // 141286690
 extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418fff60[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Struct_1405f9d00_desc* desc /* src: GUESS (low) */, Opaque_1405f9d00_payload* payload /* src: GUESS (low) */) {
     ReqRelease releaser;  // src: GUESS (medium) -- drops the local ref on exit
@@ -91,8 +88,7 @@ extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) 
     const char* defaultName = str_Empty_19;  // src: GUESS (low)
     const char* name = defaultName;  // src: GUESS (low)
     if (desc->name) name = (char*)desc->name;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f9d00_req* req = (Struct_1405f9d00_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (medium)
+    Struct_1405f9d00_req* req = (Struct_1405f9d00_req*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (medium)
     Struct_1405f9d00_req* obj;  // src: GUESS (medium)
     if (req) {
         req->useCount = 1;

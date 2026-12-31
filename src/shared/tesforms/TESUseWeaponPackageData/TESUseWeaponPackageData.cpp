@@ -26,12 +26,9 @@ extern "C" char DAT_1418d5730[];
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int flags);  // 1415a97da
 extern "C" char desc_1420f9430[];
 extern "C" char desc_1420f9638[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 extern "C" char* PackageTarget_ctor(char* a);  // 1404a5820
 extern "C" void PackageTarget_Copy(unsigned char* dst, unsigned char* src);  // 1404a5d10
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char PackageTarget_Compare(void*, void*);  // 1404a5de0
 extern "C" char PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" char DAT_1420f9430[];
@@ -83,9 +80,7 @@ long long TESUseWeaponPackageData::Copy(char* src /* src: GUESS (medium) */) {
         }
         this->attackTarget = 0;
         if (srcData->attackTarget) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1404a18e0_mem* mem = (Opaque_1404a18e0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Opaque_1404a18e0_mem* mem = (Opaque_1404a18e0_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             char* newTarget;  // src: GUESS (medium)
             if (mem)
                 newTarget = PackageTarget_ctor((char*)mem);
@@ -100,9 +95,7 @@ long long TESUseWeaponPackageData::Copy(char* src /* src: GUESS (medium) */) {
             oldLoc->__vecDelDtor(1);
         this->targetLocation = 0;
         if (srcData->targetLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1404a18e0_mem2* mem2 = (Opaque_1404a18e0_mem2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Opaque_1404a18e0_mem2* mem2 = (Opaque_1404a18e0_mem2*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (mem2)
                 newLoc = (PackageLocation*)PackageLocation_ctor_a3370((char*)mem2);
             this->targetLocation = newLoc;
@@ -253,9 +246,7 @@ void TESUseWeaponPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     hasTarget = 0;
     stream->LoadDataEndian(&hasTarget, 1);
     if (hasTarget) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        slot = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        slot = MemoryManager::Instance().Allocate(0x18, 0, 0);
         char* target;  // attack target sub-object, src: GUESS (low)
         if (slot)
             target = PackageTarget_ctor((char*)slot);
@@ -269,9 +260,7 @@ void TESUseWeaponPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     hasLocation = 0;
     stream->LoadDataEndian(&hasLocation, 1);
     if (hasLocation) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        slot = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        slot = MemoryManager::Instance().Allocate(0x18, 0, 0);
         if (slot)
             location = (PackageLocation*)PackageLocation_ctor_a3370((char*)slot);
         this->targetLocation = location;
@@ -309,9 +298,7 @@ void* TESUseWeaponPackageData::SetAttackTarget(unsigned char* apTarg /* name src
         char* record = (char*)self->attackTarget;  // src: GUESS (medium) lazily created record
         if (!record) {
             // one-time init of the allocator before first use
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            record = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+            record = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);
             if (record)
                 record = PackageTarget_ctor(record);
             self->attackTarget = (PackageTarget*)record;

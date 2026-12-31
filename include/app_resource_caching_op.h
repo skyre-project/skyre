@@ -3,10 +3,6 @@
 #include "app_resource_caching.h"
 #include "types/MemoryManager.h"
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned int align, bool aligned) throw(...);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* memoryManager, void* block, bool aligned) throw(...);  // 140cde6a0
 #include "types/BSResource__CacheDrive__Op.h"
 
 namespace app_resource_caching {
@@ -28,14 +24,10 @@ struct NormalizedPath {
 
 struct HeapObject {
     static __forceinline void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static __forceinline void operator delete(void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 // The counted objects as their constructors make them; the rest of their layout is in the headers of the classes.

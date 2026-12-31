@@ -265,12 +265,9 @@ struct Struct_1408e6c60_releaseTmp {
 };
 static_assert(sizeof(Struct_1408e6c60_releaseTmp) == 0x108, "Struct_1408e6c60_releaseTmp layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_141969110[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathBuilderOpen_ctor(void* self, void* refs, void* a2);  // 1408e1620
 extern "C" int DAT_143255910;
 extern "C" int DAT_14325590c;
@@ -679,9 +676,7 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
     Struct_1408e6c60_releaseTmp* releaseTmp2;  // src: GUESS (low)
 
     if (((((Struct_1408e6c60_source*)source)->flags) & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0x1A0, 0, 0);  // src: GUESS (low)
         if (builder) {
             refD = (long long)source;
             _InterlockedIncrement((volatile long*)&source->_refCount);
@@ -707,9 +702,7 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
             ((PolymorphicObject*)releaseTmp2)->DeletingDtor(1);
         }
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        builder = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (low)
+        builder = MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (low)
         if (builder) {
             refB = (long long)source;
             _InterlockedIncrement((volatile long*)&source->_refCount);

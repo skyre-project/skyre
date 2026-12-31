@@ -54,8 +54,6 @@ static_assert(sizeof(Struct_1405f9780_srcDesc) == 0x28, "Struct_1405f9780_srcDes
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418ffec0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
 extern "C" char* BSTArray_ModListRecord_ctor(void* self, void* src);  // 1405fbd30
@@ -63,7 +61,6 @@ extern "C" char* BSTArray_ModListRecord_ctor(void* self, void* src);  // 1405fbd
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0: BSTaskPool::EnqueueRequest
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 namespace {
 struct SharedPair {
@@ -91,9 +88,7 @@ extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) 
     const char* name = str_Empty_19;  // src: GUESS (medium) (name from srcDesc, else default)
     if (srcDesc->name)
         name = (char*)srcDesc->name;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f9780_req* obj = (Struct_1405f9780_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (new 0x60-byte request object)
+    Struct_1405f9780_req* obj = (Struct_1405f9780_req*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) (new 0x60-byte request object)
     Struct_1405f9780_req* req = obj;  // src: GUESS (medium) (request pointer, null if alloc failed)
     SharedPair pair;  // src: GUESS (medium) (shared_ptr pair passed to sub_1405f7ea0)
     char* ptrOut;  // src: GUESS (medium) (pair element pointing at ref-count block)

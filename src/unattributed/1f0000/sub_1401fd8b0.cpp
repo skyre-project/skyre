@@ -33,8 +33,6 @@ struct Struct_1401fd8b0_self {
 };
 static_assert(sizeof(Struct_1401fd8b0_self) == 0x28, "Struct_1401fd8b0_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void EmptyFunction_fdc40();  // 1401fdc40
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
@@ -57,9 +55,7 @@ extern "C" long long sub_1401fd8b0(Struct_1401fd8b0_self* self /* src: GUESS (me
             entries = (Struct_1401fd8b0_entries*)self->entries;
         }
         // State 2 means the once-guarded table is already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        result = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
+        result = ((long long (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), entries, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
         self->good = 0;

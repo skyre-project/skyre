@@ -63,7 +63,6 @@ extern "C" void BSString_Set_0d710(void* self, const char* src, unsigned reserve
 extern "C" unsigned InstalledContent_ProcessModChange(void* self, void* item, bool releaseRecord);  // 1406092d0: takes item by value, destroys it
 extern "C" void MessageBoxMenu_QueueMessage(void* msgbox);  // 140962a90
 extern "C" void sub_140a68940(void* a);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 extern "C" void* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -77,8 +76,6 @@ extern "C" const char* DAT_1420abc78;
 extern "C" const char* DAT_1420ae810;
 extern "C" void* DAT_1421a36f8;
 extern "C" void* DAT_143210eb0;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct RawStr {  // BSString {char* data; u16 len; u16 cap} -- no destructor here (callee owns it)
@@ -127,9 +124,7 @@ extern "C" void sub_1406006b0(Struct_1406006b0_a1* modChanges /* src: GUESS (low
     if (!needsPrompt)
         return;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MessageBoxData* mb = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    MessageBoxData* mb = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);
     if (mb) {
         mb->unk08 = 0;
         *(void**)mb = vtbl_1418eec40;
@@ -162,9 +157,7 @@ extern "C" void sub_1406006b0(Struct_1406006b0_a1* modChanges /* src: GUESS (low
     }
     mb->warningType = 0x19;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BNETSystem__ModsChanged_ConfirmResetCallback* cb = (BNETSystem__ModsChanged_ConfirmResetCallback*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    BNETSystem__ModsChanged_ConfirmResetCallback* cb = (BNETSystem__ModsChanged_ConfirmResetCallback*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (cb) {
         cb->_refCount = 0;
         *(void**)cb = vtbl_141900778;

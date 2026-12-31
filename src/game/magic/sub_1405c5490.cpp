@@ -11,10 +11,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_1418f6b88[];
 
@@ -31,9 +28,7 @@ struct TagScope {
 extern "C" CureEffect* sub_1405c5490(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* source /* src: GUESS (low) */, long long extraArg /* src: GUESS (low) */) {
     int* tagSlot = (int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope g(tagSlot, 0x5F);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CureEffect* cure = (CureEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
+    CureEffect* cure = (CureEffect*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
     CureEffect* result;  // src: GUESS (medium) [retyped result -> CureEffect: GUESS (confidence: low), read off the code]
     if (cure) {
         cure->Construct(initArg, source, (void*)extraArg);

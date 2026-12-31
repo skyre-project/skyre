@@ -81,15 +81,12 @@ extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str s, void* /*a4*/, const Rect* r);  // 1415e8bd0
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" void MarketplaceMenu_DispatchStatusMessage(long long a1, int msgType, long long a3, int flag);  // 141618110
 extern "C" void LoadOrderArchive_OnContentEvent(char* self, int a2, void*** a3);  // 1416181d0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];
 extern "C" void* vtbl_141b5b538[];
@@ -99,9 +96,7 @@ namespace {
 inline void sub_14010bd30_fwd(void* p) { SharedPtrControlBlock_Decref(p); }
 
 __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct Image3 {

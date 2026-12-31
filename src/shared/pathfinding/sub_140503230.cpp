@@ -75,7 +75,6 @@ extern "C" long long NavMeshSearchLOS_dtor(void* p);  // 1404eeb30
 extern "C" bool NavMeshSearchLOS_BuildNodePath(void* self, void* requestPtr, void* a3, void* a4, void* a5);  // 1404eebc0
 struct MemoryManager;
 extern "C" void AStarSearch_GetPathToNode(void*, char* node, char* out20, char* out18);  // 1404efcf0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -103,8 +102,6 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1418defb8[];
 extern "C" float DAT_141824804;
 extern "C" void* DAT_1431ec8d8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -202,10 +199,7 @@ struct AllocObj {
     char pad84[0x100 - 0x84];
 
     static __forceinline void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 

@@ -406,11 +406,9 @@ void BSTArray::Destruct_140540f60() {
       do {
         // low bit of the tagged pointer is a flag, masked off before freeing
         void* ptr = (void*)(record->unk10 & ~1ull);  // src: GUESS (medium) tagged second pointer
-        if (MemoryManager_Instance_uiinitFence != 2) { EHCALL(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence)); }  // lazy MemoryManager init
-        EHCALL(MemoryManager_Instance_cbuffer.Deallocate(ptr, 0));
+        EHCALL(MemoryManager::Instance().Deallocate(ptr, 0));
         ptr = (void*)(*(unsigned long long*)record & ~1ull);  // src: GUESS (medium) first pointer, masked
-        if (MemoryManager_Instance_uiinitFence != 2) { EHCALL(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence)); }
-        EHCALL(MemoryManager_Instance_cbuffer.Deallocate(ptr, 0));
+        EHCALL(MemoryManager::Instance().Deallocate(ptr, 0));
         ++record;
         remaining -= 1;
       } while (remaining != 0);

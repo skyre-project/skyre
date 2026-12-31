@@ -194,7 +194,6 @@ extern "C" double GetItemCategoryIndex(void* filterName);  // 140942450
 extern "C" void* ItemCard_ctor(char* outRec, void** srcRef);  // 140947110
 extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* self, void** a2);  // 140966cc0
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -240,8 +239,6 @@ extern "C" uint64_t DAT_1432561b0;
 extern "C" uint64_t DAT_1432561b8;
 extern "C" uint64_t DAT_1432561c0;
 extern "C" uint8_t DAT_14325628c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {
@@ -919,9 +916,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         void* view = this->uiMovie;
         ((GFxMovieView*)view)->vtbl->Invoke((GFxMovieView*)view, (const char*)("_root.GetInventoryItemList"), (void*)&listValue, nullptr, 0);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14090ff70_v41* newItemList = (Struct_14090ff70_v41*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        Struct_14090ff70_v41* newItemList = (Struct_14090ff70_v41*)MemoryManager::Instance().Allocate(0x58, 0, false);
         void* curNewItemList = newItemList;
         void* arrayField;
         if (newItemList) {
@@ -961,16 +956,12 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         }
         *(char**)&this->itemList = (char*)newItemList;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14090ff70_v45* cardStorage = (Opaque_14090ff70_v45*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        Opaque_14090ff70_v45* cardStorage = (Opaque_14090ff70_v45*)MemoryManager::Instance().Allocate(0x40, 0, false);
         curNewItemList = cardStorage;
         void* newCard = cardStorage ? ItemCard_ctor((char*)cardStorage, &this->uiMovie) : 0;
         *(void**)&this->itemCard = newCard;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MenuItemEntry* menuItemEntry = (MenuItemEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        MenuItemEntry* menuItemEntry = (MenuItemEntry*)MemoryManager::Instance().Allocate(0x18, 0, false);
         curNewItemList = menuItemEntry;
         MenuItemEntry* newBottomBar = (MenuItemEntry*)(menuItemEntry ? PlayerInfoUpdater_ctor(menuItemEntry, &this->uiMovie) : 0);
         *(void**)&this->bottomBar = newBottomBar;

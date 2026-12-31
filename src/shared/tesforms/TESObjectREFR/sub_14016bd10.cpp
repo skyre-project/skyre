@@ -43,13 +43,10 @@ static_assert(sizeof(Struct_14016bd10_newRec) == 0x38, "Struct_14016bd10_newRec 
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
@@ -78,9 +75,7 @@ extern "C" long long sub_14016bd10(BaseExtraList* self /* src: GUESS (medium) */
     if (value) {
         ExtraRoomRefData* rec = (ExtraRoomRefData*)self->GetExtraByType(0x77);  // src: GUESS (medium)
         if (!rec || !rec->data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ExtraRoomRefDataBlock* newRec = (ExtraRoomRefDataBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+            ExtraRoomRefDataBlock* newRec = (ExtraRoomRefDataBlock*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
             if (newRec) {
                 newRec->item = 0;
                 newRec->next = 0;

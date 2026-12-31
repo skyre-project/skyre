@@ -41,7 +41,6 @@ struct Struct_141010960_newNode {
 };
 static_assert(sizeof(Struct_141010960_newNode) == 0x28, "Struct_141010960_newNode layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSTScatterTable_InsertOrAssign_138a0(char* self, unsigned long long* key, void** slot, unsigned long long* tag);  // 1410138a0
 
@@ -49,8 +48,6 @@ extern "C" char DAT_1433347a8[];
 extern "C" unsigned DAT_143331a84;
 extern "C" char* DAT_143330190;
 extern "C" char* DAT_143331f30;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void* sub_141010960(char* unusedCtx /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (high) */) {
     unsigned long long tag;  // src: GUESS (low)
@@ -78,9 +75,7 @@ extern "C" void* sub_141010960(char* unusedCtx /* src: GUESS (low) */, unsigned 
     outNode = node;
     goto check;
 L5:
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    newNode = (Struct_141010960_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    newNode = (Struct_141010960_newNode*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     entry = (char*)newNode;
     slot[0] = newNode;
     if (newNode) {

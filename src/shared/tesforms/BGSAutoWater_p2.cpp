@@ -80,15 +80,12 @@ static_assert(sizeof(Struct_1405220c0_lodNode) == 0x130, "Struct_1405220c0_lodNo
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_143242650;
 extern "C" char DAT_14331c458[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* TESObjectLAND_GetWorldOffsetForBlock(char* self, char* out);  // 1402b2960
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" TESObjectACTI* TESWaterForm_GetProceduralWater(char* self);  // 140307300
 extern "C" void TaskQueueInterface_QueueInitHavok(void* a, long long obj);  // 1406683b0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" BSMultiBound* BSMultiBound_ctor(char* self);  // 140fcd890
 extern "C" BSMultiBoundAABB* BSMultiBoundAABB_ctor_cea20(char* self);  // 140fcea20
@@ -108,9 +105,7 @@ struct TagScope {
 
 struct MMObj {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 };

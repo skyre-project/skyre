@@ -38,12 +38,9 @@ struct Vec4 {
     float x, y, z, w;
 };
 struct Tag;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b5c310[];
 extern "C" char DAT_141b5bec8[];
 extern "C" long long std_vector_EmplaceReallocate_391c0(void* v, void* where, void* val);  // 1401391c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void UI_tag_SetText(UI_tag* self, const char* text);  // 141620eb0
@@ -78,9 +75,7 @@ long long TagField::AddTaggedNode(char* str) {
     char* text = str;  // src: GUESS (medium) (C-string view of str, SSO when short)
     if (((Struct_14160b470_str*)str)->capacity >= 0x10)
         text = *(char**)str;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_tag* mem = (UI_tag*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium) (raw allocation for the node)
+    UI_tag* mem = (UI_tag*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium) (raw allocation for the node)
     unsigned long long nodeKey = (unsigned long long)mem;  // src: GUESS (low) (saved node address, later used as list value)
     Struct_14160b470_node* node;  // src: GUESS (medium) (constructed node, or null on allocation failure)
     if (mem)

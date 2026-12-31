@@ -7,8 +7,6 @@
 // Opaque_1405136a0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405136a0_mem;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 namespace {
@@ -27,8 +25,6 @@ struct TagScope {
 
 extern "C" void sub_1405136a0(Opaque_1405136a0_mem* mem /* src: GUESS (medium) */) {
     TagScope g;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::Deallocate(mem), unaligned
-    MemoryManager_Instance_cbuffer.Deallocate(mem, 0);
+    MemoryManager::Instance().Deallocate(mem, 0);
 }

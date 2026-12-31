@@ -40,12 +40,9 @@ struct Opaque_140a62980_ctx;
 struct BSScript__IVirtualMachine;
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long DAT_143259130;
 extern "C" long long SkyrimScript_SoundCallbackMgr_ctor(void* p);  // 1409cd2c0
 extern "C" char DAT_14325a3e0[];
@@ -72,10 +69,8 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
     *tlsTag = 0x19;
     if (!GameScript_SoundCallbackMgr_pInstance)
         GameScript_SoundCallbackMgr_pInstance = SkyrimScript_SoundCallbackMgr_ctor(g_SkyrimScript_SoundCallbackMgr);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_Play, str_Sound_copy2, 0, 1);
             *(void**)nativeFn = vtbl_1419b14c0;
@@ -92,10 +87,8 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
         }
         ((BSScript__IVirtualMachine*)(*registrar))->BindNativeMethod(nativeFn);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_PlayAndWait, str_Sound_copy2, 0, 1);
             *(void**)nativeFn = vtbl_1419b1580;
@@ -119,10 +112,8 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
         }
         ((BSScript__IVirtualMachine*)(*registrar))->BindNativeMethod(nativeFn);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_StopInstance, str_Sound_copy2, 1, 1);
             *(void**)nativeFn = vtbl_1419a1058;
@@ -141,10 +132,8 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
         }
         ((BSScript__IVirtualMachine*)(*registrar))->BindNativeMethod(nativeFn);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_SetInstanceVolume, str_Sound_copy2, 1, 2);
             *(void**)nativeFn = vtbl_1419b1700;

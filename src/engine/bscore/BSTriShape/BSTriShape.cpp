@@ -54,11 +54,8 @@ struct Struct_140ef1e50_pair {
 static_assert(sizeof(Struct_140ef1e50_pair) == 0x10, "Struct_140ef1e50_pair layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331d7c0;
 extern "C" char vtbl_141a48890[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSGeometry_CopyMembers(char* self, char* dst, void* ctx);  // 140efc040
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(char* self);  // 140efc4b0
 namespace {
@@ -77,9 +74,7 @@ struct BSTriShapeClone {
     char pad[0x160];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -181,9 +176,7 @@ unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUE
         u64 mulHi;  // src: GUESS (low)
         unsigned long long mulLo = _umul128(allocCount, 2ull, &mulHi);  // src: GUESS (low)
         u64 allocSize = mulHi ? ~0ull : mulLo;  // src: GUESS (low)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140ef1c30_buf* buf = (Struct_140ef1c30_buf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+        Struct_140ef1c30_buf* buf = (Struct_140ef1c30_buf*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         this->particleDataBlock = buf;
         binStream = stream->iStr;
         ioSize = 2;
@@ -231,9 +224,7 @@ void BSTriShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
 
     BSGeometryRendererData* rd = this->rendererData;  // src: GUESS (medium)
     if (rd) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140ef1e50_pair* pair = (Struct_140ef1e50_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+        Struct_140ef1e50_pair* pair = (Struct_140ef1e50_pair*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         void* verts = rd->rawVertexData;  // src: GUESS (medium)
         elem = 1;
         pair->verts = verts;

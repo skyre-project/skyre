@@ -34,8 +34,6 @@ struct Struct_14027ab80_self {
 static_assert(sizeof(Struct_14027ab80_self) == 0x28, "Struct_14027ab80_self layout");
 }
 extern "C" void EmptyFunction_7ade0(void*, void*);  // 14027ade0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14027ab80(Struct_14027ab80_self* self /* src: GUESS (medium) */) {
     Struct_14027ab80_entry* entry = (Struct_14027ab80_entry*)self->entries;  // src: GUESS (medium) first array element
@@ -59,9 +57,7 @@ extern "C" void sub_14027ab80(Struct_14027ab80_self* self /* src: GUESS (medium)
         entry = (Struct_14027ab80_entry*)self->entries;
     }
     // one-time init guard for the memory manager singleton
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+    MemoryManager::Instance().Deallocate(entry, false);
     *(unsigned long long*)&self->capacity = 0;
     self->entries = 0;
     self->lastFreeIndex = 0;

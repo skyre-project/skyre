@@ -34,9 +34,6 @@ extern "C" void AITimeStamp_LoadGame(float* p, BGSLoadGameBuffer* s);  // 140736
 extern "C" DetectionState* DetectionState_ctor(DetectionState* p);  // 1407c6510
 extern "C" void DetectionState_LoadGame(DetectionState* obj, BGSLoadGameBuffer* s);  // 1407c68d0
 extern "C" void Actor_PushNotifyRefLocked(char* self, long long* obj);  // 1407c5ee0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143250828;
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
@@ -185,9 +182,7 @@ void* ActorKnowledge::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */
     hasDetectionState = 0;
     stream->LoadDataEndian(&hasDetectionState, 1u);
     if (hasDetectionState) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        DetectionState* newState = (DetectionState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+        DetectionState* newState = (DetectionState*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
         if (newState)
             newState = DetectionState_ctor(newState);
         DetectionState* oldState = this->detectionState;  // src: GUESS (medium)

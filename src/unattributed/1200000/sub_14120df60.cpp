@@ -6,14 +6,11 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -96,9 +93,7 @@ extern "C" void sub_14120df60(Table* self) {
     Entry* oldTable = self->table;
     uint32_t newSize = oldSize ? oldSize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (size_t)newSize, 0, false);
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * (size_t)newSize, 0, false);
 
     self->table = newTable;
     self->size = newSize;
@@ -123,8 +118,6 @@ extern "C" void sub_14120df60(Table* self) {
             if (p->next)
                 Insert(self, p);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

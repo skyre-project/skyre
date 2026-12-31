@@ -15,12 +15,9 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Opaque_140f881b0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f881b0_mem;
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiObjectNET;
 extern "C" char DAT_141a5b918[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);
 // 140eeb940
 namespace {
@@ -59,10 +56,8 @@ NiSequenceStreamHelper* NiSequenceStreamHelper::Create() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread-local block
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local storage array
     TagScope tagGuard((int*)&tlsBlocks[tlsIndex]->memContext);  // src: GUESS (medium) RAII restore of TLS tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** helper;  // src: GUESS (medium) returned sequence helper object
-    Opaque_140f881b0_mem* mem = (Opaque_140f881b0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) raw allocation for helper
+    Opaque_140f881b0_mem* mem = (Opaque_140f881b0_mem*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw allocation for helper
     if (mem) {
         helper = (void**)mem;
         NiObjectNET_ctor((NiObjectNET*)helper);  // src: GUESS (low)
@@ -82,9 +77,7 @@ NiSequenceStreamHelper* NiSequenceStreamHelper::Create_140f88260() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread TLS block)
     // Tag the thread-local allocator state while allocating, restore on exit.
     TagScope_140f88260 tag((int*)&tlsBase->memContext, 0x3F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** helper = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high) (0x30-byte object)
+    void** helper = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (high) (0x30-byte object)
     if (helper) {
         NiObjectNET_ctor((NiObjectNET*)helper);  // base NiObjectNET constructor runs before the vtable is installed
         *helper = NiSequenceStreamHelper_vftable;  // install the helper's vtable at offset 0

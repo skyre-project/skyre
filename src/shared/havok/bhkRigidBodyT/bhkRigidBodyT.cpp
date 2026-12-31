@@ -110,12 +110,9 @@ struct CounterGuard {
     ~CounterGuard() { --g_bhkRigidBodyT_count; }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void sub_141058280(void* self, void* obj, void* state);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -203,9 +200,7 @@ NiObject* bhkRigidBodyT::CreateClone(void* source__p /* src: GUESS (medium) */) 
     NiCloningProcess* source = (NiCloningProcess*)source__p;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     TagScope tag((char*)tls);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkRigidBody* mem = (bhkRigidBody*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);  // src: GUESS (medium)
+    bhkRigidBody* mem = (bhkRigidBody*)MemoryManager::Instance().Allocate(0x60, 0x10, true);  // src: GUESS (medium)
     Struct_141081040_clone* clone = (Struct_141081040_clone*)mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct_14105c530();
@@ -390,9 +385,7 @@ bhkRigidBodyT* bhkRigidBodyT::DeletingDtor(unsigned int flags /* src: GUESS (med
             crt_global_delete(this, 0x60);
             return this;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
+        MemoryManager::Instance().Deallocate(this, true);
         return this;
     } catch (...) {
         throw;
@@ -440,9 +433,7 @@ bhkRigidBodyT* bhkRigidBodyT::Create_141080f80() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base (retail: mov rax,gs:[0x58]; blk = [rax+idx*8])
     int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)(*(unsigned*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
     TagScope_141080f80 tag(tagSlot);  // src: GUESS (medium) RAII tag set/restore
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // one-time init of the allocator
-    bhkRigidBodyT* mem = (bhkRigidBodyT*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);  // src: GUESS (high) raw 0x60-byte allocation
+    bhkRigidBodyT* mem = (bhkRigidBodyT*)MemoryManager::Instance().Allocate(0x60, 0x10, true);  // src: GUESS (high) raw 0x60-byte allocation
     bhkRigidBodyT* obj = mem;  // src: GUESS (high) newly constructed object
     if (mem) {
         mem->Construct_14105c530();  // base constructor
@@ -464,9 +455,7 @@ bhkRigidBodyT* bhkRigidBodyT::Create_1410818a0() {
     int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1410818a0 tagGuard(tagSlot);  // src: GUESS (low)
     bhkRigidBodyT* obj;  // src: GUESS (high)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    obj = (bhkRigidBodyT*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);
+    obj = (bhkRigidBodyT*)MemoryManager::Instance().Allocate(0x60, 0x10, true);
     if (obj) {
         obj->Construct_14105c530();
         (*(void**)obj) = bhkRigidBodyT_vftable;

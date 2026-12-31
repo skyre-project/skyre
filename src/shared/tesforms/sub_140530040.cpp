@@ -24,8 +24,6 @@ struct Struct_140530040_obj {
 };
 static_assert(sizeof(Struct_140530040_obj) == 0x18, "Struct_140530040_obj layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -33,9 +31,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 namespace {
 // Releases one element block through the process allocator; runs its one-time setup first while the fence is not yet 2.
 inline void Release_140530040(void* a_ptr) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(a_ptr, false);
+    MemoryManager::Instance().Deallocate(a_ptr, false);
 }
 }
 

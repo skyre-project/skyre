@@ -90,10 +90,7 @@ static_assert(sizeof(Struct_140f847a0_rtti) == 0x10, "Struct_140f847a0_rtti layo
 // Opaque_140f82170_newBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f82170_newBuffer;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5a840[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiTimeController* NiTimeController_ctor(char* self);  // 140ef8230
 namespace {
 struct TagScope {
@@ -117,9 +114,7 @@ struct Base {
 struct NiPathController_140f82060 : Base {
     char pad[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline NiPathController_140f82060() : Base() {
@@ -770,9 +765,7 @@ NiPathController* NiPathController::CreateObject() {
     SKD_FN(140f828e0);
     try {
         TagScope_140f828e0 scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPathController* controller = (NiPathController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+        NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         if (controller) {
             controller->NiTimeController::Construct();  // src: GUESS (low)
             (*(void**)controller) = NiPathController_vftable;
@@ -920,9 +913,7 @@ NiPathController* NiPathController::Create() {
     try {
         // Restores the previous alloc tag on scope exit.
         TagScope_140f84490 scope(0x3f);  // src: GUESS (high)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPathController* controller = (NiPathController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+        NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         if (controller) {
             controller->NiTimeController::Construct();  // src: GUESS (low)
             (*(void**)controller) = NiPathController_vftable;

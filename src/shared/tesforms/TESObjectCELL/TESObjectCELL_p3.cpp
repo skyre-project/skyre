@@ -366,8 +366,6 @@ static __forceinline void ResetReferences(TESObjectCELL* cell) {
             break;
     }
 }
-namespace {
-}
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned char TESActorBaseData_GetFactionRank(char* self, long long target, bool strict);  // 1401dd650
 extern "C" int BGSRelationship_GetRelationshipFavorPointsValue(TESNPC* npcA, TESNPC* npcB);  // 1403a4e80
@@ -650,9 +648,7 @@ struct TagScope_1402c4690 {
 struct AllocObj {
     char pad[0x20];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline AllocObj() {

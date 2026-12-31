@@ -320,18 +320,14 @@ struct Struct_1415fc930_vec {
 };
 static_assert(sizeof(Struct_1415fc930_vec) == 0x18, "Struct_1415fc930_vec layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long* std_string_assign_0d1b0(void*, const void*, unsigned long long);  // 14010d1b0
 extern "C" UI_Text3* UI_Text3_ctor(void*, void*, void*, void*, void*);  // 1415e8bd0
 extern "C" float* MeasureTextExtent(void*, void*, const void*, float, const void*);  // 141182970
 extern "C" long long std_vector_int64_Emplace_reallocate(void*, void*, void*);  // 140135010
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_14369ade0;
 namespace {
 __forceinline void* mmAlloc(unsigned long long sz) {  // src: GUESS (medium) (allocator wrapper via MemoryManager)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 struct Str {
     char buf[16];

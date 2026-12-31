@@ -74,8 +74,6 @@ extern "C" char* DAT_1431a42f8;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" unsigned DAT_143256180;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
 extern "C" void ActorEquipManager_ToggleEquipItem(char* self, long long a2, long long* ev, long long a4, bool a5);  // 1406dd100
@@ -92,9 +90,7 @@ namespace {
 BSStr::~BSStr() {
     char* p = data;
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 }
 

@@ -3123,9 +3123,7 @@ InventoryChanges* TESObjectREFR::MakeInventoryChanges() {
             {
                 TagScope_14022b2e0 inner(0x62);
                 changes->owner = this;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_OneTimeInit(&(*(long long*)&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                clib::BSSimpleList<InventoryEntryData*>* head = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager_Allocate_size_align_aligned(&(*(long long*)&MemoryManager_Instance_cbuffer), 0x10, 0, 0);
+                clib::BSSimpleList<InventoryEntryData*>* head = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                 clib::BSSimpleList<InventoryEntryData*>* list = 0;
                 if (head != 0) {
                     head->item = 0;
@@ -4822,9 +4820,7 @@ void* TESObjectREFR::GetMagicCaster() {
     if (readLock)
         BSReadWriteLock_UnlockForRead((long long)readLock);
     if (!caster) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1405d8d90* newObj = (Struct_1405d8d90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+        Struct_1405d8d90* newObj = (Struct_1405d8d90*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
         if (newObj)
             caster = (Struct_1405d8d90*)NonActorMagicCaster_ctor_d8d90(newObj, (char*)this);
         else
@@ -4846,9 +4842,7 @@ void* TESObjectREFR::GetMagicTarget() {
         magicTarget = (Struct_1402e8dd0_magicTarget*)((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)(&this->extraList), 0x32);
         if (!magicTarget) {
             // Lazily initialise the allocator's once-flag before the first allocation.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1402e8dd0_allocated* allocated = (Struct_1402e8dd0_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium) (new magic target object)
+            Struct_1402e8dd0_allocated* allocated = (Struct_1402e8dd0_allocated*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) (new magic target object)
             magicTarget = (Struct_1402e8dd0_magicTarget*)allocated;
             if (allocated) {
                 allocated->next = 0;
@@ -6674,9 +6668,7 @@ long long TESObjectREFR::GetDisplayFullName() {
         else
             nearOne = displayScale < 1.001f;
         if (!nearOne) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&(*(long long*)&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            Struct_1402f08d0_pooled* pooled = (Struct_1402f08d0_pooled*)MemoryManager_Allocate_size_align_aligned(&(*(long long*)&MemoryManager_Instance_cbuffer), 0x38, 0, 0);  // src: GUESS (medium)
+            Struct_1402f08d0_pooled* pooled = (Struct_1402f08d0_pooled*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
             if (pooled != 0) {
                 pooled->next = 0;
                 pooled->vtbl = (unsigned long long)ExtraTextDisplayData_vftable;
@@ -8635,9 +8627,7 @@ void* TESObjectREFR::AddTeleport() {
     void* existing = ((ExtraDataList*)((BaseExtraList*)&this->extraList))->GetTeleport();  // src: GUESS (medium)
     if (existing)
         return existing;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140300f80_alloc* alloc = (Opaque_140300f80_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    Opaque_140300f80_alloc* alloc = (Opaque_140300f80_alloc*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     char* newObj;  // src: GUESS (medium)
     if (alloc)
         newObj = DoorTeleportData_ctor((char*)alloc);  // src: GUESS (low)
@@ -8656,10 +8646,7 @@ void* TESObjectREFR::AddLock() {
   if (existing) {
     return existing;  // src: GUESS (low)
   }
-  if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-  }
-  REFR_LOCK* lockObj = (REFR_LOCK*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+  REFR_LOCK* lockObj = (REFR_LOCK*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
   REFR_LOCK* lock;  // src: GUESS (medium)
   if (lockObj) {
     lockObj->baseLevel = 0;

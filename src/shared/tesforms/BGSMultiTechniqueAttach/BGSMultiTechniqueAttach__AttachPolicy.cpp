@@ -57,9 +57,6 @@ static_assert(sizeof(Struct_1401f8320_ref) == 0x128, "Struct_1401f8320_ref layou
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417fcb20[];
 extern "C" char DAT_1421a3d78[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" long long BSFadeNode_FindParentFadeNode(long long* p);  // 1414e70b0
@@ -116,9 +113,7 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         }
     }
     if (anyMatch) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1401f8320_obj* obj = (Struct_1401f8320_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        Struct_1401f8320_obj* obj = (Struct_1401f8320_obj*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         char* newObj;  // src: GUESS (medium)
         if (obj) {
             BSTArrayHeapAllocator_ctor((char*)obj);

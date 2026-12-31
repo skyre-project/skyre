@@ -15,11 +15,8 @@ struct NiBSplineData;
 struct NiBSplineInterpolator;
 
 // sub_140cde250 = MemoryManager::GetThreadScrapHeap (known name, comment use only)
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* baseObj /* src: GUESS (medium) */, NiBSplineData* ctorArg1 /* src: GUESS (low) */, NiBSplineBasisData* ctorArg2 /* src: GUESS (low) */);  // 140f97aa0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a58560[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 
@@ -37,8 +34,7 @@ struct TagScope {
 struct Obj {
     char d[0x38];  // src: GUESS (high) raw storage, matches sizeof(NiBSplineFloatInterpolator) prefix
     static void* operator new(size_t n /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {

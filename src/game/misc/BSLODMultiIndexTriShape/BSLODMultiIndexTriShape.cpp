@@ -15,10 +15,7 @@
 // Opaque_140fe3940_planeResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe3940_planeResult;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b4fcb0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope {
     unsigned int* slot;
@@ -55,9 +52,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::CreateClone(void* cloning) {
     SKD_FN(14158a470);
     TagScope tag(0x3d);  // src: GUESS (high) (RAII alloc-tag scope)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLODMultiIndexTriShape* clone = (BSLODMultiIndexTriShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1f0, 0, false);  // src: GUESS (medium) (new object; copied from this)
+    BSLODMultiIndexTriShape* clone = (BSLODMultiIndexTriShape*)MemoryManager::Instance().Allocate(0x1f0, 0, false);  // src: GUESS (medium) (new object; copied from this)
     if (clone) {
         clone->Construct();
         *(void**)clone = BSLODMultiIndexTriShape_vftable;

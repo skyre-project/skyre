@@ -16,14 +16,9 @@ struct Struct_1414dcff0_block {
 };
 static_assert(sizeof(Struct_1414dcff0_block) == 0x10, "Struct_1414dcff0_block layout");
 }
-namespace {
-}
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_1414dd680(void* p);
 extern "C" void __cdecl BSFixedString_Release_Thunk_dd6b0(void* p);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
 namespace {
@@ -71,9 +66,7 @@ void* BSScript__Internal__VDescTable::VDescTable(unsigned short firstCount /* sr
             u64 sz = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (low) saturating byte size
             u64 allocBytes = sz + 8;  // src: GUESS (medium) size plus count header
             if (allocBytes < sz) allocBytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow guard
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1414dcff0_block* block = (Struct_1414dcff0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium) allocation with count header
+            Struct_1414dcff0_block* block = (Struct_1414dcff0_block*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium) allocation with count header
             if (block) {
                 block->count = (void*)count;  // count header precedes the element array
                 data = &block->elements;

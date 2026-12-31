@@ -6,9 +6,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6c138[];
 extern "C" void BSNiNode_dtor_05370(void** a);  // 141005370
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -21,10 +18,8 @@ BSBlastNode* BSBlastNode::CreateClone(NiCloningProcess* arCloneData /* name src:
     BSBlastNode* node;  // src: GUESS (medium)
     try {
         // one-time init of the memory manager before first allocation
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate 0x130 bytes, no alignment
-        BSBlastNode* alloc = (BSBlastNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130u, 0, false);  // src: GUESS (high)
+        BSBlastNode* alloc = (BSBlastNode*)MemoryManager::Instance().Allocate(0x130u, 0, false);  // src: GUESS (high)
         node = alloc;
         if (alloc) {
             // BSRangeNode constructor on the fresh block, then install the BSBlastNode vtable
@@ -64,9 +59,7 @@ BSBlastNode* BSBlastNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 BSBlastNode* BSBlastNode::Create() {
     SKD_FN(140fdfb00);
     // one-time MemoryManager init unless the once-flag already reads 2
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSRangeNode* node = (BSRangeNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium)
+    BSRangeNode* node = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
     if (!node)
         return nullptr;
     // base constructor (BSRangeNode::BSRangeNode)
@@ -82,10 +75,8 @@ BSBlastNode* BSBlastNode::Create_140fdfb80() {
     SKD_FN(140fdfb80);
     try {
         // MemoryManager::OneTimeInit, run once until the init flag reads 2
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::GetThreadScrapHeap: allocate raw node memory from the MM singleton
-        BSRangeNode* blastNode = (BSRangeNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium)
+        BSRangeNode* blastNode = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
         if (!blastNode)
             return nullptr;
         // BSRangeNode::BSRangeNode base constructor

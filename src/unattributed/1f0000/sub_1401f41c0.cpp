@@ -37,8 +37,6 @@ static_assert(sizeof(Struct_1401f41c0_container) == 0x28, "Struct_1401f41c0_cont
 
 extern "C" void EmptyFunction_901f0();  // 1401901f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401f41c0(Struct_1401f41c0_container* container /* src: GUESS (medium) */) {
     try {
@@ -58,9 +56,7 @@ extern "C" void sub_1401f41c0(Struct_1401f41c0_container* container /* src: GUES
                 entries = (Struct_1401f41c0_entries*)container->entries;
             }
             // one-time init guard for the memory manager
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(long long*)&container->capacity = 0;
             container->entries = 0;
             container->good = 0;

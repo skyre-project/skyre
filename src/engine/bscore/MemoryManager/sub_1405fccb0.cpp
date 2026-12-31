@@ -35,12 +35,9 @@ static_assert(sizeof(Struct_1405fccb0_shared_ref) == 0x10, "Struct_1405fccb0_sha
 }
 
 // sub_1405fccb0: allocate 0x20-byte node {payload, ctrl-ref copy}, append to list at *list_head, release temp ref on shared_ref.
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" long long sub_1405fccb0(Opaque_1405fccb0_payload* payload /* src: GUESS (medium) */, Struct_1405fccb0_shared_ref* shared_ref /* src: GUESS (medium) */, long long* list_head /* src: GUESS (medium) */) {
     long long retval;  // src: GUESS (medium)
@@ -50,9 +47,7 @@ extern "C" long long sub_1405fccb0(Opaque_1405fccb0_payload* payload /* src: GUE
     Struct_1405fccb0_cursor* cursor;  // src: GUESS (medium)
     volatile long* ctrlTemp;  // src: GUESS (high)
     long long savedObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    retval = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+    retval = (long long)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
     node = (Struct_1405fccb0_cursor*)retval;
     if (retval) {
         // take a reference on the control block before copying it into the node

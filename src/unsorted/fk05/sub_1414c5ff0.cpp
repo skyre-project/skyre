@@ -17,8 +17,6 @@ extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* self);  // 14148eeb0
 extern "C" void BSTScatterTable_Resize_cc760(void* self);  // 1414cc760
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -27,9 +25,7 @@ struct ScriptObj {
         BSScript_Object_Dtor(this);
     }
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

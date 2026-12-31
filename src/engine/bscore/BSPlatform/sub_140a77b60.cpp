@@ -65,8 +65,6 @@ static_assert(sizeof(Struct_140a77b60_src) == 0x18, "Struct_140a77b60_src layout
 struct Rec;
 struct IAllocatorFunctor;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
@@ -74,7 +72,6 @@ extern "C" char DAT_1417e1408[];
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -92,9 +89,7 @@ extern "C" char* sub_140a77b60(Struct_140a77b60_panel* panel /* src: GUESS (medi
     if (!src->entryCount)
         return (char*)panel;  // src: GUESS (low)
     do {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140a77b60_newRec* newRec = (Opaque_140a77b60_newRec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        Opaque_140a77b60_newRec* newRec = (Opaque_140a77b60_newRec*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         Struct_140a77b60_rec* rec = (Struct_140a77b60_rec*)newRec;  // src: GUESS (medium)
         if (rec) {
             void** entries = (void**)src->entries;  // src: GUESS (medium)

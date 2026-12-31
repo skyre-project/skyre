@@ -24,13 +24,10 @@
 // Opaque_140f847e0_cloneCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f847e0_cloneCtx;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a5aa88[];
 extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
 extern "C" float DAT_1420cf2c8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
 namespace {
 struct TagScope {
@@ -101,9 +98,7 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateClone(void* cloneCtx__p /* src
     Opaque_140f847e0_cloneCtx* cloneCtx = (Opaque_140f847e0_cloneCtx*)cloneCtx__p;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // this: GUESS (medium)
     TagScope tg((char*)tlsBase);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPoint3Interpolator* newInterp = (NiPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // this: GUESS (medium)
+    NiPoint3Interpolator* newInterp = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
     if (newInterp) {
         newInterp->Construct_140f6e9c0();  // this: GUESS (low)
         (*(void**)(newInterp)) = NiPoint3Interpolator_vftable;

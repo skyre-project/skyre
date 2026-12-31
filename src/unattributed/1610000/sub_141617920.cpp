@@ -88,8 +88,6 @@ extern "C" void ListMenu_RebuildEntryList(void* v);  // 1415e1400: ListMenu::Reb
 
 extern "C" unsigned int DAT_14369adc0;
 extern "C" char* DAT_14369adb0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -166,9 +164,7 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
         Opaque_141617920_arg4* dispatchPayload;  // src: GUESS (low)
         SendMarketplaceEvent_c1cc0(0x45u, name, dispatchOwner, dispatchPayload);
         if (ownedStr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ownedStr, false);
+            MemoryManager::Instance().Deallocate(ownedStr, false);
         }
     }
 }

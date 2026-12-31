@@ -33,9 +33,6 @@ struct Struct_1410e25d0_self {
 static_assert(sizeof(Struct_1410e25d0_self) == 0x10, "Struct_1410e25d0_self layout");
 }
 
-namespace {
-}
-
 // Opaque_1410e1a10_memoryRoot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410e1a10_memoryRoot;
 
@@ -56,11 +53,8 @@ extern "C" unsigned long long MemoryManager_QExternalHavokAllocator(char* a) thr
 extern "C" void IMemoryHeap_dtor_ebe10(void** a) throw(...);  // 140cebe10
 extern "C" char DAT_141a96e60[];
 extern "C" char DAT_141a96ec0[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void MemoryManager_Size(char* mm, void* p, unsigned z);  // 140cddb50
 extern "C" unsigned MemoryManager_ProcessMemoryProblem(void* a, void* b, unsigned c, void* d);  // 140cdde40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct CSGuard {
     CRITICAL_SECTION* p;
@@ -121,12 +115,8 @@ void bhkThreadMemorySource::Destruct() noexcept {
     (*(void**)this) = bhkThreadMemorySource_vftable;
     void** memoryHeapVptr = &(*(void**)&static_cast<IMemoryHeap&>(*this));  // src: GUESS (medium) address of the IMemoryHeap vptr slot
     *memoryHeapVptr = bhkThreadMemorySource_vftable_IMemoryHeap;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    if (MemoryManager_QExternalHavokAllocator((char*)&MemoryManager_Instance_cbuffer) == (unsigned long long)memoryHeapVptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_SetExternalHavokAllocator((char*)&MemoryManager_Instance_cbuffer, 0);
+    if (MemoryManager_QExternalHavokAllocator((char*)&MemoryManager::Instance()) == (unsigned long long)memoryHeapVptr) {
+        MemoryManager_SetExternalHavokAllocator((char*)&MemoryManager::Instance(), 0);
     }
     Opaque_1410e1a10_memoryRoot* memoryRoot = (Opaque_1410e1a10_memoryRoot*)this->memoryRoot;
     if (memoryRoot)
@@ -153,22 +143,16 @@ void* bhkThreadMemorySource::blockAlloc(int numBytes /* src: GUESS (high) */) {
             LeaveCriticalSection(heapLock);
         if (block)
             break;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        block = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, requestSize, 0x10, true);  // src: GUESS (low)
+        block = MemoryManager::Instance().Allocate(requestSize, 0x10, true);  // src: GUESS (low)
         if (block) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Size((char*)&MemoryManager_Instance_cbuffer, block, 0);  // src: GUESS (low)
+            MemoryManager_Size((char*)&MemoryManager::Instance(), block, 0);  // src: GUESS (low)
             return block;  // src: GUESS (low)
         }
         IMemoryHeap* memHeap = &static_cast<IMemoryHeap&>(*this);  // src: GUESS (low) __vftable_IMemoryHeap_ subobject
         if (!this)
             memHeap = 0;
         unsigned char freeFlag = 0;  // src: GUESS (low) out-flag for sub_140cdde40
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        retryState = MemoryManager_ProcessMemoryProblem(&MemoryManager_Instance_cbuffer, memHeap, retryState, &freeFlag);
+        retryState = MemoryManager_ProcessMemoryProblem(&MemoryManager::Instance(), memHeap, retryState, &freeFlag);
     }
     return block;  // src: GUESS (low)
 }
@@ -188,22 +172,16 @@ void* bhkThreadMemorySource::bufAlloc(int* reqNumBytesInOut /* src: COMMONLIB (v
         }
         if (block)
             break;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        block = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, reqSize, 0x10u, true);  // src: GUESS (low)
+        block = MemoryManager::Instance().Allocate(reqSize, 0x10u, true);  // src: GUESS (low)
         if (block) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            *reqNumBytesInOut = ((unsigned (*)(char* mm, void* p, unsigned))MemoryManager_Size)((char*)&MemoryManager_Instance_cbuffer, block, 0);  // src: GUESS (low)
+            *reqNumBytesInOut = ((unsigned (*)(char* mm, void* p, unsigned))MemoryManager_Size)((char*)&MemoryManager::Instance(), block, 0);  // src: GUESS (low)
             return block;  // src: GUESS (low)
         }
         IMemoryHeap* memHeap = &static_cast<IMemoryHeap&>(*this);  // src: GUESS (medium) (embedded IMemoryHeap interface at +0x8)
         if (!this)
             memHeap = 0;
         char failCode = (char)(unsigned long long)block;  // src: GUESS (low) (low byte of failed allocation)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        failState = MemoryManager_ProcessMemoryProblem(&MemoryManager_Instance_cbuffer, memHeap, failState, &failCode);
+        failState = MemoryManager_ProcessMemoryProblem(&MemoryManager::Instance(), memHeap, failState, &failCode);
     }
     return block;  // src: GUESS (low)
 }
@@ -215,9 +193,7 @@ void bhkThreadMemorySource::bufFree(void* ptr /* src: GUESS (high) */, int numBy
     // ptr outside [allocBase, addressSpaceEnd) is not a block owned by this source
     if ((unsigned long long)ptr < (unsigned long long)this->allocBase ||
         (unsigned long long)ptr >= (unsigned long long)this->addressSpaceEnd) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, true);
+        MemoryManager::Instance().Deallocate(ptr, true);
     } else {
         this->BaseFree(ptr, (long long)numBytes);
     }
@@ -245,9 +221,7 @@ void* bhkThreadMemorySource::bufRealloc(void* ptrOld /* src: GUESS (high) */, in
 label9:
     // Pointers outside the bhk address space go to MemoryManager; in-range ones are returned to the heap.
     if ((uintptr_t)ptrOld < (uintptr_t)this->allocBase || (uintptr_t)ptrOld >= (uintptr_t)this->addressSpaceEnd) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(ptrOld, true);
+        MemoryManager::Instance().Deallocate(ptrOld, true);
     } else {
         this->BaseFree(ptrOld, (long long)oldNumBytes);
     }
@@ -317,15 +291,11 @@ L21:
     if (lockCS)
         LeaveCriticalSection(lockCS);
     while (numPtrs != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1410e1f20_fallbackBlock* fallbackBlock = (Opaque_1410e1f20_fallbackBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, alignedSize64, 0x10u, true);  // src: GUESS (low)
+        Opaque_1410e1f20_fallbackBlock* fallbackBlock = (Opaque_1410e1f20_fallbackBlock*)MemoryManager::Instance().Allocate(alignedSize64, 0x10u, true);  // src: GUESS (low)
         if (!fallbackBlock) {
             IMemoryHeap* memoryHeapIface = (IMemoryHeap*)(this ? (char*)&static_cast<IMemoryHeap&>(*this) : nullptr);  // src: GUESS (low) IMemoryHeap subobject at +0x08
             retryFlag = 0;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            retryState = MemoryManager_ProcessMemoryProblem(&MemoryManager_Instance_cbuffer, memoryHeapIface, retryStateSaved, &retryFlag);
+            retryState = MemoryManager_ProcessMemoryProblem(&MemoryManager::Instance(), memoryHeapIface, retryStateSaved, &retryFlag);
             goto top;
         }
         *ptrsOut++ = fallbackBlock;
@@ -348,9 +318,7 @@ void bhkThreadMemorySource::blockFreeBatch(unsigned long long* ptrsIn /* src: GU
         // Outside the block address space: hand straight to the MemoryManager path.
         if ((unsigned long long)ptr < (unsigned long long)this->allocBase ||
             (endAddr = (unsigned long long)this->addressSpaceEnd, (unsigned long long)ptr >= endAddr)) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptr, true);
+            MemoryManager::Instance().Deallocate(ptr, true);
         } else if ((unsigned long long)ptr < (unsigned long long)this->blockPageCommit ||
                    (unsigned long long)ptr >= endAddr) {
             this->BaseNonRowBlockFree((char*)ptr);
@@ -379,9 +347,7 @@ size_t bhkThreadMemorySource::getAllocatedSize_1410e22a0(void* obj /* src: GUESS
     if ((unsigned long long)obj >= (unsigned long long)this->allocBase &&
         (unsigned long long)obj < (unsigned long long)this->addressSpaceEnd)
         return (unsigned int)(numBytes + 0xF) & 0xFFFFFFF0u;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return (size_t)((void* (*)(char* mm, void* p, int z))MemoryManager_Size)((char*)&MemoryManager_Instance_cbuffer, obj, 0);
+    return (size_t)((void* (*)(char* mm, void* p, int z))MemoryManager_Size)((char*)&MemoryManager::Instance(), obj, 0);
 }
 
 // sub_1410e2560  name: bhkThreadMemorySource::Allocate  // src: COMMONLIB (vtable slot 0x8: void* Allocate(std::size_t a_size, std::uint32_t a_alignment) override)
@@ -476,12 +442,8 @@ bhkThreadMemorySource* bhkThreadMemorySource::DeletingDtor(unsigned int flags /*
     (*(void**)this) = bhkThreadMemorySource_vftable;
     IMemoryHeap* imemHeap = &static_cast<IMemoryHeap&>(*this);  // src: GUESS (medium)
     (*(void**)&static_cast<IMemoryHeap&>(*this)) = bhkThreadMemorySource_vftable_IMemoryHeap;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    if (((unsigned long long (*)(char* mgr /* src: GUESS (low) */))MemoryManager_QExternalHavokAllocator)((char*)&MemoryManager_Instance_cbuffer) == (unsigned long long)imemHeap) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ((void (*)(char* mgr /* src: GUESS (low) */, unsigned long long arg /* src: GUESS (low) */))MemoryManager_SetExternalHavokAllocator)((char*)&MemoryManager_Instance_cbuffer, 0);
+    if (((unsigned long long (*)(char* mgr /* src: GUESS (low) */))MemoryManager_QExternalHavokAllocator)((char*)&MemoryManager::Instance()) == (unsigned long long)imemHeap) {
+        ((void (*)(char* mgr /* src: GUESS (low) */, unsigned long long arg /* src: GUESS (low) */))MemoryManager_SetExternalHavokAllocator)((char*)&MemoryManager::Instance(), 0);
     }
     Opaque_1410e1a10_memoryRoot* memRoot = (Opaque_1410e1a10_memoryRoot*)this->memoryRoot;  // src: GUESS (low)
     if (memRoot)

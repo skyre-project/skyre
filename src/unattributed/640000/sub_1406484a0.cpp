@@ -41,7 +41,6 @@ extern "C" TESFile* TESFile_ctor_c9b20(TESFile* self, const char* dir, const cha
 extern "C" void TESFile_AddToDataHandler(TESFile* self);  // 1401cc730
 extern "C" unsigned int TESFile_SetChecked(TESFile* a, void* b);  // 1401ce4e0
 extern "C" void LoadSaveGameMasterNames(BSSystemFileStorage* stream, void* pluginNames);  // 1406478f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
@@ -52,8 +51,6 @@ extern "C" unsigned char BSSystemFileStorage_IsGood(BSSystemFileStorage* a);  //
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 extern "C" char* DAT_14219ded8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -105,10 +102,7 @@ struct ArchiveObj {
     char pad40[0x488];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

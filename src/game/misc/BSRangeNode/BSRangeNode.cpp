@@ -9,12 +9,9 @@
 #include "types/BSNiNode.h"
 #include "skd_ints.h"
 #include <windows.h>
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6be90[];
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSNiNode_CopyMembers();  // 141005030
 extern "C" char* crt_strstr_a97e6(const char* s, const char* needle);  // 1415a97e6
 extern "C" __declspec(dllimport) int atoi(const char* s);
@@ -30,9 +27,7 @@ void* BSRangeNode::CreateClone(NiCloningProcess* initArg /* src: GUESS (low) */)
     BSNiNode* allocated;  // this: GUESS (medium)
     BSRangeNode* nodeAddr;  // this: GUESS (medium)
     // one-time init of the MM singleton
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = (BSNiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130ull, 0u, false);
+    allocated = (BSNiNode*)MemoryManager::Instance().Allocate(0x130ull, 0u, false);
     nodeAddr = (BSRangeNode*)allocated;
     if (allocated) {
         allocated->Construct_141005040();
@@ -205,9 +200,7 @@ BSRangeNode* BSRangeNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 BSRangeNode* BSRangeNode::CreateObject() {
     SKD_FN(140fdd750);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSRangeNode* node = (BSRangeNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x130, 0, 0);  // src: GUESS (medium)
+        BSRangeNode* node = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (medium)
         if (!node)
             return nullptr;
         node->Construct_141005040();  // src: GUESS (low)

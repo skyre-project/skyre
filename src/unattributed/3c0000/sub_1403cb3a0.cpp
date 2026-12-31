@@ -32,8 +32,6 @@ struct Struct_1403cb3a0_self {
 static_assert(sizeof(Struct_1403cb3a0_self) == 0x8, "Struct_1403cb3a0_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_ccb70();  // 1403ccb70
 
 extern "C" void sub_1403cb3a0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) {
@@ -53,9 +51,7 @@ extern "C" void sub_1403cb3a0(clib::BSTScatterTableBody* self /* src: GUESS (med
             elems = (Struct_1403cb3a0_elems*)self->entries;
         }
         // one-time init guard for the memory manager before freeing the buffer
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elems, false);
+        MemoryManager::Instance().Deallocate(elems, false);
         *(int64_t*)((Struct_1403cb3a0_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;

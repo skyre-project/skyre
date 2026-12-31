@@ -48,7 +48,6 @@ extern "C" char AIProcessUtils_UnLockDoorsatLocation(char* a1, char* a2);  // 14
 extern "C" char AIProcessUtils_LockDoorsatLocation(long long self, long long target);  // 1406e65e0
 extern "C" char* sub_140704c30(char* a);
 extern "C" char* AIProcess_QKnowledgeArray(char* a);  // 140704c50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -59,8 +58,6 @@ extern "C" char vtbl_1418c4de0[];
 extern "C" char vtbl_1418c4e10[];
 extern "C" char vtbl_1418c4e80[];
 extern "C" char vtbl_1418c4eb0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct LockGuard {
@@ -84,10 +81,7 @@ struct VisitorData {
 struct PackageLocationObj {
     char pad[0x18];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline PackageLocationObj() {

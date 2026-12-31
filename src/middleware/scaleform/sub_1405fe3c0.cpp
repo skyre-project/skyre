@@ -50,8 +50,6 @@ extern "C" void BSSystemFileStorage_dtor_c32f0(void** self);  // 140ec32f0
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143211b00;
 extern "C" unsigned int DAT_143211b10;
 
@@ -64,9 +62,7 @@ extern "C" void sub_1405fe3c0() {
         if (object) {
             void* unk60 = object->buffer;
             if (unk60) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(unk60, false);
+                MemoryManager::Instance().Deallocate(unk60, false);
             }
             Struct_1405fe3c0_v5* unk88 = (Struct_1405fe3c0_v5*)object->fileStorage;
             if (unk88) {

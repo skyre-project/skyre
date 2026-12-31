@@ -129,14 +129,11 @@ static_assert(sizeof(Struct_1408c9eb0_xform) == 0x78, "Struct_1408c9eb0_xform la
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* BSTSmartPointer_CombatSearchVolume_assign(void* a, void* b);  // 1408ce8f0
 extern "C" char* BSPathingLOSMap_ctor(void* obj, void* triple, float r);  // 141202bd0
 extern "C" long long BSPathingLOSMap_dtor(void* obj);  // 141202c70
 extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(void* obj, void* slot);  // 141200650
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b5c730[];
 namespace {
 // Struct_1408ca110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -148,8 +145,6 @@ static_assert(sizeof(Struct_1408ca110_self) == 0x18, "Struct_1408ca110_self layo
 }
 // Opaque_1408ca110_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ca110_self;
-namespace {
-}
 namespace {
 // Struct_1408ce940_dstRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce940_dstRc {
@@ -167,8 +162,6 @@ struct Struct_1408ce940_srcRc {
     int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ce940_srcRc) == 0x84, "Struct_1408ce940_srcRc layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408cfb00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -253,9 +246,7 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
         }
     }
     if (self->searchVolume) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_141202bd0* obj = (Struct_141202bd0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+        Struct_141202bd0* obj = (Struct_141202bd0*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
         if (obj) {
             Struct_1408c9eb0_xform* xform = (Struct_1408c9eb0_xform*)self->searchVolume;  // src: GUESS (medium)
             float tri[3];  // src: GUESS (medium)

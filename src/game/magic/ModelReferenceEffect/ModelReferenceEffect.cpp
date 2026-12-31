@@ -201,10 +201,7 @@ extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char
 extern "C" void ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* self);  // 1405d7a90
 extern "C" void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void* a);  // 140553eb0
 extern "C" unsigned long long IOManager_TryCancelTask(long long* self, long long* param_2, void* param_3);  // 140fc2f60
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" IOManager* DAT_14331f570;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* ReferenceEffect_GetTargetActor(char* s);  // 1405db670
 extern "C" void BSAnimationGraphManager_AddDependentManager_c0e60(char* a, char* b, char* c);  // 140bc0e60
 extern "C" void BSAnimationGraphManager_RemoveDependentManager_c0fb0(char* a, char* b);  // 140bc0fb0
@@ -224,7 +221,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141802f70[];
 extern "C" char vtbl_1418f6330[];
 extern "C" char vtbl_1417efb40[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 namespace {
@@ -617,9 +613,7 @@ void ModelReferenceEffect::DetachImpl() {
         }
     }
     Opaque_1405d77d0_bufferData* bufferData = (Opaque_1405d77d0_bufferData*)this->loadGameSubBuffer.buffer.buffer;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(bufferData, 0);
+    MemoryManager::Instance().Deallocate(bufferData, 0);
     this->loadGameSubBuffer.buffer.buffer = 0;
 }
 
@@ -660,9 +654,7 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
         if (obj->formType == 0x3e)
             target = (char*)obj;
         if (target) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            channel = (BSAnimationGraphChannel*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+            channel = (BSAnimationGraphChannel*)MemoryManager::Instance().Allocate(0x28, 0, false);
             if (channel) {
                 FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (low) singleton used for the name copy
                 channel->_refCount = 0;
@@ -768,8 +760,6 @@ void ModelReferenceEffect::Shutdown() {
         IAnimationStreamRead_dtor(visitor);
     }
     Opaque_1405d83b0_v6* block = (Opaque_1405d83b0_v6*)*unkB0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
     *unkB0 = 0;
 }

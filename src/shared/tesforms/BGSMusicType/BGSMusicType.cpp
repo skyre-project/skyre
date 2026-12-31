@@ -120,7 +120,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char BSTArrayHeapAllocator_Allocate(void*, unsigned, int);  // 140ce0cd0
 struct MemoryManager;
 extern "C" char BSTArrayHeapAllocator_Reallocate(void*, unsigned, unsigned, int, int, int);  // 140ce0d50
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
@@ -497,8 +496,7 @@ bool BGSMusicType::Load(TESFile* mod) {
                     setSize = (r != 0);
                 }
                 if (setSize) this->tracks.size = n;
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
                 unsigned* ids = (unsigned*)heap->Allocate(bytes, 8);
                 mod->ReadData(ids, bytes);
                 unsigned i = 0;
@@ -513,8 +511,7 @@ bool BGSMusicType::Load(TESFile* mod) {
                         off += 8;
                     } while (i < n);
                 }
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                heap = MemoryManager::Instance().GetThreadScrapHeap(0);
                 heap->Deallocate((unsigned long long)ids);
                 break;
             }

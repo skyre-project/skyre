@@ -9,9 +9,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Out {
@@ -26,9 +23,7 @@ extern "C" __declspec(safebuffers) long long sub_141571e50() {
     volatile long long unusedState = 0;
     volatile int unusedFlags = 0;
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        UnitTest_BSStreamParserData* streamParserData = (UnitTest_BSStreamParserData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        UnitTest_BSStreamParserData* streamParserData = (UnitTest_BSStreamParserData*)MemoryManager::Instance().Allocate(0x10, 0, false);
         UnitTest_BSStreamParserData* parserData = streamParserData ? streamParserData->Construct() : nullptr;
         // splitlocal_fix: retail stack record rsp+0x60..0x168 {v11 +0x0, v12 +0x100} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v11[0x0 + 0x110];

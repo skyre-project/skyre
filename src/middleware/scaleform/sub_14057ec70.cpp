@@ -1,5 +1,6 @@
 // name: MarketplaceMenu::MarketplaceMenu  // src: EXE (constructor, RTTI: sets the vtable of MarketplaceMenu)
 // sub_14057ec70: MarketplaceMenu constructor
+#include "types/MemoryManager.h"
 #include "types/BSScaleformManager.h"
 #include "types/ControlMap.h"
 #include <windows.h>
@@ -33,8 +34,6 @@ void sub_1405802c0(void* a1, void* a2);
 void FreeBlockAndNull(void** pp);
 bool SetMenuMusicEnabled(char a1);
 void MenuControls_RegisterHandler(char* a1, char* a2);
-void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);
-void MemoryManager_OneTimeInit(char* mm, volatile int* once);
 long RefCountImpl_AddRef(char* self);
 void RefCountImpl_Release(RefObj* p);
 void GRefCountNTSImpl_Release(void* p);
@@ -64,8 +63,6 @@ extern void** DAT_143210e00;
 extern void** DAT_143210e08;
 extern int DAT_1433363c4;
 extern int DAT_1433363c8;
-extern char DAT_14369a810[];
-extern int DAT_14369ac98;
 extern char* DAT_14369b060;
 }
 
@@ -123,10 +120,7 @@ struct Cfg {
 struct Helper78 {
     char pad[0x78];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Helper78(void* owner) {
@@ -146,10 +140,7 @@ struct InputHandler38 {
     uint64_t unk30;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline InputHandler38(void* a_owner) {

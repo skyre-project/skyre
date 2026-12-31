@@ -7,20 +7,15 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_1418003e0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 
 // sub_140fe5410  name: BSMultiBoundSphere::CreateObject  // src: FO4_PDB (BSMultiBoundSphere::CreateObject, grow rv6 G3)
 // static
 BSMultiBoundSphere* BSMultiBoundSphere::CreateObject() {
     SKD_FN(140fe5410);
     try {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        BSMultiBoundSphere* sphere = (BSMultiBoundSphere*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high)
+        BSMultiBoundSphere* sphere = (BSMultiBoundSphere*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
         if (sphere) {
             sphere->BSMultiBoundShape::Construct();  // src: GUESS (low)
             // vtable pointer lives at offset 0

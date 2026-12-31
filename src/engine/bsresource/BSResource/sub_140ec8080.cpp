@@ -73,7 +73,6 @@ struct Struct_140ec8080_self {
 static_assert(sizeof(Struct_140ec8080_self) == 0xB8, "Struct_140ec8080_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned int* BSResource_ArchiveEntry_ctor(void* d, void* s, void* h, unsigned int a4, unsigned int a5, void* name, unsigned char f1, char f2);  // 140ec9c20
 extern "C" char* BSResource_ArchiveStream_dtor_ca520(void* self, unsigned int flags);  // 140eca520
@@ -82,8 +81,6 @@ extern "C" unsigned long long BTree_InsertIntoBlockList(void* owner, void* block
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" char* DAT_14331b4c0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
@@ -103,8 +100,7 @@ struct Rec {
         BSResource_ArchiveEntry_ctor(this, a2, a3, a4, a5, a6, a7, a8);
     }
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        return MemoryManager::Instance().Allocate(0x28, 0, false);
     }
     static void operator delete(void* p) { operator_delete_sized(p, 0x28); }
     static void* operator new(size_t, void* p) noexcept { return p; }

@@ -131,8 +131,7 @@ void TES::PurgeBufferedCells() {
     TESWorldSpace_UnloadCachedCells(&((void*)this));
     MemoryLevelManager_FreeReleasedObjects(PlayerCharacter_PositionPlayerExterior_static_data);
     MemoryLevelManager_EndMemoryFree(PlayerCharacter_PositionPlayerExterior_static_data, token);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
 }
 
 // sub_1401a28a0  name: TES::LoadInterior  // src: LE_MAP (?LoadInterior@TES@@QAEXPAVTESObjectCELL@@PBVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

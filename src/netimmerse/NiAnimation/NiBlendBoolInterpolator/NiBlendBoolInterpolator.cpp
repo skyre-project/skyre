@@ -30,11 +30,8 @@ static_assert(sizeof(Struct_140f72c00_interp) == 0x8, "Struct_140f72c00_interp l
 }
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a563d0[];
 extern "C" unsigned char DAT_141a55908;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long NiBlendInterpolator_CopyMembers(char* src /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */, char* cloningProcess /* src: GUESS (medium) */);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 namespace {
@@ -56,9 +53,7 @@ struct NiBlendBoolInterpolator_140f728c0 {
     char pad2[7];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -277,9 +272,7 @@ NiBlendBoolInterpolator* NiBlendBoolInterpolator::Create() {
     unsigned int idx = g_tls_index;  // src: GUESS (high) (TLS slot index)
     volatile int* slot = (volatile int*)(((char**)tls)[(unsigned long long)idx] + 0x768);  // src: GUESS (medium) (per-thread tag slot)
     TagScope_140f73050 tag(slot, 0x3F);  // src: GUESS (medium) (RAII restore of tag slot)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (newly allocated interpolator)
+    NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (newly allocated interpolator)
     if (interp) {
         interp->Construct_140f5ccf0();  // src: GUESS (low)
         (*(void**)interp) = NiBlendBoolInterpolator_vftable;

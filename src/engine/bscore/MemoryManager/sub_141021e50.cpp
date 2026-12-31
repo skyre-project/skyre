@@ -4,13 +4,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;  // global MemoryManager singleton
 
 extern "C" void* sub_141021e50(unsigned int align /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */) {
     // one-time init of the MemoryManager singleton before first use
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, align, true);
+    return MemoryManager::Instance().Allocate(size, align, true);
 }

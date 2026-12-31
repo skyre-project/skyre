@@ -4,12 +4,9 @@
 #include "types/MemoryManager.h"
 #include <string.h>
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct Entry {
@@ -75,9 +72,7 @@ extern "C" void sub_14063da50(Table* table /* src: GUESS (medium) */) {
     unsigned newCapacity = oldCapacity * 2;  // src: GUESS (low)
     if (!oldCapacity)
         newCapacity = 8;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* entries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCapacity * sizeof(Entry), 0, false);  // src: GUESS (low)
+    Entry* entries = (Entry*)MemoryManager::Instance().Allocate((unsigned long long)newCapacity * sizeof(Entry), 0, false);  // src: GUESS (low)
     table->entries = entries;
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
@@ -94,8 +89,6 @@ extern "C" void sub_14063da50(Table* table /* src: GUESS (medium) */) {
                 Insert(table, src);
             ++src;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate(oldEntries, false);  // src: GUESS (low)
     }
 }

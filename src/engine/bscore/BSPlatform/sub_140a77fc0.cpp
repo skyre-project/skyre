@@ -65,15 +65,12 @@ struct IAllocatorFunctor;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium) */, Rec* key /* src: GUESS (medium) */) {
@@ -154,10 +151,8 @@ extern "C" void sub_140a77fc0(Struct_140a77fc0_self* self /* src: GUESS (medium)
     }
 
     // Create a new entry only after the lookup misses
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     tmpCopy = nullptr;
-    Struct_140a77fc0_newEntry* newEntry = (Struct_140a77fc0_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    Struct_140a77fc0_newEntry* newEntry = (Struct_140a77fc0_newEntry*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (newEntry) {
         tmpCopy = (Opaque_140a77fc0_tmpCopy*)BSPlatform_ContentId_ContentId_Copy(keyCopyBuf, key);
         newEntry->title = 0;

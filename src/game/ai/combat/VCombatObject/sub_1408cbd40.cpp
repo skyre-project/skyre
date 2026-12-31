@@ -40,8 +40,6 @@ struct Struct_1408cbd40_req {
 static_assert(sizeof(Struct_1408cbd40_req) == 0x58, "Struct_1408cbd40_req layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;  // live NiRefObject count
 extern "C" char vtbl_1417fffb8[];  // NiRefObject
 extern "C" char vtbl_1419547a0[];  // CombatPath
@@ -49,13 +47,10 @@ extern "C" char vtbl_1419547a0[];  // CombatPath
 #include "global_names.h"  // global names
 extern "C" char vtbl_141964e48[];  // CombatPathT<CombatPathRequestGeneric<Search, Standard>, None>
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathingRequestGeneric_ctor(void* self);  // 1408ce5c0
 
 extern "C" CombatPath* sub_1408cbd40() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408cbd40_p* p = (Struct_1408cbd40_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);
+    Struct_1408cbd40_p* p = (Struct_1408cbd40_p*)MemoryManager::Instance().Allocate(0x98, 0, false);
     if (!p)
         return nullptr;
     p->vtbl = vtbl_1417fffb8;

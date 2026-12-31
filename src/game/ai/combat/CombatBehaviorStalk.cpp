@@ -78,16 +78,11 @@ struct Struct_1408984c0_tls {
 };
 static_assert(sizeof(Struct_1408984c0_tls) == 0x6A8, "Struct_1408984c0_tls layout");
 }
-namespace {
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned DAT_14324430c;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct Actor;
 struct MemoryManager;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" float CombatAIFormulas_CalcStalkTime(Actor* actor);  // 1408f20f0
 extern "C" float DAT_1420a1f00;
 namespace {
@@ -208,14 +203,10 @@ struct SpeedController : NiRefBase {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -258,9 +249,7 @@ __int64 CombatBehaviorStalk::Enter() {
     float score = CombatAIFormulas_CalcStalkTime(payload);  // src: GUESS (medium)
     self->stalkTimer = AITimer_fTimer;  // timestamp
     self->stalkTimerTargetTime = score;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (obj)
         found = obj->Construct(targetInfo, 2, fCombatCloseRangeTrackTargetDistance, 0);
     NiRefObject* oldRef = (NiRefObject*)self->aimController;  // src: GUESS (medium)

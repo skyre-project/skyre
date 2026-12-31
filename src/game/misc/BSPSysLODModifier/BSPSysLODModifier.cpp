@@ -15,10 +15,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141b4dfb0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 
@@ -37,9 +34,7 @@ struct BSPSysLODModifier_14157dd20 {
     unsigned int f3c;                   // 3C
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -271,9 +266,7 @@ void BSPSysLODModifier::CopyMembers_14157de20(BSPSysLODModifier* pkDest /* name 
 void* BSPSysLODModifier::CreateObject() {
     SKD_FN(14157e110);
     TagScope_14157e110 tag(0x3d);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPSysLODModifier* obj = (BSPSysLODModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    BSPSysLODModifier* obj = (BSPSysLODModifier*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     BSPSysLODModifier* result = nullptr;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fa12b0();

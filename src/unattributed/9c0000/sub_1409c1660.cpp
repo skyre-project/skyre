@@ -24,14 +24,11 @@ struct Struct_1409c1660_cur {
 static_assert(sizeof(Struct_1409c1660_cur) == 0x38, "Struct_1409c1660_cur layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Entry {
@@ -65,10 +62,8 @@ extern "C" void sub_1409c1660(Table* self) {
         newCap = 8;  // empty table starts at 8 slots
 
     // one-time init guard for the allocator (state 2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager allocation of the new slot array
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ULL * newCap, 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(0x30ULL * newCap, 0, false);
 
     self->entries = newEntries;
     self->capacity = newCap;
@@ -158,9 +153,7 @@ extern "C" void sub_1409c1660(Table* self) {
             }
             cur = (Entry*)((Struct_1409c1660_cur*)cur)->nextEntry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager free of the old slot array
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

@@ -32,13 +32,10 @@ extern "C" long long NiBlendInterpolator_CopyMembers_Thunk(void*, void*, void*);
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" void NiBlendTransformInterpolator_ctor_67ea0(void* p);  // 140f67ea0
 extern "C" void NiBlendInterpolator_dtor_5e730(void* p);  // 140f5e730
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_140f5d710  name: NiMultiTargetTransformController::CopyMembers  // src: FO4_PDB (NiMultiTargetTransformController::CopyMembers, exact hash of the masked bytes, unique on both sides)
 // sub_140f5d710: call sub_140f5f7e0, sub_140f5e550, then sub_140f67e90 per element (stride 0x48) and return the last rax.
@@ -74,9 +71,7 @@ void NiMultiTargetTransformController::ClearInterpolators(long long unusedArg /*
             u64 bytes = hi ? 0xFFFFFFFFFFFFFFFFull : lo;  // src: GUESS (low)
             u64 allocSize = bytes + 8;  // src: GUESS (low)
             if (allocSize < bytes) allocSize = 0xFFFFFFFFFFFFFFFFull;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_140f5e010_block* block = (Struct_140f5e010_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+            Struct_140f5e010_block* block = (Struct_140f5e010_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             unsigned short idx = 0;  // src: GUESS (medium)
             char* entries;  // src: GUESS (medium)
             if (block) {

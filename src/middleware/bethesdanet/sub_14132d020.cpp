@@ -16,7 +16,6 @@ struct Struct_14132d020_a1 {
 static_assert(sizeof(Struct_14132d020_a1) == 0x10, "Struct_14132d020_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -32,8 +31,6 @@ extern "C" void* bnet_Mods_StartSearchBundles(void* out, unsigned int language, 
 
 extern "C" char vtbl_141aef698[];
 extern "C" char vtbl_141aefdd0[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -111,10 +108,7 @@ struct AsyncReqAlloc {
     char data[0x88];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

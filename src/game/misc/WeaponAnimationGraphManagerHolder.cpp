@@ -46,11 +46,8 @@ extern "C" char IAnimationGraphManagerHolder_CreateAnimationGraphManager_53620(v
 struct Obj {
     virtual void v0();
 };
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSAnimationGraphManager_AddDependentManager_c0e60(char* a, char* b, char* c);  // 140bc0e60
 namespace {
 struct Ref {
@@ -129,9 +126,7 @@ bool WeaponAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* 
     Struct_140556c70_out* out = (Struct_140556c70_out*)out__p;
     BShkbAnimationGraph* newObj;  // src: GUESS (medium)
     Struct_140556c70_prevObj* prevObj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    newObj = (BShkbAnimationGraph*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x250, 0x10, true);
+    newObj = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);
     if (newObj)
         newObj = newObj->Construct(0, 0);
     prevObj = (Struct_140556c70_prevObj*)out->graph;

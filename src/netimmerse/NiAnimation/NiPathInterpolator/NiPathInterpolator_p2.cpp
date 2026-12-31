@@ -80,15 +80,12 @@ struct Struct_140f66f50_subObj {
 static_assert(sizeof(Struct_140f66f50_subObj) == 0x18, "Struct_140f66f50_subObj layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a54380[];
 extern "C" char DAT_14331ec90[];
 extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
 struct MemoryManager;
 extern "C" float DAT_1420cf2c8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -564,9 +561,7 @@ NiPathInterpolator* NiPathInterpolator::Create() {
     SKD_FN(140f66d10);
     try {
         TagScope scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPathInterpolator* inst = (NiPathInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+        NiPathInterpolator* inst = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
         if (inst) {
             inst->Construct_140f6e9c0();  // src: GUESS (low)
             (*(void**)inst) = NiPathInterpolator_vftable;

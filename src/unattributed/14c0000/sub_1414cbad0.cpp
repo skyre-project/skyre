@@ -81,10 +81,7 @@ struct OW {
 };
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414cbad0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
     int bucketCount = table->capacity;  // src: GUESS (medium)
@@ -92,9 +89,7 @@ extern "C" void sub_1414cbad0(clib::BSTScatterTableBody* table /* src: GUESS (me
     unsigned newCount = 2 * (unsigned)bucketCount;  // src: GUESS (medium)
     if (!bucketCount)
         newCount = 8;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1414cbad0_newBuckets* newBuckets = (Struct_1414cbad0_newBuckets*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, ((unsigned long long)newCount * 3) << 3, 0, 0);  // src: GUESS (medium)
+    Struct_1414cbad0_newBuckets* newBuckets = (Struct_1414cbad0_newBuckets*)MemoryManager::Instance().Allocate(((unsigned long long)newCount * 3) << 3, 0, 0);  // src: GUESS (medium)
     table->entries = newBuckets;
     table->capacity = newCount;
     table->free = newCount;
@@ -175,8 +170,6 @@ extern "C" void sub_1414cbad0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuckets, false);
+        MemoryManager::Instance().Deallocate(oldBuckets, false);
     }
 }

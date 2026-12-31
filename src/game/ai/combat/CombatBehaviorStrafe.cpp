@@ -160,8 +160,6 @@ extern "C" void CombatPath_Update(void* s /* src: GUESS (low) */);  // 1408d8da0
 extern "C" bool CombatBehavior_CheckTargetChanged(void* target /* src: GUESS (medium) passed the ref */);  // 14086d700
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419644d0[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
@@ -173,7 +171,6 @@ struct Struct_1408c5980_node {
 static_assert(sizeof(Struct_1408c5980_node) == 0x8, "Struct_1408c5980_node layout");
 }
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (medium) */);  // 1408752f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_1408c40a0  name: CombatBehaviorStrafe::Enter  // src: LE_MAP (?Enter@CombatBehaviorStrafe@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -359,9 +356,7 @@ long long CombatBehaviorStrafe::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
 CombatBehaviorTreeNodeObject* CombatBehaviorStrafe::Create() {
     SKD_FN(1408c5980);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (!node)
             return nullptr;
         ((Struct_1408c5980_node*)node)->unk00 = 0;

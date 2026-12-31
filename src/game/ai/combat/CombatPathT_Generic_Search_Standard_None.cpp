@@ -75,9 +75,6 @@ static_assert(sizeof(Struct_1408cd1e0_request) == 0x160, "Struct_1408cd1e0_reque
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
 extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
@@ -236,9 +233,7 @@ unsigned int CombatPathT_Generic_Search_Standard_None::CheckDestinationValid() {
 void* CombatPathT_Generic_Search_Standard_None::GetOrCreatePathingRequest() {
     SKD_FN(1408cd1e0);
     CombatPathingRequest* result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0u, false);  // src: GUESS (medium)
+    CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x168, 0u, false);  // src: GUESS (medium)
     result = request;
     if (request) {
         // CombatPathingRequest constructor on the new object
@@ -268,9 +263,7 @@ void* CombatPathT_Generic_Search_Standard_None::CloneRequest_1408cd2d0() {
     CombatPathingRequest* result;  // src: GUESS (medium) (returned copy or null)
     char* src;  // src: GUESS (medium) (current object at this+0x38, copied from)
     char* oldObj;  // src: GUESS (medium) (object previously held at this+0x38)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatPathingRequest* copy = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, 0);  // src: GUESS (medium) (new object allocation)
+    CombatPathingRequest* copy = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x168, 0, 0);  // src: GUESS (medium) (new object allocation)
     result = copy;
     if (copy) {
         src = (char*)this->request;

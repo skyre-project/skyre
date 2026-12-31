@@ -248,10 +248,7 @@ extern "C" char vtbl_1418c5d00[];
 extern "C" char vtbl_1418c5d70[];
 extern "C" char vtbl_1418c5de0[];
 extern "C" char vtbl_1418c5e50[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" uint32_t DAT_14219e55c;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PackageTarget_ctor(char* a);  // 1404a5820
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -278,9 +275,7 @@ struct Pair10 {
 struct MM18 {
     char pad[0x18];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline MM18() {
@@ -533,8 +528,6 @@ extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long self, Ac
 extern "C" int DAT_1420b1a10[];
 extern "C" char DAT_1420a08b0[];
 extern "C" char DAT_1420a0970[];
-namespace {
-}
 extern "C" char DAT_141b58020[];
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned long long v, void* a3, void* a4);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, void* other, unsigned x);  // 140639b00
@@ -670,8 +663,6 @@ struct RecTemp {
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
 extern "C" unsigned int Calendar_GetMidnightsPassed(void* a);  // 1406460a0
 extern "C" void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int idx, void* out1, void* out2);  // 14041da40
 

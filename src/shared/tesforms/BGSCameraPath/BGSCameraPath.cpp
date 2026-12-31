@@ -114,9 +114,6 @@ extern "C" long long BGSCameraPathManager_AddLoadedPath(char* self, BGSCameraPat
 extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
@@ -147,9 +144,7 @@ struct ListNode {
     __forceinline ListNode(uint64_t v) : item(v), next(nullptr) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -200,8 +195,6 @@ struct Struct_140317760_successor {
 };
 static_assert(sizeof(Struct_140317760_successor) == 0x58, "Struct_140317760_successor layout");
 }
-namespace {
-}
 // Opaque_140317820_after: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140317820_after;
 // Opaque_140317820_item: an object the code only passes on; src: SHAPE (class not known)
@@ -215,10 +208,7 @@ struct ListNode_140317820 {
     ListNode_140317820* next;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) {}

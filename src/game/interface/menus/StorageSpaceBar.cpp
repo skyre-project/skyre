@@ -48,8 +48,6 @@ static_assert(sizeof(Struct_1415f3850_unk58) == 0x5A, "Struct_1415f3850_unk58 la
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" char vtbl_141b59880[];
 extern "C" char vtbl_141b59f38[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 namespace {
 
@@ -88,7 +86,6 @@ struct SharedElem {
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" long long* MarketplaceEvent_make_EventHandler(long long* out, unsigned a, long long* b, unsigned c);  // 1415e49d0
@@ -118,10 +115,7 @@ struct FuncGuard {
 struct CBAlloc {
     char data[0x58];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);

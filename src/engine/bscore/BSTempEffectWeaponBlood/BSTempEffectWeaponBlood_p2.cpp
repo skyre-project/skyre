@@ -99,8 +99,7 @@ namespace {
 struct Eff {
     char body[0x40];
     static void* operator new(size_t n /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) noexcept {}
     explicit Eff(void* key /* src: GUESS (medium) */) {

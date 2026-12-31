@@ -30,8 +30,6 @@ static_assert(sizeof(Struct_1409c0c40_entry) == 0x18, "Struct_1409c0c40_entry la
 }
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1409c0c40(Struct_1409c0c40_table* table /* src: GUESS (medium) */) {
     try {
@@ -54,9 +52,7 @@ extern "C" void sub_1409c0c40(Struct_1409c0c40_table* table /* src: GUESS (mediu
             } while (index < table->count);
             // free the entry array through the memory manager
             Opaque_1409c0c40_array* array = (Opaque_1409c0c40_array*)table->entries;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(array, false);
+            MemoryManager::Instance().Deallocate(array, false);
             *(unsigned long long*)table = 0;
         }
     } catch (...) {

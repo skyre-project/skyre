@@ -78,7 +78,6 @@ struct Str {
 struct Text;
 }
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" Text* UI_Text_ctor_f4e80(Text* self, void* parent, Str src, void*, const float* rect);  // 1415f4e80
 extern "C" UI_image* UI_image_ctor(UI_image* self, UI_element* parent /* src: GUESS (low) */);  // 1415f5e30
 extern "C" UI_listEntry* UI_listEntry_ctor(void* self, UI_element* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */);  // 141624e90
@@ -86,8 +85,6 @@ extern "C" void dtor_141624f50(void* self);
 extern "C" void* vtbl_141b5bcc8[];
 extern "C" float DAT_141b5beb4;
 extern "C" __m128 DAT_141b5c180;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 namespace {
 
@@ -100,9 +97,7 @@ __forceinline Str::Str(const char* s, uint64_t n) {
 
 struct MMBase {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

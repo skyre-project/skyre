@@ -79,10 +79,7 @@ extern "C" volatile int DAT_143337a68;
 extern "C" volatile int DAT_1433389b0;
 extern "C" char DAT_1433389b8[];
 extern "C" volatile int DAT_143338b10;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" long long hkMalleableConstraintCinfo_CreateData(void* self);  // 141090160
 extern "C" void sub_1410902b0(char* a, void* wrapped);  // setWrappedConstraintData: retail passes rdx = fixedCinfo.data (dropped until 2026-11-12)
@@ -163,9 +160,7 @@ struct HeapConstraint {
     void* unk18;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 };

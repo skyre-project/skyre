@@ -11,8 +11,6 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -34,10 +32,7 @@ struct ScatterTable {
 
 // MemoryManager::Instance(): runs the one-time setup while the state word is not yet 2
 __forceinline MemoryManager& Instance_1403a3cb0() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
+    return MemoryManager::Instance();
 }
 
 // first free entry from the free cursor downward; null once the free count is used up

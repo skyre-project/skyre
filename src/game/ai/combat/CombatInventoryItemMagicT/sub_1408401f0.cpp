@@ -41,16 +41,11 @@ struct CII;
 struct CombatInventoryItem;
 struct MemoryManager;
 extern "C" CombatInventoryItem* CombatInventoryItem_ctor_2cc90(void* self, const void* src);  // 14082cc90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141948200[];
 extern "C" char DAT_14194bda8[];
 
 extern "C" CombatInventoryItemMagicT* sub_1408401f0(const CII* src /* src: GUESS (high) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemMagicT* clone = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    CombatInventoryItemMagicT* clone = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (!clone)
         return nullptr;
     CombatInventoryItem_ctor_2cc90(clone, src);  // base constructor copies the CombatInventoryItem part

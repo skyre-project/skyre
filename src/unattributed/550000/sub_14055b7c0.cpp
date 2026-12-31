@@ -60,14 +60,11 @@ struct Struct_14055b7c0_subChild {
 static_assert(sizeof(Struct_14055b7c0_subChild) == 0xB0, "Struct_14055b7c0_subChild layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiMatrix3_ExtractAngleAndAxis(void* mat, float* angle, float* x, float* y, float* z);  // 140edd980
 extern "C" unsigned int BSTHashMap_SetAt_5bf40(void* map, int* key, void* val, void* node);  // 14055bf40
 extern "C" __declspec(dllimport) int atoi(const char* str);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -82,10 +79,7 @@ struct SubEntry {
     __forceinline SubEntry() : x(0.0f), y(0.0f), z(0.0f) {}
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -95,10 +89,7 @@ struct MainEntry {
     uint32_t pad;
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 

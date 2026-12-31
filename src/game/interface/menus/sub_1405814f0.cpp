@@ -14,10 +14,7 @@ extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" const char* DAT_1420ae810;
@@ -28,9 +25,7 @@ extern "C" void sub_1405814f0(char* self) {
     self[0x48] = 0;
     // self[0x49] gates whether a message is queued this call
     if (self[0x49]) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MessageBoxData* alloc = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) raw 0x50-byte allocation
+        MessageBoxData* alloc = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) raw 0x50-byte allocation
         MessageBoxData* entry = 0;  // src: GUESS (medium) constructed object, null if allocation failed
         if (alloc)
             entry = alloc->Construct_1405821b0();

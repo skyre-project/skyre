@@ -121,8 +121,6 @@ struct Struct_140882ab0_ctxA {
 static_assert(sizeof(Struct_140882ab0_ctxA) == 0xE0, "Struct_140882ab0_ctxA layout");
 }
 extern "C" unsigned int _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_14195a878[];
 extern "C" volatile long DAT_14331c620;
@@ -139,7 +137,6 @@ extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void NiPointerAssign_d9500(void* self, void* rhs);  // 1408d9500
 extern "C" char* CombatPathDestinationRef_ctor(char* self, char* target, float radius);  // 1408dbce0
 extern "C" void CombatAIFormulas_CalcAdvanceRanges(void* a1, void* a2, float* a3, float* a4);  // 1408f1c90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 
@@ -211,10 +208,7 @@ struct Arg3Struct {
 
 struct MMAllocBase {
     static __forceinline void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };

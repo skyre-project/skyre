@@ -38,15 +38,12 @@ struct SharedObj {
 }  // namespace
 
 extern "C" char DAT_141b58020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BNETRequester_QueueResponse(void* dst /* src: GUESS (low) */, void* srcPair /* src: GUESS (low) */);  // 1405f7ea0
 extern "C" unsigned long long* std_make_shared_BNETRequester_StreamRequestResponse(void* ret, const void* flags, const void* namePtr, const void* valueIn, const void* srcArray);  // 1405fb860
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 
@@ -81,10 +78,7 @@ __forceinline void ClearBSStr(BSStr* s) noexcept {
     char* newData = oldData;
     uint32_t req = 1;
     if (req > cap) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, req, 0, false);
+        newData = (char*)MemoryManager::Instance().Allocate(req, 0, false);
         s->data = newData;
         cap = newData != nullptr ? 1 : 0;
         s->cap = cap;
@@ -111,10 +105,7 @@ __forceinline void ClearBSStr(BSStr* s) noexcept {
             newData = s->data;
         }
         if (oldData != newData && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
         }
     }
 }

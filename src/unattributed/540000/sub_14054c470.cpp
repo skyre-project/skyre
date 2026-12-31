@@ -6,7 +6,6 @@
 struct MemoryManager;
 
 // MemoryManager::GetThreadScrapHeap
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // MemoryManager::Deallocate
 // one-time init of the global allocator flag
 // CRC32Calculator::SizeOf64
@@ -15,8 +14,6 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -44,10 +41,7 @@ extern "C" void sub_14054c470(Table* self) {
     uint32_t newSize = oldSize ? (oldSize * 2) : 8;  // src: GUESS (medium) doubled, minimum 8
 
     // DAT_14369ac98 == 2 means the allocator is initialised; init it lazily otherwise
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newSize * sizeof(Entry), 0, false);  // src: GUESS (medium) allocates new bucket array
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate((unsigned long long)newSize * sizeof(Entry), 0, false);  // src: GUESS (medium) allocates new bucket array
 
     self->table = newTable;
     self->size = newSize;
@@ -130,9 +124,6 @@ extern "C" void sub_14054c470(Table* self) {
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

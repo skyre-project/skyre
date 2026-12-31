@@ -74,7 +74,6 @@ extern "C" long long std_string_find_first_of_3a140(char* str, const unsigned ch
 extern "C" void std_vector_UI_Text_Emplace_reallocate(void* vec, void* where, void* val);  // 14013b8d0
 extern "C" char* std_vector_long_long_Emplace_reallocate(long long* v, char* where, long long* val);  // 14013c270
 extern "C" long long FindFirstNotOf(const unsigned char* s, long long n, long long, const unsigned char* set, long long setLen);  // 14013c390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void crt_std_reverse_trivially_swappable_1(char* first, char* last);  // 1415a6fa8
 extern "C" void operator_delete_sized(void* p, u64 size) noexcept;  // 1415a743c
@@ -84,8 +83,6 @@ extern "C" void UI_Text_dtor_f4d50(char* self) noexcept;  // 1415f4d50
 extern "C" Text* UI_Text_ctor_f4e80(Text* self, void* parent, Str src, void*, const float* rect);  // 1415f4e80
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" const float DAT_141b5c180[4];
 
 namespace {
@@ -200,9 +197,7 @@ extern "C" void sub_14160c020(Struct_14160c020_container* container /* src: GUES
     StrGuard delim;
     VecGuard vec;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_Text* mem = (UI_Text*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8, 0, false);
+    UI_Text* mem = (UI_Text*)MemoryManager::Instance().Allocate(0xE8, 0, false);
     long long nodePtr = (long long)mem;
 
     StdStr tmpStr;

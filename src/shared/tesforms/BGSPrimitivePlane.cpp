@@ -15,10 +15,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSOcclusionPlane_ctor_e8640(void* obj, void* rtti, float* pair, void* xmm, long long state);  // 140fe8640
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_1420ced98[];
 extern "C" void* vtbl_141800560[];
@@ -82,9 +79,7 @@ void* BGSPrimitivePlane::CreateRenderObject() {
     SKD_FN(1402130a0);
     unsigned savedTlsTag = tls_memContext;  // src: GUESS (high) -- restored before return
     tls_memContext = 0x1f;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSOcclusionPlane* obj = (BSOcclusionPlane*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, 0);  // src: GUESS (medium) -- 0x118-byte allocation
+    BSOcclusionPlane* obj = (BSOcclusionPlane*)MemoryManager::Instance().Allocate(0x118, 0, 0);  // src: GUESS (medium) -- 0x118-byte allocation
     if (obj) {
         float pairSecond = this->halfExtent.z;  // src: GUESS (low)
         float pairFirst = this->halfExtent.x;  // src: GUESS (low)
@@ -102,9 +97,7 @@ void* BGSPrimitivePlane::CreateRenderObject() {
 void* BGSPrimitivePlane::CreatePortal() {
     SKD_FN(140213170);
     TagScope tag(0x1F);  // src: GUESS (medium) scoped TLS allocation tag
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSPortal* portal = (BSPortal*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium) BSPortal allocation
+    BSPortal* portal = (BSPortal*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium) BSPortal allocation
     if (portal) {
         FloatPair dims;  // src: GUESS (low) bounds passed to init
         dims.x = this->halfExtent.x;

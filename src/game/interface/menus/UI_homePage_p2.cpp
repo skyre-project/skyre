@@ -82,8 +82,6 @@ struct Fn {
 };
 }
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" float DAT_1420db890[4];
 extern "C" float DAT_1420db8b0[4];
@@ -93,7 +91,6 @@ extern "C" void* vtbl_141b59cc8[];
 extern "C" void* vtbl_141b5a570[];
 extern "C" void* vtbl_141b5a5a8[];
 extern "C" void* vtbl_141b5b570[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void I_bottomBar_ResetButtonComponentModes(char* self);  // 1415e4f90
 extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
@@ -109,9 +106,7 @@ extern "C" void UI_homePage_SetSelectedItem(Menu* m, unsigned index, int selecti
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct Obj90 {

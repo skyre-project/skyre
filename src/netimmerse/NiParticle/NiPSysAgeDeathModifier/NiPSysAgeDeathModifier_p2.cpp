@@ -20,10 +20,7 @@ struct Struct_140fa6a70_v {
 };
 static_assert(sizeof(Struct_140fa6a70_v) == 0x40, "Struct_140fa6a70_v layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a61ba0[];
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -40,9 +37,7 @@ struct TagScope {
 NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::Create() {
     SKD_FN(140fa6a70);
     TagScope ts(0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140fa6a70_v* v = (Struct_140fa6a70_v*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    Struct_140fa6a70_v* v = (Struct_140fa6a70_v*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (v) {
         NiPSysModifier_ctor_a12b0((NiPSysModifier*)v);
         v->vtbl = NiPSysAgeDeathModifier_vftable;

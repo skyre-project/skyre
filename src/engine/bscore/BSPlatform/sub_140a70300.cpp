@@ -28,8 +28,6 @@ extern "C" bool BSString_Set_0d710(void* dst, const char* s, unsigned int flag);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arrAlloc, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
 extern "C" unsigned int BSStringArray_AppendString_74a90(void* arr, void* str);  // 140a74a90
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];  // empty-string default
 extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable
 extern "C" char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vftable
@@ -44,9 +42,7 @@ struct Functor {
     void* arr;
 };
 __forceinline void mm_free(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 }
 

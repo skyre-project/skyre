@@ -67,9 +67,6 @@ __forceinline bool test_bit18(unsigned int v) {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
@@ -281,9 +278,7 @@ PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(unsigned int flag
 PeakValueModifierEffect* PeakValueModifierEffect::Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Struct_1405baa30* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9f60);
     TagScope tag(0x5F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    PeakValueModifierEffect* effect = (PeakValueModifierEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium)
+    PeakValueModifierEffect* effect = (PeakValueModifierEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
     if (effect) {
         effect->Construct(apCaster, apSpell, (long long)apEffect);  // src: GUESS (low)
         *(char**)effect = PeakValueModifierEffect_vftable;

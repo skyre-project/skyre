@@ -22,10 +22,7 @@ struct Struct_1410c17a0_rtti {
 };
 static_assert(sizeof(Struct_1410c17a0_rtti) == 0x10, "Struct_1410c17a0_rtti layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a917c0[];
 namespace {
 struct TagScope {
@@ -71,9 +68,7 @@ bhkBlendController* bhkBlendController::CreateClone(void* cloning /* src: GUESS 
     unsigned idx = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
     TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkBlendController* clone = (bhkBlendController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48ull, 0u, false);  // src: GUESS (medium)
+    bhkBlendController* clone = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48ull, 0u, false);  // src: GUESS (medium)
     if (clone) {
         // NiTimeController base ctor, then install the vtable
         clone->NiTimeController::Construct();  // src: GUESS (low)
@@ -162,9 +157,7 @@ bhkBlendController* bhkBlendController::CreateInstance() {
     unsigned long long idx = g_tls_index;  // src: GUESS (low) TLS slot index
     volatile int* tagFlags = (volatile int*)(*(char**)(tls + idx * 8) + 0x768);  // src: GUESS (low) per-thread tag slot
     TagScope_1410c16c0 tagScope(tagFlags);  // src: GUESS (high) RAII restore of tag slot
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkBlendController* block = (bhkBlendController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (high) 0x48 == sizeof(bhkBlendController)
+    bhkBlendController* block = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high) 0x48 == sizeof(bhkBlendController)
     if (block) {
         block->NiTimeController::Construct();  // src: GUESS (low)
         (*(void**)block) = bhkBlendController_vftable;  // install the bhkBlendController vtable
@@ -182,9 +175,7 @@ bhkBlendController* bhkBlendController::Create() {
     unsigned long long idx = g_tls_index;  // src: GUESS (medium)
     volatile int* tagSlot = (volatile int*)(*(char**)(tls + idx * 8) + 0x768);  // src: GUESS (medium)
     TagScope_1410c1820 g(tagSlot);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkBlendController* alloc = (bhkBlendController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (high)
+    bhkBlendController* alloc = (bhkBlendController*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
     bhkBlendController* result = alloc;  // src: GUESS (high)
     if (alloc) {
         alloc->NiTimeController::Construct();

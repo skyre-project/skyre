@@ -25,9 +25,6 @@ struct Struct_141575620_material {
 };
 static_assert(sizeof(Struct_141575620_material) == 0x30, "Struct_141575620_material layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b4c7b8[];
 namespace {
@@ -83,9 +80,7 @@ static_assert(sizeof(Mat) == 0x38, "BSShaderMaterial size");
 void* BSShaderMaterial::Create() {
     SKD_FN(141575620);
     TagScope tag;  // src: GUESS (medium) (RAII guard for the allocation tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_141575620_material* material = (Struct_141575620_material*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) (allocated object is the new material)
+    Struct_141575620_material* material = (Struct_141575620_material*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (allocated object is the new material)
     if (material) {
         // Initialise the 0x38-byte material: vtable, default white colour, cleared fields.
         material->unk08 = 0;

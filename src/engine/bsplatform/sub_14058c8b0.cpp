@@ -25,8 +25,6 @@ static_assert(sizeof(Struct_14058c8b0_allocRaw) == 0x48, "Struct_14058c8b0_alloc
 
 struct BSStr;
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long DAT_143210e88;
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
@@ -36,7 +34,6 @@ extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long lon
 struct MarketplaceContent;
 struct MemoryManager;
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void* crt_Tree_Insert_nohint(void* g, void* out, bool flags, void* str, void* obj);  // 14058e5b0
 
@@ -93,9 +90,7 @@ extern "C" long long sub_14058c8b0(BSPlatform__BSUserContentCollection* item /* 
     if (found) {
         ((void (*)(void*, void*))(*(MarketplaceContent_vtbl**)found)->vf7)(found, item);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MarketplaceContentCollection* memBlock = (MarketplaceContentCollection*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, 0);  // src: GUESS (medium) (raw 0xF8-byte allocation)
+        MarketplaceContentCollection* memBlock = (MarketplaceContentCollection*)MemoryManager::Instance().Allocate(0xF8, 0, 0);  // src: GUESS (medium) (raw 0xF8-byte allocation)
         if (memBlock)
             found = memBlock->Construct((long long)item);
         else

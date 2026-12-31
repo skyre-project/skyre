@@ -44,8 +44,7 @@ void operator_delete_sized(void* p, unsigned long long sz);  // sized delete
 }
 
 static inline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 
 struct SNode {

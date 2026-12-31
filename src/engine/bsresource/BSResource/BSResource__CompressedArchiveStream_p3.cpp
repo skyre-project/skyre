@@ -26,8 +26,6 @@ struct MemoryManager;
 ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void LZ4F_createDecompressionContext(void* ctx, int version);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 }
 
 // sub_140ec71d0  name: BSResource::CompressedArchiveStream::StandardCreateContext  // src: LE_MAP (?StandardCreateContext@CompressedArchiveStream@BSResource@@AAE?AW4ErrorCode@2@I_K@Z, matched within its source file (tools: small pool), confidence: medium: score 13.9, gap 7.6)
@@ -60,9 +58,8 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
         } else {
             // pool failed: fall back to the scrap heap
             unsigned long long heapCap = Return0x4000000_3bce0();  // src: GUESS (medium) heap capacity
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             if (totalSize < heapCap) heapCap = totalSize;
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) scrap heap manager
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) scrap heap manager
             void* heapBlock = heap->Allocate(heapCap, 8);  // src: GUESS (medium) heap allocation
             this->data = heapBlock;
             if (heapBlock) {
@@ -74,9 +71,8 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
     }
     // no buffer source flagged yet: allocate directly
     if ((*(unsigned char*)&this->flags & 0xC0) == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         aligned = true;
-        this->data = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalSize, 8, aligned);
+        this->data = MemoryManager::Instance().Allocate(totalSize, 8, aligned);
     }
     Lz4DecompressState* ctxBuf = (Lz4DecompressState*)this->data;  // src: GUESS (medium) buffer chosen above
     LZ4F_createDecompressionContext(ctxBuf, 0x64);

@@ -10,15 +10,12 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* HavokThread_ctor(void* self, void* owner, unsigned int a, bool b, int c);  // 1410a0d10
 extern "C" void HavokThread_dtor(void* self);  // 1410a0ea0
 extern "C" char sub_141095730(void* map, void* key, void* handle, void* out);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_143337ae0[];
 extern "C" volatile long DAT_143337ae8;
 extern "C" char DAT_143337af8[];
@@ -37,8 +34,7 @@ struct Entry {
 struct Obj {
     char d[0x258];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void* p) noexcept {
         operator_delete_sized(p, 0x258);

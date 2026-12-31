@@ -70,7 +70,6 @@ static_assert(sizeof(Struct_141615970_vec) == 0x18, "Struct_141615970_vec layout
 struct GridContainer;
 
 extern "C" char* Vector_InsertReallocate(char** a1, char* insertPos, unsigned long long* newElem);  // 140140d70
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
 extern "C" void UIComponent_SetLabelText(char* self, const char* s);  // 1415f54c0
 extern "C" void InfiniteList_SetFocusedIndex(char* self, int newIndex);  // 141612f70
@@ -78,8 +77,6 @@ extern "C" void sub_1416134c0(GridContainer* self, float delta, float* yOffset);
 extern "C" void* UI_listEntry_ctor(void* mem, char* parent, void* data);  // 141624e90
 
 extern "C" void* vtbl_141b59cc8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -91,9 +88,7 @@ struct GridElem {
     char pad[0x148];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

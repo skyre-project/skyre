@@ -41,10 +41,7 @@ static_assert(sizeof(Struct_140faadf0_rotationAxes_el) == 0xC, "Struct_140faadf0
 }
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a628d8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiParticlesData* NiParticlesData_ctor(void* self);  // 140f145f0
 namespace {
 struct TagScope {
@@ -66,9 +63,7 @@ struct NiPSysData_140faa8a0 {
     uint32_t fa4;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -156,9 +151,7 @@ long long NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high)
         tmpPtr = (char*)vertexCount;
         allocBytes = _umul128(vertexCount, 0xCULL, &mulHi);
         if (mulHi) allocBytes = ~0ULL;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);
+        buf = (char*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);
         tmpPtr = buf;
         if (buf) {
             if (vertexCount) {
@@ -185,9 +178,7 @@ long long NiPSysData::LoadBinary_140faadf0(NiStream* stream /* src: GUESS (high)
     tmpPtr = (char*)count;
     allocBytes2 = _umul128(count, 0x20ULL, &mulHi);
     if (mulHi) allocBytes2 = ~0ULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    retval = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes2, 0, 0);  // src: GUESS (low)
+    retval = (long long)MemoryManager::Instance().Allocate(allocBytes2, 0, 0);  // src: GUESS (low)
     infoArray = retval;
     readCount = retval;
     if (retval) {
@@ -274,9 +265,7 @@ void** NiPSysData::Destruct() {
     SKD_FN(140fab280);
     (*(void**)this) = NiPSysData_vftable;
     NiParticleInfo* particleInfo = this->particleInfo;  // +0x90
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(particleInfo, false);
+    MemoryManager::Instance().Deallocate(particleInfo, false);
     crt_NiFree((char*)this->rotationSpeeds);  // +0x98
     return this->NiParticlesData::Destruct();
 }
@@ -356,9 +345,7 @@ NiPSysData* NiPSysData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
     SKD_FN(140fab640);
     (*(void**)this) = NiPSysData_vftable;
     NiParticleInfo* particleInfo = this->particleInfo;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(particleInfo, false);
+    MemoryManager::Instance().Deallocate(particleInfo, false);
     crt_NiFree((char*)this->rotationSpeeds);
     this->NiParticlesData::Destruct();
     if (flags & 1)
@@ -397,9 +384,7 @@ uint16_t NiPSysData::AddParticle() {
 NiPSysData* NiPSysData::CreateObject() {
     SKD_FN(140fab1b0);
     TagScope_140fab1b0 tag(0x42);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysData* obj = (NiPSysData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xa8, 0, false);  // src: GUESS (high)
+    NiPSysData* obj = (NiPSysData*)MemoryManager::Instance().Allocate(0xa8, 0, false);  // src: GUESS (high)
     if (obj) {
         obj->Construct();  // src: GUESS (low)
         (*(void**)obj) = NiPSysData_vftable;
@@ -418,9 +403,7 @@ NiPSysData* NiPSysData::CreateObject_140fab570() {
     SKD_FN(140fab570);
     // per-thread tag held for the duration of the allocation
     TagScope_140fab570 tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysData* data = (NiPSysData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xA8, 0, false);  // src: GUESS (medium)
+    NiPSysData* data = (NiPSysData*)MemoryManager::Instance().Allocate(0xA8, 0, false);  // src: GUESS (medium)
     if (data) {
         data->NiParticlesData::Construct();  // src: GUESS (low)
         (*(void**)data) = NiPSysData_vftable;

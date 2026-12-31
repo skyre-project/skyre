@@ -29,8 +29,6 @@ struct Struct_1414c7580_self {
 static_assert(sizeof(Struct_1414c7580_self) == 0x28, "Struct_1414c7580_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
@@ -60,9 +58,7 @@ extern "C" void sub_1414c7580(Struct_1414c7580_self* self /* src: GUESS (medium)
             entry = (Struct_1414c7580_entry*)self->entries;
         }
         // Lazily initialise the memory manager once before freeing the array buffer.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->lastFree = 0;

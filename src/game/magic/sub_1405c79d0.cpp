@@ -14,9 +14,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418f7630[];
 
@@ -33,9 +30,7 @@ extern "C" GrabActorEffect* sub_1405c79d0(Actor* ctorArg0 /* src: GUESS (low) */
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) per-thread block
     unsigned* tagSlot = &tlsBase->memContext;  // src: GUESS (medium) thread tag field
     TagScope guard(tagSlot);  // src: GUESS (medium) RAII tag restore
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    GrabActorEffect* effect = (GrabActorEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (medium) allocated GrabActorEffect
+    GrabActorEffect* effect = (GrabActorEffect*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium) allocated GrabActorEffect
     if (effect) {
         effect->Construct(ctorArg0, ctorArg1, (long long)ctorArg2);  // src: GUESS (low)
         *(char**)effect = GrabActorEffect_vftable;

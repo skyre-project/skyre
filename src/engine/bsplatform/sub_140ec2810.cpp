@@ -15,16 +15,12 @@ static_assert(sizeof(Struct_140ec2810_slot) == 0x8, "Struct_140ec2810_slot layou
 // Opaque_140ec2810_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ec2810_ptr;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140ec2810(Struct_140ec2810_slot* slot /* src: GUESS (medium) */) {
     Opaque_140ec2810_ptr* ptr = (Opaque_140ec2810_ptr*)slot->buffer;  // src: GUESS (medium) (pointer loaded from the slot)
     try {
         if (ptr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     } catch (...) {
         throw;

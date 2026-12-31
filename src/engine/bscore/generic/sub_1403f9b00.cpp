@@ -9,9 +9,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
@@ -34,9 +31,7 @@ struct WheelCinfo {
     WheelCinfo() : unk00(nullptr), unk08(nullptr) {}
     static void operator delete(void* block);
     static __forceinline void* operator new(size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+        return MemoryManager::Instance().Allocate(bytes, 0, 0);
     }
 };
 }

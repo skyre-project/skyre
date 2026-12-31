@@ -79,15 +79,12 @@ struct Variant;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1420bca20[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSTScatterTable_Initialize(void* self, unsigned int entryCount);  // 1409bfc70
 extern "C" void BSTScatterTableBase_dtor_bff00(void* header);  // 1409bff00
 extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* self);  // 1409bffc0
 extern "C" unsigned int SkyrimScript_ConvertPropertyFunctor_call(void* a1, void* propName, void* a3);  // 1409c02d0
 extern "C" void EmptyFunction_c1390(void* a1, void* a2);  // 1409c1390
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 extern "C" float BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
@@ -165,10 +162,7 @@ struct TableB {
         *(u64*)&count = 0;
         f14 = 0;
         sentinel = g_SkyrimScript_BuildPropertyCache_data;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         entries = nullptr;
     }
     __forceinline ~TableB() {

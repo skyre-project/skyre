@@ -69,9 +69,6 @@ struct Struct_140ef6310_entry {
 static_assert(sizeof(Struct_140ef6310_entry) == 0x8, "Struct_140ef6310_entry layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* NiObject_ctor(void** self);  // 140edcbc0
@@ -88,10 +85,7 @@ struct PartitionEntry {
     __forceinline PartitionEntry() : b0(0), b1(0), w2(0) {}
 
     static void* operator new[](size_t count) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, count, 0, false);
+        return MemoryManager::Instance().Allocate(count, 0, false);
     }
 
     static void operator delete[](void*) noexcept {}
@@ -258,9 +252,7 @@ NiObject* BSDismemberSkinInstance::CreateClone(void* cloning__p /* src: GUESS (h
     __int64 cloning = (__int64)cloning__p;
     try {
         // Lazy-init the memory manager on first use (sentinel value 2 means ready).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSDismemberSkinInstance* clone = (BSDismemberSkinInstance*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0u, 0, 0);  // src: GUESS (medium)
+        BSDismemberSkinInstance* clone = (BSDismemberSkinInstance*)MemoryManager::Instance().Allocate(0xA0u, 0, 0);  // src: GUESS (medium)
         if (clone)
             return (NiObject*)clone->Construct(this, (char*)cloning);
         return nullptr;
@@ -283,9 +275,7 @@ char BSDismemberSkinInstance::LoadBinary_140ef6000(NiStream* stream /* src: GUES
     unsigned long long mulLo = _umul128(4, partCount, &mulHi);  // src: GUESS (low)
     u64 allocSize = mulHi ? 0xFFFFFFFFFFFFFFFFull : mulLo;  // src: GUESS (medium)
     tmp = partCount;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    char* partBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    char* partBuf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     tmp = (unsigned long long)partBuf;
     char* partOut = partBuf;  // src: GUESS (low)
     if (partBuf) {
@@ -445,9 +435,7 @@ void* BSDismemberSkinInstance::Destruct() {
     DismemberPartitionEntry* partitions = this->partitions;
     if (partitions) {
         // one-time init of the memory manager before freeing the partition array
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(partitions, false);
+        MemoryManager::Instance().Deallocate(partitions, false);
         this->partitions = 0;
         this->numPartitions = 0;
     }
@@ -463,9 +451,7 @@ char* BSDismemberSkinInstance::DeletingDtor(unsigned int flags /* src: GUESS (hi
     DismemberPartitionEntry* partitions = this->partitions;
     if (partitions) {
         // one-time init of the memory manager before freeing
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(partitions, false);
+        MemoryManager::Instance().Deallocate(partitions, false);
         this->partitions = 0;
         this->numPartitions = 0;
     }

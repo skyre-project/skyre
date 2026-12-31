@@ -112,12 +112,9 @@ struct Hold {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void* obj, long kind, void* from, void* to, int flags);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -435,9 +432,7 @@ unsigned SummonCreatureEffect::LoadGame_1405e4330(BGSLoadGameBuffer* buf /* src:
     char bvisualExists /* name src: FO4_PDB */ = 0;  // name was: flag (GUESS medium) (read flag from buffer)
     buf->LoadDataEndian(&bvisualExists, 1);
     if (bvisualExists) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        SummonPlacementEffect* memBlock = (SummonPlacementEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium) (raw allocation)
+        SummonPlacementEffect* memBlock = (SummonPlacementEffect*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium) (raw allocation)
         if (memBlock)
             actorObj = memBlock->Construct_1405e5120();
         actorObj->LoadGame(buf);
@@ -528,9 +523,7 @@ SummonCreatureEffect* SummonCreatureEffect::Instantiate(TESObjectREFR* apCaster 
     unsigned oldTag = tlsBlock->memContext;  // src: GUESS (medium)
     tlsBlock->memContext = 0x5F;
     TagRestore tagGuard = {(char*)tlsBlock, oldTag};  // src: GUESS (high)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    SummonCreatureEffect* summon = (SummonCreatureEffect*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC0, 0, false);  // src: GUESS (medium)
+    SummonCreatureEffect* summon = (SummonCreatureEffect*)MemoryManager::Instance().Allocate(0xC0, 0, false);  // src: GUESS (medium)
     if (summon) {
         summon->ActiveEffect::Construct(apCaster, apSpell, apEffect);  // src: GUESS (low)
         *(void**)summon = SummonCreatureEffect_vftable;

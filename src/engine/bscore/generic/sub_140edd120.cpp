@@ -11,9 +11,6 @@
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* hash, unsigned long long key);
 
 namespace {
@@ -46,15 +43,11 @@ __forceinline Entry* GetFreeEntry(clib::BSTScatterTableBody* self, Entry* table)
 }
 
 __forceinline void* AllocateEntries(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 __forceinline void FreeEntries(void* entries) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+    MemoryManager::Instance().Deallocate(entries, false);
 }
 }
 

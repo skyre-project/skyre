@@ -1197,8 +1197,7 @@ bool TESObjectREFR::SetMarkerUsed(unsigned markerId /* src: GUESS (low) */, void
         goto tail;
     } else {
         if (marker == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            marker = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+            marker = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);
             markersRef = (ExtraUsedMarkers*)marker;
             if (marker != 0) {
                 *(void**)&((BSExtraData*)marker)->next = 0;

@@ -23,10 +23,7 @@ static_assert(sizeof(Node_14116d830) == 0x20, "Node_14116d830 layout");
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0: CRC32Calculator::SizeOf64
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 // GetNewEntry of the table: moves the free cursor down to the next empty node and takes one slot off the free count
@@ -52,9 +49,7 @@ extern "C" void sub_14116d830(clib::BSTScatterTableBody* self /* src: GUESS (med
     unsigned oldCap = self->capacity;  // src: GUESS (medium)
     Node_14116d830* oldNodes = (Node_14116d830*)self->entries;  // src: GUESS (medium)
     unsigned newCap = oldCap ? oldCap * 2 : 8;  // src: GUESS (medium)
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node_14116d830* newNodes = (Node_14116d830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap << 5, 0, false);  // src: GUESS (medium)
+    Node_14116d830* newNodes = (Node_14116d830*)MemoryManager::Instance().Allocate((unsigned long long)newCap << 5, 0, false);  // src: GUESS (medium)
     self->entries = newNodes;
     self->capacity = newCap;
     self->free = newCap;
@@ -102,8 +97,6 @@ extern "C" void sub_14116d830(clib::BSTScatterTableBody* self /* src: GUESS (med
             }
             ++oldNode;
         }
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldNodes, false);
+        MemoryManager::Instance().Deallocate(oldNodes, false);
     }
 }

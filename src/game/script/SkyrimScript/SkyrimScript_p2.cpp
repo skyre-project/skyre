@@ -300,9 +300,7 @@ long long SkyrimScript::BindTESObjectLIGHToScript(void** vmRef /* src: GUESS (me
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     int* tlsTag = (int*)((char*)((void**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
     TagScope guard(tlsTag);  // src: GUESS (low) (RAII tag restore on scope exit)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140a412e0_nativeFunc* nativeFunc = (Struct_140a412e0_nativeFunc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a412e0_nativeFunc* nativeFunc = (Struct_140a412e0_nativeFunc*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (nativeFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFunc, str_GetWarmthRating, str_Light, 0, 0);
         nativeFunc->vtbl = BSScript_NativeFunction0_TESObjectLIGH_float_vftable;

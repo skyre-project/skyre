@@ -40,8 +40,7 @@ void DialogueItem::Destruct() {
                 T_(BSFixedString_Release(entry + 0x18));
                 Opaque_1405ec640_buffer* buffer = (Opaque_1405ec640_buffer*)*(void**)entry;  // src: GUESS (medium) entry's owned buffer
                 if (buffer != 0) {
-                    if (MemoryManager_Instance_uiinitFence != 2) { T_(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence)); }
-                    T_(MemoryManager_Instance_cbuffer.Deallocate(buffer, 0));
+                    T_(MemoryManager::Instance().Deallocate(buffer, 0));
                     *(void**)entry = 0;
                 }
                 T_(operator_delete_sized(entry, 0x40));

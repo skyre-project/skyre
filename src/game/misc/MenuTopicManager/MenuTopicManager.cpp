@@ -532,7 +532,6 @@ extern "C" void DialogueMenuUtils_ShowDialogueTopicList(char flag);  // 14098e4e
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" char DAT_143211afa;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 
 struct RefGuard_1405efe90 {
@@ -562,9 +561,7 @@ struct CSGuard {
 struct Alloc58 {
     char pad[0x58];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Alloc58(char* a2, char* a3, char* a4, char* a5, char a6) {
@@ -627,9 +624,7 @@ struct Ref {
     }
 };
 inline void* allocBytes(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
 }
 }
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

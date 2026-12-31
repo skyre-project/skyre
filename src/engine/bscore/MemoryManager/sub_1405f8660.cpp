@@ -36,12 +36,9 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void BNETRequester_QueueResponse(void* a1, void* pair);  // 1405f7ea0
 extern "C" void sub_1405fd930(void*** a);
 extern "C" void std_Ref_count_obj_Destroy_fdc50(void* self);  // 1405fdc50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_1418ffd30[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -64,15 +61,11 @@ struct RefCountObj {
     StringRequestResponse val;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 
@@ -111,9 +104,7 @@ extern "C" void sub_1405f8660(Struct_1405f8660* self /* src: GUESS (low) */, int
     char* newStr = oldStr;  // src: GUESS (medium) (replacement string buffer)
 
     if (cap < 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newStr = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+        newStr = (char*)MemoryManager::Instance().Allocate(1, 0, false);
         *(char**)&self->responseText = newStr;
         cap = (newStr != nullptr) ? 1 : 0;
         self->unk8A = cap;
@@ -143,9 +134,7 @@ extern "C" void sub_1405f8660(Struct_1405f8660* self /* src: GUESS (low) */, int
             newStr = (char*)self->responseText;
         }
         if (oldStr != newStr && oldStr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldStr, false);
+            MemoryManager::Instance().Deallocate(oldStr, false);
         }
     }
 

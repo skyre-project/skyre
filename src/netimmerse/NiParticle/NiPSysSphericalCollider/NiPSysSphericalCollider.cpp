@@ -84,10 +84,7 @@ struct Struct_140fbad70_node {
 static_assert(sizeof(Struct_140fbad70_node) == 0x18, "Struct_140fbad70_node layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5be28;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysSphericalCollider* NiPSysSphericalCollider_ctor(void* self, float a2, int a3, int a4, long long a5, long long a6, float radius);  // 140fba4c0
 namespace {
 struct TagScope {
@@ -104,9 +101,7 @@ struct ClonedObj {
     char pad[0xC8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -165,8 +160,7 @@ struct TagScope_140fbae50 {
 struct Obj {
     char d[0xc8];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -527,9 +521,7 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::CreateObject() {
     SKD_FN(140fba400);
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_140fba400 scope((char*)threadBlock);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysSphericalCollider* object = (NiPSysSphericalCollider*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xc8, 0, 0);  // src: GUESS (medium)
+    NiPSysSphericalCollider* object = (NiPSysSphericalCollider*)MemoryManager::Instance().Allocate(0xc8, 0, 0);  // src: GUESS (medium)
     if (object) {
         float one = 1.0f;  // src: GUESS (low)
         object = object->Construct(one, 0, 0, 0, 0, one);  // retail: the same constant in xmm1 and the 7th slot (src: GUESS (low))

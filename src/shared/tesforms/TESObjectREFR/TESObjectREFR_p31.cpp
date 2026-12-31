@@ -282,11 +282,8 @@ __forceinline char* GetParentCell(TESObjectREFR* self) {
 extern "C" __declspec(thread) char* tls_backgroundLoading3D;
 extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" char DAT_1418290b8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float VATS_GetTargetUpdateMult(char* self);  // 1408083d0
 extern "C" void* DAT_1431a5720;
 extern "C" float DAT_143275608;
@@ -349,7 +346,6 @@ extern "C" unsigned* ExtraDataList_GetEnableStateParent(BaseExtraList* self, uns
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void** BSScrapMap_TESObjectREFR_bool_dtor(char* self);  // 140304110
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 namespace {
 struct MapNode {
     MapNode* next;
@@ -367,10 +363,7 @@ struct ScrapMap {
     char* allocator;
 
     __forceinline ScrapMap() {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        ScrapHeap* alloc = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* alloc = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         count = 0;
         vtbl = vtbl_14182a558;
         allocator = (char*)alloc;
@@ -637,9 +630,7 @@ void* TESObjectREFR::GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (
     BSExtraData* existing = registry->GetExtraByType(0xB4);  // src: GUESS (medium) existing link lookup
     if (!existing) {
         bhkWorldObject_SetAVObject(source, target, 0);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** newLink = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte link allocation
+        void** newLink = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) 0x18-byte link allocation
         if (newLink) {
             ((Struct_1402f6800_newLink*)newLink)->unk08 = 0;
             newLink[0] = HavokLink_vftable;

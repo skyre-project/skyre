@@ -68,9 +68,6 @@ static_assert(sizeof(Struct_1408f89b0_focusRef) == 0x28, "Struct_1408f89b0_focus
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1408fbbf0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fbbf0_state {
     unsigned char _pad_0[0x8];
@@ -105,12 +102,6 @@ struct Struct_1408f8ca0_activeState {
     float yawOffset;  // D4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f8ca0_activeState) == 0xD8, "Struct_1408f8ca0_activeState layout");
-}
-
-namespace {
-}
-
-namespace {
 }
 
 namespace {
@@ -569,10 +560,7 @@ struct BodyInfo : bhkRigidBodyCinfo {
 static_assert(sizeof(BodyInfo) == 0x110, "BodyInfo layout");
 
 __forceinline void* Allocate(unsigned int size) {
-    volatile int* const state = (volatile int*)&MemoryManager_Instance_uiinitFence;
-    if (*state != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((int*)state);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // The constructors of the four classes on top of bhkSerializable, each with its counter of living objects

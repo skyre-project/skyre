@@ -52,8 +52,6 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" const char* DAT_1420aebe8;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420abc90;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_141b5bf14;
 extern "C" float DAT_1420aec00;
@@ -73,9 +71,7 @@ struct BSStringGuard : BSStr {
     __forceinline ~BSStringGuard() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

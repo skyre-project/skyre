@@ -17,8 +17,6 @@
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long DAT_14332dedc;
 extern "C" void* DAT_1431def00;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420e2358[];
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int index);  // 1401e5ae0
@@ -70,7 +68,6 @@ struct Struct_1402b2960_out {
 static_assert(sizeof(Struct_1402b2960_out) == 0xC, "Struct_1402b2960_out layout");
 }
 extern "C" bool TESObjectLAND_ReadMoppCodeFromBuffer(TESObjectLAND* self, void* data, unsigned long long size, char* dst);  // 1402aa210
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
 namespace {
 #pragma pack(push, 1)
@@ -436,9 +433,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
                 if (quad >= 0 && layer >= 0) {
                     const unsigned size = file->actualChunkSize;  // src: GUESS (high) payload size
                     if ((size & 7) == 0) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        unsigned char* buf = (unsigned char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium) VTXT buffer
+                        unsigned char* buf = (unsigned char*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium) VTXT buffer
                         file->ReadData(buf, size);
                         Struct_1402ad5c0_e* e = (Struct_1402ad5c0_e*)buf;  // src: GUESS (medium) current entry
                         for (u64 n = size >> 3; n; --n) {  // src: GUESS (medium) entries left

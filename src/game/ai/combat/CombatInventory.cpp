@@ -442,9 +442,7 @@ struct VisitorGuard {
 struct AllocObj {
     char data[0x38];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj(void* arg, float f2, float f3) {
@@ -2889,9 +2887,7 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
             float f = CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)ctx->combatController, target);  // src: GUESS (medium) score from ctx vs target
             if (f > 0.0f) {
                 float maxRange = CombatUtilities_CalculateItemMaxRange(targetRef, target, 0);  // src: GUESS (medium) secondary score
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                CombatInventoryItemMelee* obj = (CombatInventoryItemMelee*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) 0x38-byte allocation
+                CombatInventoryItemMelee* obj = (CombatInventoryItemMelee*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) 0x38-byte allocation
                 if (obj)
                     handle = (volatile int*)obj->Construct(target, f, maxRange);
                 result = ((bool (*)(void* self, void* a2, BGSEquipSlot* a3))CombatInventory_AddItem_269a0)(ctx, (void*)handle, targetObj);
@@ -2949,9 +2945,7 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
             CombatUtilities_CalculateItemRanges((TESObjectREFR*)refObj, target, &outX, &outY, ctx);
             float score = CombatInventoryItemRanged_CalculateScore_2d8b0((CombatController*)handleSlot->combatController, target, ctx, outY);  // src: GUESS (medium)
             if (score > 0.0f) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                CombatInventoryItemRanged* mem = (CombatInventoryItemRanged*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+                CombatInventoryItemRanged* mem = (CombatInventoryItemRanged*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
                 if (mem)
                     signal = mem->Construct(target, ctx, score, outX, outY);
                 result = ((bool (*)(void* a, void* b, BGSEquipSlot* c))CombatInventory_AddItem_269a0)(handleSlot, (void*)signal, pipelineCtx);
@@ -2998,9 +2992,7 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
         if (CombatInventory_CheckSlot(self, targetCtx)) {
             float shieldValue = CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)self->combatController, target);  // src: GUESS (low) (first arg to sub_14082dc20)
             float searchScore = CombatUtilities_CalculateItemMaxRange((Actor*)refObj, target, 0);  // src: GUESS (low) (search score for target)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            CombatInventoryItemShield* item = (CombatInventoryItemShield*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (0x38-byte allocation)
+            CombatInventoryItemShield* item = (CombatInventoryItemShield*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (0x38-byte allocation)
             if (item)
                 handleObj = item->Construct(target, shieldValue, searchScore);
             result = ((bool (*)(void* a1, void* v6, BGSEquipSlot* a3))CombatInventory_AddItem_269a0)(self, (void*)handleObj, targetCtx);
@@ -3047,9 +3039,7 @@ char CombatInventory::AddTorch(TESObjectLIGH* target /* src: GUESS (low) */) {
     resolved[1] = handleObj;
     float scaleX = ((float (*)(char*, char*))CombatInventoryItemTorch_CalculateScore_2e420)((char*)actor, (char*)target);  // src: GUESS (low) first scale value
     float scaleY = CombatUtilities_CalculateItemMaxRange((Actor*)handleObj, target, nullptr);  // src: GUESS (low) second scale value
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemTorch* mem = (CombatInventoryItemTorch*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low) 0x38-byte allocation
+    CombatInventoryItemTorch* mem = (CombatInventoryItemTorch*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low) 0x38-byte allocation
     if (mem)
         torchItem = (volatile int*)mem->Construct(target, scaleX, scaleY);
     bool inserted = ((bool (*)(void* self, void* a2, BGSEquipSlot* a3))CombatInventory_AddItem_269a0)(self, (void*)torchItem, targetObj);  // src: GUESS (medium) InsertRecursive result

@@ -130,11 +130,8 @@ struct FunctorGuard {
 };
 }
 extern "C" char DAT_1417e16e8[];
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* TESRace_FaceRelatedData_ctor(void* self);  // 1403eafe0
 extern "C" void* sub_1403eaef0(void* p);
@@ -258,9 +255,7 @@ bool TESRace::AddDefaultHeadPartSimple(int slot /* src: GUESS (high) */, Opaque_
         }
     } else {
         // Lazily create the pointer set on first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, 0);  // src: GUESS (medium)
+        void* mem = MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
         if (mem)
             ptrSet = (Struct_1403e67e0_ptrSet*)TESRace_FaceRelatedData_ctor(mem);
         else
@@ -270,9 +265,7 @@ bool TESRace::AddDefaultHeadPartSimple(int slot /* src: GUESS (high) */, Opaque_
     Struct_1403e67e0_ptrArray* ptrArray = (Struct_1403e67e0_ptrArray*)ptrSet->ptrArray;  // src: GUESS (medium)
     if (!ptrArray) {
         // Lazily create the backing array on first use
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        void* mem = MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (mem)
             ptrArray = (Struct_1403e67e0_ptrArray*)sub_1403eaef0(mem);
         else
@@ -299,9 +292,7 @@ void TESRace::AddEntryToIndexedList(int index /* src: GUESS (medium) */, char* e
     Struct_1403e6d20_table* table = (Struct_1403e6d20_table*)slot->faceRelatedData;  // src: GUESS (medium)
     if (!table) {
         // Lazily create the table; the once-flag guards MemoryManager init.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403e6d20_rawTable* rawTable = (Opaque_1403e6d20_rawTable*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, false);  // src: GUESS (low)
+        Opaque_1403e6d20_rawTable* rawTable = (Opaque_1403e6d20_rawTable*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (low)
         if (rawTable)
             table = (Struct_1403e6d20_table*)TESRace_FaceRelatedData_ctor(rawTable);
         else
@@ -310,9 +301,7 @@ void TESRace::AddEntryToIndexedList(int index /* src: GUESS (medium) */, char* e
     }
     Struct_1403e6d20_list* list = (Struct_1403e6d20_list*)table->list;  // src: GUESS (medium)
     if (!list) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* rawList = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low)
+        char* rawList = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low)
         list = (Struct_1403e6d20_list*)rawList;
         if (rawList) {
             BSTArrayHeapAllocator_ctor(rawList);
@@ -330,9 +319,6 @@ void TESRace::AddEntryToIndexedList(int index /* src: GUESS (medium) */, char* e
         ((char**)(*(char**)list))[appended] = entry;
 }
 
-namespace {
-}
-
 // sub_1403e7080  name: TESRace::SetSlotValue  // src: GUESS (confidence: low) (lazily allocates a 0xC8-byte object per slot at self+0x4A8, stores value at obj+0xA0; caller is TESR)
 // sub_1403e7080: lazy-create per-slot object at a1+0x4A8[a2]; if a3 set, store a3 at obj+0xA0
 void TESRace::SetSlotValue(int slot /* src: GUESS (medium) */, Opaque_1403e7080_value* value /* src: GUESS (medium) */) {
@@ -341,10 +327,8 @@ void TESRace::SetSlotValue(int slot /* src: GUESS (medium) */, Opaque_1403e7080_
     if (value) {
         long long slotOffset = 8LL * slot;  // src: GUESS (medium)
         if (((Struct_1403e7080_this*)((char*)this + slotOffset))->faceRelatedData == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::GetThreadScrapHeap allocates the 0xC8-byte slot object
-            void* created = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, false);  // src: GUESS (medium)
+            void* created = MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
             if (created)
                 created = TESRace_FaceRelatedData_ctor(created);
             ((Struct_1403e7080_this*)((char*)this + slotOffset))->faceRelatedData = created;

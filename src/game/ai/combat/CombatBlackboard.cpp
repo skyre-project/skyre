@@ -44,12 +44,9 @@ static_assert(sizeof(Struct_140810320_self) == 0x40, "Struct_140810320_self layo
 }
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
 extern "C" void sub_140810de0(void*);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 __forceinline void* MM() noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
+    return &MemoryManager::Instance();
 }
 }
 namespace {
@@ -86,11 +83,8 @@ struct Struct_140810590_entry {
 };
 static_assert(sizeof(Struct_140810590_entry) == 0x18, "Struct_140810590_entry layout");
 }
-namespace {
-}
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" float BSFixedString_Release(void* p);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -261,15 +255,11 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
                 if (2 * newUsed > 0x10)
                     newCap = 2 * newUsed;
                 outBuf->stackBufferSize = newCap;
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                Opaque_140563320_newData* newBuf = (Opaque_140563320_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCap, 0, false);  // src: GUESS (medium) (grown data buffer)
+                Opaque_140563320_newData* newBuf = (Opaque_140563320_newData*)MemoryManager::Instance().Allocate(newCap, 0, false);  // src: GUESS (medium) (grown data buffer)
                 outBuf->stackBuffer = newBuf;
                 if (oldBuf) {
                     crt_memcpy_s_0c240(newBuf, outBuf->stackBufferSize, oldBuf, outBuf->stackSize);
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+                    MemoryManager::Instance().Deallocate(oldBuf, false);
                 }
             }
 

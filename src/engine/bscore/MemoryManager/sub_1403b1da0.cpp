@@ -12,11 +12,8 @@
 struct MemoryManager;
 struct Opaque_1403b1da0_np;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14209a6d0[];
 extern "C" void* DAT_14209c3c0[];
 
@@ -43,18 +40,14 @@ extern "C" void* sub_1403b1da0(Struct_1403b07c0* self, unsigned short key /* src
     self->frameCount = cnt;
     Opaque_1403b1da0_np* p = (Opaque_1403b1da0_np*)self->times;  // src: GUESS (medium)
     if (p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+        MemoryManager::Instance().Deallocate(p, 0);
     }
     int n = self->frameCount;  // src: GUESS (medium)
     if (n) {
         u64 hi;  // src: GUESS (low)
         unsigned long long lo = _umul128(n, 4ULL, &hi);  // src: GUESS (low)
         u64 sz = hi ? ~0ULL : lo;  // src: GUESS (low)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403b1da0_np* np = (Opaque_1403b1da0_np*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);  // src: GUESS (medium)
+        Opaque_1403b1da0_np* np = (Opaque_1403b1da0_np*)MemoryManager::Instance().Allocate(sz, 0, 0);  // src: GUESS (medium)
         self->times = np;
         return crt_memset(np, 0, (unsigned long long)(self->frameCount) * 4ULL);
     }

@@ -13,11 +13,8 @@ struct MemoryManager;
 // Opaque_1408759b0_newData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408759b0_newData;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
 
@@ -37,9 +34,7 @@ extern "C" __int64 sub_1408759b0(Struct_1408756c0* buf /* src: GUESS (high) */, 
             newCap = 2 * newSize;
         buf->capacity = newCap;
         // MemoryManager (sub_140cde810 one-time init, sub_140cde250 alloc, sub_140cde6a0 free)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newData = (Opaque_1408759b0_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCap, 0, 0);
+        newData = (Opaque_1408759b0_newData*)MemoryManager::Instance().Allocate(newCap, 0, 0);
         buf->buffer = newData;
         if (oldData) {
             if (buf->usedSize) {
@@ -55,9 +50,7 @@ extern "C" __int64 sub_1408759b0(Struct_1408756c0* buf /* src: GUESS (high) */, 
                 crt_memcpy(newData, oldData, buf->usedSize);
             }
         LABEL_14:
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
+            MemoryManager::Instance().Deallocate(oldData, 0);
             goto LABEL_done;
         }
         goto LABEL_done;

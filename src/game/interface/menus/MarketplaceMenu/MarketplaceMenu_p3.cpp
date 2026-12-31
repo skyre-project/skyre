@@ -36,8 +36,6 @@ extern "C" void** DAT_143210e08;
 extern "C" void* DAT_143210e30;
 extern "C" float* DAT_143210e38;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
@@ -47,7 +45,6 @@ extern "C" void sub_140626e00(void* self);
 extern "C" unsigned short sub_14095b040(char forModMenu);
 extern "C" void MenuControls_UnregisterHandler(char* self, char* eventHandler);  // 14095f580
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void ControlMap_SetTextEntryMode(char* self, bool inc);  // 140cefd60
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void PostUIMessage(void* src, int type, int value);  // 14116ec00
@@ -61,9 +58,7 @@ namespace {
 struct MsgBox {
     char pad[0x50];
     static void* operator new(size_t n) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline MsgBox() {
@@ -76,9 +71,7 @@ struct CallbackObj {
     volatile long refCount;
     int pad;
     static void* operator new(size_t n) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline CallbackObj() noexcept : vtbl(vtbl_1418f0440), refCount(0) {}

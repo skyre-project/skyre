@@ -47,11 +47,8 @@ static_assert(sizeof(Struct_140a02de0_callbackObj) == 0x20, "Struct_140a02de0_ca
 }
 struct PlayerCharacter;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void GiftMenu_OpenMenu_Impl(GiftMenu* firstRef /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, void* callbackRef /* src: GUESS (medium) */, unsigned long long arg4 /* src: GUESS (low) */, char arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */);  // 140930040
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_141995be8[];
 
@@ -60,10 +57,7 @@ extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: G
     Struct_140a02de0_callbackA* callbackA;  // src: GUESS (medium) (refcounted callback, passed by pointer)
     Struct_140a02de0_callbackB* callbackB;  // src: GUESS (medium) (refcounted callback, passed by pointer)
     if (swapOrder) {
-        // Lazy one-time init of the memory manager guarded by DAT_14369ac98 == 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a02de0_callbackObj* callbackObj = (Struct_140a02de0_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (0x20-byte callback object)
+        Struct_140a02de0_callbackObj* callbackObj = (Struct_140a02de0_callbackObj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (0x20-byte callback object)
         callbackB = (Struct_140a02de0_callbackB*)callbackObj;
         if (callbackObj) {
             callbackObj->refCount = 0;
@@ -81,9 +75,7 @@ extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: G
         if (callbackA && _InterlockedExchangeAdd((volatile long*)&callbackA->refCount, -1) == 1)
             ((PolymorphicObject*)callbackA)->DeletingDtor(1);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a02de0_callbackObj* callbackObj = (Struct_140a02de0_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (0x20-byte callback object)
+        Struct_140a02de0_callbackObj* callbackObj = (Struct_140a02de0_callbackObj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (0x20-byte callback object)
         callbackA = (Struct_140a02de0_callbackA*)callbackObj;
         if (callbackObj) {
             callbackObj->refCount = 0;

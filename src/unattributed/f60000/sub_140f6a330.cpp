@@ -24,12 +24,9 @@ struct Struct_140f6a330_self {
 };
 static_assert(sizeof(Struct_140f6a330_self) == 0x18, "Struct_140f6a330_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void SparseTable_SetSlot(char* self /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, void** out /* src: GUESS (low) */);  // 140f6a790
 
 extern "C" char sub_140f6a330(Struct_140f6a330_self* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */) {
@@ -48,9 +45,7 @@ extern "C" char sub_140f6a330(Struct_140f6a330_self* self /* src: GUESS (medium)
     }
     if (found == 0xFFFFFFFF) {
         // lazy one-time init of the allocator
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f6a330_out* record = (Struct_140f6a330_out*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) 16-byte entry
+        Struct_140f6a330_out* record = (Struct_140f6a330_out*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 16-byte entry
         Struct_140f6a330_out* out = record;  // src: GUESS (medium) out slot for registration
         if (record) {
             record->key = key;

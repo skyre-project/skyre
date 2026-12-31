@@ -590,9 +590,6 @@ struct Struct_1408ec860_combatPath {
 };
 static_assert(sizeof(Struct_1408ec860_combatPath) == 0x60, "Struct_1408ec860_combatPath layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_14331c620[];
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14194b920[];
@@ -688,9 +685,7 @@ namespace {
 struct Obj88f6c0 {
     char pad[0xa0];
     static void* operator new(size_t sz) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline Obj88f6c0() noexcept {
@@ -725,10 +720,7 @@ namespace {
 struct Obj893750 {
     char pad[0x108];
     static void* operator new(size_t sz) noexcept {
-        // one-time init of the memory manager before allocating (MemoryManager::GetThreadScrapHeap)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline Obj893750() noexcept {
@@ -814,10 +806,7 @@ extern "C" char DAT_14195b450[];
 // sub_14082fdf0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterTargetEffect() {
     SKD_FN(14082fdf0);
-    // one-time init of the memory manager (state 2 means ready)
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    Struct_14082fdf0_obj* obj = (Struct_14082fdf0_obj*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (!obj)
         return 0;
     // first vtable is a temporary base, replaced below by the final one
@@ -1005,7 +994,6 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterReanimateObject) 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterReanimate() {
     SKD_FN(140830730);
-    // one-time init of the memory manager, guarded by a state flag (2 = ready)
     // src: GUESS (medium)
     // first vtable (base class)
     // refcount bump on shared global
@@ -1184,7 +1172,6 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterParalyzeObject) =
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterParalyze() {
     SKD_FN(140831070);
-    // one-time init guard: the MemoryManager singleton is set up on first use
     // src: GUESS (medium)
     // first qword is the vtable pointer; set to the base vtable, then the final one below
     // src: GUESS (low)
@@ -1293,7 +1280,6 @@ static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterOffensiveObject) 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterOffensive() {
     SKD_FN(140831770);
     // src: GUESS (medium) allocated CombatInventoryItemMagic instance
-    // Lazily initialise the memory manager singleton (state 2 means ready).
     // src: GUESS (low)
     // src: GUESS (low)
     return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemMagic_CombatMagicCasterOffensiveObject();
@@ -1329,7 +1315,6 @@ static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterScriptObject) == 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterScript() {
     SKD_FN(140831900);
-    // lazy one-time init of the memory manager (state 2 = done)
     // src: GUESS (medium)
     // first vtable write is the placeholder type, overwritten below by the final vtable
     // take a reference on the shared counter
@@ -1367,7 +1352,6 @@ static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterOffensiveObject) 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterOffensive() {
     SKD_FN(140831a60);
-    // one-time init of the memory manager before the first allocation
     // src: GUESS (medium)
     // final vtable for the constructed object
     // src: GUESS (low)
@@ -1439,7 +1423,6 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterOffensiveObject) 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterOffensive() {
     SKD_FN(140831d20);
-    // One-time init of the memory manager guard (2 = initialized).
     // src: GUESS (medium) (MemoryManager alloc result)
     // Primary vtable pointer is written first, then the fields are zeroed.
     // Final vtable pointer for the object's main class.
@@ -1477,7 +1460,6 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterScriptObject) == 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterScript() {
     SKD_FN(140831ea0);
     // src: GUESS (medium)
-    // Lazy one-time init of the memory manager before first allocation.
     // src: GUESS (low)
     // Primary vtable is written first, then overwritten with the final one.
     // Global object counter, bumped atomically.
@@ -1516,7 +1498,6 @@ static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterOffensiveObject)
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterOffensive() {
     SKD_FN(140832020);
-    // Lazily initialise the memory manager once (2 = ready).
     // src: GUESS (medium)
     // First vtable pointer, later overwritten by the final type vtable.
     // Bump the shared refcount for the new object.
@@ -1536,7 +1517,6 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
 }
 
 // sub_140832180  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterScript>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager alloc of 0x50 bytes; construct NiRefObject-derived item (refcount=0), returns ptr or null.
 namespace {
 // what CreateImpl_CombatInventoryItemPotion_CombatMagicCasterScript makes, on the game heap; layout: Struct_1408300b0_item
 struct CombatInventoryItemPotion_CombatMagicCasterScriptObject : GameHeapObject, Struct_1408300b0_item {
@@ -1664,7 +1644,6 @@ static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterWardObject) == 0x
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterWard() {
     SKD_FN(140832820);
-    // Lazily initialise the memory manager on first use.
     // src: GUESS (medium)
     // Initial vtable pointer, then the object's fields.
     // Final vtable pointer for the magic item type.
@@ -1703,7 +1682,6 @@ static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterWardObject) == 0x
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterWard() {
     SKD_FN(1408329c0);
-    // lazy one-time init of the memory manager (state 2 = ready)
     // src: GUESS (high)
     // bump the shared refcount held in DAT_14331c620
     // final vtable for the object
@@ -1740,7 +1718,6 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterWardObject) == 0x
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterWard() {
     SKD_FN(140838890);
-    // one-time init of the memory manager; state 2 means already initialised
     // src: GUESS (medium) (allocated object)
     // first vtable is written, then replaced by the final one
     // global object counter
@@ -2237,7 +2214,6 @@ static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterStaggerObject) ==
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterStagger() {
     SKD_FN(14083d470);
-    // init-guard: run the one-time setup of the memory manager once (2 == done)
     // src: GUESS (medium)
     // first vtable store is overwritten below by the final type's vtable
     // src: GUESS (low)
@@ -2401,10 +2377,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
 // sub_14083fa80  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterDisarm>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 long long BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterDisarm() {
     SKD_FN(14083fa80);
-    // lazily initialise the MemoryManager singleton once (guard value 2 = ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void* allocation = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high) raw allocation result
+    void* allocation = MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high) raw allocation result
     if (!allocation)
         return 0;
     Struct_1408300b0_item* item = (Struct_1408300b0_item*)allocation;  // src: GUESS (medium) the new CombatInventoryItemMagicT
@@ -2448,7 +2421,6 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterDisarmObject) == 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterDisarm() {
     SKD_FN(140840020);
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
     // src: GUESS (medium)
     // first vtable store is overwritten below; kept as-is to match the original code
     return (CombatObject*)(Struct_14082fdf0_obj*)new CombatInventoryItemStaff_CombatMagicCasterDisarmObject();
@@ -2484,7 +2456,6 @@ static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterDisarmObject) ==
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterDisarm() {
     SKD_FN(140840640);
-    // one-time init of the memory manager, gated by DAT_14369ac98 == 2
     // src: GUESS (medium)
     // global object count
     // vtable pointer is written twice; the second write is the final value
@@ -2631,7 +2602,6 @@ static_assert(sizeof(CombatInventoryItemStaff_CombatMagicCasterCloakObject) == 0
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterCloak() {
     SKD_FN(1408424c0);
-    // one-time init of the memory manager (state 2 = done)
     // src: GUESS (medium)
     // first word is the vtable pointer; it is written twice, the second write is the final type
     // src: GUESS (low)
@@ -2669,7 +2639,6 @@ static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterCloakObject) == 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterCloak() {
     SKD_FN(1408428a0);
-    // Lazily initialise the memory manager on first use.
     // src: GUESS (medium) allocated 0x50-byte object
     // Set vtable, zero the counter, bump the global object counter.
     // src: GUESS (low) refcount
@@ -2708,7 +2677,6 @@ static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterCloakObject) == 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterCloak() {
     SKD_FN(140842e10);
-    // Lazily initialise the memory manager once (state 2 means ready).
     // src: GUESS (medium)
     // First vtable pointer is set here; the final one overwrites it at the end.
     // src: GUESS (low)
@@ -2746,7 +2714,6 @@ static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterLightObject) == 0
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterLight() {
     SKD_FN(140843b20);
     // src: GUESS (medium) allocated CombatInventoryItemMagic instance
-    // one-time init of the memory manager singleton (state 2 == ready)
     // src: GUESS (low)
     // first vtable is the NiRefObject base; the derived vtable is installed last
     // global refcount bump; interlocked so concurrent creators stay consistent
@@ -2783,7 +2750,6 @@ static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterLightObject) == 0
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterLight() {
     SKD_FN(1408440a0);
-    // lazily initialise the memory manager on first use
     // src: GUESS (medium)
     // final vtable for the constructed object
     // src: GUESS (low)
@@ -2854,7 +2820,6 @@ static_assert(sizeof(CombatInventoryItemPotion_CombatMagicCasterLightObject) == 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagicCasterLight() {
     SKD_FN(140844b40);
-    // Lazily initialise the memory manager once (2 == initialised).
     // src: GUESS (medium)
     // Bump the shared counter for the new item.
     // src: GUESS (low)
@@ -2982,10 +2947,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 // sub_140846670: lazy-init MM singleton, alloc 0x50-byte CombatInventoryItemMagicT, init refcount/fields, set vtable.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagicCasterInvisibility() {
     SKD_FN(140846670);
-    // one-time init of the MemoryManager singleton, guarded by the state flag
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) allocated item object
+    Struct_1408300b0_item* item = (Struct_1408300b0_item*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) allocated item object
     if (!item)
         return 0;
     // first store is the vtable pointer; barrier orders it before the refcount init
@@ -3102,7 +3064,6 @@ static_assert(sizeof(CombatInventoryItemMagic_CombatMagicCasterBoundItemObject) 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterBoundItem() {
     SKD_FN(140847fb0);
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
     // src: GUESS (medium)
     // bump the shared refcount for the new item
     // final vtable for the item
@@ -3140,7 +3101,6 @@ static_assert(sizeof(CombatInventoryItemShout_CombatMagicCasterBoundItemObject) 
 
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagicCasterBoundItem() {
     SKD_FN(140848530);
-    // lazy-init the memory manager once (state 2 = initialised)
     // src: GUESS (medium)
     return (CombatObject*)(Struct_140830d70_obj*)new CombatInventoryItemShout_CombatMagicCasterBoundItemObject();
 }
@@ -3248,7 +3208,6 @@ static_assert(sizeof(CombatInventoryItemScroll_CombatMagicCasterBoundItemObject)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagicCasterBoundItem() {
     SKD_FN(140849310);
     // src: GUESS (medium) allocated 0x50-byte object
-    // one-time init of the memory manager before first allocation
     // src: GUESS (low)
     // placeholder vtable, replaced below with the final one
     // final vtable pointer
@@ -3271,9 +3230,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
 __int64 BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagicCasterArmor() {
     SKD_FN(1408499d0);
     // Run the MM init once; state 2 means already initialised.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408300b0_item* combatObj = (Struct_1408300b0_item*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    Struct_1408300b0_item* combatObj = (Struct_1408300b0_item*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (!combatObj)
         return 0;
     combatObj->unk00 = NiRefObject_vftable;
@@ -3518,10 +3475,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
 // sub_14085e3f0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_14085e3f0() {
     SKD_FN(14085e3f0);
-    // one-time init of the memory manager before first allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14085e3f0_combatObject* combatObject = (Struct_14085e3f0_combatObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium) (allocated 0xB8-byte object)
+    Struct_14085e3f0_combatObject* combatObject = (Struct_14085e3f0_combatObject*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) (allocated 0xB8-byte object)
     if (!combatObject)
         return 0;
     // first vtable is a placeholder while the fields are set up
@@ -3601,10 +3555,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408938b0(unsigned int flags 
 // sub_140893c60  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlankDistant() {
     SKD_FN(140893c60);
-    // one-time init of the memory manager singleton (state 2 = ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140893c60_path* path = (Struct_140893c60_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
+    Struct_140893c60_path* path = (Struct_140893c60_path*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
     if (!path)
         return 0;
     // first vtable write is the base-class vtable; overwritten below by the final one
@@ -3648,9 +3599,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_140893d70(unsigned int flags 
 // sub_1408a2480  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_1408a2480() {
     SKD_FN(1408a2480);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408a2480_obj* obj = (Struct_1408a2480_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    Struct_1408a2480_obj* obj = (Struct_1408a2480_obj*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return 0;
     obj->unk00 = NiRefObject_vftable;
@@ -3682,11 +3631,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a2530(unsigned int flags 
 // sub_1408a40a0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_1408a40a0() {
     SKD_FN(1408a40a0);
-    // one-time init of the memory manager guard (state 2 = ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     // allocate the 0x70-byte object block
-    Struct_1408a40a0_path* path = (Struct_1408a40a0_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+    Struct_1408a40a0_path* path = (Struct_1408a40a0_path*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     if (!path)
         return 0;
     // first vtable store: base vtable for the object
@@ -3728,10 +3674,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a4190(unsigned int delete
 // sub_1408bd910  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyReturnToCombatArea() {
     SKD_FN(1408bd910);
-    // one-time init of the memory manager before first allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408bd910_obj* obj = (Struct_1408bd910_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (medium)
+    Struct_1408bd910_obj* obj = (Struct_1408bd910_obj*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return 0;
     // first vtable write; overwritten below by the final vtable
@@ -3775,10 +3718,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408bda30(unsigned int freeMe
 CombatObject* BSTDerivedCreator::CreateCombatPath() {
     SKD_FN(1408be1d0);
     Struct_1408be1d0_combatPath* combatPath;  // src: GUESS (medium)
-    // one-time init of the memory manager, guarded by a state flag
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    combatPath = (Struct_1408be1d0_combatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (low)
+    combatPath = (Struct_1408be1d0_combatPath*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (low)
     if (!combatPath)
         return 0;
     combatPath->unk00 = NiRefObject_vftable;
@@ -3829,9 +3769,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cbe40(unsigned int flags 
 // Allocates and initialises a 0x88-byte NiRefObject (vtable, refcount, zeroed fields); returns null on failure.
 CombatObject* BSTDerivedCreator::CreateImpl_1408cc380() {
     SKD_FN(1408cc380);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408cc380_obj* obj = (Struct_1408cc380_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
+    Struct_1408cc380_obj* obj = (Struct_1408cc380_obj*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return 0;
     // base vtable is written first; the derived vtable at the end replaces it
@@ -3868,9 +3806,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cc440(unsigned int flags)
 // sub_1408d5330  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFindCover() {
     SKD_FN(1408d5330);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408a2480_obj* newObj = (Struct_1408a2480_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    Struct_1408a2480_obj* newObj = (Struct_1408a2480_obj*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (!newObj)
         return 0;
     newObj->unk00 = NiRefObject_vftable;
@@ -3904,9 +3840,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408d53e0(unsigned int flags 
 // sub_1408e8be0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestStandard,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestStandard_CombatPathDestinationLocation() {
     SKD_FN(1408e8be0);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e8be0_combatPath* combatPath = (Struct_1408e8be0_combatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    Struct_1408e8be0_combatPath* combatPath = (Struct_1408e8be0_combatPath*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     if (!combatPath)
         return 0;
     // Constructor: vtable is set to the NiRefObject base first, then to the CombatPath vtable.
@@ -3942,9 +3876,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestStandard_Com
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestStandard_CombatPathDestinationRef() {
     SKD_FN(1408e8d90);
     // one-time MemoryManager init; the flag value 2 means already initialised
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e8d90_combatPath* combatPath = (Struct_1408e8d90_combatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium) allocated CombatPath object
+    Struct_1408e8d90_combatPath* combatPath = (Struct_1408e8d90_combatPath*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) allocated CombatPath object
     if (!combatPath)
         return 0;
     // first vtable store, then reference count bump, then the final vtable
@@ -3994,9 +3926,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestMultiGoal_Co
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestMultiGoal() {
     SKD_FN(1408e90f0);
     FrameGuard guard = {0};  // src: GUESS (medium) scope guard local
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90ull, 0u, false);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation of 0x90 bytes
+    void* mem = MemoryManager::Instance().Allocate(0x90ull, 0u, false);  // src: GUESS (medium) MemoryManager::GetThreadScrapHeap allocation of 0x90 bytes
     Struct_1408e90f0_self* self = (Struct_1408e90f0_self*)mem;  // src: GUESS (medium) constructed object base
     guard.held = mem;
     if (mem) {
@@ -4030,9 +3960,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestMultiGoal_Co
 // Allocates and constructs a CombatPath object (0x70 bytes) via the MM allocator; returns it or null.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations() {
     SKD_FN(1408e9280);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e9280_path* path = (Struct_1408e9280_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)
+    Struct_1408e9280_path* path = (Struct_1408e9280_path*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
     if (path) {
         // vtable stores below mark the construction stages of the object
         path->unk00 = NiRefObject_vftable;
@@ -4077,10 +4005,7 @@ struct Struct_1408e9430_embed {
 // Allocates and constructs a CombatPathT<CombatPathRequestWeightedMultiGoal,...> object (0xA0 bytes); returns it or null.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs() {
     SKD_FN(1408e9430);
-    // one-time init of the memory manager guard
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    CombatPath* mem = (CombatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);  // src: GUESS (medium)
+    CombatPath* mem = (CombatPath*)MemoryManager::Instance().Allocate(0xA0, 0, false);  // src: GUESS (medium)
     Struct_1408e9430_embed* obj = (Struct_1408e9430_embed*)mem;  // src: GUESS (medium)
     if (mem) {
         *(void**)mem = NiRefObject_vftable;
@@ -4114,9 +4039,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestWeightedMult
 // sub_1408e95c0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestStraightPath() {
     SKD_FN(1408e95c0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e95c0_combatPath* combatPath = (Struct_1408e95c0_combatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium) raw allocation of the CombatPath object
+    Struct_1408e95c0_combatPath* combatPath = (Struct_1408e95c0_combatPath*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium) raw allocation of the CombatPath object
     if (!combatPath)
         return 0;
     // Each vtable store below is a constructor step; the final store sets the most-derived vtable.
@@ -4151,10 +4074,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestStraightPath
 // sub_1408e9770  name: BSTDerivedCreator<CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 __int64 BSTDerivedCreator::CreateImpl_CombatPathRequestRotatePath() {
     SKD_FN(1408e9770);
-    // one-time init of the memory manager before first allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e9770_combatObj* combatObj = (Struct_1408e9770_combatObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    Struct_1408e9770_combatObj* combatObj = (Struct_1408e9770_combatObj*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     if (!combatObj)
         return 0;
     // first slot holds a vtable pointer; it is overwritten again below
@@ -4188,9 +4108,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestRotatePath(u
 // sub_1408e9920  name: BSTDerivedCreator<CombatPathT<CombatPathRequestFlight,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestFlight_CombatPathDestinationLocation() {
     SKD_FN(1408e9920);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e9920_path* path = (Struct_1408e9920_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) CombatPath allocation
+    Struct_1408e9920_path* path = (Struct_1408e9920_path*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium) CombatPath allocation
     if (!path)
         return 0;
     path->unk00 = NiRefObject_vftable;
@@ -4225,10 +4143,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestFlight_Comba
 // sub_1408e9af0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestFlight_CombatPathDestinationRef() {
     SKD_FN(1408e9af0);
-    // one-time init of the memory manager heap
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e9af0_obj* obj = (Struct_1408e9af0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+    Struct_1408e9af0_obj* obj = (Struct_1408e9af0_obj*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return 0;
     // first vtable write: base NiRefObject
@@ -4268,9 +4183,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestFlight_Comba
 // sub_1408e9cd0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestOrbit() {
     SKD_FN(1408e9cd0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408e9cd0_path* path = (Struct_1408e9cd0_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+    Struct_1408e9cd0_path* path = (Struct_1408e9cd0_path*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
     if (!path)
         return 0;
     // vtable pointer is written several times; the last write is the final type
@@ -4306,10 +4219,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestOrbit(unsign
 // sub_1408e9ea0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestLanding() {
     SKD_FN(1408e9ea0);
-    // one-time init of the memory manager (MemoryManager::GetThreadScrapHeap = sub_140cde250)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatPath* combatPath = (CombatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)
+    CombatPath* combatPath = (CombatPath*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
     Struct_1408e9ea0_result* result = (Struct_1408e9ea0_result*)combatPath;  // src: GUESS (medium)
     if (!combatPath)
         return 0;
@@ -4345,10 +4255,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestLanding(unsi
 // sub_1408ea070  name: BSTDerivedCreator<CombatPathT<CombatPathRequestHover,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestHover() {
     SKD_FN(1408ea070);
-    // Lazy one-time init of the memory manager (state 2 means done).
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408ea070_path* path = (Struct_1408ea070_path*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_1408ea070_path* path = (Struct_1408ea070_path*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     PendingAlloc pending;  // src: GUESS (medium)
     pending.p = (char*)path;
     if (path) {
@@ -4383,10 +4290,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestHover(unsign
 CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestFlyingAttack() {
     SKD_FN(1408ea1f0);
     try {
-        // one-time init of the memory manager, guarded by the DAT_14369ac98 flag
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1408ea1f0_combatPath* combatPath = (Struct_1408ea1f0_combatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        Struct_1408ea1f0_combatPath* combatPath = (Struct_1408ea1f0_combatPath*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (combatPath) {
             combatPath->unk00 = NiRefObject_vftable;
             combatPath->unk08 = 0;
@@ -4418,9 +4322,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestFlyingAttack
 // sub_1408ec860  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_1408ec860() {
     SKD_FN(1408ec860);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1408ec860_combatPath* combatPath = (Struct_1408ec860_combatPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+    Struct_1408ec860_combatPath* combatPath = (Struct_1408ec860_combatPath*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
     if (!combatPath)
         return 0;
     // First vtable store; overwritten below after the counter bump.

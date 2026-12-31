@@ -119,10 +119,7 @@ static_assert(sizeof(Struct_1402297b0_target) == 0x20, "Struct_1402297b0_target 
 }
 extern "C" float InventoryEntryData_GetMaxHealthPercent(InventoryEntryData*);  // 1402287c0
 extern "C" void ExtraDataList_InitLoadGame(void* self, Struct_140178f70* obj);
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool ExtraDataList_CompareListForContainer(void* a, void* b, char c);  // 14015ad80
 extern "C" short ExtraDataList_GetCount_648f0(void* o);  // 1401648f0
 extern "C" void ExtraDataList_SetCount(void* o, unsigned int sz);  // 140160760
@@ -160,8 +157,6 @@ struct Struct_140229260_item {
     unsigned int lock;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140229260_item) == 0x1C, "Struct_140229260_item layout");
-}
-namespace {
 }
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned int idx);  // 1401573e0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
@@ -216,9 +211,7 @@ extern "C" char desc_1420dc328[];
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct ExtraListMM {
@@ -399,10 +392,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
     void** curData = nullptr;  // src: GUESS (low)
     ExtraDataList* match = nullptr;  // src: GUESS (medium)
     if (head == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        node = (Struct_140228290*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        node = (Struct_140228290*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         head = (Struct_140228290*)created;
         if (node != nullptr) {
             node->item = nullptr;
@@ -469,10 +459,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
     }
     head = owner->extraLists;
     if (head->item != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        node = (Struct_140228290*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        node = (Struct_140228290*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (node != nullptr) {
             node->item = head->item;
             node->next = nullptr;
@@ -547,9 +534,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
         node = (Struct_14022a010_newHead*)entry->next;
         if (node)
             goto LABEL_31;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        node = (Struct_14022a010_newHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        node = (Struct_14022a010_newHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (node) {
             node->item = 0;
             node->next = 0;
@@ -568,9 +553,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
                 node = (Struct_14022a010_newHead*)node->next;
             } while (node);
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        block = (BaseExtraList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        block = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         if (block)
             handle = (long long)ExtraDataList_ctor(block);
         else
@@ -579,9 +562,7 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
         head = (Struct_14022a010_newHead*)entry->next;
         if (handle) {
             if (head->item) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                 newHead = (Struct_14022a010_newHead*)newNode;
                 if (newNode) {
                     *newNode = head->item;

@@ -18,8 +18,6 @@ extern "C" int* BSTSmallSharedArray_assign(void* dst, void* src);  // 1414c7d60
 extern "C" long long BSScript_Variable_CopyFrom(void* dst, void* a2, void* srcValue, void* srcTag);  // 1414c9a20
 extern "C" void BSTScatterTable_Resize_cc250(void* self);  // 1414cc250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -28,9 +26,7 @@ struct Rec {
         BSScript_Object_Dtor(this);
     }
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

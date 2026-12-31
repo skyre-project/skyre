@@ -30,11 +30,8 @@ struct Struct_1415ea1c0_tag {
 static_assert(sizeof(Struct_1415ea1c0_tag) == 0x48, "Struct_1415ea1c0_tag layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_1415e7590(uint64_t* self, uint64_t value);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_141b59a38[];
 extern "C" void* vtbl_141b5adc8[];
@@ -58,10 +55,7 @@ struct StyleData {
     uint32_t f30;
 
     static void* operator new(size_t s) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };

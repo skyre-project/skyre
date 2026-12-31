@@ -22,8 +22,6 @@ struct Opaque_140a47cb0_t;
 struct VObj;
 struct Obj;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" ProcessLists* DAT_14219e570;
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -34,7 +32,6 @@ struct NiNode;
 struct TESForm;
 extern "C" char DAT_1419ab868[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
@@ -55,9 +52,7 @@ extern "C" void sub_140a47cb0(BSScript__Internal__VirtualMachine* vm /* src: GUE
     unsigned char ok;  // src: GUESS (medium) result of the effect's init virtual call
     Actor* p;  // src: GUESS (low) form path if sourceRef looks like a form tag [retyped p -> Actor: GUESS (confidence: medium), read off the code]
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    effectMem = (BSTerrainEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);
+    effectMem = (BSTerrainEffect*)MemoryManager::Instance().Allocate(0xb8, 0, false);
     attachedRef = nullptr;
     if (effectMem)
         effect = (BSTerrainEffect*)effectMem->Construct();

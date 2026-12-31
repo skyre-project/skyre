@@ -34,8 +34,6 @@ struct Ctx;
 
 extern "C" char* DAT_1431df300;
 extern "C" char* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1421a05d0;
 extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_14219e570;
@@ -61,7 +59,6 @@ extern "C" void AIProcess_SetMiddleHigh_PickPocketed(char* a, unsigned char b); 
 extern "C" void ProcessLists_AddtoGlobalCrimeList(char* self, char* obj);  // 140781c50
 extern "C" unsigned* Crime_ctor_b6d60(unsigned* self, unsigned id, unsigned* p3, unsigned* p4, TESObjectWEAP* p5, unsigned p6, void* p7);  // 1407b6d60
 extern "C" void Crime_AddtoActorKnowList(char* self, unsigned* v);  // 1407b7210
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(char* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -118,10 +115,7 @@ struct Crime {
     char data[0x78];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };

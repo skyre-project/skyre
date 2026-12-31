@@ -278,8 +278,6 @@ extern "C" float* NiPlane_ctor_f74a0(float* out, const float* normal, const floa
 extern "C" char* BSShaderAccumulator_ctor(void* mem, unsigned type);  // 14151dea0
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1434869a8[];
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_1433362d4[];
@@ -318,10 +316,6 @@ __forceinline float r_floor(float x) {
 }
 __forceinline float r_sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
 
-__forceinline void mm_init() {
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-}
 
 // NiPointer<T> assignment (refcount at +8, DeleteThis = vtable slot 1).
 __forceinline void assign_ref(char** slot, char* nv) {
@@ -575,8 +569,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     NiAVObject_Update(this->fullFrustumCamera, upd1);
 
     // ---- project the corners into the light camera, hull them, build the light's plane set
-    mm_init();
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager::Instance(), 0);
     Opaque_14157f080_pts1* pts1 = (Opaque_14157f080_pts1*)heap->Allocate(0x40, 8);
     unsigned idx = ((Struct_14157f080_F*)F)->farthestCorner;  // retail reads its slot uninitialised on the first pass
     {
@@ -664,8 +657,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera == 0) {
                 unsigned savedTag = tls_memContext;
                 tls_memContext = 0x1d;
-                mm_init();
-                void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);
+                void* mem = MemoryManager::Instance().Allocate(0x188, 0, false);
                 char* c = mem ? NiCamera_ctor(mem) : 0;
                 assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera, c);
                 tls_memContext = savedTag;
@@ -764,8 +756,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             NiAVObject_Update((NiAVObject*)(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->camera), upd2);
 
             // project the cascade corners into the cascade camera
-            mm_init();
-            ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+            ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager::Instance(), 0);
             FR(void*, RB(-0x80)) = heap2;
             Opaque_14157f080_pts2* pts2 = (Opaque_14157f080_pts2*)heap2->Allocate(0x40, 8);
             float minX = 3.402823466e+38f, minY = 3.402823466e+38f, minZ = 3.402823466e+38f;
@@ -882,8 +873,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->accumulator == 0) {
                 unsigned savedTag = tls_memContext;
                 tls_memContext = 0x1d;
-                mm_init();
-                void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);
+                void* mem = MemoryManager::Instance().Allocate(0x180, 0, false);
                 BSShaderAccumulator* acc = (BSShaderAccumulator*)(mem ? BSShaderAccumulator_ctor(mem, 0x63) : 0);
                 assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->accumulator, (char*)acc);
                 *(unsigned*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->accumulator))->renderMode = 0xe;

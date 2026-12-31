@@ -54,8 +54,6 @@ extern "C" char DAT_14209a4d8[];
 extern "C" char DAT_14209a3a0[];
 extern "C" char DAT_14209a384[];
 extern "C" char DAT_14209a388[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_a2fd0(char* entry /* src: GUESS (low) */, char* sub /* src: GUESS (low) */);
 extern "C" void EmptyFunction_a2f70(char* entry /* src: GUESS (low) */, char* sub /* src: GUESS (low) */);
 extern "C" void EmptyFunction_a2f80(char* entry /* src: GUESS (low) */, char* sub /* src: GUESS (low) */);
@@ -84,9 +82,7 @@ inline void FreeTable(char* ptrSlot /* src: GUESS (medium) */, char* cntSlot /* 
             } while (remaining);
             table = *(char**)ptrSlot;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(table, false);
+        MemoryManager::Instance().Deallocate(table, false);
         *(char**)ptrSlot = 0;
     }
 }

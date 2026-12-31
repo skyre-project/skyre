@@ -73,13 +73,10 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
@@ -104,9 +101,7 @@ extern "C" char* sub_140a78430(Struct_140a78430_self* self /* src: GUESS (high) 
     if (!source->count)
         return (char*)self;
     do {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a78430_newElem* newElem = (Struct_140a78430_newElem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        Struct_140a78430_newElem* newElem = (Struct_140a78430_newElem*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (newElem) {
             Struct_140a78430_srcElem* srcElem = (Struct_140a78430_srcElem*)((char**)source->entries)[srcIdx];  // src: GUESS (medium)
             BSFixedString_ctor_b1040(newElem, srcElem);

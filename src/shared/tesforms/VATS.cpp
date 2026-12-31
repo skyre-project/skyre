@@ -869,12 +869,10 @@ L5:
         BSTimer_SetGlobalTimeMultiplier(g_appTimer, kFloat_1_copy10, false);
     }
 L9:
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
     // Allocate and initialise the 0xB8-byte record.
     {
-        void* mem = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xb8ULL, 0, false);  // src: GUESS (medium) (raw allocation from the memory manager)
+        void* mem = MemoryManager::Instance().Allocate(0xb8ULL, 0, false);  // src: GUESS (medium) (raw allocation from the memory manager)
         if (mem) {
             record = (Struct_1408066d0_record*)mem;
             record->hPlayer = 0;

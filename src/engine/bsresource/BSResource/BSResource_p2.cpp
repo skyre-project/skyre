@@ -1289,9 +1289,7 @@ struct Node {
     uint64_t f28;  // src: GUESS (low)
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     __forceinline Node(const uint32_t* key)
@@ -3360,10 +3358,8 @@ void BSResource::ClearEntryArray_14063c720(void* self__p) {
             entries = (Struct_14063c720_entries*)self->entries;
         }
         // MM singleton init-once guard before deallocating the array
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(unsigned long long*)&self->entryCount = 0;
         self->entries = 0;
         self->unk0C = 0;

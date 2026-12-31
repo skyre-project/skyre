@@ -39,8 +39,6 @@ struct Struct_140cd41d0_node {
 };
 static_assert(sizeof(Struct_140cd41d0_node) == 0x10, "Struct_140cd41d0_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Unlinks a node from a doubly linked list, frees it, and writes the successor to *outNext.
 extern "C" void* sub_140cd41d0(void* a1 /* src: GUESS (low) unused */,
@@ -53,9 +51,7 @@ extern "C" void* sub_140cd41d0(void* a1 /* src: GUESS (low) unused */,
     next->prev = node->prev;  // next->prev = prev
     node->prev = 0;
     node->next = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+    MemoryManager::Instance().Deallocate(node, false);
     outNext->next = next;
     return outNext;  // src: GUESS (low)
 }

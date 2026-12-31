@@ -44,7 +44,6 @@ struct ImageSpaceShaderParam;
 struct MemoryManager;
 struct Opaque_1402482b0_storage;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSCullingProcess* BSCullingProcess_ctor(BSCullingProcess* p, long long flags);  // 140fed6e0
 extern "C" BSShaderAccumulator* BSShaderAccumulator_ctor(BSShaderAccumulator* p, unsigned long long param_2, unsigned long long param_3, unsigned long long param_4);  // 14151dea0
 extern "C" ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(ImageSpaceShaderParam* self);  // 14152ae10
@@ -53,8 +52,6 @@ extern "C" void* LocalMapCamera_Ctor(void* self);  // 140247d20
 
 extern "C" void dtor_1402482b0(void*);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
@@ -65,14 +62,10 @@ struct RefObj {
     char pad[0x180 - 0x10];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     // initArg is forwarded unchanged to the base initializer
@@ -158,18 +151,12 @@ struct FullObj : SubBase {
             // Swap the allocation tag while the old buffers are freed and replaced
             TagScope scope(0x21);
             void* p1 = self->unk30300;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p1, false);
+            MemoryManager::Instance().Deallocate(p1, false);
 
             void* p2 = self->unk30310;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p2, false);
+            MemoryManager::Instance().Deallocate(p2, false);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            self->unk30310 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+            self->unk30310 = MemoryManager::Instance().Allocate(0x10, 0, false);
             self->unk30318 = 1;
         }
     }

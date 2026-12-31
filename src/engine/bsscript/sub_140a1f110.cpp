@@ -12,7 +12,6 @@ struct Opaque_140a1f110_reserved;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* PathConcat(void* obj, const char* name, const char* path, int zero, int flags, unsigned size);  // 140ff9ac0
 extern "C" char BSLog_WriteEntry(void* log, const char* text, unsigned char zero);  // 140ffa1a0
 extern "C" long long SkyrimScript_AliasDumpFunctor_call(void* obj, void* args);  // 140a213a0
@@ -20,8 +19,6 @@ extern "C" long long SkyrimScript_AliasDumpFunctor_call(void* obj, void* args); 
 extern "C" volatile long DAT_143259e28;
 extern "C" volatile long DAT_143259e2c;
 extern "C" void* DAT_143259e30;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" DWORD sub_140a1f110(char* log /* src: GUESS (medium) */, unsigned int logFlags /* src: GUESS (low) */, Opaque_140a1f110_reserved* reserved /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (high) */) {
     DWORD tid;  // src: GUESS (high)
@@ -62,9 +59,7 @@ extern "C" DWORD sub_140a1f110(char* log /* src: GUESS (medium) */, unsigned int
     }
     if (!g_pScriptLog) {
         // Lazily create the AliasDump log on first use.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        frame[3] = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58ULL, 0u, false);
+        frame[3] = MemoryManager::Instance().Allocate(0x58ULL, 0u, false);
         if (frame[3])
             g_pScriptLog = PathConcat(frame[3], "AliasDump", "Logs/Script/AliasDump", 0, 4, 0x800);
         else

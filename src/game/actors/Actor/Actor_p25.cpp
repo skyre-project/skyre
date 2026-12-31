@@ -322,10 +322,7 @@ struct TESActionData_140678560 : BGSActionData_140678560 {
 struct ProcessObj {
     char data[0x140];
     static void* operator new(size_t sz) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ProcessObj() {
@@ -787,8 +784,6 @@ struct TagScope_1406816a0 {
     TagScope_1406816a0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
     ~TagScope_1406816a0() { *slot = old; }
 };
-}
-namespace {
 }
 namespace {
 // Struct_140687450_HasDisabledBit9_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1914,8 +1909,6 @@ struct SumHostileEffectsFunctor {
     char* a2;
 };
 
-}
-namespace {
 }
 namespace {
 // Struct_1406d95d0_dobj: the part of an object this function uses; src: SHAPE (a view, class not known)

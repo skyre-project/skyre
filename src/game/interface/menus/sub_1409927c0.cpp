@@ -37,9 +37,6 @@ static_assert(sizeof(Struct_1409927c0_node) == 0x18, "Struct_1409927c0_node layo
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" int sub_1409927c0(Struct_140992a70* list /* src: GUESS (medium) */, Struct_140992640* value /* src: GUESS (medium) */) {
     Struct_1409927c0_guardPtr* guard;  // src: GUESS (medium) (BSAutoLock object, lock is list+0)
@@ -48,8 +45,7 @@ extern "C" int sub_1409927c0(Struct_140992a70* list /* src: GUESS (medium) */, S
     void** head = (void**)&list->head;  // src: GUESS (high) (list head at +0x8 per header comment)
     int status;  // src: GUESS (medium) (return value)
     if (*head) goto L6;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (Struct_1409927c0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    node = (Struct_1409927c0_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);
     *head = node;
     if (!node) goto done;
     node->next = node;
@@ -57,8 +53,7 @@ extern "C" int sub_1409927c0(Struct_140992a70* list /* src: GUESS (medium) */, S
     node = (Struct_1409927c0_node*)*head;
     if (!node) goto done;
 L6:
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (Struct_1409927c0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    node = (Struct_1409927c0_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);
     if (node) {
         node->item = value;
         node->next = *head;

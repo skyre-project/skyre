@@ -113,11 +113,8 @@ struct Struct_140608470_record {
 static_assert(sizeof(Struct_140608470_record) == 0x18, "Struct_140608470_record layout");
 }
 struct IAllocatorFunctor;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_1417e16e8[];
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 
@@ -211,10 +208,7 @@ void InstalledContent::AddRecord(const char* name /* src: GUESS (medium) */, con
     Struct_140608470_record* record;  // src: GUESS (medium)
     void* allocArgs[2];  // src: GUESS (low)
     char recCopy[80];  // src: GUESS (medium)
-    // one-time init of the memory manager, guarded by the DAT_14369ac98 state word
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record = (Struct_140608470_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+    record = (Struct_140608470_record*)MemoryManager::Instance().Allocate(0x38, 0, 0);
     if (record) {
         allocArgs[0] = BSPlatform_ContentId_ContentId_Copy(recCopy, src);
         BSFixedString_ctor_b0f90(record, name);

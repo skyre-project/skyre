@@ -18,19 +18,14 @@ static_assert(sizeof(Struct_14158f9d0_desc) == 0x28, "Struct_14158f9d0_desc layo
 }
 typedef unsigned long long u64;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_14331d7c0;
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
 extern "C" u64 sub_14158f9d0(Struct_14158f9d0_desc* desc /* src: GUESS (low) */) {
     if (!*(unsigned int*)desc)
         return 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) scratch heap singleton
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (high) scratch heap singleton
     u64* posBuf = heap->Allocate(12ULL * *(unsigned int*)desc, 8);  // src: GUESS (medium) 12-byte entries copied from desc+8
     u64* normBuf = heap->Allocate(16ULL * *(unsigned int*)desc, 8);  // src: GUESS (low) 16-byte entries copied from desc+0x10
     u64 idxBuf = (u64)heap->Allocate(2ULL * (unsigned)(2 * *(unsigned int*)desc - 2), 8);  // src: GUESS (medium) 16-bit index pairs

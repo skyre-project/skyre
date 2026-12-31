@@ -23,8 +23,6 @@ static_assert(sizeof(Struct_14039b000_self) == 0x20, "Struct_14039b000_self layo
 
 extern "C" void TESQuestTarget_dtor(void* p);  // 1403e2a50
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium) */) {
     Opaque_14039b000_entryArray* entryArray = (Opaque_14039b000_entryArray*)self->entryArray;  // src: GUESS (medium)
@@ -43,9 +41,7 @@ extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium)
             } while (index < self->entryCount);
         }
         // Lazily initialise the memory manager's one-time slot before freeing.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
+        MemoryManager::Instance().Deallocate(entryArray, false);
         self->entryArray = 0;
         self->entryCount = 0;
     }

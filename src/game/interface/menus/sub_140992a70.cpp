@@ -30,8 +30,6 @@ static_assert(sizeof(Struct_140992a70_node) == 0x18, "Struct_140992a70_node layo
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct LockGuard {
@@ -70,9 +68,7 @@ extern "C" UIMessageQueueNode* sub_140992a70(Struct_140992a70* messageQueue /* s
         next->prev = prev;
         node->prev = 0;
         node->next = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
     }
     return payload;  // src: GUESS (low)
 }

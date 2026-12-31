@@ -48,8 +48,6 @@ struct Struct_14158a0b0_self {
 static_assert(sizeof(Struct_14158a0b0_self) == 0x28, "Struct_14158a0b0_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 
 extern "C" void EmptyFunction_8a200();  // 14158a200
 
@@ -73,10 +71,8 @@ extern "C" void sub_14158a0b0(Struct_14158a0b0_self* arg /* src: GUESS (low) */)
                 slot = (Struct_14158a0b0_slot*)self->nullPtr;
             }
             // lazily initialise the memory manager once
-            if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
             // free the entry buffer through MemoryManager::Deallocate
-            MemoryManager_Instance_cbuffer.Deallocate(slot, 0);
+            MemoryManager::Instance().Deallocate(slot, 0);
             *(uint64_t*)&self->count = 0;
             self->nullPtr = nullPtr;
             self->unk0C = 0;

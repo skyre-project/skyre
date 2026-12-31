@@ -27,8 +27,6 @@ struct Struct_1403a2920_elements {
 };
 static_assert(sizeof(Struct_1403a2920_elements) == 0x20, "Struct_1403a2920_elements layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_a2f70(void*, void*) throw(...);  // 1403a2f70
 namespace {
 struct Entry1403a2920 {
@@ -58,9 +56,7 @@ struct Table1403a2920 {
             }
             if (releaseStorage) {
                 Entry1403a2920* storage = entries;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+                MemoryManager::Instance().Deallocate(storage, false);
                 capacity = 0;
                 freeCount = 0;
                 entries = 0;

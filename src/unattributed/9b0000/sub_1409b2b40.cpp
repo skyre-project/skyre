@@ -69,8 +69,6 @@ static_assert(sizeof(Struct_1409b2b40_old2) == 0x18, "Struct_1409b2b40_old2 layo
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bc9f8[];
 extern "C" char DAT_1420bc9fc[];
 
@@ -82,7 +80,6 @@ extern "C" void ClearSharedEntryArray(char* arr);  // 1409b7100
 extern "C" void ReleaseEntryArray_b7200(char* self);  // 1409b7200
 extern "C" unsigned char BSTHashMapBase_GetAt_b7860(char* self, unsigned* key, long** outRef);  // 1409b7860
 extern "C" unsigned char BSTHashMap_Lookup_b7930(char* map, unsigned* key, volatile signed __int32** outRef);  // 1409b7930
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
@@ -127,10 +124,7 @@ struct LeafNode {
     LeafItem item2;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);
@@ -151,10 +145,7 @@ struct SubNode2 {
     uint64_t f30;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);
@@ -180,10 +171,7 @@ struct SubNode1 {
     uint64_t f30;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);

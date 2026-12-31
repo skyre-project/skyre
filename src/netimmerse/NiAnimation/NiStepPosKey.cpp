@@ -12,9 +12,6 @@
 #include "global_names.h"  // global names
 extern "C" void NiPosKey_SaveBinary(long long, long long);
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void sub_140f93560(void* p);
 extern "C" void EmptyFunction_93570(void* p);
@@ -25,9 +22,7 @@ struct Elem {
     Elem() { sub_140f93560(this); }  // retail element ctor
     ~Elem() { EmptyFunction_93570(this); }  // retail element dtor
     static void* operator new[](size_t n) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 };
 
@@ -97,9 +92,7 @@ char NiStepPosKey::Insert(float head /* src: GUESS (medium) */, s64* arrayRef /*
     if (hi) bytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
     u64 allocSize = bytes + 8;  // src: GUESS (medium)
     if (allocSize < bytes) allocSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140f932b0_raw* raw = (Struct_140f932b0_raw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    Struct_140f932b0_raw* raw = (Struct_140f932b0_raw*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     char* newData;  // src: GUESS (medium)
     if (raw) {
         raw->countQ = newCountQ;

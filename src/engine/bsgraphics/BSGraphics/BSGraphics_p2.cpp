@@ -410,7 +410,6 @@ struct Struct_1410187b0_obj {
 static_assert(sizeof(Struct_1410187b0_obj) == 0x140, "Struct_1410187b0_obj layout");
 }
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void NiBound_ComputeFromData(void* out, int n, void* p);  // 140efe640
 extern "C" void* BSGraphics_Renderer_CreateDynamicLineShape(void* self, void* a2, int a3, unsigned long long a4, int a5, long long a6, int a7);  // 14100d270
 extern "C" unsigned long BSDynamicLines_Unlock(BSDynamicLines* self);  // 141571490
@@ -423,9 +422,7 @@ struct Obj178 {
     char pad[0x178];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -516,8 +513,7 @@ __forceinline void SetFirst(Parameters* list, ImageSpaceShaderParam* parameter) 
 __forceinline void SetUp(FlareEffect* flare) {
     ImageSpaceEffect_SetEffectCount((char*)flare, 2);
     NiTArray_SetSize((PtrArr16*)&flare->effectTextures, 3);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void* const memory = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+    void* const memory = MemoryManager::Instance().Allocate(0x80, 0, false);
     ImageSpaceShaderParam* const parameter = memory ? (ImageSpaceShaderParam*)ImageSpaceShaderParam_ctor((char*)memory) : nullptr;
     VisibilityEffect* const visibility = Visibility();
     parameter->AllocateConstantGroups(visibility->vertexConstants - 1, visibility->pixelConstants);
@@ -1171,23 +1167,17 @@ void* BSGraphics::CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: G
     unsigned int bufBytes = (unsigned int)count * ((4u * (unsigned char)stride) & 0x3Cu);  // src: GUESS (medium)
     unsigned long long count64 = dataCount;  // src: GUESS (medium)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14100b530_record* record = (Struct_14100b530_record*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    Struct_14100b530_record* record = (Struct_14100b530_record*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     record->stride = stride;
     record->refCount = 1;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record->vertexData = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufBytes, 0, false);  // src: GUESS (low)
+    record->vertexData = MemoryManager::Instance().Allocate(bufBytes, 0, false);  // src: GUESS (low)
 
     u64 hi;  // src: GUESS (low)
     unsigned long long lo = _umul128(2, count64, &hi);  // src: GUESS (low)
     u64 idxBytes = hi ? ~0ULL : lo;  // src: GUESS (medium)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record->indexData = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, idxBytes, 0, false);  // src: GUESS (low)
+    record->indexData = MemoryManager::Instance().Allocate(idxBytes, 0, false);  // src: GUESS (low)
 
     NiBinaryStream* ioObj = stream->iStr;  // src: GUESS (medium)
     dataCount = 1;
@@ -1228,23 +1218,17 @@ BSGraphicsBufferPairRecord* BSGraphics::CreateVertexIndexBuffers(void* owner__p,
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_14100b770 tag((int*)&tlsBlock->memContext, 0x1F);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSGraphicsBufferPairRecord* record = (BSGraphicsBufferPairRecord*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    BSGraphicsBufferPairRecord* record = (BSGraphicsBufferPairRecord*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     *(long long*)&record->indexBuffer = userData;
     record->vertexCount = 1;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record->bufferHandle = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, vertexBytes, 0, false);  // src: GUESS (low)
+    record->bufferHandle = MemoryManager::Instance().Allocate(vertexBytes, 0, false);  // src: GUESS (low)
 
     u64 mulHi;  // src: GUESS (low)
     unsigned long long mulLo = _umul128(2, indexCount, &mulHi);  // src: GUESS (low)
     u64 bufBytes = mulHi ? ~0ULL : mulLo;  // src: GUESS (low)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record->gpuData = ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufBytes, 0, false);  // src: GUESS (low)
+    record->gpuData = MemoryManager::Instance().Allocate(bufBytes, 0, false);  // src: GUESS (low)
 
     crt_memcpy_s_0c240(record->bufferHandle, vertexBytes, vertexSrc, vertexBytes);  // src: GUESS (low)
     crt_memcpy_s_0c240(record->gpuData, 2ULL * indexCount, indexSrc, 2ULL * indexCount);  // src: GUESS (low)
@@ -1386,9 +1370,7 @@ long long BSGraphics::CreateRenderTarget(char* rtTable /* src: GUESS (medium) */
 // static
 void* BSGraphics::CreateVertexBuffer(unsigned int flags /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, long long srcData /* src: GUESS (low) */, unsigned int vertexCount /* src: GUESS (medium) */, float* verts /* src: GUESS (medium) */, long long firstTexCoords /* src: GUESS (medium) */, long long secondTexCoords /* src: GUESS (medium) */, long long norm /* src: GUESS (medium) */, long long tang /* src: GUESS (medium) */, long long bitangent /* src: GUESS (medium) */, long long clr /* src: GUESS (medium) */, long long weights /* src: GUESS (medium) */, long long boneIdx /* src: GUESS (medium) */, long long a14, long long a15, long long a16) {
     SKD_FN(1410187b0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
 
     unsigned int size = 0;  // src: GUESS (medium)
     float* pVerts = verts;  // src: GUESS (medium)

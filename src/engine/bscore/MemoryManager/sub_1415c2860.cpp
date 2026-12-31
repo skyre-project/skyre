@@ -17,11 +17,8 @@ struct Func;
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void ReleaseRecordBlockRange(void* first, void* last);  // 140117ce0
 extern "C" void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void* cb, void* key, void* src, void* prio);  // 14012af60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" __int64 sub_1415c2640(__int64 a1, __int64*** srcVecRef);
 extern "C" char DAT_141b58078[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369ad70;
 extern "C" void* DAT_14369ad78;
 extern "C" void* DAT_14369ad88;
@@ -78,9 +75,7 @@ extern "C" long long sub_1415c2860() {
     slotBase = funcSlots;
     prio = 2;
     eventId = 0xB;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = (Opaque_1415c2860_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    allocated = (Opaque_1415c2860_allocated*)MemoryManager::Instance().Allocate(0x58, 0, false);
     if (allocated) {
         result = (long long)MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(allocated, &eventId, funcSlots, &prio);
         newNode = (char*)result;

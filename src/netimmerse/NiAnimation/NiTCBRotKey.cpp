@@ -31,9 +31,6 @@ struct Struct_140f95cd0_records {
 };
 static_assert(sizeof(Struct_140f95cd0_records) == 0x20, "Struct_140f95cd0_records layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiRotKey_LoadBinary(void* a, void* b);  // 140f6f530
 extern "C" void NiTCBRotKey_ctor(void* p);  // 140f96cb0
@@ -55,8 +52,7 @@ struct T {
     T() { NiTCBRotKey_ctor(this); }
     ~T() {}
     static void* operator new[](size_t n) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete[](void*) noexcept {}
 };
@@ -145,8 +141,7 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
     unsigned long long recordBytes = hi ? ~0ULL : lo;  // src: GUESS (medium) (saturated byte size)
     unsigned long long allocSize = recordBytes + 8;  // src: GUESS (medium) (adds count header)
     if (allocSize < recordBytes) allocSize = ~0ULL;  // saturate on overflow
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f95cd0_block* block = (Struct_140f95cd0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) (raw allocation)
+    Struct_140f95cd0_block* block = (Struct_140f95cd0_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) (raw allocation)
     Struct_140f95cd0_records* records;  // src: GUESS (medium) (first record past the count header)
     if (block) {
         block->count = count;
@@ -277,9 +272,7 @@ char NiTCBRotKey::Insert(float key /* src: GUESS (medium) */, s64* arrayPtr /* s
     if (allocSize < bytes)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;
 
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140f96220_block* block = (Struct_140f96220_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw allocation
+    Struct_140f96220_block* block = (Struct_140f96220_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw allocation
     char* data;  // src: GUESS (medium) element region after header
     if (block) {
         block->count = newCount;

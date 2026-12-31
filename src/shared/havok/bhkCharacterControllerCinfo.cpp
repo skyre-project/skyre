@@ -145,8 +145,6 @@ extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 extern "C" char DAT_1420bce08[];
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1433376f0[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -199,9 +197,6 @@ struct Frame {
     __m128 aabb[2];  // +0x100 (16-aligned)
 };
 
-inline void ensureMM() {
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-}
 
 inline void slotAssign(char** slot /* src: GUESS (high) */, char* nv /* src: GUESS (high) */) {
     char* old = *slot;  // src: GUESS (high)
@@ -546,8 +541,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 f.bSize = 0;
                 f.bCap = 0x80000000u;
 
-                ensureMM();
-                bhkCapsuleShape* capsuleTop = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                bhkCapsuleShape* capsuleTop = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low) capsule alloc
                 bhkShape* topCapsule = capsuleTop ? capsuleTop->Construct_141088a70(f.A, f.B, mn) : 0;  // src: GUESS (low) capsule 1
                 float shiftedY = f.A[1] + -8.0f;  // src: GUESS (low)
                 f.A[1] = shiftedY;
@@ -557,8 +551,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 f.A[2] = topCapOffset;
                 float bottomCapOffset = d - 1.0f;  // src: GUESS (low)
                 f.C[2] = bottomCapOffset;
-                ensureMM();
-                bhkCapsuleShape* midCapsule = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                bhkCapsuleShape* midCapsule = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low) capsule alloc
                 bhkShape* midShape = midCapsule ? midCapsule->Construct_141088a70(f.A, f.C, d) : 0;  // src: GUESS (low) capsule 2
                 float b1v = f.B[1] + 8.0f;  // src: GUESS (low)
                 f.B[1] = b1v;
@@ -566,8 +559,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 f.D[1] = b1v;
                 f.B[2] = topCapOffset;
                 f.D[2] = bottomCapOffset;
-                ensureMM();
-                bhkCapsuleShape* lowCapsule = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                bhkCapsuleShape* lowCapsule = (bhkCapsuleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low) capsule alloc
                 bhkShape* lowShape = lowCapsule ? lowCapsule->Construct_141088a70(f.B, f.D, d) : 0;  // src: GUESS (low) capsule 3
 
                 pushPtr(f, (char*)topCapsule->referencedObject);
@@ -578,8 +570,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 pushZero(f);
 
                 self->index = 0;
-                ensureMM();
-                bhkListShape* listShapeObj = (bhkListShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) list shape alloc
+                bhkListShape* listShapeObj = (bhkListShape*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) list shape alloc
                 bhkRefObject* lst = listShapeObj ? listShapeObj->Construct(&f.tH) : 0;  // src: GUESS (medium) list shape
                 int listSlot = self->niShape ? 0 : self->index;  // src: GUESS (low) slot index
                 slotAssign(&slots[listSlot], (char*)lst);
@@ -615,16 +606,14 @@ unsigned bhkCharacterControllerCinfo::Init() {
             self->offsetZ = hh + self->offsetZ;
             if (*(unsigned char*)&self->flags & 1) {
                 self->index = 0;
-                ensureMM();
-                void* m = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                void* m = MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low) capsule alloc
                 char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, radiusHalf) : 0;  // src: GUESS (low) capsule
                 int i = 0;  // src: GUESS (low) slot index
                 if (!self->niShape) i = self->index;
                 char* w = sub_141069be0(ref, c, &self->offsetX);  // src: GUESS (low) wrapped shape
                 slotAssign(&slots[i], w);
             } else {
-                ensureMM();
-                void* m = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
+                void* m = MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low) capsule alloc
                 char* c = m ? (char*)((bhkCapsuleShape*)m)->Construct_141088a70(f.A, f.B, radiusHalf) : 0;  // src: GUESS (low) capsule
                 char* w = sub_141069be0(ref, c, &self->offsetX);  // src: GUESS (low) wrapped shape
                 slotAssign(&slots[0], w);

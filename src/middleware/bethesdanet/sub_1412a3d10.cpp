@@ -7,7 +7,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
 extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** authOut);  // 1412a6b80
@@ -22,8 +21,6 @@ extern "C" void* vtbl_141ad4928;
 extern "C" void* vtbl_141ad7d80;
 extern "C" void* vtbl_141ad8860;
 extern "C" void* DAT_1433516e0;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -123,10 +120,7 @@ struct AuthContinuation {
     char data[0x88];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

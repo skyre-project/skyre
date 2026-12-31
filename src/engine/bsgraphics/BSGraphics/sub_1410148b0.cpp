@@ -34,8 +34,6 @@ struct Struct_1410148b0_self {
 static_assert(sizeof(Struct_1410148b0_self) == 0x28, "Struct_1410148b0_self layout");
 }
 extern "C" void EmptyFunction_14bf0(void*, void*);  // 141014bf0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 struct ScatterEntry18 { unsigned long long key; unsigned long long value; ScatterEntry18* next; };
 template <class Visit>
@@ -52,9 +50,7 @@ __forceinline void ClearScatterBody18(clib::BSTScatterTableBody* self, Visit vis
         }
         if (releaseStorage) {
             void* storage = self->entries;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             self->capacity = 0;
             self->free = 0;
             self->entries = 0;

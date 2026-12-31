@@ -29,10 +29,7 @@ extern "C" char vtbl_14199d050[];  // NativeFunction1<BGSSoundCategory,void,floa
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" unsigned DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void Papyrus_SoundCategory_Pause(BSScript__Internal__VirtualMachine* a1, Opaque_140a1e4a0_unusedArg* a2, BGSSoundCategory* category);
 extern "C" long long Papyrus_SoundCategory_UnPause(BSScript__Internal__VirtualMachine* a1, long long a2, BGSSoundCategory* a3);  // 140a1e4e0
 extern "C" void Papyrus_SoundCategory_Mute(BSScript__Internal__VirtualMachine* a1, __int64 a2, BGSSoundCategory* a3);  // 140a1e520
@@ -55,8 +52,7 @@ __forceinline unsigned long long Var(unsigned ty /* src: GUESS (medium) */) {
 struct NF {
     char d[0x58];  // src: GUESS (medium) (raw object storage)
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p /* src: GUESS (high) */, size_t) noexcept { operator_delete_sized(p, 0x58); }
     // no-parameter native

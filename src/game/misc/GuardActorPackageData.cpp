@@ -64,11 +64,8 @@ struct RefRel {
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char* PackageTarget_ctor(char* a);  // 1404a5820
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void PackageTarget_LoadGame(char* self, BGSLoadGameBuffer* s);  // 1404a64c0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420df628[];
 extern "C" char DAT_1420db9f8[];
 namespace {
@@ -166,9 +163,7 @@ void* GuardActorPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (m
     stream->LoadDataEndian(((Struct_1407bbbf0_this*)this)->unk30, 1u);
     stream->LoadDataEndian(&bspecificSuspicions, 1u);
     if (bspecificSuspicions) {  // sub-object is only built when the record's flag byte is set
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1407bbd60_allocated* allocated = (Opaque_1407bbd60_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        Opaque_1407bbd60_allocated* allocated = (Opaque_1407bbd60_allocated*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         keyOrAddr = (unsigned)(uintptr_t)allocated;
         if (allocated)
             subObject = PackageTarget_ctor((char*)allocated);
@@ -188,9 +183,7 @@ void GuardActorPackageData::SetSuspiciousOf(Struct_1404a5840* src /* src: GUESS 
         obj = (char*)this->suspiciousOf;
         if (!obj) {
             // lazy one-time init of the memory manager before allocating
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            obj = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+            obj = (char*)MemoryManager::Instance().Allocate(0x18, 0, 0);
             if (obj)
                 obj = ((char* (*)(void* a))PackageTarget_ctor)(obj);
             this->suspiciousOf = obj;

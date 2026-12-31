@@ -322,9 +322,7 @@ long long NiControllerManager::SetAllGraphsFloatVar(float x /* src: GUESS (mediu
 NiObject* NiControllerManager::CreateClone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140f4f100);
     TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiControllerManager* mem = (NiControllerManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8u, 0, 0);  // src: GUESS (medium)
+    NiControllerManager* mem = (NiControllerManager*)MemoryManager::Instance().Allocate(0xC8u, 0, 0);  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (high)
     NiControllerManager* clone;  // src: GUESS (medium)
     if (mem)
@@ -423,9 +421,7 @@ bool NiControllerManager::RegisterStreamables(NiStream* stream) {
             palette->RegisterStreamables(stream);
         } else {
             // Build a fresh palette object bound to the current target.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            NiObject* newPaletteAlloc = (NiObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+            NiObject* newPaletteAlloc = (NiObject*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
             NiDefaultAVObjectPalette* newPalette = (NiDefaultAVObjectPalette*)newPaletteAlloc;  // src: GUESS (medium)
             if (newPaletteAlloc) {
                 NiObjectNET* target = this->target;
@@ -443,9 +439,7 @@ bool NiControllerManager::RegisterStreamables(NiStream* stream) {
                 newPalette->paletteMap.free = capacity;
                 newPalette->paletteMap.good = capacity;
                 newPalette->paletteMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                NiAVObjectPaletteEntry* entries = (NiAVObjectPaletteEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, 0);  // src: GUESS (medium)
+                NiAVObjectPaletteEntry* entries = (NiAVObjectPaletteEntry*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, 0);  // src: GUESS (medium)
                 newPalette->paletteMap.entries = entries;
                 if (entries) {
                     // Zero the 0x18-byte entry slots' first qword.
@@ -685,9 +679,7 @@ void* NiControllerManager::CreateTempBlendSequence(NiControllerSequence* seq /* 
         BSFixedString_assign_b11e0((char**)&blendSeq->accumRootName, (char**)&this->target->name);  // src: GUESS (low)
         didFind = 1;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiControllerSequence* alloc = (NiControllerSequence*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);  // src: GUESS (medium)
+        NiControllerSequence* alloc = (NiControllerSequence*)MemoryManager::Instance().Allocate(0xb8, 0, false);  // src: GUESS (medium)
         holder = (long long)alloc;
         {
             NameGuard g;
@@ -751,9 +743,7 @@ NiControllerManager* NiControllerManager::Construct_140f52a70() {
     this->tempBlendSeqs.unk08 = 0;
     this->objectPalette = 0;
     // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = (Struct_140f6a250*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18u, 0, false);
+    allocated = (Struct_140f6a250*)MemoryManager::Instance().Allocate(0x18u, 0, false);
     if (allocated)
         subObject = (Struct_140f6a250*)BSAnimNoteListener_ctor(allocated);
     this->listener = (BSAnimNoteListener*)subObject;

@@ -16,8 +16,6 @@ extern "C" void TESNPC_ExportChargenData(const char* str);  // 1403c6bd0
 
 extern "C" char DAT_14183f2cc[];
 extern "C" char DAT_141b58020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSString {
@@ -28,9 +26,7 @@ struct BSString {
     __forceinline BSString() : data(nullptr), len(0), cap(0) {}
     __forceinline ~BSString() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };

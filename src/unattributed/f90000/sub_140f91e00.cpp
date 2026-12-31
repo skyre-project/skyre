@@ -8,10 +8,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_array_sized(void* block);  // 1415a7f50: operator delete[]
 extern "C" char* ReturnArgument_920e0(char* a /* src: GUESS (low) */);  // 140f920e0
 extern "C" void EmptyFunction_920f0(void* a /* src: GUESS (low) */);  // 140f920f0
@@ -23,9 +20,7 @@ struct Elem {
     __forceinline Elem() { ReturnArgument_920e0((char*)this); }
     __forceinline ~Elem() { EmptyFunction_920f0(this); }
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p) { operator_delete_array_sized(p); }
 };
@@ -34,8 +29,6 @@ struct Elem {
 // Allocates a count header followed by count 8-byte keys; returns the key array (after the header).
 extern "C" void* sub_140f91e00(unsigned int elemCount /* src: GUESS (medium) */) {
     unsigned long long count64 = elemCount;  // src: GUESS (medium) widened copy of the count
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     u64 hi = 0;  // src: GUESS (low) unused upper half, kept for the codegen
     u64 byteCount = 8ULL * count64;  // src: GUESS (medium) 8 bytes per key
     if ((count64 >> 61) != 0)  // overflow guard: saturate on multiply overflow
@@ -43,7 +36,7 @@ extern "C" void* sub_140f91e00(unsigned int elemCount /* src: GUESS (medium) */)
     unsigned __int64 allocSize = byteCount + 8ULL;  // src: GUESS (medium) plus the header
     if (allocSize < byteCount)
         allocSize = ~0ULL;
-    unsigned long long* header = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     if (!header)
         return nullptr;
     *header = count64;

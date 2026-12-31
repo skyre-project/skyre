@@ -83,15 +83,12 @@ static_assert(sizeof(Struct_1403e1f60_holder2) == 0xAB0, "Struct_1403e1f60_holde
 }
 struct PlayerCharacter;
 extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool TESCondition_IsTrue_a6e70(char* self, void* p);  // 1404a6e70
 extern "C" void PlayerCharacter_AddQuestStageItem(void* a, Struct_1403e1f60* b);  // 14074a750
 extern "C" void TESQuest_SetCurrentJournalText(void* p, unsigned short w, unsigned char b);  // 1403d8bd0
 extern "C" void* BSTEventSource_SendEvent_e24e0(void* self, void* p);  // 1403e24e0
 extern "C" void BSTEventSource_Event_SendEvent_e2720(void* self, void* p);  // 1403e2720
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141860ce0[];
 namespace {
 struct Pack8 {
@@ -253,9 +250,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         int formId = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
         short stage = *(short*)self->stage;  // src: GUESS (medium) (stage value from record at +0x20)
         unsigned char item = self->itemIndex;  // src: GUESS (medium) (item byte from +0x15)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        _A0xa5eef477__StageItemFinishedCallback* cb = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (ref counted callback object)
+        _A0xa5eef477__StageItemFinishedCallback* cb = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (ref counted callback object)
         if (cb) {
             cb->_refCount = 0;
             *(void**)cb = StageItemFinishedCallback_vftable;

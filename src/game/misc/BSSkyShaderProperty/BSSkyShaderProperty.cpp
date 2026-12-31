@@ -47,9 +47,6 @@ struct BSSkyShader;
 
 // Opaque_141553300_stateObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141553300_stateObj;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSShaderMaterial_ctor(void* a);  // 1415755b0
 extern "C" void BSShaderProperty_LoadBinary_e74e0(BSShaderProperty* a, NiStream* b, void* c);  // 1414e74e0
 extern "C" void BSShaderMaterial_dtor_75600(void** a);  // 141575600
@@ -107,9 +104,7 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
     Struct_141552f50_clone* clone;  // src: GUESS (medium)
     char** slot;  // src: GUESS (low)
     int remaining;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    allocated = (BSSkyShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8u, 0, 0);
+    allocated = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8u, 0, 0);
     if (allocated)
         clone = (Struct_141552f50_clone*)allocated->Construct_141553390();  // src: GUESS (low)
     else
@@ -369,10 +364,8 @@ BSSkyShaderProperty* BSSkyShaderProperty::CreateObject() {
         int* threadFlag = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
         int savedFlag = *threadFlag;  // src: GUESS (medium)
         *threadFlag = 0x3D;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0xC8 bytes: size of the object being constructed
-        BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC8u, 0, 0);  // src: GUESS (medium)
+        BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8u, 0, 0);  // src: GUESS (medium)
         if (allocation)
             allocation = allocation->Construct_141553390();  // src: GUESS (low)
         *threadFlag = savedFlag;
@@ -396,10 +389,8 @@ BSSkyShaderProperty* BSSkyShaderProperty::Create() {
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagWord = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1415537b0 tagGuard(tagWord);  // src: GUESS (medium) (RAII restore of tag word on exit)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // block is typed as the property it is initialised into
-    BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC8, 0, false);  // src: GUESS (medium)
+    BSSkyShaderProperty* allocation = (BSSkyShaderProperty*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
     if (allocation)
         allocation = allocation->Construct_141553390();  // src: GUESS (low)
     return allocation;  // src: GUESS (low)

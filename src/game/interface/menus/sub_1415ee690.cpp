@@ -29,12 +29,9 @@ extern "C" long long SideBar_FindOrCreateNodeByName(SideBar* sub /* src: GUESS (
 struct MemoryManager;
 struct SideBar;
 extern "C" void* UI_ScrollingList_ctor_1c040(void* mem /* src: GUESS (medium) */, void* root /* src: GUESS (medium) */, void* nameStr /* src: GUESS (medium) */);  // 14161c040
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr /* src: GUESS (medium) */, void* functor /* src: GUESS (medium) */, unsigned int cap /* src: GUESS (medium) */, unsigned int elemSz /* src: GUESS (medium) */);  // 140ce0a20
 extern "C" char vtbl_141b5b570[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369acb8;
 extern "C" float DAT_141b5c084;
 extern "C" float DAT_141b5c0bc;
@@ -47,8 +44,7 @@ struct Functor {
 struct Widget {
     char b[0x100];  // src: GUESS (medium) (widget storage block)
     static void* operator new(unsigned long long n /* src: GUESS (medium) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     Widget(void* root /* src: GUESS (medium) */, void* nm /* src: GUESS (medium) */) { UI_ScrollingList_ctor_1c040(this, root, nm); }

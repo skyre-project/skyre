@@ -11,12 +11,9 @@
 #include "types/MemoryManager.h"
 #include "spin_ptr_array_ops.h"
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct Node {
@@ -74,8 +71,7 @@ extern "C" void sub_140ed2030(BSResource___A0xac99f91c__GlobalLocations* self /*
                         if (match) {
                             *freeList = match->next;
                         } else {
-                            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            match = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+                            match = (Node*)MemoryManager::Instance().Allocate(0x18, 0, 0);
                             if (match) {
                                 match->next = 0;
                                 match->obj = 0;

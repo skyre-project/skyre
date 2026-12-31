@@ -97,7 +97,6 @@ extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" float AIProcess_GetGreetingTimer(AIProcess* a);  // 1406f6fa0
 extern "C" void AIProcess_FadeAndDisable(void* self, char* actor);  // 1406fe110
 extern "C" void sub_14078b520(void** owner);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_1420a9b78;
@@ -107,8 +106,6 @@ extern "C" float DAT_1420a9bc0;
 extern "C" unsigned int DAT_1420a9bd8;
 extern "C" unsigned int DAT_1420a9bf0;
 extern "C" unsigned int DAT_14323042c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Node {
@@ -116,9 +113,7 @@ struct Node {
     Node* next;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);

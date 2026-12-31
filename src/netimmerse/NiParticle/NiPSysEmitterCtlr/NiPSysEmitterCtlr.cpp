@@ -207,13 +207,10 @@ struct Struct_140f9aaf0_data {
 };
 static_assert(sizeof(Struct_140f9aaf0_data) == 0x28, "Struct_140f9aaf0_data layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a5f028[];
 struct BSStringPool__Entry;
 extern "C" __declspec(dllimport) int rand(void);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierCtlr_ctor_a0cf0(void* p);  // 140fa0cf0
 namespace {
 struct TagScope {
@@ -349,10 +346,8 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateClone(void* cloning /* src: GUESS (m
     char* tls /* src: GUESS (medium) */ = (char*)tlsArr[g_tls_index];
     TagScope tag /* src: GUESS (low) */ (tls);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    NiPSysEmitterCtlr* clone /* src: GUESS (medium) */ = (NiPSysEmitterCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    NiPSysEmitterCtlr* clone /* src: GUESS (medium) */ = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);
     if (clone) {
         NiPSysModifierCtlr_ctor_a0cf0(clone);  // src: GUESS (low)
         *(void**)clone = NiPSysEmitterCtlr_vftable;
@@ -798,17 +793,13 @@ void* NiPSysEmitterCtlr::CreatePoseInterpolator(short selector /* src: GUESS (hi
     try {
         if (selector == 0) {
             // lazily init the memory manager once
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* block = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+            void* block = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
             if (block)
                 return NiFloatInterpolator_ctor_61650(block, 0.0f);  // src: GUESS (low)
             return block;  // src: GUESS (low)
         }
         if (selector == 1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* block = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+            void* block = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
             if (block)
                 return NiBoolInterpolator_ctor_75ae0(block, 0);  // src: GUESS (low)
             return block;  // src: GUESS (low)
@@ -826,17 +817,13 @@ NiBlendFloatInterpolator* NiPSysEmitterCtlr::CreateBlendInterpolator(short index
     void* interp;  // src: GUESS (medium)
     if (index == 0) {
         // one-time init of the memory manager before the first allocation
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        interp = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
+        interp = MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (low)
         if (interp)
             return NiBlendFloatInterpolator_ctor_689d0(interp, managerControlled, weightThreshold, arraySize);  // src: GUESS (low)
         return (NiBlendFloatInterpolator*)(interp);  // src: GUESS (low)
     }
     if (index == 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        interp = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (low)
+        interp = MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (low)
         if (interp)
             return (NiBlendFloatInterpolator*)(NiBlendBoolInterpolator_ctor_72bc0(interp, managerControlled, weightThreshold, arraySize));  // src: GUESS (low)
         return (NiBlendFloatInterpolator*)(interp);  // src: GUESS (low)
@@ -995,9 +982,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateObject() {
     SKD_FN(140f9a970);
     try {
         TagScope_140f9a970 scope(0x42);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiPSysEmitterCtlr* ctlr = (NiPSysEmitterCtlr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (medium)
+        NiPSysEmitterCtlr* ctlr = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
         if (ctlr) {
             ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)ctlr);  // src: GUESS (low)
             (*(void**)ctlr) = NiPSysEmitterCtlr_vftable;
@@ -1065,9 +1050,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Create() {
     SKD_FN(140f9bf90);
     try {
         TagScope_140f9bf90 scope(0x42);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiPSysEmitterCtlr* emitter = (NiPSysEmitterCtlr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (medium)
+        NiPSysEmitterCtlr* emitter = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
         if (emitter) {
             ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)emitter);  // src: GUESS (low)
             (*(void**)emitter) = NiPSysEmitterCtlr_vftable;

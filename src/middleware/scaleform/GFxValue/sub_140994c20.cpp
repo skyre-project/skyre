@@ -97,7 +97,6 @@ extern "C" void BSMapBase_unsigned_int_unsigned_int_SetValue(char* a, char* b, c
 extern "C" void MapMarker_SetMarkerDescription(void* a1, char* a2, unsigned int a3, void* movieView);  // 140999d20
 extern "C" unsigned MapMenuMarker_GetFrame(char* self);  // 14099a3b0
 extern "C" char IsMarkerOfActiveQuest(char* marker, char* markers);  // 14099a4f0
-extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
 extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
@@ -127,8 +126,6 @@ extern "C" char* DAT_1432303b8;
 extern "C" char* DAT_143230778;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369b060;
 
 namespace {
@@ -149,10 +146,7 @@ struct ScrapMap {
     void* allocator;
 
     __forceinline ScrapMap() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        void* alloc = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
+        void* alloc = MemoryManager::Instance().GetThreadScrapHeap(0);
         count = 0;
         vftable = vtbl_141985ca0;
         allocator = alloc;

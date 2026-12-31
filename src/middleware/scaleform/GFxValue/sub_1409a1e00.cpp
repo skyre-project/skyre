@@ -78,7 +78,6 @@ extern "C" unsigned char TESQuest_GetActive(char* a);  // 1403d0720
 extern "C" void TESQuest_GetJournalTextForInstance(char* self, void* a2, unsigned int instanceID);  // 1403d8cc0
 extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* self, unsigned long long* a2, unsigned long long* a3);  // 14074ae00
 extern "C" void sub_1409a2e20(void* listObj, void* ctx);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
@@ -88,8 +87,6 @@ extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420aef48;
 extern "C" char* DAT_143230778;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -162,9 +159,7 @@ struct BSStr {
     __forceinline ~BSStr() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }
@@ -178,9 +173,7 @@ struct BSStr {
         uint16_t req = 1;
         int ok = 1;
         if (req > cap) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            char* p = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 1, 0, false);
+            char* p = (char*)MemoryManager::Instance().Allocate(1, 0, false);
             data = p;
             cap = p ? 1 : 0;
             ok = p ? 1 : 0;
@@ -198,9 +191,7 @@ struct BSStr {
                 cur = nullptr;
             }
             if (old != cur && old) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
     }

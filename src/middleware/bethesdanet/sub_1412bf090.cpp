@@ -88,7 +88,6 @@ struct Struct_1412bf090_v9 {
 static_assert(sizeof(Struct_1412bf090_v9) == 0x40, "Struct_1412bf090_v9 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void* bnet_Buffer_Close_6ded0(void** self);  // 14126ded0
@@ -125,8 +124,6 @@ extern "C" void* vtbl_141adecb0[];
 extern "C" unsigned int DAT_1420d5024;
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(uint64_t);
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct EHGuard {
@@ -303,9 +300,7 @@ extern "C" int64_t sub_1412bf090(uint64_t** owner /* src: GUESS (low) */, const 
 
         result = out_res[1];
         if (result != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            uint64_t* memory = (uint64_t*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            uint64_t* memory = (uint64_t*)MemoryManager::Instance().Allocate(0x88, 0, false);
             uint64_t* block = memory;
             temp_qword = (uint64_t)memory;
             if (memory) {

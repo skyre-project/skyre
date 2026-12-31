@@ -43,15 +43,12 @@ static_assert(sizeof(Struct_1415c6000_owner) == 0x208, "Struct_1415c6000_owner l
 
 typedef unsigned long long u64;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b58418[];
 extern "C" char DAT_141b5c0d0[];
 extern "C" char DAT_141b5c690[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" unsigned long long* std_string_append_14530(void* self, const char* ptr, unsigned long long count);  // 140114530
@@ -78,9 +75,7 @@ extern "C" long long sub_1415c6000(Struct_1415c6000_owner* owner /* src: GUESS (
     void* yesCallbacks[8];  // src: GUESS (low)
     void* noCallbacks[9];  // src: GUESS (low)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_DialogYesNo* alloc = (UI_DialogYesNo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium)
+    UI_DialogYesNo* alloc = (UI_DialogYesNo*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
     unsigned long long* yesNoDialog = (unsigned long long*)alloc;  // src: GUESS (medium)
     dialogSlot = alloc;
     if (alloc) {

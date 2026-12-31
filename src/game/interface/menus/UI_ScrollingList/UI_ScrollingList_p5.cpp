@@ -137,14 +137,11 @@ struct Fn {
     void* data[8];
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141b59880;
 extern "C" void* vtbl_141b5b660;
 extern "C" float DAT_141b5beb4;
 extern "C" __m128 DAT_141b5c1b0;
 extern "C" __m128 DAT_141b5c1c0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void UIContainer_SetContent(UI_Button3* self, void* content);  // 1415f1cd0
 extern "C" void UI_Button3_AddCallback(UI_Button3* self, Fn src);  // 1415f1e80
 extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
@@ -156,9 +153,7 @@ struct ObjA8 {
     char pad[0xA8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);
@@ -175,9 +170,7 @@ struct ObjB8 {
     char pad[0xB0];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);

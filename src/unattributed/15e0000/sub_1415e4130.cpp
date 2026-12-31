@@ -24,19 +24,14 @@ struct Struct_1415e4130_refCountBlock {
 };
 static_assert(sizeof(Struct_1415e4130_refCountBlock) == 0x58, "Struct_1415e4130_refCountBlock layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141b59768[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void** sub_1415e4130(Struct_1415e4130_out* out /* src: GUESS (high) */) {
     Struct_1415e4130_refCountBlock* refCountBlock = 0;  // src: GUESS (medium) (0x58-byte _Ref_count_obj allocation)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    refCountBlock = (Struct_1415e4130_refCountBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    refCountBlock = (Struct_1415e4130_refCountBlock*)MemoryManager::Instance().Allocate(0x58, 0, false);
     if (refCountBlock) {
         refCountBlock->useCount = 1;
         refCountBlock->weakCount = 1;

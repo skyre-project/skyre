@@ -118,9 +118,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" char DAT_143350a40[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* MovementMessageSetStaticPath_ctor(char* a, char* b);  // 14121b010
 #define INCR(p) _InterlockedIncrement((volatile long*)(p))
 #define XADDL(p, v) _InterlockedExchangeAdd((volatile long*)(p), v)
@@ -226,9 +223,7 @@ void MovementPathManagerArbiter::SetStaticPathState(unsigned char key /* src: GU
         if (!controller) return;
         IMovementMessageInterface* service = (IMovementMessageInterface*)((char* (*)(char*, char*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)((char*)controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
         if (!service) return;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1411d4e50_node* node = (Opaque_1411d4e50_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (0x18-byte refcounted block)
+        Opaque_1411d4e50_node* node = (Opaque_1411d4e50_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte refcounted block)
         Struct_1411d4e50_handle* handle = (Struct_1411d4e50_handle*)(node ? MovementMessageSetStaticPath_ctor((char*)node, (char*)(uintptr_t)key) : 0);  // src: GUESS (medium)
         if (handle)
             _InterlockedIncrement((volatile long*)&handle->refCount);
@@ -274,8 +269,7 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
             }
         }
         if ((int)this->state == 1) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            volatile Struct_1411d50c0_newObjRaw* newObjRaw = (Struct_1411d50c0_newObjRaw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low) fresh allocation
+            volatile Struct_1411d50c0_newObjRaw* newObjRaw = (Struct_1411d50c0_newObjRaw*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low) fresh allocation
             volatile Struct_1411d50c0_newObj* newObj = (Struct_1411d50c0_newObj*)&newObjRaw->refCount;  // src: GUESS (low) allocation result, null if alloc failed
             if (newObjRaw) {
                 newObjRaw->refCount = 0;
@@ -302,8 +296,7 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
             if (resultObj) {
                 if (this->request) {
                     if (flag) {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MovementMessagePathFailed* objA = (MovementMessagePathFailed*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low) allocation
+                        MovementMessagePathFailed* objA = (MovementMessagePathFailed*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low) allocation
                         if (objA) childObj = (unsigned long long)MovementMessagePathFailed_ctor(objA, (char*)&this->request, &heldRef);
                         if (childObj) INCR((volatile int*)&((MovementMessagePathEvent*)childObj)->_refCount);
                         outSlotA = (MovementMessagePathEvent*)childObj;
@@ -313,8 +306,7 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
                         if (outSlotA && XADDL((volatile int*)&outSlotA->_refCount, -1) == 1)
                             ((PolymorphicObject*)outA)->DeletingDtor(1);
                     } else {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MovementMessagePathCleared* objB = (MovementMessagePathCleared*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low) allocation
+                        MovementMessagePathCleared* objB = (MovementMessagePathCleared*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low) allocation
                         if (objB) childObj = (unsigned long long)MovementMessagePathCleared_ctor(objB, (char*)&this->request, &heldRef);
                         if (childObj) INCR((volatile int*)&((MovementMessagePathEvent*)childObj)->_refCount);
                         outSlotB = (MovementMessagePathEvent*)childObj;

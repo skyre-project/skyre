@@ -57,10 +57,7 @@ struct Struct_14024f6a0_handlerList {
 static_assert(sizeof(Struct_14024f6a0_handlerList) == 0x10, "Struct_14024f6a0_handlerList layout");
 }
 extern "C" char* TESRegionDataList_ctor(char* a, char* b);  // 140250e60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_141809318[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void TESRegion_ClearEntryList(void* p);  // 140250e80
 extern "C" void* TESRegionPointList_dtor(TESRegionDataNode* nodeList);  // 1402599f0
 extern "C" void* TESRegion_DestroyDataList(void** node, int flags);  // 14024fbc0
@@ -119,9 +116,7 @@ struct ListNode {
     RpliItem* item;
     ListNode* next;
     static void* operator new(size_t s) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ListNode(RpliItem* it) : item(it), next(nullptr) {}
@@ -160,9 +155,7 @@ long long TESRegion::Construct() {
     (*(void**)this) = TESRegion_vftable;
     *(long long*)&this->emittanceColor.red = 0;  // emittanceColor (NiColor) cleared as a qword
     *(int*)&this->emittanceColor.blue = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_14024ef80_dataMem* dataMem = (Opaque_14024ef80_dataMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    Opaque_14024ef80_dataMem* dataMem = (Opaque_14024ef80_dataMem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     Struct_14024f6a0* dataList;  // src: GUESS (medium)
     if (dataMem) {
         dataList = (Struct_14024f6a0*)TESRegionDataList_ctor((char*)dataMem, (char*)1);
@@ -170,9 +163,7 @@ long long TESRegion::Construct() {
         dataList = 0;
     }
     this->dataList = (TESRegionDataList*)dataList;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14024edc0* pointListMem = (Struct_14024edc0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+    Struct_14024edc0* pointListMem = (Struct_14024edc0*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
     if (pointListMem) {
         pointListMem->pointList = 0;
         pointListMem->next = 0;

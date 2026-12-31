@@ -11,13 +11,10 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long MemoryManager_Deallocate_de6a0(char* mm, void* p, int flag);  // 140cde6a0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Node {
@@ -32,9 +29,7 @@ extern "C" long long sub_140875030(clib::BSTScatterTableBody* table /* src: GUES
     unsigned newCapacity = 2 * capacity;  // src: GUESS (medium)
     if (!capacity)
         newCapacity = 8;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    long long newNodes = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * newCapacity, 0, false);  // src: GUESS (medium)
+    long long newNodes = (long long)MemoryManager::Instance().Allocate(0x18ull * newCapacity, 0, false);  // src: GUESS (medium)
     *(long long*)&table->entries = newNodes;
     table->capacity = newCapacity;
     table->free = newCapacity;
@@ -108,9 +103,7 @@ extern "C" long long sub_140875030(clib::BSTScatterTableBody* table /* src: GUES
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate_de6a0((char*)&MemoryManager_Instance_cbuffer, oldNodes, 0);
+        return MemoryManager_Deallocate_de6a0((char*)&MemoryManager::Instance(), oldNodes, 0);
     }
     return newNodes;  // src: GUESS (low)
 }

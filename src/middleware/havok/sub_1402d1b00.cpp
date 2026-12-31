@@ -30,8 +30,6 @@ struct Struct_1402d1b00_v3 {
 static_assert(sizeof(Struct_1402d1b00_v3) == 0x18, "Struct_1402d1b00_v3 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141823fe8[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
@@ -46,9 +44,7 @@ extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
                 NiRefObject* refObject = (NiRefObject*)next->refObject;
                 if (refObject && _InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
                     refObject->DeleteThis();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(next, 0);
+                MemoryManager::Instance().Deallocate(next, 0);
                 next = (Struct_1402d1b00_v3*)unk00;
                 unk10 = self->trackedObjects;
             } while (unk00 != (char*)unk10);
@@ -57,9 +53,7 @@ extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
         *(char**)*(char**)&self->trackedObjects = (char*)self->trackedObjects;
         char* listHead = (char*)self->trackedObjects;
         if (listHead) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(listHead, 0);
+            MemoryManager::Instance().Deallocate(listHead, 0);
             self->trackedObjects = nullptr;
         }
     }

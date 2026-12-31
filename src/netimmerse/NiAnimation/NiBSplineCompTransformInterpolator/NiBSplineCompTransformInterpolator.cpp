@@ -39,10 +39,7 @@ struct Struct_140f79d30_srcBytes {
 static_assert(sizeof(Struct_140f79d30_srcBytes) == 0x20, "Struct_140f79d30_srcBytes layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a582c0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int NiBSplineTransformInterpolator_CopyMembers(NiBSplineTransformInterpolator* self, void* dst, __int64 aw3);  // 140f7b320
 extern "C" NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_7b710(NiBSplineTransformInterpolator* self, NiObject* ctorArg1, int value50, int value54, int value58, NiObject* ctorArg3);  // 140f7b710
 namespace {
@@ -67,9 +64,7 @@ struct Interpolator78 {
     uint32_t f74;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -349,9 +344,7 @@ long long NiBSplineCompTransformInterpolator::DeletingDtor(unsigned int deleteFl
 NiBSplineCompTransformInterpolator* NiBSplineCompTransformInterpolator::CreateObject() {
     SKD_FN(140f79bd0);
     TagScope_140f79bd0 tag(0x3f);  // src: GUESS (medium) (RAII allocation-tag scope)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium) (object returned by allocator)
+    NiBSplineCompTransformInterpolator* interp = (NiBSplineCompTransformInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) (object returned by allocator)
     if (interp) {
         ((NiBSplineTransformInterpolator * (*)(NiBSplineTransformInterpolator * a1, NiBSplineData * a2, int a3, int a4, int a5, NiBSplineBasisData* a6)) NiBSplineTransformInterpolator_ctor_7b710)((NiBSplineTransformInterpolator*)interp, 0, 0xffff, 0xffff, 0xffff, nullptr);  // src: GUESS (low)
         (*(void**)interp) = NiBSplineCompTransformInterpolator_vftable;

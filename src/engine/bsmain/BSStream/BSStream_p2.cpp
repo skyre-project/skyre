@@ -6,14 +6,11 @@
 #include <intrin.h>
 #include "types/NiStream.h"
 #include "skd_ints.h"
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiObject;
 struct NiStream;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiPosKey_LoadBinary(void* elem, NiStream* arg);  // 140f6fcc0
 extern "C" void sub_140f93560(void* p);
@@ -57,9 +54,7 @@ struct Mid : ObjBase {
 struct NodeRefs : Mid {
     PtrArray arr;
     static void* operator new(unsigned long long n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
     __forceinline NodeRefs() {}
@@ -79,9 +74,7 @@ unsigned long long* BSStream::CreateFromStream(unsigned int count /* src: GUESS 
     unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium) (8-byte count prefix)
     if (allocSize < byteSize)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;  // saturate on overflow
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
     unsigned long long* elements;  // src: GUESS (medium)
     if (block) {
         *block = elementCount;  // store count prefix

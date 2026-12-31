@@ -11,8 +11,6 @@
 #include <windows.h>
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -27,7 +25,6 @@ struct Struct_14109ee20_scratch {
 static_assert(sizeof(Struct_14109ee20_scratch) == 0x30, "Struct_14109ee20_scratch layout");
 }
 extern "C" char DAT_14193d278[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long bhkNiCollisionObject_CloneBodyReference_Thunk_85250(bhkSPCollisionObject* a1, bhkSPCollisionObject* obj, void* a3);  // 141085250
 extern "C" void bhkRefObject_ExportTransformToWorld(bhkRefObject* self, void* out);  // 140805070
 extern "C" void bhkNiCollisionObject_SetTransform(bhkNiCollisionObject* self, void* arg);  // 14106b160
@@ -76,9 +73,7 @@ bhkSPCollisionObject* bhkSPCollisionObject::CreateClone(void* cloning__p /* src:
     unsigned long long cloning = (unsigned long long)cloning__p;
     unsigned oldTag = tls_memContext;  // src: GUESS (high)
     tls_memContext = 0x45;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSPCollisionObject* clone = (bhkSPCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkSPCollisionObject* clone = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (clone) {
         clone->Construct_14106add0();  // src: GUESS (low)
         (*(void**)(clone)) = bhkSPCollisionObject_vftable;
@@ -147,9 +142,7 @@ bhkNiCollisionObject* bhkSPCollisionObject::Create() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tag((volatile int*)&tlsBlock->memContext, 0x45);
     // lazy one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     bhkSPCollisionObject* result;  // src: GUESS (high)
     if (obj) {
         obj->Construct_14106add0();
@@ -170,9 +163,7 @@ bhkNiCollisionObject* bhkSPCollisionObject::Create_14109efc0() {
     unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)tlsIndex];  // src: GUESS (medium)
     TagScope_14109efc0 tagScope((unsigned*)&tlsBase->memContext);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_14106add0();  // base ctor (bhkNiCollisionObject::bhkNiCollisionObject), in-place init
         (*(void**)obj) = bhkSPCollisionObject_vftable;  // object's vtable is the first field

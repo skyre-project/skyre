@@ -1,5 +1,6 @@
 // name: BSScript::Internal::ReadableTypeTable::Init  // src: LE_MAP (?Init@ReadableTypeTable@Internal@BSScript@@QAE_NABVBSStorage@@AAVIVMSaveLoadInterface@3@AAVIVirtualMachine@3@@Z, matched by unique string "Type of variable %s on script %s, which is %s, d...")
 // Loads script object type variable mappings from a save game stream.
+#include "types/MemoryManager.h"
 #include "types/BSMemStorage.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -44,8 +45,6 @@ static_assert(sizeof(Struct_1414ab9c0_bucket) == 0x18, "Struct_1414ab9c0_bucket 
 
 namespace {
 typedef unsigned long long u64;
-struct MemoryManager;
-struct ScrapHeap;
 struct IAllocatorFunctor;
 struct ScrapArray {
     void* allocator;
@@ -57,8 +56,6 @@ struct ScrapArray {
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" u64* ScrapHeap_Allocate(ScrapHeap* self, u64 size, u64 align);  // 140cdf660
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -79,8 +76,6 @@ extern "C" char BSTScrapHashMap_InsertOrAssign(char* a1, unsigned long long* a2,
 extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(char* self);  // 1414af1d0
 extern "C" void operator_delete_sized(__int64 aw1, unsigned int size);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d65e0[];
 extern "C" char DAT_1420d6588[];
 extern "C" void* vtbl_1417efb40[];
@@ -89,9 +84,7 @@ extern "C" void* vtbl_1417e1408[];
 namespace {
 
 static __forceinline ScrapHeap* GetScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 
 static __forceinline void* AllocWithHeader(u64 size, u64 align) {

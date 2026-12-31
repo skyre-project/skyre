@@ -20,8 +20,6 @@ extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b58028[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct SlotGuard {
@@ -39,9 +37,7 @@ extern "C" bool sub_1415bcf80(Opaque_1415bcf80_ctx* ctx /* src: GUESS (low) */, 
         name = (const char*)handle;
     bool matches = crt_strcmp(name, str_TUNKNOWN) != 0;  // src: GUESS (medium)
     if (handle) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(handle, 0);
+        MemoryManager::Instance().Deallocate(handle, 0);
         nameHandle->name = nullptr;
     }
     return matches;  // src: GUESS (low)

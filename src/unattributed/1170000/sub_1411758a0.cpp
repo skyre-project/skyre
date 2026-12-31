@@ -25,20 +25,15 @@ extern "C" void** BSResource_EntryDB_FindSlot(Struct_1411758a0* tbl, void* key, 
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSTScatterTable_Rehash_77540(void* tbl);  // 141177540
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void* crt_memset(void* dst, int v, unsigned long long n);  // 1415a97f8
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d3070[];
 
 namespace {
 __forceinline unsigned* MakeNode(unsigned* keyData /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned* n = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // node allocation, 0x30 bytes
+    unsigned* n = (unsigned*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // node allocation, 0x30 bytes
     if (n) {
         n[0] = keyData[0];
         n[1] = keyData[1];

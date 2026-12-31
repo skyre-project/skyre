@@ -81,14 +81,11 @@ extern "C" uint64_t* TESQuest_FindStage(void* self, uint16_t searchId);  // 1403
 extern "C" void* BSTScatterTable_Insert_ca680(void* a1, unsigned* a2, void* a3, void* a4);  // 1409ca680
 extern "C" void ReleaseAllEntries(void** self);  // 1409cad00
 extern "C" bool BSTScrapHashMap_Find_cb430(char* self, unsigned* key, long long* out);  // 1409cb430
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_142077c88[];
 extern "C" char vtbl_1417e16e8[];
 
@@ -139,10 +136,7 @@ struct Entry {
     char setStorage[0x30];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {

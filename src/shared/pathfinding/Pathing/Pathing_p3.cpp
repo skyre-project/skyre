@@ -807,8 +807,6 @@ struct Self {
     }
 };
 }
-namespace {
-}
 extern "C" char* BSPathing_dtor_b90c0(void* a);  // 1411b90c0
 extern "C" void BSPathingRequest_KillSDM();  // 1411cba80
 extern "C" void BSTArray_dtor_de820(void* a);  // 1404de820
@@ -1476,8 +1474,7 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
     }
 
     if ((int)foundRecentIdx == -1) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** p = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        void** p = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);
         if (p != 0) p = (void**)PathingCell_ctor(p, arCellInfo);
         if (p != 0) {
             IncR(p);
@@ -1557,9 +1554,7 @@ PathingSpace* Pathing::MakePathingSpace(unsigned key /* src: GUESS (medium) look
         formT = form;
     else
         formS = form;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    long long retVal = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low) allocation, reused as return value
+    long long retVal = (long long)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low) allocation, reused as return value
     if (retVal) {
         retVal = (long long)PathingSpace_ctor((void*)retVal, formS, formT);  // src: GUESS (low)
         entry = (volatile long*)retVal;
@@ -1583,9 +1578,7 @@ PathingSpace* Pathing::MakePathingSpace(unsigned key /* src: GUESS (medium) look
 PathingDoor* Pathing::MakePathingDoor(unsigned int arg /* src: GUESS (low) */) {
     SKD_FN(1404db760);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        PathingDoor* allocated = (PathingDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (low)
+        PathingDoor* allocated = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (low)
         if (allocated)
             return allocated->Construct(arg);  // PathingDoor-style constructor of the 0x78-byte block
         return nullptr;
@@ -1633,9 +1626,7 @@ BSPathing* Pathing::Construct() {
     self->loadedCells.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_7;
 
     // One-time init of the memory manager before allocating the table.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    table = (Opaque_1404d6b80_table*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, (unsigned long long)tableSize * 0x18, 0, 0);
+    table = (Opaque_1404d6b80_table*)MemoryManager::Instance().Allocate((unsigned long long)tableSize * 0x18, 0, 0);
     self->loadedCells.entries = table;
     if (table) {
         // Zero the key slot (+0x10) of each 0x18-byte entry.

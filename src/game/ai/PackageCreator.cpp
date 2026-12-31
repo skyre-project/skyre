@@ -8,9 +8,6 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_1418d44c0[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
@@ -27,10 +24,8 @@ struct Scope {
 TESForm* PackageCreator::CreateImpl_140496940() {
     SKD_FN(140496940);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // allocate 0xE0-byte block from MemoryManager (sub_140cde250)
-        TESPackage* newPackage = static_cast<TESPackage*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE0, 0, false));  // src: GUESS (medium)
+        TESPackage* newPackage = static_cast<TESPackage*>(MemoryManager::Instance().Allocate(0xE0, 0, false));  // src: GUESS (medium)
         if (newPackage)
             return newPackage->Construct();
         return 0;

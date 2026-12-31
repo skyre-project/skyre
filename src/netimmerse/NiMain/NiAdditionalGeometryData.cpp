@@ -57,10 +57,7 @@ struct Struct_140f1bc80_entry {
 static_assert(sizeof(Struct_140f1bc80_entry) == 0x8, "Struct_140f1bc80_entry layout");
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary(char* a, char* b, void* c, unsigned char d, unsigned short e);  // 140f1cba0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 typedef long long (*RdFn)(void*, void*, unsigned, unsigned*, int);
 __forceinline long long rdl(void* s, void* buf, unsigned n, unsigned* sz) {
@@ -117,15 +114,11 @@ struct TlsTag {  // src: GUESS (medium)
 };
 }
 // sub_140f1c210: update cached buffer slot (size at +0x20, ptr at +0x28, owned flag at +0x30) and return 1
-namespace {
-}
 extern "C" long long crt_NiMalloc(long long id);
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);
 // sub_140f1c2f0: clears state fields of a1 (optionally zeroes record array at +0x18 up to count +0x16), returns 1
 // Opaque_140f1c2f0_owned: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f1c2f0_owned;
-namespace {
-}
 namespace {
 // Struct_140f1c390_cursor: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140f1c390_cursor {
@@ -134,8 +127,6 @@ struct Struct_140f1c390_cursor {
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_140f1c390_cursor) == 0xC, "Struct_140f1c390_cursor layout");
-}
-namespace {
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4fc40[];
@@ -164,14 +155,10 @@ struct NiAdditionalGeometryData_140f1d3c0 {
     uint8_t pad33[5];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline NiAdditionalGeometryData_140f1d3c0() {
@@ -212,9 +199,7 @@ void NiAdditionalGeometryData::LoadBinary(NiStream* a2__p /* src: GUESS (low) */
         unsigned long long count = cnt;  // src: GUESS (medium) record count
         u64 tableBytes = 12 * count;  // src: GUESS (medium) 12 bytes per record
         scratch = count;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* table = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, tableBytes, 0, false);  // src: GUESS (medium) record table
+        char* table = (char*)MemoryManager::Instance().Allocate(tableBytes, 0, false);  // src: GUESS (medium) record table
         scratch = (unsigned long long)table;
         if (table && count) {
             u64 remaining = count;  // src: GUESS (medium) loop counter
@@ -402,9 +387,7 @@ void** NiAdditionalGeometryData::Destruct() {
         }
         Opaque_140f1b910_table* buffer = (Opaque_140f1b910_table*)this->dataStreamEntries;  // src: GUESS (medium)
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
         }
         *(void***)this = (void**)NiRefObject_vftable;
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -448,9 +431,7 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::DeletingDtor(unsigned int fl
     }
     Opaque_140f1b910_table* array = (Opaque_140f1b910_table*)this->dataStreamEntries;  // src: GUESS (medium)
     if (array) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(array, 0);
+        MemoryManager::Instance().Deallocate(array, 0);
     }
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
@@ -465,9 +446,7 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::DeletingDtor(unsigned int fl
 NiAdditionalGeometryData* NiAdditionalGeometryData::CreateObject() {
     SKD_FN(140f1c040);
     TlsTag tag(0x3D);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiObject* geomData = (NiObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    NiObject* geomData = (NiObject*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (!geomData)
         return nullptr;
     NiObject_ctor(geomData);  // src: GUESS (low)
@@ -563,9 +542,7 @@ void NiAdditionalGeometryData::SetDataStreamCount(unsigned int newCount /* src: 
     unsigned long long lo = _umul128(12, newCount, &hi);  // src: GUESS (medium)
     u64 allocSize = hi ? ~0ULL : lo;  // src: GUESS (high)
     // one-time init of the allocator global before first use
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    char* newRecords = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    char* newRecords = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     char* records = newRecords;  // src: GUESS (medium)
     if (newRecords) {
         if (newCount) {
@@ -587,9 +564,7 @@ void NiAdditionalGeometryData::SetDataStreamCount(unsigned int newCount /* src: 
     if (oldRecords) {
         // copy existing entries (count stored at +0x16) into the new array, then free the old one
         memcpy(records, oldRecords, 12 * (unsigned long long)(unsigned char)self->dataStreamCount);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldRecords, false);
+        MemoryManager::Instance().Deallocate(oldRecords, false);
     }
     self->dataStreamCount = newCount;
 }

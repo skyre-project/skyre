@@ -57,10 +57,7 @@ struct TagScope {
     ~TagScope() { tls_memContext = old; }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void ValueModifierEffect_ctor(ValueModifierEffect* self, Actor* a1, MagicItem* a2, void* a3, unsigned long long state);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_1405c8e40  name: InvisibilityEffect::InvisibilityEffect  // src: FO4_PDB (InvisibilityEffect::InvisibilityEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
 // InvisibilityEffect ctor: runs base ctor, sets vptr, returns this.
@@ -181,9 +178,7 @@ ValueModifierEffect* InvisibilityEffect::Instantiate_1405c8e70(Actor* actor /* s
     SKD_FN(1405c8e70);
     TagScope allocTag(0x5F);  // src: GUESS (medium) scopes the MM allocation tag to this call
     // lazily initialise the memory manager once
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    InvisibilityEffect* effect = (InvisibilityEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98ULL, 0, false);  // src: GUESS (medium)
+    InvisibilityEffect* effect = (InvisibilityEffect*)MemoryManager::Instance().Allocate(0x98ULL, 0, false);  // src: GUESS (medium)
     InvisibilityEffect* result;  // src: GUESS (medium)
     if (effect) {
         // 0xFFFF...FE is the init-state argument for the constructor

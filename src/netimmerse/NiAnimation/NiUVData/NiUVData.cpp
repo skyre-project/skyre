@@ -38,11 +38,8 @@ struct Desc {
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a5bf10[];
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140edcbc0
 namespace {
 struct TagScope {
@@ -185,9 +182,7 @@ NiUVData* NiUVData::CreateObject() {
     SKD_FN(140f89950);
     try {
         TagScope scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiUVData* obj = (NiUVData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (high) allocation of NiUVData
+        NiUVData* obj = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (high) allocation of NiUVData
         if (obj) {
             ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
             (*(void**)obj) = NiUVData_vftable;
@@ -217,9 +212,7 @@ NiUVData* NiUVData::Create() {
     SKD_FN(140f89f80);
     try {
         TagScope_140f89f80 scope(0x3f);  // src: GUESS (medium)  RAII restore of alloc tag on exit
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiUVData* uvData = (NiUVData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+        NiUVData* uvData = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
         if (uvData) {
             ((NiObject * (*)(NiObject * self)) NiObject_ctor)(uvData);  // src: GUESS (low)
             (*(void**)uvData) = NiUVData_vftable;

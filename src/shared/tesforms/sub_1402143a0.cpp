@@ -131,7 +131,6 @@ extern "C" BSDismemberSkinInstance* NiDynamicCast(long long table, long long obj
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned char TESObjectREFR_HasTimeControllers(void* a);  // 1402e56b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int sub_140215c20(long long arg);
 extern "C" BSLight* ShadowSceneNode_FindLightRecord(long long arg, void* light);  // 14150f710
 extern "C" int TES_UnloadAddonNodes(long long arg);  // 1401a8610
@@ -146,8 +145,6 @@ extern "C" long long DAT_1421a3f08;
 extern "C" int DAT_1421a3ef8;
 extern "C" long long DAT_1421a3f00;
 extern "C" long long DAT_1432303b8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418021f8[];
 
 namespace {
@@ -296,9 +293,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
                             for (Struct_1402143a0_j* j = (Struct_1402143a0_j*)g_pListNode; j; j = j->next)
                                 listHead = (Struct_1402143a0_v21*)j;
                             if (listHead->formID) {
-                                if (MemoryManager_Instance_uiinitFence != 2)
-                                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                Struct_1402143a0_v21* node2 = (Struct_1402143a0_v21*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                                Struct_1402143a0_v21* node2 = (Struct_1402143a0_v21*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                                 if (node2) {
                                     node2->formID = key;
                                     node2->next = 0;

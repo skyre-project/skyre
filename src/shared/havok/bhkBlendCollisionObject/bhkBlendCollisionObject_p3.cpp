@@ -12,10 +12,7 @@ extern "C" long long bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(void*, 
 extern "C" void bhkBlendCollisionObject_ForceUpdateWorldData(bhkNiCollisionObject* self);  // 14108d570
 extern "C" void sub_14108d610(bhkBlendCollisionObject* self);
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -59,9 +56,7 @@ void bhkBlendCollisionObject::AddRef() {
 bhkBlendCollisionObject* bhkBlendCollisionObject::Create_14108d860() {
     SKD_FN(14108d860);
     TagScope tag(0x45);  // src: GUESS (medium) -- scoped allocation tag for this create
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkBlendCollisionObject* obj = (bhkBlendCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+    bhkBlendCollisionObject* obj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_14106add0();
         (*(const bhkBlendCollisionObject_vtbl**)(obj)) = (const bhkBlendCollisionObject_vtbl*)vtbl_141a85198;

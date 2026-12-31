@@ -72,8 +72,6 @@ extern "C" char DAT_141a50bb8[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" long long NiCollisionObject_dtor(char* self /* src: GUESS (low) */) throw(...);  // 14156af60
 extern "C" long long NiCollisionData_SetModelSpaceABV(NiCollisionData*, void*);  // 140f23b00
 extern "C" void* NiCollisionData_FindAncestorWithCollisionData(void*, void*);  // 140f24380
@@ -84,7 +82,6 @@ struct NiCollisionData;
 // Opaque_140f23290_res: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f23290_res;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiCollisionData* NiCollisionData_ctor_242c0(void* self);  // 140f242c0
 extern "C" long long NiCollisionObject_CopyMembers(void* aw1, void* aw2, void* aw3);  // 14156ad60
 // 14156ad60
@@ -108,10 +105,7 @@ struct ClonedObj {
     char pad40[0x38];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -136,8 +130,7 @@ struct Obj {
     Obj() { NiCollisionData_ctor_242c0(this); }
     static void operator delete(void*) {}
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
 };
 }
@@ -335,13 +328,9 @@ long long NiCollisionData::Destruct() {
     SKD_FN(140f23800);
     (*(void**)this) = NiCollisionData_vftable;
     Opaque_140f23800_buf60* buf60 = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (low) buffer at +0x60, freed first
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buf60, false);
+    MemoryManager::Instance().Deallocate(buf60, false);
     Opaque_140f23800_buf68* buf68 = (Opaque_140f23800_buf68*)this->worldNormal;  // src: GUESS (low) buffer at +0x68, freed second
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buf68, false);
+    MemoryManager::Instance().Deallocate(buf68, false);
     NiBoundingVolume* obj38 = (NiBoundingVolume*)this->modelABV;  // src: GUESS (low) owned object, released via slot 2
     if (obj38)
         (*(void (**)(void*, int))(*(char**)obj38 + 0x10))(obj38, 1);
@@ -457,9 +446,7 @@ NiCollisionData* NiCollisionData::Construct_140f242c0() {
 namespace {
 // free through the memory manager, initialising it on first use
 inline void FreeCollisionBlock140f24670(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 struct CollisionObjectBase140f24670 {
     ~CollisionObjectBase140f24670() { ((void (*)(void* self))NiCollisionObject_dtor)(this); }
@@ -528,10 +515,8 @@ void NiCollisionData::DestroyWorldVertices() {
     SKD_FN(140f23920);
     try {
         Opaque_140f23800_buf60* block = (Opaque_140f23800_buf60*)this->worldVertex;  // src: GUESS (medium) (value of unk60 being freed)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
         // MemoryManager::Deallocate, not aligned
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         this->worldVertex = 0;
         // byte store: only the low byte of unk70 is cleared
         *(unsigned char*)&this->worldVerticesNeedUpdate = 0;
@@ -546,9 +531,7 @@ void NiCollisionData::DestroyWorldNormals() {
     SKD_FN(140f239b0);
     Opaque_140f23800_buf68* buffer = (Opaque_140f23800_buf68*)this->worldNormal;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
     } catch (...) {
         throw;
     }

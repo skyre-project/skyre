@@ -14,9 +14,6 @@
 struct MemoryManager;
 extern "C" char vtbl_141957700[];
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 extern "C" char DAT_141957700[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
@@ -61,9 +58,7 @@ void CombatBehaviorTreeNode::Destruct() {
 void* CombatBehaviorTreeNode::AddChild(CombatBehaviorTreeNode* apChild /* name src: FO4_PDB */) {
     SKD_FN(140875390);
     this->childCount = 1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatBehaviorTreeNode** block = (CombatBehaviorTreeNode**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) (the one-entry children array)
+    CombatBehaviorTreeNode** block = (CombatBehaviorTreeNode**)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) (the one-entry children array)
     this->children = block;
     *block = apChild;
     apChild->parent = this;
@@ -78,9 +73,7 @@ long long CombatBehaviorTreeNode::AddChildren(char* arChildArray /* name src: FO
     unsigned int count = entries->size;  // src: GUESS (high) count at +0x10 becomes childCount
     this->childCount = count;
     u64 size = (unsigned long long)count * 8ull;  // src: GUESS (high) one pointer per child
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatBehaviorTreeNode** chunk = (CombatBehaviorTreeNode**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);  // src: GUESS (medium) pointer-array allocation
+    CombatBehaviorTreeNode** chunk = (CombatBehaviorTreeNode**)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium) pointer-array allocation
     this->children = chunk;
     unsigned int index = 0;  // src: GUESS (high) loop counter over children
     while (index < this->childCount) {

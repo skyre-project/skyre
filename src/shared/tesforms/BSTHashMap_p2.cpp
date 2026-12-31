@@ -31,8 +31,6 @@ struct Struct_1407c7eb0_buffer {
 static_assert(sizeof(Struct_1407c7eb0_buffer) == 0x18, "Struct_1407c7eb0_buffer layout");
 }
 namespace {
-}
-namespace {
 // Struct_1407c7eb0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c7eb0_table {
     unsigned char _pad_0[0x4];
@@ -47,11 +45,8 @@ static_assert(sizeof(Struct_1407c7eb0_table) == 0x28, "Struct_1407c7eb0_table la
 }
 // Opaque_1407c7eb0_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407c7eb0_buffer;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" bool BSTScatterTable_InsertOrAssign_c7cb0(void* self, void* key, void* val);
 extern "C" char DAT_1420b8aec[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 
 // sub_1407c7eb0  name: BSTHashMap::BSTHashMap  // src: GUESS (confidence: medium) (sizes a power-of-two table at self+8, allocates 0x18-byte entries, re-inserts non-null src entries, )
 // sub_1407c7eb0: init a1+8 table from a2 (sized by a2->+0xC - a2->+0x10), then copy non-null entries via sub_1407c7cb0.
@@ -77,9 +72,7 @@ __int64 BSTHashMap::Construct_1407c7eb0(clib::BSTScatterTable* src /* src: GUESS
     table->sentinel = g_BSResponse_LoadTable_data;
     Opaque_1407c7eb0_buffer* buffer;  // src: GUESS (medium) 0x18-byte entry storage
     if (count) {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        buffer = (Opaque_1407c7eb0_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, 0);
+        buffer = (Opaque_1407c7eb0_buffer*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, 0);
     } else {
         buffer = 0;
     }

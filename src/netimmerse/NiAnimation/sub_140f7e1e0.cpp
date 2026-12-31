@@ -82,9 +82,6 @@ struct Struct_140f7e1e0_self {
 static_assert(sizeof(Struct_140f7e1e0_self) == 0x28, "Struct_140f7e1e0_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (medium) */, Opaque_140f7dc10_inner* key /* src: GUESS (medium) */, Struct_140f7e1e0_valueRef* valueRef /* src: GUESS (medium) */) {
     long long bucketOffset = 8LL * (long long)(*(unsigned (**)(char*))(self->vtbl)->unk08)((char*)self);  // src: GUESS (low)
@@ -117,9 +114,7 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
     } else {
     LABEL_4:
         // Lazily initialise the allocator once before the first node allocation.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f7e1e0_newNode* newNode = (Struct_140f7e1e0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL, 0, false);  // src: GUESS (medium)
+        Struct_140f7e1e0_newNode* newNode = (Struct_140f7e1e0_newNode*)MemoryManager::Instance().Allocate(0x18ULL, 0, false);  // src: GUESS (medium)
         if (newNode) {
             newNode->next = 0;
             newNode->key = 0;

@@ -23,8 +23,6 @@ struct Struct_1414c74c0_self {
 };
 static_assert(sizeof(Struct_1414c74c0_self) == 0x28, "Struct_1414c74c0_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSTScatterTableKernel_NoOpFunctor_ca910(void*, void*);  // 1414ca910
 
@@ -47,9 +45,7 @@ extern "C" void sub_1414c74c0(Struct_1414c74c0_self* self /* src: GUESS (high) *
                 entries = (unsigned long long*)self->entries;
             }
             // One-time init of the memory manager before freeing the buffer.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(unsigned long long*)&self->count = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
             self->entries = 0;
             self->lastFree = 0;

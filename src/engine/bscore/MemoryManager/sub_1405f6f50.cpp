@@ -50,11 +50,8 @@ extern "C" bool BSString_Set_0d710(void*, const char*, unsigned int);  // 14010d
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void FreeBlockAndNull(void*);  // 14010d6a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BNETRequester_QueueResponse(void*, void*);  // 1405f7ea0
 extern "C" unsigned char DAT_141b58020[];
-extern "C" long long DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1418ffce0[];
 
 namespace {
@@ -81,10 +78,8 @@ extern "C" void sub_1405f6f50(Struct_1405f3c30* queue /* src: GUESS (low) */, un
     empty.a = 0;
     unsigned char* nameStr = (name.p != 0) ? (unsigned char*)name.p : str_Empty_19;  // src: GUESS (medium)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: pooled 0x48-byte allocation for the request block
-    Struct_1405f6f50_block_2* block = (Struct_1405f6f50_block_2*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+    Struct_1405f6f50_block_2* block = (Struct_1405f6f50_block_2*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
     if (block != 0) {
         block->refCount = 1;
         block->weakCount = 1;

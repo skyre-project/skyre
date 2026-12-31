@@ -62,14 +62,11 @@ static_assert(sizeof(Struct_14025f830_node) == 0x10, "Struct_14025f830_node layo
 }
 extern "C" char DAT_14180c3e8[];
 extern "C" char DAT_14180c5c8[];
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void* BSSimpleList_ForEachOrClear(void** list, long long (*callback)(void*, void*), Opaque_140260200_context* a3);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct ArrField {
@@ -99,9 +96,7 @@ struct DebrisData {
 
     __forceinline ~DebrisData() {
         void* p = ptr8;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -126,7 +121,6 @@ extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf40();  // 1401eaf4
 extern "C" void BGSDebrisData_SetFileName(char* self, const char* src);  // 14025ea10
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 namespace {
@@ -184,9 +178,7 @@ struct DataNode {
     PairMember p2;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t size) {
         ((void (*)(void*, size_t))operator_delete_sized)(p, size);
@@ -236,9 +228,7 @@ struct DebrisData_14025ff60 {
 
     __forceinline ~DebrisData_14025ff60() {
         void* p = ptr8;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -436,9 +426,7 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                 desc[2] = 0x1010001;
                 // lazily create the holder's resource on first use
                 if (holder->queuedHandles == nullptr) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    char* fresh = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
+                    char* fresh = (char*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium)
                     Struct_14025f830_res* res = (Struct_14025f830_res*)fresh;  // src: GUESS (medium)
                     if (fresh) {
                         ((void (*)(char*, unsigned, void*))BSQueuedResourceCollectionBase_ctor_c8380)(fresh, holder->unk18, holder->unk10);

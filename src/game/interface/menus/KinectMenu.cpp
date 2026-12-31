@@ -58,13 +58,10 @@ extern "C" char DAT_1418f4e40[];
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char* DAT_14219e5c0;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420b47d0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1421a05c0;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -236,9 +233,7 @@ unsigned int KinectMenu::ProcessMessage_1405b83f0(UIMessage* message /* src: GUE
                             ((BSTMessageQueue*)&msgQueue->messageQueue)->Push(&loc);
                             ++*(int*)&msgQueue->slotCount;
                         } else {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            Struct_1405b83f0_slot* slot = (Struct_1405b83f0_slot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
+                            Struct_1405b83f0_slot* slot = (Struct_1405b83f0_slot*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
                             if (slot) {
                                 Opaque_1405b83f0_templ* templ = (Opaque_1405b83f0_templ*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
                                 BSFixedString_ctor_b1040((void**)slot, (void* const*)templ);

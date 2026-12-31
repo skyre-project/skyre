@@ -21,9 +21,6 @@ extern "C" float DAT_1420ced5c;
 extern "C" float DAT_1420ced60;
 extern "C" float DAT_141b5c730;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -73,9 +70,7 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Create() {
     char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (low)
     int* tlsTag = (int*)(*(char**)(tlsBlock + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsTag);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+    NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
     if (mem)
         return mem->Construct_140fb0b70();  // src: GUESS (low)
     return mem;  // src: GUESS (low)

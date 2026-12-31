@@ -163,10 +163,7 @@ struct RelGuard {
     }
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_141240310(BSPathingSearchRayCast* self);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_141867638[];
 namespace {
@@ -245,10 +242,8 @@ char BSPathingSearchRayCast::Init() {
 
     sub_141240310(this);
     // one-time init guard for the shared allocator
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // hit-result object (0xD0 bytes)
-    Struct_141240a20* hitResult = (Struct_141240a20*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0, 0x10, 1);  // src: GUESS (medium)
+    Struct_141240a20* hitResult = (Struct_141240a20*)MemoryManager::Instance().Allocate(0xD0, 0x10, 1);  // src: GUESS (medium)
     if (hitResult) {
         hitResult->unk20 = 0;
         hitResult->unk24 = 0;
@@ -271,10 +266,8 @@ char BSPathingSearchRayCast::Init() {
     ((Struct_141240560_unkA8*)this->pickData)->aabbCache = (void*)this->aabbCacheBuffer;
 
     // same once guard before the second allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // collector object (0x70 bytes)
-    hkpClosestRayHitCollector* collector = (hkpClosestRayHitCollector*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0x10, 1);  // src: GUESS (medium)
+    hkpClosestRayHitCollector* collector = (hkpClosestRayHitCollector*)MemoryManager::Instance().Allocate(0x70, 0x10, 1);  // src: GUESS (medium)
     if (collector) {
         *(void**)collector = hkpClosestRayHitCollector_vftable;
         collector->rayHit.rootCollidable = nullptr;
@@ -316,17 +309,13 @@ void BSPathingSearchRayCast::ReleaseBuffers() {
         objB0->vecDelDtor_1(0);
         char* objB0Mem = (char*)this->hitCollector;  // src: GUESS (low) reloaded after the virtual call
         if (objB0Mem) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(objB0Mem, true);
+            MemoryManager::Instance().Deallocate(objB0Mem, true);
         }
         this->hitCollector = nullptr;
     }
     Struct_141240710* bufA8 = (Struct_141240710*)*(char**)&this->pickData;  // src: GUESS (medium) buffer at +0xA8
     if (bufA8) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(bufA8, true);
+        MemoryManager::Instance().Deallocate(bufA8, true);
         *(char**)&this->pickData = 0;
     }
 }

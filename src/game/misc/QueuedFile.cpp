@@ -85,11 +85,8 @@ extern "C" void QueuedFile_dtor_c79a0(QueuedFile*);  // 140fc79a0
 #include "global_names.h"  // global names
 #include "array_element.h"
 struct IAllocatorFunctor;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14192fbd0[];
 namespace {
 struct FunctorObj {
@@ -254,9 +251,7 @@ void QueuedFile::SetParent(QueuedReference* newParent /* src: GUESS (high) */) {
     if (curParent) {
         // Child array is created on first use; the block keeps a flag word at +8 (0x80000000).
         if (!curParent->children) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned* block = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+            unsigned* block = (unsigned*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
             unsigned* blockOrNull = block;  // src: GUESS (medium)
             if (block) {
                 block[0] = 0;

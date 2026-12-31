@@ -497,8 +497,6 @@ extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* typeCodePtr);
 extern "C" void BSScript_FormatError_9ab10(Struct_14149e920* frameCtx, const char* message, int sevLevel, char* dst, unsigned BufferCount);  // 14149ab10
 extern "C" char BSTHashMap_Insert_c5120(char* a1, int* a2, volatile long** a3, void* a4);  // 1414c5120
 extern "C" long long BSTHashMap_GetAt_c9f60(char* self, int* key, volatile long** out);  // 1414c9f60
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct SpinLockGuard_1414b9ee0 {
@@ -547,10 +545,7 @@ struct FramePtr {
         if (p) {
             if (!BSScript_Object_DecRef(p)) {
                 ((BSScript__Object*)p)->Dtor();
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(p, false);
+                MemoryManager::Instance().Deallocate(p, false);
             }
         }
     }
@@ -568,7 +563,6 @@ struct TagScope {
 };
 
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSScript_Internal_VirtualMachine_PushTask(BSScript__Internal__VirtualMachine* self, void* obj);  // 1414caf90
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -668,9 +662,7 @@ struct ObjectPtr {
         char* p = ptr;
         if (p && !BSScript_Object_DecRef(p)) {
             ((BSScript__Object*)p)->Dtor();
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -1089,9 +1081,7 @@ struct AutoVariant : Variant_1414bd180 {
 struct MsgObj {
     char data[0x50];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, 0x50);
@@ -1104,7 +1094,6 @@ struct MsgObj {
 }
 extern "C" void ReleaseRefCountedObject_cc9e0(Struct_14149bce0* refObj);  // 1414cc9e0
 extern "C" volatile int* BSScript_InitVariantArray(void* obj, long long* typeIn, unsigned n);  // 14149c290
-extern "C" char unk_14369A810[];
 namespace {
 struct TagScope_1414bd670 {
     int* p;
@@ -1234,9 +1223,7 @@ struct Tasklet {
     char pad[0x50];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, 0x50);
@@ -1351,9 +1338,7 @@ struct FunctorWrap {
 __forceinline void ReleaseObject(BSScript__Object* obj) {
     if (obj && !obj->DecRef()) {
         obj->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(obj, false);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
 }
 
@@ -1382,7 +1367,6 @@ struct MemoryManager_1414c0150;
 struct BSScript__Stack_1414c0150;
 typedef unsigned long long u64;
 }
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTScatterTableBase_KillTable_void_cdecl(char* self, void (*callback)(char*, char*), bool freeStorage);  // 1414c4d30
 extern "C" char BSTScatterTable_Insert_c5310(char* self, unsigned* key, volatile long** value);  // 1414c5310
 extern "C" void BSTScatterTableKernel_NoOpFunctor_ca8e0();  // 1414ca8e0
@@ -1474,9 +1458,7 @@ struct ArrayPtr {
         if (p && _InterlockedExchangeAdd(p, -1) == 1) {
             volatile long* v = p;
             BSScript_Array_dtor((long long)v);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)v, false);
+            MemoryManager::Instance().Deallocate((void*)v, false);
         }
     }
 };
@@ -1713,9 +1695,7 @@ char BSScript__Internal__VirtualMachine::GetOrCreateTasklet(char* holder /* src:
         result = (BSScript__Internal__CodeTasklet*)cached;
         cached->resumeReason = 5;
     } else {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BSScript__Internal__CodeTasklet* created = (BSScript__Internal__CodeTasklet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) newly allocated object
+        BSScript__Internal__CodeTasklet* created = (BSScript__Internal__CodeTasklet*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) newly allocated object
         if (created)
             created = created->CodeTasklet(holder, this, this->errorLogger);
         if (created) {
@@ -2564,9 +2544,7 @@ int BSScript__Internal__VirtualMachine::GetOrCreateStack(int keyIndex /* src: GU
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
         unsigned* tag = &tls->memContext;  // src: GUESS (medium)
         TagScope_1414bcd00 scope(tag, 0x14);  // src: GUESS (medium) tag scope held for the create path only
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Opaque_1414bcd00_newObj* newObj = (Opaque_1414bcd00_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium)
+        Opaque_1414bcd00_newObj* newObj = (Opaque_1414bcd00_newObj*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
         volatile long* created = nullptr;  // src: GUESS (medium)
         if (newObj)
             created = BSScript_Stack_ctor(newObj, this->memoryPagePolicy, this->profilePolicy, keyIndex, flags, userData);
@@ -2725,9 +2703,7 @@ bool BSScript__Internal__VirtualMachine::CreateArrayImpl(long long* src /* src: 
         ReleaseRefCountedObject_cc9e0((Struct_14149bce0*)oldRef);
     }
     bool result = true;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)unk_14369A810)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* block = MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, (count64 + 2) << 4, 0, false);  // src: GUESS (medium)
+    void* block = MemoryManager::Instance().Allocate((count64 + 2) << 4, 0, false);  // src: GUESS (medium)
     long long allocArgs[2];  // src: GUESS (medium)
     allocArgs[0] = (long long)block;
     if (block)
@@ -3131,9 +3107,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                 bool gotType = this->GetScriptObjectType1((void*)&typeName, (void*)&typeInfo);
                 if (gotType) {
                     unsigned int numVars = BSScript_ObjectTypeInfo_GetVariableCount((const Node*)typeInfo);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ScriptObjectHandleEntry* rawMem = (ScriptObjectHandleEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * (numVars + 3), 0, false);
+                    ScriptObjectHandleEntry* rawMem = (ScriptObjectHandleEntry*)MemoryManager::Instance().Allocate(0x10ULL * (numVars + 3), 0, false);
                     BSScript__Object* newObj = nullptr;
                     if (rawMem)
                         newObj = (BSScript__Object*)BSScript_Object_ctor(rawMem, &typeInfo, (char*)this->handlePolicy, 0);
@@ -3515,9 +3489,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
     tmp.freeCount = cap;
     tmp.freeOff = cap;
     tmp.sentinel = g_BSScript_Internal_VirtualMachine_LoadStackTable_data;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     tmp.heap = heap;
 
     Entry* entries;
@@ -4040,9 +4012,7 @@ bool BSScript__Internal__VirtualMachine::LoadUnbindQueue(BSMemStorage* stream /*
     entry = pendingObj;
     if (entry && !entry->DecRef()) {
         entry->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
     }
     return readOk;  // src: GUESS (low)
 }

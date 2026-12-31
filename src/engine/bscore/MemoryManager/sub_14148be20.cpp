@@ -5,15 +5,12 @@
 #include <intrin.h>
 #include <stddef.h>
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" volatile signed __int32* sub_14148be20(unsigned int* arr /* src: GUESS (medium) */, volatile signed __int32** refPtr /* src: GUESS (medium) */) {
     unsigned int count = *arr;  // src: GUESS (high)
@@ -32,10 +29,8 @@ extern "C" volatile signed __int32* sub_14148be20(unsigned int* arr /* src: GUES
         *arr = newCount;
         if (newCount > arr[1]) {
             arr[1] = newCount;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             size_t newBytes = (size_t)newCount << 3;  // src: GUESS (medium)
-            newData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newBytes, 0, 0);
+            newData = MemoryManager::Instance().Allocate(newBytes, 0, 0);
             if (count == 1) {
                 crt_memcpy_s_0c240(newData, newBytes, dataSlot, (unsigned int)(count + 7));
             } else {

@@ -55,10 +55,7 @@ extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" char* CombatDisableActionController_ctor(char* self, char* target);  // 1408bcb50
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" CombatPathT* CombatPathUtilities_CreateFlyingAttackPath(char* a1, char* a2, int a3);  // 1408edcc0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float DAT_14324430c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
@@ -105,10 +102,7 @@ struct RefGuard {
 struct Helper28 {
     char data[0x28];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline Helper28(void* a2, char* a3, int a4) {
@@ -119,10 +113,7 @@ struct Helper28 {
 struct Helper18 {
     char data[0x18];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline Helper18(char* a2) {

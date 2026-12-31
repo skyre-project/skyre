@@ -39,7 +39,6 @@ struct Struct_14132e580_query {
 static_assert(sizeof(Struct_14132e580_query) == 0x18, "Struct_14132e580_query layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void sub_14125b1b0(char* a, char* b);
@@ -70,8 +69,6 @@ extern "C" char DAT_141b58020[];
 extern "C" unsigned int DAT_1420d5024;
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -258,9 +255,7 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
                 }
 
                 if (d) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(d, false);
+                    MemoryManager::Instance().Deallocate(d, false);
                     tmp_str.data = nullptr;
                 }
                 ++it;
@@ -309,9 +304,7 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
 
         result = async_res.handle;
         if (result != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void** mem = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) (result handler object)
+            void** mem = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (result handler object)
             if (mem) {
                 ((BSPlatform__BSAsyncRequestBase*)mem)->BSAsyncRequestBase((void**)&async_res);
                 *mem = vtbl_141ad1848;

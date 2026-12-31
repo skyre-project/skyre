@@ -9,10 +9,7 @@
 #include <math.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418003e0[];
 namespace {
 struct TagScope {
@@ -35,9 +32,7 @@ void* BGSPrimitiveSphere::CreateMultiBoundSphere() {
     char* tlsBlk = (char*)__readgsqword(0x58);  // src: GUESS (medium) thread-local block
     char* tlsCtx = *(char**)(tlsBlk + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread context
     TagScope guard(tlsCtx);  // src: GUESS (medium) restores tag slot on exit
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMultiBoundSphere* alloc = (BSMultiBoundSphere*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) raw allocation
+    BSMultiBoundSphere* alloc = (BSMultiBoundSphere*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) raw allocation
     BSMultiBoundSphere* obj = alloc;  // src: GUESS (medium) allocated object
     if (obj) {
         float radius = this->sphereRadius;  // src: GUESS (medium) sphere radius

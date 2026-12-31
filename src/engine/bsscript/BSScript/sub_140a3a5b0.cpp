@@ -50,7 +50,6 @@ struct Struct_140a3a5b0_applyFn {
 static_assert(sizeof(Struct_140a3a5b0_applyFn) == 0x58, "Struct_140a3a5b0_applyFn layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void Papyrus_ImageSpaceModifier_Apply();  // 140a3a510
@@ -58,8 +57,6 @@ extern "C" void Papyrus_ImageSpaceModifier_ApplyCrossFade();  // 140a3a530
 extern "C" long long* Papyrus_ImageSpaceModifier_PopTo(BSScript__Internal__VirtualMachine* a1, long long a2, ImageSpaceModifierInstanceForm* stopForm, TESImageSpaceModifier* triggerForm, float a5);  // 140a3a550
 extern "C" void sub_140a3a580(char* a, char* b, char* c);
 extern "C" void Papyrus_ImageSpaceModifier_RemoveCrossFade();  // 140a3abe0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1419a5b18[];
 extern "C" void* vtbl_1419a5bd8[];
 extern "C" void* vtbl_1419a5c98[];
@@ -87,9 +84,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     TagScope scope(0x19);  // src: GUESS (medium)
     Slot s;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a3a5b0_applyFn* applyFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3a5b0_applyFn* applyFn = (Struct_140a3a5b0_applyFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (applyFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, "Apply", "ImageSpaceModifier", false, 1);
         applyFn->vtbl = vtbl_1419a5b18;
@@ -105,9 +100,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     }
     HOOK(applyFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a3a5b0_applyFn* applyCrossFadeFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3a5b0_applyFn* applyCrossFadeFn = (Struct_140a3a5b0_applyFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (applyCrossFadeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyCrossFadeFn, "ApplyCrossFade", "ImageSpaceModifier", false, 1);
         applyCrossFadeFn->vtbl = vtbl_1419a5b18;
@@ -123,9 +116,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     }
     HOOK(applyCrossFadeFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a3a5b0_applyFn* popToFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3a5b0_applyFn* popToFn = (Struct_140a3a5b0_applyFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (popToFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(popToFn, "PopTo", "ImageSpaceModifier", false, 2);
         popToFn->vtbl = vtbl_1419a5bd8;
@@ -160,9 +151,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     }
     HOOK(popToFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a3a5b0_removeFn* removeFn = (Struct_140a3a5b0_removeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3a5b0_removeFn* removeFn = (Struct_140a3a5b0_removeFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (removeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, "Remove", "ImageSpaceModifier", false, 0);
         removeFn->vtbl = vtbl_1419a5c98;
@@ -175,9 +164,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
     }
     HOOK(removeFn);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a3a5b0_applyFn* removeCrossFadeFn = (Struct_140a3a5b0_applyFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    Struct_140a3a5b0_applyFn* removeCrossFadeFn = (Struct_140a3a5b0_applyFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (removeCrossFadeFn) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeCrossFadeFn, "RemoveCrossFade", "ImageSpaceModifier", true, 1);
         removeCrossFadeFn->vtbl = vtbl_1419a0c98;

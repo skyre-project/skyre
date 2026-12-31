@@ -16,8 +16,6 @@ struct BSStrLocal {
 };
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
@@ -39,15 +37,11 @@ extern "C" bool sub_1401101f0(char** stringA /* src: GUESS (medium) */, const ch
         order = (*stringB != nullptr);
     bool isEqual = (order == 0);
     if (ownedA) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ownedA, false);
+        MemoryManager::Instance().Deallocate(ownedA, false);
     }
     const char* ownedChars = *stringB;
     if (ownedChars) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)ownedChars, false);
+        MemoryManager::Instance().Deallocate((void*)ownedChars, false);
         *stringB = nullptr;
     }
     return isEqual;

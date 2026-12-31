@@ -7,17 +7,13 @@
 #include "global_names.h"  // global names
 
 extern "C" void BSScript_Array_dtor(void* obj) throw(...);  // 14149bce0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // what `delete` does with the last reference: the array's destructor, then the block goes back to the memory manager
 struct ArrayBlock_1414cc9e0 {
     volatile long references;
     ~ArrayBlock_1414cc9e0() throw(...) { BSScript_Array_dtor((Struct_14149bce0*)this); }
     static void operator delete(void* block) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+        MemoryManager::Instance().Deallocate(block, 0);
     }
 };
 

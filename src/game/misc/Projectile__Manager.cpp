@@ -115,11 +115,7 @@ Projectile__Manager* Projectile__Manager::Manager() {
     try {
         BSTArrayBase_SetAllocSize(&self->limited.size, &functor, self->limited.capacity, iProjectileMaxRefCount, 4);
     } catch (...) { throw; }
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        try {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        } catch (...) { throw; }
-    Opaque_1407f7600_createdObj* mem = (Opaque_1407f7600_createdObj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) memory for the new object
+    Opaque_1407f7600_createdObj* mem = (Opaque_1407f7600_createdObj*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) memory for the new object
     createdObj = mem;
     if (mem) {
         char** nameRef = (char**)BSFixedString_ctor_b0f90(&nameStr, str_ProjectileUpdate);  // src: GUESS (medium) built name

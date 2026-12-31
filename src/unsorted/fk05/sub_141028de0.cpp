@@ -9,8 +9,6 @@
 
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" unsigned long long GetDXGIFormatBitsPerPixel_202b0(int fmt);  // 1410202b0
 extern "C" void* ourMemalign(unsigned int align, unsigned long long size);  // 141021e50
@@ -46,9 +44,7 @@ struct ScopedAlignedPtr {
     __forceinline explicit ScopedAlignedPtr(void* ptr) : p(ptr) {}
     __forceinline ~ScopedAlignedPtr() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, true);
+            MemoryManager::Instance().Deallocate(p, true);
         }
     }
 };

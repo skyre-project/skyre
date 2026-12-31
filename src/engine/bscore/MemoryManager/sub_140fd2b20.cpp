@@ -6,14 +6,11 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -54,9 +51,7 @@ extern "C" void sub_140fd2b20(ScatterTable* self) {
 
     // DAT_14369a810 is the MemoryManager global; sub_140cde250 = MemoryManager::GetThreadScrapHeap,
     // sub_140cde6a0 = MemoryManager::Deallocate.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (uint64_t)newCap, 0, false);
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * (uint64_t)newCap, 0, false);
 
     self->table = newTable;
     self->capacity = newCap;
@@ -126,8 +121,6 @@ extern "C" void sub_140fd2b20(ScatterTable* self) {
             } while (oldCap);
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

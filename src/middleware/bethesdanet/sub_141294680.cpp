@@ -2,8 +2,6 @@
 // sub_141294680: conditional MM-freeing teardown of a 0x40-byte object; returns this.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void operator_delete_sized();  // 1415a743c
 
@@ -11,9 +9,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void** sub_141294680(void** self, char flags) {
     void* bufferBlock = self[3];
     if (bufferBlock) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(bufferBlock, false);
+        MemoryManager::Instance().Deallocate(bufferBlock, false);
     }
     if (*self) {
         void** obj = (void**)*self;

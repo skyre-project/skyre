@@ -32,15 +32,12 @@ static_assert(sizeof(Struct_14124b080_node) == 0x40, "Struct_14124b080_node layo
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char* BSTArrayHeapAllocator_ctor(void* slot /* src: GUESS (low) */);  // 140ce0cb0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" char* BSTArrayBase_ctor(void* slot /* src: GUESS (low) */);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void*, void*, unsigned int, unsigned int);  // 140ce09f0
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
 
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS (medium) */) {
     Struct_14124b080_slotA* slotA = (Struct_14124b080_slotA*)&self->cutVertices;  // src: GUESS (medium)
@@ -68,9 +65,7 @@ extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS 
     self->obstacleData = nullptr;
 
     // Allocate first 0x40-byte node; a null result is stored as-is.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (Struct_14124fc10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+    node = (Struct_14124fc10*)MemoryManager::Instance().Allocate(0x40, 0, 0);
     if (node) {
         MemoryManager_GetThreadScrapHeap_e3f00(node);
         node->firstBlock = 0;
@@ -86,9 +81,7 @@ extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS 
     *(char**)self = (char*)node;
 
     // Allocate second 0x40-byte node.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (Struct_14124fc10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+    node = (Struct_14124fc10*)MemoryManager::Instance().Allocate(0x40, 0, 0);
     if (node) {
         MemoryManager_GetThreadScrapHeap_e3f00(node);
         node->firstBlock = 0;

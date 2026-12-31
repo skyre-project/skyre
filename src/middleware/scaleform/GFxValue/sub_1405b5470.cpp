@@ -10,8 +10,6 @@
 
 struct BSStr;
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1420ae7f8;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420abc90;
@@ -21,7 +19,6 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" unsigned int sub_1405b5470() {
     MessageBoxData* messageBoxData;
@@ -29,9 +26,7 @@ extern "C" unsigned int sub_1405b5470() {
     ModManager__DeleteAllModsConfirmCallback* modsConfirmCallback;
     IMessageBoxCallback* callback;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    memory = MemoryManager::Instance().Allocate(0x50, 0, 0);
     if (memory)
         messageBoxData = (MessageBoxData*)MessageBoxData_ctor_821b0((void**)memory);
     else
@@ -40,9 +35,7 @@ extern "C" unsigned int sub_1405b5470() {
     BSTArray_AppendStringSlot((long long*)&messageBoxData->buttonText, sNo);
     BSTArray_AppendStringSlot((long long*)&messageBoxData->buttonText, sYes);
     messageBoxData->warningType = 0x19;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    modsConfirmCallback = (ModManager__DeleteAllModsConfirmCallback*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    modsConfirmCallback = (ModManager__DeleteAllModsConfirmCallback*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     if (modsConfirmCallback) {
         modsConfirmCallback->_refCount = 0;
         *(void**)modsConfirmCallback = ModManager_DeleteAllModsConfirmCallback_vftable;

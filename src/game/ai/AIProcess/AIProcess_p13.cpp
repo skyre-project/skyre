@@ -730,9 +730,7 @@ struct RefObj {
     char pad[0x108 - 0x10];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1141,8 +1139,7 @@ __forceinline void PrepareSound(BGSSoundDescriptorForm* sound, unsigned flags) {
 // The model of what the weapon shoots, or of the weapon itself; src: GUESS (medium)
 __forceinline void LoadModelAhead(AIProcess* process, const TESObjectWEAP* weapon) {
     const int kPriority = 5;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    QueuedFile* const memory = (QueuedFile*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    QueuedFile* const memory = (QueuedFile*)MemoryManager::Instance().Allocate(0x38, 0, false);
     void* const whole = memory ? QueuedFile_ctor(memory, kPriority, nullptr) : nullptr;
     IntrusivePtr_Assign((long long*)&process->middleHigh->bodyPartPreload, (long long*)whole);
     QueuedFiles files(whole, kPriority);
@@ -2992,10 +2989,7 @@ void AIProcess::ProcessClearMountPosition_High(Actor* actor /* src: GUESS (high)
 
             AIProcess_SetHorseMountEntryPosition((char*)this, (char*)&pos);
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            PathingRequest* mem1 = (PathingRequest*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
+            PathingRequest* mem1 = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, false);
             PathingRequest* obj1 = (PathingRequest*)(mem1 ? (IntrusiveObj*)mem1->Construct_1404e3260() : nullptr);
             SmartPtr sp1(((IntrusiveObj*)obj1));
 
@@ -3006,10 +3000,7 @@ void AIProcess::ProcessClearMountPosition_High(Actor* actor /* src: GUESS (high)
                 actor->BuildRequest(&sp1_arg.p, &pos, (TESObjectCELL*)cell, ws, kFloat_Neg1, nullptr);
             }
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MovementParameters* mem2 = (MovementParameters*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+            MovementParameters* mem2 = (MovementParameters*)MemoryManager::Instance().Allocate(0x28, 0, false);
             MovementParameters* obj2;
             if (mem2) {
                 float v_20 = Actor_GetNormalizedAngleAcceleration(actor);

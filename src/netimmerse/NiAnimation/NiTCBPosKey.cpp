@@ -32,9 +32,6 @@ struct Struct_140f94a20_allocPtr {
 };
 static_assert(sizeof(Struct_140f94a20_allocPtr) == 0x10, "Struct_140f94a20_allocPtr layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void NiPosKey_LoadBinary(void* obj, NiStream* stream);
 extern "C" void EmptyFunction_95b00(void* p);
@@ -86,9 +83,7 @@ struct Key4C {
     ~Key4C() { EmptyFunction_95b00(this); }
 
     static void* operator new[](size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         operator_delete_array_sized(reinterpret_cast<__int64>(p));
@@ -122,9 +117,7 @@ void* NiTCBPosKey::CreateFromStream(NiStream* self /* src: GUESS (low) */, unsig
     u64 allocSize = recordBytes + 8;  // src: GUESS (high)
     if (allocSize < recordBytes)
         allocSize = 0xFFFFFFFFFFFFFFFFull;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f94a20_allocPtr* allocPtr = (Struct_140f94a20_allocPtr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+    Struct_140f94a20_allocPtr* allocPtr = (Struct_140f94a20_allocPtr*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
     Struct_140f94a20_records* records;  // src: GUESS (medium)
     if (allocPtr) {
         allocPtr->count = countCopy;
@@ -253,9 +246,7 @@ void* NiTCBPosKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium)
     if (allocSize < byteSize)
         allocSize = ~0ULL;  // saturate on overflow
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140f94ea0_block* block = (Struct_140f94ea0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
+    Struct_140f94ea0_block* block = (Struct_140f94ea0_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
     if (!block)
         return 0;
     block->elementCount = elementCount;

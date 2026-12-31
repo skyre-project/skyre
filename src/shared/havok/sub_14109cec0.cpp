@@ -150,8 +150,6 @@ struct IAllocatorFunctor {
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_143337690[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_1419ba670;
 extern "C" void* vtbl_141826ec8[];
 extern "C" void* vtbl_141827e28[];
@@ -191,7 +189,6 @@ extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpRigidBody_setMass(char* a, float b);  // 140b4cdd0
 extern "C" char* hkpRigidBody_getStoredDynamicMotion(char* a);  // 140b4d460
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -266,10 +263,7 @@ static_assert(offsetof(LoopTemp, pad50) == 0x50, "LoopTemp layout");
 static_assert(offsetof(LoopTemp, pad74) == 0x74, "LoopTemp layout");
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 }
 

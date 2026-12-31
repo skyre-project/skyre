@@ -14,8 +14,6 @@ extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" unsigned int InstalledContent_AddEntry(InstalledContent* ctx, void* a2, const void* a1, void* r, const void* name, char flag);  // 140608d30
 extern "C" void* DAT_143210eb0;
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" int sub_140597400(Struct_1405869a0* owner /* src: GUESS (low) */, long long reqCtx /* src: GUESS (low) */) {
     unsigned int status = 0;  // src: GUESS (medium)
@@ -45,9 +43,7 @@ extern "C" int sub_140597400(Struct_1405869a0* owner /* src: GUESS (low) */, lon
     const char* ownedName = nameOut.p;  // src: GUESS (low)
     if (ownedName) {
         // Lazily initialise the allocator guard once, then release the name buffer.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)ownedName, false);
+        MemoryManager::Instance().Deallocate((void*)ownedName, false);
     }
     return status;
 }

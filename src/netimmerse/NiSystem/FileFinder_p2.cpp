@@ -16,15 +16,12 @@ struct Opaque_140eb3330_item;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct IAllocatorFunctor {
     void* vftable;
     void* allocator;
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
@@ -43,10 +40,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p) noexcept {
         operator_delete_sized(p, 0x10);
@@ -138,10 +132,7 @@ bool FileFinder::BuildFileArray(const char* path /* src: GUESS (medium) */, clib
     if (nodeList) {
         while (!sub_140eb4180((char*)nodeList)) {
             Opaque_140eb3330_item* item = (Opaque_140eb3330_item*)nodeList->item;  // src: GUESS (medium) entry payload to free
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
             ListNode* nextNode = nodeList->next;  // src: GUESS (medium) following node
             if (nextNode) {
                 nodeList->next = nextNode->next;
@@ -189,10 +180,8 @@ void FileFinder::DeleteFileNameList(void* list__p) {
                     return;
                 }
                 Opaque_140eb3930_item* item = (Opaque_140eb3930_item*)cur->item;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 // release the item through the memory manager
-                MemoryManager_Instance_cbuffer.Deallocate(item, false);
+                MemoryManager::Instance().Deallocate(item, false);
                 Node* head = *list;  // src: GUESS (medium)
                 Node* next = head->next;  // src: GUESS (medium)
                 if (next) {

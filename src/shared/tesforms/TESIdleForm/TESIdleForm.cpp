@@ -182,9 +182,6 @@ extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 extern "C" __declspec(dllimport) int strcpy_s(char*, size_t, const char*);
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14182ce30[];
 extern "C" long long sub_1403ba920(void* p);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -648,9 +645,7 @@ NiFormArray* TESIdleForm::CreateChildArray() {
     try {
         formArray = this->childIdles;
         if (!formArray) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            formArray = (NiFormArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+            formArray = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
             if (formArray) {
                 // capacity and freeIdx are cleared together as one 8-byte store
                 *(u64*)&formArray->_capacity = 0;

@@ -28,7 +28,6 @@ struct Struct_1415d4b10_initParams {
 static_assert(sizeof(Struct_1415d4b10_initParams) == 0x28, "Struct_1415d4b10_initParams layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long UIManager_Refresh();  // 1415f02b0
 extern "C" char* UI_Manager_ctor(void* p, int v);  // 1415f0720
 
@@ -49,8 +48,6 @@ extern "C" char DAT_1420db890[];
 extern "C" char DAT_1420db8a0[];
 extern "C" char DAT_1420db8b0[];
 extern "C" char DAT_1420db8c0[];
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14369acb8[];
 
 extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struct_1415d4b10_initParams* initParams /* src: GUESS (medium) */) {
@@ -98,9 +95,7 @@ extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struc
         *(__m128*)g_MenuManager_UpdateViewportLayout_vector_5 = xmmHi;
         *(__m128*)g_MenuManager_UpdateViewportLayout_vector_6 = shufC;
         *(int*)g_MenuManager_UpdateViewportLayout_int_4 = 0;
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        void* allocObj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8u, 0, false);  // src: GUESS (medium) (0xE8 UI object from MM)
+        void* allocObj = MemoryManager::Instance().Allocate(0xE8u, 0, false);  // src: GUESS (medium) (0xE8 UI object from MM)
         if (allocObj) {
             allocObj = UI_Manager_ctor(allocObj, initParams->uiMode);  // src: GUESS (low)
             heapPtr = (long long)allocObj;

@@ -12,11 +12,8 @@
 struct MemoryManager;
 struct NiCloningProcess;
 struct NiExtraData;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* kCloning);  // 140ef9840
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a49908[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -50,9 +47,7 @@ NiStringExtraData* NiStringExtraData::CreateClone(void* cloningProcess /* src: G
     SKD_FN(140ef6fb0);
     unsigned oldTag = tls_memContext;  // this: GUESS (high) (saved and restored around the allocation)
     tls_memContext = 0x3e;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiStringExtraData* clone = (NiStringExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // this: GUESS (medium) (newly allocated clone)
+    NiStringExtraData* clone = (NiStringExtraData*)MemoryManager::Instance().Allocate(0x20, 0, false);  // this: GUESS (medium) (newly allocated clone)
     if (clone) {
         clone->Construct_140ef9a70();  // this: GUESS (low)
         *(void**)clone = vtbl_141a49908;
@@ -141,9 +136,7 @@ NiStringExtraData* NiStringExtraData::Create() {
     int* tagSlot = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread int tagged around the allocation)
     TagScope guard(tagSlot);
     NiStringExtraData* result;  // src: GUESS (medium) (returned object or null)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));  // one-time init of the allocator
-    NiStringExtraData* allocation = (NiStringExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (0x20-byte allocation from MemoryManager::GetThreadScrapHeap)
+    NiStringExtraData* allocation = (NiStringExtraData*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (0x20-byte allocation from MemoryManager::GetThreadScrapHeap)
     result = allocation;
     if (allocation) {
         allocation->Construct_140ef9a70();  // base NiExtraData constructor

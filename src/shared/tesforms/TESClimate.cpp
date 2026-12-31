@@ -87,12 +87,9 @@ struct ScrapBuf {
 }
 typedef unsigned long long u64;
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420e4a30[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void ForEachAndClearList(void* p, void*, Opaque_1402a5f00_context*);
@@ -233,9 +230,7 @@ TESWeather* TESClimate::MakeDefault() {
         *(u64*)&this->weatherList.next = node;
     }
     this->weatherList.item = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1402a5c30_alloc* alloc = (Struct_1402a5c30_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Struct_1402a5c30_alloc* alloc = (Struct_1402a5c30_alloc*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     Struct_1402a5c30_alloc* block = alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->weather = 0;
@@ -251,9 +246,7 @@ TESWeather* TESClimate::MakeDefault() {
     if (!result)
         return (TESWeather*)(((long long (*)(void*, unsigned))operator_delete_sized)(block, 0x18));
     if (this->weatherList.item) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        u64* newNode = (u64*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+        u64* newNode = (u64*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
         u64* newNodeOut = newNode;  // src: GUESS (low)
         if (newNode) {
             *newNode = (u64)this->weatherList.item;

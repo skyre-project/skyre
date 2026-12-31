@@ -175,8 +175,6 @@ extern char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 extern char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vftable
 extern unsigned DAT_1420b5800;
 struct MemoryManager;
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;  // MemoryManager + init-once state
 extern char* DAT_1420b6160;
 extern unsigned DAT_1420b6088;
 extern void* DAT_1433016a0;  // archive manager
@@ -325,7 +323,6 @@ void BSFixedString_Release(void*);
 #include "types/BGSMoviePlayer.h"
 struct MemoryManager;
 void InitJobThreads(void*, void*, unsigned);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void sub_140eb2e50(void*, const char*, unsigned, int);
 void FileFinder_AddPath(void*, const char*);
 char* BSGameDataSystemUtility_QInstance();
@@ -522,9 +519,7 @@ struct TagScope {
 };
 
 __forceinline char* Alloc(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return (char*)MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 // intrusive-refcounted smart-pointer assignment (refcount at +8, release via vtable slot 1)
@@ -856,8 +851,7 @@ bool Main::Init_140652ab0() {
     {
         unsigned saved = tls_memContext;  // src: GUESS (medium) saved alloc tag
         tls_memContext = 8;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140652ab0_loc* loc = (Opaque_140652ab0_loc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) allocated block
+        Opaque_140652ab0_loc* loc = (Opaque_140652ab0_loc*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) allocated block
         if (loc) sub_140eb2e50(loc, sBasePath, iFileLogging_MESSAGES, 0);
         tls_memContext = saved;
     }
@@ -931,8 +925,7 @@ bool Main::Init_140652ab0() {
     ds.v[5] = iVSyncPresentInterval_Display;
     Opaque_140652ab0_hwnd* hwnd = 0;  // src: GUESS (medium) main window handle
     BSGraphics_Renderer_Init_07b70(BSGraphics_gRenderer, &wd, &ds, &hwnd);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Main* m = (Main*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x270, 0, 0);  // src: GUESS (medium) Main object (0x270)
+    Main* m = (Main*)MemoryManager::Instance().Allocate(0x270, 0, 0);  // src: GUESS (medium) Main object (0x270)
     appMain = m ? (char*)m->Construct((long long)hwnd, (long long)g_WinMain_51300_ptr) : 0;
     unsigned zero = 0;  // src: GUESS (low) out-param
     BSTEventSource_MainStatus_StageEvent_Notify(BSTSingletonImplicit_StageEventSource_QInstance(), &zero);

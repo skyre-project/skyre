@@ -3,8 +3,6 @@
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;  // 2 = the memory manager is ready
 
 namespace {
 struct OwnedBlock {
@@ -18,9 +16,7 @@ extern "C" void sub_140118280(OwnedBlock* first, OwnedBlock* last) {
     for (OwnedBlock* item = first; item != last; ++item) {
         if (!item->block)
             continue;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(item->block, false);
+        MemoryManager::Instance().Deallocate(item->block, false);
         item->block = nullptr;
     }
 }

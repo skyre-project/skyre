@@ -52,7 +52,6 @@ extern "C" __declspec(thread) unsigned char tls_promoteReferences;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_142079388[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BGSSaveLoadGame_InitForms(char* self, bool flag);  // 140615af0
@@ -156,9 +155,7 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
     hashSet.freeCount = 0;
     hashSet.cursor = 0;
     hashSet.sentinel = g_BGSDynamicPersistenceManager_PromoteReferences_data;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    hashSet.allocator = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    hashSet.allocator = MemoryManager::Instance().GetThreadScrapHeap(0);
     hashSet.data = 0;
 
     for (unsigned i = 0; i < apRefDataArray->size; ++i) {
@@ -267,9 +264,7 @@ struct StoreRecord1402043d0 : StoreSingleton1402043d0 {
     StoreArray1402043d0 items;  // 00
     StoreText1402043d0 text;    // 18
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block) { operator_delete_sized(block, 0x28); }
 };

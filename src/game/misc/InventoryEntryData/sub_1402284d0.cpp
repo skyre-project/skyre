@@ -22,12 +22,9 @@ struct Struct_1402284d0_p1 {
 };
 static_assert(sizeof(Struct_1402284d0_p1) == 0x10, "Struct_1402284d0_p1 layout");
 }
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool ExtraDataList_CompareListForContainer(void* a, void* b, char c);  // 14015ad80
 extern "C" short ExtraDataList_GetCount_648f0(BaseExtraList* o);  // 1401648f0
 extern "C" void ExtraDataList_SetCount(void* o, unsigned int sz);  // 140160760
@@ -44,10 +41,7 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
     InventoryExtraDataListNode* node = (InventoryExtraDataListNode*)listHolder->extraLists;  // src: GUESS (low)
     BaseExtraList* valCopy = incomingExtra;  // passed by address to the insert call below (src: GUESS (low))
     if (node == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        InventoryExtraDataListNode* newNode = (InventoryExtraDataListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+        InventoryExtraDataListNode* newNode = (InventoryExtraDataListNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
         if (newNode == nullptr) {
             listHolder->extraLists = nullptr;
         } else {

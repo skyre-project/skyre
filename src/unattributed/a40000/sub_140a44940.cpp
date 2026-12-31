@@ -18,15 +18,12 @@ struct Struct_140a44940_functor {
 static_assert(sizeof(Struct_140a44940_functor) == 0x20, "Struct_140a44940_functor layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419a84e8[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" __int64 SkyrimVM_QueueRenderSafeCall(void* mgr, void* ref);  // 1409dad40
 
 extern "C" __int64 sub_140a44940(volatile int* owner /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, TESObjectREFR* source /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */) {
@@ -39,9 +36,7 @@ extern "C" __int64 sub_140a44940(volatile int* owner /* src: GUESS (medium) */, 
         return (*(__int64 (**)(volatile int*, const char*, unsigned, __int64))(*(char**)owner + 0x10))(
             owner, "Cannot Tether to nothing", flags, 2);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a44940_functor* functor = (Struct_140a44940_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    Struct_140a44940_functor* functor = (Struct_140a44940_functor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     dispatchArgs[2] = functor;
     if (functor) {
         unsigned* targetVec = target->GetHandle(&targetOut);  // src: GUESS (low)

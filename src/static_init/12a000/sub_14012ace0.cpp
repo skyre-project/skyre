@@ -27,14 +27,9 @@ struct SharedPtr {
 }  // namespace
 
 extern "C" const void* const DAT_141b59768[];  // vtable of the block
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* self, unsigned long long size, unsigned alignment, bool aligned);  // 140cde250: Allocate
 
 extern "C" SharedPtr* sub_14012ace0(SharedPtr* result) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Block* block = (Block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Block), 0, false);
+    Block* block = (Block*)MemoryManager::Instance().Allocate(sizeof(Block), 0, false);
     if (block) {
         block->uses = 1;
         block->weakUses = 1;

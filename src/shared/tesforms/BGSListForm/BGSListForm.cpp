@@ -442,8 +442,7 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* buf) {
                 Struct_140320860_temp* temp = (Struct_140320860_temp*)scriptAddedTempForms;
                 if (!temp) {
                     // a volatile read, as the pre-class code had it (its score against retail is higher that way)
-                    if (*(volatile int*)&MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    temp = (Struct_140320860_temp*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+                    temp = (Struct_140320860_temp*)MemoryManager::Instance().Allocate(0x18, 0, 0);
                     if (temp) {
                         BSTArrayHeapAllocator_ctor((char*)temp);
                         BSTArrayBase_ctor((char*)&temp->count);

@@ -101,14 +101,11 @@ static_assert(sizeof(Struct_1407d7dc0_list) == 0x28, "Struct_1407d7dc0_list layo
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned Actor_ClampMovementModeForMount(void* self, unsigned mode);  // 14075e1b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void QueuedFile_QueueMe(void* self);  // 140fc7a60
 extern "C" void AnimationObjects_DestroyEntries(void* table, unsigned int index, unsigned int count);  // 1407d9000
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -264,8 +261,6 @@ struct Entry_1407d88f0 {
     uintptr_t unk20;
 };
 
-}
-namespace {
 }
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* s, unsigned v, unsigned long long z);  // 140639a80
 // 140639a80
@@ -460,8 +455,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
                 e->unk20 = 0;
             }
             unsigned mode = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low) -- mode value passed to the constructor
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            QueuedAnimationObject* obj = (QueuedAnimationObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium) -- raw 0x98-byte allocation; MemoryManager::GetThreadScrapHeap
+            QueuedAnimationObject* obj = (QueuedAnimationObject*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium) -- raw 0x98-byte allocation; MemoryManager::GetThreadScrapHeap
             if (obj) {
                 entryObj = (Struct_1407d7dc0_entryObj*)obj->Construct(target ? (char*)&static_cast<TESModelTextureSwap&>(*target) : 0, mode);
             } else {

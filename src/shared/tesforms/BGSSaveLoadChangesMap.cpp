@@ -10,8 +10,6 @@
 #include <stddef.h>
 #include <emmintrin.h>
 // Constructor: zero fields, set vtable-like ptr at +0x18, construct member at +0x30, return this.
-namespace {
-}
 extern "C" unsigned int* BSReadWriteLock_ctor(void* member /* src: GUESS (medium) */);
 extern "C" char DAT_1420b52c8[];
 namespace {
@@ -292,9 +290,7 @@ void BGSSaveLoadChangesMap::RemoveAllChanges() {
                 if (*(void**)entry) {
                     Opaque_140613140_ptr* ptr = (Opaque_140613140_ptr*)*(void**)(entry - 8);  // src: GUESS (medium)
                     // one-time init of the memory manager guard before freeing
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+                    MemoryManager::Instance().Deallocate(ptr, false);
                     *(void**)(entry - 8) = 0;
                     *(void**)entry = 0;
                 }
@@ -496,9 +492,7 @@ unsigned char BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned key /* src: GUES
                         result = 1;
                         if (BSTHashMap_Remove_13ff0(self, &keyCopy, &value)) {
                             // lazily initialise the memory manager once, then free the removed value
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate((void*)value.m128i_i64[1], 0);
+                            MemoryManager::Instance().Deallocate((void*)value.m128i_i64[1], 0);
                         }
                     }
                 }

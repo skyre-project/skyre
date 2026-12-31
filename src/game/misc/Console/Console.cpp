@@ -196,8 +196,6 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_143255e38;
 extern "C" bool DAT_143255e49;
 extern "C" unsigned int DAT_14325606c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct GFxValue {
@@ -223,10 +221,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = m_data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -264,7 +259,6 @@ extern "C" char DAT_141970d58[];
 extern "C" char DAT_141970d68[];
 extern "C" void* DAT_143275ae0;
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* sub_140992640(void* self, char** a, char** b, void* c, unsigned long long d);
 extern "C" void* GetConsoleCommandQueue();  // 140992740
 extern "C" long long BSCircularList_PushBack(Struct_140992a70* a, Struct_140992640* b);  // 1409927c0
@@ -578,10 +572,7 @@ struct BSString_14090aeb0 {
     __forceinline BSString_14090aeb0() : data(nullptr), len(0), cap(0) {}
     __forceinline ~BSString_14090aeb0() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
     __forceinline const char* c_str() const {
@@ -948,9 +939,7 @@ long long Console::ExecuteCommand() {
     Struct_140992640* initResult = 0;  // src: GUESS (medium) wrapper init return value
     Script* handleRef = 0;  // src: GUESS (medium) out param of sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer(&(Console_hPickRef), (char**)&handleRef);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Script* tempObj = (Script*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium) 0x80-byte object
+    Script* tempObj = (Script*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium) 0x80-byte object
     Script* refHandle = tempObj;  // src: GUESS (low) slot for the handle pair
     char* initObj;  // src: GUESS (low) object initialised from tempObj
     if (tempObj)
@@ -967,9 +956,7 @@ long long Console::ExecuteCommand() {
         commandText = *(char**)&dataBlock->stateType;
     obj->SetText(commandText);
     *(void**)&obj->parentQuest = g_Console_ptr_2;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_140909e00_wrapper* wrapper = (Opaque_140909e00_wrapper*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte wrapper
+    Opaque_140909e00_wrapper* wrapper = (Opaque_140909e00_wrapper*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) 0x18-byte wrapper
     Script* handle = handleRef;  // src: GUESS (medium) refcounted handle
     if (wrapper) {
         refHandle = handleRef;

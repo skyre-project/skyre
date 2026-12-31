@@ -1,13 +1,10 @@
 // bsr35 shared helpers (file-private via anonymous namespace): MemoryManager allocate, small-array
 // allocator functor, per-call EH wrapper.
 #pragma once
+#include "types/MemoryManager.h"
 #include <stddef.h>
 
 extern "C" {
-struct MemoryManager; extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
-void MemoryManager_OneTimeInit(void*, void*);
-void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);
 void crt_NiFree(void*);                                   // free
 void operator_delete_sized(void*, unsigned int);               // sized delete
 void operator_delete_array_sized(void*, unsigned long long);               // array-block delete
@@ -19,8 +16,7 @@ void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsigned long lon
 namespace {
 
 __forceinline void* MMAlloc(unsigned long long n) {
-  if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-  return MemoryManager_Allocate_size_align_aligned(&DAT_14369a810, n, 0, 0);
+  return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32>> stack object: {vptr, array*}

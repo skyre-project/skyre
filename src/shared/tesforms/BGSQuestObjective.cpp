@@ -45,9 +45,6 @@ struct Struct_14039b240_self {
 };
 static_assert(sizeof(Struct_14039b240_self) == 0x20, "Struct_14039b240_self layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void TESQuestTarget_dtor(void* self);  // 1403e2a50
 extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c
 // 1415a743c
@@ -66,8 +63,6 @@ struct Obj {
 }
 // Opaque_14039b440_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14039b440_entry;
-namespace {
-}
 struct BGSQuestObjective;
 struct HUDData;
 namespace {
@@ -334,9 +329,7 @@ void BGSQuestObjective::AddTarget(Struct_1403e2a00* item /* src: GUESS (medium) 
     unsigned long long lo = _umul128(8ULL, newCount, &hi);  // src: GUESS (high)
     // saturate the byte size if the multiply overflowed 64 bits
     u64 allocSize = hi ? ~0ULL : lo;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    char* newData = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     char* newBuffer = newData;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (high)
     unsigned count = this->numTargets;  // src: GUESS (high)
@@ -351,9 +344,7 @@ void BGSQuestObjective::AddTarget(Struct_1403e2a00* item /* src: GUESS (medium) 
     ((void**)newData)[count] = item;
     ++this->numTargets;
     char* oldData = (char*)this->targets;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+    MemoryManager::Instance().Deallocate(oldData, false);
     *(void**)&this->targets = newBuffer;
 }
 
@@ -391,9 +382,7 @@ void BGSQuestObjective::RemoveTarget(void* elem__p) {
     if (--self->size == 0) {
         // array is empty: free the backing buffer
         Elem** oldData = self->data;  // src: GUESS (medium)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+        MemoryManager::Instance().Deallocate(oldData, false);
         self->data = nullptr;
     }
 }
@@ -416,10 +405,8 @@ void BGSQuestObjective::ClearTargetList() {
                 entries = (void**)self->targets;
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // sub_140cde6a0 = MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         self->targets = 0;
         self->numTargets = 0;
     }

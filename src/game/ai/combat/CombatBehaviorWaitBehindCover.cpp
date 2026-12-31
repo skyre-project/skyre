@@ -74,8 +74,6 @@ struct Struct_1408d42a0_slotPtr {
 static_assert(sizeof(Struct_1408d42a0_slotPtr) == 0x8, "Struct_1408d42a0_slotPtr layout");
 }
 namespace {
-}
-namespace {
 // Struct_1408d42a0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d42a0_target {
     unsigned char _pad_0[0x4C];
@@ -98,12 +96,9 @@ extern "C" void CombatAimController_SetAim(void* self, float* a2);  // 14080a250
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" CombatPathT* CombatPathUtilities_CreatePath_eca50(char* a1, float* a2, float f, unsigned a4);  // 1408eca50
 extern "C" float sub_1408f2220(void* self);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float DAT_1419675c0;
 extern "C" float DAT_1420a2698;
 extern "C" float DAT_14324430c;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
@@ -133,9 +128,7 @@ struct ArraySlice {
 struct AllocObj {
     char data[0x48];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj(void* a2, int a3) {
@@ -154,8 +147,6 @@ static_assert(sizeof(Struct_1408d4560_held) == 0x18, "Struct_1408d4560_held layo
 }
 // Opaque_1408d4560_blk: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d4560_blk;
-namespace {
-}
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" unsigned int DAT_14369a278;
@@ -167,14 +158,10 @@ __forceinline char* tls_blk() {
 }
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 

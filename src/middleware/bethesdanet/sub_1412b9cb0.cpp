@@ -19,14 +19,11 @@ static_assert(sizeof(Struct_1412b9cb0_a1) == 0x20, "Struct_1412b9cb0_a1 layout")
 }
 
 extern "C" char* DAT_1431e0138;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_141ad4928;
 extern "C" void* vtbl_141addd18;
 extern "C" void* vtbl_141addd68;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
@@ -127,10 +124,7 @@ extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* self /* src: GUESS (medium
 
             result = res.handle;
             if (result != -1) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                void** mem = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+                void** mem = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
                 void** obj = mem ? BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, src) : nullptr;
                 BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)obj);
                 BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::Telemetry::SendBundleViewEvent", 0, 0);
@@ -163,10 +157,7 @@ extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* self /* src: GUESS (medium
 
             result = res.handle;
             if (result != -1) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                void** mem = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+                void** mem = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
                 void** obj = mem ? BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, src) : nullptr;
                 BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)obj);
                 BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::Telemetry::SendContentViewEvent", 0, 0);

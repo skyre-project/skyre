@@ -158,9 +158,6 @@ struct Blk {
 };
 }
 struct Mat_14155adb0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Mat_14155adb0* BSWaterShaderMaterial_ctor(Mat_14155adb0* self);  // 14155a3a0
 // sub_14155ae30: lazy-init DAT_1434868f0 via sub_141563d10, using a scratch Mat released by sub_14155a4e0.
 struct BSShaderMaterial;
@@ -304,9 +301,7 @@ unsigned int BSWaterShaderMaterial::ComputeCRC32(int seed /* src: GUESS (low) */
 void* BSWaterShaderMaterial::Create() {
     SKD_FN(14155adb0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSWaterShaderMaterial* material = (BSWaterShaderMaterial*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (medium)
+        BSWaterShaderMaterial* material = (BSWaterShaderMaterial*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (medium)
         if (material)
             return BSWaterShaderMaterial_ctor((Mat_14155adb0*)material);
         return 0;

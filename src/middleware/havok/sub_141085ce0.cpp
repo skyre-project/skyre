@@ -21,20 +21,15 @@ struct Struct_141085ce0_v1 {
 static_assert(sizeof(Struct_141085ce0_v1) == 0x40, "Struct_141085ce0_v1 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a83ef0[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiObject_ctor(void** self);  // 140edcbc0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkPackedNiTriStripsData* sub_141085ce0() {
     Struct_141085ce0_v1* newObj;
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* result = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+        void* result = MemoryManager::Instance().Allocate(0x40, 0, 0);
         newObj = (Struct_141085ce0_v1*)result;
         if (result) {
             NiObject_ctor((void**)newObj);

@@ -9,10 +9,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a5d070[];
 namespace {
 struct TagScope {
@@ -31,9 +28,7 @@ BSFrustumFOVController* BSFrustumFOVController::Create() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot, 0x3f);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSFrustumFOVController* result = (BSFrustumFOVController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    BSFrustumFOVController* result = (BSFrustumFOVController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (result) {
         result->NiFloatInterpController::Construct();
         (*(const BSFrustumFOVController_vtbl**)(result)) = (const BSFrustumFOVController_vtbl*)BSFrustumFOVController_vftable;

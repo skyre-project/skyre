@@ -41,8 +41,6 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1432049c0;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -115,10 +113,7 @@ struct TempStr {
     __forceinline ~TempStr() {
         char* p = s.data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             s.data = nullptr;
         }
     }

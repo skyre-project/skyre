@@ -38,11 +38,8 @@ extern "C" char vtbl_1419a6d70[];  // NativeFunction2<TESNPC,void,BGSOutfit*,boo
 struct BSScript__ObjectTypeInfo;
 struct MemoryManager;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
-extern "C" unsigned DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* sub_140a3e030(char* a, char* b, char* c);
 extern "C" int Papyrus_ActorBase_GetDeadCount(BSScript__Internal__VirtualMachine* a1, long long a2, TESNPC* a3);  // 140a3cab0
 extern "C" char* sub_140a3e040(char* a, char* b, char* c);
@@ -103,8 +100,7 @@ __forceinline unsigned long long ResolveType(unsigned long long* vm /* src: GUES
 struct NF {
     char d[0x58];
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p, size_t) noexcept { operator_delete_sized(p, 0x58); }
 

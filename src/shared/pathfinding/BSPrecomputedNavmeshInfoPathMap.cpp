@@ -72,16 +72,11 @@ struct Struct_1411f06c0_sectors {
 static_assert(sizeof(Struct_1411f06c0_sectors) == 0x20, "Struct_1411f06c0_sectors layout");
 }
 namespace {
-}
-namespace {
 struct IAllocatorFunctor;
 struct ScrapArray;
 }
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);
@@ -120,9 +115,7 @@ struct CellArray {
     char data[0x18];
 
     static void* operator new(size_t sz) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -193,8 +186,6 @@ struct Struct_1411f0a70_entry {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f0a70_entry) == 0x18, "Struct_1411f0a70_entry layout");
-}
-namespace {
 }
 extern "C" __int64 ClearPointerArray_DeleteElements(void*, bool);
 // sub_1411f0b00 -- two-level hash-map lookup: find k1 in the primary table (hash sub_140ce25f0, buckets of 0x18

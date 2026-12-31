@@ -39,10 +39,7 @@ extern "C" bool TimedEventQueue_Update(char* self);  // 14123e800
 extern "C" void sub_14123d430(void* a1, void* entry, void* bufA, void* bufB);
 extern "C" bool BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(char* self);  // 14123b640
 extern "C" void ScrapArray_Clear_3ce60(char* self, char a2);  // 14123ce60
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(char* table, unsigned long long node);  // 14123e2a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458[];
 namespace {
 // BSScrapArray {allocator +0, data +8, capacity +0x10, size +0x18}
@@ -79,9 +76,7 @@ void sizeArray(char* a1, unsigned arrOff, unsigned req) {
 }
 void freeScrap(char* a1, unsigned off) {
     unsigned long long p = *(unsigned long long*)(a1 + off);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate(p);
+    MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate(p);
     *(unsigned long long*)(a1 + off) = 0;
 }
 }
@@ -127,8 +122,7 @@ __forceinline void SetCapacity(char* scrapArrayArg, unsigned count) {
     BSTArrayBase_SetAllocSize((unsigned*)scrapArray->unk18, &allocator, scrapArray->unk10, count, sizeof(void*));
 }
 __forceinline void FreePov(void*& pov) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)pov);
+    MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)pov);
     pov = nullptr;
 }
 
@@ -207,8 +201,6 @@ struct Struct_14123b4c0_pairs {
     Struct_14123b4c0_pair* links;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123b4c0_pairs) == 0x10, "Struct_14123b4c0_pairs layout");
-}
-namespace {
 }
 namespace {
 // Struct_14123b4c0_skeleton_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14123b4c0_skeleton::unk08; class not known)

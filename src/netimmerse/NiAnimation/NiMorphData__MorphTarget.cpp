@@ -18,15 +18,9 @@ struct Struct_140f81930_morphEntry_2 {
 };
 static_assert(sizeof(Struct_140f81930_morphEntry_2) == 0x10, "Struct_140f81930_morphEntry_2 layout");
 }
-namespace {
-}
 // Opaque_140f81930_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f81930_buffer;
 extern "C" void BSFixedString_Release(void* str);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-namespace {
-}
 // Opaque_140f819c0_newValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f819c0_newValue;
 struct MemoryManager;
@@ -38,7 +32,6 @@ struct Struct_140f81a50_base {
 };
 static_assert(sizeof(Struct_140f81a50_base) == 0x10, "Struct_140f81a50_base layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 namespace {
 // Struct_140f81b40_buf: a record only this function uses, as far as it is known; src: SHAPE (used as NiMorphData::MorphTarget by the code it comes from or goes to, field names from there)
 struct Struct_140f81b40_buf {
@@ -55,9 +48,7 @@ long long NiMorphData__MorphTarget::Destruct_140f81930() {
     SKD_FN(140f81930);
     NiMorphData__MorphTarget* morphEntry /* src: GUESS (medium) */ = this;
     Opaque_140f81930_buffer* buffer = (Opaque_140f81930_buffer*)*(void**)morphEntry;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+    MemoryManager::Instance().Deallocate(buffer, false);
     // release the refcounted object held at +0x18 (drop to zero -> destroy via vtable slot 1)
     NiRefObject* refObj = (NiRefObject*)*(volatile long**)&morphEntry->legacyInterpolator;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
@@ -73,9 +64,7 @@ void NiMorphData__MorphTarget::ReplaceTargetVerts(void* newValue__p) {
     Opaque_140f819c0_newValue* newValue /* src: GUESS (medium) */ = (Opaque_140f819c0_newValue*)newValue__p;
     try {
         Opaque_140f819c0_newValue* oldValue = (Opaque_140f819c0_newValue*)slot->targetVerts;  // src: GUESS (high)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldValue, 0);
+        MemoryManager::Instance().Deallocate(oldValue, 0);
         slot->targetVerts = newValue;
     } catch (...) {
         throw;
@@ -91,9 +80,7 @@ int NiMorphData__MorphTarget::LoadBinary(NiStream* owner /* src: GUESS (low) */,
     u64 hi;
     unsigned long long lo = _umul128(12ULL, recordCount, &hi);
     u64 byteSize = hi ? ~0ULL : lo;  // saturate on overflow
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140f81a50_base* base = (Struct_140f81a50_base*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, false);
+    Struct_140f81a50_base* base = (Struct_140f81a50_base*)MemoryManager::Instance().Allocate(byteSize, 0, false);
     char* records = (char*)base;  // src: GUESS (medium)
     if (base) {
         if (recordCount) {

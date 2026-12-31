@@ -98,9 +98,6 @@ static_assert(sizeof(Struct_1405bf120_IsAnimationReady_castingArt) == 0x38, "Str
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1405c0c70_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c0c70_target {
     unsigned char _pad_0[0x48];
@@ -255,8 +252,6 @@ typedef char* (*VGetFn)(char*);
 inline char* vcall(char* self, int off) { return (*(VGetFn*)(*(char**)self + off))(self); }
 }
 extern "C" char DAT_1418277a8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1431df300;
 extern "C" char DAT_1420b4880[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -295,9 +290,7 @@ struct TagScope {
 
 __forceinline void FreeStr(void** slot) noexcept {
     void* p = *slot;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
     *slot = nullptr;
 }
 }
@@ -931,9 +924,7 @@ ActorMagicCaster* ActorMagicCaster::DeletingDtor_1405c28e0(bool freeSelf /* src:
     this->__vftable_BSTEventSink_ = ActorMagicCaster_vftable_BSTEventSink;
     this->DetachCastingArt(true);
     Opaque_1405bf230_bufferData* bufferPtr = (Opaque_1405bf230_bufferData*)this->loadGameSubBuffer.buffer.buffer;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(bufferPtr, false);
+    MemoryManager::Instance().Deallocate(bufferPtr, false);
     this->loadGameSubBuffer.buffer.buffer = nullptr;
     Actor* actor = this->actor;  // src: GUESS (medium)
     if (actor && (void*)actor == TESObjectREFR_pPlayerRefr)

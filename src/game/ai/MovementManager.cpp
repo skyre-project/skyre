@@ -26,13 +26,10 @@ struct Struct_1411fd4f0_block {
 };
 static_assert(sizeof(Struct_1411fd4f0_block) == 0x10, "Struct_1411fd4f0_block layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSPathingSolution_ctor(void* self);  // 1411d7270
 extern "C" MovementMessageBlocked* MovementMessageBlocked_ctor(void* a);  // 1412186f0
 extern "C" MovementArbitrationVectorAdd* MovementArbitrationVectorAdd_ctor(void* a);  // 141250970
 extern "C" void* DAT_143350a00;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141ac12c8[];
 extern "C" char DAT_141ac1358[];
 extern "C" char DAT_141ac1310[];
@@ -46,8 +43,6 @@ struct Struct_1411fd7a0_obj {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411fd7a0_obj) == 0x10, "Struct_1411fd7a0_obj layout");
-}
-namespace {
 }
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -196,9 +191,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     volatile long* refCount;  // src: GUESS (high) refcount field at +8 of an object
 
     MovementManager_pInstance = self;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Struct_1404f9830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     part = 0;
     if (block)
         part = (Struct_1404f9830*)MovementArbitrationVectorAdd_ctor(block);
@@ -206,9 +199,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     if (part)
         _InterlockedIncrement((volatile long*)&part->unk08);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Struct_1404f9830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     if (block) {
         block->unk08 = 0;
         (*(void**)block) = MovementArbitrationAverageFloat_vftable;
@@ -221,9 +212,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
         _InterlockedIncrement(refCount);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Struct_1404f9830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     if (block) {
         block->unk08 = 0;
         (*(void**)block) = MovementArbitrationMaxWeightPoint_vftable;
@@ -236,9 +225,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
         _InterlockedIncrement(refCount);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Struct_1404f9830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     if (block) {
         block->unk08 = 0;
         (*(void**)block) = MovementArbitrationMaxWeightParameters_vftable;
@@ -251,9 +238,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
         _InterlockedIncrement(refCount);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Struct_1404f9830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     part = 0;
     if (block)
         part = (Struct_1404f9830*)MovementMessageBlocked_ctor(block);
@@ -261,9 +246,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     if (part)
         _InterlockedIncrement((volatile long*)&part->unk08);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Struct_1404f9830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
+    block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(8, 0, 0);
     if (block)
         (*(void**)block) = NullMovementSelectIdleResult_vftable;
     else
@@ -272,9 +255,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     if (block)
         ((IMovementPlayIdleResult*)block)->SelectIdleResultIncRef();
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    block = (Struct_1404f9830*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
+    block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(0xB0, 0, 0);
     part = 0;
     if (block)
         part = (Struct_1404f9830*)BSPathingSolution_ctor(block);

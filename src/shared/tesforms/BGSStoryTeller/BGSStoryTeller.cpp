@@ -262,14 +262,11 @@ static_assert(sizeof(Struct_14053b7b0_data_el) == 0x38, "Struct_14053b7b0_data_e
 namespace {
 struct Arr;
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void TESQuest_LoadAllChildDataForAllQuests();  // 1403d9f50
 extern "C" void BGSStoryEvent_LoadGame(char* self, BGSLoadGameBuffer* loadBuf);  // 140532c50
 extern "C" bool BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_SetSize(Arr* a, unsigned n);  // 140533c30
 extern "C" int BSScatterTable_Insert_3cbd0(char* self, unsigned* keyPtr, unsigned long long* valPtr);  // 14053cbd0
 extern "C" void LoadQuestArrayHelper_3d3b0(BGSLoadGameBuffer* self, char* formArray);  // 14053d3b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
@@ -311,9 +308,7 @@ struct HeapArr : ArrBase {
     ArrTail tail;
     __forceinline HeapArr() : ArrBase(), tail() {}
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -1420,9 +1415,7 @@ long long BGSStoryTeller::AddWaitingStageForQuest(unsigned stageKey /* src: GUES
     wasFound = 0;
 LABEL_9:
     if (!bucket) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14053c0c0_newBucket* newBucket = (Opaque_14053c0c0_newBucket*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        Opaque_14053c0c0_newBucket* newBucket = (Opaque_14053c0c0_newBucket*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         bucket = (Struct_14053c0c0_bucket*)newBucket;
         bucketRef = (long long)newBucket;
         if (newBucket) {

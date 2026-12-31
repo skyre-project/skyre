@@ -682,8 +682,6 @@ struct Struct_1406c8690_root3D {
 }
 struct MemoryManager;
 extern "C" extern int DAT_14207a958;
-extern "C" extern int DAT_14369ac98;
-extern "C" extern MemoryManager DAT_14369a810;
 extern "C" extern char DAT_1418100a8[];  // "Arrow%d"
 extern "C" extern char DAT_141b58020[];  // ""
 extern "C" void** AIProcess_GetBothHands(void*);  // 1407206a0
@@ -701,8 +699,7 @@ struct Str {
     __forceinline Str() : data(0), len(0) {}
     __forceinline ~Str() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(data, 0);
+            MemoryManager::Instance().Deallocate(data, 0);
             data = 0;
         }
     }

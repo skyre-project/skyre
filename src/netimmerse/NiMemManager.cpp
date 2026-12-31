@@ -8,10 +8,7 @@ extern "C" {
 #include "types/NiAllocator.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* NiInitOptions_GetAllocator(void*);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern void** DAT_143281328;
 extern void* DAT_143281448;
 }
@@ -24,9 +21,7 @@ extern void* DAT_143281448;
 // static
 long long NiMemManager::_SDMInit() {
     SKD_FN(140eae4f0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiMemManager_ms_pkMemManager = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
+    NiMemManager_ms_pkMemManager = (void**)MemoryManager::Instance().Allocate(8, 0, 0);
     Opaque_140eae4f0_provider* provider = (Opaque_140eae4f0_provider*)NiInitOptions_GetAllocator(NiStaticDataManager_ms_pkInitOptions);  // src: GUESS (medium) object returned by sub_140eaea40, stored into the cell
     *NiMemManager_ms_pkMemManager = provider;
     return ((long long (*)(void*))(*(const NiAllocator_vtbl**)provider)->Initialize)(provider);  // class: RECORDED (receiver seen in the original game)

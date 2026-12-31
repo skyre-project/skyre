@@ -40,7 +40,6 @@ struct Struct_140f9a4d0_d {
 static_assert(sizeof(Struct_140f9a4d0_d) == 0x40, "Struct_140f9a4d0_d layout");
 }
 struct NiStream;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiObject_ctor(void** self);  // 140edcbc0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void NiFloatData_ReplaceAnim(char* self, void* pkKeys, int uiNumKeys, int eType);  // 140f60d00
@@ -52,8 +51,6 @@ extern "C" __declspec(dllimport) int rand(void);
 extern "C" char vtbl_14181fa18[];
 extern "C" char vtbl_141a56de8[];
 extern "C" float DAT_141a5f220;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {
@@ -86,9 +83,7 @@ struct LegacyDataPtr {
 
 struct NiMemBase {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };

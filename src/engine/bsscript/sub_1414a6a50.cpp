@@ -42,8 +42,7 @@ struct Fn {  // UnlinkedTypes::Function (body 0xE8)
         BSFixedString_Release(b);
     }
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) memory manager heap handle
+        void* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) memory manager heap handle
         void** hdr = (void**)ScrapHeap_Allocate(heap, 0xF0, 8);  // src: GUESS (medium) allocation with 8-byte header
         if (hdr) *hdr++ = heap;
         return hdr;  // src: GUESS (low)

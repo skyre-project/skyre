@@ -24,10 +24,6 @@ struct Struct_1401d25e0_item {
 };
 static_assert(sizeof(Struct_1401d25e0_item) == 0x28, "Struct_1401d25e0_item layout");
 }
-namespace {
-}
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 
 // sub_1401d25e0  name: DestructibleObjectData::~DestructibleObjectData  // src: FO4_PDB (order: between 1401d2570 and 1401d26b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 220, here 195)
@@ -46,9 +42,7 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
         index = index + 1;
     }
     Opaque_1401d25e0_items* items = (Opaque_1401d25e0_items*)list->stagesArray;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(items, false);
+    MemoryManager::Instance().Deallocate(items, false);
     Struct_1401d25e0_ref* ref = (Struct_1401d25e0_ref*)list->preloadedReplacementModels;  // src: GUESS (medium)
     long long remaining = 0;  // src: GUESS (low)
     if (ref) {

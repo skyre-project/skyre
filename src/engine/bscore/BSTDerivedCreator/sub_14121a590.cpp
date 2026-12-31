@@ -5,17 +5,12 @@
 #include "types/MemoryManager.h"
 #include "types/MovementMessagePlayIdle.h"
 struct Opaque_14121a590_unusedArg;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* sub_14121a590(Opaque_14121a590_unusedArg* /*creator*/) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementMessagePlayIdle* p = (MovementMessagePlayIdle*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xa8, 0, false);
+    MovementMessagePlayIdle* p = (MovementMessagePlayIdle*)MemoryManager::Instance().Allocate(0xa8, 0, false);
     if (!p)
         return nullptr;
     return p->Construct_14121a790();

@@ -1645,9 +1645,7 @@ void* TESObjectREFR::SetSpellEffectLight(NiPointLight* refHandle /* src: GUESS (
     SKD_FN(1402e7700);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope_1402e7700 tag((char*)base);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1402e7700_node* node = (Struct_1402e7700_node*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    Struct_1402e7700_node* node = (Struct_1402e7700_node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (node) {
         node->refHandle = 0;
         if (refHandle) {

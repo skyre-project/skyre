@@ -23,8 +23,6 @@ struct BSStr {
 };
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long ClearPendingEntitlement(void* self, long long a2);  // 140610d20
@@ -39,9 +37,7 @@ struct BSStrGuard {
     }
     __forceinline ~BSStrGuard() {
         if (s.data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(s.data, false);
+            MemoryManager::Instance().Deallocate(s.data, false);
         }
     }
 };

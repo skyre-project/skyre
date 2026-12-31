@@ -127,9 +127,6 @@ extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void bhkCharacterPointCollector_dtor_dd460(char* a);  // 1410dd460
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
 extern "C" void SpinLock_Acquire(void) throw(...);  // 141082bf0
 extern "C" void SpinLock_Release(void) throw(...);  // 141082ca0
 extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* self, char* a2) throw(...);  // 1410dd3d0
@@ -148,7 +145,6 @@ struct TagScope {
 typedef unsigned long long u64;
 extern "C" char DAT_141865b90[];
 extern "C" char DAT_141a89350[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void hkpCharacterProxy_getCinfo(void* a, void* b);  // 140b9cde0
 namespace {
 // Sets a per-thread tag for the duration of the call; restored on scope exit.
@@ -311,9 +307,7 @@ namespace {
 // the clone's block as `new` takes it, and what the constructor sets
 struct CloneNode_1410de660 {
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x260, 0, 0);
+        return MemoryManager::Instance().Allocate(0x260, 0, 0);
     }
     static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
     CloneNode_1410de660() {
@@ -354,9 +348,7 @@ long long bhkCharacterProxy::CreateCinfo(bool* outIsNull /* src: GUESS (medium) 
     bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium)
     *outIsNull = (unsigned char)(serializableRaw == 0);
     if (!serializableRaw) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         u64* allocated = heap->Allocate(0x90, 0x10);  // src: GUESS (medium)
         Struct_1410de750_cinfo* cinfo = (Struct_1410de750_cinfo*)allocated;  // src: GUESS (medium)
         if (cinfo) {
@@ -401,9 +393,7 @@ void bhkCharacterProxy::KillCinfo(char release /* src: GUESS (medium) */) {
         if (serializable) {
             char* base = (char*)serializable - 0x90;  // src: GUESS (medium) object base behind the serializable
             ((PolymorphicObject*)base)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) heap returned by the manager lookup
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) heap returned by the manager lookup
             heap->Deallocate((unsigned long long)base);
             this->serializable = 0;
         }

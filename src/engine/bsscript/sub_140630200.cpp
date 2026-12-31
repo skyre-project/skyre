@@ -4,8 +4,6 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
 extern "C" void BSScript_BoundScript_ClearProperties(void*);  // 1414988f0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
@@ -17,8 +15,7 @@ extern "C" void sub_140630200(int* self) {
         if (_InterlockedExchangeAdd((long*)self, -1) == 1) {
             try { BSScript_BoundScript_ClearProperties(self); BSFixedString_Release(self + 2); } catch (...) { throw; }
             try {
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(self, 0);
+                MemoryManager::Instance().Deallocate(self, 0);
             } catch (...) { throw; }
         }
     }

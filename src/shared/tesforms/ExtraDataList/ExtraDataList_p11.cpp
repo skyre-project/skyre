@@ -62,8 +62,6 @@ struct Opaque_140166fc0_base;
 extern "C" char vtbl_1417e9e78[];
 extern "C" char vtbl_1417ea1b8[];
 namespace {
-}
-namespace {
 struct TagScope_140169500 {
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope_140169500(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
@@ -86,9 +84,7 @@ struct ExtraHasNoRumors {
     char pad[7];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -118,8 +114,6 @@ struct LockGuard {
     }
 };
 
-}
-namespace {
 }
 // Opaque_1401718e0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401718e0_arg;
@@ -417,9 +411,7 @@ void ExtraDataList::SetCombatStyle(s64 child /* src: GUESS (medium) */) {
         if (existing) {
             *(long long*)&existing->combatStyle = child;
         } else {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ExtraCombatStyle* newRec = (ExtraCombatStyle*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) freshly allocated child record
+            ExtraCombatStyle* newRec = (ExtraCombatStyle*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) freshly allocated child record
             if (newRec) {
                 newRec->next = 0;
                 ((long long*)newRec)[0] = (long long)ExtraCombatStyle_vftable;
@@ -503,9 +495,7 @@ void ExtraDataList::AddAliasToExtraInstanceArray(TESQuest* quest /* src: GUESS (
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)lock);
     long long* cached = ((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)this, 0x88);  // src: GUESS (medium)
     if (!cached) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraAliasInstanceArray* created = (ExtraAliasInstanceArray*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        ExtraAliasInstanceArray* created = (ExtraAliasInstanceArray*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (created)
             cached = (long long*)ExtraAliasInstanceArray_ctor((Cls23*)created);
         else

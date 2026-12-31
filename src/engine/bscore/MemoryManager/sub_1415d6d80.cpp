@@ -34,21 +34,16 @@ struct Struct_1415d6d80_image {
 static_assert(sizeof(Struct_1415d6d80_image) == 0x20, "Struct_1415d6d80_image layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" long long sub_1415d6d80(Struct_1415d6d80_image* image /* src: GUESS (medium) */, unsigned char* palette /* src: GUESS (medium) */, Opaque_1415d6d80_unused* unused /* src: GUESS (low) */, int bytesPerPixel /* src: GUESS (medium) */) {
     unsigned char* indices = (unsigned char*)image->pixels;  // src: GUESS (medium) index buffer currently held in image[3]
     unsigned pixelCount = *(unsigned*)image->header * image->header->unk04;  // src: GUESS (medium) width * height
     // Lazy one-time init of the memory manager (state 2 means ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* result = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, pixelCount * bytesPerPixel, 0, 0);
+    char* result = (char*)MemoryManager::Instance().Allocate(pixelCount * bytesPerPixel, 0, 0);
     Struct_1415d6d80_indices* newBuffer = (Struct_1415d6d80_indices*)result;  // src: GUESS (medium) new buffer that replaces image[3]
     if (result) {
         if (pixelCount) {
@@ -83,9 +78,7 @@ extern "C" long long sub_1415d6d80(Struct_1415d6d80_image* image /* src: GUESS (
         }
         Struct_1415d6d80_indices* oldBuffer = (Struct_1415d6d80_indices*)image->pixels;  // src: GUESS (medium) buffer being replaced
         // Free the old index buffer only after the new image is fully written, then swap it in.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, 0);
+        MemoryManager::Instance().Deallocate(oldBuffer, 0);
         image->pixels = newBuffer;
         return 1;
     }

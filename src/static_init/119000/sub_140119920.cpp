@@ -14,8 +14,6 @@ struct Struct_140119920_rbx {
 static_assert(sizeof(Struct_140119920_rbx) == 0x10, "Struct_140119920_rbx layout");
 }
 extern "C" char DAT_141b582f0[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -43,9 +41,7 @@ extern "C" void* sub_140119920(DownloadProgressBar* progressBar /* src: GUESS (m
     ReleaseEntryArray_0bf00((char*)&progressBar->callbacks);
     char* b = *(char**)&progressBar->unk78;
     if (b) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(b, false);
+        MemoryManager::Instance().Deallocate(b, false);
         *(void**)&progressBar->unk78 = 0;
     }
     progressBar->UI_element::Destruct();

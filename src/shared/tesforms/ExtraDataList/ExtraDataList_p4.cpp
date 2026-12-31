@@ -324,8 +324,6 @@ struct LockGuard_140171b40 {
 }
 extern "C" void* ExtraInteraction_ctor(ExtraInteraction*, void*);  // 14018c280
 namespace {
-}
-namespace {
 // Struct_140166140_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140166140_entry {
     unsigned char _pad_0[0x10];
@@ -458,9 +456,8 @@ void ExtraDataList::SetLeveledCreature(TESNPC* valueA /* src: GUESS (medium) */,
         // type-0x2d extra node; reuse if present, otherwise allocate one
         Struct_1401696d0_node* node = (Struct_1401696d0_node*)((BaseExtraList*)this)->GetExtraByType(0x2d);
         if (node == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* volatile spill;
-            ExtraLeveledCreature* mem = (ExtraLeveledCreature*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+            ExtraLeveledCreature* mem = (ExtraLeveledCreature*)MemoryManager::Instance().Allocate(0x20, 0, 0);
             spill = mem;
             if (mem != 0)
                 node = (Struct_1401696d0_node*)mem->Construct();
@@ -487,9 +484,7 @@ void ExtraDataList::SetSceneExtra(BGSScene* value /* src: GUESS (low) */) {
         else
             ((BaseExtraList*)this)->RemoveExtraByType(0x92);
     } else if (value) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** newEntry = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        void** newEntry = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (newEntry) {
             ((Struct_140169940_newEntry*)newEntry)->unk08 = 0;
             newEntry[0] = ExtraSceneData_vftable;
@@ -563,9 +558,8 @@ void ExtraDataList::SetExtraSayToTopicOnExtra(void* extraData /* src: GUESS (med
         BSExtraData* extraNode = ((BaseExtraList*)this)->GetExtraByType(0x71);  // src: GUESS (medium)
         if (extraNode == 0) {
             // lazily create the node on first set
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* volatile spill;  // src: GUESS (low)
-            ExtraSayToTopicInfo* memBlock = (ExtraSayToTopicInfo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+            ExtraSayToTopicInfo* memBlock = (ExtraSayToTopicInfo*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
             spill = memBlock;
             if (memBlock != 0)
                 extraNode = memBlock->Construct_140186e30();
@@ -586,9 +580,7 @@ void ExtraDataList::SetPatrolRefInUse(Actor* arg) {
     if (!extraData) {
         if (arg) {
             // Lazily initialise the allocator's once-flag before first use.
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            ExtraPatrolRefInUseData* newData = (ExtraPatrolRefInUseData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+            ExtraPatrolRefInUseData* newData = (ExtraPatrolRefInUseData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
             if (newData)
                 newData = (ExtraPatrolRefInUseData*)ExtraPatrolRefInUseData_ctor(newData, arg);
             // Attach the new extra via ExtraDataList::Add.
@@ -620,9 +612,8 @@ char* ExtraDataList::GetOrCreateExtraFollowerSwimBreadcrumbs() {
     AutoLock_14016e2d0 lock((char*)&this->_lock);  // src: GUESS (medium) RAII list lock at +0x18
     char* node = (char*)((BaseExtraList*)this)->GetExtraByType(0x87);  // src: GUESS (medium) type-0x87 lookup
     if (node == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* volatile spill;  // src: GUESS (low) forces allocation result to stay live
-        ExtraFollowerSwimBreadcrumbs* mem = (ExtraFollowerSwimBreadcrumbs*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) raw 0x38-byte allocation [retyped mem -> ExtraFollowerSwimBreadcrumbs: GUESS (confidence: medium), read off the code]
+        ExtraFollowerSwimBreadcrumbs* mem = (ExtraFollowerSwimBreadcrumbs*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) raw 0x38-byte allocation [retyped mem -> ExtraFollowerSwimBreadcrumbs: GUESS (confidence: medium), read off the code]
         spill = mem;
         if (mem != 0)
             node = ExtraFollowerSwimBreadcrumbs_ctor(mem);
@@ -648,10 +639,8 @@ void ExtraDataList::SetNorthRotation(float rotation /* src: GUESS (high) */) {
         if (extra) {
             extra->northRot = rotation;
         } else {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             // New extra: 0x18 bytes, vtable pointer, zeroed link and value.
-            ExtraNorthRotation* newExtra = (ExtraNorthRotation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) (allocated extra)
+            ExtraNorthRotation* newExtra = (ExtraNorthRotation*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (allocated extra)
             if (newExtra) {
                 newExtra->next = 0;
                 *(void**)newExtra = ExtraNorthRotation_vftable;
@@ -696,9 +685,8 @@ void ExtraDataList::SetCellHfCollision(long long* payload /* src: GUESS (medium)
     AutoLock_14016f200 lock((char*)&this->_lock);  // src: GUESS (medium) (list lock at +0x18)
     ExtraHavok* node = (ExtraHavok*)((BaseExtraList*)this)->GetExtraByType(1);  // src: GUESS (medium) (existing ExtraData node, or null if absent)
     if (payload != 0 && node == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* volatile spill;  // src: GUESS (low) (keeps the allocation live across the call)
-        ExtraHavok* allocated = (ExtraHavok*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // 0x20-byte node memory (src: GUESS (low))
+        ExtraHavok* allocated = (ExtraHavok*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // 0x20-byte node memory (src: GUESS (low))
         spill = allocated;
         if (allocated != 0)
             node = (ExtraHavok*)allocated->Construct(0);  // src: GUESS (low)
@@ -728,9 +716,7 @@ void ExtraDataList::SetCanTalkToPlayer(char isTalkAllowed /* src: GUESS (medium)
     if (r) {
         *((char*)r->canTalkToPlayer) = isTalkAllowed;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSExtraData* extraData = (BSExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (confidence: medium)
+        BSExtraData* extraData = (BSExtraData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (confidence: medium)
         if (extraData) {
             extraData->next = nullptr;
             *(void**)extraData = ExtraCanTalkToPlayer_vftable;
@@ -750,9 +736,7 @@ long long ExtraDataList::AddFactionChangesExtra() {
     long long result = (long long)((BaseExtraList*)this)->GetExtraByType(0x5B);  // src: GUESS (low)
     if (!result) {
         // one-time init of the allocator state, skipped once it reads 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraFactionChanges* entry = (ExtraFactionChanges*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low)
+        ExtraFactionChanges* entry = (ExtraFactionChanges*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
         if (entry)
             entry = entry->Construct_14017b1f0();
         result = (long long)this->Add(entry);
@@ -768,9 +752,7 @@ void ExtraDataList::SetCrimeFaction_71180(TESFaction* val /* src: GUESS (medium)
     Struct_140171180_extraData* extraData = (Struct_140171180_extraData*)((BaseExtraList*)this)->GetExtraByType(0x5B);  // src: GUESS (medium)
     if (!extraData) {
         // Lazily initialise the once-flag before allocating
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ExtraFactionChanges* allocation = (ExtraFactionChanges*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        ExtraFactionChanges* allocation = (ExtraFactionChanges*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (allocation)
             extraData = (Struct_140171180_extraData*)allocation->Construct_14017b1f0();
         else

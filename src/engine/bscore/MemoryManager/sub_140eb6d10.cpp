@@ -37,7 +37,6 @@ extern "C" {
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void BSTArrayHeapAllocator_ctor(void* p);
 void BSTArrayBase_ctor(void* p);
 unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned count, unsigned elemSize);
@@ -45,8 +44,6 @@ void* BSHash_ctor(void* self, const char* s, int flag);
 void* BSResource_OpenStream(const void* name, unsigned mode, unsigned arg);
 extern void* DAT_1433016c0;
 extern void* DAT_1433016b8;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char vtbl_1417e16e8[];
 extern char vtbl_1417e1408[];
 }
@@ -54,8 +51,7 @@ extern char vtbl_1417e1408[];
 namespace {
 struct MMAlloc {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
 };
 struct NameList : MMAlloc {

@@ -22,15 +22,12 @@ static_assert(sizeof(Struct_140fea340_tmpB) == 0x10, "Struct_140fea340_tmpB layo
 
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void sub_140feaf60(void* unused, SkinPartitionIndexBuffer* dst, void* src);
 extern "C" void* BSGraphics_Renderer_CreateVertexBuffer(void* self, unsigned int size, void* src, unsigned int stride, unsigned long long vertexDesc, bool dynamic);  // 14100d6f0
 extern "C" void DestroySkinPartitionNode(void* a1, void* node);  // 14100d8d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" char DAT_143331f40[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -55,17 +52,11 @@ extern "C" bool sub_140fea340(NiObject* streamA /* src: GUESS (low) */, BSTriSha
         uint64_t* vertsA = geomA ? (uint64_t*)geomA->rendererData : nullptr;  // src: GUESS (low)
         BSGeometryRendererData* vertsB = (BSGeometryRendererData*)(geomB ? (uint64_t*)geomB->rendererData : nullptr);  // src: GUESS (low)
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        uint64_t* tmpA = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+        uint64_t* tmpA = (uint64_t*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
         tmpA[0] = vertsA[4];
         tmpA[1] = vertsA[5];
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Struct_140fea340_tmpB* tmpB = (Struct_140fea340_tmpB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+        Struct_140fea340_tmpB* tmpB = (Struct_140fea340_tmpB*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
         uint64_t sourceVerts = (uint64_t)vertsB->rawVertexData;
         tmpB->verts = sourceVerts;
         tmpB->indexData = (uint64_t)vertsB->rawIndexData;

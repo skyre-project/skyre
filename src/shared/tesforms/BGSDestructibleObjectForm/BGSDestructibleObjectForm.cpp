@@ -156,9 +156,7 @@ struct DestData {
     void* q18;
 
     static void* operator new(size_t n) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
 
@@ -186,12 +184,6 @@ extern "C" void* RTDynamicCast_a97da(void* p, long delta, void* from, void* to, 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" char desc_1420db9a8[];
 extern "C" char desc_1420dbc00[];
-namespace {
-__forceinline void mm_ensure() {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-}
-}
 extern "C" void* __RTDynamicCast(void*, long, void*, void*, int) noexcept(false);
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbd80[];
@@ -364,12 +356,10 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
             ++i;
         }
         Opaque_1401d2af0_ptrArray* ptrArray = (Opaque_1401d2af0_ptrArray*)table->stagesArray;  // src: GUESS (medium)
-        mm_ensure();
-        MemoryManager_Instance_cbuffer.Deallocate(ptrArray, 0);
+        MemoryManager::Instance().Deallocate(ptrArray, 0);
         ((DestructibleObjectData*)this->data)->stagesArray = 0;
     } else {
-        mm_ensure();
-        Struct_1401d5ac0* newTable = (Struct_1401d5ac0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_1401d5ac0* newTable = (Struct_1401d5ac0*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (newTable) {
             newTable->unk00 = 0;
             newTable->unk04 = 0;
@@ -410,8 +400,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
                 dstStage->replacementModel = 0;
             }
             if (srcStage->replacementModel) {
-                mm_ensure();
-                TESModelTextureSwap* mem = (TESModelTextureSwap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+                TESModelTextureSwap* mem = (TESModelTextureSwap*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
                 TESModelTextureSwap* newObj = mem ? ((BGSModelMaterialSwap*)mem)->Construct() : 0;  // src: GUESS (medium)
                 dstStage->replacementModel = newObj;
                 newObj->CopyComponent((BaseFormComponent*)srcStage->replacementModel);
@@ -546,9 +535,7 @@ void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /
     Struct_1401d5ac0_slot* slot = (Struct_1401d5ac0_slot*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (medium) holder node at +0x8
     if (slot) {
         if (!slot->preloadedModels) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            QueuedFile* fresh = (QueuedFile*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) newly allocated object [retyped fresh -> QueuedFile: GUESS (confidence: medium), read off the code]
+            QueuedFile* fresh = (QueuedFile*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) newly allocated object [retyped fresh -> QueuedFile: GUESS (confidence: medium), read off the code]
             if (fresh)
                 fresh = QueuedFile_ctor((char*)fresh, 5, 0);
             Struct_1401d3420* slotReload = (Struct_1401d3420*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (low) re-read of holder node

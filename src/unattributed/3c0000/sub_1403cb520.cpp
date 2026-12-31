@@ -30,8 +30,6 @@ static_assert(sizeof(Struct_1403cb520_self) == 0x28, "Struct_1403cb520_self layo
 // sub_1403cb520: clear/release array of 0x18-byte refcounted entries at self->data, then free the array via MM.
 extern "C" void EmptyFunction_ccb90();  // 1403ccb90
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1403cb520(Struct_1403cb520_self* self /* src: GUESS (high) */) {
     __int64 result;  // src: GUESS (medium)
@@ -55,10 +53,8 @@ extern "C" __int64 sub_1403cb520(Struct_1403cb520_self* self /* src: GUESS (high
             } while (entryCount);
             entries = (Struct_1403cb520_entries*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // free the array through MemoryManager::Deallocate
-        result = ((__int64 (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
+        result = ((__int64 (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), entries, false);
         *(unsigned long long*)&self->entryCount = 0;
         self->entries = 0;
         self->good = 0;

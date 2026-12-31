@@ -37,7 +37,6 @@ struct Struct_141496e70_unk00 {
 };
 }
 extern "C" unsigned long DAT_14369a278;
-extern "C" int DAT_14369ac98;
 struct BSScript__Internal__VirtualMachine;
 struct MemoryManager;
 namespace {
@@ -47,8 +46,6 @@ struct Struct_141496e70_refHolder {
 };
 static_assert(sizeof(Struct_141496e70_refHolder) == 0x8, "Struct_141496e70_refHolder layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned char BSScript_Internal_VirtualMachine_Initialize(BSScript__Internal__VirtualMachine* a);
 // 1414b01c0
 namespace {
@@ -314,9 +311,7 @@ struct ObjGuard {
         long long b = p;
         if (b && !BSScript_Object_DecRef((BSScript__Object*)b)) {
             BSScript_Object_Dtor((Rec*)b);
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate((void*)b, false);
+            MemoryManager::Instance().Deallocate((void*)b, false);
         }
     }
 };
@@ -375,10 +370,8 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     TagScope tag((unsigned*)&tls->memContext, 0x14);  // src: GUESS (low) RAII save/restore of a TLS slot
     unsigned char result = 1;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager allocation of the shared-ref object
-    BSScript__Internal__VirtualMachine* sharedAlloc = (BSScript__Internal__VirtualMachine*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x9518, 0, 0);  // src: GUESS (medium)
+    BSScript__Internal__VirtualMachine* sharedAlloc = (BSScript__Internal__VirtualMachine*)MemoryManager::Instance().Allocate(0x9518, 0, 0);  // src: GUESS (medium)
     BSScript__Internal__VirtualMachine* obj;  // src: GUESS (medium)
     if (sharedAlloc)
         obj = sharedAlloc->VirtualMachine(logger, pagePolicy, handlePolicy, (__int64)bindPolicy, freezeQuery, stackCallbacks, (__int64)profiler, (__int64)savePatcher);
@@ -889,10 +882,7 @@ long long BSScript::ClearEntries(void* self__p) {
             } while (count);
             entries = (Struct_140a18520_entries*)self->entries;
         }
-        // One-time init guard for the memory manager.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
         self->unk0C = 0;

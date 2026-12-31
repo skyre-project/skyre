@@ -92,7 +92,6 @@ extern "C" void ExtraDataList_SetExtraAmmo(char* self, long long ptr, int cnt); 
 #include "global_names.h"  // global names
 #include "types/ExtraDataList.h"
 extern "C" void BaseExtraList_RemoveExtraByType_0x24(void*);  // 14016e870
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
 extern "C" BaseExtraList* ExtraDataList_ctor(void*);  // 140157420
 extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
@@ -113,8 +112,6 @@ extern "C" void InventoryChanges_EntryList_dtor(void*, int);  // 140240480
 extern "C" void InventoryEntryData_dtor(void*);  // 140228110
 extern "C" void* Inventory_GetEventSource();  // 140241aa0
 extern "C" void BSTEventSource_T_SendEvent_411a0(void*, void*);  // 1402411a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -137,9 +134,7 @@ struct ChangeRec {
 };
 
 __forceinline void* mmAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 
 // new 0x10 list head node {0,0} from the pool (null-checked)

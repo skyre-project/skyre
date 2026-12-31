@@ -15,7 +15,6 @@ struct Struct_1412c6280_a1 {
 static_assert(sizeof(Struct_1412c6280_a1) == 0x10, "Struct_1412c6280_a1 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
@@ -31,8 +30,6 @@ extern "C" char* bnet_Mods_StartReviewContentRequest(char* self, unsigned long l
 extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ad4928[];
 extern "C" char vtbl_141ae0520[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct BNetCallResult {
@@ -113,10 +110,7 @@ extern "C" unsigned int sub_1412c6280(Struct_1412c6280_a1* a1, char* content /* 
 
         uint64_t handle = call_res.handle;
         if (handle != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void** req = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void** req = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
             char* fn_ptr = nullptr;
             if (req) {
                 call_res.func_ptr = nullptr;

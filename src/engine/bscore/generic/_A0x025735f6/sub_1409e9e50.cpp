@@ -58,8 +58,6 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_Variable_FromObject_90830(void* dst, void* src);  // 141490830
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_ObjectTypeInfo_dtor(void* p);  // 141491e00
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 typedef char (*Fn4)(void*, void*, void*, void*);
@@ -150,9 +148,7 @@ extern "C" void* sub_1409e9e50(unsigned long long* out /* src: GUESS (medium) */
     BSScript__Object* held = (BSScript__Object*)found;  // src: GUESS (medium)
     if (held && !held->DecRef()) {
         held->Dtor();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(held, 0);
+        MemoryManager::Instance().Deallocate(held, 0);
     }
     return out;  // src: GUESS (low)
 }

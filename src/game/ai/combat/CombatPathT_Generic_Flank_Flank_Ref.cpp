@@ -165,9 +165,6 @@ struct RefGuard {
 };
 }
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 // sub_140894ac0: init/update sequence on self with refcounted sub-object at +0x38, tail-calls sub_1408dbf70.
@@ -310,9 +307,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
     Struct_140894dc0_ref60* ref60;  // src: GUESS (low)
     Struct_140894dc0_ref70* ref70;  // src: GUESS (low)
     char* oldRequest;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    newRequest = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1a8, 0, 0);
+    newRequest = (char*)MemoryManager::Instance().Allocate(0x1a8, 0, 0);
     request = (Struct_140894dc0_request*)newRequest;
     if (newRequest) {
         CombatPathingRequest_ctor_e4d90((void**)newRequest);
@@ -356,9 +351,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
 void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
     SKD_FN(140894f20);
     EhGuard guard = {0};  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    CombatPathingRequest* clone = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1a8, 0, 0);  // src: GUESS (medium)
+    CombatPathingRequest* clone = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x1a8, 0, 0);  // src: GUESS (medium)
     Struct_140894f20_newRequest* newRequest = (Struct_140894f20_newRequest*)clone;  // src: GUESS (medium)
     if (clone) {
         Struct_140894f20_srcRequest* srcRequest = (Struct_140894f20_srcRequest*)this->request;  // src: GUESS (medium)

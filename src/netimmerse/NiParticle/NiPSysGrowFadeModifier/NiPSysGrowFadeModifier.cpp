@@ -55,9 +55,6 @@ struct NiPSysModifier;
 struct Opaque_140fb1420_a2;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a64dc8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);
 // 140fa12b0
 namespace {
@@ -85,10 +82,7 @@ struct NiPSysGrowFadeModifier_140fb1420 {
     uint32_t pad_44;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) {}
 
@@ -317,9 +311,7 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::CreateObject() {
     tlsData->memContext = 0x42;
     NiPSysGrowFadeModifier* result;  // src: GUESS (medium) (returned object or null)
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiPSysGrowFadeModifier* obj = (NiPSysGrowFadeModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48ull, 0u, false);  // src: GUESS (medium) (new object)
+        NiPSysGrowFadeModifier* obj = (NiPSysGrowFadeModifier*)MemoryManager::Instance().Allocate(0x48ull, 0u, false);  // src: GUESS (medium) (new object)
         if (obj) {
             obj->Construct_140fa12b0();
             (*(const NiPSysGrowFadeModifier_vtbl**)(obj)) = (const NiPSysGrowFadeModifier_vtbl*)NiPSysGrowFadeModifier_vftable;

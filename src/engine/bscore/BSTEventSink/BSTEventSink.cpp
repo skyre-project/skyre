@@ -305,8 +305,6 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BSTArray_Destroy_f5680(void* p);  // 1401f5680
 extern "C" char DAT_1417fc308[];
 extern "C" char DAT_1417fc2f0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long DAT_1421a3d68;
 extern "C" char DAT_141821418[];
 extern "C" char DAT_1418277a8[];
@@ -804,9 +802,7 @@ void** BSTEventSink::Destruct_1401f4500() {
             } while (count2);
             entries2 = (Struct_1401f4500_entries2*)((Struct_1401f4500_this*)this)->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries2, false);
+        MemoryManager::Instance().Deallocate(entries2, false);
         ((Struct_1401f4500_this*)this)->entries = nullptr;
     }
     ((Struct_1401f4500_this*)this)->capacity = 0;

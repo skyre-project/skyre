@@ -23,9 +23,6 @@ struct Struct_140f97fb0_rtti {
 static_assert(sizeof(Struct_140f97fb0_rtti) == 0x10, "Struct_140f97fb0_rtti layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331ebb8[];
 extern "C" void NiFloatInterpolator_SetPoseValue(NiFloatInterpolator* p, float f);  // 140f61770
 extern "C" char DAT_141a5e620[];
@@ -41,9 +38,7 @@ NiInterpolator* NiFloatInterpController::CreatePoseInterpolator(uint16_t index) 
         float value;  // src: GUESS (medium) -- float filled by the vf3D query
         // vtbl+0x1e8 is slot 0x3D (vf3D), which has no named signature in the header
         ((void (*)(void*, float*))(*(const NiFloatInterpController_vtbl**)this)->GetTargetFloatValue)(this, &value);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiFloatInterpolator* alloc = (NiFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) -- 0x30-byte object
+        NiFloatInterpolator* alloc = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) -- 0x30-byte object
         if (alloc)
             return alloc->Construct_140f61650(value);
         return nullptr;
@@ -90,9 +85,7 @@ NiBlendInterpolator* NiFloatInterpController::CreateBlendInterpolator(uint16_t u
     SKD_FN(140f98040);
     try {
         // one-time init of the memory manager singleton before allocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBlendFloatInterpolator* blend = (NiBlendFloatInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high)
+        NiBlendFloatInterpolator* blend = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high)
         if (blend)
             return blend->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
         return nullptr;

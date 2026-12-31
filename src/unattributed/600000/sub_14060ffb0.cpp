@@ -37,8 +37,6 @@ static_assert(sizeof(Struct_14060ffb0_singleton) == 0xB8, "Struct_14060ffb0_sing
 }
 
 extern "C" char* DAT_143220e70;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
 extern "C" __int64 sub_140610950(char* key);
 
@@ -47,7 +45,6 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void sub_140ce8350(void* self, int interval);
@@ -62,9 +59,7 @@ extern "C" char* sub_14060ffb0(Struct_14060ffb0_singleton* singleton /* src: GUE
         BSTArrayBase_ctor(&self->count);
         singleton->poolBlock = 0;
         *(unsigned int*)&singleton->textLength = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14060ffb0_singleton)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* poolBlock = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (medium) allocation from pool
+        char* poolBlock = (char*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (medium) allocation from pool
         singleton->poolBlock = poolBlock;
         singleton->textCapacity = poolBlock != 0;
         if (poolBlock) {

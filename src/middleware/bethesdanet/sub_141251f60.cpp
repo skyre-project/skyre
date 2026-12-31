@@ -50,10 +50,7 @@ static_assert(sizeof(Struct_141251f60_self) == 0x138, "Struct_141251f60_self lay
 extern "C" char vtbl_141acd4c0[];
 extern "C" char* DAT_1431e0138;
 extern "C" unsigned char DAT_143351200;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" char* sub_141251f60(MemoryManager* self, unsigned char fromCK) {
     // retail: DAT_1431e0138 = (self + 8 != 0) ? self : 0
@@ -70,9 +67,7 @@ extern "C" char* sub_141251f60(MemoryManager* self, unsigned char fromCK) {
     // BSString at +0x28 = "" with a 1-byte buffer
     ((Struct_141251f60_self*)self)->stringBuffer = 0;
     *(unsigned int*)&((Struct_141251f60_self*)self)->stringLength = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* buf = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 1, 0, 0);
+    char* buf = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
     ((Struct_141251f60_self*)self)->stringBuffer = buf;
     ((Struct_141251f60_self*)self)->stringCapacity = buf != 0;
     if (buf) {

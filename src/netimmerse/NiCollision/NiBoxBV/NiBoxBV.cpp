@@ -13,8 +13,6 @@
 extern "C" void NiBoundingVolume_LoadBinary();  // 140f25b30
 extern "C" void NiBox_LoadBinary(void* a, NiStream* b);  // 140f43540
 extern "C" void NiBox_SaveBinary(long long self, NiStream* stream);  // 140f435d0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a50e70[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -31,7 +29,6 @@ struct Struct_140f2e040_kABV {
 static_assert(sizeof(Struct_140f2e040_kABV) == 0x10, "Struct_140f2e040_kABV layout");
 }
 extern "C" float DAT_14331c460;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool NiBoxBV_AreBoxesEqual(void* a, void* b);  // 140f42eb0
 extern "C" char DAT_141a50e10[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -174,9 +171,7 @@ char* NiBoxBV::Clone_140f2df20() {
     SKD_FN(140f2df20);
     char* volatile allocSlot;  // src: GUESS (low) (volatile copy of the allocation, kept in a stack slot)
     char* alloc;  // src: GUESS (medium) (raw memory returned by MemoryManager allocation)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+    alloc = (char*)MemoryManager::Instance().Allocate(0x48, 0, 0);
     allocSlot = alloc;
     NiBoxBV* obj = (NiBoxBV*)allocSlot;  // src: GUESS (medium) (new NiBoxBV instance, sized 0x48)
     if (obj) {
@@ -243,9 +238,7 @@ NiBoxBV* NiBoxBV::DeletingDtor(unsigned int flags) {
 // sub_140f383a0: allocate 0x48-byte NiBoxBV, init vtable and fields; returns NULL on alloc failure.
 NiBoxBV* NiBoxBV::Create_140f383a0() {
     SKD_FN(140f383a0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    NiBoxBV* box = (NiBoxBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (high) (NiBoxBV instance, 0x48 bytes)
+    NiBoxBV* box = (NiBoxBV*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (high) (NiBoxBV instance, 0x48 bytes)
     if (!box)
         return 0;
     *(void**)box = NiBoxBV_vftable;  // vtable slot at offset 0
@@ -289,9 +282,7 @@ NiBoxBV* NiBoxBV::CreateFromStream(void* arg__p) {
     SKD_FN(140f2d940);
     Opaque_140f2d940_arg* arg /* src: GUESS (low) */ = (Opaque_140f2d940_arg*)arg__p;
     // One-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoxBV* box = (NiBoxBV*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+    NiBoxBV* box = (NiBoxBV*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
     NiBoxBV* bv = box;  // src: GUESS (medium)
     if (box) {
         *(void**)box = NiBoxBV_vftable;

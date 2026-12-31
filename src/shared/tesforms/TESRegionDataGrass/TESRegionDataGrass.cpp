@@ -34,11 +34,8 @@ struct Opaque_1402503d0_srcRec;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct Opaque_1402503d0_srcSub;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* TESRegionGrassObjectList_ctor(void* p, bool b);  // 1402545b0
 extern "C" char DAT_141809610[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
 extern "C" TESRegionGrassObjectList* TESRegionGrassObjectList_Copy(TESRegionGrassObjectList* grassList, TESRegionGrassObjectList* existing);  // 140254ce0
 namespace {
@@ -61,9 +58,7 @@ TESRegionDataGrass* TESRegionDataGrass::Construct_14024ff60() {
     SKD_FN(14024ff60);
     this->Construct();
     (*(void**)this) = TESRegionDataGrass_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (allocated object, 0x20 bytes)
+    void* obj = MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (allocated object, 0x20 bytes)
     if (obj)
         obj = TESRegionGrassObjectList_ctor(obj, true);
     *(void**)&this->objects = obj;
@@ -95,9 +90,7 @@ TESRegionDataGrass* TESRegionDataGrass::Construct_140250040(char* src /* src: GU
             payload = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)((Struct_140250040_src*)src)->grassList, 0);  // BuildGrassObjectList
         } else {
             // one-time init of the memory manager before the first allocation
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            payload = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // MemoryManager::GetThreadScrapHeap
+            payload = MemoryManager::Instance().Allocate(0x20, 0, 0);  // MemoryManager::GetThreadScrapHeap
             if (payload)
                 payload = TESRegionGrassObjectList_ctor(payload, true);
         }
@@ -134,17 +127,13 @@ char TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile /* name src: FO4_PD
         u64 hi;  // src: GUESS (low) high half of the 128-bit product
         unsigned long long lo = _umul128(8ull, chunkCount, &hi);  // src: GUESS (low) low half of the product
         u64 allocSize = hi ? 0xFFFFFFFFFFFFFFFFull : lo;  // src: GUESS (medium) saturated size
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        char* table = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) pointer table
+        char* table = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) pointer table
         apFile->ReadData(table, chunkSize);
         unsigned index = 0;  // src: GUESS (medium) loop index
         do {
             if (apFile->isBigEndian)
                 ByteSwapUInt32Pair(table + 8 * index);
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            TESRegionGrassObject* alloc = (TESRegionGrassObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) 0x18-byte entry
+            TESRegionGrassObject* alloc = (TESRegionGrassObject*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) 0x18-byte entry
             TESRegionGrassObject* entry = 0;  // src: GUESS (medium) constructed entry
             if (alloc)
                 entry = alloc->Construct((unsigned*)(table + 8 * index));
@@ -158,9 +147,7 @@ char TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile /* name src: FO4_PD
             }
             index = index + 1;
         } while (index < chunkCount);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(table, false);
+        MemoryManager::Instance().Deallocate(table, false);
     }
     return 1;
 }
@@ -170,9 +157,7 @@ char TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile /* name src: FO4_PD
 TESRegionDataGrass* TESRegionDataGrass::Copy() {
     SKD_FN(1402502f0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESRegionDataGrass* copy = (TESRegionDataGrass*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        TESRegionDataGrass* copy = (TESRegionDataGrass*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (!copy)
             return nullptr;
         TESRegionData_ctor_4fe90((char*)copy, (char*)this);  // src: GUESS (low)

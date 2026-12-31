@@ -27,8 +27,6 @@ static_assert(sizeof(Struct_1401e7600_entries) == 0x18, "Struct_1401e7600_entrie
 extern "C" void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*) throw(...);  // 1401e7cd0
 extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 // releases the entry's fixed string when the scope of a live entry ends
@@ -55,9 +53,7 @@ extern "C" void sub_1401e7600(BSTHashMap* self) noexcept {
             ++entries;
         }
         entries = (Struct_1401e7600_entries*)self->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(uint64_t*)&self->capacity = 0;
         self->entries = 0;
         self->good = 0;

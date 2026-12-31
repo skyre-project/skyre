@@ -33,8 +33,6 @@ static_assert(sizeof(Struct_1403eb4e0_self) == 0x28, "Struct_1403eb4e0_self layo
 
 extern "C" void EmptyFunction_ebea0();  // 1403ebea0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1403eb4e0(Struct_1403eb4e0_self* self /* src: GUESS (medium) */) {
     Struct_1403eb4e0_records* records = (Struct_1403eb4e0_records*)self->records;  // src: GUESS (medium) record array base
@@ -57,9 +55,7 @@ extern "C" long long sub_1403eb4e0(Struct_1403eb4e0_self* self /* src: GUESS (me
             } while (remaining);
             records = (Struct_1403eb4e0_records*)self->records;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(records, false);
+        MemoryManager::Instance().Deallocate(records, false);
         *(unsigned long long*)&self->capacity = 0;
         self->records = 0;
         self->good = 0;

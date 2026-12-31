@@ -10,8 +10,6 @@
 #include "global_names.h"  // global names
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417f7ee8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct BaseFormComponent {
@@ -33,10 +31,8 @@ struct BGSIdleCollection_1401d7620 : BaseFormComponent {
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x65;
         void* idleArray = idles;  // src: GUESS (high)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(idleArray, false);
+        MemoryManager::Instance().Deallocate(idleArray, false);
         count = 0;
         idles = nullptr;
         *tagPtr = oldTag;
@@ -54,7 +50,6 @@ static_assert(sizeof(Struct_1401d7e60_self) == 0xA, "Struct_1401d7e60_self layou
 }
 // Opaque_1401d7e60_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d7e60_elem;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -72,25 +67,16 @@ struct TagScope {
 struct PtrElem {
     void* val;
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
 __forceinline void* MMAlloc(unsigned long long sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 __forceinline void MMFree(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }
 

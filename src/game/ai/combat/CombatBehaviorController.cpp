@@ -58,8 +58,6 @@ struct Struct_14086d930_secondArr {
 };
 static_assert(sizeof(Struct_14086d930_secondArr) == 0x18, "Struct_14086d930_secondArr layout");
 }
-namespace {
-}
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int sz);  // 140ce09f0
@@ -89,10 +87,7 @@ struct Struct_14086dac0_self {
 };
 static_assert(sizeof(Struct_14086dac0_self) == 0x18, "Struct_14086dac0_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* CombatBehaviorThread_ctor(void* mem, CombatBehaviorNode* owner, void*);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* obj, void* arg);  // 140873020
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int n, unsigned int elemSize);  // 140ce0a20
@@ -261,8 +256,6 @@ static_assert(sizeof(Struct_14086e370_node) == 0x18, "Struct_14086e370_node layo
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" CombatBehaviorResource* CombatBehaviorResource_ctor(void* obj, void* self, void* key);  // 140871650
-namespace {
-}
 extern "C" __int64 BSTScatterTable_insert_or_assign(void*, void*, __int64*, char*);  // 14086ee60
 namespace {
 // Struct_14086e7a0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -306,7 +299,6 @@ extern "C" void** BSScrapMap_dtor_6f060(char* self);  // 14086f060
 extern "C" bool BSMapBase_unsigned_int_CombatBehaviorThread_IsKeysEqual(char* a, char* b, char* c);  // 14086f4d0
 extern "C" unsigned int BSMapBase_unsigned_int_CombatBehaviorThread_KeyToHashIndex(char* a, char* b);  // 14086f4e0
 extern "C" void CombatBehaviorResource_LoadGame(void* ctrl, char* s);  // 140871c90
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
 extern "C" float BSFixedString_Release(void* p);  // 140eb1100
@@ -330,9 +322,7 @@ struct ScrapMap {
     char* allocator;
 
     __forceinline ScrapMap() {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         count = 0;
         vftable = vtbl_141956cc8;
         allocator = (char*)heap;
@@ -351,9 +341,7 @@ struct ThreadObj {
     char data[0x198];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -366,9 +354,7 @@ struct ControlObj {
     char data[0x58];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -557,9 +543,8 @@ void CombatBehaviorController::Start(CombatBehaviorTreeRootNode* arg) {
     SKD_FN(14086dac0);
     CombatBehaviorNode* self = (CombatBehaviorNode*)this;
     ((void (*)(CombatBehaviorNode* self))CombatBehaviorController_Abort)(self);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void* volatile spill;  // src: GUESS (low)
-    Opaque_14086dac0_childMem* childMem = (Opaque_14086dac0_childMem*)(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0));  // src: GUESS (medium)
+    Opaque_14086dac0_childMem* childMem = (Opaque_14086dac0_childMem*)(MemoryManager::Instance().Allocate(0x198, 0, 0));  // src: GUESS (medium)
     spill = childMem;
     Opaque_14086dac0_child* child = 0;  // src: GUESS (medium)
     if (childMem != 0) child = (Opaque_14086dac0_child*)(CombatBehaviorThread_ctor(childMem, self, 0));
@@ -605,9 +590,7 @@ long long CombatBehaviorController::Update() {
             char* src = (char*)root->startNode;  // src: GUESS (medium)
             if (src) {
                 ((void (*)(CombatBehaviorNode* self /* src: GUESS (medium) */))CombatBehaviorController_Abort)((CombatBehaviorNode*)self);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                void** built = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0);  // src: GUESS (medium)
+                void** built = (void**)MemoryManager::Instance().Allocate(0x198, 0, 0);  // src: GUESS (medium)
                 if (built)
                     built = (void**)((void* (*)(void* obj /* src: GUESS (low) */, CombatBehaviorNode* ownerRef /* src: GUESS (low) */, void* arg /* src: GUESS (low) */))CombatBehaviorThread_ctor)(built, (CombatBehaviorNode*)self, 0);
                 self->rootThread = built;
@@ -832,9 +815,7 @@ CombatBehaviorResource* CombatBehaviorController::GetResource(unsigned long long
         result = node->resource;
     } else {
     LABEL_5:
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        result = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        result = (__int64)MemoryManager::Instance().Allocate(0x58, 0, 0);
         if (result)
             result = (__int64)CombatBehaviorResource_ctor((void*)result, self, key);
     }

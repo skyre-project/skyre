@@ -47,10 +47,7 @@ struct Struct_1410016e0_cur {
 };
 static_assert(sizeof(Struct_1410016e0_cur) == 0x18, "Struct_1410016e0_cur layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a72758[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned NiIntegerExtraData_LoadBinary(NiExtraData* self, NiStream* stream);  // 140f12100
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -76,10 +73,7 @@ struct Entry {
     NiPoint3 b[8];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     __forceinline Entry() : count(0), a(), b() {
@@ -123,9 +117,7 @@ void* BSDecalPlacementVectorExtraData::CreateClone(NiCloningProcess* ctx /* src:
     SKD_FN(1410008d0);
     BSDecalPlacementVectorExtraData* created;  // src: GUESS (medium)
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSDecalPlacementVectorExtraData* mem = (BSDecalPlacementVectorExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)
+        BSDecalPlacementVectorExtraData* mem = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
         created = mem;
         if (mem) {
             // Base NiExtraData constructor runs first, then the subclass fields are zeroed.
@@ -299,9 +291,7 @@ void* BSDecalPlacementVectorExtraData::DeletingDtor(unsigned int flags /* src: G
 BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141000fb0() {
     SKD_FN(141000fb0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+        BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (obj) {
             obj->Construct_140ef9a70();  // src: GUESS (low)
             obj->value = 0;
@@ -334,9 +324,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
 // static
 BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141001200() {
     SKD_FN(141001200);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
     BSDecalPlacementVectorExtraData* result = obj;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();

@@ -507,16 +507,12 @@ extern "C" char* TESLevSpell_GetLeveledSpells_72cb0(TESLevSpell*, void*);  // 14
 extern "C" void BSSimpleList_SpellItem_RemoveAll(void*, void*, Opaque_140273420_arg*);
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
 extern "C" void BSSimpleList_SpellItem_dtor(void*, int);  // 140273280
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Node {
     void* v;
     Node* next;
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     Node(void* x, Node* n) : v(x), next(n) {}
@@ -561,8 +557,6 @@ static_assert(sizeof(Struct_1406fde70_slot) == 0x20, "Struct_1406fde70_slot layo
 }
 extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, long long target, long long p4);  // 1406f5520
 extern "C" char DAT_141b5be28[];
-namespace {
-}
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
@@ -1986,8 +1980,7 @@ __forceinline bool IsLanding(Actor* actor, RequestPointer* current) {
 }
 
 __forceinline PathingRequestFlyLand* MakeRequest() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* const memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);
+    void* const memory = MemoryManager::Instance().Allocate(0x148, 0, false);
     return memory ? (PathingRequestFlyLand*)((PathingRequestFlyLand*)memory)->Construct_1404f6d00() : nullptr;
 }
 __forceinline void SetDestination(PathingRequestFlyLand* request, Actor* actor, void* location, TESObjectCELL* cell, TESForm* world) {

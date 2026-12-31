@@ -1,5 +1,6 @@
 // BGSHazard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSHazard.h
+#include "types/MemoryManager.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140262530.h"
 #include "skd_ints.h"
@@ -106,8 +107,6 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dc1b8[];
 extern "C" char DAT_1420dba60[];
 extern "C" char DAT_1420dbd08[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e2c48[];
 extern "C" char DAT_1417e2ce8[];
 extern "C" char DAT_1417e2dc8[];
@@ -115,8 +114,6 @@ extern "C" char DAT_1417e2e68[];
 extern "C" unsigned int TES_GetLODMult(void* self);  // 1401aa120
 struct MemoryManager;
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self);  // 140fc8380
@@ -307,9 +304,7 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
         rec.hi = 3;
         rec.c = 0x1010001;
         if (ctx->queuedHandles == nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Struct_140262530_cache* cache = (Struct_140262530_cache*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
+            Struct_140262530_cache* cache = (Struct_140262530_cache*)MemoryManager::Instance().Allocate(0x88, 0, 0);  // src: GUESS (medium)
             if (cache) {
                 ((void* (*)(char*, unsigned, void*))BSQueuedResourceCollectionBase_ctor_c8380)((char*)cache, ctx->unk18, ctx->unk10);
                 cache->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;

@@ -4,8 +4,6 @@
 #include <stddef.h>
 #include "types/MemoryManager.h"
 
-extern "C" MemoryManager DAT_14369a810;     // the memory manager
-extern "C" int DAT_14369ac98;      // 2 once it is set up
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* manager, size_t bytes, unsigned int alignment, bool aligned);  // 140cde250: MemoryManager::Allocate
 extern "C" __declspec(thread) unsigned int tls_memContext;  // the allocation tag of this thread
 
@@ -19,9 +17,7 @@ struct AllocationTag {
 };
 
 __forceinline MemoryManager* Memory() {
-    if (DAT_14369ac98 != 2)
-        DAT_14369a810.OneTimeInit(&DAT_14369ac98);
-    return &DAT_14369a810;
+    return &MemoryManager::Instance();
 }
 
 __forceinline void* Allocate(size_t bytes) {

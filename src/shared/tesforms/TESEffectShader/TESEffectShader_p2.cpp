@@ -54,10 +54,7 @@ struct Struct_14026c0f0_obj {
 };
 static_assert(sizeof(Struct_14026c0f0_obj) == 0x88, "Struct_14026c0f0_obj layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void TESEffectShader_ResetEffectShaderData(TESEffectShader* self, void* obj, NiAVObject* root, NiSourceTexture* a3, void* a4, void* a5);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -78,9 +75,7 @@ void* TESEffectShader::CreateEffectShaderData(BSFadeNode* srcA /* src: GUESS (lo
     // Per-thread slot selected by the TLS index stored in DAT_14369a278.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope scope((char*)tls);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14026c0f0_obj* obj = (Struct_14026c0f0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
+    Struct_14026c0f0_obj* obj = (Struct_14026c0f0_obj*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->refCount = 0;
         obj->unk08 = 0;

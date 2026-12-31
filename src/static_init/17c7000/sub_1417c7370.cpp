@@ -4,8 +4,6 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143699be8;
 extern "C" unsigned int DAT_143699bf8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -21,9 +19,7 @@ extern "C" void sub_1417c7370() {
         do {
           void* p = entryBase[0];
           if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-              MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             entryBase[0] = 0;
           }
           entryBase += 2;

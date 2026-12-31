@@ -147,8 +147,7 @@ extern "C" bool sub_14014a050(EffectSetting* self, TESFile* mod) {
                         }
                     }
                 }
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0), tmp);
+                ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(0), tmp);
                 break;
             }
             case 0x44414d56:                                       // 'VMAD'

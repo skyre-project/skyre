@@ -17,11 +17,8 @@ static_assert(sizeof(Struct_140ee9880_block) == 0x10, "Struct_140ee9880_block la
 }
 
 extern "C" void* BSFixedString_ctor_9a7d0(void* p);  // 14019a7d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_140ee9880(unsigned int count /* src: GUESS (medium) */) {
     u64 count64 = count;  // src: GUESS (medium) element count widened to 64 bits
@@ -31,9 +28,7 @@ extern "C" void* sub_140ee9880(unsigned int count /* src: GUESS (medium) */) {
     u64 allocSize = byteSize + 8;  // src: GUESS (medium) 8-byte count header plus payload
     if (allocSize < byteSize)
         allocSize = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140ee9880_block* block = (Struct_140ee9880_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) raw allocation
+    Struct_140ee9880_block* block = (Struct_140ee9880_block*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) raw allocation
     if (!block)
         return 0;
     block->count = count64;

@@ -34,8 +34,6 @@ struct Struct_1408607f0_self {
 static_assert(sizeof(Struct_1408607f0_self) == 0x28, "Struct_1408607f0_self layout");
 }
 extern "C" void EmptyFunction_615c0(void*, void*);  // 1408615c0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 
 extern "C" long long sub_1408607f0(Struct_1408607f0_self* self) {
     try {
@@ -55,9 +53,7 @@ extern "C" long long sub_1408607f0(Struct_1408607f0_self* self) {
                 entry = (Struct_1408607f0_entry*)self->entries;
             }
             // Lazy one-time init guard for the MM singleton.
-            if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+            MemoryManager::Instance().Deallocate(entry, false);
             *(long long*)&self->capacity = 0;
             self->entries = 0;
             self->unk0C = 0;

@@ -10,8 +10,6 @@ extern "C" void EmptyFunction_b7ad0(void* a1, void* a2);  // 1409b7ad0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct StringHolder {
@@ -68,10 +66,7 @@ struct Container {
                 } while (n);
                 b = buckets;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(b, false);
+            MemoryManager::Instance().Deallocate(b, false);
             capacity = 0;
             buckets = nullptr;
         } else {

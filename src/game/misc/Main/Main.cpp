@@ -389,8 +389,6 @@ extern "C" char vtbl_1419142a8[];
 extern "C" char vtbl_1419142c0[];
 extern "C" char vtbl_1417fc308[];
 extern "C" char DAT_1420b638c[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_143436028;
 extern "C" char* DAT_143436030;
 extern "C" char* DAT_143436038;
@@ -533,8 +531,7 @@ struct Functor {
 };
 }
 static __forceinline void* MMAlloc(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 static __forceinline char* NewObj180(unsigned tag) {
     BSShaderAccumulator* p = (BSShaderAccumulator*)MMAlloc(0x180);
@@ -644,10 +641,7 @@ struct TagScope {
 struct Obj2C0 {
     char pad[0x2C0];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj2C0(const char* a2, void* a3, void* a4, char* a5, void* a6) {
@@ -656,10 +650,7 @@ struct Obj2C0 {
 };
 
 __forceinline void FreeScrap() {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    MemoryManager_CleanCompactingStore((char*)&MemoryManager_Instance_cbuffer, 0);
+    MemoryManager_CleanCompactingStore((char*)&MemoryManager::Instance(), 0);
 }
 
 }
@@ -825,7 +816,6 @@ extern "C" void sub_1409d8410(long long self, float budget);
 extern "C" long long SkyrimVM_DispatchPostRenderCalls(long long self, float a2);  // 1409d8520
 extern "C" void EmptyFunction_66a80();  // 140a66a80
 extern "C" void sub_140cdd4d0(char* a, char* b);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_SetKeepPages(char* a);  // 140cdfe00
 extern "C" void ScrapHeap_ClearKeepPages(char* a);  // 140cdfe10
 extern "C" void* CompactingStore_BatchDeallocateOperation_ctor(void* self);  // 140ce7260
@@ -1632,8 +1622,8 @@ __forceinline bool IsUnkStateOfPlayer() {
 
 __forceinline void* Allocate(int size) {
     constexpr int kIsReady = 2;
-    if (*(volatile int*)&MemoryManager_Instance_uiinitFence != kIsReady)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+    if (MemoryManager_Instance_uiinitFence != kIsReady)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
@@ -1963,10 +1953,7 @@ main_body:
         BSInputDeviceManager_PollInputDevices(((char*)g_Main_ctor_ptr), g_TweenMenuCameraState_Update_float);
         {
             AlignedObj40 obj40;
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            }
-            sub_140cdd4d0((char*)&MemoryManager_Instance_cbuffer, obj40.buf);
+            sub_140cdd4d0((char*)&MemoryManager::Instance(), obj40.buf);
             bhkWorld_IncRefCount(*ExteriorCellSingleton_pInstance);
             sub_14104e020(*ExteriorCellSingleton_pInstance);
             IOManager_UpdateQueue(pIOManager);
@@ -2101,10 +2088,7 @@ main_body:
 
     JobListManager_WaitForJobCompletion();
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    ScrapHeap_SetKeepPages((char*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr));
+    ScrapHeap_SetKeepPages((char*)MemoryManager::Instance().GetThreadScrapHeap(nullptr));
 
     if (!advanceTime) {
         UI_AdvanceMenus(UI_pInstance);
@@ -2139,10 +2123,7 @@ main_body:
         }
     }
 
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    ScrapHeap_ClearKeepPages((char*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr));
+    ScrapHeap_ClearKeepPages((char*)MemoryManager::Instance().GetThreadScrapHeap(nullptr));
     Script_ClearOptimizations();
     ScriptLocals_ClearOptimizations();
     EmptyFunction_82490();

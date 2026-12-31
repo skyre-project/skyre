@@ -114,8 +114,6 @@ extern "C" char* DAT_143254a78;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);
 extern "C" bool RollRandomChance(float chance);
@@ -134,7 +132,6 @@ extern "C" void CombatPath_Start(long long* p);
 extern "C" void CombatPath_SetAccelerationDecelerationMult(int* self, float accelScale, float decelScale);
 extern "C" float CombatPath_CalculateSpeed_d9bb0(char* a1, int a2, int a3);
 extern "C" void* CombatPathUtilities_CreateStraightPath(void* self, int* pos, float a3, int mode);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
@@ -422,10 +419,7 @@ void CombatBehaviorDodgeThreat::UpdateFlankMovement() {
                         CombatPath_SetAccelerationDecelerationMult((int*)((uint64_t*)((Struct_14087dcb0_a1*)this))[0], fCombatDodgeAccelerationMult, fCombatDodgeDecelerationMult);
                         CombatPath_Start((long long*)((uint64_t*)((Struct_14087dcb0_a1*)this))[0]);
 
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        }
-                        Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+                        Struct_140809ee0* mem = (Struct_140809ee0*)MemoryManager::Instance().Allocate(0x48, 0, false);
                         RefObj* newGoal = nullptr;
                         if (mem) {
                             CombatController* aimOwner = (CombatController*)*(char**)(((Struct_14087dcb0_unk6A0*)tls->currentThread)->behaviorController + 0x20);

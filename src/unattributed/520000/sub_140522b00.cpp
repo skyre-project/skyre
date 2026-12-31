@@ -35,8 +35,6 @@ struct Struct_140522b00_cur {
 static_assert(sizeof(Struct_140522b00_cur) == 0x20, "Struct_140522b00_cur layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420b3530[];
 extern "C" char DAT_1420b3540[];
 extern "C" char DAT_1420b3550[];
@@ -45,7 +43,6 @@ extern "C" char DAT_1420b3550[];
 struct MemoryManager;
 extern "C" char DAT_1420b3560[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSGeometryListCullingProcess_AppendVirtual(void* p, void* q);  // 140ff6f10
@@ -55,9 +52,7 @@ extern "C" long long sub_140522b00(Struct_140522b00* slot /* src: GUESS (medium)
     Struct_140522b00_shared* shared = (Struct_140522b00_shared*)slot->waterGeometry;  // src: GUESS (medium)
     Struct_140522b00_cur* cur = (Struct_140522b00_cur*)shared;  // src: GUESS (medium)
     if (!shared) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140522b00_mem* mem = (Opaque_140522b00_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+        Opaque_140522b00_mem* mem = (Opaque_140522b00_mem*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         shared = (Struct_140522b00_shared*)mem;
         if (mem) {
             BSTArrayHeapAllocator_ctor(shared);

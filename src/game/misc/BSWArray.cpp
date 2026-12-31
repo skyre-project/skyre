@@ -27,11 +27,8 @@ struct Struct_1410021b0_rtti {
 struct Opaque_1410021b0_result;
 extern "C" NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* self, void* keyPtr);
 extern "C" char DAT_14332fed0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 
 // sub_141001fd0  name: BSWArray::RegisterStreamables  // src: FO4_PDB (BSWArray::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
 // sub_141001fd0: returns !sub_140f12660() (bool result of a callee, negated)
@@ -136,9 +133,7 @@ BSWArray* BSWArray::CreateObject_141002010() {
     SKD_FN(141002010);
     BSWArray* arr;  // src: GUESS (medium) result array, returned to caller
     // one-time init of the MemoryManager singleton (state 2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSWArray* alloc = (BSWArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) raw allocation
+    BSWArray* alloc = (BSWArray*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) raw allocation
     arr = alloc;
     if (alloc) {
         alloc->Construct_140ef9a70();

@@ -29,13 +29,10 @@ static_assert(sizeof(Struct_1408d5ff0_refTmp) == 0x10, "Struct_1408d5ff0_refTmp 
 // Opaque_1408d5ff0_ctorArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d5ff0_ctorArg;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141966648[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct RelGuard {
@@ -53,10 +50,8 @@ extern "C" CombatPathBuilderT* sub_1408d5ff0(Struct_1408d5ff0_refCounted* refCou
     guard.p = 0;
     int pendingRelease = 0;  // src: GUESS (medium)
     Struct_1408d5ff0_refTmp* refTmp = 0;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0xD8-byte object from the global memory manager
-    CombatPathBuilderOpen* behavior = (CombatPathBuilderOpen*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);  // src: GUESS (medium)
+    CombatPathBuilderOpen* behavior = (CombatPathBuilderOpen*)MemoryManager::Instance().Allocate(0xd8, 0, false);  // src: GUESS (medium)
     CombatPathBuilderT* created = (CombatPathBuilderT*)behavior;  // src: GUESS (medium)
     if (behavior) {
         if (refCounted)

@@ -19,7 +19,6 @@ extern "C" char DAT_141a50f48[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -31,8 +30,6 @@ struct Struct_140f387a0_this {
 };
 static_assert(sizeof(Struct_140f387a0_this) == 0x10, "Struct_140f387a0_this layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool NiCapsule_equals(void* a, void* b);  // 140f459d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141a50e10[];
@@ -149,9 +146,7 @@ NiCapsuleBV* NiCapsuleBV::CreateCopy() {
     SKD_FN(140f38a30);
     NiCapsuleBV* obj;  // this: GUESS (medium)
     NiCapsuleBV* ret;  // this: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (NiCapsuleBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40ULL, 0, false);  // this: GUESS (low)
+    obj = (NiCapsuleBV*)MemoryManager::Instance().Allocate(0x40ULL, 0, false);  // this: GUESS (low)
     ret = obj;
     if (obj) {
         (*(const NiCapsuleBV_vtbl**)(obj)) = (const NiCapsuleBV_vtbl*)NiCapsuleBV_vftable;
@@ -212,10 +207,8 @@ NiCapsuleBV* NiCapsuleBV::Create_140f39bf0() {
     SKD_FN(140f39bf0);
     float vecB[4];  // src: GUESS (low)
     float vecA[3];  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0x40 bytes == sizeof(NiCapsuleBV)
-    NiCapsuleBV* result = (NiCapsuleBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    NiCapsuleBV* result = (NiCapsuleBV*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     if (result) {
         vecB[1] = g_BSCubeMapCamera_SetFace_float_2;
         vecA[0] = NiPoint3_ZERO;
@@ -234,9 +227,7 @@ NiCapsuleBV* NiCapsuleBV::Create_140f39bf0() {
 NiCapsuleBV* NiCapsuleBV::CreateFromStream(char* vslotArg /* src: GUESS (low) */) {
     SKD_FN(140f38550);
     // MemoryManager is lazily initialised on first use.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiCapsuleBV* alloc = (NiCapsuleBV*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+    NiCapsuleBV* alloc = (NiCapsuleBV*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
     NiCapsuleBV* built;  // src: GUESS (medium)
     if (alloc) {
         float rotVec[4];  // src: GUESS (low)

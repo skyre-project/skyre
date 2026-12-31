@@ -98,11 +98,8 @@ static_assert(sizeof(Struct_14088c950_src) == 0x12C, "Struct_14088c950_src layou
 extern "C" char DAT_14195b450[];
 extern "C" void CombatPath_dtor_d8c20(unsigned long long* self);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14195b4c0[];
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
 extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -214,9 +211,7 @@ unsigned long long* CombatPathT_Generic_Retreat_Standard_None::Destruct_14088869
 // sub_140888d30: allocates a CombatPathingRequestGeneric (0x138 bytes), copies request fields from a1, and swaps it into a1+0x38 with refcounting.
 void* CombatPathT_Generic_Retreat_Standard_None::CreatePathingRequest() {
     SKD_FN(140888d30);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140888d30_request* request = (Struct_140888d30_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, 0);  // src: GUESS (medium)
+    Struct_140888d30_request* request = (Struct_140888d30_request*)MemoryManager::Instance().Allocate(0x138, 0, 0);  // src: GUESS (medium)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
         request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat_CombatP_vftable;
@@ -378,9 +373,7 @@ unsigned int CombatPathT_Generic_Retreat_Standard_None::UpdateTargetRef() {
 // sub_14088c950  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::UpdateCurrentRequest  // src: LE_MAP (?UpdateCurrentRequest@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@MAEPAVCombatPathingRequest@@XZ, matched by vtable slot 0xc of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 void* CombatPathT_Generic_Retreat_Standard_None::Clone() {
     SKD_FN(14088c950);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_14088c950_allocated* allocated = (Opaque_14088c950_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, 0);  // src: GUESS (medium) MemoryManager allocation
+    Opaque_14088c950_allocated* allocated = (Opaque_14088c950_allocated*)MemoryManager::Instance().Allocate(0x138, 0, 0);  // src: GUESS (medium) MemoryManager allocation
     Struct_14088c950_copy* copy = (Struct_14088c950_copy*)allocated;  // src: GUESS (medium) new object
     if (copy) {
         Struct_14088c950_src* src = (Struct_14088c950_src*)this->request;  // src: GUESS (medium) current shared object

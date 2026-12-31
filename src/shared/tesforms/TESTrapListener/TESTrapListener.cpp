@@ -156,12 +156,8 @@ extern "C" void BGSZoneTargetListener_RemoveTarget(char* p, unsigned* q);  // 14
 extern "C" void BGSZoneTargetListener_RemoveZoneEntry(BGSZoneTargetListener* p, void* q);  // 1403f76c0
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* collidable);  // 140404740
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141867ec0[];
 extern "C" char DAT_141867ea0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void* TESBoundObject_LookupByID(char* self);  // 140279fa0
 extern "C" void* BGSZoneTargetListener_AddZoneTargetPair(char* self, void* a, void* b, void* c, int flag, bool f);  // 1403f7290
@@ -438,9 +434,7 @@ long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) *
         TESObjectREFR* collidableRef = TESHavokUtilities_FindCollidableRef(handleSlot);  // src: GUESS (low)
         if (!collidableRef)
             return (long long)retVal;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        Struct_140407fc0_entry* entry = (Struct_140407fc0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (low)
+        Struct_140407fc0_entry* entry = (Struct_140407fc0_entry*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
         if (entry) {
             unsigned handleOut /* src: GUESS (low) */;
             entry->refHandle = *TESObjectREFR_GetHandle_f60c0(collidableRef, &handleOut);  // src: GUESS (low)
@@ -455,9 +449,7 @@ long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) *
             subList->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
             subList->capacity = 0x14;
             subList->count = 0;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            subList->storage = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);
+            subList->storage = MemoryManager::Instance().Allocate(0xA0, 0, false);
             entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
             entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
         } else {
@@ -586,9 +578,7 @@ TrapEntry* TESTrapListener::CreateTrapEntry(int* src /* src: GUESS (medium) */, 
     SKD_FN(140408eb0);
     (void)((void*)this);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        ZoneEntry* trapEntry = (ZoneEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        ZoneEntry* trapEntry = (ZoneEntry*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (!trapEntry)
             return nullptr;
         int key = *src;  // src: GUESS (low)

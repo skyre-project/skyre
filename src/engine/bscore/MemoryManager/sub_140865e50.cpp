@@ -4,13 +4,10 @@
 // walking the free index backwards), and free the old table.
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include <cstring>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned int* out, unsigned int key);  // 140ce2570
 
 
@@ -28,8 +25,7 @@ extern "C" void sub_140865e50(clib::BSTScatterTableBody* self) {
     unsigned int oldSize = self->capacity;
     Node* oldTable = (Node*)self->entries;
     unsigned int newSize = oldSize ? (oldSize * 2) : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node* newTable = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Node) * newSize, 0, false);
+    Node* newTable = (Node*)MemoryManager::Instance().Allocate(sizeof(Node) * newSize, 0, false);
 
     self->entries = newTable;
     self->capacity = newSize;
@@ -90,7 +86,6 @@ extern "C" void sub_140865e50(clib::BSTScatterTableBody* self) {
             }
             ++entry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

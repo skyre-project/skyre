@@ -10,12 +10,9 @@ extern "C" void NiPlane_LoadBinary(char* dst, NiStream* ctx);  // 140ef7640
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiPlane_SaveBinary(char* dst /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (medium) */);  // 140ef76a0
 extern "C" void NiPoint3_SaveBinary(char* dst /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (medium) */);  // 140edc070
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a51048[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPlane_ctor_f7430(void* p);  // 140ef7430
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141a50e10[];
@@ -68,9 +65,7 @@ void NiHalfSpaceBV::UpdateWorldData(float* kModelABV /* name src: FO4_PDB */, fl
 // Lazy-init pool, allocate 0x28-byte NiHalfSpaceBV, init base, copy 3 dwords from input.
 NiHalfSpaceBV* NiHalfSpaceBV::Clone_140f39f50() {
     SKD_FN(140f39f50);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiHalfSpaceBV* mem = (NiHalfSpaceBV*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (MemoryManager::GetThreadScrapHeap, raw allocation from pool)
+    NiHalfSpaceBV* mem = (NiHalfSpaceBV*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (MemoryManager::GetThreadScrapHeap, raw allocation from pool)
     NiHalfSpaceBV* obj = mem;  // src: GUESS (medium) (new object, same address as mem)
     if (mem) {
         *(void**)obj = NiHalfSpaceBV_vftable;
@@ -126,9 +121,7 @@ NiHalfSpaceBV* NiHalfSpaceBV::DeletingDtor(unsigned int flags) {
 long long NiHalfSpaceBV::Create_140f3bce0() {
     SKD_FN(140f3bce0);
     try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        NiHalfSpaceBV* halfSpace = static_cast<NiHalfSpaceBV*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0u, false));  // src: GUESS (medium)
+        NiHalfSpaceBV* halfSpace = static_cast<NiHalfSpaceBV*>(MemoryManager::Instance().Allocate(0x28, 0u, false));  // src: GUESS (medium)
         if (halfSpace)
             return NiHalfSpaceBV_ctor(halfSpace, &NiPoint3_ZERO, &NiPoint3_UNIT_Y);
         return 0;

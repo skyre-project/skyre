@@ -32,7 +32,6 @@ struct Struct_1412b9850_a2 {
 static_assert(sizeof(Struct_1412b9850_a2) == 0x40, "Struct_1412b9850_a2 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
@@ -63,8 +62,6 @@ extern "C" unsigned int DAT_1420d5024;
 extern "C" char* DAT_1431e0138;
 extern "C" unsigned long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -221,10 +218,7 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
 
         res_id = f.res_id;
         if (res_id != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            uint64_t* v18 = (uint64_t*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            uint64_t* v18 = (uint64_t*)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (v18) {
                 ((void (*)(void*, void*))BSAsyncRequestBase_ctor)(v18, &f.res_f48);
                 *v18 = (uint64_t)vtbl_141ad47d8;

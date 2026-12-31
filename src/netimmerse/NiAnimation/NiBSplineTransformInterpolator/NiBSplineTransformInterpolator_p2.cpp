@@ -12,15 +12,12 @@ struct MemoryManager;
 struct NiBSplineBasisData;
 struct NiBSplineData;
 struct NiBSplineInterpolator;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" const float DAT_1420cf250;
 extern "C" const float DAT_1420cf254;
 extern "C" const float DAT_1420cf258;
 extern "C" float DAT_14331dde8[4];
 extern "C" const float DAT_141a53380;
 extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, NiBSplineData* a2, NiBSplineBasisData* a3);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a58a80[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
@@ -39,8 +36,7 @@ struct Obj {
     char d[0x60];
     static void* operator new(size_t n) {
         // Lazily initialise the heap manager on first use.
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {
@@ -71,8 +67,7 @@ struct Obj_140f7bd60 {
         NiBSplineTransformInterpolator interp;
     };  // in a union: only the constructor called below runs
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj_140f7bd60() {

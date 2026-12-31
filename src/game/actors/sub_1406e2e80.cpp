@@ -21,8 +21,6 @@ struct Struct_1406e2e80_table {
 static_assert(sizeof(Struct_1406e2e80_table) == 0x10, "Struct_1406e2e80_table layout");
 }
 extern "C" char DAT_143243f88[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BSReadWriteLock_LockForWrite(void* lock) throw(...);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock) throw(...);  // 140ce3520
@@ -31,7 +29,6 @@ extern "C" unsigned BSFixedString_length(void* self) throw(...);  // 140eb1380
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BSFixedStringCS_Set(void* self, void* str, int flag) throw(...);  // 140eb1430
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 
 namespace {
 struct Lock {
@@ -41,9 +38,7 @@ struct Lock {
 struct F {
     float f;
     static void* operator new[](unsigned long long sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
 };
 }
@@ -58,14 +53,10 @@ struct ValueLock {
 struct StoredValue {
     float f;
     static void* operator new[](unsigned long long size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, 0);
     }
     static void operator delete[](void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((Opaque_1406e2e80_oldValues*)block, 0);
+        MemoryManager::Instance().Deallocate((Opaque_1406e2e80_oldValues*)block, 0);
     }
 };
 struct ValueTable {

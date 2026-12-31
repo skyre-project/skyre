@@ -6,8 +6,6 @@
 // Opaque_140507bc0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140507bc0_block;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void sub_140507bc0(Opaque_140507bc0_block* block /* src: GUESS (medium) */) {
@@ -17,9 +15,7 @@ extern "C" void sub_140507bc0(Opaque_140507bc0_block* block /* src: GUESS (mediu
     int savedMode = *allocMode;  // src: GUESS (medium) (value restored on exit or throw)
     try {
         *allocMode = 0xC;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     } catch (...) {
         *allocMode = savedMode;
         throw;

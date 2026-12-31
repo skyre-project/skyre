@@ -28,7 +28,6 @@ struct IAllocatorFunctor;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* guard);  // 1402057e0
@@ -53,8 +52,6 @@ extern "C" void TESObjectREFR_MarkAsPickedUp(char* self);  // 1402f38a0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void BSScrapArray_Clear_05d10(char* self);  // 140205d10
 extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* self);  // 140204250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile long DAT_14331f568;
 extern "C" unsigned DAT_14219e55c;
 extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
@@ -234,10 +231,7 @@ __forceinline void Construct(clib::BSTArray<T>& array) {
 }
 
 __forceinline QueuedPromoteQuestTask* NewTask(TESQuest* quest) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    QueuedPromoteQuestTask* const task = (QueuedPromoteQuestTask*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer,
-                                                                                                            sizeof(QueuedPromoteQuestTask), 0, 0);
+    QueuedPromoteQuestTask* const task = (QueuedPromoteQuestTask*)MemoryManager::Instance().Allocate(sizeof(QueuedPromoteQuestTask), 0, 0);
     if (!task)
         return nullptr;
     unsigned long long& unk10 = (unsigned long long&)task->priority;

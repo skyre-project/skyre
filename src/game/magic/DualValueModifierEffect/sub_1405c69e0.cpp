@@ -13,9 +13,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f7418[];
 
 #include <stdint.h>
@@ -33,7 +31,6 @@ struct Struct_1405c69e0_src {
 static_assert(sizeof(Struct_1405c69e0_src) == 0xE4, "Struct_1405c69e0_src layout");
 }
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct TagScope {
@@ -51,9 +48,7 @@ extern "C" DualValueModifierEffect* sub_1405c69e0(Actor* self /* src: GUESS (low
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) per-thread block
     TagScope guard((char*)tls, 0x5F);  // src: GUESS (medium) scoped tag for the allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    DualValueModifierEffect* effect = (DualValueModifierEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium) 0xA0 == sizeof(DualValueModifierEffect)
+    DualValueModifierEffect* effect = (DualValueModifierEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium) 0xA0 == sizeof(DualValueModifierEffect)
     if (effect) {
         effect->ValueModifierEffect::Construct(self, spell, (long long)effectItem);  // src: GUESS (low)
         (*(void**)effect) = DualValueModifierEffect_vftable;

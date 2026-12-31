@@ -13,10 +13,7 @@
 struct NiKeyBasedInterpolator;
 extern "C" long long NiKeyBasedInterpolator_CopyMembers(NiKeyBasedInterpolator*, NiKeyBasedInterpolator*, void*);  // 140f6e5a0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char DAT_14369a278[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a5aa88[];
 extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
@@ -70,9 +67,7 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateObject() {
     SKD_FN(140f84b50);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)*(unsigned*)g_tls_index * 8);  // src: GUESS (medium)
     TagScope ts((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (low) (RAII restore of a TLS tag slot)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0, false);  // src: GUESS (medium)
+    NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium)
     if (interp) {
         interp->Construct_140f6e9c0();
         (*(void**)interp) = NiPoint3Interpolator_vftable;
@@ -93,9 +88,7 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateObject_140f851c0() {
     SKD_FN(140f851c0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)*(unsigned*)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_140f851c0 ts((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0, false);  // src: GUESS (medium)
+    NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium)
     if (interp) {
         interp->Construct_140f6e9c0();
         (*(void**)interp) = NiPoint3Interpolator_vftable;

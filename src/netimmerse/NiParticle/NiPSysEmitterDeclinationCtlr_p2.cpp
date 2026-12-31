@@ -9,12 +9,9 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a63050[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 namespace {
 struct TagScope {
@@ -32,9 +29,7 @@ NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateClone_140fadee
     SKD_FN(140fadee0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
     TagScope tag((unsigned*)&tls->memContext);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** ctlr = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (medium) (raw 0x60-byte allocation)
+    void** ctlr = (void**)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (medium) (raw 0x60-byte allocation)
     void** result;  // src: GUESS (high) (returned to caller)
     if (ctlr) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);

@@ -7,13 +7,10 @@
 #include "types/BSShaderMaterial.h"
 #include <xmmintrin.h>
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1418d7ba8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct BSLightingShaderMaterialBase;
 struct BSShaderMaterial;
 extern "C" void* DAT_1433d4db0;
@@ -62,9 +59,7 @@ void* BSLightingShaderMaterial::DeletingDtor(int flags) {
 // sub_1415248c0  name: BSLightingShaderMaterial::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
 void* BSLightingShaderMaterial::Create() {
     SKD_FN(1415248c0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSLightingShaderMaterial* mem = (BSLightingShaderMaterial*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (high) raw allocation from MemoryManager
+    BSLightingShaderMaterial* mem = (BSLightingShaderMaterial*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (high) raw allocation from MemoryManager
     if (!mem)
         return 0;
     mem->Construct();

@@ -313,8 +313,6 @@ __forceinline void release_ref(TESObjectREFR* refObj /* src: GUESS (medium) */) 
         ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*refObj)))->DeleteThis();
 }
 }
-namespace {
-}
 extern "C" char* ExtraDataList_GetFollowerExtra(char* a);  // 140162d00
 extern "C" void ExtraDataList_RemoveFollowerExtra(long long self);  // 140162d10
 extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* self, Actor* predicateArg);  // 140180a90
@@ -1654,8 +1652,7 @@ void ProcessLists::InsertAliveActor(int* entryId /* src: GUESS (medium) */) {
         } while (node);
         if (listHead->formId != 0) {
             // Lazy one-time init of the memory manager before the first allocation.
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14077e410_listHead* newNode = (Struct_14077e410_listHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) allocated list node
+            Struct_14077e410_listHead* newNode = (Struct_14077e410_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) allocated list node
             Struct_14077e410_allocated* allocated = (Struct_14077e410_allocated*)newNode;  // src: GUESS (medium) node pointer, null on failure
             if (newNode) {
                 newNode->formId = listHead->formId;

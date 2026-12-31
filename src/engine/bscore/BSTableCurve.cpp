@@ -20,13 +20,10 @@ extern "C" char vtbl_141a73d08[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" volatile long DAT_14331c620;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
 };
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -90,10 +87,7 @@ struct AllocFunc2 {
 struct FloatElem {
     uint32_t v;
     static void* operator new[](size_t count) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, count, 0, false);
+        return MemoryManager::Instance().Allocate(count, 0, false);
     }
 };
 
@@ -230,9 +224,7 @@ void** BSTableCurve::Destruct() {
     *(void**)this = BSTableCurve_vftable;
     Opaque_141007670_entry* entry = (Opaque_141007670_entry*)this->pfTableA;  // src: GUESS (medium) (table entry released by dtor)
     if (entry) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
     }
     this->pfTableA = 0;
     this->tableSize = 0;
@@ -250,9 +242,7 @@ int BSTableCurve::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     u64 hi;  // src: GUESS (low)
     u64 lo = _umul128(4, (unsigned)this->tableSize, &hi);  // src: GUESS (low) low half of the 128-bit byte count
     u64 byteCount = hi ? ~0ull : lo;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_141007670_entry* buffer = (Opaque_141007670_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteCount, 0, false);  // src: GUESS (medium)
+    Opaque_141007670_entry* buffer = (Opaque_141007670_entry*)MemoryManager::Instance().Allocate(byteCount, 0, false);  // src: GUESS (medium)
     this->pfTableA = buffer;
     binStream = niStream->iStr;
     count = 4;
@@ -267,9 +257,7 @@ BSTableCurve* BSTableCurve::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     (*(void**)this) = BSTableCurve_vftable;
     Opaque_141007670_entry* entry = (Opaque_141007670_entry*)this->pfTableA;  // src: GUESS (medium)
     if (entry) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
     }
     this->pfTableA = 0;
     this->tableSize = 0;

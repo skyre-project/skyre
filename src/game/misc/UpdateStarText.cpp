@@ -24,9 +24,6 @@ struct EhScope {
 }
 struct ScrapArray;
 extern "C" char DAT_141980358[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapArray /* src: GUESS (medium) */);  // 140ce11f0
 extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void* mem /* src: GUESS (medium) */);  // 14093b930
@@ -194,9 +191,7 @@ void UpdateStarText::Destruct() {
     *(void**)this = UpdateStarText_vftable;
     for (unsigned int index = 0; index < this->unk20; index = index + 1) {  // src: GUESS (high)
         char* entries = (char*)this->unk10;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         heap->Deallocate(*(unsigned long long*)(entries + 8 * (unsigned long long)index));
     }
     NiCamera* refObj = this->camera;  // src: GUESS (low)

@@ -21,18 +21,13 @@ struct Struct_140146a80_v1 {
 };
 static_assert(sizeof(Struct_140146a80_v1) == 0x60, "Struct_140146a80_v1 layout");
 }
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417dfd20[];
 extern "C" void* TESBoundObject_ctor(char* self);  // 140276920
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140146a80() {
   try {
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    char* r = (char*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    char* r = (char*)MemoryManager::Instance().Allocate(0x60, 0, false);
     Struct_140146a80_v1* dualCast = (Struct_140146a80_v1*)r;
     if (r) {
       TESBoundObject_ctor(r);

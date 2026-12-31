@@ -53,8 +53,6 @@ extern "C" long long NiObject_ProcessClone(NiObject* obj /* src: GUESS (medium) 
 extern "C" char DAT_141a49ab0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;

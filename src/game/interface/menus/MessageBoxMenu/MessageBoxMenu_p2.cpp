@@ -375,9 +375,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         }
 
         if (callback != 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            callbackObject = (Struct_1409625f0_local_80*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+            callbackObject = (Struct_1409625f0_local_80*)MemoryManager::Instance().Allocate(0x18, 0, false);
             if (callbackObject != 0) {
                 callbackObject->refCount = 0;
                 callbackObject->vtbl = (long long)vtbl_14197c7d8;
@@ -394,9 +392,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         if (*(char*)&g_tes->runningCellTests == '\0' && *(char*)&g_tes->runningCellTests2 == '\0' &&
             g_pUIMessageQueue != 0 && ((unsigned)(unsigned)g_MessageBoxMenu_BSTArrayBase < 0x14u || messageType == 0x19) &&
             messageType < 0x1f && g_MessageBoxMenu_data[messageType] == '\0') {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MessageBoxData* msgData = (MessageBoxData*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+            MessageBoxData* msgData = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
             long long dispatchResult = 0;  // src: GUESS (medium)
             if (msgData != nullptr)
                 dispatchResult = MessageBoxData_ctor_63f40(msgData, &textString, &arr.b8, &callbackHolder, isBlocking, messageType, messageCode);
@@ -426,9 +422,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         BSTArrayBase_dtor_e0ca0(&arr.a8);
         BSTArrayHeapAllocator_dtor(&arr.b8);
         if (textString != 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)textString, 0);
+            MemoryManager::Instance().Deallocate((void*)textString, 0);
         }
     }
 

@@ -18,9 +18,6 @@ struct Struct_140f92470_block {
 };
 static_assert(sizeof(Struct_140f92470_block) == 0x10, "Struct_140f92470_block layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, void(__cdecl* ctor)(void*) /* src: GUESS (low) */, void(__cdecl* dtor)(void*) /* src: GUESS (low) */);
 extern "C" void sub_140f92770(void* p /* src: GUESS (low) */);
 extern "C" void EmptyFunction_92780(void* p /* src: GUESS (low) */);
@@ -38,9 +35,7 @@ void* NiStepColorKey::CreateArray(unsigned int count /* src: GUESS (medium) */) 
         unsigned long long total = size + 8;  // src: GUESS (medium) (size plus count header)
         if (total < size)
             total = ~0ULL;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f92470_block* block = (Struct_140f92470_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, total, 0, 0);  // src: GUESS (medium)
+        Struct_140f92470_block* block = (Struct_140f92470_block*)MemoryManager::Instance().Allocate(total, 0, 0);  // src: GUESS (medium)
         if (!block)
             return nullptr;
         block->count = n;

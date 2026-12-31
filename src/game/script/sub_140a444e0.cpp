@@ -25,10 +25,7 @@ static_assert(sizeof(Struct_140a444e0_functor) == 0x28, "Struct_140a444e0_functo
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1419a83c8[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 
@@ -46,9 +43,7 @@ struct RefGuard {
 extern "C" bool sub_140a444e0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, int ragdollParam /* src: GUESS (low) */, TESObjectREFR* srcRef /* src: GUESS (low) */) {
     unsigned outValue;  // src: GUESS (low)
     Struct_140a444e0_functor* functor;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    functor = (Struct_140a444e0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    functor = (Struct_140a444e0_functor*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (functor) {
         unsigned* srcValue = srcRef->GetHandle(&outValue);  // src: GUESS (low)
         functor->refCount = 0;

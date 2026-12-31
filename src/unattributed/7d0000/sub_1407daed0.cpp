@@ -41,8 +41,6 @@ static_assert(sizeof(Struct_1407daed0_self) == 0x28, "Struct_1407daed0_self layo
 
 extern "C" void EmptyFunction_db340();  // 1407db340
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1407daed0(Struct_1407daed0_self* self /* src: GUESS (medium) */) {
     Struct_1407daed0_entry* entry = (Struct_1407daed0_entry*)self->entries;  // src: GUESS (medium) first 0x18-byte entry of the array
@@ -65,9 +63,7 @@ extern "C" void sub_1407daed0(Struct_1407daed0_self* self /* src: GUESS (medium)
             entry = (Struct_1407daed0_entry*)self->entries;
         }
         // Lazy one-time init of the memory manager; the flag reads 2 once initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(uint64_t*)&self->capacity = 0;
         self->entries = 0;
         self->freeIndex = 0;

@@ -134,15 +134,10 @@ struct ScrapVec1 {
 };
 
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct MMArray8 {
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     void* p;
 };
@@ -189,12 +184,6 @@ struct MemoryManager;
 // Opaque_14044bf20_newPtrs: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044bf20_newPtrs;
 namespace {
-__forceinline void mm_guard() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
-}
-namespace {
 // Struct_14044c300_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044c300_item {
     void* unk00;  // 00
@@ -204,8 +193,7 @@ static_assert(sizeof(Struct_14044c300_item) == 0x8, "Struct_14044c300_item layou
 namespace {
 // Frees through MemoryManager::Deallocate (sub_140cde6a0), initialising the manager first if needed.
 static __forceinline void MMFree(void* buffer /* src: GUESS (medium) */) {
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
+    MemoryManager::Instance().Deallocate(buffer, 0);
 }
 }
 namespace {
@@ -377,9 +365,7 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
             } while (rem);
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        *(void**)&self->UIDsA = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, finalSize, 0, false);
+        *(void**)&self->UIDsA = MemoryManager::Instance().Allocate(finalSize, 0, false);
 
         unsigned int i = 0;
         if ((unsigned int)finalSize) {
@@ -496,11 +482,9 @@ LABEL_16:
         u64 ptrsBytes = 8ULL * newCount;  // src: GUESS (medium)
         if (newCount > 0x1FFFFFFFFFFFFFFFULL)
             ptrsBytes = ~0ULL;
-        mm_guard();
-        char* newPtrs = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, ptrsBytes, 0, 0);  // src: GUESS (medium)
+        char* newPtrs = (char*)MemoryManager::Instance().Allocate(ptrsBytes, 0, 0);  // src: GUESS (medium)
         unsigned oldCount = self->itemCount;  // src: GUESS (medium)
-        mm_guard();
-        char* newTags = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, oldCount + 1, 0, 0);  // src: GUESS (medium)
+        char* newTags = (char*)MemoryManager::Instance().Allocate(oldCount + 1, 0, 0);  // src: GUESS (medium)
         unsigned count = self->itemCount;  // src: GUESS (medium)
         if ((unsigned short)count) {
             do {
@@ -514,11 +498,9 @@ LABEL_16:
         unsigned short* countPtr = &self->itemCount;  // src: GUESS (high)
         newTags[(*countPtr)++] = tag;
         Opaque_14044bf20_newPtrs* oldPtrs = (Opaque_14044bf20_newPtrs*)self->dataA;  // src: GUESS (medium)
-        mm_guard();
-        MemoryManager_Instance_cbuffer.Deallocate(oldPtrs, 0);
+        MemoryManager::Instance().Deallocate(oldPtrs, 0);
         char* oldTags = (char*)self->UIDsA;  // src: GUESS (medium)
-        mm_guard();
-        MemoryManager_Instance_cbuffer.Deallocate(oldTags, 0);
+        MemoryManager::Instance().Deallocate(oldTags, 0);
         *(char**)&self->dataA = newPtrs;
         *(char**)&self->UIDsA = newTags;
     }

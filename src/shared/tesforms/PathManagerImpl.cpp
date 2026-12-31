@@ -51,7 +51,6 @@ struct MemoryManager;
 // Opaque_1411f56a0_out_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f56a0_out_slot;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
@@ -65,8 +64,6 @@ extern "C" void PathManagerImpl_ProcessTaskletMessages_f6910(void* self);  // 14
 extern "C" void PathManagerImpl_ProcessTaskletMessages(char* table, long long* key, void* val, void* slot);  // 1411f7210
 extern "C" bool BSTHashMap_Erase_f82d0(char* m, long long* key);  // 1411f82d0
 extern "C" unsigned int DAT_1420d4050;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141866280[];
 namespace {
 
@@ -74,9 +71,7 @@ struct TaskObj {
     char pad[0x90];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

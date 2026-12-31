@@ -8,13 +8,10 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl NiPointer_ctor_7b050(void* p);  // 14017b050
 extern "C" void ReleaseRefCountedPtr_473f0(void* p);  // 1401473f0
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long* sub_141536790(unsigned int count /* src: GUESS (medium) */) {
     u64 countWide = count;  // src: GUESS (low)
@@ -26,9 +23,7 @@ extern "C" unsigned long long* sub_141536790(unsigned int count /* src: GUESS (m
     u64 allocBytes = dataBytes + 8;  // src: GUESS (medium)
     if (allocBytes < dataBytes)
         allocBytes = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium)
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium)
     if (!block)
         return nullptr;
     // count prefix stored before the elements

@@ -19,10 +19,6 @@ struct Struct_140ed5900_cacheBlock {
 };
 static_assert(sizeof(Struct_140ed5900_cacheBlock) == 0x40, "Struct_140ed5900_cacheBlock layout");
 }
-namespace {
-}
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char BSResource_ReadBuffer_Contains(void*);  // 140edbb00
 extern "C" unsigned long long BSResource_ReadBuffer_Deallocate(void*);  // 140edba70
 extern "C" int BSSystemFile_DoWrite(unsigned* state, const void* buf, unsigned long long size, unsigned long long* done);  // 140ec0600
@@ -65,8 +61,7 @@ void LooseFileStreamBase::Destruct_140ed5900() {
             BSResource_ReadBuffer_Deallocate(self->streamBuffer);
         } else {
             Struct_140ed5900_cacheBlock* cacheBlock = (Struct_140ed5900_cacheBlock*)self->streamBuffer;  // src: GUESS (medium) block to free
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(cacheBlock, 0);
+            MemoryManager::Instance().Deallocate(cacheBlock, 0);
         }
         self->streamBuffer = 0;
     }

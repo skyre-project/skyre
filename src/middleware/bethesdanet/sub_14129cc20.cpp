@@ -51,14 +51,11 @@ static_assert(sizeof(Struct_14129cc20_v19) == 0x18, "Struct_14129cc20_v19 layout
 extern "C" void BSPlatform_LogOperationResult_Stripped(void* a, void* b, void* c);  // 1412b1ec0
 extern "C" bool BSFixedString_EqualsNoCase(const char** a, const char* b);  // 140eb1280
 extern "C" int BSPlatform_GetPlatformKind();  // 1412b4b50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSPlatform_CategoryEntry_ParseJson(char* self, const char* jsonText);  // 14129c4c0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned BSPlatform_GetBNetResultFromError(long long key);  // 1412b4840
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_143351560[];
 extern "C" char DAT_143351620[];
 extern "C" char* DAT_1431e0138;
@@ -123,9 +120,7 @@ extern "C" void* sub_14129cc20(char** catalog /* src: GUESS (low) */, char** res
                                              object->unk0C == ((Struct_14129cc20_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10);
                     }
                     if (create) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_14129cc20_v14* entryBlock = (Struct_14129cc20_v14*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+                        Struct_14129cc20_v14* entryBlock = (Struct_14129cc20_v14*)MemoryManager::Instance().Allocate(0x20, 0, false);
                         if (entryBlock) {
                             BSFixedString_ctor_b0f90((char**)entryBlock, str2(rec));
                             const char* s3 = str3(rec);

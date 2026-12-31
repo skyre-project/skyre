@@ -82,8 +82,6 @@ typedef int (*StreamFn)(void*, void*, unsigned, int*, int);
 extern "C" char DAT_14331e940[];
 extern "C" char DAT_14331e5e0[];
 extern "C" char DAT_14331e4c0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
 namespace {
 // Struct_140f6dff0_slotFlagPtr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -128,7 +126,6 @@ struct Struct_140f6dff0_recordOut {
 static_assert(sizeof(Struct_140f6dff0_recordOut) == 0x8, "Struct_140f6dff0_recordOut layout");
 }
 extern "C" void* DAT_14331e820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" char* NiEulerRotKey_ctor(void* p);  // 140f60860
 extern "C" void EmptyFunction_608c0(void* p);  // 140f608c0
@@ -255,9 +252,7 @@ bool NiEulerRotKey::Insert(float t /* src: GUESS (low) time or delta passed to s
     SKD_FN(140f6dff0);
     Struct_140f6dff0_recordOut* recordOut /* src: GUESS (medium) output pointer to the record */ = (Struct_140f6dff0_recordOut*)recordOut__p;
     if (*initState == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140f6dff0_allocated* allocated = (Struct_140f6dff0_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) raw 0x60-byte allocation
+        Struct_140f6dff0_allocated* allocated = (Struct_140f6dff0_allocated*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium) raw 0x60-byte allocation
         char* rec;  // src: GUESS (medium) record base after the refcount header
         if (allocated) {
             allocated->count = 1;

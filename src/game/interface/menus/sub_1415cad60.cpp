@@ -364,7 +364,6 @@ extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count); 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char* ISEntry_ctor(ISEntry* self, void* parent, void** owner);  // 140118cf0
 extern "C" void ClearOwnedElementVector(char** v);  // 140131400
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -402,8 +401,6 @@ extern "C" float DAT_141b5c030;
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" __m128 DAT_141b5c4e0;
 extern "C" __m128 DAT_141b5c4f0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369ade0;
 
 namespace {
@@ -726,9 +723,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     BSString_Set_0d710(&bsDesc, rawDesc ? rawDesc : defStr, 0);
     BSString_Set_0d710((BSStr*)(self->descriptionBox + 0x78), bsDesc.data ? bsDesc.data : defStr, 0);
     if (bsDesc.data) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(bsDesc.data, false);
+        MemoryManager::Instance().Deallocate(bsDesc.data, false);
     }
 
     self->unk92 = ((Struct_1415cad60_unk68*)self->itDesc)->unkDF;
@@ -750,9 +745,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     if (numGallery) {
         size_t idx = 0;
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            UI_image* img = (UI_image3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8u, 0, false);
+            UI_image* img = (UI_image3*)MemoryManager::Instance().Allocate(0xB8u, 0, false);
             if (img) {
                 img->Construct(nullptr);
                 *(char**)img = vtbl_141b59880;
@@ -794,9 +787,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
                 img->vf8(&galRect);
             }
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ISEntry* entryMem = (ISEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88u, 0, false);
+            ISEntry* entryMem = (ISEntry*)MemoryManager::Instance().Allocate(0x88u, 0, false);
             char* entry = entryMem ? ISEntry_ctor(entryMem, gal, (void**)img) : nullptr;
 
             IAllocatorFunctor func = {vtbl_1417e16e8, (char*)&gal->imageEntries};

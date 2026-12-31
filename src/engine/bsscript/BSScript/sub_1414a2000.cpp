@@ -27,8 +27,6 @@ struct Struct_1414a2000_self {
 };
 static_assert(sizeof(Struct_1414a2000_self) == 0x40, "Struct_1414a2000_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414a2000(Struct_1414a2000_self* self /* src: GUESS (medium) */) {
     try {
@@ -41,9 +39,7 @@ extern "C" void sub_1414a2000(Struct_1414a2000_self* self /* src: GUESS (medium)
         Opaque_1414a2000_entry* entry = (Opaque_1414a2000_entry*)((Struct_1414a2000_entries_el*)entries)[lastIndex].entry;  // src: GUESS (high) (16-byte stride)
         if (entry) {
             // lazy one-time init of the MM allocator before freeing
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(entry, false);  // MemoryManager::Deallocate
         }
         --self->count;
     } catch (...) {

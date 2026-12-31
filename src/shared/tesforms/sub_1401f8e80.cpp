@@ -69,12 +69,9 @@ struct MemoryManager;
 struct TESForm;
 struct TESObjectCELL;
 extern "C" unsigned int TESObjectCELL_GetDataXandY(TESObjectCELL* a, void* b, void* c);  // 1402bc660
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" char BSTScatterTable_Insert_fcf80(void* a, void* b, void* c, void* d);  // 1401fcf80
 extern "C" long long BGSConstructFormsMap_AddForm(void* a, TESForm* b, int c, int d);  // 1401f8d60
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_142079200[];
 
 extern "C" long long sub_1401f8e80(clib::BSTScatterTable* table /* src: GUESS (medium) */, Struct_1401f8e80_form* form /* src: GUESS (medium) */, TESForm* target /* src: GUESS (medium) */, unsigned forwardA /* src: GUESS (low) */, unsigned forwardB /* src: GUESS (low) */) {
@@ -112,9 +109,7 @@ extern "C" long long sub_1401f8e80(clib::BSTScatterTable* table /* src: GUESS (m
     }
 LABEL_8:
     // Not found: allocate and initialise a new 0x38-byte node.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    hashKey = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    hashKey = (unsigned long long)MemoryManager::Instance().Allocate(0x38, 0, false);
     node = (Struct_1401f8e80_node*)hashKey;
     if (node) {
         (*(unsigned long long*)&node->capacityAndFree) = 0;

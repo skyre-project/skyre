@@ -43,8 +43,6 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" unsigned DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1421a3808;
 extern "C" void* DAT_1421a3c60;
 
@@ -85,9 +83,7 @@ extern "C" void sub_1401e6d60() {
                 } while (remaining);
                 entry = (Struct_1401e6d60_entry*)sysB->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+            MemoryManager::Instance().Deallocate(entry, false);
             sysB->entries = nullptr;
         }
         sysB->unk0C = 0;

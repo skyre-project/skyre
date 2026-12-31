@@ -7,12 +7,9 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* NiEulerRotKey_ctor(void* self);  // 140f60860
 extern "C" void EmptyFunction_608c0(void* a1);  // 140f608c0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_14331eb80[];
 extern "C" void* (*DAT_14331de00[])(void*, unsigned int);
 
@@ -48,10 +45,7 @@ struct Item {
     }
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete[](void*, size_t) noexcept {}

@@ -59,8 +59,6 @@ void BSScaleformTranslator_GetCachedString(void* out, const wchar_t* s);
 void BSFixedStringW_dtor(void* s);
 struct MemoryManager;
 void sub_141196510(void* dst, void* key, void* value);
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern unsigned DAT_14369a278;  // TlsIndex
 }
 namespace {
@@ -234,11 +232,9 @@ void BSScaleformTranslator::AddTranslations(void* reader__p) {
         }
     }
     if (val.data) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(val.data, 0);
+        MemoryManager::Instance().Deallocate(val.data, 0);
     }
     if (key.data) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(key.data, 0);
+        MemoryManager::Instance().Deallocate(key.data, 0);
     }
 }

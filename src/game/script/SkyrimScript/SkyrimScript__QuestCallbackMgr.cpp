@@ -613,8 +613,6 @@ struct Stream_1409c7330;
 struct Table_1409c7330;
 struct IAllocatorFunctor;
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bca38[];
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
@@ -624,7 +622,6 @@ extern "C" bool BSTScatterTable_InsertOrAssign_ca870(Table_1409c7330* table, con
 extern "C" char BSTHashMap_SetAt_caa60(char* a1, unsigned* a2, volatile long** a3);  // 1409caa60
 extern "C" char sub_1409cb800(void* selfRaw, void* stream);
 extern "C" bool SkyrimScript_ReadFormIDFromSave(void* a1, int* a2);  // 1409cfa00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -1253,9 +1250,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
             while (ok) {
                 ok = SkyrimScript_ReadFormIDFromSave(stream, &key1);
                 if (ok) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    volatile long* pNew = (volatile long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+                    volatile long* pNew = (volatile long*)MemoryManager::Instance().Allocate(0x20, 0, false);
                     if (pNew) {
                         *pNew = 0;
                         char* arr = (char*)(pNew + 2);
@@ -1337,9 +1332,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
         for (uint32_t j = 0; j < count1 && ok; ++j) {
             ok = SkyrimScript_ReadFormIDFromSave(stream, &key1);
             if (ok) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* pNew = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+                char* pNew = (char*)MemoryManager::Instance().Allocate(0x38, 0, false);
                 if (pNew) {
                     int k = key1;
                     *(uint32_t*)pNew = 0;
@@ -1389,9 +1382,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                 while (ok) {
                     ok = SkyrimScript_ReadFormIDFromSave(stream, &key3);
                     if (ok) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        volatile long* pNew = (volatile long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+                        volatile long* pNew = (volatile long*)MemoryManager::Instance().Allocate(0x20, 0, false);
                         if (pNew) {
                             *pNew = 0;
                             char* arr = (char*)(pNew + 2);

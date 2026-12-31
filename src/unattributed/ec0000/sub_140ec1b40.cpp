@@ -10,9 +10,6 @@
 struct MemoryManager;
 struct Opaque_140ec1b40_table;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct EvSet {
@@ -24,17 +21,13 @@ struct EvSet {
 extern "C" void* sub_140ec1b40(Struct_140ec19d0* owner /* src: GUESS (low) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     unsigned i = 0;  // src: GUESS (high)
     EvSet* set;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    set = (EvSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    set = (EvSet*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (set) {
         set->data = 0;
         set->count = count;
         if (count) {
             size_t bytes = (size_t)count << 3;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            set->data = (HANDLE*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+            set->data = (HANDLE*)MemoryManager::Instance().Allocate(bytes, 0, false);
         } else {
             set->data = 0;
         }

@@ -25,7 +25,6 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" char* NiLinColorKey_ctor(char* self);  // 1402a8ae0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" long long NiColorData_ReplaceAnim(NiColorData* self, void* pkKeys, int uiNumKeys, int eType);  // 140f61f60
 extern "C" NiColorInterpolator* NiColorInterpolator_ctor_626e0(void** self, void* colorData);  // 140f626e0
@@ -35,16 +34,11 @@ extern "C" unsigned int DAT_1431a5804;
 extern "C" unsigned int DAT_1431a580c;
 extern "C" char DAT_1431cc630[];
 extern "C" char DAT_1431db5d0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct ScrapBuf {

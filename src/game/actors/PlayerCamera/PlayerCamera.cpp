@@ -209,8 +209,6 @@ struct TagScope {
 };
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14196d8f0[];
 extern "C" char vtbl_14196d940[];
 extern "C" char vtbl_14196d9a0[];
@@ -229,7 +227,6 @@ extern "C" float DAT_1420ccb24;
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" uint32_t DAT_1420cedb8;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* VATSCameraState_ctor(void* self, void* camera, unsigned a3);  // 1408ffa20
 extern "C" void* TweenMenuCameraState_ctor(void* self, void* a2, unsigned a3);  // 1408ff2a0
 extern "C" void* ThirdPersonState_ctor(void* self, void* camera, unsigned a3);  // 1408fd210
@@ -250,9 +247,7 @@ struct TagScope_1408f7cf0 {
 
 struct MMBase {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*) noexcept {}
 };

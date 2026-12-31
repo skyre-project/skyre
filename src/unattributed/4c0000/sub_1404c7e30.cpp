@@ -6,11 +6,8 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // MemoryManager::GetThreadScrapHeap (alloc), MemoryManager::Deallocate (free)
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // CRC32Calculator::SizeOf64 (hashes the 64-bit key into a 32-bit bucket index)
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
@@ -40,10 +37,7 @@ extern "C" void sub_1404c7e30(Table* self) {
     Entry* oldTable = self->table;
     unsigned newSize = oldSize ? (oldSize * 2) : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newSize * sizeof(Entry), 0, false);
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate((unsigned long long)newSize * sizeof(Entry), 0, false);
 
     self->table = newTable;
     self->size = newSize;
@@ -128,9 +122,6 @@ extern "C" void sub_1404c7e30(Table* self) {
             ++cur;
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }

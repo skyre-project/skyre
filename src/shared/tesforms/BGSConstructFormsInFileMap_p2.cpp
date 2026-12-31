@@ -59,12 +59,9 @@ struct Struct_1401fa670_newNode {
 };
 static_assert(sizeof(Struct_1401fa670_newNode) == 0x30, "Struct_1401fa670_newNode layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
 extern "C" long long sub_1401f9880(void* self, TESWorldSpace* a2, unsigned int keyLo, unsigned int keyHi, void* form, int a6, int a7);
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* slot, void* out);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420791f0[];
 extern "C" char DAT_1420791f4[];
 
@@ -81,9 +78,7 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
     long long target;  // src: GUESS (low) resolved entry payload
 
     if (!node) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1401fa670_newNode* newNode = (Struct_1401fa670_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        Struct_1401fa670_newNode* newNode = (Struct_1401fa670_newNode*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         slot = (long long)newNode;
         node = (Struct_1401fa670_node*)newNode;
         if (newNode) {
@@ -112,9 +107,7 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
         target = entry->cellsMap;
     } else {
     miss:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1401fa670_newEntry* newEntry = (Struct_1401fa670_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+        Struct_1401fa670_newEntry* newEntry = (Struct_1401fa670_newEntry*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
         slot = (long long)newEntry;
         target = (long long)newEntry;
         if (newEntry) {

@@ -21,8 +21,7 @@ struct ScrapArray {
 bool BSScrapArrayAllocator::Allocate(int auiMinNewSize /* name src: FO4_PDB */, int auiElemSize /* name src: FO4_PDB */) {
     SKD_FN(140ce1010);
     ScrapArr* arr /* src: GUESS (high) */ = (ScrapArr*)this;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = (ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) thread's ScrapHeap
+    ScrapHeap* heap = (ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) thread's ScrapHeap
     arr->heap = heap;
     unsigned bytes = auiMinNewSize * auiElemSize;  // src: GUESS (medium) total allocation size
     Opaque_140ce1010_block* block = (Opaque_140ce1010_block*)heap->Allocate(bytes, 8);  // src: GUESS (medium) 8-byte aligned allocation
@@ -51,8 +50,7 @@ bool BSScrapArrayAllocator::Reallocate(unsigned minCap /* src: GUESS (high) */, 
     if (a->data == 0) {
         ok = false;
         // First allocation: bind to the thread's ScrapHeap (MemoryManager::GetThreadScrapHeap) and allocate.
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = (ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = (ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         a->heap = heap;
         void* p = heap->Allocate((unsigned)(newCap * es), 8);  // src: GUESS (medium)
         a->data = p;

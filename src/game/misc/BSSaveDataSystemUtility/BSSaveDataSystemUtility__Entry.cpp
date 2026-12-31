@@ -9,8 +9,6 @@
 
 // Opaque_140629280_blob: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140629280_blob;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 namespace {
 typedef uint32_t u32;
@@ -111,9 +109,7 @@ struct TempStr {
     __forceinline ~TempStr() {
         char* p = s.data;
         if (p) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -128,9 +124,7 @@ void BSSaveDataSystemUtility__Entry::Destruct() {
         Opaque_140629280_blob* slotData = (Opaque_140629280_blob*)this->headerData;  // src: GUESS (low)
         if (slotData) {
             // one-time init guard before releasing through the global memory manager
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(slotData, false);
+            MemoryManager::Instance().Deallocate(slotData, false);
         }
         // release the embedded string/pointer members (FreeBlockAndNull on each slot)
         FreeBlockAndNull((void**)&this->characterName);

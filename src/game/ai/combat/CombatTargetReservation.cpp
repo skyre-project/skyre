@@ -125,7 +125,6 @@ struct ScrapArray_14085b170;
 }
 extern "C" void CombatTargetReservation_ReserveArc(void* self, void* entry, unsigned int index);  // 14085b980
 extern "C" char BSTArray_CombatSector_Assign_5f630(char* src, char* dst);  // 14085f630
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419546c8[];
 extern "C" float DAT_1417ed6a0;
@@ -136,8 +135,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" volatile long DAT_14331c620;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct AngleEntry {
@@ -197,10 +194,7 @@ struct CombatTargetLocation_14085b170 {
     unsigned int pad34;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

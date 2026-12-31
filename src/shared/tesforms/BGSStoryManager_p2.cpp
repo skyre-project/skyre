@@ -27,14 +27,11 @@ extern "C" char* sub_140532f30(char* a);
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char* BGSStoryEventManager_GetEventData(void* a, unsigned b);  // 1405331e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* dst, unsigned cap, void* ev);  // 140533630
 extern "C" void* PathConcat(void* p, const char* a, const char* b, bool f, int c, int d);  // 140ff9ac0
 extern "C" long long BSLog_WriteEntry(void* self, char* s, int flag);  // 140ffa1a0
 extern "C" char DAT_1420b3b10;
 extern "C" int DAT_1420b3b28;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418e7590[];
 extern "C" char DAT_1418e7600[];
 extern "C" char DAT_1418e7618[];
@@ -65,10 +62,7 @@ struct StoryLog {
     char pad[0x58];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}
@@ -231,9 +225,7 @@ long long BGSStoryManager::AddLogEntry(int aeType /* name src: FO4_PDB */, int* 
                     if (ret) {
                         long long logger = (long long)mgr->log;  // src: GUESS (medium)
                         if (!logger) {
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            logger = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+                            logger = (long long)MemoryManager::Instance().Allocate(0x58, 0, 0);
                             if (logger) {
                                 logger = (long long)PathConcat((void*)logger, str_StoryManager, str_LogsStoryManager, true, 4, 0x800);
                             }

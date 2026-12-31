@@ -14,8 +14,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);
 extern "C" char DAT_143243f88[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -35,9 +33,7 @@ void ActorValueStorage::ClearData() {
     if (self->modifiers) {
         BSReadWriteLock_LockForWrite(AVLock);
         Opaque_1406e3dc0_ref* ref = (Opaque_1406e3dc0_ref*)self->modifiers;  // src: GUESS (medium) ref held at +0x18
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ref, false);
+        MemoryManager::Instance().Deallocate(ref, false);
         self->modifiers = 0;
         BSReadWriteLock_UnlockForWrite(AVLock);
     }

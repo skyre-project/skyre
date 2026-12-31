@@ -33,8 +33,6 @@ extern "C" void MainMenu_NotifyMenuOfNewGame();  // 14095ab80
 extern "C" const char* DAT_1420abc78;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct RefObj {
@@ -62,10 +60,7 @@ struct RawBuf {
     __forceinline ~RawBuf() {
         void* b = p;
         if (b) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(b, false);
+            MemoryManager::Instance().Deallocate(b, false);
             p = nullptr;
         }
     }

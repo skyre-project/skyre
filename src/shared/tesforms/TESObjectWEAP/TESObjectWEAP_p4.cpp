@@ -33,9 +33,6 @@ struct Struct_14028c1c0_self {
 };
 static_assert(sizeof(Struct_14028c1c0_self) == 0x170, "Struct_14028c1c0_self layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1431a56a4;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" unsigned int DAT_14369a278;
@@ -105,9 +102,7 @@ void* TESObjectWEAP::GetStaggerArmorRating(float value /* src: GUESS (medium) */
     Struct_14028c1c0_self* self = (Struct_14028c1c0_self*)this;
     Struct_14028c1c0_block* block;  // src: GUESS (low)
     if (value != g_TESFile_LoadDNAMData_float_5 && !self->weaponData) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->weaponData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);
+        self->weaponData = MemoryManager::Instance().Allocate(0x1c, 0, 0);
     }
     block = (Struct_14028c1c0_block*)self->weaponData;
     if (block)

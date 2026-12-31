@@ -56,12 +56,9 @@ struct Struct_140bd3b70_tlsData {
 static_assert(sizeof(Struct_140bd3b70_tlsData) == 0x60, "Struct_140bd3b70_tlsData layout");
 }
 extern "C" char DAT_14325a844[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 extern "C" char* hkbContext_ctor(void* a, void* b, void* c, void* d, unsigned long long e);  // 140acae30
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* outputBuf);  // 140bd72c0
 extern "C" void* hkbRagdollDriver_driveToPose(char* self, float t, void* a, void* b);  // 140ac6fb0
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* obj, void* p);  // 140aa3a70
@@ -150,9 +147,7 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
             hkMemoryAllocator_SizedHeaderFree(tlsData->heapAllocator, tagged);
         }
         if (!outputGuard.f) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) memory manager heap, ScrapHeap::Deallocate target
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) memory manager heap, ScrapHeap::Deallocate target
             heap->Deallocate((unsigned long long)record);
         }
     }

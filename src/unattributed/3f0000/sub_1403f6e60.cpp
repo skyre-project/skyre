@@ -18,12 +18,9 @@ struct Struct_1403f6e60_owner {
 static_assert(sizeof(Struct_1403f6e60_owner) == 0x30, "Struct_1403f6e60_owner layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 
 extern "C" char vtbl_141863f28[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -45,9 +42,7 @@ struct TrapTargetEntry {
     long long pad68;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0x10, true);
+        return MemoryManager::Instance().Allocate(sz, 0x10, true);
     }
     static void operator delete(void*, size_t) noexcept {}
 

@@ -7,10 +7,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 namespace {
@@ -56,12 +53,8 @@ extern "C" void sub_1405353e0(ScatterTable* self) {
     ScatterEntry* oldEntries = self->entries;
     unsigned newCap = oldCap ? (oldCap * 2) : 8;  // src: GUESS (medium) doubled capacity, minimum 8
 
-    // DAT_14369ac98 == 2 appears to be a one-time init guard for the memory manager
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    ScatterEntry* newEntries = (ScatterEntry*)MemoryManager_Allocate_size_align_aligned(
-        &MemoryManager_Instance_cbuffer, (unsigned long long)newCap * sizeof(ScatterEntry), 0, false);  // src: GUESS (medium) new bucket array
+    ScatterEntry* newEntries = (ScatterEntry*)MemoryManager::Instance().Allocate((unsigned long long)newCap * sizeof(ScatterEntry), 0, false);  // src: GUESS (medium) new bucket array
 
     self->entries = newEntries;
     self->capacity = newCap;
@@ -116,8 +109,6 @@ extern "C" void sub_1405353e0(ScatterTable* self) {
             ++cur;
         }
 
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

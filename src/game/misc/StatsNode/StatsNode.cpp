@@ -56,15 +56,12 @@ struct Struct_140983ba0_node {
 };
 static_assert(sizeof(Struct_140983ba0_node) == 0x48, "Struct_140983ba0_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 struct Node;
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" char DAT_141980268[];
 extern "C" char DAT_141980310[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1420bb928;
 extern "C" int StatsNode_GetPerkNodeStatus(StatsNode* self, unsigned int v);  // 140983ba0
 extern "C" char DAT_1432589c0[];
@@ -148,9 +145,7 @@ StatsNode* StatsNode::Construct(int unk44 /* src: GUESS (low) */, int flags40 /*
     this->unk60 = 0;
     if (!ref50) {
         // lazily create the helper node when no ref was supplied
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        rawAlloc = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);
+        rawAlloc = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, 0);
         if (rawAlloc)
             helper = (NiNode*)NiNode_Ctor((Node*)rawAlloc, 0);
         newHelper = this->node3D;

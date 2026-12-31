@@ -33,16 +33,13 @@ struct MemoryManager;
 struct Opaque_140eb9c40_dst;
 extern "C" {
 extern char vtbl_141a424a8[];
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 void BSFile_Close_beb50(void*);
 }
 namespace {
 struct Free {
     void* p;
     __forceinline ~Free() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+        MemoryManager::Instance().Deallocate(p, 0);
     }
 };
 }

@@ -83,15 +83,12 @@ struct ScrapBuf {
 }
 extern "C" int BSFixedString_length(void*);  // 140eb1380
 extern "C" int crt_sprintf_s_18990(char*, size_t, const char*, ...);  // 140118990
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiNode_Ctor(void*, int);  // 140ee1940
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiObjectNET_SetName(void*, void*);  // 140eeac80
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct RC {
     void** vt;
@@ -112,8 +109,7 @@ __forceinline void assign(void** slot, void* v) {
 struct Node {
     char body[0x128];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
     Node() { NiNode_Ctor(this, 0); }

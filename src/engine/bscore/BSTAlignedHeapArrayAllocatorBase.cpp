@@ -7,14 +7,7 @@
 #include "global_names.h"  // global names
 // Opaque_140ce1250_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce1250_buffer;
-namespace {
-}
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-namespace {
-}
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
 struct Opaque_140ce1470_ptr;
 
@@ -25,9 +18,7 @@ bool BSTAlignedHeapArrayAllocatorBase::Allocate(unsigned char alignment /* src: 
     unsigned int count = 4;  // src: GUESS (medium) minimum element count is 4
     if (requested > 4)
         count = requested;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140ce1250_buffer* buffer = (Opaque_140ce1250_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(unsigned int)(elemSize * (int)count), alignment, true);  // src: GUESS (medium)
+    Opaque_140ce1250_buffer* buffer = (Opaque_140ce1250_buffer*)MemoryManager::Instance().Allocate((unsigned long long)(unsigned int)(elemSize * (int)count), alignment, true);  // src: GUESS (medium)
     out->buffer = buffer;
     if (buffer)
         out->allocSize = count;
@@ -46,17 +37,13 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char align /* src: GU
         unsigned int minCap = 4;  // src: GUESS (medium)
         if (newCap > minCap)
             minCap = newCap;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* newPtr = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(unsigned int)(elemSize * minCap), align, 1);  // src: GUESS (medium)
+        void* newPtr = MemoryManager::Instance().Allocate((unsigned long long)(unsigned int)(elemSize * minCap), align, 1);  // src: GUESS (medium)
         buf->buffer = newPtr;
         if (newPtr)
             buf->allocSize = minCap;
         return newPtr != 0;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(unsigned int)(elemSize * newCap), align, 1);  // src: GUESS (medium)
+        char* newBuf = (char*)MemoryManager::Instance().Allocate((unsigned long long)(unsigned int)(elemSize * newCap), align, 1);  // src: GUESS (medium)
         char* newData = newBuf;  // src: GUESS (medium)
         bool ok = newBuf != 0;  // src: GUESS (medium)
         if (newBuf) {
@@ -70,9 +57,7 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char align /* src: GU
                                     (unsigned int)(elemSize * suffixCount));
             void* oldPtr = buf->buffer;  // src: GUESS (medium)
             if (oldPtr) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(oldPtr, 1);
+                MemoryManager::Instance().Deallocate(oldPtr, 1);
             }
             buf->buffer = newData;
             buf->allocSize = newCap;
@@ -89,8 +74,7 @@ int BSTAlignedHeapArrayAllocatorBase::Deallocate() {
     clib::BSTArray<void>* buf /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     Opaque_140ce1470_ptr* ptr = (Opaque_140ce1470_ptr*)(buf->data);  // src: GUESS (medium)
     if (ptr) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, true);
+        MemoryManager::Instance().Deallocate(ptr, true);
         buf->data = 0;
         buf->capacity = 0;
         return 0;

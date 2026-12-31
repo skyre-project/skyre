@@ -15,12 +15,9 @@ extern "C" {
 extern char DAT_141b58078[];  // std::_Func_impl_no_alloc<void(*)(MARKETPLACE_EVENT_TYPE, vector<EventDetail>&, MARKETPLACE_REQUEST_RESULT)> vftable
 extern char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable
 struct MemoryManager;
-extern MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern int DAT_14369ac98;  // MemoryManager once-guard
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void*, int*, void*, int*);
 void SharedPtrControlBlock_Decref(void*);  // release
 void BSTArray_EmplaceMove(void*, void*);  // array push_back(pair*)
@@ -55,8 +52,7 @@ struct Rel {
 
 // Allocates a 0x58-byte entry from the MemoryManager singleton (lazy-init guarded).
 __forceinline void* AllocEntry() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    return MemoryManager::Instance().Allocate(0x58, 0, 0);
 }
 
 __forceinline void FnTidy(Fn& f) {

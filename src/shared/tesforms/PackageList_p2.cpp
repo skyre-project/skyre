@@ -7,13 +7,10 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSSimpleList_TESPackage_AddTail(long long* cursor, long long* src, long long (*makeNode)(long long, long long), long long a4);  // 1404a30c0
 extern "C" void sub_1404a31a0(void* a, void* b, unsigned long long c, unsigned long long d);
 extern "C" void BSSimpleList_RemoveAll_a32a0(void* a, unsigned long long b, unsigned long long c);  // 1404a32a0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Node {
     unsigned long long key;
@@ -50,8 +47,7 @@ char PackageList::MovePackage(u64 key /* src: GUESS (medium) */, bool remove /* 
             if (nextNode) {
                 if (key) {
                     if (nextNode->key) {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        newNode = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+                        newNode = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);
                         if (newNode) {
                             newNode->key = nextNode->key;
                             newNode->next = 0;
@@ -92,8 +88,7 @@ char PackageList::MovePackage(u64 key /* src: GUESS (medium) */, bool remove /* 
     if (!prev) return 0;
     if (key) {
         if (prev->key) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            dup = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            dup = (Node*)MemoryManager::Instance().Allocate(0x10, 0, 0);
             link = dup;
             if (dup) {
                 dup->key = prev->key;

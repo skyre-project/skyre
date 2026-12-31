@@ -101,13 +101,10 @@ struct Struct_14092c020_subobj {
 static_assert(sizeof(Struct_14092c020_subobj) == 0x40, "Struct_14092c020_subobj layout");
 }
 extern "C" char* DAT_1421a05c0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14219e548;
 extern "C" char DAT_14219e540[];
 extern "C" char DAT_141b58020[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);
@@ -204,9 +201,7 @@ void FaderMenu::FadeDone() {
             ++((UIMessageQueue*)recordPool)->poolUsed;
         } else {
             // Slow path: allocate a fresh record and bind it under the init guard.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14092c020_slot* slot = (Struct_14092c020_slot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+            Struct_14092c020_slot* slot = (Struct_14092c020_slot*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
             char* slotPtr = (char*)slot;  // src: GUESS (medium)
             if (slot) {
                 ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)

@@ -10,8 +10,6 @@
 struct MemoryManager;
 extern "C" void BSString_Set_0d710(void* out, const char* src, int flag);
 extern "C" void std_plus_const_std_string_const_char(void* out, const void* a, const char* b);
-extern "C" extern MemoryManager DAT_14369a810;
-extern "C" extern int DAT_14369ac98;
 extern "C" extern char DAT_141b58020[];
 extern "C" void std_string_Tidy_deallocate_0d0f0(void* str);
 // 14010d0f0
@@ -26,8 +24,7 @@ struct FixedStr {
     }
     ~FixedStr() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+            MemoryManager::Instance().Deallocate(p, 0);
         }
     }
 };

@@ -14,8 +14,6 @@ struct Opaque_14057b180_newData;
 extern "C" char str_141b58be0[];
 extern "C" char str_141b589f0[];
 extern "C" void* DAT_1432049e0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_func_de4a0(MemoryManager* self, void* oldPtr, unsigned long long newSize, unsigned int align, unsigned char aligned);  // 140cde4a0
 
@@ -32,10 +30,8 @@ extern "C" int sub_14057b180(Struct_140579950* self /* src: GUESS (medium) */, s
     for (; used + need > capacity; capacity *= 2);
     Opaque_14057b180_newData* oldData = (Opaque_14057b180_newData*)*(char**)&self->bufferStart;  // src: GUESS (medium)
     // Lazily initialise the heap manager once (state 2 means ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Realloc to the new capacity; a null result means allocation failed.
-    Opaque_14057b180_newData* newData = (Opaque_14057b180_newData*)MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, oldData, (uint64_t)(__int64)capacity, 0, 0);  // src: GUESS (medium)
+    Opaque_14057b180_newData* newData = (Opaque_14057b180_newData*)MemoryManager_func_de4a0(&MemoryManager::Instance(), oldData, (uint64_t)(__int64)capacity, 0, 0);  // src: GUESS (medium)
     if (newData) {
         self->unk18 = (__int64)newData + (__int64)used;
         self->unk28 = (__int64)capacity + (__int64)newData;

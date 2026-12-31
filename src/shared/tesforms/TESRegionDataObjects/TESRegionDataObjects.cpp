@@ -53,11 +53,8 @@ struct Struct_140252300_objTable {
 static_assert(sizeof(Struct_140252300_objTable) == 0x8, "Struct_140252300_objTable layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* TESRegionObjectList_ctor(void* p, bool b);  // 140258710
 extern "C" char DAT_141809b88[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
 extern "C" void TESRegionData_dtor_4fec0(void** a);  // 14024fec0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
@@ -88,9 +85,7 @@ TESRegionDataObjects* TESRegionDataObjects::Construct_140252110() {
     try {
         this->Construct();  // src: GUESS (low)
         (*(void**)this) = TESRegionDataObjects_vftable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140258710* allocated = (Struct_140258710*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+        Struct_140258710* allocated = (Struct_140258710*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocated)
             allocated = (Struct_140258710*)TESRegionObjectList_ctor(allocated, true);
         this->objects = (TESRegionObjectList*)allocated;
@@ -125,9 +120,7 @@ TESRegionDataObjects* TESRegionDataObjects::Construct_140252200(TESRegionDataObj
         this->generatedObjects = src->generatedObjects;
     } else {
         // no shared list: allocate a fresh one on demand (sub_140cde250 = MemoryManager::GetThreadScrapHeap)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140258710* obj = (Struct_140258710*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+        Struct_140258710* obj = (Struct_140258710*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (obj)
             obj = (Struct_140258710*)TESRegionObjectList_ctor(obj, 1);
         this->objects = (TESRegionObjectList*)obj;
@@ -182,9 +175,7 @@ char TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile /* name src:
         if (recordIndex >= 0)
             entryObj = (Struct_140252300_entryObj*)((void**)objTable)[recordIndex];
         if (recordIndex < 0 || entryObj) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            TESRegionObject* mem = (TESRegionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium) allocation for new object
+            TESRegionObject* mem = (TESRegionObject*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) allocation for new object
             TESRegionObject* newObj = 0;  // src: GUESS (medium) constructed object
             if (mem)
                 newObj = mem->Construct_140257730((char*)entryObj, (char*)records + 0x18 * entryIndex);
@@ -251,9 +242,7 @@ char TESRegionDataObjects::LoadRegionDataObjects(TESFile* file /* src: GUESS (me
             if (!parent)
                 goto LABEL_NEXT;
         }
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        TESRegionObject* recMem = (TESRegionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        TESRegionObject* recMem = (TESRegionObject*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         TESRegionObject* rec = recMem ? recMem->Construct_140257960((char*)parent, (char*)entries + 0x34 * i) : 0;  // src: GUESS (medium)
         *slot = rec;
         if (rec && ((char (*)(void*))(*(TESRegionObject_vtbl**)rec)->GetObjectA)(rec)) {
@@ -284,9 +273,7 @@ char TESRegionDataObjects::LoadRegionDataObjects(TESFile* file /* src: GUESS (me
 TESRegionDataObjects* TESRegionDataObjects::Clone() {
     SKD_FN(1402527a0);
     TESRegionDataObjects* copy;  // src: GUESS (medium) new object built from this
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    copy = (TESRegionDataObjects*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    copy = (TESRegionDataObjects*)MemoryManager::Instance().Allocate(0x20, 0, 0);
     if (!copy)
         return nullptr;
     TESRegionData_ctor_4fe90((char*)copy, (char*)this);

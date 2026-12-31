@@ -5,13 +5,10 @@
 #include <windows.h>
 #include "types/NiPSysUpdateCtlr.h"
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141a60c80[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -27,9 +24,7 @@ struct TagScope {
 extern "C" NiPSysUpdateCtlr* sub_140fa2700() {
     // Allocation is tagged with 0x42 for the duration of the call.
     TagScope tag(&tls_memContext, 0x42);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysUpdateCtlr* mem = (NiPSysUpdateCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    NiPSysUpdateCtlr* mem = (NiPSysUpdateCtlr*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     NiPSysUpdateCtlr* ctlr = mem;  // src: GUESS (high)
     if (ctlr) {
         ctlr->NiTimeController::Construct();  // src: GUESS (low)

@@ -27,8 +27,6 @@ struct Slot {
     long long extra;
 };
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" const char* DAT_1420ae948;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420abc90;
@@ -42,7 +40,6 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, in
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (medium) */) {
@@ -58,9 +55,7 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
     GFxValue_ObjectInterface_GetMember(movieObject->objectInterface, (VObj*)movieObject->payload, str_reportSyncing, (char*)&s1, ((p->typeFlags & 0x8f) == 8));
 
     if ((s2.flags & 0x8f) == 4 && ((s1.flags & 0x8f) != 2 || !(char)s1.extra)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MessageBoxData* messageBoxData = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+        MessageBoxData* messageBoxData = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, 0);
         MessageBoxData* box;
         if (messageBoxData)
             box = messageBoxData->Construct_1405821b0();
@@ -71,9 +66,7 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
         BSTArray_AppendStringSlot((long long*)&box->buttonText, sYes);
         box->warningType = 0x19;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ModManager__ReportMod_ConfirmCallback* modConfirmCallback = (ModManager__ReportMod_ConfirmCallback*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        ModManager__ReportMod_ConfirmCallback* modConfirmCallback = (ModManager__ReportMod_ConfirmCallback*)MemoryManager::Instance().Allocate(0x28, 0, 0);
         ModManager__ReportMod_ConfirmCallback* messageMemory = modConfirmCallback;
         if (modConfirmCallback) {
             modConfirmCallback->_refCount = 0;

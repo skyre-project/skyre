@@ -20,11 +20,8 @@ struct Struct_140992270_holder {
 static_assert(sizeof(Struct_140992270_holder) == 0x2C, "Struct_140992270_holder layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141985440[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
@@ -44,10 +41,8 @@ struct Hold {
 extern "C" void sub_140992270(Struct_140992270_holder* holder /* src: GUESS (medium) */) {
     Hold holdRef(((char*)holder));  // src: GUESS (medium) RAII ref on the holder for the call's duration
     if (holder) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // message block from the global memory manager, 0x18 bytes
-        UIMessageDataPtr* msg = (UIMessageDataPtr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        UIMessageDataPtr* msg = (UIMessageDataPtr*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (msg) {
             msg->unk08 = 0;
             *(void**)msg = UIMessageDataPtr_Actor_vftable;

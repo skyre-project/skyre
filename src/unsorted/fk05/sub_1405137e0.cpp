@@ -63,7 +63,6 @@ extern "C" long long BSResource_WaitForStreamReady(char** a1, char a2);  // 1405
 extern "C" ChunkObj* BGSTerrainChunk_ctor(ChunkObj* self, void* a2, char* niStream, int cellX, int cellY);  // 140510d90
 extern "C" long long BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(Struct_1405137e0* a1, Struct_140514060* owner, long long a3, char* loader, long long* outSlot);  // 1405144f0
 extern "C" void BSResource_ReleaseEntryRef_14e00(char* entry);  // 140514e00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void** NiStream_ctor(void** p);  // 140ee3980
 extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
@@ -72,8 +71,6 @@ extern "C" unsigned char BSStream_Load(char* self, const char* path, void** obj)
 
 extern "C" void* vtbl_1417eedc8[];
 extern "C" char* DAT_1431fd0a0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct Stream {
@@ -100,10 +97,7 @@ struct ChunkObj {
     char pad2[7];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

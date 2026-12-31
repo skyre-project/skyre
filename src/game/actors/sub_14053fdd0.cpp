@@ -41,17 +41,12 @@ static_assert(sizeof(Struct_14053fdd0_record) == 0xC, "Struct_14053fdd0_record l
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_14053fdd0(short tag /* src: GUESS (low) */, clib::BSTScatterTable* src /* src: GUESS (medium) */, float weight /* src: GUESS (low) */) {
     int pairCount = src->capacity - src->free;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14053fdd0_record* record = (Struct_14053fdd0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)(0x10 * pairCount + 8), 0, 0);  // src: GUESS (medium)
+    Struct_14053fdd0_record* record = (Struct_14053fdd0_record*)MemoryManager::Instance().Allocate((unsigned)(0x10 * pairCount + 8), 0, 0);  // src: GUESS (medium)
     char* lastPair = 0;  // src: GUESS (low)
     Struct_14053fdd0_record* result = record;  // src: GUESS (medium)
     if (!record)

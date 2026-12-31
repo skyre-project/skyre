@@ -5,10 +5,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 namespace {
@@ -33,10 +30,7 @@ extern "C" void sub_14014fd90(Table* self) {
     Entry* oldEntries = self->entries;
     uint32_t newSize = oldSize ? oldSize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, (unsigned long long)newSize << 4, 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate((unsigned long long)newSize << 4, 0, false);
     self->entries = newEntries;
     self->size = newSize;
     self->freeCount = newSize;
@@ -101,9 +95,6 @@ extern "C" void sub_14014fd90(Table* self) {
                 }
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

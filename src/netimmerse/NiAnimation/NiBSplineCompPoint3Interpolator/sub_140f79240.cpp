@@ -14,11 +14,8 @@ struct NiBSplinePoint3Interpolator;
 struct NiCloningProcess;
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a58030[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int NiBSplinePoint3Interpolator_CopyMembers(NiBSplinePoint3Interpolator* source /* src: GUESS (high) object being cloned */, NiBSplinePoint3Interpolator* dest /* src: GUESS (high) clone receiving the copy */, NiCloningProcess* cloning /* src: GUESS (medium) clone process arg */);  // 140f7ab50
 extern "C" NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor(NiBSplinePoint3Interpolator* self /* src: GUESS (medium) object being constructed */, NiBSplineData* owner /* src: GUESS (low) passed as nullptr by the ctor */, int flags /* src: GUESS (low) 0xFFFF passed by the ctor */, NiBSplineBasisData* data /* src: GUESS (low) passed as nullptr by the ctor */);  // 140f7add0
 
@@ -40,9 +37,7 @@ struct Interpolator48 {
     uint32_t f44;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

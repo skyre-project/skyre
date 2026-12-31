@@ -14,13 +14,10 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
 extern "C" void* vtbl_141a483a0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope {
@@ -44,9 +41,7 @@ struct NiStringsExtraData_140eee4f0 {
     char** m_ppkValue;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -270,9 +265,7 @@ void* NiStringsExtraData::InitRTTI() {
 NiStringsExtraData* NiStringsExtraData::Create() {
     SKD_FN(140eeed70);
     TagScope_140eeed70 tag(0x3e);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiStringsExtraData* obj = (NiStringsExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    NiStringsExtraData* obj = (NiStringsExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     NiStringsExtraData* out = 0;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();

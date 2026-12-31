@@ -46,13 +46,10 @@ struct Struct_1412ba180_lam {
 static_assert(sizeof(Struct_1412ba180_lam) == 0x4E8, "Struct_1412ba180_lam layout");
 }
 extern "C" void* DAT_1431e0138;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141adde08[];
 extern "C" char DAT_141ad4928[];
 extern "C" char DAT_141adda78[];
 extern "C" char DAT_141addaf0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
@@ -113,9 +110,7 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
         long long rbx = out[1];
         resultId = rbx;
         if (rbx != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+            void* p = MemoryManager::Instance().Allocate(0x88, 0, 0);
             lam->allocation = p;
             void** r9;
             if (p)

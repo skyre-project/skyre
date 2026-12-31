@@ -16,8 +16,6 @@ struct Struct_14107a760_self {
 static_assert(sizeof(Struct_14107a760_self) == 0x28, "Struct_14107a760_self layout");
 }
 extern "C" void EmptyFunction_7ba70(void*, void*);  // 14107ba70
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14107a760(Struct_14107a760_self* self) {
     try {
@@ -36,9 +34,7 @@ extern "C" void sub_14107a760(Struct_14107a760_self* self) {
                 } while (count);
                 entries = (void**)self->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(unsigned long long*)&self->count = 0;
             self->entries = 0;
             self->unk0C = 0;

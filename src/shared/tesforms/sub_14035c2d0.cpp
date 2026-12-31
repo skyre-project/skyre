@@ -51,8 +51,6 @@ extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
 extern "C" void* DAT_1431a42f8;
 extern "C" char* DAT_143230778;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -82,10 +80,7 @@ struct TempBSString {
     __forceinline ~TempBSString() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

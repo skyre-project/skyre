@@ -15,7 +15,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void BSIOStreamTraits_Read(char* s, void* a, unsigned b);
 extern "C" char DAT_1418000e0[];
 extern "C" void* DAT_14331d7c0;
@@ -101,15 +100,11 @@ BSMultiBoundAABB* BSMultiStreamInstanceTriShape__InstanceGroup::InstanceGroup(in
     ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk4C = count4C;
     ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk50 = flag;
     unsigned byteCount = 2 * scale * count4C;  // size of the buffer to allocate (src: GUESS (low))
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+    ScrapHeap* mgr = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
     u64 heapBlock = (u64)mgr->Allocate(0x40000, 8);  // src: GUESS (medium)
     BSIOStreamTraits_Read(buffer + 8, (void*)heapBlock, byteCount);  // src: GUESS (low)
     ((BSMultiStreamInstanceTriShape__InstanceGroup*)self)->unk40 = (*(void* (**)(void*, unsigned, void*, int, long long))(*(char**)IRendererResourceManager_pInstance + 0xf0))(IRendererResourceManager_pInstance, byteCount, (void*)heapBlock, 0, -2LL);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    ScrapHeap* mgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+    ScrapHeap* mgr2 = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
     mgr2->Deallocate(heapBlock);
     return self;
 }

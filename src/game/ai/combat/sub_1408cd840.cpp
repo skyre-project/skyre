@@ -38,9 +38,6 @@ static_assert(sizeof(Struct_1408cd840_refSlot) == 0x10, "Struct_1408cd840_refSlo
 }
 struct Opaque_1408cd840_parent;
 // sub_1408cd840: allocate 0xD8-byte CombatPathBuilder, init with ref'd arg, set vtable; release temp refs.
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141964610[];
 
 extern "C" unsigned long long* sub_1408cd840(Struct_1408cd840_ref* ref /* src: GUESS (low) */, Opaque_1408cd840_parent* parent /* src: GUESS (low) */) {
@@ -48,9 +45,7 @@ extern "C" unsigned long long* sub_1408cd840(Struct_1408cd840_ref* ref /* src: G
     Struct_1408cd840_ownedRef* ownedRef = 0;  // src: GUESS (medium)
     Struct_1408cd840_refSlot* refSlot = 0;  // src: GUESS (medium)
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathBuilderOpen* builder = (CombatPathBuilderOpen*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, 0);  // src: GUESS (medium) [retyped builder -> CombatPathBuilderOpen: GUESS (confidence: low), read off the code]
+    CombatPathBuilderOpen* builder = (CombatPathBuilderOpen*)MemoryManager::Instance().Allocate(0xd8, 0, 0);  // src: GUESS (medium) [retyped builder -> CombatPathBuilderOpen: GUESS (confidence: low), read off the code]
     if (builder) {
         ownedRef = (Struct_1408cd840_ownedRef*)ref;
         if (ref)

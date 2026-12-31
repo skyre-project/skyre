@@ -74,10 +74,7 @@ struct Struct_140227f70_newNode {
 };
 static_assert(sizeof(Struct_140227f70_newNode) == 0x10, "Struct_140227f70_newNode layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void ExtraDataList_DuplicateExtraListForContainer(char* dst, char* src);  // 14015a520
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" TESForm* TESEnchantableForm_GetFormEnchanting(TESBoundObject*, void*);  // 1401e1fd0
 extern "C" float ExtraDataList_GetHealthPerc(void*);  // 1401648c0
 extern "C" int TESValueForm_GetFormValue(void*);  // 1401f3560
@@ -255,9 +252,7 @@ char* InventoryEntryData::DeepCopy(Struct_140464aa0* src /* src: GUESS (high) */
     dst->object = nullptr;
     dst->extraLists = nullptr;
     *(void**)&dst->object = src->unk00;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140228200* dstHead = (Struct_140228200*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) list head node
+    Struct_140228200* dstHead = (Struct_140228200*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) list head node
     if (dstHead) {
         dstHead->extraList = 0;
         dstHead->next = 0;
@@ -268,9 +263,7 @@ char* InventoryEntryData::DeepCopy(Struct_140464aa0* src /* src: GUESS (high) */
     for (Struct_140227f70_newNode* srcNode = (Struct_140227f70_newNode*)src->unk08; srcNode; srcNode = (Struct_140227f70_newNode*)srcNode->next) {  // src: GUESS (medium) walks source list
         if (!srcNode->item)
             break;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BaseExtraList* payloadRaw = (BaseExtraList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte node
+        BaseExtraList* payloadRaw = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) raw 0x20-byte node
         BaseExtraList* copy;  // src: GUESS (medium) copied payload
         if (payloadRaw)
             copy = ((ExtraDataList*)payloadRaw)->Construct();
@@ -283,9 +276,7 @@ char* InventoryEntryData::DeepCopy(Struct_140464aa0* src /* src: GUESS (high) */
             for (cur = (Struct_140227f70_cur*)tail->next; cur; cur = cur->next)
                 tail = (Struct_140227f70_newNode*)cur;
             if (tail->item) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_140227f70_newNode* newNode = (Struct_140227f70_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list link
+                Struct_140227f70_newNode* newNode = (Struct_140227f70_newNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list link
                 if (newNode) {
                     newNode->item = copy;
                     newNode->next = 0;

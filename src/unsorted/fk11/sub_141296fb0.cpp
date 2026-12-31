@@ -38,8 +38,6 @@ struct MemoryManager;
 extern "C" char* DAT_1431e0138;
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141ad4858[];
 extern "C" void* vtbl_141ad4a38[];
@@ -50,7 +48,6 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
@@ -147,11 +144,8 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) *
 
         uint32_t maxUpdateLen = 0x1D;
         uint32_t createLen = 0x1D;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
         uint32_t allocSize = 0x1E;
-        char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1E, 0, false);
+        char* buf = (char*)MemoryManager::Instance().Allocate(0x1E, 0, false);
         str.data = buf;
         uint16_t cap = buf ? 0x1E : 0;
         str.cap = cap;
@@ -256,10 +250,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) *
         } else {
             char* oldBuf = buf;
             if (curCap < 0x1E) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                }
-                buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+                buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);
                 str.data = buf;
                 cap = buf ? 0x1E : 0;
                 str.cap = cap;
@@ -295,10 +286,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) *
                     }
                 }
                 if (oldBuf != buf && oldBuf) {
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+                    MemoryManager::Instance().Deallocate(oldBuf, false);
                 }
             }
 

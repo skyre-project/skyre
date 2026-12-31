@@ -16,8 +16,6 @@ static_assert(sizeof(Struct_1415d5300_vecEnd) == 0x10, "Struct_1415d5300_vecEnd 
 // Opaque_1415d5300_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415d5300_slot;
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_14369add0;
 extern "C" char* DAT_14369add8;
 
@@ -25,14 +23,11 @@ extern "C" char* DAT_14369add8;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char* vector_void_ptr_EmplaceReallocate(void*, void* where, void* val);  // 140121b60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long* sub_1415d5c60(void* out, const char* name, void* params);
 
 extern "C" void* sub_1415d5300(const char* name /* src: GUESS (low) */, unsigned* flags /* src: GUESS (low) */) {
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1415d5c60* entry = (Struct_1415d5c60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) 0x48-byte entry
+        Struct_1415d5c60* entry = (Struct_1415d5c60*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) 0x48-byte entry
         if (entry)
             entry = (Struct_1415d5c60*)sub_1415d5c60(entry, name, flags);  // src: GUESS (low)
         Struct_1415d5300_vecEnd* vecEnd = (Struct_1415d5300_vecEnd*)g_EraseElementShiftTail8_vector;  // src: GUESS (medium) end pointer of global vector

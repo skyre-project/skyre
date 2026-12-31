@@ -30,8 +30,6 @@ static_assert(sizeof(Struct_14107a900_self) == 0x28, "Struct_14107a900_self layo
 }
 
 extern "C" void EmptyFunction_7ba90(void*, void*);  // 14107ba90
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14107a900(Struct_14107a900_self* self) {
     Struct_14107a900_entries* entries = (Struct_14107a900_entries*)self->entries;  // src: GUESS (medium) array base at this+0x20
@@ -53,9 +51,7 @@ extern "C" void sub_14107a900(Struct_14107a900_self* self) {
             } while (remaining);
             entries = (Struct_14107a900_entries*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);  // free the array
+        MemoryManager::Instance().Deallocate(entries, false);  // free the array
         *(unsigned long long*)&self->entryCount = 0;
         self->entries = 0;
         self->unk0C = 0;

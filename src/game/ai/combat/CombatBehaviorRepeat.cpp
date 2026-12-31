@@ -17,8 +17,6 @@ struct Struct_140870fc0_tlsBase {
 static_assert(sizeof(Struct_140870fc0_tlsBase) == 0x6A8, "Struct_140870fc0_tlsBase layout");
 }
 namespace {
-}
-namespace {
 // Struct_140870fc0_combatMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870fc0_combatMgr {
     unsigned char _pad_0[0x148];
@@ -33,13 +31,10 @@ extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" void CombatBehaviorThread_Ascend(void* combatMgr /* src: GUESS (medium) */);
 extern "C" void CombatBehaviorThread_Descend(void* combatMgr /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */);
 extern "C" void CombatBehaviorThread_SetStatus(void* combatMgr /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418ed270[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);
 
 // sub_140870fc0  name: CombatBehaviorRepeat::Update  // src: LE_MAP (matched by hand, confidence: high: object order, vtable slot of the function that jumps to it; CombatBehaviorRepeat::Update: slot 4, Update, of CombatBehaviorTreeNodeObjectBase<CombatBehaviorRepeat> jumps to it)
@@ -89,9 +84,7 @@ unsigned long long* CombatBehaviorRepeat::Create() {
     SKD_FN(14087bf20);
     try {
         // one-time init of the memory manager before the first allocation
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (!node)
             return nullptr;
         ((unsigned long long*)node)[0] = 0;

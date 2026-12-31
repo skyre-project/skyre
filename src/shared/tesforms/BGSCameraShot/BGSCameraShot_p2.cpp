@@ -194,14 +194,11 @@ struct Struct_1403196e0_target {
 static_assert(sizeof(Struct_1403196e0_target) == 0xB0, "Struct_1403196e0_target layout");
 }
 extern "C" int crt_sprintf_s_18990(char*, size_t, const char*, ...);  // 140118990
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiNode_Ctor(void*, int);  // 140ee1940
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void NiObjectNET_SetName(void*, void*);  // 140eeac80
 extern "C" void operator_delete_sized(void*, size_t);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct RC {
     void** vt;
@@ -214,8 +211,7 @@ __forceinline void release(void* p) {
 struct Node {
     char body[0x128];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
     Node() { NiNode_Ctor(this, 0); }
@@ -250,10 +246,6 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
-namespace {
-
-}
-
 // sub_1403189e0  name: BGSCameraShot::~BGSCameraShot  // src: GUESS (confidence: medium) (vtable reseat, refcount releases, base dtor tail call)
 // BGSCameraShot-style teardown: reseat vtables, release refcounted members, call base dtor (tail).
 void BGSCameraShot::Destruct() {

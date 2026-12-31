@@ -8,9 +8,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a64b20[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -29,9 +26,7 @@ NiPSysModifierFloatCtlr* NiPSysGravityStrengthCtlr::Create() {
     SKD_FN(140fb1320);
     TagScope g(&tls_memContext, 0x42);
     NiPSysGravityStrengthCtlr* result;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysGravityStrengthCtlr* ctlr = (NiPSysGravityStrengthCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysGravityStrengthCtlr* ctlr = (NiPSysGravityStrengthCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (ctlr) {
         ctlr->Construct();
         // install the class vtable pointer after the base constructor runs

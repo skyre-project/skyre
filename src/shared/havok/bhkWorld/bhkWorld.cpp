@@ -401,7 +401,6 @@ inline void dropPair(char* base, char* cnt) {
 }
 struct MemoryManager;
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void hkpWorld_getCinfo(void* obj, u64 off);  // 140b547d0
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -947,9 +946,7 @@ long long bhkWorld::CreateCinfo(bool* outWasNull /* src: GUESS (high) */) {
     u64 current = (u64)self->serializable;  // src: GUESS (high)
     *outWasNull = (current == 0);
     if (!current) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* memMgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* memMgr = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         u64* block = memMgr->Allocate(0x100, 0x10);  // src: GUESS (medium)
         u64 base;  // src: GUESS (medium)
         if (block)
@@ -982,9 +979,7 @@ void bhkWorld::KillCinfo(char release /* src: GUESS (medium) */) {
         if (serializable) {
             char* obj = serializable - 0x100;  // src: GUESS (low) -- object base before the serializable slot
             ((PolymorphicObject*)obj)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) -- memory manager heap
+            ScrapHeap* mgr = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) -- memory manager heap
             mgr->Deallocate((u64)obj);
             this->serializable = nullptr;
         }
@@ -1383,9 +1378,7 @@ bhkWorld* bhkWorld::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) *
             crt_global_delete(this, 0xC710);
             return this;
         }
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
+        MemoryManager::Instance().Deallocate(this, true);
     } catch (...) {
         throw;
     }

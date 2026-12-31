@@ -57,9 +57,6 @@ struct RefGuard {
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CII;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char Actor_IsAttacking_cb940(char* self);  // 1406cb940
 namespace {
 struct HandlePair {
@@ -174,9 +171,7 @@ float CombatInventoryItemMelee::CalculateScore(CombatController* apCombatControl
 // Allocates a 0x38-byte CombatInventoryItemMelee copy of *source (base copy + vtable + +0x30 dword); returns null on alloc failure.
 CombatInventoryItemMelee* CombatInventoryItemMelee::Clone() {
     SKD_FN(14082d490);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemMelee* copy = (CombatInventoryItemMelee*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    CombatInventoryItemMelee* copy = (CombatInventoryItemMelee*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
     if (!copy)
         return nullptr;
     copy->Construct_14082cc90(this);  // src: GUESS (low)

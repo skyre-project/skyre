@@ -99,7 +99,6 @@ struct Struct_141612560_self {
 static_assert(sizeof(Struct_141612560_self) == 0xE8, "Struct_141612560_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50
@@ -116,8 +115,6 @@ extern "C" float DAT_141b5c050;
 extern "C" __m128 DAT_141b5c180;
 extern "C" char DAT_1420db890[];
 extern "C" float DAT_1420db8b8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369aca8;
 extern "C" char* DAT_14369aea8;
 
@@ -128,9 +125,7 @@ extern "C" void dtor_140ce09a0(void*);
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct Obj90 {

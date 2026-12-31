@@ -49,14 +49,11 @@ struct Rec {
 
 extern "C" char DAT_141b58020[];
 extern "C" Node* DAT_14369ad10;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long std_Tree_Buynode_12970(void* heapOwner, long long a2, void* keySource, long long a4);  // 140112970
 extern "C" void* std_Tree_Insert_hint_129d0(void* treeRoot, void* out, void* where, void* key, void* nn);  // 1401129d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
@@ -105,9 +102,7 @@ struct BSStrGuard {
     __forceinline ~BSStrGuard() {
         char* p = b.p;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -163,9 +158,7 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
         if (where != head) {
             res = (Struct_1415bf9b0*)where->val;
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1415bf9b0* rec = (Struct_1415bf9b0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (medium)
+            Struct_1415bf9b0* rec = (Struct_1415bf9b0*)MemoryManager::Instance().Allocate(0xF8, 0, false);  // src: GUESS (medium)
             if (rec) {
                 BSStrGuard tmp(namePtr->buffer ? (char*)namePtr->buffer : str_Empty_19);
                 rec->title.size = 0;
@@ -248,9 +241,7 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
     }
     char* buf = (char*)namePtr->buffer;
     if (buf) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(buf, false);
+        MemoryManager::Instance().Deallocate(buf, false);
         namePtr->buffer = nullptr;
     }
     return (NamedObjectRecord*)res;

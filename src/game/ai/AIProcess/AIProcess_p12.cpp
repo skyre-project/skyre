@@ -316,10 +316,7 @@ struct ItemEntry {
     unsigned short pad26;
 
     static void* operator new(size_t s) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {}
 
@@ -332,10 +329,7 @@ struct ListNode {
     void* next;
 
     static void* operator new(size_t s) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) {}
 
@@ -417,8 +411,7 @@ __forceinline void relCell(char* base) {
     }
 }
 __forceinline char* newRequest() {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    void* raw = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
+    void* raw = MemoryManager::Instance().Allocate(0x100, 0, false);
     return raw ? (char*)PathingRequest_ctor_e3260(raw) : 0;
 }
 __forceinline void finishRequest(char* actor /* src: GUESS (medium) */, char* outReq /* src: GUESS (low) */,

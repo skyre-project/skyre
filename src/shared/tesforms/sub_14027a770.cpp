@@ -31,8 +31,6 @@ struct Struct_14027a770_list {
 static_assert(sizeof(Struct_14027a770_list) == 0x28, "Struct_14027a770_list layout");
 }
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (low) */, void (*releaseElem)(char*, char*) /* src: GUESS (medium) */, bool flushPool /* src: GUESS (medium) */) {
     s64 retVal;  // src: GUESS (low)
@@ -57,9 +55,7 @@ extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (lo
         if (flushPool) {
             // return the array memory to the global pool and reset the list
             Opaque_14027a770_arr* arr = (Opaque_14027a770_arr*)list->elems;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arr, false);
+            MemoryManager::Instance().Deallocate(arr, false);
             list->capacity = 0;
             count = 0;
             list->elems = 0;

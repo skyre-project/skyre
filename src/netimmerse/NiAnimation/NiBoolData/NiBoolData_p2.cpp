@@ -34,10 +34,7 @@ extern "C" uint8_t DAT_14331eb9e[];
 extern "C" __int64 NiBoolData_ReplaceAnim(void* a, void* b, unsigned c, unsigned d);  // 140f75200
 extern "C" void NiAnimationKey_CopySequence(int a, int b, void* c, unsigned int d, float e, float f, void* g, void* h);  // 140f602e0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
@@ -149,9 +146,7 @@ __int64 NiBoolData::GetSequenceData(float startTime /* src: GUESS (low) */, floa
 NiBoolData* NiBoolData::Create() {
     SKD_FN(140f75490);
     TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium) TLS guard object
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiBoolData* obj = (NiBoolData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high) allocated NiBoolData
+    NiBoolData* obj = (NiBoolData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high) allocated NiBoolData
     if (obj) {
         NiObject_ctor(obj);  // src: GUESS (low)
         (*(void**)obj) = NiBoolData_vftable;

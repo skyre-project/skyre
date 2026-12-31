@@ -34,18 +34,13 @@ struct Struct_140f9a190_node {
 static_assert(sizeof(Struct_140f9a190_node) == 0x18, "Struct_140f9a190_node layout");
 }
 // sub_140f9a190: allocate 0x18-byte list node holding a refcounted ptr (swap-in from *a2), link at list tail; returns old tail
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* sub_140f9a190(clib::NiTPointerList* list /* src: GUESS (medium) */, Struct_140f9a190_newRef* newRef /* src: GUESS (medium) */) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f9a190_node* node = (Struct_140f9a190_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+    Struct_140f9a190_node* node = (Struct_140f9a190_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (node) {
         node->next = 0;
         node->prev = 0;

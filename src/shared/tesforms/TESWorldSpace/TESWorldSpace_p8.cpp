@@ -68,11 +68,8 @@ inline int gridOf_14030da20(float f /* src: GUESS (medium) */) {
 inline int absi(int v /* src: GUESS (medium) */) { return v < 0 ? -v : v; }
 }
 extern "C" IOManager* DAT_14331f570;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void IOManager_Pause(IOManager* self);  // 140fc7090
 extern "C" void IOManager_Resume(char* self);  // 140fc70d0
 extern "C" char TESWorldSpace_ValidateMapOffsetBlock(char* p, unsigned n);  // 140313400
@@ -264,9 +261,7 @@ char TESWorldSpace::LoadLowResMaxHeightData() {
                         break;
                     if (subRecordType == 0x5444484D) {  // 'HDHT'
                         unsigned long long chunkSize = sourceFile->actualChunkSize;  // src: GUESS (medium)
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        char* maxHeightBuffer = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, chunkSize, 0, false);  // src: GUESS (medium)
+                        char* maxHeightBuffer = (char*)MemoryManager::Instance().Allocate(chunkSize, 0, false);  // src: GUESS (medium)
                         this->maxHeightData = maxHeightBuffer;
                         status = sourceFile->ReadData(maxHeightBuffer, chunkSize);  // src: GUESS (low)
                         // Big-endian files need the buffer byte-swapped.

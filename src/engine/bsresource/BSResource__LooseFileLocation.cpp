@@ -42,14 +42,11 @@ static_assert(sizeof(Struct_140ed42a0_Stream_d) == 0x60, "Struct_140ed42a0_Strea
 // Opaque_140ed42a0_root: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed42a0_root;
 extern "C" long _tls_index;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a453f8[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char vtbl_141a45408[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* s);  // 140eb1100
 extern "C" void* BSResource_LooseFileStreamBase_ctor(void* self, void* root, const void* dirStr, const void* fileStr);  // 140ed5460
@@ -64,8 +61,7 @@ struct FS {
 };
 struct Stream {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     char d[0x60];
     Stream(char* owner, const FS& dir, const FS& file, unsigned long long size, unsigned char noCheck) {
@@ -94,8 +90,7 @@ struct FS_140ed44c0 {
 };
 struct AStream {
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     char d[0x98];
     AStream(char* owner, const FS_140ed44c0& dir, const FS_140ed44c0& file, unsigned size, unsigned char noCheck) {

@@ -698,11 +698,8 @@ static_assert(sizeof(Struct_14116b780_node) == 0x18, "Struct_14116b780_node layo
 }
 struct BSStr;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14197ba38[];
 extern "C" char* MessageDataFactoryManager_GetSingleton();  // 14098eb30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int BSString_vFormat(void* self, const char* fmt, void* args);  // 1401271c0
 // 1401271c0
 namespace {
@@ -1293,9 +1290,7 @@ void UI::DisplayLoadingText(const char* fmt /* src: GUESS (medium) */, ...) {
     }
 LABEL_8:
     ((void (*)(void*))(void*)&BSFixedString_Release)(fixedName);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14116b780_newNode* newNode = (Struct_14116b780_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    Struct_14116b780_newNode* newNode = (Struct_14116b780_newNode*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     fixedName[2] = (char*)newNode;
     if (newNode) {
         newNode->chars = 0;

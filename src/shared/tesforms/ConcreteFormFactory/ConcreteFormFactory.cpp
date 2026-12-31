@@ -439,9 +439,7 @@ struct BGSLensFlareObj {
 
     // Allocates from the game's memory manager, initializing the one-time heap state first.
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -472,9 +470,7 @@ struct Obj : Base {
         d[0x1a] = 0x89;
     }
     static __forceinline void* operator new(size_t n) noexcept {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static __forceinline void operator delete(void* p, size_t size) noexcept {
         operator_delete_sized(p, size);
@@ -575,9 +571,7 @@ namespace {
 struct Obj268480 {
     char pad[0x128];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj268480() {
@@ -858,9 +852,7 @@ namespace {
 struct Obj27bb90 {
     char pad[0x178];
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline Obj27bb90() {
@@ -995,8 +987,7 @@ struct Door : A {
         *(char*)&((TESObjectDOOR*)o)->flags = 0;
     }
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd0, 0, 0);
+        return MemoryManager::Instance().Allocate(0xd0, 0, 0);
     }
     static void operator delete(void* p, size_t n) noexcept { operator_delete_sized(p, n); }
 };
@@ -1072,10 +1063,7 @@ struct BaseE8 {
 
 struct TESObjectMISC_tu : Base0_140286410, Base30, Base40, Base78, Base88, Base98, BaseA8, BaseB8, BaseD0, BaseE8 {
     static void* operator new(size_t sz) {
-        // one-time init of the memory manager before the first allocation
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -1121,8 +1109,7 @@ struct Stat : B {
         *(char*)&((TESObjectSTAT*)self)->formType = 0x22;  // form type byte: STAT
     }
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+        return MemoryManager::Instance().Allocate(0x80, 0, 0);
     }
     static void operator delete(void* p, size_t n) noexcept { operator_delete_sized(p, n); }
 };
@@ -1165,8 +1152,7 @@ struct Ecz {
     }
     static void* operator new(size_t) {
         // Lazy one-time init of the heap allocator before the first allocation.
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+        return MemoryManager::Instance().Allocate(0x48, 0, 0);
     }
     static void operator delete(void* mem /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */) noexcept {
         operator_delete_sized(mem, size);
@@ -1219,9 +1205,7 @@ struct Climate : Root {
     MemB b;
     Arr_1402a5730 arr;
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+        return MemoryManager::Instance().Allocate(0x80, 0, false);
     }
 };
 }
@@ -1249,9 +1233,7 @@ namespace {
 struct Aspc {
     char d[0x48];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     Aspc() {
         TESBoundObject_ctor((TESBoundObject*)this);
@@ -1362,9 +1344,7 @@ struct Base2 {
 struct TESWordOfPower_local : Base1, Base2 {
     FullNameStr translation;
     static __forceinline void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
     __forceinline TESWordOfPower_local() : Base1(), Base2() {
@@ -1458,11 +1438,8 @@ struct BGSPerk_tu : Base1_140395670, Base2_140395670, Base3, Base4 {
     CondMember conds;
     SubArr entries;
     uint64_t f78;
-    // allocator: lazily initialises the memory manager once (state 2 = ready)
     static __forceinline void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
     __forceinline BGSPerk_tu() : Base1_140395670(), Base2_140395670(), Base3(), Base4() {
@@ -1598,29 +1575,22 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
     Struct_14024edc0_region* region;  // src: GUESS (medium) (allocated 0x50-byte TESRegion)
     char* subObj;  // src: GUESS (low) (result of the 0x18 sub-allocation)
     Struct_14024edc0* slots;  // src: GUESS (low) (zeroed 0x10-byte sub-allocation)
-    // Lazily initialise the memory manager once (guard value 2 means ready).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    region = (Struct_14024edc0_region*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (low)
+    region = (Struct_14024edc0_region*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (low)
     if (!region)
         return 0;
     ((TESForm*)region)->TESForm::Construct();  // src: GUESS (low)
     region->vtbl = TESRegion_vftable;
     region->emittanceColor = 0;
     region->unk48 = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low)
+        char* buf = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low)
         if (buf)
             subObj = TESRegionDataList_ctor(buf, (char*)1);  // src: GUESS (low)
         else
             subObj = 0;
     }
     region->dataList = subObj;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    slots = (Struct_14024edc0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    slots = (Struct_14024edc0*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (slots) {
         slots->pointList = 0;
         slots->next = 0;
@@ -1655,9 +1625,7 @@ struct AddonBound_14025b540 {
 };
 struct AddonNode_14025b540 : AddonBound_14025b540 {
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+        return MemoryManager::Instance().Allocate(0x80, 0, 0);
     }
     static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
     AddonNode_14025b540() {
@@ -1715,10 +1683,8 @@ void** ConcreteFormFactory::Destruct_BGSAddonNode() {
 TESForm* ConcreteFormFactory::CreateImpl_BGSApparatus() {
     SKD_FN(14025c1e0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // MemoryManager::OneTimeInit
         // MemoryManager::GetThreadScrapHeap allocation of 0x120 bytes, no alignment
-        BGSApparatus* apparatus = (BGSApparatus*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, false);  // src: GUESS (medium)
+        BGSApparatus* apparatus = (BGSApparatus*)MemoryManager::Instance().Allocate(0x120, 0, false);  // src: GUESS (medium)
         if (!apparatus)
             return 0;
         TESObjectMISC_ctor(apparatus);  // TESForm_ConstructComposite; src: GUESS (low)
@@ -1761,11 +1727,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSApparatus(unsigned int
 TESForm* ConcreteFormFactory::CreateImpl_BGSArtObject() {
     SKD_FN(14025cbe0);
     try {
-        // One-time init of the memory manager; the guard value 2 means already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // Object shares the TESBoundObject base layout (formType at 0x1A).
-        TESBoundObject* artObject = (TESBoundObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+        TESBoundObject* artObject = (TESBoundObject*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
         if (!artObject)
             return nullptr;
         artObject->TESBoundObject::Construct();  // src: GUESS (low)
@@ -1812,10 +1775,7 @@ void** ConcreteFormFactory::Destruct_BGSArtObject() {
 // sub_14025dbb0: lazily inits allocator, allocates 0x58-byte BGSConstructibleObject, constructs it, returns it (or 0).
 TESForm* ConcreteFormFactory::CreateImpl_BGSConstructibleObject() {
     SKD_FN(14025dbb0);
-    // one-time init of the memory manager before the first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSConstructibleObject* object = (BGSConstructibleObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    BGSConstructibleObject* object = (BGSConstructibleObject*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     if (!object)
         return 0;
     object->TESForm::Construct();  // src: GUESS (low)
@@ -1849,9 +1809,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSConstructibleObject(un
 TESForm* ConcreteFormFactory::CreateImpl_BGSDebris() {
     SKD_FN(14025e870);
     // lazily initialize the MM singleton once (state 2 == ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSDebris* debris = (BGSDebris*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+    BGSDebris* debris = (BGSDebris*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
     if (!debris)
         return 0;
     debris->TESForm::Construct();  // src: GUESS (low)
@@ -1948,10 +1906,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSVolumetricLighting(uns
 TESForm* ConcreteFormFactory::CreateImpl_BGSMovableStatic() {
     SKD_FN(140263d80);
     BGSMovableStatic* obj;  // src: GUESS (medium) allocated 0xB0-byte object
-    // one-time init of the memory manager before first allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    obj = (BGSMovableStatic*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
+    obj = (BGSMovableStatic*)MemoryManager::Instance().Allocate(0xB0, 0, 0);
     if (obj) {
         *(void**)obj = TESFullName_vftable;
         BGSLocalizedString_ctor(&obj->fullName);
@@ -2010,9 +1965,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSOutfit(unsigned int fl
 TESForm* ConcreteFormFactory::CreateImpl_BGSProjectile() {
     SKD_FN(140264e60);
     BGSProjectile* projectile;  // src: GUESS (medium) (allocated 0x138-byte form, layout not in headers)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    projectile = (BGSProjectile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, 0);  // src: GUESS (low)
+    projectile = (BGSProjectile*)MemoryManager::Instance().Allocate(0x138, 0, 0);  // src: GUESS (low)
     if (!projectile)
         return 0;
     projectile->TESBoundObject::Construct();  // src: GUESS (low)
@@ -2089,10 +2042,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSProjectile(unsigned in
 TESForm* ConcreteFormFactory::CreateImpl_BGSStaticCollection() {
     SKD_FN(140266870);
     try {
-        // one-time init of the memory manager (state 2 = ready)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESBoundObject* object = (TESBoundObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (medium)
+        TESBoundObject* object = (TESBoundObject*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
         if (!object)
             return nullptr;
         object->TESBoundObject::Construct();  // src: GUESS (low)
@@ -2123,9 +2073,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSStaticCollection(unsig
 TESForm* ConcreteFormFactory::CreateImpl_BGSTalkingActivator() {
     SKD_FN(140266ef0);
     // Init state 2 means the MemoryManager singleton is ready; otherwise run its one-time init.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSTalkingActivator* activator = (BGSTalkingActivator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (medium)
+    BGSTalkingActivator* activator = (BGSTalkingActivator*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (medium)
     if (!activator)
         return 0;
     activator->TESObjectACTI::Construct();  // TESFurniture base constructor (known name); src: GUESS (low)
@@ -2186,9 +2134,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESCombatStyle() {
     SKD_FN(1402697f0);
     try {
         // Run the one-time MM init unless the guard already reads 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESCombatStyle* allocated = (TESCombatStyle*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (medium) (raw allocation result)
+        TESCombatStyle* allocated = (TESCombatStyle*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium) (raw allocation result)
         if (allocated)
             return (TESForm*)allocated->Construct();
         return 0;
@@ -2214,10 +2160,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESCombatStyle(unsigned i
 TESForm* ConcreteFormFactory::CreateImpl_TESEffectShader() {
     SKD_FN(14026a8d0);
     ScopeGuard g;
-    // One-time init of the MM singleton, guarded by DAT_14369ac98 == 2 once ready.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESEffectShader* effect = (TESEffectShader*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x220, 0, 0);  // src: GUESS (medium)
+    TESEffectShader* effect = (TESEffectShader*)MemoryManager::Instance().Allocate(0x220, 0, 0);  // src: GUESS (medium)
     if (!effect)
         return 0;
     effect->TESForm::Construct();  // src: GUESS (low)
@@ -2272,9 +2215,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESFlora() {
     SKD_FN(14026d5b0);
     try {
         // One-time MM singleton init guard
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESObjectACTI* allocated = (TESObjectACTI*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xE8, 0, 0);  // src: GUESS (medium)
+        TESObjectACTI* allocated = (TESObjectACTI*)MemoryManager::Instance().Allocate(0xE8, 0, 0);  // src: GUESS (medium)
         TESObjectACTI* flora = allocated;  // src: GUESS (medium)
         if (!allocated)
             return 0;
@@ -2337,9 +2278,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESFurniture(unsigned int
 TESForm* ConcreteFormFactory::CreateImpl_TESGrass() {
     SKD_FN(140270120);
     // Run the one-time init guard before the first allocation.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESBoundObject* alloc = (TESBoundObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+    TESBoundObject* alloc = (TESBoundObject*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
     TESGrass* grass = (TESGrass*)alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->TESBoundObject::Construct();  // src: GUESS (low)
@@ -2381,10 +2320,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESKey() {
     SKD_FN(140270aa0);
     TESObjectMISC* obj;  // src: GUESS (medium) newly allocated 0x100-byte object
     try {
-        // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        obj = (TESObjectMISC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (low)
+        obj = (TESObjectMISC*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (low)
         if (!obj)
             return 0;
         TESObjectMISC_ctor(obj);  // src: GUESS (low)
@@ -2425,9 +2361,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESKey(unsigned int flags
 TESForm* ConcreteFormFactory::CreateImpl_TESLevCharacter() {
     SKD_FN(140271020);
     TESLevCharacter* levChar;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-    levChar = (TESLevCharacter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // MemoryManager::GetThreadScrapHeap, src: GUESS (low)
+    levChar = (TESLevCharacter*)MemoryManager::Instance().Allocate(0x90, 0, false);  // MemoryManager::GetThreadScrapHeap, src: GUESS (low)
     if (!levChar)
         return 0;
     levChar->TESBoundAnimObject::Construct();  // TESBoundAnimObject::TESBoundAnimObject, src: GUESS (low)
@@ -2459,9 +2393,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLevCharacter(unsigned 
 TESForm* ConcreteFormFactory::CreateImpl_TESLevItem() {
     SKD_FN(1402719c0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESBoundObject* levItem = (TESBoundObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        TESBoundObject* levItem = (TESBoundObject*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (!levItem)
             return nullptr;
         levItem->TESBoundObject::Construct();  // src: GUESS (low)
@@ -2494,11 +2426,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLevItem(unsigned int s
 // Allocates and constructs a TESLevSpell-style object (0x58 bytes) via the MemoryManager; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESLevSpell() {
     SKD_FN(140272280);
-    // one-time init guard for the memory manager (state 2 = ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     try {
-        TESLevSpell* levSpell = (TESLevSpell*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+        TESLevSpell* levSpell = (TESLevSpell*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
         if (!levSpell)
             return 0;
         levSpell->TESBoundObject::Construct();  // src: GUESS (low)
@@ -2573,10 +2502,7 @@ void** ConcreteFormFactory::Destruct_TESObjectLIGH() {
 // Allocates and constructs a TESObjectACTI-derived object (0xC8 bytes); returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectACTI() {
     SKD_FN(140279320);
-    // Lazily initialise the memory manager once (state 2 == ready).
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESBoundAnimObject* alloc = (TESBoundAnimObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, 0);  // src: GUESS (medium)
+    TESBoundAnimObject* alloc = (TESBoundAnimObject*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
     TESObjectACTI* form = (TESObjectACTI*)alloc;  // src: GUESS (medium)
     if (alloc) {
         alloc->Construct();  // src: GUESS (low)
@@ -2634,10 +2560,7 @@ void** ConcreteFormFactory::Destruct_TESObjectACTI() {
 // Allocates and initializes a TESObjectANIO-style 0x68-byte object; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectANIO() {
     SKD_FN(14027b410);
-    // one-time init of the memory manager (DAT_14369ac98 == 2 means ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESObjectANIO* anio = (TESObjectANIO*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+    TESObjectANIO* anio = (TESObjectANIO*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
     if (!anio)
         return 0;
     // base form constructor (known as TESForm::TESForm)
@@ -2704,9 +2627,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectARMO() {
     SKD_FN(14027d5a0);
     try {
         // one-time MM init, skipped once the once-flag reaches 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESObjectARMO* block = (TESObjectARMO*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x228, 0, false);  // src: GUESS (medium)
+        TESObjectARMO* block = (TESObjectARMO*)MemoryManager::Instance().Allocate(0x228, 0, false);  // src: GUESS (medium)
         if (block)
             return (TESForm*)(block->Construct());
         return 0;
@@ -2734,10 +2655,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectARMO(unsigned in
 // sub_14027f1d0: allocate and construct a TESObjectBOOK (0x138 bytes); returns object or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectBOOK() {
     SKD_FN(14027f1d0);
-    // one-time init of the memory manager allocator
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESObjectBOOK* book = (TESObjectBOOK*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium)
+    TESObjectBOOK* book = (TESObjectBOOK*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
     if (!book)
         return 0;
     book->TESBoundObject::Construct();  // src: GUESS (low)
@@ -2794,9 +2712,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectBOOK(unsigned in
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectCONT() {
     SKD_FN(1402810f0);
     // one-time init of the MM singleton (state 2 = ready)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESObjectCONT* obj = (TESObjectCONT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap, size 0xD0)
+    TESObjectCONT* obj = (TESObjectCONT*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap, size 0xD0)
     if (!obj)
         return 0;
     obj->TESBoundAnimObject::Construct();  // src: GUESS (low)
@@ -2917,10 +2833,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectSTAT(unsigned in
 // Allocates and constructs a 0xC8-byte TESObjectTREE-style object with default float fields; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectTREE() {
     SKD_FN(140287a00);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     // Raw object block; the TESBoundObject base sits at offset 0.
-    TESObjectTREE* tree = (TESObjectTREE*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, 0);  // src: GUESS (medium)
+    TESObjectTREE* tree = (TESObjectTREE*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
     if (!tree)
         return 0;
     tree->TESBoundObject::Construct();  // src: GUESS (low)
@@ -2966,13 +2880,10 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectTREE(unsigned in
 }
 
 // sub_140288670  name: ConcreteFormFactory<TESObjectWEAP,41>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MemoryManager singleton, allocate 0x220 bytes, construct via sub_140288f40 if non-null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectWEAP() {
     SKD_FN(140288670);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESObjectWEAP* mem = (TESObjectWEAP*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x220, 0, false);  // src: GUESS (medium) raw allocation, passed to ctor
+        TESObjectWEAP* mem = (TESObjectWEAP*)MemoryManager::Instance().Allocate(0x220, 0, false);  // src: GUESS (medium) raw allocation, passed to ctor
         if (mem)
             return mem->Construct();
         return 0;
@@ -2998,9 +2909,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectWEAP(int flags /
 TESForm* ConcreteFormFactory::CreateImpl_TESSoulGem() {
     SKD_FN(14028eab0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESSoulGem* soulGem = (TESSoulGem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x110, 0, false);  // src: GUESS (medium)
+        TESSoulGem* soulGem = (TESSoulGem*)MemoryManager::Instance().Allocate(0x110, 0, false);  // src: GUESS (medium)
         if (!soulGem)
             return 0;
         TESObjectMISC_ctor(soulGem);  // src: GUESS (low)
@@ -3070,10 +2979,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSEncounterZone(unsigned
 // sub_140295300: allocate and initialise a BGSLightingTemplate (0xA0 bytes); returns object or null.
 long long ConcreteFormFactory::CreateImpl_BGSLightingTemplate() {
     SKD_FN(140295300);
-    // one-time init of the memory manager guard before first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSLightingTemplate* alloc = (BGSLightingTemplate*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (high)
+    BGSLightingTemplate* alloc = (BGSLightingTemplate*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (high)
     BGSLightingTemplate* obj = alloc;  // src: GUESS (medium)
     if (alloc) {
         obj->TESForm::Construct();
@@ -3117,10 +3023,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLightingTemplate(unsig
 TESForm* ConcreteFormFactory::CreateImpl_BGSLocation() {
     SKD_FN(140297de0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0xF0-byte object from the MemoryManager; null means allocation failed.
-        BGSLocation* location = (BGSLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF0, 0, 0);  // src: GUESS (medium)
+        BGSLocation* location = (BGSLocation*)MemoryManager::Instance().Allocate(0xF0, 0, 0);  // src: GUESS (medium)
         if (!location)
             return 0;
         location->TESForm::Construct();  // src: GUESS (low)
@@ -3201,11 +3105,9 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLocationRefType(unsign
 TESForm* ConcreteFormFactory::CreateImpl_BGSReferenceEffect() {
     SKD_FN(14029e760);
     // Run the one-time init guard unless the flag already reads 2 (done).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     try {
         // 0x38-byte allocation from the memory manager, no alignment requirement.
-        BGSReferenceEffect* effect = (BGSReferenceEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+        BGSReferenceEffect* effect = (BGSReferenceEffect*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (effect) {
             effect->TESForm::Construct();  // src: GUESS (low)
             // Vtable pointer, then the per-instance fields set after the base ctor.
@@ -3240,9 +3142,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSReferenceEffect(unsign
 TESForm* ConcreteFormFactory::CreateImpl_BGSShaderParticleGeometryData() {
     SKD_FN(14029edd0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSShaderParticleGeometryData* block = (BGSShaderParticleGeometryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium) raw allocation of 0x48 bytes
+        BGSShaderParticleGeometryData* block = (BGSShaderParticleGeometryData*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium) raw allocation of 0x48 bytes
         if (block)
             return (TESForm*)block->Construct();
         else
@@ -3296,11 +3196,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESClimate(unsigned int f
 long long* ConcreteFormFactory::CreateImpl_TESImageSpace() {
     SKD_FN(1402a5fb0);
     try {
-        // One-time init of the MemoryManager instance before first allocation.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // Allocation size 0x70 is the TESImageSpace object size.
-        TESImageSpace* imageSpace = (TESImageSpace*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70ULL, 0u, false);  // src: GUESS (medium) (local holding the new image space)
+        TESImageSpace* imageSpace = (TESImageSpace*)MemoryManager::Instance().Allocate(0x70ULL, 0u, false);  // src: GUESS (medium) (local holding the new image space)
         if (imageSpace) {
             imageSpace->TESForm::Construct();
             *(void**)imageSpace = TESImageSpace_vftable;  // vtable pointer
@@ -3347,9 +3244,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESImageSpace(unsigned in
 TESForm* ConcreteFormFactory::CreateImpl_TESImageSpaceModifier() {
     SKD_FN(1402a6840);
     // Run the MM init once; the 2 sentinel marks it as already initialised.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    TESImageSpaceModifier* block = (TESImageSpaceModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2E0, 0, false);  // src: GUESS (medium)
+    TESImageSpaceModifier* block = (TESImageSpaceModifier*)MemoryManager::Instance().Allocate(0x2E0, 0, false);  // src: GUESS (medium)
     if (block)
         // Hand the raw block to the TESImageSpaceModifier constructor (sub_1402a6bc0).
         return (TESForm*)(block->Construct());
@@ -3392,10 +3287,7 @@ void* ConcreteFormFactory::Destruct_TESImageSpaceModifier() {
 long long ConcreteFormFactory::CreateImpl_TESObjectLAND() {
     SKD_FN(1402a8e90);
     try {
-        // one-time init of the memory manager before allocating
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESObjectLAND* obj = (TESObjectLAND*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        TESObjectLAND* obj = (TESObjectLAND*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (!obj)
             return 0;
         // base constructor runs first, then the derived vtable and fields are written
@@ -3463,15 +3355,12 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLandTexture(unsigned i
 }
 
 // sub_1402b7650  name: ConcreteFormFactory<TESObjectCELL,60>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1402b7650: lazy-init MemoryManager singleton, allocate 0x148 bytes, wrap result via sub_1402b7ce0 (else null).
 void** ConcreteFormFactory::CreateImpl_TESObjectCELL() {
     SKD_FN(1402b7650);
     try {
         // Run the MemoryManager one-time init unless the once-flag already reads 2.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0x148-byte cell object; the allocation is handed to the TESObjectCELL constructor wrapper.
-        Struct_1402b7ce0* allocation = (Struct_1402b7ce0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium)
+        Struct_1402b7ce0* allocation = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
         if (allocation)
             return TESObjectCELL_ctor((void**)allocation);
         return 0;
@@ -3514,9 +3403,7 @@ void* ConcreteFormFactory::Destruct_TESObjectCELL() {
 TESForm* ConcreteFormFactory::CreateImpl_TESWaterForm() {
     SKD_FN(140305db0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESWaterForm* block = (TESWaterForm*)(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x260, 0, false));  // src: GUESS (medium) (raw allocation from MemoryManager)
+        TESWaterForm* block = (TESWaterForm*)(MemoryManager::Instance().Allocate(0x260, 0, false));  // src: GUESS (medium) (raw allocation from MemoryManager)
         if (block)
             return block->Construct();
         return nullptr;
@@ -3546,10 +3433,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESWaterForm(unsigned int
 TESForm* ConcreteFormFactory::CreateImpl_TESWeather() {
     SKD_FN(140307b90);
     try {
-        // Lazy-init the MemoryManager singleton until its once-flag reads 2.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESWeather* allocation = (TESWeather*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x8d8, 0, false);  // src: GUESS (medium)
+        TESWeather* allocation = (TESWeather*)MemoryManager::Instance().Allocate(0x8d8, 0, false);  // src: GUESS (medium)
         if (allocation)
             return allocation->Construct();
         return 0;
@@ -3594,10 +3478,8 @@ TESForm* ConcreteFormFactory::CreateImpl_TESWorldSpace() {
     try {
         TESWorldSpace* block;  // src: GUESS (medium) raw allocation from the memory manager
         // Run the one-time MM init unless the once-flag already reads 2.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // sub_140cde250 is MemoryManager::GetThreadScrapHeap (alloc 0x358 bytes, unaligned).
-        block = (TESWorldSpace*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x358, 0, false);
+        block = (TESWorldSpace*)MemoryManager::Instance().Allocate(0x358, 0, false);
         if (block)
             return block->Construct_14030acd0();
         return 0;
@@ -3660,10 +3542,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSAcousticSpace(unsigned
 // sub_140315d90: allocate and construct a BGSCameraPath (0x58 bytes) via the MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSCameraPath() {
     SKD_FN(140315d90);
-    // Lazily initialise the memory manager before the first allocation.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESForm* cameraPath = (TESForm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+    TESForm* cameraPath = (TESForm*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     BGSCameraPath* obj = (BGSCameraPath*)cameraPath;  // src: GUESS (medium)
     if (cameraPath) {
         // Base form constructor runs first, then the BGSCameraPath vtable is installed.
@@ -3718,9 +3597,7 @@ void** ConcreteFormFactory::Destruct_BGSCameraPath() {
 // sub_1403186c0: allocate and initialise a BGSCameraShot (0xC0 bytes); returns object or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSCameraShot() {
     SKD_FN(1403186c0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSCameraShot* shot = (BGSCameraShot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, 0);  // src: GUESS (medium)
+    BGSCameraShot* shot = (BGSCameraShot*)MemoryManager::Instance().Allocate(0xC0, 0, 0);  // src: GUESS (medium)
     if (!shot)
         return 0;
     CamScope guard(((char*)shot));  // src: GUESS (medium) // RAII cleanup for the constructor path
@@ -3768,10 +3645,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSCameraShot(unsigned in
 TESForm* ConcreteFormFactory::CreateImpl_BGSCollisionLayer() {
     SKD_FN(14031a100);
     try {
-        // one-time init of the memory manager guard
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSCollisionLayer* layer = (BGSCollisionLayer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+        BGSCollisionLayer* layer = (BGSCollisionLayer*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
         if (layer) {
             layer->TESForm::Construct();  // src: GUESS (low)
             TESDescription_ctor(&static_cast<TESDescription&>(*layer));  // src: GUESS (low)
@@ -3819,10 +3693,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSColorForm(unsigned int
 // sub_14031c590: lazy MM init, allocate 0x30-byte BGSFootstep, construct, set vtable/fields, return it (or null).
 long long* ConcreteFormFactory::CreateImpl_BGSFootstep() {
     SKD_FN(14031c590);
-    // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSFootstep* mem = (BGSFootstep*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) (raw 0x30-byte block)
+    BGSFootstep* mem = (BGSFootstep*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (raw 0x30-byte block)
     BGSFootstep* footstep = mem;  // src: GUESS (medium) (object being constructed)
     if (!footstep)
         return 0;
@@ -3856,9 +3727,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSFootstep(unsigned int 
 TESForm* ConcreteFormFactory::CreateImpl_BGSFootstepSet() {
     SKD_FN(14031cb00);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BGSFootstepSet* alloc = (BGSFootstepSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (high)
+        BGSFootstepSet* alloc = (BGSFootstepSet*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (high)
         if (alloc)
             return (TESForm*)alloc->Construct();
         return 0;
@@ -3885,9 +3754,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSFootstepSet(unsigned i
 TESForm* ConcreteFormFactory::CreateImpl_BGSImpactData() {
     SKD_FN(14031d4a0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESForm* rawMem = (TESForm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);  // src: GUESS (high) (raw allocation result)
+        TESForm* rawMem = (TESForm*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (high) (raw allocation result)
         BGSImpactData* impact = (BGSImpactData*)rawMem;  // src: GUESS (medium) (the BGSImpactData being built)
         if (rawMem) {
             rawMem->TESForm::Construct();  // src: GUESS (low)
@@ -3936,9 +3803,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSImpactData(unsigned in
 TESForm* ConcreteFormFactory::CreateImpl_BGSImpactDataSet() {
     SKD_FN(14031dfb0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BGSImpactDataSet* allocated = (BGSImpactDataSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium) raw 0x58-byte block from MM
+        BGSImpactDataSet* allocated = (BGSImpactDataSet*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium) raw 0x58-byte block from MM
         if (allocated)
             return allocated->Construct();
         return 0;
@@ -3990,9 +3855,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSListForm(unsigned int 
 // Allocates and constructs a 0xB8-byte BGSMaterialObject-derived record with default material params.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMaterialObject() {
     SKD_FN(140320d70);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSMaterialObject* record = (BGSMaterialObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium)
+    BGSMaterialObject* record = (BGSMaterialObject*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium)
     if (record) {
         record->TESForm::Construct();  // src: GUESS (low)
         TESModel_ctor((void**)&static_cast<TESModel&>(*record));  // src: GUESS (low)
@@ -4051,9 +3914,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMaterialType(unsigned 
 TESForm* ConcreteFormFactory::CreateImpl_BGSMenuIcon() {
     SKD_FN(140322f30);
     // Lazy one-time init of the allocator; state 2 means already initialised.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSMenuIcon* obj = (BGSMenuIcon*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    BGSMenuIcon* obj = (BGSMenuIcon*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return 0;
     obj->TESForm::Construct();  // src: GUESS (low)
@@ -4086,9 +3947,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSMessage() {
     try {
         TESForm* alloc;  // src: GUESS (medium)
         BGSMessage* msg;  // src: GUESS (medium)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        alloc = (TESForm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, 0);  // src: GUESS (low)
+        alloc = (TESForm*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (low)
         msg = (BGSMessage*)alloc;
         if (alloc) {
             alloc->TESForm::Construct();  // TESForm::TESForm base at offset 0 // src: GUESS (low)
@@ -4130,9 +3989,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMessage(unsigned int f
 // Allocates and initializes a BGSMusicTrackFormWrapper (0x38 bytes) via the MM allocator; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMusicTrackFormWrapper() {
     SKD_FN(140326f50);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSMusicTrackFormWrapper* wrapper = (BGSMusicTrackFormWrapper*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) allocated 0x38-byte music track wrapper
+    BGSMusicTrackFormWrapper* wrapper = (BGSMusicTrackFormWrapper*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) allocated 0x38-byte music track wrapper
     if (!wrapper)
         return 0;
     wrapper->TESForm::Construct();  // src: GUESS (low)
@@ -4206,9 +4063,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundCategory() {
     SKD_FN(140329070);
     BGSSoundCategory* category = 0;  // src: GUESS (medium) (returned allocation, the sound category object)
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        category = (BGSSoundCategory*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
+        category = (BGSSoundCategory*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
         if (category) {
             category->TESForm::Construct();  // src: GUESS (low)
             // embedded sub-object at +0x20, its vtable and +0x28 member are set up below
@@ -4249,9 +4104,7 @@ namespace {
 struct SoundDescriptorBlock140329fe0 {
     unsigned char bytes[0x30];
     static __forceinline void* operator new(size_t size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
     SoundDescriptorBlock140329fe0() {
@@ -4291,9 +4144,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundDescriptorForm(un
 TESForm* ConcreteFormFactory::CreateImpl_BGSSoundOutput() {
     SKD_FN(14032ad40);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BGSSoundOutput* obj = (BGSSoundOutput*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium) (0x40-byte allocation from MemoryManager)
+        BGSSoundOutput* obj = (BGSSoundOutput*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium) (0x40-byte allocation from MemoryManager)
         if (obj) {
             obj->TESForm::Construct();  // src: GUESS (low) (base constructor, TESForm::TESForm)
             *(void**)obj = BGSSoundOutput_vftable;  // vtable at +0x00
@@ -4327,10 +4178,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundOutput(unsigned i
 TESForm* ConcreteFormFactory::CreateImpl_BGSTextureSet() {
     SKD_FN(14032cce0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x130 matches sizeof(BGSTextureSet) in types/BGSTextureSet.h
-        BGSTextureSet* allocated = (BGSTextureSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium)
+        BGSTextureSet* allocated = (BGSTextureSet*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
         if (allocated)
             return allocated->Construct();
         return 0;
@@ -4369,11 +4218,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESGlobal(unsigned int fl
 TESForm* ConcreteFormFactory::CreateImpl_TESLoadScreen() {
     SKD_FN(140340c20);
     try {
-        // one-time init guard for the memory manager (2 = done)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocate 0x38 bytes
-        TESLoadScreen* obj = (TESLoadScreen*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        TESLoadScreen* obj = (TESLoadScreen*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (!obj)
             return 0;
         // base form constructor (TESForm::TESForm per known names)
@@ -4410,10 +4256,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLoadScreen(unsigned in
 TESForm* ConcreteFormFactory::CreateImpl_Script() {
     SKD_FN(140341880);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // 0x80-byte Script block from the MM heap; null means allocation failed
-        Script* scriptBlock = (Script*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, false);  // src: GUESS (medium)
+        Script* scriptBlock = (Script*)MemoryManager::Instance().Allocate(0x80, 0, false);  // src: GUESS (medium)
         if (scriptBlock)
             return (TESForm*)scriptBlock->Construct();
         return 0;
@@ -4440,9 +4284,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_Script(unsigned int flags
 // sub_1403875f0: allocate 0xA8-byte TESShout-family object via MM, run member ctors, set vtables and zero fields.
 TESForm* ConcreteFormFactory::CreateImpl_TESShout() {
     SKD_FN(1403875f0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* allocated = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8, 0, 0);  // src: GUESS (medium)
+    char* allocated = (char*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     ObjGuard guard(allocated);  // src: GUESS (low)
     if (!allocated)
         return (TESForm*)(allocated);  // src: GUESS (low)
@@ -4546,9 +4388,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSAssociationType(unsign
 TESForm* ConcreteFormFactory::CreateImpl_BGSBodyPartData() {
     SKD_FN(14038afa0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BGSBodyPartData* block = (BGSBodyPartData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte allocation
+        BGSBodyPartData* block = (BGSBodyPartData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) raw 0x88-byte allocation
         if (block)
             return block->Construct();
         return 0;
@@ -4589,9 +4429,7 @@ void** ConcreteFormFactory::Destruct_BGSBodyPartData() {
 TESForm* ConcreteFormFactory::CreateImpl_BGSDialogueBranch() {
     SKD_FN(14038c900);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BGSDialogueBranch* branch = (BGSDialogueBranch*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (high) (allocation result)
+        BGSDialogueBranch* branch = (BGSDialogueBranch*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (high) (allocation result)
         if (branch) {
             branch->TESForm::Construct();  // base constructor (src: GUESS (low))
             *(void**)branch = BGSDialogueBranch_vftable;  // vtable pointer
@@ -4637,9 +4475,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSEquipSlot(unsigned int
 // Allocates and constructs a 0x120-byte object (vtables, sub-objects, 3-element 0x28 array); returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSHeadPart() {
     SKD_FN(14038fcc0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSHeadPart* obj = (BGSHeadPart*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, 0);  // src: GUESS (medium)
+    BGSHeadPart* obj = (BGSHeadPart*)MemoryManager::Instance().Allocate(0x120, 0, 0);  // src: GUESS (medium)
     if (!obj)
         return obj;  // src: GUESS (low)
     obj->TESForm::Construct();  // src: GUESS (low)
@@ -4707,9 +4543,7 @@ void** ConcreteFormFactory::Destruct_BGSHeadPart() {
 // sub_140391350: MM-allocate 0x78-byte BGSIdleMarker-style object, construct bases/members, set vtables, return it or 0.
 TESForm* ConcreteFormFactory::CreateImpl_BGSIdleMarker() {
     SKD_FN(140391350);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BGSIdleMarker* idleMarker = (BGSIdleMarker*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
+    BGSIdleMarker* idleMarker = (BGSIdleMarker*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
     if (!idleMarker)
         return 0;
     idleMarker->TESBoundObject::Construct();  // src: GUESS (low)
@@ -4873,9 +4707,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSVoiceType(unsigned int
 TESForm* ConcreteFormFactory::CreateImpl_TESClass() {
     SKD_FN(1403b2510);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        TESClass* obj = (TESClass*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium) allocated object, 0x78 bytes
+        TESClass* obj = (TESClass*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) allocated object, 0x78 bytes
         if (!obj)
             return 0;
         obj->TESForm::Construct();  // src: GUESS (low)
@@ -4921,10 +4753,8 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESClass(unsigned int fla
 TESForm* ConcreteFormFactory::CreateImpl_TESEyes() {
     SKD_FN(1403b2cc0);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0x48-byte allocation from the MemoryManager; byte offsets used because sub-objects sit at fixed offsets
-        TESEyes* obj = (TESEyes*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+        TESEyes* obj = (TESEyes*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
         if (!obj)
             return 0;
         obj->TESForm::Construct();  // src: GUESS (low)
@@ -4963,9 +4793,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESEyes(unsigned int flag
 // sub_1403b3330: allocate and construct a 0x100-byte TESFaction object (vtable stores, field init).
 long long ConcreteFormFactory::CreateImpl_TESFaction() {
     SKD_FN(1403b3330);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    TESFaction* faction = (TESFaction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (medium) (allocated object)
+    TESFaction* faction = (TESFaction*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (medium) (allocated object)
     if (!faction)
         return 0;
     faction->TESForm::Construct();
@@ -5037,9 +4865,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESIdleForm(unsigned int 
 TESForm* ConcreteFormFactory::CreateImpl_TESNPC() {
     SKD_FN(1403bb570);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NPC* allocated = (NPC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x268, 0, false);  // src: GUESS (medium) (raw block from MemoryManager)
+        NPC* allocated = (NPC*)MemoryManager::Instance().Allocate(0x268, 0, false);  // src: GUESS (medium) (raw block from MemoryManager)
         if (allocated)
             return (TESForm*)(TESNPC_ctor(allocated));
         return 0;
@@ -5080,9 +4906,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESQuest() {
     SKD_FN(1403cdd40);
     try {
         // Init the memory manager once; state 2 means already initialised.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1403cdf70* allocation = (Struct_1403cdf70*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x268, 0, false);  // src: GUESS (medium)
+        Struct_1403cdf70* allocation = (Struct_1403cdf70*)MemoryManager::Instance().Allocate(0x268, 0, false);  // src: GUESS (medium)
         if (allocation)
             return (TESForm*)(TESQuest_ctor(allocation));
         return 0;
@@ -5128,9 +4952,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRace() {
     SKD_FN(1403e2e80);
     try {
         // init guard: state 2 means the MemoryManager is already initialised
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        Struct_1403e3050* block = (Struct_1403e3050*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4B8, 0, false);  // src: GUESS (medium) (raw 0x4B8-byte allocation from MM)
+        Struct_1403e3050* block = (Struct_1403e3050*)MemoryManager::Instance().Allocate(0x4B8, 0, false);  // src: GUESS (medium) (raw 0x4B8-byte allocation from MM)
         if (block)
             return (TESForm*)(TESRace_ctor(block));
         return 0;
@@ -5207,10 +5029,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESTopicInfo(unsigned int
 // sub_1404b8e30: MM-guarded 0x140-byte alloc + TESChildCell/NavMesh-style object init; returns obj or 0
 TESForm* ConcreteFormFactory::CreateImpl_NavMesh() {
     SKD_FN(1404b8e30);
-    // one-time init of the memory manager guard before allocating
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1404b8e30_obj* obj = (Struct_1404b8e30_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (medium) (object allocated from MM, 0x140 bytes)
+    Struct_1404b8e30_obj* obj = (Struct_1404b8e30_obj*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium) (object allocated from MM, 0x140 bytes)
     if (!obj)
         return 0;
     // base TESForm init on the new object

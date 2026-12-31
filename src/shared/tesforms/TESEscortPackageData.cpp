@@ -16,11 +16,8 @@ extern "C" void* RTDynamicCast_a97da(void* from, long vfdelta, void* fromType, v
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_1420f9430[];
 extern "C" char DAT_1420f9578[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" bool PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" char desc_1420f9430[];
 extern "C" char desc_1420f9578[];
@@ -55,9 +52,7 @@ unsigned long long TESEscortPackageData::Copy(TESForm* form /* src: GUESS (high)
             this->searchLocation = 0;
         }
         if (other->searchLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1404a09e0_mem* mem = (Opaque_1404a09e0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Opaque_1404a09e0_mem* mem = (Opaque_1404a09e0_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (mem)
                 newLocation = (PackageLocation*)PackageLocation_ctor_a3370((char*)mem);
             this->searchLocation = newLocation;
@@ -113,9 +108,7 @@ void TESEscortPackageData::LoadGame(void* buf__p /* src: GUESS (medium) */) {
         bhasLocation = 0;
         buf->LoadDataEndian(&bhasLocation, 1);
         if (bhasLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            PackageLocation* object = (PackageLocation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            PackageLocation* object = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             if (object)
                 object = (PackageLocation*)PackageLocation_ctor_a3370((char*)object);
             this->searchLocation = object;

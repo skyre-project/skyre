@@ -46,8 +46,6 @@ struct Entry;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420e0118[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
 extern "C" void* ExtraDataList_ctor(char* self);  // 140157420
@@ -66,7 +64,6 @@ extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" bool ItemChange_HasUniqueID(void* self);  // 140229260
 extern "C" void InventoryChanges_AddChangeItem(Changes* self, Entry* entry, bool deleteEntry);  // 14022cd20
 extern "C" void BSSimpleList_AddTail(long long* head, long long* val, long long (*cb)(long long, void*), void* arg);  // 140240a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
@@ -75,9 +72,7 @@ extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, v
 namespace {
 
 static __forceinline void* mm_alloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct TagScope {
@@ -188,9 +183,7 @@ namespace {
 
 struct MMObject {
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };

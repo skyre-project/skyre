@@ -55,9 +55,6 @@ struct Struct_1405fce10_srcShared {
 static_assert(sizeof(Struct_1405fce10_srcShared) == 0x10, "Struct_1405fce10_srcShared layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: GUESS (medium) */, __int64* listHead /* src: GUESS (medium) */) {
     __int64 ret;  // src: GUESS (medium)
@@ -69,10 +66,8 @@ extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: G
     __int64 objSaved;  // src: GUESS (medium)
 
     // one-time init of the global MemoryManager instance
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate the 0x18-byte node
-    ret = (__int64)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    ret = (__int64)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     node = (Struct_1405fce10_cur*)ret;
     if (ret) {
         // copy shared pointer into the new node, addref control block

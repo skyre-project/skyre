@@ -26,8 +26,6 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Copies the string at *strPtr into self+0x78, falling back to the default string when it is null.
 extern "C" void sub_1415c3930(Struct_1415c3930_self* self /* src: GUESS (medium) */, Struct_1415c3930_strPtr* strPtr /* src: GUESS (medium) */) {
@@ -37,9 +35,7 @@ extern "C" void sub_1415c3930(Struct_1415c3930_self* self /* src: GUESS (medium)
     char* heap = (char*)strPtr->heap;  // src: GUESS (medium)
     if (heap) {
         // Lazily initialise the allocator once before freeing the pointer.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heap, false);  // MemoryManager::Deallocate
+        MemoryManager::Instance().Deallocate(heap, false);  // MemoryManager::Deallocate
         strPtr->heap = nullptr;
     }
 }

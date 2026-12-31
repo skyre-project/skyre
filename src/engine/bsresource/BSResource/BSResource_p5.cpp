@@ -37,13 +37,10 @@ struct Stream {
     uint64_t pad[197];
 };
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331d7c0;
 extern "C" void* vtbl_1417eedc8;
 extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0
 extern "C" long long BSResource_WaitForStreamReady(void* a1, char a2);  // 14050a490
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiStream* NiStream_ctor(void* p);  // 140ee3980
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
@@ -174,8 +171,7 @@ struct TagScope_140ece070 {
 };
 struct NullStream {
     static void* operator new(size_t n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     void* vt;
@@ -229,9 +225,7 @@ void BSResource::LoadDistantObjectBlock(void* unusedArg /* src: GUESS (high) */,
     BSResource_WaitForStreamReady(&refs->node, 1);
 
     if (BSStream_Load((BSStream*)&guard.s, path, (NiBinaryStream*)pathHolder.data)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BGSDistantObjectBlock* rawMem = (BGSDistantObjectBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        BGSDistantObjectBlock* rawMem = (BGSDistantObjectBlock*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (rawMem)
             result = rawMem->Ctor((Opaque_140505220_terrainNode*)refs->owner, (NiStream*)&guard.s);  // src: GUESS (low)
         outTarget->block = result;
@@ -329,8 +323,7 @@ void BSResource::InitReadAheadArena() {
         ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->unk28 = 0;
         {
             TagScope_140edb770 ts(8);  // src: GUESS (medium) (alloc-tag scope guarding the arena allocation)
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            char* arenaBase = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4000000, 0x80, true);  // src: GUESS (medium) (block returned by MemoryManager aligned alloc)
+            char* arenaBase = (char*)MemoryManager::Instance().Allocate(0x4000000, 0x80, true);  // src: GUESS (medium) (block returned by MemoryManager aligned alloc)
             ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->arenaBegin = arenaBase;
             if (arenaBase) {
                 ((Struct_140edb770_DAT_14331c420*)g_BSResource_InitReadAheadArena_data)->cursor = arenaBase;

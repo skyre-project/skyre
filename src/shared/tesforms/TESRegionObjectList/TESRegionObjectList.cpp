@@ -30,11 +30,8 @@ struct Struct_140258d90_node {
 };
 static_assert(sizeof(Struct_140258d90_node) == 0x10, "Struct_140258d90_node layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" TESRegionObject* TESRegionObject_Copy(TESRegionObject* item, bool b, TESRegionObject* c);  // 140258110
 extern "C" char TESRegionObjectList_Add(void* self, void* item);  // 140258810
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14180a4a8[];
 extern "C" char vtbl_14180a4a8[];
 namespace {
@@ -255,9 +252,7 @@ TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto /
     if (!this)
         node = 0;
     if (!apCopyInto) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        result = (TESRegionObjectList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        result = (TESRegionObjectList*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         if (result) {
             char flag = this->ownsTESRegionObjectMemory;  // src: GUESS (medium)
             result->item = 0;
@@ -313,9 +308,7 @@ char TESRegionObjectList::Add(void* item /* src: GUESS (medium) */) {
     }
     if (slot->regionObject) {
         // allocate a new link node when the tail slot is already occupied
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        void** newNode = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+        void** newNode = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         if (newNode) {
             *newNode = item;
             newNode[1] = 0;

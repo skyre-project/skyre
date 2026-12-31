@@ -32,9 +32,6 @@ extern "C" void NiAccumulator_IsEqual();  // 140f1ed90
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char vtbl_141a501a8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a501a8[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
@@ -98,9 +95,7 @@ void* NiBackToFrontAccumulator::RegisterObjectArray(char* src__p /* src: GUESS (
         size_t offset = 0;  // src: GUESS (medium)
         do {
             void* item = *(void**)(offset + (char*)src->data);  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            node = (NiAlphaAccumulatorListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+            node = (NiAlphaAccumulatorListNode*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
             if (node)
                 node->prev = 0;
             else
@@ -215,9 +210,7 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateObject() {
     unsigned long long idx = g_tls_index;  // src: GUESS (low)
     Opaque_140f1eb40_tls* tls = (Opaque_140f1eb40_tls*)(*(char**)((char*)__readgsqword(0x58) + idx * 8) + 0x768);  // src: GUESS (low)
     TagScope tag((unsigned*)tls);  // src: GUESS (low)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBackToFrontAccumulator* obj = (NiBackToFrontAccumulator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    NiBackToFrontAccumulator* obj = (NiBackToFrontAccumulator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->NiAccumulator::Construct();  // src: GUESS (low)
         (*(void**)obj) = NiBackToFrontAccumulator_vftable;

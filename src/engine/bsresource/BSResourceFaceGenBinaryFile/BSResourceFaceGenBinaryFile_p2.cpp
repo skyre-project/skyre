@@ -33,7 +33,6 @@ extern "C" void __declspec(noreturn) _invalid_parameter_noinfo_noreturn(void);
 struct BSResourceNiBinaryStream;
 struct MemoryManager;
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
 extern "C" unsigned long long* std_string_ctor_0cbc0(void* self, void* other);  // 14010cbc0
 extern "C" void futSetLastError(int code, char** s);  // 14159f770
@@ -41,8 +40,6 @@ extern "C" __declspec(noreturn) void std_vector_Xlength_27990(void);
 extern "C" unsigned long long sub_14010d420(void* vec, unsigned long long n);
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct ByteVec {
     char* begin;
@@ -77,9 +74,7 @@ unsigned char BSResourceFaceGenBinaryFile::openForRead(unsigned long long* srcNa
             src = (const void*)srcName[0];
         std_string_assign_0d1b0(name, src, ((Struct_1415a0260*)srcName)->unk10);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1404271e0_mem* mem = (Opaque_1404271e0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) raw allocation
+    Opaque_1404271e0_mem* mem = (Opaque_1404271e0_mem*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) raw allocation
     long long* stream = nullptr;  // src: GUESS (medium) stream object stored at this+0x50
     if (mem)
         stream = (long long*)BSResourceNiBinaryStream_ctor_012f0((BSResourceNiBinaryStream*)mem, owner, 1, 0);

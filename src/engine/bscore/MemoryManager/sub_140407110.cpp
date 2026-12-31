@@ -66,9 +66,6 @@ static_assert(sizeof(Struct_140407110_entry) == 0x8, "Struct_140407110_entry lay
 }
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" char sub_140407110(Struct_140407110_keyFlagSet* keyFlagSet /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (high) */) {
     int formKey = 0;  // src: GUESS (medium)
@@ -109,25 +106,19 @@ LABEL_6:
         newCapacity = 2 * capacity;
         allocSize = _umul128(8, (unsigned long long)(long long)newCapacity, &mulHi);
         if (mulHi) allocSize = 0xFFFFFFFFFFFFFFFFULL;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newEntries = (Struct_140407110_newEntries_el*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);
+        newEntries = (Struct_140407110_newEntries_el*)MemoryManager::Instance().Allocate(allocSize, 0, 0);
         crt_memcpy_s_0c240(newEntries, (unsigned int)(8 * keyFlagSet->capacity), keyFlagSet->entries,
                            (unsigned int)(8 * keyFlagSet->capacity));
         keyFlagSet->capacity = newCapacity;
         oldEntries = (Opaque_140407110_entries*)keyFlagSet->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)oldEntries, 0);
+        MemoryManager::Instance().Deallocate((void*)oldEntries, 0);
         keyFlagSet->entries = newEntries;
     } else {
         newEntries = keyFlagSet->entries;
     }
     newEntries[keyFlagSet->count].formID = formKey;
     ((Struct_140407110_entry*)keyFlagSet->entries)[(int)(keyFlagSet->count)++].isActive = 1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
+    node = (int*)MemoryManager::Instance().Allocate(8, 0, 0);
     node[1] = 1;
     *node = formKey;
     listNode = (Struct_140407110_listNode*)((void*(__fastcall*)(void*))((const NiObject_vtbl*)keyFlagSet->nodeAllocator)->DeleteThis)(&keyFlagSet->nodeAllocator);  // class: GUESS (confidence: medium) (read, not recorded)

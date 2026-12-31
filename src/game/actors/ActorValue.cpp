@@ -16,8 +16,6 @@ struct Struct_140445550_slotTable_h {
     unsigned char actorValues[0x8];  // 08  src: GUESS (medium)
 };
 }
-namespace {
-}
 extern "C" int DAT_1431e7758;
 extern "C" int DAT_1431e775c;
 extern "C" char DAT_1431e7760;
@@ -30,10 +28,7 @@ struct Struct_140445550_defaults {
 };
 static_assert(sizeof(Struct_140445550_defaults) == 0x10, "Struct_140445550_defaults layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 
 // sub_140445370  name: ActorValue::FreeActorValues  // src: LE_MAP (?FreeActorValues@ActorValue@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140445370: release 0xA4 owned pointers at this+8 (virtual slot 0, delete=1), null them, then clear three globals.
@@ -64,9 +59,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
     // Slot already populated: nothing to create.
     if (((long long*)((Struct_140445550_slotTable_h*)slotTable)->actorValues)[slotIdx])
         return nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ActorValueInfo* rawMem = (ActorValueInfo*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (medium)
+    ActorValueInfo* rawMem = (ActorValueInfo*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium)
     ActorValueInfo* rec;  // src: GUESS (medium)
     if (rawMem)
         rec = (ActorValueInfo*)rawMem->Construct(slot, (const char*)actorValueName);
@@ -94,10 +87,8 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
         }
     }
     if (kind == 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // Three floats: 1.0, 1.0, 20.0 as default values.
-        Struct_140445550_defaults* defaults = (Struct_140445550_defaults*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+        Struct_140445550_defaults* defaults = (Struct_140445550_defaults*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         if (defaults) {
             defaults->useMult = 0x3F800000;
             defaults->improveMult = 0x3F800000;

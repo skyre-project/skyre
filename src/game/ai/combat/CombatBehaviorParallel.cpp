@@ -14,8 +14,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141957630[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
@@ -27,7 +25,6 @@ struct Struct_1408a6080_node {
 static_assert(sizeof(Struct_1408a6080_node) == 0x8, "Struct_1408a6080_node layout");
 }
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (high) */);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 struct CombatBehaviorThread;
 namespace {
 struct Struct_140870250_combatData;
@@ -104,9 +101,7 @@ long long CombatBehaviorParallel::Destruct_1408701a0() {
 CombatBehaviorTreeNodeObject* CombatBehaviorParallel::Create() {
     SKD_FN(1408a6080);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (!node)
             return nullptr;
         ((Struct_1408a6080_node*)node)->unk00 = 0;

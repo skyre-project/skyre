@@ -138,8 +138,6 @@ extern "C" void IAnimationStreamRead_dtor(void** a);  // 1407d92c0
 extern "C" char DAT_1417f63c0[];
 extern "C" char DAT_141829910[];
 extern "C" float DAT_1417e2820;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* GetGlobal_f4ff0();  // 1401f4ff0
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" void BSSoundHandle_SetObjectToFollow(int* p, void* q);  // 140cc9bb0
@@ -372,9 +370,7 @@ void SummonPlacementEffect::FinishLoadGame(BGSLoadGameBuffer* buf) {
         BGSLoadGameBuffer_dtor((void**)head);
     }
     Opaque_1405e4c60_loadedData* loadedData = (Opaque_1405e4c60_loadedData*)*subBufSlot;  // src: GUESS (medium) pointer previously held in the slot
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(loadedData, false);
+    MemoryManager::Instance().Deallocate(loadedData, false);
     *subBufSlot = 0;
 }
 

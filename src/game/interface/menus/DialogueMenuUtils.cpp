@@ -41,11 +41,8 @@ extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_
 struct IUIMessageData;
 struct MemoryManager;
 extern "C" unsigned int GetSetting_bDialogueSubtitles_Interface(void*);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1421a05b0;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
@@ -71,9 +68,7 @@ unsigned long long DialogueMenuUtils::ShowDialogueText(DialogueSoundQueueNode* n
     unsigned long long ready = GetSetting_bDialogueSubtitles_Interface(SubtitleManager_pInstance);  // src: GUESS (low)
     if ((unsigned char)ready) {
         Struct_14098e280_record* record = (Struct_14098e280_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14098e280_entry* entry = (Struct_14098e280_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+        Struct_14098e280_entry* entry = (Struct_14098e280_entry*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         if (entry) {
             entry->string = 0;
             entry->stringLength = 0;

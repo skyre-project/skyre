@@ -72,13 +72,10 @@ struct Struct_140f7d930_map {
 static_assert(sizeof(Struct_140f7d930_map) == 0x28, "Struct_140f7d930_map layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a59870[];
 extern "C" char DAT_141a59770[];
 struct MemoryManager;
 extern "C" char DAT_141a59830[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* crt_memset(void* dst, int val, unsigned long long n);
 // 1415a97f8
 namespace {
@@ -251,9 +248,7 @@ NiKeyframeManager* NiKeyframeManager::Construct_140f7d930() {
     SKD_FN(140f7d930);
     try {
         TagScope scope(0x3f);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium)
+        NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium)
         if (obj) {
             obj->Construct();  // src: GUESS (low)
             *(void**)obj = NiKeyframeManager_vftable;
@@ -281,9 +276,7 @@ NiKeyframeManager* NiKeyframeManager::Construct_140f7dc40() {
     SKD_FN(140f7dc40);
     try {
         TagScope_140f7dc40 scope(0x3f);  // src: GUESS (medium) RAII restore of the alloc tag
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium) allocated 0x70-byte object
+        NiKeyframeManager* obj = (NiKeyframeManager*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium) allocated 0x70-byte object
         if (obj) {
             obj->Construct();  // src: GUESS (low)
             *(void**)obj = NiKeyframeManager_vftable;

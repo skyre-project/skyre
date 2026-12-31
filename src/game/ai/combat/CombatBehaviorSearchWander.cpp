@@ -64,14 +64,11 @@ static_assert(sizeof(Struct_1408c7430_ctrl) == 0xD8, "Struct_1408c7430_ctrl layo
 }
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_141964b18[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
 extern "C" void* CombatSearchLockData_delete(void* self, char releaseFlag);  // 1408cbf60
 extern "C" long long CombatPath_Create_cdfe0(Actor* self, int* srcSnap, void* srcBytes, void* a4, unsigned int a5);  // 1408cdfe0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSPathingLOSMap_dtor(char* self);  // 141202c70
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 // 1415a743c
@@ -146,10 +143,7 @@ struct LockData {
     char pad[0x48 - 0x10];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         operator_delete_sized(p, 0x48);

@@ -26,8 +26,6 @@ static_assert(sizeof(Struct_14019b2d0_table) == 0x10, "Struct_14019b2d0_table la
 
 extern "C" void PrunePendingNodeList(long long* self);  // 14019eaa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" BOOL sub_14019b2d0(Struct_14019b2d0_table* table /* src: GUESS (medium) */) {
     unsigned i;  // src: GUESS (high)
@@ -43,8 +41,6 @@ extern "C" BOOL sub_14019b2d0(Struct_14019b2d0_table* table /* src: GUESS (mediu
     }
     entryArray = (long long)table->entryArray;
     // Once-guard: the MM teardown init runs unless the flag is already 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate((void*)entryArray, false);
+    MemoryManager::Instance().Deallocate((void*)entryArray, false);
     return TlsFree(table->tlsIndex);
 }

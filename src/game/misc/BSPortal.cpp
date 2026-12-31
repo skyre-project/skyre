@@ -9,13 +9,10 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141800560[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 // sub_140213b70  name: BSPortal::~BSPortal  // src: COMMONLIB (vtable slot 0x0: ~BSPortal() override)
 // Scalar deleting dtor: releases refcounted member at +0x128, resets vtable, frees 0x130-byte object if flag bit0 set.
@@ -37,9 +34,7 @@ BSPortal* BSPortal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 NiObject* BSPortal::CreateClone(void* cloning) {
     SKD_FN(140fe9f00);
     BSPortal* clone;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSPortal* alloc = (BSPortal*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium)
+    BSPortal* alloc = (BSPortal*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
     clone = alloc;
     if (alloc) {
         alloc->Construct_140fe8510();

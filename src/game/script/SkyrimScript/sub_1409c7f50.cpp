@@ -77,7 +77,6 @@ static_assert(sizeof(Struct_1409c7f50_createdRaw) == 0x10, "Struct_1409c7f50_cre
 #include "global_names.h"  // global names
 #include "types/BSScript__IVirtualMachine.h"
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -87,8 +86,6 @@ extern "C" void BSTHashMap_SetAt_caa60(char* a, int* b, volatile long** c, volat
 extern "C" void ScriptEventQueue_PushEntry(char* a, void* b);  // 1409cb240
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 struct Lk {
@@ -141,10 +138,8 @@ extern "C" unsigned int sub_1409c7f50(SkyrimScript__QuestCallbackMgr* self /* sr
         lockState = -1;
         if (sub_1409cb5e0((char*)self->unk28, &key, (volatile long**)&slot) && slot)
             goto LABEL_20;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager allocation of the 0x20-byte entry
-        createdRaw = (Struct_1409c7f50_createdRaw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        createdRaw = (Struct_1409c7f50_createdRaw*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         created = (Struct_1409c7f50_created*)&createdRaw->refCount;
         entry = &createdRaw->refCount;
         if (createdRaw) {

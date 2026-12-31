@@ -94,8 +94,6 @@ static_assert(sizeof(Struct_140cd03e0_itemRef) == 0x80, "Struct_140cd03e0_itemRe
 // BSGameSound in sub_140cd03e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_143273938;
 extern "C" int DAT_143273924;
 extern "C" volatile unsigned DAT_143273958;
@@ -105,7 +103,6 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char vtbl_141a20480[];
 extern "C" char DAT_141a20498[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long* GetGlobal_d62a0();  // 140cd62a0
 extern "C" void* BSAudioManager_GetSingleton_d3540();  // 140cd3540
 extern "C" char* BSTHashMap_Lookup_d3230(void* tbl, void* key);  // 140cd3230
@@ -144,9 +141,7 @@ struct LockGuard {
 };
 
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 typedef void* (*VFn0)(void*);
@@ -519,9 +514,7 @@ void BSAudioManager::AddToCache(BSXAudio2GameSound* sound /* src: GUESS (medium)
                 node->prev = nullptr;
                 node->next = nullptr;
 
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(node, false);  // MemoryManager::Deallocate
+                MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
 
                 if ((oldItem->soundType & 0x200) != 0 || oldItem->tickCount != 0) {
                     BSSimpleList_PushFront((void***)&this->audioCache, (void**)&oldItemLocal);

@@ -38,8 +38,7 @@ struct BSStr {
     }
     __forceinline ~BSStr() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+            MemoryManager::Instance().Deallocate(p, 0);
         }
     }
 };

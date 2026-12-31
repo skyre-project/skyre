@@ -30,11 +30,8 @@ extern "C" void Actor_GetLevel(Actor* a);
 extern "C" bool Actor_IsAttacking_cb940(Actor* p);
 extern "C" bool ActiveEffectFactory_CheckTargetLevelMagnitude(int a1, MagicTargetRefHandle* a2);
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_1418f6ef0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -125,9 +122,7 @@ DisarmEffect* DisarmEffect::Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src
     ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) per-thread base
     volatile unsigned* tag = &base->memContext;  // src: GUESS (medium) TLS tag slot
     TagScope ts(tag, 0x5F);  // src: GUESS (medium) RAII restore of tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    StaggerEffect* effect = (StaggerEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (medium) allocated DisarmEffect
+    StaggerEffect* effect = (StaggerEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium) allocated DisarmEffect
     if (effect) {
         effect->Construct(ctorArg1, ctorArg2, (long long)ctorArg3);  // src: GUESS (low)
         *(char**)effect = DisarmEffect_vftable;

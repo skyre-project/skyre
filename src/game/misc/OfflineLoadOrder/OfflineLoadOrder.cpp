@@ -130,7 +130,6 @@ namespace {
 struct Func_1415e0610;
 }
 extern "C" ControlBlock_1415e0610* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock_1415e0610* cb, int* key, Func_1415e0610* src, int* prio);  // 14012af60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void sub_1415e0370(char* self, int a2, char* a3, int a4);
@@ -142,14 +141,9 @@ extern "C" char vtbl_141b58ea0[];
 extern "C" char vtbl_141b59e38[];
 extern "C" __m128 DAT_141b5c180;
 extern "C" char DAT_1420db890[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 __forceinline void* mm_alloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Widget90 {

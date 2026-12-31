@@ -13,12 +13,9 @@ struct Opaque_1411b2650_handle;
 struct BGSMoviePlayer;
 struct MemoryManager;
 extern "C" __declspec(dllimport) int BinkPause(void* h, int pause);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_1411b2460(void* a);
 extern "C" unsigned char sub_1411b1be0(void* self, __int64 a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7, char hookPre, char hookPost);
 extern "C" void MoviePlayer_Stop(BGSMoviePlayer* self);  // 1411b3e80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -49,9 +46,7 @@ bool BGSMoviePlayer::PlayMovie(__int64 movieName /* src: GUESS (low) */, unsigne
             this->threadLoadedMovie = 0;
             this->useThreadLoadedMovie = 0;
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* allocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+            void* allocated = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
             void* newHandle = allocated;  // src: GUESS (low)
             if (allocated)
                 sub_1411b2460(allocated);

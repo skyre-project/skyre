@@ -33,15 +33,12 @@ struct Struct_140a32e90_functor {
 static_assert(sizeof(Struct_140a32e90_functor) == 0x30, "Struct_140a32e90_functor layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14219e55c;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char DAT_1419a2ec0[];
 
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool SkyrimVM_QueueRenderSafeCall(void* f, void** arg);  // 1409dad40
 
 namespace {
@@ -62,9 +59,7 @@ extern "C" unsigned int sub_140a32e90(BSScript__Internal__VirtualMachine* self /
     RefGuard g;  // src: GUESS (low) (scope guard releasing the functor on exit)
     int outA;  // src: GUESS (low)
     int outB;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a32e90_functor* functor = (Struct_140a32e90_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (allocated 0x30-byte object)
+    Struct_140a32e90_functor* functor = (Struct_140a32e90_functor*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (allocated 0x30-byte object)
     g.spill = (char*)functor;
     if (functor) {
         int cfg = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) (global config value copied into functor)

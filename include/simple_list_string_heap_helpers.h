@@ -1,5 +1,6 @@
 // simple_list_string_heap_helpers.h — small shared helpers for the h2 reconstructions (no game code).
 #pragma once
+#include "types/MemoryManager.h"
 #include <string.h>
 
 typedef unsigned long long u64;
@@ -86,17 +87,12 @@ struct SimpleList
 };
 
 // ---- engine heap (MemoryManager singleton @0x14369a810, init-state @0x14369ac98) ----
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
-extern "C" void  MemoryManager_OneTimeInit(void* mm, int* state);  // 140cde810: one-time init
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void* mm, u64 size, u32 align, bool aligned);  // 140cde250
 extern "C" void  MemoryManager_Deallocate_de6a0(void* mm, void* p, bool aligned);  // 140cde6a0
 
 inline void* GetMM()
 {
-    if (DAT_14369ac98 != 2)
-        MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
-    return &DAT_14369a810;
+    return &MemoryManager::Instance();
 }
 inline void* MemAlloc(u64 size) { return MemoryManager_Allocate_size_align_aligned(GetMM(), size, 0, false); }
 

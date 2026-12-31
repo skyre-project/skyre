@@ -9,9 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_14158deb0(BSSubIndexLandTriShape* self /* src: GUESS (high) */, BSSubIndexLandTriShape* dst /* src: GUESS (high) */, NiCloningProcess* extra /* src: GUESS (low) */) {
     unsigned int count = 0;  // src: GUESS (medium) (loop index and return value)
@@ -24,9 +21,7 @@ extern "C" long long sub_14158deb0(BSSubIndexLandTriShape* self /* src: GUESS (h
     if (self->segmentIds) {
         lo = _umul128(4ULL, self->numSegments, &hi);
         size = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        dst->segmentIds = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        dst->segmentIds = MemoryManager::Instance().Allocate(size, 0, 0);
         for (count = 0; count < self->numSegments;) {
             i = count;
             count = count + 1;

@@ -33,14 +33,11 @@ extern "C" void SetThreadName_aed40(unsigned int tid, void* name);  // 140eaed40
 extern "C" char DAT_141abb3c8[];
 #include <stdint.h>
 extern "C" bool Movie_LoadBink(void* self, const char* s, bool one, unsigned char flag, bool zero);  // 1411b1f30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_1411b2460(char* a);
 struct BGSMoviePlayer;
 extern "C" __int64 Movie_OpenBink(void* self, const char* filename, char suppressError, char useStat, char forceBuffer);  // 1411b1dc0
 extern "C" void MoviePlayer_Stop(BGSMoviePlayer* self);  // 1411b3e80
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     int* slot;
@@ -169,9 +166,7 @@ unsigned char MoviePlayer::Open(const char* movieName /* src: GUESS (low) */, bo
     SKD_FN(1411b3a50);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope g /* src: GUESS (low) */ ((int*)&tls->memContext, 0x49);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1411b3a50_allocated* allocated /* src: GUESS (medium) */ = (Opaque_1411b3a50_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    Opaque_1411b3a50_allocated* allocated /* src: GUESS (medium) */ = (Opaque_1411b3a50_allocated*)MemoryManager::Instance().Allocate(0x30, 0, 0);
     Opaque_1411b3a50_allocated* obj /* src: GUESS (medium) */ = allocated;
     if (allocated)
         sub_1411b2460((char*)obj);
@@ -203,9 +198,7 @@ bool MoviePlayer::PlayBackground(const char* path /* src: GUESS (low) */, bool f
         this->threadLoadedMovie = 0;
         this->useThreadLoadedMovie = false;
     } else {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        node = (MoviePlaybackEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        node = (MoviePlaybackEntry*)MemoryManager::Instance().Allocate(0x30, 0, 0);
         if (node)
             sub_1411b2460((char*)node);
         else

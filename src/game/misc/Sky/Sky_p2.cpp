@@ -285,9 +285,7 @@ inline void release_ref(void* r /* src: GUESS (high) */) {
 }
 
 inline void* heap_alloc_moon() {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);
+    return MemoryManager::Instance().Allocate(0xd8, 0, false);
 }
 
 // Loads the texture described by the entry at `entry` (vtable slot 6 name + path), stores the result
@@ -484,10 +482,7 @@ struct SkySubObj {
     char pad[0xD8 - 0x10];
 
     static void* operator new(size_t size /* src: GUESS (medium) */) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -809,9 +804,7 @@ void Sky::HandleClimateChange() {
                 flagNode->flags &= ~0x20u;
         }
         if (nameStr.data) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(nameStr.data, false);
+            MemoryManager::Instance().Deallocate(nameStr.data, false);
         }
     }
 
@@ -1412,9 +1405,7 @@ void Sky::ReloadAllTextures() {
         }
         release_ref_1404173f0(out1);
         if (s.data) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(s.data, false);
+            MemoryManager::Instance().Deallocate(s.data, false);
         }
     }
 
@@ -1464,8 +1455,7 @@ void Sky::ActivateWeatherSounds(TESWeather* ownerAddr /* src: GUESS (low) */) {
                 }
             }
             if (!found) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                Struct_1404178d0_alloc* alloc = (Struct_1404178d0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+                Struct_1404178d0_alloc* alloc = (Struct_1404178d0_alloc*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
                 Struct_1404178d0_alloc* newRec = alloc;  // src: GUESS (medium)
                 if (alloc) {
                     alloc->isAssumedValid = key.flag;
@@ -1481,8 +1471,7 @@ void Sky::ActivateWeatherSounds(TESWeather* ownerAddr /* src: GUESS (low) */) {
                 SkySoundRecordNode* listHead = (SkySoundRecordNode*)this->skySoundList;  // src: GUESS (medium)
                 if (newRec) {
                     if (listHead->sound) {
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        SkySoundRecordNode* newNode = (SkySoundRecordNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                        SkySoundRecordNode* newNode = (SkySoundRecordNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                         SkySoundRecordNode* link;  // src: GUESS (low)
                         if (newNode) {
                             newNode->sound = listHead->sound;
@@ -2038,9 +2027,7 @@ void Sky::Shutdown() {
     SKD_FN(1404199a0);
     Guard g;  // src: GUESS (low) scope guard object with no state
     Opaque_140410900_newCopy* savedGlobal = (Opaque_140410900_newCopy*)Sky_PerformWeatherStateOp_holdBuffer;  // src: GUESS (medium) global handed to the deallocator
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(savedGlobal, 0);
+    MemoryManager::Instance().Deallocate(savedGlobal, 0);
     Sky_PerformWeatherStateOp_holdBuffer = 0;
     Sky_PerformWeatherStateOp_uibufferSize = 0;
     for (unsigned int i = 0; i < this->storedCloudTextures.size; ++i) {  // src: GUESS (high) loop index

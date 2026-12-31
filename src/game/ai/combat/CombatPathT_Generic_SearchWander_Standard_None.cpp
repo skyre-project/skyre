@@ -123,10 +123,7 @@ static_assert(sizeof(Struct_1408cca50_src) == 0x150, "Struct_1408cca50_src layou
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
 extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 struct Struct_14089b3c0;
@@ -287,9 +284,7 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
     SKD_FN(1408cc910);
     Struct_1408cc910_newRequest* newRequest;  // src: GUESS (medium)
     char* oldRequest;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    newRequest = (Struct_1408cc910_newRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);
+    newRequest = (Struct_1408cc910_newRequest*)MemoryManager::Instance().Allocate(0x158, 0, 0);
     if (newRequest) {
         CombatPathingRequest_ctor_e4d90((void**)newRequest);
         newRequest->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
@@ -332,9 +327,7 @@ void* CombatPathT_Generic_SearchWander_Standard_None::CloneRequest_1408cca50() {
     char* oldValue;  // src: GUESS (medium)
 
     // Lazily initialise the memory manager singleton before allocating.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    clone = (Struct_1408cca50_clone*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);  // src: GUESS (low)
+    clone = (Struct_1408cca50_clone*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (low)
     if (clone) {
         src = (Struct_1408cca50_src*)this->request;
         CombatPathingRequest_ctor_87c50(clone, src);  // src: GUESS (low)

@@ -57,9 +57,6 @@ struct Struct_140995be0_slot {
 static_assert(sizeof(Struct_140995be0_slot) == 0x8, "Struct_140995be0_slot layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 namespace {
 struct ListGuard {
@@ -85,9 +82,7 @@ extern "C" void sub_140995be0(Struct_140995be0_slot* slot /* src: GUESS (medium)
                     if (((prevRefCount - 1) & 0x3ff) == 0)
                         refBlock->DeleteThis();
                 }
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) global heap
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) global heap
                 heap->Deallocate((unsigned long long)entry);
                 entry = (Struct_140995be0_entry*)nextEntry;
                 head = (Struct_140995be0_head_2*)slot->leftover;
@@ -97,9 +92,7 @@ extern "C" void sub_140995be0(Struct_140995be0_slot* slot /* src: GUESS (medium)
         *(char**)slot->leftover = (char*)slot->leftover;
         Struct_140995be0_head* leftover = slot->leftover;  // src: GUESS (medium) head still allocated
         if (leftover) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) global heap
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) global heap
             heap->Deallocate((unsigned long long)leftover);
             slot->leftover = nullptr;
         }

@@ -83,12 +83,9 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char DAT_1436991b8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSTArray_NiPointer_NiAVObject_Add(long long* self, long long p);  // 140222820
 extern "C" void BSTArray_NiPointer_PushBack_5fba0(long long* arr, long long val);  // 14065fba0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" NiCamera* NiCamera_ctor(char* self);  // 140eef9a0
 extern "C" void** BSPortalGraphEntry_ctor(void** self);  // 140fd92c0
@@ -110,9 +107,7 @@ extern "C" void sub_141586c90(BSParabolicCullingProcess* self, char* a, float ra
 namespace {
 
 __forceinline void* MMAlloc(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct TagScope {

@@ -201,7 +201,6 @@ static_assert(sizeof(Struct_1409ac6d0_pendingObj) == 0x20, "Struct_1409ac6d0_pen
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void sub_14095f710(char* a, float b, float c);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -211,8 +210,6 @@ extern "C" int DAT_1420bc678;
 extern "C" int DAT_1420bc67c;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" char* DAT_1421a05c0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1420ae738;
 extern "C" void* DAT_1420abc78;
 extern "C" void sub_1409ad290();
@@ -367,9 +364,7 @@ void JournalMenu::CloseMenu() {
             ++*(int*)&slotPool->slotCount;
         } else {
             // Pool is full: fall back to a fresh allocation via MemoryManager
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-            Struct_1409ac6d0_pendingObj* allocSlot = (Struct_1409ac6d0_pendingObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)  // MemoryManager::GetThreadScrapHeap
+            Struct_1409ac6d0_pendingObj* allocSlot = (Struct_1409ac6d0_pendingObj*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)  // MemoryManager::GetThreadScrapHeap
             if (allocSlot) {
                 Opaque_1409ac6d0_initArg* initArg = (Opaque_1409ac6d0_initArg*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
                 BSFixedString_ctor_b1040((void**)allocSlot, (void* const*)initArg);

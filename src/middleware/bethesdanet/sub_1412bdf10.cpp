@@ -61,12 +61,9 @@ static_assert(sizeof(Struct_1412bdf10_v8) == 0x60, "Struct_1412bdf10_v8 layout")
 }
 // sub_1412bdf10: builds the Authored-content record for each entry in a BNet user-content list and returns the last stored slot value.
 struct IAllocatorFunctor;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* mm, void* a, void* b, void* c, void* d);  // 1412c1750
 extern "C" void* BSPlatform_StartPagedAuthoredQuery(void* a, void* b);  // 14132b1a0
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ade730[];
 extern "C" char DAT_141ade9b0[];
 extern "C" char DAT_1417e16e8[];
@@ -106,9 +103,7 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
         allocSlots[0] = buffer;
         queryKind = "Authored";
         *(int*)&functionRef = 1;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
+        void* memory = MemoryManager::Instance().Allocate(0xB0, 0, 0);
         allocSlots[2] = memory;
         if (memory)
             refCountObj = (Struct_1412bdf10_v7*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(memory, buffer, &functionRef, &queryFlag, &queryKind);

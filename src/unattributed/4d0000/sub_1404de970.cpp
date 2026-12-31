@@ -38,8 +38,6 @@ static_assert(sizeof(Struct_1404de970_self) == 0x28, "Struct_1404de970_self layo
 }
 // sub_1404de970: release per-entry refcounted slots (0x18 stride) in self->[0x20], then free the array and zero the header.
 extern "C" void EmptyFunction_df900();  // 1404df900
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1404de970(Struct_1404de970_self* self /* src: GUESS (medium) */) {
     Struct_1404de970_entries* entries = (Struct_1404de970_entries*)self->entries;  // src: GUESS (medium) array of 0x18-byte entries
@@ -62,9 +60,7 @@ extern "C" void sub_1404de970(Struct_1404de970_self* self /* src: GUESS (medium)
             } while (count);
             entries = (Struct_1404de970_entries*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
         self->good = 0;

@@ -25,10 +25,7 @@ struct Rect16 {
     int x0, y0, x1, y1;
 };
 
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void UIContainer_SetContent(UI_Button3* self, void* content);  // 1415f1cd0
 
 extern "C" UI_Button3* sub_141606e00(long long parent /* src: GUESS (low) */,
@@ -38,9 +35,7 @@ extern "C" UI_Button3* sub_141606e00(long long parent /* src: GUESS (low) */,
     UI_Button3* container;  // src: GUESS (medium)
     __m128i tmp;  // src: GUESS (medium)
     // one-time init of the memory manager guard
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    UI_Button3* rawMem = (UI_Button3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8, 0, 0);  // src: GUESS (medium)
+    UI_Button3* rawMem = (UI_Button3*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     if (rawMem) {
         tmp = _mm_setzero_si128();
         container = rawMem->Construct((void*)parent, 0, &tmp);  // src: GUESS (low)

@@ -19,9 +19,6 @@ struct Struct_140ce3ca0_self {
 static_assert(sizeof(Struct_140ce3ca0_self) == 0x40, "Struct_140ce3ca0_self layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140ce3ca0(Struct_140ce3ca0_self* self /* src: GUESS (high) */) {
     if (self->fillBuffer == nullptr) {
@@ -29,10 +26,8 @@ extern "C" void sub_140ce3ca0(Struct_140ce3ca0_self* self /* src: GUESS (high) *
         u64 hi;  // src: GUESS (high) high half of 64x32 product
         unsigned long long lo = _umul128(4, count, &hi);
         u64 allocSize = hi ? ~0ull : lo;  // src: GUESS (medium) byte size, saturated on overflow
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::GetThreadScrapHeap: allocates the buffer (align 0, not aligned)
-        unsigned* fillBuf = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+        unsigned* fillBuf = (unsigned*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
         unsigned long long filled = 0;  // src: GUESS (medium) elements already written by unrolled loops
         self->fillBuffer = fillBuf;
         unsigned* cursor = fillBuf;  // src: GUESS (medium) write pointer

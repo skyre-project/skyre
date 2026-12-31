@@ -24,8 +24,6 @@ struct Struct_14020af60_self {
 static_assert(sizeof(Struct_14020af60_self) == 0x28, "Struct_14020af60_self layout");
 }
 extern "C" void EmptyFunction_0c300();  // 14020c300
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14020af60(Struct_14020af60_self* self /* src: GUESS (medium) */) {
     try {
@@ -45,9 +43,7 @@ extern "C" void sub_14020af60(Struct_14020af60_self* self /* src: GUESS (medium)
                 entries = (Struct_14020af60_entries*)self->entries;
             }
             // Lazily initialise the allocator guard before freeing the array.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(long long*)&self->count = 0;
             self->entries = 0;
             self->unk0C = 0;

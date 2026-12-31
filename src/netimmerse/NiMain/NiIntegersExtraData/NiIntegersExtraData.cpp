@@ -21,9 +21,6 @@ extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a4dc10[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
@@ -171,9 +168,7 @@ bool NiIntegersExtraData::IsEqual(NiObject* object) {
 NiIntegersExtraData* NiIntegersExtraData::CreateObject_140f12770() {
     SKD_FN(140f12770);
     TagScope tag(0x3e);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiIntegersExtraData* obj = (NiIntegersExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    NiIntegersExtraData* obj = (NiIntegersExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();  // src: GUESS (low)
         (*(const NiIntegersExtraData_vtbl**)(obj)) = (const NiIntegersExtraData_vtbl*)NiIntegersExtraData_vftable;  // class vtable

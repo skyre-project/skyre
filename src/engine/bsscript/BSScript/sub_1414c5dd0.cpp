@@ -18,8 +18,6 @@ static_assert(sizeof(Struct_1414c5dd0_bucket) == 0x18, "Struct_1414c5dd0_bucket 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0: CRC32Calculator::SizeOf64
 extern "C" void BSScript_Array_dtor(void* p);  // 14149bce0
 extern "C" void BSTScatterTable_Resize_cc4e0(void* self);  // 1414cc4e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // Hash-map find-or-insert of a key -> refcounted value (a3), with node swap/erase on collision.
 extern "C" char sub_1414c5dd0(clib::BSTScatterTableBody* self /* src: GUESS (high) */, unsigned long long* key /* src: GUESS (high) */, volatile int** value /* src: GUESS (high) */) {
@@ -49,9 +47,7 @@ restart:
                     // Last reference dropped: release the old object through the pool.
                     if (oldRef && !_InterlockedDecrement((volatile long*)oldRef)) {
                         BSScript_Array_dtor((void*)oldRef);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate((void*)oldRef, 0);
+                        MemoryManager::Instance().Deallocate((void*)oldRef, 0);
                     }
                 }
                 return 1;

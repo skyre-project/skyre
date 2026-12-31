@@ -14,11 +14,8 @@ struct Struct_1403e8410_slotPtr {
 static_assert(sizeof(Struct_1403e8410_slotPtr) == 0x4B0, "Struct_1403e8410_slotPtr layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* TESRace_FaceRelatedData_ctor(void* p);  // 1403eafe0
 
 // Lazily allocate per-slot bitmap block at +0x4A8, then set/clear one bit.
@@ -27,9 +24,7 @@ extern "C" long long sub_1403e8410(char* base /* src: GUESS (low) */, int slot /
     Struct_1403e8410_slotPtr* slotPtr = (Struct_1403e8410_slotPtr*)(base + (long long)slot * 8);  // src: GUESS (medium)
     char* bitmap = (char*)slotPtr->bitmap;  // src: GUESS (medium)
     if (!bitmap) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1403e8410_block* block = (Opaque_1403e8410_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, 0);  // src: GUESS (medium)
+        Opaque_1403e8410_block* block = (Opaque_1403e8410_block*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
         if (block)
             bitmap = (char*)TESRace_FaceRelatedData_ctor(block);
         else

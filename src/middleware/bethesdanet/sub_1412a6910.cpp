@@ -69,8 +69,6 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char desc_14217baf8[];
 extern "C" char desc_1421811c0[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1412a6910(char** owner /* src: GUESS (medium) */, char* operationId /* src: GUESS (medium) */, char** answer /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* response /* src: GUESS (medium) */) {
     EhGuard eh;
@@ -112,9 +110,7 @@ extern "C" void sub_1412a6910(char** owner /* src: GUESS (medium) */, char* oper
 
                 void* p = tmp.p38;
                 if (p) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+                    MemoryManager::Instance().Deallocate(p, false);
                 }
                 FreeBlockAndNull(&tmp.s3);
                 FreeBlockAndNull(&tmp.s2);

@@ -18,21 +18,16 @@ struct Struct_140f3e4c0_record {
 static_assert(sizeof(Struct_140f3e4c0_record) == 0x18, "Struct_140f3e4c0_record layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_14331c458[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* NiSphereBV_ctor(char* a, float b, char* c);  // 140f3bec0
 
 extern "C" char* sub_140f3e4c0(float value /* src: GUESS (medium) */, unsigned int* src /* src: GUESS (medium) */) {
     // Lazy-init the pool on first use (state 2 means already initialised).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140f3e4c0_alloc* alloc = (Opaque_140f3e4c0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Opaque_140f3e4c0_alloc* alloc = (Opaque_140f3e4c0_alloc*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     Struct_140f3e4c0_record* record;  // src: GUESS (medium)
     if (alloc) {
         record = (Struct_140f3e4c0_record*)NiSphereBV_ctor((char*)alloc, 1.0f, NiPoint3_ZERO);  // src: GUESS (low)

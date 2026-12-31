@@ -6,9 +6,7 @@
 
 extern "C" char DAT_141a83ef0[];  // vtables: retail stores their ADDRESS (lea)
 extern "C" char DAT_1417fffb8[];
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_14369a810[];
 extern "C" long DAT_14331c620;
 
 namespace {
@@ -34,20 +32,16 @@ extern "C" void** sub_141085d70(Obj* self) {
         TagScope g((unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x35);
         self->vt = (void**)hkPackedNiTriStripsData_vftable;
         if (self->f20) {
-            if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self->f20, false);
+            MemoryManager::Instance().Deallocate(self->f20, false);
         }
         if (self->f28) {
-            if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self->f28, false);
+            MemoryManager::Instance().Deallocate(self->f28, false);
         }
         if (self->f38) {
-            if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self->f38, false);
+            MemoryManager::Instance().Deallocate(self->f38, false);
         }
         if (self->f30) {
-            if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self->f30, false);
+            MemoryManager::Instance().Deallocate(self->f30, false);
         }
     }
     self->vt = (void**)NiRefObject_vftable;

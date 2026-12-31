@@ -218,8 +218,6 @@ extern "C" char DAT_141a89bf0[];
 extern "C" char DAT_141a89c98[];
 extern "C" char DAT_141820b98[];
 extern "C" void* DAT_141a89c68;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void hkpCharacterRigidBody_dtor_988c0(char* a);  // 140b988c0
 extern "C" void bhkCharacterController_dtor_63c10(char* a);  // 141063c10
 extern "C" void bhkCharacterPointCollector_dtor_dd460(char* a);  // 1410dd460
@@ -485,9 +483,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::DeletingDtor(int flags /
         if (flags & 4) {
             ((void (*)(char*, unsigned))crt_global_delete)((char*)this, 0x5B0);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate(this, true);  // src: GUESS (low)
         }
     }
     return this;  // src: GUESS (low)

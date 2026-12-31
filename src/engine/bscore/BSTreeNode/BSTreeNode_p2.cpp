@@ -10,18 +10,14 @@ struct BSTreeNode;
 
 extern "C" char sub_1414e8810(BSTreeNode*, BSTreeNode*, void*);
 extern "C" char BSTArray_BSTreeBone_Assign(void* dst, void* src);  // 1414e9930
-extern "C" int DAT_14369ac98;
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" BSTreeNode* BSTreeNode_ctor_e9100(void* self);
 // 1414e9100
 namespace {
 struct Node {
     char d[0x1b8];
     static void* operator new(size_t n) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     Node() {

@@ -17,9 +17,6 @@ static_assert(sizeof(Struct_14123ce60_self) == 0x20, "Struct_14123ce60_self layo
 }
 typedef unsigned long long u64;
 struct ScrapArray;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_14123ce60(Struct_14123ce60_self* self, char releaseFlag /* src: GUESS (low) (release flag) */) {
@@ -30,9 +27,7 @@ extern "C" void sub_14123ce60(Struct_14123ce60_self* self, char releaseFlag /* s
         if (elements != elemsEnd) {
             do {
                 u64 elemValue = *elements;  // src: GUESS (medium) (element value passed to Deallocate)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high) (returned ScrapHeap*)
+                ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (high) (returned ScrapHeap*)
                 heap->Deallocate(elemValue);
                 ++elements;
             } while (elements != elemsEnd);

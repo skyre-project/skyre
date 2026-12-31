@@ -52,13 +52,10 @@ struct CombatPathDesc;
 struct CombatPathT;
 struct MemoryManager;
 extern "C" char* sub_1408eeeb0(void* self, CombatPathDesc* src);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a);  // 1408d95e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" char DAT_141969c88[];
 
 namespace {
@@ -88,9 +85,7 @@ extern "C" void* sub_1408ecf80(char* owner /* src: GUESS (low) */, char* desc /*
         if (shared && (_InterlockedDecrement((volatile long*)&shared->_refCount) & 0x3FF) == 0)
             static_cast<BSHandleRefObject&>(*shared).DeleteThis();
     } else {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        request = (Struct_1408ecf80_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, false);  // src: GUESS (low)
+        request = (Struct_1408ecf80_request*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (low)
         CombatPathT* resultAsInt = (CombatPathT*)request;  // src: GUESS (low)
         if (request) {
             // ONE 0x48 object (retail rsp0-0x60): v12 (0x30) + its array g (+0x30, size at +0x40); sub_1408eeeb0

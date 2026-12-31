@@ -65,14 +65,11 @@ static_assert(sizeof(Struct_14089c4b0_table) == 0x28, "Struct_14089c4b0_table la
 }
 
 extern "C" char DAT_1420b9ea4[];
-extern "C" char DAT_14369ac98[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
 
 // MemoryManager::GetThreadScrapHeap (known name, comment only)
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSTHashMapBase_ForEach(void* self, void* arg);  // 14089c090
 
 extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) */, Struct_14089c4b0_other* other /* src: GUESS (medium) */) {
@@ -108,9 +105,7 @@ extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) 
     table->sentinel = g_BSTDerivedCreator_CreateImpl_93470_data;
     char* buffer;  // src: GUESS (low) (allocated element storage)
     if (count) {
-        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-        buffer = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * capacity, 0, false);
+        buffer = (char*)MemoryManager::Instance().Allocate(0x10ULL * capacity, 0, false);
     } else {
         buffer = 0;
     }

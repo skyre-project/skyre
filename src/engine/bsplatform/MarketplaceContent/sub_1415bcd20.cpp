@@ -68,8 +68,6 @@ struct IAllocatorFunctor;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void ClearRecordPool(void* v, bool release);  // 14010db70
@@ -107,9 +105,7 @@ extern "C" void sub_1415bcd20(Struct_1415bcd20_self* self /* src: GUESS (high) *
             if (heapName) dstName = (char*)heapName;
             BSString_Set_0d710(slot, dstName, 0);
             if (heapName) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(heapName, false);
+                MemoryManager::Instance().Deallocate(heapName, false);
                 nameData = nullptr;
             }
         }

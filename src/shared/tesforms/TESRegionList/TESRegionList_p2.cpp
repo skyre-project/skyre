@@ -68,8 +68,6 @@ static_assert(sizeof(Struct_1402555a0_listNode) == 0x18, "Struct_1402555a0_listN
 struct TESRegionDataList;
 struct TESRegionData;
 namespace {
-}
-namespace {
 // Struct_1402556f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402556f0_unk00 {
     unsigned char _pad_0[0x20];
@@ -86,8 +84,6 @@ struct Struct_1402556f0_node {
 static_assert(sizeof(Struct_1402556f0_node) == 0x10, "Struct_1402556f0_node layout");
 }
 extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int b);  // 140251400
-namespace {
-}
 namespace {
 // Struct_1402558b0_reg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402558b0_reg {
@@ -115,10 +111,7 @@ struct RegionList {
     bool bOwnsRegionMemory;
 
     void* operator new(size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     RegionList() {

@@ -208,13 +208,10 @@ struct Struct_141211840_bucket {
 };
 static_assert(sizeof(Struct_141211840_bucket) == 0x18, "Struct_141211840_bucket layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSScatterTable_Insert_11bc0(char* self, void* key, void* val, void* hashp);  // 141211bc0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417e16e8[];
 namespace {
 struct AllocFunctor {
@@ -337,9 +334,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
             atEnd = (char*)bucket == (char*)this->pathingCallbacks.sentinel;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    entry = (Struct_141211840_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    entry = (Struct_141211840_entry*)MemoryManager::Instance().Allocate(0x18, 0, 0);
     slot = (Struct_141211840_newEntry*)entry;
     if (entry) {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(entry);

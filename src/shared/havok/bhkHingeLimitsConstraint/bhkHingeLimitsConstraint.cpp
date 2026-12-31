@@ -25,10 +25,7 @@ static_assert(sizeof(Struct_1410b7c50_cinfo) == 0x14, "Struct_1410b7c50_cinfo la
 extern "C" char DAT_141a8ed38[];
 extern "C" int DAT_143338998;
 extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a8ed08[];
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -52,7 +49,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" int DAT_143337a68;
 extern "C" char DAT_141864f78[];
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // 141082510
 namespace {
@@ -93,9 +89,7 @@ uint64_t bhkHingeLimitsConstraint::GetOrCreateCInfo(bool* outIsNull /* src: GUES
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *outIsNull = (existing == 0);
     if (!existing) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         uint64_t* cinfo = heap->Allocate(0x28, 0x10);  // src: GUESS (medium)
         cinfo[1] = 0;
         ((Struct_1410b7c50_cinfo*)cinfo)->unk10 = 1;
@@ -142,9 +136,7 @@ void bhkHingeLimitsConstraint::KillCinfo(bool releaseSerializable /* src: GUESS 
         if (serializable) {
             ScrapElem1410b7d40* block = static_cast<ScrapElem1410b7d40*>(serializable);
             block->~ScrapElem1410b7d40();
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
+            MemoryManager::Instance().GetThreadScrapHeap(nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }
@@ -186,9 +178,7 @@ bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7a80() {
     // TLS block slot 0x768 holds a tag that is set while allocating
     unsigned* tlsSlot = (unsigned*)((char*)((void**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (low)
     TagScope_1410b7a80 g(tlsSlot, 0x32);  // src: GUESS (low)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) freshly allocated 0x20-byte object
+    void** obj = (void**)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated 0x20-byte object
     if (obj) {
         bhkRefObject_ctor((bhkRefObject*)obj);  // src: GUESS (low)
         obj[3] = 0;

@@ -253,12 +253,9 @@ extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* 
 extern "C" void CraftingSubMenus_AlchemyMenu_CraftItem(char* self);  // 14091fab0
 extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(char* self, void* craft);  // 1409265a0
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" UserEvents* DAT_1432048d0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1419739a8[];
 extern "C" char str_141973cb8[];
@@ -301,10 +298,7 @@ struct MsgBox {
     char data[0x50];
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -320,10 +314,7 @@ struct QuitCb {
     char* menu;
 
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -733,9 +724,7 @@ unsigned CraftingSubMenus__AlchemyMenu::SetPreviewItem(TESForm* craft /* src: GU
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)(owner, 0x18);
     }
     if (craft) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        newCraft = (InventoryEntryData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+        newCraft = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, false);
         if (newCraft)
             newCraft = InventoryEntryData_ctor(newCraft, craft, 1);
     } else {

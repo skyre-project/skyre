@@ -32,13 +32,10 @@ struct Struct_140ee8320_self {
 };
 static_assert(sizeof(Struct_140ee8320_self) == 0x308, "Struct_140ee8320_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a47090[];
 struct MemoryManager;
 struct NiThread;
 extern "C" char DAT_141a47078[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" long long crt_NiMalloc(long long id);
 extern "C" void crt_NiFree(const char* a);
 extern "C" bool NiThread_SetPriority_Thunk(void*, int);
@@ -62,9 +59,7 @@ unsigned int NiStream::InitBackgroundLoadThread() {
     loadProc = (NiStream__BackgroundLoadProcedure*)self->unk2F8;
     if (!loadProc) {
         // One-time init of the memory manager before the first allocation.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        allocRec = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        allocRec = (char*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         loadProc = (NiStream__BackgroundLoadProcedure*)allocRec;
         *(char**)params = allocRec;
         if (allocRec) {

@@ -52,10 +52,6 @@ struct Struct_14152c700_cachedState {
 };
 static_assert(sizeof(Struct_14152c700_cachedState) == 0x20, "Struct_14152c700_cachedState layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* ScrapHeap_Allocate(char* heap, unsigned long long size, unsigned long long align);  // 140cdf660
 struct Mat;
 extern "C" Mat* BSWaterShaderMaterial_ctor(Mat* self);  // 14155a3a0
@@ -161,9 +157,7 @@ NiObject* BSWaterShaderProperty::CreateClone(NiCloningProcess* arCloneData /* na
     SKD_FN(14152c0b0);
     NiCloningProcess* cloning = arCloneData;
     BSWaterShaderProperty* clone;  // src: GUESS (medium) (new 0x100-byte copy)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSWaterShaderProperty* mem = (BSWaterShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x100ULL, 0u, false);  // src: GUESS (medium) (raw allocation)
+    BSWaterShaderProperty* mem = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100ULL, 0u, false);  // src: GUESS (medium) (raw allocation)
     if (mem)
         clone = mem->Construct_14152c530();
     else
@@ -201,9 +195,7 @@ void BSWaterShaderProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */
         using slf_v8_t1 = unsigned long long*;  // src: GUESS (low) layout alias
         slf_v8_t1& block = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);  // src: GUESS (medium) allocated 0x180 block
         static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        heapRef = (unsigned long long)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        heapRef = (unsigned long long)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         block = ScrapHeap_Allocate((char*)heapRef, 0x180, 8);
         BSShaderMaterial* material;  // src: GUESS (medium) stored into this->material
         if (block)
@@ -233,9 +225,7 @@ void BSWaterShaderProperty::LinkObject(NiStream* kStream /* name src: FO4_PDB */
     this->SetMaterial(material, false);
     if (material) {
         material->~BSShaderMaterial();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
         heap->Deallocate((unsigned long long)material);
     }
 }
@@ -585,9 +575,7 @@ BSWaterShaderProperty* BSWaterShaderProperty::CreateObject() {
     char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)(*(char**)(tlsBlock + (size_t)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSWaterShaderProperty* allocated = (BSWaterShaderProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);  // src: GUESS (high)
+    BSWaterShaderProperty* allocated = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (high)
     if (allocated)
         allocated = allocated->Construct_14152c530();  // src: GUESS (low)
     return allocated;  // src: GUESS (low)
@@ -599,9 +587,7 @@ BSWaterShaderProperty* BSWaterShaderProperty::CreateObject() {
 BSWaterShaderProperty* BSWaterShaderProperty::Create() {
     SKD_FN(14152d3c0);
     TagScope_14152d3c0 g(&tls_memContext, 0x3d);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSWaterShaderProperty* r = (BSWaterShaderProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (medium)
+    BSWaterShaderProperty* r = (BSWaterShaderProperty*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
     if (r)
         r = r->Construct_14152c530();
     return r;

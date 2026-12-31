@@ -46,8 +46,6 @@ struct Struct_140642750_node {
 };
 static_assert(sizeof(Struct_140642750_node) == 0x20, "Struct_140642750_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_1420b56f8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void Actor_Stagger(Actor* self, float mag, Character* src);  // 14069fc00
@@ -88,10 +86,8 @@ long long BGSImpactManager::CleanCollisionSoundHistory(int now /* src: GUESS (lo
         ((Struct_140642750_unk00*)node->next)->prev = node->prev;
         node->prev = 0;
         node->next = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         result = 0;
-        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
         node = (Struct_140642750_node*)next;
     }
     return result;

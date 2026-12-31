@@ -8,9 +8,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" bool DirectX_LoadScanline(void* outBuf, unsigned long long width, const void* inBuf, unsigned long long rowPitch, int format);
 // 14102c9d0
 namespace {
@@ -29,17 +26,11 @@ struct AlignedBufferGuard {
     __m128* p;  // src: GUESS (medium)
     __forceinline AlignedBufferGuard(size_t bytes /* src: GUESS (medium) */) {
         // lazily initialise the global memory manager on first use
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        p = (__m128*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0x10u, true);
+        p = (__m128*)MemoryManager::Instance().Allocate(bytes, 0x10u, true);
     }
     __forceinline ~AlignedBufferGuard() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, true);
+            MemoryManager::Instance().Deallocate(p, true);
         }
     }
 };

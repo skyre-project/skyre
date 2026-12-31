@@ -10,10 +10,7 @@
 #include <stdint.h>
 #include "types/Struct_140f60230.h"
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl NiBezRotKey_ctor(void* p);  // 140f8fa70
 extern "C" void __cdecl EmptyFunction_8faa0(void* p);  // 140f8faa0
@@ -108,9 +105,7 @@ unsigned long long* NiBezRotKey::CreateFromStream(BSStream* ctx /* src: GUESS (l
     unsigned long long allocSize = byteSize + 8;  // src: GUESS (medium) (8-byte count header)
     if (allocSize < byteSize)
         allocSize = ~0ULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     unsigned long long* result;  // src: GUESS (medium)
     if (block) {
         *block = n;
@@ -162,9 +157,7 @@ unsigned long long* NiBezRotKey::CreateArray(unsigned int count /* src: GUESS (h
         u64 alloc_size = byte_size + 8;  // src: GUESS (medium)
         if (alloc_size < byte_size)
             alloc_size = 0xFFFFFFFFFFFFFFFFull;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        unsigned long long* block = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, alloc_size, 0, false);  // src: GUESS (medium)
+        unsigned long long* block = (unsigned long long*)MemoryManager::Instance().Allocate(alloc_size, 0, false);  // src: GUESS (medium)
         if (!block)
             return nullptr;
         // Header slot holds the element count.
@@ -199,10 +192,8 @@ bool NiBezRotKey::Insert(float time /* src: GUESS (high) */, void* keys__p, unsi
     if (allocSize < allocBytes)
         allocSize = ~0ULL;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-    unsigned long long* newHeader = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) allocation with count header
+    unsigned long long* newHeader = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) allocation with count header
     char* newKeys;  // src: GUESS (high) key data after the header
     if (newHeader) {
         *newHeader = newCount;

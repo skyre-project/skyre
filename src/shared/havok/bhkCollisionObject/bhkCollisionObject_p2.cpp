@@ -29,10 +29,7 @@ struct Node1402fa190 {
     virtual char* v2();
 };
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141828388[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(char* self /* src: GUESS (high) */);  // 14106add0
 namespace {
 struct TagScope {
@@ -50,10 +47,7 @@ struct CollisionObj {
     char pad[0x20];
 
     static void* operator new(size_t size /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

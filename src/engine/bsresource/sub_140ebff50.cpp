@@ -6,12 +6,9 @@
 #include "types/Struct_140ec01e0.h"
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a42c70[];
 extern "C" char DAT_141a42c98[];
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSSystemFile_ctor_c0190(void* a);  // 140ec0190
 extern "C" void* BSSystemFile_assign(void* dst, void* src);  // 140ec01e0
 extern "C" unsigned int BSResource_DeleteFile(const void* path);  // 140ec0250
@@ -59,9 +56,7 @@ extern "C" void sub_140ebff50() {
     char(&writeTime)[16] = info.writeTime;  // src: GUESS (medium) (file time field at +0x10)
     Req req;  // src: GUESS (medium) (request object for async read/write)
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (returned manager/heap)
+    ScrapHeap* mgr = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (returned manager/heap)
     char* buf = (char*)mgr->Allocate(0x800, 0x800);  // src: GUESS (medium) (0x800 test buffer)
     strcpy_s(buf, 0x800, "This is a test string!");
 
@@ -81,9 +76,7 @@ extern "C" void sub_140ebff50() {
     fileFlags = (unsigned)rd | (fileFlags & 0xA0000000);
     BSSystemFileAsyncFunctor_Wait(&req, true);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* mgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (returned manager/heap)
+    ScrapHeap* mgr2 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (returned manager/heap)
     mgr2->Deallocate((unsigned long long)buf);
 
     int s = BSSystemFile_DoGetInfo(&file, &info);  // src: GUESS (medium) (file-info query result)

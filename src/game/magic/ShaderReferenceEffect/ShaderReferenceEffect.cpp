@@ -601,8 +601,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" unsigned int DAT_14331c600;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bdd0;
 extern "C" void __cdecl NiPointer_Release_9adc0(void* a);  // 14019adc0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
@@ -613,7 +611,6 @@ extern "C" void __cdecl sub_1403cb1d0(void* a);
 extern "C" bool sub_1405e1850(unsigned long long* a1);
 extern "C" bool CombinedNodeFilterFunction(void* a1);  // 1405e18b0
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, char* p1, char* p2, unsigned char b, unsigned char c);  // 140667a80
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -752,9 +749,7 @@ struct RefGuard_1405e1440 {
 struct RayEmitter {
     char pad[0xef0];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline RayEmitter(float f) {
@@ -778,9 +773,7 @@ struct RayEmitter {
 struct GeometryEmitterMM {
     char pad[0xf00];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*) noexcept {}
     __forceinline GeometryEmitterMM() {
@@ -1744,10 +1737,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
     if ((!particleController || particleController->GetDoParticles()) &&
         (((self->effectData->data.flags) >> 3) & 1) == 0) {
         if (!self->lastRootNode) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            NiNode* mem = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);
+            NiNode* mem = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);
             NiNode* node = (NiNode*)(mem ? (char*)mem->Ctor(0) : nullptr);
             NiAVObject* old = self->lastRootNode;
             if ((char*)old != (char*)node) {

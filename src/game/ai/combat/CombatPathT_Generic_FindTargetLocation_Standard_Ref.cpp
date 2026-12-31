@@ -163,9 +163,6 @@ struct RefGuard {
 };
 }
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141954a38[];
 extern "C" char DAT_141954488[];
 extern "C" char DAT_1419549c8[];
@@ -312,9 +309,7 @@ unsigned int CombatPathT_Generic_FindTargetLocation_Standard_Ref::TryResolveDest
 void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_14085ea10() {
     SKD_FN(14085ea10);
     Struct_14085ea10_request* request;  // ((char*)this): GUESS (medium) new CombatPathingRequestGeneric
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    request = (Struct_14085ea10_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);  // ((char*)this): GUESS (low)
+    request = (Struct_14085ea10_request*)MemoryManager::Instance().Allocate(0x158, 0, false);  // ((char*)this): GUESS (low)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // CombatPathingRequest ctor
         request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocat_vftable;  // generic request vtable
@@ -352,9 +347,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
     Struct_14085eb50_clone* clone;  // src: GUESS (medium)
     char* oldReq;  // src: GUESS (medium)
     // Lazy one-time init of the memory manager.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    PathingRequest* newReq = (PathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);  // src: GUESS (medium)
+    PathingRequest* newReq = (PathingRequest*)MemoryManager::Instance().Allocate(0x158, 0, false);  // src: GUESS (medium)
     clone = (Struct_14085eb50_clone*)newReq;
     if (newReq) {
         Struct_14085eb50_srcReq* srcReq = (Struct_14085eb50_srcReq*)this->request;  // src: GUESS (medium)

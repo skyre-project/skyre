@@ -6,7 +6,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_9f260(void*** a);  // 14129f260
@@ -18,8 +17,6 @@ extern "C" void* bnet_Mods_StartGetCuratedListRequest(void* out, void* req, void
 extern "C" void* vtbl_141ad16e8[];
 extern "C" void* vtbl_141ad5758[];
 extern "C" void* vtbl_141ad5888[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -139,10 +136,7 @@ extern "C" uint64_t sub_14129be00(void* a1, uint64_t request /* src: GUESS (low)
 
         id = res.id;
         if (id != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            void** mem = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void** mem = (void**)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (mem) {
                 ((void* (*)(void**, ResultObj*)) & BSAsyncRequestBase_ctor)(mem, &res);
                 *mem = vtbl_141ad16e8;

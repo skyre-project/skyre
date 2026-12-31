@@ -15,8 +15,6 @@
 #include "types/UI_Button3.h"
 #include "types/MemoryManager.h"
 #include <string.h>
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369aff8;
 extern "C" void* vtbl_141b59880[];  // UI_image3
 #include <stdint.h>
@@ -61,7 +59,6 @@ struct Struct_1415e6210_vt {
 static_assert(sizeof(Struct_1415e6210_vt) == 0x28, "Struct_1415e6210_vt layout");
 }
 extern "C" void* vtbl_141b59cc8[];  // UI_Button3
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* UI_Button3_ctor(void*, void*, void*, void*);  // 1415f2370
 extern "C" void std_string_assign_0d1b0(void*, const char*, unsigned long long);  // 14010d1b0
 extern "C" char* UI_Text3_ctor(void*, void*, void*, void*, void*);  // 1415e8bd0
@@ -71,8 +68,7 @@ extern "C" void UIContainer_SetContent(UI_Button3*, void*);  // 1415f1cd0
 extern "C" void UI_Button3_AddCallback(UI_Button3*, void*);  // 1415f1e80
 namespace {
 __forceinline void* mmAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 template <class R, int Off>
 __forceinline R vc(void* o) { return (*(R(**)(void*))(*(char**)o + Off))(o); }

@@ -49,11 +49,8 @@ void BGSGrassManager_CreateCellGrassDirectory(void* p);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 
 extern void* DAT_1421a05f8;
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char DAT_1417e16e8[];
 extern char DAT_14207951c[];
 extern void* DAT_1420d68b0;
@@ -219,8 +216,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
     tableBase->freeCount = capacity;
     tableBase->lastFree = capacity;
     tableBase->sentinel = g_BSTScatterTableKernel_QTerminatorAddr_deadbeef;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    long long* table = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * capacity, 0, 0);  // src: GUESS (medium)
+    long long* table = (long long*)MemoryManager::Instance().Allocate(0x18ull * capacity, 0, 0);  // src: GUESS (medium)
     tableBase->table = table;
     if (table) {
         int count = tableBase->capacity;  // src: GUESS (medium)
@@ -251,8 +247,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
     if (bDrawShaderGrass_Grass) useFlag = fGrassStartFadeDistance_Grass >= (fGrassMinStartFadeDistance_Grass + 0.5f);
     self->enabled = useFlag;
     g_TES_index_2 = iGrassCellRadius_Grass;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiNode* nodeMem = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);  // src: GUESS (medium)
+    NiNode* nodeMem = (NiNode*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium)
     NiNode* node;  // src: GUESS (medium)
     if (nodeMem)
         node = nodeMem->Ctor(0x40);
@@ -288,8 +283,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
         u64 hi;
         unsigned long long bytes = _umul128(2, area, &hi);  // src: GUESS (low)
         if (hi) bytes = 0xFFFFFFFFFFFFFFFFull;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->instanceBuffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);  // src: GUESS (low)
+        self->instanceBuffer = MemoryManager::Instance().Allocate(bytes, 0, 0);  // src: GUESS (low)
     } else {
         self->instanceBuffer = 0;
     }
@@ -428,9 +422,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                                         if (!grassShape->GetIsAddingInstances())
                                                             grassShape->BeginAddingInstances((*(unsigned*)&NUM_FLOATS_PER_INSTANCE));
                                                         if (!arCell->GetGrassData(grassShape)) {
-                                                            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                                                                (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                                                            Struct_140206d40* m = (Struct_140206d40*)MemoryManager_Allocate_size_align_aligned(&(*(MemoryManager*)&MemoryManager_Instance_cbuffer), 0x48, 0, false);
+                                                            Struct_140206d40* m = (Struct_140206d40*)MemoryManager::Instance().Allocate(0x48, 0, false);
                                                             Struct_140206d40* grassEntry = (Struct_140206d40*)(m ? (char*)CellGrassData_ctor(m) : 0);
                                                             NiRefObject* oldShape = (NiRefObject*)grassEntry->unk10;
                                                             if (((char*)oldShape) != (char*)grassShape) {

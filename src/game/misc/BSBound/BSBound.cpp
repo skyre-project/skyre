@@ -22,11 +22,8 @@ extern "C" float DAT_14331c460;
 struct NiCloningProcess;
 struct NiExtraData;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331d820[];
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* NiExtraData_SetName(NiExtraData* a /* src: GUESS (low) */, void* /* src: GUESS (low) */);
 extern "C" char vtbl_141a6f958[];
 extern "C" NiExtraData* NiExtraData_ctor_f9aa0(NiExtraData* self, void* nameSlot) throw(...);
@@ -46,8 +43,7 @@ static_assert(sizeof(Struct_140ff1a70_Bound_d) == 0x30, "Struct_140ff1a70_Bound_
 struct Bound {
     char d[0x30];
     static void* operator new(size_t n) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     Bound() {
@@ -155,9 +151,7 @@ BSBound* BSBound::Create() {
     BSBound* bound = 0;  // src: GUESS (medium)
     try {
         // one-time init of the memory manager, guarded by the flag value 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bound = (BSBound*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+        bound = (BSBound*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
         if (bound) {
             bound->Construct_140ef9aa0(BSBound_TagS);  // src: GUESS (low)
             (*(void**)bound) = BSBound_vftable;

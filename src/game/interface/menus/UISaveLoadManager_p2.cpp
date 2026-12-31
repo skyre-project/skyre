@@ -26,12 +26,9 @@ struct BGSSaveLoadManager;
 // Opaque_14098f170_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14098f170_unusedArg;
 struct Provider;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14196f560[];
 struct MemoryManager;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -98,9 +95,7 @@ char UISaveLoadManager::UISaveLoadManager_Menu_HandleUIResponse(BSUIMessageData*
         handled = 1;
         break;
     case 5:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        handle = (bgs__saveload__Request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        handle = (bgs__saveload__Request*)MemoryManager::Instance().Allocate(0x18, 0, 0);
         alloc = handle;
         if (handle)
             handle = BGSSaveLoadRequest_ctor(handle, 0x50000008, 1);

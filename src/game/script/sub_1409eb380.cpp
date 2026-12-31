@@ -80,8 +80,6 @@ static_assert(sizeof(Struct_1409eb380_self) == 0x28, "Struct_1409eb380_self layo
 }
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // Clears a 0x18-byte entry array held at self+0x20, releasing each entry's
 // refcounted pointer through destroyEntry; optionally frees the array storage.
@@ -127,9 +125,7 @@ extern "C" __int64 sub_1409eb380(Struct_1409eb380_self* self /* src: GUESS (medi
         }
         if (freeStorage) {
             Struct_1409eb380_entry* storage = (Struct_1409eb380_entry*)self->storage;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             self->capacity = 0;
             count = 0;
             self->storage = 0;

@@ -34,10 +34,7 @@ struct Struct_140fa6950_entry {
 static_assert(sizeof(Struct_140fa6950_entry) == 0x18, "Struct_140fa6950_entry layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a61ba0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 
@@ -59,9 +56,7 @@ struct NiPSysAgeDeathModifier_140fa63e0 {
     void* pkSpawnModifier;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -314,9 +309,7 @@ long long NiPSysAgeDeathModifier::CopyMembers_140fa64c0(NiPSysAgeDeathModifier* 
 NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateObject() {
     SKD_FN(140fa66b0);
     TagScope_140fa66b0 t((unsigned*)(((char*)((char**)__readgsqword(0x58))[(unsigned)g_tls_index]) + 0x768));
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    Struct_140fa66b0_p* p = (Struct_140fa66b0_p*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    Struct_140fa66b0_p* p = (Struct_140fa66b0_p*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
         p->vtbl = NiPSysAgeDeathModifier_vftable;

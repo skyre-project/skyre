@@ -81,8 +81,7 @@ struct Morph : BaseObj {
                 unsigned long long lo = _umul128(0xc, count, &hi);
                 unsigned long long allocSize = lo;  // src: GUESS (medium) byte size, saturated on overflow
                 if (hi != 0) allocSize = 0xffffffffffffffffull;
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                char* block = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) allocated vertex block
+                char* block = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) allocated vertex block
                 if (block) {
                     if (count) {
                         unsigned* p = (unsigned*)(block + 8);  // src: GUESS (medium) write cursor over 12-byte entries
@@ -122,9 +121,6 @@ struct Morph : BaseObj {
 struct MemoryManager;
 extern "C" char DAT_1418c02a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
-
 // sub_140438a50  name: BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData  // src: LE_MAP (??0BSFaceGenBaseMorphExtraData@@QAE@PAVNiGeometry@@ABUFffTriFileDataS@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140438a50 -- BSFaceGenBaseMorphExtraData-style ctor: base ctor (name desc 0x1431e76a8), set vftable, then under
 // alloc-tag scope 0x54 fetch the morph-data block from the form (vfunc 0x60); allocate (count+extra)*12-byte vertex
@@ -143,9 +139,7 @@ void BSFaceGenBaseMorphExtraData::Destruct() {
     try {
         Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)((void**)this)[3];  // src: GUESS (medium) (slot 3 freed by MM when set)
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
+            MemoryManager::Instance().Deallocate(buffer, 0);
         }
     } catch (...) {
         throw;
@@ -160,9 +154,7 @@ BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::DeletingDtor(unsigned 
     (*(void**)this) = BSFaceGenBaseMorphExtraData_vftable;  // reset vtable to base before freeing
     Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)this->baseVerts;  // src: GUESS (low)
     if (buffer) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
     }
     this->Destruct_140ef9b00();  // base dtor (NiExtraData), src: GUESS (low)
     if (flags & 1)

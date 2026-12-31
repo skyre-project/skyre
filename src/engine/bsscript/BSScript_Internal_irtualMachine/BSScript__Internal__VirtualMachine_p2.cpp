@@ -256,8 +256,6 @@ static_assert(sizeof(Locals) == 0x68, "rbp-0x59 .. rbp+0xf");
 
 }
 extern "C" char vtbl_141b29de8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Owner;
@@ -267,8 +265,6 @@ struct Variant;
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -407,10 +403,7 @@ struct ScriptObjPtr {
         void* p = ptr;
         if (p && !((BSScript__Object*)p)->DecRef()) {
             ((BSScript__Object*)p)->Dtor();
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -584,7 +577,6 @@ extern "C" unsigned long long BSScript_Object_GetHandle(unsigned long long self)
 extern "C" void BSTSmallSharedArray_RemoveFast(void* a, unsigned int idx);  // 1414cd380
 extern "C" bool BSTHashMap_Erase_ccd70(void* m, unsigned long long* k);  // 1414ccd70
 extern "C" char BSScatterTable_Insert_c5c50(void* m, unsigned long long* k, void* o, char* flag);  // 1414c5c50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" void BSScript_Object_SetHandle(unsigned long long self, unsigned long long a2);  // 14148fb60
 namespace {
@@ -849,9 +841,7 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
                     *dst = (u64)newObj;
                     if (oldObj && !((BSScript__Object*)oldObj)->DecRef()) {
                         ((BSScript__Object*)oldObj)->Dtor();
-                        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-                        MemoryManager_Instance_cbuffer.Deallocate((void*)oldObj, false);
+                        MemoryManager::Instance().Deallocate((void*)oldObj, false);
                     }
                 }
             }
@@ -1021,9 +1011,8 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
         char* buf = (char*)listB.d;  // src: GUESS (medium)
         if (newCount > listB.cap) {
             listB.cap = oldCount + 1;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             u64 allocSize = 8ull * newCount;  // src: GUESS (medium)
-            buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);
+            buf = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);
             if (oldCount == 1) {
                 if (buf) {
                     if (allocSize < 8) {
@@ -1040,8 +1029,7 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
             } else {
                 crt_memcpy_s_0c240(buf, allocSize, (const void*)listB.d, 8ull * oldCount);
                 Opaque_1414b5160_oldBuf* oldBuf = (Opaque_1414b5160_oldBuf*)listB.d;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, oldBuf, false);
+                MemoryManager::Instance().Deallocate(oldBuf, false);
             }
         }
         u64* slot = &((u64*)buf)[oldCount];  // src: GUESS (medium)
@@ -1278,9 +1266,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                         BSScript__Object* castObject = scriptObject;
                         if (castObject && !BSScript_Object_DecRef(castObject)) {
                             BSScript_Object_Dtor(castObject);
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, castObject, false);
+                            MemoryManager::Instance().Deallocate(castObject, false);
                         }
                     }
                 }
@@ -1315,9 +1301,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                 }
                 BSScript_Variable_Assign((unsigned long long*)scrapArr.data, (unsigned long long*)&propVal);
 
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                BSScript__Internal__RawFuncCallQuery* funcCallQuery = (BSScript__Internal__RawFuncCallQuery*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+                BSScript__Internal__RawFuncCallQuery* funcCallQuery = (BSScript__Internal__RawFuncCallQuery*)MemoryManager::Instance().Allocate(0x50, 0, false);
                 BSScript__Internal__RawFuncCallQuery* newObj = nullptr;  // src: GUESS (low) (object built for the setter call)
                 if (funcCallQuery) {
                     newObj = (BSScript__Internal__RawFuncCallQuery*)RawFuncCallQuery_ctor((char*)funcCallQuery, 3, (volatile long**)&ownerObj, (void* const*)&propName, (unsigned long long*)&argVal, (char*)&scrapArr);

@@ -4,8 +4,6 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 #include <stdint.h>
@@ -13,7 +11,6 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 struct BSScript__Object;
 struct MemoryManager;
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
 
 extern "C" unsigned long long sub_1414c2690(unsigned int* arr /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
@@ -27,9 +24,7 @@ extern "C" unsigned long long sub_1414c2690(unsigned int* arr /* src: GUESS (med
         if (newCount > arr[1]) {
             // grow: allocate a larger buffer, copy the old entries, then free the old one
             arr[1] = newCount;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            data = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8ULL * newCount, 0, false);
+            data = (char*)MemoryManager::Instance().Allocate(8ULL * newCount, 0, false);
             if (count == 1) {
                 crt_memcpy_s_0c240(data, 8ULL * newCount, dataSlot, 8);
             } else {

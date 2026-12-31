@@ -9,8 +9,6 @@ struct Opaque_14019b100_allocBlock;
 extern "C" char DAT_1417eee90[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418f2d48[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" long long SynchronizedQueue_Reset_9ec00(void* self, bool flag);  // 14059ec00
 
 // sub_14019bf60  name: InterfacedClass::`scalar deleting destructor'  // src: LE_MAP (??_GInterfacedClass@@UAEPAXI@Z, matched by vtable slot 0x0 of InterfacedClass)
@@ -31,9 +29,7 @@ void** InterfacedClass::Destruct_14059dbc0() {
     (*(void**)(this)) = SynchronizedQueue_TextureCreator_createTask_Ptr_vftable;  // base vptr first, so Reset runs as the base dtor
     SynchronizedQueue_Reset_9ec00(this, true);
     node = (Opaque_14019b100_allocBlock*)self_->interfaceSlots;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+    MemoryManager::Instance().Deallocate(node, false);
     (*(void**)(this)) = InterfacedClass_vftable;  // rebase vptr to InterfacedClass
     return (void**)InterfacedClass_vftable;
 }

@@ -97,14 +97,11 @@ extern "C" char DAT_141b5c180[];
 extern "C" char DAT_141b5c0d0[];
 extern "C" char DAT_141b5c4d0[];
 extern "C" char DAT_141b5c4a0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369aea8;
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(...);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
@@ -159,9 +156,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     BSString_Set_0d710((BSStr*)(data + 0x80), fallback, 0);
     char* heldStr = *(char**)&vecTmp;  // src: GUESS (medium) heap buffer to release
     if (heldStr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heldStr, false);
+        MemoryManager::Instance().Deallocate(heldStr, false);
     }
 
     ((Struct_141601360_data*)data)->unkE2 = flag;
@@ -203,9 +198,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
         subLabelChars = subLabelChars->next;
     UIComponent_SetLabelText((char*)this->descriptionText, (char*)subLabelChars);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_image* bar1 = (UI_image*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium) first bar widget [retyped bar1 -> UI_image: GUESS (confidence: medium), read off the code]
+    UI_image* bar1 = (UI_image*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) first bar widget [retyped bar1 -> UI_image: GUESS (confidence: medium), read off the code]
     if (bar1) {
         bar1->Construct(this);
         *(char**)bar1 = UI_image3_vftable;
@@ -252,9 +245,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
         bar1Cur2->vf8(&vecTmp);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_image* bar2 = (UI_image*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium) second bar widget
+    UI_image* bar2 = (UI_image*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) second bar widget
     if (bar2) {
         bar2->Construct(this);
         *(char**)bar2 = UI_image3_vftable;
@@ -309,9 +300,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
 
     const char* oldLabel = *labelPtr;  // src: GUESS (medium) previous label to release
     if (oldLabel) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)oldLabel, false);
+        MemoryManager::Instance().Deallocate((void*)oldLabel, false);
         *labelPtr = nullptr;
     }
     return (long long)this;

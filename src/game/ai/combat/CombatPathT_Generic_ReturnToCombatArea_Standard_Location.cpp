@@ -114,9 +114,6 @@ struct ObjRel {
 }
 extern "C" bool CombatPathManager_QueueRequest(void* mgr, void* self, void** out);  // 1408dc9d0
 extern "C" void* DAT_143254a80;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct VObj;
@@ -221,9 +218,7 @@ unsigned int CombatPathT_Generic_ReturnToCombatArea_Standard_Location::ResolveRe
 void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshPathingRequest() {
     SKD_FN(1408c05f0);
     CombatPathingRequestGeneric* request;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingRequest* allocated = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, 0);  // src: GUESS (medium)
+    CombatPathingRequest* allocated = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, 0);  // src: GUESS (medium)
     request = (CombatPathingRequestGeneric*)allocated;
     if (allocated) {
         allocated->Construct();
@@ -267,9 +262,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
     Struct_1408c0740_src* src;  // src: GUESS (medium)
     Struct_1408c0740_srcRef* srcRef;  // src: GUESS (medium)
     char* oldReq;  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    alloc = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, 0);
+    alloc = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, 0);
     newReq = (Struct_1408c0740_newReq*)alloc;
     if (alloc) {
         src = (Struct_1408c0740_src*)this->request;

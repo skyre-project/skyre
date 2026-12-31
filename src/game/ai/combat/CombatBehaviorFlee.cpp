@@ -47,8 +47,6 @@ struct Struct_1408a08c0_node2 {
 };
 static_assert(sizeof(Struct_1408a08c0_node2) == 0xD8, "Struct_1408a08c0_node2 layout");
 }
-namespace {
-}
 struct TESObjectREFR;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned char Actor_DoesSwim(char* a);  // 140673b00
@@ -60,13 +58,10 @@ extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, unsigned int speedIndex);  // 1408d95e0
 extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* vtbl_14195e228[];
 extern "C" float DAT_141b5be68;
 extern "C" float DAT_1420a35b0;
 extern "C" float DAT_1420a35c8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
@@ -145,10 +140,7 @@ struct EffectObj : EffectBase {
     uint8_t pad68[8];  // object 0x70 (retail allocates 0x70)
 
     static void* operator new(size_t s) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

@@ -298,12 +298,9 @@ struct TESCondition;
 extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(Struct_1403ba390* self, Actor* first, Actor* second, TESPackage* package);  // 1404a6660
 extern "C" char vtbl_141863be8[];
 extern "C" MenuTopicManager* DAT_1431df408;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, long long*);  // 14017ebe0
 extern "C" int* TESObjectREFR_GetHandle_f60c0(long long, void*);  // 1402f60c0
 extern "C" void ScriptEventSourceHolder_SendTopicInfoEvent(long long, unsigned, long long*, int, void*);  // 1403f5960
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void sub_1403f4800(long long, void*);
 namespace {
 __forceinline void RelRef(TESObjectREFR* obj /* src: GUESS (low) */) {
@@ -751,8 +748,7 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
         } else {
             unsigned savedTlsTag = tls_memContext;  // src: GUESS (high)
             tls_memContext = 0x5a;
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void** taskCb = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
+            void** taskCb = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
             if (taskCb != 0) {
                 ((Struct_1403f2bb0_taskCb*)taskCb)->refCount = 0;
                 *taskCb = vtbl_141863be8;
@@ -860,9 +856,7 @@ struct ScatterTable403f4130 {
     void ReleaseEntries() {
         ScatterEntry403f4130* storage = entries;
         // one-time init of the allocator before freeing the array
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {
@@ -926,10 +920,8 @@ void TESTopicInfo::ClearEntryArray() {
             entries = (Struct_1403f42b0_entries*)this->parentTopic;
         }
         // One-time init of the allocator before freeing the array.
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // MemoryManager::Deallocate
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         *(long long*)&((Struct_1403f42b0_this*)this)->capacity = 0;
         this->parentTopic = nullptr;
         ((Struct_1403f42b0_this*)this)->unk0C = 0;
@@ -958,9 +950,7 @@ struct ScatterTable403f4370 {
     void ReleaseEntries() {
         ScatterEntry403f4370* storage = entries;
         // one-time init of the allocator before freeing the array
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
     // destroy the occupied entries and optionally free the entry array
     void ClearEach(bool releaseStorage) {
@@ -1201,9 +1191,7 @@ void TESTopicInfo::KillSDM() {
             arrayA = (Struct_1403f1380_arrayA*)(*(char**)&g_pEntry_2);
         }
         // once-init guard for the allocator; value 2 means already initialised
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arrayA, false);
+        MemoryManager::Instance().Deallocate(arrayA, false);
         g_pEntry_2 = nullptr;
     }
     Struct_1403f1380_arrayA* arrayB = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_ptr);  // src: GUESS (medium)
@@ -1222,9 +1210,7 @@ void TESTopicInfo::KillSDM() {
             } while (countB);
             arrayB = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_ptr);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arrayB, false);
+        MemoryManager::Instance().Deallocate(arrayB, false);
         (*(char**)&g_TESTopicInfo_ptr) = 0;
     }
     Struct_1403f1380_arrayA* arrayC = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_KillSDM_ptr);  // src: GUESS (medium)
@@ -1243,9 +1229,7 @@ void TESTopicInfo::KillSDM() {
             } while (countC);
             arrayC = (Struct_1403f1380_arrayA*)(*(char**)&g_TESTopicInfo_KillSDM_ptr);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(arrayC, false);
+        MemoryManager::Instance().Deallocate(arrayC, false);
         g_TESTopicInfo_KillSDM_ptr = nullptr;
     }
     g_TESTopicInfo_KillSDM_int_2 = 0;
@@ -1265,8 +1249,7 @@ void TESTopicInfo::AddValueToKeyedList(void* value__p) {
     TESTopicKeyEntry* registryHead;  // src: GUESS (low)
     if (!head) {
         // first use: allocate a head node and register it under key
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESTopicKeyEntry* allocated = (TESTopicKeyEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (medium)
+        TESTopicKeyEntry* allocated = (TESTopicKeyEntry*)MemoryManager::Instance().Allocate(0x10ULL, 0u, false);  // src: GUESS (medium)
         newHeadOut = allocated;
         head = allocated;
         if (allocated) {
@@ -1284,8 +1267,7 @@ void TESTopicInfo::AddValueToKeyedList(void* value__p) {
     for (cursor = (Struct_1403f2f20_cursor*)head->next; cursor; cursor = cursor->next) head = (TESTopicKeyEntry*)cursor;
     if (head->value) {
         // slot taken: allocate a new node and link it after the tail
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        TESTopicKeyEntry* newNode = (TESTopicKeyEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL, 0u, false);  // src: GUESS (medium)
+        TESTopicKeyEntry* newNode = (TESTopicKeyEntry*)MemoryManager::Instance().Allocate(0x10ULL, 0u, false);  // src: GUESS (medium)
         newHeadOut = newNode;
         if (newNode) {
             newNode->value = value;

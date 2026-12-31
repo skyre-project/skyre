@@ -24,13 +24,10 @@ struct Struct_140ce3b10_byteOff2 {
 }
 
 // BSTimer in sub_140ce3b10: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" unsigned long long BSTimer_dtor(char* self /* src: GUESS (medium) */);  // 140ce3e00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" unsigned long long sub_140ce3b10(BSTimer* self /* src: GUESS (medium) */, int newCount /* src: GUESS (low) */) {
     unsigned long long ret = (unsigned char)self->unk38;  // src: GUESS (low) (return value holder)
@@ -45,9 +42,7 @@ extern "C" unsigned long long sub_140ce3b10(BSTimer* self /* src: GUESS (medium)
             unsigned long long mulHi;  // src: GUESS (low) (high half of 128-bit product)
             unsigned long long mulLo = _umul128(4, count, &mulHi);
             u64 allocSize = mulHi ? 0xFFFFFFFFFFFFFFFFull : mulLo;  // src: GUESS (medium) (saturates on overflow)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ret = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (low)
+            ret = (unsigned long long)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (low)
             self->highPrecisionInitTime = ret;
             unsigned* cursor = (unsigned*)ret;  // src: GUESS (medium) (fill write cursor)
             unsigned filled = 0;  // src: GUESS (medium) (dwords already filled)

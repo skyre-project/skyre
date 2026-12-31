@@ -3,19 +3,14 @@
 #include "types/EnchantmentItem.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e1aa0[];
 extern "C" char DAT_1417e1e30[];
 extern "C" char DAT_1417e1e68[];
 extern "C" void MagicItem_InitializeData();  // 1401500b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MagicItem_ctor(void* self);  // 14014fff0
 
 extern "C" void* sub_14014d8a0() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-    EnchantmentItem* p = (EnchantmentItem*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, 0xC0, 0, 0);
+    EnchantmentItem* p = (EnchantmentItem*)MemoryManager::Instance().Allocate(0xC0, 0, 0);
     if (p) {
         MagicItem_ctor(p);
         (*(void**)p) = EnchantmentItem_vftable;

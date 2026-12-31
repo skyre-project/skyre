@@ -11,7 +11,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
 extern "C" void* bnet_Mods_SearchParams_ctor(void* object);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
@@ -26,8 +25,6 @@ extern "C" void DestroyObject_3b7b0(void*** a);  // 14133b7b0
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* self);  // 14133d920
 extern "C" void* vtbl_141ad18c8[];
 extern "C" void* vtbl_141aefce0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct IncomingFuncGuard {
     char* p;
@@ -89,10 +86,7 @@ struct CallbackObj {
 struct TaskNode {
     char data[0x88];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     TaskNode(void* resp, char* cb) {

@@ -23,12 +23,9 @@ struct Struct_140a6a810_self {
 static_assert(sizeof(Struct_140a6a810_self) == 0x30, "Struct_140a6a810_self layout");
 }
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_14332df60[];
 extern "C" char DAT_1419b3648[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 typedef void* (*FreeFn)(void*, unsigned);
 
@@ -56,9 +53,7 @@ extern "C" __int64* sub_140a6a810(Struct_140a6a810_self* self /* src: GUESS (low
         pathBuf.lencap = 0;
         BSString_Format_c9390(pathBuf.buf, str_SContentCatalogTxt, g_Main_RunCameraPath_data);
         catalogPath = pathBuf.ptr ? pathBuf.ptr : str_Empty_19;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        tempCatalog = (Struct_140a6caa0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);
+        tempCatalog = (Struct_140a6caa0*)MemoryManager::Instance().Allocate(0x130, 0, false);
         if (tempCatalog)
             newCatalog = (Struct_140a6caa0*)Struct_Struct_6caa0(tempCatalog, catalogPath);
         localCatalogPtr = (__int64*)&tempCatalog;

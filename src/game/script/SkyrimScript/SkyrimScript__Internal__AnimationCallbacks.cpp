@@ -61,13 +61,10 @@ extern "C" void SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(void* a, void
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" bool BSTHashMap_FindAndAssignRef(char* self, unsigned long long* key, long long* outValue);  // 1409b16c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __int64 SkyrimScript_Internal_CallbackList_ctor(void* p, void* x, unsigned y, unsigned long long z);  // 1409b0d60
 extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(char* self, unsigned long long* a2, void** a3, long long* a4);  // 1409b08e0
 extern "C" unsigned sub_1409b1290(char* self, long** srcPtr);
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     volatile int* slot;
@@ -248,9 +245,7 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
     if (!found || !refSlot[0]) {
         char* tlsBlock = *(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
         TagScope tg((volatile int*)(tlsBlock + 0x768), 0x14);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        SkyrimScript__Internal__CallbackList* obj = (SkyrimScript__Internal__CallbackList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (medium)
+        SkyrimScript__Internal__CallbackList* obj = (SkyrimScript__Internal__CallbackList*)MemoryManager::Instance().Allocate(0x70, 0, 0);  // src: GUESS (medium)
         long long objSlot = (long long)obj;  // src: GUESS (low)
         if (obj)
             created = SkyrimScript_Internal_CallbackList_ctor(obj, this->handlePolicy, this->targetFormID, eventName);
@@ -324,9 +319,7 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
     recIndex = 0;
     if (count) {
         while (hasRecords) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newRec = (SkyrimScript__Internal__CallbackList*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);
+            newRec = (SkyrimScript__Internal__CallbackList*)MemoryManager::Instance().Allocate(0x70, 0, 0);
             slots[2] = (unsigned long long)newRec;
             if (newRec) {
                 int groupId = this->targetFormID;  // src: GUESS (low)
@@ -465,9 +458,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
     if (!ok || !found) {
         // TLS slot guard: restored on scope exit
         TagScope_1409ae8b0 tag((unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x14);  // src: GUESS (low) scope tag
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        SkyrimScript__Internal__CallbackList* mem = (SkyrimScript__Internal__CallbackList*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium) allocation
+        SkyrimScript__Internal__CallbackList* mem = (SkyrimScript__Internal__CallbackList*)MemoryManager::Instance().Allocate(0x70, 0, false);  // src: GUESS (medium) allocation
         created = mem;
         if (mem)
             newObj = ((void* (*)(void* p, void* a, int b, void* c))SkyrimScript_Internal_CallbackList_ctor)(mem, cache->handlePolicy, cache->unk18, key);

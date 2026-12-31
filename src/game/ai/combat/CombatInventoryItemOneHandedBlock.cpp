@@ -21,15 +21,12 @@ static_assert(sizeof(Struct_14082e1e0_unk10) == 0x150, "Struct_14082e1e0_unk10 l
 }
 extern "C" char DAT_1419477d8[];
 struct CII;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BGSEquipSlot;
 struct CombatInventoryItem;
 struct MemoryManager;
 extern "C" char DAT_141947728[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" unsigned int CombatInventory_GetSlot(void* a, BGSEquipSlot* b);  // 140825340
@@ -69,14 +66,10 @@ struct OneHandedBlockClone_14082e140 {
     }
     // one-time MemoryManager init guard (2 = initialised), then the raw allocation for the new item
     static void* operator new(size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     static void operator delete(void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+        MemoryManager::Instance().Deallocate(block, 0);
     }
 };
 static_assert(sizeof(OneHandedBlockClone_14082e140) == 0x38, "OneHandedBlockClone_14082e140 layout");

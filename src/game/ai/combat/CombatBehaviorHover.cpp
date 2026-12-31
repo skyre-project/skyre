@@ -65,8 +65,6 @@ extern "C" char DAT_1420a2848[];
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_1420ced88[];
 extern "C" Pathing* DAT_1431df208;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -89,7 +87,6 @@ extern "C" float NiPoint3_GetUnclampedZAngleFromVector(void* v);  // 140edbe70
 extern "C" void BSPathingGoal_SetFaceTarget(void* self, const void* params);  // 1411cb0e0
 extern "C" char* sub_1408edbf0(char* actor, void* goals, int a3);
 extern "C" void CombatPath_Start(char* p);  // 1408d9000
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatBehaviorThread_SetStatus(char* ctx, bool b);  // 1408732d0
 extern "C" void CombatBehaviorThread_Ascend(char* ctx);  // 140872fa0
 // 140872fa0
@@ -392,8 +389,7 @@ long long CombatBehaviorHover::Enter() {
         char* path = sub_1408edbf0((char*)actor, &goals, 3);
         NiAssign(&*(char**)&slots->path, path);
         CombatPath_Start((char*)slots->path);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatDisableActionController* p = (CombatDisableActionController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        CombatDisableActionController* p = (CombatDisableActionController*)MemoryManager::Instance().Allocate(0x18, 0, 0);
         if (p) p = (CombatDisableActionController*)p->Construct(actor);
         NiAssign(&*(char**)&slots->disableActionController, (char*)p);
     } else {

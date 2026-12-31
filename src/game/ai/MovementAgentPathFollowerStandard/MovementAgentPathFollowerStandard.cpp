@@ -1253,9 +1253,6 @@ static_assert(sizeof(Struct_1411d0d60_self) == 0x30, "Struct_1411d0d60_self layo
 struct Opaque_1411d0d60_iface6;
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_143350a10[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" void MovementAgentPathFollowerStandard_ctor_d25d0(void* p);  // 1411d25d0
 extern "C" void* PathIdleData_ctor(void* p);  // 1411d26a0
@@ -2551,9 +2548,7 @@ bool MovementAgentPathFollowerStandard::PickShortPathIdle() {
     ZeroInit_0x78(idleRecord);
     bool ok = sub_141234bd0(iface6, iface4, ((Struct_1411d0d60_self*)this)->__vftable_IMovementQueryPathFollowing_, &o9, idleRecord) != 0;
     if (ok) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* follower = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (low)
+        void* follower = MemoryManager::Instance().Allocate(0xF8, 0, false);  // src: GUESS (low)
         if (follower)
             follower = PathIdleData_ctor(follower);
         BSTSmartPointer_PathIdleData_assign((char*)&this->storedIdle, follower);  // RefCountedPtr::Assign into this+0x130

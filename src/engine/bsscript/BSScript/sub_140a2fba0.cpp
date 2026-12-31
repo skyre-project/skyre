@@ -56,8 +56,6 @@ static_assert(sizeof(Struct_140a2fba0_objRc) == 0x10, "Struct_140a2fba0_objRc la
 typedef unsigned long long u64;
 struct Variant;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
@@ -134,9 +132,7 @@ extern "C" u64* sub_140a2fba0(u64* out /* src: GUESS (high) */, u64 typeInfo /* 
 done:
     if (result && !BSScript_Object_DecRef((BSScript__Object*)result)) {
         BSScript_Object_Dtor((void*)result);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)result, false);
+        MemoryManager::Instance().Deallocate((void*)result, false);
     }
     return out;  // src: GUESS (low)
 }

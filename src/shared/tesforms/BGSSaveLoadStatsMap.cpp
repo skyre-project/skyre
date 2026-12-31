@@ -41,7 +41,6 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void NiTMapBase_RemoveAll_372b0(BGSSaveLoadStatsMap* a);  // 1406372b0
 extern "C" void BSSimpleList_MiscSaveStat_ptr64_dtor(char* a);  // 140636820
 extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 struct BSFile;
 extern "C" void BGSSaveLoadStatsMap_BuildStatsMap(char* self);  // 140633c40
 extern "C" void BGSSaveLoadStatsMap_OutputStats(char* self);  // 140634210
@@ -52,8 +51,6 @@ extern "C" __declspec(dllimport) int _access(const char* p, int mode);
 extern "C" __declspec(dllimport) int DeleteFileA(const char* p);
 extern "C" __declspec(dllimport) void* ShellExecuteA(void* h, const char* op, const char* file, const char* params, const char* dir, int show);
 extern "C" char DAT_1417f709c[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Helper {
     void** vt;
@@ -68,8 +65,6 @@ struct Helper {
 };
 }
 // Calls vfunc0(obj,1) on the object at this+0x30 if non-null, then clears this+0x30.
-namespace {
-}
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -89,9 +84,7 @@ struct QueueItem {
     QueueItem() : f4(0) {}
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) {}
 };
@@ -105,9 +98,7 @@ struct ListNode {
     ListNode(QueueItem* it) : item(it), next(nullptr) {}
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) {}
 };
@@ -255,9 +246,7 @@ void BGSSaveLoadStatsMap::OutputSaveLoadStats(int flag /* src: GUESS (low) */) {
     // Remove a stale copy so the new file is created clean.
     if (_access(path, 0) != -1)
         DeleteFileA(path);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSFile* fileMem = (BSFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);  // src: GUESS (medium)
+    BSFile* fileMem = (BSFile*)MemoryManager::Instance().Allocate(0x180, 0, false);  // src: GUESS (medium)
     void* fileObj = nullptr;  // src: GUESS (medium)
     if (fileMem)
         fileObj = fileMem->Construct_140ebe730(path, 1, 0x2800, 0);

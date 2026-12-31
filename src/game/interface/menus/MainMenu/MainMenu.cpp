@@ -299,7 +299,6 @@ extern "C" long long MistMenu_Show(char resetMenu);  // 140965710
 extern "C" bool sub_140611540(char* self);
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
@@ -343,8 +342,6 @@ extern "C" unsigned char DAT_143258239;
 extern "C" unsigned char DAT_143258208;
 extern "C" unsigned char DAT_1420bb288;
 extern "C" unsigned short DAT_1420bb2d0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct Val {
     long long ptr;
@@ -465,17 +462,11 @@ extern "C" bool UISaveLoadManager_PerformSaveValidityChecks(void* self);  // 140
 namespace {
 
 static __forceinline void* MMAlloc(size_t size) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 static __forceinline void MMFree(void* p) {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct MessageBoxData {
@@ -1140,8 +1131,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 char* newText = oldText;
                 unsigned allocLen = 0x17;
                 if ((unsigned short)allocLen > (unsigned short)capNow) {
-                    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    char* allocBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x17, 0, false);
+                    char* allocBuf = (char*)MemoryManager::Instance().Allocate(0x17, 0, false);
                     messageBox->bodyText = allocBuf;
                     capNow = allocBuf ? 0x17u : 0u;
                     messageBox->capacity = capNow;
@@ -1169,8 +1159,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                         newText = messageBox->bodyText;
                     }
                     if (oldText != newText && oldText) {
-                        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(oldText, false);
+                        MemoryManager::Instance().Deallocate(oldText, false);
                     }
                 }
                 BSTArray_AppendStringSlot((long long*)&messageBox->buttonTexts, "$CONTINUE");

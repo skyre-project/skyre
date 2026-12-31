@@ -104,9 +104,6 @@ static_assert(sizeof(Struct_140870e80_subsystem) == 0x160, "Struct_140870e80_sub
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 // Struct_140870f50_actual: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870f50_actual {
@@ -225,9 +222,7 @@ long long CombatBehaviorDynamicConditionalNode::LoadGame(BGSLoadGameBuffer* ctx 
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base (retail: mov rax,gs:[0x58]; blk = [rax+idx*8])
         Struct_140870e80_threadBlock* threadBlock = (Struct_140870e80_threadBlock*)*(char**)(tls + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
         Struct_140870e80_subsystem* subsystem = (Struct_140870e80_subsystem*)threadBlock->currentThread;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0);  // src: GUESS (medium)
+        void* obj = MemoryManager::Instance().Allocate(0x198, 0, 0);  // src: GUESS (medium)
         if (obj)
             obj = CombatBehaviorThread_ctor((void**)obj, subsystem->controller, subsystem);
         self->childThread = obj;

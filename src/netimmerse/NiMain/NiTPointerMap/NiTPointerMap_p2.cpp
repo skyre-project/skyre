@@ -30,9 +30,7 @@ static_assert(sizeof(Struct_140ee9b50_node) == 0x18, "Struct_140ee9b50_node layo
 // sub_1401d0f50: lazy-init MM singleton, allocate 0x18 bytes, zero the three qwords if non-null
 void* NiTPointerMap::NewItem_UInt_TESFile() {
     SKD_FN(1401d0f50);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1401d0f50_block* block = (Struct_1401d0f50_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation, three qwords)
+    Struct_1401d0f50_block* block = (Struct_1401d0f50_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation, three qwords)
     if (block) {
         block->unk00 = 0;
         block->unk08 = 0;

@@ -16,8 +16,6 @@ extern "C" unsigned long long sub_1415550a0(char* a);
 extern "C" void ImageSpaceTexture_ClearTexture(char* handle);  // 1415550d0
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
 extern "C" void* crt_NiMalloc(long long);  // 140eac790
 #include <stdint.h>
@@ -56,27 +54,20 @@ struct Struct_1415655b0_ownerBase {
 static_assert(sizeof(Struct_1415655b0_ownerBase) == 0x164, "Struct_1415655b0_ownerBase layout");
 }
 extern "C" void crt_NiFree(void* p);  // 140eaca30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long ImageSpaceTexture_SetTextureRenderTarget(void* self, int n);  // 141554f40
 extern "C" char DAT_143698b31;
 namespace {
 struct Cell {
     float f;
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
 };
 __forceinline void* MMAlloc(unsigned long long sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 }
 extern "C" long long ImageSpaceEffect_SetEffectTexture(void* obj, int idx, void* a, int flag);  // 141554640

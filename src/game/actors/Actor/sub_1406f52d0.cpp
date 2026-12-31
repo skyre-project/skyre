@@ -48,13 +48,10 @@ extern "C" InventoryEntryData* InventoryEntryData_ctor(InventoryEntryData* self,
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char TESPackage_GetAcquireRadius(char* self, Actor* unused, float* out);  // 1404977a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void AIProcess_EvaluateOrderAcquireList_High(void** self, void* p);  // 1407035e0
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* a, TESObjectCELL* b, void* c, float d, void* e, float f, void* g, void* h);  // 1401ba6c0: 4th arg is a float (xmm3): retail passes the same radius as the 6th
 extern "C" void AIProcessPriv_EvaluateReferenceforAcquire();  // 1406ef320
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" float DAT_14209f878;
 
@@ -133,9 +130,7 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
         AIProcess_EvaluateOrderAcquireList_High((void**)list, rec);
         if (list->objectsNext || list->objects) {
             Struct_1406f52d0_entry* entry = (Struct_1406f52d0_entry*)list->objects;  // src: GUESS (low)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            InventoryEntryData* mem = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+            InventoryEntryData* mem = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
             tmpPtr = mem;
             if (mem)
                 result = InventoryEntryData_ctor(mem, entry->boundObject, 1);
@@ -145,9 +140,7 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
             Struct_14022af40* head = (Struct_14022af40*)entry->extraData;  // src: GUESS (low)
             if (head) {
                 if (slot->extraList) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Opaque_1406f52d0_node* node = (Opaque_1406f52d0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+                    Opaque_1406f52d0_node* node = (Opaque_1406f52d0_node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                     Struct_140228200* nodePtr = (Struct_140228200*)node;  // src: GUESS (low)
                     tmpPtr = node;
                     if (node) {

@@ -95,13 +95,10 @@ extern "C" char str_1418457a8[];
 struct BSScript__IVirtualMachine;
 struct MemoryManager;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340: function-object base dtor
 extern "C" long long* BSScript_TypeTraits_BGSLocation_QTypeInfo(void* out, void* vmType);  // 140a16b70
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* out, BSScript__IVirtualMachine* vmType);  // 1409fece0
-extern "C" unsigned DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" long long Papyrus_Keyword_SendStoryEvent(BSScript__Internal__VirtualMachine* self, unsigned a2, BGSKeyword* a3, BGSLocation* a4, TESObjectREFR* a5, TESObjectREFR* a6, int a7, int a8);  // 140a15f70
 extern "C" void Papyrus_Keyword_SendStoryEventAndWait();  // 140a16010
 
@@ -120,8 +117,7 @@ __forceinline unsigned long long Var(unsigned ty) {
 struct NFBase {
     char d[0x58];
     static void* operator new(size_t) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+        return MemoryManager::Instance().Allocate(0x58, 0, 0);
     }
     static void operator delete(void* p, size_t) noexcept { operator_delete_sized(p, 0x58); }
     NFBase(const char* name, unsigned np) { BSScript_NF_util_NativeFunctionBase_ctor(this, name, str_Keyword, 0, np); }

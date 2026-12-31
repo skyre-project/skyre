@@ -5,14 +5,11 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Entry {
@@ -47,9 +44,7 @@ extern "C" void sub_14107bfa0(Table* self) {
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;  // src: GUESS (medium)
 
     // One-time init guard for the memory manager, then allocate the new array.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (uint64_t)newCap, 0, false);  // src: GUESS (high)
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * (uint64_t)newCap, 0, false);  // src: GUESS (high)
 
     self->entries = newEntries;
     self->cap = newCap;
@@ -119,8 +114,6 @@ extern "C" void sub_14107bfa0(Table* self) {
             ++cur;
         }
         // Release the old array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

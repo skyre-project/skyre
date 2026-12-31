@@ -18,7 +18,6 @@ extern "C" void* TESIcon_ctor(void** p);  // 1401e85b0
 extern "C" void* BGSModelMaterialSwap_ctor(void* self);  // 1401ecce0
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
 extern "C" char* TESWeightForm_ctor(char* a);  // 1401f3700
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" void dtor_14014fff0(void*);
 extern "C" void dtor_1401ecce0(void*);
@@ -29,8 +28,6 @@ extern "C" void dtor_1401d26d0(void*);
 extern "C" void dtor_1401db6b0(void*);
 extern "C" void dtor_1401f3480(void*);
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" char vtbl_1417e22d0[];
 extern "C" char vtbl_1417e2660[];
@@ -97,9 +94,7 @@ struct IngredientItem_local : B0, B90, BC8, BD8, BE8, BF8, B108, B120 {
     char tail[0x10];
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static __forceinline void operator delete(void* p, size_t size) {

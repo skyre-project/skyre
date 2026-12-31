@@ -11,12 +11,9 @@
 #include <emmintrin.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char DAT_141a5ca78[];
 extern "C" char DAT_1420cf010[];
-extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     int* p;
@@ -36,9 +33,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::Create_140f8c690() {
     unsigned idx = g_tls_index;
     int* allocTag = (int*)&tls[idx]->memContext;
     TagScope tag(allocTag);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58u, 0, 0);
+    BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager::Instance().Allocate(0x58u, 0, 0);
     if (rotAccumTransfInterpolator) {
         rotAccumTransfInterpolator->Construct_140f63730(0);
         *(void**)rotAccumTransfInterpolator = BSRotAccumTransfInterpolator_vftable;

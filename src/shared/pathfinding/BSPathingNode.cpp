@@ -155,9 +155,7 @@ __int64 BSPathingNode::Write(PathingStreamSaveGame* arStream /* name src: FO4_PD
 Struct_1411b6600* BSPathingNode::Copy() {
     SKD_FN(141203f70);
     BSPathingNode* src /* src: GUESS (medium) */ = this;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1411b6600* copy = (Struct_1411b6600*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48ull, 0u, false);  // src: GUESS (medium)
+    Struct_1411b6600* copy = (Struct_1411b6600*)MemoryManager::Instance().Allocate(0x48ull, 0u, false);  // src: GUESS (medium)
     if (!copy)
         return nullptr;
     BSPathingLocation_ctor_b6600(copy, src);  // src: GUESS (low)
@@ -213,9 +211,7 @@ long long BSPathingNode::SetTeleportDoor(Struct_1412040c0* src /* src: GUESS (me
         // vtbl slot 0x50 / 8 = 10 on the source object; a true result means the slot needs copying
         if ((*(unsigned char (**)(void*, void*))(*(char**)src->ptr + 0x50))(src->ptr, temp))
             BSPathingLocation_SetLocation(self, temp);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1412040c0_newPtr* newPtr = (Struct_1412040c0_newPtr*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) freshly allocated refcounted object
+        Struct_1412040c0_newPtr* newPtr = (Struct_1412040c0_newPtr*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated refcounted object
         if (newPtr)
             newPtr = (Struct_1412040c0_newPtr*)MovementMessageActivateDoor_ctor((MovementMessageActivateDoor*)newPtr, src);
         MovementMessageActivateDoor* oldPtr = self->unk30;  // src: GUESS (high) previous value of the slot being replaced

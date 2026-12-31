@@ -11,13 +11,10 @@ struct TESForm;
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" TESForm* TESForm_ctor(TESForm* self);  // 1401e3020
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void dtor_1401e3090(void* self);
 extern "C" void dtor_140135f70(void* self);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_1417e1430[];
 extern "C" void* vtbl_141862fe0[];
@@ -53,10 +50,7 @@ struct TESTopic : TESFormBase, TESFullNameBase {
     uint64_t f58;
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* p, size_t size) {

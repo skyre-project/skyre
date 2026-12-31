@@ -8,12 +8,9 @@
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" char DAT_14369ac98[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
 
@@ -31,9 +28,7 @@ extern "C" void* sub_1403bb210(clib::BSTScatterTableBody* self) {
     unsigned newCapacity = oldCapacity * 2;  // src: GUESS (high)
     if (!oldCapacity)
         newCapacity = 8;  // minimum table size when empty
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    Entry* freshEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCapacity, 0, false);  // src: GUESS (high)
+    Entry* freshEntries = (Entry*)MemoryManager::Instance().Allocate(0x18ULL * newCapacity, 0, false);  // src: GUESS (high)
     self->entries = freshEntries;
     self->capacity = newCapacity;
     self->free = newCapacity;
@@ -115,7 +110,5 @@ extern "C" void* sub_1403bb210(clib::BSTScatterTableBody* self) {
             bucket->next = (unsigned long long)self->sentinel;
         }
     }
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Deallocate_de6a0((char*)&MemoryManager_Instance_cbuffer, oldEntries, false);
+    return MemoryManager_Deallocate_de6a0((char*)&MemoryManager::Instance(), oldEntries, false);
 }

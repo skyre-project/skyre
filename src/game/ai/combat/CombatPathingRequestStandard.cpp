@@ -33,11 +33,8 @@ extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d730
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_1408e7090_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408e7090_block;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b1b0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 struct CleanupGuard {
     char* heldA;  // src: GUESS (medium)
@@ -97,9 +94,7 @@ CombatPathBuilderT* CombatPathingRequestStandard::CreateBuilder(volatile int** a
     SKD_FN(1408e7090);
     CleanupGuard g;  // src: GUESS (high)
     void** builder;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1408e7090_block* block = (Opaque_1408e7090_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, false);  // src: GUESS (high)
+    Opaque_1408e7090_block* block = (Opaque_1408e7090_block*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (high)
     builder = (void**)block;
     if (block) {
         // hold two refs for the builder; guard releases them on failure

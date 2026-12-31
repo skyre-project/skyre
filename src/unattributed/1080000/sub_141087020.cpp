@@ -20,20 +20,15 @@ struct Struct_141087020_obj {
 };
 static_assert(sizeof(Struct_141087020_obj) == 0x40, "Struct_141087020_obj layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141a83ef0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 
 extern "C" hkPackedNiTriStripsData* sub_141087020() {
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        hkPackedNiTriStripsData* alloc = (hkPackedNiTriStripsData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40u, 0, 0);  // src: GUESS (medium) raw allocation from MemoryManager
+        hkPackedNiTriStripsData* alloc = (hkPackedNiTriStripsData*)MemoryManager::Instance().Allocate(0x40u, 0, 0);  // src: GUESS (medium) raw allocation from MemoryManager
         Struct_141087020_obj* obj = (Struct_141087020_obj*)alloc;  // src: GUESS (medium) object under construction
         if (alloc) {
             NiObject_ctor(alloc);  // src: GUESS (low)

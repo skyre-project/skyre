@@ -63,9 +63,7 @@ extern "C" void sub_140810ea0(Map_140810ea0* self) noexcept {
             ++entry;
         }
         MapEntry_140810ea0* old = self->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(old, false);
+        MemoryManager::Instance().Deallocate(old, false);
         self->capacity = 0;
         self->freeCount = 0;
         self->entries = 0;

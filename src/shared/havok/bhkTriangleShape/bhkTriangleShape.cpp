@@ -61,9 +61,6 @@ extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self, __int64 flags)
 extern "C" char DAT_141a8d588[];
 extern "C" int DAT_1433388f0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Struct_1410b2530* bhkTriangleShape_ctor(Struct_1410b2530* p);
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -76,7 +73,6 @@ struct TagScope {
 };
 }
 extern "C" __int64 bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
@@ -184,9 +180,7 @@ Struct_1410b2530* bhkTriangleShape::Clone(void* cloning /* src: GUESS (low) */) 
     SKD_FN(1410b1d20);
     unsigned int* tlsTag = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope tag(tlsTag);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1410b2530* allocated = (Struct_1410b2530*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    Struct_1410b2530* allocated = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     Struct_1410b2530* obj;  // src: GUESS (medium)
     if (allocated)
         obj = bhkTriangleShape_ctor(allocated);  // src: GUESS (low)
@@ -233,9 +227,7 @@ void bhkTriangleShape::KillCinfo(bool teardown /* src: GUESS (low) */) {
     if (teardown) {
         void* serializable = this->serializable;
         if (serializable) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)serializable);
+            MemoryManager::Instance().GetThreadScrapHeap(nullptr)->Deallocate((unsigned long long)serializable);
             this->serializable = nullptr;
         }
     }
@@ -406,9 +398,7 @@ void bhkTriangleShape::CopyCinfo(void* record__p) {
 bhkTriangleShape* bhkTriangleShape::Create_1410b1c80() {
     SKD_FN(1410b1c80);
     TagScope_1410b1c80 tag;  // src: GUESS (medium)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1410b2530* block = (Struct_1410b2530*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    Struct_1410b2530* block = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (block)
         block = (Struct_1410b2530*)((void* (*)(void* p /* src: GUESS (medium) */))bhkTriangleShape_ctor)(block);  // src: GUESS (low)
     return (bhkTriangleShape*)block;  // src: GUESS (low)
@@ -421,9 +411,7 @@ bhkTriangleShape* bhkTriangleShape::Create_1410b1c80() {
 Struct_1410b2530* bhkTriangleShape::Create_1410b24a0() {
     SKD_FN(1410b24a0);
     TagScope_1410b24a0 tag(0x35);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1410b2530* wrapper = (Struct_1410b2530*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    Struct_1410b2530* wrapper = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (wrapper)
         wrapper = (Struct_1410b2530*)((void* (*)(void* self))bhkTriangleShape_ctor)(wrapper);  // src: GUESS (low)
     return wrapper;  // src: GUESS (low)

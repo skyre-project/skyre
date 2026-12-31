@@ -17,10 +17,7 @@
 #include "types/TESTopic.h"
 #include "types/TESQuest.h"
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct Entry {
@@ -70,8 +67,6 @@ extern "C" void TESFileChunkBuffer_dtor(void* readerHandle /* src: GUESS (medium
 }
 struct BGSSoundDescriptorForm;
 struct TESForm;
-namespace {
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);
@@ -95,8 +90,6 @@ struct Struct_1403ed000_form {
     unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ed000_form) == 0x18, "Struct_1403ed000_form layout");
-}
-namespace {
 }
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long cap, const char* src);
 extern "C" bool TESFile_TestRecordFlagsBit9(void* a);
@@ -126,9 +119,7 @@ void TESResponse::KillSDM() {
     uint32_t newSize = oldSize ? (oldSize * 2) : 8;
 
     // one-time init guard for the memory manager (state == 2 means ready)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newSize, 0, false);
+    Entry* newTable = (Entry*)MemoryManager::Instance().Allocate(0x18ULL * newSize, 0, false);
 
     self->table = newTable;
     self->size = newSize;
@@ -197,9 +188,7 @@ void TESResponse::KillSDM() {
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
+        MemoryManager::Instance().Deallocate(oldTable, false);
     }
 }
 

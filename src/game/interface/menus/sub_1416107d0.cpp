@@ -33,8 +33,6 @@ struct Struct_1416107d0_vec {
 };
 static_assert(sizeof(Struct_1416107d0_vec) == 0x18, "Struct_1416107d0_vec layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b5aec8[];
 extern "C" char* DAT_14369ace0;
 #include <stdint.h>
@@ -43,7 +41,6 @@ struct MemoryManager;
 struct UI_Dialog;
 extern "C" char* DAT_14369acb8;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" UI_Dialog* UI_Dialog_ctor(UI_Dialog* self);  // 141607fb0
@@ -54,9 +51,7 @@ extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) 
     char* stored;  // src: GUESS (medium)
     UI_DialogDownloadCC* listItem;  // src: GUESS (medium)
     Opaque_1416107d0_rcx_unused* rcx_unused = nullptr;  // src: GUESS (low) (HARMLESS: sub_14160fea0 only home-spills rcx and overwrites the slot before any read)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_DialogDownloadCC* dialog = (UI_DialogDownloadCC*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);  // src: GUESS (medium)
+    UI_DialogDownloadCC* dialog = (UI_DialogDownloadCC*)MemoryManager::Instance().Allocate(0xd8, 0, false);  // src: GUESS (medium)
     stored = (char*)dialog;
     listItem = (UI_DialogDownloadCC*)dialog;
     if (dialog) {

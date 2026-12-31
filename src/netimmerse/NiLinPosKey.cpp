@@ -11,7 +11,6 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiStream;
 namespace {
@@ -22,8 +21,6 @@ struct Struct_140f90e40_allocBase {
 };
 static_assert(sizeof(Struct_140f90e40_allocBase) == 0x10, "Struct_140f90e40_allocBase layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_140f913a0(void* p);
 extern "C" void __cdecl EmptyFunction_913b0(void* p);
@@ -35,9 +32,7 @@ struct Elem {
     Elem() {}
     ~Elem() {}
     void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 }
@@ -54,9 +49,7 @@ struct Elem16 {
     Elem16() { ((char* (*)(char* a))sub_140f913a0)((char*)this); }
     ~Elem16() noexcept { ((void (*)(void* a))EmptyFunction_913b0)(this); }
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         operator_delete_array_sized((__int64)p);
@@ -82,9 +75,7 @@ void* NiLinPosKey::CreateFromStream(BSStream* self /* src: GUESS (low) */, unsig
         if (s < sz) s = ~0ULL;  // saturate on overflow
         sz = s;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f90e40_allocBase* allocBase = (Struct_140f90e40_allocBase*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);  // src: GUESS (medium) raw allocation
+    Struct_140f90e40_allocBase* allocBase = (Struct_140f90e40_allocBase*)MemoryManager::Instance().Allocate(sz, 0, 0);  // src: GUESS (medium) raw allocation
     char* elems;  // src: GUESS (medium) element base, after the count prefix
     if (allocBase) {
         allocBase->count = n;

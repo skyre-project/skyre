@@ -24,10 +24,7 @@ struct Struct_1405fbe40_rec {
 static_assert(sizeof(Struct_1405fbe40_rec) == 0x30, "Struct_1405fbe40_rec layout");
 }
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240: plain copy
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 extern "C" void* sub_1405fbe40(Struct_1405fbe40_rec* rec /* src: GUESS (high) */) {
@@ -35,9 +32,7 @@ extern "C" void* sub_1405fbe40(Struct_1405fbe40_rec* rec /* src: GUESS (high) */
         rec->unk00 = -1;
         rec->buffer = 0;
         *(int*)&rec->length = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (medium)
+        char* buf = (char*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (medium)
         rec->buffer = buf;
         unsigned short capacity = buf != 0;  // src: GUESS (medium)
         rec->capacity = capacity;

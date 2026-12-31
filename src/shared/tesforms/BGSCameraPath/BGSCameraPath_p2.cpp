@@ -60,9 +60,6 @@ __forceinline void Refresh(BGSCameraPath* self, char* buf) {
     self->GetFormDetailedString(buf, 0x200);
 }
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14182ce30[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
@@ -83,8 +80,7 @@ struct FormArr {
     unsigned s18;
     unsigned s1c;
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     FormArr() {
@@ -282,9 +278,7 @@ void BGSCameraPath::InsertChildPath(unsigned idx /* src: GUESS (medium) */, BGSC
     if (path) {
         NiFormArray* childArray = this->childPaths;  // src: GUESS (low)
         if (!childArray) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            childArray = (NiFormArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
+            childArray = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
             if (childArray) {
                 *(void**)&childArray->_capacity = 0;
                 childArray->_growthSize = 1;
@@ -335,8 +329,7 @@ void BGSCameraPath::InsertCameraShot(BGSCameraPath* idx /* src: GUESS (medium) *
     }
     NiFormArray* list = this->childPaths;  // src: GUESS (medium)
     if (!list) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        list = (NiFormArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        list = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         if (list) {
             *(void**)&list->_capacity = 0;
             list->_growthSize = 1;

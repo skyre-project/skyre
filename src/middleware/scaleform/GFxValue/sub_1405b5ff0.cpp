@@ -101,8 +101,6 @@ extern "C" void** DAT_1432111b0;
 extern "C" unsigned int DAT_1432111b8;
 extern "C" char* DAT_1432111c0;
 extern "C" char DAT_143211220[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -226,10 +224,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }

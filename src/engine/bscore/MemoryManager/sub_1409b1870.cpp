@@ -7,14 +7,11 @@
 struct MemoryManager;
 
 // MemoryManager::GetThreadScrapHeap (allocate) and MemoryManager::Deallocate; mm is the MemoryManager singleton
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Entry {
@@ -74,10 +71,7 @@ extern "C" void sub_1409b1870(Table* self) {
     uint32_t newSize = oldSize ? (oldSize * 2) : 8;
 
     // one-time init guard before the allocator is used
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (unsigned long long)newSize, 0, false);
+    Entry* newEntries = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry) * (unsigned long long)newSize, 0, false);
     self->entries = newEntries;
     self->size = newSize;
     self->freeCount = newSize;
@@ -133,9 +127,6 @@ extern "C" void sub_1409b1870(Table* self) {
         }
 
         // release the old entry array
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager::Instance().Deallocate(oldEntries, false);
     }
 }

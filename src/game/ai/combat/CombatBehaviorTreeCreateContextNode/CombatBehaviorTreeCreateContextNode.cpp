@@ -346,10 +346,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void** ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);  // 14055f110
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" void CombatBehaviorContextAcquireObject_Enter(char* p);  // 140875d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(void* self, void* a, int b, float c, bool d);  // 14080ab90
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" const float DAT_1417ed6a8;
 namespace {
@@ -362,8 +359,7 @@ struct Slot {
 struct Node {
     char data[0x50];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) noexcept {}
     Node(void* a, int b, float c, bool d) { CombatTrackTargetAimController_ctor(this, a, b, c, d); }
@@ -741,9 +737,7 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextRanged
         slotPtr = (Struct_140878fa0_targetBase*)((char*)firstPtr->buffer + pairOffset);
     else
         slotPtr = nullptr;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    CombatTrackTargetAimController* created = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
+    CombatTrackTargetAimController* created = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (created) {
         char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (low)
         Struct_1408c5c70_threadCtx* threadCtx = (Struct_1408c5c70_threadCtx*)((char**)tlsBlock)[(unsigned long long)(g_tls_index)];  // src: GUESS (low)

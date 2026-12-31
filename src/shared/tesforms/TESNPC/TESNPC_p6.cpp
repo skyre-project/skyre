@@ -29,8 +29,6 @@ extern char DAT_14219f250[];
 extern char DAT_14219fe00[];
 extern int DAT_1421a0590;
 extern char* DAT_1431e0458;
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
 Table* ScriptEventSourceHolder_ctor(Table* self) throw(...);
@@ -75,7 +73,6 @@ void TESNPC_CopyHeadData(TESNPC& self, const TESNPC* other) throw(...);
 void TESNPC_AutoCalcSkillsAttributes(TESNPC& self) throw(...);
 struct MemoryManager;
 void BSTEventSource_Event_SendEvent_ccba0(char* source, const unsigned* formId) throw(...);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);
 char** BSFixedString_assign_b11e0(char** self, char** other);
 void operator_delete_sized(void* p, unsigned long long size);
 int crt_atexit(void (*func)(void));
@@ -97,9 +94,7 @@ struct NewNPC {
     char raw[sizeof(TESNPC)];
     __forceinline NewNPC() { TESNPC_ctor(this); }
     static __forceinline void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static __forceinline void operator delete(void* memory) { operator_delete_sized(memory, sizeof(TESNPC)); }
 };

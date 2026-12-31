@@ -218,9 +218,7 @@ void ExtraDataList::SetForcedTarget(int* ahRef /* name src: FO4_PDB */) {
             if (extra) {
                 extra->targetHandle = *ahRef;
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Struct_1401722f0_record* record = (Struct_1401722f0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) new 0x18-byte record
+                Struct_1401722f0_record* record = (Struct_1401722f0_record*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) new 0x18-byte record
                 if (record) {
                     int value = *ahRef;  // src: GUESS (medium) copied form id
                     record->unk08 = 0;
@@ -245,9 +243,7 @@ void* ExtraDataList::SetWaterData(BGSWaterCollisionManager__bhkWaterfall* extraD
     Struct_140173db0_found* found = (Struct_140173db0_found*)result;  // src: GUESS (medium)
     if (extraData) {
         if (!result) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_140173db0_created* created = (Struct_140173db0_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+            Struct_140173db0_created* created = (Struct_140173db0_created*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
             if (created) {
                 created->unk08 = 0;
                 created->vtbl = ExtraWaterData_vftable;
@@ -298,9 +294,7 @@ long long ExtraDataList::GetWaterCurrentActionArray(char createIfMissing /* src:
     unsigned long long subBlock;  // src: GUESS (medium) (value of +0x20 slot)
     if (createIfMissing) {
         if (!waterData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned long long* newData = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (0x28-byte extra allocation)
+            unsigned long long* newData = (unsigned long long*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (0x28-byte extra allocation)
             waterData = newData;
             if (newData) {
                 ((Struct_ExtraWaterData_vftable*)newData)->unk08 = 0;
@@ -319,9 +313,7 @@ long long ExtraDataList::GetWaterCurrentActionArray(char createIfMissing /* src:
     subBlock = ((Struct_ExtraWaterData_vftable*)waterData)->unk20;
     // Sub-block at +0x20 is only allocated on demand, and only when the caller allows creation.
     if (!subBlock && createIfMissing) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140174330_subBlockMem* subBlockMem = (Opaque_140174330_subBlockMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (0x18-byte sub-block allocation)
+        Opaque_140174330_subBlockMem* subBlockMem = (Opaque_140174330_subBlockMem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte sub-block allocation)
         if (subBlockMem)
             subBlock = (unsigned long long)BSCurrent_ActionArray_ctor_cc280(subBlockMem, initValue);
         else

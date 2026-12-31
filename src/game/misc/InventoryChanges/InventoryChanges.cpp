@@ -430,9 +430,7 @@ namespace {
 template <unsigned N>
 struct MMBase {
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, N, 0, 0);
+        return MemoryManager::Instance().Allocate(N, 0, 0);
     }
     static void operator delete(void*) {}
 };
@@ -530,9 +528,7 @@ struct ExtraListNode {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, 0x10);
     }
     static void* operator new(size_t s, int) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, int) noexcept {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, 0x10);
@@ -566,9 +562,7 @@ struct Owner {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, 0x18);
     }
     static void* operator new(size_t s, int) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p, int) noexcept {
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p, 0x18);
@@ -657,9 +651,7 @@ InventoryChanges* InventoryChanges::Ctor(TESObjectREFR* owner /* src: GUESS (med
     SKD_FN(14022b760);
     TagScope_14022b760 tag(0x62);  // src: GUESS (low) -- scope guard for TLS tag
     this->owner = owner;
-    if ((MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(unsigned int*)&MemoryManager_Instance_uiinitFence));
-    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (node) {
         node->item = 0;
         node->next = 0;
@@ -1473,8 +1465,7 @@ long long InventoryChanges::AddObjectsToReference(void* inv__p, TESForm* target 
                 char* extraList = nullptr;  // src: GUESS (medium)
                 unsigned long long entryOff = idx * 0x28;  // src: GUESS (high)
                 if (!ContainerItemExtra_IsDefault((char*)inv->entries + entryOff + 0x10)) {
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    BaseExtraList* alloc = (BaseExtraList*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+                    BaseExtraList* alloc = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
                     if (alloc)
                         extraList = (char*)((ExtraDataList*)alloc)->Construct();  // src: GUESS (low)
                     else

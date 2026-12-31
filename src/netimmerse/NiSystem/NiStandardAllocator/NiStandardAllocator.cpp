@@ -63,9 +63,6 @@ extern "C" void* sub_140eb0b70(long long pool, unsigned long long size);
 extern "C" long long DAT_143281568;
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 extern "C" void* crt_NiExternalAlignedRealloc(void*, unsigned long long, unsigned long long);  // 140eacc40
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" void* MemoryManager_func_de4a0(MemoryManager* self, void* oldPtr, unsigned long long newSize, unsigned align, unsigned char aligned);  // 140cde4a0
 extern "C" void* NiSmallObjectAllocator_ctor(void* p, unsigned int size);  // 140eb0ad0
@@ -181,15 +178,11 @@ void* NiStandardAllocator::TrackAllocate(unsigned long long* sizePtr /* src: GUE
     Opaque_140eafa60_memory* memory;  // src: GUESS (medium)
     if (allocKind != 0xD) {
         size = *sizePtr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        MemoryManager::Instance().Allocate(size, 0, false);
     }
     unsigned long long allocSize = *sizePtr;  // src: GUESS (medium)
     align = *alignPtr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    memory = (Opaque_140eafa60_memory*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, align, true);  // src: GUESS (low)
+    memory = (Opaque_140eafa60_memory*)MemoryManager::Instance().Allocate(allocSize, align, true);  // src: GUESS (low)
     crt_memset(memory, 0, *sizePtr);  // src: GUESS (low)
     return memory;  // src: GUESS (low)
 }
@@ -201,16 +194,11 @@ void NiStandardAllocator::DeallocateExternal(void* memory /* src: GUESS (high) *
     bool aligned;  // src: GUESS (medium)
     if (memory) {
         if (alignment == 0x10) {
-            // Lazily initialise the memory manager singleton before first use.
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             aligned = true;
         } else {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             aligned = false;
         }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, aligned);
+        MemoryManager::Instance().Deallocate(memory, aligned);
     }
 }
 
@@ -224,16 +212,12 @@ void* NiStandardAllocator::ReallocateExternal(void* memory /* src: GUESS (medium
     // kind == 0xE skips freeing the old block
     if (kind != 0xE) {
         oldSize = *size;
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, memory, oldSize, 0, 0);  // src: GUESS (low)
+        MemoryManager_func_de4a0(&MemoryManager::Instance(), memory, oldSize, 0, 0);  // src: GUESS (low)
     }
     newSize = *size;
     alignVal = *align;
     if (memory) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        memory = MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, memory, newSize, alignVal, 1);  // src: GUESS (low)
+        memory = MemoryManager_func_de4a0(&MemoryManager::Instance(), memory, newSize, alignVal, 1);  // src: GUESS (low)
     }
     memset(memory, 0, *size);
     return memory;  // src: GUESS (low)
@@ -244,9 +228,7 @@ void* NiStandardAllocator::InitStaticBlockPool() {
     SKD_FN(140eafc50);
     try {
         void* block;  // src: GUESS (medium) allocation result, wrapped below
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        block = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10000u, 0, 0);  // src: GUESS (low)
+        block = MemoryManager::Instance().Allocate(0x10000u, 0, 0);  // src: GUESS (low)
         if (block) {
             block = NiSmallObjectAllocator_ctor(block, 0x6400);  // src: GUESS (low)
             (*(void**)&NiStandardAllocator_ms_pkSmallAlloc) = block;

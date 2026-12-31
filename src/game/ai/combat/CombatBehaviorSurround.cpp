@@ -105,8 +105,6 @@ extern "C" char vtbl_14195b450[];
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_1420a1f18;
 extern "C" float DAT_1420a1f30;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
@@ -118,7 +116,6 @@ extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d
 extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" long long CombatPathUtilities_CreatePath_ecc80(char* a1, long long a2, float a3, int a4);  // 1408ecc80
 extern "C" void CombatAIFormulas_CalcAdvanceRanges(void* a1, void* a2, float* a3, float* a4);  // 1408f1c90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
 // 140cde250
 namespace {
 
@@ -279,10 +276,7 @@ void CombatBehaviorSurround::Enter() {
             ((Struct_1408835e0_rawTail*)rawTail)->unk08 = 0;
             rawTail[11] = 0;
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            Struct_1408835e0_newObj* newObj = (Struct_1408835e0_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (low)
+            Struct_1408835e0_newObj* newObj = (Struct_1408835e0_newObj*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (low)
             if (newObj) {
                 TempRef tmpRef;  // src: GUESS (low)
                 tmpRef.p = nullptr;

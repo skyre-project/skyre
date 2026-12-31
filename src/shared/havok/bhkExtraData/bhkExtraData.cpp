@@ -47,14 +47,11 @@ struct Struct_1410c1920_node {
 };
 static_assert(sizeof(Struct_1410c1920_node) == 0x30, "Struct_1410c1920_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 #include "types/_nested.h"
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void NiExtraData_CopyMembers(NiExtraData* a, char* b, char* c);  // 140ef9840
 extern "C" void BSTArray_NiPointer_Resize(char* arr, unsigned n);  // 1410c25f0
@@ -251,9 +248,7 @@ char* bhkExtraData::CreateClone(char* ctx /* src: GUESS (low) */) {
     int savedTag = *tagSlot;  // src: GUESS (medium)
     TagRestore restoreTag = {tagSlot, savedTag};  // restores the tag on scope exit // src: GUESS (low)
     *tagSlot = 0x3E;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkExtraData* mem = (bhkExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    bhkExtraData* mem = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     Struct_1410c1920_node* node = 0;  // src: GUESS (medium)
     if (mem)
         node = (Struct_1410c1920_node*)mem->Construct();  // src: GUESS (low)
@@ -391,9 +386,7 @@ bhkExtraData* bhkExtraData::Create() {
     SKD_FN(1410c1e50);
     TagScope_1410c1e50 tag(0x3E);  // src: GUESS (medium) (RAII allocation-tag scope)
     // lazily initialise the memory manager's once-flag before first use
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkExtraData* alloc = (bhkExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+    bhkExtraData* alloc = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
     bhkExtraData* obj;  // src: GUESS (medium)
     if (alloc)
         obj = (bhkExtraData*)alloc->Construct();  // src: GUESS (low)
@@ -443,9 +436,7 @@ void* bhkExtraData::Create_1410c2280() {
     // per-thread tag slot, set to 0x3E for the duration of this call
     unsigned* tlsTagSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope_1410c2280 tagScope(tlsTagSlot, 0x3E);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkExtraData* allocation = (bhkExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    bhkExtraData* allocation = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     Struct_1410c2280_result* result;  // src: GUESS (medium)
     if (allocation)
         result = (Struct_1410c2280_result*)allocation->Construct();

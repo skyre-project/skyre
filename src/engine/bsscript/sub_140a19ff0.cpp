@@ -20,8 +20,6 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release(void* str);  // 140eb0f90: BSFixedString::Release
 extern "C" void* DAT_143245338;
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Tmp {
@@ -47,8 +45,6 @@ extern "C" void sub_140a19ff0(BSScript__Internal__VirtualMachine* self /* src: G
     }
     const char* text = desc.p;  // buffer to release if the description was allocated  // src: GUESS (low)
     if (text) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)text, false);  // src: GUESS (low)
+        MemoryManager::Instance().Deallocate((void*)text, false);  // src: GUESS (low)
     }
 }

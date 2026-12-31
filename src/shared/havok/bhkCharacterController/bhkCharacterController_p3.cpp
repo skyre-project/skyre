@@ -1,6 +1,7 @@
 // bhkCharacterController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkCharacterController.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkCharacterController.cpp.
+#include "types/MemoryManager.h"
 #include "game_memory.h"
 #include "types/bhkCharacterController.h"
 #include "types/NiRefObject.h"
@@ -75,9 +76,7 @@ struct DtorBody_141069680 {
 
 // releases a block through the memory manager, running its one-time init first if needed
 void ReleaseBlock_141069680(void* block) {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, true);
+    MemoryManager::Instance().Deallocate(block, true);
 }
 }
 

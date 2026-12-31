@@ -11,8 +11,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_141a83ef0[];
 extern "C" void* vtbl_1417fffb8[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 
 namespace {
@@ -41,24 +39,16 @@ struct hkPackedNiTriStripsDataObj : NiRefObjectBase {
         unsigned old = *slot;
         *slot = 0x35;
         if (f20) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(f20, false);
+            MemoryManager::Instance().Deallocate(f20, false);
         }
         if (f28) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(f28, false);
+            MemoryManager::Instance().Deallocate(f28, false);
         }
         if (f38) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(f38, false);
+            MemoryManager::Instance().Deallocate(f38, false);
         }
         if (f30) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(f30, false);
+            MemoryManager::Instance().Deallocate(f30, false);
         }
         *slot = old;
     }

@@ -17,10 +17,7 @@
 #include "global_names.h"  // global names
 
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141b4b4b8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSTriShape_CopyMembers(char* src /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */, void* cloningProcess /* src: GUESS (medium) */);  // 140ef1ba0
 extern "C" BSTriShape* BSTriShape_ctor_f2250(void* base /* src: GUESS (medium) */);  // 140ef2250
 namespace {
@@ -33,9 +30,7 @@ struct TagScope {
 struct BSMeshLODTriShape_14156f970 {
     char pad[0x170];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline BSMeshLODTriShape_14156f970() {
@@ -192,9 +187,7 @@ BSMeshLODTriShape* BSMeshLODTriShape::DeletingDtor(unsigned int flags /* src: GU
 BSMeshLODTriShape* BSMeshLODTriShape::CreateObject_14156fbd0() {
     SKD_FN(14156fbd0);
     TagScope_14156fbd0 tag(0x3D);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    char* newObj = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x170ull, 0u, false);  // src: GUESS (confidence: medium)
+    char* newObj = (char*)MemoryManager::Instance().Allocate(0x170ull, 0u, false);  // src: GUESS (confidence: medium)
     if (newObj) {
         ((BSTriShape * (*)(void* p)) BSTriShape_ctor_f2250)(newObj);
         *(void**)newObj = BSMeshLODTriShape_vftable;
@@ -258,9 +251,7 @@ BSMeshLODTriShape* BSMeshLODTriShape::Create() {
     SKD_FN(141570020);
     unsigned* slot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);
     TagScope_141570020 tag(slot, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* newObj = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (confidence: medium)
+    char* newObj = (char*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (confidence: medium)
     if (newObj) {
         ((BSTriShape_141570020 * (*)(void* self)) BSTriShape_ctor_f2250)(newObj);
         *(void**)newObj = BSMeshLODTriShape_vftable;

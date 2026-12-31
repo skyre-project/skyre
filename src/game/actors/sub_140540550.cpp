@@ -86,11 +86,8 @@ struct Struct_140540550_srcB {
 static_assert(sizeof(Struct_140540550_srcB) == 0x20, "Struct_140540550_srcB layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned short ConvertFloatToHalfFloat(float x);  // 140fde800
 
 extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium) */,
@@ -108,9 +105,7 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
             rec->countA = countA;
             if (countA) {
                 u64 bytesA = 0xEULL * countA;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                unsigned long long memA = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytesA, 0, 0);  // src: GUESS (medium)
+                unsigned long long memA = (unsigned long long)MemoryManager::Instance().Allocate(bytesA, 0, 0);  // src: GUESS (medium)
                 *(unsigned long long*)rec = memA;
                 unsigned countA2 = rec->countA;  // src: GUESS (medium)
                 unsigned long long base = memA & 0xFFFFFFFFFFFFFFFEULL;  // src: GUESS (medium)
@@ -135,9 +130,7 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
             rec->countB = countB;
             if (countB) {
                 u64 bytesB = 0x12ULL * countB;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                unsigned long long memB = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytesB, 0, 0);  // src: GUESS (medium)
+                unsigned long long memB = (unsigned long long)MemoryManager::Instance().Allocate(bytesB, 0, 0);  // src: GUESS (medium)
                 rec->memB = memB;
                 unsigned countB2 = rec->countB;  // src: GUESS (medium)
                 unsigned long long base2 = memB & 0xFFFFFFFFFFFFFFFEULL;  // src: GUESS (medium)

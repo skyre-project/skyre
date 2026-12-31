@@ -74,13 +74,10 @@ struct Struct_14098b520_nodeTable {
 };
 static_assert(sizeof(Struct_14098b520_nodeTable) == 0x18, "Struct_14098b520_nodeTable layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1420bbdd0;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayHeapAllocator_Reallocate(void* arr, unsigned n, unsigned cap, int a, int b, int elem);  // 140ce0d50
 extern "C" unsigned char BSTArrayHeapAllocator_Allocate(void* arr, unsigned n, int elem);  // 140ce0cd0
 extern "C" void sub_14098c2c0(void* old, void* nu);
@@ -168,8 +165,7 @@ extern "C" float DAT_1420bc2b0;
 
 static __forceinline char* NewNode(float g0, float g1, float g2, float g3, float g4, float g5, float g6, float g7,
                                    bool flag, bool* ok) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_14098b520_NewNode_n* n = (Struct_14098b520_NewNode_n*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+    Struct_14098b520_NewNode_n* n = (Struct_14098b520_NewNode_n*)MemoryManager::Instance().Allocate(0x38, 0, 0);
     *ok = n != 0;
     if (n) {
         ((float*)n)[0] = g0;

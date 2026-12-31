@@ -16,12 +16,7 @@ struct Struct_1414aaed0_newNode {
 };
 static_assert(sizeof(Struct_1414aaed0_newNode) == 0x20, "Struct_1414aaed0_newNode layout");
 }
-namespace {
-}
 typedef unsigned long long u64;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" void BSScrapArray_BSFixedString_dtor(void* arr);
@@ -35,9 +30,7 @@ u64* BSScript__Internal__ReadableStringTable::GetEntryArray() {
     u64* node = (u64*)owner->entries;  // src: GUESS (low)
     if (node)
         return node;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     u64* rawNode = heap->Allocate(0x28, 8);  // src: GUESS (medium)
     Struct_1414aaed0_newNode* newNode = (Struct_1414aaed0_newNode*)rawNode;  // src: GUESS (medium)
     if (rawNode) {

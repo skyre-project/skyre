@@ -23,8 +23,6 @@ extern "C" char DAT_141ad36b0[];
 extern "C" char DAT_141ad28c8[];
 extern "C" char DAT_1418a7ad0[];
 extern "C" char DAT_141b58020[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1420d50e0;
 extern "C" void* DAT_1420d50d0;
 extern "C" void* DAT_1420d50c8;
@@ -76,9 +74,7 @@ extern "C" void sub_141291d40(int* outConfig /* src: GUESS (medium) */, const ch
                 BSString_Set_0d710((BSStr*)(outConfig + 2), folder, 0);
             }
             if (data) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, 0);
+                MemoryManager::Instance().Deallocate(data, 0);
             }
         }
     } catch (...) {

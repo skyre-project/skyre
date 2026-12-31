@@ -54,12 +54,9 @@ struct Vec4 {
 struct Tag;
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_141b5c310;
 extern "C" float DAT_141b5bec8;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* UI_tag_ctor(void* self /* src: GUESS (medium) */, UI_element* parent /* src: GUESS (medium) */);  // 141621210
 extern "C" void UI_tag_SetRect(UI_tag* self /* src: GUESS (medium) */, const void* in /* src: GUESS (medium) */);  // 141621100
 extern "C" void GRefCountNTSImpl_Release(void* handle /* src: GUESS (medium) */);  // 140cf3270
@@ -71,9 +68,7 @@ struct Tag {
     char pad[0x68];
 
     static void* operator new(size_t sz /* src: GUESS (medium) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*, size_t) noexcept {}

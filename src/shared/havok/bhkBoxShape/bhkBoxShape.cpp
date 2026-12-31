@@ -58,9 +58,6 @@ extern "C" float DAT_1433378e4;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -75,7 +72,6 @@ extern "C" __int64 bhkShape_CopyMembers(bhkShape*, bhkShape*, __int64);  // 1410
 typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba670[4];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* obj /* src: GUESS (low) */, float* out /* src: GUESS (low) */);  // 141083d00
 namespace {
 struct TagScope_1410893f0 {
@@ -93,9 +89,7 @@ struct Desc32 {
     uint64_t f18;
 
     static void* operator new(size_t sz /* src: GUESS (medium) */) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (heap returned by manager)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (heap returned by manager)
         return heap->Allocate(sz, sz - 0x10);
     }
     static void operator delete(void*) noexcept {}
@@ -182,9 +176,7 @@ void* bhkBoxShape::CreateClone(__int64 source /* src: GUESS (low) */) {
     TagScope tag(tagSlot, 0x35);  // src: GUESS (medium)
     bhkBoxShape* rawMem;  // src: GUESS (medium)
     bhkShape* clone;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    rawMem = (bhkBoxShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    rawMem = (bhkBoxShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);
     if (rawMem)
         clone = rawMem->Construct_141089910();  // src: GUESS (low)
     else
@@ -243,9 +235,7 @@ void bhkBoxShape::KillCinfo_141089540(char release /* src: GUESS (medium) */) {
     if (release) {
         void* p = this->serializable;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((u64)p);
+            MemoryManager::Instance().GetThreadScrapHeap(nullptr)->Deallocate((u64)p);
             this->serializable = nullptr;
         }
     }

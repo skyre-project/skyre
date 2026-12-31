@@ -1,6 +1,7 @@
 // MapMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MapMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MapMenu.cpp.
+#include "types/MemoryManager.h"
 #include "types/GFxMovieView.h"
 #include "types/MenuOpenCloseEvent.h"
 #include <windows.h>
@@ -212,7 +213,6 @@ struct BSStr {
     uint32_t size;
     uint32_t pad;
 };
-struct MemoryManager {};
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
@@ -231,9 +231,6 @@ extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" char* sub_14099a4d0(char* a);
 extern "C" FastTravelConfirmCallback* FastTravelConfirmCallback_delete(void* self, char flags);  // 14099f8c0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char vtbl_1418eec40[];
@@ -247,8 +244,6 @@ extern "C" const char* DAT_1420af0e0;
 extern "C" uint32_t DAT_14219e55c;
 extern "C" char* DAT_1431dfd78;
 extern "C" char* DAT_143210e38;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefGuard {
@@ -290,9 +285,7 @@ struct BSStringHolder {
     __forceinline ~BSStringHolder() {
         const char* d = str.data;
         if (d) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate_de6a0((MemoryManager*)MemoryManager_Instance_cbuffer, (void*)d, false);
+            MemoryManager::Instance().Deallocate((void*)d, false);
         }
     }
 };
@@ -320,14 +313,10 @@ struct PlaceMarkerCB : CallbackBase {
 
 struct FastTravelCB : CallbackBase {
     static void* operator new(size_t s) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate_de6a0((MemoryManager*)MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     __forceinline FastTravelCB(char* m) {
         refCount = 0;

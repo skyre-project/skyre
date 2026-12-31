@@ -14,14 +14,10 @@ static_assert(sizeof(Struct_140efb720_slot) == 0x8, "Struct_140efb720_slot layou
 // Opaque_140efb720_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140efb720_block;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // MemoryManager::Deallocate is sub_140cde6a0; the once-init runs before the first release.
 extern "C" void sub_140efb720(Struct_140efb720_slot* slot /* src: GUESS (medium) */) {
     Opaque_140efb720_block* block = (Opaque_140efb720_block*)slot->buffer;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, true);
+    MemoryManager::Instance().Deallocate(block, true);
     slot->buffer = 0;
 }

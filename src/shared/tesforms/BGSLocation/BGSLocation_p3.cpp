@@ -97,7 +97,6 @@ static_assert(sizeof(Struct_140299ca0_map) == 0x30, "Struct_140299ca0_map layout
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" void BSTArray_ConstructDefaultItems_9cf30(void* arr, unsigned idx, unsigned count);  // 14029cf30
@@ -212,9 +211,7 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
                 if (type == 0x5250434Cu) {
                     unsigned count = file->actualChunkSize / 12u;  // src: GUESS (medium)
                     if (count) {
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+                        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
                         unsigned* buf = (unsigned*)heap->Allocate(12ULL * count, 8);  // src: GUESS (medium)
                         file->ReadData(buf, 12 * count);
 
@@ -285,9 +282,7 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
                             }
                         }
 
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)buf);
+                        MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)buf);
                     }
                 }
                 if (!file->NextChunk())
@@ -341,9 +336,7 @@ unsigned int BGSLocation::LoadLocation() {
     TagScope_14029a0d0 guard;  // src: GUESS (medium)
     // pending counter at +0xC8 (loadedCount); only the first bump builds the task
     if (_InterlockedIncrement((volatile long*)&this->loadedCount) == 1) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        QueuedPromoteLocationReferencesTask* task = (QueuedPromoteLocationReferencesTask*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
+        QueuedPromoteLocationReferencesTask* task = (QueuedPromoteLocationReferencesTask*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
         if (task) {
             *(void**)task = BSTask_vftable;
             task->refCount = 0;

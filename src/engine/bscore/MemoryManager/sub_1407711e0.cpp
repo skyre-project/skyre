@@ -3,12 +3,9 @@
 #include "types/_nested.h"
 #include "task_msg_ref28_spin_guard.h"
 #include "skd_ints.h"
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned);  // 140ce2570
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -18,18 +15,14 @@ struct Entry {
     unsigned v[3];
     Entry* next;
 };
-static __forceinline void MMInit() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 }
 extern "C" void sub_1407711e0(clib::BSTScatterTableBody* t /* src: GUESS (low) (table object, fields accessed by offset) */) {
     int oldCap = (t->capacity);  // src: GUESS (medium)
     Entry* oldTab = ((Entry*)t->entries);  // src: GUESS (medium)
     u64 newCapacity = (unsigned)(oldCap * 2);  // src: GUESS (medium) element count
     if (oldCap == 0) newCapacity = 8;
-    MMInit();
     int newCap = newCapacity;  // src: GUESS (medium)
-    Entry* newTab = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCapacity * 0x18, 0, 0);  // src: GUESS (medium)
+    Entry* newTab = (Entry*)MemoryManager::Instance().Allocate(newCapacity * 0x18, 0, 0);  // src: GUESS (medium)
     t->entries = newTab;
     t->capacity = newCap;
     t->free = newCap;
@@ -109,7 +102,6 @@ extern "C" void sub_1407711e0(clib::BSTScatterTableBody* t /* src: GUESS (low) (
             }
             oldEntry++;
         }
-        MMInit();
-        MemoryManager_Instance_cbuffer.Deallocate(oldTab, 0);
+        MemoryManager::Instance().Deallocate(oldTab, 0);
     }
 }

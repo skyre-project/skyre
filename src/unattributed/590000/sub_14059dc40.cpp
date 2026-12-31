@@ -20,8 +20,6 @@ static_assert(sizeof(Struct_14059dc40_self) == 0x10, "Struct_14059dc40_self layo
 
 extern "C" unsigned int SynchronizedQueue_ReclaimRetiredNodes(void* p);  // 14059ee10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" BOOL sub_14059dc40(Struct_14059dc40_self* self /* src: GUESS (medium) */) {
     unsigned index;  // src: GUESS (high)
@@ -34,8 +32,6 @@ extern "C" BOOL sub_14059dc40(Struct_14059dc40_self* self /* src: GUESS (medium)
         }
     }
     Opaque_14059dc40_table* table = (Opaque_14059dc40_table*)self->table;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(table, false);
+    MemoryManager::Instance().Deallocate(table, false);
     return TlsFree(self->tlsIndex);
 }

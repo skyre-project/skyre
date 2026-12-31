@@ -29,8 +29,6 @@ struct Struct_14020ade0_self {
 };
 static_assert(sizeof(Struct_14020ade0_self) == 0x28, "Struct_14020ade0_self layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_0c2e0(void*, void*);  // 14020c2e0
 extern "C" void sub_14020ade0(Struct_14020ade0_self* self) noexcept {
     Struct_14020ade0_elem* elem = (Struct_14020ade0_elem*)self->entries;  // src: GUESS (medium) current element / storage base
@@ -50,8 +48,7 @@ extern "C" void sub_14020ade0(Struct_14020ade0_self* self) noexcept {
             elem = (Struct_14020ade0_elem*)self->entries;
         }
         // lazily initialise the memory manager handle before freeing the storage
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elem, 0);  // Deallocate(manager, storage, 0)
+        MemoryManager::Instance().Deallocate(elem, 0);  // Deallocate(manager, storage, 0)
         *(long long*)&self->capacity = zero;
         self->entries = zero;
         self->freeIndex = zero;

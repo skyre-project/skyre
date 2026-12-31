@@ -17,12 +17,9 @@ struct BSStr {
 };
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -49,9 +46,7 @@ extern "C" bool sub_1405fe9c0(BSStr* str /* src: GUESS (high) */, const void** c
     uint32_t wantLen = 1;  // src: GUESS (medium)
 
     if (wantLen > cap) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, wantLen, 0, false);
+        newData = (char*)MemoryManager::Instance().Allocate(wantLen, 0, false);
         str->data = newData;
         cap = (newData != nullptr) ? 1 : 0;
         str->cap = cap;
@@ -81,9 +76,7 @@ extern "C" bool sub_1405fe9c0(BSStr* str /* src: GUESS (high) */, const void** c
             newData = str->data;
         }
         if (oldData != newData && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
         }
     }
 

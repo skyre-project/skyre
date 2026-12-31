@@ -38,9 +38,6 @@ extern "C" float* NiPosKey_GenInterp(float* out, float t, char* keys, int type, 
 extern "C" const float DAT_1417f4248;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 
 // sub_140f8c040  name: BSRotAccumTransfInterpolator::LinkObject  // src: FO4_PDB (BSRotAccumTransfInterpolator::LinkObject, vttail_end sim 0.65)
@@ -259,9 +256,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::CreateObject_140f8c0
         int* allocTag = (int*)&tb->memContext;
         int savedTag = *allocTag;
         *allocTag = 0x3F;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, false);
         BSRotAccumTransfInterpolator* interpolator = rotAccumTransfInterpolator;
         if (rotAccumTransfInterpolator) {
             rotAccumTransfInterpolator->Construct_140f63730(0);

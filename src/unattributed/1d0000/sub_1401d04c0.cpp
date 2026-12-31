@@ -9,14 +9,9 @@ struct Opaque_1401d04c0_block;
 
 // Opaque_1401d04c0_opaque: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d04c0_opaque;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" void sub_1401d04c0(Opaque_1401d04c0_opaque* opaque /* src: GUESS (high) */, Opaque_1401d04c0_block* block /* src: GUESS (medium) */) {
     // Lazily initialise the MemoryManager on first use before looking up its heap.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ScrapHeap* defaultHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+    ScrapHeap* defaultHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     defaultHeap->Deallocate((unsigned long long)block);
 }

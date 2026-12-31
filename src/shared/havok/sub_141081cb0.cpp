@@ -4,7 +4,6 @@
 #include <intrin.h>
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -35,8 +34,6 @@ struct Struct_141081cb0_node {
 };
 static_assert(sizeof(Struct_141081cb0_node) == 0x18, "Struct_141081cb0_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 namespace {
 struct TagScope {
@@ -53,9 +50,7 @@ extern "C" void* sub_141081cb0(Struct_141081cb0_list* list /* src: GUESS (medium
     void** headPtr = (void**)&list->head;  // src: GUESS (medium) pointer to list head slot
     Struct_141081cb0_node* node;  // src: GUESS (medium) new node from allocator
     if ((*headPtr) == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        node = (Struct_141081cb0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+        node = (Struct_141081cb0_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
         *headPtr = node;
         if (node) {
             node->prev = (char*)node;
@@ -67,9 +62,7 @@ extern "C" void* sub_141081cb0(Struct_141081cb0_list* list /* src: GUESS (medium
         return node;  // src: GUESS (low)
     }
 L6:
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    node = (Struct_141081cb0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    node = (Struct_141081cb0_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     if (node) {
         node->payload = (char*)payload;
         if (payload)

@@ -90,13 +90,10 @@ struct Struct_140f8ccf0_dst {
 };
 static_assert(sizeof(Struct_140f8ccf0_dst) == 0x38, "Struct_140f8ccf0_dst layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long long NiKeyBasedInterpolator_CopyMembers(NiKeyBasedInterpolator*, NiKeyBasedInterpolator*, void*);  // 140f6e5a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSTreadTransfInterpolator_LinkInfo_ctor(void*);  // 140f8d280
 extern "C" void BSFixedString_Release_AtOffset_0x40(void*);  // 140f8d310
@@ -121,9 +118,7 @@ unsigned long long BSTreadTransfInterpolator::CopyMembers(BSTreadTransfInterpola
     u64 allocSize = bytes + 8;  // this: GUESS (medium)
     if (allocSize < bytes)
         allocSize = 0xFFFFFFFFFFFFFFFFull;
-    if (MemoryManager_Instance_uiinitFence != 2)  // lazy one-time init of the memory manager
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f8ccf0_rawBlock* rawBlock = (Struct_140f8ccf0_rawBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // this: GUESS (medium)
+    Struct_140f8ccf0_rawBlock* rawBlock = (Struct_140f8ccf0_rawBlock*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // this: GUESS (medium)
     unsigned i = 0;  // this: GUESS (high)
     char* newData;  // this: GUESS (medium)
     if (rawBlock) {

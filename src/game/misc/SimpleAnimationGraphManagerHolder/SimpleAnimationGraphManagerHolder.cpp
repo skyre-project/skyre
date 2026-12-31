@@ -154,9 +154,7 @@ bool SimpleAnimationGraphManagerHolder::ConstructAnimationGraph(void* out__p /* 
     SKD_FN(1405566c0);
     Struct_140556610_a_out* out = (Struct_140556610_a_out*)out__p;
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BShkbAnimationGraph* graph = (BShkbAnimationGraph*)((void* (*)(char* mm, unsigned long long size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)((char*)&MemoryManager_Instance_cbuffer, 0x250, 0x10, true);  // src: GUESS (medium) allocated graph object
+        BShkbAnimationGraph* graph = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium) allocated graph object
         if (graph)
             graph = graph->Construct(0, 0);
         void* oldGraph = out->ptr;  // src: GUESS (high) previous value of *out

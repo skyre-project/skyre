@@ -32,7 +32,6 @@ static_assert(sizeof(Struct_140a34ef0_slots) == 0x10, "Struct_140a34ef0_slots la
 
 // NativeFunction2 in sub_140a34ef0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct Opaque_140a34990_unused2;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, bool isStatic, int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(void** out, void* owner);  // 140a13080
 extern "C" bool Papyrus_Faction_CanPayCrimeGold(BSScript__Internal__VirtualMachine* a1, Opaque_140a34990_unused2* a2, TESFaction* query);
@@ -61,8 +60,6 @@ extern "C" long long Papyrus_Faction_ModReaction(BSScript__Internal__VirtualMach
 extern "C" long long Papyrus_Faction_SetReaction(BSScript__Internal__VirtualMachine* a1, unsigned int stackId, TESFaction* self, TESFaction* other, int newValue);  // 140a34e90
 extern "C" long long Papyrus_Faction_SetAlly(BSScript__Internal__VirtualMachine* self, unsigned int a2, TESFaction* factionA, TESFaction* factionB, unsigned char a5, unsigned char a6);  // 140a34d50
 extern "C" long long Papyrus_Faction_SetEnemy(BSScript__Internal__VirtualMachine* self, unsigned int a2, TESFaction* factionA, TESFaction* factionB, unsigned char a5, unsigned char a6);  // 140a34e10
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1419a4170[];
 extern "C" void* vtbl_1419a4230[];
 extern "C" void* vtbl_1419a42f0[];
@@ -92,9 +89,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     void* argSlot;  // src: GUESS (low)
     (void)argSlot;
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "CanPayCrimeGold", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4170;
@@ -108,9 +103,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGold", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -124,9 +117,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGoldNonViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -140,9 +131,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGoldViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -156,9 +145,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamy", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -172,9 +159,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamyNonViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -188,9 +173,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamyViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -204,9 +187,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetReaction", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a42f0;
@@ -224,9 +205,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetStolenItemValueCrime", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -240,9 +219,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetStolenItemValueNoCrime", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -256,9 +233,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "IsFactionInCrimeGroup", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a43b0;
@@ -276,9 +251,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "IsPlayerExpelled", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4170;
@@ -292,9 +265,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "ModCrimeGold", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a4470;
@@ -317,16 +288,12 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         // SetReaction) were missing here: the VM answered `Unbound native function "SetAlly" called` to every
         // Faction.SetAlly / SetEnemy of a script (75 calls right after a new game starts: Dawnguard / Hearthfire
         // faction set-up).
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* nativeFn = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        void* nativeFn = MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         nativeFn = nativeFn ? BSScript_NF_util_NativeFunction2_ctor_36090(nativeFn, "ModReaction", "Faction", (void*)Papyrus_Faction_ModReaction, owner) : 0;
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "PlayerPayCrimeGold", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a45f0;
@@ -343,9 +310,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SendAssaultAlarm", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a46b0;
@@ -359,9 +324,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SendPlayerToJail", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a4770;
@@ -383,16 +346,12 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         // retail +0xbe2: lea r9,[0x140a34d50]; lea rdx,"SetAlly"; call sub_140a36160 (NativeFunction3<TESFaction, void,
         // TESFaction*, bool, bool>); +0xc12 call [rax+0xc0]
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* nativeFn = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        void* nativeFn = MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         nativeFn = nativeFn ? NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor(nativeFn, "SetAlly", "Faction", (void*)Papyrus_Faction_SetAlly, owner) : 0;
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetCrimeGold", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a49b0;
@@ -408,9 +367,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetCrimeGoldViolent", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a49b0;
@@ -427,16 +384,12 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     }
     {
         // retail +0xdb2: lea r9,[0x140a34e10]; lea rdx,"SetEnemy"; call sub_140a36160; +0xde2 call [rax+0xc0]
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* nativeFn = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        void* nativeFn = MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         nativeFn = nativeFn ? NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor(nativeFn, "SetEnemy", "Faction", (void*)Papyrus_Faction_SetEnemy, owner) : 0;
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetPlayerEnemy", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a4a70;
@@ -452,9 +405,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
         HOOK(nativeFn);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetPlayerExpelled", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a4a70;
@@ -472,9 +423,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         // retail +0xf82: lea r9,[0x140a34e90]; lea rdx,"SetReaction"; call sub_140a36090; +0xfb0 call [rax+0xc0] (the
         // result of this last registration is the function's result)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* nativeFn = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        void* nativeFn = MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
         nativeFn = nativeFn ? BSScript_NF_util_NativeFunction2_ctor_36090(nativeFn, "SetReaction", "Faction", (void*)Papyrus_Faction_SetReaction, owner) : 0;
         return HOOK(nativeFn);
     }

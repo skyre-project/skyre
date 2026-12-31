@@ -15,9 +15,6 @@ struct Struct_1412c0f10_a2 {
 static_assert(sizeof(Struct_1412c0f10_a2) == 0x40, "Struct_1412c0f10_a2 layout");
 }
 
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* obj, long long a2, void* pa3, void* pva, void* pva1);  // 1412c1750
 
 extern "C" uint64_t* sub_1412c0f10(uint64_t* out /* src: GUESS (low) */, Struct_1412c0f10_a2* object /* src: GUESS (low) */, int count /* src: GUESS (low) */, ...) {
@@ -25,9 +22,7 @@ extern "C" uint64_t* sub_1412c0f10(uint64_t* out /* src: GUESS (low) */, Struct_
     va_start(va1, count);
     va_list va;
     va_start(va, count);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB0u, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0xB0u, 0, 0);
     long long refCountObj;
     if (memory)
         refCountObj = (long long)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(memory, (long long)object, &count, &va, &va1);

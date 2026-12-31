@@ -33,7 +33,6 @@ struct Struct_140607ce0_subObj {
 static_assert(sizeof(Struct_140607ce0_subObj) == 0x18, "Struct_140607ce0_subObj layout");
 }
 struct Opaque_140607ce0_alloc;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* sub_14060b5e0(void* obj, InstalledContent* arg);
@@ -41,8 +40,6 @@ extern "C" void sub_14060b0a0(void* self, unsigned long long arg);
 extern "C" void InstalledContent_Reset(InstalledContent* self);  // 140609580
 extern "C" void FileStreamRequests_DestroyAll(void);  // 1405fe3c0
 extern "C" char DAT_141905718[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143210eb0;
 extern "C" void sub_1406096d0(InstalledContent* self);
 extern "C" char DAT_141905700[];
@@ -227,9 +224,7 @@ InstalledContent* InstalledContent::ScriptEventSource() {
     BSTArrayBase_ctor(&subObj->arrayBase);
     this->unk10 = 0;
     // one-time init guard for the allocator
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140607ce0_alloc* alloc = (Opaque_140607ce0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    Opaque_140607ce0_alloc* alloc = (Opaque_140607ce0_alloc*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (alloc)
         result = (Struct_140607ce0*)sub_14060b5e0(alloc, self);
     *(void**)&this->dataFolderContent = result;

@@ -69,8 +69,6 @@ struct Struct_1409eb540_self {
 static_assert(sizeof(Struct_1409eb540_self) == 0x28, "Struct_1409eb540_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void EmptyFunction_b7b10();  // 1409b7b10
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSTScatterTable_Clear_ec8a0(void* p);  // 1409ec8a0
@@ -114,9 +112,7 @@ extern "C" __int64 sub_1409eb540(Struct_1409eb540_self* self, void (*releaseEntr
                                     innerEntry = (Struct_1409eb540_innerEntry*)holder->innerEntry;
                                 }
                                 // MemoryManager::Deallocate; OneTimeInit guards first use of the manager
-                                if (MemoryManager_Instance_uiinitFence != 2)
-                                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                MemoryManager_Instance_cbuffer.Deallocate(innerEntry, 0);
+                                MemoryManager::Instance().Deallocate(innerEntry, 0);
                                 holder->innerEntry = 0;
                             }
                             holder->innerRemaining = 0;
@@ -132,9 +128,7 @@ extern "C" __int64 sub_1409eb540(Struct_1409eb540_self* self, void (*releaseEntr
         if (freeArray) {
             Struct_1409eb540_arrayBase* arrayBase = (Struct_1409eb540_arrayBase*)self->arrayBase;  // src: GUESS (medium)
             // MemoryManager::Deallocate for the array itself
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arrayBase, 0);
+            MemoryManager::Instance().Deallocate(arrayBase, 0);
             self->capacity = 0;
             self->arrayBase = 0;
             remaining = 0;

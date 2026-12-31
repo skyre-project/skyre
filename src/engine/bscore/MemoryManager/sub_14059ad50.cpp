@@ -26,10 +26,7 @@ static_assert(sizeof(Struct_14059ad50_str) == 0x30, "Struct_14059ad50_str layout
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" void BSString_Clear(void* a);  // 14010c3b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];  // default string
 
 extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) */) {
@@ -56,9 +53,7 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
         newData = oldData;
         nonZeroCap = 1;
         if (!capacity) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+            newData = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
             str->text = newData;
             capacity = newData != 0;
             str->capacity = capacity;
@@ -95,9 +90,7 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
         data = str->text;
     L20:
         if (oldData != data && oldData) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
+            MemoryManager::Instance().Deallocate(oldData, 0);
         }
     L25:
         str->unk10 = 0xFFFFFFFFFFFFFFFFULL;

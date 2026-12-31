@@ -53,12 +53,9 @@ struct Struct_141238b90_self {
 static_assert(sizeof(Struct_141238b90_self) == 0x2F8, "Struct_141238b90_self layout");
 }
 typedef unsigned long long u64;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void BSPathSmootherPOVSearch_AddPOVsFromTrianglePath(char* self);
 extern "C" void BSPathSmootherPOVSearch_AddPOVsFromAvoidNodes(char* self);
 extern "C" void BSPathSmootherPOVSearch_AddPOVsFromStaticAvoidNodes(char* self);
@@ -71,9 +68,7 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     Struct_141238b90_self* self /* src: GUESS (medium) */ = (Struct_141238b90_self*)this;
     Struct_141238b90_record* record;  // src: GUESS (medium)
     // One-time init guard for the memory manager before the first allocation.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record = (Struct_141238b90_record*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0x48, 8);
+    record = (Struct_141238b90_record*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0x48, 8);
     if (record) {
         record->kind = -1;
         record->positionX = NiPoint3_ZERO;
@@ -100,9 +95,7 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     BSPathSmootherPOVSearch_AddPOVsFromTrianglePath((char*)self);
 
     // Second record, same layout, stored at self+0x2e8 with type tag 3.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    record = (Struct_141238b90_record*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(0x48, 8);
+    record = (Struct_141238b90_record*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0x48, 8);
     if (record) {
         record->kind = -1;
         record->positionX = NiPoint3_ZERO;

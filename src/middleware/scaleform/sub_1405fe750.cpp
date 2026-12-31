@@ -35,13 +35,10 @@ static_assert(sizeof(Struct_1405fe750_v6) == 0x18, "Struct_1405fe750_v6 layout")
 }
 
 extern "C" long long DAT_1431e0138;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_1419004e0[];
 extern "C" char DAT_141900508[];
 
 extern "C" long long sub_141257e50(long long);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSPlatform_BSBethesdaPlatform_RequestMarketplace_ById(long long, long long, long long, long long, void*);  // 141257c70
 extern "C" void BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void sub_141257a20(char* a, char* b, char* c);
@@ -54,12 +51,8 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
     unsigned long long exceptionState = 0xFFFFFFFFFFFFFFFEull;
     (void)exceptionState;
     __int64 size = sub_141257e50(g_pBSPlatform_BSBethesdaPlatform);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    __int64 unk10 = (__int64)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, 0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405fe750_v6* newBlock = (Struct_1405fe750_v6*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    __int64 unk10 = (__int64)MemoryManager::Instance().Allocate(size, 0, 0);
+    Struct_1405fe750_v6* newBlock = (Struct_1405fe750_v6*)MemoryManager::Instance().Allocate(0x18, 0, 0);
     volatile signed __int32* sizeCounter = (volatile signed __int32*)newBlock;
     if (newBlock) {
         newBlock->refCount = 1;

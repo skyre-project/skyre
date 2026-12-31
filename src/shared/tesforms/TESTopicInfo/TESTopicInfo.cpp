@@ -74,12 +74,9 @@ extern "C" long long BGSLocalizedString_LoadChunk(char** out, TESFile* file);  /
 extern "C" char BSTHashMap_ULong64_BSFixedString_Insert(clib::BSTScatterTableBody* map, unsigned long long* keyRef, void* const* valueSrc);  // 1403f3f40
 extern "C" unsigned long long sub_1403f4a40(TESTopicInfo* self);
 extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESTopic_InsertInfo(void* self, TESTopicInfo* child, unsigned targetId);  // 1403ee4f0
 extern "C" void BSTScatterTable_Insert_f38c0(char* a1, void* a2, void* a3, void* a4);  // 1403f38c0
 extern "C" void* DAT_1431e0a00;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14209deb0[];
 extern "C" char DAT_14209df40[];
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -111,9 +108,7 @@ struct Node_1403f1550 {
     Node_1403f1550* next;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 
@@ -156,9 +151,7 @@ struct BSString {
     __forceinline ~BSString() {
         char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             data = nullptr;
         }
     }

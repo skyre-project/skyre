@@ -14,18 +14,13 @@ struct Struct_1415543c0_self {
 };
 static_assert(sizeof(Struct_1415543c0_self) == 0x70, "Struct_1415543c0_self layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int* sub_1415543c0(Struct_1415543c0_self* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, int field0 /* src: GUESS (low) */, int field2 /* src: GUESS (low) */, int field4 /* src: GUESS (low) */, int field1 /* src: GUESS (low) */, int field3 /* src: GUESS (low) */, int field5 /* src: GUESS (low) */) {
     unsigned idx = index;  // src: GUESS (medium) slot index into table
     // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    int* node = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte node
+    int* node = (int*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) 0x18-byte node
     node[1] = field1;
     node[3] = field3;
     node[4] = field4;

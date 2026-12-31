@@ -2,8 +2,6 @@
 // sub_1410bf340: walks the intrusive list at *a1, calls sub_140cde6a0 on each node, then resets the head to empty.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void** sub_1410bf340(void*** list /* src: GUESS (medium) */) {
     void** sentinel = *list;  // src: GUESS (medium)
@@ -13,10 +11,8 @@ extern "C" void** sub_1410bf340(void*** list /* src: GUESS (medium) */) {
             void** nextEntry;  // src: GUESS (medium)
             do {
                 nextEntry = (void**)*entry;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 // MemoryManager::Deallocate
-                MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+                MemoryManager::Instance().Deallocate(entry, false);
                 sentinel = *list;
                 entry = nextEntry;
             } while (nextEntry != (void**)*list);

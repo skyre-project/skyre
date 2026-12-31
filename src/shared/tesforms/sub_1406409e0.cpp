@@ -52,8 +52,6 @@ static_assert(sizeof(Struct_1406409e0_container) == 0x30, "Struct_1406409e0_cont
 extern "C" void TESDataHandler_ReleaseForm(void* self, TESForm* pKill);  // 1401b6ea0
 extern "C" void EmptyFunction_41120();  // 140641120
 extern "C" char* DAT_14219ded8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) */, Struct_1406409e0_container* container /* src: GUESS (medium) */) {
     char* entries = (char*)container->entries;  // src: GUESS (medium) (array base at +0x28)
@@ -101,9 +99,7 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
             } while (count);
             arrayBase = (Struct_1406409e0_arrayBase*)container->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time MM init
-        MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);  // free the array
+        MemoryManager::Instance().Deallocate(arrayBase, false);  // free the array
         container->entries = 0;
     }
     *(unsigned long long*)&container->count = 0;

@@ -109,10 +109,7 @@ void BSScript_FormatError_9b120(const char* src, int a, char* dst, unsigned size
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char vtbl_141b2d150[];
 }
 
@@ -194,8 +191,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                 unk11 = self->unk11;
                 functionFlags = self->functionFlags;
                 BSFixedString_assign_b11e0(&docString, (void*)&self->docString[0]);
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                int* allocatedRecord = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+                int* allocatedRecord = (int*)MemoryManager::Instance().Allocate(0x50, 0, 0);
                 Struct_1414d9830_v19* object = (Struct_1414d9830_v19*)allocatedRecord;
                 outVal[1] = (Q)allocatedRecord;
                 if (allocatedRecord) {
@@ -284,8 +280,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                     copy->elementCapacity = ((Struct_1414d9830_rec*)rec)->elementCapacity;
                     ((Struct_1414d9830_rec*)rec)->elementCapacity = unk10;
                 }
-                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                BSScript__Internal__ScriptFunction* scriptFunction = (BSScript__Internal__ScriptFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+                BSScript__Internal__ScriptFunction* scriptFunction = (BSScript__Internal__ScriptFunction*)MemoryManager::Instance().Allocate(0x80, 0, 0);
                 outVal[1] = (Q)scriptFunction;
                 if (scriptFunction) scriptFunction = scriptFunction->BSScript_Internal_ScriptFunction((char*)rec);
                 StoreRef(outFunction, (Q*)scriptFunction);

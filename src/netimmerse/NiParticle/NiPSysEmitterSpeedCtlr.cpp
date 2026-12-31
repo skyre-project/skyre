@@ -56,10 +56,7 @@ struct Struct_140faf620_entry {
 };
 static_assert(sizeof(Struct_140faf620_entry) == 0x18, "Struct_140faf620_entry layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a63f50[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
@@ -97,11 +94,9 @@ void** NiPSysEmitterSpeedCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4
     g.old = tls_memContext;
     tls_memContext = 0x42;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
     void** newCtlr;  // src: GUESS (medium)
-    NiPSysEmitterSpeedCtlr* mem = (NiPSysEmitterSpeedCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ull, 0u, false);  // src: GUESS (low)
+    NiPSysEmitterSpeedCtlr* mem = (NiPSysEmitterSpeedCtlr*)MemoryManager::Instance().Allocate(0x60ull, 0u, false);  // src: GUESS (low)
     if (mem) {
         mem->Construct();  // src: GUESS (low)
         newCtlr = (void**)mem;
@@ -188,9 +183,7 @@ NiPSysEmitterSpeedCtlr* NiPSysEmitterSpeedCtlr::CreateObject() {
     SKD_FN(140faf510);
     TagScope tag;  // src: GUESS (medium) RAII tag around the allocation
     // one-time MemoryManager init; the guard value 2 means already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** particle = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (low)
+    void** particle = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
     if (particle) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)particle);  // src: GUESS (low)
         *particle = NiPSysEmitterSpeedCtlr_vftable;  // vtable pointer for the new object

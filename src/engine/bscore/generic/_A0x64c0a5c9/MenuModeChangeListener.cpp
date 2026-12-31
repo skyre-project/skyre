@@ -42,15 +42,12 @@ extern "C" void sub_140ccb0a0(void* a, void* b);
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);
 struct MemoryManager;
 extern "C" char* InitPointerHolder(void* a, void* b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" void BSSoundCategoryHandle_Pause(void* a, unsigned short v);
 extern "C" void BSSoundCategoryHandle_UnPause(void* a, unsigned short v);
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile long DAT_1432119b8;
 extern "C" float DAT_1420b4b08;
 extern "C" float DAT_1420b4b20;
@@ -83,9 +80,7 @@ BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
         if (ctx->isOpening) {
             // Activate branch: create the cache object on first use, then push values to both forms.
             if (!slotOwner->menuModeScope) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                newObj = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+                newObj = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
                 cacheSlotCopy = (Opaque_1405e80d0_cacheSlotCopy*)newObj;
                 if (newObj)
                     _InterlockedIncrement(&g_MenuModeChangeListener_ProcessEvent_int);

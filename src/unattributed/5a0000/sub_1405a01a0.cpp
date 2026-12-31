@@ -11,11 +11,8 @@ extern "C" unsigned char* stbi_resample_row_h_2(unsigned char* output, unsigned 
 extern "C" unsigned char* stbi_resample_row_generic(unsigned char* out, unsigned char* in_near, unsigned char* in_far, int w, int hs);  // 14059c880
 extern "C" void* MemoryManager_FreeEntryTable(void** a1);  // 1405a0f20
 extern "C" int sub_1405a2d40(void* z);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" const char* DAT_143211020;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -76,10 +73,7 @@ struct StbiResample {
 };
 
 static __forceinline void* stbi_malloc(unsigned long long size /* src: GUESS (high) */) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 }  // namespace

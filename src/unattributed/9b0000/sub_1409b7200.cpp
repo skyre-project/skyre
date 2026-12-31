@@ -40,8 +40,6 @@ static_assert(sizeof(Struct_1409b7200_self) == 0x28, "Struct_1409b7200_self layo
 extern "C" void EmptyFunction_b7b10();  // 1409b7b10
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void ClearSharedEntryArray(void* p);  // 1409b7100: ClearSharedEntryArray
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409b7200(Struct_1409b7200_self* self /* src: GUESS (medium) */) {
     Struct_1409b7200_entry* entry = (Struct_1409b7200_entry*)self->entries;  // src: GUESS (medium) (array base, advanced by 0x18 per entry)
@@ -66,9 +64,7 @@ extern "C" void sub_1409b7200(Struct_1409b7200_self* self /* src: GUESS (medium)
             } while (remaining);
             entry = (Struct_1409b7200_entry*)self->entries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->freeIndex = 0;

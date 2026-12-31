@@ -89,46 +89,19 @@ struct Struct_1407a8fe0_ValueOf_setting {
 static_assert(sizeof(Struct_1407a8fe0_ValueOf_setting) == 0xC, "Struct_1407a8fe0_ValueOf_setting layout");
 }
 
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
 // Opaque_1407a9d30_guardLock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407a9d30_guardLock;
 
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
-
-namespace {
-}
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char DAT_141931dc8[];
 extern "C" char DAT_141931e38[];
 extern "C" char DAT_141931e60[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 // Allocates a 0x30-byte refcounted object with refcount 0; returns null on failure.
 __forceinline char* AllocRC(void) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1407a8fe0_AllocRC_obj* obj = (Struct_1407a8fe0_AllocRC_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+    Struct_1407a8fe0_AllocRC_obj* obj = (Struct_1407a8fe0_AllocRC_obj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
     if (obj) {
         *(int*)obj = 0;
         obj->unk08 = 0x80000000;
@@ -760,7 +733,7 @@ __forceinline bool FindEnd(Location& end, const Path* path, PathingRequest* forw
 }
 
 __forceinline void* Allocate(unsigned int size) {
-    int* const state = (int*)&MemoryManager_Instance_uiinitFence;
+    int* const state = &MemoryManager_Instance_uiinitFence;
     if (*state != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(state);
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);

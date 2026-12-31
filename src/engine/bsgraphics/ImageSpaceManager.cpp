@@ -73,7 +73,6 @@ extern "C" void* sub_141537310(void* self, void* a2, void* a3, float f);
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned int tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -370,8 +369,6 @@ extern "C" char vtbl_141b3d348[];
 extern "C" char vtbl_141b3d3c8[];
 extern "C" char vtbl_141b3d3e0[];
 extern "C" char vtbl_141b3d3f0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d8ec0;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -389,9 +386,7 @@ struct TagScope {
 };
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 // stack temps shared by the inlined code: the SetAt / push_back argument slot and one
@@ -1470,13 +1465,9 @@ unsigned ImageSpaceManager::Initialize() {
         {
             TagScope_1414ed620 t2;
             long long pendingPtr0 = g_ImageSpaceManager_Initialize_qword;  // src: GUESS (low) (global handle released below)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)pendingPtr0, 0);
+            MemoryManager::Instance().Deallocate((void*)pendingPtr0, 0);
             long long pendingPtr1 = g_ImageSpaceManager_Initialize_qword_2;  // src: GUESS (low) (global handle released below)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)pendingPtr1, 0);
+            MemoryManager::Instance().Deallocate((void*)pendingPtr1, 0);
         }
         (*(long long*)&this->refractionTint.red) = 0;
         *(int*)&this->refractionTint.blue = 0;
@@ -1581,10 +1572,7 @@ void* ImageSpaceManager::GetConsoleBaseData() {
     TagScope_1414eeb20 scope(0x21);
     Block50* p = (Block50*)self->consoleBaseData;
     if (!p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        Block50* mem = (Block50*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sizeof(Block50), 0, false);
+        Block50* mem = (Block50*)MemoryManager::Instance().Allocate(sizeof(Block50), 0, false);
         if (mem) {
             *mem = *(const Block50*)self->unkA8;
             p = mem;

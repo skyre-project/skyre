@@ -20,12 +20,9 @@ struct Struct_1403b9ce0_newArr {
 static_assert(sizeof(Struct_1403b9ce0_newArr) == 0x48, "Struct_1403b9ce0_newArr layout");
 }
 extern "C" unsigned char BSTHashMap_Find_bb040(void* map, void* key, void* out);  // 1403bb040
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" char BSTScatterTable_BSFixedString_u64_InsertOrAssign_ba5f0(void* self, void* key, void* a, void* b);  // 1403ba5f0
 extern "C" char DAT_14182ce30[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_1431e0170;
 
 extern "C" NiFormArray* sub_1403b9ce0(char* owner /* src: GUESS (low) */, clib::BSFixedString* name /* src: GUESS (medium) */) {
@@ -37,9 +34,7 @@ extern "C" NiFormArray* sub_1403b9ce0(char* owner /* src: GUESS (low) */, clib::
         found = lookupOut;
     }
     if (!found) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiFormArray* newArr = (NiFormArray*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) allocation
+        NiFormArray* newArr = (NiFormArray*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) allocation
         NiFormArray* newArrBits = newArr;  // src: GUESS (low) saved pointer value
         lookupOut = newArrBits;
         if (newArr) {

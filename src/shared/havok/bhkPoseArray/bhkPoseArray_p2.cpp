@@ -41,8 +41,6 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a91df8[];
 extern "C" char vtbl_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -103,10 +101,7 @@ void bhkPoseArray::Destruct() {
                 }
             }
             Opaque_1410c2af0_poseBase* p = (Opaque_1410c2af0_poseBase*)this->poseA;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     b->~Base();

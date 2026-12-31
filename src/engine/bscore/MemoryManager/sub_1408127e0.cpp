@@ -24,12 +24,9 @@ struct Struct_1408127e0_entry {
 };
 static_assert(sizeof(Struct_1408127e0_entry) == 0x18, "Struct_1408127e0_entry layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */);  // 140ce2570: CRC32Calculator::Hash32
 extern "C" void BSReadWriteLock_LockForWrite(void* lock /* src: GUESS (low) */);  // 140ce32d0: BSReadWriteLock::LockForWrite
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock /* src: GUESS (low) */);  // 140ce3520: BSReadWriteLock::UnlockForWrite
@@ -68,9 +65,7 @@ extern "C" bool sub_1408127e0(CombatCoverMap* self /* src: GUESS (high) */, Comb
         }
     }
     // Lazily initialise the global once-flag before allocating a new node.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    hashOrAlloc = (CombatCoverReservation*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
+    hashOrAlloc = (CombatCoverReservation*)MemoryManager::Instance().Allocate(0x70, 0, false);
     if (hashOrAlloc)
         found = (char*)CombatCoverReservation_ctor(hashOrAlloc, &request->coverEdge);
     else

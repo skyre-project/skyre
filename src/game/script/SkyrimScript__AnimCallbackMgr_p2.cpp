@@ -40,11 +40,8 @@ struct Struct_1409af230_block {
 };
 static_assert(sizeof(Struct_1409af230_block) == 0x18, "Struct_1409af230_block layout");
 }
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct SkyrimScript__Internal__AnimationCallbacks;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" bool RegisterAnimationCallbackSink(void* self, unsigned int a2, void* slot);
 extern "C" long long SkyrimScript_Internal_AnimationCallbacks_AddLatent(SkyrimScript__Internal__AnimationCallbacks* self, void* p, void* out);
@@ -73,9 +70,7 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
     unsigned index = 0;  // src: GUESS (medium)
     SkyrimScript__Internal__AnimationCallbacks* tmp = nullptr;  // src: GUESS (low)
     resolved = nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1409af230_block* block = (Struct_1409af230_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Struct_1409af230_block* block = (Struct_1409af230_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     outSlots[0] = block;
     if (block) {
         unsigned entryCount = entries->size;  // src: GUESS (medium)

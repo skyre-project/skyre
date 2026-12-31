@@ -1,5 +1,6 @@
 // name: ShadowSceneNode::OnVisible  // src: COMMONLIB (vtable slot 0x34: void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override)
 // sub_14150c280: scene/portal culling traversal with scrap-heap flag save/restore
+#include "types/MemoryManager.h"
 #include "types/NiCamera.h"
 #include "types/ScrapHeap.h"
 #include "types/NiAVObject.h"
@@ -103,13 +104,10 @@ static_assert(sizeof(Struct_14150c280_v13) == 0x138, "Struct_14150c280_v13 layou
 
 namespace {
 typedef unsigned long long u64;
-struct MemoryManager;
 struct Obj;
 struct Pair19;
 }
 
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" void NiAVObject_Cull(NiAVObject* node, BSCullingProcess* visitor, unsigned int bucketIndex);  // 140ee0f30
 extern "C" char* BSPortalGraph_GetAlwaysRenderAt(char* a, char* b);  // 140fda6c0
 extern "C" unsigned int BSPortalGraph_GetAlwaysRenderArrayCount(char* a);  // 140fda6e0
@@ -122,8 +120,6 @@ extern "C" void* DAT_1433d3d28;
 extern "C" float DAT_1433d4c38;
 extern "C" float DAT_1433d4c3c;
 extern "C" float DAT_1433d4c40;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct ScopedObj {
@@ -142,9 +138,7 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
     g_ShadowSceneNode_float = (g_ShadowSceneNode_float_3 - g_ShadowSceneNode_float_2) * g_Sky_Update_float + g_ShadowSceneNode_float_2;
 
     if (shadowNode->portalGraph) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         unsigned int idx = 0;
         unsigned char* savedFlags = nullptr;
 

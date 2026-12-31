@@ -104,7 +104,6 @@ extern "C" void BSTHashMap_Clear_d1450(void** self);  // 1401d1450
 extern "C" char DAT_14182c410[];
 extern "C" char DAT_14182c3d0[];
 extern "C" void NiTMapBase_RemoveAll_15600(char* map /* src: GUESS (medium) */);  // 140315600
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418e5ee0[];
 extern "C" char DAT_1418e5ea0[];
 extern "C" void NiTPointerMap_RemoveAll_2f8d0(char* a) throw(...);  // 14052f8d0
@@ -196,10 +195,8 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESObjectREFR(unsigned int freeO
 // sub_1403149c0: lazy-init MM singleton, allocate 0x18 bytes and zero the three qwords (NULL on failure).
 void* NiTPointerMap::NewItem_UInt_TESObjectREFR() {
     SKD_FN(1403149c0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager allocation of 0x18 bytes; the three qwords are zeroed on success
-    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (block) {
         block->unk00 = 0;
         block->unk08 = 0;
@@ -246,10 +243,8 @@ unsigned long long* NiTPointerMap::NewItem_BSPointerHandle() {
     SKD_FN(14052f870);
     Struct_1403149c0_block* block;  // src: GUESS (medium)
     // Run the one-time MM init unless the once-flag is already 2.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     // MemoryManager::GetThreadScrapHeap allocates the 0x18-byte block.
-    block = (Struct_1403149c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    block = (Struct_1403149c0_block*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     if (block) {
         block->unk00 = 0;
         block->unk08 = 0;
@@ -359,9 +354,7 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_NiObject(int flags /* src: GUESS (med
 // sub_140ee9af0: ensure MM singleton init (once==2), allocate 0x18 bytes from it, zero the block.
 void* NiTPointerMap::NewItem_Char_UShort() {
     SKD_FN(140ee9af0);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (block) {
         Struct_1403149c0_block* words = block;  // src: GUESS (medium)
         words->unk00 = 0;
@@ -432,9 +425,7 @@ long long NiTPointerMap::DeleteItem(char* self /* src: GUESS (medium) */) {
 // sub_140f7e0d0  name: NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::NewItem  // src: FO4_PDB (NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::NewItem, grow rv6 G2)
 unsigned long long* NiTPointerMap::NewItem_Char_NiSequence() {
     SKD_FN(140f7e0d0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     // allocation can fail, so only zero the three qwords when it succeeded
     if (block) {
         block->unk00 = 0;
@@ -500,9 +491,7 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_NiNode(unsigned int flags /* src: GUE
 // sub_140fed2a0: lazy MM singleton init, allocate 0x18 bytes, zero three qwords on success.
 void* NiTPointerMap::NewItem_UInt_Bool() {
     SKD_FN(140fed2a0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
     if (block) {
         // zero the 0x18-byte block before handing it out
         block->unk00 = 0;
@@ -517,9 +506,7 @@ void* NiTPointerMap::NewItem_UInt_Bool() {
 void* NiTPointerMap::NewItem_NiNode() {
     SKD_FN(140fed300);
     // one-time init of the memory manager, skipped once the once-flag reads 2
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18u, 0, 0);  // src: GUESS (medium)
+    Struct_1403149c0_block* block = (Struct_1403149c0_block*)MemoryManager::Instance().Allocate(0x18u, 0, 0);  // src: GUESS (medium)
     if (block) {
         block->unk00 = 0;
         block->unk08 = 0;

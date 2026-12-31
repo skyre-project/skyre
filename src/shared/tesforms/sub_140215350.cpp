@@ -7,8 +7,6 @@
 extern "C" char DAT_141802210[];
 extern "C" char DAT_141802220[];
 extern "C" char DAT_141802260[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420798c0;
 extern "C" char DAT_1420798c1;
 extern "C" int DAT_1421a3f18;
@@ -45,7 +43,6 @@ struct Struct_140215350_sceneAlloc {
 static_assert(sizeof(Struct_140215350_sceneAlloc) == 0x50, "Struct_140215350_sceneAlloc layout");
 }
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BGSSceneInfo_CollectAddonNodeData(void* self);  // 140213f10
 extern "C" int BGSSceneInfo_CollectObjectData(void* self, void* a, void* b, char c, long long d);  // 1402143a0
 extern "C" void* sub_1402165f0();
@@ -86,9 +83,7 @@ extern "C" long long sub_140215350(char* sceneSource /* src: GUESS (low) */, int
     buckets = (char*)crt_NiMalloc(0x128);
     crt_memset(buckets, 0, (unsigned long long)(unsigned)bucketCount << 3);
     vtable = (void**)NiTMap_NiTexture_Ptr_TEX_USER_DATA_Ptr_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140215350_sceneAlloc* sceneAlloc = (Struct_140215350_sceneAlloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+    Struct_140215350_sceneAlloc* sceneAlloc = (Struct_140215350_sceneAlloc*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     Struct_140214180* sceneInfo;  // src: GUESS (medium)
     if (sceneAlloc) {
         sceneAlloc->vtbl = BGSSceneInfo_vftable;

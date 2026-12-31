@@ -99,11 +99,8 @@ void BSTScatterTable_Clear_a8220(void* tab);
 void BSScript_Internal_VariableTable_Clear(void* tab);
 struct MemoryManager;
 void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
-ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 int crt_sprintf_s_18990(char* buf, unsigned long long size, const char* fmt, ...);
 void BSScript_ErrorLogger_PostError_99f20(void* logger, const char* scriptName, const char* msg, unsigned sev);
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern char DAT_1420d6590[];
 extern char DAT_1420d6594[];
 extern char DAT_1420d6598[];
@@ -145,8 +142,7 @@ __forceinline void Log(char* LArg, const char* msg, unsigned sev) {
     BSScript_ErrorLogger_PostError_99f20(L->errorHandler, *StoreName(L->scriptStore), msg, sev);
 }
 __forceinline void* GetMM() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    return MemoryManager::Instance().GetThreadScrapHeap(0);
 }
 
 struct FS {  // scoped BSFixedString, default = empty string

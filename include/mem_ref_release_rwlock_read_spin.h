@@ -8,8 +8,7 @@
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
 // MemoryManager singleton + lazy once-init guard.
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
+#include "types/MemoryManager.h"
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 

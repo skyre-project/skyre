@@ -136,9 +136,6 @@ extern "C" char DAT_1417fffb8[];
 extern "C" int DAT_14331c620;
 extern "C" void NiPSysCollider_CopyMembers(void* a, void* b, void* c);
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;
@@ -605,9 +602,7 @@ unsigned NiPSysPlanarCollider::CopyMembers_140fb5a80(unsigned* pkDest /* name sr
 NiPSysPlanarCollider* NiPSysPlanarCollider::CreateObject() {
     SKD_FN(140fb5d60);
     TagScope g;  // src: GUESS (low) RAII guard that sets and restores the TLS tag
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysPlanarCollider* allocated = (NiPSysPlanarCollider*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, 0);  // src: GUESS (medium) block from the 0x118-byte allocation
+    NiPSysPlanarCollider* allocated = (NiPSysPlanarCollider*)MemoryManager::Instance().Allocate(0x118, 0, 0);  // src: GUESS (medium) block from the 0x118-byte allocation
     if (allocated) {
         float dirVec[3];  // src: GUESS (low) float vector filled from DAT_1420ced58..60
         float posVec[3];  // src: GUESS (low) float vector filled from DAT_1420ced48..50

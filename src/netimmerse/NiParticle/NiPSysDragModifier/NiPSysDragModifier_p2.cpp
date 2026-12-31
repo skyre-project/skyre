@@ -8,10 +8,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
 namespace {
@@ -44,9 +41,7 @@ unsigned int NiPSysDragModifier::CopyFrom(NiPSysDragModifier* pkDest /* name src
 NiPSysDragModifier* NiPSysDragModifier::Create() {
     SKD_FN(140fad250);
     TagScope tag(0x42);  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysDragModifier* obj = static_cast<NiPSysDragModifier*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0));  // src: GUESS (medium)
+    NiPSysDragModifier* obj = static_cast<NiPSysDragModifier*>(MemoryManager::Instance().Allocate(0x50, 0, 0));  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct_140fad1e0();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

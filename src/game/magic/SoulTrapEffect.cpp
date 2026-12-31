@@ -71,10 +71,7 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* magicTarget);  // 14
 extern "C" bool Actor_TrapSoul(void* a, Actor* b);  // 1406d95d0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418fba50[];
 namespace {
 struct TagScope {
@@ -182,9 +179,7 @@ SoulTrapEffect* SoulTrapEffect::Instantiate(TESObjectREFR* initArg1 /* src: GUES
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array)
     unsigned* tag = &tlsArr[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope g(tag);  // src: GUESS (medium) (RAII restore of tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ActiveEffect* soulTrap = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (high) (allocated 0x90-byte object)
+    ActiveEffect* soulTrap = (ActiveEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (high) (allocated 0x90-byte object)
     if (soulTrap) {
         soulTrap->Construct(initArg1, initArg2, (void*)initArg3);  // src: GUESS (low)
         *(void**)soulTrap = SoulTrapEffect_vftable;

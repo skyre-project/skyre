@@ -106,13 +106,10 @@ struct Str {
 };
 
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369ade0;
 extern "C" __m128 DAT_141b5c180;
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* std_vector_Emplace_reallocate_43870(Vec3* v, char* where, void** val);  // 140143870
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
@@ -138,9 +135,7 @@ struct Widget {
     char padE1[0x17];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) noexcept {
         (void)p;
@@ -170,9 +165,7 @@ struct Entry {
 };
 
 __forceinline void* alloc_entry() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    return MemoryManager::Instance().Allocate(0x10, 0, false);
 }
 
 __forceinline void update_widget_size(Widget* w, float* tmpA, float* tmpB) {
@@ -372,9 +365,7 @@ namespace {
 
 struct MMBase {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t) noexcept {
         (void)p;
@@ -826,9 +817,7 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     *(u64*)&this->scrollCurve = 3;
     this->scrollElapsed = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    UI_Text3* sortButton = (UI_Text3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xF8, 0, false);  // src: GUESS (medium)
+    UI_Text3* sortButton = (UI_Text3*)MemoryManager::Instance().Allocate(0xF8, 0, false);  // src: GUESS (medium)
     UI_Text3* sortButtonRes;  // src: GUESS (medium)
     if (sortButton) {
         const char* sortLabel = (const char*)StringInternMap_GetOrInsert("Sort Results");  // src: GUESS (high)

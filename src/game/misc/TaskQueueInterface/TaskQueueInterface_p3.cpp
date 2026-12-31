@@ -36,7 +36,6 @@ struct Struct_140668b90_obj {
 static_assert(sizeof(Struct_140668b90_obj) == 0x2C, "Struct_140668b90_obj layout");
 }
 struct Opaque_1406691f0_q;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 namespace {
 // Struct_140669610_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,8 +45,6 @@ struct Struct_140669610_obj {
 };
 static_assert(sizeof(Struct_140669610_obj) == 0x28, "Struct_140669610_obj layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* HitData_ctor(void*, const void*);  // 1407ef890
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 // 14017ed00
@@ -55,8 +52,7 @@ namespace {
 struct Obj90 {
     char b[0x90];
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     __declspec(noinline) Obj90(void* a) { HitData_ctor(this, a); }

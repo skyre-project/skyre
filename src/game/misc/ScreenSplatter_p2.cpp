@@ -24,7 +24,6 @@ struct Struct_14024cc20_extraData {
 static_assert(sizeof(Struct_14024cc20_extraData) == 0x28, "Struct_14024cc20_extraData layout");
 }
 extern "C" void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(NiAVObject*, void*);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData*);
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);
 extern "C" NiExtraData* NiExtraData_ctor_f9aa0(NiExtraData*, void*);
@@ -32,8 +31,6 @@ extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(NiObjectNET*, NiExt
 extern "C" void* NiObjectNET_SetName(void*, void*);
 extern "C" unsigned DAT_1420a6dd0;
 extern "C" float DAT_1420a6cb0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1431a4fd0[];
 extern "C" char vtbl_141806998[];
 namespace {
@@ -48,8 +45,7 @@ struct Splatter {
     char _8[0x10];
     Vec4 v;
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        return MemoryManager::Instance().Allocate(0x28, 0, 0);
     }
     static void operator delete(void*) {}
     Splatter(const Vec4& x) {

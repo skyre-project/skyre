@@ -294,8 +294,6 @@ extern float DAT_14331c458;
 extern float DAT_14331c45c;
 extern float DAT_14331c460;
 extern char DAT_14331d760[];
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 
 FixedStrings* FixedStrings_GetSingleton(void);
 bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);
@@ -304,7 +302,6 @@ void BipedAnim_HideShowSkinParts(char* self, void* child, void* prop, int idx, c
 unsigned long long BSVisit_TraverseScenegraphObjects_1e7a0(long long* p, void* q);
 unsigned DoAdjustSkinComplexion_call(int* a1, void* a2);
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 char* BSTArrayBase_ctor(char* a);
 char BSTArrayBase_InitialReserve(void* unused, void*** obj, unsigned int n, unsigned int a);
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
@@ -383,10 +380,7 @@ void* sub_14021d170(
         } while (validCount < 2);
 
         if (parentNode && validCount >= 2) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            Node* rawNode = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);
+            Node* rawNode = (Node*)MemoryManager::Instance().Allocate(0x128, 0, false);
             targetNode = rawNode;
             if (rawNode) {
                 rawNode = NiNode_Ctor(rawNode, 0);
@@ -418,10 +412,7 @@ void* sub_14021d170(
                         Struct_14021d170_geom2* geom2 = (Struct_14021d170_geom2*)((NiObject*)child)->AsGeometry();
                         if (geom2->skinInstance != nullptr) {
                             void* item = ((void**)container->children.data)[j];
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            }
-                            ListNode* node = (ListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+                            ListNode* node = (ListNode*)MemoryManager::Instance().Allocate(0x18, 0, false);
                             node->item = item;
                             node->prev = nullptr;
                             ListNode* oldHead = (ListNode*)entry->head;

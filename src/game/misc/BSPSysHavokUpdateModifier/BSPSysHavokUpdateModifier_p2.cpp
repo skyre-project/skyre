@@ -23,9 +23,6 @@ static_assert(sizeof(Struct_140f9d8e0_newRef) == 0x10, "Struct_140f9d8e0_newRef 
 }
 extern "C" void NiPSysMeshUpdateModifier_CopyMembers(NiPSysMeshUpdateModifier*, NiPSysMeshUpdateModifier*, NiCloningProcess*);  // 140fa1510
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" unsigned long long DAT_14331f160;
 extern "C" char DAT_141a5f580[];
@@ -69,10 +66,8 @@ long long BSPSysHavokUpdateModifier::CopyMembers(BSPSysHavokUpdateModifier* dest
 BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::Create_140f9e1f0() {
     SKD_FN(140f9e1f0);
     TagScope tag((unsigned*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768), 0x42);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap allocation; the 0x58-byte block is the modifier
-    BSPSysHavokUpdateModifier* modifier = (BSPSysHavokUpdateModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    BSPSysHavokUpdateModifier* modifier = (BSPSysHavokUpdateModifier*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (modifier) {
         modifier->Construct_140fa1b60((const char*)BSPSysHavokUpdateModifier_HavokUpdateModTagS);  // src: GUESS (low)
         *(void**)modifier = BSPSysHavokUpdateModifier_vftable;

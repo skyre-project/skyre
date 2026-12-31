@@ -6,7 +6,6 @@
 #include "skd_ints.h"
 extern "C" char DAT_14207b65c[];
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -33,9 +32,7 @@ struct Struct_140918f50_hdr {
 };
 static_assert(sizeof(Struct_140918f50_hdr) == 0x28, "Struct_140918f50_hdr layout");
 }
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void*, void*, void*, void*);  // 140293160
 
 typedef bool (*Fn4)(long long, void*, void*, void*);
@@ -63,9 +60,7 @@ extern "C" long long sub_140918f50(s64 owner /* src: GUESS (medium) table owner 
     hdr->endSentinel = (long long)BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
     long long slots;  // src: GUESS (medium) slot table
     if (count) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        slots = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * capacity, 0, false);
+        slots = (long long)MemoryManager::Instance().Allocate(0x10ULL * capacity, 0, false);
     } else {
         slots = 0;
     }

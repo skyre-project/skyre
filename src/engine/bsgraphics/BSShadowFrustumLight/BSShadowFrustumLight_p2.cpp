@@ -90,13 +90,10 @@ struct Struct_141587bc0_shadowNode {
 static_assert(sizeof(Struct_141587bc0_shadowNode) == 0x78, "Struct_141587bc0_shadowNode layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" uint64_t DAT_1420d68b0;
 extern "C" uint16_t DAT_1420d6838;
 extern "C" float DAT_1434869ac;
 extern "C" float DAT_141b5be28;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" void NiCamera_SetViewFrustum(void* self, void* arg);  // 140eefae0
 extern "C" BSShaderAccumulator* BSShaderAccumulator_ctor(BSShaderAccumulator* p, unsigned long long param_2, unsigned long long param_3, unsigned long long param_4);  // 14151dea0
@@ -122,10 +119,7 @@ struct ShadowObj {
     char pad[0x170];
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) noexcept {}
 

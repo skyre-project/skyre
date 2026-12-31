@@ -31,8 +31,6 @@ struct Entry;
 
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420e0118[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" BaseExtraList* ExtraDataList_ctor(char* self);  // 140157420
@@ -47,7 +45,6 @@ extern "C" void BSSimpleList_AddTail(long long* head, long long* val, long long 
 extern "C" unsigned int BSSimpleList_CountItems(void* self);  // 140241140
 struct MemoryManager;
 extern "C" TESContainer* TESObjectREFR_GetContainer(void* self);  // 1402e8660
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
@@ -55,9 +52,7 @@ extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, v
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 struct ListNode {

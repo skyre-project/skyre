@@ -71,7 +71,6 @@ static_assert(sizeof(Struct_140631970_bucket) == 0x18, "Struct_140631970_bucket 
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTScatterTable_Insert_32300(void* map, unsigned* key, void* valPtr, unsigned* hash);  // 140632300
 extern "C" void BSTScatterTable_unsigned_unsigned_long_long_Insert(void* map, void* key, void* valPtr, unsigned* hash);  // 140632170
 extern "C" unsigned TESWorldSpace_GetKeyForWorldCoord(void* p);  // 14030e860
@@ -80,14 +79,10 @@ extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned n, int elemSize);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::vftable
 extern "C" char DAT_1420b55b0[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 __forceinline void* mmalloc(unsigned size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 struct OuterNode {
     char raw[0x30];

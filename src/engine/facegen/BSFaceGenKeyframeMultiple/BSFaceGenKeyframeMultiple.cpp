@@ -32,17 +32,13 @@ struct Struct_140431670_vtbl {
 };
 static_assert(sizeof(Struct_140431670_vtbl) == 0x68, "Struct_140431670_vtbl layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char vtbl_1418bed20[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Word {
     unsigned v;
     static void* operator new[](size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete[](void*) noexcept {}
 };
@@ -143,10 +139,7 @@ struct MultipleKeyframe : BaseKeyframe {
         if (count18 != 0) {
             void* p = ptr10;
             if (p) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(p, false);
+                MemoryManager::Instance().Deallocate(p, false);
                 ptr10 = nullptr;
             }
             count18 = 0;
@@ -275,9 +268,7 @@ bool BSFaceGenKeyframeMultiple::Unk_01(long long* a_arr__p /* src: GUESS (high) 
             }
         }
         if (take) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            BSFaceGenKeyframeMultiple* mem = (BSFaceGenKeyframeMultiple*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) new object storage
+            BSFaceGenKeyframeMultiple* mem = (BSFaceGenKeyframeMultiple*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) new object storage
             BSFaceGenKeyframeMultiple* newObj;  // src: GUESS (medium) initialised object
             if (mem)
                 newObj = mem->Construct_140431230(this);
@@ -379,9 +370,7 @@ long long BSFaceGenKeyframeMultiple::Reset(unsigned char initToZero /* src: GUES
 void* BSFaceGenKeyframeMultiple::Clone() {
     SKD_FN(140431b20);
     TagScope_140431b20 scope(0x54);  // src: GUESS (low) -- RAII guard that sets the allocation tag for this call
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSFaceGenKeyframeMultiple* clone = (BSFaceGenKeyframeMultiple*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
+    BSFaceGenKeyframeMultiple* clone = (BSFaceGenKeyframeMultiple*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
     if (clone)
         clone = clone->Construct_140431230(this);  // src: GUESS (low)
     return clone;  // src: GUESS (low)
@@ -645,8 +634,7 @@ bool BSFaceGenKeyframeMultiple::Allocate(unsigned count /* src: GUESS (high) */,
     } else {
         void* oldValues = this->values;  // src: GUESS (medium)
         if (oldValues) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldValues, 0);
+            MemoryManager::Instance().Deallocate(oldValues, 0);
             this->values = 0;
         }
         this->count = count;

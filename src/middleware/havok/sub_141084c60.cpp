@@ -24,8 +24,6 @@ extern "C" char DAT_141a83bb0[];
 extern "C" char DAT_141a83b18[];
 extern "C" char DAT_1419e6b78[];
 extern "C" char DAT_141820b98[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -50,8 +48,6 @@ extern "C" void* sub_141084c60(Struct_141084c60_a1* result, unsigned char flags)
         ((void (*)(void*, int))crt_global_delete)(result, 0xD0);
         return result;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(result, 1);
+    MemoryManager::Instance().Deallocate(result, 1);
     return result;
 }

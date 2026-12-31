@@ -26,14 +26,11 @@ struct Struct_CleanupGuard_ref0 {
 // Opaque_14089b9a0_raw: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14089b9a0_raw;
 // sub_14089b9a0: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195c8b0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct CleanupGuard {
@@ -60,9 +57,7 @@ struct CleanupGuard {
 extern "C" CombatPathBuilderT* sub_14089b9a0(CombatPathingRequestGeneric* owner /* src: GUESS (medium) */, volatile int** arspSolution /* name src: FO4_PDB */) {  // src: GUESS (confidence: medium) (read off the code: owner -> CombatPathingRequestGeneric)
     CleanupGuard g;
     void** result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_14089b9a0_raw* raw = (Opaque_14089b9a0_raw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, false);  // src: GUESS (medium)
+    Opaque_14089b9a0_raw* raw = (Opaque_14089b9a0_raw*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
     result = (void**)raw;
     if (raw) {
         g.ref0 = (char*)owner;

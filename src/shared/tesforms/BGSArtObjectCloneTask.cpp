@@ -30,9 +30,6 @@ struct Struct_14025d340_p {
 static_assert(sizeof(Struct_14025d340_p) == 0x10, "Struct_14025d340_p layout");
 }
 
-namespace {
-}
-
 extern "C" char DAT_14180bab8[];
 extern "C" char DAT_14180bb58[];
 extern "C" long long BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(int* array);  // 14025d580
@@ -99,11 +96,8 @@ struct Struct_14025d220_slot {
 };
 static_assert(sizeof(Struct_14025d220_slot) == 0x8, "Struct_14025d220_slot layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14180b9f8[];
 extern "C" char DAT_14180ba98[];
 
@@ -228,10 +222,8 @@ BGSArtObjectCloneTask* BGSArtObjectCloneTask::DeletingDtor(unsigned int flags /*
 void BGSArtObjectCloneTask::Create(BGSArtObject* apArtObject /* name src: FO4_PDB */) {
     SKD_FN(14025d220);
     Struct_14025d220_slot* arspCloneTask /* name src: FO4_PDB */ = (Struct_14025d220_slot*)this;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14025d220_obj* obj;  // src: GUESS (medium)
-    BSQueuedResourceCollectionBase* alloc = (BSQueuedResourceCollectionBase*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (low)
+    BSQueuedResourceCollectionBase* alloc = (BSQueuedResourceCollectionBase*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (low)
     obj = (Struct_14025d220_obj*)alloc;
     if (alloc) {
         alloc->Construct_140fc8380(1, 0);  // retail r8 = 0 (src: GUESS (low))

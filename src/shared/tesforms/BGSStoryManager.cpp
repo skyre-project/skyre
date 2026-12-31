@@ -28,7 +28,6 @@ struct Struct_140533f40_self {
 static_assert(sizeof(Struct_140533f40_self) == 0x28, "Struct_140533f40_self layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" char* DAT_1421a3700;
@@ -38,8 +37,6 @@ extern "C" char vtbl_1418e7568[];
 extern "C" char DAT_1420b3b40[];
 extern "C" char DAT_1420b3b3c[];
 extern "C" char DAT_1420b3b38[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418e7558[];
 extern "C" void SkyrimScript_Log_Close(void*);  // 140ff9de0
 extern "C" void TESFormEntryArray_Clear(void*);  // 1405350d0
@@ -71,9 +68,7 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
 
     unsigned oldTag = tls_memContext;  // src: GUESS (high)
     tls_memContext = 0x5a;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BGSStoryManagerQuestFinder* finder = (BGSStoryManagerQuestFinder*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xc0, 0, false);  // src: GUESS (medium)
+    BGSStoryManagerQuestFinder* finder = (BGSStoryManagerQuestFinder*)MemoryManager::Instance().Allocate(0xc0, 0, false);  // src: GUESS (medium)
     if (finder) {
         *(void**)finder = vtbl_1418e7528;
         finder->timer = 0;

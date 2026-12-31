@@ -44,10 +44,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void ActiveEffect_Revert(ActiveEffect* a);  // 1405bc0b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -216,9 +213,7 @@ LightEffect* LightEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_P
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
     volatile int* tagSlot = (volatile int*)&tls->memContext;  // src: GUESS (confidence: medium)
     TagScope tag(tagSlot, 0x5F);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    LightEffect* newEffect = (LightEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (confidence: medium)
+    LightEffect* newEffect = (LightEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (confidence: medium)
     if (newEffect) {
         newEffect->ActiveEffect::Construct(apCaster, apSpell, (void*)apEffect);
         *(void**)newEffect = LightEffect_vftable;

@@ -32,8 +32,6 @@ struct Struct_140768410_self {
 static_assert(sizeof(Struct_140768410_self) == 0x8, "Struct_140768410_self layout");
 }
 extern "C" void EmptyFunction_6b160(void*, void*);  // 14076b160
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_140768410(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) {
     try {
@@ -52,9 +50,7 @@ extern "C" void sub_140768410(clib::BSTScatterTableBody* self /* src: GUESS (med
                 elements = (Struct_140768410_elements*)self->entries;
             }
             // one-time init of the pool before the free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(elements, false);
+            MemoryManager::Instance().Deallocate(elements, false);
             *(unsigned long long*)((Struct_140768410_self*)self)->capacityAndFree = 0;
             self->entries = 0;
             self->good = 0;

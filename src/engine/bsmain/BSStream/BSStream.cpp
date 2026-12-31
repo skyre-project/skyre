@@ -48,8 +48,6 @@ struct Struct_140fd2050_e {
 static_assert(sizeof(Struct_140fd2050_e) == 0x18, "Struct_140fd2050_e layout");
 }
 extern "C" {
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 void EmptyFunction_9cf40(void*, void*);
 void operator_delete_sized(void*, unsigned long long);
 extern char vtbl_1417eedc8[];
@@ -76,8 +74,7 @@ struct EntryFree {
     SkipSet* s;
     __forceinline ~EntryFree() noexcept {
         Entry* e = s->entries;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(e, 0);
+        MemoryManager::Instance().Deallocate(e, 0);
         s->entries = 0;
     }
 };
@@ -243,7 +240,6 @@ struct Struct_140fd1a80_bucketNode {
 static_assert(sizeof(Struct_140fd1a80_bucketNode) == 0x18, "Struct_140fd1a80_bucketNode layout");
 }
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* src);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" int NiStream_RegisterLoader(const char* name, void* createFn) throw(...);
 extern "C" __declspec(thread) unsigned int tls_memContext;  // which part of the game allocates memory on this thread
 extern "C" void* DAT_14331c500;
@@ -663,9 +659,7 @@ int BSStream::RegisterLoadersINI(const char* apINIFilePath /* name src: FO4_PDB 
                     if (createFn) {
                         nameLen = 0xFFFFFFFFFFFFFFFFull;
                         while (sectionEntry[++nameLen] != 0);
-                        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                            (*(MemoryManager*)&MemoryManager_Instance_cbuffer).OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                        entryCopy = (Opaque_140fd1a80_entryCopy*)MemoryManager_Allocate_size_align_aligned(&(*(MemoryManager*)&MemoryManager_Instance_cbuffer), nameLen + 1, 0, 0);
+                        entryCopy = (Opaque_140fd1a80_entryCopy*)MemoryManager::Instance().Allocate(nameLen + 1, 0, 0);
                         ((int (*)(char* dst, size_t n, const char* src))strcpy_s)((char*)entryCopy, nameLen + 1, sectionEntry);
                         NiStream_RegisterLoader((char*)entryCopy, createFn);
                     }

@@ -37,8 +37,6 @@ struct Variant {
 };
 }  // namespace
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);  // 141490830
@@ -140,10 +138,7 @@ extern "C" unsigned long long* sub_140a611a0(unsigned long long* out /* src: GUE
     BSScript__Object* recPtr = (BSScript__Object*)rec;  // src: GUESS (medium) final record for release
     if (recPtr && !recPtr->DecRef()) {
         BSScript_Object_Dtor(recPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(recPtr, false);
+        MemoryManager::Instance().Deallocate(recPtr, false);
     }
 
     return out;  // src: GUESS (low)

@@ -11,12 +11,9 @@
 #include "types/NiCloningProcess.h"
 #include "global_names.h"  // global names
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4f670[];
 namespace {
 struct TagScope {
@@ -37,9 +34,7 @@ struct NiVectorExtraData_140f19ea0 {
     unsigned long long f20;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -223,10 +218,8 @@ bool NiVectorExtraData::IsEqual_140f1a1d0(const float* other /* src: GUESS (high
 NiVectorExtraData* NiVectorExtraData::Create_140f1a210() {
     SKD_FN(140f1a210);
     TagScope_140f1a210 g(&tls_memContext, 0x3e);  // src: GUESS (low) (RAII restore of alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap allocates the raw 0x28-byte block
-    NiVectorExtraData* obj = (NiVectorExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    NiVectorExtraData* obj = (NiVectorExtraData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140ef9a70();
         *(void**)obj = NiVectorExtraData_vftable;

@@ -6,13 +6,10 @@
 #include <windows.h>
 #include "types/NiStream.h"
 #include <intrin.h>
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_141a6c628[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSNiNode_dtor_05370(void* a);  // 141005370
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -21,9 +18,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 BSDamageStage* BSDamageStage::CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140fdfeb0);
     BSDamageStage* stage;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    stage = (BSDamageStage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130u, 0, 0);  // src: GUESS (low)
+    stage = (BSDamageStage*)MemoryManager::Instance().Allocate(0x130u, 0, 0);  // src: GUESS (low)
     if (stage) {
         stage->Construct();  // src: GUESS (low)
         (*(void**)(stage)) = BSDamageStage_vftable;  // install BSDamageStage vtable
@@ -58,9 +53,7 @@ BSDamageStage* BSDamageStage::DeletingDtor(unsigned int deleteFlags /* src: GUES
 BSDamageStage* BSDamageStage::Create() {
     SKD_FN(140fdffc0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSRangeNode* stage = (BSRangeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium)
+        BSRangeNode* stage = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
         if (!stage)
             return nullptr;
         stage->Construct();  // src: GUESS (low)
@@ -78,9 +71,7 @@ BSDamageStage* BSDamageStage::Create_140fe00a0() {
     SKD_FN(140fe00a0);
     try {
         // one-time init of the memory manager singleton
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSRangeNode* stage = (BSRangeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium)
+        BSRangeNode* stage = (BSRangeNode*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
         if (!stage)
             return nullptr;
         stage->Construct();  // src: GUESS (low)

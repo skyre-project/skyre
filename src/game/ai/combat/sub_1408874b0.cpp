@@ -15,14 +15,11 @@ struct Struct_1408874b0_holderA {
 static_assert(sizeof(Struct_1408874b0_holderA) == 0xC, "Struct_1408874b0_holderA layout");
 }
 // sub_1408874b0: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b1b0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 struct CleanupGuard {
@@ -49,9 +46,7 @@ struct CleanupGuard {
 extern "C" CombatPathBuilderT* sub_1408874b0(Struct_1408874b0_holderA* holderA /* src: GUESS (low) */, volatile int** holderB /* src: GUESS (low) */) {
     CleanupGuard refGuard;  // src: GUESS (medium) (scope guard; releases refs taken below on exit)
     void** result;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathBuilderStandard* pathBuilder = (CombatPathBuilderStandard*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, false);  // src: GUESS (medium) (MemoryManager allocation of the builder object)
+    CombatPathBuilderStandard* pathBuilder = (CombatPathBuilderStandard*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium) (MemoryManager allocation of the builder object)
     result = (void**)pathBuilder;
     if (pathBuilder) {
         refGuard.firstRef = (char*)holderA;

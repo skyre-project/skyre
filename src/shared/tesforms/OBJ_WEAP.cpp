@@ -31,9 +31,6 @@ struct Struct_140288df0_rec {
 };
 static_assert(sizeof(Struct_140288df0_rec) == 0x20, "Struct_140288df0_rec layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_1431a56a0;
 extern "C" float DAT_14207b160;
@@ -64,9 +61,7 @@ void OBJ_WEAP::SetupBowData(void* src__p) {
             ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
             {
                 TagScope scope((char*)tls);  // src: GUESS (low)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                *recordPtr = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1C, 0, 0);
+                *recordPtr = (long long)MemoryManager::Instance().Allocate(0x1C, 0, 0);
             }
             rec = (Struct_140288df0_rec*)(*recordPtr);
             if (!rec)

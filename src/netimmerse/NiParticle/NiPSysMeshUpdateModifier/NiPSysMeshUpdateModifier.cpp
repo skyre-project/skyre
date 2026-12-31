@@ -172,11 +172,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 struct Opaque_140fa1410_self;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a60ab0[];
 extern "C" void* vtbl_141a46530[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 extern "C" void NiPSysMeshUpdateModifier_CopyMembers(void* self, void* dst, void* cloningProcess);  // 140fa1510
 // 140fa1510
@@ -223,10 +220,7 @@ struct NiPSysMeshUpdateModifier_140fa1410 : NiPSysModifierBase {
     NiTObjectArrayMember meshes;
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 
@@ -535,9 +529,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::CreateObject() {
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);
     unsigned* tag = &tlsBase[(*(unsigned*)&g_tls_index)]->memContext;
     TagScope_140fa1a80 g(tag);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysMeshUpdateModifier* mem = (NiPSysMeshUpdateModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    NiPSysMeshUpdateModifier* mem = (NiPSysMeshUpdateModifier*)MemoryManager::Instance().Allocate(0x48, 0, false);
     if (mem) {
         mem->Construct_140fa12b0();
         *(void**)mem = NiPSysMeshUpdateModifier_vftable;
@@ -559,9 +551,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::Create() {
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);
     unsigned* tag = &tlsBase[(*(unsigned*)&g_tls_index)]->memContext;
     TagScope_140fa21c0 g(tag);
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiPSysMeshUpdateModifier* mem = (NiPSysMeshUpdateModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    NiPSysMeshUpdateModifier* mem = (NiPSysMeshUpdateModifier*)MemoryManager::Instance().Allocate(0x48, 0, false);
     if (mem) {
         mem->Construct_140fa12b0();
         *(void**)mem = NiPSysMeshUpdateModifier_vftable;

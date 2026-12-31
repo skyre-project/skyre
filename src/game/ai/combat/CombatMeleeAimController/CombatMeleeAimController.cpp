@@ -103,12 +103,9 @@ struct RefGuard {
 };
 
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141943e28[];
 extern "C" char DAT_141943e88[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" long DAT_14331c620;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*Fn5)(char*, const void*, unsigned, int, int);
@@ -300,9 +297,7 @@ namespace {
 struct Copy_CombatMeleeAimController {
     unsigned char bytes[0x58];
     static void* operator new(size_t size) {
-        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
     Copy_CombatMeleeAimController(const CombatMeleeAimController& other) {

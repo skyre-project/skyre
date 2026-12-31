@@ -57,7 +57,6 @@ struct Opaque_14091abb0_listMem;
 #include "global_names.h"  // global names
 struct Opaque_14091c1f0_block;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* mem, void* movie);  // 140966cc0
 extern "C" void* ItemCard_ctor(void* mem, void* movie);  // 140947110
 extern "C" long long GFxValue_ObjectInterface_Invoke(long long obj, long long ctx, long long, const char* name, long long arg, long long cnt, bool flag);  // 140cf6160
@@ -79,8 +78,6 @@ extern "C" char DAT_141973968[];
 extern "C" char DAT_141973988[];
 extern "C" char DAT_141973998[];
 extern "C" char DAT_1419739a8[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_1420abe70;
 extern "C" char* DAT_1420abe10;
 extern "C" char* DAT_1420afa58;
@@ -307,16 +304,12 @@ CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::CraftingSu
         GETVAR(0xb0, str_MenuAdditionalDescription);
         GETVAR(0xc8, str_MenuMenuName);
         GETVAR(0xe0, str_MenuButtonText);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_14091abb0_listMem* listMem = (Opaque_14091abb0_listMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (low) (allocation of first helper)
+        Opaque_14091abb0_listMem* listMem = (Opaque_14091abb0_listMem*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (low) (allocation of first helper)
         void* helperA = 0;  // src: GUESS (low) (helper object stored at +0x28)
         if (listMem)
             helperA = ItemCard_ctor(listMem, self + 0x18);  // src: GUESS (low)
         *(void**)&this->itemCard = helperA;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MenuItemEntry* helperMem = (MenuItemEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low) (allocation of second helper)
+        MenuItemEntry* helperMem = (MenuItemEntry*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (allocation of second helper)
         MenuItemEntry* helperB = 0;  // src: GUESS (low) (helper object stored at +0x30)
         if (helperMem)
             helperB = (MenuItemEntry*)PlayerInfoUpdater_ctor(helperMem, self + 0x18);  // src: GUESS (low)

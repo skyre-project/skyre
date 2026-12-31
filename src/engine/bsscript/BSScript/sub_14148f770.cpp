@@ -51,8 +51,6 @@ extern "C" void BSScript_Array_dtor(void* self);  // 14149bce0
 extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableCount(void* self);  // 141492b90
 extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* array, const void* target, void* visited, int depth);  // 14149c4c0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -134,9 +132,7 @@ struct ArrGuard {
         volatile long* v = p;
         if (v && _InterlockedExchangeAdd(v, -1) == 1) {
             BSScript_Array_dtor((void*)v);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)v, false);
+            MemoryManager::Instance().Deallocate((void*)v, false);
         }
     }
 };

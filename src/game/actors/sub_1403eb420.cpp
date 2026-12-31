@@ -45,9 +45,7 @@ extern "C" void sub_1403eb420(clib::BSTScatterTableBody* self) noexcept {
       } while (count != 0);
       entry = (Struct_1403eb420_elements*)self->entries;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
+    MemoryManager::Instance().Deallocate(entry, 0);
     *(long long*)((Struct_1403eb420_self*)self)->capacityAndFree = 0;
     self->entries = 0;
     self->good = 0;

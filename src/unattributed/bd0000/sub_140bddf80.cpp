@@ -42,9 +42,6 @@ struct Struct_140bddf80_slot {
 };
 static_assert(sizeof(Struct_140bddf80_slot) == 0x18, "Struct_140bddf80_slot layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -65,8 +62,7 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
     unsigned long long nc = (unsigned)(oldcap * 2);  // src: GUESS (medium) new capacity (wide for the byte-size math)
     if (oldcap == 0) nc = 8;  // minimum capacity is 8
     int ncap = nc;  // src: GUESS (medium) new capacity as int
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140bddf80_tbl* tbl = (Struct_140bddf80_tbl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, nc * 0x18, 0, 0);  // src: GUESS (medium) newly allocated array
+    Struct_140bddf80_tbl* tbl = (Struct_140bddf80_tbl*)MemoryManager::Instance().Allocate(nc * 0x18, 0, 0);  // src: GUESS (medium) newly allocated array
     t->entries = tbl;
     t->capacity = ncap;
     t->free = ncap;  // src: GUESS (low) free-slot counter reset to capacity
@@ -141,6 +137,5 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
         }
         e += 0x18;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(old, 0);
+    MemoryManager::Instance().Deallocate(old, 0);
 }

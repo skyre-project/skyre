@@ -12,12 +12,9 @@ extern "C" void BSPlatform_BSBNETFile_download_Clear(void* self);  // 141292e50
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void sub_140ce80e0(void* a);
 extern "C" int crt_memcpy_s_96c70(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 141296c70
 extern "C" void BSPlatform_ContentId_Clear(char* a, long long a2, long long a3, long long a4);  // 14125b000
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
@@ -53,8 +50,7 @@ void BSPlatform__BSBNETFile__download::Clear(bool flag /* src: GUESS (low) */, c
     char* newBuf = oldBuf;  // src: GUESS (low)
     int ok = 1;  // src: GUESS (low)
     if (!cap) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+        newBuf = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
         this->fileName.data = newBuf;
         cap = newBuf != 0;
         this->fileName.capacity = (unsigned char)cap;
@@ -91,8 +87,7 @@ L14:
     newBuf = this->fileName.data;
 L18:
     if (oldBuf != newBuf && oldBuf) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
+        MemoryManager::Instance().Deallocate(oldBuf, 0);
     }
 L23:
     BSPlatform_ContentId_Clear((char*)&this->contentId[0], flag, (long long)src, srcCount);
@@ -104,8 +99,7 @@ L23:
     char* buf2 = oldBuf2;  // src: GUESS (low)
     char* newBuf2 = oldBuf2;  // src: GUESS (low)
     if (!cap2) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuf2 = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+        newBuf2 = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
         this->unk58.data = newBuf2;
         cap2 = newBuf2 != 0;
         this->unk58.capacity = cap2;
@@ -139,8 +133,7 @@ L36:
     newBuf2 = this->unk58.data;
 L40:
     if (oldBuf2 != newBuf2 && oldBuf2) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf2, 0);
+        MemoryManager::Instance().Deallocate(oldBuf2, 0);
     }
 L45:
     this->fileSize = 0;
@@ -150,8 +143,7 @@ L45:
     char* buf3 = oldBuf3;  // src: GUESS (low)
     char* newBuf3 = oldBuf3;  // src: GUESS (low)
     if (!cap3) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newBuf3 = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
+        newBuf3 = (char*)MemoryManager::Instance().Allocate(1, 0, 0);
         this->unk70.data = newBuf3;
         cap3 = newBuf3 != 0;
         this->unk70.capacity = cap3;
@@ -183,8 +175,7 @@ L60:
     newBuf3 = this->unk70.data;
 L64:
     if (oldBuf3 != newBuf3 && oldBuf3) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldBuf3, 0);
+        MemoryManager::Instance().Deallocate(oldBuf3, 0);
     }
 }
 

@@ -12,8 +12,7 @@ extern "C" void _Init_thread_footer(int*);
 extern "C" int atexit(void (*)(void));
 
 // MemoryManager singleton + lazy once-init guard.
-struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
-extern "C" int  DAT_14369ac98;
+#include "types/MemoryManager.h"
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM singleton lazy init
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250: MM::Allocate(size, align, aligned)
 extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0: MM::Free(p, aligned)

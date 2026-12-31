@@ -7,9 +7,6 @@ struct Rec;
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src) throw(...);  // 140584b00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 namespace {
 // Struct_14059b070_node: a 0x30-byte list node; the record copy fills the first 0x28 bytes, unk28 is the link to the next node
@@ -21,9 +18,7 @@ struct Struct_14059b070_node {
     }
     // the block comes from the process allocator; a failed allocation gives no node
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        return MemoryManager::Instance().Allocate(0x30, 0, 0);
     }
     static void operator delete(void* block) {
         MemoryManager_Instance_cbuffer.Deallocate(block, 0);

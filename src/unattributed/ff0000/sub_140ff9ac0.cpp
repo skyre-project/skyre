@@ -32,8 +32,6 @@ struct Struct_140ff9ac0_registry {
 static_assert(sizeof(Struct_140ff9ac0_registry) == 0x78, "Struct_140ff9ac0_registry layout");
 }
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14332e070[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
@@ -43,7 +41,6 @@ extern "C" long long* BSFixedString_ctor_b0f90(void* dst, const char* s);  // 14
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void BSSystemFile_ctor_c0190(void* p);  // 140ec0190
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" void BSFixedString_Release(void* s);  // 140eb1100
@@ -93,9 +90,7 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
         entry->unk40 = 0;
         BSSystemFile_ctor_c0190((void*)((long long)entry + 0x48));  // src: GUESS (low)
         if ((unsigned)allocSize) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_140ff9ac0_scratch* scratch = (Opaque_140ff9ac0_scratch*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium) scratch buffer
+            Opaque_140ff9ac0_scratch* scratch = (Opaque_140ff9ac0_scratch*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) scratch buffer
             entry->bufferStart = scratch;
             entry->unk30 = scratch;
         }

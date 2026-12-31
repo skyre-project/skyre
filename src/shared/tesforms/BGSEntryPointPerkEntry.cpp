@@ -53,11 +53,8 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" unsigned int Script_ClearCachedValues();  // 140340250
 extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" volatile long DAT_1431e0200;
 extern "C" char* DAT_1431e0208;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct SpinLock {
@@ -120,10 +117,7 @@ struct HelperObj {
     char pad[0xA0];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void*) noexcept {}
@@ -293,9 +287,7 @@ bool BGSEntryPointPerkEntry::Load(TESFile* file /* src: GUESS (high) */) {
             unsigned long long total = bytes + 8ULL;  // src: GUESS (low)
             if (total < bytes)
                 total = ~0ULL;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            unsigned long long* mem = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, total, 0, false);  // src: GUESS (medium)
+            unsigned long long* mem = (unsigned long long*)MemoryManager::Instance().Allocate(total, 0, false);  // src: GUESS (medium)
             void* arr;  // src: GUESS (medium)
             if (mem) {
                 *mem = count;

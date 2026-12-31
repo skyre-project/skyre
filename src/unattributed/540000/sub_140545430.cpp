@@ -97,7 +97,6 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" bool IsHandleEmpty(void* handle);  // 140545410
 extern "C" void sub_140545f80(void* table, ScrapArray* scrapArray);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -117,8 +116,6 @@ extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417efb40;
 extern "C" void* vtbl_141835d38;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -313,10 +310,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
                 u64 remSub = (unsigned int)subCount;
                 do {
                     if ((void*)((Struct_140545430_elem*)elem)->childNames == nullptr) {
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        }
-                        unsigned int* newArr = (unsigned int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+                        unsigned int* newArr = (unsigned int*)MemoryManager::Instance().Allocate(0x18, 0, false);
                         if (newArr) {
                             newArr[0] = 0x80000000u;
                             BSTArrayBase_ctor((char*)(newArr + 4));

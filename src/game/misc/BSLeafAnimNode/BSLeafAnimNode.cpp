@@ -9,14 +9,11 @@
 #include "types/NiCullingProcess.h"
 #include "types/BSCullingProcess.h"
 #include <stddef.h>
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSFadeNode;
 struct MemoryManager;
 struct NiCloningProcess;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);  // 1414e7f80
 extern "C" char BSFadeNode_CopyMembers(BSFadeNode* a, BSFadeNode* b, NiCloningProcess* c);  // 1414e58d0
 extern "C" float GetRandomFloat01(void);  // 1406c1190
@@ -33,8 +30,7 @@ namespace {
 struct Node {
     char d[0x170];
     static void* operator new(size_t n) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
+        return MemoryManager::Instance().Allocate((unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
     Node() { BSLeafAnimNode_ctor_e88f0((BSLeafAnimNode*)this); }
@@ -48,9 +44,7 @@ void* BSLeafAnimNode::CreateClone(NiCloningProcess* arCloneData /* name src: FO4
     BSLeafAnimNode* rawMem;  // src: GUESS (high) 0x170-byte allocation from MM
     BSLeafAnimNode* newNode;  // src: GUESS (medium) constructed object, sized like BSLeafAnimNode
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        rawMem = (BSLeafAnimNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);
+        rawMem = (BSLeafAnimNode*)MemoryManager::Instance().Allocate(0x170, 0, false);
         if (rawMem)
             newNode = rawMem->Construct_1414e88f0();  // placement ctor, BSLeafAnimNode::BSLeafAnimNode (known name)
         else
@@ -142,10 +136,8 @@ BSLeafAnimNode* BSLeafAnimNode::DeletingDtor(unsigned int flags /* src: GUESS (m
 BSLeafAnimNode* BSLeafAnimNode::Create() {
     SKD_FN(1414e8880);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // 0x170 matches sizeof(BSLeafAnimNode)
-        BSLeafAnimNode* node = (BSLeafAnimNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (medium)
+        BSLeafAnimNode* node = (BSLeafAnimNode*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium)
         if (node)
             return node->Construct_1414e88f0();
         return nullptr;

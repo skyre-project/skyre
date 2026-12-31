@@ -28,12 +28,9 @@ struct Struct_14019a5f0_table {
 static_assert(sizeof(Struct_14019a5f0_table) == 0x18, "Struct_14019a5f0_table layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
@@ -53,9 +50,7 @@ extern "C" Struct_14019a5f0* sub_14019a5f0(Struct_14019a5f0* table /* src: GUESS
     table->slotCount = 0;
     table->slotCapacity = count;
     u64 byteSize = (unsigned long long)count * 0x10ull;  // src: GUESS (high)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* entries = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, false);  // src: GUESS (medium)
+    char* entries = (char*)MemoryManager::Instance().Allocate(byteSize, 0, false);  // src: GUESS (medium)
     if (entries) {
         u64 remaining = count;  // src: GUESS (medium)
         Struct_14019a5f0_cursor* cursor = (Struct_14019a5f0_cursor*)entries;  // src: GUESS (medium)

@@ -27,7 +27,6 @@ struct IAllocatorFunctor;
 extern "C" void ExtraDataList_LoadGame(void* list, BGSLoadGameBuffer* buf);  // 140175910
 extern "C" void* ClearLinkedNodeList(void* head);  // 1401c6330
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
@@ -37,8 +36,6 @@ extern "C" void* vtbl_1417e16e8[];
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420e93c8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -59,9 +56,7 @@ struct ArrayAllocFunctor : IAllocatorFunctor {
 struct ExtraObj {
     char pad[0x20];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);
@@ -75,9 +70,7 @@ struct ListNode {
     __forceinline ListNode(void* it) : item(it), next(nullptr) {}
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);

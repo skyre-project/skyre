@@ -82,11 +82,8 @@ struct EhGuard {
 extern "C" char DAT_1418ffe20[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -99,9 +96,7 @@ extern "C" void* sub_1405fb6a0(Struct_1405fb6a0_outPair* outPair /* src: GUESS (
                                int* srcVal /* src: GUESS (low) */,
                                Struct_1405fb6a0_list* list /* src: GUESS (medium) */) {
     EhGuard guard;  // src: GUESS (medium) (EH cleanup object, holds the allocation until return)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405fb6a0_refCountObj* refCountObj = (Struct_1405fb6a0_refCountObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    Struct_1405fb6a0_refCountObj* refCountObj = (Struct_1405fb6a0_refCountObj*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     guard.held = refCountObj;
     if (refCountObj) {
         refCountObj->useCount = 1;

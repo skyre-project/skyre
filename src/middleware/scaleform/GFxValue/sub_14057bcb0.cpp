@@ -33,8 +33,6 @@ static_assert(sizeof(Struct_14057bcb0_elem) == 0x10, "Struct_14057bcb0_elem layo
 extern "C" unsigned DAT_143204d28;
 extern "C" void* DAT_143204d20;
 extern "C" void* DAT_143204d30;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];  // default empty string
 extern "C" char DAT_1418eed98[];  // "HideSpinner"
 extern "C" char DAT_1418eede8[];  // "ShowLoginScreen_AfterFailure"
@@ -52,7 +50,6 @@ extern "C" bool IsLoginError(unsigned code);  // 140992430
 extern "C" void GFxValue_ObjectInterface_Invoke(void* a, void* b, long long, const char* name, void* args, int nargs, bool flag);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(long long obj, void* val, const char* ctx);  // 140cf6890
 extern "C" void BNetLogin_LogOut();  // 14060f790
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, int align, int aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned count, unsigned elemSize);  // 140ce0a20
@@ -62,14 +59,10 @@ extern "C" void MessageBoxMenu_QueueMessage(void* box);  // 140962a90
 
 namespace {
 __forceinline void* MMAlloc(unsigned long long n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
 }
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 // Bounded copy of a literal that tolerates overlap (memmove-style when the buffers alias).
 __forceinline void CopyLit(char* dst, unsigned long long dstSize, const char* lit, unsigned n) {

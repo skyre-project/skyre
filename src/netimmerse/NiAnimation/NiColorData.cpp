@@ -30,10 +30,7 @@ struct Struct_140f61e40_obj {
 };
 static_assert(sizeof(Struct_140f61e40_obj) == 0x28, "Struct_140f61e40_obj layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned long DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140edcbc0
 namespace {
 struct TagScope {
@@ -245,9 +242,7 @@ void* NiColorData::CreateObject() {
     // per-thread allocation tag slot (TLS block + 0x768)
     unsigned* tlsTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope tagGuard(tlsTag, 0x3F);  // restores the previous tag on return (src: GUESS (low))
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
-    NiColorData* rawAlloc = (NiColorData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    NiColorData* rawAlloc = (NiColorData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     Struct_140f61e40_obj* obj = (Struct_140f61e40_obj*)rawAlloc;  // src: GUESS (medium)
     if (rawAlloc) {
         ((NiObject * (*)(NiObject * self)) NiObject_ctor)(rawAlloc);
@@ -333,9 +328,7 @@ NiColorData* NiColorData::Create() {
     try {
         // Tag scope restores the previous alloc tag on every exit path.
         TagScope_140f621f0 scope(0x3f);  // src: GUESS (medium)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiColorData* colorData = (NiColorData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        NiColorData* colorData = (NiColorData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (colorData) {
             ((NiObject * (*)(NiObject * self /* src: GUESS (low) */)) NiObject_ctor)(colorData);  // src: GUESS (low)
             *(void**)colorData = NiColorData_vftable;

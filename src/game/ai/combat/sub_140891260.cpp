@@ -18,15 +18,12 @@ static_assert(sizeof(Struct_140891260_owner) == 0xC, "Struct_140891260_owner lay
 // Opaque_140891260_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140891260_mem;
 // sub_140891260: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b1b0[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 // MemoryManager::GetThreadScrapHeap (known name, comment only)
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 // Releases the two held refs on scope exit, but only the ones marked in flags.
@@ -54,9 +51,7 @@ struct CleanupGuard {
 extern "C" CombatPathBuilderT* sub_140891260(Struct_140891260_owner* owner /* src: GUESS (low) */, volatile int** ref /* src: GUESS (low) */) {
     CleanupGuard g;  // src: GUESS (low)
     void** builder;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_140891260_mem* mem = (Opaque_140891260_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1A0, 0, false);  // src: GUESS (medium)
+    Opaque_140891260_mem* mem = (Opaque_140891260_mem*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
     builder = (void**)mem;
     if (mem) {
         g.ownerRef = (char*)owner;

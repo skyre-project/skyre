@@ -146,9 +146,7 @@ struct CollectedBones {  // BSScrapArray
 }
 namespace flatten_bones {
 __forceinline void* Allocate(size_t size, unsigned int alignment, bool isAligned) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, alignment, isAligned);
+    return MemoryManager::Instance().Allocate(size, alignment, isAligned);
 }
 }
 namespace flatten_bones {

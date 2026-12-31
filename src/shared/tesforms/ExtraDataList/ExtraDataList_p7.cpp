@@ -269,9 +269,7 @@ void* ExtraDataList::GetOrAddExtra(TESObjectREFR* src /* src: GUESS (low) */) {
     ExtraScriptedAnimDependence* ext = 0;  // src: GUESS (low)
     BSExtraData* result = 0;  // src: GUESS (medium)
     if (!extra) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ExtraScriptedAnimDependence* alloc = (ExtraScriptedAnimDependence*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+        ExtraScriptedAnimDependence* alloc = (ExtraScriptedAnimDependence*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
         ext = alloc;
         extra = (BSExtraData*)(alloc ? alloc->Construct() : 0);
         result = (BSExtraData*)this->Add(extra);
@@ -293,9 +291,7 @@ BSExtraData* ExtraDataList::GetOrCreateStartingPosition(TESObjectREFR* refr /* s
     BSReadWriteLock_LockForWrite((volatile unsigned long*)(&this->_lock));
     BSExtraData* startingPos = ((BaseExtraList*)this)->GetExtraByType(0xE);  // src: GUESS (medium)
     if (!startingPos) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraStartingPosition* alloc = (ExtraStartingPosition*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
+        ExtraStartingPosition* alloc = (ExtraStartingPosition*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (alloc)
             startingPos = alloc->Construct(refr);  // src: GUESS (low)
         else
@@ -385,9 +381,7 @@ void* ExtraDataList::SetSoul(unsigned int value /* src: GUESS (medium) */) {
     if (record) {
         record->soul = value;
     } else {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        BSExtraData* newRecord = (BSExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+        BSExtraData* newRecord = (BSExtraData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
         if (newRecord)
             newRecord = (BSExtraData*)ExtraSoul_ctor((char*)newRecord, (char*)(unsigned long long)value);
         record = (Struct_140160a60_record*)this->Add(newRecord);  // src: GUESS (low)
@@ -409,9 +403,7 @@ void* ExtraDataList::SetTrespassPackageExtra(TrespassPackage* payload /* src: GU
             oldRet = (BSExtraData*)(void*)((PolymorphicObject*)attached)->DeletingDtor(1);
         node->pack = payload;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ExtraTresPassPackage* pkg = (ExtraTresPassPackage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        ExtraTresPassPackage* pkg = (ExtraTresPassPackage*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (pkg) {
             pkg->next = 0;
             ((void**)pkg)[0] = ExtraTresPassPackage_vftable;
@@ -434,9 +426,8 @@ void ExtraDataList::SetRunOnceExtraPackage(TESPackage* data /* src: GUESS (low) 
     AutoLock_1401622d0 lock(&this->_lock);  // src: GUESS (medium) (RAII guard on the lock at +0x18)
     char* node = (char*)((BaseExtraList*)this)->GetExtraByType(0x1b);  // src: GUESS (medium) (entry for key 0x1b, null if missing)
     if (node == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* volatile spill;  // src: GUESS (low) (volatile copy of the allocation, keeps it live across the call)
-        ExtraRunOncePacks* mem = (ExtraRunOncePacks*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (raw 0x18-byte allocation)
+        ExtraRunOncePacks* mem = (ExtraRunOncePacks*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (raw 0x18-byte allocation)
         spill = mem;
         if (mem != 0)
             node = (char*)mem->Construct();
@@ -498,9 +489,8 @@ unsigned int ExtraDataList::AddFriendHit() {
     AutoLock_140163cf0 lock(&this->_lock);  // src: GUESS (medium) list lock at +0x18
     char* node = (char*)((BaseExtraList*)this)->GetExtraByType(0x44);  // src: GUESS (medium) find existing node
     if (node == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* volatile spill;  // src: GUESS (low) keeps mem live across the ctor call
-        ExtraFriendHits* mem = (ExtraFriendHits*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) raw node memory
+        ExtraFriendHits* mem = (ExtraFriendHits*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) raw node memory
         spill = mem;
         if (mem != 0)
             node = (char*)mem->Construct();
@@ -545,9 +535,7 @@ void ExtraDataList::AddPromotedRefOwner(TESForm* item /* src: GUESS (medium) */)
     LockGuard_140172fa0 lockGuard((char*)&this->_lock);  // src: GUESS (medium)
     char* entry = (char*)((BaseExtraList*)this)->GetExtraByType(0x8C);  // src: GUESS (low)
     if (!entry) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ExtraPromotedRef* mem = (ExtraPromotedRef*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        ExtraPromotedRef* mem = (ExtraPromotedRef*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (mem)
             entry = (char*)mem->Construct();
         else

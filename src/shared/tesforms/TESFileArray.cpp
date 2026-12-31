@@ -35,8 +35,7 @@ struct Functor {
 };
 struct Node {
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
     static void operator delete(void*) {}
     Node(void* first /* src: GUESS (medium) */, void* second /* src: GUESS (medium) */) { TESFileArray_ctor(this, first, second); }
@@ -72,8 +71,7 @@ struct Node_1401e2300 {
     char** data;
     unsigned n;
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
     static void operator delete(void*) {}
     Node_1401e2300() : data(0), n(0) {}
@@ -82,8 +80,6 @@ struct Node_1401e2300 {
 // sub_1401e2580 -- filter a pointer array (data +0, count +8): copy the elements accepted by sub_1401ce3e0 into a scrap buffer
 // and return sub_1401e29b0(buffer, count); returns the array itself when empty and null when nothing passes.
 struct TESFile;
-namespace {
-}
 extern "C" bool TESFile_GetMaster(TESFile*);  // 1401ce3e0
 // 1401e29b0
 namespace {
@@ -115,8 +111,7 @@ struct Rec {
     void** data;
     unsigned int count;
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        return MemoryManager::Instance().Allocate(0x10, 0, 0);
     }
     Rec(unsigned int n) : data(0), count(n) { BSStaticArray_TESFile_AllocateElements((FormEntryArray*)this); }
 };

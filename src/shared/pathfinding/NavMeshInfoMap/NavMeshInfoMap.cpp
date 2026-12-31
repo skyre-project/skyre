@@ -153,8 +153,6 @@ extern "C" void NavMeshInfoMap_Clear_c76a0(void* self);  // 1404c76a0
 extern "C" void sub_1404c8380(NavMeshInfoMap* self);
 extern "C" char* BSNavmeshInfoMap_dtor_ef900(char* a);  // 1411ef900
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420b31d8[];
 extern "C" char vtbl_1418d9768[];
 extern "C" char vtbl_1418d9810[];
@@ -163,7 +161,6 @@ extern "C" char DAT_1417e1408[];
 extern "C" void TESForm_LoadForm(char* self, char* stream);  // 1401e6900
 extern "C" void* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(unsigned* size, void* alloc, unsigned n, unsigned elemSize);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -598,9 +595,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile /* name src: FO4_PDB */) {
             }
         } else if (t == 0x494D564Eu) {
             // NVMI
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1404c3b90* mem = (Struct_1404c3b90*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+            Struct_1404c3b90* mem = (Struct_1404c3b90*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
             Struct_1404c3b90* info = (Struct_1404c3b90*)(mem ? (char*)NavMeshInfo_ctor_c2880(mem) : 0);  // src: GUESS (medium)
             unsigned sz = apFile->actualChunkSize;  // src: GUESS (medium)
             unsigned long long buf;  // src: GUESS (medium)
@@ -747,9 +742,7 @@ __forceinline void FreeRemovedMeshes() {
             BSTScatterTableKernel_NoOpFunctor_9d020(mesh, mesh);
             mesh->next = nullptr;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(table->entries, false);
+        MemoryManager::Instance().Deallocate(table->entries, false);
         table->entries = nullptr;
     }
     table->capacity = 0;

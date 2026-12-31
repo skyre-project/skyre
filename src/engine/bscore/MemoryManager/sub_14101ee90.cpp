@@ -59,8 +59,6 @@ struct MemoryManager;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int CreateTextureFromDDS(long long d3dDevice, char* p, char* q, unsigned int n, unsigned long long* out, unsigned long long x, int y);  // 14101f570
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct HdrBuf {
@@ -134,8 +132,6 @@ extern "C" unsigned int sub_14101ee90(long long ctx /* src: GUESS (low) */, NiBi
     result = CreateTextureFromDDS(ctx, (char*)hdrSrc, (char*)ddsBuf + bodyOffset, bytesToRead - bodyOffset, outSize, flags, extra);  // src: GUESS (low)
 cleanup:
     // one-time init of the allocator slot, then release the scratch buffer
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(ddsBuf, true);  // src: GUESS (low)
+    MemoryManager::Instance().Deallocate(ddsBuf, true);  // src: GUESS (low)
     return result;
 }

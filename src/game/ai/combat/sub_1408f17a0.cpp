@@ -5,7 +5,6 @@
 #include <intrin.h>
 
 // sub_1408f17a0: lazy-init MM alloc of 0x150 object, refcount-swap into *a1, release old value.
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -26,16 +25,12 @@ struct Struct_1408f17a0_slot {
 };
 static_assert(sizeof(Struct_1408f17a0_slot) == 0x8, "Struct_1408f17a0_slot layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" CombatPathingRequestMultiGoal* sub_1408f17a0(Struct_1408f17a0_slot* slot /* src: GUESS (medium) */) {
     CombatPathingRequestMultiGoal* obj;  // src: GUESS (medium) new 0x150 object, or null
     Struct_1408f17a0_oldObj* oldObj;  // src: GUESS (medium) previous value of *slot
     // one-time MM init guard; state 2 means already initialised
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj = (CombatPathingRequestMultiGoal*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);
+    obj = (CombatPathingRequestMultiGoal*)MemoryManager::Instance().Allocate(0x150, 0, 0);
     if (obj)
         obj = obj->CopyFrom((char*)slot->request);  // copy the current slot contents into the new object
     oldObj = (Struct_1408f17a0_oldObj*)slot->request;

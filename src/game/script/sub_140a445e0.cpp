@@ -23,15 +23,12 @@ struct Struct_140a445e0_functor {
 static_assert(sizeof(Struct_140a445e0_functor) == 0x28, "Struct_140a445e0_functor layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419a83c8[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" bool sub_140a445e0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, int flags /* src: GUESS (low) */, TESObjectREFR* srcRef /* src: GUESS (low) */) {
     Struct_140a445e0_functor* functor;  // src: GUESS (medium)
@@ -42,9 +39,7 @@ extern "C" bool sub_140a445e0(BSScript__Internal__VirtualMachine* self /* src: G
     Struct_140a445e0_functor* releasedKey;  // src: GUESS (medium)
 
     // one-time init of the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    functor = (Struct_140a445e0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    functor = (Struct_140a445e0_functor*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if (functor) {
         srcValue = srcRef->GetHandle(&value);
         functor->refCount = 0;

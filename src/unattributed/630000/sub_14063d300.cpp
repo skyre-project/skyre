@@ -80,8 +80,6 @@ extern "C" void EmptyFunction_3d480(void*, void*);  // 14063d480
 extern "C" void EmptyFunction_3d490(void*, void*);  // 14063d490
 extern "C" unsigned long long BSResource_CacheDrive_RegisterTask(char* owner, char* source, int mode);  // 140ed7f90
 extern "C" char* BSResource_GetCacheDrive(void* a);  // 140ed79d0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (low) */) {
     // Bail out unless the object is active and the refcounted slot is set.
@@ -113,9 +111,7 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
         }
         entries = (Struct_14063d300_entries*)self->entries;
         // Lazily initialise the memory manager before freeing the array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
         self->entries = 0;
     }
     *(long long*)&self->count = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14063d300_self)
@@ -135,9 +131,7 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
             } while (count2);
         }
         items = (Struct_14063d300_items*)self->items;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(items, false);
+        MemoryManager::Instance().Deallocate(items, false);
         self->items = 0;
     }
     *(long long*)&self->itemCapacity = 0;

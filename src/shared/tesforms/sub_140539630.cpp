@@ -35,8 +35,6 @@ struct Struct_140539630_self {
 static_assert(sizeof(Struct_140539630_self) == 0x28, "Struct_140539630_self layout");
 }
 extern "C" void EmptyFunction_399f0(void*, void*);  // 1405399f0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140539630(Struct_140539630_self* self) {
     try {
@@ -55,9 +53,7 @@ extern "C" void sub_140539630(Struct_140539630_self* self) {
                 } while (remaining);
                 entry = (Struct_140539630_entry*)self->entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+            MemoryManager::Instance().Deallocate(entry, false);
             *(long long*)&self->capacity = zero;
             *(long long*)&self->entries = zero;
             self->freeIndex = 0;

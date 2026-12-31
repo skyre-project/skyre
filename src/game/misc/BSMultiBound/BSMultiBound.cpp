@@ -22,11 +22,8 @@ struct Struct_140fcd6e0_newShape {
 };
 }
 
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiObject_LoadBinary(void*);  // 140edc790
 extern "C" long long NiStream_ReadLinkID(NiStream*);  // 140ee50f0
@@ -64,8 +61,7 @@ namespace {
 struct Obj {
   char d[0x20];
   static void* operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, 0);
+    return MemoryManager::Instance().Allocate(n, 0, 0);
   }
   static void operator delete(void*) {}
   Obj() { BSMultiBound_ctor(this); }
@@ -77,9 +73,7 @@ struct Obj {
 NiObject* BSMultiBound::CreateClone(void* cloning /* src: GUESS (high) */) {
     SKD_FN(140fcd550);
     BSMultiBound* clone;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSMultiBound* alloc = (BSMultiBound*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+    BSMultiBound* alloc = (BSMultiBound*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (alloc)
         clone = alloc->Construct();  // src: GUESS (low)
     else
@@ -225,9 +219,7 @@ long long BSMultiBound::CopyMembers(NiObjectNET* pDest /* name src: FO4_PDB */, 
 BSMultiBound* BSMultiBound::CreateObject() {
     SKD_FN(140fcd820);
   try {
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-      MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    BSMultiBound* alloc = (BSMultiBound*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (raw 0x20-byte allocation result)
+    BSMultiBound* alloc = (BSMultiBound*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (raw 0x20-byte allocation result)
     if (alloc)
       return alloc->Construct();
     return nullptr;

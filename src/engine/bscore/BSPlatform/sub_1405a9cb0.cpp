@@ -75,8 +75,6 @@ extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1418f3738[];
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e0138;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
@@ -90,7 +88,6 @@ extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void GetContentIdPath(void* self, void* out);  // 140588950
 extern "C" bool BSPlatform_IsErrorResult(int code);  // 140591b80
 extern "C" bool CopyPlatformEntries(const void* self, void* arr);  // 1405ac640
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -187,9 +184,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
 
         FuncStorage fn;  // src: GUESS (medium)
         fn.impl = nullptr;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void** allocFn = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // MemoryManager::GetThreadScrapHeap
+        void** allocFn = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // MemoryManager::GetThreadScrapHeap
         *allocFn = vtbl_1418f3738;
         BSPlatform_ContentId_ContentId_Copy(allocFn + 1, &lambdaRec);
         fn.impl = allocFn;

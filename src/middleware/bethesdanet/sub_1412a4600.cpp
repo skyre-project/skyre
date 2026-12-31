@@ -16,7 +16,6 @@ struct Struct_1412a4600_a2 {
 static_assert(sizeof(Struct_1412a4600_a2) == 0x40, "Struct_1412a4600_a2 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** authOut);  // 1412a6b80
 extern "C" void DestroyObject_b11b0(void*** a);  // 1412b11b0
@@ -29,8 +28,6 @@ extern "C" char vtbl_141ad7e58[];
 extern "C" char vtbl_141ad7ed8[];
 extern "C" char vtbl_141ad8900[];
 extern "C" void* DAT_1433516e0;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -137,10 +134,7 @@ extern "C" uint64_t sub_1412a4600(char* accountKey /* src: GUESS (medium) */, St
 
         handle = req.handle;
         if (handle != 0xFFFFFFFFFFFFFFFFULL) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            uint64_t* memory = (uint64_t*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            uint64_t* memory = (uint64_t*)MemoryManager::Instance().Allocate(0x88, 0, false);
             uint64_t* v7 = memory;
             if (memory) {
                 BSAsyncRequestBase_ctor((void**)memory, (void**)&req);

@@ -10,7 +10,6 @@
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiStream;
 namespace {
@@ -29,8 +28,6 @@ struct Struct_140f8e4e0_block {
 };
 static_assert(sizeof(Struct_140f8e4e0_block) == 0x10, "Struct_140f8e4e0_block layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);
 extern "C" void NiPosKey_LoadBinary(void* dst, NiStream* ctx);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
@@ -74,9 +71,7 @@ struct Key64 {
     ~Key64() { ((void (*)(void* a))EmptyFunction_8f270)(this); }
 
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete[](void* p, size_t size) noexcept {
@@ -104,9 +99,7 @@ void* NiBezPosKey::CreateFromStream(BSStream* self /* src: GUESS (medium) */, un
     u64 allocSize = byteSize + 8;  // src: GUESS (medium)
     if (allocSize < byteSize)
         allocSize = 0xFFFFFFFFFFFFFFFFull;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140f8e4e0_block* block = (Struct_140f8e4e0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    Struct_140f8e4e0_block* block = (Struct_140f8e4e0_block*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     Struct_140f8e4e0_base* base;  // src: GUESS (medium)
     if (block) {
         block->elemCount = elemCount;
@@ -301,9 +294,7 @@ unsigned long long* NiBezPosKey::CreateArray(unsigned int elementCount /* src: G
         u64 allocSize = byteSize + 8;  // src: GUESS (medium) payload plus 8-byte count header
         if (allocSize < byteSize)
             allocSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        u64* block = (u64*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw allocation
+        u64* block = (u64*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw allocation
         if (!block)
             return nullptr;
         *block = count;

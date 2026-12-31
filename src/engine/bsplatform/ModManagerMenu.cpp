@@ -123,7 +123,6 @@ extern "C" void ModManager_GetDownloadPath(SrcObj* a1, void* a2, void* a3);  // 
 extern "C" unsigned short sub_14095b040(char forModMenu);
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void UIUtils_PlayMenuSound_920a0(Struct_1401bb0c0* arg);  // 1409920a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -163,8 +162,6 @@ extern "C" void* DAT_1432111c8;
 extern "C" unsigned int DAT_1432111d0;
 extern "C" void* DAT_1432111d8;
 extern "C" char DAT_143211220[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct GFxVal {
@@ -206,9 +203,7 @@ struct MsgBoxSmall {
 struct MsgBoxMM {
     char pad[0x50];
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline MsgBoxMM() {
@@ -221,9 +216,7 @@ struct CloseConfirmCB {
     unsigned int rc;
     unsigned int pad;
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline CloseConfirmCB() : vt(vtbl_1418f49f0), rc(0) {}
@@ -234,9 +227,7 @@ struct DeleteAllConfirmCB {
     unsigned int rc;
     unsigned int pad;
     static void* operator new(size_t s) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline DeleteAllConfirmCB() : vt(vtbl_1418f49c0), rc(0) {}
@@ -370,8 +361,6 @@ extern "C" void UIMessageQueue_AddScaleformEvent(void* a, void* b);  // 14116eca
 extern "C" void* BSInputEventPool_AddMouseEvent(void* a, int b, int c, float d, float e, float f, int g);  // 141172c40
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct MenuEventHandler;
-namespace {
-}
 extern "C" void MenuControls_RegisterHandler(MenuControls* mgr, MenuEventHandler* p);  // 14095f4b0
 extern "C" void ModManagerMenu_BindCodeObject(char* self);  // 1405af290
 extern "C" char DAT_1418ef390[];

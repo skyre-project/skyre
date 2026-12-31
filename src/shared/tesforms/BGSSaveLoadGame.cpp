@@ -152,11 +152,8 @@ union Slot16 {
     unsigned long long q[2];
 };
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BGSSaveLoadGame* BGSSaveLoadGame_ctor(void* p);  // 140615280
 extern "C" void BGSSaveLoadFormInfo_InitSaveGameFormTypes(void);  // 140632e10
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143223e18;
 namespace {
 // Struct_140615690_b: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1120,9 +1117,7 @@ void BGSSaveLoadGame::Create() {
     BGSSaveLoadGame* instance;  // src: GUESS (medium) allocated object, stored to DAT_143223e18
     try {
         // Once-flag value 2 means the MM singleton is already initialised.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        instance = (BGSSaveLoadGame*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x348, 0, false);
+        instance = (BGSSaveLoadGame*)MemoryManager::Instance().Allocate(0x348, 0, false);
         // Only construct when the allocation succeeded.
         if (instance)
             instance = BGSSaveLoadGame_ctor(instance);
@@ -1146,8 +1141,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
     TagScope tag(0x5b);  // src: GUESS (medium) alloc tag scope
     self->oldChangesMap = self->changesMap;
     if (!newMap) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (low) fresh map alloc
+        void* p = MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (low) fresh map alloc
         if (p) p = BGSSaveLoadChangesMap_ctor(p);
         newMap = (BGSSaveLoadChangesMap*)p;
     }
@@ -1576,10 +1570,8 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
         int status = sub_140621060(loadCtx, form, unkVal);  // src: GUESS (medium)
         form->LoadGame(loadCtx);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
 
-        SavedFormData* copy = (SavedFormData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+        SavedFormData* copy = (SavedFormData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (copy)
             *copy = *(const SavedFormData*)&loadCtx->formID;
         else
@@ -2014,9 +2006,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                         }
                     }
                     void* oldBuf = val.buf;
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+                    MemoryManager::Instance().Deallocate(oldBuf, false);
                     val.buf = nullptr;
                     ++allRemoved;
                 } else {
@@ -2029,9 +2019,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                             BGSSaveLoadUtilities_ScrapBuffer_4096_ctor(tmp.buf, bufSize);
                             BGSUnloadedFormBuffer_CopyData(&val.buf, tmp.ptr, bufSize);
                             void* oldBuf = val.buf;
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+                            MemoryManager::Instance().Deallocate(oldBuf, false);
                             val.buf = nullptr;
                             unsigned int off = BGSSaveLoadInitialData_GetInitialDataTypeDataSize((char*)(uintptr_t)t);
                             char* pData = tmp.ptr + off;
@@ -2065,9 +2053,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                             unsigned int newSize = bufSize - hdrLen - subLen;
                             crt_memmove_s_0c1d0(pData, bufSize - off, pData + hdrLen + subLen, newSize - off);
                             void* oldBuf = val.buf;
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
+                            MemoryManager::Instance().Deallocate(oldBuf, false);
                             val.buf = nullptr;
                             BGSUnloadedFormBuffer_Initialize(&val.buf, tmp.ptr, newSize, 0x3E, ver);
                             BSTScatterTable_Insert_140613a40((Map*)((Struct_1406170c0_changeQueue*)saveGame->changesMap)->changes, &curFormId, &val, &pScrap);

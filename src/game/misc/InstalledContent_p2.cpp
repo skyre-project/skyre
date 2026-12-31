@@ -104,10 +104,7 @@ struct RawItemData {
 }
 struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
@@ -183,9 +180,7 @@ struct Entry56 {
     int rec[10];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p) {
         operator_delete_sized((__int64)p);
@@ -281,9 +276,7 @@ void* InstalledContent::BSPlatform_AddNameValueEntry(const char* name /* src: GU
     SKD_FN(140608580);
     Struct_140608580_record* record;  // src: GUESS (medium)
     void* entryArgs[4];  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    char* alloc = (char*)MemoryManager::Instance().Allocate(0x38, 0, false);
     record = (Struct_140608580_record*)alloc;
     if (alloc) {
         BSFixedString_ctor_b0f90((char**)alloc, name);
@@ -364,9 +357,7 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
             const BSGameDataSystemUtility* pBase = (BSGameDataSystemUtility*)((const char*)BSGameDataSystemUtility_QInstance() + 0x454);
             BSString_Format_c9390(pb.buf, "%sdata/", (const char*)pBase);
 
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            TESFile* mem = (TESFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4c8, 0, false);
+            TESFile* mem = (TESFile*)MemoryManager::Instance().Allocate(0x4c8, 0, false);
             if (mem) {
                 const char* dir = pb.ptr ? pb.ptr : &str_Empty_19;
                 stream = mem->Construct(dir, entry->s0, 0x4000, 0, nullptr);

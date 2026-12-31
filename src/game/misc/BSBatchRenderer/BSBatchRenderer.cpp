@@ -292,9 +292,7 @@ struct ListNode_141560d10 {
     __forceinline ListNode_141560d10(unsigned int v) : item(v), next(nullptr) {}
 
     static void* operator new(size_t s) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+        return MemoryManager::Instance().Allocate(s, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 };
@@ -681,9 +679,7 @@ namespace {
 // one geometry group (0x28 bytes); src: SHAPE (GeometryGroup)
 struct GeometryGroup_14155e1c0 {
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, 0);
     }
     static void operator delete(void*) throw() {}
     GeometryGroup_14155e1c0() : passListHead(0), passListTail(0), unk18(0), flags(0) {

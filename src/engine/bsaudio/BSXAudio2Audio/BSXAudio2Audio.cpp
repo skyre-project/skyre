@@ -131,13 +131,10 @@ extern "C" char DAT_1420cc388[];
 extern "C" float DAT_1420cc398;
 extern "C" char DAT_143273af8[];
 extern "C" char DAT_1420cc3a0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a20e30[];
 extern "C" char vtbl_141a20d40[];
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int a, unsigned b, unsigned c, int d);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned cap, int elemSize);  // 140ce0a20
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CXAPOBase_ctor(void* self, void* cfg);  // 140001a04
 #pragma pack(push, 1)
 struct Fmt30 {
@@ -257,9 +254,7 @@ namespace {
 struct Creator {
     void* vt;
     static void* operator new(size_t n) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void* p) { ((void (*)(void*, unsigned long long))operator_delete_sized)(p, 8); }
     Creator() {
@@ -431,8 +426,7 @@ unsigned BSXAudio2Audio::CreateMonitor() {
         BSTArrayBase_MoveItems(&g_BSXAudio2Audio_CreateMonitor_BSTArrayBase, slotData, 0, oldCount - tailCount, tailCount, 0x10);
         --g_BSXAudio2Audio_CreateMonitor_BSTArrayBase;
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        long long* endpointObj = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
+        long long* endpointObj = (long long*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         if (endpointObj) {
             CXAPOBase_ctor(endpointObj, g_BSXAudio2Audio_CreateMonitor_data);
             *(void**)endpointObj = vtbl_141a20d40;

@@ -274,11 +274,8 @@ struct HandlerReg {
 struct BGSSaveLoadManager;
 struct MemoryManager;
 extern "C" void sub_140665f80();
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BGSSaveLoadRequest_ctor(void* p, unsigned int flags, int arg);  // 140632b30
 extern "C" void BGSSaveLoadManager_QueueRequest(BGSSaveLoadManager* dst, void* src);  // 1406259e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_1420bbaa0;
 extern "C" char DAT_143258ab0;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
@@ -676,9 +673,7 @@ void TweenMenu::OpenAnimFinished() {
     if (g_TweenMenu_OpenAnimFinished_flag) {
         {
             RefGuard guard;  // src: GUESS (high) holds the local ref released on scope exit
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            long long obj = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) factory result
+            long long obj = (long long)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) factory result
             if (obj)
                 obj = (long long)BGSSaveLoadRequest_ctor((void*)obj, 0xF0000040u, uTweenSaveDelay_Interface);
             guard.h = obj;

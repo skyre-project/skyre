@@ -76,9 +76,6 @@ struct Struct_140fa31b0_selfBytes {
 };
 static_assert(sizeof(Struct_140fa31b0_selfBytes) == 0xD0, "Struct_140fa31b0_selfBytes layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
@@ -133,10 +130,7 @@ struct NiObjArray {
     uint16_t growBy;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p, size_t sz) noexcept {
@@ -324,9 +318,7 @@ struct ObjArray {
     uint16_t m_usGrowBy;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return ((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -431,9 +423,7 @@ static_assert(sizeof(Struct_140fa3700_a1) == 0xD0, "Struct_140fa3700_a1 layout")
 void* NiMeshPSysData::CreateClone(char* cloneContext /* src: GUESS (low) (second arg passed through to init and vcall) */) {
     SKD_FN(140fa2b70);
     TagScope tag;  // src: GUESS (medium) (RAII guard that sets the allocation tag for this scope)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiMeshPSysData* mem = (NiMeshPSysData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);  // src: GUESS (medium) (raw 0xD0 allocation)
+    NiMeshPSysData* mem = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (medium) (raw 0xD0 allocation)
     NiMeshPSysData* newObj;  // src: GUESS (medium) (result of constructor call on mem)
     if (mem)
         newObj = mem->Construct();  // src: GUESS (low)
@@ -907,9 +897,7 @@ NiMeshPSysData* NiMeshPSysData::CreateObject_140fa3bc0() {
     SKD_FN(140fa3bc0);
     try {
         TagScope_140fa3bc0 scope(0x42);  // src: GUESS (medium)
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        NiMeshPSysData* obj = (NiMeshPSysData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);  // src: GUESS (medium)
+        NiMeshPSysData* obj = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, false);  // src: GUESS (medium)
         if (obj)
             obj = obj->Construct();  // src: GUESS (low)
         return obj;  // src: GUESS (low)
@@ -926,10 +914,8 @@ NiMeshPSysData* NiMeshPSysData::Create() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     int* slot = (int*)(*(char**)(tls + (unsigned long long)(*(unsigned*)&g_tls_index) * 8) + 0x768);  // src: GUESS (medium)
     TagScope_140fa3370 tag(slot);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // 0xD0 bytes is sizeof(NiMeshPSysData) for the known prefix
-    NiMeshPSysData* obj = (NiMeshPSysData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xd0, 0, 0);  // src: GUESS (medium)
+    NiMeshPSysData* obj = (NiMeshPSysData*)MemoryManager::Instance().Allocate(0xd0, 0, 0);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

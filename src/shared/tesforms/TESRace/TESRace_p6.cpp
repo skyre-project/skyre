@@ -21,8 +21,6 @@ extern "C" char DAT_14209ccb0[];
 extern "C" char DAT_14209cd4c[];
 extern "C" char* DAT_1431e09f8;
 extern "C" volatile long DAT_14331c620;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct IAllocatorFunctor {
     void* vtbl;
@@ -43,7 +41,6 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void BSTScatterTable_Insert_eaa70(void* table, const int* key, void* const* val, void* out);  // 1403eaa70
 extern "C" void BSTScatterTable_Insert_eac00(void* table, const uint64_t* key, void* const* val, void* out);  // 1403eac00
 extern "C" void* sub_140543e10(char* self, void* a2, long long a3);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -52,9 +49,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" float BSFixedString_Release(void* s);  // 140eb1100
-namespace {
-}
-
 namespace attack_animations {
 
 const unsigned int kNumTypes = 13;
@@ -125,10 +119,7 @@ __forceinline const MapEntry* FindMap(uint64_t project) {
 __forceinline clib::BSTScatterTableBody* TableOf(AttackAnimationArrayMap* map) { return (clib::BSTScatterTableBody*)&map->animationArrays; }
 
 __forceinline AttackAnimationArrayMap* NewMap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    AttackAnimationArrayMap* const map = (AttackAnimationArrayMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer,
-                                                                                                             sizeof(AttackAnimationArrayMap), 0, false);
+    AttackAnimationArrayMap* const map = (AttackAnimationArrayMap*)MemoryManager::Instance().Allocate(sizeof(AttackAnimationArrayMap), 0, false);
     if (!map)
         return nullptr;
     clib::BSTScatterTableBody* const table = TableOf(map);

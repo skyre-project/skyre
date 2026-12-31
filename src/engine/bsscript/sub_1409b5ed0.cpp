@@ -39,10 +39,7 @@ static_assert(sizeof(Struct_1409b5ed0_newObj) == 0x20, "Struct_1409b5ed0_newObj 
 }
 
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned char HashMap_TryGet(void* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 1409b76e0
 extern "C" char BSScatterTable_Insert_b66e0(void* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* tmp /* src: GUESS (medium) */);  // 1409b66e0
 extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p /* src: GUESS (medium) */);  // 1409b9000
@@ -63,9 +60,7 @@ extern "C" __int64 sub_1409b5ed0(Struct_1409b5ed0_self* self /* src: GUESS (medi
         tlsSlot = &blk->allocTag;
         savedTls = *tlsSlot;
         *tlsSlot = 0x18;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        newObj = (Struct_1409b5ed0_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        newObj = (Struct_1409b5ed0_newObj*)MemoryManager::Instance().Allocate(0x20, 0, 0);
         tmpObj = (__int64)newObj;
         if (newObj) {
             newObj->refCount = 0;

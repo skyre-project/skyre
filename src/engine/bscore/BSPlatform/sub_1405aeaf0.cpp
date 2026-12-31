@@ -48,11 +48,8 @@ struct Rec {
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: name: BSString::Set
 extern "C" char* crt_Func_impl_no_alloc_ctor(void* self, void* a2);  // 1405ac2f0: name: _Func_impl_no_alloc::_Func_impl_no_alloc
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: name: MemoryManager::GetThreadScrapHeap
 extern "C" unsigned long long BSPlatform_BSBethesdaPlatform_RequestContentDetails(const void* self, void* content, void* onResult);  // 141254ab0
 extern "C" void std_Xbad_function_call(void);  // 1415a6bb3
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1431e0138;
 extern "C" char DAT_141b58020[];
 
@@ -86,9 +83,7 @@ extern "C" unsigned int* sub_1405aeaf0(clib::BSTArray<void>* container /* src: G
     alignas(8) char outBuf[0x40];  // sub_141254ab0 moves the +0x38 pointer
 
     if (container->size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        result = (unsigned int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 4, 0, 0);
+        result = (unsigned int*)MemoryManager::Instance().Allocate(4, 0, 0);
         array = result;
         if (result)
             *result = container->size;
@@ -99,9 +94,7 @@ extern "C" unsigned int* sub_1405aeaf0(clib::BSTArray<void>* container /* src: G
             functor = (char*)source->impl;
             if (functor)
                 cloned = (char*)(*(void* (**)(void*, void*))(*(char**)functor + 0))(functor, cloneBuf);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            recObj = (Opaque_1405aeaf0_recObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+            recObj = (Opaque_1405aeaf0_recObj*)MemoryManager::Instance().Allocate(0x50, 0, 0);
             crt_Func_impl_no_alloc_ctor(recObj, cloneBuf);
             if (cloned) {
                 (*(void (**)(void*, bool))(*(char**)cloned + 0x20))(cloned, cloned != cloneBuf);

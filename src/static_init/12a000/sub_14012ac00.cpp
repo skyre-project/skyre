@@ -18,15 +18,10 @@ struct SharedPtr {
 
 }  // namespace
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* self, unsigned long long size, unsigned alignment, bool aligned);  // 140cde250: Allocate
 extern "C" Block* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(Block* self, const int* key, const void* function, const int* priority);  // 14012af60: constructor
 
 extern "C" SharedPtr* sub_14012ac00(SharedPtr* result, const int* key, const void* function, const int* priority) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Block* block = (Block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Block), 0, false);
+    Block* block = (Block*)MemoryManager::Instance().Allocate(sizeof(Block), 0, false);
     if (block)
         block = MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(block, key, function, priority);
     result->object = block->object;

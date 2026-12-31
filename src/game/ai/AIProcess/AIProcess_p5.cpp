@@ -336,9 +336,6 @@ struct RefGuard {
 }
 // Opaque_1406f0370_raw50: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f0370_raw50;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Struct_140732de0* MiddleHighProcessData_ctor(Struct_140732de0* p);
 extern "C" void* HighProcessData_ctor(void* p);  // 14071b5f0
 extern "C" void* CachedValues_ctor(void* p);  // 140738640
@@ -491,10 +488,7 @@ struct Helper0x28 {
     char pad[0x28];
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static __forceinline void operator delete(void*, size_t) noexcept {}
@@ -693,8 +687,7 @@ namespace {
 struct Obj90 {
     char b[0x90];
     static void* operator new(size_t n) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, 0);
+        return MemoryManager::Instance().Allocate(n, 0, 0);
     }
     static void operator delete(void*) {}
     __declspec(noinline) Obj90() { HitData_ctor_ef7d0(this); }
@@ -1656,9 +1649,7 @@ void AIProcess::MoveToHigh() {
     this->processLevel = 0;
     CachedValues* result = 0;  // src: GUESS (medium)
     if (!this->middleLow) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        unsigned* slot0 = (unsigned*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 4, 0, false);  // src: GUESS (medium)
+        unsigned* slot0 = (unsigned*)MemoryManager::Instance().Allocate(4, 0, false);  // src: GUESS (medium)
         if (slot0)
             *slot0 = 0;
         else
@@ -1666,27 +1657,21 @@ void AIProcess::MoveToHigh() {
         this->middleLow = (MiddleLowProcessData*)slot0;
     }
     if (!this->middleHigh) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140732de0* raw8 = (Struct_140732de0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x338, 0, false);  // src: GUESS (medium)
+        Struct_140732de0* raw8 = (Struct_140732de0*)MemoryManager::Instance().Allocate(0x338, 0, false);  // src: GUESS (medium)
         Struct_140732de0* obj8 = 0;  // src: GUESS (medium)
         if (raw8)
             obj8 = MiddleHighProcessData_ctor(raw8);
         this->middleHigh = (MiddleHighProcessData*)obj8;
     }
     if (!this->high) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_14071b5f0* raw10 = (Struct_14071b5f0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x478, 0, false);  // src: GUESS (medium)
+        Struct_14071b5f0* raw10 = (Struct_14071b5f0*)MemoryManager::Instance().Allocate(0x478, 0, false);  // src: GUESS (medium)
         Struct_14071b5f0* obj10 = 0;  // src: GUESS (medium)
         if (raw10)
             obj10 = (Struct_14071b5f0*)HighProcessData_ctor(raw10);
         this->high = (HighProcessData*)obj10;
     }
     if (!this->cachedValues) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_1406f0370_raw50* raw50 = (Opaque_1406f0370_raw50*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+        Opaque_1406f0370_raw50* raw50 = (Opaque_1406f0370_raw50*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
         if (raw50)
             result = (CachedValues*)CachedValues_ctor(raw50);
         this->cachedValues = result;
@@ -1709,18 +1694,14 @@ void AIProcess::MoveToMiddleHigh() {
     } else {
         CachedValues* subObj = 0;  // src: GUESS (low) (result of 0x60 alloc)
         if (!this->middleLow) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            Struct_1406f04f0_handle* handle = (Struct_1406f04f0_handle*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 4, 0, false);  // src: GUESS (low) (4-byte, zeroed)
+            Struct_1406f04f0_handle* handle = (Struct_1406f04f0_handle*)MemoryManager::Instance().Allocate(4, 0, false);  // src: GUESS (low) (4-byte, zeroed)
             if (handle)
                 handle->unk00 = 0;
             else
                 handle = 0;
             *(void**)&this->middleLow = handle;
         }
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        Struct_140732de0* raw338 = (Struct_140732de0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x338, 0, false);  // src: GUESS (medium) (0x338-byte block)
+        Struct_140732de0* raw338 = (Struct_140732de0*)MemoryManager::Instance().Allocate(0x338, 0, false);  // src: GUESS (medium) (0x338-byte block)
         Struct_140732de0* obj338;  // src: GUESS (medium) (initialised 0x338 object)
         if (raw338)
             obj338 = MiddleHighProcessData_ctor(raw338);
@@ -1728,9 +1709,7 @@ void AIProcess::MoveToMiddleHigh() {
             obj338 = 0;
         *(void**)&this->middleHigh = obj338;
         if (!this->cachedValues) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            Opaque_1406f04f0_raw60* raw60 = (Opaque_1406f04f0_raw60*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) (0x60-byte block)
+            Opaque_1406f04f0_raw60* raw60 = (Opaque_1406f04f0_raw60*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (0x60-byte block)
             if (raw60)
                 subObj = (CachedValues*)CachedValues_ctor(raw60);
             this->cachedValues = subObj;
@@ -1764,9 +1743,7 @@ void AIProcess::MoveToMiddleLow() {
     }
     // lazily allocate the +0x0 record once; DAT_14369ac98 == 2 means the init guard is done
     if (!this->middleLow) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        int* record = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 4, 0, false);  // src: GUESS (medium)
+        int* record = (int*)MemoryManager::Instance().Allocate(4, 0, false);  // src: GUESS (medium)
         if (record) {
             *record = 0;
             this->middleLow = (MiddleLowProcessData*)record;

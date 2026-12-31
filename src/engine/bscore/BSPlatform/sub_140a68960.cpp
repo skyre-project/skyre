@@ -25,13 +25,10 @@ extern "C" int BSString_Format_c9390(char* buf /* src: GUESS (medium) */, const 
 extern "C" TESFile* TESFile_ctor_c9b20(char* self, const char* dir, const char* name, unsigned bufSize, unsigned mode, void* parent);  // 1401c9b20
 extern "C" void TESFile_AddToDataHandler(TESFile* archive /* src: GUESS (medium) */);  // 1401cc730
 extern "C" unsigned int TESFile_SetChecked(char* archive /* src: GUESS (medium) */, char* flag /* src: GUESS (low) */);  // 1401ce4e0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_14219ded8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct PathBuf {
@@ -43,10 +40,7 @@ struct PathBuf {
 struct ArchiveObj {
     char data[0x4c8];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ArchiveObj(const char* dir, const char* name) {

@@ -9,13 +9,8 @@ struct MemoryManager;
 // sub_1414d7230 -- InstructionStream ctor(this, count): +0 heap (MemoryManager default heap), +8 u32 count,
 // +0xC/+0x10/+0x14 zero, +0x18 slot buffer (12 bytes x count, align 8; also cached at +0x20 / +0x28),
 // +0x30 head arg block = NULL, +0x38 = 0, +0x40 = &this->+0x30 (tail link slot).
-namespace {
-}
 extern "C" {
-extern int DAT_14369ac98;
 struct ScrapHeap;
-extern MemoryManager DAT_14369a810;
-ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long);  // 140cddf40
 }
 
@@ -23,8 +18,7 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, uns
 // body: MUDCRAB (unmapped/support/Container_14d7230.cpp)
 char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream(unsigned count /* src: GUESS (high) */) {
     SKD_FN(1414d7230);
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);
     numInstructions = count;
     (*(unsigned long long*)&numArguments) = 0;
     memberVarBitCount = 0;

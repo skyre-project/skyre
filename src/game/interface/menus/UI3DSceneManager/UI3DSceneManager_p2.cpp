@@ -101,7 +101,6 @@ extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140e
 struct BSCullingProcess;
 struct NiNode;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiCamera* NiCamera_ctor(void* self);  // 140eef9a0
 extern "C" char* NiFrustum_ctor_f89d0(void* frustum, void* flag);  // 140ef89d0
 extern "C" void NiCamera_SetViewFrustum(void* cam, void* frustum);  // 140eefae0
@@ -110,8 +109,6 @@ extern "C" void* BSShaderAccumulator_ctor(void* self, int arg);  // 14151dea0
 extern "C" ShadowSceneNode* ShadowSceneNode_ctor(void* self, int a, int b, int c, int d, int e, int f);  // 14150ba50
 extern "C" unsigned long long BSShaderManager_SetShadowSceneNode(void* a, void* obj);  // 1414ec000
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short arg);  // 140ee1940
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141914600[];
 extern "C" float DAT_1420d6b88;
 extern "C" float DAT_1420bbe30;
@@ -139,9 +136,7 @@ struct RefObj {
 };
 
 inline void* allocMM(unsigned long long size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline void assignRef(void** slot, void* nv) {

@@ -117,8 +117,6 @@ struct Struct_141616410_innerCtrl1 {
 static_assert(sizeof(Struct_141616410_innerCtrl1) == 0x20, "Struct_141616410_innerCtrl1 layout");
 }
 extern "C" {
-extern MemoryManager DAT_14369a810;
-extern int DAT_14369ac98;
 extern void* DAT_14369aea8;
 extern float DAT_1420db8b0[4];
 extern __m128 DAT_141b5c180;
@@ -133,7 +131,6 @@ extern void* vtbl_141b59cc8[];
 
 struct MemoryManager;
 long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void GRefCountNTSImpl_Release(void* p);
 uint64_t* StringInternMap_GetOrInsert(const char* s);
 void UI_bottomBar_Initialize(void* self, void* arg);
@@ -151,9 +148,7 @@ namespace {
 
 struct MMBase {
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 };

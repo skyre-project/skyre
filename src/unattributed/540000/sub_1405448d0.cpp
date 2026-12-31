@@ -47,8 +47,7 @@ extern "C" void sub_1405448d0(clib::BSTScatterTableBody* self) {
       elem = (char*)self->entries;
     }
     // sub_140cde6a0 is MemoryManager::Deallocate; ensure the allocator is initialised first.
-    if (MemoryManager_Instance_uiinitFence != 2) EH(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
-    EH(MemoryManager_Instance_cbuffer.Deallocate(elem, 0));
+    EH(MemoryManager::Instance().Deallocate(elem, 0));
     *(long long*)((Struct_1405448d0_self*)self)->capacityAndFree = 0;
     self->entries = 0;
     self->good = 0;

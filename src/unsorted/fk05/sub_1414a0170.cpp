@@ -1,5 +1,6 @@
 // name: BSScript::Stack::DumpDebugInfo  // src: LE_MAP (?DumpDebugInfo@Stack@BSScript@@QAEXABV?$BSTSmartPointer@VIFuncCallQuery@Internal@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AAVErrorLogger@2@@Z, matched by unique string "() - (requested call)")
 // sub_1414a0170: dumps a Papyrus suspended-stack / queued-call entry and its parameters to the script logger
+#include "types/MemoryManager.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -57,7 +58,6 @@ static_assert(sizeof(Struct_1414a0170_task) == 0x8, "Struct_1414a0170_task layou
 }
 
 namespace {
-struct MemoryManager;
 struct ScrapArray;
 struct Rec;
 struct BSScript__Object;
@@ -66,8 +66,6 @@ struct Variant;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(char* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -85,8 +83,6 @@ extern "C" void BSScript_Stack_DumpBaseDebugInfo(Struct_14149e920* self, BSScrip
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void* DAT_1433d3750;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -171,9 +167,7 @@ struct ObjectPtr {
         BSScript__Object* obj = p;
         if (obj && !BSScript_Object_DecRef(obj)) {
             BSScript_Object_Dtor((Rec*)obj);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, obj, false);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
 };

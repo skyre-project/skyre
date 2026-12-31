@@ -49,14 +49,11 @@ struct Struct_1408daa90_owner {
 static_assert(sizeof(Struct_1408daa90_owner) == 0x8, "Struct_1408daa90_owner layout");
 }
 extern "C" char* Actor_QMovementControllerNPC(Actor* a);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSPathingSolution_ctor(void* self);
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(void* a, void* b, void* c);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);
 extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* a, void* b);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_143350980[];
 namespace {
@@ -83,9 +80,7 @@ bool CombatPathRequestStraightPath::Start(CombatPathT* request /* src: GUESS (lo
     char* cacheRef = 0;  // src: GUESS (medium) (out-param of BSPointerHandle::get)
     RelRef releaseOnExit = {&cacheRef};  // src: GUESS (high) (releases cacheRef at scope end)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &cacheRef);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408daa90_mem* mem = (Struct_1408daa90_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) (raw 0xB0-byte allocation)
+    Struct_1408daa90_mem* mem = (Struct_1408daa90_mem*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) (raw 0xB0-byte allocation)
     volatile int* created;  // src: GUESS (medium) (object constructed in mem)
     if (mem)
         created = (volatile int*)BSPathingSolution_ctor(mem);

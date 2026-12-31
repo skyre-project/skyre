@@ -25,9 +25,6 @@ struct Opaque_1408873a0_outSlot;
 struct MemoryManager;
 struct Opaque_1408873a0_refObj;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_14195b530[];
 
 namespace {
@@ -53,9 +50,7 @@ struct TmpRefs {
 extern "C" CombatPathBuilderT* sub_1408873a0(Opaque_1408873a0_refObj* refObj /* src: GUESS (low) */, Opaque_1408873a0_outSlot* outSlot /* src: GUESS (low) */) {
     TmpRefs g;
     g.f = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathBuilderOpen* builder = (CombatPathBuilderOpen*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD8, 0, 0);  // src: GUESS (medium) [retyped builder -> CombatPathBuilderOpen: GUESS (confidence: medium), read off the code]
+    CombatPathBuilderOpen* builder = (CombatPathBuilderOpen*)MemoryManager::Instance().Allocate(0xD8, 0, 0);  // src: GUESS (medium) [retyped builder -> CombatPathBuilderOpen: GUESS (confidence: medium), read off the code]
     if (builder) {
         g.refObj = refObj;
         if (refObj)

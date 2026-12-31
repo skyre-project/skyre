@@ -49,8 +49,6 @@ static_assert(sizeof(Struct_1409cdfd0_slotTable) == 0x28, "Struct_1409cdfd0_slot
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void ReleaseAllEntries(void* p);  // 1409cad00
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1409cdfd0(Struct_1409cdfd0_slotTable* slotTable /* src: GUESS (low) */, long long (*release)(void*, void*) /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
     long long retval = 0;  // src: GUESS (low) (last value returned by the release callback)
@@ -80,10 +78,7 @@ extern "C" long long sub_1409cdfd0(Struct_1409cdfd0_slotTable* slotTable /* src:
         }
         if (freeArray) {
             Struct_1409cdfd0_arrayToFree* arrayToFree = (Struct_1409cdfd0_arrayToFree*)slotTable->arrayToFree;  // src: GUESS (medium) (slot array base)
-            // one-time init of the memory manager guarded by DAT_14369ac98 (2 = initialised)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-            MemoryManager_Instance_cbuffer.Deallocate(arrayToFree, false);  // MemoryManager::Deallocate
+            MemoryManager::Instance().Deallocate(arrayToFree, false);  // MemoryManager::Deallocate
             slotTable->capacity = 0;
             remaining = 0;
             slotTable->arrayToFree = 0;

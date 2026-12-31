@@ -4,16 +4,12 @@
 #include "global_names.h"  // global names
 struct Opaque_1417ae9a0_v;
 extern "C" void* DAT_143259cb0;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1417ae9a0() {
   try {
     Opaque_1417ae9a0_v* v = (Opaque_1417ae9a0_v*)(Papyrus_Message_Show_static_data);
     if (v) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(v, false);
+      MemoryManager::Instance().Deallocate(v, false);
       Papyrus_Message_Show_static_data = 0;
     }
   } catch (...) {

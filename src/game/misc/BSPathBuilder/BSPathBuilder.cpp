@@ -251,9 +251,6 @@ struct Struct_141208400_v7 {
 static_assert(sizeof(Struct_141208400_v7) == 0x18, "Struct_141208400_v7 layout");
 }
 extern "C" char DAT_141ac2978[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431eccb8;
 extern "C" unsigned char DAT_1420d4230;
@@ -894,8 +891,6 @@ struct Out {
 };
 }
 struct BSPathingRequest;
-namespace {
-}
 extern "C" bool BSPathing_BuildStraightPath(void* self, void* startPos, void* goalPos, BSPathingRequest* request, void* a5, void* a6);  // 1411be8f0
 extern "C" void* vtbl_1418de280[];
 extern "C" void* vtbl_1418fc068[];
@@ -964,8 +959,6 @@ struct Opaque_141209dd0_extra4;
 struct Opaque_141209dd0_extra5;
 // Opaque_141209dd0_extra6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141209dd0_extra6;
-namespace {
-}
 extern "C" PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(void* a, void* b);  // 14120aa80
 extern "C" void IPathSmootherRayCast_dtor_0aaa0(void* a);  // 14120aaa0
 extern "C" unsigned int BSPathingRequest_GetSmoothingParameters(BSPathingRequest* a, void* b);  // 1411cbfd0
@@ -1055,10 +1048,8 @@ BSPathBuilder* BSPathBuilder::Construct(PathingRequest** aspRequest /* name src:
     if (*aspSolution)
         _InterlockedIncrement(*aspSolution);
     // Lazily initialise the memory manager singleton once.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Cached ScrapHeap lookup result, stored at +0x18.
-    *(ScrapHeap**)&this->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    *(ScrapHeap**)&this->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     this->pathUpdate = 0;
     return this;
 }
@@ -1635,9 +1626,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
         outer.hm.cap1 = cap;
         outer.hm.cap2 = cap;
         outer.hm.vtbl = g_BSPathBuilder_BuildNavMeshPathForVirtualNodes_data;
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        outer.hm.heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+        outer.hm.heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         outer.hm.buf = outer.hm.heap->Allocate(0x18ULL * outer.hm.cap0, 8);
         if (outer.hm.buf && outer.hm.cap0) {
             unsigned long long* p = outer.hm.buf + 2;

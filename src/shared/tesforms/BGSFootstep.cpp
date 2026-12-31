@@ -46,13 +46,10 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 typedef unsigned long long u64;
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -141,18 +138,14 @@ bool BGSFootstep::Load(TESFile* mod) {
                     break;
                 case 0x4D414E41: {
                     u64 chunkSize = mod->actualChunkSize;  // src: GUESS (medium) size of ANAM payload
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) memory manager
+                    ScrapHeap* mgr = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) memory manager
                     Opaque_14031c7c0_heapBlock* heapBlock = (Opaque_14031c7c0_heapBlock*)mgr->Allocate(chunkSize, 8);  // src: GUESS (medium) allocated scrap block
                     if (((bool (*)(char*, char*))TESFile_GetChunkData)((char*)mod, (char*)heapBlock)) {
                         char** fixedName = BSFixedString_ctor_b0f90(&fixedStr, (char*)heapBlock);  // src: GUESS (medium) BSFixedString from block
                         BSFixedString_assign_b11e0((char**)&this->tag, fixedName);
                         BSFixedString_Release((clib::BSFixedString*)&fixedStr);
                     }
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ScrapHeap* mgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) memory manager
+                    ScrapHeap* mgr2 = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) memory manager
                     mgr2->Deallocate((u64)heapBlock);
                     break;
                 }

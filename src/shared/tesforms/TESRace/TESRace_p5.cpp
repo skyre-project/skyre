@@ -42,13 +42,10 @@ struct Struct_1403e6e70_slotEntry {
 };
 static_assert(sizeof(Struct_1403e6e70_slotEntry) == 0x4B0, "Struct_1403e6e70_slotEntry layout");
 }
-extern "C" char DAT_14369ac98[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* TESRace_FaceRelatedData_ctor(void* a);  // 1403eafe0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -63,9 +60,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
         Struct_1403e6e70_container* container = (Struct_1403e6e70_container*)slotEntry->faceData;  // src: GUESS (medium)
         if (!container) {
             // one-time init of the memory manager singleton before first allocation
-            if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            Opaque_1403e6e70_alloc* alloc = (Opaque_1403e6e70_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC8, 0, 0);  // src: GUESS (medium)
+            Opaque_1403e6e70_alloc* alloc = (Opaque_1403e6e70_alloc*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
             if (alloc)
                 container = (Struct_1403e6e70_container*)TESRace_FaceRelatedData_ctor(alloc);
             else
@@ -74,9 +69,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
         }
         Struct_1403e6e70_list* list = (Struct_1403e6e70_list*)container->list;  // src: GUESS (medium)
         if (!list) {
-            if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-            char* listAlloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            char* listAlloc = (char*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             list = (Struct_1403e6e70_list*)listAlloc;
             if (listAlloc) {
                 BSTArrayHeapAllocator_ctor(listAlloc);

@@ -1984,8 +1984,7 @@ bool TESForm::SetLinkedRef(unsigned int slotIndex /* src: GUESS (low) */, Actor*
         if (allowCreate == 0) {
             if (entry == 0) goto done;
         } else if (entry == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ExtraReservedMarkers* created = (ExtraReservedMarkers*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (low)
+            ExtraReservedMarkers* created = (ExtraReservedMarkers*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
             entry = (created == nullptr) ? 0 : (long long)created->Construct();
             ExtraDataList_Add((long long*)self + 0xe, entry);
             if (entry == 0) goto done;
@@ -2038,9 +2037,7 @@ char TESForm::PropagateFlag800ToChildren() {
                         candidate = (Actor*)ref;
                     if (candidate && candidate->currentProcess == nullptr) {
                         // lazily initialise the helper object once per candidate
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_1406e66a0* alloc = (Struct_1406e66a0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);  // src: GUESS (low) memory block
+                        Struct_1406e66a0* alloc = (Struct_1406e66a0*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (low) memory block
                         void* helper;  // src: GUESS (low) object built from alloc
                         if (alloc)
                             helper = AIProcess_ctor((char*)alloc);

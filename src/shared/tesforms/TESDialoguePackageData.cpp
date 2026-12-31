@@ -19,11 +19,8 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, 
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char desc_1420f9430[];
 extern "C" char desc_1420f9520[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned char PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" char DAT_1420f9430[];
 extern "C" char DAT_1420f9520[];
@@ -102,9 +99,7 @@ long long TESDialoguePackageData::Copy(char* srcObj /* src: GUESS (medium) */) {
             this->targetLocation = 0;
         }
         if (src->targetLocation) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1404a00c0_alloc* alloc = (Opaque_1404a00c0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
+            Opaque_1404a00c0_alloc* alloc = (Opaque_1404a00c0_alloc*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
             if (alloc)
                 copy = (PackageLocation*)PackageLocation_ctor_a3370((char*)alloc);
             this->targetLocation = copy;
@@ -173,9 +168,7 @@ void TESDialoguePackageData::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (
     char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: hasLocation (GUESS high)
     loadBuf->LoadDataEndian(&bhasLocation, 1);
     if (bhasLocation) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        void* allocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+        void* allocated = MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         formKey = (long long)allocated;
         if (allocated)
             locationBuf = (PackageLocation*)PackageLocation_ctor_a3370((char*)allocated);

@@ -32,8 +32,6 @@ static_assert(sizeof(Struct_140436a80_self) == 0x28, "Struct_140436a80_self layo
 
 extern "C" void EmptyFunction_36c00(void*, void*);  // 140436c00
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_140436a80(Struct_140436a80_self* self /* src: GUESS (high) */) {
     Struct_140436a80_record* record = (Struct_140436a80_record*)self->entries;  // src: GUESS (medium) first record in the array
@@ -57,9 +55,7 @@ extern "C" long long sub_140436a80(Struct_140436a80_self* self /* src: GUESS (hi
             record = (Struct_140436a80_record*)self->entries;
         }
         // one-time init of the allocator handle before freeing the array
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(record, false);
+        MemoryManager::Instance().Deallocate(record, false);
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->lastFree = 0;

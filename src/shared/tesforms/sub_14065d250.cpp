@@ -26,8 +26,6 @@ extern "C" void* DAT_1421a36f0;
 extern "C" unsigned DAT_143230774;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" PlayerRegionState DAT_1432423f0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
@@ -36,7 +34,6 @@ extern "C" void TESAudio_InitSDM(void* actorSubsystem /* src: GUESS (low) */);  
 extern "C" void BSTEventSource_BGSActorCellEvent_RegisterSink(void* list /* src: GUESS (low) */, void* ptr /* src: GUESS (low) */);  // 1405eb300
 extern "C" long long BGSPlayerMusicChanger_SetPlayer(void* musicChanger /* src: GUESS (low) */, PlayerCharacter* parent /* src: GUESS (low) */);  // 140737590
 extern "C" PlayerCharacter* PlayerCharacter_ctor(void* self /* src: GUESS (medium) */);  // 14073f670
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 
@@ -56,9 +53,7 @@ struct TagScope {
 struct ActorObj {
     char pad[0xbf0];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline ActorObj() {

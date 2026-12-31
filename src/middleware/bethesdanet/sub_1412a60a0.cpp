@@ -2,13 +2,12 @@
 #include <intrin.h>
 // sub_1412a60a0: bnet::Mods first-party entitlements request; builds lambda callback, dispatches, releases refs.
 #include <windows.h>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
 extern "C" {
 void BSPlatform_MakeSteamAuthInfo(char* self, void** out);
 void sub_1412e9170(void* rcx, void* rdx, void* r8, void* r9);
-void MemoryManager_OneTimeInit(char* mm, volatile int* once);
-void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);
 void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);
 void BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);
 void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);
@@ -19,8 +18,6 @@ extern char DAT_141ad8bd0[];
 extern char DAT_141ad4928[];
 extern char DAT_141ad8358[];
 extern void* DAT_1433516e0;
-extern int DAT_14369ac98;
-extern char DAT_14369a810[];
 }
 
 namespace {
@@ -106,9 +103,7 @@ extern "C" unsigned long long sub_1412a60a0(char* credentials /* src: GUESS (med
         cb.obj = nullptr;
         handle = blk.buf[1];
         if (handle != 0xFFFFFFFFFFFFFFFFull) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+            void* p = MemoryManager::Instance().Allocate(0x88, 0, 0);
             void** r;
             if (p)
                 r = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, blk.buf, (void**)src);

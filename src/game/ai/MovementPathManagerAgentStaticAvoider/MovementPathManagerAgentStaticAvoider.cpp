@@ -185,14 +185,11 @@ struct RecGuard {
 }
 struct IAllocatorFunctor_14121cd50;
 extern "C" void BSTArray_dtor_6cf60(long long* self);  // 14046cf60
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct IAllocatorFunctor_14121cd50 {
     void* vt;
     void* alloc;
@@ -223,9 +220,7 @@ struct HeapObj : AllocBase {
     unsigned int pad1C;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);

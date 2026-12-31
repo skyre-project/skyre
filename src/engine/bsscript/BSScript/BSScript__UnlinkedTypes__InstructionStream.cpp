@@ -46,8 +46,6 @@ struct Struct_1414d72d0_srcEntry {
 };
 static_assert(sizeof(Struct_1414d72d0_srcEntry) == 0x10, "Struct_1414d72d0_srcEntry layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* self, void* value);  // 1414d8e40
 // sub_1414d7400 -- InstructionStream / temp-block list dtor. Runs with the TLS allocation tag set to 0x17: walks the
 // argument block list starting at +0x30 (block: +8 next, +0x10 u32 used, +0x18 Value array of 12-byte entries); every
@@ -217,7 +215,6 @@ typedef long long i64;
 struct BSScript__ByteCode__PackedInstructionStream;
 struct MemoryManager;
 struct ScrapHeap;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int cap, unsigned int elem);  // 140ce09f0
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* self, void* visitor);  // 1414d85d0
@@ -347,9 +344,7 @@ char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream_1414d72d0(cl
     unsigned listIndex = 0;  // src: GUESS (medium) loop counter over list
     unsigned i;  // src: GUESS (medium) loop counter over entries
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        table->scrapHeap = ((ScrapHeap * (*)(MemoryManager * self, const char* name)) MemoryManager_GetThreadScrapHeap_dd7e0)(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+        table->scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (low)
         table->numInstructions = entries->size;
         (*(unsigned long long*)&table->numArguments) = 0;
         table->memberVarBitCount = 0;
@@ -413,10 +408,8 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::Clear() {
     Struct_1414d7570* rec /* src: GUESS (medium) record swapped with the local block */ = (Struct_1414d7570*)this;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
     TagScope_1414d7570 tg((unsigned*)&tls[g_tls_index]->memContext);  // src: GUESS (medium) tag scope guard
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     unsigned long long tmp[9];  // src: GUESS (low) local swap buffer
-    tmp[0] = (unsigned long long)((ScrapHeap * (*)(MemoryManager * self, const char* name)) MemoryManager_GetThreadScrapHeap_dd7e0)(&MemoryManager_Instance_cbuffer, nullptr);
+    tmp[0] = (unsigned long long)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     tmp[1] = 0;
     tmp[2] = 0;
     ((unsigned long long* (*)(void* out, unsigned long long size, unsigned long long align))MemoryManager_AutoScrapBuffer_ctor)(&tmp[3], 0, 8);
@@ -602,8 +595,7 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
     char* buf = 0;
     i64 bufBase = 0;  // src: GUESS (low)
     if (byteCount) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteCount, 0, 0);
+        buf = (char*)MemoryManager::Instance().Allocate(byteCount, 0, 0);
         bufBase = (i64)buf;
         crt_memset(buf, 0, byteCount);
     }

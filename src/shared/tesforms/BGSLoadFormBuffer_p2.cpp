@@ -25,10 +25,7 @@ static_assert(sizeof(Struct_140637590_stream) == 0x38, "Struct_140637590_stream 
 typedef uint64_t u64;
 extern "C" void BGSSaveLoadUtilities_DecompressBuffer(void* inBuf /* src: GUESS (low) */, int inSize /* src: GUESS (low) */, void* outBuf /* src: GUESS (low) */, int outSize /* src: GUESS (low) */);  // 140632fe0
 extern "C" void ScrapBuf_EnsureCapacity(void* self, unsigned int minCap);  // 140637750
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned old;
@@ -46,9 +43,7 @@ struct TempBuf {
 
     __forceinline TempBuf(unsigned int size) {
         if (size > 0x1000) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
             ptr = (unsigned char*)heap->Allocate(size, 8);
         } else {
             ptr = stack;
@@ -57,9 +52,7 @@ struct TempBuf {
 
     __forceinline ~TempBuf() {
         if (ptr != stack) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
             heap->Deallocate((u64)ptr);
         }
     }

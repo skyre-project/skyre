@@ -134,11 +134,8 @@ void* TESFileChunkBuffer_ctor(void* self, char* rec);
 void TESFileChunkBuffer_dtor(void* p);
 void* MemoryManager_Allocate_0b9f0(unsigned long long size);
 struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);
 
-extern int DAT_14369ac98;
-extern MemoryManager DAT_14369a810;
 extern char vtbl_1417e16e8[];
 extern char vtbl_1417e1408[];
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -670,9 +667,7 @@ bool TESWeather::Load(TESFile* mod) {
                             for (void** i = (void**)listHead->next; i; i = (void**)i[1])
                                 listHead = (Struct_140308290_listHead*)i;
                             if (listHead->sound) {
-                                if (MemoryManager_Instance_uiinitFence != 2)
-                                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                Struct_140308290_listHead* node = (Struct_140308290_listHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list link
+                                Struct_140308290_listHead* node = (Struct_140308290_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) new list link
                                 if (node) {
                                     node->sound = newEntry;
                                     node->next = 0;

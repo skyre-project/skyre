@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_1411f1ea0_self) == 0x28, "Struct_1411f1ea0_self layo
 }
 extern "C" void EmptyFunction_f1fd0(void*, void*);  // 1411f1fd0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1411f1ea0(Struct_1411f1ea0_self* self /* src: GUESS (high) */) {
     Struct_1411f1ea0_entry* entry = (Struct_1411f1ea0_entry*)self->entries;  // src: GUESS (medium) first array entry
@@ -55,9 +53,7 @@ extern "C" void sub_1411f1ea0(Struct_1411f1ea0_self* self /* src: GUESS (high) *
             entry = (Struct_1411f1ea0_entry*)self->entries;
         }
         // one-time init guard before freeing the array
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(long long*)&self->capacity = 0;
         self->entries = 0;
         self->freeIndex = 0;

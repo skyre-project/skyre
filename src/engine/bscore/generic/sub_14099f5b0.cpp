@@ -27,7 +27,6 @@ static_assert(sizeof(Struct_14099f5b0_eventBuf) == 0x18, "Struct_14099f5b0_event
 }
 
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" long long HUDMenu_ShowAutoLoadDoorText(bool ecx, const char* rdx);  // 1409350b0
 extern "C" long long BGSWaterAudio_SetUnderWater(long long self, char begin);  // 140524080
@@ -37,8 +36,6 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" char* DAT_14219e5c0;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" __int64 DAT_143203fe0;
 extern "C" float DAT_1420bc530;
@@ -73,9 +70,7 @@ extern "C" __int64 sub_14099f5b0(FastTravelConfirmCallback* callback /* src: GUE
                 BGSWaterAudio_SetUnderWater(BGSWaterAudio_pInstance, 0);
                 g_pPlayer->boolFlags &= 0x7fffffffu;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14099f5b0_eventBuf* eventBuf = (Struct_14099f5b0_eventBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+            Struct_14099f5b0_eventBuf* eventBuf = (Struct_14099f5b0_eventBuf*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
             if (eventBuf) {
                 eventBuf->refCount = 0;
                 eventBuf->vtbl = FadeThenFastTravelCallback_vftable;

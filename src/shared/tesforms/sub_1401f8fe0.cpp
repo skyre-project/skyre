@@ -55,15 +55,12 @@ struct Struct_1401f8fe0_node {
 };
 static_assert(sizeof(Struct_1401f8fe0_node) == 0x18, "Struct_1401f8fe0_node layout");
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct TESForm;
 extern "C" char DAT_142079200[];
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" char BSTScatterTable_Insert_fcf80(void* p, void* k, void* v, void* i);  // 1401fcf80
 extern "C" long long BGSConstructFormsMap_AddForm(void* self, TESForm* form, int a6, int a7);  // 1401f8d60
@@ -89,9 +86,7 @@ extern "C" long long sub_1401f8fe0(clib::BSTScatterTable* self /* src: GUESS (me
     } else {
     LABEL_5:
         // Miss: allocate a fresh 0x38-byte record and insert it.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        entry = (Struct_1401f8fe0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
+        entry = (Struct_1401f8fe0_entry*)MemoryManager::Instance().Allocate(0x38, 0, 0);
         if (entry) {
             (*(unsigned long long*)&entry->capacity) = 0;
             entry->unk14 = 0;

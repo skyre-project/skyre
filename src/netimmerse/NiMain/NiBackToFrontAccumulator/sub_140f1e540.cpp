@@ -10,12 +10,9 @@
 struct MemoryManager;
 struct NiAccumulator;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long NiAccumulator_CopyMembers(void* aw1 /* src: GUESS (low) */, void* aw2 /* src: GUESS (low) */, void* aw3 /* src: GUESS (low) */);  // 140f1ed40
 extern "C" NiAccumulator* NiAccumulator_ctor(NiAccumulator* self /* src: GUESS (low) */);  // 140f1eda0
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a501a8[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 
@@ -40,9 +37,7 @@ struct NiBackToFrontAccumulator {
     uint32_t pad4C;
 
     static void* operator new(size_t sz /* src: GUESS (high) */) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

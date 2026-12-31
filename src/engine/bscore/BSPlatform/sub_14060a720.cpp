@@ -25,8 +25,6 @@ extern "C" void FormatString_27190(void* dst, const char* fmt, ...);  // 1401271
 extern "C" void sub_14060b4f0(const char* s);
 extern "C" void* DAT_1433016a0;
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char str_141905750[];
 extern "C" char str_141905758[];
 extern "C" char DAT_141b58020[];
@@ -39,8 +37,7 @@ struct Str {
     const char* c() const { return p ? p : str_Empty_19; }
     ~Str() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+            MemoryManager::Instance().Deallocate(p, 0);
         }
     }
 };

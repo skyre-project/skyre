@@ -31,12 +31,9 @@ static_assert(sizeof(Struct_1401891c0_block) == 0x38, "Struct_1401891c0_block la
 }
 extern "C" char DAT_1417ed5b0[];
 extern "C" char DAT_142077638[];
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BGSAnimationSequencer_dtor(void* self);  // 1401f3ad0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
@@ -47,9 +44,7 @@ ExtraAnimationSequencer* ExtraAnimationSequencer::Construct() {
     SKD_FN(1401891c0);
     this->next = 0;
     (*(void**)this) = ExtraAnimationSequencer_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1401891c0_block* block = (Struct_1401891c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) 0x38-byte allocation
+    Struct_1401891c0_block* block = (Struct_1401891c0_block*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) 0x38-byte allocation
     if (block) {
         block->unk00 = 0;
         (*(unsigned long long*)&block->capacity) = 0;

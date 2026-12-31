@@ -146,13 +146,10 @@ struct Opaque_140fe8a60_eye__p;
 
 // Opaque_140fe8330_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe8330_cloning;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_140fdb610(char* a, char* b);
 extern "C" void BSOcclusionShape_ctor(BSOcclusionShape* p);  // 140fdb650
 extern "C" void NiPlane_ctor_f7430(void* p);  // 140ef7430
 extern "C" char DAT_141a6dda8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -285,9 +282,7 @@ NiObject* BSOcclusionPlane::CreateClone(void* cloning__p /* src: GUESS (medium) 
     SKD_FN(140fe8330);
     Opaque_140fe8330_cloning* cloning = (Opaque_140fe8330_cloning*)cloning__p;
     Struct_140fe8330_obj* obj;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSOcclusionPlane* mem = (BSOcclusionPlane*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, false);  // src: GUESS (medium) allocation of 0x118 bytes
+    BSOcclusionPlane* mem = (BSOcclusionPlane*)MemoryManager::Instance().Allocate(0x118, 0, false);  // src: GUESS (medium) allocation of 0x118 bytes
     obj = (Struct_140fe8330_obj*)mem;
     if (mem) {
         BSOcclusionShape_ctor(mem);

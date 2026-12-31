@@ -5,15 +5,11 @@
 
 // Opaque_141051060_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141051060_ptr;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 // sub_140cde6a0 is MemoryManager::Deallocate; the pointer is the block being freed.
 extern "C" void sub_141051060(Opaque_141051060_ptr* ptr /* src: GUESS (medium) */) {
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, true);
+        MemoryManager::Instance().Deallocate(ptr, true);
     } catch (...) {
         throw;
     }

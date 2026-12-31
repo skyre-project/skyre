@@ -25,8 +25,6 @@ static_assert(sizeof(Struct_140fbba40_particleData) == 0x98, "Struct_140fbba40_p
 extern "C" __declspec(dllimport) int rand(void);
 extern "C" float DAT_141a5f438;
 extern "C" int DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 namespace {
 // Struct_140fbbdf0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,7 +35,6 @@ struct Struct_140fbbdf0_obj {
 static_assert(sizeof(Struct_140fbbdf0_obj) == 0x5C, "Struct_140fbbdf0_obj layout");
 }
 extern "C" char DAT_141a671d0[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
 struct TagScope {
@@ -99,9 +96,7 @@ void NiPSysTurbulenceFieldModifier::UpateNoAttenuationNoDistance(void* unusedArg
 NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Create() {
     SKD_FN(140fbbdf0);
     TagScope tag;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysTurbulenceFieldModifier* obj = (NiPSysTurbulenceFieldModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
+    NiPSysTurbulenceFieldModifier* obj = (NiPSysTurbulenceFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
     if (obj) {
         obj->Construct_140fc12a0();  // src: GUESS (low)
         (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;

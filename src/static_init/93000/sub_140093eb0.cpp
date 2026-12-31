@@ -38,8 +38,7 @@ static __forceinline void BSStringInit(BSString* s, const char (&lit)[N])
     s->data = 0;
     *(unsigned*)&s->len = 0;
     unsigned copy = N - 1;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* p = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, N, 0, 0);
+    char* p = (char*)MemoryManager::Instance().Allocate(N, 0, 0);
     s->data = p;
     unsigned short c = (unsigned short)(-(unsigned short)(p != 0)) & N;
     s->cap = c;

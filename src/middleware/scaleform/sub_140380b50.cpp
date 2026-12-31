@@ -12,8 +12,6 @@
 
 extern "C" void* DAT_1431e0138;
 extern "C" void* DAT_1431dfb70;
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418445f8[];
 extern "C" char DAT_1418445b0[];
@@ -35,9 +33,7 @@ struct SrcGuard {
     __forceinline ~SrcGuard() {
         char* s = sl->s;
         if (s) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(s, false);
+            MemoryManager::Instance().Deallocate(s, false);
         }
     }
 };

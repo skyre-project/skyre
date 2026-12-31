@@ -21,8 +21,6 @@ struct BSStr {
 };
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" char DAT_14369a810[];
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -45,8 +43,7 @@ extern "C" __int64 sub_1412ce3f0(char* src /* src: GUESS (medium) */, __int64 li
         else
             order = n->name != 0;
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, 0);
+            MemoryManager::Instance().Deallocate(data, 0);
             s.data = 0;
         }
         if (!order) break;

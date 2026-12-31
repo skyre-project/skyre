@@ -251,23 +251,17 @@ struct Struct_14078da40_clone {
 };
 static_assert(sizeof(Struct_14078da40_clone) == 0x58, "Struct_14078da40_clone layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESActionData_Ctor(void* self);  // 14078db90
 extern "C" void ActionInput_SetRef(BGSActionData* self, void* arg);  // 1401f3980
 extern "C" void ActionInput_Set(void* self, void* arg);  // 1401f39d0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct TESActionData_14078da40 {
     void* vtbl;
     char pad[0x58];
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

@@ -150,8 +150,7 @@ struct HNode {
     char* value;  // src: GUESS (medium)
 };
 static __forceinline void Free(void* p) noexcept {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+    MemoryManager::Instance().Deallocate(p, 0);
 }
 }
 extern "C" unsigned BSResource_DeleteFile(const char* path);  // 140ec0250
@@ -191,10 +190,7 @@ struct ListNode {
     ListNode* next;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        }
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*) noexcept {}
 
@@ -281,9 +277,7 @@ struct FileMap {
     unsigned int pad1C;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -302,9 +296,7 @@ struct ClonedFile {
     char data[0x4C8];
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -975,10 +967,7 @@ void TESFile::StartAndEndGroupsForForm(TESForm* reader /* src: GUESS (low) */) {
 
         {
             TagScope_1401ccf10 scope(0x64);  // src: GUESS (medium)
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            }
-            ChunkRecord* newRec = (ChunkRecord*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);  // src: GUESS (medium)
+            ChunkRecord* newRec = (ChunkRecord*)MemoryManager::Instance().Allocate(0x1C, 0, false);  // src: GUESS (medium)
             if (newRec) {
                 if (head->item) {
                     ListNode* node = new ListNode(head->item);  // src: GUESS (medium)
@@ -1343,9 +1332,7 @@ void TESFile::ClearMasterLists() {
 
     void* item = this->masters.item;  // src: GUESS (medium) (current master-name block)
     while (item) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(item, 0);
+        MemoryManager::Instance().Deallocate(item, 0);
         void** node = (void**)this->masters.next;  // src: GUESS (medium) (list node being unlinked)
         if (node) {
             *(void**)&this->masters.next = ((Struct_TESFile_masters_next*)node)->unk08;
@@ -1616,14 +1603,10 @@ void TESFile::PushRecordAndNotify(void* record__p) {
     if (record) {
         {
             TagScope_1401cc930 tag;  // src: GUESS (medium) saves and restores the TLS slot around the allocations
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            Struct_1401cac40* node = (Struct_1401cac40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);  // src: GUESS (medium) new list node
+            Struct_1401cac40* node = (Struct_1401cac40*)MemoryManager::Instance().Allocate(0x1c, 0, 0);  // src: GUESS (medium) new list node
             if (node) {
                 if (this->grouplist) {
-                    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    Struct_1401cc930* extra = (Struct_1401cc930*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) secondary link node
+                    Struct_1401cc930* extra = (Struct_1401cc930*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) secondary link node
                     if (extra) {
                         extra->unk00 = this->grouplist;
                         extra->next = 0;
@@ -1787,8 +1770,8 @@ TESFile* TESFile::ScrapBuffer(size_t size /* src: GUESS (medium) */) {
     NiTMapBase* allocSize = (NiTMapBase*)size;  // src: GUESS (medium)
     this->threadSafeParent = nullptr;
     *(uint64_t*)&this->threadSafeFileMap = size;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // re-read: the one-time init may have changed the stored size
         allocSize = this->threadSafeFileMap;
     }
@@ -2038,10 +2021,7 @@ void TESFile::LoadDNAMData(void* out__p, void* record /* src: GUESS (high) */) {
             rec->numProjectiles != g_BGSProjectile_GetPreCloneCount_flag) {
             // Allocation is tagged with 0x65 for the duration of the call.
             AllocationTagScope scope(0x65);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            rangedData = (WeaponRangedData*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sizeof(WeaponRangedData), 0, false);
+            rangedData = (WeaponRangedData*)MemoryManager::Instance().Allocate(sizeof(WeaponRangedData), 0, false);
         }
     }
     if (rangedData) {
@@ -2114,10 +2094,7 @@ void TESFile::ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */) 
             rec->numProjectiles != g_BGSProjectile_GetPreCloneCount_flag) {
             // Allocation is tagged with 0x65 for the duration of the call.
             AllocationTagScope scope(0x65);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            rangedData = (WeaponRangedData*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sizeof(WeaponRangedData), 0, false);
+            rangedData = (WeaponRangedData*)MemoryManager::Instance().Allocate(sizeof(WeaponRangedData), 0, false);
         }
     }
     if (rangedData) {

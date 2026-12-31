@@ -13,8 +13,6 @@ struct Struct_140199a40_unk08 {
     unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -72,10 +70,7 @@ extern "C" void sub_140199a40(clib::BSTScatterTableBody* self, void* visitor /* 
         finalCount = self->capacity;
     }
     if (freeArray) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(entries, 0);
+        MemoryManager::Instance().Deallocate(entries, 0);
         self->capacity = 0;
         self->entries = 0;
         finalCount = 0;

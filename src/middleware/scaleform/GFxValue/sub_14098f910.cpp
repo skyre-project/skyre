@@ -36,15 +36,12 @@ extern "C" void BGSSaveLoadManager_QueueRequest(char* self, void* a2);  // 14062
 extern "C" void* BGSSaveLoadRequest_ctor(void* self, int flags, int id);  // 140632b30
 extern "C" long long UISaveLoadManager_PopulateEntryList(UISaveLoadManager* self, void** movieObject);  // 14098fb90
 extern "C" void* bgs_saveload_BuildSaveListRequest_dtor(void* self, char flags);  // 140991560
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSSaveDataSystemUtility_Entry_ctor(void* a);  // 14159acc0
 extern "C" unsigned int BSSaveDataSystemUtility_Entry_GetCharacterID(char* a);  // 14159aea0
 extern "C" void BSSaveDataSystemUtility_Entry_ParseFileName(void* a, void* b);  // 14159bbc0
 
 extern "C" void* vtbl_141985150[];
 extern "C" char* DAT_143223e60;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -70,9 +67,7 @@ struct SaveEntryTemp {
     __forceinline ~SaveEntryTemp() {
         void* p = buf20;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         FreeBlockAndNull(&str19);
         FreeBlockAndNull(&str18);
@@ -89,15 +84,11 @@ struct BuildSaveListRequest {
     uint64_t params;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     __forceinline BuildSaveListRequest(const uint64_t& p) {

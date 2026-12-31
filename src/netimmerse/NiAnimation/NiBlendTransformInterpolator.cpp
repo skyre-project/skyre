@@ -30,11 +30,8 @@ extern "C" void NiBlendInterpolator_dtor_5e730(void* p);  // 140f5e730
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 extern "C" unsigned int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a54ba0[];
 namespace {
 struct TagScope {
@@ -96,9 +93,7 @@ void** NiBlendTransformInterpolator::CreateClone(NiCloningProcess* arg /* src: F
     u64 tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     TagScope tagScope((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** cloneObj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+    void** cloneObj = (void**)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
     if (cloneObj) {
         NiBlendInterpolator_ctor_5ccf0(cloneObj);  // src: GUESS (low)
         *cloneObj = NiBlendTransformInterpolator_vftable;
@@ -195,9 +190,7 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator::CreateObject() {
     volatile int* tagSlot = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagRestore g = {tagSlot, *tagSlot};  // src: GUESS (medium)
     *tagSlot = 0x3F;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBlendTransformInterpolator* mem = (NiBlendTransformInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
+    NiBlendTransformInterpolator* mem = (NiBlendTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
     if (!mem)
         return nullptr;
     mem->Construct_140f5ccf0();  // src: GUESS (low)
@@ -213,9 +206,7 @@ void** NiBlendTransformInterpolator::Create() {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope_140f68580 scope((volatile int*)tagSlot);  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiBlendInterpolator* interp = (NiBlendInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium) [retyped interp -> NiBlendInterpolator: GUESS (confidence: medium), read off the code]
+    NiBlendInterpolator* interp = (NiBlendInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) [retyped interp -> NiBlendInterpolator: GUESS (confidence: medium), read off the code]
     void** out = nullptr;  // src: GUESS (medium)
     if (interp) {
         interp->Construct_140f5ccf0();

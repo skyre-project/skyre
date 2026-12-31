@@ -144,10 +144,7 @@ struct PtrGuard {
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, char* n);  // 140467bc0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1418121c8;
 extern "C" float DAT_141b5be90;
 extern "C" float DAT_1420a0e68;
@@ -205,9 +202,7 @@ struct TagScope {
 struct AllocObj {
     char data[0x100];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline AllocObj() {
@@ -233,8 +228,6 @@ struct Struct_14048d880_self {
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_14048d880_self) == 0x30, "Struct_14048d880_self layout");
-}
-namespace {
 }
 namespace {
 struct RefRel {

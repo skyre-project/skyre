@@ -18,18 +18,13 @@ static_assert(sizeof(Struct_140a253e0_callback) == 0x10, "Struct_140a253e0_callb
 struct MemoryManager;
 struct MistMenu;
 extern "C" MistMenu* MistMenu_Show(char a);  // 140965710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long StartLoadingScreenFadeIn(float f, void* obj, double d);  // 14098ddd0
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420bc700;
 extern "C" char DAT_14199f848[];
 
 extern "C" long long sub_140a253e0() {
     MistMenu_Show(0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a253e0_callback* callback = (Struct_140a253e0_callback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+    Struct_140a253e0_callback* callback = (Struct_140a253e0_callback*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
     if (callback) {
         callback->unk08 = 0;
         callback->vtbl = SkyrimScript_FadeThenMainMenuCallback_vftable;

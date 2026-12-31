@@ -8,10 +8,7 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, c
 extern "C" void NiSearchPath_dtor(void* a);  // 140eaefb0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char* NiSearchPath_ctor(void* a);
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a43070[];
 
 // sub_140ec3e60  name: BSSearchPath::GetNextSearchPath  // src: FO4_PDB (BSSearchPath::GetNextSearchPath, vtable sim 1.00)
@@ -39,10 +36,7 @@ BSSearchPath* BSSearchPath::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 BSSearchPath* BSSearchPath::GetBSSearchPath() {
     SKD_FN(140ec3eb0);
     try {
-        // one-time init of the memory manager singleton, guarded by DAT_14369ac98 == 2
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        BSSearchPath* searchPath = (BSSearchPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x218, 0, false);  // src: GUESS (medium)
+        BSSearchPath* searchPath = (BSSearchPath*)MemoryManager::Instance().Allocate(0x218, 0, false);  // src: GUESS (medium)
         if (!searchPath)
             return nullptr;
         NiSearchPath_ctor(searchPath);  // src: GUESS (low)

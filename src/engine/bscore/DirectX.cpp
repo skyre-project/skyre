@@ -696,9 +696,6 @@ extern "C" int ScratchImage_InitializeArrayFromImages(const void* entries, unsig
 extern "C" int DirectX_Generate3DMipsPointFilter(unsigned long long a2, unsigned long long a3, const void* a4);  // 1410332f0
 extern "C" int DirectX_Generate3DMipsBoxFilter(unsigned long long depth, long long levels, long long* chain);  // 141032c00
 extern "C" unsigned long long CalculateMipLevelCount3D(unsigned long long width, unsigned long long height, unsigned long long depth);  // 141032a40
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 
@@ -726,16 +723,12 @@ struct ScopedScanline {
 
     __forceinline explicit ScopedScanline(size_t size) {
         // lazily initialise the MemoryManager once before allocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        p = static_cast<__m128*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0x10u, true));
+        p = static_cast<__m128*>(MemoryManager::Instance().Allocate(size, 0x10u, true));
     }
 
     __forceinline ~ScopedScanline() {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, true);
+            MemoryManager::Instance().Deallocate(p, true);
         }
     }
 };

@@ -8,8 +8,6 @@
 // Opaque_141081fc0_mm: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141081fc0_mm;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 
 namespace {
 struct LNode {
@@ -31,9 +29,7 @@ extern "C" void** sub_141081fc0(Opaque_141081fc0_mm* mm /* src: GUESS (high) */,
     // Drop one reference on the owner; destroy it when the count hits zero.
     if (rc && _InterlockedExchangeAdd((long*)(rc + 2), -1) == 1)
         ((NiRefObject*)rc)->DeleteThis();
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+    MemoryManager::Instance().Deallocate(node, false);
     *outNext = nextNode;
     return outNext;  // src: GUESS (low)
 }

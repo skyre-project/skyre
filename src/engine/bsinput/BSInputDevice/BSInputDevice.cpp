@@ -107,8 +107,6 @@ struct Struct_140d6f0e0_outRec {
 static_assert(sizeof(Struct_140d6f0e0_outRec) == 0x10, "Struct_140d6f0e0_outRec layout");
 }
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14197bae8[];
 extern "C" char DAT_141b58908[];
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long size, const char* src);
@@ -116,7 +114,6 @@ extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, ch
 extern "C" char BSTHashMap_Insert_0e3d0(void* map, void* key, void* value);
 struct MemoryManager;
 extern "C" int sscanf_d6b20(char* Buffer, const char* Format, ...);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char BSScatterTable_Insert_6f630(void*, void*, void*, void*, unsigned int, void*);
 // 140d6f630
 struct BSStringPool__Entry;
@@ -348,9 +345,7 @@ void BSInputDevice::ParseRecord(const char* recordStr /* src: GUESS (high) */) {
     char* tagBase = ((char**)tlsBlock)[g_tls_index];  // src: GUESS (medium)
     TagScope tag(tagBase);
     if (recordStr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140d6f0e0_outRec* outRec = (Struct_140d6f0e0_outRec*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+        Struct_140d6f0e0_outRec* outRec = (Struct_140d6f0e0_outRec*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
         char** outSlot = (char**)outRec;  // src: GUESS (medium)
         char* ptrSlots[9];  // src: GUESS (low)
         if (outRec) {
@@ -366,9 +361,7 @@ void BSInputDevice::ParseRecord(const char* recordStr /* src: GUESS (high) */) {
         do
             ++len;
         while (recordStr[len]);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Opaque_140d6f0e0_recordCopy* recordCopy = (Opaque_140d6f0e0_recordCopy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, len + 1, 0, 0);  // src: GUESS (medium)
+        Opaque_140d6f0e0_recordCopy* recordCopy = (Opaque_140d6f0e0_recordCopy*)MemoryManager::Instance().Allocate(len + 1, 0, 0);  // src: GUESS (medium)
         strcpy_s((char*)recordCopy, len + 1, recordStr);
         Opaque_140d6f0e0_firstTok* firstTok = (Opaque_140d6f0e0_firstTok*)strtok_s((char*)recordCopy, "\t\r", &tokenCtx);  // src: GUESS (medium)
         if (firstTok) {
@@ -385,8 +378,6 @@ void BSInputDevice::ParseRecord(const char* recordStr /* src: GUESS (high) */) {
         BSScatterTable_Insert_6f630(
             (char*)SCATTER_BODY(&self->deviceButtons), &parsedHex, ptrSlots, &outSlot, tag.old, tokenCtx);
         BSTHashMap_Insert_0e3d0((char*)SCATTER_BODY(&self->buttonNameIDMap), outRec, &parsedHex);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(recordCopy, false);
+        MemoryManager::Instance().Deallocate(recordCopy, false);
     }
 }

@@ -26,18 +26,13 @@ struct Struct_1401565e0_bitset {
 };
 static_assert(sizeof(Struct_1401565e0_bitset) == 0x18, "Struct_1401565e0_bitset layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401565e0(Struct_1401565e0_self* self /* src: GUESS (medium) */, unsigned int bitIndex /* src: GUESS (high) */, char setBit /* src: GUESS (medium) */) {
     unsigned int byteIndex = bitIndex >> 3;  // src: GUESS (high)
     if (byteIndex < 0x17 && (setBit || self->bitset)) {
         if (!self->bitset) {
             // one-time init of the memory manager singleton
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1401565e0_bitset* bitset = (Struct_1401565e0_bitset*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x17, 0, 0);  // src: GUESS (medium)
+            Struct_1401565e0_bitset* bitset = (Struct_1401565e0_bitset*)MemoryManager::Instance().Allocate(0x17, 0, 0);  // src: GUESS (medium)
             self->bitset = bitset;
             bitset->lowBits = 0;
             bitset->middleBits = 0;

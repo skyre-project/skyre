@@ -9,10 +9,7 @@ struct MemoryManager;
 // Opaque_1410299f0_ppResource: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410299f0_ppResource;
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSGraphics_CalcSubresourceIndex(const void* metadata, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141020650
 
 namespace {
@@ -44,14 +41,10 @@ struct SubresourceData {
     uint32_t SysMemSlicePitch;
 
     static void* operator new[](size_t bytes) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     static void operator delete[](void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -60,9 +53,7 @@ struct ScopedSubresourceArray {
     ScopedSubresourceArray(SubresourceData* ptr) noexcept : p(ptr) {}
     ~ScopedSubresourceArray() noexcept {
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

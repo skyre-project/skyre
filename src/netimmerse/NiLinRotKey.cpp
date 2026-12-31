@@ -12,13 +12,10 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiRotKey_LoadBinary(void* element /* src: GUESS (low) */, BSStream* context /* src: GUESS (low) */);  // 140f6f530
 extern "C" void NiLinRotKey_ctor(void* element /* src: GUESS (low) */);  // 140f91a50
 extern "C" void EmptyFunction_91a80(void* element /* src: GUESS (low) */);  // 140f91a80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __int64 NiRotKey_SaveBinary(__int64, __int64);  // 140f6f580
 namespace {
 // Struct_140f91840_newArr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -44,9 +41,7 @@ struct Elem20 {
     Elem20() { ((char* (*)(char* a1))NiLinRotKey_ctor)((char*)this); }
     ~Elem20() { ((void (*)(void* a1))EmptyFunction_91a80)(this); }
     static void* operator new[](size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete[](void* p, size_t) noexcept {
         operator_delete_array_sized((__int64)p);
@@ -67,9 +62,7 @@ unsigned long long* NiLinRotKey::CreateFromStream(BSStream* self /* src: GUESS (
     u64 totalSize = byteSize + 8;  // src: GUESS (medium)
     if (totalSize < byteSize)
         totalSize = 0xFFFFFFFFFFFFFFFFULL;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* rawBlock = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, totalSize, 0, false);  // src: GUESS (medium)
+    unsigned long long* rawBlock = (unsigned long long*)MemoryManager::Instance().Allocate(totalSize, 0, false);  // src: GUESS (medium)
     unsigned long long* elements;  // src: GUESS (medium)
     if (rawBlock) {
         *rawBlock = count64;
@@ -125,9 +118,7 @@ unsigned long long* NiLinRotKey::CreateArray(unsigned int elementCount /* src: G
         if (allocBytes < payloadBytes)
             allocBytes = 0xFFFFFFFFFFFFFFFFULL;
         // Lazy one-time init of the memory manager.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        unsigned long long* header = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, false);  // src: GUESS (high)
+        unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocBytes, 0, false);  // src: GUESS (high)
         if (!header)
             return nullptr;
         // Count header precedes the elements.

@@ -1379,9 +1379,7 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
         }
         this->SetAlternateHeadPartList((void**)newHeadParts, newHeadPartCount);
         if (newHeadParts) {
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(newHeadParts, false);
+            MemoryManager::Instance().Deallocate(newHeadParts, false);
         }
         if (g_pPlayer && npcId == 7 && TESRace_GetIsVampire(resolvedRace) && *(uint32_t*)(GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks) + 0x10) != 0) {
             EffectHolderScope holder;
@@ -1884,9 +1882,7 @@ void TESNPC::InitItemImpl() {
 
     if (this->actorData.actorBaseFlags & 4) {
         if (g_TESNPC_data_3) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_1403c1570_node* node = (Struct_1403c1570_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low) (pending-list node)
+            Struct_1403c1570_node* node = (Struct_1403c1570_node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low) (pending-list node)
             if (node) {
                 ((char**)node)[0] = g_TESNPC_data_3;
                 node->next = nullptr;
@@ -2109,9 +2105,7 @@ void* TESNPC::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */) {
         if (handle)
             _InterlockedIncrement(handle);
         if (!handle) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
-            BipedAnim* mem = (BipedAnim*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2778ULL, 0, false);  // src: GUESS (medium)  // MemoryManager::GetThreadScrapHeap
+            BipedAnim* mem = (BipedAnim*)MemoryManager::Instance().Allocate(0x2778ULL, 0, false);  // src: GUESS (medium)  // MemoryManager::GetThreadScrapHeap
             volatile long* newHandle = mem ? (volatile long*)mem->Construct(ref, 0) : nullptr;  // src: GUESS (medium)  // BipedAnim::Construct
             volatile long* oldHandle = handle;  // src: GUESS (medium)
             if (newHandle != handle) {
@@ -2643,8 +2637,7 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
     Opaque_1403c5bd0_oldList* oldList = (Opaque_1403c5bd0_oldList*)*listSlot;  // src: GUESS (medium)
     unsigned char newCount = this->numHeadParts;  // src: GUESS (medium)
     if (oldList) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldList, false);
+        MemoryManager::Instance().Deallocate(oldList, false);
         *listSlot = 0;
         newCount = 0;
     }
@@ -2697,9 +2690,7 @@ char* TESNPC::GetOrCreateFaceGenData() {
     char* result;
     if (((this->actorData.actorBaseFlags) & 0x100) == 0 || (result = *(char**)&this->sounds) == 0) {
         ((TESActorBaseData*)&(*(void**)&static_cast<TESActorBaseData&>(*this)))->SetFlagBit(0x100, 1, 1);
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        result = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        result = (char*)MemoryManager::Instance().Allocate(0x40, 0, false);
         if (result)
             result = sub_1403aee50(result);
         *(char**)&this->sounds = result;

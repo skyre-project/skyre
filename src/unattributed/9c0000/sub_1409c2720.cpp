@@ -58,8 +58,6 @@ struct Struct_1409c2720_self {
 static_assert(sizeof(Struct_1409c2720_self) == 0x28, "Struct_1409c2720_self layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409c2720(Struct_1409c2720_self* self /* src: GUESS (medium) */,
                               void (*releaseEntry)(void*, void*) /* src: GUESS (medium) */,
@@ -87,9 +85,7 @@ extern "C" void sub_1409c2720(Struct_1409c2720_self* self /* src: GUESS (medium)
         if (freeArray) {
             Struct_1409c2720_arr* arr = (Struct_1409c2720_arr*)self->entries;  // src: GUESS (medium)
             // Lazily initialise the memory manager once before freeing the array.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arr, false);
+            MemoryManager::Instance().Deallocate(arr, false);
             self->capacity = 0;
             remaining = 0;
             self->entries = 0;

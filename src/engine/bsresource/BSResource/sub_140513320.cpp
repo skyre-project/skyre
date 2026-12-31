@@ -23,8 +23,6 @@ struct Stream;
 
 extern "C" char DAT_1417eedc8[];
 extern "C" char DAT_1431fd0a0[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
@@ -36,7 +34,6 @@ extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiStream;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char BSStream_Load(char* self, const char* path, void** obj, void* unused);  // 140fd1530
 extern "C" long long BSResource_WaitForStreamReady(void* self, char b);  // 14050a490
 
@@ -75,9 +72,7 @@ extern "C" void sub_140513320(Struct_1405137e0* a1 /* src: GUESS (low) */, Struc
     BSResource_WaitForStreamReady(&slotEntry->node, true);
     BSResource_WaitForStreamReady(BGSTerrainChunk_NoiseTextureHandle, true);
     if (BSStream_Load((char*)request, (const char*)resourceName, (void**)stream, slotEntry)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        terrainPiece = (BGSTerrainChunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        terrainPiece = (BGSTerrainChunk*)MemoryManager::Instance().Allocate(0x28, 0, false);
         if (terrainPiece)
             loadRequest = terrainPiece->Construct((Opaque_140510d90_ownerPtr*)slotEntry->owner, (NiStream*)request, slotEntry->refCount, slotEntry->unk0C);
         outRef->loadRequest = (char*)loadRequest;

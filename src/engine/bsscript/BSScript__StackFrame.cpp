@@ -132,8 +132,6 @@ struct Struct_14149cc60_ptrs3_el {
 static_assert(sizeof(Struct_14149cc60_ptrs3_el) == 0x10, "Struct_14149cc60_ptrs3_el layout");
 }
 namespace {
-}
-namespace {
 // Struct_14149cc60_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149cc60_tbl {
     unsigned char _pad_0[0x18];
@@ -181,8 +179,6 @@ struct StackObj1414a1170 {
     }
 };
 
-}
-namespace {
 }
 namespace {
 // Struct_14149cf60_v37: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -277,8 +273,6 @@ struct Opaque_14149d500_log;
 // Opaque_14149d500_zero: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14149d500_zero;
 namespace {
-}
-namespace {
 struct Variant {
     unsigned long long a;
     unsigned long long b;
@@ -293,11 +287,8 @@ extern "C" void* vtbl_1420d6588[];
 extern "C" void* DAT_1433d38c8;
 extern "C" char* DAT_1433d3950;
 extern "C" int DAT_1433d3958;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSScript_PropertyTypeInfo_dtor(void* self);  // 140383dd0
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" bool BSScript_Variable_ReadVariable(void* self, void* stream, void* reader, BSScript__IVirtualMachine* log, bool* okFlag);  // 141491000
@@ -371,9 +362,7 @@ struct ScrapMap {
         f04 = 0;
         f0c = 0;
         vt = vtbl_1420d6588;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        alloc = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        alloc = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         data = nullptr;
     }
     __forceinline ~ScrapMap() {

@@ -23,13 +23,10 @@ struct Opaque_140ebb1b0_c;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1419063c0[];
 extern "C" long long DAT_143220a90;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSJobs_JobList_Submit(void* a, void* b, void* c);
 extern "C" void TaskGroupHandle_Wait(void* a);  // 140ebb1d0
 extern "C" unsigned char sub_140ebb280(void* a);
 extern "C" char AILinearTaskThreadManager_DisplayLoadingScreen();  // 1406e4c20
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned int DAT_143220a88;
 extern "C" void* DAT_143220a78;
 
@@ -54,9 +51,7 @@ JobListManager__ServingThread* JobListManager__ServingThread::Destruct_14060f130
 // ScrapHeap JobListManager worker loop: wait/reset/dispatch/set event until stop flag.
 long long JobListManager__ServingThread::ServingThread_Run() {
     SKD_FN(14060f1e0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, "ScrapHeap JobListManager");
+    MemoryManager::Instance().GetThreadScrapHeap("ScrapHeap JobListManager");
     this->bRunning = true;
     if (this->bShutDown) {
         this->bRunning = false;

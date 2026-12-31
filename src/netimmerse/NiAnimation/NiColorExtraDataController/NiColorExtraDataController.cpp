@@ -24,10 +24,7 @@ struct Struct_140f7c280_rtti {
 static_assert(sizeof(Struct_140f7c280_rtti) == 0x10, "Struct_140f7c280_rtti layout");
 }
 extern "C" int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a58d60[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraDataController_CopyMembers(void* a, void* b, void* c);  // 140f96db0
 namespace {
 struct TagGuard {
@@ -67,10 +64,8 @@ NiColorExtraDataController* NiColorExtraDataController::Create(void* kCloning /*
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned* slot = &tls[g_tls_index]->memContext;  // src: GUESS (medium)
     TagGuard g(slot, 0x3f);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // allocate and construct the object only on first use
-    NiColorExtraDataController* obj = (NiColorExtraDataController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    NiColorExtraDataController* obj = (NiColorExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
     if (obj) {
         obj->CControlRectTracker();  // src: GUESS (low)
         // install the NiColorExtraDataController vtable
@@ -144,9 +139,7 @@ L13:
 NiInterpolator* NiColorExtraDataController::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f7c200);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiColorInterpolator* poseMem = (NiColorInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ull, 0, false);  // src: GUESS (medium) (0x38-byte MM block for the interpolator)
+        NiColorInterpolator* poseMem = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium) (0x38-byte MM block for the interpolator)
         if (!poseMem)
             return nullptr;
         Pair16 argPair = *(Pair16*)&this->extraData->value;  // src: GUESS (low) (16-byte copy passed by address)
@@ -194,9 +187,7 @@ NiBlendInterpolator* NiColorExtraDataController::CreateBlendInterpolator(uint16_
     SKD_FN(140f7c300);
     NiBlendColorInterpolator* alloc;  // src: GUESS (medium)
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        alloc = (NiBlendColorInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);
+        alloc = (NiBlendColorInterpolator*)MemoryManager::Instance().Allocate(0x60, 0, 0);
         if (alloc)
             return (NiBlendInterpolator*)alloc->Construct_140f734f0(managerControlled, weightThreshold, arraySize);
         return nullptr;
@@ -230,9 +221,7 @@ NiExtraDataController* NiColorExtraDataController::CreateObject() {
     SKD_FN(140f7c030);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium) per-thread storage block
     TagScope tag((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium) RAII restore of tag slot
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiColorExtraDataController* mem = (NiColorExtraDataController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (high) raw allocation of 0x60 bytes
+    NiColorExtraDataController* mem = (NiColorExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (high) raw allocation of 0x60 bytes
     NiColorExtraDataController* result = mem;  // src: GUESS (high) returned to caller
     if (mem) {
         mem->CControlRectTracker();

@@ -9,9 +9,6 @@
 struct MemoryManager;
 struct NiBlendInterpolator;
 extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator* self, NiBlendInterpolator* clone, void* cloningProcess);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* self, unsigned long long size, unsigned int alignment, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" ni_math::Matrix3 DAT_1420ced98;
 // NiMatrix3::IDENTITY
 namespace {
@@ -31,9 +28,7 @@ struct NewAccumArrayItem : ni_blend::AccumArrayItem {
         transform.scale = ni_blend::kInvalid;
     }
     static __forceinline void* operator new[](size_t size) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 }

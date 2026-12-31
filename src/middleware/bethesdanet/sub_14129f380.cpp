@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <emmintrin.h>
+#include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 
 struct Handle;  // src: SHAPE (opaque, only passed on)
@@ -117,8 +118,6 @@ extern "C" void* std_function_ctor_a11f0(Struct_14129f380_function* self, Struct
 extern "C" void DestroyObject_a30f0(void* callable);  // 1412a30f0
 extern "C" void** GetGlobal_a3860();  // 1412a3860
 extern "C" void sub_1412e4980(Struct_14129f380_pending* out, void* account, Struct_14129f380_params* params, Struct_14129f380_callback* callback);
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(unsigned long long requestId, void* request);  // 1412b2ab0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(unsigned long long requestId, const char* name);  // 1412b1d50
@@ -126,8 +125,6 @@ extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 
 extern "C" const char DAT_141b58020[];  // "" (empty default string)
 extern "C" const char DAT_141ad6210[];  // "bnet::Mods::Purchase"
-extern "C" char DAT_14369a810;  // the memory manager
-extern "C" int DAT_14369ac98;  // its init-once flag
 extern "C" void* vtbl_141ad61c8[];  // CallbackImpl<1, UniquePtr<Wallet::PurchaseResult>, HttpResponseInfo>
 extern "C" void* vtbl_141ad62e0[];  // CallableBase<ICopyableCallable, lambda>
 extern "C" void* vtbl_141ad6308[];  // CopyableCallable<lambda>
@@ -209,9 +206,7 @@ extern "C" Handle* sub_14129f380(Struct_14129f380_service* self /* src: GUESS (h
 
     const unsigned long long requestId = pending.requestId;
     if (requestId != 0xFFFFFFFFFFFFFFFFull) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        Struct_14129f380_request* request = (Struct_14129f380_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
+        Struct_14129f380_request* request = (Struct_14129f380_request*)MemoryManager::Instance().Allocate(0x88, 0, false);
         if (request) {
             BSAsyncRequestBase_ctor((void**)request, (void**)&pending);
             request->vtbl = vtbl_141ad47d8;

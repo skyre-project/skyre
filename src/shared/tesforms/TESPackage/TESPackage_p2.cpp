@@ -107,10 +107,7 @@ struct Struct_14049e290_modelRoot {
 static_assert(sizeof(Struct_14049e290_modelRoot) == 0x20, "Struct_14049e290_modelRoot layout");
 }
 struct Opaque_1406e1000_result;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" char DAT_14369ac98[];
 extern "C" void TESForm_LoadForm(char* self, char* rec);  // 1401e6900
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_0b9f0(size_t size);  // 14010b9f0
@@ -171,8 +168,7 @@ struct alignas(16) Tmp {  // stack temporaries built by the payload constructors
 __forceinline bool isBE(char* rec) { return (char)((TESFile*)rec)->isBigEndian != 0; }
 
 __forceinline void* mmAlloc(unsigned long long size) {
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, 0);
 }
 
 __forceinline void releaseData(char* self) {
@@ -932,8 +928,7 @@ void* TESPackage::CreateActorPackageData() {
     Opaque_1406e1000_result* result;  // src: GUESS (high)
     int typeTag = (signed char)this->packData.packType;  // src: GUESS (high) type tag byte at +0x24
     if (typeTag == 0x12) {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        CustomActorPackageData* obj = (CustomActorPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+        CustomActorPackageData* obj = (CustomActorPackageData*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         if (obj)
             result = (Opaque_1406e1000_result*)(CustomActorPackageData_ctor(obj, this));
         else

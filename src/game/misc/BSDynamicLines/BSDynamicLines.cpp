@@ -21,11 +21,8 @@
 // Opaque_141570d50_dstData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570d50_dstData;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141b4bc38[];
 extern "C" void* DAT_14331d7c0;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSLines* BSLines_ctor_70c10(void* self);  // 141570c10
 extern "C" void* BSGeometry_CopyMembers(char* self, char* dst, void* ctx);  // 140efc040
 extern "C" void crt_NiFree(char* a);  // 140eaca30
@@ -49,9 +46,7 @@ struct TagScope {
 struct DynLinesAlloc {
     char pad[0x178];
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
     __forceinline DynLinesAlloc() {
@@ -321,9 +316,7 @@ BSDynamicLines* BSDynamicLines::CreateObject() {
     BSDynamicLines* result = nullptr;  // src: GUESS (high) (returned value)
     {
         TagScope_141571190 tag(slot, 0x3d);  // src: GUESS (high) (RAII tag scope restored on exit)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BSDynamicLines* obj = (BSDynamicLines*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x178, 0, 0);  // src: GUESS (high) (allocated object, size 0x178)
+        BSDynamicLines* obj = (BSDynamicLines*)MemoryManager::Instance().Allocate(0x178, 0, 0);  // src: GUESS (high) (allocated object, size 0x178)
         if (obj) {
             obj->Construct_141570c10();
             (*(void**)obj) = BSDynamicLines_vftable;
@@ -406,9 +399,7 @@ BSDynamicLines* BSDynamicLines::AllocateAndConstruct() {
     BSDynamicLines* r = nullptr;  // src: GUESS (high) (return value)
     {
         TagScope_1415717b0 tag(slot, 0x3d);  // src: GUESS (medium) (scoped tag restore)
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BSDynamicLines* obj = (BSDynamicLines*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x178, 0, 0);  // src: GUESS (medium)
+        BSDynamicLines* obj = (BSDynamicLines*)MemoryManager::Instance().Allocate(0x178, 0, 0);  // src: GUESS (medium)
         if (obj) {
             obj->Construct_141570c10();
             (*(void**)obj) = BSDynamicLines_vftable;

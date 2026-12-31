@@ -11,9 +11,6 @@ struct MemoryManager;
 
 // Opaque_1403ed880_childArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403ed880_childArray;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_1403f02e0  name: TESTopic::InsertTopicInfoAt  // src: LE_MAP (?InsertTopicInfoAt@TESTopic@@AAEXIPAVTESTopicInfo@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void TESTopic::InsertTopicInfoAt(unsigned int index /* src: GUESS (medium) */, TESTopicInfo* value /* src: GUESS (medium) */) {
@@ -27,9 +24,7 @@ void TESTopic::InsertTopicInfoAt(unsigned int index /* src: GUESS (medium) */, T
     u64 mulHi;  // src: GUESS (low)
     unsigned long long mulLo = _umul128(8, newCount, &mulHi);  // src: GUESS (low)
     u64 allocSize = mulHi ? ~0ull : mulLo;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* newArray = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
+    char* newArray = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium)
     if (insertIdx) {
         u64 byteOff = 0;  // src: GUESS (low)
         u64 remaining = insertIdx;  // src: GUESS (low)
@@ -49,8 +44,6 @@ void TESTopic::InsertTopicInfoAt(unsigned int index /* src: GUESS (medium) */, T
         } while (nextIdx < this->numTopicInfos - 1);
     }
     Opaque_1403ed880_childArray* oldArray = (Opaque_1403ed880_childArray*)this->topicInfos;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldArray, false);
+    MemoryManager::Instance().Deallocate(oldArray, false);
     this->topicInfos = (TESTopicInfo**)newArray;
 }

@@ -8,12 +8,9 @@
 // buffer is released when a new one replaced it. Returns whether any characters were copied.
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" int crt_memmove_s_0c1d0(void*, unsigned long long, const void*, unsigned long long);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsigned long long);  // 14010c240
 
@@ -21,12 +18,10 @@ namespace {
 struct Blk {
     wchar_t c;
     static void* operator new[](unsigned long long sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        return MemoryManager::Instance().Allocate(sz, 0, 0);
     }
     static void operator delete(void* p) noexcept {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, 0);
+        MemoryManager::Instance().Deallocate(p, 0);
     }
 };
 struct WStr {

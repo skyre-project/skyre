@@ -7,7 +7,6 @@
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-extern "C" MemoryManager DAT_14369a810;  // MemoryManager
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -20,8 +19,6 @@ struct Struct_140ebb8c0_info_el {
 };
 static_assert(sizeof(Struct_140ebb8c0_info_el) == 0x10, "Struct_140ebb8c0_info_el layout");
 }
-extern "C" int DAT_14369ac98;  // MemoryManager init-once state
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
 
@@ -53,10 +50,6 @@ struct CpuInfo {
 
 typedef BOOL(WINAPI* GLPI_t)(PSYSTEM_LOGICAL_PROCESSOR_INFORMATION, PDWORD);
 
-__forceinline void MMEnsure() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-}
 
 __forceinline DWORD CountSetBits(ULONG_PTR mask) {
     DWORD lshift = sizeof(ULONG_PTR) * 8 - 1;
@@ -101,12 +94,10 @@ extern "C" bool sub_140ebb8c0(CpuInfo* info) {
         if (GetLastError() != ERROR_INSUFFICIENT_BUFFER)
             return false;
         if (buf) {
-            MMEnsure();
-            MemoryManager_Instance_cbuffer.Deallocate(buf, 0);
+            MemoryManager::Instance().Deallocate(buf, 0);
         }
         size_t sz = len;
-        MMEnsure();
-        buf = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+        buf = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION)MemoryManager::Instance().Allocate(sz, 0, 0);
     }
 
     PSYSTEM_LOGICAL_PROCESSOR_INFORMATION p = buf;
@@ -141,7 +132,6 @@ extern "C" bool sub_140ebb8c0(CpuInfo* info) {
         ++p;
     }
 
-    MMEnsure();
-    MemoryManager_Instance_cbuffer.Deallocate(buf, 0);
+    MemoryManager::Instance().Deallocate(buf, 0);
     return true;
 }

@@ -37,8 +37,6 @@ static_assert(sizeof(Struct_1403a2b60_owner) == 0x28, "Struct_1403a2b60_owner la
 
 extern "C" void BSTScatterTableHeapAllocator_BSTScatterTableEntry_dtor_a2fa0(void*, void*);  // 1403a2fa0
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0: name: MemoryManager::Deallocate
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1403a2b60(Struct_1403a2b60_owner* owner /* src: GUESS (low) object holding the element array */) {
     Struct_1403a2b60_elements* elements = (Struct_1403a2b60_elements*)owner->elements;  // src: GUESS (medium) array base at +0x20
@@ -57,10 +55,8 @@ extern "C" long long sub_1403a2b60(Struct_1403a2b60_owner* owner /* src: GUESS (
             } while (remaining);
             elements = (Struct_1403a2b60_elements*)owner->elements;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // Return the array block to the pool allocator.
-        ret = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, elements, false);
+        ret = ((long long (*)(MemoryManager*, void*, bool))MemoryManager_Deallocate_de6a0)(&MemoryManager::Instance(), elements, false);
         *(long long*)&owner->capacity = 0;
         owner->elements = 0;
         owner->unk0C = 0;

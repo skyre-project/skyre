@@ -1270,9 +1270,7 @@ void Actor::UpdateMovementType() {
             MovementControllerNPC* controllerObj = this->movementController;  // src: GUESS (medium)
             IMovementMessageInterface* handler = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controllerObj))->GetInterface_3)(controllerObj, IMovementMessageInterface_TypeString);  // src: GUESS (medium)
             if (handler) {
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                MovementMessageMovementTypeChange* newObj = (MovementMessageMovementTypeChange*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (low)
+                MovementMessageMovementTypeChange* newObj = (MovementMessageMovementTypeChange*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (low)
                 // splitlocal_fix: retail stack record rsp+0xc0..0xd0 {v18 +0x0, v19 +0x8} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v18[0x0 + 0x10];  // src: GUESS (low)
                 using slf_v18_t0 = void*;

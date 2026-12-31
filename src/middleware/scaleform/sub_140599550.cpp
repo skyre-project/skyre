@@ -27,15 +27,12 @@ extern "C" void sub_1405983c0(char* obj, uint64_t count);
 extern "C" long long MissingContent_LoadNext();  // 140598f10
 extern "C" __int64 BSPlatform_NotifyCreationsAllDownloaded();  // 14059b480
 extern "C" unsigned char InstalledContent_HasEntry(char* self, char* a2);  // 1406081b0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* ptr, size_t size) noexcept;  // 1415a743c
 
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_143210eb0;
 extern "C" void* DAT_143210eb8;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -75,10 +72,7 @@ struct Node : Entry {
     __forceinline Node(const Entry& e) : Entry(e), next(nullptr) {}
 
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);

@@ -48,7 +48,6 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
 extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
@@ -67,8 +66,6 @@ extern "C" unsigned int sub_1412e28b0();
 extern "C" void* bnet_Mods_StartContentSearchRequest(void* ret_storage, void* req_data, void* cb);  // 1412e5dd0
 
 extern "C" char* DAT_1431e0138;
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141ad1848[];
 extern "C" void* vtbl_141ad18c8[];
@@ -185,10 +182,7 @@ struct AsyncReq : AsyncReqBase {
     void* func_impl;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 

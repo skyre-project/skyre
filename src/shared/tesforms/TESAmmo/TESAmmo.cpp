@@ -119,8 +119,6 @@ extern "C" int DAT_14207a958;
 extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e048[];
 extern "C" int DAT_14219e520;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
@@ -132,9 +130,7 @@ struct BSString {
     __forceinline ~BSString() {
         const char* p = data;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)p, false);
+            MemoryManager::Instance().Deallocate((void*)p, false);
             data = nullptr;
         }
     }

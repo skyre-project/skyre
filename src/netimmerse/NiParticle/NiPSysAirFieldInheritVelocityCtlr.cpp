@@ -67,12 +67,9 @@ struct Struct_140fa47d0_entry {
 static_assert(sizeof(Struct_140fa47d0_entry) == 0x18, "Struct_140fa47d0_entry layout");
 }
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a614a8[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 namespace {
 struct TagScope {
@@ -103,9 +100,7 @@ struct TagScope_140fa46c0 {
 void** NiPSysAirFieldInheritVelocityCtlr::CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa4590);
     TagScope g(&tls_memContext, 0x42);  // src: GUESS (low) (RAII restore of TLS alloc tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium) [retyped obj -> NiPSysModifierFloatCtlr: GUESS (confidence: medium), read off the code]
+    NiPSysModifierFloatCtlr* obj = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) [retyped obj -> NiPSysModifierFloatCtlr: GUESS (confidence: medium), read off the code]
     void** result;  // src: GUESS (medium)
     if (obj) {
         obj->Construct();
@@ -184,9 +179,7 @@ NiPSysAirFieldInheritVelocityCtlr* NiPSysAirFieldInheritVelocityCtlr::CreateObje
     // Temporarily tag the thread's allocation slot (0x768) with 0x42; restored on scope exit.
     TagScope_140fa46c0 tag((unsigned int*)((char*)*((char**)__readgsqword(0x58) + g_tls_index) + 0x768), 0x42);
     void** ctlr;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
+    ctlr = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // MemoryManager::GetThreadScrapHeap (src: GUESS (low))
     if (ctlr) {
         NiPSysModifierFloatCtlr_ctor((NiPSysModifierFloatCtlr*)ctlr);  // src: GUESS (low)
         *ctlr = NiPSysAirFieldInheritVelocityCtlr_vftable;

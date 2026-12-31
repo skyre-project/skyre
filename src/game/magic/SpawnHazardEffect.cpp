@@ -47,9 +47,6 @@ struct Opaque_140666d30_newCtx;
 struct Ctx;
 extern "C" void* ActorCause_ctor(void* self, TESObjectREFR* ref);  // 140441cb0
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -133,9 +130,7 @@ SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* spell /* sr
     unsigned* threadTag = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope ts(threadTag);  // src: GUESS (low)
     SpawnHazardEffect* hazard;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    hazard = (SpawnHazardEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, 0);  // src: GUESS (low)
+    hazard = (SpawnHazardEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (low)
     if (hazard) {
         hazard->Construct(ref, spell, (void*)effectItem);  // src: GUESS (low)
         *(void**)hazard = SpawnHazardEffect_vftable;
@@ -144,9 +139,7 @@ SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* spell /* sr
         if (ref) {
             Struct_140666d30_cause* cause = (Struct_140666d30_cause*)ref->GetActorCause();  // src: GUESS (medium)
             if (!cause) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                Opaque_140666d30_newCtx* newCtx = (Opaque_140666d30_newCtx*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+                Opaque_140666d30_newCtx* newCtx = (Opaque_140666d30_newCtx*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                 if (newCtx)
                     cause = (Struct_140666d30_cause*)ActorCause_ctor(newCtx, ref);
                 else

@@ -32,13 +32,10 @@ struct VObj;
 
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141993cb8[];
 extern "C" void* DAT_1431df300;
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -75,9 +72,7 @@ extern "C" char sub_140a01640(BSScript__Internal__VirtualMachine* owner /* src: 
             (volatile int*)owner, "Cannot move the player because they are dead", flags, 2);
         return finish((volatile int*)owner, flags);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140a01640_functor* functor = (Struct_140a01640_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) MoveToPackLocFunctor
+    Struct_140a01640_functor* functor = (Struct_140a01640_functor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) MoveToPackLocFunctor
     if (functor) {
         unsigned* formIdPtr = ((Actor*)ref)->GetActorHandle(&refId);  // src: GUESS (low)
         functor->refCount = 0;

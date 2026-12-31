@@ -73,8 +73,6 @@ struct Function {
 static_assert(sizeof(Function) == 0xE8, "Function layout");
 }
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;  // 2 once the memory manager is set up
 extern "C" void BSScript_UnlinkedTypes_Function_SetArgumentCount(Function* function, unsigned int count);  // 1414dce80: SetParameterCount
 extern "C" void UnlinkedTypes_Function_SetLocalCount(Function* function, unsigned int count);  // 1414dcf00: SetLocalCount
 extern "C" bool BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(InstructionStream* stream, const CompiledScriptStringTable* strings, const BSMemStorage* storage, unsigned char majorVersion,
@@ -157,9 +155,7 @@ __forceinline bool ReadInstructions(const Reader& reader, Function* function, un
                                     bool unk) {
     const size_t kInstructionSize = 12;
     InstructionStream stream;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    stream.scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    stream.scrapHeap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     stream.count = count;
     stream.unkC = 0;
     stream.unk10 = 0;

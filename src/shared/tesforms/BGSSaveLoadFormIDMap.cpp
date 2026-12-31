@@ -78,8 +78,6 @@ struct Struct_140614b70_self {
 static_assert(sizeof(Struct_140614b70_self) == 0x68, "Struct_140614b70_self layout");
 }
 extern "C" void BSTScatterTable_NoOpFunctor(void*, void*);  // 140294250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 // sub_140614ca0: forwards byte flag to sub_1406151c0 on this+8 and this+0x38 (second call is tail).
 namespace {
 // Struct_140614ca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -173,9 +171,7 @@ int BGSSaveLoadFormIDMap::Clear() {
             } while (count);
             block = (Struct_140614b70_block*)self->formIDToIndexEntries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+        MemoryManager::Instance().Deallocate(block, 0);
         self->formIDToIndexEntries = 0;
     }
     *(unsigned long long*)&self->formIDToIndexCapacity = 0;
@@ -195,9 +191,7 @@ int BGSSaveLoadFormIDMap::Clear() {
             } while (count);
             block = (Struct_140614b70_block*)self->indexToFormIDEntries;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+        MemoryManager::Instance().Deallocate(block, 0);
         self->indexToFormIDEntries = 0;
     }
     *(unsigned long long*)&self->indexToFormIDCapacity = 0;

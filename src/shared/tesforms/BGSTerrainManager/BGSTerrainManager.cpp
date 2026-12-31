@@ -124,8 +124,6 @@ struct Struct_140517380_self {
 static_assert(sizeof(Struct_140517380_self) == 0xC8, "Struct_140517380_self layout");
 }
 extern "C" void BGSTerrainNode_dtor(char* p);  // 140517800
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420b33f0;
 extern "C" float DAT_1420b3408;
 extern "C" float DAT_1420b3420;
@@ -160,7 +158,6 @@ struct Node {
 }
 extern "C" SpatialQuadNode* BGSTerrainNode_ctor(void* mem, void* owner, void* parent, unsigned int x, unsigned short y, unsigned int size);  // 1405175a0
 extern "C" char* BGSTerrainUtils_ReadSettingsFile(char* a1, const char* a2);  // 14051cd40
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -176,9 +173,7 @@ extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 void* Node::operator new(size_t sz) {
@@ -520,10 +515,7 @@ struct TargetObj {
             } while (curBegin < curEnd);
 
             char* freePtr = begin_B0;  // src: GUESS (medium)
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(freePtr, false);
+            MemoryManager::Instance().Deallocate(freePtr, false);
 
             field_B8 = nullptr;
             end_C0 = nullptr;
@@ -875,9 +867,7 @@ void BGSTerrainManager::KillChildNodeBuffer() {
             entry += 0x50;
         } while (entry < end);
         void* buffer = self->childNodeBufferStart;  // src: GUESS (medium)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
         self->childNodeBufferCurr = 0;
         self->childNodeBufferEnd = 0;
         self->childNodeBufferStart = 0;
@@ -1061,9 +1051,7 @@ void* BGSTerrainManager::InitChildNodeBuffer() {
     }
     self->level = level;
     unsigned long long bufferSize = (unsigned)(0x50 * level);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Opaque_1405172e0_buffer* buffer = (Opaque_1405172e0_buffer*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufferSize, 0, false);  // src: GUESS (medium)
+    Opaque_1405172e0_buffer* buffer = (Opaque_1405172e0_buffer*)MemoryManager::Instance().Allocate(bufferSize, 0, false);  // src: GUESS (medium)
     self->childNodeBufferStart = buffer;
     self->childNodeBufferCurr = ((Struct_1405172e0_buffer*)buffer)->nextNode;
     self->childNodeBufferEnd = bufferSize + (unsigned long long)buffer;

@@ -9,8 +9,6 @@ struct MemoryManager;
 extern "C" void EmptyFunction_2f280(void*, void*);  // 14062f280
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -54,10 +52,7 @@ struct Table {
                 } while (count);
                 p = entries;
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             *(uint64_t*)&size = 0;
             entries = nullptr;
             lastFree = 0;

@@ -14,8 +14,6 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct Entry {
@@ -39,9 +37,7 @@ struct Table {
 namespace {
 // the process allocator; its one-time setup runs first while the fence word is not yet 2
 MemoryManager& Allocator_14031afa0() {
-    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
+    return MemoryManager::Instance();
 }
 
 // GetNewEntry: the free cursor walks down from the back of the table to the next empty slot (null if none)

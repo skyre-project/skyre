@@ -11,8 +11,6 @@
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void EffectItem_GetDescription(void* rcx, void* out, void* r8, void* r9);  // 140148b40
 extern "C" char DAT_141b58020[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 struct StrOut {
@@ -50,9 +48,7 @@ extern "C" long long sub_1401542e0(GetMagicItemDescriptionFunctor* self, Effect*
         descText = s.p;
     }
     if (descText) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(descText, false);
+        MemoryManager::Instance().Deallocate(descText, false);
     }
     return 1;
 }

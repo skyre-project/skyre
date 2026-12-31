@@ -526,8 +526,7 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
             emitter->unk540 = params->f14;
             emitter->unk554 = params->u18;
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);
+            void* mem = MemoryManager::Instance().Allocate(0x140, 0, 0);
             emitter = (Struct_14150c810_emitter*)(mem ? BSLight_ctor(mem) : 0);  // src: GUESS (low)
         }
         ((BSLight*)emitter)->SetLight((NiLight*)src);

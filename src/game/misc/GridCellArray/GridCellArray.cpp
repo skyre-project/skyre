@@ -10,14 +10,11 @@ struct Opaque_140226fa0_cells;
 
 extern "C" char DAT_1418045e0[];
 extern "C" unsigned int DAT_142079eb0;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct GridArray;
 struct MemoryManager;
 extern "C" GridArray* GridArray_ctor(void* a);  // 140226c00
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" unsigned int TESDataHandler_GetClearingData(TESDataHandler* a);  // 1401c2280
@@ -60,10 +57,8 @@ L6:
         u64 byteSize = 8ULL * cellCount;  // src: GUESS (medium)
         if (cellCount > (~0ULL) / 8)
             byteSize = 0xFFFFFFFFFFFFFFFFULL;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         {
-            Opaque_140226fa0_cells* cells = (Opaque_140226fa0_cells*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, 0, false);  // src: GUESS (high)
+            Opaque_140226fa0_cells* cells = (Opaque_140226fa0_cells*)MemoryManager::Instance().Allocate(byteSize, 0, false);  // src: GUESS (high)
             this->cells = (TESObjectCELL**)cells;
             {
                 unsigned long long dim = this->length;  // src: GUESS (medium)
@@ -86,9 +81,7 @@ void GridCellArray::Destruct() {
     if ((unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler))
         TESObjectCELL_KillStatics();
     TESObjectCELL** cells = this->cells;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Instance_cbuffer.Deallocate(cells, false);
+    MemoryManager::Instance().Deallocate(cells, false);
     return GridArray_dtor_26c20(this);
 }
 

@@ -14,7 +14,6 @@ struct Struct_14133ccf0_a2 {
 static_assert(sizeof(Struct_14133ccf0_a2) == 0x40, "Struct_14133ccf0_a2 layout");
 }
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
@@ -30,8 +29,6 @@ extern "C" char vtbl_141aeffb0[];
 extern "C" const char* DAT_1420d5f98;
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -132,10 +129,7 @@ extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* callback /
 
         handle = res.handle;
         if (handle != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            }
-            uint64_t* asyncReq = (uint64_t*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            uint64_t* asyncReq = (uint64_t*)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (asyncReq) {
                 ((void** (*)(void**, void*))BSAsyncRequestBase_ctor)((void**)asyncReq, &res);
                 asyncReq[0] = (uint64_t)vtbl_141aef710;

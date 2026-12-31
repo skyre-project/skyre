@@ -34,9 +34,6 @@ extern "C" bhkCharacterController* Actor_GetCharController(Actor* a /* src: GUES
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* effect /* src: GUESS (low) */);  // 1405e7570
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 extern "C" __declspec(thread) unsigned tls_memContext;
 
@@ -133,9 +130,7 @@ ParalysisEffect* ParalysisEffect::DeletingDtor(unsigned int deleteFlags /* src: 
 ParalysisEffect* ParalysisEffect::Instantiate_1405d9b80(Actor* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, Struct_1405baa30* initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405d9b80);
     TagScope tag(0x5F);  // src: GUESS (high) (RAII tag restore)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (medium) (allocated effect instance)
+    ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) (allocated effect instance)
     if (obj) {
         obj->Construct(initArg1, initArg2, (long long)initArg3);
         *(void**)obj = ParalysisEffect_vftable;

@@ -4,12 +4,9 @@
 #include "types/MemoryManager.h"
 #include "types/NiGeometryData.h"
 #include <string.h>
-extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 struct Struct_140efb5f0_block;
 }
@@ -44,9 +41,7 @@ unsigned long long NiGeometryData::CreateNormals(char zeroFill /* src: GUESS (me
     if (this->normal == nullptr) {
         unsigned tableSize = 0xC * components * this->vertices;  // src: GUESS (medium) -- 12 bytes per entry
         // one-time init guard for the memory manager (state 2 = ready)
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiPoint3* table = (NiPoint3*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, tableSize, 4, true);  // src: GUESS (high)
+        NiPoint3* table = (NiPoint3*)MemoryManager::Instance().Allocate(tableSize, 4, true);  // src: GUESS (high)
         this->normal = table;
         returnValue = (unsigned long long)table;
     }
@@ -63,8 +58,7 @@ void* NiGeometryData::AllocateTextures(unsigned count /* src: GUESS (medium) */,
     Struct_140efb5f0_self* self = (Struct_140efb5f0_self*)this;
     unsigned byteSize = count * 8;  // src: GUESS (high) -- 8-byte elements
     // one-time init of the memory manager singleton (state 2 = ready)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140efb5f0_block* block = (Struct_140efb5f0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, alignment, true);  // src: GUESS (medium)
+    Struct_140efb5f0_block* block = (Struct_140efb5f0_block*)MemoryManager::Instance().Allocate(byteSize, alignment, true);  // src: GUESS (medium)
     self->textures = block;
     return self;
 }

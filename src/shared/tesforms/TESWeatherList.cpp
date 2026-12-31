@@ -57,9 +57,6 @@ struct Struct_14030a1c0_srcNode {
     void* next;                        // 08  src: GUESS (medium)
 };
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 namespace {
 struct OW {
     unsigned long long lo, hi;
@@ -140,15 +137,11 @@ extern "C" char desc_1420e4a30[];
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    return MemoryManager::Instance().Allocate(sz, 0, false);
 }
 
 __forceinline void MMFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct RawEntry {
@@ -304,9 +297,7 @@ void TESWeatherList::CopyComponent(Struct_14030a1c0* srcList /* src: GUESS (medi
         ((long long* (*)(TESRegionDataWeather* a1))TESWeatherList_FlushList)(self);
     if (srcNode->next || srcNode->weatherEntry) {
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Struct_14030a1c0_rawNode* rawNode = (Struct_14030a1c0_rawNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+            Struct_14030a1c0_rawNode* rawNode = (Struct_14030a1c0_rawNode*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
             Struct_14030a1c0_newRec* newRec = (Struct_14030a1c0_newRec*)rawNode;  // src: GUESS (medium)
             if (rawNode) {
                 rawNode->unk00 = 0;
@@ -326,9 +317,7 @@ void TESWeatherList::CopyComponent(Struct_14030a1c0* srcList /* src: GUESS (medi
                     walk = walk->next;
                 }
                 if (tail->weatherEntry) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Struct_14030a1c0_newLink* newLink = (Struct_14030a1c0_newLink*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    Struct_14030a1c0_newLink* newLink = (Struct_14030a1c0_newLink*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     if (newLink) {
                         newLink->weatherEntry = newRec;
                         newLink->next = 0;

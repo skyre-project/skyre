@@ -10,14 +10,11 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiKeyBasedInterpolator;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" const float DAT_1420cf250;
 extern "C" const float DAT_1420cf254;
 extern "C" const float DAT_1420cf258;
 extern "C" float DAT_14331dde8[4];
 extern "C" NiKeyBasedInterpolator* NiKeyBasedInterpolator_ctor(NiKeyBasedInterpolator*);
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a53ea0[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -33,8 +30,7 @@ struct Obj {
     char d[0x48];
     static void* operator new(size_t n)  // src: GUESS (medium) allocation size 0x48
     {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
+        return MemoryManager::Instance().Allocate(n, 0, false);
     }
     static void operator delete(void*) {}
     Obj() {

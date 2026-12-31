@@ -16,12 +16,9 @@ struct Struct_141619c20_out {
 };
 static_assert(sizeof(Struct_141619c20_out) == 0x10, "Struct_141619c20_out layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* UI_element_ctor_e7a50(UI_element*, UI_element*, unsigned int, const void*) throw(...);  // 1415e7a50
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_141b5a398[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 struct V4 {
     unsigned a, b, c, d;
 };
@@ -29,8 +26,7 @@ namespace {
 struct BoxSizer {
     char d[0x80];
     static void* operator new(unsigned long long) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+        return MemoryManager::Instance().Allocate(0x80, 0, 0);
     }
     static void operator delete(void* p, unsigned long long) { operator_delete_sized(p, 0x80); }
     BoxSizer(void* parent /* src: GUESS (low) */) {

@@ -72,8 +72,6 @@ static_assert(sizeof(Struct_1404d1ce0_self) == 0x28, "Struct_1404d1ce0_self layo
 
 extern "C" void sub_1411e6410(BSNavmesh* p);
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
     try {
@@ -119,9 +117,7 @@ extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (me
             }
             if (freeArray) {
                 long long oldEntries = self->entries;  // src: GUESS (medium)
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate((void*)oldEntries, false);
+                MemoryManager::Instance().Deallocate((void*)oldEntries, false);
                 self->capacity = 0;
                 self->entries = 0;
                 count = 0;

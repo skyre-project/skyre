@@ -28,10 +28,7 @@ static_assert(sizeof(Struct_1405ec1e0_next_after) == 0x18, "Struct_1405ec1e0_nex
 
 extern "C" TESObjectREFR* DialogueItem_LoadGame(void* a, BGSLoadGameBuffer* b);  // 1405ecb90
 extern "C" char* DialogueItem_ctor(void* a);  // 1405ec460
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1405ec1e0(Struct_1405ec1e0_next_after* list_head /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     unsigned count = stream->ReadVarCount();  // src: GUESS (medium) (record count read from stream)
@@ -39,9 +36,7 @@ extern "C" void sub_1405ec1e0(Struct_1405ec1e0_next_after* list_head /* src: GUE
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            Opaque_1405ec1e0_raw_record* raw_record = (Opaque_1405ec1e0_raw_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+            Opaque_1405ec1e0_raw_record* raw_record = (Opaque_1405ec1e0_raw_record*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
             char* entry;  // src: GUESS (medium)
             if (raw_record)
                 entry = DialogueItem_ctor(raw_record);
@@ -53,9 +48,7 @@ extern "C" void sub_1405ec1e0(Struct_1405ec1e0_next_after* list_head /* src: GUE
                 for (Struct_1405ec1e0_next_after* node = (Struct_1405ec1e0_next_after*)list_head->next; node; node = (Struct_1405ec1e0_next_after*)node->next)
                     tail = node;
                 if (tail->dialogueItem) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Struct_1405ec1e0_next_after* link = (Struct_1405ec1e0_next_after*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    Struct_1405ec1e0_next_after* link = (Struct_1405ec1e0_next_after*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     if (link) {
                         link->dialogueItem = (long long)entry;
                         link->next = 0;

@@ -373,9 +373,7 @@ long long TESParameters::Copy(void* src__p, unsigned short* dst /* src: GUESS (l
             } else {
                 Opaque_1404a88f0_srcPtr* srcPtr = (Opaque_1404a88f0_srcPtr*)*(void**)((char*)slot2 + delta);  // src: GUESS (medium)
                 if (srcPtr) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    Opaque_1404a88f0_fresh* fresh = (Opaque_1404a88f0_fresh*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium)
+                    Opaque_1404a88f0_fresh* fresh = (Opaque_1404a88f0_fresh*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium)
                     ret = (long long)fresh;
                     Opaque_1404a88f0_fresh* stored = fresh;  // src: GUESS (medium)
                     if (fresh)

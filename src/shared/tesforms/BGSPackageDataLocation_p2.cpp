@@ -52,12 +52,8 @@ extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void PackageLocation_Copy(char* d, PackageLocation* s, char force);  // 1404a37a0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" char DAT_1420ed530[];
 extern "C" char DAT_1420ee670[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char PackageLocation_Compare(unsigned long long, unsigned long long);  // 1404a39f0
 extern "C" char desc_1420ee670[];
 extern "C" char desc_1420ed4d0[];
@@ -82,9 +78,7 @@ long long BGSPackageDataLocation::Assign(IPackageData* other /* src: GUESS (high
             IPackageData* old_obj = *(IPackageData**)&((Struct_14044f310_a0*)this)->packageLocation;  // src: GUESS (medium) (previously held object)
             if (old_obj)
                 old_obj->__vecDelDtor(1);  // slot 0: deleting dtor, frees old object
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Opaque_14044f310_alloc* alloc = (Opaque_14044f310_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) (raw allocation)
+            Opaque_14044f310_alloc* alloc = (Opaque_14044f310_alloc*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (raw allocation)
             if (alloc)
                 new_obj = (PackageLocation*)PackageLocation_ctor_a3370((char*)alloc);
             *(char**)&((Struct_14044f310_a0*)this)->packageLocation = (char*)new_obj;

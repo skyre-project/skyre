@@ -64,12 +64,9 @@ static_assert(sizeof(Struct_1410af9d0_block) == 0x30, "Struct_1410af9d0_block la
 extern "C" char DAT_141a8c9f8[];
 extern "C" int DAT_1433388a8;
 extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" unsigned DAT_14369a278;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     int* slot;
@@ -84,7 +81,6 @@ struct TagScope {
 }
 extern "C" void* bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 extern "C" float DAT_141b5be28;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_1410b0390(bhkRefObject* self, void* node);
 extern "C" float DAT_1433378e4;
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -192,9 +188,7 @@ void* bhkCylinderShape::CreateAndRegisterObject(void* payload /* src: GUESS (low
     SKD_FN(1410af870);
     TagScope tag(0x35);  // restores the TLS tag slot on return
     bhkCylinderShape* constructed;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCylinderShape* alloc = (bhkCylinderShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ull, 0, false);  // src: GUESS (medium)
+    bhkCylinderShape* alloc = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28ull, 0, false);  // src: GUESS (medium)
     if (alloc)
         constructed = alloc->Construct();  // src: GUESS (low)
     else
@@ -233,9 +227,7 @@ __int64 bhkCylinderShape::GetOrCreateShapeInfo(bool* wasCreated /* src: GUESS (m
     bhkSerializable* existing = this->serializable;  // src: GUESS (medium)
     *wasCreated = (existing == 0);
     if (!existing) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium)
         Struct_1410af9d0_block* block = (Struct_1410af9d0_block*)heap->Allocate(0x40, 0x10);  // src: GUESS (medium)
         if (block) {
             block->unk00 = 0;
@@ -264,9 +256,7 @@ void bhkCylinderShape::KillCinfo(bool enable /* src: GUESS (low) */) {
     if (enable) {
         bhkSerializable* serializableRaw = this->serializable;  // src: GUESS (medium)
         if (serializableRaw) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+            ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
             heap->Deallocate((unsigned __int64)serializableRaw);
             this->serializable = nullptr;
         }
@@ -388,10 +378,8 @@ bhkCylinderShape* bhkCylinderShape::Create_1410af7d0() {
     SKD_FN(1410af7d0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope_1410af7d0 tag((unsigned*)&tlsBlock->memContext, 0x35);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocation is 0x28 bytes, matching the bhkCylinderShape known prefix size.
-    bhkCylinderShape* allocation = (bhkCylinderShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkCylinderShape* allocation = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (allocation)
         allocation = allocation->Construct();  // src: GUESS (low)
     return allocation;  // src: GUESS (low)
@@ -406,9 +394,7 @@ bhkCylinderShape* bhkCylinderShape::Create_1410b0450() {
     tagGuard.slot = tagSlot;
     tagGuard.old = *tagSlot;
     *tagSlot = 0x35;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCylinderShape* obj = (bhkCylinderShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
+    bhkCylinderShape* obj = (bhkCylinderShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (obj)
         obj = obj->Construct();  // src: GUESS (low)
     return obj;  // src: GUESS (low)

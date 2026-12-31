@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_1403a2c20_self) == 0x28, "Struct_1403a2c20_self layo
 }
 
 extern "C" void BSTScatterTableHeapAllocator_BSTScatterTableEntry_dtor_a2fb0(void*, void*);  // 1403a2fb0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1403a2c20(Struct_1403a2c20_self* self) {
     Struct_1403a2c20_entry* entry = (Struct_1403a2c20_entry*)self->entries;  // src: GUESS (medium) (array base stored at +0x20)
@@ -55,9 +53,7 @@ extern "C" void sub_1403a2c20(Struct_1403a2c20_self* self) {
             entry = (Struct_1403a2c20_entry*)self->entries;
         }
         // Lazily initialise the memory manager guard before freeing the array.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         *(unsigned long long*)&self->capacity = 0;
         self->entries = 0;
         self->lastFreeIndex = 0;

@@ -35,8 +35,6 @@ struct Struct_14066c880_self {
 static_assert(sizeof(Struct_14066c880_self) == 0x28, "Struct_14066c880_self layout");
 }
 // Tears down a 16-byte-element array at this+0x20 (count at +4): runs callback and releases refcount per element; optionally frees the array via MM.
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_14066c880(Struct_14066c880_self* self /* src: GUESS (medium) */, __int64 (*callback)(void*, void*) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (high) */) {
     __int64 lastResult = 0;  // src: GUESS (medium)
@@ -62,9 +60,7 @@ extern "C" __int64 sub_14066c880(Struct_14066c880_self* self /* src: GUESS (medi
         }
         if (freeArray) {
             Struct_14066c880_arrayBase* arrayBase = (Struct_14066c880_arrayBase*)self->arrayBase;  // src: GUESS (high)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
+            MemoryManager::Instance().Deallocate(arrayBase, false);
             self->capacity = 0;
             self->arrayBase = 0;
             count = 0;

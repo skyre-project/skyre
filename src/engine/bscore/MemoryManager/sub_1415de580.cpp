@@ -22,8 +22,6 @@ extern "C" long long sub_1415d99d0(void*, void*, void*, void*);
 extern "C" int stbi_check_png_header_d8370(void*);  // 1415d8370
 extern "C" int stbi_parse_png_file(void*);  // 1415d6020
 
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369acc4;
 
 namespace {
@@ -61,15 +59,9 @@ extern "C" long long sub_1415de580(Struct_1415d5db0* ctx /* src: GUESS (medium) 
             } else {
                 first = work.out;
             }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)first, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)work.c, 0);  // src: GUESS (low)
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate((void*)work.b, 0);  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate((void*)first, 0);
+            MemoryManager::Instance().Deallocate((void*)work.c, 0);  // src: GUESS (low)
+            MemoryManager::Instance().Deallocate((void*)work.b, 0);  // src: GUESS (low)
         }
     }
 

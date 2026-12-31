@@ -189,8 +189,6 @@ extern "C" unsigned Stream_WriteStringWithLength(char* self, char* p, unsigned z
 static inline unsigned ChkB0(char* s, unsigned v) {
     return BSStream_WriteUInt32((SaveStorageWrapper*)s, v);
 }
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 namespace {
@@ -204,7 +202,6 @@ struct IAllocatorFunctor {
 }
 extern "C" unsigned BSScript_ReadLengthPrefixedString(char* store, void* out, bool wide);  // 1402fec90
 extern "C" char BSTScrapHashMap_Insert_b0ae0(Map* m, unsigned long long* pk, volatile long** pv, void* out);  // 1409b0ae0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 namespace {
@@ -222,9 +219,7 @@ struct Item1 {
     RefObj* obj;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);
@@ -241,9 +236,7 @@ struct Item2 {
     void* f18;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void* p, size_t sz) noexcept {
         operator_delete_sized(p, sz);
@@ -666,9 +659,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
     int savedTlsTag = *tlsSlot;  // src: GUESS (medium) previous tag, restored at exit
     *tlsSlot = 0x14;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1409b1300_newNode* newNode = (Struct_1409b1300_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) pooled node from allocator
+    Struct_1409b1300_newNode* newNode = (Struct_1409b1300_newNode*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) pooled node from allocator
     outNodes[0] = newNode;
     if (newNode) {
         int flags = self->formID;  // src: GUESS (low) copied into the new node

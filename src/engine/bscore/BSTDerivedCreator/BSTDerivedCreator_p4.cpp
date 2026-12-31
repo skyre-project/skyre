@@ -247,9 +247,6 @@ struct Struct_1408cc0d0_request {
 static_assert(sizeof(Struct_1408cc0d0_request) == 0x158, "Struct_1408cc0d0_request layout");
 }
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_141954a38[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418dd898[];
@@ -283,9 +280,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_14085e140() {
     SKD_FN(14085e140);
     try {
         // one-time init of the memory manager singleton
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatPathingRequest* allocation = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);  // src: GUESS (medium)
+        CombatPathingRequest* allocation = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (medium)
         Struct_14085e140_request* request = (Struct_14085e140_request*)allocation;  // src: GUESS (medium)
         if (allocation) {
             allocation->Construct();  // src: GUESS (low)
@@ -323,9 +318,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_14085e210(unsigned int flags 
 // Fields at 0x118 and beyond lie past the known CombatPathingRequest prefix, so they stay as raw offsets.
 BSPathingRequest* BSTDerivedCreator::CreateImpl_14088f400() {
     SKD_FN(14088f400);
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14088f400_request* request = (Struct_14088f400_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (medium)
+    Struct_14088f400_request* request = (Struct_14088f400_request*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
         request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
@@ -358,10 +351,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_14088f4e0(unsigned int delete
 BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank_BSPathingRequest() {
     SKD_FN(140893470);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         // the allocated object is larger than CombatPathingRequest; fields past 0x118 are written by offset
-        CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1a8, 0, false);  // src: GUESS (medium)
+        CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x1a8, 0, false);  // src: GUESS (medium)
         if (request) {
             request->Construct();  // src: GUESS (low)
             // vtable pointer of the generic subclass (offset 0 is _refCount in the base layout)
@@ -405,9 +396,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyFlankDistant(
     SKD_FN(1408939c0);
     try {
         // one-time init of the memory manager singleton
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatPathingRequest* rawMemory = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, false);  // src: GUESS (medium)
+        CombatPathingRequest* rawMemory = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
         Struct_1408939c0_request* request = (Struct_1408939c0_request*)rawMemory;  // src: GUESS (medium)
         if (rawMemory) {
             // constructor helper runs on the fresh block before the fields below are set
@@ -444,9 +433,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408a21e0() {
     SKD_FN(1408a21e0);
     Struct_1408a21e0_request* request;  // src: GUESS (medium)
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        request = (Struct_1408a21e0_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, 0);  // src: GUESS (low)
+        request = (Struct_1408a21e0_request*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (low)
         if (!request)
             return 0;
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
@@ -479,9 +466,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a22a0(unsigned int freeFl
 BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard_BSPathingRequest() {
     SKD_FN(1408a3dd0);
     // one-time init of the memory manager before the first allocation
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1408a3dd0_request* request = (Struct_1408a3dd0_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (medium)
+    Struct_1408a3dd0_request* request = (Struct_1408a3dd0_request*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium)
     if (request) {
         // runs the CombatPathingRequest base constructor on the fresh block
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
@@ -518,9 +503,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyReturnToComba
     SKD_FN(1408bd660);
     // Offsets past the known prefix (0x128+) are not in the header, so they are written through a char* cast.
     CombatPathingRequest* request;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    request = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x160, 0, false);  // src: GUESS (low)
+    request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, false);  // src: GUESS (low)
     if (request) {
         request->Construct();  // src: GUESS (low)
         *(void**)request = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA_vftable;
@@ -555,9 +538,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408bdb40() {
     SKD_FN(1408bdb40);
     EhGuard guard;  // src: GUESS (low) RAII exception-frame guard
     // lazy-init the memory manager once (state 2 == initialised)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatPathingRequest* mem = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (high) raw allocation of 0x140 bytes
+    CombatPathingRequest* mem = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (high) raw allocation of 0x140 bytes
     Struct_1408bdb40_obj* obj = (Struct_1408bdb40_obj*)mem;  // src: GUESS (medium) object base as byte pointer for offset writes
     if (!mem)
         return 0;
@@ -588,10 +569,8 @@ BSTDerivedCreator* BSTDerivedCreator::VBSPathingRequest(char flags) {
 BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicySearch() {
     SKD_FN(1408cbaa0);
     try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager returns untyped storage; the request object is built in place below
-        CombatPathingRequest* obj = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x168, 0, false);  // src: GUESS (high) (allocation result is the returned object)
+        CombatPathingRequest* obj = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (high) (allocation result is the returned object)
         Struct_1408cbaa0_req* req = (Struct_1408cbaa0_req*)obj;  // src: GUESS (medium) (same allocation viewed as raw bytes for tail-field writes)
         if (!obj)
             return 0;
@@ -621,9 +600,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408cc0d0() {
     SKD_FN(1408cc0d0);
     try {
         // one-time init of the memory manager
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatPathingRequest* alloc = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);  // src: GUESS (high)
+        CombatPathingRequest* alloc = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x158, 0, 0);  // src: GUESS (high)
         Struct_1408cc0d0_request* request = (Struct_1408cc0d0_request*)alloc;  // src: GUESS (medium)
         if (alloc) {
             alloc->Construct();  // src: GUESS (low)
@@ -661,9 +638,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cc1a0(unsigned int flags 
 BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyFindCover() {
     SKD_FN(1408d4f70);
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium)
+        CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
         if (!request)
             return 0;
         request->Construct();  // src: GUESS (low)
@@ -693,10 +668,8 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408d5030(unsigned int delete
 // sub_1408ec590  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
 BSPathingRequest* BSTDerivedCreator::CreateImpl_1408ec590() {
     SKD_FN(1408ec590);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocate the 0x138-byte request object from the global memory manager.
-    CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, false);  // src: GUESS (medium)
+    CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
     if (!request)
         return 0;
     request->Construct();  // src: GUESS (low)

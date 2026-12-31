@@ -22,11 +22,8 @@ struct Struct_1401670e0_self {
 static_assert(sizeof(Struct_1401670e0_self) == 0x20, "Struct_1401670e0_self layout");
 }
 extern "C" char DAT_1417ea5f8[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" BSExtraData* ExtraDataList_Add(void* self, BSExtraData* arg);
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
 // 140ce3520
@@ -82,9 +79,7 @@ ExtraMissingLinkedRefIDs* ExtraDataList::GetOrCreateExtraMissingLinkedRefIDs() {
     LockGuard lockGuard{lock};  // src: GUESS (medium)
     ExtraMissingLinkedRefIDs* extra = (ExtraMissingLinkedRefIDs*)BaseExtraList_GetExtraByType(self, 0x30);  // src: GUESS (medium)
     if (!extra) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        extra = (ExtraMissingLinkedRefIDs*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low)
+        extra = (ExtraMissingLinkedRefIDs*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (low)
         if (extra) {
             extra->next = 0;
             *(char**)extra = ExtraMissingLinkedRefIDs_vftable;
@@ -111,9 +106,7 @@ long long ExtraDataList::SetOrCreateVector3Extra(float* vec /* src: GUESS (mediu
     if (!record) {
         // Create a new record only when the vector differs from the stored constants.
         if (NiPoint3_ZERO != vec[0] || g_HighProcessData_ctor_float != vec[1] || g_HighProcessData_ctor_float_2 != vec[2]) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ExtraWaterCurrentZoneData* mem = (ExtraWaterCurrentZoneData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
+            ExtraWaterCurrentZoneData* mem = (ExtraWaterCurrentZoneData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
             record = (Struct_1401744c0_record*)(mem ? (char*)ExtraWaterCurrentZoneData_ctor(mem) : nullptr);
             ret = (long long)ExtraDataList_Add(self, (BSExtraData*)record);  // src: GUESS (low)
             if (!record)

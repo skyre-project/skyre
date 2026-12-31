@@ -1,6 +1,7 @@
 // MovementAgentPathFollowerStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerStandard.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerStandard.cpp.
+#include "types/MemoryManager.h"
 #include "types/MovementControllerAI.h"
 #include "placeholder_slots.h"
 #include "types/ICheckEndReachedFunctorMapper.h"
@@ -236,8 +237,6 @@ extern "C" void EmptyDtor(char* a);  // 141218890
 extern "C" int* MovementCorrection_assign(int* dst, int* src);  // 141218990
 extern "C" bool sub_141234bd0(void* a1, IMovementSelectIdle* a2, void* a3, void* a4, void* a5);
 struct MemoryManager;
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathIdleData_ctor(char* self);  // 1411d26a0
 extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** slot, volatile long* newObj);  // 1411d28e0
 extern "C" char* IdleResultMovementData_assign(char* dst, char* src);  // 1411d2950
@@ -262,8 +261,6 @@ extern "C" char DAT_14331c458[];
 extern "C" char DAT_1420ced88[];
 extern "C" char DAT_1420d3e40[];
 extern "C" char DAT_1420d3e58[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 // its init state (2 = ready)
 namespace {
 struct LockGuard {
@@ -543,9 +540,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
                     ZeroInit_0x78(idleResult);
                     ok = sub_141234bd0(stateInterface, selectIdle, &*(char**)&follower->movementState, idleRequest, idleResult) != 0;
                     if (ok) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        char* p = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xf8, 0, false);  // src: GUESS (medium) new object
+                        char* p = (char*)MemoryManager::Instance().Allocate(0xf8, 0, false);  // src: GUESS (medium) new object
                         if (p)
                             p = PathIdleData_ctor(p);
                         BSTSmartPointer_PathIdleData_assign((volatile long**)&(*(char**)&follower->state), (volatile long*)p);

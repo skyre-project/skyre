@@ -316,10 +316,7 @@ extern "C" long long sub_1409be250(SkyrimScript__ObjectBindPolicy* a, unsigned b
 extern "C" long long sub_1409be660(SkyrimScript__ObjectBindPolicy* a, unsigned b, BSMemStorage* c);
 extern "C" long long sub_1409beb10(SkyrimScript__ObjectBindPolicy* a, unsigned b, BSMemStorage* c);
 extern "C" long long sub_1409beea0(SkyrimScript__ObjectBindPolicy* a, unsigned b, BSMemStorage* c);
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long SkyrimScript_ObjectBindPolicy_ClearAttachedTable(void* p);  // 1409bffc0
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bca24[];
 #pragma pack(push, 1)
 namespace {
@@ -601,8 +598,7 @@ struct ScriptObject {  // BSTSmartPointer<BSScript::Object>
     __forceinline ~ScriptObject() {
         if (!object || BSScript_Object_DecRef((char*)object)) return;
         BSScript_Object_Dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 
@@ -1112,9 +1108,7 @@ long long SkyrimScript__ObjectBindPolicy::DispatchEvent(long long eventId /* src
     guard.f4c = 0;
     guard.f50 = g_ObjectBindPolicy_DispatchEvent_data;
     // once-guard: initialise the manager lookup on first use
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    guard.f58 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    guard.f58 = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
     guard.f60 = 0;
     unsigned int argCount = 0;  // src: GUESS (low) written by the first dispatch, passed on to the second
     unsigned long long outValue;  // src: GUESS (low) out-parameter of the first dispatch

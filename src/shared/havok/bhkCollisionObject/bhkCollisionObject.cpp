@@ -206,7 +206,6 @@ struct Node1402fa190 {
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" void hkpPrismaticConstraintData_setInBodySpace(void* cinfoData, const __m128* pivotA, const __m128* pivotB, const __m128* axisA, const __m128* axisB, const __m128* perpA, const __m128* perpB);  // 140b4fba0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
 extern "C" void bhkRigidBody_AddActConToWorld(void* self, void* a2);  // 141059330
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
@@ -234,8 +233,6 @@ extern "C" float DAT_14209e198;
 extern "C" float DAT_14209e1b0;
 extern "C" volatile long DAT_143337a68;
 extern "C" volatile long DAT_143337a80;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 
 struct HkPrismaticConstraintCinfo {
@@ -277,9 +274,7 @@ struct BhkConstraintBase {
 
 struct BhkPrismaticConstraint : BhkConstraintBase {
     static __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static __forceinline void operator delete(void*, size_t) noexcept {}
 
@@ -881,9 +876,7 @@ void* bhkCollisionObject::Create() {
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     int* slot = (int*)((char*)((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
     TagScope tag(slot, 0x45);  // src: GUESS (medium) -- scoped tag restored on return
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkCollisionObject* obj = (bhkCollisionObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28u, 0, 0);  // src: GUESS (medium)
+    bhkCollisionObject* obj = (bhkCollisionObject*)MemoryManager::Instance().Allocate(0x28u, 0, 0);  // src: GUESS (medium)
     bhkCollisionObject* result = obj;  // src: GUESS (medium)
     if (obj) {
         obj->Construct_14106add0();

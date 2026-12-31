@@ -60,11 +60,8 @@ extern "C" void BSPlatform_BSUserContentCollection_ctor(char* self, char* src); 
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char DAT_141b58020[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418ffee8[];
 
 namespace {
@@ -93,9 +90,7 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
     if (request->name)
         str = (char*)request->name;
     // One-time init guard for the allocator.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405f9920_mem* mem = (Struct_1405f9920_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1e0, 0, 0);  // src: GUESS (medium)
+    Struct_1405f9920_mem* mem = (Struct_1405f9920_mem*)MemoryManager::Instance().Allocate(0x1e0, 0, 0);  // src: GUESS (medium)
     Struct_1405f9920_mem* obj;  // src: GUESS (medium)
     if (mem) {
         mem->useCount = 1;

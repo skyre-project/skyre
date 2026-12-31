@@ -141,8 +141,6 @@ extern "C" void NiTMapBase_RemoveAll_d6f00(void** self);  // 1401d6f00
 extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void NiTMapBase_DFALL_TESForm_ptr64_bool_RemoveAll(void** self);  // 1401de690
 extern "C" char DAT_1417f8c28[];
 extern "C" char DAT_1417f8be8[];
@@ -217,9 +215,7 @@ NiTMap* NiTMap::DeletingDtor_BSPointerHandle(unsigned int flags /* src: GUESS (h
 void* NiTMap::NewItem_TESObjectREFR_UInt() {
     SKD_FN(1401d6ab0);
     Struct_1401d6ab0_alloc* alloc;  // src: GUESS (medium) 0x10-byte block from the MemoryManager
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    alloc = (Struct_1401d6ab0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
+    alloc = (Struct_1401d6ab0_alloc*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (low)
     if (alloc)
         alloc->unk08 = 0;  // clear the dword at +8 of the new block
     return alloc;  // src: GUESS (low)
@@ -249,9 +245,7 @@ void* NiTMap::DeletingDtor_TESForm(unsigned int flags /* src: GUESS (medium) */)
 void* NiTMap::NewItem_TESForm_Bool() {
     SKD_FN(1401de620);
     // Init state 2 means the MemoryManager singleton is already constructed.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    return MemoryManager::Instance().Allocate(0x18, 0, 0);
 }
 
 // sub_140216160  name: NiTMap::~NiTMap  // src: GUESS (confidence: high) (resets vtable, runs base dtor chain, frees bucket buffer, conditionally deletes self 0x20 bytes)
@@ -290,14 +284,11 @@ NiTMap* NiTMap::DeletingDtor_NiTexture(unsigned int freeFlag /* src: GUESS (medi
 }
 
 // sub_1402165b0  name: NiTMap<NiTexture *,bool>::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<NiTexture *,bool> >,NiTexture *,bool>; the LE vtables of the classes with this slot have it there)
-// sub_1402165b0: lazy-init MemoryManager singleton, then allocate 0x18 bytes (align 0, unaligned).
 void* NiTMap::NewItem_NiTexture_Bool() {
     SKD_FN(1402165b0);
     // Init-once guard: state 2 means the MemoryManager singleton is already constructed.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate 0x18 bytes, align 0, unaligned.
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    return MemoryManager::Instance().Allocate(0x18, 0, false);
 }
 
 // sub_1402d34f0  name: NiTMap::~NiTMap  // src: GUESS (confidence: high) (resets vtable pointers, calls teardown, conditionally frees 0x20-byte object scalar deleting dtor)
@@ -388,9 +379,7 @@ void* NiTMap::NewItem_TESForm() {
 // sub_1402d4900: lazy-init MM singleton, allocate 0x18 bytes, zero dword at +8 if non-null.
 void* NiTMap::NewItem_TESObjectREFR_NiNode() {
     SKD_FN(1402d4900);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1402d4900_block* block = (Struct_1402d4900_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) (0x18-byte allocation from MM)
+    Struct_1402d4900_block* block = (Struct_1402d4900_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (0x18-byte allocation from MM)
     if (block)
         block->unk08 = 0;  // clear the dword at +8 of the new block
     return block;  // src: GUESS (low)
@@ -401,9 +390,7 @@ void* NiTMap::NewItem_TESObjectREFR_NiNode() {
 void* NiTMap::NewItem_TESObjectREFR_BSMultiBoundNode() {
     SKD_FN(1402d4960);
     // Run the one-time MM init unless the once-flag already reads 2.
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_1402d4960_block* block = (Struct_1402d4960_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) (0x18-byte allocation)
+    Struct_1402d4960_block* block = (Struct_1402d4960_block*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (0x18-byte allocation)
     if (block) {
         // Clear the two fields of the new block before it is handed out.
         block->unk08 = 0;
@@ -434,10 +421,8 @@ NiTMap* NiTMap::DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flag /* sr
 void* NiTMap::NewItem_TESObjectREFR_TESObjectREFR() {
     SKD_FN(1402fa450);
     // Run the MemoryManager one-time init unless the once-flag already reads 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: allocate a 16-byte block, unaligned.
-    Struct_1402fa450_block* block = (Struct_1402fa450_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    Struct_1402fa450_block* block = (Struct_1402fa450_block*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
     if (block)
         block->unk08 = 0;
     return block;  // src: GUESS (low)
@@ -489,21 +474,16 @@ NiTMap* NiTMap::DeletingDtor_NiAVObject_Bool(unsigned int flags /* src: GUESS (m
 // sub_14038c700: if once != 2, run MM lazy init; then return MM alloc(16, 0, false).
 void* NiTMap::NewItem_UChar() {
     SKD_FN(14038c700);
-    // Lazy-init the memory manager until the init flag reads 2 (MemoryManager::GetThreadScrapHeap).
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocate 16 bytes from the memory manager, no alignment requirement.
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    return MemoryManager::Instance().Allocate(0x10, 0, false);
 }
 
 // sub_14038c740  name: NiTMap<NiAVObject *,bool>::NewItem  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of NiTMapBase<DFALL<NiTMapItem<NiAVObject *,bool> >,NiAVObject *,bool>; the LE vtables of the classes with this slot have it there)
 // sub_14038c740: ensure DAT_14369ac98 is initialised (once == 2), then allocate 0x18 bytes from DAT_14369a810.
 void* NiTMap::NewItem_NiAVObject_Bool() {
     SKD_FN(14038c740);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap: 0x18-byte allocation, default alignment
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    return MemoryManager::Instance().Allocate(0x18, 0, 0);
 }
 
 // sub_140636ab0  name: NiTMap<ENUM_FORM_ID,BSSimpleList<SavedFormData *> *>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID,BSSimpleList<SavedFormData *> *> >,ENUM_FORM_ID,BSSimpleList<SavedFormData *> *>; 2 of 2 other sourced functions in this slot have the name)
@@ -524,13 +504,10 @@ NiTMap* NiTMap::DeletingDtor_ENUM_FORM_ID(unsigned int flags /* src: GUESS (medi
 }
 
 // sub_140636cb0  name: NiTMap<ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64>::NewItem  // src: FO4_PDB (NiTMap<ENUM_FORM_ID,BSSimpleList<SavedFormData * __ptr64> * __ptr64>::NewItem, vtable sim 1.00)
-// sub_140636cb0: lazy-init MemoryManager singleton guard, then allocate 0x18 bytes (tail call).
 void* NiTMap::NewItem_ENUM_FORM_ID() {
     SKD_FN(140636cb0);
     // Guard value 2 means the MemoryManager singleton is already initialised.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    return MemoryManager::Instance().Allocate(0x18, 0, false);
 }
 
 // sub_1407693c0  name: NiTMap<unsigned int,unsigned char>::`scalar deleting destructor'  // src: LE_MAP (??_G?$NiTMap@IE@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$NiTMap@IE)
@@ -558,10 +535,8 @@ NiTMap* NiTMap::DeletingDtor_UInt(unsigned int deleteFlags /* src: GUESS (medium
 void* NiTMap::NewItem_UInt() {
     SKD_FN(14076b100);
     // Init-once guard: state 2 means the MM singleton is already initialised.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocation through MemoryManager::GetThreadScrapHeap (sub_140cde250), 16 bytes, default alignment.
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    return MemoryManager::Instance().Allocate(0x10, 0, false);
 }
 
 namespace {
@@ -606,10 +581,8 @@ NiTMap* NiTMap::DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medi
 void* NiTMap::NewItem_unsignedlong() {
     SKD_FN(140f02ab0);
     // Run the one-time MemoryManager init unless the once-flag already reads 2.
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // sub_140cde250 is MemoryManager::GetThreadScrapHeap; allocate 0x18 bytes, unaligned.
-    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    return MemoryManager::Instance().Allocate(0x18, 0, false);
 }
 
 // sub_140636a60  name: NiTMap::~NiTMap  // src: GUESS (confidence: high) (sets the vtable, clears the buckets and gives the table back to the NiAllocator)

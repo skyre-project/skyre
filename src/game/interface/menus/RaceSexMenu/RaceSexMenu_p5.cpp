@@ -48,8 +48,6 @@ extern "C" char DAT_14197ed90[];
 extern "C" unsigned long long DAT_143230778;
 extern "C" char* DAT_1420af260;
 extern "C" int DAT_1433363c4;
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418f02e0[];
 extern "C" char DAT_1432584f8[];
 extern "C" unsigned char DAT_143258470;
@@ -115,12 +113,8 @@ RaceSexMenu* RaceSexMenu::Construct() {
     } while (curChar);
     this->hasCustomName = diff != 0;
     *(float*)&this->unk194 = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_CleanPools((char*)&MemoryManager_Instance_cbuffer);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_CompactCompactingStore((char*)&MemoryManager_Instance_cbuffer);
+    MemoryManager_CleanPools((char*)&MemoryManager::Instance());
+    MemoryManager_CompactCompactingStore((char*)&MemoryManager::Instance());
     return this;  // src: GUESS (low)
 }
 
@@ -142,12 +136,8 @@ void RaceSexMenu::Construct_140967b40() {
         (*(void (**)(void*, int))((char*)this->camera.__vftable + 8))(&this->camera, 0);
         RaceSexMenu_ReleasePreloadedAssets();
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_CompactCompactingStore((char*)&MemoryManager_Instance_cbuffer);
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MemoryManager_CleanPools((char*)&MemoryManager_Instance_cbuffer);
+        MemoryManager_CompactCompactingStore((char*)&MemoryManager::Instance());
+        MemoryManager_CleanPools((char*)&MemoryManager::Instance());
         g_RaceSexMenu_flag_2 = 0;
         if (this->unk170.data) {
             BSTArrayHeapAllocator_Deallocate((void**)&this->unk170);

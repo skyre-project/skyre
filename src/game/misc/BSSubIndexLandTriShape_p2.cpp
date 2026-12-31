@@ -9,9 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 // sub_140ff5f20  name: BSSubIndexLandTriShape::CopyTo  // src: GUESS (confidence: medium) (calls base copy, frees destination's old segments, reallocates a 0x14-stride array and copies from s)
 void BSSubIndexLandTriShape::CopyTo(BSSubIndexLandTriShape* other /* src: GUESS (low) */, NiCloningProcess* cloneArgs /* src: GUESS (low) */) {
@@ -19,8 +16,7 @@ void BSSubIndexLandTriShape::CopyTo(BSSubIndexLandTriShape* other /* src: GUESS 
     this->CopyMembers(other, cloneArgs);
     SegmentData* oldSegments = other->segmentData;  // src: GUESS (medium)
     if (oldSegments) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldSegments, false);
+        MemoryManager::Instance().Deallocate(oldSegments, false);
     }
     if (this->segmentData) {
         other->numSegments = this->numSegments;
@@ -28,8 +24,7 @@ void BSSubIndexLandTriShape::CopyTo(BSSubIndexLandTriShape* other /* src: GUESS 
         unsigned long long cnt = this->numSegments;  // src: GUESS (medium)
         u64 allocSize = 0x14ULL * cnt;  // src: GUESS (medium)
         if (cnt > 0x0CCCCCCCULL) allocSize = 0xFFFFFFFFFFFFFFFFULL;
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        other->segmentData = (SegmentData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);
+        other->segmentData = (SegmentData*)MemoryManager::Instance().Allocate(allocSize, 0, false);
         other->unkSegCount = this->unkSegCount;
         for (unsigned i = 0; i < this->numSegments; ++i) {  // src: GUESS (high)
             unsigned long long off = 0x14ULL * i;  // src: GUESS (high)

@@ -33,10 +33,7 @@ struct ArrData {
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_143337a70[];
 
@@ -53,9 +50,7 @@ extern "C" void sub_14107b450(char* ctx /* src: GUESS (low) */, bhkRigidBody* ri
         attachTarget = (NiNode*)node->sceneObject;
     if (attachTarget && !node->AsBhkBlendCollisionObject()) {
         _InterlockedIncrement((volatile long*)&rigidBody->_refCount);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bhkBlendCollisionObject* newNode = (bhkBlendCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+        bhkBlendCollisionObject* newNode = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
         if (newNode)
             newNode = newNode->Construct_14108cd60(attachTarget);
         newNode->heirGain = 1.0f;

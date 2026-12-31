@@ -35,8 +35,6 @@ static_assert(sizeof(Struct_1401c6630_self) == 0x28, "Struct_1401c6630_self layo
 }
 struct MemoryManager;
 extern "C" void BSTScatterTableKernel_NoOpFunctor_c8160(void* entry, void* data);  // 1401c8160
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401c6630(Struct_1401c6630_self* self /* src: GUESS (medium) */) {
     try {
@@ -56,10 +54,8 @@ extern "C" void sub_1401c6630(Struct_1401c6630_self* self /* src: GUESS (medium)
                 entries = (Struct_1401c6630_entries*)self->entries;
             }
             // One-time init of the game allocator (MemoryManager::OneTimeInit) before first use.
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate(buffer, aligned = false)
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(entries, false);
+            MemoryManager::Instance().Deallocate(entries, false);
             *(long long*)&self->count = 0;
             self->entries = 0;
             self->unk0C = 0;

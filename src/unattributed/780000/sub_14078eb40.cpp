@@ -7,10 +7,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long* sub_14078eb40(void** objSlot /* src: GUESS (medium) */) {
     unsigned savedTag = tls_memContext;  // src: GUESS (high) saved TLS tag, restored on exit
@@ -18,9 +15,7 @@ extern "C" unsigned long long* sub_14078eb40(void** objSlot /* src: GUESS (mediu
     void* old = *objSlot;  // src: GUESS (high) previous object in the slot
     if (old)
         operator_delete_sized(old, 0x128);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    unsigned long long* obj = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium) new object
+    unsigned long long* obj = (unsigned long long*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium) new object
     if (obj) {
         for (int i = 0; i < 28; i++)  // src: GUESS (high) loop counter over the zeroed qwords
             obj[i] = 0;

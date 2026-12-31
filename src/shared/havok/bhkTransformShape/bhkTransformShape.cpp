@@ -277,14 +277,11 @@ extern "C" char DAT_141826ec8[];
 extern "C" char DAT_141827e28[];
 extern "C" char DAT_141827fe0[];
 extern "C" char DAT_141828f00[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
 extern "C" int DAT_143337978;
 extern "C" float DAT_141b5be28;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
@@ -313,9 +310,7 @@ struct BhkTransformShape {
     unsigned int pad24;
 
     static void* operator new(size_t sz) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     static void operator delete(void*, size_t) noexcept {}
 
@@ -332,7 +327,6 @@ struct BhkTransformShape {
 }
 typedef uint64_t u64;
 extern "C" unsigned DAT_14369a278;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name) throw(...);  // 140cdd7e0
 extern "C" void sub_1410b4230(bhkRefObject* self, char* obj);
 namespace {
 struct TagScope_1410b3c60 {
@@ -486,9 +480,7 @@ void bhkTransformShape::LinkObject(BSStream* key /* src: GUESS (low) */) {
     if (!sphere) {
         pr.v7 = 0;
         pr.v8 = kFloat_1_copy10;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        bhkSphereShape* alloc = (bhkSphereShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+        bhkSphereShape* alloc = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
         sphere = alloc;
         if (alloc) {
             alloc->bhkRefObject::Construct();
@@ -626,9 +618,7 @@ long long bhkTransformShape::GetOrCreateSerializable(bool* outWasNull /* src: GU
     u64 existing = (u64)this->serializable;  // src: GUESS (high) current serializable slot
     *outWasNull = (existing == 0);
     if (!existing) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) memory heap from manager
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) memory heap from manager
         Struct_1410b4230* block = (Struct_1410b4230*)heap->Allocate(0x50, 0x10);  // src: GUESS (medium) 0x50-byte allocation
         if (block) {
             block->unk00 = 0;
@@ -664,9 +654,7 @@ void bhkTransformShape::ReleaseSerializable(char release /* src: GUESS (medium) 
     if (release) {
         bhkSerializable* block = this->serializable;  // src: GUESS (medium)
         if (block) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((u64)block);
+            MemoryManager::Instance().GetThreadScrapHeap(nullptr)->Deallocate((u64)block);
             this->serializable = nullptr;
         }
     }
@@ -835,9 +823,7 @@ bhkTransformShape* bhkTransformShape::DeletingDtor(unsigned int flags /* src: GU
 void** bhkTransformShape::Create_1410b4330() {
     SKD_FN(1410b4330);
     TagScope_1410b4330 g((int*)(((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768));  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkTransformShape* obj = (bhkTransformShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    bhkTransformShape* obj = (bhkTransformShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     void** result;  // src: GUESS (high)
     if (obj) {
         obj->Construct();

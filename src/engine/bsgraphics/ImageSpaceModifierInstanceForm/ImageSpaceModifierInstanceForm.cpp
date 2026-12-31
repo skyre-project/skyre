@@ -51,9 +51,6 @@ extern "C" long _tls_index;
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiObject;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" TES* DAT_1432303b8;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* DAT_1431a57c8;
@@ -94,8 +91,7 @@ struct TagScope {
 }
 namespace {
 __forceinline void* mmAlloc(unsigned long long sz) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, 0);
+    return MemoryManager::Instance().Allocate(sz, 0, 0);
 }
 }
 namespace {
@@ -265,9 +261,7 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
 
     ImageSpaceModifierInstanceForm* result = 0;  // src: GUESS (high)
     if (self != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ImageSpaceModifierInstanceForm* rawMem = (ImageSpaceModifierInstanceForm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (high)
+        ImageSpaceModifierInstanceForm* rawMem = (ImageSpaceModifierInstanceForm*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (high)
         if (rawMem == nullptr)
             result = 0;
         else
@@ -283,9 +277,7 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
                 _InterlockedExchangeAdd((long*)&result->_refCount, 1);
                 listSlot->item = (long long)result;
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                 if (newNode == 0) {
                     listSlot->next = 0;
                 } else {
@@ -477,9 +469,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::CreateInstance(c
     }
     if (!found)
         return nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ImageSpaceModifierInstanceForm* mem = (ImageSpaceModifierInstanceForm*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) (raw allocation)
+    ImageSpaceModifierInstanceForm* mem = (ImageSpaceModifierInstanceForm*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) (raw allocation)
     ImageSpaceModifierInstanceForm* inst = mem;  // src: GUESS (medium)
     if (!mem)
         return nullptr;

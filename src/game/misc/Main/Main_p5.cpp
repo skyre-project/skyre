@@ -26,7 +26,6 @@ extern "C" void sub_140666010();
 extern "C" void UIMessageQueue_CaptureSharedState(NiCamera* self);  // 140935fb0
 extern "C" unsigned char MenuControls_IsScreenshotQueued(char* a);  // 14095f740
 extern "C" unsigned char MenuControls_IsMultiScreenshotQueued(char* a);  // 14095f760
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_SetKeepPages(char* a);  // 140cdfe00
 extern "C" void ScrapHeap_ClearKeepPages(char* a);  // 140cdfe10
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -85,8 +84,6 @@ extern "C" unsigned int DAT_1433364c8;
 extern "C" ImageSpaceManager* DAT_1433d40a0;
 extern "C" unsigned char DAT_1434364c8;
 extern "C" unsigned char DAT_1434364c9;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
@@ -170,8 +167,7 @@ __forceinline void SkipWorldStages() {
 __forceinline char* PlayersModel() { return (char*)((TESObjectREFR*)g_pPlayer)->Get3D2(); }
 
 __forceinline char* ScrapHeapOfThread() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return (char*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    return (char*)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
 }
 __forceinline void RenderWorld(Main* self) {
     if (!PlayersModel()) return SkipWorldStages();

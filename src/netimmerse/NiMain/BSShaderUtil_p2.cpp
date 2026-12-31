@@ -158,16 +158,12 @@ unsigned long long BSShaderUtil::SetEditorAlphaTestRef(NiObject* self_141515430,
 char** BSShaderUtil::InitSDM() {
     SKD_FN(141514b00);
     TagScope_141514b00 tagScope((int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium) RAII guard that sets tag 0x1A and restores it on return
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Opaque_141514b00_convertedAlloc* convertedAlloc = (Opaque_141514b00_convertedAlloc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) raw allocation for the texture object
+    Opaque_141514b00_convertedAlloc* convertedAlloc = (Opaque_141514b00_convertedAlloc*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) raw allocation for the texture object
     char** convertedTexture = nullptr;  // src: GUESS (medium) ConvertedTexture result
     if (convertedAlloc)
         convertedTexture = (char**)BSFixedString_ctor_b0f90(convertedAlloc, str_ConvertedTexture);
     BSShaderUtil_pConvertedTextureName = convertedTexture;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    char** bgTexture = (char**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) raw allocation for the background texture
+    char** bgTexture = (char**)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) raw allocation for the background texture
     Opaque_141514b00_bgResult* bgResult = nullptr;  // src: GUESS (medium) BackgroundConvertedTexture result
     if (bgTexture) {
         bgTexture = (char**)BSFixedString_ctor_b0f90(bgTexture, str_BackgroundConvertedTexture);  // src: GUESS (low)

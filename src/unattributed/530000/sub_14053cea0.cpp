@@ -31,8 +31,6 @@ struct Struct_14053cea0_self {
 };
 static_assert(sizeof(Struct_14053cea0_self) == 0x28, "Struct_14053cea0_self layout");
 }
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_3d500(void*, void*);  // 14053d500
 extern "C" void sub_14053cea0(Struct_14053cea0_self* self) noexcept {
     Struct_14053cea0_storage* storage = (Struct_14053cea0_storage*)self->storage;  // src: GUESS (medium) element array base, walked in place
@@ -50,8 +48,7 @@ extern "C" void sub_14053cea0(Struct_14053cea0_self* self) noexcept {
             } while (remaining != 0);
             storage = (Struct_14053cea0_storage*)self->storage;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(storage, 0);
+        MemoryManager::Instance().Deallocate(storage, 0);
         *(long long*)&self->capacity = zero_value;
         self->storage = zero_value;
         self->good = zero_value;

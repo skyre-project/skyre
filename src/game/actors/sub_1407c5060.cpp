@@ -22,8 +22,6 @@ static_assert(sizeof(Struct_1407c5060_record) == 0x50, "Struct_1407c5060_record 
 }
 
 extern "C" int DAT_14369a278;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143250828;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];

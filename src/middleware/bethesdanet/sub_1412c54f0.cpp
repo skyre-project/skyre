@@ -17,7 +17,6 @@ static_assert(sizeof(Struct_1412c54f0_a1) == 0x10, "Struct_1412c54f0_a1 layout")
 
 struct ObjA4;
 
-extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void BSPlatform_BNet_FillContentUpdate(char* content, char* update);  // 141260240
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -31,8 +30,6 @@ extern "C" void* bnet_Mods_StartUpdateContentRequest(void* a1, unsigned long lon
 
 extern "C" void* vtbl_141adfcd8[];
 extern "C" void* vtbl_141ae0390[];
-extern "C" char DAT_14369a810[];
-extern "C" int DAT_14369ac98;
 
 struct ObjA4 {
     void** vptr;
@@ -132,9 +129,7 @@ extern "C" long long sub_1412c54f0(Struct_1412c54f0_a1* owner /* src: GUESS (med
 
         res = req.handle;
         if (res != -1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            void* mem = MemoryManager::Instance().Allocate(0x88, 0, false);
             void** node = nullptr;
             if (mem)
                 node = BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &req, (void**)src);

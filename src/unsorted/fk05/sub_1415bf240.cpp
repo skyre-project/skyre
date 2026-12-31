@@ -1,5 +1,6 @@
 // name: CopyEntryArrayToBSTArray  // src: GUESS (confidence: medium) (loops over a1+0xE0 entries count at 0xF0, appends each deep copy into BSTArray a2 via ReserveSlot, r)
 // sub_1415bf240: copies array of 0x28-byte BSString-pair entries from a1+0xE0 into BSTArray at a2
+#include "types/MemoryManager.h"
 #include "types/NamedObjectRecord.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -8,20 +9,15 @@
 
 namespace {
 struct BSStr;
-struct MemoryManager;
 struct IAllocatorFunctor;
 }
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" char DAT_141b58020[];
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -39,9 +35,7 @@ struct BSStr {
 
     __forceinline ~BSStr() {
         if (data) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, data, false);
+            MemoryManager::Instance().Deallocate(data, false);
         }
     }
 };

@@ -188,8 +188,6 @@ extern "C" unsigned int DAT_1420d2520;
 extern "C" void* DAT_1420d2528;
 extern "C" void* DAT_1420d2538;
 extern "C" int DAT_143338a70;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
@@ -265,9 +263,7 @@ struct LiquidAction : BaseAction {
                             found->next->prev = found->prev;
                             found->prev = nullptr;
                             found->next = nullptr;
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(found, false);
+                            MemoryManager::Instance().Deallocate(found, false);
                             head = list->head;
                         }
                         if (!head || head->next == head) {
@@ -315,9 +311,7 @@ struct LiquidAction : BaseAction {
                                     ListNode* nextNode;
                                     do {
                                         nextNode = node->next;
-                                        if (MemoryManager_Instance_uiinitFence != 2)
-                                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+                                        MemoryManager::Instance().Deallocate(node, false);
                                         node = nextNode;
                                         h = list->head;
                                     } while (nextNode != h);
@@ -326,9 +320,7 @@ struct LiquidAction : BaseAction {
                                 list->head->next = list->head;
                                 ListNode* delHead = list->head;
                                 if (delHead) {
-                                    if (MemoryManager_Instance_uiinitFence != 2)
-                                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                    MemoryManager_Instance_cbuffer.Deallocate(delHead, false);
+                                    MemoryManager::Instance().Deallocate(delHead, false);
                                     list->head = nullptr;
                                 }
                             }
@@ -367,7 +359,6 @@ static __forceinline bool AtZero(const float* point /* src: GUESS (medium) */) {
     return NiPoint3_ZERO[0] == point[0] && NiPoint3_ZERO[1] == point[1] && NiPoint3_ZERO[2] == point[2];
 }
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkUnaryAction_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141090d30
@@ -381,7 +372,6 @@ struct TagScope {
 };
 }
 typedef uint64_t u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);  // 141090fa0
 namespace {
 struct TagScope_1410be9e0 {
@@ -399,9 +389,7 @@ struct Block20 {
     uint32_t f1c;
 
     static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);
         return heap->Allocate(sz, 0x10);
     }
     static void operator delete(void*, size_t) noexcept {}
@@ -664,9 +652,7 @@ void* bhkLiquidAction::Clone(void* data /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // per-thread tag slot, scoped below (src: GUESS (low))
     TagScope guard(tagSlot, 0x31);  // src: GUESS (low)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkLiquidAction* mem = (bhkLiquidAction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // raw allocation, 0x58 bytes (src: GUESS (low))
+    bhkLiquidAction* mem = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // raw allocation, 0x58 bytes (src: GUESS (low))
     bhkLiquidAction* result;  // src: GUESS (medium)
     if (mem)
         result = mem->Construct();  // src: GUESS (low)
@@ -718,9 +704,7 @@ void bhkLiquidAction::KillCinfo(bool doFree /* src: GUESS (high) */) {
     if (doFree) {
         void* serializable = this->serializable;
         if (serializable) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)serializable);
+            MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)serializable);
             this->serializable = nullptr;
         }
     }
@@ -812,8 +796,7 @@ unsigned long long* bhkLiquidAction::SetTargetObject(unsigned long long key /* s
         }
     }
 miss:
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    alloc = (u64*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8, 0, 0);
+    alloc = (u64*)MemoryManager::Instance().Allocate(8, 0, 0);
     bucket = (QW**)alloc;
     hashOut = alloc;
     if (alloc) (*alloc) = 0;
@@ -823,8 +806,7 @@ miss:
     if (!bucket) return ret;
 l14:
     if (*bucket) goto l20;
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    ret = (QW*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    ret = (QW*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     *bucket = ret;
     if (ret) {
         *ret = (QW)ret;
@@ -833,8 +815,7 @@ l14:
     }
     if (!*bucket) return ret;
 l20:
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    ret = (QW*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+    ret = (QW*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (low)
     if (ret) {
         ret[2] = (QW)this;
         ret[1] = (QW)*bucket;
@@ -851,9 +832,7 @@ l20:
 bhkLiquidAction* bhkLiquidAction::Create_1410be870() {
     SKD_FN(1410be870);
     TagScope_1410be870 tag((int*)((char*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)] + 0x768));  // src: GUESS (medium) RAII guard for the TLS tag
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkLiquidAction* block = (bhkLiquidAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58ULL, 0, false);  // src: GUESS (medium) 0x58-byte allocation
+    bhkLiquidAction* block = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58ULL, 0, false);  // src: GUESS (medium) 0x58-byte allocation
     if (block)
         block = block->Construct();  // src: GUESS (low)
     return block;  // src: GUESS (low)
@@ -867,10 +846,7 @@ bhkLiquidAction* bhkLiquidAction::Create_1410bee10() {
     // Per-thread block; the 0x768 slot is tagged for the duration of the allocation.
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_1410bee10 tagScope((unsigned*)&base->memContext);  // src: GUESS (medium)
-    // One-time init of the MM singleton, guarded by the DAT_14369ac98 state word.
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkLiquidAction* allocation = (bhkLiquidAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+    bhkLiquidAction* allocation = (bhkLiquidAction*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
     if (allocation)
         allocation = allocation->Construct();  // src: GUESS (low)
     return allocation;  // src: GUESS (low)

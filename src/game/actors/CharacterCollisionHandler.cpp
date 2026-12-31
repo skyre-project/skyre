@@ -47,11 +47,8 @@ struct Struct_1407931d0_v8 {
 static_assert(sizeof(Struct_1407931d0_v8) == 0x10, "Struct_1407931d0_v8 layout");
 }
 extern "C" char* MovementMessageActorCollision_ctor(char* a, char* b);  // 1407a6ad0
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);  // 1410668a0
 extern "C" char DAT_143350a40[];
-extern "C" int DAT_14369ac98;
-extern "C" MemoryManager DAT_14369a810;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_14192e428[];
 extern "C" void* DAT_143230a18;
@@ -131,9 +128,7 @@ void CharacterCollisionHandler::ProcessCollisionPair(bhkCharacterController* arF
                 if (resultRef) {
                     handlerObj = (char*)((IMovementControllerRegisterInterface*)resultRef)->GetInterface_3(IMovementMessageInterface_TypeString);
                     if (handlerObj) {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        allocated = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+                        allocated = (char*)MemoryManager::Instance().Allocate(0x18, 0, 0);
                         postedMsgPtr = allocated;
                         if (allocated) {
                             unsigned* firstActorHandle = ((Actor*)firstActor)->GetActorHandle(&actorHandleOut);

@@ -38,8 +38,6 @@ static_assert(sizeof(Struct_1409b0600_self) == 0x28, "Struct_1409b0600_self layo
 // sub_1409b0600: walk 0x18-byte element array, run callback, release refcounted entries, optionally clear table under global lock.
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1409b0600(Struct_1409b0600_self* self /* src: GUESS (medium) */, long long (*callback)(void*, void*) /* src: GUESS (medium) */, bool clearTable /* src: GUESS (medium) */) {
     long long result = 0;
@@ -68,9 +66,7 @@ extern "C" long long sub_1409b0600(Struct_1409b0600_self* self /* src: GUESS (me
         if (clearTable) {
             // clear the table under the global lock (MemoryManager::Deallocate)
             Struct_1409b0600_base* base = (Struct_1409b0600_base*)self->entries;  // src: GUESS (medium) table base to free
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(base, false);
+            MemoryManager::Instance().Deallocate(base, false);
             self->capacity = 0;
             remaining = 0;
             self->entries = 0;

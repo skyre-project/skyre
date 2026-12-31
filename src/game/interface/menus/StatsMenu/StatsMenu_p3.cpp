@@ -60,8 +60,6 @@ extern "C" char* DAT_143230778;
 extern "C" unsigned char DAT_143258650;
 extern "C" float DAT_141b5bf14;
 extern "C" char* DAT_1420aebb8;
-extern "C" MemoryManager DAT_14369a810;
-extern "C" int DAT_14369ac98;
 namespace {
 struct GFxVal {
     void* iface;
@@ -150,9 +148,7 @@ __forceinline void pushStr(Args<8>& a, const char* s) {
 }
 
 inline void freeData(char* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 inline const char* fullName(char* form) {
