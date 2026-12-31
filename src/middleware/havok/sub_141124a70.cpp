@@ -1,163 +1,226 @@
 // name: hkpRayCastQueryJobQueueUtils::finishRayCastQueryJob  // src: GUESS (confidence: medium) (by the job kind counts down its shared counter and tells the waiter, or passes the next part on; stored beside popRayCastQueryJob)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_141124a70: switch on record kind at [a3]; refcount release and record copy/init into a4.
-#include "types/Struct_141124a70.h"
+// After a ray cast job is done: counts down the jobs still open and tells the waiter when none is left. The job that prepares
+// the building of a kd-tree is followed by the job that builds it, the one that sorts rays into bundles by the job that casts them.
+#include <stddef.h>
+#include "types/hkJobQueue__JobQueueEntryInput.h"
+
+struct hkKdTree;
+struct hkKdTreeNode;
+struct hkKdTreeProjectedEntry;
+struct hkpBroadPhase;
+struct hkpCollidable;
+struct hkpProcessCollisionInput;
+struct hkpWorldRayCastOutput;
+struct hkVector4;
 
 namespace {
-// Struct_141124a70_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141124a70_a4 {
-    int unk00;  // 00
-    unsigned char _pad_4[0xC];
-    unsigned short jobType;               // 10  src: GUESS (low)
-    unsigned char unk12;                // 12
-    unsigned char _pad_13[0x1];
-    unsigned short jobSize;               // 14  src: GUESS (low)
-    short unk16;                        // 16
-    unsigned char _pad_18[0x8];
-    long long unk20;                    // 20
-    long long rcHandle;                    // 28  src: GUESS (low)
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
-    long long unk58;                    // 58
-    long long unk60;                    // 60
-    long long unk68;                    // 68
-    int unk70;                          // 70
-    int unk74;                          // 74
-    int unk78;                          // 78
-    unsigned char _pad_7C[0x4];
+struct Place {  // where to build a job
+    void* memory;
 };
-static_assert(sizeof(Struct_141124a70_a4) == 0x80, "Struct_141124a70_a4 layout");
 }
+inline void* operator new(size_t, Place place) noexcept {
+    return place.memory;
+}
+inline void operator delete(void*, Place) noexcept {}
 
 namespace {
-// Struct_141124a70_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141124a70_v10 {
-    unsigned short jobType;               // 00  src: GUESS (low)
-    unsigned char unk02;                // 02
-    unsigned char _pad_3[0x1];
-    unsigned short jobSize;               // 04  src: GUESS (low)
-    short unk06;                        // 06
-    unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    void* pendingJobCount;                        // 18  src: GUESS (low)
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    int batchSize;                          // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-    long long unk38;                    // 38
-    int commandCount;                          // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    long long unk48;                    // 48
-    int unk50;                          // 50
-    unsigned char _pad_54[0x4];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
-    long long unk68;                    // 68
-    long long unk70;                    // 70
-};
-static_assert(sizeof(Struct_141124a70_v10) == 0x78, "Struct_141124a70_v10 layout");
-}
-extern "C" void hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(Struct_141124a70* obj, void* rc);  // 141124cc0
+struct SemaphoreBusyWait;
+struct AabbTree;
+struct AabbTree16;
+struct WorldRayCastCommand;
+struct WorldRayCastBundleCommand;
 
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, Struct_141124a70* data /* src: GUESS (medium) */, Struct_141124a70_a4* jobIn /* src: GUESS (medium) */) {
-    int* unk18 = (int*)data->openJobCount;
-    switch ((unsigned char)data->unk00) {
-    case 0:
-    case 1:
-    case 4:
-        if (--*unk18 == 0)
-            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
-        return 1;
-    case 2:
-        hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
-        return 1;
-    case 3:
-        if (data->unk60 < 8)
-            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
-        return 1;
-    case 5:
-        if (unk18)
-            --*unk18;
-        if (!*(int*)&data->unk88) {
-            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
-            return 1;
+enum { kJobTypeRayCastQuery = 3, kSpuEnabled = 1, kSpuDisabled = 2 };  // src: HAVOK_SDK (hkJobType, hkJobSpuType)
+
+enum JobSubType {  // src: HAVOK_SDK (hkpRayCastQueryJob::JobSubType)
+    kShapeRayCast = 0,
+    kWorldRayCast = 1,
+    kKdTreeBuildFast = 2,
+    kKdTreeBuildDistributed = 3,
+    kKdTreeBuildDistributedSub = 4,
+    kKdTreeBuildSetup = 5,
+    kKdTreeBuildCoordinator = 6,
+    kWorldRayCastWithAutoBundle = 7,
+};
+
+struct JobHeader {
+    int openJobs;                              // 00  src: HAVOK_SDK
+};
+
+struct RayCastQueryJob : hkJob {  // hkpRayCastQueryJob
+    SemaphoreBusyWait* semaphore;              // 10  src: HAVOK_SDK
+    JobHeader* sharedJobHeader;                // 18  src: HAVOK_SDK
+    unsigned* jobDoneFlag;                     // 20  src: HAVOK_SDK
+    const hkpProcessCollisionInput* collisionInput;// 28  src: HAVOK_SDK
+
+    RayCastQueryJob(JobSubType subType, unsigned short jobSize) {
+        *(unsigned short*)&jobSubType = (unsigned short)(subType | kJobTypeRayCastQuery << 8);  // the two kinds in one store
+        jobSpuType = kSpuDisabled;
+        size = jobSize;
+        threadAffinity = -1;
+        semaphore = nullptr;
+        jobDoneFlag = nullptr;
+    }
+};
+static_assert(sizeof(RayCastQueryJob) == 0x30, "RayCastQueryJob layout");
+
+struct WorldRayCastJob : RayCastQueryJob {  // hkpWorldRayCastJob
+    int numCommandsPerTask;                    // 30  src: HAVOK_SDK
+    const WorldRayCastCommand* commands;       // 38  src: HAVOK_SDK
+    int numCommands;                           // 40  src: HAVOK_SDK
+    const WorldRayCastBundleCommand* bundleCommands;// 48  src: HAVOK_SDK
+    int numBundleCommands;                     // 50  src: HAVOK_SDK
+    const hkpBroadPhase* broadphase;           // 58  src: HAVOK_SDK
+    const AabbTree* aabbTree;                  // 60  src: HAVOK_SDK
+    const AabbTree16* aabbTree16;              // 68  src: HAVOK_SDK
+    const hkKdTree* kdTree;                    // 70  src: HAVOK_SDK
+    unsigned char _pad_78[0x8];
+
+    WorldRayCastJob(const hkpProcessCollisionInput* input, JobHeader* header, const WorldRayCastCommand* commandArray, int commandCount,
+                    const hkpBroadPhase* broadPhase, SemaphoreBusyWait* waiter, int commandsPerTask)
+        : RayCastQueryJob(kWorldRayCast, sizeof(WorldRayCastJob)) {
+        jobSpuType = kSpuEnabled;
+        collisionInput = input;
+        sharedJobHeader = header;
+        numCommandsPerTask = commandsPerTask;
+        semaphore = waiter;
+        commands = commandArray;
+        numCommands = commandCount;
+        broadphase = broadPhase;
+        sharedJobHeader->openJobs = numCommands == 0 ? 1 : (numCommands - 1) / commandsPerTask + 1;
+        aabbTree = nullptr;
+        aabbTree16 = nullptr;
+        kdTree = nullptr;
+        bundleCommands = nullptr;
+        numBundleCommands = 0;
+    }
+};
+static_assert(sizeof(WorldRayCastJob) == 0x80, "WorldRayCastJob layout");
+
+struct KdTreeBuildDistributedJob : RayCastQueryJob {  // hkpKdTreeBuildDistributedJob
+    hkKdTreeProjectedEntry* primitivesIn;      // 30  src: HAVOK_SDK
+    hkKdTreeProjectedEntry* primitivesOut;     // 38  src: HAVOK_SDK
+    hkKdTreeNode* treeOut;                     // 40  src: HAVOK_SDK
+    hkKdTreeProjectedEntry* projectedEntriesOut;// 48  src: HAVOK_SDK
+    int* branchDepthsOut;                      // 50  src: HAVOK_SDK
+    int* subJobSizes;                          // 58  src: HAVOK_SDK
+    int numPrimitives;                         // 60  src: HAVOK_SDK
+    int nodeArraySize;                         // 64  src: HAVOK_SDK
+    int numAvailableEmptyNodes;                // 68  src: HAVOK_SDK
+    unsigned char _pad_6C[0x4];
+
+    explicit KdTreeBuildDistributedJob(JobHeader* header) : RayCastQueryJob(kKdTreeBuildDistributed, sizeof(KdTreeBuildDistributedJob)) {
+        jobSpuType = kSpuEnabled;
+        branchDepthsOut = nullptr;
+        sharedJobHeader = header;
+    }
+};
+static_assert(sizeof(KdTreeBuildDistributedJob) == 0x70, "KdTreeBuildDistributedJob layout");
+
+struct KdTreeBuildSetupJob : KdTreeBuildDistributedJob {  // hkpKdTreeBuildSetupJob
+    const hkpCollidable* const* collidables;   // 70  src: HAVOK_SDK
+    hkKdTreeProjectedEntry* entriesOut;        // 78  src: HAVOK_SDK
+    int startIndex;                            // 80  src: HAVOK_SDK
+    int endIndex;                              // 84  src: HAVOK_SDK
+    int spawnBuildDistributedJob;              // 88  src: HAVOK_SDK
+    unsigned char _pad_8C[0x4];
+};
+static_assert(sizeof(KdTreeBuildSetupJob) == 0x90, "KdTreeBuildSetupJob layout");
+
+struct WorldRayCastWithAutoBundleJob : RayCastQueryJob {  // hkpWorldRayCastWithAutoBundleJob
+    int* rayIndices;                           // 30  src: HAVOK_SDK
+    int octantIndex;                           // 38  src: HAVOK_SDK
+    int numIndices;                            // 3C  src: HAVOK_SDK
+    const hkVector4* rayFrom;                  // 40  src: HAVOK_SDK
+    const hkVector4* rayTo;                    // 48  src: HAVOK_SDK
+    int numRays;                               // 50  src: HAVOK_SDK
+    float angleVariance;                       // 54  src: HAVOK_SDK
+    float distanceVariance2;                   // 58  src: HAVOK_SDK
+    hkpWorldRayCastOutput* resultBuffer;       // 60  src: HAVOK_SDK
+    WorldRayCastCommand* singleCommands;       // 68  src: HAVOK_SDK
+    int numSingleCommands;                     // 70  src: HAVOK_SDK
+    WorldRayCastBundleCommand* bundledCommands;// 78  src: HAVOK_SDK
+    int numBundledCommands;                    // 80  src: HAVOK_SDK
+    const hkpProcessCollisionInput* castCollisionInput;// 88  src: HAVOK_SDK
+    JobHeader* castJobHeader;                  // 90  src: HAVOK_SDK
+    SemaphoreBusyWait* castSemaphore;          // 98  src: HAVOK_SDK
+    const hkpBroadPhase* broadPhase;           // A0  src: HAVOK_SDK
+    const AabbTree* aabbTree;                  // A8  src: HAVOK_SDK
+    const AabbTree16* aabbTree16;              // B0  src: HAVOK_SDK
+    const hkKdTree* kdTree;                    // B8  src: HAVOK_SDK
+};
+static_assert(sizeof(WorldRayCastWithAutoBundleJob) == 0xC0, "WorldRayCastWithAutoBundleJob layout");
+
+enum JobCreationStatus { kJobCreated = 0, kNoJobCreated = 1 };  // src: HAVOK_SDK (hkJobQueue::JobCreationStatus)
+enum JobPriority { kLowPriority = 0, kHighPriority = 1 };  // src: HAVOK_SDK (hkJobQueue::JobPriority)
+}  // namespace
+
+extern "C" void hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(const RayCastQueryJob* job, void*);  // 141124cc0
+
+extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, const RayCastQueryJob* job /* src: HAVOK_SDK */, hkJobQueue__JobQueueEntryInput* newJob /* src: HAVOK_SDK */) {
+    JobHeader* header = job->sharedJobHeader;  // src: GUESS (high)
+    switch (job->jobSubType) {
+    case kShapeRayCast:
+    case kWorldRayCast:
+    case kKdTreeBuildDistributedSub:
+        if (--header->openJobs == 0)
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(job, header);
+        return kNoJobCreated;
+    case kKdTreeBuildFast:
+        hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(job, header);
+        return kNoJobCreated;
+    case kKdTreeBuildDistributed:
+        // so few primitives make no further jobs
+        if (((const KdTreeBuildDistributedJob*)job)->numPrimitives < 8)
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(job, header);
+        return kNoJobCreated;
+    case kKdTreeBuildSetup: {
+        const KdTreeBuildSetupJob* setup = (const KdTreeBuildSetupJob*)job;  // src: GUESS (high)
+        if (header)
+            --header->openJobs;
+        if (!setup->spawnBuildDistributedJob) {
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(job, header);
+            return kNoJobCreated;
         }
-        if (*unk18)
-            return 1;
-        if ((&jobIn->jobType)) {
-            long long rcHandle = (long long)data->openJobCount;
-            jobIn->jobType = 0x303;
-            jobIn->unk12 = 2;
-            jobIn->jobSize = 0x70;
-            jobIn->unk16 = -1;
-            jobIn->unk20 = 0;
-            jobIn->unk30 = 0;
-            jobIn->unk12 = 1;
-            jobIn->unk60 = 0;
-            jobIn->rcHandle = rcHandle;
-        }
-        jobIn->unk00 = 0;
-        jobIn->rcHandle = (long long)data->openJobCount;
-        jobIn->unk38 = data->unk28;
-        jobIn->unk20 = data->unk10;
-        jobIn->unk40 = data->unk30;
-        jobIn->unk48 = data->unk38;
-        jobIn->unk70 = data->unk60;
-        jobIn->unk50 = data->unk40;
-        jobIn->unk58 = data->unk48;
-        jobIn->unk60 = data->unk50;
-        jobIn->unk74 = data->unk64;
-        jobIn->unk68 = data->unk58;
-        jobIn->unk78 = *(int*)&data->unk68;
-        return 0;
-    case 6:
-        if (*unk18 == 0)
-            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
-        return 1;
-    case 7: {
-        Struct_141124a70_v10* unk10 = (Struct_141124a70_v10*)(&jobIn->jobType);
-        if (unk10) {
-            long long unk98 = data->unk98;
-            long long unkA0 = data->unkA0;
-            long long unk68 = data->unk68;
-            long long unk88 = data->unk88;
-            int unk70 = data->unk70;
-            int* unk90 = (int*)data->unk90;
-            unk10->jobType = 0x301;
-            unk10->unk02 = 2;
-            unk10->jobSize = 0x80;
-            unk10->unk06 = -1;
-            unk10->unk20 = 0;
-            unk10->unk02 = 1;
-            unk10->unk28 = unk88;
-            unk10->pendingJobCount = unk90;
-            unk10->batchSize = 0x40;
-            unk10->unk10 = unk98;
-            unk10->unk38 = unk68;
-            unk10->commandCount = unk70;
-            unk10->unk58 = unkA0;
-            int numCommands = unk70 ? (unk70 - 1) / 0x40 + 1 : 1;
-            *unk90 = numCommands;
-            unk10->unk60 = 0;
-            unk10->unk68 = 0;
-            unk10->unk70 = 0;
-            unk10->unk48 = 0;
-            unk10->unk50 = 0;
-        }
-        unk10->unk60 = data->unkA8;
-        unk10->unk68 = data->unkB0;
-        unk10->unk70 = data->unkB8;
-        unk10->unk48 = data->unk78;
-        unk10->unk50 = data->unk80;
-        jobIn->unk00 = 1;
-        jobIn->unk12 = 1;
-        return 0;
+        if (header->openJobs)
+            return kNoJobCreated;
+        KdTreeBuildDistributedJob& build = (KdTreeBuildDistributedJob&)newJob->job;  // src: GUESS (high)
+        new (Place{&build}) KdTreeBuildDistributedJob(setup->sharedJobHeader);
+        newJob->jobPriority = kLowPriority;
+        build.sharedJobHeader = setup->sharedJobHeader;
+        build.collisionInput = setup->collisionInput;
+        build.semaphore = setup->semaphore;
+        build.primitivesIn = setup->primitivesIn;
+        build.primitivesOut = setup->primitivesOut;
+        build.numPrimitives = setup->numPrimitives;
+        build.treeOut = setup->treeOut;
+        build.projectedEntriesOut = setup->projectedEntriesOut;
+        build.branchDepthsOut = setup->branchDepthsOut;
+        build.nodeArraySize = setup->nodeArraySize;
+        build.subJobSizes = setup->subJobSizes;
+        build.numAvailableEmptyNodes = setup->numAvailableEmptyNodes;
+        return kJobCreated;
+    }
+    case kKdTreeBuildCoordinator:
+        if (header->openJobs == 0)
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(job, header);
+        return kNoJobCreated;
+    case kWorldRayCastWithAutoBundle: {
+        const WorldRayCastWithAutoBundleJob* bundler = (const WorldRayCastWithAutoBundleJob*)job;  // src: GUESS (high)
+        WorldRayCastJob& cast = (WorldRayCastJob&)newJob->job;  // src: GUESS (high)
+        new (Place{&cast}) WorldRayCastJob(bundler->castCollisionInput, bundler->castJobHeader, bundler->singleCommands,
+                                           bundler->numSingleCommands, bundler->broadPhase, bundler->castSemaphore, 64);
+        cast.aabbTree = bundler->aabbTree;
+        cast.aabbTree16 = bundler->aabbTree16;
+        cast.kdTree = bundler->kdTree;
+        cast.bundleCommands = bundler->bundledCommands;
+        cast.numBundleCommands = bundler->numBundledCommands;
+        newJob->jobPriority = kHighPriority;
+        newJob->job.jobSpuType = kSpuEnabled;
+        return kJobCreated;
     }
     default:
-        return 1;
+        return kNoJobCreated;
     }
 }

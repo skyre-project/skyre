@@ -1,130 +1,134 @@
 // name: scePad_StoreInputState  // src: GUESS (confidence: low) (finds the controller's record and puts a new input state into its ring of states)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// Finds slot for id a1 in the 0x23B8-stride table, fills an 0x88-byte record from a2, advances its ring index.
-#include "types/Struct_140ea4c40.h"
-#include "types/Struct_140ea3ae0.h"
-#include <string.h>
+// Finds the connected pad with this handle and adds a new input report to its ring of samples.
+#include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-#include "array_element.h"
+#include "sce_pad_status.h"
 
 namespace {
-// Struct_140ea3ae0_cursor_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ea3ae0_cursor_h {
-    unsigned char _pad_0[0x150];
-    unsigned char samples[0x8];  // 150  src: GUESS (medium)
+constexpr int kNumPads = 4;
+constexpr int kNumSamples = 64;
+constexpr int kMaxTouches = 9;
+
+struct InputData {  // what pad::ReadInputReport (140ea9830) makes of a report
+    unsigned long long time;           // 00  src: GUESS (high) (microseconds)
+    unsigned char counter;             // 08  src: GUESS (medium) (as in 140ea9830)
+    unsigned char battery;             // 09  src: GUESS (medium) (as in 140ea9830)
+    unsigned char _pad_A[2];
+    unsigned buttons;                  // 0C  src: GUESS (medium) (as in 140ea9830)
+    unsigned char leftX;               // 10  src: GUESS (medium) (as in 140ea9830)
+    unsigned char leftY;               // 11  src: GUESS (medium) (as in 140ea9830)
+    unsigned char rightX;              // 12  src: GUESS (medium) (as in 140ea9830)
+    unsigned char rightY;              // 13  src: GUESS (medium) (as in 140ea9830)
+    unsigned char l2;                  // 14  src: GUESS (medium) (as in 140ea9830)
+    unsigned char r2;                  // 15  src: GUESS (medium) (as in 140ea9830)
+    unsigned short deviceTime;         // 16  src: GUESS (medium) (the clock of the pad)
+    unsigned char unk18;               // 18
+    unsigned char unk19;               // 19
+    unsigned short angularSpeed[3];    // 1A  src: GUESS (medium) (as in 140ea9830)
+    unsigned short acceleration[3];    // 20  src: GUESS (medium) (as in 140ea9830)
+    unsigned char unk26;               // 26
+    signed char touchIds[2];           // 27  src: GUESS (high) (negative: no finger there)
+    struct Position {
+        unsigned short x, y;
+    } touchPositions[2];               // 2A  src: GUESS (high)
 };
-}
+static_assert(offsetof(InputData, buttons) == 0x0C && offsetof(InputData, touchPositions) == 0x2A, "InputData layout");
 
-namespace {
-// Struct_140ea3ae0_v6_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ea3ae0_v6_h {
-    unsigned char _pad_0[0x1E];
-    unsigned char touchY[0x8];  // 1E  src: GUESS (medium)
+struct Sample {
+    unsigned long long time;           // 00  src: GUESS (high)
+    unsigned char _pad_8[4];
+    unsigned buttons;                  // 0C  src: GUESS (medium)
+    unsigned char leftX;               // 10  src: GUESS (medium)
+    unsigned char leftY;               // 11  src: GUESS (medium)
+    unsigned char rightX;              // 12  src: GUESS (medium)
+    unsigned char rightY;              // 13  src: GUESS (medium)
+    unsigned char l2;                  // 14  src: GUESS (medium)
+    unsigned char r2;                  // 15  src: GUESS (medium)
+    unsigned char counter;             // 16  src: GUESS (medium)
+    unsigned char unk17;               // 17
+    unsigned char unk18;               // 18
+    unsigned char touchCount;          // 19  src: GUESS (high)
+    struct Touch {
+        unsigned char id;              // 00
+        unsigned short x, y;           // 02
+    } touches[kMaxTouches];            // 1A  src: GUESS (medium) (at most two are used; the number is that of the free room)
+    unsigned short deviceTime;         // 50  src: GUESS (medium) (written by 140ea4c40, as the next ones)
+    float angularSpeed[3];             // 54  src: GUESS (medium)
+    float acceleration[3];             // 60  src: GUESS (medium)
+    unsigned char unk6C;               // 6C
+    float orientation[4];              // 70  src: GUESS (medium)
+    unsigned char battery;             // 80  src: GUESS (medium)
 };
-}
+static_assert(offsetof(Sample, touches) == 0x1A && offsetof(Sample, deviceTime) == 0x50 && offsetof(Sample, battery) == 0x80, "Sample layout");
+static_assert(sizeof(Sample) == 0x88, "Sample layout");
 
-namespace {
-// Struct_140ea3ae0_cursor_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ea3ae0_cursor_el {
-    unsigned char sample[0x88];  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140ea3ae0_v6: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ea3ae0_v6 {
-    unsigned char _pad_0[0x1C];
-    unsigned short touchX;  // 1C  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140ea3ae0_v6_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ea3ae0_v6_el {
-    unsigned short touchY;               // 00  src: GUESS (low)
-    unsigned char _pad_2[0x4];          // 02
-};
-}
-
-namespace {
-// Struct_140ea3ae0_v5: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140ea3ae0_v5 {
-    unsigned char _pad_0[0x8];
-    int handle;  // 08  src: GUESS (medium)
+struct Pad {
+    bool isUsed;                       // 0000  src: GUESS (high)
+    int user;                          // 0004  src: GUESS (medium) (as in 140ea3cb0)
+    int handle;                        // 0008  src: GUESS (high)
     unsigned char _pad_C[0x12C];
-    int sampleCount;                         // 138  src: GUESS (medium)
-    int oldestIndex;                         // 13C  src: GUESS (low)
-    int writeIndex;                         // 140  src: GUESS (medium)
-    unsigned char _pad_144[0x4];
-    char* dataOut;  // 148  src: GUESS (low)
-    unsigned char _pad_150[0x2268];
+    int sampleCount;                   // 0138  src: GUESS (high)
+    int oldestSample;                  // 013C  src: GUESS (medium)
+    int nextSample;                    // 0140  src: GUESS (high)
+    Sample* latestSample;              // 0148  src: GUESS (high)
+    Sample samples[kNumSamples];       // 0150  src: GUESS (high)
+    unsigned char _pad_2350[0x50];
+    bool isSoundOn;                    // 23A0  src: GUESS (low) (as in 140ea3cb0)
+    unsigned long long soundOnSince;   // 23A8  src: GUESS (low) (as in 140ea3cb0)
+    unsigned char _pad_23B0[8];
 };
-static_assert(sizeof(Struct_140ea3ae0_v5) == 0x23B8, "Struct_140ea3ae0_v5 layout");
-}
+static_assert(offsetof(Pad, samples) == 0x150 && sizeof(Pad) == 0x23B8, "Pad layout");
+}  // namespace
 
-extern "C" void libpadGiantUnlock();  // 140ea4a30
-extern "C" int libpadGiantLock();  // 140ea4a00
-extern "C" void sub_140ea4c40(void*, Struct_140ea3ae0*, Struct_140ea4c40*);
-extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
-extern "C" char DAT_143276910[];
-extern "C" char DAT_14327f7f0[];
+extern "C" Pad DAT_143276910[kNumPads];
+extern "C" void sub_140ea4c40(Pad* pad, Sample* sample, const InputData* data);  // the movement and the orientation
+extern "C" void* crt_memset(void* memory, int value, size_t size);  // 1415a97f8
 
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140ea3ae0(int handle /* src: GUESS (medium) */, Struct_140ea4c40* padData /* src: GUESS (medium) */) {
-    int r = libpadGiantLock();
-    if (r != 0) return r;
-    Struct_140ea3ae0_v5* cursor = (Struct_140ea3ae0_v5*)g_scePad_StoreInputState_data;
-    while (!*(char*)cursor || cursor->handle != handle) {
-        ++cursor;
-        if ((char*)cursor >= g_scePad_CreateHandle_flag) {
-            libpadGiantUnlock();
-            return 0;
+extern "C" void sub_140ea3ae0(int handle, const InputData* data) {
+    if (libpadGiantLock() != 0)
+        return;
+    for (int i = 0; i < kNumPads; ++i) {
+        Pad* const pad = &g_scePad_StoreInputState_data[i];
+        if (!pad->isUsed || pad->handle != handle)
+            continue;
+
+        Sample* sample = &pad->samples[pad->nextSample];
+        crt_memset(sample, 0, sizeof(Sample));
+        sample->time = data->time;
+        sample->buttons = data->buttons;
+        sample->leftX = data->leftX;
+        sample->leftY = data->leftY;
+        sample->rightX = data->rightX;
+        sample->rightY = data->rightY;
+        sample->l2 = data->l2;
+        sample->r2 = data->r2;
+        sample->counter = data->counter;
+        sample->battery = data->battery;
+        sample->unk17 = data->unk26;
+
+        int touchCount = 0;
+        for (int finger = 0; finger < 2; ++finger) {
+            if (data->touchIds[finger] >= 0) {
+                sample->touches[touchCount].id = data->touchIds[finger] & 0x7F;
+                sample->touches[touchCount].x = data->touchPositions[finger].x;
+                sample->touches[touchCount].y = data->touchPositions[finger].y;
+                ++touchCount;
+            }
         }
+        sample->unk18 = 0;
+        sample->touchCount = touchCount;
+        sub_140ea4c40(pad, sample, data);
+
+        if (pad->sampleCount < kNumSamples) {
+            pad->nextSample = (pad->nextSample + 1) % kNumSamples;
+            ++pad->sampleCount;
+        } else {
+            pad->nextSample = (pad->nextSample + 1) % kNumSamples;
+            pad->oldestSample = pad->nextSample;
+        }
+        pad->latestSample = sample;
+        break;
     }
-    Struct_140ea3ae0* dataOut = (Struct_140ea3ae0*)ARRAY_ELEMENT(Struct_140ea3ae0_cursor_el, ((Struct_140ea3ae0_cursor_h*)cursor)->samples, cursor->writeIndex);
-    crt_memset(dataOut, 0, 0x88);
-    int unk19 = 0;
-    dataOut->unk00 = padData->unk00;
-    dataOut->unk0C = padData->unk0C;
-    dataOut->unk10 = padData->unk10;
-    dataOut->unk11 = padData->unk11;
-    dataOut->unk12 = padData->unk12;
-    dataOut->unk13 = padData->unk13;
-    dataOut->unk14 = padData->unk14;
-    dataOut->unk15 = padData->unk15;
-    dataOut->unk16 = padData->unk08;
-    dataOut->unk80 = padData->unk09;
-    dataOut->unk17 = padData->unk26;
-    signed char unk27 = padData->unk27;
-    if (unk27 >= 0) {
-        unk19 = 1;
-        dataOut->unk1A = unk27 & 0x7F;
-        dataOut->unk1C = padData->unk2A;
-        dataOut->unk1E = padData->unk2C;
-    }
-    signed char unk28 = padData->unk28;
-    if (unk28 >= 0) {
-        long long touchId = unk19;
-        unk19 = unk19 + 1;
-        long long touchOffset = 6 * touchId;
-        ((char*)dataOut)[touchOffset + 0x1A] = unk28 & 0x7F;
-        *(uint16_t*)&((Struct_140ea3ae0_v6*)((char*)dataOut + touchOffset))->touchX = padData->unk2E;
-        *(uint16_t*)&((Struct_140ea3ae0_v6_el*)((Struct_140ea3ae0_v6_h*)dataOut)->touchY)[touchId].touchY = padData->unk30;
-    }
-    dataOut->unk18 = 0;
-    dataOut->unk19 = unk19;
-    sub_140ea4c40(cursor, dataOut, padData);
-    int nextWriteIndex = cursor->writeIndex + 1;
-    if (cursor->sampleCount >= 0x40) {
-        int unk140 = nextWriteIndex % 0x40;
-        cursor->writeIndex = unk140;
-        cursor->oldestIndex = unk140;
-    } else {
-        cursor->writeIndex = nextWriteIndex % 0x40;
-        ++cursor->sampleCount;
-    }
-    cursor->dataOut = (char*)dataOut;
     libpadGiantUnlock();
-    return 0;
 }

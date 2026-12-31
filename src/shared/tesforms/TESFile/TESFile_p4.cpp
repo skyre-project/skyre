@@ -28,6 +28,7 @@
 #include "global_names.h"  // global names
 #include "types/NiFile.h"
 #include "types/TESDataHandler.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_1401cf2e0_body: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -581,71 +582,51 @@ __forceinline void SwapBlock(RawBlock& b) {
 
 }
 namespace {
-// Struct_14028dff0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14028dff0_unk00 {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned char unk18;                // 18
-    unsigned char _pad_19[0x3];
+// The data of a bow or crossbow, allocated only when it differs from the default values.
+struct WeaponRangedData {
+    float sightFOV;  // 00  src: COMMONLIB (TESObjectWEAP::RangedData::sightFOV)
+    float unk04;  // 04
+    float firingRumbleLeftMotorStrength;  // 08  src: COMMONLIB (TESObjectWEAP::RangedData::firingRumbleLeftMotorStrength)
+    float firingRumbleRightMotorStrength;  // 0C  src: COMMONLIB (TESObjectWEAP::RangedData::firingRumbleRightMotorStrength)
+    float firingRumbleDuration;  // 10  src: COMMONLIB (TESObjectWEAP::RangedData::firingRumbleDuration)
+    float unk14;  // 14  (rumblePattern, an enum, in CommonLib; compared as a float here)
+    unsigned char numProjectiles;  // 18  src: COMMONLIB (TESObjectWEAP::RangedData::numProjectiles)
 };
-static_assert(sizeof(Struct_14028dff0_unk00) == 0x1C, "Struct_14028dff0_unk00 layout");
-}
-namespace {
-// Struct_14028dff0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14028dff0_rec {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x10];
-    float unk1C;  // 1C
-    unsigned char _pad_20[0x14];
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned short unk40;               // 40
-    unsigned char _pad_42[0x2];
-    unsigned int unk44;                 // 44
-    float unk48;                        // 48
-    unsigned char _pad_4C[0x4];
-    float unk50;                        // 50
-    float unk54;                        // 54
-    float unk58;                        // 58
-    unsigned int unk5C;                 // 5C
-    float unk60;                        // 60
-    unsigned char _pad_64[0xC];
-    unsigned int unk70;  // 70
-    unsigned char _pad_74[0xC];
-    unsigned int unk80;  // 80
+static_assert(sizeof(WeaponRangedData) == 0x1C, "WeaponRangedData layout");
+
+// The DNAM record of a weapon as it is stored in the file; the names are those of the TESObjectWEAP__Data members they go to.
+struct WeaponRecordData {
+    unsigned char animationType;  // 00  src: COMMONLIB (TESObjectWEAP::Data::animationType)
+    float speed;  // 04  src: COMMONLIB (TESObjectWEAP::Data::speed)
+    float reach;  // 08  src: COMMONLIB (TESObjectWEAP::Data::reach)
+    unsigned char flags;  // 0C  src: COMMONLIB (TESObjectWEAP::Data::flags)
+    unsigned int unk10[3];  // 10
+    float sightFOV;  // 1C  src: COMMONLIB (TESObjectWEAP::RangedData::sightFOV)
+    unsigned char unk20;  // 20
+    unsigned int unk24[3];  // 24
+    unsigned char baseVATSToHitChance;  // 30  src: COMMONLIB (TESObjectWEAP::Data::baseVATSToHitChance)
+    unsigned char attackAnimation;  // 31  src: COMMONLIB (TESObjectWEAP::Data::attackAnimation)
+    unsigned char numProjectiles;  // 32  src: COMMONLIB (TESObjectWEAP::RangedData::numProjectiles)
+    unsigned char embeddedWeaponAV;  // 33  src: COMMONLIB (TESObjectWEAP::Data::embeddedWeaponAV)
+    float minRange;  // 34  src: COMMONLIB (TESObjectWEAP::Data::minRange)
+    float maxRange;  // 38  src: COMMONLIB (TESObjectWEAP::Data::maxRange)
+    unsigned int hitBehavior;  // 3C  src: COMMONLIB (TESObjectWEAP::Data::hitBehavior)
+    unsigned short flags2;  // 40  src: COMMONLIB (TESObjectWEAP::Data::flags2)
+    float animationAttackMult;  // 44  src: COMMONLIB (TESObjectWEAP::Data::animationAttackMult)
+    float unk48;  // 48
+    unsigned int unk4C;  // 4C
+    float firingRumbleLeftMotorStrength;  // 50  src: COMMONLIB (TESObjectWEAP::RangedData::firingRumbleLeftMotorStrength)
+    float firingRumbleRightMotorStrength;  // 54  src: COMMONLIB (TESObjectWEAP::RangedData::firingRumbleRightMotorStrength)
+    float firingRumbleDuration;  // 58  src: COMMONLIB (TESObjectWEAP::RangedData::firingRumbleDuration)
+    float damageToWeaponMult;  // 5C  src: GUESS (medium) (goes to TESObjectWEAP__Data::damageToWeaponMult)
+    float unk60;  // 60
+    unsigned int unk64[3];  // 64
+    unsigned int skill;  // 70  src: COMMONLIB (TESObjectWEAP::Data::skill)
+    unsigned int unk74[3];  // 74
+    unsigned int resistance;  // 80  src: COMMONLIB (TESObjectWEAP::Data::resistance)
+    unsigned int unk84[3];  // 84
 };
-static_assert(sizeof(Struct_14028dff0_rec) == 0x84, "Struct_14028dff0_rec layout");
-}
-namespace {
-// Struct_14028dff0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14028dff0_out {
-    long long subData;                    // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned short unk30;               // 30
-    unsigned char unk32;                // 32
-    unsigned char unk33;                // 33
-    unsigned char unk34;                // 34
-    unsigned char unk35;                // 35
-    unsigned char unk36;                // 36
-    unsigned char unk37;                // 37
-};
-static_assert(sizeof(Struct_14028dff0_out) == 0x38, "Struct_14028dff0_out layout");
+static_assert(sizeof(WeaponRecordData) == 0x90, "WeaponRecordData layout");
 }
 namespace {
 struct TagScope_14028dff0 {
@@ -658,15 +639,6 @@ struct TagScope_14028dff0 {
     }
 };
 
-struct PackedParams {
-    float f0;
-    float f1;
-    float f2;
-    float f3;
-    float f4;
-    float f5;
-    uint8_t b6;
-};
 }
 namespace {
 __forceinline void swap_rec(char* rec /* src: GUESS (high) */) {
@@ -2196,85 +2168,79 @@ void TESFile::LoadDNAMData(void* out__p, void* rawIn__p) {
 }
 
 // sub_14028dff0  name: TESFile::ReadDNAM  // src: GUESS (confidence: medium) (called from TESObjectWEAP::Load, reads a 0x90-byte record via TESFile::ReadData, unpacks weapon stat)
-// sub_14028dff0: unpacks 0x90-byte record into destination structure and calls sub_140288df0
+// sub_14028dff0: takes the 0x90-byte weapon record of an older file version from the file (or from srcBuf) and fills the data of the weapon with it
 void TESFile::ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */) {
     SKD_FN(14028dff0);
-    Struct_14028dff0_out* out /* src: GUESS (medium) */ = (Struct_14028dff0_out*)out__p;
-    uint8_t recordBuf[0x90];  // src: GUESS (medium)
-    Struct_14028dff0_rec* rec = (Struct_14028dff0_rec*)srcBuf;  // src: GUESS (medium)
+    clib::TESObjectWEAP__Data* out /* src: GUESS (medium) */ = (clib::TESObjectWEAP__Data*)out__p;
+    WeaponRecordData recordBuf;  // src: GUESS (medium)
+    WeaponRecordData* rec = (WeaponRecordData*)srcBuf;  // src: GUESS (medium)
     if (!srcBuf) {
-        memset(recordBuf, 0, sizeof(recordBuf));
+        memset(&recordBuf, 0, sizeof(recordBuf));
         // Big-endian files need the record swapped; small chunks are swapped before the read too.
-        if (*(uint8_t*)&this->isBigEndian && this->actualChunkSize < 0x90u) {
-            OBJ_WEAP_Endian(recordBuf);
+        if (*(uint8_t*)&this->isBigEndian && this->actualChunkSize < sizeof(recordBuf)) {
+            OBJ_WEAP_Endian(&recordBuf);
         }
-        this->ReadData(recordBuf, 0x90u);
+        this->ReadData(&recordBuf, sizeof(recordBuf));
         if (*(uint8_t*)&this->isBigEndian) {
-            OBJ_WEAP_Endian(recordBuf);
+            OBJ_WEAP_Endian(&recordBuf);
         }
-        rec = (Struct_14028dff0_rec*)recordBuf;
+        rec = &recordBuf;
     }
 
-    uint32_t* subData = (uint32_t*)out->subData;  // src: GUESS (medium)
-    if (!subData) {
-        if (g_TESFile_LoadDNAMData_float_4 != rec->unk1C ||
+    WeaponRangedData*& rangedData = (WeaponRangedData*&)out->rangedData;  // src: GUESS (high)
+    if (!rangedData) {
+        if (g_TESFile_LoadDNAMData_float_4 != rec->sightFOV ||
             g_TESFile_LoadDNAMData_float != rec->unk48 ||
-            g_TESObjectWEAP_Fire_float != rec->unk58 ||
-            g_TESFile_LoadDNAMData_float_2 != rec->unk50 ||
-            g_TESFile_LoadDNAMData_float_3 != rec->unk54 ||
+            g_TESObjectWEAP_Fire_float != rec->firingRumbleDuration ||
+            g_TESFile_LoadDNAMData_float_2 != rec->firingRumbleLeftMotorStrength ||
+            g_TESFile_LoadDNAMData_float_3 != rec->firingRumbleRightMotorStrength ||
             g_TESFile_LoadDNAMData_float_5 != rec->unk60 ||
-            ((uint8_t*)rec)[0x32] != g_BGSProjectile_GetPreCloneCount_flag) {
-            {
-                // Allocation is tagged with 0x65 for the duration of the call.
-                TagScope_14028dff0 scope(0x65);
-                if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-                    MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                }
-                out->subData = (long long)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);
+            rec->numProjectiles != g_BGSProjectile_GetPreCloneCount_flag) {
+            // Allocation is tagged with 0x65 for the duration of the call.
+            TagScope_14028dff0 scope(0x65);
+            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
+                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             }
-            subData = (uint32_t*)out->subData;
-            if (subData) {
-                goto fill_sub;
-            }
+            rangedData = (WeaponRangedData*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sizeof(WeaponRangedData), 0, false);
         }
-    } else {
-    fill_sub:
-        subData[0] = *(uint32_t*)&rec->unk1C;
-        ((Struct_14028dff0_unk00*)out->subData)->unk04 = *(uint32_t*)&rec->unk48;
-        ((Struct_14028dff0_unk00*)out->subData)->unk10 = *(uint32_t*)&rec->unk58;
-        ((Struct_14028dff0_unk00*)out->subData)->unk08 = *(uint32_t*)&rec->unk50;
-        ((Struct_14028dff0_unk00*)out->subData)->unk0C = *(uint32_t*)&rec->unk54;
-        ((Struct_14028dff0_unk00*)out->subData)->unk14 = *(uint32_t*)&rec->unk60;
-        ((Struct_14028dff0_unk00*)out->subData)->unk18 = ((uint8_t*)rec)[0x32];
+    }
+    if (rangedData) {
+        rangedData->sightFOV = rec->sightFOV;
+        rangedData->unk04 = rec->unk48;
+        rangedData->firingRumbleDuration = rec->firingRumbleDuration;
+        rangedData->firingRumbleLeftMotorStrength = rec->firingRumbleLeftMotorStrength;
+        rangedData->firingRumbleRightMotorStrength = rec->firingRumbleRightMotorStrength;
+        rangedData->unk14 = rec->unk60;
+        rangedData->numProjectiles = rec->numProjectiles;
     }
 
-    out->unk08 = rec->unk04;
-    out->unk0C = rec->unk08;
-    out->unk10 = rec->unk34;
-    out->unk14 = rec->unk38;
-    out->unk18 = rec->unk44;
-    out->unk1C = rec->unk5C;
-    out->unk20 = 0x3F800000;
-    out->unk24 = rec->unk3C;
-    out->unk28 = rec->unk70;
-    out->unk2C = rec->unk80;
-    out->unk30 = rec->unk40;
-    out->unk32 = ((uint8_t*)rec)[0x30];
-    out->unk33 = ((uint8_t*)rec)[0x31];
-    out->unk34 = ((uint8_t*)rec)[0x33];
-    out->unk35 = ((uint8_t*)rec)[0x00];
-    out->unk36 = ((uint8_t*)rec)[0x0C];
-    out->unk37 = ((uint8_t*)rec)[0x20];
+    out->speed = rec->speed;
+    out->reach = rec->reach;
+    out->minRange = rec->minRange;
+    out->maxRange = rec->maxRange;
+    out->animationAttackMult = rec->animationAttackMult;
+    out->damageToWeaponMult = rec->damageToWeaponMult;
+    out->staggerValue = 1.0f;
+    out->hitBehavior = rec->hitBehavior;
+    out->skill = rec->skill;
+    out->resistance = rec->resistance;
+    out->flags2 = rec->flags2;
+    out->baseVATSToHitChance = rec->baseVATSToHitChance;
+    out->attackAnimation = rec->attackAnimation;
+    out->embeddedWeaponAV = rec->embeddedWeaponAV;
+    out->animationType = rec->animationType;
+    out->flags = rec->flags;
+    out->unk37 = rec->unk20;
 
-    PackedParams params;
-    params.f0 = rec->unk1C;
-    params.f1 = rec->unk48;
-    params.f2 = rec->unk50;
-    params.f3 = rec->unk54;
-    params.f4 = rec->unk58;
-    params.f5 = rec->unk60;
-    params.b6 = ((uint8_t*)rec)[0x32];
-    OBJ_WEAP_SetupBowData((long long*)out, &params.f0);
+    WeaponRangedData bowData;  // src: GUESS (medium)
+    bowData.sightFOV = rec->sightFOV;
+    bowData.unk04 = rec->unk48;
+    bowData.firingRumbleLeftMotorStrength = rec->firingRumbleLeftMotorStrength;
+    bowData.firingRumbleRightMotorStrength = rec->firingRumbleRightMotorStrength;
+    bowData.firingRumbleDuration = rec->firingRumbleDuration;
+    bowData.unk14 = rec->unk60;
+    bowData.numProjectiles = rec->numProjectiles;
+    OBJ_WEAP_SetupBowData((long long*)out, &bowData.sightFOV);
 }
 
 // sub_140313ae0  name: TESFile::ReadEndianAware  // src: GUESS (confidence: low) (4-byte read, 16-bit swaps when isBigEndian)

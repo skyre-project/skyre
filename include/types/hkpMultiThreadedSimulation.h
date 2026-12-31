@@ -86,8 +86,9 @@ struct hkpMultiThreadedSimulation : public hkpContinuousSimulation {
     unsigned char unkE0[0x8];                 // E0
     int32_t unkE8;                            // E8
     unsigned char _pad_EC[0x30];
-    int32_t unk11C;                           // 11C
-    unsigned char _pad_120[0x8];
+    int32_t numActiveIslandsAtBeginningOfStep; // 11C  // src: GUESS (confidence: high) (stepBeginSt copies the number of active islands of the world)
+    int32_t numInactiveIslandsAtBeginningOfStep; // 120  // src: GUESS (confidence: high) (and that of the inactive islands)
+    unsigned char _pad_124[0x4];
     void* jobQueue;                           // 128  // src: GUESS (confidence: medium) (queue the jobs are added to, null means single threaded)
     unsigned char _pad_130[0x10];
     unsigned char unk140[0x8];                // 140
@@ -114,6 +115,6 @@ static_assert(offsetof(hkpMultiThreadedSimulation, unkA8) == 0xA8, "hkpMultiThre
 static_assert(offsetof(hkpMultiThreadedSimulation, unkB0) == 0xB0, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unkE0) == 0xE0, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unkE8) == 0xE8, "hkpMultiThreadedSimulation layout");
-static_assert(offsetof(hkpMultiThreadedSimulation, unk11C) == 0x11C, "hkpMultiThreadedSimulation layout");
+static_assert(offsetof(hkpMultiThreadedSimulation, numActiveIslandsAtBeginningOfStep) == 0x11C, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, jobQueue) == 0x128, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unk140) == 0x140, "hkpMultiThreadedSimulation layout");

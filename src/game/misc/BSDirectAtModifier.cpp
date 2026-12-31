@@ -7,9 +7,39 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_140adbd30.h"
 #include "global_names.h"  // global names
 #include "types/hkbCharacter.h"
+
+namespace {
+// BSDirectAtModifier with all its members; src: EXE (the class's list of members: names, types and offsets)
+struct DirectAtModifier : hkbModifier {
+    bool directAtTarget;                // 50
+    int16_t sourceBoneIndex;            // 52
+    int16_t startBoneIndex;             // 54
+    int16_t endBoneIndex;               // 56
+    float limitHeadingDegrees;          // 58
+    float limitPitchDegrees;            // 5C
+    float offsetHeadingDegrees;         // 60
+    float offsetPitchDegrees;           // 64
+    float onGain;                       // 68
+    float offGain;                      // 6C
+    __m128 targetLocation;              // 70
+    uint32_t userInfo;                  // 80
+    bool directAtCamera;                // 84
+    float directAtCameraX;              // 88
+    float directAtCameraY;              // 8C
+    float directAtCameraZ;              // 90
+    bool active;                        // 94
+    float currentHeadingOffset;         // 98
+    float currentPitchOffset;           // 9C
+    float timeStep;                     // A0
+    void* pSkeletonMemory;              // A8
+    bool hasTarget;                     // B0
+    __m128 directAtTargetLocation;      // C0
+    clib::hkArrayOf<int16_t> boneChainIndices;  // D0
+};
+static_assert(sizeof(DirectAtModifier) == 0xE0, "DirectAtModifier layout");
+}
 
 namespace {
 // Struct_140bb6830_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -97,136 +127,12 @@ extern "C" __int64 hkbContext_getWorldUpWS(__int64* self);  // 140acaea0
 extern "C" void BSDirectAtModifierUtils_modifyInternal(long long self, __int64 a2, __int64 refFrame, __int64 forwardDir, __int64 output);  // 140bbdc20
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void BSDirectAtModifier_dtor(void*, unsigned int);  // 140bb6a60
-namespace {
-// Struct_140bb66f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb66f0_self {
-    unsigned char _pad_0[0x48];
-    unsigned char enable;  // 48  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_49[0x4B];
-    unsigned char isDirectingAtTarget;  // 94  src: GUESS (low)
-    unsigned char _pad_95[0x3];
-    unsigned long long currentHeadingOffset;  // 98  src: GUESS (low) (field of BSDirectAtModifier)
-};
-static_assert(sizeof(Struct_140bb66f0_self) == 0xA0, "Struct_140bb66f0_self layout");
-}
-namespace {
-// Struct_140bb6920_mod: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bb6920_mod {
-    unsigned char _pad_0[0xC0];
-    float targetLocation;  // C0  src: GUESS (low) (field of BSDirectAtModifier)
-};
-static_assert(sizeof(Struct_140bb6920_mod) == 0xC4, "Struct_140bb6920_mod layout");
-}
-namespace {
-// Struct_140bb6920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb6920_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x40];
-    unsigned char isEnabled;  // 48  src: GUESS (medium)
-    unsigned char _pad_49[0x7];
-    unsigned char unk50;  // 50
-    unsigned char _pad_51[0x1];
-    unsigned short unk52;               // 52
-    unsigned short unk54;               // 54
-    unsigned short unk56;               // 56
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    float unk70;                        // 70
-    unsigned char _pad_74[0xC];
-    unsigned int unk80;                 // 80
-    unsigned char unk84;                // 84
-    unsigned char _pad_85[0x3];
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned int unk90;                 // 90
-    unsigned char unk94;                // 94
-    unsigned char _pad_95[0x3];
-    unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
-    unsigned int unkA0;                 // A0
-    unsigned char _pad_A4[0x4];
-    void* unkA8;                        // A8
-    unsigned char unkB0;                // B0
-    unsigned char _pad_B1[0xF];
-    float unkC0;  // C0
-    unsigned char _pad_C4[0xC];
-    void* unkD0;                        // D0
-    unsigned int unkD8;                 // D8
-    unsigned int unkDC;                 // DC
-};
-static_assert(sizeof(Struct_140bb6920_self) == 0xE0, "Struct_140bb6920_self layout");
-}
 extern "C" void* hkbNode_ctor(void** self, Struct_140adbd30* src);
 extern "C" char DAT_1419de6c8[];
-namespace {
-// Struct_140bb6a60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb6a60_base {
-    unsigned char _pad_0[0x38];
-    unsigned char name[0x98];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSDirectAtModifier)
-    void* boneChainIndicesData;                        // D0  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int boneChainIndicesSize;                 // D8  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int flags;                 // DC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bb6a60_base) == 0xE0, "Struct_140bb6a60_base layout");
-}
 struct Obj;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkStringPtr_dtor(void* self);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
-namespace {
-// Struct_140bb6570_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb6570_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_C[0x4];
-    unsigned long long variableBindingSet;           // 10  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned long long cachedBindables;           // 18  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned char areBindablesCached;                // 28  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_29[0x7];
-    unsigned long long userData;           // 30  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char name[0x8];           // 38  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned short id;               // 40  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char cloneState;                // 42  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_43[0x5];
-    unsigned char enable;  // 48  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_49[0x7];
-    unsigned char directAtTarget;  // 50  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_51[0x1];
-    unsigned short sourceBoneIndex;               // 52  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned short startBoneIndex;               // 54  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned short endBoneIndex;               // 56  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int limitHeadingDegrees;                 // 58  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char limitPitchDegrees[0x8];           // 5C  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int offsetPitchDegrees;                 // 64  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int onGain;                 // 68  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int offGain;                 // 6C  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char unk70[0x10];          // 70
-    unsigned int userInfo;                 // 80  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char directAtCamera;                // 84  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_85[0x3];
-    unsigned long long directAtCameraX;           // 88  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int directAtCameraZ;                 // 90  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char unk94;                // 94
-    unsigned char _pad_95[0x3];
-    unsigned long long currentHeadingOffset;           // 98  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int timeStep;                 // A0  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_A4[0x4];
-    unsigned long long skeletonMemory;           // A8  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char hasTarget;                // B0  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned char _pad_B1[0xF];
-    unsigned char targetLocation[0x10];          // C0  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned long long boneChainIndicesData;           // D0  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int boneChainIndicesSize;                 // D8  src: GUESS (low) (field of BSDirectAtModifier)
-    unsigned int unkDC;                 // DC
-};
-static_assert(sizeof(Struct_140bb6570_self) == 0xE0, "Struct_140bb6570_self layout");
-}
 extern "C" char* hkStringPtr_ctor_a76c0(void* a);  // 140aa76c0
 
 // sub_140bb6680  name: BSDirectAtModifier::BSDirectAtModifier  // src: LE_MAP (??0BSDirectAtModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 7.5)
@@ -329,12 +235,13 @@ BSDirectAtModifier* BSDirectAtModifier::DeletingDtor(unsigned int flagBits /* sr
 }
 
 // sub_140bb66f0  name: BSDirectAtModifier::Activate  // src: COMMONLIB (slot 0x4 of hkbModifier: virtual void Activate(const hkbContext& a_context); class BSDirectAtModifier by the exe's RTTI, vtbl_141a03eb8+0x20)
-// sub_140bb66f0: copies byte +0x48 to +0x94, zeros qword +0x98, returns 0
+// Starts from no turn at all.
 uint64_t BSDirectAtModifier::Activate_140bb66f0() {
     SKD_FN(140bb66f0);
-    Struct_140bb66f0_self* self = (Struct_140bb66f0_self*)this;
-    self->isDirectingAtTarget = self->enable;
-    self->currentHeadingOffset = 0;
+    DirectAtModifier* const self = (DirectAtModifier*)this;
+    self->active = self->enable;
+    self->currentHeadingOffset = 0.0f;
+    self->currentPitchOffset = 0.0f;
     return 0;
 }
 
@@ -342,102 +249,98 @@ uint64_t BSDirectAtModifier::Activate_140bb66f0() {
 // sub_140bb6920: BSDirectAtModifier copy constructor (hkbModifier base copy, then field copy)
 void* BSDirectAtModifier::Construct_140bb6920(Struct_140adbd30* mod /* name src: FO4_PDB */) {
     SKD_FN(140bb6920);
-    Struct_140bb6920_self* self /* src: GUESS (high) */ = (Struct_140bb6920_self*)this;
+    DirectAtModifier* const self = (DirectAtModifier*)this;
+    const DirectAtModifier* const source = (const DirectAtModifier*)mod;
     hkbNode_ctor((void**)self, mod);
-    // vtable for the base layer is written first, then the derived vtable replaces it
-    self->vtbl = hkbModifier_vftable;
-    self->isEnabled = mod->unk48;
-    self->vtbl = BSDirectAtModifier_vftable;
-    self->unk50 = mod->unk50;
-    self->unk52 = mod->unk52;
-    self->unk54 = mod->unk54;
-    self->unk56 = mod->unk56;
-    self->unk58 = mod->unk58;
-    self->unk5C = mod->unk5C;
-    self->unk60 = mod->unk60;
-    self->unk64 = mod->unk64;
-    self->unk68 = mod->unk68;
-    self->unk6C = mod->unk6C;
-    _mm_store_ps(&self->unk70, _mm_load_ps((const float*)&mod->unk70));
-    self->unk80 = mod->unk80;
-    self->unk84 = mod->unk84;
-    self->unk88 = mod->unk88;
-    self->unk8C = mod->unk8C;
-    self->unk90 = mod->unk90;
-    self->unk94 = mod->unk94;
-    self->unk98 = mod->unk98;
-    self->unk9C = mod->unk9C;
-    self->unkA0 = mod->unkA0;
-    // pointer fields are reset rather than copied
-    self->unkA8 = 0;
-    self->unkB0 = mod->unkB0;
-    _mm_store_ps(&self->unkC0, _mm_load_ps(&((Struct_140bb6920_mod*)mod)->targetLocation));
-    self->unkD0 = 0;
-    self->unkD8 = 0;
-    self->unkDC = 0x80000000u;
+    *(void**)self = hkbModifier_vftable;
+    self->enable = source->enable;
+    *(void**)self = BSDirectAtModifier_vftable;
+    self->directAtTarget = source->directAtTarget;
+    self->sourceBoneIndex = source->sourceBoneIndex;
+    self->startBoneIndex = source->startBoneIndex;
+    self->endBoneIndex = source->endBoneIndex;
+    self->limitHeadingDegrees = source->limitHeadingDegrees;
+    self->limitPitchDegrees = source->limitPitchDegrees;
+    self->offsetHeadingDegrees = source->offsetHeadingDegrees;
+    self->offsetPitchDegrees = source->offsetPitchDegrees;
+    self->onGain = source->onGain;
+    self->offGain = source->offGain;
+    self->targetLocation = source->targetLocation;
+    self->userInfo = source->userInfo;
+    self->directAtCamera = source->directAtCamera;
+    self->directAtCameraX = source->directAtCameraX;
+    self->directAtCameraY = source->directAtCameraY;
+    self->directAtCameraZ = source->directAtCameraZ;
+    self->active = source->active;
+    self->currentHeadingOffset = source->currentHeadingOffset;
+    self->currentPitchOffset = source->currentPitchOffset;
+    self->timeStep = source->timeStep;
+    self->pSkeletonMemory = nullptr;  // not copied, nor are the bones
+    self->hasTarget = source->hasTarget;
+    self->directAtTargetLocation = source->directAtTargetLocation;
+    self->boneChainIndices.data = nullptr;
+    self->boneChainIndices.size = 0;
+    self->boneChainIndices.capacityAndFlags = 0x80000000;
     return self;
 }
 
 // sub_140bb6a60  name: BSDirectAtModifier::~BSDirectAtModifier  // src: LE_MAP (??1BSDirectAtModifier@@UAE@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 1)
-// sub_140bb6a60: conditional vtable release of buffer at +0xd0, reset fields, call sub_140aa77d0(+0x38) and tail-call sub_140ad1a70.
 void BSDirectAtModifier::Destruct_140bb6a60() {
     SKD_FN(140bb6a60);
-    Obj* self = (Obj*)this;
-    Struct_140bb6a60_base* base = (Struct_140bb6a60_base*)self;  // src: GUESS (medium)
-    unsigned int flags = base->flags;  // src: GUESS (medium)
-    base->boneChainIndicesSize = 0;
-    // Top bit clear means the buffer is owned and must be released through the allocator vtable.
-    if ((int)flags >= 0) {
-        void** vtbl = *(void***)hkContainerHeapAllocator_s_alloc;  // src: GUESS (medium)
-        // Low 30 bits hold the element count; the release size is count * 2 bytes.
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(base->boneChainIndicesData, 2 * (flags & 0x3fffffff));
-    }
-    base->boneChainIndicesData = 0;
-    // 0x80000000 marks the buffer as empty and not owned.
-    base->flags = 0x80000000;
-    hkStringPtr_dtor(&base->name);
-    hkbNode_dtor_d1a70(self);
+    DirectAtModifier* const self = (DirectAtModifier*)this;
+    const int capacityAndFlags = self->boneChainIndices.capacityAndFlags;
+    self->boneChainIndices.size = 0;
+    if (capacityAndFlags >= 0)  // the array owns its memory
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->boneChainIndices.data, sizeof(int16_t) * (capacityAndFlags & 0x3FFFFFFF));
+    self->boneChainIndices.data = nullptr;
+    self->boneChainIndices.capacityAndFlags = 0x80000000;
+    hkStringPtr_dtor(&self->name);
+    hkbNode_dtor_d1a70((Obj*)self);
 }
 
 // sub_140bb6570  name: BSDirectAtModifier::BSDirectAtModifier  // src: FO4_PDB (??0BSDirectAtModifier@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 3.4 above the next one)
 char* BSDirectAtModifier::Construct_140bb6570() {
     SKD_FN(140bb6570);
-    Struct_140bb6570_self* self /* src: GUESS (high) */ = (Struct_140bb6570_self*)this;
-    self->memSizeAndFlags = 0x1FFFF;
-    self->variableBindingSet = 0;
-    self->cachedBindables = 0;
-    self->unk20 = 0;
-    self->unk24 = 0x80000000;
-    self->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;  // vtable pointer
+    DirectAtModifier* const self = (DirectAtModifier*)this;
+    self->memSizeAndFlags = 0xFFFF;
+    self->referenceCount = 1;
+    self->variableBindingSet = nullptr;
+    self->cachedBindables.data = nullptr;
+    self->cachedBindables.size = 0;
+    self->cachedBindables.capacityAndFlags = 0x80000000;
+    self->areBindablesCached = false;
+    *(void**)self = hkbNode_vftable;
     self->userData = 0;
-    hkStringPtr_ctor_a76c0(&self->name);  // src: GUESS (low)
-    self->id = 0xFFFF;
+    hkStringPtr_ctor_a76c0(&self->name);
+    (int16_t&)self->id = -1;
     self->cloneState = 0;
-    self->enable = 1;
-    self->vtbl = BSDirectAtModifier_vftable;  // vtable pointer, replaces the first one
-    self->directAtTarget = 1;
-    self->sourceBoneIndex = 0xFFFF;
-    self->startBoneIndex = 0xFFFF;
-    self->endBoneIndex = 0xFFFF;
-    self->limitHeadingDegrees = 0x42B40000;
-    (*(unsigned long long*)&self->limitPitchDegrees) = 0x42B40000;
-    self->offsetPitchDegrees = 0;
-    self->onGain = 0x3D4CCCCD;
-    self->offGain = 0x3D4CCCCD;
-    *(__m128i*)&self->unk70 = _mm_setzero_si128();  // src: GUESS (confidence: low) (read off the code: member Struct_140bb6570_self)
+    self->enable = true;
+    *(void**)self = BSDirectAtModifier_vftable;
+    self->directAtTarget = true;
+    self->sourceBoneIndex = -1;
+    self->startBoneIndex = -1;
+    self->endBoneIndex = -1;
+    self->limitHeadingDegrees = 90.0f;
+    self->limitPitchDegrees = 90.0f;
+    self->offsetHeadingDegrees = 0.0f;
+    self->offsetPitchDegrees = 0.0f;
+    self->onGain = 0.05f;
+    self->offGain = 0.05f;
+    self->targetLocation = _mm_setzero_ps();
     self->userInfo = 0;
-    self->directAtCamera = 0;
-    self->directAtCameraX = 0;
-    self->directAtCameraZ = 0;
-    self->unk94 = 0;
-    self->currentHeadingOffset = 0;
-    self->timeStep = 0;
-    self->skeletonMemory = 0;
-    self->hasTarget = 0;
-    *(__m128i*)&self->targetLocation = _mm_setzero_si128();
-    self->boneChainIndicesData = 0;
-    self->boneChainIndicesSize = 0;
-    self->unkDC = 0x80000000;
+    self->directAtCamera = false;
+    self->directAtCameraX = 0.0f;
+    self->directAtCameraY = 0.0f;
+    self->directAtCameraZ = 0.0f;
+    self->active = false;
+    self->currentHeadingOffset = 0.0f;
+    self->currentPitchOffset = 0.0f;
+    self->timeStep = 0.0f;
+    self->pSkeletonMemory = nullptr;
+    self->hasTarget = false;
+    self->directAtTargetLocation = _mm_setzero_ps();
+    self->boneChainIndices.data = nullptr;
+    self->boneChainIndices.size = 0;
+    self->boneChainIndices.capacityAndFlags = 0x80000000;
     return (char*)self;  // src: GUESS (low)
 }

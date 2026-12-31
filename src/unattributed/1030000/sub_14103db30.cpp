@@ -14,7 +14,7 @@ extern "C" void BC7EncodePartitionIndices(void* a1, void* block, int* colors, vo
 extern "C" void FixupBC7SubsetEndpoints(void* modeInfo, int* endpoints, void* indices);  // 14103cad0
 extern "C" bool ValidateCompressedBlockEndpointBits(void* fmt, int* comps);  // 14103b670: ValidateCompressedBlockEndpointBits
 extern "C" void DirectX_TransformInverse(int* ends, const void* precision, unsigned int isSigned);  // 141047520
-extern "C" void sub_14103c730(void* a1, void* src, void* floats, long long a4, long long a5);  // ProcessSlotRecords
+extern "C" void BC6H_OptimizeEndPoints(void* a1, void* src, void* floats, long long a4, long long a5);  // 14103c730: ProcessSlotRecords
 extern "C" void BC6H_EmitBlock(void* block, void* params, int* ends, void* indices);  // 14103d6f0
 
 extern "C" void sub_14103db30(Opaque_14103b290_self* ctx /* src: GUESS (low) */, float* state /* src: GUESS (low) */) {
@@ -59,7 +59,7 @@ extern "C" void sub_14103db30(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
         origin0 = coords0[0];
     }
 
-    sub_14103c730(ctx, state, err0, (long long)coords0, (long long)coords1);
+    BC6H_OptimizeEndPoints(ctx, state, err0, (long long)coords0, (long long)coords1);
     BC7EncodePartitionIndices(ctx, state, coords1, block1, err1);
     FixupBC7SubsetEndpoints(state, coords1, block1);
 

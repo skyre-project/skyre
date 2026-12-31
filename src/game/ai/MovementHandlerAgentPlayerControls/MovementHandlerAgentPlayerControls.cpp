@@ -11,6 +11,7 @@
 #include "types/MovementHandlerAgentPlayerControls.h"
 #include "types/MovementControllerAI.h"
 #include <intrin.h>
+#include <new>
 #include <string.h>
 #include <stdint.h>
 #include "types/BSPathingStreamSimpleBufferRead.h"
@@ -25,16 +26,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-
-namespace {
-// Struct_1407a3ca0_cursor_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1407a3ca0_cursor_b {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-    unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
-};
-}
 
 namespace {
 // Struct_1407a3fd0_handler_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -100,83 +91,6 @@ struct Struct_1407a3fd0_steerSrc_el {
 static_assert(sizeof(Struct_1407a3fd0_steerSrc_el) == 0x10, "Struct_1407a3fd0_steerSrc_el layout");
 }
 
-namespace {
-// Struct_1407a3ca0_cursor: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_1407a3ca0_cursor {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x3];
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
-    unsigned int unk1C;                 // 1C
-    unsigned char unk20;                // 20
-    unsigned char _pad_21[0x3];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk2C;                 // 2C
-    unsigned char unk30;                // 30
-    unsigned char _pad_31[0x3];
-    unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
-    unsigned int unk3C;                 // 3C
-    unsigned char unk40;                // 40
-    unsigned char _pad_41[0x3];
-    unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
-    unsigned int unk4C;                 // 4C
-    unsigned char unk50;                // 50
-    unsigned char _pad_51[0x3];
-    unsigned char unk54[0x8];           // 54  src: SHAPE (embedded object: address only)
-    unsigned int unk5C;                 // 5C
-    unsigned char unk60;                // 60
-    unsigned char _pad_61[0x3];
-    unsigned char unk64[0x8];           // 64  src: SHAPE (embedded object: address only)
-    unsigned int unk6C;                 // 6C
-    unsigned char unk70;                // 70
-    unsigned char _pad_71[0x3];
-    unsigned char unk74[0x8];           // 74  src: SHAPE (embedded object: address only)
-    unsigned int unk7C;                 // 7C
-    unsigned char unk80;                // 80
-    unsigned char _pad_81[0x3];
-    unsigned char unk84[0x8];           // 84  src: SHAPE (embedded object: address only)
-    unsigned int unk8C;                 // 8C
-    unsigned char unk90;                // 90
-    unsigned char _pad_91[0x3];
-    unsigned char unk94[0x8];           // 94  src: SHAPE (embedded object: address only)
-    unsigned int unk9C;                 // 9C
-    unsigned char unkA0;                // A0
-    unsigned char _pad_A1[0x3];
-    unsigned char unkA4[0x8];           // A4  src: SHAPE (embedded object: address only)
-    unsigned int unkAC;                 // AC
-    unsigned char unkB0;                // B0
-    unsigned char _pad_B1[0x3];
-    unsigned char unkB4[0x8];           // B4  src: SHAPE (embedded object: address only)
-    unsigned int unkBC;                 // BC
-    unsigned char unkC0;                // C0
-    unsigned char _pad_C1[0x3];
-    unsigned char unkC4[0x8];           // C4  src: SHAPE (embedded object: address only)
-    unsigned int unkCC;                 // CC
-    unsigned char unkD0;                // D0
-    unsigned char _pad_D1[0x3];
-    unsigned char unkD4[0x8];           // D4  src: SHAPE (embedded object: address only)
-    unsigned int unkDC;                 // DC
-    unsigned char unkE0;                // E0
-    unsigned char _pad_E1[0x3];
-    unsigned char unkE4[0x8];           // E4  src: SHAPE (embedded object: address only)
-    unsigned int unkEC;                 // EC
-    unsigned char unkF0;                // F0
-    unsigned char _pad_F1[0xF];
-};
-static_assert(sizeof(Struct_1407a3ca0_cursor) == 0x100, "Struct_1407a3ca0_cursor layout");
-}
-
-namespace {
-// Struct_1407a3ca0_zeroBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a3ca0_zeroBuf {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407a3ca0_zeroBuf) == 0x10, "Struct_1407a3ca0_zeroBuf layout");
-}
 
 namespace {
 // Struct_1407a3fd0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -281,18 +195,35 @@ static_assert(sizeof(Struct_1407a3fd0_path) == 0x218, "Struct_1407a3fd0_path lay
 }
 
 namespace {
-// Struct_1407a3ca0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407a3ca0_block {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x1F4];         // 0C
-    unsigned int unk200;                // 200
-    unsigned int unk204;                // 204
-    unsigned long long unk208;          // 208
-    unsigned int unk210;                // 210
-    unsigned char unk214;               // 214
-    unsigned char _pad_215[0x3];
+// The movement input of the last moments. Name src: LE_MAP (ControllerInputTimedBuffer::AddSample = sub_1407a4e50); members: those that AddSample works on.
+struct ControllerInputTimedBuffer {
+    struct Sample {
+        float x;           // 00  src: GUESS (high)
+        float y;           // 04  src: GUESS (high)
+        float duration;    // 08  src: GUESS (high) (added to totalTime)
+        bool unk0C_0 : 1;  // 0C  five marks for events; AddSample hands them out
+        bool unk0C_1 : 1;
+        bool unk0C_2 : 1;
+        bool unk0C_3 : 1;
+        bool unk0C_4 : 1;
+        Sample() {
+            x = y = 0.0f;
+            duration = 0.0f;
+            unk0C_0 = unk0C_1 = unk0C_2 = unk0C_3 = unk0C_4 = false;
+        }
+    };
+    Sample samples[32];      // 000  src: GUESS (high)
+    unsigned firstSample;    // 200  src: GUESS (high)
+    unsigned nextSample;     // 204  src: GUESS (high)
+    int changeStart;         // 208  src: GUESS (medium) (sample where the input began to change quickly, -1: none)
+    int changeEnd;           // 20C  src: GUESS (medium)
+    float totalTime;         // 210  src: GUESS (high)
+    bool isChanging;         // 214  src: GUESS (medium)
+
+    ControllerInputTimedBuffer() : firstSample(0), nextSample(1), changeStart(-1), changeEnd(-1), totalTime(0.0f), isChanging(false) { samples[0] = Sample(); }
 };
-static_assert(sizeof(Struct_1407a3ca0_block) == 0x218, "Struct_1407a3ca0_block layout");
+static_assert(sizeof(ControllerInputTimedBuffer::Sample) == 0x10, "input sample layout");
+static_assert(sizeof(ControllerInputTimedBuffer) == 0x218, "ControllerInputTimedBuffer layout");
 }
 
 namespace {
@@ -431,91 +362,19 @@ long long MovementHandlerAgentPlayerControls::Destruct_1407a3c00() {
 }
 
 // sub_1407a3ca0  name: MovementHandlerAgentPlayerControls::RegisterWithController  // src: LE_MAP (?RegisterWithController@MovementHandlerAgentPlayerControls@@UAEXAAVIMovementControllerRegisterInterface@@@Z, matched by vtable slot 0x4 of MovementHandlerAgentPlayerControls)
-// sub_1407a3ca0: store controller at unk28, notify it via vtable slot 1 with the +0x20 field as out-ref, lazily init MM, allocate 0x218 block, zero it, store at unk40.
+// sub_1407a3ca0: keeps the controller, offers it the interface for the player's controls, and makes the buffer for the input of the last moments.
 void* MovementHandlerAgentPlayerControls::RegisterWithController(MovementControllerAI* controller /* src: GUESS (high) */) {
     SKD_FN(1407a3ca0);
-    Struct_1407a3ca0_block* block;  // src: GUESS (medium)
-    u64 loopCount;  // src: GUESS (low)
-    Struct_1407a3ca0_cursor* cursor;  // src: GUESS (medium)
-    unsigned long long zeroBuf[2];  // src: GUESS (low)
-    // store controller at unk28, then notify it through the vtable (slot 1) with the 0x20 field as out-ref
     this->registerInterface = controller;
     ((void (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)(controller))->RegisterInterface)(controller, IMovementSetPlayerControls_TypeString, &static_cast<IMovementSetPlayerControls&>(*this));
-    // one-time init of the memory manager
     if (*(int*)MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-    block = (Struct_1407a3ca0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x218, 0, 0);
-    if (block) {
-        // zero the 0x200-byte body in 16 unrolled strides of 0x10 (bitfield bytes masked with 0xE0)
-        loopCount = 0x20;
-        cursor = (Struct_1407a3ca0_cursor*)&block->unk0C;
-        do {
-            *(unsigned char*)(cursor) &= 0xE0u;
-            *(unsigned long long*)&((Struct_1407a3ca0_cursor_b*)cursor)[-1].unk04 = 0;
-            *(unsigned*)&((Struct_1407a3ca0_cursor_b*)cursor)[-1].unk0C = 0;
-            *(unsigned long long*)cursor->unk04 = 0;
-            cursor->unk0C = 0;
-            cursor->unk10 &= 0xE0u;
-            *(unsigned long long*)cursor->unk14 = 0;
-            cursor->unk1C = 0;
-            cursor->unk20 &= 0xE0u;
-            *(unsigned long long*)cursor->unk24 = 0;
-            cursor->unk2C = 0;
-            cursor->unk30 &= 0xE0u;
-            *(unsigned long long*)cursor->unk34 = 0;
-            cursor->unk3C = 0;
-            cursor->unk40 &= 0xE0u;
-            *(unsigned long long*)cursor->unk44 = 0;
-            cursor->unk4C = 0;
-            cursor->unk50 &= 0xE0u;
-            *(unsigned long long*)cursor->unk54 = 0;
-            cursor->unk5C = 0;
-            cursor->unk60 &= 0xE0u;
-            *(unsigned long long*)cursor->unk64 = 0;
-            cursor->unk6C = 0;
-            cursor->unk70 &= 0xE0u;
-            *(unsigned long long*)cursor->unk74 = 0;
-            cursor->unk7C = 0;
-            cursor->unk80 &= 0xE0u;
-            *(unsigned long long*)cursor->unk84 = 0;
-            cursor->unk8C = 0;
-            cursor->unk90 &= 0xE0u;
-            *(unsigned long long*)cursor->unk94 = 0;
-            cursor->unk9C = 0;
-            cursor->unkA0 &= 0xE0u;
-            *(unsigned long long*)cursor->unkA4 = 0;
-            cursor->unkAC = 0;
-            cursor->unkB0 &= 0xE0u;
-            *(unsigned long long*)cursor->unkB4 = 0;
-            cursor->unkBC = 0;
-            cursor->unkC0 &= 0xE0u;
-            *(unsigned long long*)cursor->unkC4 = 0;
-            cursor->unkCC = 0;
-            cursor->unkD0 &= 0xE0u;
-            *(unsigned long long*)cursor->unkD4 = 0;
-            cursor->unkDC = 0;
-            cursor->unkE0 &= 0xE0u;
-            *(unsigned long long*)cursor->unkE4 = 0;
-            cursor->unkEC = 0;
-            cursor->unkF0 &= 0xE0u;
-            ++cursor;
-            loopCount -= 0x10;
-        } while (loopCount);
-        // tail fields of the block: header words and a 0xFF..FF sentinel at +0x208
-        *((unsigned char*)((Struct_1407a3ca0_zeroBuf*)zeroBuf)->unk0C) &= 0xE0u;
-        block->unk200 = 0;
-        block->unk204 = 1;
-        block->unk208 = 0xFFFFFFFFFFFFFFFFull;
-        block->unk210 = 0;
-        block->unk214 = 0;
-        zeroBuf[0] = 0;
-        ((Struct_1407a3ca0_zeroBuf*)zeroBuf)->unk08 = 0;
-        *(__m128i*)block = *(__m128i*)zeroBuf;
-        this->inputHistory = block;
-    } else {
-        this->inputHistory = 0;
-    }
-    return block;
+    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(ControllerInputTimedBuffer), 0, 0);  // src: GUESS (high)
+    if (memory)
+        this->inputHistory = new (memory) ControllerInputTimedBuffer;
+    else
+        this->inputHistory = nullptr;
+    return memory;
 }
 
 // sub_1407a3e70  name: MovementHandlerAgentPlayerControls::UnregisterWithController  // src: LE_MAP (?UnregisterWithController@MovementHandlerAgentPlayerControls@@UAEXXZ, matched by vtable slot 0xa of MovementHandlerAgentPlayerControls)

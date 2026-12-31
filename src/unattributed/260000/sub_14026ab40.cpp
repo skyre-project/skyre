@@ -1,167 +1,111 @@
 // name: EffectShaderData::SetDefaults  // src: GUESS (confidence: high) (fills the effect shader data with its default values; TESEffectShader's constructor calls it on its data)
-// sub_14026ab40: initializes default fields of a 0x1A0-byte structure
-#include "types/Struct_14026ab00.h"
 #include "types/_nested.h"
 #include <stdint.h>
-#include <intrin.h>
+#include <string.h>
 
-namespace {
-// Struct_14026ab40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14026ab40_self {
-    unsigned char unk00;  // 00
-    unsigned char _pad_1[0x3];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x18];
-    unsigned int unk24;                 // 24
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
-    unsigned char _pad_34[0x18];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned long long unk70;           // 70
-    unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned char _pad_84[0x28];
-    unsigned int unkAC;                 // AC
-    unsigned long long unkB0;           // B0
-    unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
-    unsigned int unkC0;                 // C0
-    unsigned int unkC4;                 // C4
-    unsigned int unkC8;                 // C8
-    unsigned int unkCC;                 // CC
-    unsigned long long unkD0;           // D0
-    unsigned int unkD8;                 // D8
-    unsigned char _pad_DC[0x1C];
-    unsigned long long unkF8;           // F8
-    unsigned int unk100;                // 100
-    unsigned int unk104;                // 104
-    unsigned long long unk108;          // 108
-    unsigned long long unk110;          // 110
-    unsigned int unk118;                // 118
-    unsigned int unk11C;                // 11C
-    unsigned int unk120;                // 120
-    unsigned int unk124;                // 124
-    unsigned int unk128;                // 128
-    unsigned int unk12C;                // 12C
-    unsigned int unk130;                // 130
-    unsigned int unk134;                // 134
-    unsigned int unk138;                // 138
-    unsigned char _pad_13C[0x4];
-    unsigned long long unk140;          // 140
-    unsigned long long unk148;          // 148
-    unsigned int unk150;                // 150
-    unsigned int unk154;                // 154
-    unsigned int unk158;                // 158
-    unsigned char _pad_15C[0x8];
-    unsigned int unk164;                // 164
-    unsigned int unk168;                // 168
-    unsigned char _pad_16C[0x28];
-    unsigned int unk194;                // 194
-    unsigned int unk198;                // 198
-    unsigned short unk19C;              // 19C
-    unsigned char _pad_19E[0x2];
-};
-static_assert(sizeof(Struct_14026ab40_self) == 0x1A0, "Struct_14026ab40_self layout");
-}
+using clib::EffectShaderData;
 
-extern "C" void sub_14026ab40(Struct_14026ab00* self /* src: GUESS (medium) */) {
-    // _ReadWriteBarrier() below is a compiler-only barrier that keeps the store grouping as compiled
-    self->unk00 = 0;
-    self->unk148 = 0;
-    self->unk04 = 5;
-    self->unk08 = 1;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->membraneShaderZTestFunction = 3;
-    self->unk158 = 0x3F800000;
-    self->unk154 = 0x3F800000;
-    self->unk150 = 0x3F800000;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->fillTextureEffectColorKeyScaleTimeColorKey1Time = 0;
-    self->unk164 = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->fillTextureEffectAlphaFadeInTime = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->fillTextureEffectAlphaFadeOutTime = 0;
-    _ReadWriteBarrier();
-    self->unk24 = 0;
-    self->unk28 = 0x3F800000;
-    self->unk30 = 0;
-    self->unk194 = 0x3F800000;
-    self->unk198 = 0x3F800000;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->edgeEffectFallOff = 0x3F800000;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->edgeEffectAlphaFadeInTime = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->edgeEffectAlphaFadeOutTime = 0;
-    _ReadWriteBarrier();
-    self->unk4C = 0;
-    self->unk50 = 0x3F800000;
-    self->unk5C = 6;
-    self->unk54 = 0x3F800000;
-    self->unk58 = 0x3F800000;
-    self->unk60 = 5;
-    self->unk6C = 6;
-    self->unk64 = 1;
-    self->unk68 = 4;
-    self->unk70 = 0;
-    _ReadWriteBarrier();
-    self->unk78 = 0;
-    self->unk7C = 0x3F800000;
-    self->unk80 = 0x3F800000;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderParticleLifetime = 0x3F800000;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->birthPositionOffset = 0;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderInitialSpeedAlongNormal = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&self->unk94 = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&self->unk9C = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&self->unkA4 = 0;
-    self->unkAC = 0x3F800000;
-    self->unkB0 = 0x3F800000;
-    self->unkB8 = 0x3F800000;
-    self->unk168 = 0x3F800000;
-    self->unkBC = 0xFFFFFF;
-    self->unkC0 = 0xFFFFFF;
-    self->unkC4 = 0xFFFFFF;
-    self->unkC8 = 0x3F800000;
-    self->unkCC = 0x3F800000;
-    self->unkD0 = 0x3F800000;
-    self->unkD8 = 0x3F000000;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->colorKey3ColorKeyTime = 0x3F800000;
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderInitialRotation = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderRotationSpeed = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedStartFrame = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedEndFrame = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedLoopStartVariance = 0;
-    _ReadWriteBarrier();
-    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedFrameCountVariance = 0;
-    self->unk100 = 0;
-    self->unk104 = 0x41200000;
-    self->unk108 = 0x437F0000;
-    self->unk110 = 0;
-    _ReadWriteBarrier();
-    self->unk118 = 0;
-    self->unk11C = 1;
-    self->unk120 = 1;
-    self->unk124 = 0x3F800000;
-    self->unk128 = 0x3F800000;
-    self->unk12C = 0x3F800000;
-    self->unk130 = 0x3F800000;
-    self->unk134 = 0x3F800000;
-    self->unk138 = 0x3F800000;
-    self->unk140 = 0;
-    self->unkF8 = 0;
-    self->unk19C = 0;
+extern "C" void sub_14026ab40(EffectShaderData* self) {
+    constexpr uint32_t kWhite = 0xFFFFFF;
+    // the values of D3DBLEND, D3DBLENDOP and D3DCMPFUNC
+    enum { kSourceAlpha = 5, kInverseSourceAlpha = 6, kAdd = 1, kEqual = 3, kLessEqual = 4 };
+
+    (uint8_t&)self->unk00 = 0;
+    (uint32_t&)self->fillTextureEffectColorKey2 = 0;
+    (uint32_t&)self->fillTextureEffectColorKey3 = 0;
+    self->membraneShaderSourceBlendMode = kSourceAlpha;
+    self->membraneShaderBlendOperation = kAdd;
+    self->membraneShaderZTestFunction = kEqual;
+    (uint32_t&)self->fillTextureEffectColorKey1 = 0;
+    self->fillTextureEffectColorKeyScaleTimeColorKey3Scale = 1.0f;
+    self->fillTextureEffectColorKeyScaleTimeColorKey2Scale = 1.0f;
+    self->fillTextureEffectColorKeyScaleTimeColorKey1Scale = 1.0f;
+    memset(&self->fillTextureEffectColorKeyScaleTimeColorKey1Time, 0, 3 * sizeof(float));
+    self->fillTextureEffectAlphaFadeInTime = 0.0f;
+    self->fillTextureEffectFullAlphaTime = 0.0f;
+    self->fillTextureEffectAlphaFadeOutTime = 0.0f;
+    self->fillTextureEffectPersistentAlphaRatio = 0.0f;
+    self->fillTextureEffectAlphaPulseAmplitude = 0.0f;
+    self->fillTextureEffectAlphaPulseFrequency = 1.0f;
+    self->fillTextureEffectTextureAnimationSpeedU = 0.0f;
+    self->fillTextureEffectTextureAnimationSpeedV = 0.0f;
+    self->fillTextureEffectTextureScaleU = 1.0f;
+    self->fillTextureEffectTextureScaleV = 1.0f;
+    self->edgeEffectFallOff = 1.0f;
+    (uint32_t&)self->edgeEffectColor = 0;
+    self->edgeEffectAlphaFadeInTime = 0.0f;
+    self->edgeEffectFullAlphaTime = 0.0f;
+    self->edgeEffectAlphaFadeOutTime = 0.0f;
+    self->edgeEffectPersistentAlphaRatio = 0.0f;
+    self->edgeEffectAlphaPulseAmplitude = 0.0f;
+    self->edgeEffectAlphaPulseFrequency = 1.0f;
+    self->membraneShaderDestBlendMode = kInverseSourceAlpha;
+    self->fillTextureEffectFullAlphaRatio = 1.0f;
+    self->edgeEffectFullAlphaRatio = 1.0f;
+    self->particleShaderSourceBlendMode = kSourceAlpha;
+    self->particleShaderDestBlendMode = kInverseSourceAlpha;
+    self->particleShaderBlendOperation = kAdd;
+    self->particleShaderZTestOperation = kLessEqual;
+    self->particleShaderParticleBirthRampUpTime = 0.0f;
+    self->particleShaderFullParticleBirthTime = 0.0f;
+    self->particleShaderParticleBirthRampDownTime = 0.0f;
+    self->particleShaderFullParticleBirthRatio = 1.0f;
+    self->particleShaderPersistantParticleCount = 1.0f;
+    self->particleShaderParticleLifetime = 1.0f;
+    self->particleShaderParticleLifetimeVariance = 0.0f;
+    self->birthPositionOffset = 0.0f;
+    self->birthPositionOffsetVariance = 0.0f;
+    self->particleShaderInitialSpeedAlongNormal = 0.0f;
+    self->particleShaderAccelerationAlongNormal = 0.0f;
+    self->particleShaderInitialVelocity1 = 0.0f;
+    self->particleShaderInitialVelocity2 = 0.0f;
+    self->particleShaderInitialVelocity3 = 0.0f;
+    self->particleShaderAcceleration1 = 0.0f;
+    self->particleShaderAcceleration2 = 0.0f;
+    self->particleShaderAcceleration3 = 0.0f;
+    self->particleShaderScaleKey1 = 1.0f;
+    self->particleShaderScaleKey2 = 1.0f;
+    self->particleShaderScaleKey1Time = 0.0f;
+    self->particleShaderScaleKey2Time = 1.0f;
+    self->colorScale = 1.0f;
+    (uint32_t&)self->colorKey1 = kWhite;
+    (uint32_t&)self->colorKey2 = kWhite;
+    (uint32_t&)self->colorKey3 = kWhite;
+    self->colorKey1ColorAlpha = 1.0f;
+    self->colorKey2ColorAlpha = 1.0f;
+    self->colorKey3ColorAlpha = 1.0f;
+    self->colorKey1ColorKeyTime = 0.0f;
+    self->colorKey2ColorKeyTime = 0.5f;
+    self->colorKey3ColorKeyTime = 1.0f;
+    self->particleShaderInitialSpeedAlongNormalVariance = 0.0f;
+    self->particleShaderInitialRotation = 0.0f;
+    self->particleShaderInitialRotationVariance = 0.0f;
+    self->particleShaderRotationSpeed = 0.0f;
+    self->particleShaderRotationSpeedVariance = 0.0f;
+    self->particleShaderAnimatedStartFrame = 0.0f;
+    self->particleShaderAnimatedStartFrameVariance = 0.0f;
+    self->particleShaderAnimatedEndFrame = 0.0f;
+    self->particleShaderAnimatedLoopStartFrame = 0.0f;
+    self->particleShaderAnimatedLoopStartVariance = 0.0f;
+    self->particleShaderAnimatedFrameCount = 0.0f;
+    self->particleShaderAnimatedFrameCountVariance = 0.0f;
+    self->flags = 0;
+    self->holesStartTime = 0.0f;
+    self->holesEndTime = 10.0f;
+    self->holesStartVal = 255.0f;
+    self->holesEndVal = 0.0f;
+    self->edgeWidthAlphaUnits = 0.0f;
+    (uint32_t&)self->edgeColor = 0;
+    self->explosionWindSpeed = 0.0f;
+    (uint32_t&)self->textureCountU = 1;  // whole numbers here
+    (uint32_t&)self->textureCountV = 1;
+    self->addonModelsFadeInTime = 1.0f;
+    self->addonModelsFadeOutTime = 1.0f;
+    self->addonModelsScaleStart = 1.0f;
+    self->addonModelsScaleEnd = 1.0f;
+    self->addonModelsScaleInTime = 1.0f;
+    self->addonModelsScaleOutTime = 1.0f;
+    self->ambientSound = nullptr;
+    self->addonModels = nullptr;
+    (uint16_t&)self->sceneGraphEmitDepthLimit = 0;
 }

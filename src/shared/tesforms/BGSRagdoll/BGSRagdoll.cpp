@@ -1,534 +1,475 @@
 // BGSRagdoll: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRagdoll.h
-#include "types/MemoryManager.h"
-#include "types/TESModel.h"
-#include <stdint.h>
-#include <new>
-#include "types/TESForm.h"
 #include "types/BGSRagdoll.h"
-#include <windows.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <intrin.h>
-#include "types/TESFile.h"
 #include <malloc.h>
-#include "skd_ints.h"
-
-namespace {
-// Struct_14039e0a0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14039e0a0_b {
-    unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned char _pad_6[0x2];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-};
-static_assert(sizeof(Struct_14039e0a0_b) == 0x18, "Struct_14039e0a0_b layout");
-}
-extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
-extern "C" TESModel* TESModel_ctor(void** self);  // 1401ea8e0
-extern "C" void BGSRagdoll_InitializeData(char* self /* src: GUESS (high) */);  // 14039dbd0
-extern "C" char* BSTArrayBase_ctor(char* arr /* src: GUESS (low) */);  // 140ce0970
-#include "types/_nested.h"
+#include <new>
+#include "types/MemoryManager.h"
+#include "types/TESFile.h"
 #include "global_names.h"  // global names
-extern "C" char* BSTArrayHeapAllocator_ctor(char* arr /* src: GUESS (low) */);  // 140ce0cb0
-extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
-extern "C" char vtbl_141858140[];
-extern "C" char vtbl_141858320[];
-namespace {
 
-struct ArrPair {
-    char pad[0x18];
-    __forceinline ArrPair() {
-        BSTArrayHeapAllocator_ctor((char*)this);
-        BSTArrayBase_ctor((char*)this + 0x10);
-    }
-    ~ArrPair() {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)this);
-    }
-};
-
-struct Block58 {
-    uint8_t f0;
-    float f4;
-    float f8;
-    float fc;
-    float f10;
-    float f14;
-    uint64_t f18;
-    float f20;
-    float f24;
-    float f28;
-    float f2c;
-    float f30;
-    float f34;
-    uint32_t f38;
-    uint32_t f3c;
-    ArrPair arr;
-
-    __forceinline Block58()
-        : f0(0),
-          f4(0.9f),
-          f8(0.8f),
-          fc(0.4f),
-          f10(0.2f),
-          f14(0.1f),
-          f18(0x3e99999aULL),
-          f20(50.0f),
-          f24(50.0f),
-          f28(25.0f),
-          f2c(25.0f),
-          f30(50.0f),
-          f34(50.0f),
-          f38(10000),
-          f3c(30000),
-          arr() {}
-};
-
-#pragma pack(push, 4)
-struct BlockB0 {
-    uint8_t f0;
-    uint8_t pad1[3];
-    uint64_t f4;
-    uint64_t fc;
-    uint64_t f14;
-    uint32_t f1c;
-    ArrPair a1;
-    ArrPair a2;
-
-    __forceinline BlockB0() : f0(0), f4(0), fc(0), f14(0), f1c(0), a1(), a2() {}
-};
-#pragma pack(pop)
-
-struct BlockFlag2Arr {
-    uint8_t f0;
-    uint8_t pad[7];
-    ArrPair a1;
-    ArrPair a2;
-
-    __forceinline BlockFlag2Arr() : f0(0), a1(), a2() {}
-};
-
-struct Base1 {
-    char pad[0x20];
-    __forceinline Base1() { TESForm_ctor((long long*)this); }
-    ~Base1() { BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)this); }
-};
-
-struct Base2 {
-    char pad[0x38];
-    __forceinline Base2() { TESModel_ctor((void**)this); }
-    ~Base2() { BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)this); }
-};
-
-struct Mid : Base1, Base2 {
-    __forceinline Mid() {
-        *(void**)this = vtbl_141858140;
-        *(void**)((char*)this + 0x20) = vtbl_141858320;
-    }
-};
-
-struct BGSRagdoll_14039d8d0 : Mid {
-    Block58 b58;
-    BlockB0 bb0;
-    BlockFlag2Arr b100;
-    BlockFlag2Arr b138;
-    uint8_t f170;
-    uint8_t pad171[7];
-    uint64_t f178;
-    uint32_t f180;
-    uint32_t pad184;
-    uint32_t f188;
-    uint16_t f18c;
-    uint8_t f18e;
-    uint8_t pad18f;
-    uint64_t f190;
-    uint64_t f198;
-
-    __forceinline BGSRagdoll_14039d8d0()
-        : Mid(),
-          b58(),
-          bb0(),
-          b100(),
-          b138(),
-          f170(0),
-          f178(0),
-          f180(0),
-          f188(0xFFFFFFFF),
-          f18c(0xFFFF),
-          f18e(0),
-          f190(0),
-          f198(0x3DCCCCCDULL) {
-        *((uint8_t*)this + 0x1A) = 0x6A;
-        BGSRagdoll_InitializeData((char*)this);
-    }
-};
-
-}
-extern "C" char DAT_141858140[];
-extern "C" char DAT_141858320[];
-extern "C" void sub_14039e790(void* self);
-extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
+struct BSStr;
+extern "C" char DAT_141858140[];  // BGSRagdoll
+extern "C" char DAT_141858320[];  // its TESModel part
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-namespace {
+extern "C" char DAT_1420db9f8[];
+extern "C" char DAT_1420e8f60[];
+extern "C" char DAT_1420de3d0[];
+extern "C" __declspec(thread) unsigned tls_memContext;
 
-struct MMNode {
-    char pad;
-    static void operator delete(void* p) noexcept {
-        // lazily initialise the memory manager before freeing
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+extern "C" void FreeBlockAndNull(void* text) throw(...);  // 14010d6a0: BSString::~BSString
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve) throw(...);  // 14010d710
+extern "C" void TESFile_GetChunkData(TESFile* file, char* text) throw(...);  // 1401cdf30
+extern "C" long long* TESForm_ctor(void* self) throw(...);  // 1401e3020
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned formID) throw(...);  // 1401e5860
+extern "C" TESFile* TESForm_GetFile(TESForm* form, int index) throw(...);  // 1401e5ae0
+extern "C" unsigned int TESForm_SetInitialized(TESForm* form, bool initialized) throw(...);  // 1401e60b0
+extern "C" void TESForm_LoadForm(TESForm* form, TESFile* file) throw(...);  // 1401e6900
+extern "C" void TESForm_AddCompileIndex(unsigned* formID, TESFile* file) throw(...);  // 1401e6d00
+extern "C" TESModel* TESModel_ctor(void* self) throw(...);  // 1401ea8e0
+extern "C" void TESModel_dtor_ea9e0(void* self) throw(...);  // 1401ea9e0
+extern "C" void TESModel_LoadModelChunk(TESModel* self, TESFile* file) throw(...);  // 1401eade0
+extern "C" void BGSRagdoll_InitializeData(void* self /* src: GUESS (high) */) throw(...);  // 14039dbd0
+extern "C" void SKD_MAY_THROW(14039de90)(void* self) throw(...);  // BGSRagdoll::ClearData
+extern "C" void sub_14039e790(void* self) throw(...);  // destroys the lists of a FootIK
+extern "C" void SKD_MAY_THROW(14039e820)(void* self) throw(...);  // BGSRagdoll::ReleaseHandles: destroys the lists of a GrabIK
+extern "C" void SKD_MAY_THROW(14039e8b0)(void* self) throw(...);  // BGSRagdoll::ReleaseHolders: destroys the lists of a LookIK
+extern "C" void BSTArray_resize_9ec80(void* self, unsigned count) throw(...);  // 14039ec80
+extern "C" void BSTArray_resize_9ed60(void* self, unsigned count) throw(...);  // 14039ed60
+extern "C" void BSTArray_resize_9ee30(void* self, unsigned count) throw(...);  // 14039ee30
+extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, int* fence) throw(...);  // 140cde810
+extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* block, bool aligned) throw(...);  // 140cde6a0
+extern "C" void* MemoryManager_AutoScrapBuffer_ctor(void* self, unsigned long long size, unsigned long long align) throw(...);  // 140cddf40
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* self) throw(...);  // 140cddfd0
+extern "C" void BSTArrayBase_ctor(void* self) throw(...);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_ctor(void* self) throw(...);  // 140ce0cb0
+extern "C" bool BSTArrayHeapAllocator_Allocate(void* self, unsigned want, int elemSize) throw(...);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* self, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSize) throw(...);  // 140ce0d50
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* self) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+extern "C" void* RTDynamicCast_a97da(void* p, long k, void* from, void* to, int z) throw(...);  // 1415a97da
+
+namespace {
+constexpr uint8_t kRagdollFormType = 0x6A;
+
+template <class T> __forceinline void FreeArray(clib::BSTArray<T>& array) {
+    if (array.data) {
+        BSTArrayHeapAllocator_Deallocate(&array);
+        array.size = 0;
+    }
+}
+
+struct IKObject {  // what the first list of each IK part points to; the class is not known
+    char unk00;
+    static __forceinline void operator delete(void* object) noexcept {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, object, false);
     }
 };
 
-struct BSTArr {
-    void* data;
-    uint32_t cap;
-    uint32_t pad;
-    uint32_t size;
-    uint32_t pad2;
+template <class T> __forceinline T* ItemOf(const clib::BSTArray<void*>& array, const uint32_t& index) { void* const* items = array.items; return (T*)items[index]; }
 
-    __forceinline void Clear() {
+// Frees the objects of a list of pointers, then both lists.
+template <class Part>
+__forceinline void FreeLists(BGSRagdoll* self, Part BGSRagdoll::*part, clib::BSTArray<void*> Part::*objects, clib::BSTArray<void> Part::*items) {
+    for (uint32_t i = 0; i < (self->*part.*objects).size; ++i)
+        delete ItemOf<IKObject>(self->*part.*objects, i);
+    FreeArray(self->*part.*items);
+    FreeArray(self->*part.*objects);
+}
+
+__forceinline void ResetFootIK(BGSRagdoll* self) {
+    FreeLists(self, &BGSRagdoll::footIK, &BGSRagdoll::FootIK::unk20, &BGSRagdoll::FootIK::unk38);
+    uint32_t* values = self->footIK.unk04;
+    values[0] = 0;
+    values[1] = 0;
+    values[2] = 0;
+    values[3] = 0;
+    // number 4 keeps its value, as in the original
+    values[5] = 0;
+    values[6] = 0;
+}
+
+// The parts of the class, with their constructors and destructors.
+struct ArrayBlock {  // BSTArrayHeapAllocator
+    void* data;         // 00  src: GUESS (high)
+    uint32_t capacity;  // 08  src: GUESS (high)
+    __forceinline ArrayBlock() { BSTArrayHeapAllocator_ctor(this); }
+    __forceinline ~ArrayBlock() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct ArraySize {  // BSTArrayBase
+    uint32_t size;      // 00  src: GUESS (high)
+    __forceinline ArraySize() { BSTArrayBase_ctor(this); }
+    __forceinline ~ArraySize() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct Array : ArrayBlock, ArraySize {  // BSTArray
+    __forceinline Array() {}
+    __forceinline ~Array() {
         if (data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&data);
+            BSTArrayHeapAllocator_Deallocate(this);
             size = 0;
         }
     }
 };
+static_assert(sizeof(Array) == 0x18, "BSTArray layout");
 
-struct SubGroup {
-    BSTArr ptrs;
-    BSTArr aux;
-
-    __forceinline void Reset() {
-        for (uint32_t i = 0; i < ptrs.size; ++i) {
-            delete static_cast<MMNode**>(ptrs.data)[i];
+struct FeedbackPart {
+    struct Settings : BGSRagdoll::FeedbackSettings {
+        __forceinline Settings() {
+            blendAmount = 0.9f;
+            hierarchyGain = 0.8f;
+            positionGain = 0.4f;
+            velocityGain = 0.2f;
+            accelerationGain = 0.1f;
+            snapGain = 0.3f;
+            velocityDamping = 0.0f;
+            snapMaxLinearVelocity = 50.0f;
+            snapMaxAngularVelocity = 50.0f;
+            snapMaxLinearDistance = 25.0f;
+            snapMaxAngularDistance = 25.0f;
+            positionMaxLinearVelocity = 50.0f;
+            positionMaxAngularVelocity = 50.0f;
+            projectileMaxLinearVelocity = 10000;
+            projectileMaxAngularVelocity = 30000;
         }
-        aux.Clear();
-        ptrs.Clear();
+    };
+    uint8_t enabled;                         // 00  src: GUESS (medium)
+    Settings settings;                       // 04  src: GUESS (medium)
+    Array bones;                             // 40  src: GUESS (medium)
+    __forceinline FeedbackPart() : enabled(0) {}
+};
+struct FootIKPart {
+    struct Values {
+        uint32_t unk00[7];                   // 00
+        __forceinline Values() {
+            unk00[0] = 0;
+            unk00[1] = 0;
+            unk00[2] = 0;
+            unk00[3] = 0;
+            unk00[4] = 0;
+            unk00[5] = 0;
+            unk00[6] = 0;
+        }
+    };
+    uint8_t enabled;                         // 00  src: GUESS (low)
+    Values unk04;                            // 04
+    Array unk20;                             // 20
+    Array unk38;                             // 38
+    __forceinline FootIKPart() : enabled(0) {}
+};
+struct IKPart {  // LookIK and GrabIK
+    uint8_t enabled;                         // 00  src: GUESS (low)
+    Array unk08;                             // 08
+    Array unk20;                             // 20
+    __forceinline IKPart() : enabled(0) {}
+};
+struct PoseMatchingPart {
+    uint8_t enabled;                         // 00  src: GUESS (low)
+    char* deathPose;                         // 08  src: GUESS (low)
+    uint32_t deathPoseLength;                // 10  src: GUESS (medium) (length and capacity)
+    uint32_t _pad_14;
+    BGSRagdoll::PoseMatchingSettings settings;  // 18  src: GUESS (medium)
+    __forceinline PoseMatchingPart() : enabled(0), deathPose(nullptr), deathPoseLength(0) {
+        settings.bones[0] = -1;
+        settings.bones[1] = -1;
+        settings.bones[2] = -1;
+        settings.disableOnMove = 0;
+        settings.motorsStrength = 0.0f;
+        settings.poseActivationDelay = 0.0f;
+        settings.matchErrorAllowance = 0.1f;
+        settings.displacementToDisable = 0.0f;
     }
+    __forceinline ~PoseMatchingPart() { FreeBlockAndNull(&deathPose); }
+};
+struct FormPart {
+    char data[0x20];
+    __forceinline FormPart() { TESForm_ctor(this); }
+    __forceinline ~FormPart() { ((TESForm*)this)->TESForm::Destruct(); }
+};
+struct FormMemory {  // a form that the destructors of the class destroy themselves, after all other parts
+    char data[0x20];
+};
+struct ModelPart {
+    char data[0x38];
+    __forceinline ModelPart() { TESModel_ctor(this); }
+    __forceinline ~ModelPart() { TESModel_dtor_ea9e0(this); }
+};
+template <class Form> struct Bases : Form, ModelPart {
+    __forceinline void SetVirtualFunctions() {
+        *(void**)static_cast<Form*>(this) = BGSRagdoll_vftable;
+        *(void**)static_cast<ModelPart*>(this) = BGSRagdoll_vftable_TESModel;
+    }
+    __forceinline Bases() {}
+    __forceinline ~Bases() {}
 };
 
-}
-namespace {
-// Frees every entry of the array at arrOff, then releases the relOff and arrOff buffers.
-__forceinline void drain(char* obj /* src: GUESS (medium) */,
-                         unsigned arrOff /* src: GUESS (medium) */,
-                         unsigned cntOff /* src: GUESS (medium) */,
-                         unsigned relOff /* src: GUESS (medium) */) {
-    for (unsigned i /* src: GUESS (low) */ = 0; i < *(unsigned*)(obj + cntOff); ++i) {
-        void* entry /* src: GUESS (medium) */ = *(void**)(*(char**)(obj + arrOff) + 8 * (size_t)i);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
+struct BasesWithFunctions : Bases<FormPart> {
+    __forceinline BasesWithFunctions() { SetVirtualFunctions(); }
+    __forceinline ~BasesWithFunctions() {}
+};
+struct Ragdoll : BasesWithFunctions {
+    FeedbackPart feedback;                   // 058  src: GUESS (medium)
+    FootIKPart footIK;                       // 0B0  src: GUESS (low)
+    IKPart lookIK;                           // 100  src: GUESS (low)
+    IKPart grabIK;                           // 138  src: GUESS (low)
+    PoseMatchingPart poseMatching;           // 170  src: GUESS (medium)
+    __declspec(noinline) Ragdoll() throw(...) {
+        SKD_FN(14039d8d0);
+        ((BGSRagdoll*)this)->formType = kRagdollFormType;
+        BGSRagdoll_InitializeData(this);
     }
-    if (*(void**)(obj + relOff)) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(obj + relOff));
-        *(int*)(obj + relOff + 0x10) = 0;
-    }
-    if (*(void**)(obj + arrOff)) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(obj + arrOff));
-        *(int*)(obj + cntOff) = 0;
-    }
-}
-}
-struct BSStr;
-extern "C" __declspec(thread) unsigned tls_memContext;
-extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
-extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
-extern "C" void BSTArray_resize_9ec80(void* self, unsigned count);  // 14039ec80
-extern "C" void BSTArray_resize_9ed60(void* self, unsigned count);  // 14039ed60
-extern "C" void BSTArray_resize_9ee30(void* self, unsigned count);  // 14039ee30
-extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
-extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
-namespace {
+};
+static_assert(offsetof(Ragdoll, feedback) == 0x58 && offsetof(Ragdoll, footIK) == 0xB0 && offsetof(Ragdoll, lookIK) == 0x100, "Ragdoll layout");
+static_assert(offsetof(Ragdoll, grabIK) == 0x138 && offsetof(Ragdoll, poseMatching) == 0x170 && sizeof(Ragdoll) == 0x1A0, "Ragdoll layout");
 
-struct TagScope {
+struct TagScope {  // what the memory of this thread is counted for
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
-        tls_memContext = tag;
-    }
-    __forceinline ~TagScope() {
-        tls_memContext = old;
-    }
+    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
-struct ScrapBuf {
-    unsigned long long ptr;
-    __forceinline ScrapBuf(unsigned long long size, unsigned long long align) {
-        MemoryManager_AutoScrapBuffer_ctor(&ptr, size, align);
-    }
-    __forceinline ~ScrapBuf() {
-        MemoryManager_AutoScrapBuffer_dtor(&ptr);
-    }
+struct ScrapBuffer {  // MemoryManager::AutoScrapBuffer
+    char* data;
+    __forceinline ScrapBuffer(unsigned long long size, unsigned long long align) { MemoryManager_AutoScrapBuffer_ctor(this, size, align); }
+    __forceinline ~ScrapBuffer() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
 
-#pragma pack(push, 1)
-struct DataChunk {
-    uint16_t c0;
-    uint16_t c1;
-    uint16_t c2;
-    uint16_t c3;
-    uint8_t b0;
-    uint8_t b1;
-    uint8_t b2;
-    uint8_t b3;
-    uint8_t b4;
-    uint8_t pad;
-};
-#pragma pack(pop)
-
+constexpr int Tag(const char (&name)[5]) {
+    return name[0] | name[1] << 8 | name[2] << 16 | name[3] << 24;
 }
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
-extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" void* RTDynamicCast_a97da(void* p, long k, void* from, void* to, int z);  // 1415a97da
-extern "C" char DAT_1420db9f8[];
-extern "C" char DAT_1420e8f60[];
-extern "C" char DAT_1420de3d0[];
-extern "C" void sub_140f0f30_unused();
-extern "C" void operator_delete_sized();  // 1415a743c
+
+struct RagdollData {  // the sub-record DATA; it has 0xE bytes
+    uint16_t feedbackBoneCount;  // 00  src: GUESS (medium)
+    uint16_t footIKCount;        // 02  src: GUESS (low)
+    uint16_t lookIKCount;        // 04  src: GUESS (low)
+    uint16_t grabIKCount;        // 06  src: GUESS (low)
+    uint8_t feedbackEnabled;     // 08  src: GUESS (medium)
+    uint8_t footIKEnabled;       // 09  src: GUESS (low)
+    uint8_t lookIKEnabled;       // 0A  src: GUESS (low)
+    uint8_t grabIKEnabled;       // 0B  src: GUESS (low)
+    uint8_t poseMatchingEnabled;  // 0C  src: GUESS (low)
+    uint8_t unk0D;               // 0D
+};
+static_assert(sizeof(RagdollData) == 0xE, "RagdollData layout");
+
+__forceinline void SwapBytes(volatile uint16_t& value) { value = _rotr16(value, 8); }
+__forceinline void SwapBytes(int16_t& value) { SwapBytes((uint16_t&)value); }
+__forceinline void SwapBytes(volatile uint32_t& value) { value = _byteswap_ulong(value); }
+__forceinline void SwapBytes(int32_t& value) { SwapBytes((uint32_t&)value); }
+__forceinline void SwapBytes(float& value) { SwapBytes((uint32_t&)value); }
+
+// The new items are not set.
+__forceinline void Resize(clib::BSTArray<uint16_t>& array, uint32_t size) {
+    if (size != 0 && size != array.size && size > array.capacity) {
+        const bool grown = array.capacity == 0 ? BSTArrayHeapAllocator_Allocate(&array, size, sizeof(uint16_t))
+                                               : BSTArrayHeapAllocator_Reallocate(&array, size, array.size, 0, 0, sizeof(uint16_t));
+        if (!grown)
+            return;
+    }
+    array.size = size;
+}
+
+template <class Form> __forceinline void ReadFormID(TESFile* file, Form*& form) {  // the pointer holds it until InitItemImpl
+    volatile uint32_t formID = 0;
+    file->ReadData((void*)&formID, sizeof(formID));
+    if (file->isBigEndian)
+        SwapBytes(formID);
+    form = (Form*)(uintptr_t)formID;
+}
+}  // namespace
 
 // sub_14039d8d0  name: BGSRagdoll::BGSRagdoll  // src: LE_MAP (??0BGSRagdoll@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 3.8 above the next one)
 void* BGSRagdoll::Construct() {
-    SKD_FN(14039d8d0);
     __assume(this != nullptr);
-    return new ((void*)this) BGSRagdoll_14039d8d0();
+    return new ((void*)this) Ragdoll;
 }
 
-// sub_14039daf0  name: BGSRagdoll::~BGSRagdoll (body)  // src: GUESS (confidence: medium) (dtor resets vtables, destroys members, tail-calls base dtor)
-// BGSRagdoll dtor body: reset vtables, destroy members, tail-call base dtor (sub_14039daf0).
-void BGSRagdoll::Destruct() {
-    SKD_FN(14039daf0);
-    BGSRagdoll* selfBytes = this;  // src: GUESS (medium) (byte view of this for raw sub-object offsets)
-    // Reset the vtables to the BGSRagdoll and TESModel bases before tearing down members.
-    (*(void**)(this)) = BGSRagdoll_vftable;
-    (*(void**)&static_cast<TESModel&>(*this)) = BGSRagdoll_vftable_TESModel;
-    this->BGSRagdoll::ClearData();
-    FreeBlockAndNull((void**)&this->unk178);
-    ((BGSRagdoll*)&this->unk138)->ReleaseHandles();
-    ((BGSRagdoll*)&this->unk100)->ReleaseHolders();
-    sub_14039e790(&this->unkB0);
-    if (this->unk098.data) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&selfBytes->unk098);
-        this->unk098.size = 0;
+namespace {
+struct DestroyedRagdoll : Bases<FormMemory> {  // the same object with the destructors that are functions of their own
+    FeedbackPart feedback;                   // 058  src: GUESS (medium)
+    struct FootIKLists {
+        char data[0x50];
+        __forceinline ~FootIKLists() { sub_14039e790(this); }
+    } footIK;                                // 0B0  src: GUESS (low)
+    struct LookIKLists {
+        char data[0x38];
+        __forceinline ~LookIKLists() { SKD_MAY_THROW(14039e8b0)(this); }
+    } lookIK;                                // 100  src: GUESS (low)
+    struct GrabIKLists {
+        char data[0x38];
+        __forceinline ~GrabIKLists() { SKD_MAY_THROW(14039e820)(this); }
+    } grabIK;                                // 138  src: GUESS (low)
+    PoseMatchingPart poseMatching;           // 170  src: GUESS (medium)
+    __forceinline ~DestroyedRagdoll() {
+        SetVirtualFunctions();
+        SKD_MAY_THROW(14039de90)(this);
     }
-    BSTArrayBase_dtor_e0ca0(&selfBytes->unk098.size);
-    BSTArrayHeapAllocator_dtor(&selfBytes->unk098);
-    TESModel_dtor_ea9e0(&(*(void**)&static_cast<TESModel&>(*this)));
+};
+static_assert(offsetof(DestroyedRagdoll, grabIK) == 0x138 && sizeof(DestroyedRagdoll) == 0x1A0, "DestroyedRagdoll layout");
+}  // namespace
+
+// sub_14039daf0  name: BGSRagdoll::~BGSRagdoll (body)  // src: GUESS (confidence: medium) (dtor resets vtables, destroys members, tail-calls base dtor)
+void BGSRagdoll::Destruct() noexcept {
+    SKD_FN(14039daf0);
+    ((DestroyedRagdoll*)this)->DestroyedRagdoll::~DestroyedRagdoll();
     this->TESForm::Destruct();
 }
 
 // sub_14039dbd0  name: BGSRagdoll::InitializeData  // src: COMMONLIB (vtable slot 0x4: void InitializeData() override)
-// sub_14039dbd0: reset object parameters and clear internal arrays
+// Sets the values that a ragdoll has before it is loaded.
 void BGSRagdoll::InitializeData() {
     SKD_FN(14039dbd0);
-    // default float tuning values
-    this->unk5C = 0x3F4CCCCDu;
-    this->unk60 = 0x3E2E147Bu;
-    this->unk64 = 0x3D4CCCCDu;
-    this->unk68 = 0x3F19999Au;
-    this->unk6C = 0x3F800000u;
-    *(uint64_t*)&this->unk70 = 0x3DCCCCCDull;
-    this->unk78 = 0x40400000u;
-    this->unk7C = 0x3E99999Au;
-    this->unk80 = 0x3E99999Au;
-    this->unk84 = 0x40400000u;
-    this->unk88 = 0x41600000u;
-    this->unk8C = 0x41900000u;
+    this->feedback.settings.blendAmount = 0.8f;
+    this->feedback.settings.hierarchyGain = 0.17f;
+    this->feedback.settings.positionGain = 0.05f;
+    this->feedback.settings.velocityGain = 0.6f;
+    this->feedback.settings.accelerationGain = 1.0f;
+    this->feedback.settings.snapGain = 0.1f;
+    this->feedback.settings.velocityDamping = 0.0f;
+    this->feedback.settings.snapMaxLinearVelocity = 3.0f;
+    this->feedback.settings.snapMaxAngularVelocity = 0.3f;
+    this->feedback.settings.snapMaxLinearDistance = 0.3f;
+    this->feedback.settings.snapMaxAngularDistance = 3.0f;
+    this->feedback.settings.positionMaxLinearVelocity = 14.0f;
+    this->feedback.settings.positionMaxAngularVelocity = 18.0f;
+    FreeArray(this->feedback.bones);
 
-    ((BSTArr*)&this->unk098)->Clear();
+    ResetFootIK(this);
+    FreeLists(this, &BGSRagdoll::lookIK, &LookIK::unk08, &LookIK::unk20);
+    FreeLists(this, &BGSRagdoll::grabIK, &GrabIK::unk08, &GrabIK::unk20);
 
-    // release the element arrays and reset their counters
-    ((SubGroup*)&this->unk0D0)->Reset();
-    *(uint64_t*)&this->unkB4 = 0;
-    *(uint64_t*)&this->unkBC = 0;
-    *(uint64_t*)&this->unkC8 = 0;
-
-    ((SubGroup*)&this->unk108)->Reset();
-    ((SubGroup*)&this->unk140)->Reset();
-
-    *(uint32_t*)&this->unk188 = 0xFFFFFFFFu;
-    this->unk18C = 0xFFFFu;
-    this->unk58 = 0;
-    this->unkB0 = 0;
-    this->unk100 = 0;
-    this->unk138 = 0;
-    this->unk170 = 0;
+    this->poseMatching.settings.bones[0] = -1;
+    this->poseMatching.settings.bones[1] = -1;
+    this->poseMatching.settings.bones[2] = -1;
+    this->feedback.enabled = 0;
+    this->footIK.enabled = 0;
+    this->lookIK.enabled = 0;
+    this->grabIK.enabled = 0;
+    this->poseMatching.enabled = 0;
     this->actorBase = nullptr;
     this->bodyPartData = nullptr;
 }
 
 // sub_14039de90  name: BGSRagdoll::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
-// sub_14039de90: drain and release four pointer-array groups in a container object.
+// Frees all lists.
 void BGSRagdoll::ClearData() {
     SKD_FN(14039de90);
-    // Top-level BSTArray: release the buffer and zero its size.
-    if (this->unk098.data) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->unk098);
-        this->unk098.size = 0;
-    }
-    drain((char*)this, 0xD0, 0xE0, 0xE8);
-    drain((char*)this, 0x108, 0x118, 0x120);
-    drain((char*)this, 0x140, 0x150, 0x158);
+    FreeArray(this->feedback.bones);
+    FreeLists(this, &BGSRagdoll::footIK, &FootIK::unk20, &FootIK::unk38);
+    FreeLists(this, &BGSRagdoll::lookIK, &LookIK::unk08, &LookIK::unk20);
+    FreeLists(this, &BGSRagdoll::grabIK, &GrabIK::unk08, &GrabIK::unk20);
 }
 
 // sub_14039e0a0  name: BGSRagdoll::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
-// sub_14039e0a0: TESForm (type 0x6A) subrecord loader
 bool BGSRagdoll::Load(TESFile* mod) {
     SKD_FN(14039e0a0);
-    if (mod->GetTESForm() != 0x6A)
+    if (mod->GetTESForm() != kRagdollFormType)
         return false;
 
-    TESForm_LoadForm((char*)this, (char*)mod);
-    for (unsigned tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium) subrecord type
+    TESForm_LoadForm(this, mod);
+    for (int tag = mod->GetCurrentSubRecordType(); tag != 0; tag = mod->GetCurrentSubRecordType()) {  // src: GUESS (medium)
         switch (tag) {
-        case 0x44494445: {  // 'EDID'
-            TagScope scope(0x65);  // src: GUESS (medium) RAII restore of TLS alloc tag
-            ScrapBuf buf(mod->actualChunkSize, 8);  // src: GUESS (medium) scratch buffer for the editor ID
-            char* p = (char*)buf.ptr;  // src: GUESS (medium) scratch buffer pointer
-            mod->ReadData(p, 0x200);
-            this->SetFormEditorID(p);
+        case Tag("EDID"): {
+            TagScope scope(0x65);  // src: GUESS (medium)
+            ScrapBuffer editorID(mod->actualChunkSize, 8);  // src: GUESS (medium)
+            mod->ReadData(editorID.data, 0x200);
+            this->SetFormEditorID(editorID.data);
             break;
         }
-        case 0x44414D56:  // 'VMAD'
+        case Tag("VMAD"):
             this->LoadVMData(mod);
             break;
-        case 0x444E424F:  // 'OBND'
+        case Tag("OBND"):
             this->LoadObjectBound(mod);
             break;
-        case 0x4C444F4D:  // 'MODL'
-        case 0x54444F4D:  // 'MODT'
-            TESModel_LoadModelChunk(this ? (long long*)&static_cast<TESModel&>(*this) : nullptr, mod);
+        case Tag("MODL"):
+        case Tag("MODT"):
+            TESModel_LoadModelChunk(static_cast<TESModel*>(this), mod);
             break;
-        case 0x4D414E41: {  // 'ANAM'
-            char* buf = (char*)_alloca(mod->actualChunkSize);  // src: GUESS (medium) stack buffer for the name
-            TESFile_GetChunkData((char*)mod, buf);
-            BSString_Set_0d710((BSStr*)&this->unk178, buf, 0);
-            break;
-        }
-        case 0x41544144: {  // 'DATA'
-            DataChunk d;  // src: GUESS (medium) packed DATA record
-            mod->ReadData(&d, 0xE);
-            // big-endian (console) files store the 16-bit fields swapped
-            if (*(uint8_t*)&mod->isBigEndian) {
-                d.c0 = _rotr16(d.c0, 8);
-                d.c1 = _rotr16(d.c1, 8);
-                d.c2 = _rotr16(d.c2, 8);
-                d.c3 = _rotr16(d.c3, 8);
-            }
-            unsigned want = d.c0;  // src: GUESS (medium) element count for the array at +0x98
-            if (!want) {
-                this->unk098.size = want;
-            } else {
-                unsigned curSize = this->unk098.size;  // src: GUESS (medium) current array size
-                if (want == curSize) {
-                    this->unk098.size = want;
-                } else {
-                    unsigned cap = this->unk098.capacity;  // src: GUESS (medium) current array capacity
-                    if (want <= cap) {
-                        this->unk098.size = want;
-                    } else {
-                        bool ok = cap ? BSTArrayHeapAllocator_Reallocate((void**)&this->unk098, want, curSize, 0, 0, 2)  // src: GUESS (medium) grow result
-                                      : BSTArrayHeapAllocator_Allocate((void**)&this->unk098, want, 2);
-                        if (ok)
-                            this->unk098.size = want;
-                    }
-                }
-            }
-            BSTArray_resize_9ec80(&this->unk0E8, d.c1);
-            BSTArray_resize_9ee30(&this->unk120, d.c2);
-            BSTArray_resize_9ed60(&this->unk158, d.c3);
-            this->unk58 = d.b0;
-            this->unkB0 = d.b1;
-            this->unk100 = d.b2;
-            this->unk138 = d.b3;
-            this->unk170 = d.b4;
+        case Tag("ANAM"): {
+            char* text = (char*)_alloca(mod->actualChunkSize);  // src: GUESS (medium)
+            TESFile_GetChunkData(mod, text);
+            BSString_Set_0d710((BSStr*)&this->poseMatching.deathPose, text, 0);
             break;
         }
-        case 0x44464152: {  // 'RAFD'
-            uint32_t* p = &this->unk5C;  // src: GUESS (medium) 15 dwords at +0x5C
-            mod->ReadData(p, 0x3C);
-            if (*(uint8_t*)&mod->isBigEndian) {
-                p[0] = _byteswap_ulong(p[0]);
-                p[1] = _byteswap_ulong(p[1]);
-                p[2] = _byteswap_ulong(p[2]);
-                p[3] = _byteswap_ulong(p[3]);
-                p[4] = _byteswap_ulong(p[4]);
-                p[5] = _byteswap_ulong(p[5]);
-                p[6] = _byteswap_ulong(p[6]);
-                p[7] = _byteswap_ulong(p[7]);
-                p[8] = _byteswap_ulong(p[8]);
-                p[9] = _byteswap_ulong(p[9]);
-                p[10] = _byteswap_ulong(p[10]);
-                p[11] = _byteswap_ulong(p[11]);
-                p[12] = _byteswap_ulong(p[12]);
-                p[13] = _byteswap_ulong(p[13]);
-                p[14] = _byteswap_ulong(p[14]);
+        case Tag("DATA"): {
+            volatile RagdollData data;  // src: GUESS (medium)
+            mod->ReadData((void*)&data, sizeof(data));
+            if (mod->isBigEndian) {  // files of the consoles
+                SwapBytes(data.feedbackBoneCount);
+                SwapBytes(data.footIKCount);
+                SwapBytes(data.lookIKCount);
+                SwapBytes(data.grabIKCount);
+            }
+            const uint32_t feedbackBoneCount = data.feedbackBoneCount;  // src: GUESS (medium)
+            Resize(this->feedback.bones, feedbackBoneCount);
+            BSTArray_resize_9ec80(&this->footIK.unk38, data.footIKCount);
+            BSTArray_resize_9ee30(&this->lookIK.unk20, data.lookIKCount);
+            BSTArray_resize_9ed60(&this->grabIK.unk20, data.grabIKCount);
+            this->feedback.enabled = data.feedbackEnabled;
+            this->footIK.enabled = data.footIKEnabled;
+            this->lookIK.enabled = data.lookIKEnabled;
+            this->grabIK.enabled = data.grabIKEnabled;
+            this->poseMatching.enabled = data.poseMatchingEnabled;
+            break;
+        }
+        case Tag("RAFD"): {
+            FeedbackSettings& settings = this->feedback.settings;  // src: GUESS (medium)
+            mod->ReadData(&settings, sizeof(settings));
+            if (mod->isBigEndian) {
+                SwapBytes(settings.blendAmount);
+                SwapBytes(settings.hierarchyGain);
+                SwapBytes(settings.positionGain);
+                SwapBytes(settings.velocityGain);
+                SwapBytes(settings.accelerationGain);
+                SwapBytes(settings.snapGain);
+                SwapBytes(settings.velocityDamping);
+                SwapBytes(settings.snapMaxLinearVelocity);
+                SwapBytes(settings.snapMaxAngularVelocity);
+                SwapBytes(settings.snapMaxLinearDistance);
+                SwapBytes(settings.snapMaxAngularDistance);
+                SwapBytes(settings.positionMaxLinearVelocity);
+                SwapBytes(settings.positionMaxAngularVelocity);
+                SwapBytes(settings.projectileMaxLinearVelocity);
+                SwapBytes(settings.projectileMaxAngularVelocity);
             }
             break;
         }
-        case 0x42464152: {  // 'RAFB'
-            mod->ReadData(this->unk098.data, 2 * this->unk098.size);
-            unsigned cnt = this->unk098.size;  // src: GUESS (medium) element count
-            if (*(uint8_t*)&mod->isBigEndian && cnt) {
-                uintptr_t off = 0;  // src: GUESS (low) byte offset into the array
-                u64 n = cnt;  // src: GUESS (low) remaining count
-                do {
-                    uint16_t* w = (uint16_t*)((uintptr_t)this->unk098.data + off);  // src: GUESS (low) current word
-                    *w = _rotr16(*w, 8);
-                    off += 2;
-                    --n;
-                } while (n);
+        case Tag("RAFB"): {
+            clib::BSTArray<uint16_t>& bones = this->feedback.bones;  // src: GUESS (medium)
+            mod->ReadData(bones.items, sizeof(uint16_t) * bones.size);
+            const uint32_t count = bones.size;  // src: GUESS (medium)
+            if (mod->isBigEndian) {
+                for (uint32_t i = 0; i < count; ++i)
+                    SwapBytes(bones.items[i]);
             }
             break;
         }
-        // retail +0x3a1 sub eax,0x4d414e41 (ANAM); +0x3ac sub eax,0x13 (TNAM); +0x3b5 sub eax,4 (XNAM);
-        // +0x3be sub eax,0x60ef2fa -> 0x53504152 'RAPS', jz +0x3e8 (reads 0x18 bytes to +0x188). Was 0x54504E52 'RNPT'.
-        case 0x53504152: {  // 'RAPS'
-            Struct_14039e0a0_b* b = (Struct_14039e0a0_b*)&this->unk188;  // src: GUESS (medium) 0x18-byte block at +0x188
-            mod->ReadData(b, 0x18);
-            if (*(uint8_t*)&mod->isBigEndian) {
-                b->unk00 = _rotr16(b->unk00, 8);
-                b->unk02 = _rotr16(b->unk02, 8);
-                b->unk04 = _rotr16(b->unk04, 8);
-                b->unk08 = _byteswap_ulong(b->unk08);
-                b->unk0C = _byteswap_ulong(b->unk0C);
-                b->unk10 = _byteswap_ulong(b->unk10);
-                b->unk14 = _byteswap_ulong(b->unk14);
+        case Tag("RAPS"): {
+            PoseMatchingSettings& settings = this->poseMatching.settings;  // src: GUESS (medium)
+            mod->ReadData(&settings, sizeof(settings));
+            if (mod->isBigEndian) {
+                SwapBytes(settings.bones[0]);
+                SwapBytes(settings.bones[1]);
+                SwapBytes(settings.bones[2]);
+                SwapBytes(settings.motorsStrength);
+                SwapBytes(settings.poseActivationDelay);
+                SwapBytes(settings.matchErrorAllowance);
+                SwapBytes(settings.displacementToDisable);
             }
             break;
         }
-        case 0x4D414E54: {  // 'TNAM'
-            unsigned v = 0;  // src: GUESS (medium) 4-byte value
-            mod->ReadData(&v, 4);
-            if (*(uint8_t*)&mod->isBigEndian)
-                v = _byteswap_ulong(v);
-            *(uint64_t*)&this->bodyPartData = v;
+        case Tag("TNAM"):
+            ReadFormID(mod, this->bodyPartData);
             break;
-        }
-        case 0x4D414E58: {  // 'XNAM'
-            unsigned v = 0;  // src: GUESS (medium) 4-byte value
-            mod->ReadData(&v, 4);
-            if (*(uint8_t*)&mod->isBigEndian)
-                v = _byteswap_ulong(v);
-            *(uint64_t*)&this->actorBase = v;
-            break;
-        }
-        default:
+        case Tag("XNAM"):
+            ReadFormID(mod, this->actorBase);
             break;
         }
         if (!mod->NextChunk())
@@ -538,76 +479,44 @@ bool BGSRagdoll::Load(TESFile* mod) {
 }
 
 // sub_14039e610  name: BGSRagdoll::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
-// sub_14039e610: resolve cached RTTI-cast form pointers at +0x1a8/+0x1b0 when flag bit 3 is clear, then call sub_1401e60b0(self,1).
+// Replaces the form IDs of the body part data and the actor by the forms, once all are loaded.
 unsigned int BGSRagdoll::InitItemImpl_14039e610() {
     SKD_FN(14039e610);
     unsigned int flagsShifted = this->formFlags >> 3;  // src: GUESS (low)
     if (flagsShifted & 1)
         return flagsShifted;  // src: GUESS (low)
-    // Cached form id at +0x1a8 is resolved and RTTI-cast to BGSBodyPartData.
-    unsigned formId = *(unsigned*)&this->bodyPartData;  // src: GUESS (medium) (32-bit read of cached form id slot)
+    unsigned formId = *(unsigned*)&this->bodyPartData;  // src: GUESS (medium)
     if (formId) {
-        TESFile* file = TESForm_GetFile(this, -1);  // src: GUESS (medium)
-        TESForm_AddCompileIndex(&formId, file);
+        TESForm_AddCompileIndex(&formId, TESForm_GetFile(this, -1));
         TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
         this->bodyPartData = (BGSBodyPartData*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSBodyPartData_TypeDescriptor, 0);
     }
-    // Cached form id at +0x1b0 is resolved and RTTI-cast to TESActorBase.
     formId = *(unsigned*)&this->actorBase;
     if (formId) {
-        TESFile* file = TESForm_GetFile(this, -1);  // src: GUESS (medium)
-        TESForm_AddCompileIndex(&formId, file);
+        TESForm_AddCompileIndex(&formId, TESForm_GetFile(this, -1));
         TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
         this->actorBase = (TESActorBase*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESActorBase_TypeDescriptor, 0);
     }
-    return TESForm_SetInitialized((char*)this, (char*)1);
+    return TESForm_SetInitialized(this, true);
 }
 
 // sub_14039e9b0  name: BGSRagdoll::~BGSRagdoll  // src: COMMONLIB (vtable slot 0x0: ~BGSRagdoll() override)
-// BGSRagdoll scalar-deleting-style teardown: reset vtables, destroy members, optionally free (flag bit 0).
-BGSRagdoll* BGSRagdoll::DeletingDtor(int flags /* src: GUESS (medium) */) {
+BGSRagdoll* BGSRagdoll::DeletingDtor(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14039e9b0);
-    (*(void**)(this)) = BGSRagdoll_vftable;
-    (*(void**)&static_cast<TESModel&>(*this)) = BGSRagdoll_vftable_TESModel;
-    this->BGSRagdoll::ClearData();
-    FreeBlockAndNull((void**)&this->unk178);
-    ((BGSRagdoll*)&this->unk138)->ReleaseHandles();
-    ((BGSRagdoll*)&this->unk100)->ReleaseHolders();
-    sub_14039e790(&this->unkB0);
-    // array slot at 0x98 is released only when it holds a pointer
-    if (*(void**)&this->unk098) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->unk098);
-        this->unk098.size = 0;
-        BSTArrayBase_dtor_e0ca0(&this->unk098.size);
-    } else {
-        BSTArrayBase_dtor_e0ca0(&this->unk098.size);
-    }
-    BSTArrayHeapAllocator_dtor(&this->unk098);
-    // base-class destructors run last: TESModel, then TESForm
-    TESModel_dtor_ea9e0(&(*(void**)&static_cast<TESModel&>(*this)));
+    ((DestroyedRagdoll*)this)->DestroyedRagdoll::~DestroyedRagdoll();
     this->TESForm::Destruct();
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x1b8);
+        operator_delete_sized(this, sizeof(BGSRagdoll));
     return this;
 }
 
 // sub_14039e950  name: BGSRagdoll::ClearPhysicsState  // src: GUESS (confidence: low) (releases the +0x40 sub-object, zeroes the int at +0x50, then tail-calls a release routine)
-// sub_14039e950: clear-and-release helper on the object at +0x40 (EH-framed, tail-returns sub_140ce0f30 result)
-__int64 BGSRagdoll::ClearPhysicsState() {
-    SKD_FN(14039e950);
-    try {
-        TESModel* slot = (TESModel*)&this->numTextures;  // src: GUESS (medium) (sub-object at +0x40, released below)
-        char* target;  // src: GUESS (low) (either the slot's sub-object or the fallback at +0x50)
-        if (*(void**)slot) {
-            ((void (*)(void** holder))BSTArrayHeapAllocator_Deallocate)((void**)slot);
-            target = (char*)&slot->textures;
-            *(int*)target = 0;
-        } else {
-            target = (char*)&this->unk050;
-        }
-        BSTArrayBase_dtor_e0ca0(target);
-        return ((__int64 (*)(void*))BSTArrayHeapAllocator_dtor)(slot);
-    } catch (...) {
-        throw;
-    }
+// Destroys the list of bones of a Feedback, which is what this function gets as its object.
+namespace {
+struct FeedbackPartFunction : FeedbackPart {  // its destructor as a function
+    __declspec(noinline) ~FeedbackPartFunction() { SKD_FN(14039e950); }
+};
+}  // namespace
+void BGSRagdoll::ClearPhysicsState() {
+    ((FeedbackPartFunction*)this)->FeedbackPartFunction::~FeedbackPartFunction();
 }

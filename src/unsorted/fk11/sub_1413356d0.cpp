@@ -1,105 +1,58 @@
 // name: bnet::Mods::SearchBundlesParams::SearchBundlesParams  // src: GUESS (confidence: medium) (empties all optional parameters of the object that goes to StartSearchBundles)
-// sub_1413356d0: initializes flag bytes and 32-byte member blocks on the object and returns this
-#include <stdint.h>
-#include <intrin.h>
+// Constructor of the parameters of a search for bundles: no optional value is set and every list is empty.
+#include <new>
+#include "bnet_callback.h"
+#include "bnet_support.h"
 
 namespace {
-// Struct_1413356d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1413356d0_a1 {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
-    unsigned char _pad_5[0x7];
-    unsigned char unk0C;  // 0C
-    unsigned char _pad_D[0xB];
-    unsigned char unk18;  // 18
-    unsigned char _pad_19[0xF];
-    unsigned char unk28;  // 28
-    unsigned char _pad_29[0xF];
-    unsigned char unk38;  // 38
-    unsigned char _pad_39[0x117];
-    unsigned char unk150;  // 150
-    unsigned char _pad_151[0x7];
-    unsigned char unk158;  // 158
-    unsigned char _pad_159[0x67];
-    unsigned char unk1C0;  // 1C0
-    unsigned char _pad_1C1[0xDF];
-    unsigned char unk2A0;  // 2A0
-    unsigned char _pad_2A1[0x8];
-    unsigned char unk2A9;  // 2A9
-    unsigned char _pad_2AA[0x6];
-    unsigned long long unk2B0;          // 2B0
-    unsigned long long unk2B8;          // 2B8
-    unsigned long long unk2C0;          // 2C0
-    unsigned long long unk2C8;          // 2C8
-    unsigned char _pad_2D0[0x48];
-    unsigned long long unk318;          // 318
-    unsigned long long unk320;          // 320
-    unsigned long long unk328;          // 328
-    unsigned long long unk330;          // 330
-    unsigned char _pad_338[0x20];
-    unsigned long long unk358;          // 358
-    unsigned long long unk360;          // 360
-    unsigned long long unk368;          // 368
-    unsigned long long unk370;          // 370
-    unsigned char _pad_378[0x80];
-    unsigned char unk3F8;  // 3F8
-    unsigned char _pad_3F9[0x4F];
-    unsigned char unk448;  // 448
-    unsigned char _pad_449[0x7];
-    unsigned long long unk450;          // 450
-    unsigned long long unk458;          // 458
-    unsigned long long unk460;          // 460
-    unsigned long long unk468;          // 468
-    unsigned char _pad_470[0x180];
-    unsigned long long unk5F0;          // 5F0
-    unsigned long long unk5F8;          // 5F8
-    unsigned long long unk600;          // 600
-    unsigned long long unk608;          // 608
-    unsigned char _pad_610[0x21];
-    unsigned char unk631;  // 631
-    unsigned char _pad_632[0x6];
+template <class T> struct Optional {
+    T value;
+    bool hasValue;
+    __forceinline Optional() : hasValue(false) {}
 };
-static_assert(sizeof(Struct_1413356d0_a1) == 0x638, "Struct_1413356d0_a1 layout");
-}
+// An empty list; its first items are stored in the list itself.
+template <class T, size_t kInline> struct List : bnet::SmallVector<T, kInline> {
+    __forceinline List() {
+        bnet::SetEmpty<T>(this);
+        this->size = 0;
+    }
+};
 
-extern "C" void* sub_1413356d0(Struct_1413356d0_a1* object /* src: GUESS (low) */) {
-    object->unk04 = 0;
-    object->unk0C = 0;
-    object->unk18 = 0;
-    object->unk28 = 0;
-    object->unk38 = 0;
-    object->unk150 = 0;
-    object->unk158 = 1;
-    object->unk1C0 = 0;
-    object->unk2A0 = 0;
-    object->unk2A9 = 0;
-    object->unk2B0 = 0;
-    object->unk2B8 = 0;
-    _ReadWriteBarrier();
-    object->unk2C0 = 0;
-    object->unk2C8 = 0;
-    object->unk318 = 0;
-    object->unk320 = 0;
-    _ReadWriteBarrier();
-    object->unk328 = 0;
-    object->unk330 = 0;
-    object->unk358 = 0;
-    object->unk360 = 0;
-    _ReadWriteBarrier();
-    object->unk368 = 0;
-    object->unk370 = 0;
-    object->unk3F8 = 0;
-    object->unk448 = 0;
-    object->unk450 = 0;
-    object->unk458 = 0;
-    _ReadWriteBarrier();
-    object->unk460 = 0;
-    object->unk468 = 0;
-    object->unk5F0 = 0;
-    object->unk5F8 = 0;
-    _ReadWriteBarrier();
-    object->unk600 = 0;
-    object->unk608 = 0;
-    object->unk631 = 0;
-    return object;
+// Most names are those of the parameters in the address of the request (sub_1413d20b0, sub_1413d22f0 and sub_141367a70 write them).
+// What any search has; the parameters of a search for single contents (sub_141281300) begin the same way.
+struct SearchParams {
+    Optional<int> sort;                                 // 000  src: EXE (request parameter "sort")
+    Optional<int> order;                                // 008  src: EXE (request parameter "order")
+    Optional<long long> timePeriod;                     // 010  src: EXE (request parameter "time_period")
+    Optional<size_t> page;                              // 020  src: EXE (request parameter "page")
+    Optional<size_t> size;                              // 030  src: EXE (request parameter "size")
+    Optional<bnet::InlineString<256>> product;          // 040  src: EXE (request parameter "product")
+    bool unk158;                                        // 158
+    Optional<bnet::FixedString<64>> contentType;        // 160  src: EXE (request parameter "content_type")
+    Optional<bnet::InlineString<200>> text;             // 1C8  src: EXE (request parameter "text")
+    Optional<bool> marketplace;                         // 2A8  src: EXE (request parameter "marketplace")
+    List<unsigned long long, 9> hardwarePlatforms;      // 2B0  src: EXE (request parameter "hardware_platforms")
+    List<unsigned long long, 4> moderationStates;       // 318  src: EXE (request parameter "moderation_states")
+
+    __forceinline SearchParams() : unk158(true) {}
+};
+static_assert(offsetof(SearchParams, contentType) == 0x160 && offsetof(SearchParams, marketplace) == 0x2A8, "SearchParams layout");
+static_assert(sizeof(SearchParams) == 0x358, "SearchParams layout");
+
+struct SearchBundlesParams : SearchParams {
+    List<const char*, 4> contentIds;                    // 358  src: EXE (request parameter "content_ids")
+    Optional<bnet::FixedString<64>> authorDisplayName;  // 398  src: EXE (request parameter "author_displayname")
+    Optional<bnet::FixedString<40>> authorBuid;         // 400  src: EXE (request parameter "author_buid")
+    List<bnet::InlineString<80>, 4> categories;         // 450  src: EXE (request parameter "categories")
+    List<long long, 4> statuses;                        // 5F0  src: EXE (request parameter "status")
+    Optional<bool> reviewRevision;                      // 630  src: EXE (request parameter "review_revision")
+
+    __forceinline SearchBundlesParams() {}
+};
+static_assert(offsetof(SearchBundlesParams, authorBuid) == 0x400 && offsetof(SearchBundlesParams, statuses) == 0x5F0, "SearchBundlesParams layout");
+static_assert(sizeof(SearchBundlesParams) == 0x638, "SearchBundlesParams layout");
+}  // namespace
+
+extern "C" SearchBundlesParams* sub_1413356d0(SearchBundlesParams* self /* src: GUESS (high) */) {
+    return new (self) SearchBundlesParams;
 }

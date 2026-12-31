@@ -26,7 +26,7 @@ struct CombatCoverLocation_vtbl {
 };
 static_assert(sizeof(CombatCoverLocation_vtbl) == 0x28, "CombatCoverLocation vtable");
 
-struct Struct_140814900;  // classhdr: method type
+struct CombatCoverSearchData;  // classhdr: method type
 struct CombatCoverLocation : public CombatObject {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatCoverLocation();              // slot 000
@@ -59,12 +59,12 @@ struct CombatCoverLocation : public CombatObject {
     uint8_t coverOffset[8];                   // 98  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) CombatCoverLocation::fCoverOffset (position along the edge saved after the flags, where FO4 saves the cover offset)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct();                        // sub_140814a90
-    SKD_METHOD void Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_140814b50
-    SKD_METHOD CombatCoverLocation* DeletingDtor(unsigned int flags);       // sub_140816230
-    SKD_METHOD unsigned int LoadGame_140814d90(BGSLoadGameBuffer* buf); // sub_140814d90
-    SKD_METHOD unsigned GetObjectType_140816c80();      // sub_140816c80
-    SKD_METHOD CombatCoverLocation* Construct_140814900(void* a2__p, const Struct_140814900* segment /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */); // sub_140814900
+    __declspec(noinline) void Destruct();               // sub_140814a90
+    __declspec(noinline) void Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_140814b50
+    __declspec(noinline) CombatCoverLocation* DeletingDtor(unsigned int flags) noexcept;       // sub_140816230
+    __declspec(noinline) void LoadGame_140814d90(BGSLoadGameBuffer* buf); // sub_140814d90
+    __declspec(noinline) unsigned GetObjectType_140816c80();   // sub_140816c80
+    SKD_METHOD CombatCoverLocation* Construct_140814900(const void* coverEdge /* src: GUESS (high) */, const CombatCoverSearchData* search /* src: GUESS (high) */, float coverOffset /* src: FO4_PDB */);  // sub_140814900
 };
 
 static_assert(sizeof(CombatCoverLocation) == 0xA0, "CombatCoverLocation layout");

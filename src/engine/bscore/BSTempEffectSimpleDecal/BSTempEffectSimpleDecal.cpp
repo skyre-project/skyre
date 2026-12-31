@@ -42,7 +42,6 @@
 #include "types/QueuedReference.h"
 #include "types/BGSDecalNode.h"
 #include "types/BSFadeNode.h"
-#include "types/Struct_1401fef30.h"
 #include "types/TESForm.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ScrapHeap.h"
@@ -645,9 +644,10 @@ struct TESForm;
 struct TESObjectLAND;
 struct TESObjectREFR;
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out) throw(...);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
+extern "C" void BGSLoadGameBuffer_LoadData(BGSLoadGameBuffer* self, clib::NiMatrix3* matrix, unsigned size);  // 140637eb0
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de160[];
 extern "C" char desc_1420de278[];
@@ -656,18 +656,35 @@ extern "C" unsigned DAT_14219e55c;
 namespace {
 
 struct RefrPtr {
-    char* p;
-    __forceinline RefrPtr() : p(nullptr) {}
+    TESObjectREFR* p;
+    __forceinline explicit RefrPtr(unsigned* handle) : p(nullptr) { BSPointerHandleManagerInterface_GetSmartPointer(handle, &p); }
     __forceinline ~RefrPtr() {
-        char* r = p;
-        if (r) {
-            char* refObj = r + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) - 1) & 0x3FF) == 0) {
-                ((NiRefObject*)refObj)->DeleteThis();
-            }
+        if (p) {
+            NiRefObject* const counted = (NiRefObject*)((char*)p + 0x20);
+            if (((_InterlockedExchangeAdd((volatile long*)&counted->_refCount, -1) - 1) & 0x3FF) == 0)
+                counted->DeleteThis();
         }
     }
 };
+
+// A form that the save names by its number: null if there is none, or if it is of another type.
+__forceinline void* ReadForm(BGSLoadGameBuffer* stream, char* type) {
+    int formId = 0;
+    stream->ReadTag3(&formId);
+    return RTDynamicCast_a97da(TESForm_GetFormByNumericID(formId), 0, desc_1420db9f8, type, 0);
+}
+
+// Gives the decal another object to be on, in place of the one it had.
+__forceinline void SetObject(DecalCreationData* decal, NiAVObject* object) {
+    NiAVObject* const old = (NiAVObject*)decal->avObject;
+    if (old == object)
+        return;
+    if (object)
+        _InterlockedIncrement((volatile long*)&object->_refCount);
+    decal->avObject = (BSTriShape*)object;
+    if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+        old->DeleteThis();
+}
 
 }
 namespace {
@@ -1357,111 +1374,71 @@ int BSTempEffectSimpleDecal::ClipPolygon(int seed /* src: GUESS (low) */, void* 
 }
 
 // sub_1404b4240  name: BSTempEffectSimpleDecal::LoadDecal  // src: LE_MAP (?LoadDecal@BSTempEffectSimpleDecal@@SAXPAVBGSLoadGameBuffer@@AAVDECAL_CREATION_DATA@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 4.6)
-// sub_1404b4240: loads decal data and resolves cell/reference node and texture sets from stream
+// sub_1404b4240: reads a decal back from a save: what it is on, its texture sets and its measures
 // static
-void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, Struct_1401fef30* decal /* src: GUESS (medium) */) {
+void BSTempEffectSimpleDecal::LoadDecal(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, DecalCreationData* decal) throw(...) {
     SKD_FN(1404b4240);
-    decal->unkBE = 1;
-    decal->unkBB = 1;
+    decal->preprocessed = true;
+    decal->modelSpace = true;
     decal->unkB6 = 0;
 
-    char isCell = 0;
-    unsigned int nodeIndex = 0;
-    stream->LoadDataEndian(&isCell, 1);
+    bool isOnLand = false;
+    unsigned int geometryIndex = 0;
+    stream->LoadDataEndian(&isOnLand, sizeof(isOnLand));
 
-    if (isCell) {
-        int cellFormId = 0;
-        stream->ReadTag3(&cellFormId);
-        void* form = TESForm_GetFormByNumericID(cellFormId);
-        *(void**)&decal->unk80 = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de160, 0);
-        stream->LoadDataEndian(&nodeIndex, 4);
-        TESObjectCELL* cell = (TESObjectCELL*)*(char**)&decal->unk80;
-        if (cell) {
-            TESObjectLAND* land = cell->GetLand();  // src: GUESS (high) (TESObjectCELL::GetLand)
-            NiAVObject* entry = (NiAVObject*)((unsigned long long (*)(TESObjectLAND* a, void* b))TESObjectLAND_GetGeometry_b0fc0)(land, (char*)(uintptr_t)nodeIndex);
-            if (entry) {
-                char* newNode = (char*)entry->parent;
-                char* oldNode = (char*)decal->decalNode;
-                if (oldNode != newNode) {
-                    if (newNode) {
-                        _InterlockedIncrement((volatile long*)(newNode + 8));
-                    }
-                    decal->decalNode = newNode;
-                    if (oldNode && _InterlockedExchangeAdd((volatile long*)(oldNode + 8), -1) == 1) {
-                        ((NiRefObject*)oldNode)->DeleteThis();
-                    }
-                }
-            }
+    if (isOnLand) {
+        decal->parentCell = (TESObjectCELL*)ReadForm(stream, desc_1420de160);
+        stream->LoadDataEndian(&geometryIndex, sizeof(geometryIndex));
+        if (decal->parentCell) {
+            TESObjectLAND* land = decal->parentCell->GetLand();
+            NiAVObject* geometry = (NiAVObject*)TESObjectLAND_GetGeometry_b0fc0((char*)land, (char*)(uintptr_t)geometryIndex);
+            if (geometry)
+                SetObject(decal, (NiAVObject*)geometry->parent);
         }
     } else {
-        int refrFormId = 0;
-        stream->ReadTag3(&refrFormId);
-        void* form = TESForm_GetFormByNumericID(refrFormId);
-        TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de278, 0);
-        unsigned handleVal;
+        TESObjectREFR* refr = (TESObjectREFR*)ReadForm(stream, desc_1420de278);
+        unsigned handle;
         if (!refr || (refr->_refCount & 0x3FF) != 0) {
-            unsigned tmpHandle;
-            CreateRefHandle(&tmpHandle, refr);
-            handleVal = tmpHandle;
+            unsigned created;
+            CreateRefHandle(&created, refr);
+            handle = created;
         } else {
-            handleVal = BSUntypedPointerHandle_16_10_hNull;
+            handle = BSUntypedPointerHandle_16_10_hNull;
         }
-        decal->unk24 = handleVal;
+        decal->objectReference = handle;
 
-        RefrPtr refrPtr;
-        BSPointerHandleManagerInterface_GetSmartPointer(&decal->unk24, &refrPtr.p);
-        TESObjectREFR* refrObj = (TESObjectREFR*)refrPtr.p;  // src: GUESS (medium) (resolved reference object)
-        if (refrObj) {
-            if (refrObj->Get3D2()) {
-                char* newNode = (char*)refrObj->Get3D2();
-                char* oldNode = (char*)decal->decalNode;
-                if (oldNode != newNode) {
-                    if (newNode) {
-                        _InterlockedIncrement((volatile long*)(newNode + 8));
-                    }
-                    decal->decalNode = newNode;
-                    if (oldNode && _InterlockedExchangeAdd((volatile long*)(oldNode + 8), -1) == 1) {
-                        ((NiRefObject*)oldNode)->DeleteThis();
-                    }
-                }
-            }
-        }
+        const RefrPtr reference(&decal->objectReference);
+        TESObjectREFR* const target = reference.p;
+        if (target && target->Get3D2())
+            SetObject(decal, target->Get3D2());
     }
 
-    int texSetId1 = 0;
-    stream->ReadTag3(&texSetId1);
-    TESForm* texForm1 = TESForm_GetFormByNumericID(texSetId1);
-    *(void**)&decal->unk38 = RTDynamicCast_a97da(texForm1, 0, desc_1420db9f8, desc_1420e04b8, 0);
+    decal->textureSet = (BGSTextureSet*)ReadForm(stream, desc_1420e04b8);
+    decal->textureSet2 = (BGSTextureSet*)ReadForm(stream, desc_1420e04b8);
 
-    int texSetId2 = 0;
-    stream->ReadTag3(&texSetId2);
-    TESForm* texForm2 = TESForm_GetFormByNumericID(texSetId2);
-    *(void**)&decal->unk40 = RTDynamicCast_a97da(texForm2, 0, desc_1420db9f8, desc_1420e04b8, 0);
+    stream->LoadDataEndian(&decal->origin, sizeof(decal->origin));
+    stream->LoadDataEndian(&decal->direction, sizeof(decal->direction));
+    stream->LoadDataEndian(&decal->width, sizeof(decal->width));
+    stream->LoadDataEndian(&decal->height, sizeof(decal->height));
+    stream->LoadDataEndian(&decal->depth, sizeof(decal->depth));
+    BGSLoadGameBuffer_LoadData(stream, &decal->projection, sizeof(decal->projection));
+    stream->LoadDataEndian(&decal->subTexture, sizeof(decal->subTexture));
+    stream->LoadDataEndian(&decal->alphaBlending, sizeof(decal->alphaBlending));
+    stream->LoadDataEndian(&decal->alphaTesting, sizeof(decal->alphaTesting));
+    stream->LoadDataEndian(&decal->parallaxOcclusion, sizeof(decal->parallaxOcclusion));
+    stream->LoadDataEndian(&decal->parallaxScale, sizeof(decal->parallaxScale));
+    stream->LoadDataEndian(&decal->parallaxMaxPasses, sizeof(decal->parallaxMaxPasses));
+    stream->LoadDataEndian(&decal->specular, sizeof(decal->specular));
+    stream->LoadDataEndian(&decal->epsilonAngle, sizeof(decal->epsilonAngle));
+    stream->LoadDataEndian(&decal->vertexColor.red, sizeof(float));
+    stream->LoadDataEndian(&decal->vertexColor.green, sizeof(float));
+    stream->LoadDataEndian(&decal->vertexColor.blue, sizeof(float));
+    stream->LoadDataEndian(&decal->permanent, sizeof(decal->permanent));
+    stream->LoadDataEndian(&decal->manualSaveLoad, sizeof(decal->manualSaveLoad));
 
-    stream->LoadDataEndian(decal, 0xC);
-    stream->LoadDataEndian(&decal->unk0C[0], 0xC);
-    stream->LoadDataEndian(&decal->unk4C[0], 4);
-    stream->LoadDataEndian(&decal->unk50[0], 4);
-    stream->LoadDataEndian(&decal->unk54[0], 4);
-    stream->LoadData((float*)&decal->unk58[0]);
-    stream->LoadDataEndian(&decal->unkB4[0], 1);
-    stream->LoadDataEndian(&decal->unkB9[0], 1);
-    stream->LoadDataEndian(&decal->unkB8[0], 1);
-    stream->LoadDataEndian(&decal->unkB7[0], 1);
-    stream->LoadDataEndian(&decal->unk88[0], 4);
-    stream->LoadDataEndian(&decal->unkBA[0], 1);
-    stream->LoadDataEndian(&decal->unk98[0], 4);
-    stream->LoadDataEndian(&decal->unk9C[0], 4);
-    stream->LoadDataEndian(&decal->unkA4[0], 4);
-    stream->LoadDataEndian(&decal->unkA8[0], 4);
-    stream->LoadDataEndian(&decal->unkAC[0], 4);
-    stream->LoadDataEndian(&decal->unkB5[0], 1);
-    stream->LoadDataEndian(&decal->unkBF[0], 1);
-
-    // version gate: field added in later save versions
-    if (stream->GetVersion() >= 0x24u) {
-        stream->LoadDataEndian(&decal->unkC0, 4);
-    }
+    constexpr unsigned kVersionWithSceneGraphIndex = 0x24;
+    if (stream->GetVersion() >= kVersionWithSceneGraphIndex)
+        stream->LoadDataEndian(&decal->sceneGraphIndex, sizeof(decal->sceneGraphIndex));
 }
 
 // sub_1404b2b90  name: BSTempEffectSimpleDecal::AddPolygon  // src: LE_MAP (?AddPolygon@BSTempEffectSimpleDecal@@QAE_NIPAHPAVNiPoint3@@PBV2@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 7.3)

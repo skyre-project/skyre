@@ -1,13 +1,19 @@
 // hkpMultiThreadedSimulation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpMultiThreadedSimulation.h
+#include "havok_dynamics_jobs.h"
+#include "havok_timer_lists.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkMemorySystem.h"
 #include "types/hkpBroadPhaseHandlePair.h"
 #include "types/hkpCollisionDispatcher.h"
+#include "types/hkpConstraintQueryIn.h"
 #include "types/hkpEntity.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpTypedBroadPhaseHandlePair.h"
+#include "types/hkpViolatedConstraintArray.h"
 #include "types/hkpWorld.h"
+#include "types/hkpWorldMaintenanceMgr.h"
 #include "types/hkpMultiThreadedSimulation.h"
 #include <windows.h>
 #include <intrin.h>
@@ -368,7 +374,6 @@ struct EventItem {
 
 }
 extern "C" void* DAT_1420bce08[];
-extern "C" uint32_t DAT_14325a8e0;
 extern "C" uint32_t DAT_14325a844;
 extern "C" char DAT_141a963b8[];
 extern "C" char DAT_1419c09c0[];
@@ -480,311 +485,113 @@ __forceinline const hkpEntity* EntityOf(const hkpLinkedCollidable* collidable) {
     return (const hkpEntity*)((const char*)collidable + collidable->ownerOffset);
 }
 }  // namespace
-namespace {
-// Struct_1410da2e0_w0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410da2e0_w0_2 {
-    unsigned char _pad_0[0x2B0];
-    unsigned char stepInfo[0x8];  // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_w0_2) == 0x2B8, "Struct_1410da2e0_w0_2 layout");
-}
-namespace {
-// Struct_1410da2e0_unkC8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410da2e0_unkC8 {
-    unsigned char _pad_0[0x60];
-    unsigned char stepInfo[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_unkC8) == 0x68, "Struct_1410da2e0_unkC8 layout");
-}
-namespace {
-// Struct_1410da2e0_unkC8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410da2e0_unkC8_2 {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_1410da2e0_unkC8_2) == 0x14, "Struct_1410da2e0_unkC8_2 layout");
-}
-namespace {
-// Struct_1410da2e0_w8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410da2e0_w8_2 {
-    unsigned char _pad_0[0x2C0];
-    unsigned char solverInfo[0x8];  // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_w8_2) == 0x2C8, "Struct_1410da2e0_w8_2 layout");
-}
-namespace {
-// Struct_1410da2e0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410da2e0_cur2 {
-    unsigned char _pad_0[0x8];
-    unsigned int timestamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_cur2) == 0xC, "Struct_1410da2e0_cur2 layout");
-}
-namespace {
-// Struct_1410da2e0_cur3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410da2e0_cur3 {
-    unsigned char _pad_0[0x8];
-    unsigned int timestamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_cur3) == 0xC, "Struct_1410da2e0_cur3 layout");
-}
-namespace {
-struct Struct_1410da2e0_dst;
-}
-namespace {
-// Struct_1410da2e0_w4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410da2e0_w4 {
-    unsigned char _pad_0[0xC0];
-    Struct_1410da2e0_dst* stepData;  // C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410da2e0_w4) == 0xC8, "Struct_1410da2e0_w4 layout");
-}
-namespace {
-// Struct_1410da2e0_w8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410da2e0_w8 {
-    unsigned char _pad_0[0x3E7];
-    unsigned char stepCounter;  // 3E7  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410da2e0_w8) == 0x3E8, "Struct_1410da2e0_w8 layout");
-}
-// Opaque_1410da2e0_a2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410da2e0_a2;
-// Opaque_1410da2e0_p288: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410da2e0_p288;
-namespace {
-// Struct_1410da2e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410da2e0_cur {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* sectionName;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_cur) == 0x18, "Struct_1410da2e0_cur layout");
-}
-namespace {
-// Struct_1410da2e0_solver: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410da2e0_solver {
-    unsigned char _pad_0[0x10];
-    unsigned char substepGravity[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char stepGravity[0xEC];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    float scaledDt;                       // 10C  src: GUESS (low)
-    float invSubstepDeltaTime;                       // 110  src: GUESS (medium)
-    int substeps;                         // 114  src: GUESS (low)
-    unsigned char _pad_118[0x8];
-    float invSubsteps;  // 120  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1410da2e0_solver) == 0x128, "Struct_1410da2e0_solver layout");
-}
-namespace {
-// Struct_1410da2e0_w0_unkC8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1410da2e0_w0::unkC8; class not known)
-struct Struct_1410da2e0_w0_unkC8 {
-    unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410da2e0_w0_unkC8) == 0x68, "Struct_1410da2e0_w0_unkC8 layout");
-}
-namespace {
-// Struct_1410da2e0_w0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410da2e0_w0 {
-    unsigned char _pad_0[0x48];
-    int numIslands;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0xC];
-    unsigned int unk58;  // 58
-    unsigned char _pad_5C[0x14];
-    void* listener;  // 70  src: GUESS (low)
-    unsigned char _pad_78[0x48];
-    void* stepData;                        // C0  src: GUESS (low)
-    Struct_1410da2e0_w0_unkC8* collisionInput;   // C8  src: GUESS (low)
-    unsigned char _pad_D0[0x20];
-    unsigned int pendingOperationCount;                 // F0  src: GUESS (medium)
-    unsigned int pendingBodyOperationCount;                 // F4  src: GUESS (medium)
-    unsigned int lockCount;                 // F8  src: GUESS (medium)
-    unsigned char _pad_FC[0x4];
-    unsigned char blockPendingOperations;  // 100  src: GUESS (low)
-    unsigned char _pad_101[0xF];
-    unsigned int bodyOperationsState;  // 110  src: GUESS (low)
-    unsigned char _pad_114[0xC];
-    unsigned char hasActions;  // 120  src: GUESS (low)
-    unsigned char _pad_121[0x167];
-    void* sharedCfg;  // 288  src: GUESS (low)
-    unsigned char _pad_290[0x28];
-    float unk2B8;                       // 2B8
-    float unk2BC;                       // 2BC
-    unsigned char _pad_2C0[0x4];
-    unsigned int unk2C4;                // 2C4
-    unsigned int unk2C8;                // 2C8
-    unsigned char _pad_2CC[0x48];
-    float unk314;  // 314
-    unsigned char _pad_318[0x4];
-    float unk31C;  // 31C
-    unsigned char _pad_320[0xAC];
-    float unk3CC;                       // 3CC
-    float unk3D0;                       // 3D0
-    unsigned char _pad_3D4[0x8];
-    float unk3DC;                       // 3DC
-    float unk3E0;                       // 3E0
-    unsigned char _pad_3E4[0x3];
-    unsigned char unk3E7;               // 3E7
-    float unk3E8;                       // 3E8
-    unsigned char _pad_3EC[0x4];
-};
-static_assert(sizeof(Struct_1410da2e0_w0) == 0x3F0, "Struct_1410da2e0_w0 layout");
-}
-namespace {
-// Struct_1410da2e0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410da2e0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_tls) == 0x20, "Struct_1410da2e0_tls layout");
-}
-namespace {
-// Struct_1410da2e0_a1_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1410da2e0_a1::unk18; class not known)
-struct Struct_1410da2e0_a1_unk18 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x60];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk80;                // 80
-    unsigned char _pad_81[0x47];
-    Struct_1410da2e0_unkC8_2* unkC8;  // C8
-    unsigned char _pad_D0[0x28];
-    unsigned int unkF8;                 // F8
-    unsigned int unkFC;                 // FC
-    unsigned char _pad_100[0x188];
-    void* unk288;  // 288
-    unsigned char _pad_290[0x20];
-    unsigned char unk2B0[0x10];         // 2B0  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0[0x8];          // 2C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410da2e0_a1_unk18) == 0x2C8, "Struct_1410da2e0_a1_unk18 layout");
-}
-namespace {
-// Struct_1410da2e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410da2e0_a1 {
-    unsigned char _pad_0[0x18];
-    Struct_1410da2e0_a1_unk18* world;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    float startTime;                        // 28  src: GUESS (low)
-    float stepLength;                        // 2C  src: GUESS (low)
-    unsigned char _pad_30[0x8];
-    unsigned int lastStepResult;  // 38  src: GUESS (low)
-    unsigned char _pad_3C[0x64];
-    unsigned char isStepping;  // A0  src: GUESS (low)
-    unsigned char _pad_A1[0x7B];
-    unsigned int numIslands;                // 11C  src: GUESS (medium)
-    unsigned int unk120;                // 120
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1410da2e0_a1) == 0x128, "Struct_1410da2e0_a1 layout");
-}
-namespace {
-// Struct_1410da2e0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410da2e0_dst {
-    void* world;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned int unk24;                 // 24
-    float unk28;                        // 28
-    unsigned char _pad_2C[0x4];
-    float unk30;                        // 30
-    unsigned int unk34;                 // 34
-    float unk38;                        // 38
-    unsigned char _pad_3C[0x24];
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned char _pad_68[0x8];
-    unsigned char unk70[0x20];          // 70
-    void* sharedCfg;                        // 90  src: GUESS (low)
-    unsigned char _pad_98[0x18];
-    unsigned long long unkB0;           // B0
-    unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
-    float unkC0;                        // C0
-    unsigned char _pad_C4[0x4];
-    unsigned long long unkC8;           // C8
-    unsigned long long unkD0;           // D0
-    unsigned int unkD8;                 // D8
-    unsigned char _pad_DC[0x4];
-    unsigned char unkE0[0x10];          // E0
-    unsigned char unkF0[0x10];          // F0
-    unsigned char unk100[0x10];         // 100
-    unsigned char unk110[0x10];         // 110
-    unsigned long long unk120;          // 120
-    unsigned char _pad_128[0x8];
-    unsigned long long unk130;          // 130
-    unsigned char unk138;               // 138
-    unsigned char unk139;               // 139
-    unsigned char _pad_13A[0x6];
-    unsigned long long unk140;  // 140
-    unsigned char _pad_148[0x8];
-    void* simulation;                       // 150  src: GUESS (medium)
-    void* stepInfo;                       // 158  src: GUESS (medium)
-    unsigned int unk160;                // 160
-    unsigned char _pad_164[0x4];
-    void* sinCosTable;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410da2e0_dst) == 0x170, "Struct_1410da2e0_dst layout");
-}
-namespace {
-// Struct_1410da2e0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410da2e0_src {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
-    unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
-    unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x10];          // 40
-    unsigned char unk50[0x10];          // 50
-    unsigned char unk60[0x10];          // 60
-    unsigned long long unk70;           // 70
-    unsigned char _pad_78[0x8];
-    unsigned long long unk80;           // 80
-    unsigned char unk88;                // 88
-    unsigned char unk89;                // 89
-    unsigned char _pad_8A[0x6];
-    unsigned long long unk90;  // 90
-};
-static_assert(sizeof(Struct_1410da2e0_src) == 0x98, "Struct_1410da2e0_src layout");
-}
-extern "C" char DAT_143262a70[];
-extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
-extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* self, char* memUsageInfo, void* a3, void* cinfo);  // 140b58080
+extern "C" clib::hkVector4f DAT_143262a70[];
+extern "C" hkMemorySystem* hkMemorySystem_getInstance();  // 140abfb50
+extern "C" void hkpWorld_calcRequiredSolverBufferSize(hkpWorld* world, struct WorldMemoryUsageInfo* usageOut, int memorySize, const void* deactivationStatus);  // 140b58080
 extern "C" void EmptyFunction_58ae0();  // 140b58ae0
-extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);  // 140b58b00
-extern "C" void hkpSimulation_applyActions(char* simulation);  // 140b6e800
-extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* world);  // 140b7c320
-extern "C" void hkJobQueue_setQueueCapacityForJobType(void* rcx, unsigned int edx, unsigned int r8d);  // 140bf9120
-extern "C" void hkJobQueue_addJob_f96b0(void* rcx, unsigned short* rdx, unsigned int r8d);  // 140bf96b0
+extern "C" hkWorldMemoryAvailableWatchDog* hkpWorld_GetMemoryWatchDog(hkpWorld* world);  // 140b58b00
+extern "C" void hkpSimulation_applyActions(hkpSimulation* simulation);  // 140b6e800
+extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(hkpWorld* world);  // 140b7c320
+extern "C" void hkJobQueue_setQueueCapacityForJobType(hkJobQueue* queue, int jobType, int capacity);  // 140bf9120
+extern "C" void hkJobQueue_addJob_f96b0(hkJobQueue* queue, const void* job, int priority);  // 140bf96b0
 extern "C" void EmptyFunction_1ab50();  // 140c1ab50
-// 140c1ab50
-namespace {
-struct StepJob {
-    uint16_t f00;
-    uint8_t f02;
-    uint8_t pad03;
-    int16_t f04;
-    int16_t f06;
-    uint8_t pad08[8];
-    int16_t f10;
-    uint8_t pad12[6];
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    int32_t f30;
-    int32_t pad34;
+
+struct WorldMemoryUsageInfo {  // hkpWorld::MemUsageInfo
+    int maxRuntimeBlockSize;  // 00  src: GUESS (medium) (what the solver has to get in one block)
+    int unk04[3];             // 04
 };
+
+namespace {
+
+// The data that all jobs of a step share. hkpMtThreadStructure
+struct MtThreadStructure {
+    hkpWorld* world;                           // 00  src: GUESS (high)
+    hkpConstraintQueryIn constraintQueryIn;    // 10  src: GUESS (high)
+    hkpProcessCollisionInput collisionInput;   // B0  src: GUESS (high)
+    hkpMultiThreadedSimulation* simulation;    // 150  src: GUESS (high)
+    hkpWorldDynamicsStepInfo* dynamicsStepInfo;  // 158  src: GUESS (high)
+    float tolerance;                           // 160  src: GUESS (high)
+    const clib::hkVector4f* weldingTable;      // 168  src: GUESS (medium)
+};
+static_assert(offsetof(MtThreadStructure, constraintQueryIn) == 0x10 && offsetof(MtThreadStructure, collisionInput) == 0xB0 &&
+              offsetof(MtThreadStructure, simulation) == 0x150 && offsetof(MtThreadStructure, weldingTable) == 0x168, "MtThreadStructure layout");
+
+struct alignas(16) StepInfo : hkStepInfo {};
+
+struct SplitSimulationIslandsJob : havok::jobs::DynamicsJob {
+    int numIslands;  // 30  src: GUESS (high)
+    int _pad_34[3];
+};
+static_assert(sizeof(SplitSimulationIslandsJob) == 0x40, "SplitSimulationIslandsJob layout");
+
+__forceinline __m128 Load(const clib::hkVector4f& vector) { return _mm_load_ps((const float*)&vector); }
+__forceinline void Store(clib::hkVector4f& vector, __m128 value) { _mm_store_ps((float*)&vector, value); }
+__forceinline __m128 Replicate(float value) {
+    const __m128 single = _mm_set_ss(value);
+    return _mm_shuffle_ps(single, single, 0);
 }
+__forceinline void SetStepInfo(hkStepInfo& to, const hkStepInfo& from) { _mm_store_ps(&to.startTime, _mm_load_ps(&from.startTime)); }
+
+// The constraint solver's view of a step.
+__forceinline void InitConstraintQueryIn(hkpConstraintQueryIn& query, const hkpSolverInfo& solver, const hkStepInfo& step, hkpViolatedConstraintArray* violatedConstraints) {
+    query.substepDeltaTime = solver.deltaTime;
+    query.microStepDeltaTime = solver.invNumMicroSteps * solver.deltaTime;
+    query.substepInvDeltaTime = solver.invDeltaTime;
+    query.invNumSteps = solver.invNumSteps;
+    query.invNumStepsTimesMicroSteps = solver.invNumMicroSteps * solver.invNumSteps;
+    query.tau = solver.tau;
+    query.damping = solver.damping;
+    query.violatedConstraints = violatedConstraints;
+    query.rhsFactor = solver.tauDivDamp * solver.invDeltaTime;
+    query.virtMassFactor = solver.damping;
+    query.frictionRhsFactor = solver.frictionTauDivDamp * solver.invDeltaTime;
+    query.frameDeltaTime = step.deltaTime;
+    query.frameInvDeltaTime = step.invDeltaTime;
+    Store(query.hkpConstraintQueryIn::maxConstraintViolationSqrd, Replicate(solver.maxConstraintViolationSqrd));
+}
+
+__forceinline void Copy(hkpProcessCollisionInput& to, const hkpProcessCollisionInput& from) {
+    to.dispatcher = from.dispatcher;
+    to.weldClosestPoints = from.weldClosestPoints;
+    to.forceAcceptContactPoints = from.forceAcceptContactPoints;
+    to.tolerance = from.tolerance;
+    to.filter = from.filter;
+    to.convexListFilter = from.convexListFilter;
+    to.createPredictiveAgents = from.createPredictiveAgents;
+    Store(to.aabb32Info.bitOffsetLow, Load(from.aabb32Info.bitOffsetLow));
+    Store(to.aabb32Info.bitOffsetHigh, Load(from.aabb32Info.bitOffsetHigh));
+    Store(to.aabb32Info.bitScale, Load(from.aabb32Info.bitScale));
+    SetStepInfo(to.stepInfo, from.stepInfo);
+    to.collisionQualityInfo = from.collisionQualityInfo;
+    to.dynamicsInfo = from.dynamicsInfo;
+    to.enableDeprecatedWelding = from.enableDeprecatedWelding;
+    to.allowToSkipConfirmedCallbacks = from.allowToSkipConfirmedCallbacks;
+    to.config = from.config;
+}
+
+// hkpWorld::unlockCriticalOperations and the operations that waited for it
+__forceinline void UnlockCriticalOperations(hkpWorld* world) {
+    if (--world->criticalOperationsLockCount == 0 && !world->blockExecutingPendingOperations) {
+        if (world->pendingOperationsCount)
+            hkpWorld_executePendingOperations((char*)world);
+        if (world->pendingOperationQueueCount == 1 && world->pendingBodyOperationsCount)
+            hkpWorld_executePendingBodyOperations((char*)world);
+    }
+}
+
+// Every 4th step looks at the inactive frames of the islands with one half of the counters, every 8th with the other.
+__forceinline void IncrementDeactivationCounter(hkpSolverInfo& solver) {
+    if (((solver.deactivationIntegrateCounter - 4) & 7) == 0)
+        solver.deactivationNumInactiveFramesSelectFlag[0] ^= 1;
+    if ((solver.deactivationIntegrateCounter & 7) == 0)
+        solver.deactivationNumInactiveFramesSelectFlag[0] ^= 2;
+    if ((solver.deactivationIntegrateCounter & 0xF) == 0) {
+        solver.deactivationNumInactiveFramesSelectFlag[1] = 1 - solver.deactivationNumInactiveFramesSelectFlag[1];
+        solver.deactivationIntegrateCounter = 0;
+    }
+}
+
+}  // namespace
 
 // sub_1410dc390  name: hkpMultiThreadedSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly  // src: LE_MAP (?collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly@hkpMultiThreadedSimulation@@MAEXABUhkpProcessCollisionInput@@AAV?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0x14 of hkpMultiThreadedSimulation)
 // sub_1410dc390: hkpContinuousSimulation::recollidePSI (collects and dispatches PSI recollision events)
@@ -1222,187 +1029,96 @@ void* hkpMultiThreadedSimulation::Destruct_1410dd2f0(char freeFlags /* src: GUES
 
 // sub_1410da2e0  name: hkpMultiThreadedSimulation::stepBeginSt  // src: LE_MAP (?stepBeginSt@hkpMultiThreadedSimulation@@UAE?AW4hkpStepResult@@PAVhkJobQueue@@M@Z, matched by vtable slot 0x7 of hkpMultiThreadedSimulation)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1410da2e0: hkpWorld multithreaded step initialization (sets step info, solver state, and job queue task)
+// Begins a physics step: sets the times of the step, checks that the solver gets its memory, fills the data that the jobs share,
+// applies the actions and adds the first job.
 __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float stepLength /* src: GUESS (medium) */) {
     SKD_FN(1410da2e0);
-    Struct_1410da2e0_a1* self = (Struct_1410da2e0_a1*)this;
-    Opaque_1410da2e0_a2* rcx = (Opaque_1410da2e0_a2*)a2__p;
-    Struct_1410da2e0_tls* tls = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410da2e0_cur* cur = (Struct_1410da2e0_cur*)tls->writeCursor;
-    if ((uint64_t)cur < tls->bufferEnd) {
-        cur->timerName = "LtPhysics";
-        cur->sectionName = "StInit";
-        u64 tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->writeCursor = (uint64_t)cur + 0x18;
-    }
+    hkJobQueue* const queue = (hkJobQueue*)a2__p;
+    havok::MarkTimeList("LtPhysics", "StInit");
+    this->unkA0 = 1;
+    ++this->world->criticalOperationsLockCount;
 
-    self->isStepping = 1;
-    ++self->world->unkF8;
+    StepInfo step;
+    step.startTime = this->currentPsiTime;
+    step.endTime = this->currentPsiTime + stepLength;
+    this->physicsDeltaTime = stepLength;
+    step.deltaTime = step.endTime - step.startTime;
+    step.invDeltaTime = 0.0f;
+    if (step.deltaTime != 0.0f)
+        step.invDeltaTime = 1.0f / step.deltaTime;
+    SetStepInfo(this->world->dynamicsStepInfo.stepInfo, step);
+    SetStepInfo(this->world->collisionInput->stepInfo, step);
 
-    __declspec(align(16)) float stepInfo[4];
-    float startTime = self->startTime;
-    stepInfo[0] = startTime;
-    float endTime = startTime + stepLength;
-    self->stepLength = stepLength;
-    stepInfo[1] = endTime;
-    float deltaTime = endTime - startTime;
-    float invDeltaTime = 0.0f;
-    stepInfo[2] = deltaTime;
-    if (deltaTime != 0.0f)
-        invDeltaTime = 1.0f / deltaTime;
-    Struct_1410da2e0_w0_2* w0 = (Struct_1410da2e0_w0_2*)self->world;
-    stepInfo[3] = invDeltaTime;
-    *(__m128*)w0->stepInfo = *(__m128*)stepInfo;
+    hkpWorldMaintenanceMgr* const maintenanceMgr = this->world->maintenanceMgr;
+    using PerformMaintenance = void (*)(hkpWorldMaintenanceMgr* self, hkpWorld* world, hkStepInfo* step);
+    ((PerformMaintenance)(*(const hkpWorldMaintenanceMgr_vtbl**)maintenanceMgr)->performMaintenanceNoSplit)(maintenanceMgr, this->world, &step);
 
-    Struct_1410da2e0_w0* w1 = (Struct_1410da2e0_w0*)self->world;
-    *(__m128*)((Struct_1410da2e0_unkC8*)w1->collisionInput)->stepInfo = *(__m128*)stepInfo;
-
-    Struct_1410da2e0_w0* w2 = (Struct_1410da2e0_w0*)self->world;
-    char* listener = (char*)w2->listener;
-    (*(void(__fastcall**)(char*, char*, float*))(*(void***)listener + 5))(listener, (char*)w2, stepInfo);
-
-    uint32_t outVal[4];
-    hkpWorld_calcRequiredSolverBufferSize((char*)self->world, (char*)outVal, 0, 0);
-    char* mgr = (char*)hkMemorySystem_getInstance();
-    if (!(*(uint8_t(__fastcall**)(char*, uint32_t))(*(void***)mgr + 7))(mgr, outVal[0])) {
-        if (!hkpWorld_GetMemoryWatchDog((char*)self->world)) {
-            if (self->world->unk80)
+    WorldMemoryUsageInfo usage;
+    hkpWorld_calcRequiredSolverBufferSize(this->world, &usage, 0, nullptr);
+    hkMemorySystem* const memory = hkMemorySystem_getInstance();
+    if (!(*(const hkMemorySystem_vtbl**)memory)->solverCanAllocSingleBlock(memory, usage.maxRuntimeBlockSize)) {
+        if (hkpWorld_GetMemoryWatchDog(this->world)) {
+            UnlockCriticalOperations(this->world);
+            hkpWorldMemoryUtil_checkMemoryForIntegration(this->world);
+            ++this->world->criticalOperationsLockCount;
+        } else {
+            if (this->world->assertOnRunningOutOfSolverMemory)
                 __debugbreak();
-            self->lastStepResult = 1;
+            this->previousStepResult = 1;
             return 1;
         }
-        Struct_1410da2e0_w0* w3 = (Struct_1410da2e0_w0*)self->world;
-        if (--w3->lockCount == 0 && !w3->blockPendingOperations) {
-            if (w3->pendingOperationCount)
-                hkpWorld_executePendingOperations((char*)w3);
-            if (w3->bodyOperationsState == 1 && w3->pendingBodyOperationCount)
-                hkpWorld_executePendingBodyOperations((char*)w3);
-        }
-        hkpWorldMemoryUtil_checkMemoryForIntegration((char*)self->world);
-        ++self->world->unkF8;
     }
 
     EmptyFunction_1ab50();
-    (*(__m128*)&self->world->unk2B0) = *(__m128*)stepInfo;
+    SetStepInfo(this->world->dynamicsStepInfo.stepInfo, step);
+    hkpSolverInfo& solver = this->world->dynamicsStepInfo.solverInfo;
+    solver.deltaTime = step.deltaTime * solver.invNumSteps;
+    solver.invDeltaTime = (float)solver.numSteps * step.invDeltaTime;
+    Store(solver.globalAccelerationPerSubStep, _mm_mul_ps(Replicate(solver.deltaTime), Load(this->world->gravity)));
+    Store(solver.globalAccelerationPerStep, _mm_mul_ps(Replicate(step.deltaTime), Load(this->world->gravity)));
+    this->world->violatedConstraintArray->nextFreeElement = 0;
 
-    Struct_1410da2e0_solver* solver = (Struct_1410da2e0_solver*)&self->world->unk2C0;
-    float scaledDt = stepInfo[2] * solver->invSubsteps;
-    float substeps = solver->substeps;
-    solver->scaledDt = scaledDt;
-    solver->invSubstepDeltaTime = substeps * stepInfo[3];
+    MtThreadStructure* const shared = (MtThreadStructure*)this->world->multithreadedSimulationJobData;
+    shared->dynamicsStepInfo = &this->world->dynamicsStepInfo;
+    Copy(shared->collisionInput, *this->world->collisionInput);
+    {
+        hkpWorld* const world = this->world;
+        InitConstraintQueryIn(shared->constraintQueryIn, world->dynamicsStepInfo.solverInfo, world->dynamicsStepInfo.stepInfo, world->violatedConstraintArray);
+    }
+    shared->simulation = this;
+    shared->tolerance = this->world->collisionInput->tolerance;
+    shared->weldingTable = hkpWeldingUtility_m_sinCosTable;
+    shared->world = this->world;
 
-    __m128 vScaled = _mm_set_ss(scaledDt);
-    vScaled = _mm_shuffle_ps(vScaled, vScaled, 0);
-    (*(__m128*)&solver->substepGravity) = _mm_mul_ps(vScaled, *(__m128*)((char*)self->world + 0x20));
-
-    __m128 vDt = _mm_set_ss(stepInfo[2]);
-    vDt = _mm_shuffle_ps(vDt, vDt, 0);
-    *(__m128*)&solver->stepGravity = _mm_mul_ps(vDt, *(__m128*)((char*)self->world + 0x20));
-
-    *(uint32_t*)self->world->unk288 = 0;
-
-    Struct_1410da2e0_w4* w4 = (Struct_1410da2e0_w4*)self->world;
-    Struct_1410da2e0_dst* dst = w4->stepData;
-    dst->stepInfo = ((Struct_1410da2e0_w0_2*)w4)->stepInfo;
-
-    Struct_1410da2e0_src* src = (Struct_1410da2e0_src*)*(char**)((char*)self->world + 0xC8);
-    dst->unkB0 = src->unk00;
-    dst->unkB8 = src->unk08;
-    dst->unkBC = src->unk0C;
-    dst->unkC0 = src->unk10;
-    dst->unkC8 = src->unk18;
-    dst->unkD0 = src->unk20;
-    dst->unkD8 = src->unk28;
-    (*(__m128*)&dst->unkE0) = (*(__m128*)&src->unk30);
-    (*(__m128*)&dst->unkF0) = (*(__m128*)&src->unk40);
-    (*(__m128*)&dst->unk100) = (*(__m128*)&src->unk50);
-    *(__m128i*)&dst->unk110 = _mm_load_si128((const __m128i*)&src->unk60);
-    dst->unk120 = src->unk70;
-    dst->unk130 = src->unk80;
-    dst->unk138 = src->unk88;
-    dst->unk139 = src->unk89;
-    dst->unk140 = src->unk90;
-
-    Struct_1410da2e0_w0* w5 = (Struct_1410da2e0_w0*)self->world;
-    Opaque_1410da2e0_p288* sharedCfg = (Opaque_1410da2e0_p288*)w5->sharedCfg;
-    dst->unk10 = *(uint32_t*)&w5->unk3CC;
-    dst->unk14 = w5->unk3DC * w5->unk3CC;
-    dst->unk18 = *(uint32_t*)&w5->unk3D0;
-    dst->unk24 = *(uint32_t*)&w5->unk3E0;
-    dst->unk28 = w5->unk3DC * w5->unk3E0;
-    dst->unk60 = w5->unk2C4;
-    dst->unk64 = w5->unk2C8;
-    dst->sharedCfg = sharedCfg;
-    dst->unk30 = w5->unk314 * w5->unk3D0;
-    dst->unk34 = w5->unk2C8;
-    dst->unk38 = w5->unk31C * w5->unk3D0;
-    dst->unk1C = w5->unk2B8;
-    dst->unk20 = w5->unk2BC;
-    __m128 v3e8 = _mm_set_ss(w5->unk3E8);
-    *(__m128*)&dst->unk70 = _mm_shuffle_ps(v3e8, v3e8, 0);
-    dst->simulation = self;
-    dst->unk160 = self->world->unkC8->unk10;
-    dst->sinCosTable = hkpWeldingUtility_m_sinCosTable;
-    dst->world = self->world;
-
-    Struct_1410da2e0_w0* w6 = (Struct_1410da2e0_w0*)self->world;
-    int32_t numIslands = w6->numIslands;
+    const int numIslands = this->world->activeSimulationIslands.size;
     if (numIslands > 0) {
-        if (w6->hasActions) {
-            Struct_1410da2e0_tls* tls2 = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_1410da2e0_cur2* cur2 = (Struct_1410da2e0_cur2*)tls2->writeCursor;
-            if ((uint64_t)cur2 < tls2->bufferEnd) {
-                *(const char**)cur2 = "StActions";
-                uint64_t tsc2 = __rdtsc();
-                cur2->timestamp = tsc2;
-                tls2->writeCursor = (uint64_t)cur2 + 0x10;
-            }
-            --self->world->unkFC;
-            hkpSimulation_applyActions((char*)self);
-            ++self->world->unkFC;
+        if (this->world->processActionsInSingleThread) {
+            havok::MarkNextPart("StActions");
+            --this->world->criticalOperationsLockCountForPhantoms;
+            hkpSimulation_applyActions(this);
+            ++this->world->criticalOperationsLockCountForPhantoms;
         }
-
-        StepJob job;
-        job.f00 = 0;
-        job.f04 = 0x40;
-        job.f02 = 2;
-        job.f06 = -1;
-        Struct_1410da2e0_w0* w7 = (Struct_1410da2e0_w0*)self->world;
-        job.f18 = 0;
-        job.f20 = 0;
-        job.f10 = 0;
-        job.f30 = numIslands;
-        job.f28 = (uint64_t)w7->stepData;
-        hkJobQueue_setQueueCapacityForJobType(rcx, 0, numIslands);
-        hkJobQueue_setQueueCapacityForJobType(rcx, 1, numIslands);
-        hkJobQueue_addJob_f96b0(rcx, &job.f00, 1);
+        SplitSimulationIslandsJob job;
+        *(uint16_t*)&job.subType = 0;  // both types
+        job.size = sizeof(job);
+        job.spuType = havok::jobs::kSpuEnabled;
+        job.threadAffinity = -1;
+        job.island = nullptr;
+        job.taskHeader = nullptr;
+        job.islandIndex = 0;
+        job.numIslands = numIslands;
+        job.mtThreadStructure = this->world->multithreadedSimulationJobData;
+        hkJobQueue_setQueueCapacityForJobType(queue, 0, numIslands);
+        hkJobQueue_setQueueCapacityForJobType(queue, 1, numIslands);
+        hkJobQueue_addJob_f96b0(queue, &job, havok::jobs::kLowPriority);
     }
 
-    Struct_1410da2e0_w8* w8 = (Struct_1410da2e0_w8*)self->world;
-    ++w8->stepCounter;
-    uint8_t* pSolver = ((Struct_1410da2e0_w8_2*)w8)->solverInfo;
-    if (((pSolver[0x127] - 4) & 7) == 0)
-        pSolver[0x125] ^= 1;
-    if ((pSolver[0x127] & 7) == 0)
-        pSolver[0x125] ^= 2;
-    if ((pSolver[0x127] & 0xF) == 0) {
-        pSolver[0x126] = 1 - pSolver[0x126];
-        pSolver[0x127] = 0;
-    }
+    ++this->world->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
+    IncrementDeactivationCounter(this->world->dynamicsStepInfo.solverInfo);
 
-    Struct_1410da2e0_w0* w9 = (Struct_1410da2e0_w0*)self->world;
-    self->numIslands = w9->numIslands;
-    self->unk120 = w9->unk58;
+    this->numActiveIslandsAtBeginningOfStep = this->world->activeSimulationIslands.size;
+    this->numInactiveIslandsAtBeginningOfStep = this->world->inactiveSimulationIslands.size;
     EmptyFunction_58ae0();
-
-    Struct_1410da2e0_tls* tls3 = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410da2e0_cur3* cur3 = (Struct_1410da2e0_cur3*)tls3->writeCursor;
-    if ((uint64_t)cur3 < tls3->bufferEnd) {
-        *(const char**)cur3 = "lt";
-        uint64_t tsc3 = __rdtsc();
-        cur3->timestamp = tsc3;
-        tls3->writeCursor = (uint64_t)cur3 + 0x10;
-    }
+    havok::MarkTimeListEnd();
     return 0;
 }

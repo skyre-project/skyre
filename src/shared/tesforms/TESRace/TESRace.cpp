@@ -11,7 +11,6 @@
 #include "types/TESRace.h"
 #include <string.h>
 #include <stdint.h>
-#include "types/Struct_1403e3050.h"
 #include <intrin.h>
 #include "types/TESFile.h"
 #include "types/TESForm.h"
@@ -255,18 +254,17 @@ static_assert(sizeof(Struct_1403e8b50_entry) == 0x18, "Struct_1403e8b50_entry la
 }
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 extern "C" {
-void TESForm_ctor(void* self);
-void BGSLocalizedString_ctor(void* self);
-void TESDescription_ctor(void* self);
-void TESSpellList_ctor(void* self);
-void BGSSkinForm_ctor(void* self);
-void BGSBipedObjectForm_ctor(void* self);
-void BGSKeywordForm_ctor(void* self);
-void BGSAttackDataForm_ctor(void* self);
-void BSTArrayHeapAllocator_ctor(void* self);
-char* BSTArrayBase_ctor(char* a);
-void TESRace_InitializeData(void* self);
-void EHVectorConstructorIterator(void* p, unsigned long long size, unsigned long long count, void (*ctor)(void*), void (*dtor)(void*));
+void TESForm_ctor(void* self) throw(...);
+void BGSLocalizedString_ctor(void* self) throw(...);
+void TESDescription_ctor(void* self) throw(...);
+void TESSpellList_ctor(void* self) throw(...);
+void BGSSkinForm_ctor(void* self) throw(...);
+void BGSBipedObjectForm_ctor(void* self) throw(...);
+void BGSKeywordForm_ctor(void* self) throw(...);
+void BGSAttackDataForm_ctor(void* self) throw(...);
+void BSTArrayHeapAllocator_ctor(void* self) throw(...);
+char* BSTArrayBase_ctor(char* a) throw(...);
+void TESRace_InitializeData(void* self) throw(...);
 
 void TESModel_ctor(void*);
 void TESModel_dtor_ea9e0(void*);
@@ -665,6 +663,7 @@ typedef void (*FnCharPtr)(char*);
 struct Base0 {
     void* vtbl;
     char pad[0x18];
+    __forceinline Base0() { TESForm_ctor(this); }
     __forceinline ~Base0() {
         TESForm_dtor_e3350(&vtbl);
     }
@@ -672,6 +671,7 @@ struct Base0 {
 
 struct BSFixedStringWrap {
     void* data;
+    __forceinline BSFixedStringWrap() : data(nullptr) {}
     __forceinline ~BSFixedStringWrap() {
         ((FnVoidPtr)(void*)&BSFixedString_Release)(this);
     }
@@ -679,13 +679,22 @@ struct BSFixedStringWrap {
 
 struct Base20_Sub {
     void* vtbl;
+    __forceinline Base20_Sub() : vtbl(vtbl_1417e1430) {}
     __forceinline ~Base20_Sub() {
         vtbl = vtbl_1417df548;
     }
 };
 
+struct LocalizedStringWrap {
+    void* data;
+    __forceinline LocalizedStringWrap() { BGSLocalizedString_ctor(this); }
+    __forceinline ~LocalizedStringWrap() {
+        ((FnVoidPtr)(void*)&BSFixedString_Release)(this);
+    }
+};
+
 struct Base20 : Base20_Sub {
-    BSFixedStringWrap name;
+    LocalizedStringWrap name;
     __forceinline ~Base20() {
         vtbl = ((char*)vtbl_1417e1430);
     }
@@ -694,6 +703,7 @@ struct Base20 : Base20_Sub {
 struct Base30 {
     void* vtbl;
     void* pad;
+    __forceinline Base30() { TESDescription_ctor(this); }
     __forceinline ~Base30() {
         vtbl = vtbl_1417df548;
     }
@@ -702,6 +712,7 @@ struct Base30 {
 struct Base40 {
     void* vtbl;
     void* pad;
+    __forceinline Base40() { TESSpellList_ctor(this); }
     __forceinline ~Base40() {
         TESSpellList_dtor_f0a90(&vtbl);
     }
@@ -710,6 +721,7 @@ struct Base40 {
 struct Base50 {
     void* vtbl;
     void* pad;
+    __forceinline Base50() { BGSSkinForm_ctor(this); }
     __forceinline ~Base50() {
         vtbl = vtbl_1417df548;
     }
@@ -718,6 +730,7 @@ struct Base50 {
 struct Base60 {
     void* vtbl;
     void* pad;
+    __forceinline Base60() { BGSBipedObjectForm_ctor(this); }
     __forceinline ~Base60() {
         BaseFormComponent_dtor_d20c0(&vtbl);
     }
@@ -727,6 +740,7 @@ struct Base70 {
     void* vtbl;
     void* pad1;
     void* pad2;
+    __forceinline Base70() { BGSKeywordForm_ctor(this); }
     __forceinline ~Base70() {
         BGSKeywordForm_dtor_d8600(&vtbl);
     }
@@ -735,56 +749,64 @@ struct Base70 {
 struct Base88 {
     void* vtbl;
     void* pad;
+    __forceinline Base88() { BGSAttackDataForm_ctor(this); }
     __forceinline ~Base88() {
         BGSAttackDataForm_dtor_d1a10(&vtbl);
     }
 };
 
-struct Elem98 {
+struct SkeletonModel {
     void* p[5];
-    ~Elem98() {
+    SkeletonModel() { TESModel_ctor(this); }
+    ~SkeletonModel() {
         ((void (*)(void** self))TESModel_dtor_ea9e0)(p);
     }
 };
 
-struct Elem198 {
+struct BodyTextureModel {
     char b[0x28];
-    ~Elem198() {
+    BodyTextureModel() { BGSTextureModel_ctor(this); }
+    ~BodyTextureModel() {
         ((FnVoidPtr)(void*)&TESModel_dtor_eb6a0)(this);
     }
 };
 
-struct Elem1E8 {
+struct BehaviorGraphModel {
     char b[0x28];
-    ~Elem1E8() {
+    BehaviorGraphModel() { BGSBehaviorGraphModel_ctor(this); }
+    ~BehaviorGraphModel() {
         ((FnVoidPtr)(void*)&TESModel_dtor_eb690)(this);
     }
 };
 
-struct Elem238 {
+struct FixedString {
     void* p;
-    ~Elem238() {
+    FixedString() { BSFixedString_ctor_9a7d0(this); }
+    ~FixedString() {
         ((FnVoidPtr)(void*)&BSFixedString_Release)(this);
     }
 };
 
-struct Elem280 {
+struct DecapitateArmorModels {
     char b[0x18];
-    ~Elem280() {
+    DecapitateArmorModels() { sub_1403eaf20(this); }
+    ~DecapitateArmorModels() {
         BSTArray_Clear_eb2c0(this);
     }
 };
 
-struct Elem2B0 {
+struct DecapitateMorphNode {
     volatile long* p;
-    ~Elem2B0() {
+    DecapitateMorphNode() { NiPointer_ctor_7b050(this); }
+    ~DecapitateMorphNode() {
         ReleaseRefCountedPtr_473f0(&p);
     }
 };
 
-struct Elem2D0 {
+struct AttackAnimationMap {
     void* p;
-    ~Elem2D0() {
+    AttackAnimationMap() { sub_1403eaf70(this); }
+    ~AttackAnimationMap() {
         ((long long (*)(void* a1))sub_1403eb630)(&p);
     }
 };
@@ -792,6 +814,7 @@ struct Elem2D0 {
 struct ArrAlloc {
     void* data;
     void* pad;
+    __forceinline ArrAlloc() { BSTArrayHeapAllocator_ctor(this); }
     __forceinline ~ArrAlloc() {
         ((FnCharPtr)(void*)&BSTArrayHeapAllocator_dtor)((char*)this);
     }
@@ -800,6 +823,7 @@ struct ArrAlloc {
 struct ArrSize {
     uint32_t size;
     uint32_t pad;
+    __forceinline ArrSize() { BSTArrayBase_ctor((char*)this); }
     __forceinline ~ArrSize() {
         ((FnCharPtr)(void*)&BSTArrayBase_dtor_e0ca0)((char*)this);
     }
@@ -816,33 +840,25 @@ struct BSTArrayWrap {
     }
 };
 
-struct Sub460 {
-    char* p[3];
-    __forceinline ~Sub460() {
-        BSTArray_BSFixedString_dtor(p);
+struct FixedStringArray {
+    union {
+        BSTArrayWrap array;
+    };
+    __forceinline FixedStringArray() { new (&array) BSTArrayWrap; }
+    __forceinline ~FixedStringArray() {
+        BSTArray_BSFixedString_dtor(&array);
     }
 };
 
-struct TESRaceLayout : Base0, Base20, Base30, Base40, Base50, Base60, Base70, Base88 {
-    Elem98 m_98[2];
-    char pad_E8[0xB0];
-    Elem198 m_198[2];
-    Elem1E8 m_1E8[2];
-    Elem238 m_238[2];
-    Elem238 m_248[2];
-    char pad_258[0x28];
-    Elem280 m_280[2];
-    Elem2B0 m_2B0[4];
-    Elem2D0 m_2D0[2];
-    BSFixedStringWrap m_2E0;
-    char pad_2E8[0x28];
-    Elem238 m_310[0x20];
-    BSTArrayWrap m_410;
-    char pad_428[0x20];
-    BSTArrayWrap m_448;
-    Sub460 m_460;
+struct Vector {
+    float x, y, z;
+    __forceinline Vector() : x(0.0f), y(0.0f), z(0.0f) {}
+};
 
-    __forceinline ~TESRaceLayout() {
+struct RaceBases : Base0, Base20, Base30, Base40, Base50, Base60, Base70, Base88 {
+    __forceinline RaceBases() { SetVtables(); }  // before the members, as the compiler does it
+    __forceinline ~RaceBases() {}
+    __forceinline void SetVtables() {
         Base0::vtbl = ((char*)vtbl_141861d68);
         Base20::vtbl = ((char*)vtbl_141861f48);
         Base30::vtbl = ((char*)vtbl_141861f80);
@@ -851,6 +867,35 @@ struct TESRaceLayout : Base0, Base20, Base30, Base40, Base50, Base60, Base70, Ba
         Base60::vtbl = ((char*)vtbl_141861ff8);
         Base70::vtbl = ((char*)vtbl_141862020);
         Base88::vtbl = ((char*)vtbl_141862058);
+    }
+};
+
+// TESRace with members that make and destroy themselves; names: src: COMMONLIB (types/TESRace.h)
+struct TESRaceLayout : RaceBases {
+    SkeletonModel skeletonModels[2];                // 098
+    char data[0x80];                                // 0E8
+    Vector offsets[3];                              // 168  of the mount, of the dismount and of the camera on a mount
+    char pad_18C[0xC];                              // 18C
+    BodyTextureModel bodyTextureModels[2];          // 198
+    BehaviorGraphModel behaviorGraphs[2];           // 1E8
+    FixedString rootBehaviorGraphNames[2];          // 238
+    FixedString behaviorGraphProjectNames[2];       // 248
+    char pad_258[0x28];                             // 258
+    DecapitateArmorModels decapitateArmorModels[2]; // 280  one for each sex
+    DecapitateMorphNode decapitateMorphNodes[4];    // 2B0  two for each sex
+    AttackAnimationMap attackAnimationMaps[2];      // 2D0
+    BSFixedStringWrap formEditorID;                 // 2E0
+    char pad_2E8[0x28];                             // 2E8
+    FixedString bipedObjectNames[0x20];             // 310
+    BSTArrayWrap equipSlots;                        // 410
+    char pad_428[0x20];                             // 428
+    BSTArrayWrap speedOverrides;                    // 448
+    FixedStringArray phonemeTargets;                // 460
+    char pad_478[0x40];                             // 478
+
+    __forceinline TESRaceLayout();
+    __forceinline ~TESRaceLayout() {
+        SetVtables();
         TESRace_ClearData(this);
     }
 };
@@ -1209,54 +1254,15 @@ int TESRace::CompareEditorID(TESRace* rhs /* src: GUESS (medium) */) {
 }
 
 // sub_1403e3050  name: TESRace::TESRace  // src: LE_MAP (??0TESRace@@QAE@XZ, grow rv6 G1)
-// sub_1403e3050: TESRace constructor -- base ctor, multiple-inheritance sub-object ctors and vtable stores, member
-// array constructors (eh_vector_constructor_iterator), scrap-array/handle members, form type byte 0x0e, then the
-// post-init sub_1403e36b0.
-TESRace* TESRace::Construct() {
+// sub_1403e3050: TESRace constructor. The bases and the members make themselves, then the values get their defaults.
+__forceinline TESRaceLayout::TESRaceLayout() {
+    constexpr uint8_t kRaceForm = 0xE;
+    ((TESRace*)this)->formType = kRaceForm;
+    TESRace_InitializeData(this);
+}
+TESRace* TESRace::Construct() throw(...) {
     SKD_FN(1403e3050);
-    Struct_1403e3050* self /* src: GUESS (high) */ = (Struct_1403e3050*)this;
-    TESRace* const self_ = (TESRace*)self;  // src: GUESS (medium) same object viewed as TESRace
-    TESForm_ctor(self);
-    self->unk20 = vtbl_1417e1430;
-    BGSLocalizedString_ctor(&self->name28);
-    TESDescription_ctor(&self->unk30);
-    TESSpellList_ctor(&self->unk40);
-    BGSSkinForm_ctor(&self->unk50);
-    BGSBipedObjectForm_ctor(&self->unk60);
-    BGSKeywordForm_ctor(&self->unk70);
-    BGSAttackDataForm_ctor(&self->unk88);
-    *(void**)self = vtbl_141861d68;
-    self->unk20 = vtbl_141861f48;
-    self->unk30 = vtbl_141861f80;
-    self->unk40 = vtbl_141861fa8;
-    self->unk50 = vtbl_141861fd0;
-    self->unk60 = vtbl_141861ff8;
-    self->unk70 = vtbl_141862020;
-    self->unk88 = vtbl_141862058;
-    EHVectorConstructorIterator(&self->unk98, 0x28, 2, TESModel_ctor, TESModel_dtor_ea9e0);
-    self->unk168 = 0;
-    self->unk170 = 0;
-    self->unk178 = 0;
-    self->unk180 = 0;
-    self->unk188 = 0;
-    EHVectorConstructorIterator(&self->unk198, 0x28, 2, BGSTextureModel_ctor, TESModel_dtor_eb6a0);
-    EHVectorConstructorIterator(&self->unk1E8, 0x28, 2, BGSBehaviorGraphModel_ctor, TESModel_dtor_eb690);
-    EHVectorConstructorIterator(&self->unk238, 8, 2, BSFixedString_ctor_9a7d0, BSFixedString_Release);
-    EHVectorConstructorIterator(&self->unk248, 8, 2, BSFixedString_ctor_9a7d0, BSFixedString_Release);
-    EHVectorConstructorIterator(&self->unk280, 0x18, 2, sub_1403eaf20, BSTArray_Clear_eb2c0);
-    EHVectorConstructorIterator(&self->unk2B0, 8, 4, NiPointer_ctor_7b050, ReleaseRefCountedPtr_473f0);
-    EHVectorConstructorIterator(&self->unk2D0, 8, 2, sub_1403eaf70, sub_1403eb630);
-    self_->formEditorID.data = nullptr;
-    EHVectorConstructorIterator(&self->unk310, 8, 0x20, BSFixedString_ctor_9a7d0, BSFixedString_Release);
-    BSTArrayHeapAllocator_ctor(&self->unk410);
-    BSTArrayBase_ctor((char*)&self->unk420);
-    BSTArrayHeapAllocator_ctor(&self->unk448);
-    BSTArrayBase_ctor((char*)&self->unk458);
-    BSTArrayHeapAllocator_ctor(&self->unk460);
-    BSTArrayBase_ctor((char*)&self->unk470);
-    self_->formType = 0xE;  // form type byte 0x0e (TESRace)
-    TESRace_InitializeData(self);  // post-init: TESRace::InitializeData
-    return (TESRace*)self;
+    return (TESRace*)new (this) TESRaceLayout;
 }
 
 // sub_1403e36b0  name: TESRace::InitializeData  // src: COMMONLIB (vtable slot 0x4: void InitializeData() override)

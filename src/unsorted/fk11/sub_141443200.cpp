@@ -1,119 +1,92 @@
 // name: bnet::Catalog::ItemDetails::ItemDetails  // src: GUESS (confidence: high) (empties the 0x1598 record that the catalog item answer allocates and ~ItemDetails destroys)
-// sub_141443200: constructor zero-initializing member sub-objects and fields
-#include <stdint.h>
-#include <intrin.h>
+// An item of the shop before the answer of the server is read into it: every text and every list is empty.
+#include <stddef.h>
+#include <new>
+#include <vector>
 
 namespace {
-// Struct_141443200_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141443200_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char _pad_20[0x710];
-    unsigned char unk730[0x70];         // 730
-    unsigned char unk7A0[0x60];         // 7A0
-    unsigned char unk800[0x60];         // 800
-    unsigned char unk860[0x68];         // 860
-    unsigned char unk8C8[0x68];         // 8C8
-    unsigned char unk930[0x1B0];        // 930
-    unsigned char unkAE0[0x48];         // AE0
-    unsigned long long unkB28;          // B28
-    unsigned long long unkB30;          // B30
-    unsigned long long unkB38;          // B38
-    unsigned long long unkB40;          // B40
-    unsigned char _pad_B48[0x60];
-    unsigned char unkBA8[0xE8];         // BA8
-    unsigned long long unkC90;          // C90
-    unsigned long long unkC98;          // C98
-    unsigned long long unkCA0;          // CA0
-    unsigned long long unkCA8;          // CA8
-    unsigned char _pad_CB0[0x298];
-    unsigned long long unkF48;          // F48
-    unsigned long long unkF50;          // F50
-    unsigned long long unkF58;          // F58
-    unsigned long long unkF60;          // F60
-    unsigned long long unkF68;          // F68
-    unsigned long long unkF70;          // F70
-    unsigned long long unkF78;          // F78
-    unsigned char _pad_F80[0x5E8];
-    unsigned long long unk1568;         // 1568
-    unsigned int unk1570;               // 1570
-    unsigned char _pad_1574[0xC];
-    unsigned char unk1580;  // 1580
-    unsigned char _pad_1581[0xB];
-    unsigned char unk158C;  // 158C
-    unsigned char _pad_158D[0x3];
-    unsigned short unk1590;  // 1590
-    unsigned char _pad_1592[0x6];
-};
-static_assert(sizeof(Struct_141443200_a1) == 0x1598, "Struct_141443200_a1 layout");
-}
 
-namespace {
-struct SubObj {
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
-    uint8_t e;
-
-    __forceinline void init() {
-        a = 0;
-        b = 0;
-        c = 0;
-        d = 0;
-        e = 0;
-        _ReadWriteBarrier();
-        b = a;
-        _ReadWriteBarrier();
+// A text that moves to the heap when it outgrows its own buffer (bnet::FixedString).
+template <size_t kRoom> struct FixedString {
+    std::vector<char> heap;  // 00
+    size_t length;           // 18
+    char text[kRoom];        // 20
+    __forceinline FixedString() : length(0) {
+        text[0] = 0;
+        heap.clear();
     }
 };
+
+// A list that keeps its first items inside itself (bnet::SmallVector).
+template <class T, size_t kInline> struct SmallVector {
+    std::vector<T> heap;                    // 00
+    size_t size;                            // 18
+    char inlineItems[kInline * sizeof(T)];  // 20
+    __forceinline SmallVector() : size(0) {}
+};
+
+// The items of the lists; only their sizes matter here.
+struct Price {
+    char unk000[0x380];
+};
+struct Category {
+    char unk00[0x60];
+};
+struct Fulfillment {
+    char unk000[0x298];
+};
+struct AssociatedMedia {
+    char unk000[0x910];
+};
+struct LocalizedData {
+    char unk000[0x1F8];
+};
+
+template <class T> struct Optional {
+    T value;        // 00
+    bool hasValue;  // 08 or 04, after the value
+    __forceinline Optional() : hasValue(false) {}
+};
+
+// How many of the item can be bought in a time.
+struct VelocityLimit {
+    long long duration;            // 00  src: EXE (JSON member "duration")
+    int limit;                     // 08  src: EXE (JSON member "limit")
+    Optional<long long> seedTime;  // 10  src: EXE (JSON member "seed_time")
+    Optional<int> userRemaining;   // 20  src: EXE (JSON member "user_remaining")
+    __forceinline VelocityLimit() : duration(0), limit(0) {}
+};
+static_assert(sizeof(VelocityLimit) == 0x28, "VelocityLimit layout");
+
+struct ItemDetails {
+    SmallVector<Price, 2> prices;               // 0000  src: GUESS (high) (the function that reads the JSON member calls it ConvertPriceArrayBase)
+    unsigned long long catalogItemId;           // 0720  src: EXE (JSON member "catalog_item_id")
+    unsigned long long catalogId;               // 0728  src: EXE (JSON member "catalog_id")
+    FixedString<0x50> catalogItemExternalId;    // 0730  src: EXE (JSON member "catalog_item_external_id")
+    FixedString<0x40> inGameId;                 // 07A0  src: EXE (JSON member "in_game_id")
+    FixedString<0x40> ownedIfEntitlement;       // 0800  src: EXE (JSON member "owned_if_entitlement")
+    FixedString<0x40> catalogItemType;          // 0860  src: EXE (JSON member "catalog_item_type")
+    int status;                                 // 08C0  src: EXE (JSON member "status")
+    FixedString<0x48> name;                     // 08C8  src: EXE (JSON member "name")
+    FixedString<0x190> description;             // 0930  src: EXE (JSON member "description")
+    FixedString<0x28> sku;                      // 0AE0  src: EXE (JSON member "sku")
+    SmallVector<Category, 1> categories;        // 0B28  src: EXE (JSON member "categories")
+    FixedString<0xC8> image;                    // 0BA8  src: EXE (JSON member "image")
+    SmallVector<Fulfillment, 1> fulfillments;   // 0C90  src: EXE (JSON member "fulfillments")
+    std::vector<AssociatedMedia> associatedMedia;  // 0F48  src: EXE (JSON member "associated_media")
+    SmallVector<LocalizedData, 3> localizedData;  // 0F60  src: EXE (JSON member "localized_data")
+    VelocityLimit velocityLimit;                // 1568  src: EXE (JSON member "velocity_limit")
+    bool bundleOnly;                            // 1590  src: EXE (JSON member "bundle_only")
+    bool serverRestricted;                      // 1591  src: EXE (JSON member "server_restricted")
+
+    __forceinline ItemDetails() : bundleOnly(false), serverRestricted(false) {}
+};
+static_assert(offsetof(ItemDetails, catalogItemId) == 0x720 && offsetof(ItemDetails, status) == 0x8C0, "ItemDetails layout");
+static_assert(offsetof(ItemDetails, categories) == 0xB28 && offsetof(ItemDetails, fulfillments) == 0xC90, "ItemDetails layout");
+static_assert(offsetof(ItemDetails, velocityLimit) == 0x1568 && sizeof(ItemDetails) == 0x1598, "ItemDetails layout");
+
 }  // namespace
 
-extern "C" void* sub_141443200(Struct_141443200_a1* record /* src: GUESS (medium) */) {
-    record->unk00 = 0;
-    record->unk08 = 0;
-    record->unk10 = 0;
-    record->unk18 = 0;
-    _ReadWriteBarrier();
-
-    ((SubObj*)&record->unk730)->init();
-    ((SubObj*)&record->unk7A0)->init();
-    ((SubObj*)&record->unk800)->init();
-    ((SubObj*)&record->unk860)->init();
-    ((SubObj*)&record->unk8C8)->init();
-    ((SubObj*)&record->unk930)->init();
-    ((SubObj*)&record->unkAE0)->init();
-
-    record->unkB28 = 0;
-    record->unkB30 = 0;
-    record->unkB38 = 0;
-    record->unkB40 = 0;
-    _ReadWriteBarrier();
-
-    ((SubObj*)&record->unkBA8)->init();
-
-    record->unkC90 = 0;
-    record->unkC98 = 0;
-    record->unkCA0 = 0;
-    record->unkCA8 = 0;
-    _ReadWriteBarrier();
-
-    record->unkF48 = 0;
-    record->unkF50 = 0;
-    record->unkF58 = 0;
-    record->unkF60 = 0;
-    record->unkF68 = 0;
-    record->unkF70 = 0;
-    record->unkF78 = 0;
-    _ReadWriteBarrier();
-
-    record->unk1568 = 0;
-    record->unk1570 = 0;
-    record->unk1580 = 0;
-    record->unk158C = 0;
-    record->unk1590 = 0;
-
-    return record;
+extern "C" ItemDetails* sub_141443200(ItemDetails* self) {
+    return new (self) ItemDetails;
 }

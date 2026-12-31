@@ -15,6 +15,10 @@
 #include "types/hkpDefaultConvexListFilter.h"
 #include "types/hkpBroadPhaseBorderListener.h"
 #include "types/hkpWorld.h"
+#include "types/hkpWorldCinfo.h"
+#include "types/hkpCollisionAgentConfig.h"
+#include "types/hkpEntityEntityBroadPhaseListener.h"
+#include "types/hkpBroadPhaseListener.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -24,63 +28,6 @@
 #include "types/hkpTypedBroadPhaseDispatcher.h"
 #include "types/Struct_140aaf000.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b531c0_cA8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b531c0_cA8 {
-    unsigned char _pad_0[0x10];
-    unsigned char listenerBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b531c0_cA8) == 0x18, "Struct_140b531c0_cA8 layout");
-}
-
-namespace {
-// Struct_140b531c0_cB0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b531c0_cB0 {
-    unsigned char _pad_0[0x10];
-    unsigned char listenerBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b531c0_cB0) == 0x18, "Struct_140b531c0_cB0 layout");
-}
-
-namespace {
-// Struct_140b531c0_cB8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b531c0_cB8 {
-    unsigned char _pad_0[0x10];
-    unsigned char listenerBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b531c0_cB8) == 0x18, "Struct_140b531c0_cB8 layout");
-}
-
-namespace {
-// Struct_140b531c0_cinfo_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b531c0_cinfo_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char gravity[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char broadPhaseWorldMin[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char broadPhaseWorldMax[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b531c0_cinfo_2) == 0x48, "Struct_140b531c0_cinfo_2 layout");
-}
-
-namespace {
-// Struct_140b531c0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b531c0_a1_2 {
-    unsigned char _pad_0[0x3CC];
-    unsigned char unk3CC[0x4];  // 3CC  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b531c0_a1_2) == 0x3D0, "Struct_140b531c0_a1_2 layout");
-}
-
-namespace {
-// Struct_140b531c0_pA8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b531c0_pA8 {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* secondVtbl;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b531c0_pA8) == 0x18, "Struct_140b531c0_pA8 layout");
-}
 
 namespace {
 // Struct_140b531c0_p48: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -96,35 +43,6 @@ static_assert(sizeof(Struct_140b531c0_p48) == 0x30, "Struct_140b531c0_p48 layout
 }
 
 namespace {
-// Struct_140b531c0_unk90: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b531c0_unk90 {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-};
-static_assert(sizeof(Struct_140b531c0_unk90) == 0x8, "Struct_140b531c0_unk90 layout");
-}
-
-namespace {
-// Struct_140b531c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b531c0_unk00 {
-    unsigned char _pad_0[0x2790];
-    unsigned char collisionQualityInfo[0x8];  // 2790  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b531c0_unk00) == 0x2798, "Struct_140b531c0_unk00 layout");
-}
-
-namespace {
-// Struct_140b531c0_v96_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b531c0_v96_2 {
-    unsigned char _pad_0[0x30];
-    unsigned char bitOffsetLow[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char bitOffsetHigh[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char bitScale[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b531c0_v96_2) == 0x58, "Struct_140b531c0_v96_2 layout");
-}
-
-namespace {
 // Struct_140b531c0_bodyCinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b531c0_bodyCinfo {
     unsigned char _pad_0[0xA0];
@@ -137,226 +55,30 @@ static_assert(sizeof(Struct_140b531c0_bodyCinfo) == 0xD0, "Struct_140b531c0_body
 }
 
 namespace {
-// Struct_140b531c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b531c0_a1 {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x14];
-    unsigned char gravity[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char activeSimulationIslands[0xB0];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long unkF0;           // F0
-    unsigned long long unkF8;           // F8
-    unsigned short unk100;              // 100
-    unsigned char _pad_102[0x12];
-    unsigned char multiThreadCheck[0x64];         // 114  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int simulationType;                         // 178  src: GUESS (medium)
-    unsigned char _pad_17C[0x134];
-    unsigned int dynamicsInfo;                // 2B0  src: GUESS (medium)
-    unsigned int unk2B4;                // 2B4
-    unsigned int unk2B8;                // 2B8
-    unsigned int unk2BC;                // 2BC
-    unsigned int unk2C0;                // 2C0
-    float tau;                       // 2C4  src: GUESS (medium)
-    float damping;                       // 2C8  src: GUESS (medium)
-    float frictionTau;                       // 2CC  src: GUESS (medium)
-    unsigned char _pad_2D0[0x20];
-    unsigned char tauDivDampQuad[0x10];         // 2F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char dampDivTauQuad[0x10];         // 300  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    float dampDivTau;                       // 310  src: GUESS (medium)
-    float tauDivDamp;                       // 314  src: GUESS (medium)
-    float dampDivFrictionTau;                       // 318  src: GUESS (medium)
-    float frictionTauDivDamp;                       // 31C  src: GUESS (medium)
-    float contactRestingVelocity;                       // 320  src: GUESS (medium)
-    float unk324;                       // 324
-    float unk328;                       // 328
-    float unk32C;                       // 32C
-    unsigned int unk330;                // 330
-    float unk334;                       // 334
-    float unk338;                       // 338
-    unsigned short unk33C;              // 33C
-    unsigned short unk33E;              // 33E
-    float unk340;                       // 340
-    float unk344;                       // 344
-    float unk348;                       // 348
-    unsigned int unk34C;                // 34C
-    float unk350;                       // 350
-    float unk354;                       // 354
-    unsigned short unk358;              // 358
-    unsigned short unk35A;              // 35A
-    float unk35C;                       // 35C
-    float unk360;                       // 360
-    float unk364;                       // 364
-    float unk368;                       // 368
-    float unk36C;                       // 36C
-    float unk370;                       // 370
-    unsigned short unk374;              // 374
-    unsigned short unk376;              // 376
-    float unk378;                       // 378
-    float unk37C;                       // 37C
-    float unk380;                       // 380
-    float unk384;                       // 384
-    float unk388;                       // 388
-    float unk38C;                       // 38C
-    unsigned short unk390;              // 390
-    unsigned short unk392;              // 392
-    float unk394;                       // 394
-    float unk398;                       // 398
-    float unk39C;                       // 39C
-    float unk3A0;                       // 3A0
-    float unk3A4;                       // 3A4
-    float unk3A8;                       // 3A8
-    unsigned short unk3AC;              // 3AC
-    unsigned short unk3AE;              // 3AE
-    float unk3B0;                       // 3B0
-    float unk3B4;                       // 3B4
-    float unk3B8;                       // 3B8
-    float unk3BC;                       // 3BC
-    float unk3C0;                       // 3C0
-    float unk3C4;                       // 3C4
-    unsigned short unk3C8;              // 3C8
-    unsigned short unk3CA;              // 3CA
-    unsigned char _pad_3CC[0x8];
-    int numSteps;                         // 3D4  src: GUESS (medium)
-    int numMicroSteps;                         // 3D8  src: GUESS (medium)
-    float invNumMicroSteps;                       // 3DC  src: GUESS (medium)
-    float invNumSteps;                       // 3E0  src: GUESS (medium)
-    unsigned char forceCoherentOrdering;               // 3E4  src: GUESS (medium)
-    unsigned char firstDeactivationFlag;               // 3E5  src: GUESS (medium)
-    unsigned char secondDeactivationFlag;               // 3E6  src: GUESS (medium)
-    unsigned char deactivationCounter;               // 3E7  src: GUESS (medium)
-    float maxViolationSquared;                       // 3E8  src: GUESS (medium)
-    unsigned char _pad_3EC[0x4];
-    unsigned char broadPhaseWorldMin[0x10];         // 3F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char broadPhaseWorldMax[0x8];          // 400  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+// What hkpWorld_InitCollisionInputFromCinfo gets of the settings (the same record as in sub_140b35320.cpp).
+struct CollisionQualitySetup {
+    float gravityLength;                               // 00  src: GUESS (high) (the length of the gravity vector goes here)
+    float collisionTolerance;                          // 04  src: HAVOK_SDK (hkpWorldCinfo::collisionTolerance)
+    float expectedMinPsiDeltaTime;                     // 08  src: HAVOK_SDK (hkpWorldCinfo::expectedMinPsiDeltaTime)
+    float expectedMaxLinearVelocity;                   // 0C  src: HAVOK_SDK (hkpWorldCinfo::expectedMaxLinearVelocity)
+    float numToisTillAllowedPenetrationSimplifiedToi;  // 10  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationSimplifiedToi)
+    float numToisTillAllowedPenetrationToi;            // 14  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToi)
+    float numToisTillAllowedPenetrationToiHigher;      // 18  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToiHigher)
+    float numToisTillAllowedPenetrationToiForced;      // 1C  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToiForced)
+    uint16_t priorityPsi;                              // 20  src: GUESS (high) (becomes the constraintPriority of that quality)
+    uint16_t priorityToi;                              // 22  src: GUESS (high) (becomes the constraintPriority of the two TOI qualities)
+    uint16_t priorityToiHigher;                        // 24  src: GUESS (high) (becomes the constraintPriority of that quality)
+    uint16_t priorityToiForced;                        // 26  src: GUESS (high) (becomes the constraintPriority of that quality)
+    bool enableContinuous;                             // 28  src: GUESS (medium) (set for the simulation types from 2 on; switches the TOI qualities on)
+    bool rejectManyContactPoints;                      // 29  src: GUESS (low) (set when hkpWorldCinfo::contactPointGeneration is 2)
+    bool rejectDubiousContactPoints;                   // 2A  src: GUESS (low) (set when hkpWorldCinfo::contactPointGeneration is 1 or 2)
+    bool enableToiWeldRejection;                       // 2B  src: HAVOK_SDK (hkpWorldCinfo::enableToiWeldRejection)
 };
-static_assert(sizeof(Struct_140b531c0_a1) == 0x408, "Struct_140b531c0_a1 layout");
-}
+static_assert(sizeof(CollisionQualitySetup) == 0x2C, "CollisionQualitySetup layout");
 
-namespace {
-// Struct_140b531c0_p18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b531c0_p18 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b531c0_p18) == 0xA, "Struct_140b531c0_p18 layout");
-}
+// No speed is too high to sleep: the greatest number Havok uses.
+constexpr float kNoLimit = 2.1267625e37f;
 
-namespace {
-// Struct_140b531c0_p18_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b531c0_p18_2 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b531c0_p18_2) == 0xA, "Struct_140b531c0_p18_2 layout");
-}
-
-namespace {
-// Struct_140b531c0_pB0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b531c0_pB0 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b531c0_pB0) == 0xA, "Struct_140b531c0_pB0 layout");
-}
-
-namespace {
-// Struct_140b531c0_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b531c0_cinfo {
-    unsigned char _pad_0[0x20];
-    int broadPhaseQuerySize;                          // 20  src: GUESS (medium)
-    float contactRestingVelocity;                        // 24  src: GUESS (medium)
-    unsigned char borderBehaviour;                // 28  src: GUESS (medium)
-    unsigned char borderOption;                // 29  src: GUESS (low)
-    unsigned char _pad_2A[0x26];
-    unsigned char useKdTree;                // 50  src: GUESS (low)
-    unsigned char useSecondKdTree;                // 51  src: GUESS (low)
-    unsigned char kdTreeParameter;                // 52  src: GUESS (low)
-    unsigned char autoUpdateTree;                // 53  src: GUESS (medium)
-    float collisionTolerance;                        // 54  src: GUESS (medium)
-    void* collisionFilter;                        // 58  src: GUESS (medium)
-    void* convexListFilter;                        // 60  src: GUESS (medium)
-    float unk68;                        // 68
-    int sizeOfToiEventQueue;                          // 6C  src: GUESS (medium)
-    float unk70;                        // 70
-    unsigned char _pad_74[0x4];
-    void* memoryWatchDog;                        // 78  src: GUESS (medium)
-    unsigned int broadPhaseNumMarkers;                 // 80  src: GUESS (medium)
-    unsigned char contactPointGeneration;                // 84  src: GUESS (medium)
-    unsigned char skipConfirmedCallbacks;                // 85  src: GUESS (medium)
-    unsigned char useHybridBroadphase;                // 86  src: GUESS (medium)
-    unsigned char _pad_87[0x1];
-    float tau;                        // 88  src: GUESS (medium)
-    float damping;                        // 8C  src: GUESS (medium)
-    int numSteps;                          // 90  src: GUESS (medium)
-    int numMicroSteps;                          // 94  src: GUESS (medium)
-    float maxConstraintViolation;                        // 98  src: GUESS (medium)
-    unsigned char forceCoherentOrdering;                // 9C  src: GUESS (medium)
-    unsigned char _pad_9D[0x3];
-    float snapToConvexEdgeThreshold;                        // A0  src: GUESS (medium)
-    float snapConcaveThreshold;                        // A4  src: GUESS (low)
-    unsigned char enableToiWeldRejection;                // A8  src: GUESS (medium)
-    unsigned char enableDeprecatedWelding;                // A9  src: GUESS (medium)
-    unsigned char _pad_AA[0x2];
-    float unkAC;                        // AC
-    unsigned int unkB0;                 // B0
-    unsigned char firstDeactivationFlag;                // B4  src: GUESS (medium)
-    unsigned char secondDeactivationFlag;                // B5  src: GUESS (medium)
-    unsigned char deactivationCounter;                // B6  src: GUESS (medium)
-    unsigned char activateOnTransformChange;                // B7  src: GUESS (medium)
-    float deactivationRefDistance;                        // B8  src: GUESS (medium)
-    float toiResponseRotateNormal;                        // BC  src: GUESS (medium)
-    unsigned int midphaseSectorsPerTask;                 // C0  src: GUESS (medium)
-    unsigned int narrowphaseSectorsPerTask;                 // C4  src: GUESS (medium)
-    unsigned char processToisMultithreaded;                // C8  src: GUESS (medium)
-    unsigned char _pad_C9[0x3];
-    unsigned int midphaseEntriesPerTask;                 // CC  src: GUESS (medium)
-    unsigned int narrowphaseEntriesPerTask;                 // D0  src: GUESS (medium)
-    unsigned int maxToiPairsSingleThreaded;                 // D4  src: GUESS (medium)
-    float toisTillSimplifiedToi;                        // D8  src: GUESS (medium)
-    float toisTillPenetrationToi;                        // DC  src: GUESS (medium)
-    float toisTillPenetrationHigher;                        // E0  src: GUESS (medium)
-    float toisTillPenetrationForced;                        // E4  src: GUESS (medium)
-    unsigned char wantDeactivation;                // E8  src: GUESS (medium)
-    unsigned char simulationType;                // E9  src: GUESS (medium)
-    unsigned char wantSimulationIslands;                // EA  src: GUESS (medium)
-    unsigned char _pad_EB[0x1];
-    unsigned int minDesiredIslandSize;                 // EC  src: GUESS (medium)
-    unsigned char processActionsInSingleThread;                // F0  src: GUESS (medium)
-    unsigned char allowSeparateIslandJob;                // F1  src: GUESS (medium)
-    unsigned char _pad_F2[0x2];
-    float frameMarkerPsiSnap;                        // F4  src: GUESS (medium)
-    unsigned char fireCollisionCallbacks;                // F8  src: GUESS (medium)
-    unsigned char _pad_F9[0x7];
-};
-static_assert(sizeof(Struct_140b531c0_cinfo) == 0x100, "Struct_140b531c0_cinfo layout");
-}
-
-namespace {
-// Struct_140b531c0_v96: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b531c0_v96 {
-    void* collisionDispatcher;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    float tolerance;                        // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* collisionFilter;                        // 18  src: GUESS (medium)
-    void* convexListFilter;                        // 20  src: GUESS (medium)
-    unsigned int unk28;                 // 28
-    unsigned char _pad_2C[0x34];
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    void* collisionQualityInfo;                        // 70  src: GUESS (medium)
-    unsigned long long unk78;           // 78
-    unsigned char _pad_80[0x8];
-    unsigned char enableDeprecatedWelding;                // 88  src: GUESS (medium)
-    unsigned char skipConfirmedCallbacks;                // 89  src: GUESS (medium)
-    unsigned char _pad_8A[0x6];
-    void* config;  // 90  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b531c0_v96) == 0x98, "Struct_140b531c0_v96 layout");
-}
-
-namespace {
 struct Cinfo {
     char pad[0x100];
 };
@@ -382,7 +104,7 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 14
 extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" char* hkOstream_write_unsigned_int(char* self, int a);  // 140aaf120
 extern "C" char* hkpCollisionDispatcher_ctor(hkpCollisionDispatcher* self, void* defaultCollisionAgent, void* defaultContactMgrFactory);  // 140b34430
-extern "C" __int64 hkpWorld_InitCollisionInputFromCinfo(__int64 a1, __int64 worldInfo);  // 140b35320
+extern "C" __int64 hkpWorld_InitCollisionInputFromCinfo(hkpCollisionDispatcher* dispatcher, CollisionQualitySetup* setup);  // 140b35320
 extern "C" void* GetGlobal_3cbd0();  // 140b3cbd0
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
 extern "C" void hkpWorldExtension_requireExtension_hkpCollisionCallbackUtil(void* owner);  // 140b5c5c0
@@ -455,13 +177,21 @@ __forceinline void* hkThreadAlloc(int size) {
     hkMemoryAllocator* alloc = (hkMemoryAllocator*)tls[11];
     return alloc->blockAlloc(size);
 }
+
+// The upper half of a float, as Havok keeps small numbers.
+__forceinline int16_t UpperHalf(float value) {
+    int32_t bits;
+    memcpy(&bits, &value, sizeof(bits));
+    return (int16_t)(bits >> 16);
+}
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium) */, const Cinfo* a2, unsigned int a3) {
-    hkpWorld* const self_ = (hkpWorld*)world;
-    world->memSizeAndFlags = 0x1ffff;
-    world->vtbl = vtbl_1419f4f58;
+extern "C" char* sub_140b531c0(hkpWorld* world /* src: HAVOK_SDK */, const Cinfo* a2, unsigned int a3) {
+    hkpWorld* const self_ = world;
+    hkpSolverInfo& solver = world->dynamicsStepInfo.solverInfo;
+    *(uint32_t*)&self_->memSizeAndFlags = 0x1ffff;
+    *(void**)self_ = vtbl_1419f4f58;
     (*(clib::hkArray*)&self_->activeSimulationIslands).data = nullptr;
     (*(clib::hkArray*)&self_->activeSimulationIslands).size = 0;
     *(uint32_t*)&(*(clib::hkArray*)&self_->activeSimulationIslands).capacityAndFlags = 0x80000000;
@@ -523,7 +253,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
 
     alignas(16) Cinfo cinfoObj;
     hkpWorldCinfo_ctor_d0920(&cinfoObj, a2);
-    Struct_140b531c0_cinfo* cinfo = (Struct_140b531c0_cinfo*)&cinfoObj;
+    hkpWorldCinfo* cinfo = (hkpWorldCinfo*)&cinfoObj;
 
     self_->lastEntityUID = 0xffffffff;
     self_->lastConstraintUID = 0xffffffff;
@@ -536,9 +266,9 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     } else {
         p288 = nullptr;
     }
-    uint8_t v7 = cinfo->useHybridBroadphase;
+    uint8_t v7 = *(uint8_t*)&cinfo->useHybridBroadphase;
     *(uint32_t**)&self_->violatedConstraintArray = p288;
-    if (v7 && (cinfo->useKdTree || cinfo->useSecondKdTree)) {
+    if (v7 && (cinfo->useKdTree || cinfo->useMultipleTree)) {
         v7 = 0;
     }
 
@@ -546,24 +276,24 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     char* pE8 = list ? sub_140b7f3d0(list, (char*)world) : nullptr;
 
     uint32_t v11 = cinfo->broadPhaseNumMarkers;
-    __m128 v12 = *(__m128*)((Struct_140b531c0_cinfo_2*)cinfo)->broadPhaseWorldMin;
-    __m128 v13 = *(__m128*)((Struct_140b531c0_cinfo_2*)cinfo)->broadPhaseWorldMax;
+    __m128 v12 = *(__m128*)&cinfo->broadPhaseWorldAabb.min;
+    __m128 v13 = *(__m128*)&cinfo->broadPhaseWorldAabb.max;
     *(char**)&self_->pendingOperations = pE8;
     *(uint64_t*)&self_->pendingOperationQueues = 0;
-    world->unkF0 = 0;
-    world->unkF8 = 0;
-    world->unk100 = 0x100;
+    *(uint64_t*)&self_->pendingOperationsCount = 0;  // both counters
+    *(uint64_t*)&self_->criticalOperationsLockCount = 0;  // both counters
+    *(uint16_t*)&self_->blockExecutingPendingOperations = 0x100;  // blockExecutingPendingOperations = false, criticalOperationsAllowed = true
     *(uint64_t*)&self_->modifyConstraintCriticalSection = 0;
     *(uint64_t*)&self_->propertyMasterLock = 0;
     *(uint64_t*)&self_->islandDirtyListCriticalSection = 0;
     *(uint32_t*)&self_->pendingOperationQueueCount = 1;
     *(uint64_t*)&self_->destructionWorld = 0;
     *(uint64_t*)&self_->npWorld = 0;
-    (*(__m128*)&world->broadPhaseWorldMin) = v12;
-    *(__m128*)&world->broadPhaseWorldMax = v13;
+    *(__m128*)&self_->broadPhaseExtents[0] = v12;
+    *(__m128*)&self_->broadPhaseExtents[1] = v13;
     *(uint32_t*)&self_->broadPhaseNumMarkers = v11;
 
-    void* bp = DAT_1420c6f20((char*)&world->broadPhaseWorldMin, (char*)&world->broadPhaseWorldMax, v11);
+    void* bp = DAT_1420c6f20(&self_->broadPhaseExtents[0], &self_->broadPhaseExtents[1], v11);
     *(void**)&self_->broadPhase = bp;
     char msgBuf[0x2a0];
     void* stream[6];
@@ -597,62 +327,62 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         hkOstream_dtor_aeed0(stream);
     }
 
-    float v21 = cinfo->snapToConvexEdgeThreshold;
-    __m128 v22 = *(__m128*)((Struct_140b531c0_cinfo_2*)cinfo)->gravity;
-    *(__m128*)&world->gravity = v22;
-    sub_140c05380(v21, cinfo->snapConcaveThreshold);
+    float v21 = cinfo->snapCollisionToConvexEdgeThreshold;
+    __m128 v22 = *(__m128*)&cinfo->gravity;
+    *(__m128*)&self_->gravity = v22;
+    sub_140c05380(v21, cinfo->snapCollisionToConcaveEdgeThreshold);
 
-    float v23 = cinfo->tau;
-    float v24_f = cinfo->damping;
+    float v23 = cinfo->solverTau;
+    float v24_f = cinfo->solverDamp;
     float v25 = v23 * kFloat_0p5_copy3;
-    uint8_t v27 = cinfo->activateOnTransformChange;
+    uint8_t v27 = *(uint8_t*)&cinfo->shouldActivateOnRigidBodyTransformChange;
     float one = kFloat_1_copy10;
-    float v196 = cinfo->toiResponseRotateNormal;
-    uint8_t v29 = cinfo->enableToiWeldRejection;
-    float v30 = cinfo->deactivationRefDistance;
+    float v196 = cinfo->toiCollisionResponseRotateNormal;
+    uint8_t v29 = *(uint8_t*)&cinfo->enableToiWeldRejection;
+    float v30 = cinfo->deactivationReferenceDistance;
 
     self_->toiCollisionResponseRotateNormal = v196;
     *(uint8_t*)&self_->shouldActivateOnRigidBodyTransformChange = v27;
-    *(uint32_t*)&self_->maxSectorsPerMidphaseCollideTask = cinfo->midphaseSectorsPerTask;
-    *(uint32_t*)&self_->maxSectorsPerNarrowphaseCollideTask = cinfo->narrowphaseSectorsPerTask;
-    *(uint8_t*)&self_->processToisMultithreaded = cinfo->processToisMultithreaded;
-    *(uint32_t*)&self_->maxEntriesPerToiMidphaseCollideTask = cinfo->midphaseEntriesPerTask;
-    *(uint32_t*)&self_->maxEntriesPerToiNarrowphaseCollideTask = cinfo->narrowphaseEntriesPerTask;
-    *(uint32_t*)&self_->maxNumToiCollisionPairsSinglethreaded = cinfo->maxToiPairsSingleThreaded;
-    int v31 = cinfo->numSteps;
+    *(uint32_t*)&self_->maxSectorsPerMidphaseCollideTask = cinfo->maxSectorsPerMidphaseCollideTask;
+    *(uint32_t*)&self_->maxSectorsPerNarrowphaseCollideTask = cinfo->maxSectorsPerNarrowphaseCollideTask;
+    *(uint8_t*)&self_->processToisMultithreaded = *(uint8_t*)&cinfo->processToisMultithreaded;
+    *(uint32_t*)&self_->maxEntriesPerToiMidphaseCollideTask = cinfo->maxEntriesPerToiMidphaseCollideTask;
+    *(uint32_t*)&self_->maxEntriesPerToiNarrowphaseCollideTask = cinfo->maxEntriesPerToiNarrowphaseCollideTask;
+    *(uint32_t*)&self_->maxNumToiCollisionPairsSinglethreaded = cinfo->maxNumToiCollisionPairsSinglethreaded;
+    int v31 = cinfo->solverIterations;
     self_->snapCollisionToConvexEdgeThreshold = v21;
     self_->snapCollisionToConcaveEdgeThreshold = v21;
     self_->deactivationReferenceDistance = v30;
     *(uint8_t*)&self_->enableToiWeldRejection = v29;
-    world->numSteps = v31;
-    world->unk2C0 = 0x3f800000;
-    world->dampDivFrictionTau = v24_f / v25;
+    solver.numSteps = v31;
+    solver.one = 1.0f;
+    solver.dampDivFrictionTau = v24_f / v25;
     float inv_v24 = one / v24_f;
-    world->tau = v23;
+    solver.tau = v23;
     float prod_v23 = inv_v24 * v23;
-    world->tauDivDamp = prod_v23;
+    solver.tauDivDamp = prod_v23;
     __m128 shuf_2f0 = _mm_set_ss(prod_v23);
-    (*(__m128*)&world->tauDivDampQuad) = _mm_shuffle_ps(shuf_2f0, shuf_2f0, 0);
-    world->contactRestingVelocity = cinfo->contactRestingVelocity;
-    world->frictionTauDivDamp = inv_v24 * v25;
+    *(__m128*)&solver.integrateVelocityFactor = _mm_shuffle_ps(shuf_2f0, shuf_2f0, 0);
+    solver.contactRestingVelocity = cinfo->contactRestingVelocity;
+    solver.frictionTauDivDamp = inv_v24 * v25;
 
-    int v34 = cinfo->numMicroSteps;
-    world->numMicroSteps = v34;
+    int v34 = cinfo->solverMicrosteps;
+    solver.numMicroSteps = v34;
     float div_4_3 = v24_f / v23;
-    world->frictionTau = v25;
-    world->damping = v24_f;
+    solver.frictionTau = v25;
+    solver.damping = v24_f;
     __m128 shuf_300 = _mm_set_ss(div_4_3);
-    (*(__m128*)&world->dampDivTauQuad) = _mm_shuffle_ps(shuf_300, shuf_300, 0);
-    world->invNumSteps = one / (float)v31;
+    *(__m128*)&solver.invIntegrateVelocityFactor = _mm_shuffle_ps(shuf_300, shuf_300, 0);
+    solver.invNumSteps = one / (float)v31;
     float v184 = cinfo->maxConstraintViolation;
-    world->dampDivTau = div_4_3;
-    world->maxViolationSquared = v184 * v184;
-    world->forceCoherentOrdering = cinfo->forceCoherentOrdering;
-    world->invNumMicroSteps = one / (float)v34;
-    world->firstDeactivationFlag = cinfo->firstDeactivationFlag;
-    world->secondDeactivationFlag = cinfo->secondDeactivationFlag;
-    world->deactivationCounter = cinfo->deactivationCounter;
-    *(uint64_t*)((Struct_140b531c0_a1_2*)world)->unk3CC = 0;
+    solver.dampDivTau = div_4_3;
+    solver.maxConstraintViolationSqrd = v184 * v184;
+    *(uint8_t*)&solver.forceCoherentConstraintOrderingInSolver = *(uint8_t*)&cinfo->forceCoherentConstraintOrderingInSolver;
+    solver.invNumMicroSteps = one / (float)v34;
+    solver.deactivationNumInactiveFramesSelectFlag[0] = cinfo->deactivationNumInactiveFramesSelectFlag0;
+    solver.deactivationNumInactiveFramesSelectFlag[1] = cinfo->deactivationNumInactiveFramesSelectFlag1;
+    solver.deactivationIntegrateCounter = cinfo->deactivationIntegrateCounter;
+    *(uint64_t*)&solver.deltaTime = 0;  // deltaTime and invDeltaTime
 
     __m128 v36 = _mm_mul_ps(v22, v22);
     __m128 s1 = _mm_add_ss(_mm_shuffle_ps(v36, v36, 0x55), v36);
@@ -662,79 +392,34 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         v38 = kFallbackGravity;
     }
 
-    world->unk330 = 0x7d7fffee;
-    float c8 = DAT_1419f5578;
-    float v40 = one / (v38 * kFloat_1p192093em7);
-    float v5_f = (v30 * kFloat_2_copy2) * (v30 * kFloat_2_copy2);
-    float v42 = v30 * v30;
-    float v45 = (v30 * kFloat_4) * (v30 * kFloat_4);
-    float v14_f = (v30 * kFloat_8) * (v30 * kFloat_8);
-    float v9_f = v38 * kFloat_0p1;
-
-    world->unk324 = v40;
-    world->unk32C = one - ((v38 * 0.0f) * v40) * (world->invNumSteps * c8);
-    world->unk328 = one / ((v38 * kFloat_1p192093em7) * v9_f);
-    union {
-        float f;
-        int32_t i;
-    } u5, u14;
-    u5.f = v5_f;
-    u14.f = v14_f;
-    world->unk33C = (uint16_t)(u5.i >> 16);
-    world->unk334 = v42;
-    world->unk338 = v45;
-    world->unk33E = (uint16_t)(u14.i >> 16);
-
-    world->unk348 = one - ((v38 * 0.0f) * v40) * (world->invNumSteps * c8);
-    world->unk340 = v40;
-    world->unk344 = one / ((v38 * kFloat_1p192093em7) * v9_f);
-    world->unk34C = 0x7d7fffee;
-    world->unk350 = v42;
-    world->unk354 = v45;
-    world->unk358 = (uint16_t)(u5.i >> 16);
-    world->unk35A = (uint16_t)(u14.i >> 16);
-
-    float v46 = one / (v38 * kFloat_0p01_copy3);
-    world->unk364 = one - ((v38 * DAT_1419f5584) * v46) * (world->invNumSteps * c8);
-    world->unk35C = v46;
-    world->unk360 = one / ((v38 * kFloat_0p01_copy3) * v9_f);
-    world->unk368 = (world->invNumSteps * c8) * DAT_1419f558c;
-    world->unk36C = v42;
-    world->unk370 = v45;
-    world->unk374 = (uint16_t)(u5.i >> 16);
-    world->unk376 = (uint16_t)(u14.i >> 16);
-
-    float v47 = one / (v38 * DAT_1419f557c);
-    world->unk380 = one - ((v38 * kFloat_0p2_copy3) * v47) * (world->invNumSteps * c8);
-    world->unk378 = v47;
-    world->unk37C = one / ((v38 * DAT_1419f557c) * v9_f);
-    world->unk384 = (world->invNumSteps * c8) * kFloat_5_copy2;
-    world->unk388 = v42;
-    world->unk38C = v45;
-    world->unk390 = (uint16_t)(u5.i >> 16);
-    world->unk392 = (uint16_t)(u14.i >> 16);
-
-    float v48 = one / (v38 * kFloat_0p02);
-    world->unk39C = one - ((v38 * kFloat_0p3) * v48) * (world->invNumSteps * c8);
-    world->unk394 = v48;
-    world->unk398 = one / ((v38 * kFloat_0p02) * v9_f);
-    world->unk3A0 = (world->invNumSteps * c8) * str_UUU_2;
-    world->unk3A4 = v42;
-    world->unk3A8 = v45;
-    world->unk3AC = (uint16_t)(u5.i >> 16);
-    world->unk3AE = (uint16_t)(u14.i >> 16);
+    // The thresholds below which a body is slow enough to go to sleep, one set for each deactivator class;
+    // the speeds go with the gravity, the distances are the same for all.
+    const float stepShare = DAT_1419f5578;
+    const float maxSpeed = v38 * kFloat_0p1;
+    const float maxDistSqrd0 = v30 * v30;
+    const float maxDistSqrd1 = (v30 * kFloat_4) * (v30 * kFloat_4);
+    const int16_t maxRotSqrd0 = UpperHalf((v30 * kFloat_2_copy2) * (v30 * kFloat_2_copy2));
+    const int16_t maxRotSqrd1 = UpperHalf((v30 * kFloat_8) * (v30 * kFloat_8));
+    auto setDeactivation = [&](int index, float linearVelocity, float slowVelocity, float relativeSleepVelocity) {
+        hkpSolverInfo__DeactivationInfo& info = solver.deactivationInfo[index];
+        const float linearVelocityInv = one / linearVelocity;
+        info.linearVelocityThresholdInv = linearVelocityInv;
+        info.angularVelocityThresholdInv = one / (linearVelocity * maxSpeed);
+        info.slowObjectVelocityMultiplier = one - (slowVelocity * linearVelocityInv) * (solver.invNumSteps * stepShare);
+        info.relativeSleepVelocityThreshold = relativeSleepVelocity;
+        info.maxDistSqrd[0] = maxDistSqrd0;
+        info.maxDistSqrd[1] = maxDistSqrd1;
+        info.maxRotSqrd[0].value = maxRotSqrd0;
+        info.maxRotSqrd[1].value = maxRotSqrd1;
+    };
+    setDeactivation(0, v38 * kFloat_1p192093em7, v38 * 0.0f, kNoLimit);
+    setDeactivation(1, v38 * kFloat_1p192093em7, v38 * 0.0f, kNoLimit);
+    setDeactivation(2, v38 * kFloat_0p01_copy3, v38 * DAT_1419f5584, (solver.invNumSteps * stepShare) * DAT_1419f558c);
+    setDeactivation(3, v38 * DAT_1419f557c, v38 * kFloat_0p2_copy3, (solver.invNumSteps * stepShare) * kFloat_5_copy2);
+    setDeactivation(4, v38 * kFloat_0p02, v38 * kFloat_0p3, (solver.invNumSteps * stepShare) * str_UUU_2);
+    setDeactivation(5, v38 * kFloat_0p025, v38 * kFloat_0p4, (solver.invNumSteps * stepShare) * kFloat_2p5);
 
     char* v49 = (char*)cinfo->memoryWatchDog;
-    float v50 = one / (v38 * kFloat_0p025);
-    world->unk3B8 = one - ((v38 * kFloat_0p4) * v50) * (world->invNumSteps * c8);
-    world->unk3B0 = v50;
-    world->unk3B4 = one / ((v38 * kFloat_0p025) * v9_f);
-    world->unk3BC = (world->invNumSteps * c8) * kFloat_2p5;
-    world->unk3C0 = v42;
-    world->unk3C4 = v45;
-    world->unk3C8 = (uint16_t)(u5.i >> 16);
-    world->unk3CA = (uint16_t)(u14.i >> 16);
-
     if (v49) {
         hkReferencedObject_AddReference(v49);
     }
@@ -742,16 +427,16 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     if (old78) {
         hkReferencedObject_RemoveReference(old78);
     }
-    uint8_t v52 = cinfo->wantSimulationIslands;
-    uint8_t v53 = cinfo->wantDeactivation;
+    uint8_t v52 = *(uint8_t*)&cinfo->enableSimulationIslands;
+    uint8_t v53 = *(uint8_t*)&cinfo->enableDeactivation;
     *(char**)&self_->memoryWatchDog = v49;
     *(uint8_t*)&self_->wantSimulationIslands = v52;
     *(uint8_t*)&self_->wantDeactivation = v53;
     if (!v52 && v53) {
         *(uint8_t*)&self_->wantDeactivation = 0;
     }
-    *(uint8_t*)&self_->processActionsInSingleThread = cinfo->processActionsInSingleThread;
-    *(uint8_t*)&self_->allowIntegrationOfIslandsWithoutConstraintsInASeparateJob = cinfo->allowSeparateIslandJob;
+    *(uint8_t*)&self_->processActionsInSingleThread = *(uint8_t*)&cinfo->processActionsInSingleThread;
+    *(uint8_t*)&self_->allowIntegrationOfIslandsWithoutConstraintsInASeparateJob = *(uint8_t*)&cinfo->allowIntegrationOfIslandsWithoutConstraintsInASeparateJob;
 
     char* p218 = (char*)hkThreadAlloc(0x218);
     char* pA0 = p218 ? hkpTypedBroadPhaseDispatcher_ctor(p218) : nullptr;
@@ -759,41 +444,41 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
 
     hkpPhantomBroadPhaseListener* pA8 = (hkpPhantomBroadPhaseListener*)hkThreadAlloc(0x18);
     (*(void**)pA8) = vtbl_1419f4f78;
-    ((Struct_140b531c0_pA8*)pA8)->secondVtbl = vtbl_1419f4f98;
+    *(void**)static_cast<hkpBroadPhaseListener*>(pA8) = vtbl_1419f4f98;
     *(uint32_t*)&pA8->memSizeAndFlags = 0x1ffff;
     *(char**)&self_->phantomBroadPhaseListener = (char*)pA8;
 
-    Struct_140b531c0_pB0* pB0 = (Struct_140b531c0_pB0*)hkThreadAlloc(0x20);
-    pB0->memSize = 0x20;
+    hkpEntityEntityBroadPhaseListener* pB0 = (hkpEntityEntityBroadPhaseListener*)hkThreadAlloc(0x20);
+    pB0->memSizeAndFlags = 0x20;
     *(char**)&self_->entityEntityBroadPhaseListener = hkpEntityEntityBroadPhaseListener_ctor((char*)pB0, (char*)world);
 
     hkpBroadPhaseBorderListener* pB8 = (hkpBroadPhaseBorderListener*)hkThreadAlloc(0x18);
     (*(void**)pB8) = vtbl_1419f4fb8;
-    ((Struct_140b531c0_pA8*)pB8)->secondVtbl = vtbl_1419f4fd8;
+    *(void**)static_cast<hkpBroadPhaseListener*>(pB8) = vtbl_1419f4fd8;
     *(uint32_t*)&pB8->memSizeAndFlags = 0x1ffff;
     *(char**)&self_->broadPhaseBorderListener = (char*)pB8;
 
-    Struct_140b531c0_cA8* cA8 = (Struct_140b531c0_cA8*)self_->phantomBroadPhaseListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[1][2] = cA8 ? (char*)&cA8->listenerBase : nullptr;
-    cA8 = (Struct_140b531c0_cA8*)self_->phantomBroadPhaseListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[2][1] = cA8 ? (char*)&cA8->listenerBase : nullptr;
-    cA8 = (Struct_140b531c0_cA8*)self_->phantomBroadPhaseListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[2][2] = cA8 ? (char*)&cA8->listenerBase : nullptr;
-    Struct_140b531c0_cB0* cB0 = (Struct_140b531c0_cB0*)self_->entityEntityBroadPhaseListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[1][1] = cB0 ? (char*)&cB0->listenerBase : nullptr;
-    Struct_140b531c0_cB8* cB8 = (Struct_140b531c0_cB8*)self_->broadPhaseBorderListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[1][3] = cB8 ? (char*)&cB8->listenerBase : nullptr;
-    cB8 = (Struct_140b531c0_cB8*)self_->broadPhaseBorderListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[3][1] = cB8 ? (char*)&cB8->listenerBase : nullptr;
-    cB8 = (Struct_140b531c0_cB8*)self_->broadPhaseBorderListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[2][3] = cB8 ? (char*)&cB8->listenerBase : nullptr;
-    cB8 = (Struct_140b531c0_cB8*)self_->broadPhaseBorderListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[3][2] = cB8 ? (char*)&cB8->listenerBase : nullptr;
-    cB8 = (Struct_140b531c0_cB8*)self_->broadPhaseBorderListener;
-    *(char**)&self_->broadPhaseDispatcher->broadPhaseListeners[3][3] = cB8 ? (char*)&cB8->listenerBase : nullptr;
+    hkpPhantomBroadPhaseListener* cA8 = self_->phantomBroadPhaseListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[1][2] = cA8;
+    cA8 = self_->phantomBroadPhaseListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[2][1] = cA8;
+    cA8 = self_->phantomBroadPhaseListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[2][2] = cA8;
+    hkpEntityEntityBroadPhaseListener* cB0 = self_->entityEntityBroadPhaseListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[1][1] = cB0;
+    hkpBroadPhaseBorderListener* cB8 = self_->broadPhaseBorderListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[1][3] = cB8;
+    cB8 = self_->broadPhaseBorderListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[3][1] = cB8;
+    cB8 = self_->broadPhaseBorderListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[2][3] = cB8;
+    cB8 = self_->broadPhaseBorderListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[3][2] = cB8;
+    cB8 = self_->broadPhaseBorderListener;
+    self_->broadPhaseDispatcher->broadPhaseListeners[3][3] = cB8;
 
-    Struct_140b531c0_p18* p18 = (Struct_140b531c0_p18*)hkThreadAlloc(0x18);
-    p18->memSize = 0x18;
+    hkReferencedObject* p18 = (hkReferencedObject*)hkThreadAlloc(0x18);
+    p18->memSizeAndFlags = 0x18;
     char* defaultContactMgrFactory = hkpSimpleConstraintContactMgr_Factory_ctor((char*)p18, (char*)world);
 
     hkpCollisionDispatcher* p2990 = (hkpCollisionDispatcher*)hkThreadAlloc(0x2990);
@@ -831,55 +516,55 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         *(char**)&self_->convexListFilter = (char*)p10;
     }
 
-    Struct_140b531c0_v96* v96 = (Struct_140b531c0_v96*)hkThreadAlloc(0xa0);
+    hkpProcessCollisionInput* v96 = (hkpProcessCollisionInput*)hkThreadAlloc(0xa0);
     if (v96) {
-        v96->unk0C = 0;
-        v96->unk78 = 0;
+        v96->forceAcceptContactPoints = 0;
+        v96->spareAgentSector = 0;
     } else {
         v96 = nullptr;
     }
     float v97 = cinfo->collisionTolerance;
     int8_t v98 = (int8_t)cinfo->contactPointGeneration;
     *(char**)&self_->collisionInput = (char*)v96;
-    v96->unk08 = 0;
-    v96->collisionDispatcher = self_->collisionDispatcher;
+    v96->weldClosestPoints = 0;
+    v96->dispatcher = self_->collisionDispatcher;
     v96->tolerance = v97;
-    v96->collisionFilter = (void*)self_->collisionFilter;
-    v96->convexListFilter = (void*)self_->convexListFilter;
+    v96->filter = self_->collisionFilter;
+    v96->convexListFilter = self_->convexListFilter;
     self_->contactPointGeneration = v98;
-    v96->skipConfirmedCallbacks = cinfo->skipConfirmedCallbacks;
+    *(uint8_t*)&v96->allowToSkipConfirmedCallbacks = *(uint8_t*)&cinfo->allowToSkipConfirmedCallbacks;
 
-    uint32_t* v101 = (uint32_t*)hkThreadAlloc(0x10);
+    hkpCollisionAgentConfig* v101 = (hkpCollisionAgentConfig*)hkThreadAlloc(0x10);
     if (v101) {
-        v101[0] = 0x3c23d70a;
-        v101[1] = 0x14;
+        v101->iterativeLinearCastEarlyOutDistance = 0.01f;
+        v101->iterativeLinearCastMaxIterations = 20;
     }
     __m128 v103 = _mm_sub_ps(v13, v12);
     v96->config = v101;
-    *(float*)v101 = cinfo->unkAC;
-    *(uint32_t*)&((Struct_140b531c0_unk90*)v96->config)->unk04 = cinfo->unkB0;
-    v96->enableDeprecatedWelding = cinfo->enableDeprecatedWelding;
-    v96->unk28 = 0;
-    v96->collisionQualityInfo = (char*)((Struct_140b531c0_unk00*)v96->collisionDispatcher)->collisionQualityInfo;
-    v96->unk60 = 0;
-    v96->unk68 = 0;
+    v101->iterativeLinearCastEarlyOutDistance = cinfo->iterativeLinearCastEarlyOutDistance;
+    v96->config->iterativeLinearCastMaxIterations = cinfo->iterativeLinearCastMaxIterations;
+    *(uint8_t*)&v96->enableDeprecatedWelding = *(uint8_t*)&cinfo->enableDeprecatedWelding;
+    v96->createPredictiveAgents = 0;
+    v96->collisionQualityInfo = &v96->dispatcher->collisionQualityInfo[1];
+    *(uint64_t*)&v96->stepInfo.startTime = 0;  // startTime and endTime
+    *(uint64_t*)&v96->stepInfo.deltaTime = 0;  // deltaTime and invDeltaTime
 
     __m128 v105 = _mm_shuffle_ps(v103, _mm_unpackhi_ps(v103, kVec4_1_copy3), 0xc4);
     __m128 v106 = _mm_rcp_ps(v105);
     __m128 v107 = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(v106, v106), _mm_mul_ps(_mm_mul_ps(v106, v105), v106)), DAT_1419f55a0);
-    *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitScale = v107;
+    *(__m128*)&v96->aabb32Info.bitScale = v107;
     __m128 v108 = _mm_xor_ps(v12, kMask_AllS);
-    *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitOffsetLow = v108;
-    *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitOffsetHigh = _mm_add_ps(_mm_mul_ps(DAT_1419f5590, v103), v108);
+    *(__m128*)&v96->aabb32Info.bitOffsetLow = v108;
+    *(__m128*)&v96->aabb32Info.bitOffsetHigh = _mm_add_ps(_mm_mul_ps(DAT_1419f5590, v103), v108);
     __m128 zero = _mm_setzero_ps();
-    *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitScale = _mm_shuffle_ps(v107, _mm_unpackhi_ps(v107, zero), 0xc4);
-    __m128 m30 = *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitOffsetLow;
-    *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitOffsetLow = _mm_shuffle_ps(m30, _mm_unpackhi_ps(m30, zero), 0xc4);
-    __m128 m40 = *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitOffsetHigh;
-    *(__m128*)((Struct_140b531c0_v96_2*)v96)->bitOffsetHigh = _mm_shuffle_ps(m40, _mm_unpackhi_ps(m40, zero), 0xc4);
+    *(__m128*)&v96->aabb32Info.bitScale = _mm_shuffle_ps(v107, _mm_unpackhi_ps(v107, zero), 0xc4);
+    __m128 m30 = *(__m128*)&v96->aabb32Info.bitOffsetLow;
+    *(__m128*)&v96->aabb32Info.bitOffsetLow = _mm_shuffle_ps(m30, _mm_unpackhi_ps(m30, zero), 0xc4);
+    __m128 m40 = *(__m128*)&v96->aabb32Info.bitOffsetHigh;
+    *(__m128*)&v96->aabb32Info.bitOffsetHigh = _mm_shuffle_ps(m40, _mm_unpackhi_ps(m40, zero), 0xc4);
 
     hkpBroadPhase* bp88 = (hkpBroadPhase*)self_->broadPhase;
-    bp88->set32BitOffsetAndScale((void*)((Struct_140b531c0_v96_2*)v96)->bitOffsetLow, (void*)((Struct_140b531c0_v96_2*)v96)->bitOffsetHigh, (void*)((Struct_140b531c0_v96_2*)v96)->bitScale);
+    bp88->set32BitOffsetAndScale(&v96->aabb32Info.bitOffsetLow, &v96->aabb32Info.bitOffsetHigh, &v96->aabb32Info.bitScale);
     hkWorld_setupContactMgrFactories(world, self_->collisionDispatcher);
 
     int8_t v109 = (int8_t)cinfo->simulationType;
@@ -887,7 +572,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         v109 = 3;
     }
     self_->minDesiredIslandSize = 0;
-    world->simulationType = v109;
+    self_->simulationType = v109;
     switch (v109) {
     case 1:
         *(void**)&self_->simulation = DAT_143265228(world);
@@ -913,7 +598,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     *(void**)&self_->islandDirtyListCriticalSection = cs3;
     self_->simulation->frameMarkerPsiSnap = cinfo->frameMarkerPsiSnap;
 
-    __m128 g2 = _mm_mul_ps(*(__m128*)&world->gravity, *(__m128*)&world->gravity);
+    __m128 g2 = _mm_mul_ps(*(__m128*)&self_->gravity, *(__m128*)&self_->gravity);
     __m128 gs1 = _mm_add_ss(_mm_shuffle_ps(g2, g2, 0x55), g2);
     __m128 gs2 = _mm_add_ss(_mm_shuffle_ps(g2, g2, 0xaa), gs1);
     float v121 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_shuffle_ps(gs2, gs2, 0)));
@@ -921,42 +606,39 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         v121 = kFallbackGravity;
     }
 
-    struct RegConfig {
-        float f0, f1, f2, f3, f4, f5, f6, f7;
-        uint32_t u8, u9;
-        bool b0, b1, b2;
-        uint8_t b3;
-    } regCfg;
+    CollisionQualitySetup qualitySetup;
 
-    float v203 = cinfo->toisTillSimplifiedToi;
-    float v204 = cinfo->toisTillPenetrationToi;
-    float v205 = cinfo->toisTillPenetrationHigher;
-    float v206 = cinfo->toisTillPenetrationForced;
+    float v203 = cinfo->numToisTillAllowedPenetrationSimplifiedToi;
+    float v204 = cinfo->numToisTillAllowedPenetrationToi;
+    float v205 = cinfo->numToisTillAllowedPenetrationToiHigher;
+    float v206 = cinfo->numToisTillAllowedPenetrationToiForced;
     hkpProcessCollisionInput* v126 = self_->collisionInput;
-    float v174 = cinfo->unk70;
-    __int64 v128 = *(__int64*)&self_->collisionDispatcher;
+    float v174 = cinfo->expectedMinPsiDeltaTime;
+    hkpCollisionDispatcher* v128 = self_->collisionDispatcher;
 
-    regCfg.f0 = v121;
+    qualitySetup.gravityLength = v121;
     self_->numToisTillAllowedPenetrationSimplifiedToi = v203;
     self_->numToisTillAllowedPenetrationToi = v204;
     self_->numToisTillAllowedPenetrationToiHigher = v205;
     self_->numToisTillAllowedPenetrationToiForced = v206;
-    regCfg.f1 = v126->tolerance;
-    regCfg.b0 = v109 >= 2;
-    regCfg.b1 = v98 == 2;
-    regCfg.f2 = v174;
-    regCfg.f3 = cinfo->unk68;
-    regCfg.f4 = v203;
-    regCfg.b2 = v98 >= 1;
-    regCfg.f5 = v204;
-    regCfg.f6 = v205;
-    regCfg.f7 = v206;
-    regCfg.u8 = 0x30001;
-    regCfg.u9 = 0x50004;
-    regCfg.b3 = v29;
-    hkpWorld_InitCollisionInputFromCinfo(v128, (__int64)&regCfg);
+    qualitySetup.collisionTolerance = v126->tolerance;
+    qualitySetup.enableContinuous = v109 >= 2;
+    qualitySetup.rejectManyContactPoints = v98 == 2;
+    qualitySetup.expectedMinPsiDeltaTime = v174;
+    qualitySetup.expectedMaxLinearVelocity = cinfo->expectedMaxLinearVelocity;
+    qualitySetup.numToisTillAllowedPenetrationSimplifiedToi = v203;
+    qualitySetup.rejectDubiousContactPoints = v98 >= 1;
+    qualitySetup.numToisTillAllowedPenetrationToi = v204;
+    qualitySetup.numToisTillAllowedPenetrationToiHigher = v205;
+    qualitySetup.numToisTillAllowedPenetrationToiForced = v206;
+    qualitySetup.priorityPsi = 1;
+    qualitySetup.priorityToi = 3;
+    qualitySetup.priorityToiHigher = 4;
+    qualitySetup.priorityToiForced = 5;
+    qualitySetup.enableToiWeldRejection = v29;
+    hkpWorld_InitCollisionInputFromCinfo(v128, &qualitySetup);
 
-    *(char**)&self_->collisionInput->collisionQualityInfo = (char*)&self_->collisionDispatcher->collisionQualityInfo[1].keepContact;
+    self_->collisionInput->collisionQualityInfo = &self_->collisionDispatcher->collisionQualityInfo[1];
 
     hkpSimulationIsland* pB8_1 = (hkpSimulationIsland*)hkThreadAlloc(0xb8);
     pB8_1->memSizeAndFlags = 0xb8;
@@ -971,7 +653,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         pB8_2->memSizeAndFlags = 0xb8;
         hkpSimulationIsland* v135 = hkpSimulationIsland_ctor(pB8_2, (char*)world);
         if ((*(clib::hkArray*)&self_->activeSimulationIslands).size == ((*(clib::hkArray*)&self_->activeSimulationIslands).capacityAndFlags & 0x3fffffff)) {
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&world->activeSimulationIslands, 8);
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self_->activeSimulationIslands, 8);
         }
         ((char**)((*(clib::hkArray*)&self_->activeSimulationIslands).data))[((*(clib::hkArray*)&self_->activeSimulationIslands).size)++] = (char*)v135;
         v135->storageIndex = 0;
@@ -988,23 +670,24 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
     self_->addEntity((long long*)v138, 1);
     hkReferencedObject_RemoveReference((RefObj*)self_->fixedRigidBody);
 
-    int8_t v139 = (int8_t)cinfo->borderBehaviour;
-    world->dynamicsInfo = 0;
-    world->unk2B4 = 0x3c888889;
-    world->unk2B8 = 0x3c888889;
-    world->unk2BC = 0x426fffff;
-    *(char**)&self_->collisionInput->dynamicsInfo = (char*)&world->dynamicsInfo;
+    int8_t v139 = (int8_t)cinfo->broadPhaseBorderBehaviour;
+    // The first step: 1 / 60 s.
+    self_->dynamicsStepInfo.stepInfo.startTime = 0.0f;
+    self_->dynamicsStepInfo.stepInfo.endTime = 0.016666668f;
+    self_->dynamicsStepInfo.stepInfo.deltaTime = 0.016666668f;
+    self_->dynamicsStepInfo.stepInfo.invDeltaTime = 59.999996f;
+    *(char**)&self_->collisionInput->dynamicsInfo = (char*)&self_->dynamicsStepInfo;
     if (v139 == 3) {
         *(uint64_t*)&self_->broadPhaseBorder = 0;
     } else {
         hkpBroadPhaseBorder* p78 = (hkpBroadPhaseBorder*)hkThreadAlloc(0x78);
-        uint8_t v142 = cinfo->borderOption;
+        uint8_t v142 = *(uint8_t*)&cinfo->mtPostponeAndSortBroadPhaseBorderCallbacks;
         p78->memSizeAndFlags = 0x78;
         *(char**)&self_->broadPhaseBorder = hkpBroadPhaseBorder_ctor(p78, (char*)world, (int)v139, (unsigned int)v142);
     }
 
-    Struct_140b531c0_p18_2* p18_2 = (Struct_140b531c0_p18_2*)hkThreadAlloc(0x18);
-    p18_2->memSize = 0x18;
+    hkReferencedObject* p18_2 = (hkReferencedObject*)hkThreadAlloc(0x18);
+    p18_2->memSizeAndFlags = 0x18;
     char* v145 = hkpDefaultWorldMaintenanceMgr_ctor((char*)p18_2);
     *(char**)&self_->maintenanceMgr = v145;
     (*(void (**)(char*, char*))(*(char**)v145 + 0x18))(v145, (char*)world);
@@ -1015,16 +698,16 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
 
     if (cinfo->useKdTree && DAT_143265338) {
         *(void**)&self_->kdTreeManager = DAT_143265338(world, 0);
-        *(uint8_t*)&self_->autoUpdateTree = cinfo->autoUpdateTree;
-    } else if (cinfo->useSecondKdTree && DAT_143265330) {
-        *(void**)&self_->kdTreeManager = DAT_143265330(world, (int)(int8_t)cinfo->kdTreeParameter, 0.0f);
-        *(uint8_t*)&self_->autoUpdateTree = cinfo->autoUpdateTree;
+        *(uint8_t*)&self_->autoUpdateTree = *(uint8_t*)&cinfo->autoUpdateKdTree;
+    } else if (cinfo->useMultipleTree && DAT_143265330) {
+        *(void**)&self_->kdTreeManager = DAT_143265330(world, (int)(int8_t)cinfo->treeUpdateType, 0.0f);
+        *(uint8_t*)&self_->autoUpdateTree = *(uint8_t*)&cinfo->autoUpdateKdTree;
     } else {
         *(uint64_t*)&self_->kdTreeManager = 0;
     }
 
     if (v109 != 3) {
-        hkMultiThreadCheck_disableChecks((char*)&world->multiThreadCheck);
+        hkMultiThreadCheck_disableChecks((char*)&self_->multiThreadCheck);
     }
 
     Struct_140b531c0* v149 = (Struct_140b531c0*)hkThreadAlloc(0x170);

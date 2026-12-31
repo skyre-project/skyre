@@ -1,97 +1,101 @@
 // name: GFxShapeWithStyles::GFxShapeWithStyles  // src: COMMUNITY (CrashLogger; the code agrees: constructed object is passed to GFxShapeWithStyles_SetToImage)
-// sub_140e249e0: constructor for an 0xD0-byte object (vtable 0x141a3e7f0, base 0x141a3e628)
+// Constructor of an empty shape that has fill and line styles; pageSize is that of the memory blocks for its paths.
+#include <stddef.h>
 #include <stdint.h>
-#include <intrin.h>
+#include <new>
+
+struct GFxMeshCache;
+struct GFxCachedMeshSetBag;
+struct GFxMeshSet;
+
+extern "C" const char vtbl_141a3e628[];  // GFxShapeNoStyles
+extern "C" const char vtbl_141a3e7f0[];  // GFxShapeWithStyles
 
 namespace {
-// Struct_140e249e0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e249e0_self_2 {
-    unsigned char _pad_0[0xBC];
-    unsigned char unkBC[0x8];           // BC  src: SHAPE (embedded object: address only)
-    unsigned char unkC4[0x4];           // C4  src: SHAPE (embedded object: address only)
+struct Rect {  // GRectF
+    float left, top, right, bottom;
+    __forceinline Rect() : left(0), top(0), right(0), bottom(0) {}
+    __forceinline Rect(float l, float t, float r, float b) : left(l), top(t), right(r), bottom(b) {}
+    __forceinline Rect& operator=(const Rect& other) {
+        left = other.left;
+        top = other.top;
+        right = other.right;
+        bottom = other.bottom;
+        return *this;
+    }
 };
-static_assert(sizeof(Struct_140e249e0_self_2) == 0xC8, "Struct_140e249e0_self_2 layout");
-}
 
-namespace {
-// Struct_140e249e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e249e0_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
-    unsigned char _pad_1C[0x4];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned short unk38;               // 38
-    unsigned char _pad_3A[0x6];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned short unk50;               // 50
-    unsigned short bitFlags;               // 52  src: GUESS (low)
-    unsigned char _pad_54[0x4];
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned short unk68;               // 68
-    unsigned char _pad_6A[0x6];
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
-    unsigned int unk80;                 // 80
-    unsigned char _pad_84[0x4];
-    unsigned long long unk88;           // 88
-    unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
-    unsigned long long unkA0;           // A0
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    unsigned long long unkB8;           // B8
-    unsigned long long unkC0;           // C0
-    unsigned int unkC8;                 // C8
-    unsigned char _pad_CC[0x4];
+struct PathAllocator {  // GFxPathAllocator
+    void* firstPage;           // 00  src: SCALEFORM_SDK (GFxPathAllocator::pFirstPage)
+    void* lastPage;            // 08  src: SCALEFORM_SDK (GFxPathAllocator::pLastPage)
+    uint16_t freeBytes;        // 10  src: SCALEFORM_SDK (GFxPathAllocator::FreeBytes)
+    uint16_t defaultPageSize;  // 12  src: SCALEFORM_SDK (GFxPathAllocator::DefaultPageSize)
+    enum { kDefaultPageSize = 8192 - 0x10 };
+    __forceinline PathAllocator(uint16_t pageSize = kDefaultPageSize) : firstPage(nullptr), lastPage(nullptr), freeBytes(0), defaultPageSize(pageSize) {}
 };
-static_assert(sizeof(Struct_140e249e0_self) == 0xD0, "Struct_140e249e0_self layout");
-}
 
-extern "C" char vtbl_141a3e628[];
-extern "C" char vtbl_141a3e7f0[];
+struct PathsInfo {  // GFxPathData::PathsInfo
+    void* paths;               // 00  src: SCALEFORM_SDK (GFxPathData::PathsInfo::pPaths)
+    unsigned pathCount;        // 08  src: SCALEFORM_SDK (GFxPathData::PathsInfo::PathsCount)
+    unsigned shapeCount;       // 0C  src: SCALEFORM_SDK (GFxPathData::PathsInfo::ShapesCount)
+    uint16_t pathsPageOffset;  // 10  src: SCALEFORM_SDK (GFxPathData::PathsInfo::PathsPageOffset)
+    __forceinline PathsInfo() : paths(nullptr), pathCount(0), shapeCount(0), pathsPageOffset(0) {}
+};
 
-extern "C" void* sub_140e249e0(Struct_140e249e0_self* self, uint16_t bitFlags /* src: GUESS (medium) */) {
-    self->vtbl = vtbl_141a3e628;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 1;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    _ReadWriteBarrier();
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    self->bitFlags = bitFlags;
-    self->unk58 = 0;
-    self->unk60 = 0;
-    self->unk68 = 0;
-    _ReadWriteBarrier();
-    self->vtbl = vtbl_141a3e7f0;
-    self->unk70 = 0;
-    self->unk78 = 0;
-    self->unk80 = 0x1FF00000u;
-    self->unk88 = 0;
-    self->unk90 = 0;
-    self->unk98 = 0;
-    self->unkA0 = 0;
-    self->unkA8 = 0;
-    self->unkB0 = 0;
-    *(uint64_t*)((Struct_140e249e0_self_2*)self)->unkBC = 0;
-    *(uint64_t*)((Struct_140e249e0_self_2*)self)->unkC4 = 0;
-    _ReadWriteBarrier();
-    *(uint8_t*)&self->unk38 |= 0xC0u;
-    self->unkB8 = 0x42C80000ull;
-    self->unkC0 = 0;
-    self->unkC8 = 0;
-    return self;
+struct StyleArray {  // GArray of fill or line styles
+    void* data;                // 00  src: SCALEFORM_SDK (GArrayDataBase::Data)
+    size_t size;               // 08  src: SCALEFORM_SDK (GArrayDataBase::Size)
+    size_t capacity;           // 10  src: SCALEFORM_SDK (GArrayDataBase::Policy)
+    __forceinline StyleArray() : data(nullptr), size(0), capacity(0) {}
+};
+
+enum ShapeFlags : uint8_t {  // src: SCALEFORM_SDK (GFxShapeBase::Flags_*)
+    kStylesSupport = 0x40,
+    kS9GSupport = 0x80,
+};
+
+struct ShapeBase {  // GFxShapeBase
+    const void* vtbl;                    // 00
+    Rect bound;                          // 08  src: SCALEFORM_SDK (GFxShapeBase::Bound)
+    volatile int refCount;               // 18  src: SCALEFORM_SDK (GFxShapeBase::RefCount)
+    GFxMeshCache* meshCache;             // 20  src: SCALEFORM_SDK (GFxShapeBase::pMeshCache)
+    GFxCachedMeshSetBag* meshSetBag;     // 28  src: SCALEFORM_SDK (GFxShapeBase::pMeshSetBag)
+    GFxMeshSet* preTessMesh;             // 30  src: SCALEFORM_SDK (GFxShapeBase::pPreTessMesh)
+    uint8_t flags;                       // 38  src: SCALEFORM_SDK (GFxShapeBase::Flags)
+    uint8_t hintedGlyphSize;             // 39  src: SCALEFORM_SDK (GFxShapeBase::HintedGlyphSize)
+    __forceinline ShapeBase() : vtbl(vtbl_141a3e628), refCount(1), meshCache(nullptr), meshSetBag(nullptr), preTessMesh(nullptr) {
+        bound = Rect(0, 0, 0, 0);
+        flags = 0;
+        hintedGlyphSize = 0;
+    }
+};
+
+struct ShapeNoStyles : ShapeBase {  // GFxShapeNoStyles
+    PathAllocator pathAllocator;         // 40  src: SCALEFORM_SDK (GFxShapeNoStyles::PathAllocator)
+    PathsInfo paths;                     // 58  src: SCALEFORM_SDK (GFxShapeNoStyles::Paths)
+    __forceinline explicit ShapeNoStyles(uint16_t pageSize) : pathAllocator(pageSize) {}
+};
+
+struct ShapeWithStylesBase : ShapeNoStyles {  // sets the virtual functions before the members of ShapeWithStyles are made
+    __forceinline explicit ShapeWithStylesBase(uint16_t pageSize) : ShapeNoStyles(pageSize) { vtbl = vtbl_141a3e7f0; }
+};
+struct ShapeWithStyles : ShapeWithStylesBase {  // GFxShapeWithStyles
+    PathAllocator ownPathAllocator;      // 70  src: SCALEFORM_SDK (GFxShapeWithStyles::PathAllocator)  not used
+    StyleArray fillStyles;               // 88  src: SCALEFORM_SDK (GFxShapeWithStyles::FillStyles)
+    StyleArray lineStyles;               // A0  src: SCALEFORM_SDK (GFxShapeWithStyles::LineStyles)
+    float maxStrokeExtent;               // B8  src: SCALEFORM_SDK (GFxShapeWithStyles::MaxStrokeExtent)
+    Rect rectBound;                      // BC  src: SCALEFORM_SDK (GFxShapeWithStyles::RectBound)
+    __forceinline explicit ShapeWithStyles(uint16_t pageSize) : ShapeWithStylesBase(pageSize) {
+        flags |= kStylesSupport | kS9GSupport;
+        maxStrokeExtent = 100.0f;
+        rectBound = Rect(0, 0, 0, 0);
+    }
+};
+static_assert(offsetof(ShapeWithStyles, pathAllocator) == 0x40 && offsetof(ShapeWithStyles, ownPathAllocator) == 0x70, "ShapeWithStyles layout");
+static_assert(offsetof(ShapeWithStyles, maxStrokeExtent) == 0xB8 && sizeof(ShapeWithStyles) == 0xD0, "ShapeWithStyles layout");
+}  // namespace
+
+extern "C" ShapeWithStyles* sub_140e249e0(void* memory, uint16_t pageSize) {
+    __assume(memory != nullptr);
+    return new (memory) ShapeWithStyles(pageSize);
 }

@@ -54,7 +54,8 @@ struct BSGraphics__State {
     NiSourceTexture* defaultTextureDitherNoiseMap; // B0  NiPointer<NiSourceTexture>
     clib::BSTArray<void*> cameraDataCache;    // B8  BSTArray<void*>
     uint32_t unk0C0;                          // D0  std::uint32_t
-    unsigned char _pad_D4[0x40];
+    float jitterX[8];                         // D4  // src: GUESS (confidence: medium) (Halton sequence of base 2, members 1 to 8)
+    float jitterY[8];                         // F4  // src: GUESS (confidence: medium) (Halton sequence of base 3, members 1 to 8)
     float dynamicResolutionWidthRatio;        // 114
     float dynamicResolutionHeightRatio;       // 118
     float dynamicResolutionPreviousWidthRatio; // 11C
@@ -113,6 +114,8 @@ static_assert(offsetof(BSGraphics__State, defaultTextureNormalMap) == 0xA8, "BSG
 static_assert(offsetof(BSGraphics__State, defaultTextureDitherNoiseMap) == 0xB0, "BSGraphics__State layout");
 static_assert(offsetof(BSGraphics__State, cameraDataCache) == 0xB8, "BSGraphics__State layout");
 static_assert(offsetof(BSGraphics__State, unk0C0) == 0xD0, "BSGraphics__State layout");
+static_assert(offsetof(BSGraphics__State, jitterX) == 0xD4, "BSGraphics__State layout");
+static_assert(offsetof(BSGraphics__State, jitterY) == 0xF4, "BSGraphics__State layout");
 static_assert(offsetof(BSGraphics__State, dynamicResolutionWidthRatio) == 0x114, "BSGraphics__State layout");
 static_assert(offsetof(BSGraphics__State, dynamicResolutionHeightRatio) == 0x118, "BSGraphics__State layout");
 static_assert(offsetof(BSGraphics__State, dynamicResolutionPreviousWidthRatio) == 0x11C, "BSGraphics__State layout");
