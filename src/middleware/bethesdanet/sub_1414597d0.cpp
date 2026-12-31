@@ -21,7 +21,5 @@ extern "C" void* sub_1414597d0(const void* value, void* result) {
         writer.levels.last = writer.levels.first;
     writer.levels.size = 0;
     writer.levels.FreeBlock();
-    if (writer.text.first)
-        bnet::Free(writer.text.first);
     return result;
 }

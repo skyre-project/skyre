@@ -15,7 +15,8 @@ struct EntitlementOptions {
 static_assert(offsetof(EntitlementOptions, franchise) == 0x10, "EntitlementOptions layout");
 }
 
-extern "C" bnet::FixedString<0x20>* FixedString_FixedString_Format_9deb0(bnet::FixedString<0x20>* self, const char* format, ...);  // 14139deb0: makes the text
+static_assert(sizeof(bnet::FixedString<0x20>) == 0x40, "bnet::FixedString<0x20>");
+extern "C" bnet::FixedString<0x20> FixedString_FixedString_Format_9deb0(const char* format, ...);  // 14139deb0: makes the text
 extern "C" void bnet_Url_AppendParameter(bnet::Url* self, const char* name, const char* value);  // 1413e5fe0: adds a parameter
 extern "C" void bnet_Entitlements_Url_AppendMappingOptions(bnet::Url* self, const EntitlementOptions* options);  // 14143b7f0: adds the other options
 
@@ -23,8 +24,7 @@ namespace {
 __forceinline void AddNumber(bnet::Url* url, const char* name, const OptionalNumber& number) {
     if (!number.hasValue)
         return;
-    bnet::LocalFixedString<0x20> text;
-    bnet_Url_AppendParameter(url, name, FixedString_FixedString_Format_9deb0(&text, "%lli", number.value)->Get());
+    bnet_Url_AppendParameter(url, name, FixedString_FixedString_Format_9deb0("%lli", number.value).Get());
 }
 }
 

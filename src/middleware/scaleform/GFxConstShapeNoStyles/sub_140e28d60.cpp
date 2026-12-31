@@ -4,16 +4,8 @@
 // from movies are tessellated (every Scaleform menu with vector art).
 #include <stddef.h>
 #include "types/GFxConstShapeNoStyles.h"
-#include "types/GFxShapeNoStyles.h"
 
 namespace {
-// ConstShapePaths: GFxConstShapeNoStyles' packed SWF path data (pPaths) after the GFxShapeBase part; src: SHAPE (name SCALEFORM_SDK)
-struct ConstShapePaths {
-    unsigned char shapeBase[0x40];      // 00  GFxShapeBase
-    const unsigned char* pPaths;        // 40
-};
-static_assert(offsetof(GFxShapeNoStyles, PathAllocator) == offsetof(ConstShapePaths, pPaths), "ConstShapePaths layout");
-
 // The packed data starts with a header byte: bits 3-4 = byte size - 1 of the data length that follows it, bits 5-6 =
 // byte size - 1 of the shape and path counts stored at the end of the data.
 unsigned int LengthFieldSize(unsigned char header) { return ((header >> 3) & 3) + 1; }
@@ -32,7 +24,7 @@ unsigned int ReadPackedUInt(const unsigned char* bytes, unsigned int size) {
 }  // namespace
 
 extern "C" void sub_140e28d60(const GFxConstShapeNoStyles* self, unsigned int* shapeCount, unsigned int* pathCount) {
-    const unsigned char* data = reinterpret_cast<const ConstShapePaths*>(self)->pPaths;
+    const unsigned char* data = self->pPaths;
     unsigned int countSize = CountFieldSize(data[0]);
     unsigned int length = ReadPackedUInt(data + 1, LengthFieldSize(data[0]));
     const unsigned char* counts = data + ((unsigned long long)length - (unsigned long long)(countSize * 2));

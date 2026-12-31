@@ -6,7 +6,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" char DAT_141af2038[];
 
-extern "C" void sub_1413788b0(Struct_141328320* self) {
+extern "C" void sub_1413788b0(Struct_141328320* self) noexcept {
     try {
         self->unk00 = bnet_HttpRequest_void_t_vftable;
         void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);

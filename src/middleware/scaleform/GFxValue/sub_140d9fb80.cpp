@@ -67,7 +67,7 @@ extern "C" long long sub_140d9fb80(GASFnCall* fnCall) {
                 *(unsigned int*)&resultValue->payload = rgb;
                 return GRefCountNTSImpl_Release((char*)unk08);
             } else {
-                if ((unk68->refCount)-- == 1)
+                if (--unk68->refCount == 0)
                     result = (char*)(((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, unk68));
                 colorObject->targetProxy = 0;
             }

@@ -45,7 +45,8 @@ extern "C" void JsonWriter_EndObject(bnet::JsonWriter* json);  // 1413010b0: }
 extern "C" void bnet_Telemetry_WriteCommonFields(const bnet::EventSource* source, bnet::JsonWriter* json);  // 141328900: what every event has
 extern "C" void JsonWriter_BeginMember(bnet::JsonWriter* json);  // 1413006c0: the comma before a member
 extern "C" void JsonWriter_WriteKey(bnet::JsonWriter* json, const char* name);  // 1413005b0: the name of a member
-extern "C" const bnet::JsonText* JsonText_FromString(bnet::JsonText* result, const char* text);  // 141300150: makes a value of a text
+static_assert(sizeof(bnet::JsonText) == 0x720, "bnet::JsonText layout");
+extern "C" bnet::JsonText JsonText_FromString(const char* text);  // 141300150: makes a value of a text
 extern "C" void FixedString_Append_8b8d0(bnet::FixedString<0x1000>* self, const char* text);  // 14128b8d0: adds a text
 extern "C" const char* bnet_TextOrEmpty(const bnet::Identifier* identifier);  // 14128efa0: its text
 extern "C" void* bnet_UgcModsStatsRequest_ctor(void* memory, msvc::SharedPointer* session, const bnet::EventBody* body, bnet::OwnedPointer* callback);  // 1413d7540: the request
@@ -56,9 +57,7 @@ namespace bnet {
 __forceinline void WriteMember(JsonWriter* json, const char* name, const char* text) {
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, name);
-    JsonText buffer;  // the function below constructs it
-    FixedString_Append_8b8d0(&json->text, JsonText_FromString(&buffer, text)->Get());
-    FreeText(&buffer);
+    FixedString_Append_8b8d0(&json->text, JsonText_FromString(text).Get());
 }
 
 __forceinline user_request::Operation* SendCollectionEvent(user_request::Operation* result, unsigned long long user, const CollectionEvent* event,

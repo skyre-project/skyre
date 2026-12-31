@@ -1,3 +1,4 @@
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -7,17 +8,10 @@ struct Opaque_140e482b0_self;
 
 // sub_140e482b0: base teardown on self, then flag-selected virtual release (bit 4) or free(self,0x10); returns self.
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e482b0(Opaque_140e482b0_self* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (high) */) {
+extern "C" void* sub_140e482b0(Opaque_140e482b0_self* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) {
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;  // src: GUESS (low)
-        }
-        crt_global_delete(self, 0x10);
-    }
-    return self;  // src: GUESS (low)
+    gfx::FinishDelete(self, flags, 0x10);
+    return self;
 }

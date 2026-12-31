@@ -10,6 +10,7 @@
 #include "skd.h"
 #include "types/_hk.h"
 
+struct GFxLoadProcess;
 struct GFxSetBackgroundColor;
 
 struct GFxSetBackgroundColor_vtbl {
@@ -27,7 +28,7 @@ struct GFxSetBackgroundColor {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Read(char* self /* src: GUESS (medium) */); // sub_140d4f910
+    SKD_METHOD void Read(GFxLoadProcess* process /* src: GUESS (medium) */); // sub_140d4f910
 };
 
 static_assert(sizeof(GFxSetBackgroundColor) == 0x10, "GFxSetBackgroundColor layout");

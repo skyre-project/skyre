@@ -17,7 +17,7 @@ extern "C" void FixedString_WarnUnless_08420(String* string, bool condition, con
 extern "C" int crt_memcpy_s_094e0(void* to, size_t room, const void* from, size_t size);  // 1413094e0: memcpy_s
 
 static __forceinline size_t HeapRoom(const String* string) {
-    return string->end - string->first;
+    return string->heap.endOfBlock - string->heap.first;
 }
 
 // Moves the text to the heap part if it is not there yet, then adds the new piece.
@@ -27,11 +27,11 @@ static __forceinline void AppendOnHeap(String* string, const char* text, size_t 
     size_t newLength = oldLength + length;
     FixedString_resize_68070(string, newLength + 1);
     if (wasInline) {
-        crt_memcpy_s_094e0(string->first, HeapRoom(string), string->text, oldLength);
+        crt_memcpy_s_094e0(string->heap.first, HeapRoom(string), string->text, oldLength);
         string->text[0] = 0;
     }
-    crt_memcpy_s_094e0(string->first + oldLength, HeapRoom(string) - oldLength, text, length);
-    string->first[newLength] = 0;
+    crt_memcpy_s_094e0(string->heap.first + oldLength, HeapRoom(string) - oldLength, text, length);
+    string->heap.first[newLength] = 0;
     string->length = newLength;
 }
 
@@ -49,7 +49,7 @@ static __forceinline void AppendInline(String* string, const char* text, size_t 
 extern "C" String* sub_1413080c0(String* string, const char* text) {
     string->length = 0;
     string->text[0] = 0;
-    string->last = string->first;
+    string->heap.last = string->heap.first;
     if (!text) {
         bnet::LogMemory(kWarning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                         "Appending FixedString with nullptr");

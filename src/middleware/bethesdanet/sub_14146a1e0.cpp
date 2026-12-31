@@ -123,7 +123,7 @@ using AcceptKey = bnet::FixedString<0x200>;  // room: src: GUESS (confidence: lo
 }  // namespace
 
 extern "C" void bnet_WebSocketJob_Fail(WebSocketJob* self, unsigned long long error, const Message* message);  // 14146a160: Operation::Fail
-extern "C" Message* FixedString_ctor_90280(Message* self, const char* text);  // 141390280: FixedString::FixedString
+extern "C" Message FixedString_ctor_90280(const char* text);  // 141390280: FixedString::FixedString
 extern "C" void std_vector_dtor_1d820(Message* self);  // 14141d820: FixedString::~FixedString
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
 extern "C" void FixedString_512_Append(Message* self, const char* text, size_t length);  // 1413049c0: FixedString::Append
@@ -137,7 +137,7 @@ extern "C" Response* HttpResponse_ParseHead(Response* self, const Span* text);  
 extern "C" void bnet_HandshakeBuffers_dtor(Response* self);  // 141461fe0: ~Response
 extern "C" int crt_strnicmp(const char* a, const char* b, size_t length);  // 14128eb30: strnicmp
 extern "C" int bnet_MemCompare(const char* a, const char* b, size_t length);  // 14128ec60: memcmp
-extern "C" AcceptKey* bnet_WebSocket_MakeAcceptKey(AcceptKey* result, const char* key);  // 141465410: src: GUESS (confidence: high) (base64(SHA-1(key + the RFC 6455 GUID)))
+extern "C" AcceptKey bnet_WebSocket_MakeAcceptKey(const char* key);  // 141465410: src: GUESS (confidence: high) (base64(SHA-1(key + the RFC 6455 GUID)))
 extern "C" void std_vector_dtor_07df0(bnet::Vector<char>* self);  // 141407df0: std::vector::~vector
 extern "C" void bnet_Log_BDK_Network_f8170(int level, const char* text, ...);  // 1412f8170: log, HTTP channel
 extern "C" void bnet_ReportLog_bdk_network_f81e0(int level, const char* text, ...);  // 1412f81e0: report, the same channel
@@ -204,14 +204,13 @@ __forceinline void FailWith(WebSocketJob* self, const ReadResult* result, const 
     Message message;
     MakeMessage(&message, text);
     Fail(self, result, kHandshakeFailed, &message);
-    bnet::FreeText(&message);
 }
 
 // Retail reads the buffer again for each sink.
 __forceinline void LogReceived(WebSocketJob* self) {
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, kLogLevel))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, kLogLevel)) {
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= kLogLevel) {
         const char* data = DataOf(self->buffer->data);
         const int size = (int)self->buffer->data.size;
         bnet_Log_BDK_Network_f8170(kLogLevel, kReceivedFormat, size, data, self->operation.vtbl->GetOperationId(&self->operation));
@@ -311,14 +310,11 @@ __forceinline void CheckAccept(WebSocketJob* self, const ReadResult* result, con
             break;
     }
     if (header == end) {
-        Message message;
-        FixedString_ctor_90280(&message, "Missing Accept");
+        Message message = FixedString_ctor_90280("Missing Accept");
         Fail(self, result, kHandshakeFailed, &message);
-        std_vector_dtor_1d820(&message);
         return;
     }
-    AcceptKey expected;
-    bnet_WebSocket_MakeAcceptKey(&expected, self->key.Get());
+    AcceptKey expected = bnet_WebSocket_MakeAcceptKey(self->key.Get());
     if (IsExpectedAccept(header, &expected)) {
         DropHead(self);
         self->progress = 1.0f;
@@ -326,34 +322,25 @@ __forceinline void CheckAccept(WebSocketJob* self, const ReadResult* result, con
         if (!_InterlockedExchange8(&self->finished, 1))
             self->vtbl->OnOpened(self);
     } else {
-        Message message;
-        FixedString_ctor_90280(&message, "Invalid Accept");
+        Message message = FixedString_ctor_90280("Invalid Accept");
         Fail(self, result, kHandshakeFailed, &message);
-        std_vector_dtor_1d820(&message);
     }
-    std_vector_dtor_07df0((bnet::Vector<char>*)&expected);
 }
 
 // Any other status: the job fails with the status in the message.
 __forceinline void FailStatus(WebSocketJob* self, const ReadResult* result, int status) {
     bnet::FixedString<0x80> text;
-    bnet::SetEmpty(&text);
     FixedString_FixedString_Format_8d960(&text, "Expected the Http Status 101, but received %d during handshake initialization", status);
-    Message message;
-    FixedString_ctor_90280(&message, text.Get());
+    Message message = FixedString_ctor_90280(text.Get());
     Fail(self, result, ErrorOfStatus(status), &message);
-    bnet::FreeText(&message);
-    bnet::FreeText(&text);
 }
 
 }  // namespace
 
 extern "C" void sub_14146a1e0(WebSocketJob* self /* src: GUESS (high) */, const ReadResult* result /* src: GUESS (high) */) {
     if (result->error) {
-        Message message;
-        FixedString_ctor_90280(&message, result->message.Get());
+        Message message = FixedString_ctor_90280(result->message.Get());
         Fail(self, result, result->error, &message);
-        bnet::FreeText(&message);
         return;
     }
     if (self->socket->vtbl->IsTerminated(self->socket)) {

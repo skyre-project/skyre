@@ -8,7 +8,7 @@ struct Item {
 };
 static_assert(sizeof(Item) == 0x48, "Item size");
 
-extern "C" void sub_1413fc620(bnet::SmallVector<Item, 1>* self) {  // how many items fit into it does not matter here
+extern "C" void sub_1413fc620(bnet::SmallVector<Item, 1>* self) noexcept {  // how many items fit into it does not matter here
     for (size_t i = 0; i < self->size; ++i)
         self->inlineItems[i].text.FreeBlock();
 }

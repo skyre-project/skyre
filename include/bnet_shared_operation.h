@@ -23,10 +23,13 @@ __forceinline void MoveConstruct(SharedOperation* self, SharedOperation* other) 
     self->session = other->session;
     other->session.object = nullptr;
     other->session.count = nullptr;
-    self->callback = other->callback;
-    other->callback.object = nullptr;
-    other->callback.deleter = nullptr;
+    other->callback.MoveTo(&self->callback);
 }
+
+// The temporary functional of a function that moves it to its result.
+struct TemporaryFunctional : OwnedPointer {
+    __forceinline ~TemporaryFunctional() { Reset(); }
+};
 
 // A lambda that captured an object and one of these.
 struct SharedOperationLambda {

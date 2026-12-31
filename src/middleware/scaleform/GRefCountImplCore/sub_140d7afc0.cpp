@@ -92,7 +92,7 @@ extern "C" GFxMovieDefImpl__BindTaskData* sub_140d7afc0(GFxMovieDefImpl__BindTas
     *(void**)&self->pBindUpdate = frameUpdate;
     if (fullyLoaded) {
         self->BindingFrame = ((unsigned (*)(GFxMovieDataDef*))self->pDataDef->vtbl->Unk_0E)(self->pDataDef);
-        self->BytesLoaded = *(unsigned*)&self->pDataDef->pData->Header;
+        self->BytesLoaded = self->pDataDef->pData->Header_FileLength;
     }
     return self;
 }

@@ -1,19 +1,14 @@
 // name: bnet_std::Functional::Callable::Call  // src: EXE (its text: "OnGetFirstPartyEmailAndCountryCode")
 // The library calls this with the e-mail address and the country of the player's platform account. Gives both to the function that
 // waits, and forgets the request.
+#include "bnet_account.h"
 #include "bnet_callback.h"
 #include "bs_bnet_wait.h"
 #include "bs_game_types.h"
 #include "global_names.h"  // global names
 
 using Params = bnet::CallbackParams<bnet::OwnedPointer>;
-struct AccountInfo {  // bnet::Account::ExternalAccountInfoRe...
-    char unk000[0x140];                 // 000
-    bnet::FixedString<256> email;       // 140
-    int country;                        // 260  only there if the flag behind it is set
-    bool hasCountry;                    // 264
-};
-static_assert(offsetof(AccountInfo, email) == 0x140 && offsetof(AccountInfo, country) == 0x260, "AccountInfo layout");
+using AccountInfo = bnet::Account::ExternalAccountInfo;
 struct AsyncRequestBase;
 struct AsyncRequest {  // BSPlatform::BSAsyncRequest<std::function<...>>
     char unk00[0x48];                   // 00
@@ -42,9 +37,9 @@ static __forceinline void Finish(AsyncRequest* request, BNetResult result, unsig
     const char* email = str_Empty_19;
     const char* country = str_Empty_19;
     if (result == (BNetResult)0 && info) {
-        email = info->email.Get();
-        if (info->hasCountry)
-            country = bnet_GetCountryCode(info->country);
+        email = info->externalEmail.Get();
+        if (info->externalCountry.hasValue)
+            country = bnet_GetCountryCode(info->externalCountry.value);
     }
     if (msvc::FunctionImplementation* callable = request->onResult.callable) {
         using Call = void(msvc::FunctionImplementation * self, BNetResult*, unsigned long long*, const char**, const char**);

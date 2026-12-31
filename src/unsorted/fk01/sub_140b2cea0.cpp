@@ -7,23 +7,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbSymbolLinker.h"
+#include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_AllocSymbolIdMap_tls: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_AllocSymbolIdMap_tls {
-    unsigned char _pad_0[0x58];
-    void* unk58;  // 58
-};
-}
-
-namespace {
-// Struct_AllocSymbolIdMap_internalToExternal: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_AllocSymbolIdMap_internalToExternal {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-}
 
 namespace {
 // Struct_140b2cea0_otherVarInfos: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -90,27 +77,6 @@ struct Struct_140b2cea0_otherStringData {
 static_assert(sizeof(Struct_140b2cea0_otherStringData) == 0x38, "Struct_140b2cea0_otherStringData layout");
 }
 
-namespace {
-// Struct_140b2cea0_map2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b2cea0_map2 {
-    unsigned char _pad_0[0x20];
-    unsigned char externalToInternal[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2cea0_map2) == 0x28, "Struct_140b2cea0_map2 layout");
-}
-
-// Opaque_140b2cea0_attributeLinker: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140b2cea0_attributeLinker;
-
-// Opaque_140b2cea0_charPropLinker: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140b2cea0_charPropLinker;
-
-// Opaque_140b2cea0_eventLinker: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140b2cea0_eventLinker;
-
-// Opaque_140b2cea0_variableLinker: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140b2cea0_variableLinker;
-
 struct RefObj;
 struct ArrData;
 struct HashTable;
@@ -127,14 +93,14 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const HashTable* table, uint64_t key, uint64_t defaultVal);  // 140aa6960
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void* hkStringPtr_ctor_a7740(unsigned long long* out, unsigned long long* src, __int64 aw3);  // 140aa7740
-extern "C" void hkbBehaviorGraph_setAttributeIdMap(hkbBehaviorGraph* self, void* p);  // 140acd7e0
-extern "C" void hkbBehaviorGraph_setVariableIdMap(hkbBehaviorGraph* self, void* p);  // 140acd830
+extern "C" void hkbBehaviorGraph_setAttributeIdMap(hkbBehaviorGraph* self, hkbSymbolIdMap* map);  // 140acd7e0
+extern "C" void hkbBehaviorGraph_setVariableIdMap(hkbBehaviorGraph* self, hkbSymbolIdMap* map);  // 140acd830
 extern "C" unsigned int hkbVariableValueSet_addObject(hkbVariableValueSet* self, long long obj);  // 140adc0c0
 extern "C" void hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData(hkbBehaviorGraph* self);  // 140b2ab00
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorAttributes(hkbBehaviorGraph* self, void* a);  // 140b2b080
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorVariables(hkbBehaviorGraph* self, void* a);  // 140b2b0e0
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* self, void* a);  // 140b2b140
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* self, void* a);  // 140b2b360
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorAttributes(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b080
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorVariables(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b0e0
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b140
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* behavior, hkbSymbolLinker* linker);  // 140b2b360
 
 namespace {
 
@@ -149,40 +115,28 @@ struct VarInfo {
     uint16_t w4;
 };
 
-struct SymbolIdMap {
-    void* vftable;
-    uint64_t memSizeAndFlags;
-    ArrDataImpl internalToExternal;
-    uint64_t externalToInternal_data;
-    uint32_t externalToInternal_size;
-    uint32_t externalToInternal_mask;
-};
-
-__forceinline SymbolIdMap* AllocSymbolIdMap() {
-    void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* router = ((Struct_AllocSymbolIdMap_tls*)tls)->unk58;
-    typedef void*(__fastcall * AllocFn)(void*, int);
-    SymbolIdMap* m = (SymbolIdMap*)((AllocFn)(*(const hkMemoryAllocator_vtbl**)router)->blockAlloc)(router, 0x30);  // class: GUESS (confidence: low) (read, not recorded)
-    ((SymbolIdMap*)m)->memSizeAndFlags = 0;
-    *(uint64_t*)&((Struct_AllocSymbolIdMap_internalToExternal*)(&m->internalToExternal))->unk08 = 0;
-    *(uint64_t*)&((SymbolIdMap*)m)->externalToInternal_size = 0;
-    m->vftable = vtbl_1419e56d8;
-    *(uint32_t*)&((SymbolIdMap*)m)->memSizeAndFlags = 0x1FFFF;
-    m->internalToExternal.data = 0;
-    m->internalToExternal.size = 0;
-    m->internalToExternal.capAndFlags = 0x80000000u;
-    m->externalToInternal_data = 0;
-    m->externalToInternal_size = 0;
-    m->externalToInternal_mask = 0xFFFFFFFFu;
+__forceinline hkbSymbolIdMap* AllocSymbolIdMap() {
+    hkbSymbolIdMap* m = (hkbSymbolIdMap*)((hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->blockAlloc(sizeof(hkbSymbolIdMap));
+    *(uint64_t*)&m->memSizeAndFlags = 0;
+    *(uint64_t*)&m->internalToExternalMap.size = 0;
+    *(uint64_t*)&m->externalToInternalMap.numElems = 0;
+    *(void**)m = vtbl_1419e56d8;
+    *(uint32_t*)&m->memSizeAndFlags = 0x1FFFF;  // size not known, one reference
+    m->internalToExternalMap.data = 0;
+    m->internalToExternalMap.size = 0;
+    m->internalToExternalMap.capacityAndFlags = 0x80000000u;
+    m->externalToInternalMap.elem = 0;
+    m->externalToInternalMap.numElems = 0;
+    m->externalToInternalMap.hashMod = -1;
     return m;
 }
 
-__forceinline int LookupSymbolId(SymbolIdMap* map, int extId) {
+__forceinline int LookupSymbolId(hkbSymbolIdMap* map, int extId) {
     if (!map)
         return -1;
     if (extId < 0)
         return extId;
-    return hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&map->externalToInternal_data, (int64_t)(extId + 1), -1LL);
+    return hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&map->externalToInternalMap, (int64_t)(extId + 1), -1LL);
 }
 
 }  // namespace
@@ -190,26 +144,26 @@ __forceinline int LookupSymbolId(SymbolIdMap* map, int extId) {
 extern "C" void sub_140b2cea0(
     hkbBehaviorGraph* self,
     hkbBehaviorGraph* other,
-    Opaque_140b2cea0_eventLinker* eventLinker,
-    Opaque_140b2cea0_variableLinker* variableLinker,
-    Opaque_140b2cea0_attributeLinker* attributeLinker,
-    Opaque_140b2cea0_charPropLinker* charPropLinker) {
+    hkbSymbolLinker* attributeLinker /* src: GUESS (high) */,
+    hkbSymbolLinker* variableLinker /* src: GUESS (high) */,
+    hkbSymbolLinker* eventLinker /* src: GUESS (high) */,
+    hkbSymbolLinker* characterPropertyLinker /* src: GUESS (high) */) {
     other->isLinked = 1;
 
-    if (eventLinker) {
-        hkbBehaviorLinkingUtils_linkBehaviorAttributes(other, eventLinker);
-        SymbolIdMap* otherEventMap = ((SymbolIdMap*)other->attributeIDMap.unk00);
+    if (attributeLinker) {
+        hkbBehaviorLinkingUtils_linkBehaviorAttributes(other, attributeLinker);
+        hkbSymbolIdMap* otherEventMap = ((hkbSymbolIdMap*)other->attributeIDMap.unk00);
         int i = 0;
-        if (otherEventMap->internalToExternal.size > 0) {
+        if (otherEventMap->internalToExternalMap.size > 0) {
             int64_t byteOff = 0;
             do {
                 int extId;
                 if (i >= 0)
-                    extId = *(int*)((char*)otherEventMap->internalToExternal.data + byteOff);
+                    extId = *(int*)((char*)otherEventMap->internalToExternalMap.data + byteOff);
                 else
                     extId = i;
 
-                SymbolIdMap* selfEventMap = ((SymbolIdMap*)self->attributeIDMap.unk00);
+                hkbSymbolIdMap* selfEventMap = ((hkbSymbolIdMap*)self->attributeIDMap.unk00);
                 if (!selfEventMap || LookupSymbolId(selfEventMap, extId) == -1) {
                     hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData(self);
 
@@ -233,44 +187,44 @@ extern "C" void sub_140b2cea0(
                     ++selfEventNames->size;
 
                     if (!self->attributeIDMap.unk00) {
-                        SymbolIdMap* m = AllocSymbolIdMap();
+                        hkbSymbolIdMap* m = AllocSymbolIdMap();
                         hkbBehaviorGraph_setAttributeIdMap(self, m);
                         hkReferencedObject_RemoveReference((RefObj*)m);
                     }
 
-                    SymbolIdMap* map = ((SymbolIdMap*)self->attributeIDMap.unk00);
-                    if (map->internalToExternal.size == (map->internalToExternal.capAndFlags & 0x3FFFFFFF))
-                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)&map->internalToExternal, 4);
-                    *((int*)map->internalToExternal.data + map->internalToExternal.size++) = extId;
+                    hkbSymbolIdMap* map = ((hkbSymbolIdMap*)self->attributeIDMap.unk00);
+                    if (map->internalToExternalMap.size == (map->internalToExternalMap.capacityAndFlags & 0x3FFFFFFF))
+                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)&map->internalToExternalMap, 4);
+                    *((int*)map->internalToExternalMap.data + map->internalToExternalMap.size++) = extId;
 
-                    SymbolIdMap* map2 = ((SymbolIdMap*)self->attributeIDMap.unk00);
+                    hkbSymbolIdMap* map2 = ((hkbSymbolIdMap*)self->attributeIDMap.unk00);
                     hkMapBase_insert_a6a60(
-                        (Map*)((Struct_140b2cea0_map2*)map2)->externalToInternal,
+                        (Map*)&map2->externalToInternalMap,
                         &hkContainerHeapAllocator_s_alloc,
                         (unsigned long long)(int64_t)(extId + 1),
-                        (unsigned long long)(int64_t)(map2->internalToExternal.size - 1));
+                        (unsigned long long)(int64_t)(map2->internalToExternalMap.size - 1));
                 }
                 ++i;
                 byteOff += 4;
-            } while (i < otherEventMap->internalToExternal.size);
+            } while (i < otherEventMap->internalToExternalMap.size);
         }
     }
 
     if (variableLinker) {
         hkbBehaviorLinkingUtils_linkBehaviorVariables(other, variableLinker);
-        SymbolIdMap* otherVarMap = ((SymbolIdMap*)other->variableIDMap.unk00);
+        hkbSymbolIdMap* otherVarMap = ((hkbSymbolIdMap*)other->variableIDMap.unk00);
         int i = 0;
-        if (otherVarMap->internalToExternal.size > 0) {
+        if (otherVarMap->internalToExternalMap.size > 0) {
             int64_t byteOff4 = 0;
             int64_t byteOff6 = 0;
             do {
                 int extId;
                 if (i >= 0)
-                    extId = *(int*)((char*)otherVarMap->internalToExternal.data + byteOff4);
+                    extId = *(int*)((char*)otherVarMap->internalToExternalMap.data + byteOff4);
                 else
                     extId = i;
 
-                SymbolIdMap* selfVarMap = ((SymbolIdMap*)self->variableIDMap.unk00);
+                hkbSymbolIdMap* selfVarMap = ((hkbSymbolIdMap*)self->variableIDMap.unk00);
                 if (!selfVarMap || LookupSymbolId(selfVarMap, extId) == -1) {
                     hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData(self);
 
@@ -357,32 +311,32 @@ extern "C" void sub_140b2cea0(
                     }
 
                     if (!self->variableIDMap.unk00) {
-                        SymbolIdMap* m = AllocSymbolIdMap();
+                        hkbSymbolIdMap* m = AllocSymbolIdMap();
                         hkbBehaviorGraph_setVariableIdMap(self, m);
                         hkReferencedObject_RemoveReference((RefObj*)m);
                     }
 
-                    SymbolIdMap* map = ((SymbolIdMap*)self->variableIDMap.unk00);
-                    if (map->internalToExternal.size == (map->internalToExternal.capAndFlags & 0x3FFFFFFF))
-                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)&map->internalToExternal, 4);
-                    *((int*)map->internalToExternal.data + map->internalToExternal.size++) = extId;
+                    hkbSymbolIdMap* map = ((hkbSymbolIdMap*)self->variableIDMap.unk00);
+                    if (map->internalToExternalMap.size == (map->internalToExternalMap.capacityAndFlags & 0x3FFFFFFF))
+                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)&map->internalToExternalMap, 4);
+                    *((int*)map->internalToExternalMap.data + map->internalToExternalMap.size++) = extId;
 
-                    SymbolIdMap* map2 = ((SymbolIdMap*)self->variableIDMap.unk00);
+                    hkbSymbolIdMap* map2 = ((hkbSymbolIdMap*)self->variableIDMap.unk00);
                     hkMapBase_insert_a6a60(
-                        (Map*)((Struct_140b2cea0_map2*)map2)->externalToInternal,
+                        (Map*)&map2->externalToInternalMap,
                         &hkContainerHeapAllocator_s_alloc,
                         (unsigned long long)(int64_t)(extId + 1),
-                        (unsigned long long)(int64_t)(map2->internalToExternal.size - 1));
+                        (unsigned long long)(int64_t)(map2->internalToExternalMap.size - 1));
                 }
                 ++i;
                 byteOff6 += 6;
                 byteOff4 += 4;
-            } while (i < otherVarMap->internalToExternal.size);
+            } while (i < otherVarMap->internalToExternalMap.size);
         }
     }
 
-    if (attributeLinker)
-        hkbBehaviorLinkingUtils_linkBehaviorEvents(other, attributeLinker);
-    if (charPropLinker)
-        hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(other, charPropLinker);
+    if (eventLinker)
+        hkbBehaviorLinkingUtils_linkBehaviorEvents(other, eventLinker);
+    if (characterPropertyLinker)
+        hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(other, characterPropertyLinker);
 }

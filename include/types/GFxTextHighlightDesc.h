@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "types/_nested.h"
 #include "types/_hk.h"
+#include "types/GFxTextHighlightInfo.h"
 
 
 struct GFxTextHighlightDesc {
@@ -16,11 +17,16 @@ struct GFxTextHighlightDesc {
     uint64_t AdjStartPos;                     // 18  // src: SCALEFORM_SDK +0x18 (old: unk18)
     uint64_t GlyphNum;                        // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
     int32_t Id;                               // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
-    uint32_t Info_BackgroundColor;            // 2C  // src: SCALEFORM_SDK +0x2C (old: unk2C)
-    uint32_t Info_TextColor;                  // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
-    uint32_t Info_UnderlineColor;             // 34  // src: SCALEFORM_SDK +0x34 (old: unk34)
-    uint8_t Info_Flags;                       // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
-    unsigned char _pad_39[0x7];
+    union {
+        GFxTextHighlightInfo Info;            // 2C  // src: SCALEFORM_SDK
+        struct {
+            uint32_t Info_BackgroundColor;    // 2C  // src: SCALEFORM_SDK +0x2C (old: unk2C)
+            uint32_t Info_TextColor;          // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
+            uint32_t Info_UnderlineColor;     // 34  // src: SCALEFORM_SDK +0x34 (old: unk34)
+            uint8_t Info_Flags;               // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
+        };
+    };
+    unsigned char _pad_3C[0x4];
 };
 
 static_assert(sizeof(GFxTextHighlightDesc) == 0x40, "GFxTextHighlightDesc layout");

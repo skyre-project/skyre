@@ -5,7 +5,7 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
-extern "C" void* GArrayPaged_AllocPage_87c70(unsigned long long* self, unsigned long long page);  // 140e87c70
+extern "C" void* GArrayPagedBase_allocatePage_87c70(unsigned long long* self, unsigned long long page);  // 140e87c70
 extern "C" unsigned long long GArrayPagedBase_allocatePage_87d10(char* self, unsigned long long a2);  // 140e87d10
 
 namespace {
@@ -78,7 +78,7 @@ __forceinline void pushTri(StrokeObj* obj, uint32_t a, uint32_t b, uint32_t c) {
     tmp.c = c;
     unsigned long long page = obj->tSize >> 8;
     if (page >= obj->tCap) {
-        GArrayPaged_AllocPage_87c70(&obj->tSize, page);
+        GArrayPagedBase_allocatePage_87c70(&obj->tSize, page);
     }
     obj->tPages[page][obj->tSize & 0xFF] = tmp;
     ++obj->tSize;

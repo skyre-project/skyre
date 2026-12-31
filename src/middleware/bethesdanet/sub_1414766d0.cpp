@@ -46,7 +46,7 @@ static __forceinline void LogRetry(Request* request, const char* format) {
     const int& channel = g_bnet_WebSocketJob_CheckReceiveFrame_index;
     if (bnet_Logger_IsMuted(channel, kInfo))
         return;
-    if (bnet::IsLogged(channel, kInfo))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(channel) <= kInfo)
         bnet_Log_BDK_Network_f8170(kInfo, format, (&request->info)->GetId());
     if (bnet_Logger_GoesToReport(kInfo, channel))
         bnet_ReportLog_bdk_network_f81e0(kInfo, format, (&request->info)->GetId());

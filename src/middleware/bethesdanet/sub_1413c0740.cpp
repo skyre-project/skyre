@@ -35,7 +35,7 @@ template <size_t kRoom>
 __forceinline void MoveText(bnet::FixedString<kRoom>* self, bnet::FixedString<kRoom>* other,
                             void (*append)(bnet::FixedString<kRoom>* self, const char* text, size_t length)) {
     bnet::ClearString(self);
-    if (other->end != other->first) {
+    if (other->heap.endOfBlock != other->heap.first) {
         std_vector_assign_c2460((TextBlock*)self, (TextBlock*)other);
         self->length = other->length;
     } else {

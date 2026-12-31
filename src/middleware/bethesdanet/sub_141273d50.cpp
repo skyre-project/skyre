@@ -9,9 +9,9 @@ struct Item {
     void* unk30;                        // 30
 };
 static_assert(sizeof(Item) == 0x38, "Item layout");
-extern "C" void std_vector_dtor_73c80(Inner* self);  // 141273c80: destructor
+extern "C" void std_vector_dtor_73c80(Inner* self) throw(...);  // 141273c80: destructor
 
-extern "C" void sub_141273d50(bnet::Vector<Item>* self) {
+extern "C" void sub_141273d50(bnet::Vector<Item>* self) noexcept {
     bnet::DestroyVector(self, [](Item* item) {
         std_vector_dtor_73c80(&item->second);
         std_vector_dtor_73c80(&item->first);

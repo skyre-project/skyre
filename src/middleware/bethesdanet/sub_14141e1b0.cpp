@@ -92,7 +92,7 @@ __forceinline const char* NameOf(unsigned short code) {
 
 extern "C" bnet::FixedString<64>* FixedString_FixedString_Format_8d8b0(bnet::FixedString<64>* self, const char* format, ...);  // 14128d8b0: Format
 extern "C" void FixedString_Append_70a00(bnet::FixedString<64>* self, const char* text, size_t length);  // 141270a00: Append
-extern "C" Message* FixedString_ctor_90280(Message* self, const char* text);  // 141390280: constructor
+extern "C" Message FixedString_ctor_90280(const char* text);  // 141390280: constructor
 extern "C" void SetMessage_20260(ReadOperation* self, Message* message);  // 141420260: SetMessage (moves it)
 extern "C" void FixedString_512_Append(Message* self, const char* text, size_t length);  // 1413049c0: Append
 extern "C" void bnet_WebSocket_ReceiveRequest_ReadFrame(ReadLambda* self, CloseInfo* answer);  // 14141f7f0: reads the answer
@@ -104,13 +104,10 @@ __forceinline void SetCloseMessage(ReadOperation* operation, unsigned short code
     bnet::LocalFixedString<64> text;
     {
         bnet::FixedString<64> formatted;
-        bnet::SetEmpty(&formatted);
         bnet::FixedString<64>* made = FixedString_FixedString_Format_8d8b0(&formatted, "%s: %s", NameOf(code), reason);
-        FixedString_Append_70a00(&text, made->Get(), made->length);
-        ((bnet::Vector<char>*)&formatted)->FreeBlock();
+        FixedString_Append_70a00(&text, made->Get(), made->Length());
     }
-    bnet::LocalFixedString<512> message;
-    FixedString_ctor_90280(&message, text.Get());
+    bnet::LocalFixedString<512> message = FixedString_ctor_90280(text.Get());
     SetMessage_20260(operation, &message);
 }
 
@@ -125,7 +122,7 @@ extern "C" void sub_14141e1b0(ReadLambda* self, ReadResult* result) {
     } else if (result->error) {
         Message* message = &OperationOf(&self->operation)->message;
         bnet::ClearString(message);
-        FixedString_512_Append(message, result->message.Get(), result->message.length);
+        FixedString_512_Append(message, result->message.Get(), result->message.Length());
     } else {
         bnet_WebSocket_ReceiveRequest_ReadFrame(self, &result->answer);
     }

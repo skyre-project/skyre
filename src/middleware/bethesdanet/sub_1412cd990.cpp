@@ -10,7 +10,7 @@ struct Struct_1412cd990_self {
 };
 static_assert(sizeof(Struct_1412cd990_self) == 0x18, "Struct_1412cd990_self layout");
 }
-extern "C" void* sub_1412cd990(Struct_141299bd0* self) {
+extern "C" void* sub_1412cd990(Struct_141299bd0* self) noexcept {
     try {
         void (*f1)(void*) = *(void (**)(void*))(&self->releaseFunction);
         if (f1)

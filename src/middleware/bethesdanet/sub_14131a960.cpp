@@ -44,7 +44,6 @@ extern "C" AuthInfo* sub_14131a960(AuthInfo* self, const unsigned char* ticket, 
     FixedString_FixedString_Move_1a670(&self->ticket, &digits);
     bnet::SetEmpty((bnet::Vector<char>*)&self->unk430);
     bnet::ClearString(&self->unk430);
-    ((bnet::Vector<char>*)&digits)->FreeBlock();
 
     self->vtbl = bnet_SteamExternalAuthInfo_vftable;
     if (bnet_LibrarySettings_GetPlatform(bnet_GetLibrarySettings()) != kSteamPlatform)

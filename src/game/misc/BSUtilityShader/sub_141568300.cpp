@@ -6,9 +6,12 @@
 #include "types/BSShadowLight.h"
 #include "types/Struct_141568300.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "types/Struct_1415673f0.h"
 #include "types/ShadowSceneNode.h"
 #include "global_names.h"  // global names
+
+namespace constants = renderstate::utilityconstants;
 
 namespace {
 // Struct_141568300_unk160_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -99,7 +102,7 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
 
     BSPixelShaderState* shaderCfg = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (low)
     float* buf = (float*)cbuf->mappedMemory;  // src: GUESS (medium)
-    float* dstBase = buf + shaderCfg->unk46;  // src: GUESS (medium)
+    float* dstBase = buf + shaderCfg->constantOffsets[constants::kShadowMapProj];  // src: GUESS (medium)
 
     float mtx[16];  // src: GUESS (low)
     float tmp[16];  // src: GUESS (low)
@@ -121,7 +124,7 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
     }
 
     if (entry->hasFocusShadows) {
-        float* dst = buf + shaderCfg->unk45;  // src: GUESS (medium)
+        float* dst = buf + shaderCfg->constantOffsets[constants::kFocusShadowMapProj];  // src: GUESS (medium)
         unsigned int cnt = g_ProcessPendingHandleQueue_BSTArrayBase;  // src: GUESS (medium)
         for (matIdx = 0; matIdx < cnt; ++matIdx) {
             memcpy(mtx, (char*)&((Struct_141568300_unk160_el*)(&entry->focusShadowMaps[0]))[(size_t)matIdx], 0x40);
@@ -133,7 +136,7 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
         }
     }
 
-    unsigned int slot = shaderCfg->unk40;  // src: GUESS (medium)
+    unsigned int slot = shaderCfg->constantOffsets[constants::kAlphaTestRef];  // src: GUESS (medium)
     float* out = (float*)cbuf->mappedMemory;  // src: GUESS (medium)
     float scale = useInstanced ? fShadowDirectionalBiasScale_Display : kFloat_1_copy10;  // src: GUESS (low)
     float depthBias = (entry->shadowBiasScale * kFloat_0p00025) * scale;  // src: GUESS (low)

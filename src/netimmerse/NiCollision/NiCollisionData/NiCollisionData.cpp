@@ -108,8 +108,8 @@ struct ClonedObj {
     char pad40[0x38];
 
     static void* operator new(size_t size) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
@@ -136,7 +136,7 @@ struct Obj {
     Obj() { NiCollisionData_ctor_242c0(this); }
     static void operator delete(void*) {}
     static void* operator new(size_t n) {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, n, 0, false);
     }
 };
@@ -546,8 +546,8 @@ void NiCollisionData::DestroyWorldNormals() {
     SKD_FN(140f239b0);
     Opaque_140f23800_buf68* buffer = (Opaque_140f23800_buf68*)this->worldNormal;  // src: GUESS (medium)
     try {
-        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
     } catch (...) {
         throw;

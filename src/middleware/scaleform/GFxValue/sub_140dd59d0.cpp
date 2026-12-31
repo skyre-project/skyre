@@ -27,7 +27,7 @@ extern "C" void sub_140dd59d0(GASFnCall* self /* src: GUESS (medium) */) {
         GASValue_ToStringImpl(argValue, &supportedLangs, unk30, -1, 0);
         GASIme_BroadcastOnSetSupportedLanguages((long long)(Struct_140d192f0*)self->Env, &supportedLangs);
         Struct_140dd59d0_v4* stringNode = (Struct_140dd59d0_v4*)supportedLangs;
-        if ((stringNode->refCount)-- == 1)
+        if (--stringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringNode);
     }
 }

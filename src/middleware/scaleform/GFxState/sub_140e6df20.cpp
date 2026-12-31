@@ -1,6 +1,7 @@
 // name: GFxBatchPackageData::`scalar deleting destructor'  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.742; declared void * GFxBatchPackageData::`scalar deleting destructor'(unsigned int))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e6df20: teardown of a 0x48-byte object (release +0x38, free arrays via manager vtbl+0x60, optional free with flags a2).
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -37,10 +38,9 @@ struct Struct_140e6df20_self {
 };
 static_assert(sizeof(Struct_140e6df20_self) == 0x48, "Struct_140e6df20_self layout");
 }
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e6df20(Struct_140e6df20_self* target /* src: GUESS (medium) */, char flags) {
+extern "C" void* sub_140e6df20(Struct_140e6df20_self* target /* src: GUESS (medium) */, unsigned flags) {
     Struct_140e6df20_self* self = target;
     char* unk38 = (char*)self->unk38;
     if (unk38)
@@ -64,13 +64,6 @@ extern "C" void* sub_140e6df20(Struct_140e6df20_self* target /* src: GUESS (medi
         mgr->vtbl->Free(mgr, self->BatchDesc);
         self->BatchDesc = 0;
     }
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            mgr = GMemory_pGlobalHeap;
-            mgr->vtbl->Free(mgr, self);
-            return self;
-        }
-        ((void (*)(void*, int))crt_global_delete)(self, 0x78);
-    }
+    gfx::FinishDelete(self, flags, 0x78);
     return self;
 }

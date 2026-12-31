@@ -9,13 +9,13 @@ extern "C" const float DAT_1420d1f78;  // the longest way to a target, in metres
 
 extern "C" float sub_141078720(Controller* self) {
     using namespace hksimd;
-    __m128& target = Vec(self->target);
+    __m128& target = Vec(self->lookTarget);
     __m128 inModel;
     hkQuaternion_RotatePointAboutAxis(&inModel, &self->worldFromModel, &target);
     self->isTargetBehind = Dot3(Normalized3(inModel), _mm_setr_ps(0.0f, 1.0f, 0.0f, 0.0f)) < 0.0f;
-    if (self->isEnding) {
+    if (self->isLookEnding) {
         // straight ahead
-        const __m128 inModelSpace = RotateBy(Vec(HeadModelSpace(self)->rotation), Vec(self->joints[kHead].forward));
+        const __m128 inModelSpace = RotateBy(Vec(HeadModelSpace(self)->rotation), Vec(self->lookJoints[kHead].forward));
         const __m128 ahead = _mm_mul_ps(RotateBy(Vec(self->worldFromModel.rotation), inModelSpace), _mm_set1_ps(3.0f));
         target = _mm_add_ps(ToWorld(self, EyesInModel(self)), ahead);
     } else if (self->isTargetBehind) {

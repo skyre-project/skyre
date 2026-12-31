@@ -82,14 +82,10 @@ static __forceinline bool ClaimSession(const bnet::SharedOperation* session) {
     return bnet::BorrowedSession(session).Get() && bnet_Session_TestAndSetDestroyed_Locked(bnet::BorrowedSession(session).Get());
 }
 
-static __forceinline void FreeText(bnet::MessageCallback* callback) { bnet::FreeText(&callback->params.message); }
-static __forceinline void FreeText(TelemetryCallback* callback) { bnet::FreeText(&callback->params.answer); }
-
 // The kinds of callback that only exist during a call; the other side makes a copy.
 template <class AnyCallback>
 struct LocalCallback : AnyCallback {
     __forceinline ~LocalCallback() {
-        FreeText(this);
         if (this->callable.deleter)
             this->callable.deleter(this->callable.object);
     }
@@ -149,7 +145,6 @@ extern "C" void sub_1413b46d0(SessionOperation* self, const bnet::SharedOperatio
     AddClearSession(self, session);
     if (bnet_Session_HasText18_Locked(bnet::BorrowedSession(session).Get())) {
         bnet::FixedString<40> text;
-        bnet::SetEmpty(&text);
         {
             bnet::BorrowedSession borrowed(session);
             if (const char* sessionText = bnet_Session_GetText_Locked_08740(borrowed.Get()))

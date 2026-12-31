@@ -34,7 +34,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 
 // Scalar-deleting destructor: resets vptrs, releases members, optional sized delete when flags&1.
-extern "C" void* sub_1413b68a0(Struct_1413b68a0_self* self, int flags) {
+extern "C" void* sub_1413b68a0(Struct_1413b68a0_self* self, int flags) noexcept {
     *(void**)self = DAT_141b05848;
     self->jobCollectionVtable = DAT_141b05898;
     self->observable = DAT_141b058a8;

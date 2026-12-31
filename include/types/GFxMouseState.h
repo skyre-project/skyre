@@ -5,21 +5,38 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#include "types/_nested.h"
-#include "types/_hk.h"
 
+namespace gfx {
+struct WeakPtrProxy;
+}
 
 struct GFxMouseState {
-    void* TopmostEntity;                      // 00  // src: SCALEFORM_SDK +0x0 (old: unk00)
-    void* PrevTopmostEntity;                  // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
-    void* ActiveEntity;                       // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
-    unsigned char _pad_18[0x14];
-    uint8_t buttonBits;                       // 2C  // src: GUESS (confidence: low) (bits holding the current and the previous state)
+    gfx::WeakPtrProxy* TopmostEntity;       // 00  // src: SCALEFORM_SDK (GWeakPtr<GFxASCharacter>) +0x0 (old: unk00)
+    gfx::WeakPtrProxy* PrevTopmostEntity;   // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
+    gfx::WeakPtrProxy* ActiveEntity;        // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
+    uint32_t CurButtonsState;            // 18  // src: SCALEFORM_SDK
+    uint32_t PrevButtonsState;           // 1C  // src: SCALEFORM_SDK
+    float LastPosition[2];               // 20  // src: SCALEFORM_SDK (GPointF)
+    uint32_t CursorType;                 // 28  // src: SCALEFORM_SDK
+    union {
+        uint8_t flags;                   // 2C  // src: GUESS (confidence: medium) (all five at once)
+        struct {
+            bool TopmostEntityIsNull : 1;  // src: SCALEFORM_SDK (null on purpose: there was nothing under the mouse)
+            bool PrevTopmostEntityWasNull : 1;  // src: SCALEFORM_SDK
+            bool MouseInsideEntityLast : 1;     // src: SCALEFORM_SDK
+            bool MouseMoved : 1;                // src: SCALEFORM_SDK
+            bool Activated : 1;                 // src: SCALEFORM_SDK
+        };
+    };
     unsigned char _pad_2D[0x3];
-};
 
-static_assert(sizeof(GFxMouseState) == 0x30, "GFxMouseState layout");
-static_assert(offsetof(GFxMouseState, TopmostEntity) == 0x00, "GFxMouseState layout");
-static_assert(offsetof(GFxMouseState, PrevTopmostEntity) == 0x08, "GFxMouseState layout");
-static_assert(offsetof(GFxMouseState, ActiveEntity) == 0x10, "GFxMouseState layout");
-static_assert(offsetof(GFxMouseState, buttonBits) == 0x2C, "GFxMouseState layout");
+    __forceinline void Reset() {
+        CursorType = 0;
+        PrevButtonsState = CurButtonsState = 0;
+        LastPosition[0] = LastPosition[1] = 0.0f;
+        TopmostEntityIsNull = PrevTopmostEntityWasNull = MouseInsideEntityLast = MouseMoved = Activated = false;
+    }
+};
+static_assert(sizeof(GFxMouseState) == 0x30 && offsetof(GFxMouseState, CurButtonsState) == 0x18 && offsetof(GFxMouseState, LastPosition) == 0x20 &&
+                  offsetof(GFxMouseState, flags) == 0x2C,
+              "GFxMouseState layout");

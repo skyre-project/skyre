@@ -27,41 +27,9 @@ struct Array {
 };
 static_assert(sizeof(Array) == 0x10, "Array layout");
 
-// SymbolLinker: names of events, variables and so on, and the numbers they have in this world
-struct SymbolLinker {
-    Array idToNameMap;             // 00  src: FO4_PDB (hkbSymbolLinker::m_idToNameMap)
-    void* unk10;                   // 10
-    int unk18;                     // 18
-    void* nameToIdMap[3];          // 20  src: FO4_PDB (hkbSymbolLinker::m_nameToIdMap)
-};
-static_assert(sizeof(SymbolLinker) == 0x38, "SymbolLinker layout");
-
-struct SymbolLinkers {
-    SymbolLinker events;                // 00  src: FO4_PDB (hkbWorld::m_eventLinker)
-    SymbolLinker variables;             // 38  src: FO4_PDB (hkbWorld::m_variableLinker)
-    SymbolLinker attributes;            // 70  src: FO4_PDB (hkbWorld::m_attributeLinker)
-    SymbolLinker characterProperties;   // A8  src: FO4_PDB (hkbWorld::m_characterPropertyLinker)
-};
-static_assert(offsetof(hkbWorld, unk40) + sizeof(SymbolLinkers) == offsetof(hkbWorld, unk120), "SymbolLinkers layout");
-
-struct CriticalSection {
-    alignas(8) unsigned char section[0x28];  // 00
-    __forceinline CriticalSection();
-};
-
-struct SharedEventQueue {
-    Array events;                     // 00  src: GUESS (medium)
-    CriticalSection criticalSection;  // 10  src: GUESS (high)
-};
-static_assert(sizeof(SharedEventQueue) == 0x38, "SharedEventQueue layout");
-
-struct alignas(16) Vector4 {
-    float x, y, z, w;  // 00
-};
-
 // WorldCinfo: names src: FO4_PDB (hkbWorldCinfo)
 struct WorldCinfo {
-    Vector4 up;                       // 00  src: FO4_PDB
+    clib::hkVector4f up;                       // 00  src: FO4_PDB
     void* physicsInterface;           // 10  src: FO4_PDB
     void* physicsWorld;               // 18  src: GUESS (low)
     bool useDefaultSceneModifiers;    // 20  src: FO4_PDB
@@ -92,15 +60,20 @@ extern "C" hkbCharacterControllerSceneModifier* hkbCharacterControllerSceneModif
 extern "C" hkbDefaultRaycastInterface* hkbDefaultRaycastInterface_ctor(void* self, void* physicsInterface);  // 140b2a650
 
 namespace {
-__forceinline CriticalSection::CriticalSection() { hkCriticalSection_ctor(section, 0); }
+struct NewEventQueue : hkbSharedEventQueue {
+    __forceinline NewEventQueue() {
+        new (&queue) Array;
+        hkCriticalSection_ctor(criticalSection, 0);
+    }
+};
 
-__forceinline void InitLinker(SymbolLinker* linker) {
+__forceinline void InitLinker(hkbSymbolLinker* linker) {
     linker->idToNameMap.size = 0;
-    linker->unk18 = 0;
+    linker->localCapacity = 0;
     linker->idToNameMap.data = nullptr;
     linker->idToNameMap.capacityAndFlags = 0x80000000u;
-    linker->unk10 = nullptr;
-    hkCachedHashMap_ctor_b5560(linker->nameToIdMap, ContainerAllocator());
+    linker->localMemory = nullptr;
+    hkCachedHashMap_ctor_b5560(&linker->nameToIdMap, ContainerAllocator());
 }
 
 template <class T> __forceinline T* New() {
@@ -145,21 +118,20 @@ extern "C" hkbWorld* sub_140ad8ca0(hkbWorld* self, const WorldCinfo* cinfo) {
     new (&self->sceneModifiers) Array;
     new (&self->characters) Array;
     new (&self->listeners) Array;
-    SymbolLinkers* linkers = (SymbolLinkers*)&self->unk40;
-    InitLinker(&linkers->events);
-    InitLinker(&linkers->variables);
-    InitLinker(&linkers->attributes);
-    InitLinker(&linkers->characterProperties);
+    InitLinker(&self->eventLinker);
+    InitLinker(&self->variableLinker);
+    InitLinker(&self->attributeLinker);
+    InitLinker(&self->characterPropertyLinker);
 
-    *(Vector4*)self->unk120 = cinfo->up;
+    self->up = cinfo->up;
     self->physicsInterface = cinfo->physicsInterface;
     self->workingData = nullptr;
     void* raycastInterface = nullptr;
     self->raycastInterface = nullptr;
-    self->unk158 = cinfo->enableMultithreadedUpdate;
+    self->enableMultithreadedUpdate = cinfo->enableMultithreadedUpdate;
     *(int*)self->_pad_159 = 0;
     self->attachmentManager = New<Array>();
-    self->unk150 = New<SharedEventQueue>();
+    self->sharedEventQueue = New<NewEventQueue>();
 
     if (self->physicsInterface) {
         constexpr int kRaycastInterfaceSize = 0x28;

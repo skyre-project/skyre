@@ -14,9 +14,9 @@ struct Struct_141421690_a1 {
 static_assert(sizeof(Struct_141421690_a1) == 0x1C8, "Struct_141421690_a1 layout");
 }
 
-extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
-extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" bool bnet_Task_IsFinished(void*);  // 141382d00
+extern "C" void bnet_SharedMutex_lock_shared() throw(...);  // 141382200
+extern "C" void bnet_SharedMutex_unlock_shared() throw(...);  // 141382260
+extern "C" bool bnet_Task_IsFinished(void*) throw(...);  // 141382d00
 
 namespace {
 struct ShLockGuard {
@@ -30,7 +30,7 @@ struct ShLockGuard {
 };
 }
 
-extern "C" bool sub_141421690(Struct_141421690_a1* self /* src: GUESS (high) */) {
+extern "C" bool sub_141421690(Struct_141421690_a1* self /* src: GUESS (high) */) throw(...) {
     bool v;
     {
         ShLockGuard g((char*)&self->lock);

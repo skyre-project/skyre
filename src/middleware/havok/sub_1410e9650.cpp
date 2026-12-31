@@ -1,51 +1,18 @@
 // name: hkpCompressedMeshShapeBuilder::appendGeometry  // src: GUESS (confidence: medium) (adds the triangles of another geometry with their vertex indices moved, then its vertices)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1410e9650: init-range helper; loops over records at a2+0x10 adding a2[+8] to 3 dwords each, then tail-calls sub_1410ebf20.
+#include "havok_object.h"
 #include "types/hkpCompressedMeshShapeBuilder.h"
-#include "global_names.h"  // global names
 
-namespace {
-// Struct_1410e9650_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410e9650_a2 {
-    unsigned char _pad_0[0x8];
-    int vertexCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* triangles;                        // 10  src: GUESS (medium)
-    int triangleCount;                          // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1410e9650_a2) == 0x20, "Struct_1410e9650_a2 layout");
-}
+extern "C" void BSTArray_AppendRange(clib::hkArrayOf<hkGeometry__Triangle>* self, hkMemoryAllocator* heap, const hkGeometry__Triangle* source, int count);  // 1410ebdd0
+extern "C" void hkArray_append_ebf20(clib::hkArrayOf<clib::hkVector4f>* self, hkMemoryAllocator* heap, const clib::hkVector4f* source, int count);  // 1410ebf20
 
-namespace {
-// Struct_1410e9650_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410e9650_a3 {
-    void* vertices;                        // 00  src: GUESS (medium)
-    unsigned int vertexCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* triangles;                        // 10  src: GUESS (medium)
-    unsigned int triangleCount;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1410e9650_a3) == 0x20, "Struct_1410e9650_a3 layout");
-}
-extern "C" void BSTArray_AppendRange(void*, void*, void*, unsigned int);  // 1410ebdd0
-extern "C" long long hkArray_append_ebf20(void*, void*, void*, unsigned int);  // 1410ebf20
-extern "C" char DAT_1420bce08[];
-
-extern "C" long long sub_1410e9650(hkpCompressedMeshShapeBuilder* self, Struct_1410e9650_a2* dest /* src: GUESS (medium) */, Struct_1410e9650_a3* geom /* src: GUESS (medium) */) {
-    long long i = dest->triangleCount;
-    int unk08 = dest->vertexCount;
-    BSTArray_AppendRange(&dest->triangles, hkContainerHeapAllocator_s_alloc, geom->triangles, geom->triangleCount);
-    if ((int)i < dest->triangleCount) {
-        long long position = 0x10 * i;
-        do {
-            position += 0x10;
-            i = (int)(i + 1);
-            *(int*)(position + (char*)dest->triangles - 0x10) += unk08;
-            *(int*)(position + (char*)dest->triangles - 0xC) += unk08;
-            *(int*)(position + (char*)dest->triangles - 0x8) += unk08;
-        } while ((int)i < dest->triangleCount);
+extern "C" void sub_1410e9650(hkpCompressedMeshShapeBuilder* self, hkGeometry* dest /* src: GUESS (medium) */, const hkGeometry* geometry /* src: GUESS (medium) */) {
+    int i = dest->triangles.size;
+    const int firstVertex = dest->vertices.size;
+    BSTArray_AppendRange(&dest->triangles, havok::ContainerHeap(), geometry->triangles.items, geometry->triangles.size);
+    for (; i < dest->triangles.size; ++i) {
+        dest->triangles.items[i].a += firstVertex;
+        dest->triangles.items[i].b += firstVertex;
+        dest->triangles.items[i].c += firstVertex;
     }
-    return hkArray_append_ebf20(dest, hkContainerHeapAllocator_s_alloc, geom->vertices, geom->vertexCount);
+    hkArray_append_ebf20(&dest->vertices, havok::ContainerHeap(), geometry->vertices.items, geometry->vertices.size);
 }

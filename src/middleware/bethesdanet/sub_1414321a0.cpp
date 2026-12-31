@@ -22,12 +22,12 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141ae63e8[];
 
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
-extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
+extern "C" void bnet_Subscription_Detach(char* self) throw(...);  // 14130a840
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 
-extern "C" void sub_1414321a0(Struct_1414321a0_self* self) {
+extern "C" void sub_1414321a0(Struct_1414321a0_self* self) noexcept {
     bnet_Operation_dtor_03f90((void**)&self->operation);
     self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);

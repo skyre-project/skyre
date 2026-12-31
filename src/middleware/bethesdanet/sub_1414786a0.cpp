@@ -2,31 +2,17 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_catalog.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1414786a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414786a0_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned char deliverableId[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char details[0x240];         // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char quantity[0x8];          // 278  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isRepeatable[0x8];          // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char displayPriority[0x8];          // 288  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414786a0_a2) == 0x290, "Struct_1414786a0_a2 layout");
-}
+using bnet::Catalog::Fulfillment;
 
-extern "C" int _stricmp(const char*, const char*);
 extern "C" char bnet_Json_ReadNumberMember(void** context, const char* str, long long* a3, char optional, char nullable);  // 141448370
 extern "C" char ReadJsonFlag(char** context, const char* name, bool* out, char optional);  // 141448430
 extern "C" char ReadJsonUInt64(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 141448b90
 extern "C" char ReadJsonString_4ea40(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 14144ea40
 extern "C" char ReadJsonString_77a50(void** context, char* name, void* out, char optional, char nullable);  // 141477a50
 extern "C" void ConvertDetails_FromJson(void* a1, char* a2, void* a3, void* a4);  // 141478170
-
-extern "C" long long DAT_143356368;
-extern "C" void (*DAT_143356370)(void*);
 
 namespace {
 struct DynStr {
@@ -50,7 +36,7 @@ struct DynStr {
 };
 }  // namespace
 
-extern "C" void sub_1414786a0(void* context /* src: GUESS (low) */, Struct_1414786a0_a2* item /* src: GUESS (low) */, void* result /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
+extern "C" void sub_1414786a0(void* context /* src: GUESS (low) */, Fulfillment* item /* src: GUESS (low) */, void* result /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     unsigned long long disp_prio;
     void* ctx11[4];
     void* ctx12[4];
@@ -92,7 +78,7 @@ extern "C" void sub_1414786a0(void* context /* src: GUESS (low) */, Struct_14147
         bnet_Json_ReadNumberMember(ctx14, "quantity", reinterpret_cast<long long*>((char*)&item->quantity), 0, 0)) {
         if (ReadJsonUInt64(ctx15, "display_priority", &disp_prio, 1, 1)) {
             bool z = (((char*)item)[0x290] == 0);
-            *(unsigned long long*)&item->displayPriority = disp_prio;
+            *(unsigned long long*)&item->displayPriority.value = disp_prio;
             if (z) {
                 ((char*)item)[0x290] = 1;
             }
@@ -112,6 +98,6 @@ extern "C" void sub_1414786a0(void* context /* src: GUESS (low) */, Struct_14147
             }
         }
 
-        ConvertDetails_FromJson(context, (char*)&item->details, result, extra);
+        ConvertDetails_FromJson(context, (char*)&item->entitlement, result, extra);
     }
 }

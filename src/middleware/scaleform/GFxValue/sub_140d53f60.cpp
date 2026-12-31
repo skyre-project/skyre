@@ -15,26 +15,14 @@ enum PlaceInfoFlags : unsigned char { kPlaceHasFilters = 0x20,
 }  // namespace
 
 extern "C" void GArrayDataBase_Reserve_36d40(gfx::ArrayData* filters, void* heapOwner, size_t capacity);  // 140d36d40: Reserve
-extern "C" void GRenderer_Cxform_ctor(float* colorTransform);  // 140d6dcf0: GRenderer::Cxform's constructor
 extern "C" unsigned GFxFilterDesc_ReadList(gfx::StreamContext* stream, gfx::FilterDesc* filters, unsigned maxFilters);  // 140e01360: GFx_LoadFilters
 extern "C" void GArray_CopyFilterDescs(gfx::FilterDesc* to, size_t count, const gfx::FilterDesc* from);  // 140d31650: copies an array
-
-static __forceinline void Initialize(gfx::FilterDesc* filter) {
-    filter->blur.mode = 0;
-    filter->blur.blurX = 5.0f;
-    filter->blur.blurY = 5.0f;
-    filter->blur.passes = 1;
-    filter->blur.offsetX = 0.0f;
-    filter->blur.offsetY = 0.0f;
-    filter->blur.strength = 1.0f;
-    GRenderer_Cxform_ctor(filter->blur.colorTransform);
-}
 
 static __forceinline void ReadFilters(gfx::StreamContext* stream, gfx::ArrayData* filters) {
     constexpr int kMaxFilters = 4;
     gfx::FilterDesc items[kMaxFilters];
     for (gfx::FilterDesc& item : items)
-        Initialize(&item);
+        gfx::Initialize(&item.Blur);
     const unsigned count = GFxFilterDesc_ReadList(stream, items, kMaxFilters);
     if (count == 0)
         return;

@@ -12,7 +12,7 @@ using Headers = bnet::SmallVector<Header, 16>;
 extern "C" Header* bnet_ChunkInfo_delete(Header* self, unsigned flags);  // 141294480: scalar deleting destructor
 extern "C" void bnet_Vector_dtor_93d00(bnet::Vector<Header>* self);  // 141293d00: destructor of the heap part
 
-extern "C" void sub_141293bc0(Headers* self) {
+extern "C" void sub_141293bc0(Headers* self) noexcept {
     if (self->IsInline()) {
         for (size_t i = 0; i < self->size; ++i) {
             self->inlineItems[i].value.FreeBlock();

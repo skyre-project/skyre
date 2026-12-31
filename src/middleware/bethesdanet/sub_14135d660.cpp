@@ -6,9 +6,9 @@ struct Record {
     char unk000[0xED0];
 };
 
-extern "C" void bnet_Mods_CollectionInfo_dtor(Record* self);  // 14134e120: ~Record
+extern "C" void bnet_Mods_CollectionInfo_dtor(Record* self) throw(...);  // 14134e120: ~Record
 
-extern "C" void sub_14135d660(bnet::Vector<Record>* vector) {
+extern "C" void sub_14135d660(bnet::Vector<Record>* vector) noexcept {
     if (!vector->first)
         return;
     bnet::DestroyItems(vector->first, vector->last, bnet_Mods_CollectionInfo_dtor);

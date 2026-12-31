@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d00200: variadic dispatch via a refcounted slot table at +0x24a8; returns first qword of the resolved slot object
 #include "types/GFxSprite.h"
-#include "types/Struct_140d3e830.h"
+#include "types/GFxMovieRoot__ReturnValueHolder.h"
 #include "types/GFxMovieRoot.h"
 
 namespace {
@@ -65,15 +65,15 @@ L8:
     __int64 result = 0;
     if (ok) {
         ((Struct_140d00200_unk24A8*)self->pRetValHolder)->stringCount = 0;
-        Struct_140d3e830* retValHolder = (Struct_140d3e830*)self->pRetValHolder;
-        unsigned long long unk30 = retValHolder->stringCount;
-        retValHolder->stringCount = unk30 + 1;
-        Struct_140d3e830* reloadedRetValHolder = (Struct_140d3e830*)self->pRetValHolder;
-        unsigned int n = reloadedRetValHolder->stringCount;
-        if (reloadedRetValHolder->stringCapacity < n) {
+        GFxMovieRoot__ReturnValueHolder* retValHolder = (GFxMovieRoot__ReturnValueHolder*)self->pRetValHolder;
+        unsigned long long unk30 = retValHolder->StringArrayPos;
+        retValHolder->StringArrayPos = unk30 + 1;
+        GFxMovieRoot__ReturnValueHolder* reloadedRetValHolder = (GFxMovieRoot__ReturnValueHolder*)self->pRetValHolder;
+        unsigned int n = reloadedRetValHolder->StringArrayPos;
+        if (reloadedRetValHolder->StringArray_Size < n) {
             if (n < 1u)
                 n = 1;
-            GArrayDataBase_GASString_Resize((Arr*)&reloadedRetValHolder->strings, n);
+            GArrayDataBase_GASString_Resize((Arr*)&reloadedRetValHolder->StringArray, n);
         }
         GFxSprite* obj = self->pLevel0Movie;
         long long ctx = ((long long (*)(void*))obj->vtbl->vf1C)(obj);

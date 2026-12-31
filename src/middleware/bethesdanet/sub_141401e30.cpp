@@ -3,6 +3,7 @@
 #include "bnet_b_json_readers.h"
 
 extern "C" void sub_141401e30(const void* json, bnet::FixedString<0x800>* url, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertUploadPartResponse", json, error, request);
+    const JsonReadContext context = {"ConvertUploadPartResponse", json, error, request};
+    *error = 0;
     JsonReadMember(&context, "presigned_url", url, false, false);
 }

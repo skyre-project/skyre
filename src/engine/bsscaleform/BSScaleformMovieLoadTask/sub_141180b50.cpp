@@ -1,4 +1,5 @@
 // name: GFxDrawTextImpl::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxDrawTextImpl's vtable 141a9ca50 in the GFx 3.3.94 library)
+#include "gfx_delete.h"
 #include "types/GFxDrawTextImpl.h"
 #include <stdint.h>
 #include "types/GMemoryHeap.h"
@@ -18,7 +19,6 @@ struct Opaque_141180b50_unk10Obj;
 // Opaque_141180b50_unk18Obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141180b50_unk18Obj;
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a9c8b0[];
 extern "C" char DAT_141a9ca50[];
@@ -27,7 +27,7 @@ extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 struct Struct_140e0b610;
 
 // sub_141180b50: vtable-set teardown of object at a1; releases members, base dtor, optional free (a2&1)
-extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, unsigned int flags /* src: GUESS (medium) */) {
+extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, unsigned flags /* src: GUESS (medium) */) {
     void* handle = self->colorMatrix;  // src: GUESS (low)
     ((((Struct_141180b50_self*)self)->unk00)) = GFxDrawTextImpl_vftable_3;
     if (handle) {
@@ -45,14 +45,6 @@ extern "C" GFxDrawTextImpl* sub_141180b50(GFxDrawTextImpl* self, unsigned int fl
         GRefCountNTSImpl_Release(unk10Obj);
     ((((Struct_141180b50_self*)self)->unk00)) = Scaleform_vftable_with_Destruct_80ae0;
     GRefCountImplCore_dtor_f3100(self);
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            void* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
-            ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, self);
-            return self;
-        }
-        // flag 4 selects a sized free
-        crt_global_delete(self, 0x80);
-    }
+    gfx::FinishDelete(self, flags, 0x80);
     return self;
 }

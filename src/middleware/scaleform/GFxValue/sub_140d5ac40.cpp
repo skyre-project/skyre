@@ -101,7 +101,7 @@ LABEL_9: {
         Struct_140d66970* userData = (Struct_140d66970*)self->pUserData;
         if (userData) {
             Struct_140d5ac40_v9* unk00 = (Struct_140d5ac40_v9*)userData->unk00;
-            if ((unk00->refCount)-- == 1)
+            if (--unk00->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk00);
             MMFree(userData);
         }

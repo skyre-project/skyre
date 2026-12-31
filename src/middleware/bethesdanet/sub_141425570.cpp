@@ -21,10 +21,10 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
-extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
+extern "C" void bnet_Subscription_Detach(char* self) throw(...);  // 14130a840
 extern "C" void bnet_Callback_dtor_03d50(char* self);  // 141303d50
 
-extern "C" void** sub_141425570(Struct_141425570_self* self) {
+extern "C" void** sub_141425570(Struct_141425570_self* self) noexcept {
     self->vtbl = bnet_ListenOperation_vftable;
     self->unk18 = bnet_ListenOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);

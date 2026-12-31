@@ -3,7 +3,7 @@
 #include "bnet_support.h"
 
 extern "C" void sub_14142b1b0(void* /*self*/, bnet::OwnedPointer* first, bnet::OwnedPointer* last) {
-    bnet::DestroyItems(first, last, [](bnet::OwnedPointer* pointer) {
+    bnet::DestroyItems(first, last, [](bnet::OwnedPointer* pointer) noexcept {
         if (pointer->deleter)
             pointer->deleter(pointer->object);
         pointer->object = nullptr;

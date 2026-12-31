@@ -8,7 +8,7 @@ struct Object {
     bnet::Vector<char> second;          // 50  another one
 };
 
-extern "C" void sub_1413a25b0(Object* object) {
+extern "C" void sub_1413a25b0(Object* object) noexcept {
     if (!object)
         return;
     object->second.FreeBlock();

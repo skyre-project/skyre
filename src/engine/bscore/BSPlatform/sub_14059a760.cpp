@@ -74,7 +74,7 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
             if (obj) {
                 const char* fileName = str_Empty_19;  // src: GUESS (medium)
                 const char* recName = str_Empty_19;  // src: GUESS (medium)
-                const char* objName = (const char*)obj->unk98;  // src: GUESS (medium)
+                const char* objName = obj->downloadFilePath.data;  // src: GUESS (medium)
                 if (objName)
                     fileName = objName;
                 if (BSPlatform_BSBethesdaPlatform_IsValidDownloadRecord((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)fileName)) {

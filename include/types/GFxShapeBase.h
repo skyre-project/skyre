@@ -1,15 +1,19 @@
 // GFxShapeBase -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK), vtable 141a3e628: stored by GFxShapeBase::~GFxShapeBase (constructor / destructor of that class by matching code) and by no unrelated class; 19 slots, as many as the library's GFxShapeBase table;
-// fields as its 19-slot vtable's functions and constructors access `this` (unk<offset>), sizeof is the known prefix.
+// the part that all shapes have; the paths follow in the derived classes.
 // First generated from CommonLib-based layout data; hand-maintained since
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
 #include "types/_nested.h"
 #include "types/_hk.h"
+#include "types/GRect_float.h"
 
 struct GFxCachedMeshSetBag;
+struct GFxMeshCache;
 struct GFxMeshSet;
 struct GFxShapeBase;
+
+extern "C" char vtbl_141a3e628[];  // the vtable
 
 struct GFxShapeBase_vtbl {
     /* 000 */ void* (*__vecDelDtor)(GFxShapeBase* self, unsigned int flags);
@@ -39,39 +43,36 @@ struct GFxShapeBase {
     void* __vftable;                          // 00
     const GFxShapeBase_vtbl* vtbl;
     };
-    uint64_t bounds;                          // 08  // src: GUESS (confidence: medium) (start of the bounding rectangle, transformed and tested for visibility)
-    uint64_t unk10;                           // 10
-    uint32_t unk18;                           // 18
+    GRect_float Bound;                        // 08  // src: SCALEFORM_SDK
+    volatile int32_t RefCount;                // 18  // src: SCALEFORM_SDK
     unsigned char _pad_1C[0x4];
-    void* meshCache;                          // 20  // src: GUESS (confidence: medium) (mesh cache that is told when the shape is destroyed)
-    GFxCachedMeshSetBag* cachedMeshSets;      // 28  // src: SCALEFORM_SDK (type)  // src: GUESS (confidence: medium) (bag of cached mesh sets that belong to the shape)
-    GFxMeshSet* meshSet;                      // 30  // src: GUESS (confidence: medium) (own mesh set, created on tessellation and deleted)
-    uint8_t shapeFlags;                       // 38  // src: GUESS (confidence: medium) (bits tested for scaling, edge smoothing and path reading)
-    unsigned char _pad_39[0x7];
-    void* pathData;                           // 40  // src: GUESS (confidence: medium) (start of the byte stream read by the path iterator)
-    void* unk48;                              // 48
-    uint16_t unk50;                           // 50
-    uint16_t unk52;                           // 52
-    unsigned char _pad_54[0x4];
-    uint64_t unk58;                           // 58
-    uint64_t unk60;                           // 60
-    uint16_t unk68;                           // 68
-    unsigned char _pad_6A[0x6];
+    GFxMeshCache* pMeshCache;                 // 20  // src: SCALEFORM_SDK  told when the shape is destroyed
+    GFxCachedMeshSetBag* pMeshSetBag;         // 28  // src: SCALEFORM_SDK  the cached mesh sets of the shape
+    GFxMeshSet* pPreTessMesh;                 // 30  // src: SCALEFORM_SDK  its own mesh set, made in advance
+    uint8_t Flags;                            // 38  // src: SCALEFORM_SDK
+    uint8_t HintedGlyphSize;                  // 39  // src: SCALEFORM_SDK
+    unsigned char _pad_3A[0x6];
+
+    enum : uint8_t {  // Flags
+        kTwentiethPixels = 0x02,  // src: GUESS (confidence: medium) (the path reader scales by 1/20)
+        kNonZeroFill = 0x08,      // src: GUESS (confidence: medium) (copied to the compound shape's fill rule)
+        kValidBounds = 0x10,      // src: GUESS (confidence: medium) (Bound is used only with this flag)
+        kStylesSupport = 0x40,    // src: SCALEFORM_SDK (GFxShapeBase::Flags_StylesSupport)
+        kS9GSupport = 0x80,       // src: SCALEFORM_SDK (GFxShapeBase::Flags_S9GSupport)
+    };
+
+    __forceinline GFxShapeBase() : __vftable(vtbl_141a3e628), RefCount(1), pMeshCache(nullptr), pMeshSetBag(nullptr), pPreTessMesh(nullptr) {
+        Bound.SetRect(0, 0, 0, 0);
+        Flags = 0;
+        HintedGlyphSize = 0;
+    }
 };
 
-static_assert(sizeof(GFxShapeBase) == 0x70, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, __vftable) == 0x00, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, bounds) == 0x08, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk10) == 0x10, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk18) == 0x18, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, meshCache) == 0x20, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, cachedMeshSets) == 0x28, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, meshSet) == 0x30, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, shapeFlags) == 0x38, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, pathData) == 0x40, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk48) == 0x48, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk50) == 0x50, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk52) == 0x52, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk58) == 0x58, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk60) == 0x60, "GFxShapeBase layout");
-static_assert(offsetof(GFxShapeBase, unk68) == 0x68, "GFxShapeBase layout");
+static_assert(sizeof(GFxShapeBase) == 0x40, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, Bound) == 0x08, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, RefCount) == 0x18, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, pMeshCache) == 0x20, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, pMeshSetBag) == 0x28, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, pPreTessMesh) == 0x30, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, Flags) == 0x38, "GFxShapeBase layout");
+static_assert(offsetof(GFxShapeBase, HintedGlyphSize) == 0x39, "GFxShapeBase layout");

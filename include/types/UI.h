@@ -1,7 +1,7 @@
 // UI -- layout from CommonLib (powerof3 CommonLibSSE, GPL-3.0-or-later / CommonLibSSE-NG, MIT), flattened;
 // checked against this codebase's accesses. First generated from CommonLib-based layout
 // data; hand-maintained since.
-// CLASS MODE: virtual slots and the methods of src/engine/bsgraphics/UI.cpp;
+// CLASS MODE: the methods of src/engine/bsgraphics/UI.cpp;
 // keep it in step with the class file.
 #pragma once
 #include <stddef.h>
@@ -9,25 +9,15 @@
 #include "types/_nested.h"
 #include "skd.h"
 #include "skd_ints.h"
+#include "types/BSTEventSource.h"
 
 
 struct Struct_141169d20;  // classhdr: method type
 struct UI {
-    // virtual functions in retail slot order (implicit vtable pointer at 00)
-    virtual ~UI();                               // slot 000 (no vtable struct)
-
-    clib::BSTArray<void*> sinks;              // 08  BSTArray<Sink*>
-    clib::BSTArray<void*> pendingRegisters;   // 20  BSTArray<Sink*>
-    clib::BSTArray<void*> pendingUnregisters; // 38  BSTArray<Sink*>
-    clib::BSSpinLock lock;                    // 50  mutable BSSpinLock
-    bool notifying;                           // 58
-    uint8_t pad51;                            // 59  std::uint8_t
-    uint16_t pad52;                           // 5A  std::uint16_t
-    uint32_t pad54;                           // 5C  std::uint32_t
-    void* __vftable_BSTEventSource_;          // 60
-    unsigned char _pad_68[0x50];
-    void* __vftable_BSTEventSource__B8;       // B8
-    unsigned char _pad_C0[0x50];
+    unsigned char _pad_0[0x8];
+    BSTEventSource menuOpenClose;             // 08  src: COMMONLIB (UI: BSTEventSource<MenuOpenCloseEvent>)
+    BSTEventSource menuModeChange;            // 60  src: COMMONLIB (UI: BSTEventSource<MenuModeChangeEvent>)
+    BSTEventSource customRenderingChange;     // B8  src: GUESS (medium) (told when the menus on the screen become only custom rendering ones, or no longer)
     clib::BSTArray<void*> menuStack;          // 110  BSTArray<GPtr<IMenu>>
     clib::BSTScatterTable menuMap;            // 128  BSTHashMap<BSFixedString, UIMenuEntry>
     clib::BSSpinLock processMessagesLock;     // 158  mutable BSSpinLock
@@ -67,16 +57,7 @@ struct UI {
 };
 
 static_assert(sizeof(UI) == 0x1C8, "UI layout");
-static_assert(offsetof(UI, sinks) == 0x08, "UI layout");
-static_assert(offsetof(UI, pendingRegisters) == 0x20, "UI layout");
-static_assert(offsetof(UI, pendingUnregisters) == 0x38, "UI layout");
-static_assert(offsetof(UI, lock) == 0x50, "UI layout");
-static_assert(offsetof(UI, notifying) == 0x58, "UI layout");
-static_assert(offsetof(UI, pad51) == 0x59, "UI layout");
-static_assert(offsetof(UI, pad52) == 0x5A, "UI layout");
-static_assert(offsetof(UI, pad54) == 0x5C, "UI layout");
-static_assert(offsetof(UI, __vftable_BSTEventSource_) == 0x60, "UI layout");
-static_assert(offsetof(UI, __vftable_BSTEventSource__B8) == 0xB8, "UI layout");
+static_assert(offsetof(UI, customRenderingChange) == 0xB8, "UI layout");
 static_assert(offsetof(UI, menuStack) == 0x110, "UI layout");
 static_assert(offsetof(UI, menuMap) == 0x128, "UI layout");
 static_assert(offsetof(UI, processMessagesLock) == 0x158, "UI layout");

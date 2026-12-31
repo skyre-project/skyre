@@ -2,8 +2,6 @@
 // Destroys a JSON parser: two texts, the list of errors and the stack of nodes.
 #include "msvc_std.h"
 
-extern "C" void operator_delete_sized(void* block);  // 1415a743c
-
 // std::deque of MSVC 14: the items are in blocks, `map` points to them. One item or two fit into a block here.
 template <class T, size_t kBlockSize>
 struct Deque {
@@ -21,13 +19,13 @@ struct Deque {
     __forceinline void FreeBlocks() {
         for (size_t i = mapSize; i != 0; --i) {
             if (map[i - 1])
-                operator_delete_sized(map[i - 1]);
+                operator_delete_sized(map[i - 1], kBlockSize * sizeof(T));
         }
         if (map)
             msvc::Deallocate(map, mapSize * sizeof(T*));
         mapSize = 0;
         map = nullptr;
-        operator_delete_sized(proxy);
+        operator_delete_sized(proxy, 0x10);
         proxy = nullptr;
     }
 };

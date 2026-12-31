@@ -6,16 +6,14 @@ struct Callable {
     const void* vtbl;                   // 00
     msvc::SharedPointer capture;        // 08
 };
-extern "C" bnet::OwnedPointer* bnet_std_Functional_ctor_33570(bnet::OwnedPointer* result, msvc::SharedPointer* capture, void* buffer, size_t room);  // 141333570: makes a callable
+extern "C" bnet::OwnedPointer* bnet_std_Functional_ctor_33570(bnet::OwnedPointer* result, msvc::SharedPointer* capture, void* buffer, size_t room) throw(...);  // 141333570: makes a callable
 
-extern "C" bnet::OwnedPointer* sub_141339ed0(const Callable* self, bnet::OwnedPointer* result, void* buffer, size_t room) {
+extern "C" bnet::OwnedPointer* sub_141339ed0(const Callable* self, bnet::OwnedPointer* result, void* buffer, size_t room) noexcept {
     msvc::SharedPointer share;
     bnet::CopyShared(&share, &self->capture);
     bnet::OwnedPointer temporary;
     bnet::OwnedPointer* copy = bnet_std_Functional_ctor_33570(&temporary, &share, buffer, room);
-    *result = *copy;
-    copy->object = nullptr;
-    copy->deleter = nullptr;
+    copy->MoveTo(result);
     temporary.Reset();
     if (share.count)
         share.count->Release();

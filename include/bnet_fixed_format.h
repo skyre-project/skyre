@@ -38,14 +38,14 @@ __forceinline void AppendTextWith(FixedString<kRoom>* self, const char* text, si
     bool wasInline = HeapRoom(self) == 0;
     size_t oldLength = self->length;
     size_t newLength = oldLength + length;
-    FixedString_resize_68070((Vector<char>*)self, newLength + 1);
+    FixedString_resize_68070(&self->heap, newLength + 1, &self->heap);
     if (wasInline) {
         warn("FixedString size exceeded original capacity, memory will be allocated");
-        functions.copy(self->first, HeapRoom(self), self->text, oldLength);
+        functions.copy(self->heap.first, HeapRoom(self), self->text, oldLength);
         self->text[0] = 0;
     }
-    functions.copy(self->first + oldLength, HeapRoom(self) - oldLength, text, length);
-    self->first[newLength] = 0;
+    functions.copy(self->heap.first + oldLength, HeapRoom(self) - oldLength, text, length);
+    self->heap.first[newLength] = 0;
     self->length = newLength;
 }
 
@@ -67,11 +67,11 @@ __forceinline int Format(FixedString<kRoom>* self, const char* format, char* arg
         if (needed > HeapRoom(self)) {
             if (needed > ~(size_t)0 >> 1)
                 throwTooLong(self);
-            reserve((Vector<char>*)self, needed);
+            reserve(&self->heap, needed);
         }
     }
     size_t room = HeapRoom(self);
-    int length = bnet_FormatText_Thunk(room ? self->first : self->text, room ? room : kRoom, format, arguments);
+    int length = bnet_FormatText_Thunk(room ? self->heap.first : self->text, room ? room : kRoom, format, arguments);
     if (length >= 0 && (size_t)length <= CapacityOf(self)) {
         self->length = length;
         return length;
@@ -94,11 +94,11 @@ __forceinline int FormatWith(FixedString<kRoom>* self, const char* format, char*
         if (needed > HeapRoom(self)) {
             if (needed > ~(size_t)0 >> 1)
                 throwTooLong(self);
-            reserve((Vector<char>*)self, needed);
+            reserve(&self->heap, needed);
         }
     }
     size_t room = HeapRoom(self);
-    int length = bnet_FormatText_Thunk(room ? self->first : self->text, room ? room : kRoom, format, arguments);
+    int length = bnet_FormatText_Thunk(room ? self->heap.first : self->text, room ? room : kRoom, format, arguments);
     if (length >= 0 && (size_t)length <= CapacityOf(self)) {
         self->length = length;
         return length;

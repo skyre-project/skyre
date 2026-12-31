@@ -3,7 +3,7 @@
 #include "types/CombatBehaviorFleeToAlly.h"
 #include "types/Struct_140882580.h"
 #include "types/CombatThreadContext.h"
-#include "types/Struct_14048f1d0.h"
+#include "types/BGSLoadedReferenceCollection.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -169,16 +169,16 @@ void CombatBehaviorFleeToAlly::Enter() {
         BSTArrayBase_ctor((char*)&list.size);
         float attackerRadius = ((Actor*)attacker)->GetBoundRadius();  // src: GUESS (medium)
 
-        Struct_14048f1d0* highActors = (Struct_14048f1d0*)*(char**)pLoadedReferenceCollection;  // src: GUESS (medium)
+        BGSLoadedReferenceCollection* highActors = (BGSLoadedReferenceCollection*)*(char**)pLoadedReferenceCollection;  // src: GUESS (medium)
         Struct_14089f240_slot* slot = 0;  // src: GUESS (medium)
         char* scanEnd = 0;  // src: GUESS (medium)
         char* end = 0;  // src: GUESS (medium)
-        char* tbl = (char*)highActors->buckets;  // src: GUESS (medium)
+        char* tbl = (char*)highActors->actors.references.entries;  // src: GUESS (medium)
         if (tbl) {
-            scanEnd = tbl + 0x10ull * highActors->bucketCount;
+            scanEnd = tbl + 0x10ull * highActors->actors.references.capacity;
             slot = (Struct_14089f240_slot*)tbl;
             while ((char*)slot < scanEnd && !slot->nextSlot) ++slot;
-            end = tbl + 0x10ull * highActors->bucketCount;
+            end = tbl + 0x10ull * highActors->actors.references.capacity;
         }
         while ((char*)slot != end) {
             unsigned actorHandle = slot ? slot->actorHandle : 0;  // src: GUESS (medium)

@@ -74,7 +74,7 @@ static __forceinline void Fail(RequestTask* self, long long error, Write write) 
     self->vtbl->SetError(self, error);
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, kLogAlways))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, kLogAlways))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= kLogAlways)
         write(bnet_Log_BDK_Network_f8170);
     if (bnet_Logger_GoesToReport(kLogAlways, g_bnet_WebSocketJob_CheckReceiveFrame_index))
         write(bnet_ReportLog_bdk_network_f81e0);

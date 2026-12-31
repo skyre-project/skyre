@@ -24,16 +24,16 @@ struct GFxTextAllocator {
 
     // flat union member was: const GFxTextAllocator_vtbl* vtbl;            // classhdr: vtable access
 
-    uint32_t RefCount;                        // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
+    volatile int32_t RefCount;                // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
     void* TextFormatStorage;                  // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
-    unsigned char _pad_18[0x8];
+    void* ParagraphFormatStorage;             // 18  // src: SCALEFORM_SDK
     uint32_t TextFormatStorageCap;            // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
-    unsigned char _pad_24[0x4];
+    uint32_t ParagraphFormatStorageCap;       // 24  // src: SCALEFORM_SDK
     int32_t NewParagraphId;                   // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
     GMemoryHeap* pHeap;                       // 30  // src: SCALEFORM_SDK (type)
-    unsigned char _pad_38[0x48];
+    unsigned char EmptyTextFormat[0x48];      // 38  // src: SCALEFORM_SDK (a GFxTextFormat)
     uint8_t Flags;                            // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
     unsigned char _pad_81[0x7];
 

@@ -85,7 +85,7 @@ extern "C" long long sub_140db2240(GASFnCall* fnCall) {
     resultValue->payload = substring->stringNode;
     ++result->refCount;
     Struct_140db2240_v18* v18 = (Struct_140db2240_v18*)substringHolder;
-    if ((v18->refCount)-- == 1)
+    if (--v18->refCount == 0)
         return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)v18);
     return (long long)result;
 }

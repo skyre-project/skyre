@@ -9,11 +9,14 @@
 #include "types/NiAlphaProperty.h"
 #include "types/BSFadeNode.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "types/BSShaderProgramData.h"
 #include "types/BSEffectShader.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+
+namespace constants = renderstate::effectconstants;
 
 extern "C" unsigned long long BSShaderManager_GetCurrentAccumulator();  // 1414ecb90
 extern "C" void* D3DXMatrixTranspose_a9c78(void* pOut, const void* pM);  // 1415a9c78
@@ -67,8 +70,8 @@ __forceinline unsigned long long ViewOf(const NiSourceTexture* texture) {
 // The names of the constants are from Effect.hlsl; src: COMMUNITY (Community Shaders, GPL-3.0)
 __forceinline void SetPixelConstants(const EffectData& effect, const ConstantGroup* group, bool hasColorPalette) {
     const BSPixelShaderState* const places = (const BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;
-    float* const membraneVars = At(group, places->unk43);
-    clib::NiColorA& propertyColor = *(clib::NiColorA*)At(group, places->unk40);
+    float* const membraneVars = At(group, places->constantOffsets[constants::kMembraneVars]);
+    clib::NiColorA& propertyColor = *(clib::NiColorA*)At(group, places->constantOffsets[constants::kPropertyColor]);
     membraneVars[0] = effect.edgeExponent;
     const clib::NiColorA& fill = effect.fillColor;
     if (hasColorPalette) {
@@ -79,28 +82,28 @@ __forceinline void SetPixelConstants(const EffectData& effect, const ConstantGro
         const clib::NiColorA scaled = {fill.red * scale, fill.green * scale, fill.blue * scale, fill.alpha * scale};
         propertyColor = scaled;
     }
-    *(clib::NiColorA*)At(group, places->unk42) = effect.rimColor;  // MembraneRimColor
+    *(clib::NiColorA*)At(group, places->constantOffsets[constants::kMembraneRimColor]) = effect.rimColor;  // MembraneRimColor
 }
 
 __forceinline void SetVertexConstants(const EffectData& effect, const ConstantGroup* group, const void* world, const void* previousWorld,
                                       const void* worldInverse, const NiAVObject* model) {
     const BSShaderProgramData* const places = (const BSShaderProgramData*)BSGraphics_pDefaultContext;
-    D3DXMatrixTranspose_a9c78(At(group, places->unk50), world);
-    D3DXMatrixTranspose_a9c78(At(group, places->unk51), previousWorld);
+    D3DXMatrixTranspose_a9c78(At(group, places->constantOffsets[constants::kWorld]), world);
+    D3DXMatrixTranspose_a9c78(At(group, places->constantOffsets[constants::kPreviousWorld]), previousWorld);
 
-    float* const texcoordOffset = At(group, places->unk5A);
+    float* const texcoordOffset = At(group, places->constantOffsets[constants::kTexcoordOffsetMembrane]);
     texcoordOffset[0] = effect.textureOffset[0];
     texcoordOffset[1] = effect.textureOffset[1];
     texcoordOffset[2] = effect.textureScale[0];
     texcoordOffset[3] = effect.textureScale[1];
 
-    float* const eyePosition = At(group, places->unk53);
+    float* const eyePosition = At(group, places->constantOffsets[constants::kEyePosition]);
     const BSShaderAccumulator* const accumulator = (const BSShaderAccumulator*)BSShaderManager_GetCurrentAccumulator();
     D3DXVec3TransformCoord_a9ca2(eyePosition, &accumulator->eyePosition, worldInverse);
 
     // Retail writes the place of the camera here and then replaces two thirds of it: from where to where the model reaches in height.
     const unsigned int kUnk22 = 22;  // one of the engine's ways to draw
-    float* const heights = At(group, places->unk5C);
+    float* const heights = At(group, places->constantOffsets[constants::kPosAdjust]);
     heights[2] = g_BSGraphics_UpdateCameraState_float_3;
     const float radius = g_BSShaderManager_SetRenderMode_int == kUnk22 ? g_Main_DrawWorld_Init_float_4 : model->worldBound.radius;
     const float middle = g_BSShaderManager_SetRenderMode_int == kUnk22 ? -g_Main_DrawWorld_Init_float_4 : model->worldBound.center.z;
@@ -115,7 +118,7 @@ __forceinline void SetAlphaTestReference(const ConstantGroup* group, const NiAlp
     float reference = (float)threshold * kStep + kAlmostStep;
     if (threshold == 4)
         reference += kStep;
-    *At(group, ((const BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->unk41) = reference;
+    *At(group, ((const BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->constantOffsets[constants::kAlphaTestRef]) = reference;
 }
 
 // The four ways of laying an effect over the picture; other pairs leave it as it is.

@@ -1,6 +1,6 @@
 // name: HUDMenu::UpdateQuestTargetMarkers  // src: GUESS (confidence: medium) (called from HUDMenu::ProcessMessage; iterates quest target handles, checks teleport path refs, feeds)
 // sub_14093b0b0: walks entry table (stride 0x18), validates handles and calls sub_14093c540 per match (the 64-bit result of sub_1403e2cf0 is kept as a pointer).
-#include "types/Struct_14093b0b0.h"
+#include "types/CompassMarkers.h"
 #include "types/TESQuestTarget.h"
 
 #include <intrin.h>
@@ -72,7 +72,7 @@ extern "C" char DAT_143258d90[];
 extern "C" unsigned DAT_1432566ac;
 extern "C" unsigned DAT_1432566a8;
 
-extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) */, Struct_14093b0b0* ctx /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: ctx -> Struct_14093b0b0)
+extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) */, CompassMarkers* ctx /* src: GUESS (medium) */) {
     unsigned bits = 0;  // src: GUESS (low) -- bit 0 is a pending-visit flag
     Struct_14093b0b0_entry* entry = 0;  // src: GUESS (medium) -- current table entry
     unsigned outRef = 0;  // src: GUESS (low) -- out slot for sub_1403e2be0
@@ -121,7 +121,7 @@ extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) 
                             if (!refCount) resultKind = Compass_uiMarkerFrames;
                             unsigned trackOut = 0;  // src: GUESS (low)
                             Opaque_14093b0b0_trackRef* trackRef = (Opaque_14093b0b0_trackRef*)target->GetTrackingRef(&trackOut, (TESQuest*)*(char**)entry);  // src: GUESS (medium)
-                            Compass_AddTargetEntry(ctx, ctx, &ctx->unk1260, trackRef, resultKind);
+                            Compass_AddTargetEntry(ctx, ctx, ctx->positions, trackRef, resultKind);
                         }
                     }
                 }

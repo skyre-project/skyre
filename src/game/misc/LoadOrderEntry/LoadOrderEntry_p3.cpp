@@ -2,7 +2,6 @@
 // Layout: types/LoadOrderEntry.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with LoadOrderEntry.cpp.
 #include "polymorphic_object.h"
-#include "types/Struct_1415bdb80.h"
 #include "types/UI_Text3.h"
 #include "types/UIImageTextureSlot.h"
 #include "types/Struct_1415fff20.h"

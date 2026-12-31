@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "bnet_service.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -16,19 +17,6 @@ struct Struct_1413811a0_a1 {
     unsigned long long error;        // 23038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413811a0_a1) == 0x23040, "Struct_1413811a0_a1 layout");
-}
-
-namespace {
-// Struct_1413811a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413811a0_ctx {
-    unsigned char _pad_0[0xD9D0];
-    void* sessId;  // D9D0  src: GUESS (low)
-    unsigned char _pad_D9D8[0x8];
-    void* sessionIdCapacityEnd;  // D9E0  src: GUESS (low)
-    unsigned char _pad_D9E8[0x8];
-    unsigned char inlineSessionId[0x8];  // D9F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413811a0_ctx) == 0xD9F8, "Struct_1413811a0_ctx layout");
 }
 
 namespace {
@@ -68,7 +56,7 @@ extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned l
 extern "C" unsigned long long bnet_StringLength(const void* s);  // 14128eb90
 extern "C" void WriteMetadata_f5900(Q* a1, void* a2, char* a3, void* a4, void* a5, void* a6, int a7);  // 1412f5900
 extern "C" int sub_1412f6190(int index);
-extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int bnet_LibrarySettings_GetPlatform(char* a);  // 1412fc9a0
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
@@ -160,12 +148,7 @@ extern "C" void* sub_1413811a0(
             int platId = sub_1412f6190(resolvedPlatform);
             bnet_Telemetry_WideToJsonText(writer, str_platformId, platId);
 
-            Struct_1413811a0_ctx* ctx = (Struct_1413811a0_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
-            void* sessId = ctx->sessId;
-            if (ctx->sessionIdCapacityEnd == sessId) {
-                sessId = &ctx->inlineSessionId;
-            }
-            JsonWriter_WriteTextMember(writer, str_sessionId, sessId);
+            JsonWriter_WriteTextMember(writer, str_sessionId, (void*)bnet::ServiceOf(bnet_GetGlobalContext())->sessionId.Get());
 
             if (payloadJson && *payloadJson) {
                 JsonWriter_WriteRaw(writer, payloadJson);

@@ -20,7 +20,7 @@ struct Record {
 static_assert(offsetof(Record, unk1C0) == 0x1C0, "Record layout");
 static_assert(offsetof(Record, hasUnk2D0) == 0x2D8, "Record layout");
 
-extern "C" void sub_14143db00(Record* self) {
+extern "C" void sub_14143db00(Record* self) noexcept {
     if (self->hasUnk2D0)
         self->hasUnk2D0 = false;
     if (self->hasUnk2C0)

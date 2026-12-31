@@ -7,13 +7,13 @@ extern "C" {
 extern void* DAT_14219e5c0;
 extern char DAT_143204b40[];
 extern char str_1420bb258[];
-void* UIManager_ctor(void* arg);
+void* UI_ctor(void* arg);
 void MainMenu_Create();
 void UI_Register(void* mgr, const char* name, void (*handler)());
 }
 extern "C" void sub_1400bb760()
 {
     if (!UI_pInstance)
-        UI_pInstance = UIManager_ctor(DAT_143204b40);
+        UI_pInstance = UI_ctor(DAT_143204b40);
     UI_Register(UI_pInstance, str_1420bb258, MainMenu_Create);
 }

@@ -50,7 +50,7 @@ extern "C" __int64 sub_140d120c0(__int64* tableRef /* src: GUESS (high) */) {
             if (*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->nextIndex != (__int64)0xFFFFFFFFFFFFFFFEull) {
                 GASValue_dtor(cursor + entries + 0x20);
                 Struct_140d120c0_v6* valueNode = (Struct_140d120c0_v6*)(*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->name);
-                if ((valueNode->refCount)-- == 1)
+                if (--valueNode->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)valueNode);
                 *(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
             }

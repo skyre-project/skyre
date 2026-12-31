@@ -3,7 +3,7 @@
 #include "sce_pad_status.h"
 #include "global_names.h"
 
-extern "C" int sub_140ea41f0(int user, int* handle);
+extern "C" int crt_libpadCreateHandle(int user, int* handle);  // 140ea41f0
 
 extern "C" int sub_140e7b450(int user, int type, int index, const void* /*parameters*/) {
     const int kInternalAlreadyOpen = (int)0x80010001;
@@ -18,7 +18,7 @@ extern "C" int sub_140e7b450(int user, int type, int index, const void* /*parame
         return kScePadFatal;
 
     int handle;
-    const int status = sub_140ea41f0(user, &handle);
+    const int status = crt_libpadCreateHandle(user, &handle);
     libpadGiantUnlock();
     if (status >= 0)
         return handle;

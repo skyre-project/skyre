@@ -6,7 +6,7 @@
 extern "C" long long DAT_143356368;
 extern "C" long long DAT_143356370;
 
-extern "C" void sub_14141d710(long long* self /* src: GUESS (high) */) {
+extern "C" void sub_14141d710(long long* self /* src: GUESS (high) */) noexcept {
     try {
         long long v = *self;
         if (v) {

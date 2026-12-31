@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // ConvertContentVersion: reads content_id/load_order and note_id.server/client into the record at a2.
 #include <windows.h>
+#include "bnet_mods.h"
 #include "global_names.h"
 
-namespace {
-// Struct_1413ff420_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413ff420_a2 {
-    unsigned char _pad_0[0x48];
-    unsigned char noteIdClient[0x48];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char loadOrder[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char contentId[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413ff420_a2) == 0xA0, "Struct_1413ff420_a2 layout");
-}
+using bnet::Mods::ContentVersion;
+
 extern "C" char DAT_141b0f9e8[];
 extern "C" char str_141aed5f8[];
 extern "C" char DAT_141af2d38[];
@@ -26,7 +19,7 @@ extern "C" void bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long lon
 extern "C" void UnescapeJsonText_bf730(void* a, void* b);  // 1413bf730
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff420_a2* version /* src: GUESS (medium) */, void* error /* src: GUESS (medium) */, void* request /* src: GUESS (medium) */) {
+extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, ContentVersion* version /* src: GUESS (medium) */, void* error /* src: GUESS (medium) */, void* request /* src: GUESS (medium) */) {
     // splitlocal_fix: retail stack record rsp+0x30..0x50 {v6 +0x0, v7 +0x8, v8 +0x10, v9 +0x18} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v6[0x0 + 0x20];
     using slf_v6_t0 = void*;
@@ -60,6 +53,6 @@ extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff
         v6 = nullptr;
         curObject = 0;
         if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, str_noteIdClient, (unsigned long long*)&v6))
-            UnescapeJsonText_bf730(&v6, &version->noteIdClient);
+            UnescapeJsonText_bf730(&v6, &version->clientNoteId);
     }
 }

@@ -12,7 +12,7 @@ struct Object {
 extern "C" char DAT_141b20a08[];  // vtables of the class and of its base class
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void sub_141481710(Object* self) {
+extern "C" void sub_141481710(Object* self) noexcept {
     self->vtbl = bnet_BaseCallbackJob_SecureSocket_vftable;
     self->owned.Reset();
     self->vtbl = bnet_Job_vftable;

@@ -3,6 +3,6 @@
 // and the file of the entry for the running platform. The record has the first layout (flags from 7C0 to 7C9).
 #include "bnet_user_content_copy.h"
 
-extern "C" void sub_14126a3a0(usercontent::UserContent* self /* src: GUESS (high) */, const usercontent::ModRecordA* record /* src: GUESS (high) */) {
+extern "C" void sub_14126a3a0(usercontent::UserContent* self /* src: GUESS (high) */, const bnet::Mods::BundleBase* record /* src: GUESS (high) */) {
     usercontent::CopyFromRecord(self, record);
 }

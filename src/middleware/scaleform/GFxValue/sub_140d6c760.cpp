@@ -47,7 +47,7 @@ extern "C" void sub_140d6c760(GASArrayObject* self, GASArrayCtorFunction* object
             (*(void (**)(char*, long long, long long*, long long, char*))(memberVtable + 0x18))(
                 r14, (long long)object->pProto, &keyName, element, &propertyFlags);
             Struct_140d6c760_v9* keyNode = (Struct_140d6c760_v9*)keyName;
-            if ((keyNode->refCount)-- == 1)
+            if (--keyNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)keyNode);
             if (++innerIndex >= object->Members)
                 break;

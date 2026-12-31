@@ -6,7 +6,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" char DAT_141af5c30[];
 
-extern "C" void sub_14135d5c0(Struct_141328320* self) {
+extern "C" void sub_14135d5c0(Struct_141328320* self) noexcept {
     self->unk00 = bnet_Mods_ListCollectionRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)

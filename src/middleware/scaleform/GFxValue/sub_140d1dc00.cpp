@@ -160,7 +160,7 @@ extern "C" GASObject* sub_140d1dc00(void** envHolder /* src: GUESS (medium) */, 
             }
             Struct_140d1dc00_k* k = (Struct_140d1dc00_k*)key;
             current = (Struct_140d1dc00_v5*)child;
-            if ((k->refCount)-- == 1)
+            if (--k->refCount == 0)
                 GASStringNode_ReleaseNode(k);
             if (child)
                 Release(child);

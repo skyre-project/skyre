@@ -108,7 +108,7 @@ extern "C" long long sub_140d56880(GASFnCall* fnCall) {
             if (newClip)
                 ++newClip->refCount;
             Struct_140d56880_v12* name = (Struct_140d56880_v12*)nm.name;
-            if ((name->refCount)-- == 1)
+            if (--name->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)name);
             if (newClip) {
                 (*(void (**)(char*, long long))(*(char**)newClip + 0x40))((char*)newClip, 0);

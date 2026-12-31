@@ -6,6 +6,7 @@ extern "C" bool ReadJsonEnum_ecab0(const JsonReadContext* context, const char* n
 extern "C" void PlatformFromText(const void* json, void* platform, long long* error, const void* request);  // 141400120: converts one entry
 
 extern "C" bool sub_141400330(const void* json, void* platforms, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertHardwarePlatforms", json, error, request);
+    const JsonReadContext context = {"ConvertHardwarePlatforms", json, error, request};
+    *error = 0;
     return ReadJsonEnum_ecab0(&context, kJsonRoot, PlatformFromText, platforms, false);
 }

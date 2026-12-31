@@ -35,7 +35,7 @@ template <char* kSentinel, void (*Clear)(void*)> struct HashTable {
     __forceinline ~HashTable() throw(...) { Clear(this); }
 };
 using DirectoryMap = HashTable<unk_1420B56DC, BSResource_ClearEntryArray_3c720>;
-using SecondMap = HashTable<unk_1420B56D8, BSResource_EntryDB_Clear_3c7e0>;
+using FileMap = HashTable<unk_1420B56D8, BSResource_EntryDB_Clear_3c7e0>;
 using ThirdMap = HashTable<unk_1420B56D4, BSResourceEntryArray_Clear_3c8a0>;
 static_assert(sizeof(DirectoryMap) == sizeof(clib::BSTScatterTableBody), "HashTable layout");
 
@@ -65,15 +65,15 @@ struct Singleton {  // the manager notes itself as the one instance; no data of 
 };
 struct EventSinks : Singleton {  // the three event sinks the class starts with
     const void* vtable = AppResourceCaching_Manager_vftable;  // 00
-    const void* vtableNameFoundSink = AppResourceCaching_Manager_vftable_BSTEventSink;  // 08
-    const void* vtableEventSink = AppResourceCaching_Manager_vftable_BSTEventSink_2;  // 10
+    const void* vtableArchiveSink = AppResourceCaching_Manager_vftable_BSTEventSink;  // 08
+    const void* vtableFileListSink = AppResourceCaching_Manager_vftable_BSTEventSink_2;  // 10
 };
 struct Manager : EventSinks {  // AppResourceCaching's Manager
     uint64_t unk18;                            // 18
     uint64_t unk20;                            // 20
     DirectoryMap directoryMap;                 // 28  src: GUESS (medium)
     uint64_t unk50;                            // 50
-    SecondMap unk58;                           // 58
+    FileMap fileMap;                           // 58
     uint64_t unk80;                            // 80
     ThirdMap unk88;                            // 88
     SmallArray unkB0;                          // B0
@@ -82,16 +82,16 @@ struct Manager : EventSinks {  // AppResourceCaching's Manager
     unsigned unk118;                           // 118
     unsigned lastDir;                          // 11C  src: FO4_PDB (Manager::uiLastDir)
     unsigned lastDirPriority;                  // 120  src: FO4_PDB (Manager::uiLastDirPriority)
-    unsigned unk124;                           // 124
+    unsigned nextPriority;                     // 124  src: GUESS (medium)
     unsigned unk128;                           // 128
     bool isElement;                            // 12C  src: FO4_PDB (Manager::bIsElement)
     bool enabled;                              // 12D  src: FO4_PDB (Manager::bEnabled)
     bool unk12E;                               // 12E
     __forceinline Manager() throw(...)
-        : directoryMap(), unk58(), task(nullptr), unk118(0), lastDir(0), lastDirPriority(0xFFFFFFFFu), unk124(0), unk128(0), isElement(false), enabled(false),
+        : directoryMap(), fileMap(), task(nullptr), unk118(0), lastDir(0), lastDirPriority(0xFFFFFFFFu), nextPriority(0), unk128(0), isElement(false), enabled(false),
           unk12E(false) {}
 };
-static_assert(offsetof(Manager, directoryMap) + 4 == offsetof(AppResourceCaching___A0xae50f340__Manager, directoryMapCapacity), "Manager layout");
+static_assert(offsetof(Manager, directoryMap) == offsetof(AppResourceCaching___A0xae50f340__Manager, directoryMap) + offsetof(clib::BSTScatterTable, pad08), "Manager layout");
 static_assert(offsetof(Manager, unkB0) == offsetof(AppResourceCaching___A0xae50f340__Manager, unkB0) && offsetof(Manager, unk100) == 0x100, "Manager layout");
 static_assert(offsetof(Manager, enabled) == offsetof(AppResourceCaching___A0xae50f340__Manager, enabled) && sizeof(Manager) == 0x130, "Manager layout");
 

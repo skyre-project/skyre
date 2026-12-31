@@ -95,7 +95,7 @@ extern "C" char sub_140dc3150(GASFnCall* fnCall) {
                 ++unk18->refCount;
                 return GRefCountNTSImpl_Release(unk08);
             } else {
-                if ((focusedProxy->refCount)-- == 1) {
+                if (--focusedProxy->refCount == 0) {
                     GMemoryHeap* o = GMemory_pGlobalHeap;
                     result = ((long long (*)(GMemoryHeap*, void*))o->vtbl->Free)(o, focusedProxy);
                 }

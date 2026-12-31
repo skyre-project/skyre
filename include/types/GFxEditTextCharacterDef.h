@@ -24,13 +24,15 @@ struct GFxEditTextCharacterDef {
     int32_t RefCount;                         // 08
     unsigned char _pad_C[0x4];
     GFxResourceLibBase* pLib;                 // 10
-    unsigned char Id[0x4];                            // 18
+    uint32_t Id;                              // 18  // src: SCALEFORM_SDK (type)
     unsigned char _pad_1C[0x4];
-    unsigned char pFont[0x10];                         // 20
-    unsigned char FontId[0x4];                        // 30
-    unsigned char TextRect[0x10];                      // 34
+    int32_t pFont_HType;                      // 20  // src: SCALEFORM_SDK (pFont is a GFxResourceHandle)
+    unsigned char _pad_24[0x4];
+    void* pFont_pResource;                    // 28  // src: SCALEFORM_SDK (pFont is a GFxResourceHandle)
+    uint32_t FontId;                          // 30  // src: SCALEFORM_SDK (type)
+    float TextRect[4];                        // 34  // src: SCALEFORM_SDK (type) (left, top, right, bottom)
     float TextHeight;                         // 44
-    unsigned char Color[0x4];                         // 48
+    unsigned char Color[0x4];                 // 48  // src: SCALEFORM_SDK (blue, green, red, alpha)
     int32_t MaxLength;                        // 4C
     float LeftMargin;                         // 50
     float RightMargin;                        // 54
@@ -48,7 +50,7 @@ static_assert(offsetof(GFxEditTextCharacterDef, __vftable) == 0x00, "GFxEditText
 static_assert(offsetof(GFxEditTextCharacterDef, RefCount) == 0x08, "GFxEditTextCharacterDef layout");
 static_assert(offsetof(GFxEditTextCharacterDef, pLib) == 0x10, "GFxEditTextCharacterDef layout");
 static_assert(offsetof(GFxEditTextCharacterDef, Id) == 0x18, "GFxEditTextCharacterDef layout");
-static_assert(offsetof(GFxEditTextCharacterDef, pFont) == 0x20, "GFxEditTextCharacterDef layout");
+static_assert(offsetof(GFxEditTextCharacterDef, pFont_pResource) == 0x28, "GFxEditTextCharacterDef layout");
 static_assert(offsetof(GFxEditTextCharacterDef, FontId) == 0x30, "GFxEditTextCharacterDef layout");
 static_assert(offsetof(GFxEditTextCharacterDef, TextRect) == 0x34, "GFxEditTextCharacterDef layout");
 static_assert(offsetof(GFxEditTextCharacterDef, TextHeight) == 0x44, "GFxEditTextCharacterDef layout");

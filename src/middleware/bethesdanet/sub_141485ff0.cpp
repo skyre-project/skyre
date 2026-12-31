@@ -42,7 +42,7 @@ extern "C" void sub_141485ff0(SecureSocket* self, const bnet::MessageResult* res
         SetError(self, result->error);
         Message* message = &self->callback->params.message;
         bnet::ClearString(message);
-        FixedString_512_Append(message, result->message.Get(), result->message.length);
+        FixedString_512_Append(message, result->message.Get(), result->message.Length());
         return;
     }
     const long status = self->security->QueryContextAttributes(self->context, kStreamSizes, self->streamSizes);
@@ -52,7 +52,6 @@ extern "C" void sub_141485ff0(SecureSocket* self, const bnet::MessageResult* res
             Message message;
             bnet::ConstructFromText(&message, "Stream Size Query", bnet_StringLength, FixedString_512_Append);
             FixedString_assign_79d10(&self->callback->params.message, &message);
-            bnet::FreeText(&message);
         }
         SetError(self, error);
         return;

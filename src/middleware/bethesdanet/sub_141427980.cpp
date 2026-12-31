@@ -10,9 +10,7 @@ extern "C" void std_vector_Change_array_2b090(bnet::Vector<OwnedPointer>* self, 
 
 namespace {
 __forceinline void Move(OwnedPointer* from, OwnedPointer* to) {
-    *to = *from;
-    from->object = nullptr;
-    from->deleter = nullptr;
+    from->MoveTo(to);
 }
 }
 

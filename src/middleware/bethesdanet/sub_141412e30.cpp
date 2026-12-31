@@ -12,22 +12,25 @@ struct DownloadData {
 };
 static_assert(offsetof(DownloadData, size) == 0x958, "DownloadData layout");
 
-static __forceinline bool ReadSize(const JsonReadContext* context, unsigned long long* size) {
-    if (ReadJsonUInt64(context, "size", size, true, false))
+static __forceinline bool ReadSize(const JsonReadContext* sizes, const JsonReadContext* numbers, unsigned long long* size) {
+    if (ReadJsonUInt64(sizes, "size", size, true, false))
         return true;
     double number = 0.0;
-    if (!ReadJsonDouble(context, "size", &number, false, false))
+    if (!ReadJsonDouble(numbers, "size", &number, false, false))
         return false;
     *size = (unsigned long long)number;
     return true;
 }
 
 extern "C" void sub_141412e30(const void* json, DownloadData* data, long long* error, const void* request) {
-    JsonReadContext context = {"ConvertDownloadData", json, error, request};
-    if (ReadJsonString_066f0(&context, "checksum", &data->checksum, false, false) &&
-        ReadJsonString_066f0(&context, "last_updated", &data->lastUpdated, false, false) &&
-        ReadJsonTime(&context, "ctime", &data->creationTime, false, false) &&
-        ReadJsonTime(&context, "utime", &data->changeTime, false, false) &&
-        ReadSize(&context, &data->size))
+    const JsonReadContext sizes = {"ConvertDownloadData", json, error, request};
+    const JsonReadContext numbers = {"ConvertDownloadData", json, error, request};
+    const JsonReadContext texts = {"ConvertDownloadData", json, error, request};
+    const JsonReadContext times = {"ConvertDownloadData", json, error, request};
+    if (ReadJsonString_066f0(&texts, "checksum", &data->checksum, false, false) &&
+        ReadJsonString_066f0(&texts, "last_updated", &data->lastUpdated, false, false) &&
+        ReadJsonTime(&times, "ctime", &data->creationTime, false, false) &&
+        ReadJsonTime(&times, "utime", &data->changeTime, false, false) &&
+        ReadSize(&sizes, &numbers, &data->size))
         *error = 0;
 }

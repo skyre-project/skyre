@@ -17,6 +17,7 @@
 
 struct MovementControllerAI;
 struct MovementHandlerAgentPlayerControls;
+struct ControllerInputTimedBuffer;
 
 struct BSPathingStreamSimpleBufferRead;  // classhdr: method type
 struct Struct_1407a3fd0;  // classhdr: method type
@@ -56,7 +57,7 @@ struct MovementHandlerAgentPlayerControls : public MovementHandlerAgent, public 
     uint8_t lock[8];                          // 30  std::uint8_t [0x8]  // src: FO4_PDB +0x30 (old: unk30)
     uint32_t inputType;                       // 38  std::uint32_t  // src: FO4_PDB +0x38 (old: unk38)
     unsigned char _pad_3C[0x4];
-    void* inputHistory;                       // 40  // src: GUESS (confidence: low) (owned block with 32 equal small records, freed on shutdown)
+    ControllerInputTimedBuffer* inputHistory;  // 40  // src: GUESS (confidence: medium) (AddSample gets it)
     float controllerDampenTime;               // 48  // src: EXE +0x48 (old: unk48)
     uint8_t freezeDirectionOnLargeDelta;      // 4C  std::uint8_t  // src: EXE +0x4C (old: unk4C)
     unsigned char _pad_4D[0x3];

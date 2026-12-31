@@ -4,7 +4,7 @@
 // object's own and its parent's records into them (sub_140d92310 / sub_140dffb60 / sub_140e00070), and
 // publishes the result to the AS-side object at (*(a1+0x118))->+0x10 via sub_140e45180 / sub_140e450a0.
 #include "types/GFxStyledText.h"
-#include "types/Struct_140d96270.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -113,9 +113,9 @@ extern "C" long long sub_140d99820(GFxEditTextCharacter* self /* src: GUESS (hig
     T effect;  // src: GUESS (medium)
     U params;  // src: GUESS (medium)
     InitT(&effect, (char*)self);
-    Struct_140d96270* asHost = (Struct_140d96270*)self->textDocView;  // src: GUESS (medium)
+    GFxTextDocView* asHost = (GFxTextDocView*)self->textDocView;  // src: GUESS (medium)
     InitU(&params);
-    GFxStyledText* asObj = (GFxStyledText*)asHost->unk10;  // src: GUESS (medium)
+    GFxStyledText* asObj = (GFxStyledText*)asHost->pDocument;  // src: GUESS (medium)
     T* parentEffect = (T*)(void*)asObj->pDefaultTextFormat;  // src: GUESS (medium)
     U* parentParams = (U*)(void*)asObj->pDefaultParagraphFormat;  // src: GUESS (medium)
     if ((*(unsigned short*)&((Struct_140d8d660*)self->textDefinition)->textFieldFlags & 0x800) != 0) {

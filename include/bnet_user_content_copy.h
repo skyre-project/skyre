@@ -1,15 +1,12 @@
 // bnet_user_content_copy.h -- filling the game's record of a Creation (BSPlatform::BSUserContent) from the client library's
-// record of a mod. Retail has the same function three times (sub_14126a3a0, sub_1412698d0, sub_14126ae70), for two
-// layouts of the library's record: the second has more flags, so everything after 7D0 lies 8 bytes later.
-// Names: class name of the target src: EXE (RTTI BSPlatform::BSUserContent); the rest src: GUESS (confidence: low) (what the
-// code copies where; the library's record is only seen through this code) unless a comment says otherwise.
-// (our file, GPL-3.0-or-later)
+// record of a mod (bnet::Mods::ContentBase) or of a bundle (bnet::Mods::BundleBase).
+// Names: src: GUESS (confidence: medium) (what the code does) unless a comment says otherwise. (our file, GPL-3.0-or-later)
 #pragma once
 #include <errno.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-#include "bnet_support.h"
+#include "bnet_mods.h"
 #include "bs_bethesda_platform.h"
 #include "msvc_shared_ptr.h"
 
@@ -44,176 +41,87 @@ struct UserContentVtbl {
     void* slot00;                       // 00
     void (*Reset)(UserContent* self);   // 08
 };
+struct PriceInfo {                      // BSPlatform::PriceInfo; its fields are described in bs_user_content.h
+    bool isSet;                         // 00
+    bool isBundle;                      // 01
+    BSString catalogExternalId;         // 08
+    BSString catalogItemExternalId;     // 18
+    bool isOnSale;                      // 28
+    unsigned long long catalogItemId;   // 30
+    unsigned long long id;              // 38
+    unsigned long long originalAmount;  // 40
+    unsigned long long amount;          // 48
+};
+static_assert(offsetof(PriceInfo, isOnSale) == 0x28 && sizeof(PriceInfo) == 0x50, "PriceInfo layout");
+
+// BSPlatform::BSUserContent without its constructors; bs_user_content.h says where the names come from.
 struct UserContent {
     const UserContentVtbl* vtbl;        // 000
-    BSString unk008;                    // 008
-    BSString unk018;                    // 018
-    BSString unk028;                    // 028
-    BSString unk038;                    // 038
-    BSString unk048;                    // 048
+    BSString title;                     // 008
+    BSString description;               // 018
+    BSString overview;                  // 028
+    BSString authorName;                // 038
+    BSString authorId;                  // 048
     BSString unk058;                    // 058
     BSString unk068;                    // 068
-    BSString unk078;                    // 078  the time as text
-    BSString unk088;                    // 088
-    unsigned char unk098[0x18];         // 098
+    BSString lastUpdated;               // 078
+    BSString downloadFilePath;          // 088
+    unsigned char version[0x18];        // 098
     BSString unk0B0;                    // 0B0
-    unsigned long long unk0C0;          // 0C0
+    unsigned long long authorPrice;     // 0C0
     unsigned long long unk0C8;          // 0C8
-    ContentData unk0D0;                 // 0D0
+    ContentData contentId;              // 0D0
     unsigned long long unk0F8;          // 0F8
-    unsigned char unk100;               // 100
-    unsigned char unk101;               // 101
-    unsigned char unk102[3];            // 102
-    unsigned char platformFlag;         // 105  src: GUESS (confidence: low) (from the entry of the running platform)
-    unsigned char unk106;               // 106
-    unsigned char unk107;               // 107
-    unsigned char unk108;               // 108
-    unsigned char unk109;               // 109
-    unsigned char unk10A;               // 10A
-    unsigned char unk10B;               // 10B
-    unsigned char unk10C[3];            // 10C
-    unsigned char unk10F;               // 10F
-    unsigned char unk110;               // 110
-    unsigned char unk111;               // 111
-    unsigned char unk112;               // 112
-    unsigned char _pad_113;
-    unsigned int unk114;                // 114
-    unsigned char _pad_118[0x40];
-    unsigned long long unk158;          // 158
-    unsigned long long unk160;          // 160
-    unsigned char _pad_168[0x18];
-    long long seconds;                  // 180  the time in seconds
-    long long seconds2;                 // 188  the second time in seconds, 0 without one
-    msvc::SharedPointer unk190;         // 190
-    unsigned char _pad_1A0[0x28];
-    BSTArray<unsigned int> categories;  // 1C8  src: GUESS (confidence: low) (unique flags of category types)
-    BSTArray<BSString> texts;           // 1E0
-    BSTArray<ContentData> contents;     // 1F8
-    unsigned char _pad_210[0x48];
-    unsigned char hasFile;              // 258  src: GUESS (confidence: low) (set when an entry for this platform has a file)
-    unsigned char unk259;               // 259
-    unsigned char _pad_25A[0x6];
-    BSString unk260;                    // 260
-    BSString unk270;                    // 270
-    unsigned char unk280;               // 280
-    unsigned char _pad_281[0x7];
-    unsigned long long unk288;          // 288
-    unsigned long long unk290;          // 290
-    unsigned long long unk298;          // 298
-    unsigned long long unk2A0;          // 2A0
+    bool unk100;                        // 100
+    bool isPublished;                   // 101
+    bool unk102;                        // 102
+    bool unk103;                        // 103
+    bool isSubscribed;                  // 104  src: GUESS (high) (sub_14125f020 copies the library's flag "subscribed" to it)
+    bool isPurchased;                   // 105
+    bool isAuthorOfficial;              // 106
+    bool isAuthorVerified;              // 107
+    bool unk108;                        // 108
+    bool isDeleted;                     // 109
+    bool isModerated;                   // 10A
+    bool isBookmarked;                  // 10B
+    bool isLiked;                       // 10C  src: GUESS (high) (sub_14125f020 copies the library's flag "liked" to it)
+    bool isBeta;                        // 10D  src: GUESS (high) (the same for "beta")
+    bool isInMaintenance;               // 10E  src: GUESS (high) (the same for "maintenance")
+    bool isAuthor;                      // 10F
+    bool isEditable;                    // 110
+    bool isMarketplace;                 // 111
+    bool isAchievementFriendly;         // 112
+    unsigned int defaultLocale;         // 114
+    unsigned int unk118;                // 118
+    BSString unk120;                    // 120
+    unsigned int unk130;                // 130
+    unsigned long long fileSize;        // 138
+    unsigned long long unk140;          // 140
+    unsigned long long unk148;          // 148
+    unsigned int unk150;                // 150
+    unsigned int unk154;                // 154
+    unsigned long long likes;           // 158
+    unsigned long long bookmarks;       // 160
+    unsigned long long unk168;          // 168
+    unsigned long long unk170;          // 170
+    unsigned long long unk178;          // 178
+    long long updateTime;               // 180  in seconds
+    long long publishTime;              // 188  in seconds, 0 without one
+    msvc::SharedPointer previewImage;   // 190
+    msvc::SharedPointer coverImage;     // 1A0
+    BSTArray<msvc::SharedPointer> detailedImages;  // 1B0
+    BSTArray<unsigned int> platforms;   // 1C8  flags of the platforms, each once
+    BSTArray<BSString> categories;      // 1E0
+    BSTArray<ContentData> requiredMods;  // 1F8
+    BSTArray<unsigned int> requiredDlc;  // 210
+    BSTArray<msvc::SharedPointer> releaseNotes;  // 228
+    BSTArray<ContentData> bundleItems;  // 240
+    PriceInfo price;                    // 258
 };
-static_assert(offsetof(UserContent, unk0D0) == 0xD0 && offsetof(UserContent, unk114) == 0x114, "BSUserContent layout");
-static_assert(offsetof(UserContent, unk158) == 0x158 && offsetof(UserContent, seconds) == 0x180, "BSUserContent layout");
-static_assert(offsetof(UserContent, categories) == 0x1C8 && offsetof(UserContent, hasFile) == 0x258, "BSUserContent layout");
+static_assert(offsetof(UserContent, contentId) == 0xD0 && offsetof(UserContent, defaultLocale) == 0x114, "BSUserContent layout");
+static_assert(offsetof(UserContent, likes) == 0x158 && offsetof(UserContent, updateTime) == 0x180, "BSUserContent layout");
+static_assert(offsetof(UserContent, platforms) == 0x1C8 && offsetof(UserContent, price) == 0x258, "BSUserContent layout");
 static_assert(sizeof(UserContent) == 0x2A8, "BSUserContent layout");
-
-// ---- the library's record (source) --------------------------------------------------------------------------------
-struct TextEntry {                      // an item of the list at BB0: a text after 16 bytes
-    unsigned char unk00[0x10];          // 00
-    char text[0x50];                    // 10
-};
-static_assert(sizeof(TextEntry) == 0x60, "TextEntry layout");
-
-struct FileEntry {                      // an item of the list in a PlatformEntry
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned char unk18;                // 18
-    unsigned char _pad_19[0x367];
-};
-static_assert(sizeof(FileEntry) == 0x380, "FileEntry layout");
-
-struct PlatformEntry {                  // an item of the list at 1410: one per platform
-    bnet::SmallVector<FileEntry, 1> files;  // 000
-    unsigned char _pad_3A0[0x380];
-    unsigned char unk720;               // 720
-    unsigned char _pad_721[0x3];
-    unsigned int platform;              // 724
-    unsigned char _pad_728[0x10];
-    bnet::FixedString<0x40> unk738;     // 738
-    unsigned long long unk798;          // 798
-    bnet::FixedString<0x40> unk7A0;     // 7A0
-};
-static_assert(offsetof(PlatformEntry, platform) == 0x724 && offsetof(PlatformEntry, unk798) == 0x798, "PlatformEntry layout");
-static_assert(sizeof(PlatformEntry) == 0x800, "PlatformEntry layout");
-
-struct ModHead {                        // 000-7C0, the same in both layouts
-    bnet::FixedString<0x30> unk000;     // 000
-    unsigned long long unk050;          // 050
-    unsigned int unk058;                // 058
-    unsigned char _pad_05C[0x17C];
-    bnet::FixedString<0x40> unk1D8;     // 1D8
-    bnet::FixedString<0x100> unk238;    // 238
-    bnet::FixedString<0x280> unk358;    // 358
-    bnet::FixedString<0x40> unk5F8;     // 5F8
-    unsigned long long unk658;          // 658
-    bnet::FixedString<0x100> unk660;    // 660
-    unsigned char _pad_780[0x18];
-    long long time;                     // 798  FILETIME ticks
-    long long time2;                    // 7A0
-    bool hasTime2;                      // 7A8
-    unsigned char _pad_7A9[0x17];
-};
-static_assert(offsetof(ModHead, unk1D8) == 0x1D8 && offsetof(ModHead, unk660) == 0x660, "mod record layout");
-static_assert(offsetof(ModHead, time) == 0x798 && sizeof(ModHead) == 0x7C0, "mod record layout");
-
-struct ModTail {                        // from BB0 (first layout) or BB8 (second)
-    bnet::SmallVector<TextEntry, 4> texts;                    // +000
-    bnet::SmallVector<unsigned long long, 9> categoryTypes;  // +1A0
-    unsigned char unk208[0x5B0];                              // +208  handed to sub_1412ea760
-    unsigned long long unk7B8;                                // +7B8
-    unsigned char _pad_7C0[0xA0];
-    bnet::SmallVector<PlatformEntry, 1> platforms;           // +860
-    unsigned char _pad_1080[0x3AD8];
-    unsigned long long unk4B58;                               // +4B58
-    unsigned char _pad_4B60[0x10];
-    unsigned long long unk4B70;                               // +4B70
-};
-static_assert(offsetof(ModTail, categoryTypes) == 0x1A0 && offsetof(ModTail, unk7B8) == 0x7B8, "mod record layout");
-static_assert(offsetof(ModTail, platforms) == 0x860 && offsetof(ModTail, unk4B58) == 0x4B58, "mod record layout");
-
-// The flags at 7C0: the two layouts keep them in different places.
-struct FlagsA {
-    unsigned char unk112;  // 7C0
-    unsigned char unk109;  // 7C1
-    unsigned char unk10A;  // 7C2
-    unsigned char unk101;  // 7C3
-    unsigned char unk10B;  // 7C4
-    unsigned char unk10F;  // 7C5
-    unsigned char unk110;  // 7C6
-    unsigned char unk111;  // 7C7
-    unsigned char unk107;  // 7C8
-    unsigned char unk106;  // 7C9
-    unsigned char _pad_7CA[0x6];
-};
-struct FlagsB {
-    unsigned char unk112;  // 7C0
-    unsigned char _pad_7C1;
-    unsigned char unk109;  // 7C2
-    unsigned char _pad_7C3;
-    unsigned char unk10A;  // 7C4
-    unsigned char unk101;  // 7C5
-    unsigned char _pad_7C6[0x3];
-    unsigned char unk10B;  // 7C9
-    unsigned char unk10F;  // 7CA
-    unsigned char unk110;  // 7CB
-    unsigned char unk111;  // 7CC
-    unsigned char unk107;  // 7CD
-    unsigned char unk106;  // 7CE
-    unsigned char _pad_7CF[0x9];
-};
-static_assert(sizeof(FlagsA) == 0x10 && sizeof(FlagsB) == 0x18, "flags layout");
-
-template <class Flags, size_t kGap> struct ModRecord {
-    ModHead head;                                              // 000
-    Flags flags;                                               // 7C0
-    bnet::SmallVector<bnet::FixedString<0x28>, 1> contents;   // 7D0 or 7D8
-    unsigned char _pad_838[kGap];
-    ModTail tail;                                              // BB0 or BB8
-};
-using ModRecordA = ModRecord<FlagsA, 0x378>;  // sub_14126a3a0 (ModDetails of ModDownload::Start)
-using ModRecordB = ModRecord<FlagsB, 0x378>;  // sub_1412698d0, sub_14126ae70
-static_assert(offsetof(ModRecordA, tail) == 0xBB0 && offsetof(ModRecordB, tail) == 0xBB8, "mod record layout");
 
 // ---- helpers ------------------------------------------------------------------------------------------------------
 template <class T, size_t kInline> __forceinline const T* Items(const bnet::SmallVector<T, kInline>& vector) {
@@ -292,58 +200,56 @@ __forceinline void SetText(BSString* self, const char* text) {
         MemoryManager_Deallocate_de6a0(MemoryManager(), old, false);
 }
 
-// What the game keeps of the record.
+// What the game keeps of the record, a bnet::Mods::BundleBase or ContentBase.
 template <class Record> __forceinline void CopyFromRecord(UserContent* self, const Record* record) {
-    const ModHead& head = record->head;
-    const ModTail& tail = record->tail;
     self->vtbl->Reset(self);
-    sub_140ce80e0(self->unk098);
-    CopyTrimmedText_74c60(head.unk1D8.Get(), &self->unk008);
-    BSString_Set_0d710(&self->unk018, head.unk238.Get(), 0);
-    BSString_Set_0d710(&self->unk028, head.unk358.Get(), 0);
-    BSString_Set_0d710(&self->unk038, head.unk5F8.Get(), 0);
-    BSString_Set_0d710(&self->unk048, head.unk660.Get(), 0);
-    self->unk0C0 = head.unk658;
+    sub_140ce80e0(self->version);
+    CopyTrimmedText_74c60(record->title.Get(), &self->title);
+    BSString_Set_0d710(&self->description, record->description.Get(), 0);
+    BSString_Set_0d710(&self->overview, record->overview.Get(), 0);
+    BSString_Set_0d710(&self->authorName, record->authorDisplayName.Get(), 0);
+    BSString_Set_0d710(&self->authorId, record->authorBuid.Get(), 0);
+    self->authorPrice = record->authorPrice;
     {
         ContentData content;  // src: GUESS (confidence: high)
-        BSPlatform_ContentId_assign(&self->unk0D0, BSPlatform_ContentId_ctor_5b430(&content, head.unk000.Get()));
+        BSPlatform_ContentId_assign(&self->contentId, BSPlatform_ContentId_ctor_5b430(&content, record->contentId.Get()));
         BSPlatform_ContentId_dtor(&content);
     }
-    self->unk0C8 = head.unk050;
-    self->unk160 = tail.unk4B58;
-    self->unk101 = record->flags.unk101;
-    long long time = head.time;  // src: GUESS (confidence: high)
-    FormatTime_b4880(&time, &self->unk078);
-    self->seconds = head.time / kTicksPerSecond;
-    self->seconds2 = (head.hasTime2 ? head.time2 : 0) / kTicksPerSecond;
-    self->unk106 = record->flags.unk106;
-    self->unk107 = record->flags.unk107;
+    self->unk0C8 = record->unk050;
+    self->bookmarks = record->stats.totals.bookmarks;
+    self->isPublished = record->flags.isPublished;
+    long long time = record->updateTime;  // src: GUESS (confidence: high)
+    FormatTime_b4880(&time, &self->lastUpdated);
+    self->updateTime = record->updateTime / kTicksPerSecond;
+    self->publishTime = (record->publishTime.hasValue ? record->publishTime.value : 0) / kTicksPerSecond;
+    self->isAuthorOfficial = record->flags.isAuthorOfficial;
+    self->isAuthorVerified = record->flags.isAuthorVerified;
     self->unk108 = 0;
-    self->unk114 = head.unk058;
-    self->unk158 = tail.unk4B70;
-    self->unk109 = record->flags.unk109;
-    self->unk10A = record->flags.unk10A;
-    self->unk10B = record->flags.unk10B;
-    self->unk10F = record->flags.unk10F;
-    self->unk110 = record->flags.unk110;
-    self->unk111 = record->flags.unk111;
-    self->unk112 = record->flags.unk112;
+    self->defaultLocale = record->defaultLocale;
+    self->likes = record->stats.totals.likes;
+    self->isDeleted = record->flags.isDeleted;
+    self->isModerated = record->flags.isModerated;
+    self->isBookmarked = record->flags.isBookmarked;
+    self->isAuthor = record->flags.isAuthor;
+    self->isEditable = record->flags.isEditable;
+    self->isMarketplace = record->flags.isMarketplace;
+    self->isAchievementFriendly = record->flags.isAchievementFriendly;
 
-    for (const TextEntry *entry = Items(tail.texts), *end = entry + tail.texts.size; entry != end; ++entry) {
-        const unsigned int index = AddUninitialized(&self->texts, &self->texts.size, self->texts.capacity, sizeof(BSString));
+    for (const bnet::InlineString<80> *entry = Items(record->categories), *end = entry + record->categories.size; entry != end; ++entry) {
+        const unsigned int index = AddUninitialized(&self->categories, &self->categories.size, self->categories.capacity, sizeof(BSString));
         if (index == kNoIndex)
             continue;
-        BSString* const text = &self->texts.data[index];  // src: GUESS (confidence: high)
+        BSString* const text = &self->categories.data[index];  // src: GUESS (confidence: high)
         text->text = nullptr;
         text->length = 0;
         text->capacity = 0;
         BSString_Set_0d710(text, entry->text, 0);
     }
 
-    for (const unsigned long long *type = Items(tail.categoryTypes), *end = type + tail.categoryTypes.size; type != end; ++type) {
+    for (const unsigned long long *type = Items(record->hardwarePlatforms), *end = type + record->hardwarePlatforms.size; type != end; ++type) {
         const unsigned int flag = BSPlatform_GetPlatformFlag(*type);  // src: GUESS (confidence: high)
         bool known = false;                              // src: GUESS (confidence: high)
-        for (unsigned int* it = self->categories.begin(); it != self->categories.end(); ++it) {
+        for (unsigned int* it = self->platforms.begin(); it != self->platforms.end(); ++it) {
             if (*it == flag) {
                 known = true;
                 break;
@@ -351,23 +257,23 @@ template <class Record> __forceinline void CopyFromRecord(UserContent* self, con
         }
         if (known)
             continue;
-        const unsigned int index = AddUninitialized(&self->categories, &self->categories.size, self->categories.capacity, sizeof(unsigned int));
+        const unsigned int index = AddUninitialized(&self->platforms, &self->platforms.size, self->platforms.capacity, sizeof(unsigned int));
         if (index != kNoIndex)
-            self->categories.data[index] = flag;
+            self->platforms.data[index] = flag;
     }
 
-    const bnet::FixedString<0x28>* name = Items(record->contents);  // src: GUESS (confidence: high)
-    for (const bnet::FixedString<0x28>* end = name + record->contents.size; name != end; ++name) {
-        ContentData base;  // src: GUESS (confidence: high) (a copy of unk0D0, handed over by value)
-        base.unk00 = self->unk0D0.unk00;
-        base.unk04 = self->unk0D0.unk04;
-        Construct(&base.unk08, self->unk0D0.unk08.text);
-        Construct(&base.unk18, self->unk0D0.unk18.text);
+    const bnet::Mods::Buid* name = Items(record->requiredMods);  // src: GUESS (confidence: high)
+    for (const bnet::Mods::Buid* end = name + record->requiredMods.size; name != end; ++name) {
+        ContentData base;  // src: GUESS (confidence: high) (a copy of the id, handed over by value)
+        base.unk00 = self->contentId.unk00;
+        base.unk04 = self->contentId.unk04;
+        Construct(&base.unk08, self->contentId.unk08.text);
+        Construct(&base.unk18, self->contentId.unk18.text);
         ContentData content;  // src: GUESS (confidence: high)
         BSPlatform_ContentId_ContentId_FromOther(&content, &base, name->Get());
-        const unsigned int index = AddUninitialized(&self->contents, &self->contents.size, self->contents.capacity, sizeof(ContentData));
+        const unsigned int index = AddUninitialized(&self->requiredMods, &self->requiredMods.size, self->requiredMods.capacity, sizeof(ContentData));
         if (index != kNoIndex) {
-            ContentData* const item = &self->contents.data[index];  // src: GUESS (confidence: high)
+            ContentData* const item = &self->requiredMods.data[index];  // src: GUESS (confidence: high)
             item->unk00 = content.unk00;
             item->unk04 = content.unk04;
             Construct(&item->unk08, content.unk08.text);
@@ -378,40 +284,40 @@ template <class Record> __forceinline void CopyFromRecord(UserContent* self, con
 
     {
         msvc::SharedPointer shared;  // src: GUESS (confidence: high)
-        std_shared_ptr_assign_8eec0(&self->unk190, BSTSmartPointer_assign_MakeShared(&shared, tail.unk208));
+        std_shared_ptr_assign_8eec0(&self->previewImage, BSTSmartPointer_assign_MakeShared(&shared, &record->previewImage));
         if (shared.count)
             shared.count->Release();
     }
-    sub_14125d3a0(self, tail.unk7B8);
+    sub_14125d3a0(self, record->moderationState);
 
-    self->platformFlag = 0;
-    for (const PlatformEntry *entry = Items(tail.platforms), *end = entry + tail.platforms.size; entry != end; ++entry) {
+    self->isPurchased = 0;
+    for (const bnet::Mods::MarketplaceData *entry = Items(record->catalogInfo), *end = entry + record->catalogInfo.size; entry != end; ++entry) {
         const unsigned int platform = entry->platform;  // src: GUESS (confidence: high)
         if (platform != bnet_GetConfigNumber_90fc0())
             continue;
-        self->platformFlag = entry->unk720;
-        if (entry->files.size == 0)
+        self->isPurchased = entry->isPurchasedPlatform;
+        if (entry->prices.size == 0)
             continue;
-        self->hasFile = 0;
-        self->unk259 = 0;
-        BSString_Set_0d710(&self->unk260, DAT_141b58020, 0);
-        BSString_Set_0d710(&self->unk270, DAT_141b58020, 0);
-        self->unk280 = 0;
-        self->unk288 = 0;
-        self->unk290 = 0;
-        self->unk298 = 0;
-        self->unk2A0 = 0;
-        SetText(&self->unk260, entry->unk738.Get());
-        SetText(&self->unk270, entry->unk7A0.Get());
-        self->unk288 = entry->unk798;
-        for (const FileEntry *file = Items(entry->files), *last = file + entry->files.size; file != last; ++file) {
-            self->unk280 = file->unk18;
-            self->unk290 = file->unk00;
-            self->unk298 = file->unk10;
-            self->unk2A0 = file->unk08;
-            self->hasFile = 1;
+        self->price.isSet = 0;
+        self->price.isBundle = 0;
+        BSString_Set_0d710(&self->price.catalogExternalId, DAT_141b58020, 0);
+        BSString_Set_0d710(&self->price.catalogItemExternalId, DAT_141b58020, 0);
+        self->price.isOnSale = 0;
+        self->price.catalogItemId = 0;
+        self->price.id = 0;
+        self->price.originalAmount = 0;
+        self->price.amount = 0;
+        SetText(&self->price.catalogExternalId, entry->catalogExternalId.Get());
+        SetText(&self->price.catalogItemExternalId, entry->catalogItemExternalId.Get());
+        self->price.catalogItemId = entry->catalogItemId;
+        for (const bnet::Catalog::Price *price = Items(entry->prices), *last = price + entry->prices.size; price != last; ++price) {
+            self->price.isOnSale = price->isOnSale;
+            self->price.id = price->priceId;
+            self->price.originalAmount = price->originalAmount;
+            self->price.amount = price->amount;
+            self->price.isSet = 1;
         }
-        if (self->hasFile)
+        if (self->price.isSet)
             return;
     }
 }

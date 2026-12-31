@@ -1288,7 +1288,7 @@ void AIProcess::ChangePackage(Actor* refSource /* src: GUESS (low) */, TESPackag
         int id = package->formID;  // src: GUESS (medium) -- same bits as the int read
         ScriptEventSourceHolder* mgr = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) -- singleton manager, +0x948 tracker
         Pend pendingRec(refHolder.p, id);  // src: GUESS (medium) -- pending handle record
-        BSTEventSource_TESPackageEvent_Notify(&mgr->__vftable_BSTEventSource__948, &pendingRec);
+        BSTEventSource_TESPackageEvent_Notify(&static_cast<BSTEventSourceT<TESPackageEvent>&>(*mgr), &pendingRec);
     }
     bool hasOwner = false;  // src: GUESS (medium) -- set when this has a high-process owner
     if (this->high) {

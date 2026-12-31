@@ -22,7 +22,7 @@ struct MemberGuard {
     __forceinline ~MemberGuard() { bnet_TextBuffers_Clear((void**)(p + 0x21fb8)); }
 };
 }
-extern "C" void sub_141441b30(Struct_141441b30_self* self) {
+extern "C" void sub_141441b30(Struct_141441b30_self* self) noexcept {
     *(void**)self = bnet_Catalog_ListContentsRequest_Base_vftable;
     {
         MemberGuard g{(char*)self};

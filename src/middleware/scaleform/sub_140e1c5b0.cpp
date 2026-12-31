@@ -124,7 +124,7 @@ struct PathData {
 extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, int* a3) {
     Struct_140d271d0* stream = (Struct_140d271d0*)a2->pAltStream;
     if (!stream)
-        stream = (Struct_140d271d0*)&a2->ProcessInfo_Stream___vftable;
+        stream = (Struct_140d271d0*)&a2->ProcessInfo.Stream;
 
     int tagType = *a3;
     char hasOffsets = 1;

@@ -56,7 +56,7 @@ static __forceinline void Finish(AsyncRequest* request, BNetResult result, unsig
     }
 }
 
-extern "C" void sub_141284320(const Callable* self, Params* params) {
+extern "C" void sub_141284320(const Callable* self, Params* params) noexcept {
     alignas(8) char room[sizeof(Params)];
     Params* moved = bnet_CallbackParams_ctor_810c0((Params*)room, params);
     const Messages* messages = (const Messages*)moved->answer.object;

@@ -19,10 +19,10 @@ struct Operation {
 };
 static_assert(offsetof(Operation, state) == 0x198, "Operation layout");
 
-extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0: locks for writing
-extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250: unlocks
-extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // 1414250e0: stores a step's result
-extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_246a0(bnet::OwnedPointer* self, bnet::OwnedPointer* other);  // 1414246a0: move assignment
+extern "C" void bnet_SharedMutex_lock(void* lock) throw(...);  // 1413821f0: locks for writing
+extern "C" void bnet_SharedMutex_unlock(void* lock) throw(...);  // 141382250: unlocks
+extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response) throw(...);  // 1414250e0: stores a step's result
+extern "C" bnet::OwnedPointer* bnet_OwnedPointer_assign_246a0(bnet::OwnedPointer* self, bnet::OwnedPointer* other) throw(...);  // 1414246a0: move assignment
 
 struct ScopedLock {
     void* lock;
@@ -36,7 +36,7 @@ struct ScopedLock {
     }
 };
 
-extern "C" void sub_141433ec0(Operation* self, bnet::CallbackParams<bnet::OwnedPointer>* result) {
+extern "C" void sub_141433ec0(Operation* self, bnet::CallbackParams<bnet::OwnedPointer>* result) throw(...) {
     constexpr int kSecondStep = 1;
     ScopedLock lock(self->lock);
     bnet_SetStepResult(self->state->results, kSecondStep, result->error, &result->response);

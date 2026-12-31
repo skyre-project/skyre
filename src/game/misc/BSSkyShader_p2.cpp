@@ -6,6 +6,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSRenderPass.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "types/BSShaderProgramData.h"
 #include "types/NiCamera.h"
 #include "types/BSShaderAccumulator.h"
@@ -16,6 +17,8 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/ImageSpaceManager.h"
+
+namespace constants = renderstate::skyconstants;
 
 namespace {
 // Struct_1415525b0_vsSlot53: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
@@ -223,8 +226,8 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
 
     float matWorld[16];
     NiTransform_ToCameraRelativeMatrix(matWorld, &localXf);
-    D3DXMatrixMultiplyTranspose((float*)vsBufPair->mappedMemory + vsGroup->unk50, matWorld, g_BSGraphics_UpdatePerFrameConstants_vector_4);
-    D3DXMatrixTranspose_a9c78((float*)vsBufPair->mappedMemory + vsGroup->unk51, matWorld);
+    D3DXMatrixMultiplyTranspose((float*)vsBufPair->mappedMemory + vsGroup->constantOffsets[constants::kWorldViewProj], matWorld, g_BSGraphics_UpdatePerFrameConstants_vector_4);
+    D3DXMatrixTranspose_a9c78((float*)vsBufPair->mappedMemory + vsGroup->constantOffsets[constants::kWorld], matWorld);
 
     float savedX = g_BSGraphics_UpdateCameraState_float;
     float savedY = g_BSGraphics_UpdateCameraState_float_2;
@@ -245,18 +248,18 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
 
     float matPrevWorld[16];
     NiTransform_ToCameraRelativeMatrix(matPrevWorld, &prevXf);
-    D3DXMatrixTranspose_a9c78((float*)vsBufPair->mappedMemory + vsGroup->unk52, matPrevWorld);
+    D3DXMatrixTranspose_a9c78((float*)vsBufPair->mappedMemory + vsGroup->constantOffsets[constants::kPreviousWorld], matPrevWorld);
 
     g_BSGraphics_UpdateCameraState_float = savedX;
     g_BSGraphics_UpdateCameraState_float_2 = savedY;
     g_BSGraphics_UpdateCameraState_float_3 = savedZ;
 
-    uint64_t off55 = vsGroup->unk55;
-    uint64_t off54 = vsGroup->unk54;
-    uint64_t off56 = vsGroup->unk56;
+    uint64_t off55 = vsGroup->constantOffsets[constants::kTexCoordOff];
+    uint64_t off54 = vsGroup->constantOffsets[constants::kEyePosition];
+    uint64_t off56 = vsGroup->constantOffsets[constants::kVParams];
     float* vsData = (float*)vsBufPair->mappedMemory;
-    uint64_t off53 = vsGroup->unk53;
-    uint64_t psOff40 = psGroup->unk40;
+    uint64_t off53 = vsGroup->constantOffsets[constants::kBlendColor];
+    uint64_t psOff40 = psGroup->constantOffsets[constants::kPParams];
     float* psData = (float*)psBufPair->mappedMemory;
 
     BSShaderAccumulator* state2 = (BSShaderAccumulator*)BSShaderManager_GetCurrentAccumulator();

@@ -13,7 +13,7 @@ struct Struct_14129e0b0_self {
 };
 static_assert(sizeof(Struct_14129e0b0_self) == 0x90, "Struct_14129e0b0_self layout");
 }
-extern "C" void sub_14129e0b0(Struct_14129e0b0_self* self) {
+extern "C" void sub_14129e0b0(Struct_14129e0b0_self* self) noexcept {
     try {
         void* f1 = self->otherDeleter;
         if (f1) {

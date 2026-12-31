@@ -3,9 +3,7 @@
 #pragma once
 #include <intrin.h>
 #include <stdint.h>
-#include "types/GMemoryHeap.h"
-
-extern "C" GMemoryHeap* DAT_143275ae0;  // the global heap
+#include "gfx_delete.h"  // the global heap, Free
 
 namespace gfx {
 
@@ -13,10 +11,6 @@ struct MovieDef;
 struct ImageDesc;
 
 // ---- memory ----
-
-__forceinline void Free(void* block) {
-    (*(GMemoryHeap_vtbl**)DAT_143275ae0)->Free(DAT_143275ae0, block);
-}
 
 // Allocates in the heap that `owner` is in.
 __forceinline void* Allocate(void* owner, size_t size, int statId) {
@@ -79,7 +73,7 @@ struct Font {
     virtual const char* GetName();           // 78
     virtual bool HasVectorOrRasterGlyphs();  // 80
 
-    int refCount;    // 08
+    unsigned refCount;  // 08
     int _pad_0C;
     float ascent;    // 10
     float descent;   // 14
@@ -94,7 +88,7 @@ struct FontResource {
 };
 
 struct FontHandle {
-    int refCount;              // 00
+    unsigned refCount;         // 00
     void* manager;             // 08
     unsigned overriddenFlags;  // 10
     String name;               // 18  empty if it is the font's own name
@@ -109,7 +103,7 @@ static_assert(sizeof(FontHandle) == 0x40, "GFxFontHandle layout");
 // ---- text documents ----
 
 struct ParagraphFormat {
-    int refCount;       // 00
+    unsigned refCount;  // 00
     void* tabStops;     // 08
     uint16_t unk10[5];  // 10
     uint16_t presence;  // 1A  which attributes are set, and the alignment
@@ -119,7 +113,7 @@ struct ParagraphFormat {
 static_assert(sizeof(ParagraphFormat) == 0x20, "GFxTextParagraphFormat layout");
 
 struct TextFormat {
-    int refCount;       // 00
+    unsigned refCount;  // 00
     String unk8;        // 08
     void* unk10;        // 10
     String unk18;       // 18

@@ -18,5 +18,5 @@ extern "C" void sub_141406260(ListWriter* self, const bnet::FixedString<16>* ite
     if (!self->isFirstItem)
         bnet_impl_detail_FixedString_Append(&self->text, ",", 1);
     self->isFirstItem = false;
-    bnet_impl_detail_FixedString_Append(&self->text, item->Get(), item->length);
+    bnet_impl_detail_FixedString_Append(&self->text, item->Get(), item->Length());
 }

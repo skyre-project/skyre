@@ -115,7 +115,7 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
                 }
                 return GRefCountNTSImpl_Release((char*)focusedCharacter);
             } else {
-                if ((focusedProxy->refCount)-- == 1) {
+                if (--focusedProxy->refCount == 0) {
                     GMemoryHeap* o = GMemory_pGlobalHeap;
                     result = ((long long (*)(void*, void*))o->vtbl->Free)(o, focusedProxy);
                 }

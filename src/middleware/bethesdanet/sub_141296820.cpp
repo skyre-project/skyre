@@ -4,48 +4,19 @@
 // into `found` the ones named "<content>Slot", named like the content's second id, starting with "CSV2_", or with "_" and
 // "Slot" in the name. Returns whether it found one.
 #include <string.h>
+#include "bnet_mods.h"
 #include "bnet_fixed_string.h"
 #include "bs_bethesda_platform.h"
 #include "types/_nested.h"
 
+using bnet::Mods::BinaryReleaseInfo;
+using bnet::Mods::BinarySlot;
+using bnet::Mods::ContentDownloadInfo;
+
 namespace {
 
-struct ContentText {  // as sub_141294270 has it; src: SHAPE
-    bnet::FixedString<64> unk000;       // 000
-    bnet::FixedString<40> unk060;       // 060
-    bnet::FixedString<2048> unk0a8;     // 0a8
-    unsigned long long unk8c8;          // 8c8
-    unsigned long long unk8d0;          // 8d0
-};
-static_assert(offsetof(ContentText, unk0a8) == 0xA8 && offsetof(ContentText, unk8c8) == 0x8C8 && sizeof(ContentText) == 0x8D8, "ContentText layout");
-
-struct ModVersion {  // src: SHAPE (one version of a file of a mod)
-    ContentText* textsFirst;            // 000
-    ContentText* textsLast;             // 008
-    unsigned char unk010[0x20];
-    bnet::FixedString<0x20> name;       // 030
-    bnet::FixedString<0x28> unk070;     // 070
-    long long time;                     // 0B8  100 ns ticks
-    unsigned char unk0C0[0x48];
-};
-static_assert(offsetof(ModVersion, unk070) == 0x70 && offsetof(ModVersion, time) == 0xB8 && sizeof(ModVersion) == 0x108, "ModVersion layout");
-
-struct VersionList {
-    ModVersion* first;
-    ModVersion* last;
-    ModVersion* end;
-    __forceinline size_t Count() const { return last - first; }
-};
-
-struct ModFile {  // src: SHAPE (a file of a mod, for one platform)
-    VersionList versions;               // 00
-    VersionList otherVersions;          // 18  used when the first list is empty
-    unsigned long long platform;        // 30
-};
-static_assert(sizeof(ModFile) == 0x38, "ModFile layout");
-
 struct FileSpan {
-    const ModFile* first;
+    const ContentDownloadInfo* first;
     size_t count;
 };
 
@@ -70,7 +41,7 @@ extern "C" void MemoryManager_Deallocate_de6a0(void* manager, void* block, bool 
 extern "C" bool BSPlatform_IsForCurrentPlatform(unsigned long long platform);  // 1412b4de0: IsSameKind: a file for the running platform
 extern "C" bool SetContentVersion(VersionRecord* self, int number, const char* text);  // 140ce7e10: sets both
 extern "C" char* crt_strstr_a97e6(const char* text, const char* part);  // 1415a97e6: strstr
-extern "C" ContentText* sub_141294270(ContentText* self, const ContentText* other);  // copy constructor
+extern "C" BinarySlot* sub_141294270(BinarySlot* self, const BinarySlot* other);  // copy constructor
 extern "C" bnet::FixedString<64>* bnet_FixedString_64_ctor(bnet::FixedString<64>* self, const bnet::FixedString<64>* other);  // 1412940b0: copy constructor
 extern "C" bnet::FixedString<40>* bnet_FixedString_assign_93ef0(bnet::FixedString<40>* self, const bnet::FixedString<40>* other);  // 141293ef0: copy constructor
 extern "C" void FixedString_2047_Append(bnet::FixedString<2048>* self, const char* text, size_t length);  // 1412716a0: Append
@@ -91,20 +62,20 @@ __forceinline void CopyContentId(ContentData* self, const ContentData* other) {
     BSString_Set_0d710(&self->unk18, TextOf(other->unk18.text), 0);
 }
 
-// ContentText's copy constructor (sub_141294270) as retail inlined it here, over an entry that exists.
-__forceinline void CopyText(ContentText* self, const ContentText* other) {
-    bnet_FixedString_64_ctor(&self->unk000, &other->unk000);
-    bnet_FixedString_assign_93ef0(&self->unk060, &other->unk060);
-    bnet::ClearString(&self->unk0a8);
-    FixedString_2047_Append(&self->unk0a8, other->unk0a8.Get(), other->unk0a8.length);
-    self->unk8c8 = other->unk8c8;
-    self->unk8d0 = other->unk8d0;
+// BinarySlot's copy constructor (sub_141294270) as retail inlined it here, over an entry that exists.
+__forceinline void CopyText(BinarySlot* self, const BinarySlot* other) {
+    bnet_FixedString_64_ctor(&self->name, &other->name);
+    bnet_FixedString_assign_93ef0(&self->etag, &other->etag);
+    bnet::ClearString(&self->downloadUrl);
+    FixedString_2047_Append(&self->downloadUrl, other->downloadUrl.Get(), other->downloadUrl.Length());
+    self->creationTime = other->creationTime;
+    self->size = other->size;
 }
 
 }  // namespace
 
 extern "C" bool sub_141296820(void* self, const FileSpan* files, const char* contentIdText, VersionRecord* newest, BSString* versionText,
-                              ContentText* found) {
+                              BinarySlot* found) {
     bool foundText = false;
     alignas(16) ContentData contentId;
     BSPlatform_ContentId_ctor_5b430(&contentId, contentIdText);
@@ -124,25 +95,25 @@ extern "C" bool sub_141296820(void* self, const FileSpan* files, const char* con
         clib::BSFixedString suffixName;  // made and let go of without use
         BSFixedString_ctor_b0f90(&suffixName, TextOf(suffix.text));
 
-        for (const ModFile* file = files->first; file != files->first + files->count; ++file) {
-            if (!BSPlatform_IsForCurrentPlatform(file->platform))
+        for (const ContentDownloadInfo* file = files->first; file != files->first + files->count; ++file) {
+            if (!BSPlatform_IsForCurrentPlatform(file->hardwarePlatform))
                 continue;
-            VersionList versions = file->versions;
-            size_t count = versions.Count();
+            bnet::Vector<BinaryReleaseInfo> versions = file->unpublished;
+            size_t count = versions.last - versions.first;
             if (count == 0) {
-                versions = file->otherVersions;
-                count = versions.Count();
+                versions = file->published;
+                count = versions.last - versions.first;
             }
-            for (const ModVersion* version = versions.first; version != versions.first + count; ++version) {
-                if (newestTime >= version->time)
+            for (const BinaryReleaseInfo* version = versions.first; version != versions.first + count; ++version) {
+                if (newestTime >= version->creationTime)
                     continue;
-                newestTime = version->time;
-                SetContentVersion(newest, (int)(version->time / kTicksPerSecond), version->name.Get());
-                BSString_Set_0d710(versionText, version->unk070.Get(), 0);
-                const ContentText* texts = version->textsFirst;
-                const ContentText* textsEnd = texts + (version->textsLast - version->textsFirst);
-                for (const ContentText* text = texts; text != textsEnd; ++text) {
-                    const char* name = text->unk000.Get();
+                newestTime = version->creationTime;
+                SetContentVersion(newest, (int)(version->creationTime / kTicksPerSecond), version->versionName.Get());
+                BSString_Set_0d710(versionText, version->versionId.Get(), 0);
+                const BinarySlot* texts = version->clientFiles.first;
+                const BinarySlot* textsEnd = texts + (version->clientFiles.last - version->clientFiles.first);
+                for (const BinarySlot* text = texts; text != textsEnd; ++text) {
+                    const char* name = text->name.Get();
                     if (strcmp(name, slotName.data) == 0 || strcmp(name, TextOf(contentId.unk18.text)) == 0) {
                         CopyText(found, text);
                         foundText = true;

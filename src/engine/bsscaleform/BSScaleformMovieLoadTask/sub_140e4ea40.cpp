@@ -8,11 +8,11 @@
 // (ref-counted members at +0x70 / +0xb0, owned members at +0x08 / +0x28), caches the font/resource pointers from the owner,
 // sizes and initialises the working buffer (small inline buffer at ctx+0x700 below 0x400 units, otherwise a pooled buffer
 // at ctx[0x160] from the owner's allocator at +0x140), and resets the per-run counters.
+#include "types/GFxTextCompositionString.h"
 #include <string.h>
 #include <stddef.h>
 #include "types/GFxTextEditorKit.h"
 #include "types/Struct_140e087c0.h"
-#include "types/Struct_140e47c00.h"
 #include <emmintrin.h>
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
@@ -21,7 +21,7 @@
 typedef unsigned long long u64;
 
 extern "C" void GParagraph_CharactersIterator_ctor_3af10(void* out, void* src, long long);  // 140e3af10
-extern "C" Struct_140e47c00* GFxTextFormattingState_assign(void* dst, void* src);
+extern "C" void* GFxTextFormattingState_assign(void* dst, void* src);  // 140e47c00
 extern "C" void* ScaleformTextBlock_assign(void* dst, void* src);  // 140e47e10
 extern "C" void GFxTextFormat_dtor(void* p);  // 140d403b0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -31,7 +31,7 @@ extern "C" void GFxParagraphFormatter_InitCustomWordWrapping(void* self);  // 14
 extern "C" unsigned sub_140e2fcb0(unsigned a, unsigned b, int c);
 extern "C" void GFxTextLineBuffer_TextLineAllocator_FreeLine(void* pool, void* buf);  // 140e32fc0
 extern "C" void* sub_140e2f760(void* pool, unsigned size, int flag);
-extern "C" u64 sub_140e53a20(char* p, u64 v);
+extern "C" u64 GFxTextEditorKit_TextPos2GlyphPos(char* p, u64 v);  // 140e53a20
 extern "C" u64 GFxTextLineBuffer_Line_GetFormatData(void* p);  // 140e331c0
 extern "C" GMemoryHeap* DAT_143275ae0;  // allocator object; vslot 0x60 = free
 
@@ -52,16 +52,9 @@ struct Paragraph {
     unsigned char unk20[0x18];
     unsigned long long startIndex;  // in the whole text
 };
-struct CompositionString {  // text that is just being typed with an input method, as for Chinese
-    void* vtbl;
-    int refCount;
-    unsigned char unk0C[0x1C];
-    unsigned char text[0x38];
-    unsigned long long position;
-};
 struct EditorKit {
     unsigned char unk00[0x28];
-    CompositionString* composition;
+    GFxTextCompositionString* composition;
 };
 struct DocView {
     unsigned char unk00[0x74];
@@ -158,7 +151,7 @@ struct LineCursor {
     unsigned long long lastAdvanceAndWidth;
     unsigned int firstGlyphWidth;
     unsigned int lastColor;
-    CompositionString* composition;  // counted
+    GFxTextCompositionString* composition;  // counted
     unsigned long long compositionPosition;
     unsigned long long compositionLength;
     unsigned long long compositionCurrentPosition;
@@ -280,16 +273,16 @@ static_assert(offsetof(Formatter, isSpace) == 0x6F0 && offsetof(Formatter, small
               "retail layout");
 
 __forceinline void TakeCompositionString(LineCursor& cursor, const DocView* view) {
-    if (!view->editorKit || !view->editorKit->composition || !GetWideStringLength_40870(view->editorKit->composition->text))
+    if (!view->editorKit || !view->editorKit->composition || !GetWideStringLength_40870(&view->editorKit->composition->String))
         return;
-    CompositionString* const composition = view->editorKit->composition;
+    GFxTextCompositionString* const composition = view->editorKit->composition;
     if (composition)
-        ++composition->refCount;
+        ++composition->RefCount;
     if (cursor.composition)
         GRefCountNTSImpl_Release(cursor.composition);
     cursor.composition = composition;
-    cursor.compositionPosition = composition->position;
-    cursor.compositionLength = GetWideStringLength_40870(composition->text);
+    cursor.compositionPosition = composition->String.StartIndex;
+    cursor.compositionLength = GetWideStringLength_40870(&composition->String);
 }
 
 // The formatter has room for a line of the usual length. A longer one is allocated, and kept for the next paragraph.
@@ -314,7 +307,7 @@ __forceinline Line* GetTemporaryLine(Formatter* formatter, unsigned int size) {
 // As the program knows it; an input method may have put something before it
 __forceinline unsigned int TextPositionOf(const DocView* view, const Paragraph* paragraph) {
     const unsigned long long position = paragraph->startIndex;
-    return (unsigned int)(view->editorKit ? sub_140e53a20((char*)view->editorKit, position) : position);
+    return (unsigned int)(view->editorKit ? GFxTextEditorKit_TextPos2GlyphPos((char*)view->editorKit, position) : position);
 }
 
 }  // namespace init_paragraph

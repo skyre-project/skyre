@@ -21,9 +21,7 @@ extern "C" void BSPlatform_CompleteRequest_WithResult(Handler* self, bool isOpti
 extern "C" void sub_1412afbf0(const Callable* self, Params* params) {
     Params moved;
     moved.operationId = params->operationId;
-    moved.answer = params->answer;
-    params->answer.object = nullptr;
-    params->answer.deleter = nullptr;
+    params->answer.MoveTo(&moved.answer);
     moved.error = params->error;
     bnet_DocumentStatus_ctor_abbe0(moved.documents, params->documents);
     moved.userData = params->userData;

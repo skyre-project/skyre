@@ -33,9 +33,9 @@ namespace {
 
 // The order: the first texts, with their terminating zeros.
 __forceinline bool IsLess(const Entry* left, const Entry* right) {
-    size_t leftSize = left->first.length + 1;
     size_t rightSize = right->first.length + 1;
-    const size_t* size = rightSize < leftSize ? &rightSize : &leftSize;  // std::min
+    size_t leftSize = left->first.length + 1;
+    const size_t* size = !(rightSize < leftSize) ? &leftSize : &rightSize;  // std::min
     return bnet_MemCompare(left->first.Get(), right->first.Get(), *size) < 0;
 }
 
@@ -57,7 +57,7 @@ struct Value : Entry {
 __forceinline void MoveUp(Entry* hole, Entry* from) {
     bnet::MoveAssign(&hole->first, &from->first, FixedString_39_Append);
     bnet::ClearString(&hole->second);
-    if (from->second.end != from->second.first) {
+    if (from->second.heap.endOfBlock != from->second.heap.first) {
         std_vector_assign_c2460((bnet::Vector<char>*)&hole->second, (bnet::Vector<char>*)&from->second);
         hole->second.length = from->second.length;
     } else {

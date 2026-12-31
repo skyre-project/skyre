@@ -6,7 +6,7 @@ struct GFxFontResource;
 
 extern "C" GFxGlyphNode* sub_140ea0250(GFxGlyphNode* node, const GFxFontResource* font) {
     for (; node; node = node->pNex2) {
-        if (node->Param_pFont == font)
+        if (node->Param.pFont == font)
             return node;
         if (GFxGlyphNode* found = sub_140ea0250(node->pNext, font))
             return found;

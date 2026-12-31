@@ -2,6 +2,7 @@
 // sub_140bde550: loads a Havok/animation resource via a serializer, sets up scrap buffers, and splits the path
 #include "types/hkReferencedObject.h"
 #include "types/hkbProjectData.h"
+#include "types/hkbSymbolLinker.h"
 #include "types/hkbCharacterStringData.h"
 #include "types/hkbCharacterSetup.h"
 #include "types/hkbCharacterData.h"
@@ -52,7 +53,7 @@ struct SStr {
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
-extern "C" void hkLocalNamedMap_dtor(long long* a);  // 140adb640
+extern "C" void hkbSymbolLinker_dtor(hkbSymbolLinker* self);  // 140adb640
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 extern "C" void BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
@@ -77,26 +78,16 @@ struct LoaderGuard {
     __forceinline ~LoaderGuard() { BSResourceAssetLoader_dtor(&l); }
 };
 
-struct ScrapGuard {
-    long long data;
-    unsigned int size;
-    unsigned int cap;
-    void* alloc;
-    unsigned int unk18;
-    unsigned int pad1c;
-    void* tls_out[3];
-
-    __forceinline ScrapGuard() {
-        size = 0;
-        unk18 = 0;
-        data = 0;
-        cap = 0x80000000;
-        alloc = nullptr;
-        hkCachedHashMap_ctor_b5560(tls_out);
+struct PropertyLinker : hkbSymbolLinker {  // the names of the character's properties, only while they are linked
+    __forceinline PropertyLinker() {
+        idToNameMap.size = 0;
+        localCapacity = 0;
+        idToNameMap.data = nullptr;
+        idToNameMap.capacityAndFlags = 0x80000000;
+        localMemory = nullptr;
+        hkCachedHashMap_ctor_b5560((void**)&nameToIdMap);
     }
-    __forceinline ~ScrapGuard() {
-        hkLocalNamedMap_dtor(&data);
-    }
+    __forceinline ~PropertyLinker() { hkbSymbolLinker_dtor(this); }
 };
 
 struct TempStr {
@@ -141,7 +132,7 @@ extern "C" long long sub_140bde550(void* resourceSource /* src: GUESS (medium) *
             if (charData) {
                 hkbCharacterStringData* stringTable = charData->stringData;
                 if (stringTable) {
-                    ScrapGuard sg;
+                    PropertyLinker characterProperties;
                     unsigned int* pSize = (unsigned int*)&referencedBehaviors->entryCount;
                     unsigned int req = *pSize + 0x14;
                     unsigned int cur = referencedBehaviors->entryCapacity;

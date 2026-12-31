@@ -3,9 +3,9 @@
 #include "bnet_containers.h"
 
 struct PointerVector;
-extern "C" void bnet_OwnedPointer_assign_289c0(PointerVector* self, bnet::OwnedPointer* item);  // 1414289c0
+extern "C" void bnet_OwnedPointer_assign_289c0(PointerVector* self, bnet::OwnedPointer* item) throw(...);  // 1414289c0
 
-extern "C" void sub_14142ad50(PointerVector* self, bnet::OwnedPointer* item) {
+extern "C" void sub_14142ad50(PointerVector* self, bnet::OwnedPointer* item) noexcept {
     bnet_OwnedPointer_assign_289c0(self, item);
     if (item->deleter)
         item->deleter(item->object);

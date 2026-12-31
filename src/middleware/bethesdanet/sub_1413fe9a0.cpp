@@ -9,66 +9,10 @@
 // default_locale string temporary is destroyed on every path after "content_id" parsed.
 #include <stddef.h>
 #include <stdint.h>
+#include "bnet_mods.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1413fe9a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413fe9a0_a2 {
-    unsigned char _pad_0[0x58];
-    int defaultLocale;  // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x4];
-    unsigned char supportedLocales[0x68];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char product[0x110];         // C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char title[0x60];         // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char description[0x120];        // 238  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char overview[0x120];        // 358  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char contentType[0x60];         // 478  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char customData[0x120];        // 4D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char authorDisplayName[0x60];         // 5F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char authorPrice[0x8];          // 658  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char authorBuid[0x48];         // 660  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char updatedBuid[0x48];         // 6A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char publishedBuid[0x50];         // 6F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char deletedBuid[0x50];         // 740  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char createTime[0x8];          // 790  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char updateTime[0x8];          // 798  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long publishTime;          // 7A0  src: GUESS (medium)
-    char hasPublishTime;                        // 7A8  src: GUESS (medium)
-    unsigned char _pad_7A9[0x7];
-    unsigned long long deleteTime;          // 7B0  src: GUESS (medium)
-    char hasDeleteTime;                        // 7B8  src: GUESS (medium)
-    unsigned char _pad_7B9[0x7];
-    unsigned char isAchievementFriendly[0x1];          // 7C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isBeta[0x1];          // 7C1  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isDeleted[0x1];          // 7C2  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isMaintenance[0x1];          // 7C3  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isModerated[0x1];          // 7C4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isPublished[0x1];          // 7C5  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isRestricted[0x1];          // 7C6  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isLiked[0x1];          // 7C7  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isSubscribed[0x1];          // 7C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isBookmarked[0x1];          // 7C9  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isAuthor[0x1];          // 7CA  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isEditable[0x1];          // 7CB  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isMarketplace[0x1];          // 7CC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isAuthorVerified[0x1];          // 7CD  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isAuthorOfficial[0x1];          // 7CE  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isReviewRevision[0x1];          // 7CF  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isUserReported[0x8];          // 7D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char requiredMods[0x140];        // 7D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char requiredDlc[0x2A0];        // 918  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char categories[0x1A0];        // BB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char hardwarePlatforms[0x68];         // D58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char previewImage[0x5A8];        // DC0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char moderationState[0x8];         // 1368  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char status[0x8];         // 1370  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char errorInfo[0xA0];        // 1378  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char catalogInfo[0x4020];      // 1418  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char stats[0x310];       // 5438  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char legacyContentId[0x8];         // 5748  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413fe9a0_a2) == 0x5750, "Struct_1413fe9a0_a2 layout");
-}
+using bnet::Mods::ContentBase;
 
 typedef void* FnPtr;
 
@@ -111,8 +55,6 @@ extern "C" void bnet_Mods_ConvertMediaItem(void);  // 141400a60
 extern "C" void ModerationStateFromText(void);  // 141400fb0
 extern "C" void bnet_Mods_ParseContentStatus(void);  // 141401aa0
 extern "C" void bnet_Mods_ConvertMarketplaceData(void);  // 141400770
-extern "C" long long DAT_143356368;
-extern "C" long long DAT_143356370;
 
 namespace {
 // bnet string: data, len, end, cap, local_buf[16]
@@ -149,7 +91,7 @@ __forceinline void mkctx(const char** c, const char* a1, const char* a3, const c
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_1413fe9a0_a2* record /* src: GUESS (medium) */, char* error /* src: GUESS (medium) */, const char* request /* src: GUESS (medium) */) {
+extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, ContentBase* record /* src: GUESS (medium) */, char* error /* src: GUESS (medium) */, const char* request /* src: GUESS (medium) */) {
     const char* arrayContext[4];
     const char* nameContext[4];
     const char* statusContext[4];
@@ -205,7 +147,7 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
         json[1] = 0;
         if (!bnet_JsonNode_ReadStringView((void*)object, "published_buid", json)) {
             UnescapeJsonText_bf730(json, &b);
-            std_optional_assign_e7bc0((char*)&record->publishedBuid, &b);
+            std_optional_assign_e7bc0((char*)&record->publishedBuid.value, &b);
         }
         std_vector_dtor_6dbf0(&b);
         b.init();
@@ -213,7 +155,7 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
         json[1] = 0;
         if (!bnet_JsonNode_ReadStringView((void*)object, "deleted_buid", json)) {
             UnescapeJsonText_bf730(json, &b);
-            std_optional_assign_e7bc0((char*)&record->deletedBuid, &b);
+            std_optional_assign_e7bc0((char*)&record->deletedBuid.value, &b);
         }
         std_vector_dtor_6dbf0(&b);
     }
@@ -222,38 +164,38 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
     {
         unsigned long long t = 0;
         if (ReadJsonTime(versionContext, "ptime", &t, 1, 1)) {
-            bool was0 = (record->hasPublishTime == 0);
-            record->publishTime = t;
+            bool was0 = (record->publishTime.hasValue == 0);
+            record->publishTime.value = t;
             if (was0)
-                record->hasPublishTime = 1;
+                record->publishTime.hasValue = 1;
         }
         t = 0;
         if (ReadJsonTime(versionContext, "dtime", &t, 1, 1)) {
-            bool was0 = (record->hasDeleteTime == 0);
-            record->deleteTime = t;
+            bool was0 = (record->deleteTime.hasValue == 0);
+            record->deleteTime.value = t;
             if (was0)
-                record->hasDeleteTime = 1;
+                record->deleteTime.hasValue = 1;
         }
     }
-    if (!ReadJsonBool(nameContext, "achievement_friendly", &record->isAchievementFriendly, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "beta", &record->isBeta, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "deleted", &record->isDeleted, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "maintenance", &record->isMaintenance, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "moderated", &record->isModerated, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "published", &record->isPublished, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "restricted", &record->isRestricted, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "is_author", &record->isAuthor, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "editable", &record->isEditable, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "marketplace", &record->isMarketplace, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "review_revision", &record->isReviewRevision, 0, 0)) goto done;
-    ReadJsonBool(nameContext, "user_reported", &record->isUserReported, 1, 0);
-    ReadJsonBool(nameContext, "author_verified", &record->isAuthorVerified, 1, 0);
+    if (!ReadJsonBool(nameContext, "achievement_friendly", &record->flags, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "beta", &record->flags.isBeta, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "deleted", &record->flags.isDeleted, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "maintenance", &record->flags.isMaintenance, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "moderated", &record->flags.isModerated, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "published", &record->flags.isPublished, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "restricted", &record->flags.isRestricted, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "is_author", &record->flags.isAuthor, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "editable", &record->flags.isEditable, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "marketplace", &record->flags.isMarketplace, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "review_revision", &record->flags.isReviewRevision, 0, 0)) goto done;
+    ReadJsonBool(nameContext, "user_reported", &record->flags.isUserReported, 1, 0);
+    ReadJsonBool(nameContext, "author_verified", &record->flags.isAuthorVerified, 1, 0);
     if (*(unsigned long long*)error) goto done;
-    ReadJsonBool(nameContext, "author_official", &record->isAuthorOfficial, 1, 0);
+    ReadJsonBool(nameContext, "author_official", &record->flags.isAuthorOfficial, 1, 0);
     if (*(unsigned long long*)error) goto done;
-    if (!ReadJsonBool(nameContext, "liked", &record->isLiked, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "subscribed", &record->isSubscribed, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "bookmarked", &record->isBookmarked, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "liked", &record->flags.isLiked, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "subscribed", &record->flags.isSubscribed, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "bookmarked", &record->flags.isBookmarked, 0, 0)) goto done;
     if (!ReadJsonList_e9450(arrayContext, "hardware_platforms", (FnPtr)ConvertHardwarePlatforms, &record->hardwarePlatforms, 0, 0)) goto done;
     if (!bnet_Json_ReadArray_e82a0(arrayContext, "categories", (FnPtr)ConvertCategory_fdc60, &record->categories, 0, 0)) goto done;
     if (!bnet_Json_ReadArray_e8590(arrayContext, "required_dlc", (FnPtr)ConvertRequiredDlc, &record->requiredDlc, 0, 0)) goto done;

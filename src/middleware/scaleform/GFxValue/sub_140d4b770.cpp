@@ -9,7 +9,6 @@
 #include "types/GFxMovieRoot.h"
 #include "types/GFxLoadQueueEntry.h"
 #include "types/GFxASCharacter.h"
-#include "types/Struct_140d3db60.h"
 #include "types/GFxSprite.h"
 #include "types/GFxLoadQueueEntryMT_LoadMovie.h"
 #include <stdint.h>
@@ -169,14 +168,14 @@ extern "C" __int64* GFxMovieDefImpl_GetCharacterCreateInfo(char* self, __int64* 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
     int* statePtr = (int*)&self->pPreloadTask->Done;
-    Struct_140d3db60* queueEntry = (Struct_140d3db60*)self->pQueueEntry;
+    GFxLoadQueueEntry* queueEntry = (GFxLoadQueueEntry*)self->pQueueEntry;
     if (*statePtr != 1)
         return 0;
-    if ((unsigned char)queueEntry->isCanceled != 0)
+    if ((unsigned char)queueEntry->Canceled != 0)
         return 1;
 
     if (self->pOldChar == nullptr) {
-        char* unk20 = (char*)queueEntry->characterHandle;
+        char* unk20 = (char*)queueEntry->pCharacter;
         if (unk20 != nullptr) {
             Struct_140d4b770_v5* oldCharacter = (Struct_140d4b770_v5*)sub_140d33260(unk20, (char*)self->pMovieRoot);
             if (oldCharacter != nullptr)
@@ -210,13 +209,13 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         return 1;
 
     long long* environment = (*(long long* (**)(char*))(*(char**)levelRoot + 0xE0))(levelRoot);
-    char* listenerObject = (char*)GASValue_ToObject((char*)&self->pQueueEntry->MovieClipLoaderHolder_T, environment);
+    char* listenerObject = (char*)GASValue_ToObject((char*)&self->pQueueEntry->MovieClipLoaderHolder, environment);
     unsigned char ch = ((Struct_140d4b770_x1E*)environment[0x1E])->gfxExtensions;
     GFxMovieDefImpl* pdefImpl = self->pPreloadTask->pDefImpl;
 
     if (pdefImpl == nullptr) {
-        Struct_140d3db60* reloadedQueueEntry = (Struct_140d3db60*)self->pQueueEntry;
-        if (reloadedQueueEntry->characterHandle != nullptr) {
+        GFxLoadQueueEntry* reloadedQueueEntry = (GFxLoadQueueEntry*)self->pQueueEntry;
+        if (reloadedQueueEntry->pCharacter != nullptr) {
             Struct_140d4b770_v20* oldChar = (Struct_140d4b770_v20*)self->pOldChar;
             char* unk30 = oldChar->parent;
             if (unk30 == nullptr)
@@ -253,7 +252,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             *(void**)&self->pOldChar = newCharacter;
             GRefCountNTSImpl_Release(newCharacter);
         } else {
-            unsigned int unk18 = reloadedQueueEntry->level;
+            unsigned int unk18 = reloadedQueueEntry->Level;
             if (unk18 != 0xFFFFFFFF) {
                 Struct_140d4b770_v30* levelCharacter = (Struct_140d4b770_v30*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, unk18);
                 if (levelCharacter != nullptr)
@@ -289,13 +288,13 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
     }
 
     if (self->CharSwitched == 0) {
-        Struct_140d3db60* reloadedQueueEntry = (Struct_140d3db60*)self->pQueueEntry;
+        GFxLoadQueueEntry* reloadedQueueEntry = (GFxLoadQueueEntry*)self->pQueueEntry;
         char* parent = nullptr;
-        unsigned int idx = reloadedQueueEntry->level;
+        unsigned int idx = reloadedQueueEntry->Level;
         if (idx != 0xFFFFFFFF) {
             GFxMovieRoot_ReleaseLevelMovie((char*)self->pMovieRoot, idx);
             self->NewCharId = 0x40000;
-        } else if (reloadedQueueEntry->characterHandle != nullptr) {
+        } else if (reloadedQueueEntry->pCharacter != nullptr) {
             parent = (char*)checkedOldCharacter->pParent;
             if (parent == nullptr)
                 return 1;

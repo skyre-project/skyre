@@ -44,7 +44,7 @@ static __forceinline void CopyConstruct(SharedSession* self, const SharedSession
     bnet::CopyShared(&self->session, &other->session);
 }
 
-extern "C" ListenOperation* sub_141425410(ListenOperation* self, const SharedSession* shared, void* unk068, const unsigned long long* topic, void* callback) {
+extern "C" ListenOperation* sub_141425410(ListenOperation* self, const SharedSession* shared, void* unk068, const unsigned long long* topic, void* callback) noexcept {
     bnet::ConstructBase(&self->base);
     bnet::Construct(&self->base.async);
     self->base.vtbl = bnet_ListenOperation_vftable;

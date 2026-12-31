@@ -20,8 +20,8 @@ struct OperationQueue {
     __forceinline OperationList* Reading() { return &lists[(long long)written ^ 1]; }
 };
 static_assert(offsetof(OperationQueue, position) == 0x90 && offsetof(OperationQueue, readLock) == 0x98, "OperationQueue layout");
-extern "C" void bnet_CriticalSection_Lock(void* lock);  // 1412ed490: EnterCriticalSection
-extern "C" void bnet_CriticalSection_Unlock(void* lock);  // 1412ed4a0: LeaveCriticalSection
+extern "C" void bnet_CriticalSection_Lock(void* lock) throw(...);  // 1412ed490: EnterCriticalSection
+extern "C" void bnet_CriticalSection_Unlock(void* lock) throw(...);  // 1412ed4a0: LeaveCriticalSection
 
 struct Locked {
     void* lock;
@@ -43,7 +43,7 @@ static __forceinline void SwapLists(OperationQueue* self) {
     bnet_CriticalSection_Unlock(self->lists[0].lock);
 }
 
-extern "C" bnet::OwnedPointer* sub_1413831f0(OperationQueue* self, bnet::OwnedPointer* result) {
+extern "C" bnet::OwnedPointer* sub_1413831f0(OperationQueue* self, bnet::OwnedPointer* result) throw(...) {
     Locked locked(self->readLock);
     OperationList* list = self->Reading();
     if (self->position >= (size_t)(list->last - list->first)) {
@@ -59,8 +59,6 @@ extern "C" bnet::OwnedPointer* sub_1413831f0(OperationQueue* self, bnet::OwnedPo
         return result;
     }
     bnet::OwnedPointer* item = &list->first[self->position++];
-    *result = *item;
-    item->object = nullptr;
-    item->deleter = nullptr;
+    item->MoveTo(result);
     return result;
 }

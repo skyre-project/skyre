@@ -439,7 +439,7 @@ extern "C" void ActiveEffect_InRange_bd6b0(void*);  // 1405bd6b0
 extern "C" bool MagicItem_IsLoading(void*);  // 140150dd0
 extern "C" const unsigned* TESObjectREFR_GetHandle_f60c0(void*, void*);  // 1402f60c0
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(const unsigned*, void*);  // 14017ed00
-extern "C" void sub_1405bf000(void*, void*, void*, unsigned short, bool);
+extern "C" void ScriptEventSourceHolder_SendActiveEffectApplyRemoveEvent(void*, void*, void*, unsigned short, bool);  // 1405bf000
 extern "C" extern float DAT_1420aac88;
 extern "C" extern char DAT_1418f5c68[];  // CollectUsedUniqueIDsFunctor::vftable
 extern "C" extern char DAT_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::vftable
@@ -514,7 +514,7 @@ __forceinline void announceVisual(ActiveEffectView* self, char* targetRef, bool 
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(TESObjectREFR_GetHandle_f60c0(targetRef, tmp), &tgt);
     RefPtr caster;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &caster);
-    sub_1405bf000(ScriptEventSourceHolder::GetSingleton(), &caster, &tgt, self->visualId, start);
+    ScriptEventSourceHolder_SendActiveEffectApplyRemoveEvent(ScriptEventSourceHolder::GetSingleton(), &caster, &tgt, self->visualId, start);
 }
 }
 

@@ -5,7 +5,7 @@
 // (sub_14099fa50), tail-calling sub_14116b200(registry, name, creator).
 #include "global_names.h"  // global names
 extern "C" {
-void* UIManager_ctor(void* block);
+void* UI_ctor(void* block);
 void  UI_Register(void* registry, const char* name, void* creator);
 void  TMenuFactory_MapMenu_MapMenu_MenuName_CreateMenu();                       // MapMenu creator
 extern char DAT_143204b40[];
@@ -14,6 +14,6 @@ extern const char str_141986b28[];           // "MapMenu"
 }
 
 extern "C" void sub_1400c2170() {
-    if (!UI_pInstance) UI_pInstance = UIManager_ctor(DAT_143204b40);
+    if (!UI_pInstance) UI_pInstance = UI_ctor(DAT_143204b40);
     UI_Register(UI_pInstance, str_MapMenu_2, (void*)TMenuFactory_MapMenu_MapMenu_MenuName_CreateMenu);
 }

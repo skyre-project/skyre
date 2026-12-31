@@ -2,7 +2,7 @@
 // Puts the answer into the callback; the one it held before is deleted.
 #include "bnet_callback.h"
 
-extern "C" void sub_1413a45e0(bnet::Callback<bnet::OwnedPointer>* self, bnet::OwnedPointer* answer) {
+extern "C" void sub_1413a45e0(bnet::Callback<bnet::OwnedPointer>* self, bnet::OwnedPointer* answer) noexcept {
     self->params.answer.TakeFrom(*answer);
     self->hasAnswer = true;
 }

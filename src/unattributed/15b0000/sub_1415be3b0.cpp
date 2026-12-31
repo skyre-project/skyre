@@ -27,8 +27,8 @@ extern "C" void sub_1415be3b0(long long self /* src: GUESS (low) unused */, Stru
             } strObj_s = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
             long long& strData = strObj_s.a;  // src: GUESS (medium) string data pointer
             int& strLen = strObj_s.b;  // src: GUESS (medium) string length/capacity
-            if (obj->name)
-                name = (const char*)obj->name;
+            if (obj->name.data)
+                name = obj->name.data;
             BSString_Set_0d710(&strData, name, 0);
             // handle is looked up by the built name before registration
             NamedObjectRecord* handle = GetOrCreateNamedRecord(&strData);  // src: GUESS (low) result of string lookup

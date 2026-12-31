@@ -88,7 +88,7 @@ extern "C" void sub_140d4a270(GFxMovieRoot* self, unsigned int controllerIdx) {
                 }
                 GRefCountNTSImpl_Release(unk08);
             } else {
-                if ((unk2670->refCount)-- == 1) {
+                if (--unk2670->refCount == 0) {
                     GMemoryHeap* obj = GMemory_pGlobalHeap;
                     obj->vtbl->Free(obj, unk2670);
                 }

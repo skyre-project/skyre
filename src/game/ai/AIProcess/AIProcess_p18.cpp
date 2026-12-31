@@ -609,7 +609,7 @@ void AIProcess::StartNewPackage(Actor* actor /* src: GUESS (medium) */, TESPacka
                 if (queueRec.h.p) _InterlockedIncrement((volatile long*)&((Struct_1406fd3e0_p*)queueRec.h.p)->refCount[0]);
                 queueRec.val = formId;
                 queueRec.zero = 0;
-                BSTEventSource_TESPackageEvent_Notify(&eventHolder->__vftable_BSTEventSource__948, &queueRec);  // src: GUESS (low) the event source at +0x948
+                BSTEventSource_TESPackageEvent_Notify(&static_cast<BSTEventSourceT<TESPackageEvent>&>(*eventHolder), &queueRec);  // src: GUESS (low) the event source at +0x948
             }
         }
         bool armed = false;  // set when the process has a high-process entry (src: GUESS (low))

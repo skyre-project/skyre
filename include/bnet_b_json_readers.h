@@ -57,3 +57,22 @@ extern "C" int bnet_JsonNode_ReadStringView(const void* json, const char* name, 
 
 // The name that stands for the whole document.
 constexpr const char* kJsonRoot = "";
+
+namespace bnet {
+
+// Reads one of the ids that have a type of their own in the client library. The reader of such a member makes its own context.
+__forceinline bool ReadJsonId(const char* converter, const void* json, const char* name, unsigned long long* id, long long* error, const void* request,
+                              bool optional, bool nullable) {
+    const JsonReadContext context = {converter, json, error, request};
+    return ReadJsonUInt64(&context, name, id, optional, nullable);
+}
+
+// Reads a text that may be missing. The converter resolves its escapes and appends it.
+template <class String>
+__forceinline void ReadTextIfThere(const void* json, const char* name, String* out, void (*convert)(const JsonText* text, String* out)) {
+    JsonText text;
+    if (bnet_JsonNode_ReadStringView(json, name, &text) == kJsonFound)
+        convert(&text, out);
+}
+
+}  // namespace bnet

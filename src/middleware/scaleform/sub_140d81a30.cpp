@@ -4,6 +4,9 @@
 #include <windows.h>
 #include "gfx_local.h"
 #include "gfx_stream.h"
+#include "types/GFxLoadStates.h"
+#include "types/GFxLoadUpdateSync.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -37,62 +40,14 @@ struct ProgressHandler {  // GFxProgressHandler
 };
 static_assert(sizeof(ProgressHandler::TagEvent) == 0x18, "GFxProgressHandler event layout");
 
-struct LoadStates {  // GFxLoadStates
-    char unk00[0x28];                   // 00
-    ProgressHandler* progress;          // 28
-};
-struct TagArray {  // of GASExecuteTag*
-    void** items;                       // 00
-    size_t size;                        // 08
-    size_t capacity;                    // 10
-};
-struct LoadProcess {  // GFxLoadProcess
-    char unk000[0x18];                  // 000
-    LoadStates* loadStates;             // 018
-    char unk020[0x28];                  // 020
-    char stream[0x274];                 // 048  gfx::Stream and what follows it
-    unsigned fileEnd;                   // 2BC  where the last tag ends
-    char unk2C0[0xD0];                  // 2C0
-    int timelineKind;                   // 390  0: the main timeline, 1: one of a sprite
-    unsigned unk394;                    // 394
-    void* timeline;                     // 398
-    TagArray frameTags[2];              // 3A0  what the current frame does, for each kind of timeline
-    TagArray initActionTags;            // 3D0
-    gfx::Stream* otherStream;           // 3E8
-
-    __forceinline gfx::Stream* GetStream() { return otherStream ? otherStream : (gfx::Stream*)stream; }
-    __forceinline bool HasTagsOfUnfinishedFrame() const {
-        return frameTags[timelineKind].size > 0 || (timelineKind == 0 && initActionTags.size > 0);
-    }
-};
-static_assert(offsetof(LoadProcess, fileEnd) == 0x2BC && offsetof(LoadProcess, timelineKind) == 0x390 && offsetof(LoadProcess, frameTags) == 0x3A0 &&
-                  offsetof(LoadProcess, initActionTags) == 0x3D0 && offsetof(LoadProcess, otherStream) == 0x3E8,
-              "GFxLoadProcess layout");
-
-struct LoadTaskData {  // GFxMovieDataDef::LoadTaskData
-    char unk000[0x48];                  // 000
-    gfx::String fileUrl;                // 048
-    unsigned fileLength;                // 050
-    char unk054[0x14];                  // 054
-    float framesPerSecond;              // 068
-    int frameCount;                     // 06C
-    char unk070[0x68];                  // 070
-    unsigned loadingFrame;              // 0D8
-    volatile bool loadingCanceled;      // 0DC
-    char unk0DD[3];                     // 0DD
-    unsigned tagCount;                  // 0E0
-    unsigned unk0E4;                    // 0E4
-    char* frameUpdate;                  // 0E8  GFxLoadUpdateSync
-    char unk0F0[0x88];                  // 0F0
-    CRITICAL_SECTION playlistLock;      // 178
-    char playlist[0x18];                // 1A0
-    char initActionList[0x18];          // 1B8
-};
-static_assert(offsetof(LoadTaskData, loadingFrame) == 0xD8 && offsetof(LoadTaskData, frameUpdate) == 0xE8 && offsetof(LoadTaskData, playlist) == 0x1A0,
-              "GFxMovieDataDef::LoadTaskData layout");
 }  // namespace
 
-typedef void (*TagLoader)(LoadProcess* process, const TagInfo* tag);
+// Has the current frame of what is being loaded, the movie or a sprite, anything to do so far?
+static __forceinline bool HasTagsOfUnfinishedFrame(const GFxLoadProcess* process) {
+    return process->FrameTags[process->LoadState].Size > 0 || (process->LoadState == 0 && process->InitActionTags.Size > 0);
+}
+
+typedef void (*TagLoader)(GFxLoadProcess* process, const TagInfo* tag);
 extern "C" TagLoader DAT_1420ce060[kSwfTagTypes];
 extern "C" TagLoader DAT_1420ce310[kPlayerTagTypes];
 
@@ -102,9 +57,9 @@ extern "C" void GFxLogBase_GFxStream_LogWarning(gfx::Stream* stream, const char*
 extern "C" unsigned GFxStream_OpenTag_782e0(gfx::Stream* stream, TagInfo* tag);  // 140d782e0: OpenTag
 extern "C" void GFxStream_CloseTag(gfx::Stream* stream);  // 140d78090: CloseTag
 extern "C" void GArrayData_Resize_820d0(void* frames, size_t count);  // 140d820d0: Resize
-extern "C" bool GFxMovieDataDef_LoadTaskData_FinishLoadingFrame(LoadTaskData* self, LoadProcess* process, bool isLast);  // 140d7f5e0: FinishLoadingFrame
-extern "C" void GFxMovieDataDef_LoadTaskData_UpdateLoadState(LoadTaskData* self, unsigned loadingFrame, int loadState);  // 140d82ba0: UpdateLoadState
-extern "C" void sub_140df8730(LoadProcess* process);  // gives up what was read of the current frame
+extern "C" bool GFxMovieDataDef_LoadTaskData_FinishLoadingFrame(GFxMovieDataDef__LoadTaskData* self, GFxLoadProcess* process, bool isLast);  // 140d7f5e0: FinishLoadingFrame
+extern "C" void GFxMovieDataDef_LoadTaskData_UpdateLoadState(GFxMovieDataDef__LoadTaskData* self, unsigned loadingFrame, int loadState);  // 140d82ba0: UpdateLoadState
+extern "C" void sub_140df8730(GFxLoadProcess* process);  // gives up what was read of the current frame
 extern "C" void GFxMovieBindProcess_BindNextFrame(void* bindProcess);  // 140d7dcb0: GFxMovieBindProcess::BindNextFrame
 extern "C" void GFxMovieBindProcess_SetBindState(void* bindProcess, int state);  // 140d82780: and SetBindState
 extern "C" void GWaitConditionImpl_NotifyAll(void* waitCondition);  // 140e14720: wakes everybody who waits
@@ -116,18 +71,18 @@ static __forceinline TagLoader FindTagLoader(unsigned type) {
     return playerType < kPlayerTagTypes ? g_GFx_ApplyAlphaBleed_data[playerType] : nullptr;
 }
 
-static __forceinline void ReportTag(LoadTaskData* self, LoadProcess* process, const TagInfo& tag) {
-    ProgressHandler* progress = process->loadStates->progress;
+static __forceinline void ReportTag(GFxMovieDataDef__LoadTaskData* self, GFxLoadProcess* process, const TagInfo& tag) {
+    auto* progress = (ProgressHandler*)process->pLoadStates->pProgressHandler;
     if (!progress)
         return;
     ProgressHandler::TagEvent event;
-    GString_ctor_fc640(&event.fileUrl, &self->fileUrl);
+    GString_ctor_fc640(&event.fileUrl, (const gfx::String*)&self->FileURL);
     event.tag = tag;
     progress->LoadProcessedTag(&event, 0);
     event.fileUrl.Release();
 }
 
-static __forceinline void LoadTag(LoadProcess* process, gfx::Stream* stream, unsigned type, const TagInfo& tag) {
+static __forceinline void LoadTag(GFxLoadProcess* process, gfx::Stream* stream, unsigned type, const TagInfo& tag) {
     if (type == kShowFrame)
         return;
     if (TagLoader load = FindTagLoader(type))
@@ -138,41 +93,40 @@ static __forceinline void LoadTag(LoadProcess* process, gfx::Stream* stream, uns
 
 static __forceinline int Larger(int a, int b) { return a > b ? a : b; }
 
-extern "C" void sub_140d81a30(LoadTaskData* self, LoadProcess* process, void* bindProcess) {
-    gfx::Stream* stream = process->GetStream();
-    EnterCriticalSection(&self->playlistLock);
-    GArrayData_Resize_820d0(self->playlist, (unsigned)self->frameCount);
-    GArrayData_Resize_820d0(self->initActionList, (unsigned)self->frameCount);
-    LeaveCriticalSection(&self->playlistLock);
-    GFxLogBase_LogParse_634c0(stream, "Note: SWF Frame Rate = %f, Frames = %d\n", self->framesPerSecond, self->frameCount);
-    self->tagCount = 0;
+extern "C" void sub_140d81a30(GFxMovieDataDef__LoadTaskData* self, GFxLoadProcess* process, void* bindProcess) {
+    auto* stream = (gfx::Stream*)process->GetStream();
+    EnterCriticalSection((CRITICAL_SECTION*)self->PlaylistLock);
+    GArrayData_Resize_820d0(self->Playlist, (unsigned)self->Header_FrameCount);
+    GArrayData_Resize_820d0(self->InitActionList, (unsigned)self->Header_FrameCount);
+    LeaveCriticalSection((CRITICAL_SECTION*)self->PlaylistLock);
+    GFxLogBase_LogParse_634c0(stream, "Note: SWF Frame Rate = %f, Frames = %d\n", self->Header_FPS, self->Header_FrameCount);
+    self->TagCount = 0;
 
     // Threads that wait for a new frame are woken after a thirtieth of the file, not for every little frame.
     constexpr int kMuchData = 0x2000;
-    const int bytesPerUpdate = Larger(self->fileLength / 30, kMuchData);
+    const int bytesPerUpdate = Larger(self->Header_FileLength / 30, kMuchData);
     bool isFrameNew = false;
     int bytesSinceUpdate = 0;
-    while ((unsigned)stream->Tell() < process->fileEnd) {
-        if (self->loadingCanceled) {
+    while ((unsigned)stream->Tell() < process->ProcessInfo.FileEndPos) {
+        if (*(volatile bool*)&self->LoadingCanceled) {
             sub_140df8730(process);
             if (bindProcess)
                 GFxMovieBindProcess_SetBindState(bindProcess, kLoadCanceled);
-            GFxMovieDataDef_LoadTaskData_UpdateLoadState(self, self->loadingFrame, kLoadCanceled);
+            GFxMovieDataDef_LoadTaskData_UpdateLoadState(self, self->LoadingFrame, kLoadCanceled);
             return;
         }
         TagInfo tag;
         const unsigned type = GFxStream_OpenTag_782e0(stream, &tag);
         bytesSinceUpdate += tag.length;
-        if (isFrameNew && (self->loadingFrame == 1 || bytesSinceUpdate > bytesPerUpdate || tag.length > kMuchData)) {
-            constexpr size_t kWaitCondition = 0x38;
-            GWaitConditionImpl_NotifyAll(self->frameUpdate + kWaitCondition);
+        if (isFrameNew && (self->LoadingFrame == 1 || bytesSinceUpdate > bytesPerUpdate || tag.length > kMuchData)) {
+            GWaitConditionImpl_NotifyAll(self->pFrameUpdate->WC);
             isFrameNew = false;
             bytesSinceUpdate = 0;
         }
         ReportTag(self, process, tag);
         LoadTag(process, stream, type, tag);
         GFxStream_CloseTag(stream);
-        ++self->tagCount;
+        ++self->TagCount;
 
         if (type == kShowFrame) {
             if (!GFxMovieDataDef_LoadTaskData_FinishLoadingFrame(self, process, false))
@@ -181,15 +135,15 @@ extern "C" void sub_140d81a30(LoadTaskData* self, LoadProcess* process, void* bi
             GFxLogBase_LogParse_634c0(stream, "  ShowFrame\n");
             if (bindProcess)
                 GFxMovieBindProcess_BindNextFrame(bindProcess);
-        } else if (type == kEndTag && (unsigned)stream->Tell() != process->fileEnd) {
+        } else if (type == kEndTag && (unsigned)stream->Tell() != process->ProcessInfo.FileEndPos) {
             GFxLogBase_GFxStream_LogWarning(stream,
                                             "Warning: GFxLoader - GFxStream-end tag hit, but not at the end of the file yet; stopping for safety\n");
             break;
         }
     }
 
-    if (!process->HasTagsOfUnfinishedFrame()) {
-        GFxMovieDataDef_LoadTaskData_UpdateLoadState(self, self->loadingFrame, kLoadFinished);
+    if (!HasTagsOfUnfinishedFrame(process)) {
+        GFxMovieDataDef_LoadTaskData_UpdateLoadState(self, self->LoadingFrame, kLoadFinished);
         return;
     }
     GFxMovieDataDef_LoadTaskData_FinishLoadingFrame(self, process, true);

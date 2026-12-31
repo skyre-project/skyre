@@ -121,6 +121,7 @@ struct BGSRagdoll : public TESForm, public TESModel {
         uint8_t enabled;                      // 00  // src: GUESS (confidence: medium) (the first of five switches in the sub-record DATA)
         FeedbackSettings settings;            // 04
         clib::BSTArray<uint16_t> bones;       // 40  // src: GUESS (confidence: medium) (numbers from the sub-record RAFB)
+        __declspec(noinline) void Destruct();  // sub_14039e950
     };
     struct FootIK {
         uint8_t enabled;                      // 00  // src: GUESS (confidence: low) (the second switch of DATA)
@@ -132,11 +133,13 @@ struct BGSRagdoll : public TESForm, public TESModel {
         uint8_t enabled;                      // 00  // src: GUESS (confidence: low) (the third switch of DATA)
         clib::BSTArray<void*> unk08;          // 08  objects of their own, freed with the list
         clib::BSTArray<void> unk20;           // 20  items of 0x28 bytes; DATA has their number
+        __declspec(noinline) void Destruct() throw(...);  // sub_14039e8b0
     };
     struct GrabIK {
         uint8_t enabled;                      // 00  // src: GUESS (confidence: low) (the fourth switch of DATA)
         clib::BSTArray<void*> unk08;          // 08  objects of their own, freed with the list
         clib::BSTArray<void> unk20;           // 20  items of three bone numbers; DATA has their number
+        __declspec(noinline) void Destruct() throw(...);  // sub_14039e820
     };
     struct PoseMatchingSettings {  // read as a whole from the sub-record RAPS
         int16_t bones[3];                     // 00  // src: GUESS (confidence: medium) (-1: none)
@@ -168,9 +171,6 @@ struct BGSRagdoll : public TESForm, public TESModel {
     __declspec(noinline) void Destruct() noexcept;                // sub_14039daf0
     __declspec(noinline) unsigned int InitItemImpl_14039e610();   // sub_14039e610
     __declspec(noinline) BGSRagdoll* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_14039e9b0
-    __declspec(noinline) void ClearPhysicsState();                // sub_14039e950
-    SKD_METHOD void ReleaseHandles();                   // sub_14039e820
-    SKD_METHOD void ReleaseHolders();                   // sub_14039e8b0
 };
 
 static_assert(sizeof(BGSRagdoll::FeedbackSettings) == 0x3C && sizeof(BGSRagdoll::PoseMatchingSettings) == 0x18, "BGSRagdoll layout");

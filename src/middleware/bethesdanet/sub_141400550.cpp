@@ -16,7 +16,9 @@ extern "C" void ConvertPageInfo(const void* json, void* pageInfo, long long* err
 extern "C" void ConvertCollectionContentInfo(const void* json, void* download, long long* error, const void* request);  // 1413fe5c0: converts one entry
 
 extern "C" void sub_141400550(const void* json, CollectionDownloads* list, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertListCollectionDownloadsResponse", json, error, request);
-    if (ReadJsonObject_ec890(&context, kJsonRoot, ConvertPageInfo, list->pageInfo))
-        bnet_Json_ReadArray_ea9e0(&context, "data", ConvertCollectionContentInfo, list->downloads, false, false);
+    const JsonReadContext lists = {"ConvertListCollectionDownloadsResponse", json, error, request};
+    const JsonReadContext objects = {"ConvertListCollectionDownloadsResponse", json, error, request};
+    *error = 0;
+    if (ReadJsonObject_ec890(&objects, kJsonRoot, ConvertPageInfo, list->pageInfo))
+        bnet_Json_ReadArray_ea9e0(&lists, "data", ConvertCollectionContentInfo, list->downloads, false, false);
 }

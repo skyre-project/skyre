@@ -78,7 +78,7 @@ __forceinline bool IsCutOff(const CollisionObject* collision, const SceneNode* p
 
 extern "C" void sub_141074450(Controller* self, SceneNode* node, BoneQueue* newBones, BoneMap* bones, NodeQueue* nodes) {
     const game::AllocationTag tag(kHavokTag);
-    if (!self->skeletonData->skeleton) {
+    if (!self->shareData->skeleton) {
         struct {
             clib::BSFixedString name;
             short parent;
@@ -88,7 +88,7 @@ extern "C" void sub_141074450(Controller* self, SceneNode* node, BoneQueue* newB
         clib::hkQsTransformf transform;
         NI2HK(&transform, (const char*)&node->localRotation);
         if (bone.parent != -1)
-            hksimd::Vec(transform.translation) = _mm_mul_ps(hksimd::Vec(transform.translation), _mm_set1_ps(self->root->worldScale));
+            hksimd::Vec(transform.translation) = _mm_mul_ps(hksimd::Vec(transform.translation), _mm_set1_ps(((const SceneNode*)self->rootNode)->worldScale));
         const unsigned short index = (unsigned short)newBones->count;
         BSTScatterTable_Insert_79a70(&bones->table, &node, &index);
         BoneInfo* added = newBones->Add([=](size_t bytes) { return ScrapHeap_Allocate(newBones->scrapHeap, bytes, 16); });

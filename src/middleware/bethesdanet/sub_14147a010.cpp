@@ -32,7 +32,7 @@ extern "C" char DAT_141b1f4b0[];
 extern "C" char DAT_141b1f4c0[];
 extern "C" char DAT_141ae63e8[];  // vtable of a member's base class
 
-extern "C" Operation* sub_14147a010(Operation* self, unsigned int flags) {
+extern "C" Operation* sub_14147a010(Operation* self, unsigned int flags) noexcept {
     self->vtbl = DAT_141b1f460;
     self->secondVtbl = DAT_141b1f4b0;
     self->async.vtbl = DAT_141b1f4c0;

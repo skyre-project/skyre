@@ -93,14 +93,14 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUES
             if (enumeratedObject) {
                 GASValue_dtor(presult);
                 int* rc = (int*)(varname + 0x10);
-                if ((*rc)-- == 1)
+                if (--*rc == 0)
                     GASStringNode_ReleaseNode((Obj*)varname);
                 goto LABEL_12;
             }
         }
         GASValue_dtor(presult);
         int* rc2 = (int*)(varname + 0x10);
-        if ((*rc2)-- == 1)
+        if (--*rc2 == 0)
             GASStringNode_ReleaseNode((Obj*)varname);
     }
     GASValue_dtor(boolSlot);

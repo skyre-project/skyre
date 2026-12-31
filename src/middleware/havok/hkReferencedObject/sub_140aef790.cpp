@@ -23,7 +23,7 @@ static_assert(sizeof(CollectedNode) == 0x90 && offsetof(CollectedNode, unk84) ==
 // Puts the translation of the event queue back at the end.
 struct EventTranslationKeeper {
     hkbContext* context;
-    hkbSymbolIdMapFields* idMap;
+    hkbSymbolIdMap* idMap;
     bool toExternal;
 
     __forceinline hkbEventQueue* Queue() const {

@@ -15,7 +15,7 @@ extern "C" long long sub_140d912c0(Struct_140d125c0* block /* src: GUESS (medium
     }
     int* refCount = (int*)block->unk68;  // src: GUESS (medium) refcount at block+0x68
     if (refCount) {
-        if ((*refCount)-- == 1) {
+        if (--*refCount == 0) {
             void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
             ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, refCount);
         }

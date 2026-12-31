@@ -176,7 +176,6 @@ __forceinline void StartNextRequest(User* user) {
 
     const char* text = bnet_Legal_GetFormatName(1);
     bnet::FixedString<0x20> name;
-    bnet::SetEmpty(&name);
     if (text)
         FixedString_Append_ae090(&name, text, bnet_StringLength(text));
     else
@@ -188,12 +187,7 @@ __forceinline void StartNextRequest(User* user) {
     request.deleter = bnet_DeleteObject_a41f0;
     PostTask(user, &request);
     request.Reset();
-    if (name.first) {  // ~vector
-        bnet::Free(name.first);
-        name.first = nullptr;
-        name.last = nullptr;
-        name.end = nullptr;
-    }
+    name.heap.FreeBlock();
 }
 
 }  // namespace

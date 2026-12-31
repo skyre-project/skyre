@@ -72,8 +72,8 @@ void bhkMemoryAllocator::blockFree(void* block__p) {
     SKD_FN(1410a1440);
     Opaque_1410a1440_block* block /* src: GUESS (medium) pointer handed to Deallocate */ = (Opaque_1410a1440_block*)block__p;
     // one-time init of the MM singleton; state 2 means already initialised
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(block, true);
 }
 
@@ -84,7 +84,7 @@ size_t bhkMemoryAllocator::getAllocatedSize(void* p__p) {
     __int64 unused /* src: GUESS (high) */ = (__int64)this;
     Opaque_1410a14a0_p* p /* src: GUESS (medium) */ = (Opaque_1410a14a0_p*)p__p;
     // run the one-time init unless the guard already reads 2 (done)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     return MemoryManager_Size(&MemoryManager_Instance_cbuffer, p, 0);
 }

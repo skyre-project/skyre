@@ -1,4 +1,4 @@
-// name: hkCpuWorldRayCastJob::castRayBundleAabbTree16  // src: GUESS (confidence: low) (builds four hkCpuWorldRayCastCollector on the stack and runs one ray bundle through an AABB tree; RTTI vtables hkCpuWorldRayCastCollector / hkAabbTreeQueryUtils<hkAabbTreeAabb16>::Collector)
+// name: hkCpuWorldRayCastJob::castRayBundleAabbTree  // src: GUESS (confidence: low) (builds four hkCpuWorldRayCastCollector on the stack and runs one ray bundle through an AABB tree; RTTI vtables hkCpuWorldRayCastCollector / hkAabbTreeQueryUtils<hkAabbTreeAabb16>::Collector)
 // sub_14115c620: casts the four rays of a bundle command against an AABB tree at once. It runs one ray command and one
 // collector per ray, then writes back the hit counts and the closest hit fractions.
 #include <cstddef>

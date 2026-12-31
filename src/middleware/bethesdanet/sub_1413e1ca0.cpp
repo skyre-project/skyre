@@ -65,7 +65,7 @@ __forceinline void Clear(bnet::WideString<0x30>* string) {
 }
 
 __forceinline const char* TextOf(const Text* text) {
-    return text->end != text->first ? text->first : text->text;
+    return text->heap.endOfBlock != text->heap.first ? text->heap.first : text->text;
 }
 
 __forceinline size_t Smaller(size_t a, size_t b) {
@@ -92,7 +92,7 @@ __forceinline bool IsSecret(const bnet::WideString<0x30>* name) {
 __forceinline void AppendHeader(Text* json, const Header* header) {
     bnet::WideString<0x30> name;
     Clear(&name);
-    FixedStringW_48_Append(&name, header->name.Get(), header->name.length);
+    FixedStringW_48_Append(&name, header->name.Get(), header->name.Length());
     if (!IsSecret(&name)) {
         bnet::InlineString<2000> line;
         line.Clear();
@@ -124,7 +124,6 @@ __forceinline void AppendHeader(Text* json, const Header* header) {
 
 extern "C" void sub_1413e1ca0(const Response* response, Request* request) {
     Text json;
-    bnet::SetEmpty(&json);
     const Header* header = request->headers.first;
     const Header* end = header + request->headers.size;
     if (request->headers.IsInline()) {
@@ -140,7 +139,6 @@ extern "C" void sub_1413e1ca0(const Response* response, Request* request) {
     }
 
     Text message;
-    bnet::SetEmpty(&message);
     bnet::WideString<256> path;
     const bnet::WideString<256>* written = bnet_Request_GetUrlText(request, &path);
     const char* body = response->body;

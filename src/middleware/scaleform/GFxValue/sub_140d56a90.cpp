@@ -122,7 +122,7 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
             if (newClip)
                 ++newClip->refCount;
             int* rc = (int*)(strOut.node + 0x10);
-            if ((*rc)-- == 1)
+            if (--*rc == 0)
                 GASStringNode_ReleaseNode((void*)strOut.node);
             if (attachedClip) {
                 (*(Vf40*)(*(char**)attachedClip + 0x40))(attachedClip, 0);

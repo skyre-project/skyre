@@ -84,7 +84,7 @@ static_assert(offsetof(Loader, loadProcesses) == 0x38 && offsetof(Loader, lock) 
 
 extern "C" const void* vtbl_141a3be08[];  // GFxLoaderTask
 extern "C" const void* vtbl_141a3c0b8[];  // GFxMovieImageLoadTask
-extern "C" long RefCountImpl_AddRef(void* object);  // 140cf31e0: GRefCountImpl::AddRef
+extern "C" void RefCountImpl_AddRef(void* object);  // 140cf31e0: GRefCountImpl::AddRef
 extern "C" void GFxResource_AddRef_077d0(void* resource);  // 140d077d0: GFxResource::AddRef
 extern "C" gfx::String* Scaleform_String_ctor(gfx::String* self, const char* first, const char* second, const char* third);  // 140cfc790: all in one string
 extern "C" void GFxLogBase_LogError_FromSubobject(void* log, const char* format, ...);  // 140d4c270: GFxLogBase::LogError

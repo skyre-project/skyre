@@ -10,7 +10,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void sub_140d12190(Struct_140d12190* node /* src: GUESS (high) */) {
     GASValue_dtor((char*)&node->unk10);
     Struct_140d10e80* nameNode = node->name;
-    if ((*(unsigned int*)&nameNode->unk10)-- == 1)
+    if (--*(unsigned int*)&nameNode->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     *(long long*)&node->nextInChain = -2;
 }

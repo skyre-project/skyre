@@ -963,7 +963,7 @@ __forceinline void SendItemSold(Actor* seller, BaseExtraList* extraData) {
     event.seller.Set(reference.object);
     event.container = container;
     event.id = id;
-    BSTEventSource_SendEvent_41620(&sources->__vftable_BSTEventSource__D10, &event);
+    BSTEventSource_SendEvent_41620(&static_cast<BSTEventSourceT<TESSellEvent>&>(*sources), &event);
 }
 
 __forceinline void Take(AIProcess* process, Actor* actor, TESObjectREFR* target) {

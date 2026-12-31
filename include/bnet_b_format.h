@@ -37,7 +37,7 @@ template <size_t kRoom> __forceinline int FormatInto(FixedString<kRoom>* self, c
         ReserveText(self, (size_t)measured + 1);
 
     const size_t heapRoom = HeapRoom(self);
-    const int length = bnet_FormatText_Thunk(heapRoom ? self->first : self->text, heapRoom ? heapRoom : kRoom, format, arguments);
+    const int length = bnet_FormatText_Thunk(heapRoom ? self->heap.first : self->text, heapRoom ? heapRoom : kRoom, format, arguments);
     if (length < 0 || (size_t)length > MaxLength(self)) {
         self->length = MaxLength(self);
         return -1;

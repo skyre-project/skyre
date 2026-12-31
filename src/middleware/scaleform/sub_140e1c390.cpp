@@ -55,7 +55,7 @@ extern "C" void GFxCompactedFont_AcquireFont_18ff0(void*, int);  // 140e18ff0
 extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* process /* src: GUESS (medium) */, GFxTagInfo* tagInfo) {
     void* unk3E8 = process->pAltStream;
     if (!unk3E8)
-        unk3E8 = &process->ProcessInfo_Stream___vftable;
+        unk3E8 = &process->ProcessInfo.Stream;
     GFxLogBase_LogParse_634c0(unk3E8, str_readingDefineCompactedFont);
     int dataSize = (int)tagInfo->TagLength - 2;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, 0);

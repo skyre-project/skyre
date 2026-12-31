@@ -82,15 +82,13 @@ extern "C" const char* sub_141467870(const Struct_141467870_span* received /* sr
     const char* messageEnd = endOfHead + 4;  // src: GUESS (high)
     if (header != bnet::End(&response.headers)) {
         bnet::FixedString<128> value;  // src: GUESS (high)
-        value.first = nullptr;
-        value.end = nullptr;
+        value.heap.first = nullptr;
+        value.heap.endOfBlock = nullptr;
         value.length = 0;
         value.text[0] = 0;
-        value.last = nullptr;
+        value.heap.last = nullptr;
         FixedString_Append_fb060(&value, header->value, header->valueLength);
         const size_t bodyLength = unknown_ParseSize(value.Get());  // src: GUESS (high)
-        if (value.first)
-            bnet::Free(value.first);
         messageEnd = size < bodyLength + headLength ? nullptr : endOfHead + bodyLength + 4;
     }
     bnet_HandshakeBuffers_dtor(&response);

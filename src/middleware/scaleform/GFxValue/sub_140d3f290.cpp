@@ -49,7 +49,7 @@ extern "C" long long sub_140d3f290(long long* self) {
             if (((Struct_140d3f290_entries*)((char*)entries + offset))->nextIndex != -2LL) {
                 GFxMovieRoot_InvokeAliasInfo_dtor((char*)entries + offset + 0x20);
                 Struct_140d3f290_v6* dropNode = (Struct_140d3f290_v6*)(((Struct_140d3f290_entries*)((char*)entries + offset))->name);
-                if ((dropNode->refCount)-- == 1)
+                if (--dropNode->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)dropNode);
                 ((Struct_140d3f290_entries*)((char*)entries + offset))->nextIndex = -2LL;
             }

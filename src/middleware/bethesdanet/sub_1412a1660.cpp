@@ -4,7 +4,7 @@
 typedef void* (*FnP)(void*);
 typedef void (*FnV)(void*);
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1412a1660(Struct_141281810* self) {
+extern "C" void* sub_1412a1660(Struct_141281810* self) noexcept {
     try {
         FnV savedFn = *(FnV*)&self->resultDeleter;
         if (savedFn)

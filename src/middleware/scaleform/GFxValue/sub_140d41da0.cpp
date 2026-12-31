@@ -8,7 +8,7 @@
 #include "types/GASMovieClipLoader.h"
 #include "types/GFxASCharacter.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d3db60.h"
+#include "types/GFxLoadQueueEntry.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -35,7 +35,7 @@ extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
 extern "C" void GFxCharacterHandle_dtor(void* p);  // 140d30920
 extern "C" long long GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
-extern "C" void GFxMovieRoot_AddMovieLoadQueueEntry(GFxMovieRoot* self, Struct_140d3db60* obj);  // 140d42820
+extern "C" void GFxMovieRoot_AddMovieLoadQueueEntry(GFxMovieRoot* self, GFxLoadQueueEntry* obj);  // 140d42820
 extern "C" char* sub_140d3da60(char* obj, int idx, void* s, int prio, bool a, bool b);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -55,29 +55,29 @@ struct TempName {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const char* purl, int method, GASMovieClipLoader* pmovieClipLoader) {
     if (!ptarget) return;
-    Struct_140d3db60* pentry;
+    GFxLoadQueueEntry* pentry;
     Struct_140d41da0_t* t = (Struct_140d41da0_t*)GASObjectInterface_ToSprite_14810(&ptarget->objectInterface);
     int idx;
     if (!t || (idx = t->Level) == -1) {
         char* obj = (char*)(void*)self->pHeap;
-        pentry = (Struct_140d3db60*)(char*)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0xD0, 0);
+        pentry = (GFxLoadQueueEntry*)(char*)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0xD0, 0);
         if (pentry) {
             TempName nm;
             *(int*)&nm.v = 0;
             GString_ctor_fc860((void**)&nm.v, purl);
             long long* characterHandle = (long long*)ptarget->pNameHandle;
             if (!characterHandle) characterHandle = (long long*)GFxASCharacter_CreateCharacterHandle(ptarget);
-            GString_ctor_fc9d0(&pentry->url);
-            pentry->characterHandle = nullptr;
-            pentry->clipLoader = 0;
-            pentry->variablesTarget = 0;
-            pentry->xmlTarget = 0;
-            pentry->xmlLoader = nullptr;
-            pentry->cssTarget = 0;
-            pentry->cssLoader = nullptr;
-            pentry->loadType = ((nm.v & ~3ULL) + 12) == 0;
+            GString_ctor_fc9d0(&pentry->URL);
+            pentry->pCharacter = nullptr;
+            pentry->MovieClipLoaderHolder = 0;
+            pentry->LoadVarsHolder = 0;
+            pentry->XMLHolder = 0;
+            pentry->XMLHolder_Loader = nullptr;
+            pentry->CSSHolder = 0;
+            pentry->CSSHolder_Loader = nullptr;
+            pentry->Type = ((nm.v & ~3ULL) + 12) == 0;
             if (characterHandle) ++*(int*)characterHandle;
-            int* oldHandle = (int*)pentry->characterHandle;
+            int* oldHandle = (int*)pentry->pCharacter;
             if (oldHandle) {
                 if (--*oldHandle <= 0) {
                     GFxCharacterHandle_dtor(oldHandle);
@@ -85,14 +85,14 @@ extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const
                     g->vtbl->Free(g, oldHandle);
                 }
             }
-            pentry->characterHandle = characterHandle;
-            pentry->loadMethod = method;
-            *(int*)&pentry->level = -1;
-            pentry->next = nullptr;
-            GString_assign_fd1f0(&pentry->url, &nm.v);
-            pentry->isQuietOpen = 0;
-            pentry->isCanceled = 0;
-            pentry->entryNumber = -1;
+            pentry->pCharacter = (GFxCharacterHandle*)characterHandle;
+            pentry->Method = method;
+            *(int*)&pentry->Level = -1;
+            pentry->pNext = nullptr;
+            GString_assign_fd1f0(&pentry->URL, &nm.v);
+            pentry->QueitOpen = 0;
+            pentry->Canceled = 0;
+            pentry->EntryTime = -1;
         }
     } else {
         char* obj = (char*)(void*)self->pHeap;
@@ -101,11 +101,11 @@ extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const
         if (memory) {
             TempName nm;
             GString_ctor_fc860((void**)&nm.v, purl);
-            pentry = (Struct_140d3db60*)sub_140d3da60(memory, idx, &nm.v, method, 0, 0);
+            pentry = (GFxLoadQueueEntry*)sub_140d3da60(memory, idx, &nm.v, method, 0, 0);
         }
     }
     if (pentry) {
-        GASValue_SetAsObject(&pentry->clipLoader, (char*)pmovieClipLoader);
+        GASValue_SetAsObject(&pentry->MovieClipLoaderHolder, (char*)pmovieClipLoader);
         GFxMovieRoot_AddMovieLoadQueueEntry(self, pentry);
     }
 }

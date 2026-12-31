@@ -27,7 +27,7 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141481ab0(Struct_141481ab0_self* self) {
+extern "C" void* sub_141481ab0(Struct_141481ab0_self* self) noexcept {
     try {
         self->vtbl = DAT_141b20a88;
         self->observable = DAT_141b20ac8;

@@ -2,57 +2,24 @@
 // Layout: types/BGSRagdoll.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSRagdoll.cpp.
 #include "types/BGSRagdoll.h"
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+#include "bst_array_owner.h"
+
 namespace {
-__forceinline void call_ca0(void* p) { BSTArrayBase_dtor_e0ca0(p); }
-__forceinline void call_f30(void* p) { BSTArrayHeapAllocator_dtor(p); }
-}
-// Teardown of two holder slots at +0x20/+0x30 and +0x8/+0x18 (sub_14039e8b0).
-typedef void (*ArgFn)(void*);
+template <class Part> struct Lists {  // the two lists of a LookIK or GrabIK
+    char data[offsetof(Part, unk08)];
+    bst::Array unk08;                         // 08
+    bst::Array unk20;                         // 20
+};
+}  // namespace
 
-// sub_14039e820  name: BGSRagdoll::ReleaseHandles  // src: GUESS (confidence: medium) (releases two pointer slots +0x20, +0x8 and zeroes paired fields; called from destructors)
-// Resets two paired slots (+0x20/+0x30 and +0x8/+0x18) of the object.
-// Offsets stay raw: the paired fields are written as 4-byte ints, which doesn't match the header member types.
-void BGSRagdoll::ReleaseHandles() {
+// sub_14039e820  name: BGSRagdoll::GrabIK::~GrabIK  // src: GUESS (confidence: medium) (destroys both lists; ~BGSRagdoll calls it for the part at +0x138)
+void BGSRagdoll::GrabIK::Destruct() throw(...) {
     SKD_FN(14039e820);
-    try {
-        if (*(void**)&static_cast<TESModel&>(*this)) {
-            BSTArrayHeapAllocator_Deallocate(&static_cast<TESModel&>(*this));
-            *(int*)&this->textures = 0;
-        }
-        call_ca0(&this->textures);
-        call_f30(&static_cast<TESModel&>(*this));
-        if (this->sourceFiles.array) {
-            BSTArrayHeapAllocator_Deallocate(&this->sourceFiles);
-            *(int*)&this->inGameFormFlags = 0;
-        }
-        call_ca0(&this->inGameFormFlags);
-        call_f30(&this->sourceFiles);
-    } catch (...) {
-        throw;
-    }
+    ((Lists<GrabIK>*)this)->~Lists();
 }
 
-// sub_14039e8b0  name: BGSRagdoll::ReleaseHolders  // src: GUESS (confidence: medium) (tears down two holder slots, nulling pointers and calling release helpers; called from destructor bo)
-void BGSRagdoll::ReleaseHolders() {
+// sub_14039e8b0  name: BGSRagdoll::LookIK::~LookIK  // src: GUESS (confidence: medium) (destroys both lists; ~BGSRagdoll calls it for the part at +0x100)
+void BGSRagdoll::LookIK::Destruct() throw(...) {
     SKD_FN(14039e8b0);
-    // Byte-offset view: the slots at 0x18 and 0x30 are written as 32-bit ints, which doesn't match the header member types.
-    try {
-        if (*(void**)&static_cast<TESModel&>(*this)) {
-            BSTArrayHeapAllocator_Deallocate(&static_cast<TESModel&>(*this));
-            *(int*)&this->textures = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSRagdoll)
-        }
-        BSTArrayBase_dtor_e0ca0(&this->textures);
-        BSTArrayHeapAllocator_dtor(&static_cast<TESModel&>(*this));
-        if (this->sourceFiles.array) {
-            BSTArrayHeapAllocator_Deallocate(&this->sourceFiles);
-            *(int*)&this->inGameFormFlags = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->inGameFormFlags);
-        BSTArrayHeapAllocator_dtor(&this->sourceFiles);
-    } catch (...) {
-        throw;
-    }
+    ((Lists<LookIK>*)this)->~Lists();
 }

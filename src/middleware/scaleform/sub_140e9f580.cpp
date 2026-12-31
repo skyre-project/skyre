@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-extern "C" long long sub_140e9e970(void* glyphCache, unsigned int textureIndex, bool releaseTexture);
+extern "C" long long GFxGlyphRasterCache_CleanUpTexture(void* glyphCache, unsigned int textureIndex, bool releaseTexture);  // 140e9e970
 
 namespace {
 // Struct_140e9f580_self: the fields this function reads from its object (unk<offset>), size is the known prefix; src: SHAPE (class not known)
@@ -22,8 +22,8 @@ extern "C" long long sub_140e9f580(Struct_140e9f580_self* self /* src: GUESS (me
                                    int mode /* src: GUESS (medium) (1 or 2 selects the call) */) {
     long long result;
     if (mode == 1)
-        return sub_140e9e970(self->glyphCache, self->textureIndex, false);
+        return GFxGlyphRasterCache_CleanUpTexture(self->glyphCache, self->textureIndex, false);
     if (mode == 2)
-        return sub_140e9e970(self->glyphCache, self->textureIndex, true);
+        return GFxGlyphRasterCache_CleanUpTexture(self->glyphCache, self->textureIndex, true);
     return result;
 }

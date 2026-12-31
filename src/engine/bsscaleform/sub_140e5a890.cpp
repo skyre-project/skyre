@@ -1,6 +1,6 @@
 // name: BSScaleformContainer::~BSScaleformContainer  // src: GUESS (confidence: low) (releases held refs and array entries, drops tagged refcount, frees self when flags&1 deleting dtor)
 // Teardown of a refcounted container object: releases held refs, drops base refcount, optionally frees self.
-#include <windows.h>
+#include "gfx_delete.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -41,10 +41,9 @@ static_assert(sizeof(Struct_140e5a890_self) == 0x78, "Struct_140e5a890_self layo
 
 extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140e5a890(Struct_140e5a890_self* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void** sub_140e5a890(Struct_140e5a890_self* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     // Four fixed held-reference slots, released in descending index order.
     Opaque_140e5a890_ref14* ref14 = (Opaque_140e5a890_ref14*)self->unk70;  // src: GUESS (low)
     if (ref14)
@@ -77,11 +76,6 @@ extern "C" void** sub_140e5a890(Struct_140e5a890_self* self /* src: GUESS (mediu
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->nameString & ~(uintptr_t)3));
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
     // Bit 0 requests freeing self; bit 2 selects the sized free path (size 0x78).
-    if (flags & 1) {
-        if (flags & 4)
-            crt_global_delete(self, 0x78);
-        else
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-    }
-    return (void**)self;  // src: GUESS (low)
+    gfx::FinishDelete(self, flags, 0x78);
+    return (void**)self;
 }

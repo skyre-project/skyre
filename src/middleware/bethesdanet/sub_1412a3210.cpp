@@ -9,5 +9,5 @@ struct Item {
 static_assert(sizeof(Item) == 0x60, "Item layout");
 
 extern "C" void sub_1412a3210(void* allocator, Item* first, Item* last) {
-    bnet::DestroyItems(first, last, [](Item* item) { item->data.FreeBlock(); });
+    bnet::DestroyItems(first, last, [](Item* item) noexcept { item->data.FreeBlock(); });
 }

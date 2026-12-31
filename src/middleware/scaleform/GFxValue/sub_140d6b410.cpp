@@ -239,7 +239,7 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             } else {
                 okA = false;
             }
-            if (o1->refCount-- == 1)
+            if (--o1->refCount == 0)
                 GASStringNode_ReleaseNode(o1);
         }
 
@@ -263,7 +263,7 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             } else {
                 okB = false;
             }
-            if (o2->refCount-- == 1)
+            if (--o2->refCount == 0)
                 GASStringNode_ReleaseNode(o2);
         }
 
@@ -312,10 +312,10 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
     }
 
     int finalCmp = (((long long*)sortFunctor)[1] & 2) ? -result : result;
-    if (oB->refCount-- == 1)
+    if (--oB->refCount == 0)
         GASStringNode_ReleaseNode(oB);
     Obj* oA = strObjA;
-    if (oA->refCount-- == 1)
+    if (--oA->refCount == 0)
         GASStringNode_ReleaseNode(oA);
 
     result = finalCmp;

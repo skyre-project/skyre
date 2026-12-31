@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e05f90: parses a GFx record from a2 into a1 (fields +0x8, +0x18, +0x1c, +0x10, +0xc).
 #include "types/GFxLineStyle.h"
-#include "types/Struct_140e05a40.h"
+#include "types/GFxLoadProcess.h"
 
 namespace {
 // Struct_140e05f90_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,7 +39,7 @@ extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 14
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" long long Scaleform_GFx_LoadProcess_ReadRgbaTag(char* self, char* a2, int a3);  // 140df97a0
-extern "C" long long GFxFillStyle_Read(unsigned char* a1, Struct_140e05a40* a2, int a3, long long a4);
+extern "C" long long GFxFillStyle_Read(unsigned char* a1, GFxLoadProcess* a2, int a3, long long a4);
 
 namespace {
 struct TempObj {
@@ -53,7 +53,7 @@ struct TempObj {
 };
 }  // namespace
 
-extern "C" void sub_140e05f90(GFxLineStyle* self, Struct_140e05a40* object /* src: GUESS (low) */, int tagType) {
+extern "C" void sub_140e05f90(GFxLineStyle* self, GFxLoadProcess* object /* src: GUESS (low) */, int tagType) {
     self->Width = GFxLoadProcess_ReadU16((char*)object);
     unsigned short lineFlags = 0;
     if (tagType == 0x53) {
@@ -69,7 +69,7 @@ extern "C" void sub_140e05f90(GFxLineStyle* self, Struct_140e05a40* object /* sr
         stackObj.v15 = 0;
         stackObj.v16 = nullptr;
         GFxMatrix2D_SetIdentity(stackObj.sub);
-        Struct_140e05f90_v8* unk38 = (Struct_140e05f90_v8*)object->loadTaskData;
+        Struct_140e05f90_v8* unk38 = (Struct_140e05f90_v8*)object->pLoadData;
         stackObj.flags = 0x200;
         stackObj.ref = nullptr;
         void* heap = unk38->heap;

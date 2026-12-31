@@ -28,9 +28,5 @@ extern "C" void sub_1413c0b40(AccountRecord* first /* src: GUESS (high) */, Acco
         FixedString_FixedString_Move_0c6e0(&value.value, &first[hole].value);
         bnet::MoveConstruct(&value.name, &first[hole].name, FixedString_Append_70cc0);
         std_Pop_heap_hole_by_index_AccountRecord_ByName(first, hole, bottom, &value, pred);
-        if (value.name.first)
-            bnet::Free(value.name.first);
-        if (value.value.first)
-            bnet::Free(value.value.first);
     }
 }

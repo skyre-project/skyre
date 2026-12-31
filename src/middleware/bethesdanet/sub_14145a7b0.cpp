@@ -2,8 +2,11 @@
 // SessionTokenRequest: the server has answered a login. One of its errors comes with an answer of its own; some requests also
 // look for a session in other failed answers.
 #include <string.h>
+#include "bnet_account.h"
 #include "bnet_b_request.h"
 #include "global_names.h"  // global names
+
+using bnet::Account::Session;
 
 struct SessionRequest : bnet::Request {
     void* unk23038;                     // 23038
@@ -12,14 +15,6 @@ struct SessionRequest : bnet::Request {
 };
 static_assert(offsetof(SessionRequest, translatesError5) == 0x23041, "SessionRequest layout");
 
-struct Session {
-    char fields[0x9C0];                 // 000  what ConvertInternalAuthResult reads
-    int externalAccountType;            // 9C0
-    char externalAccount[0x104];        // 9C4
-};
-static_assert(sizeof(Session) == 0xAC8, "Session layout");
-
-constexpr int kNoExternalAccount = 7;
 constexpr long long kErrorUnknown = 0x1000000000000;
 constexpr long long kServiceError5 = 0x2000000000005;
 constexpr long long kAccountError5 = 0x4000000000005;
@@ -33,7 +28,7 @@ extern "C" bnet::JsonConverter bnet_Account_ReadSiteLink;  // reads the answer t
 static __forceinline Session* NewSession() {
     Session* session = (Session*)g_bnet_ModDetails_dtor_pItem(sizeof(Session));
     memset(session, 0, sizeof(Session));
-    session->externalAccountType = kNoExternalAccount;
+    session->externalAccount.externalPlatform = bnet::Account::kNoExternalPlatform;
     return session;
 }
 

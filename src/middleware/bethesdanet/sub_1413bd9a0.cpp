@@ -6,19 +6,17 @@
 
 constexpr size_t kHolderSize = 0x1D0;
 
-extern "C" void bnet_Request_KeepResponse_bdcf0(bnet::Request* self, HttpResponse* response);  // 1413bdcf0: keeps status, code and message for the game
-extern "C" bnet::OwnedPointer* CreateTwitchAccountData(bnet::OwnedPointer* result, const void* json, long long* error, bnet::InlineString<512>* message);  // 141430330
-extern "C" void* unknown_constructor(void* self, bnet::OwnedPointer* data);  // 1413bd3d0: the holder's constructor; takes the data over
-extern "C" void sub_1413bd0f0(void* holder);  // deletes a holder
-extern "C" void bnet_std_Functional_assign_bd710(bnet::OwnedPointer* self, bnet::OwnedPointer* other);  // 1413bd710: OwnedPointer's move assignment
+extern "C" void bnet_Request_KeepResponse_bdcf0(bnet::Request* self, HttpResponse* response) throw(...);  // 1413bdcf0: keeps status, code and message for the game
+extern "C" bnet::OwnedPointer* CreateTwitchAccountData(bnet::OwnedPointer* result, const void* json, long long* error, bnet::InlineString<512>* message) throw(...);  // 141430330
+extern "C" void* unknown_constructor(void* self, bnet::OwnedPointer* data) throw(...);  // 1413bd3d0: the holder's constructor; takes the data over
+extern "C" void sub_1413bd0f0(void* holder) throw(...);  // deletes a holder
+extern "C" void bnet_std_Functional_assign_bd710(bnet::OwnedPointer* self, bnet::OwnedPointer* other) throw(...);  // 1413bd710: OwnedPointer's move assignment
 
 static __forceinline void Move(bnet::OwnedPointer* to, bnet::OwnedPointer* from) {
-    *to = *from;
-    from->object = nullptr;
-    from->deleter = nullptr;
+    from->MoveTo(to);
 }
 
-extern "C" bnet::OwnedPointer* sub_1413bd9a0(bnet::Request* self, bnet::OwnedPointer* result, HttpResponse* response) {
+extern "C" bnet::OwnedPointer* sub_1413bd9a0(bnet::Request* self, bnet::OwnedPointer* result, HttpResponse* response) noexcept {
     bnet_Request_KeepResponse_bdcf0(self, response);
     const long long error = bnet::AccountErrorOf(response);
     if (bnet_HttpResponse_HasError(response))

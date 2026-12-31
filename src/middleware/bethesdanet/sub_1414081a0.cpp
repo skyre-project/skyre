@@ -34,8 +34,6 @@ extern "C" JsonBuilder* sub_1414081a0(JsonBuilder* result, ValueList* values) {
         JsonWriter writer;
         bnet_impl_JsonBuilder_Push(result, JsonWriter_ctor_07e40(&writer, values->vtbl->GetItem(values, i)));
         bnet_Buffer_dtor_89b60(&writer.levels);
-        if (writer.text.first)
-            bnet::Free(writer.text.first);
     }
     JsonWriter_EndArray(result);
     return result;

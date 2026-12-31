@@ -10,7 +10,7 @@ struct Record {
 static_assert(offsetof(Record, unk48) == 0x48 && offsetof(Record, unk98) == 0x98, "Record layout");
 
 template <size_t kRoom>
-static __forceinline void Destroy(bnet::FixedString<kRoom>* text) {
+static __forceinline void Destroy(bnet::FixedString<kRoom>* text) noexcept {
     ((bnet::Vector<char>*)text)->FreeBlock();
 }
 

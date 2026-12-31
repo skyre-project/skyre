@@ -1,5 +1,6 @@
 // hkpRigidBody: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpRigidBody.h
+#include "types/hkpRigidBodyCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpRigidBody.h"
@@ -13,44 +14,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/hkpMotion.h"
-
-namespace {
-// Struct_140b4c880_a1: the fields this code uses; src: SHAPE (25 accesses, class not known)
-struct Struct_140b4c880_a1 {
-    unsigned char _pad_0[0x8];
-    void* shape;                        // 08  src: GUESS (medium)
-    void* localFrame;                        // 10  src: GUESS (medium)
-    signed char collisionResponse;                  // 18  src: GUESS (medium)
-    unsigned char _pad_19[0x1];
-    short contactPointCallbackDelay;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    unsigned char position[0x10];  // +20  src: GUESS (medium)
-    unsigned char rotation[0x10];  // +30  src: GUESS (medium)
-    unsigned char linearVelocity[0x10];  // +40  src: GUESS (medium)
-    unsigned char angularVelocity[0x10];  // +50  src: GUESS (medium)
-    unsigned char inertiaTensor[0x30];  // +60  src: GUESS (medium)
-    unsigned char centerOfMass[0x10];  // +90  src: GUESS (low)
-    float mass;                        // A0  src: GUESS (medium)
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    float unkAC;                        // AC
-    unsigned char _pad_B0[0x2];
-    short unkB2;                        // B2
-    unsigned int friction;                 // B4  src: GUESS (medium)
-    float rollingFriction;                        // B8  src: GUESS (medium)
-    unsigned int restitution;                 // BC  src: GUESS (medium)
-    float linearDamping;                        // C0  src: GUESS (low)
-    float angularDamping;                        // C4  src: GUESS (low)
-    float allowedPenetrationDepth;                        // C8  src: GUESS (medium)
-    signed char motionType;                  // CC  src: GUESS (medium)
-    signed char enableDeactivation;                  // CD  src: GUESS (medium)
-    signed char solverDeactivation;                  // CE  src: GUESS (low)
-    signed char qualityType;                  // CF  src: GUESS (medium)
-    signed char autoRemoveLevel;                  // D0  src: GUESS (medium)
-    signed char responseModifierFlags;                  // D1  src: GUESS (medium)
-    signed char numShapeKeys;                  // D2  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_hkLiquidAction_entity: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -186,69 +149,69 @@ static_assert(sizeof(Struct_140b4d460_a1) == 0x280, "Struct_140b4d460_a1 layout"
 // remaining cinfo fields.
 char* hkpRigidBody::ctor(char* info) {
     SKD_FN(140b4c880);
-    hkpEntity_ctor_4b7c0((char*)this, ((Struct_140b4c880_a1*)info)->shape);
+    hkpEntity_ctor_4b7c0((char*)this, ((const hkpRigidBodyCinfo*)info)->shape);
     F_(void*, (char*)this, 0) = vtbl_1419ebbe8;
-    (*(char*)&(*(clib::hkpMaterial*)&this->material).responseType) = *(char*)&((Struct_140b4c880_a1*)info)->collisionResponse;
-    (*(short*)&this->contactPointCallbackDelay) = ((Struct_140b4c880_a1*)info)->contactPointCallbackDelay;
+    (*(char*)&(*(clib::hkpMaterial*)&this->material).responseType) = *(char*)&((const hkpRigidBodyCinfo*)info)->collisionResponse;
+    (*(short*)&this->contactPointCallbackDelay) = ((const hkpRigidBodyCinfo*)info)->contactPointCallbackDelay;
     (*(unsigned*)&this->collidable.broadPhaseHandle.collisionFilterInfo) = F_(unsigned, info, 0);
-    void* lf = ((Struct_140b4c880_a1*)info)->localFrame;
+    void* lf = ((const hkpRigidBodyCinfo*)info)->localFrame;
     if (lf) hkReferencedObject_AddReference(lf);
     if (this->localFrame) hkReferencedObject_RemoveReference(this->localFrame);
     this->localFrame = (hkLocalFrame*)lf;
-    char mt = *(char*)&((Struct_140b4c880_a1*)info)->motionType;
+    char mt = *(char*)&((const hkpRigidBodyCinfo*)info)->motionType;
     if (mt == 5) {
         hkpMaxSizeMotion* p = &this->motion;
-        Struct_140b4c880_m* m = (Struct_140b4c880_m*)(p ? (char*)hkpFixedRigidMotion_ctor_68f30(p, (char*)&((Struct_140b4c880_a1*)info)->position[0], (char*)&((Struct_140b4c880_a1*)info)->rotation[0]) : 0);
-        QuantizeFloatToByte((char*)&m->linearDamping, (char*)&((Struct_140b4c880_a1*)info)->linearDamping);
-        QuantizeFloatToByte((char*)&m->angularDamping, (char*)&((Struct_140b4c880_a1*)info)->angularDamping);
+        Struct_140b4c880_m* m = (Struct_140b4c880_m*)(p ? (char*)hkpFixedRigidMotion_ctor_68f30(p, (char*)&((const hkpRigidBodyCinfo*)info)->position, (char*)&((const hkpRigidBodyCinfo*)info)->rotation) : 0);
+        QuantizeFloatToByte((char*)&m->linearDamping, (char*)&((const hkpRigidBodyCinfo*)info)->maxLinearVelocity);
+        QuantizeFloatToByte((char*)&m->angularDamping, (char*)&((const hkpRigidBodyCinfo*)info)->maxAngularVelocity);
         sub_140b4f640(m, 1);
         (this->collidable.motion) = (char*)&this->motion.motionState.transform.rotation.col0.x;
-        float mv = ((Struct_140b4c880_a1*)info)->allowedPenetrationDepth;
+        float mv = ((const hkpRigidBodyCinfo*)info)->allowedPenetrationDepth;
         if (mv > 0.0f)
             (this->collidable.allowedPenetrationDepth) = mv;
         else
             (*(unsigned*)&this->collidable.allowedPenetrationDepth) = 0x7f7fffee;
     } else {
         void** motion = (void**)&this->motion;
-        hkpRigidBody_createDynamicRigidMotion(mt, (char*)&((Struct_140b4c880_a1*)info)->position[0], (char*)&((Struct_140b4c880_a1*)info)->rotation[0], ((Struct_140b4c880_a1*)info)->mass, (char*)&((Struct_140b4c880_a1*)info)->inertiaTensor[0], (char*)&((Struct_140b4c880_a1*)info)->centerOfMass[0],
-                                              ((Struct_140b4c880_a1*)info)->linearDamping, ((Struct_140b4c880_a1*)info)->angularDamping, motion);
-        sub_140b4f640(motion, ((Struct_140b4c880_a1*)info)->solverDeactivation);
+        hkpRigidBody_createDynamicRigidMotion(mt, (char*)&((const hkpRigidBodyCinfo*)info)->position, (char*)&((const hkpRigidBodyCinfo*)info)->rotation, ((const hkpRigidBodyCinfo*)info)->mass, (char*)&((const hkpRigidBodyCinfo*)info)->inertiaTensor, (char*)&((const hkpRigidBodyCinfo*)info)->centerOfMass,
+                                              ((const hkpRigidBodyCinfo*)info)->maxLinearVelocity, ((const hkpRigidBodyCinfo*)info)->maxAngularVelocity, motion);
+        sub_140b4f640(motion, ((const hkpRigidBodyCinfo*)info)->solverDeactivation);
         this->Activate();
-        ((void (*)(void*, void*))(*(void***)motion)[0x80 / 8])(motion, (char*)&((Struct_140b4c880_a1*)info)->linearVelocity[0]);
+        ((void (*)(void*, void*))(*(void***)motion)[0x80 / 8])(motion, (char*)&((const hkpRigidBodyCinfo*)info)->linearVelocity);
         this->Activate();
-        ((void (*)(void*, void*))(*(void***)motion)[0x88 / 8])(motion, (char*)&((Struct_140b4c880_a1*)info)->angularVelocity[0]);
+        ((void (*)(void*, void*))(*(void***)motion)[0x88 / 8])(motion, (char*)&((const hkpRigidBodyCinfo*)info)->angularVelocity);
         (this->collidable.motion) = (char*)&this->motion.motionState.transform.rotation.col0.x;
-        (*(unsigned*)&this->collidable.allowedPenetrationDepth) = *(unsigned*)&((Struct_140b4c880_a1*)info)->allowedPenetrationDepth;
+        (*(unsigned*)&this->collidable.allowedPenetrationDepth) = *(unsigned*)&((const hkpRigidBodyCinfo*)info)->allowedPenetrationDepth;
     }
-    hkpRigidBody_enableDeactivation((char*)this, *(char*)&((Struct_140b4c880_a1*)info)->enableDeactivation != 0);
-    F_(short, (char*)this, 0x214) = Half(((Struct_140b4c880_a1*)info)->unkA4);
-    F_(short, (char*)this, 0x216) = Half(((Struct_140b4c880_a1*)info)->unkA8);
-    F_(short, (char*)this, 0x218) = Half(((Struct_140b4c880_a1*)info)->unkAC);
+    hkpRigidBody_enableDeactivation((char*)this, *(char*)&((const hkpRigidBodyCinfo*)info)->enableDeactivation != 0);
+    F_(short, (char*)this, 0x214) = Half(((const hkpRigidBodyCinfo*)info)->linearDamping);
+    F_(short, (char*)this, 0x216) = Half(((const hkpRigidBodyCinfo*)info)->angularDamping);
+    F_(short, (char*)this, 0x218) = Half(((const hkpRigidBodyCinfo*)info)->timeFactor);
     if ((*(void**)&this->collidable.shape)) {
         char tmp[0x10];
         hkpRigidBody_updateCachedShapeInfo((char*)this, (*(void**)&this->collidable.shape), tmp);
         if (!((this->collidable.allowedPenetrationDepth) > 0.0f)) sub_140b4df70((char*)&this->collidable, (this->collidable.allowedPenetrationDepth), tmp);
     }
-    char q = *(char*)&((Struct_140b4c880_a1*)info)->qualityType;
+    char q = *(char*)&((const hkpRigidBodyCinfo*)info)->qualityType;
     if (q == -1) {
         if ((*(char*)&this->motion.type) == 5) {
             (*(char*)&this->collidable.broadPhaseHandle.objectQualityType) = 0;
             goto done;
         }
-        q = (*(char*)&((Struct_140b4c880_a1*)info)->motionType != 4) + 1;
+        q = (*(char*)&((const hkpRigidBodyCinfo*)info)->motionType != 4) + 1;
     }
     (*(char*)&this->collidable.broadPhaseHandle.objectQualityType) = q;
 done:
-    (*(char*)&this->autoRemoveLevel) = *(char*)&((Struct_140b4c880_a1*)info)->autoRemoveLevel;
+    (*(char*)&this->autoRemoveLevel) = *(char*)&((const hkpRigidBodyCinfo*)info)->autoRemoveLevel;
     if (F_(char, info, 0xd3)) (*(unsigned char*)&this->collidable.forceCollideOntoPpu) |= 1;
-    (*(unsigned*)&this->material.friction) = *(unsigned*)&((Struct_140b4c880_a1*)info)->friction;
-    (*(short*)&(*(clib::hkpMaterial*)&this->material).rollingFrictionMultiplier._value) = Half(((Struct_140b4c880_a1*)info)->rollingFriction);
-    (*(unsigned*)&this->material.restitution) = *(unsigned*)&((Struct_140b4c880_a1*)info)->restitution;
-    ((Struct_hkLiquidAction_entity*)this)->unk282 = ((Struct_140b4c880_a1*)info)->unkB2;
-    char ag = *(char*)&((Struct_140b4c880_a1*)info)->numShapeKeys;
-    if (ag < 0) ag = hkpShape_CalcContainerDepth(((Struct_140b4c880_a1*)info)->shape);
+    (*(unsigned*)&this->material.friction) = *(unsigned*)&((const hkpRigidBodyCinfo*)info)->friction;
+    (*(short*)&(*(clib::hkpMaterial*)&this->material).rollingFrictionMultiplier._value) = Half(((const hkpRigidBodyCinfo*)info)->rollingFrictionMultiplier);
+    (*(unsigned*)&this->material.restitution) = *(unsigned*)&((const hkpRigidBodyCinfo*)info)->restitution;
+    ((Struct_hkLiquidAction_entity*)this)->unk282 = ((short*)&((const hkpRigidBodyCinfo*)info)->gravityFactor)[1];
+    char ag = *(char*)&((const hkpRigidBodyCinfo*)info)->numShapeKeysInContactPointProperties;
+    if (ag < 0) ag = hkpShape_CalcContainerDepth(((const hkpRigidBodyCinfo*)info)->shape);
     (*(char*)&this->numShapeKeysInContactPointProperties) = ag;
-    (*(char*)&this->responseModifierFlags) = *(char*)&((Struct_140b4c880_a1*)info)->responseModifierFlags;
+    (*(char*)&this->responseModifierFlags) = *(char*)&((const hkpRigidBodyCinfo*)info)->responseModifierFlags;
     return ((char*)this);
 }
 

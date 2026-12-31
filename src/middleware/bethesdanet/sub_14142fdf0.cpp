@@ -10,6 +10,7 @@ struct PlayerAccessGuidanceResponse {
 extern "C" bool bnet_Json_ReadStringArray_2c380(const JsonReadContext* context, const char* member, void* out, bool optional, bool allowNull);  // 14142c380
 
 extern "C" bool sub_14142fdf0(const void* json, PlayerAccessGuidanceResponse* out, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertPlayerAccessGuidanceResponse", json, error, request);
+    const JsonReadContext context = {"ConvertPlayerAccessGuidanceResponse", json, error, request};
+    *error = 0;
     return bnet_Json_ReadStringArray_2c380(&context, "permissions", out->permissions, true, true);
 }

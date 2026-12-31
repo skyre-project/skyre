@@ -184,7 +184,7 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
         void* valStr;
         GString_ctor_fc860(&valStr, *(const char**)strNode);
         Obj* nodeObj = (Obj*)strNode;
-        if ((((Struct_140dce5e0_nodeObj*)nodeObj)->refCount)-- == 1) {
+        if (--((Struct_140dce5e0_nodeObj*)nodeObj)->refCount == 0) {
             GASStringNode_ReleaseNode(nodeObj);
         }
         void* sink = sinkHolder->sink;

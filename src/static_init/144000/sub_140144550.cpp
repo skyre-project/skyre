@@ -44,6 +44,6 @@ extern "C" MissingContent* sub_140144550(MissingContent* self, unsigned char fla
 
     self->UI_element::Destruct();
     if (flags & 1)
-        operator_delete_sized(self);
+        operator_delete_sized(self, 0x110);
     return self;
 }

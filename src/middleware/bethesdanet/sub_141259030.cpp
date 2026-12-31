@@ -16,7 +16,7 @@ extern "C" LibraryStartInfo* sub_141259030(LibraryStartInfo* self, const Library
     product->unk3f8 = other->product.unk3f8;
 
     bnet::CopyNumbers(&self->options, &other->options);
-    bnet_LibrarySettings_LibrarySettings_Copy(self->options.unk0010, other->options.unk0010);
+    bnet_LibrarySettings_LibrarySettings_Copy(&self->options.network, &other->options.network);
     bnet::CopyFlags(&self->options, &other->options);
 
     bnet::CopyFunctional(&self->callable, &other->callable, self->callableBuffer, sizeof(self->callableBuffer));

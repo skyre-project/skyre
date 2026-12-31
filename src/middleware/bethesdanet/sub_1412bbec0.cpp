@@ -10,7 +10,7 @@ struct Struct_1412bbec0_a {
 };
 static_assert(sizeof(Struct_1412bbec0_a) == 0x18, "Struct_1412bbec0_a layout");
 }
-extern "C" void sub_1412bbec0(Struct_1412bbec0_a* a) {
+extern "C" void sub_1412bbec0(Struct_1412bbec0_a* a) noexcept {
     try {
         void (*fn)(void*) = *(void (**)(void*))(&a->deleter);
         if (fn) {

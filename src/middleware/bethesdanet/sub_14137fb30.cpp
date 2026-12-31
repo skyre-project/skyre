@@ -31,7 +31,7 @@ struct CbRelease {
 };
 }
 
-extern "C" void sub_14137fb30(Struct_14137fb30_self* self) {
+extern "C" void sub_14137fb30(Struct_14137fb30_self* self) noexcept {
     self->vtbl = bnet_TitleStorageGetRequest_Base_vftable;
     {
         CbRelease g = {(char*)self};

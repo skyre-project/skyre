@@ -37,7 +37,7 @@ static __forceinline void LogTermination(const NotificationUser* self) {
     constexpr const char* kMessage = "Notification User %s - Terminating UserData";
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0)
         bnet_Log_BDK_Network_f8170(0, kMessage, bnet_Session_GetText_Locked_08740(self->session));
     if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index))
         bnet_ReportLog_bdk_network_f81e0(0, kMessage, bnet_Session_GetText_Locked_08740(self->session));

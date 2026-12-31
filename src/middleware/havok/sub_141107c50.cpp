@@ -112,7 +112,7 @@ __forceinline int AfterSecondary(const DynamicsJob& job, QueueEntryInput* newJob
     if ((header->openSecondaryJobs -= done) != 0) return kNoJobCreated;
     if (CounterJob* const next = (CounterJob*)Next(newJob)) {
         TaskHeader* const header2 = job.taskHeader;
-        InitJob(next, kAfterSecondary, kSpuEnabled, 0x40, job);
+        InitJob(next, kAfterSecondary, kSpuDisabled, 0x40, job);
         next->taskHeader = header2;
         next->one = 1;
     }
@@ -125,7 +125,7 @@ __forceinline void CollideFrom(CollideJob* next, const CollideJob& job, uint8_t 
     const uint16_t count = job.count;
     const uint16_t first = job.first;
     void* const list = job.list;
-    InitJob(next, subType, kSpuDisabled, 0x70, job);
+    InitJob(next, subType, kSpuEnabled, 0x70, job);
     next->pair[0] = job.pair[0];
     next->pair[1] = job.pair[1];
     next->object = nullptr;
@@ -146,7 +146,7 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
     case 2:
         if (--header->openJobs != 0) return kNoJobCreated;
         if (header->numApplyGravityJobs > 0) {
-            if (DynamicsJob* const next = Next(newJob)) InitJob(next, kBroadPhase, kSpuEnabled, sizeof(DynamicsJob), *job);
+            if (DynamicsJob* const next = Next(newJob)) InitJob(next, kBroadPhase, kSpuDisabled, sizeof(DynamicsJob), *job);
             newJob->jobPriority = kHighPriority;
             return kJobCreated;
         }
@@ -161,7 +161,7 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
         if (header->solveInSingleThread) {
             if (next) {
                 BufferJob* const solve = (BufferJob*)next;
-                InitJob(solve, kSolveConstraints, kSpuDisabled, sizeof(BufferJob), *job);
+                InitJob(solve, kSolveConstraints, kSpuEnabled, sizeof(BufferJob), *job);
                 const uint64_t buffer = header->buffer;
                 solve->buffer = buffer;
                 const int base = (int)buffer;
@@ -179,14 +179,14 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
         } else {
             if (next) {
                 RangeJob* const solve = (RangeJob*)next;
-                InitJob(solve, kSolveBuffer, kSpuDisabled, 0x40, *job);
+                InitJob(solve, kSolveBuffer, kSpuEnabled, 0x40, *job);
                 solve->begin = header->solveBuffer;
                 solve->end = header->solveBufferEnd;
             } else {
                 next = nullptr;
             }
             newJob->jobPriority = kHighPriority;
-            newJob->job.spuType = kSpuDisabled;
+            newJob->job.spuType = kSpuEnabled;
             header->openJobs = header->numSolveJobs;
         }
         if (header->spawnBroadPhaseJob) {
@@ -197,7 +197,7 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
             broadPhase.island = next->island;
             broadPhase.taskHeader = next->taskHeader;
             broadPhase.mtThreadStructure = next->mtThreadStructure;
-            broadPhase.spuType = kSpuEnabled;
+            broadPhase.spuType = kSpuDisabled;
             broadPhase.threadAffinity = -1;
             hkJobQueue_addJobQueueLocked(queue, data, &broadPhase, kHighPriority);
         }
@@ -211,13 +211,13 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
     case 7:
         if (--header->openJobs != 0) return kNoJobCreated;
         if (IntegrateJob* const next = (IntegrateJob*)Next(newJob)) {
-            InitJob(next, kIntegrate, kSpuDisabled, sizeof(IntegrateJob), *job);
+            InitJob(next, kIntegrate, kSpuEnabled, sizeof(IntegrateJob), *job);
             next->tasks = header->integrateTasks;
             next->step = 0;
             next->index = 0;
         }
         newJob->jobPriority = kHighPriority;
-        newJob->job.spuType = kSpuDisabled;
+        newJob->job.spuType = kSpuEnabled;
         header->openJobs = header->numIntegrateTasks;
         return kJobCreated;
     case 8: {
@@ -226,14 +226,14 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
         int openJobs = ((const Block*)integrate.tasks)->numIntegrateTasks;
         if (openJobs != 0) {
             if (IntegrateJob* const next = (IntegrateJob*)Next(newJob)) {
-                InitJob(next, kIntegrate, kSpuDisabled, sizeof(IntegrateJob), *job);
+                InitJob(next, kIntegrate, kSpuEnabled, sizeof(IntegrateJob), *job);
                 *next = integrate;
                 next->tasks = ((const Block*)integrate.tasks)->nextTasks;
             }
         } else if ((unsigned)(integrate.index + 1) < (unsigned)integrate.numSteps) {
             IntegrateJob* next = (IntegrateJob*)Next(newJob);
             if (next) {
-                InitJob(next, kIntegrate, kSpuDisabled, sizeof(IntegrateJob), *job);
+                InitJob(next, kIntegrate, kSpuEnabled, sizeof(IntegrateJob), *job);
                 *next = integrate;
                 next->tasks = ((const Block*)integrate.tasks)->nextTasks;
             } else {
@@ -244,7 +244,7 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
             openJobs = header->numIntegrateTasks;
         } else {
             if (RangeJob* const next = (RangeJob*)Next(newJob)) {
-                InitJob(next, kIntegrateRange, kSpuDisabled, 0x50, *job);
+                InitJob(next, kIntegrateRange, kSpuEnabled, 0x50, *job);
                 next->begin = header->solveBuffer;
                 next->end = header->solveBufferEnd;
                 next->step = integrate.step;
@@ -253,7 +253,7 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
             openJobs = header->numIntegrateJobs;
         }
         newJob->jobPriority = kHighPriority;
-        newJob->job.spuType = kSpuDisabled;
+        newJob->job.spuType = kSpuEnabled;
         header->openJobs = openJobs;
         return kJobCreated;
     }
@@ -262,19 +262,19 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
         const RangeJob& range = *(const RangeJob*)job;
         if (!range.isLastStep) {
             if (IntegrateJob* const next = (IntegrateJob*)Next(newJob)) {
-                InitJob(next, kIntegrate, kSpuDisabled, sizeof(IntegrateJob), *job);
+                InitJob(next, kIntegrate, kSpuEnabled, sizeof(IntegrateJob), *job);
                 next->tasks = header->integrateTasks;
                 next->index = 0;
                 next->step = range.step + 1;
             }
             const int openJobs = header->numIntegrateTasks;
             newJob->jobPriority = kHighPriority;
-            newJob->job.spuType = kSpuDisabled;
+            newJob->job.spuType = kSpuEnabled;
             header->openJobs = openJobs;
             return kJobCreated;
         }
         if (ItemsJob* const next = (ItemsJob*)Next(newJob)) {
-            InitJob(next, kItems, kSpuEnabled, 0x70, *job);
+            InitJob(next, kItems, kSpuDisabled, 0x70, *job);
             next->tasks = header->integrateTasks;
             next->firstItem = 0;
             next->numItems = header->numItems;
@@ -283,7 +283,7 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
         }
         const int openJobs = header->numAllEquiJobs;
         newJob->jobPriority = kHighPriority;
-        newJob->job.spuType = kSpuDisabled;
+        newJob->job.spuType = kSpuEnabled;
         header->openJobs = openJobs;
         return kJobCreated;
     }
@@ -308,7 +308,7 @@ extern "C" int sub_141107c50(void* queue /* src: LE_MAP */, void* data /* src: L
         Counted* const object = ((const ObjectJob*)job)->object;
         if (!object || --object->openJobs != 0) return kNoJobCreated;
         if (ObjectJob* const next = (ObjectJob*)Next(newJob)) {
-            InitJob(next, kAfterCollide, kSpuEnabled, 0x40, *job);
+            InitJob(next, kAfterCollide, kSpuDisabled, 0x40, *job);
             next->islandIndex = job->islandIndex;
             next->object = ((const ObjectJob*)job)->object;
         }

@@ -65,7 +65,7 @@ extern "C" long long sub_140d1eaa0(void** tableRef /* src: GUESS (high) */) {
                     }
                 }
                 Struct_140d1eaa0_r* r = (Struct_140d1eaa0_r*)((Struct_140d1eaa0_b*)((char*)b + off))->name;
-                if ((r->refCount)-- == 1)
+                if (--r->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)r);
                 ((Struct_140d1eaa0_b*)((char*)b + off))->nextIndex = -2LL;
             }

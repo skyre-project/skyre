@@ -1,5 +1,6 @@
 // name: GFxMeshCache::`scalar deleting destructor'  // src: GUESS (confidence: low) (sets the vtable 141a3bcb0, frees the lists of meshes and drops the renderer, then the object by the flags)
 // sub_140df1590: object teardown (vtable reset, list drains, optional free/release via manager); returns this.
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -40,9 +41,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxMeshCache_Clear(void* a);  // 140df1b40
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor();  // 140d6eb90
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     Struct_140df1590_self* self = cache;
     self->vtbl = GFxMeshCache_vftable;
     {
@@ -79,12 +79,6 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high)
     }
     self->gMemoryHeapLimitHandlerVtbl = GMemoryHeap_LimitHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)cache);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, cache);
-            return cache;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(cache, 0xF8);
-    }
+    gfx::FinishDelete(cache, flags, 0xF8);
     return cache;
 }

@@ -107,14 +107,14 @@ extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironm
         GASValue_ToStringImpl(&l, &lstr, env, -1, 0);
         GASString_plus_08f30(&lstr, (long long*)&joined, (void**)&rnode);
         int* lp = (int*)lstr;
-        if (lp[4]-- == 1) GASStringNode_ReleaseNode(lp);
+        if (--lp[4] == 0) GASStringNode_ReleaseNode(lp);
         GASValue_DropRefs(&l);
         l.type = 5;
         l.bits = (long long)joined;
         ++joined->refCount;
         int* jp = (int*)joined;
-        if (jp[4]-- == 1) GASStringNode_ReleaseNode(jp);
-        if (rnode[4]-- == 1) GASStringNode_ReleaseNode(rnode);
+        if (--jp[4] == 0) GASStringNode_ReleaseNode(jp);
+        if (--rnode[4] == 0) GASStringNode_ReleaseNode(rnode);
 
         int* out;
         GASValue_ToStringImpl(&l, (void**)&out, env, -1, 0);

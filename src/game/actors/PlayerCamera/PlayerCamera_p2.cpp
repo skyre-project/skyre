@@ -1,6 +1,7 @@
 // PlayerCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCamera.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with PlayerCamera.cpp.
+#include "types/bhkRigidBodyCinfo.h"
 #include "types/ThirdPersonState.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/_nested.h"
@@ -553,42 +554,19 @@ const unsigned int kCameraFilter = 0x30024;  // collision layer and group; src: 
 enum { kKeyframed = 4 };  // src: GUESS (medium) (values of Havok's motion types)
 enum { kKeyframedReporting = 9 };  // src: GUESS (medium) (values of Havok's quality types)
 
-// What a bhkRigidBody is made from: Bethesda's part, then Havok's. Only the members used here.
-struct BodyInfo {
-    unsigned int collisionFilter;
-    unsigned char _pad_4[4];
-    void* shape;
-    unsigned char _pad_10[8];
-    void** constraints;  // an hkArray; src: GUESS (low) (what is in it)
-    int numConstraints;
-    int constraintsCapacity;  // the upper two bits are flags
-    unsigned char _pad_28[8];
-    struct {
-        unsigned int collisionFilter;
-        unsigned char _pad_4[4];
-        void* shape;
-        unsigned char _pad_10[0x90];
-        unsigned int unkA0;
-        unsigned char _pad_A4[0x28];
-        unsigned char motionType;
-        bool enableDeactivation;
-        unsigned char _pad_CE;
-        unsigned char qualityType;
-        unsigned char _pad_D0[0x10];
-    } body;
-
+struct BodyInfo : bhkRigidBodyCinfo {
     __forceinline BodyInfo() { bhkRigidBodyCinfo_ctor((char*)this); }
     __forceinline ~BodyInfo() {
         const int kNotOwned = 0x80000000, kCapacity = 0x3fffffff;
-        numConstraints = 0;
-        if (!(constraintsCapacity & kNotOwned)) {
+        properties.size = 0;
+        if (!(properties.capacityAndFlags & kNotOwned)) {
             char* const allocator = hkContainerHeapAllocator_s_alloc;
             typedef void (*Free)(void* allocator, void* block, unsigned int size);
-            ((Free)(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, constraints, (unsigned int)(constraintsCapacity & kCapacity) * 8);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Free)(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, properties.data, (unsigned int)(properties.capacityAndFlags & kCapacity) * 8);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 };
-static_assert(sizeof(BodyInfo) == 0x110 && offsetof(BodyInfo, body.unkA0) == 0xD0 && offsetof(BodyInfo, body.qualityType) == 0xFF, "retail layout");
+static_assert(sizeof(BodyInfo) == 0x110, "BodyInfo layout");
 
 __forceinline void* Allocate(unsigned int size) {
     volatile int* const state = (volatile int*)&MemoryManager_Instance_uiinitFence;
@@ -682,12 +660,12 @@ unsigned PlayerCamera::EnsureRigidBody() {
         sphere->Init((char*)&sphereInfo);
 
         BodyInfo info;
-        info.shape = info.body.shape = sphere->referencedObject;
-        info.collisionFilter = info.body.collisionFilter = kCameraFilter;
-        info.body.motionType = kKeyframed;
-        info.body.enableDeactivation = false;
-        info.body.unkA0 = 0;
-        info.body.qualityType = kKeyframedReporting;
+        info.shape = info.hk.shape = (hkpShape*)sphere->referencedObject;
+        info.collisionFilterInfo = info.hk.collisionFilterInfo = kCameraFilter;
+        info.hk.motionType = kKeyframed;
+        info.hk.enableDeactivation = false;
+        info.hk.mass = 0.0f;
+        info.hk.qualityType = kKeyframedReporting;
         AssignBody(this->rigidBody, NewRigidBody(info));
         bhkRigidBody_SetActive((bhkRefObject*)this->rigidBody, true);
 

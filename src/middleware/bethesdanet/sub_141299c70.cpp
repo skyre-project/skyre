@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141299c70_a1) == 0x90, "Struct_141299c70_a1 layout")
 typedef void (*ReleaseFn)(void*);
 typedef __int64 (*ResultFn)(void*);
 
-extern "C" __int64 sub_141299c70(Struct_141299c70_a1* self) {
+extern "C" __int64 sub_141299c70(Struct_141299c70_a1* self) noexcept {
     try {
         ReleaseFn function = *(ReleaseFn*)&self->otherDeleter;
         if (function)

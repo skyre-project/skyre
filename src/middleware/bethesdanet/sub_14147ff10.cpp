@@ -87,7 +87,7 @@ extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* link);  // 141284e80: 
 
 extern "C" bnet::AsyncOperationProxy* sub_14147ff10(Struct_14147ff10_self* self /* src: GUESS (high) */, bnet::AsyncOperationProxy* result /* src: GUESS (high) */,
                                                     const Struct_14147ff10_key* key /* src: GUESS (medium) */, Opaque_14147ff10_runner** runner /* src: GUESS (medium) */,
-                                                    const Struct_14147ff10_source* source /* src: GUESS (high) */) {
+                                                    const Struct_14147ff10_source* source /* src: GUESS (high) */) noexcept {
     if (self->object && !self->object->closed && !bnet_SocketHolder_IsClosed(&self->object->socketHolder)) {
         Struct_14147ff10_object* object = self->object;  // src: GUESS (high)
         (void)object->succeeded;

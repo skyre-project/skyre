@@ -1,5 +1,5 @@
 // name: UnregisterNamedEntry  // src: GUESS (confidence: low) (string-keyed tree lookup, erase, then free slot)
-#include "types/Struct_1415bf9b0.h"
+#include "types/NamedObjectRecord.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -24,7 +24,6 @@ extern "C" void* DAT_14369ad10;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" __int64** std_map_erase_110d0(__int64 a1, __int64** next, __int64* node);  // 1401110d0
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
 extern "C" int crt_memcmp(const void* s1, const void* s2, unsigned long long n);  // 1415a9804
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
@@ -59,8 +58,9 @@ struct StdString {
                     _invalid_parameter_noinfo_noreturn();
                 }
                 p = raw;
+                d += 0x27;
             }
-            operator_delete_sized((__int64)p);
+            operator_delete_sized(p, d);
         }
     }
 };
@@ -155,11 +155,11 @@ extern "C" void sub_1415be5d0(Struct_1415be5d0_arg_slot* slot /* src: GUESS (med
         }
 
         if (best != head) {
-            Struct_1415bf9b0* val = (Struct_1415bf9b0*)best->val;  // src: GUESS (medium) (entry payload to release)
+            NamedObjectRecord* val = (NamedObjectRecord*)best->val;  // src: GUESS (medium) (entry payload to release)
             std_map_erase_110d0((__int64)&g_pNode_2, (__int64**)&arg_slot, (__int64*)best);
             if (val) {
                 MarketplaceContentCollection_dtor_bfad0(val);
-                operator_delete_sized((__int64)val);
+                operator_delete_sized(val, sizeof(NamedObjectRecord));
             }
         }
     }

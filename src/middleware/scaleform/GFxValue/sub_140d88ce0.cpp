@@ -112,7 +112,7 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
                         if (styleCategory < 5)
                             GASTextFieldProto_MakeStyle(object, (long long)((char*)&((GFxTextHighlightInfo*)imeCompositionStringStyles)[(long long)styleCategory]));
                         Struct_140d88ce0_v15* styleNode = (Struct_140d88ce0_v15*)styleText;
-                        if ((styleNode->refCount)-- == 1)
+                        if (--styleNode->refCount == 0)
                             GASStringNode_ReleaseNode((Obj*)styleNode);
                     }
                     unsigned int refCount = textFieldObject->refCount;

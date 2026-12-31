@@ -19,6 +19,7 @@ struct hkbEventSequencedData;
 struct hkbIntVariableSequencedData;
 struct hkbRealVariableSequencedData;
 struct hkbSequenceStringData;
+struct hkbSymbolIdMap;
 struct hkbVariableBindingSet;
 struct hkbSequence;
 
@@ -73,8 +74,8 @@ struct hkbSequence : public hkbModifier {
     int32_t enableEventId;                    // 90
     int32_t disableEventId;                   // 94
     hkbSequenceStringData* stringData;        // 98
-    void* variableIdMap;                      // A0
-    void* eventIdMap;                         // A8
+    hkbSymbolIdMap* variableIdMap;            // A0  // src: HAVOK_SDK (type)
+    hkbSymbolIdMap* eventIdMap;               // A8  // src: HAVOK_SDK (type)
     clib::hkArrayOf<void> nextSampleEvents;   // B0
     clib::hkArrayOf<void> nextSampleReals;    // C0
     clib::hkArrayOf<void> nextSampleBools;    // D0

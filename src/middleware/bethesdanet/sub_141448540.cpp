@@ -10,7 +10,7 @@ extern "C" void FixedString_Append_7d9d0(bnet::FixedString<36>* string, const ch
 extern "C" bool ParseIso8601Time(const char* date, long long* seconds);  // 141476ad0: converts the date
 
 extern "C" bool sub_141448540(const JsonReadContext* context, const char* name, long long* out, bool optional) {
-    bnet::JsonText text = {};
+    bnet::JsonText text;
     if (bnet_JsonNode_ReadStringView(context->json, name, &text) != bnet::kJsonFound)
         return optional ? false : bnet::FailMissing(context, name);
 

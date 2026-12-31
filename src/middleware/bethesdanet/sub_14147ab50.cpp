@@ -51,7 +51,7 @@ static __forceinline void Close(NetworkOperation* self) {
     _InterlockedExchange8(&self->isClosed, 1);
 }
 
-extern "C" void sub_14147ab50(NetworkOperation* self) {
+extern "C" void sub_14147ab50(NetworkOperation* self) noexcept {
     if (self->isFinished && !HasChildren(self)) {
         bnet_Socket_ShutdownAndClose(self);
         Close(self);

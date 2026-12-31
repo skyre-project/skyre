@@ -10,7 +10,7 @@
 //   tag: SWF tag code (0x4b = DefineFont3: coordinates in 1/20 units), len: byte length of the shape data
 //   fills / lines: style arrays {data, u64 count} (0x38 / 0x20-byte entries), heap: allocator (default ctx heap)
 #include "types/Struct_140e279d0.h"
-#include "types/Struct_140e05a40.h"
+#include "types/GFxLoadProcess.h"
 #include "types/GFxStream.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -124,8 +124,8 @@ extern "C" void GFxLogBase_LogParseShape(void*, const char*, ...);  // 140e291c0
 extern "C" long long GFxLogBase_GFxStream_LogWarning(char* self, long long format, ...);  // 140d81700: error log
 extern "C" int GFxStream_ReadRect(char* self, float* rect);  // 140d79150: read a RECT
 extern "C" bool GFxStream_PopulateBuffer1(char* s);  // 140d78530
-extern "C" int GFx_ReadFillStyles(char* styles, Struct_140e05a40* process, int tagType);  // 140e277e0: read fill styles
-extern "C" unsigned int GFx_ReadLineStyles(Struct_140e279d0* a1, Struct_140e05a40* process, unsigned int tagType);  // read line styles
+extern "C" int GFx_ReadFillStyles(char* styles, GFxLoadProcess* process, int tagType);  // 140e277e0: read fill styles
+extern "C" unsigned int GFx_ReadLineStyles(Struct_140e279d0* a1, GFxLoadProcess* process, unsigned int tagType);  // read line styles
 extern "C" unsigned __int64 GFxPathAllocator_AllocMemoryBlock(char* self, unsigned int sizeForCurrentPage, unsigned int sizeInNewPage);  // 140e26770: alloc
 extern "C" char GFxPathAllocator_ReallocLastBlock(char* self, long long ptr, unsigned int oldSize, unsigned int newSize);  // 140e2b240: shrink
 extern "C" unsigned int GFxStream_ReadToBuffer(char* self, char* destination, unsigned int size);  // 140d798a0: read bytes
@@ -144,10 +144,10 @@ inline int tell(char* s) { return *(unsigned*)&((GFxStream*)s)->Pos + *(unsigned
 inline double sc(int v, float s) { return (float)v * s; }
 }
 
-extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx, int tag, int len, char withStyles, Struct_140e29810_fills* fills, Struct_140e279d0* lines,
+extern "C" void sub_140e29810(Struct_140e29810_self* self, GFxLoadProcess* ctx, int tag, int len, char withStyles, Struct_140e29810_fills* fills, Struct_140e279d0* lines,
                               char* heap) {
-    if (!heap) heap = ((Struct_140e29810_unk38*)ctx->loadTaskData)->pathAllocator;
-    Struct_140e29810_parent* parent = (Struct_140e29810_parent*)ctx->overrideStream;
+    if (!heap) heap = ((Struct_140e29810_unk38*)ctx->pLoadData)->pathAllocator;
+    Struct_140e29810_parent* parent = (Struct_140e29810_parent*)ctx->pAltStream;
     if (!parent) parent = (Struct_140e29810_parent*)((Struct_140e29810_ctx*)ctx)->stream;
 
     int consumed = 0;
@@ -218,12 +218,12 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         self->shapeFlags |= 2;
     }
     void* file = parent->file;
-    void* heap38 = ((Struct_140e29810_unk38*)ctx->loadTaskData)->heap;
+    void* heap38 = ((Struct_140e29810_unk38*)ctx->pLoadData)->heap;
     void* handle = GFxStream_GetPLog((char*)parent);
     alignas(16) char strm[0x270];  // nested GFx stream over the copied records (one stack object)
     GFxStream_ctor_77e70(strm, data, shapeLen, heap38, handle, file);
     ((Struct_140e29810_strm*)strm)->unusedBits = 0;
-    ctx->overrideStream = strm;
+    ctx->pAltStream = strm;
 
     int fillBits = GFxStream_ReadUInt(strm, 4);
     int lineBits = GFxStream_ReadUInt(strm, 4);
@@ -407,7 +407,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
     }
 
     self->buffer = buf;
-    ctx->overrideStream = nullptr;
+    ctx->pAltStream = nullptr;
     unsigned char fl = self->shapeFlags & 0xfe;
     self->shapeFlags = fl;
     if (fills) {

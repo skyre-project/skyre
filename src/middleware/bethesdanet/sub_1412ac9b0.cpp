@@ -12,7 +12,7 @@ struct Record {
 };
 static_assert(offsetof(Record, unk128) == 0x128 && offsetof(Record, unk188) == 0x188, "Record layout");
 
-extern "C" void sub_1412ac9b0(Record* self) {
+extern "C" void sub_1412ac9b0(Record* self) noexcept {
     self->unk188.Close();
     ((bnet::Vector<char>*)&self->unk128)->FreeBlock();
     if (self->hasValue)

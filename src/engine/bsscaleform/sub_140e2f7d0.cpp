@@ -1,6 +1,6 @@
 // name: BSScaleform::CreateIterator  // src: GUESS (confidence: low) (fills a ~0x98-byte begin/end iterator record from a source header; null data falls back to a separat)
 // sub_140e2f7d0: build/fill a 0x98-byte iterator-like record in a2 from a1 (a3 null -> fallback init)
-#include "types/Struct_140e77090.h"
+#include "types/GFxTextHighlighter.h"
 #include "types/Struct_140e2f7d0.h"
 #include "types/Struct_140e087c0.h"
 #include "skd_ints.h"
@@ -36,11 +36,11 @@ struct Struct_140e2f7d0_copied {
 };
 static_assert(sizeof(Struct_140e2f7d0_copied) == 0x58, "Struct_140e2f7d0_copied layout");
 }
-extern "C" void* GFxTextHighlighter_GetPosIterator(Struct_140e77090* src, void* dst, unsigned int v, unsigned long long n);  // 140e76fe0
+extern "C" void* GFxTextHighlighter_GetPosIterator(GFxTextHighlighter* src, void* dst, unsigned int v, unsigned long long n);  // 140e76fe0
 extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
 
-extern "C" Struct_140e2f7d0* sub_140e2f7d0(Struct_140e087c0* self /* src: GUESS (medium) */, Struct_140e2f7d0* out /* src: GUESS (medium) */, Struct_140e77090* data /* src: GUESS (medium) */) {
+extern "C" Struct_140e2f7d0* sub_140e2f7d0(Struct_140e087c0* self /* src: GUESS (medium) */, Struct_140e2f7d0* out /* src: GUESS (medium) */, GFxTextHighlighter* data /* src: GUESS (medium) */) {
     if (data) {
         unsigned int count = self->textPosition;  // src: GUESS (medium)
         unsigned int flagBit = self->lineFlags >> 31;  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include "types/DECAL_CREATION_DATA.h"
 #include "types/ActiveEffect.h"
 #include "slot_call.h"
 #include "types/BSHandleRefObject.h"
@@ -389,53 +390,6 @@ struct Struct_1402e01b0_ProcHour_p {
     float unk48;  // 48
 };
 static_assert(sizeof(Struct_1402e01b0_ProcHour_p) == 0x4C, "Struct_1402e01b0_ProcHour_p layout");
-}
-
-namespace {
-// Struct_1402e01b0_SetNode_d_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1402e01b0_SetNode_d_b {
-    unsigned char _pad_0[0x28];
-    char* unk28;  // 28
-};
-static_assert(sizeof(Struct_1402e01b0_SetNode_d_b) == 0x30, "Struct_1402e01b0_SetNode_d_b layout");
-}
-
-namespace {
-// Struct_14069e1e0_d_b: the fields this code uses; src: SHAPE (41 accesses, class not known)
-struct Struct_14069e1e0_d_b {
-    float posX;                        // 00  src: GUESS (medium)
-    float posY;                        // 04  src: GUESS (medium)
-    float posZ;                        // 08  src: GUESS (medium)
-    float normalX;                        // 0C  src: GUESS (medium)
-    float normalY;                        // 10  src: GUESS (medium)
-    float normalZ;                        // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    char* targetNode;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x8];
-    char* textureSet;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    unsigned int unk48;                 // 48
-    float decalWidth;                        // 4C  src: GUESS (low)
-    float decalHeight;                        // 50  src: GUESS (low)
-    unsigned int depth;                 // 54  src: GUESS (medium)
-    unsigned char rotation[0x30];          // 58  src: GUESS (medium)
-    float parallaxScale;                        // 88  src: GUESS (medium)
-    unsigned char _pad_8C[0xC];
-    float shininess;                        // 98  src: GUESS (medium)
-    float angleThreshold;                        // 9C  src: GUESS (medium)
-    float placementRadius;                        // A0  src: GUESS (medium)
-    float colorRed;                        // A4  src: GUESS (medium)
-    float colorGreen;                        // A8  src: GUESS (medium)
-    float colorBlue;                        // AC  src: GUESS (medium)
-    unsigned int limbMask;                 // B0  src: GUESS (medium)
-    unsigned char subtexIndex;                // B4  src: GUESS (medium)
-    unsigned char _pad_B5[0x2];
-    unsigned char unkB7;                // B7
-    unsigned char unkB8;                // B8
-    unsigned char unkB9;                // B9
-    unsigned char parallaxPasses;                // BA  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14069e1e0_d_b) == 0xC0, "Struct_14069e1e0_d_b layout");
 }
 
 namespace {
@@ -1779,10 +1733,6 @@ struct TagScope_14069e1e0 {
 static const uint32_t kRndScaleBits = 0x2f19999a;
 
 // decal request built by sub_140201f30 (0xd0 bytes on the retail stack)
-struct alignas(16) Decal {
-    char b[0xd0];
-};
-
 // 3x3 float matrix (0x24 bytes)
 struct M3 {
     float m[9];
@@ -1827,12 +1777,12 @@ __forceinline void ReleaseNi(char* p) {
         ((NiRefObject*)p)->DeleteThis();
 }
 
-__forceinline void SetNode(Decal& d, char* node) {  // NiPointer assign at +0x28
-    char* old = ((Struct_1402e01b0_SetNode_d_b*)d.b)->unk28;
+__forceinline void SetNode(DECAL_CREATION_DATA& decal, char* node) {  // NiPointer's assignment
+    char* old = (char*)decal.avObject;
     if (old != node) {
         if (node)
             _InterlockedIncrement((volatile long*)&((NiRefObject*)node)->_refCount);
-        ((Struct_1402e01b0_SetNode_d_b*)d.b)->unk28 = node;
+        decal.avObject = (NiAVObject*)node;
         ReleaseNi(old);
     }
 }
@@ -5300,27 +5250,27 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
             DecalCaster_GetPenetrations((char*)shape, world, hit, &col.vtbl);
             s64 colCount = col.size;
             if (colCount != 0) {
-                Decal d;
-                DECAL_CREATION_DATA_ctor(d.b);
-                ((Struct_14069e1e0_d_b*)d.b)->posX = hit[0];
-                ((Struct_14069e1e0_d_b*)d.b)->posY = hit[1];
-                ((Struct_14069e1e0_d_b*)d.b)->posZ = hit[2];
-                ((Struct_14069e1e0_d_b*)d.b)->normalX = norm[0];
-                ((Struct_14069e1e0_d_b*)d.b)->normalY = norm[1];
-                ((Struct_14069e1e0_d_b*)d.b)->normalZ = norm[2];
-                ((Struct_14069e1e0_d_b*)d.b)->decalWidth = sz;
-                ((Struct_14069e1e0_d_b*)d.b)->decalHeight = sz;
-                char* oldNode = ((Struct_14069e1e0_d_b*)d.b)->targetNode;
+                alignas(16) DECAL_CREATION_DATA decal;
+                DECAL_CREATION_DATA_ctor((char*)&decal);
+                decal.origin.x = hit[0];
+                decal.origin.y = hit[1];
+                decal.origin.z = hit[2];
+                decal.direction.x = norm[0];
+                decal.direction.y = norm[1];
+                decal.direction.z = norm[2];
+                decal.width = sz;
+                decal.height = sz;
+                char* oldNode = (char*)decal.avObject;
                 if (oldNode != (char*)root) {
                     _InterlockedIncrement((volatile long*)&root->refCount);
-                    ((Struct_14069e1e0_d_b*)d.b)->targetNode = (char*)root;
+                    decal.avObject = (NiAVObject*)root;
                     ReleaseNi(oldNode);
                 }
-                ((Struct_14069e1e0_d_b*)d.b)->unk48 = 0xFFFFFFFF;
-                memcpy(((Struct_14069e1e0_d_b*)d.b)->rotation, rot.m, 0x24);
-                ((Struct_14069e1e0_d_b*)d.b)->subtexIndex =
+                decal.index = -1;
+                memcpy(&decal.projection, rot.m, 0x24);
+                decal.subTexture =
                     (impact->dData.data.flags & 8) ? (unsigned char)0xFF : (unsigned char)subtexIdx;
-                ((Struct_14069e1e0_d_b*)d.b)->textureSet = texSet;
+                decal.textureSet = (BGSTextureSet*)texSet;
 
                 for (long long i = 0; i < colCount; ++i) {
                     Struct_14069e1e0_body* body = (Struct_14069e1e0_body*)((Struct_14069e1e0_col_data_el*)col.data)[i].cdBody;
@@ -5360,14 +5310,14 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                                     break;
                             }
                         }
-                        ((Struct_14069e1e0_d_b*)d.b)->limbMask |= 1u << ((limb + 1) & 0x1F);
+                        decal.bodyParts |= 1u << ((limb + 1) & 0x1F);
                     }
                     ReleaseRef((char*)owner);
                 }
 
-                ((Struct_14069e1e0_d_b*)d.b)->limbMask &= ~1u;
-                TESObjectCELL_AddDecal(this->parentCell, d.b, ref1 && ref1 == ((char*)TESObjectREFR_pPlayerRefr));
-                ReleaseNi(((Struct_14069e1e0_d_b*)d.b)->targetNode);
+                decal.bodyParts &= ~1u;
+                TESObjectCELL_AddDecal(this->parentCell, &decal, ref1 && ref1 == ((char*)TESObjectREFR_pPlayerRefr));
+                ReleaseNi((char*)decal.avObject);
             }
             col.vtbl = vtbl_141867f78;
             col.size = 0;
@@ -5503,39 +5453,39 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                                 float pc[3] = {sp[0], sp[1], sp[2]};
                                 TESObjectCELL* tcell = ((TES*)(*(char**)&g_tes))->GetCellForPoint(pc);
                                 float bsz = BSRandom_Float(blood->dData.data.decalMinWidth, blood->dData.data.decalMaxWidth);
-                                Decal d;
-                                DECAL_CREATION_DATA_ctor(d.b);
-                                ((Struct_14069e1e0_d_b*)d.b)->posX = sp[0];
-                                ((Struct_14069e1e0_d_b*)d.b)->posY = sp[1];
-                                ((Struct_14069e1e0_d_b*)d.b)->posZ = sp[2];
-                                ((Struct_14069e1e0_d_b*)d.b)->normalX = hnx;
-                                ((Struct_14069e1e0_d_b*)d.b)->normalY = hny;
-                                ((Struct_14069e1e0_d_b*)d.b)->normalZ = hnz;
-                                ((Struct_14069e1e0_d_b*)d.b)->decalWidth = bsz;
-                                ((Struct_14069e1e0_d_b*)d.b)->decalHeight = bsz;
-                                ((Struct_14069e1e0_d_b*)d.b)->depth = 0x42400000;  // 48.0f
-                                memcpy(((Struct_14069e1e0_d_b*)d.b)->rotation, rot.m, 0x24);
-                                ((Struct_14069e1e0_d_b*)d.b)->subtexIndex =
+                                alignas(16) DECAL_CREATION_DATA decal;
+                                DECAL_CREATION_DATA_ctor((char*)&decal);
+                                decal.origin.x = sp[0];
+                                decal.origin.y = sp[1];
+                                decal.origin.z = sp[2];
+                                decal.direction.x = hnx;
+                                decal.direction.y = hny;
+                                decal.direction.z = hnz;
+                                decal.width = bsz;
+                                decal.height = bsz;
+                                decal.depth = 48.0f;
+                                memcpy(&decal.projection, rot.m, 0x24);
+                                decal.subTexture =
                                     (blood->dData.data.flags & 8) ? (unsigned char)0xFF : (unsigned char)subtexIdx;
-                                SetNode(d, node);
-                                ((Struct_14069e1e0_d_b*)d.b)->textureSet = bloodTex;
+                                SetNode(decal, node);
+                                decal.textureSet = (BGSTextureSet*)bloodTex;
                                 unsigned char bf = blood->dData.data.flags;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkB7 = bf & 1;
-                                ((Struct_14069e1e0_d_b*)d.b)->parallaxScale = blood->dData.data.parallaxScale;
-                                ((Struct_14069e1e0_d_b*)d.b)->parallaxPasses = blood->dData.data.parallaxPasses;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkB8 = (bf >> 2) & 1;
-                                ((Struct_14069e1e0_d_b*)d.b)->unkB9 = (bf >> 1) & 1;
-                                ((Struct_14069e1e0_d_b*)d.b)->shininess = blood->dData.data.shininess;
-                                ((Struct_14069e1e0_d_b*)d.b)->angleThreshold = blood->data.angleThreshold;
-                                ((Struct_14069e1e0_d_b*)d.b)->placementRadius = blood->data.placementRadius;
+                                decal.parallaxOcclusion = bf & 1;
+                                decal.parallaxScale = blood->dData.data.parallaxScale;
+                                decal.parallaxMaxPasses = blood->dData.data.parallaxPasses;
+                                decal.alphaTesting = (bf >> 2) & 1;
+                                decal.alphaBlending = (bf >> 1) & 1;
+                                decal.specular = blood->dData.data.shininess;
+                                decal.epsilonAngle = blood->data.angleThreshold;
+                                decal.placementRadius = blood->data.placementRadius;
                                 unsigned rgb = *(unsigned int*)&blood->dData.data.color.red;
                                 float k = kFloat_0p003921569;
-                                ((Struct_14069e1e0_d_b*)d.b)->colorRed = (float)(int)(unsigned char)rgb * k;
-                                ((Struct_14069e1e0_d_b*)d.b)->colorGreen = (float)(int)(unsigned char)(rgb >> 8) * k;
-                                ((Struct_14069e1e0_d_b*)d.b)->colorBlue = (float)(int)(unsigned char)(rgb >> 16) * k;
-                                TESObjectCELL_AddDecal(tcell, d.b, false);
+                                decal.vertexColor.red = (float)(int)(unsigned char)rgb * k;
+                                decal.vertexColor.green = (float)(int)(unsigned char)(rgb >> 8) * k;
+                                decal.vertexColor.blue = (float)(int)(unsigned char)(rgb >> 16) * k;
+                                TESObjectCELL_AddDecal(tcell, &decal, false);
                                 placed = true;
-                                ReleaseNi(((Struct_14069e1e0_d_b*)d.b)->targetNode);
+                                ReleaseNi((char*)decal.avObject);
                             }
                             ReleaseRef((char*)href);
                         }

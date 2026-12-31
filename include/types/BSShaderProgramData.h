@@ -21,22 +21,7 @@ struct BSShaderProgramData {
     void* perGeometryBuffer;                  // 38  // src: GUESS (confidence: medium) (buffer the SetupGeometry functions map before writing constants)
     void* perGeometryData;                    // 40  // src: GUESS (confidence: medium) (mapped data of that buffer, constants are written into it)
     unsigned char _pad_48[0x8];
-    uint8_t unk50;                            // 50  std::uint8_t
-    uint8_t unk51;                            // 51  std::uint8_t
-    uint8_t unk52;                            // 52  std::uint8_t
-    uint8_t unk53;                            // 53  std::uint8_t
-    uint8_t unk54;                            // 54  std::uint8_t
-    uint8_t unk55;                            // 55  std::uint8_t
-    uint8_t unk56;                            // 56  std::uint8_t
-    uint8_t unk57;                            // 57  std::uint8_t
-    uint8_t unk58;                            // 58  std::uint8_t
-    uint8_t unk59;                            // 59  std::uint8_t
-    uint8_t unk5A;                            // 5A  std::uint8_t
-    uint8_t unk5B;                            // 5B  std::uint8_t
-    uint8_t unk5C;                            // 5C  std::uint8_t
-    uint8_t unk5D;                            // 5D  std::uint8_t
-    char unk5E;                               // 5E
-    char unk5F;                               // 5F
+    uint8_t constantOffsets[0x10];            // 50  in floats from the start of the constant's buffer; by the constants of bs_shader_constants.h  // src: FO4_PDB (BSGraphics::VertexShader)
 };
 
 static_assert(sizeof(BSShaderProgramData) == 0x60, "BSShaderProgramData layout");
@@ -47,19 +32,3 @@ static_assert(offsetof(BSShaderProgramData, perMaterialBuffer) == 0x28, "BSShade
 static_assert(offsetof(BSShaderProgramData, perMaterialData) == 0x30, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, perGeometryBuffer) == 0x38, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, perGeometryData) == 0x40, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk50) == 0x50, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk51) == 0x51, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk52) == 0x52, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk53) == 0x53, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk54) == 0x54, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk55) == 0x55, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk56) == 0x56, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk57) == 0x57, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk58) == 0x58, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk59) == 0x59, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk5A) == 0x5A, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk5B) == 0x5B, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk5C) == 0x5C, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk5D) == 0x5D, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk5E) == 0x5E, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk5F) == 0x5F, "BSShaderProgramData layout");

@@ -66,25 +66,10 @@ extern "C" void* DAT_1421a3810[];
 extern "C" char DAT_1417eaaa0[];
 struct BGSPerkRankArray;
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
-extern "C" void* FormComponentCollection_ctor(void* self);  // 1401dbb40
-extern "C" void FormComponentCollection_dtor(void* body /* src: GUESS (low) */);  // 1401dbb70
-extern "C" BGSPerkRankArray* FormComponentCollection_InitFormComponentArray(void** slots, TESForm* form);  // 1401dbb80
-extern "C" void FormComponentCollection_InitializeDataAllComponents(void* body /* src: GUESS (low) */);  // 1401dc0a0
+#include "form_components.h"
 extern "C" void TESFullName_InitializeDataComponent(void* nameComponent /* src: GUESS (medium) */);  // 1401e81f0
-struct G {
-    void* p;
-    ~G() { FormComponentCollection_dtor(p); }
-};
-extern "C" void TESFullName_ClearDataComponent();  // 1401e82c0
-extern "C" void FormComponentCollection_ClearDataAllComponents(void* p);  // 1401dc0e0
+extern "C" void TESFullName_ClearDataComponent(void* nameComponent) throw(...);  // 1401e82c0
 extern "C" char DAT_141b58020[];
-namespace {
-struct Scratch {
-    char d[0x130];
-    Scratch() { FormComponentCollection_ctor(d); }
-    ~Scratch() { ((void (*)(void*))&FormComponentCollection_dtor)(d); }
-};
-}
 // Opaque_1401e51a0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e51a0_unused;
 namespace {
@@ -490,11 +475,10 @@ const char* TESForm::GetFormTypeName() {
 }
 
 // sub_1401e35d0  name: TESForm::InitializeDataAllComponents  // src: FO4_PDB (order: between 1401e35c0 and 1401e36b0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 197, here 205)
-// sub_1401e35d0: dispatches on byte a1+0x1A; default path builds a 39-qword scratch object and runs three helpers.
+// Sets every component of the form up. A cell only has a name; references and the like have no components.
 void TESForm::InitializeDataAllComponents() {
     SKD_FN(1401e35d0);
-    unsigned long long scratch[39];  // src: GUESS (medium) 39-qword work buffer, released by G's destructor
-    switch (this->formType) {
+    switch ((unsigned int)this->formType) {
     case FormType::kScript:
     case FormType::kReference:
     case FormType::kActorCharacter:
@@ -511,16 +495,14 @@ void TESForm::InitializeDataAllComponents() {
     case FormType::kPackage:
         return;
     case FormType::kCell:
-        // TESFullName::InitializeDataComponent on the embedded name component at +0x20
         TESFullName_InitializeDataComponent(((Struct_1401e35d0_this*)this)->fullName);
-        break;
-    default:
-        G g;
-        g.p = scratch;  // src: GUESS (medium) guard owning the scratch buffer
-        FormComponentCollection_ctor(scratch);
-        FormComponentCollection_InitFormComponentArray((void**)scratch, this);
-        FormComponentCollection_InitializeDataAllComponents(scratch);
-        break;
+        return;
+    default: {
+        FormComponents components;
+        FormComponentCollection_InitFormComponentArray(&components, this);
+        FormComponentCollection_InitializeDataAllComponents(&components);
+    }
+        return;
     }
 }
 
@@ -529,9 +511,9 @@ void TESForm::InitializeDataAllComponents() {
 // no such components, only lose their editor ID; a cell also loses its name.
 void TESForm::ClearDataAllComponents() {
     SKD_FN(1401e36e0);
-    switch ((unsigned char)formType) {
+    switch ((unsigned int)formType) {
     case FormType::kCell:
-        ((void (*)(void*))&TESFullName_ClearDataComponent)(((Struct_1401e35d0_this*)this)->fullName);  // TESFullName::ClearDataComponent
+        TESFullName_ClearDataComponent(((Struct_1401e35d0_this*)this)->fullName);  // TESFullName::ClearDataComponent
         break;
     case FormType::kScript:
     case FormType::kReference:
@@ -549,9 +531,9 @@ void TESForm::ClearDataAllComponents() {
     case FormType::kPackage:
         break;
     default:
-        Scratch components;  // the form itself and its components, 38 pointers that may be null
-        FormComponentCollection_InitFormComponentArray((void**)components.d, this);
-        FormComponentCollection_ClearDataAllComponents(components.d);
+        FormComponents components;
+        FormComponentCollection_InitFormComponentArray(&components, this);
+        FormComponentCollection_ClearDataAllComponents(&components);
         return;
     }
     SetFormEditorID(str_Empty_19);

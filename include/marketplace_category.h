@@ -3,23 +3,9 @@
 #pragma once
 #include "bs_string_raw.h"
 #include "msvc_std.h"
+#include "types/MarketplaceContentEntry.h"
 
-// One creation, as the menu keeps it. Other functions know this object as MarketplaceContentEntry, with other members named.
-struct MarketplaceItem {
-    unsigned char _pad_0[0x80];
-    BSStringRaw id;                     // 80  src: GUESS (confidence: medium) (the key of the menu's map of all entries)
-    unsigned char _pad_90[0x38];
-    int unkC8;                          // C8  a price
-    int unkCC;                          // CC
-    int unkD0;                          // D0  the price when unkE8 is set
-    unsigned char _pad_D4[0x8];
-    bool unkDC;                         // DC
-    unsigned char _pad_DD[0xA];
-    bool unkE7;                         // E7
-    bool unkE8;                         // E8
-    unsigned char _pad_E9[0x87];
-};
-static_assert(sizeof(MarketplaceItem) == 0x170, "MarketplaceItem layout");
+using MarketplaceItem = MarketplaceContentEntry;  // one creation, as the menu keeps it
 
 // Values of MarketplaceCategory::kind; src: GUESS (confidence: high) (the names that sub_1415d13f0 gives them)
 enum MarketplaceCategoryKind {

@@ -8,6 +8,6 @@ struct Owner {
 };
 static_assert(offsetof(Owner, items) == 0x8, "Owner layout");
 
-extern "C" void sub_1413a8620(Owner* self) {
+extern "C" void sub_1413a8620(Owner* self) noexcept {
     self->items.FreeBlock();
 }

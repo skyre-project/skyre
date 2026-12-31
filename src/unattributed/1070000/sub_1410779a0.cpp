@@ -22,7 +22,7 @@ namespace {
 // The solver has no answer for a target nearer than the eyes are to the axis of the head: moves it away as far as that.
 __forceinline void KeepAway(Controller* self, const Joint& joint, __m128* target) {
     using namespace hksimd;
-    havok::Pose* body = self->joints[kBody].pose;
+    havok::Pose* body = self->lookJoints[kBody].pose;
     const __m128 forward = Vec(joint.forward);
     const __m128 side = Normalized3(Cross(forward, Vec(hkaPose_accessBoneLocalSpace(body, 1)->translation)));
     const __m128 across = Normalized3(Cross(side, forward));
@@ -37,17 +37,17 @@ __forceinline void KeepAway(Controller* self, const Joint& joint, __m128* target
 
 extern "C" bool sub_1410779a0(Controller* self, int index, const clib::hkQsTransformf* worldFromModel, float seconds) {
     using namespace hksimd;
-    Joint& joint = self->joints[index];
+    Joint& joint = self->lookJoints[index];
     LookAtSetup setup;
     setup.eyePositionLS = _mm_setzero_ps();
     setup.limitAngle = joint.limitAngle;
     setup.fwdLS = Vec(joint.forward);
     setup.limitAxisMS = Normalized3(RotateBy(Vec(havok::BoneModelSpace(joint.pose, joint.limitBone)->rotation), Vec(joint.limitAxis)));
     __m128 target;
-    hkQuaternion_RotatePointAboutAxis(&target, worldFromModel, &Vec(self->target));
-    if (self->hasBody && index == kHead) {
+    hkQuaternion_RotatePointAboutAxis(&target, worldFromModel, &Vec(self->lookTarget));
+    if (self->hasBodyJoint && index == kHead) {
         KeepAway(self, joint, &target);
-        setup.eyePositionLS = Vec(hkaPose_accessBoneLocalSpace(self->joints[kBody].pose, 1)->translation);
+        setup.eyePositionLS = Vec(hkaPose_accessBoneLocalSpace(self->lookJoints[kBody].pose, 1)->translation);
     }
 
     const havok::QsValue before = havok::GetBoneLocalSpace<true>(joint.pose, joint.bone);
@@ -65,15 +65,15 @@ extern "C" bool sub_1410779a0(Controller* self, int index, const clib::hkQsTrans
         havok::SetBoneLocalSpace(joint.pose, joint.bone, before);
     joint.hasRotation = true;
 
-    if (self->isEnding && angle < fEaseAngleShutOff_LookIK * kRadians) {
+    if (self->isLookEnding && angle < fEaseAngleShutOff_LookIK * kRadians) {
         Vec(joint.lastRotation) = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
-        if (index != kBody && self->hasBody) {
-            self->joints[self->activeJoint].isOutOfReach = false;
-            --self->activeJoint;
+        if (index != kBody && self->hasBodyJoint) {
+            self->lookJoints[self->activeLookJoint].isOutOfReach = false;
+            --self->activeLookJoint;
         } else {
-            self->isEnding = false;
+            self->isLookEnding = false;
             self->isLooking = false;
-            self->isReturning = false;
+            self->isHeadReturning = false;
         }
     }
     return !isInReach && angle == 0.0f;

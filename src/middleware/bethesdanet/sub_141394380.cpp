@@ -10,8 +10,8 @@
 #include "global_names.h"  // global names
 
 extern "C" int DAT_1420d5040;  // the number of the "BDK Internal" log channel
-extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70: log, that channel
-extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0: report, that channel
+extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...) throw(...);  // 1412d7c70: log, that channel
+extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...) throw(...);  // 1412d7cb0: report, that channel
 extern "C" char DAT_141b006c0[];  // vtables of the failed operation while it is built: base, middle, final
 extern "C" char DAT_141b00700[];
 extern "C" char DAT_141b00740[];
@@ -108,9 +108,7 @@ struct ConnectLambda {
         other->connection.object = nullptr;
         other->connection.count = nullptr;
         executor = other->executor;
-        callback = other->callback;
-        other->callback.object = nullptr;
-        other->callback.deleter = nullptr;
+        other->callback.MoveTo(&callback);
     }
 };
 static_assert(sizeof(ConnectLambda) == 0x38, "ConnectLambda layout");
@@ -126,30 +124,30 @@ struct SocketFunctor {
 
 }  // namespace
 
-extern "C" void* bnet_GetLibrarySettings();  // 1412fc810: the library's instance
-extern "C" bool sub_1412fcb00(void* instance);  // src: GUESS (confidence: low) (the notifications product is configured: +388 is set)
-extern "C" void bnet_SharedMutex_ctor(void* lock);  // 1413821d0: InitializeSRWLock
-extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0: AcquireSRWLockExclusive
-extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200: AcquireSRWLockShared
-extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250: ReleaseSRWLockExclusive
-extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260: ReleaseSRWLockShared
-extern "C" void bnet_Subscription_ctor(bnet::AsyncOperation* self);  // 141390450: constructor
-extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_ed4b0(bnet::AsyncOperationProxy* self, bnet::AsyncOperation* operation);  // 1412ed4b0: constructor
-extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_b3440(bnet::AsyncOperationProxy* self, bnet::AsyncOperationProxy* other);  // 1412b3440: move constructor
-extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* self);  // 141284e80: destructor
-extern "C" void bnet_DeleteObject_8bdd0(void* operation);  // 14138bdd0: deletes a FailedOperation
-extern "C" void bnet_DeleteObject_8be50(void* operation);  // 14138be50: deletes a FailedOperation (the posted task)
-extern "C" void bnet_DeleteConnection_8bf50(void* socket);  // 14138bf50: deletes a socket
-extern "C" msvc::SharedPointer* bnet_unknown_GetShared(const Address* self, msvc::SharedPointer* result);  // 141305a60: a copy of the shared pointer at +18
-extern "C" msvc::SharedPointer* bnet_SharedOperation_GetUser(const Address* self, msvc::SharedPointer* result);  // 141305700: a copy of the shared pointer at +08
-extern "C" void* bnet_BethesdaNetClientHandle_Make_Forward(void* self, SocketOptions* options, Executor* executor, long long* unk, bnet::MessageCallback* callback);  // 14141d320: socket constructor
-extern "C" void DestroyObject_98770(void* functor);  // 141398770: destroys the socket lambda in its buffer
-extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_98730(void* functor);  // 141398730: destroys the connect lambda in its buffer
-extern "C" void sub_141391370(ConnectLambda* self);  // ~ConnectLambda
-extern "C" void bnet_BethesdaNetClient_Connect(void* socket, bnet::AsyncOperationProxy* result, const Address* address, Settings* settings, long long* unk1, bnet::MessageCallback* callback);  // 14141e800: the /v1/connect request
-extern "C" void bnet_Callback_dtor_03d50(bnet::MessageCallback* self);  // 141303d50: destructor
-extern "C" void* sub_141390720(void* self);  // std::bad_weak_ptr constructor
-extern "C" __declspec(noreturn) void crt_CxxThrowException(void* object, void* info);  // _CxxThrowException
+extern "C" void* bnet_GetLibrarySettings() throw(...);  // 1412fc810: the library's instance
+extern "C" bool sub_1412fcb00(void* instance) throw(...);  // src: GUESS (confidence: low) (the notifications product is configured: +388 is set)
+extern "C" void bnet_SharedMutex_ctor(void* lock) throw(...);  // 1413821d0: InitializeSRWLock
+extern "C" void bnet_SharedMutex_lock(void* lock) throw(...);  // 1413821f0: AcquireSRWLockExclusive
+extern "C" void bnet_SharedMutex_lock_shared(void* lock) throw(...);  // 141382200: AcquireSRWLockShared
+extern "C" void bnet_SharedMutex_unlock(void* lock) throw(...);  // 141382250: ReleaseSRWLockExclusive
+extern "C" void bnet_SharedMutex_unlock_shared(void* lock) throw(...);  // 141382260: ReleaseSRWLockShared
+extern "C" void bnet_Subscription_ctor(bnet::AsyncOperation* self) throw(...);  // 141390450: constructor
+extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_ed4b0(bnet::AsyncOperationProxy* self, bnet::AsyncOperation* operation) throw(...);  // 1412ed4b0: constructor
+extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_b3440(bnet::AsyncOperationProxy* self, bnet::AsyncOperationProxy* other) throw(...);  // 1412b3440: move constructor
+extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* self) throw(...);  // 141284e80: destructor
+extern "C" void bnet_DeleteObject_8bdd0(void* operation) throw(...);  // 14138bdd0: deletes a FailedOperation
+extern "C" void bnet_DeleteObject_8be50(void* operation) throw(...);  // 14138be50: deletes a FailedOperation (the posted task)
+extern "C" void bnet_DeleteConnection_8bf50(void* socket) throw(...);  // 14138bf50: deletes a socket
+extern "C" msvc::SharedPointer* bnet_unknown_GetShared(const Address* self, msvc::SharedPointer* result) throw(...);  // 141305a60: a copy of the shared pointer at +18
+extern "C" msvc::SharedPointer* bnet_SharedOperation_GetUser(const Address* self, msvc::SharedPointer* result) throw(...);  // 141305700: a copy of the shared pointer at +08
+extern "C" void* bnet_BethesdaNetClientHandle_Make_Forward(void* self, SocketOptions* options, Executor* executor, long long* unk, bnet::MessageCallback* callback) throw(...);  // 14141d320: socket constructor
+extern "C" void DestroyObject_98770(void* functor) throw(...);  // 141398770: destroys the socket lambda in its buffer
+extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_98730(void* functor) throw(...);  // 141398730: destroys the connect lambda in its buffer
+extern "C" void sub_141391370(ConnectLambda* self) throw(...);  // ~ConnectLambda
+extern "C" void bnet_BethesdaNetClient_Connect(void* socket, bnet::AsyncOperationProxy* result, const Address* address, Settings* settings, long long* unk1, bnet::MessageCallback* callback) throw(...);  // 14141e800: the /v1/connect request
+extern "C" void bnet_Callback_dtor_03d50(bnet::MessageCallback* self) throw(...);  // 141303d50: destructor
+extern "C" void* sub_141390720(void* self) throw(...);  // std::bad_weak_ptr constructor
+extern "C" __declspec(noreturn) void crt_CxxThrowException(void* object, void* info) throw(...);  // _CxxThrowException
 
 namespace {
 
@@ -253,12 +251,7 @@ __forceinline void ReplaceSocket(Connection* self, const Address* address, Setti
     ClearResult(&callback);
     callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* socket = bnet_BethesdaNetClientHandle_Make_Forward(memory, &options, executor, &unk, &callback);
-    if (callback.params.message.first) {
-        bnet::Free(callback.params.message.first);
-        callback.params.message.first = nullptr;
-        callback.params.message.last = nullptr;
-        callback.params.message.end = nullptr;
-    }
+    callback.params.message.heap.FreeBlock();
     if (callback.callable.deleter)
         callback.callable.deleter(callback.callable.object);
 
@@ -277,7 +270,7 @@ __forceinline void ReplaceSocket(Connection* self, const Address* address, Setti
 
 extern "C" bnet::AsyncOperationProxy* sub_141394380(Connection* self, bnet::AsyncOperationProxy* result, const Address* address,
                                                     Settings* settings /* src: GUESS (low) */, Executor* executor /* src: GUESS (medium) */,
-                                                    long long* unk1, const Functional* onConnected /* src: GUESS (low) */) {
+                                                    long long* unk1, const Functional* onConnected /* src: GUESS (low) */) noexcept {
     if (!sub_1412fcb00(bnet_GetLibrarySettings()))
         return FailAtOnce(result, executor, unk1, onConnected);
 

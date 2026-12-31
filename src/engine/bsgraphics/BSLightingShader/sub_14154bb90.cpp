@@ -3,9 +3,12 @@
 #include "types/BSShaderPassData.h"
 #include "types/LightingConstantBuffer.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include <stdint.h>
 #include "types/ShadowSceneNode.h"
 #include "global_names.h"  // global names
+
+namespace constants = renderstate::lightingconstants;
 
 namespace {
 // Struct_14154bb90_lightData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -67,9 +70,9 @@ extern "C" void sub_14154bb90(LightingConstantBuffer* lightCB /* src: GUESS (low
     BSPixelShaderState* layoutTable = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (low) global holding per-slot byte offsets
     int lightIndex = 0;  // src: GUESS (medium) loop counter over the light list
     char* cbData = (char*)lightCB->data;  // src: GUESS (low) constant buffer base
-    float* pColor = &((float*)cbData)[layoutTable->unk42];  // src: GUESS (medium)
-    float* pPos = &((float*)cbData)[layoutTable->unk41];  // src: GUESS (medium)
-    float* pShadow = &((float*)cbData)[layoutTable->unk4A];  // src: GUESS (medium)
+    float* pColor = &((float*)cbData)[layoutTable->constantOffsets[constants::kPointLightColor]];  // src: GUESS (medium)
+    float* pPos = &((float*)cbData)[layoutTable->constantOffsets[constants::kPointLightPosition]];  // src: GUESS (medium)
+    float* pShadow = &((float*)cbData)[layoutTable->constantOffsets[constants::kShadowLightMaskSelect]];  // src: GUESS (medium)
 
     *(uint64_t*)pShadow = 0;
     *((uint64_t*)pShadow + 1) = 0;

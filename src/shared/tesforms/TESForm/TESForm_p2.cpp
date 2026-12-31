@@ -395,22 +395,7 @@ extern "C" char DAT_1420dbbb0[];
 extern "C" char DAT_1420dff08[];
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 extern "C" void* PTR_DAT_142078218[];
-extern "C" void* FormComponentCollection_ctor(void* p);  // 1401dbb40
-extern "C" void FormComponentCollection_dtor();  // 1401dbb70
-extern "C" void FormComponentCollection_CopyAllComponents(void** self, void** src);  // 1401dc120
-extern "C" void FormComponentCollection_InitFormComponentArray(void* p, TESForm* a);  // 1401dbb80
-namespace {
-struct Obj5 {
-    char d[0x138];
-    Obj5() { FormComponentCollection_ctor(this); }
-    ~Obj5() { ((void (*)(void*))FormComponentCollection_dtor)(this); }
-};
-struct Obj4 {
-    char d[0x130];
-    Obj4() { FormComponentCollection_ctor(this); }
-    ~Obj4() { ((void (*)(void*))FormComponentCollection_dtor)(this); }
-};
-}
+#include "form_components.h"
 namespace {
 // Struct_1401e6eb0_tbl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e6eb0_tbl2 {
@@ -1132,14 +1117,14 @@ unsigned int TESForm::GetFormTypeFromString() {
 }
 
 // sub_1401e6a10  name: TESForm::CopyAllComponents  // src: FO4_PDB (order: between 1401e6930 and 1401e6ab0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 129, here 146)
-// sub_1401e6a10: builds two RAII locals (ctor sub_1401dbb40), initialises each via sub_1401dbb80, combines via sub_1401dc120, then destroys (sub_1401dbb70).
-void TESForm::CopyAllComponents(TESForm* inB /* src: GUESS (low) */) {
+// The components of the other form are copied into those of this one.
+void TESForm::CopyAllComponents(TESForm* source /* src: GUESS (high) */) {
     SKD_FN(1401e6a10);
-    Obj5 buf5;  // src: GUESS (low) (0x138-byte RAII local, first combine operand)
-    Obj4 buf4;  // src: GUESS (low) (0x130-byte RAII local, second combine operand)
-    FormComponentCollection_InitFormComponentArray(&buf5, this);
-    FormComponentCollection_InitFormComponentArray(&buf4, inB);
-    FormComponentCollection_CopyAllComponents((void**)&buf5, (void**)&buf4);
+    FormComponents components;
+    FormComponents sourceComponents;
+    FormComponentCollection_InitFormComponentArray(&components, this);
+    FormComponentCollection_InitFormComponentArray(&sourceComponents, source);
+    FormComponentCollection_CopyAllComponents(&components, &sourceComponents);
 }
 
 // sub_1401e6eb0  name: TESForm::InitializeFormDataStructures  // src: FO4_PDB (?InitializeFormDataStructures@TESForm@@CAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 8.5)

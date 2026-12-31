@@ -35,7 +35,7 @@ static __forceinline void Reset(bnet::FixedString<kRoom>* text, bool* hasValue) 
     }
 }
 
-extern "C" void sub_141336f00(CatalogSearchParams* self) {
+extern "C" void sub_141336f00(CatalogSearchParams* self) noexcept {
     if (self->has630)
         self->has630 = false;
     bnet_Buffer_dtor_81dd0(&self->unk5f0);

@@ -1,43 +1,23 @@
 // name: scePad_GetBluetoothAddress_Feature0x12  // src: GUESS (confidence: low) (asks the controller for feature report 0x12 and copies 6 bytes in reverse order)
-// Executes command 0x12 on the device handle from sub_140ea47c0 and byte-swaps 6 bytes into a2.
-#include <stdint.h>
+// Asks a pad for the Bluetooth address of the console that it belongs to (the second address of report 0x12).
+#include <string.h>
+#include "sce_pad_state.h"
+#include "sce_pad_status.h"
 
-namespace {
-// Struct_140ea30f0_dev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ea30f0_dev {
-    unsigned char _pad_0[0x8];
-    int handle;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140ea30f0_dev) == 0x10, "Struct_140ea30f0_dev layout");
-}
+extern "C" int libScePad_GetFeatureReport(int device, void* report, unsigned short size);  // 140ea60f0
 
-extern "C" char* FindEntryById(void* id, bool requireActive);  // 140ea47c0
-extern "C" long long libScePad_GetFeatureReport(int handle, void* report, unsigned short size);  // 140ea60f0
-
-namespace {
-struct CmdBuf {
-    uint8_t bytes[0x40];
-};
-}
-
-extern "C" uint32_t sub_140ea30f0(void* deviceId /* src: GUESS (medium) */, uint8_t* outBytes /* src: GUESS (medium) */) {
-    Struct_140ea30f0_dev* dev = (Struct_140ea30f0_dev*)FindEntryById(deviceId, true);
-    if (!dev)
-        return 0x80920007u;
-
-    CmdBuf buf = {};
-    buf.bytes[0] = 0x12;
-
-    if ((uint32_t)libScePad_GetFeatureReport(dev->handle, &buf, 0x10))
-        return 0x809200FFu;
-
-    *(uint64_t*)outBytes = 0;
-    outBytes[0] = buf.bytes[0x0F];
-    outBytes[1] = buf.bytes[0x0E];
-    outBytes[2] = buf.bytes[0x0D];
-    outBytes[3] = buf.bytes[0x0C];
-    outBytes[4] = buf.bytes[0x0B];
-    outBytes[5] = buf.bytes[0x0A];
+extern "C" int sub_140ea30f0(int handle, unsigned char* address) {
+    constexpr unsigned char kAddressReportId = 0x12;
+    constexpr int kAddressReportSize = 0x10;
+    const pad::Pad* pad = FindEntryById(handle, true);
+    if (!pad)
+        return kScePadNotConnected;
+    unsigned char report[0x40] = {};
+    report[0] = kAddressReportId;
+    if (libScePad_GetFeatureReport(pad->device, report, kAddressReportSize) != 0)
+        return kScePadFatal;
+    memset(address, 0, 8);
+    for (int i = 0; i < 6; ++i)  // the last byte comes first
+        address[i] = report[0xF - i];
     return 0;
 }

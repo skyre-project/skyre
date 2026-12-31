@@ -15,7 +15,7 @@ static_assert(offsetof(CallbackOperation, queue) == 0x178, "CallbackOperation la
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(void** queue, bnet::OwnedPointer* callback);  // 1412dd9e0: puts the callback into the queue
 
-extern "C" void sub_141466070(CallbackOperation* self) {
+extern "C" void sub_141466070(CallbackOperation* self) noexcept {
     bnet::UpdateFirstChild(self);
     if (!self->hasResult || !self->callback.object)
         return;

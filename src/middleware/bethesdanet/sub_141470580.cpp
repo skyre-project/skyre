@@ -34,7 +34,7 @@ extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" void sub_141470580(Struct_141470580_self* self) {
+extern "C" void sub_141470580(Struct_141470580_self* self) noexcept {
     try {
         *(void**)self = DAT_141b1e0f0;
         self->jobCollectionVtable = DAT_141b1e140;

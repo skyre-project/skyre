@@ -12,7 +12,7 @@ static_assert(sizeof(Element) == 0x130, "Element layout");
 
 extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(void* callbacks);  // 141390c40: the small vector's destructor
 
-extern "C" void sub_141391140(bnet::Vector<Element>* self) {
+extern "C" void sub_141391140(bnet::Vector<Element>* self) noexcept {
     self->Destroy([](Element* element) {
         if (element)
             bnet_SmallVector_bnet_OwnedPointer_dtor(element->callbacks);

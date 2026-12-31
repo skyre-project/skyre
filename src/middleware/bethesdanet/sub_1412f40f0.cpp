@@ -1,28 +1,22 @@
 // name: std::swap<0x58>  // src: GUESS (confidence: high) (Builds a 56-byte temp from a1, swaps/copies a1<->a2 via BSPlatform::StringRecord58::operator=, and releases two stack objects via FreeBlockAndNull)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// Builds a 56-byte temp from a1, swaps/copies a1<->a2 via sub_1412f42f0, and releases two stack objects via sub_14010d6a0.
-#include <windows.h>
+// Swaps two fulfillments.
+#include "bs_catalog_items.h"
 
-extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void BSPlatform_CatalogFulfillment_ctor(void* out, void* in);  // 1412f4160
-extern "C" void BSPlatform_CatalogFulfillment_assign(void* dst, void* src);  // 1412f42f0
+extern "C" CatalogFulfillment* BSPlatform_CatalogFulfillment_ctor(CatalogFulfillment* self, const CatalogFulfillment* other) throw(...);    // 1412f4160: copy constructor
+extern "C" CatalogFulfillment* BSPlatform_CatalogFulfillment_assign(CatalogFulfillment* self, const CatalogFulfillment* other) throw(...);  // 1412f42f0: copy assignment
 
 namespace {
-struct Dt8 {
-    void* p;
-    ~Dt8() { FreeBlockAndNull((void**)this); }
+struct Copy {
+    union {
+        CatalogFulfillment value;
+    };
+    explicit __forceinline Copy(const CatalogFulfillment* other) { BSPlatform_CatalogFulfillment_ctor(&value, other); }
+    __forceinline ~Copy() { value.CatalogFulfillment::~CatalogFulfillment(); }
 };
-struct Dt32 {
-    void* p[4];
-    ~Dt32() { FreeBlockAndNull((void**)this); }
-};
-}
+}  // namespace
 
-extern "C" void sub_1412f40f0(void* object /* src: GUESS (low) */, void* other /* src: GUESS (high) */) {
-    char savedRecord[56];
-    Dt8 dt;
-    Dt32 savedTail;
-    BSPlatform_CatalogFulfillment_ctor(savedRecord, object);
-    BSPlatform_CatalogFulfillment_assign(object, other);
-    BSPlatform_CatalogFulfillment_assign(other, savedRecord);
+extern "C" void sub_1412f40f0(CatalogFulfillment* a, CatalogFulfillment* b) throw(...) {
+    const Copy copy(a);
+    BSPlatform_CatalogFulfillment_assign(a, b);
+    BSPlatform_CatalogFulfillment_assign(b, &copy.value);
 }

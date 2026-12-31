@@ -7,13 +7,13 @@
 extern "C" void* DAT_14219e5c0;
 extern "C" char DAT_143204b40[];
 extern "C" char str_1420bb7d0[];
-extern "C" void* UIManager_ctor(void* seed);  // 141169070
+extern "C" void* UI_ctor(void* seed);  // 141169070
 extern "C" void UI_Register(void* mgr, const char* name, void (*creator)(void));  // 14116b200
 extern "C" void RaceSexMenu_Create(void);  // 140973750
 
 extern "C" void sub_1400bd6c0(void) {
   if (UI_pInstance == 0) {
-    UI_pInstance = UIManager_ctor(DAT_143204b40);
+    UI_pInstance = UI_ctor(DAT_143204b40);
   }
   UI_Register(UI_pInstance, str_1420bb7d0, RaceSexMenu_Create);
 }

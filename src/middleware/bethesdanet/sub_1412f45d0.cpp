@@ -5,12 +5,12 @@
 struct Item {
     char bytes[0x38];
 };
-extern "C" void BSPlatform_StringRecord38_dtor(Item* self);  // 1412f4280: destructor
+extern "C" void CatalogMedia_dtor(Item* self);  // 1412f4280: destructor
 
 extern "C" void sub_1412f45d0(msvc::Vector<Item>* self, Item* block, size_t size, size_t capacity) {
     if (self->first) {
         for (Item* item = self->first; item != self->last; ++item)
-            BSPlatform_StringRecord38_dtor(item);
+            CatalogMedia_dtor(item);
     }
     self->ChangeArray(block, size, capacity);
 }

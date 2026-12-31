@@ -30,7 +30,7 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" void sub_141387180(Struct_141387180_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_141387180(Struct_141387180_a1* self /* src: GUESS (medium) */) noexcept {
     Guard g;
     Pair o;
     bnet_SharedState_Lock_879b0((char*)&self->sharedState, &o);

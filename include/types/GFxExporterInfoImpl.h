@@ -7,13 +7,16 @@
 #include <stdint.h>
 #include "types/_nested.h"
 #include "types/_hk.h"
+#include "types/GFxExporterInfo.h"
 
 
 struct GFxExporterInfoImpl {
-    unsigned char SI[0x20];                            // 00
-    unsigned char Prefix[0x8];                        // 20
-    unsigned char SWFName[0x8];                       // 28
-    unsigned char CodeOffsets[0x18];                   // 30
+    GFxExporterInfo SI;                       // 00
+    void* Prefix;                             // 20  // src: SCALEFORM_SDK (a GString)
+    void* SWFName;                            // 28  // src: SCALEFORM_SDK (a GString)
+    uint32_t* CodeOffsets;                    // 30  // src: SCALEFORM_SDK
+    uint64_t CodeOffsets_Size;                // 38  // src: SCALEFORM_SDK
+    uint64_t CodeOffsets_Capacity;            // 40  // src: SCALEFORM_SDK
 };
 
 static_assert(sizeof(GFxExporterInfoImpl) == 0x48, "GFxExporterInfoImpl layout");

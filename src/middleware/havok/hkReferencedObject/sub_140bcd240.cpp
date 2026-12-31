@@ -5,6 +5,7 @@
 // copy ctor inlined twice) into a new 0x58 rig object with optional 0x90 mappers.
 #include "types/hkMemoryAllocator.h"
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbSymbolLinker.h"
 #include "types/hkbAnimationBindingSet.h"
 #include "types/BShkbAnimationGraph.h"
 #include "types/MemoryManager.h"
@@ -237,16 +238,6 @@ struct PathStr {  // fixed 260-char string (0x118)
     unsigned lenCap;
     unsigned pad;
 };
-struct NameMap {  // 0x30: hkArray<hkStringPtr> + ptr/int + hkStringMap
-    void* data;
-    int size;
-    int cap;
-    void* p10;
-    int i18;
-    int pad1c;
-    char map[0x10];
-    void* pad30;  // retail slot spacing is 0x38
-};
 struct LoadInfo {
     void* p[14];
 };
@@ -290,17 +281,17 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned want, int ele
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned want, unsigned cur, unsigned a, unsigned b, unsigned elemSize);  // 140ce0d50
 extern "C" unsigned short SplitPathAtLastSeparator(const char* src, PathStr* dir, PathStr* file);  // 140ec0f70
 extern "C" void* sub_140bde550(const char* a, const char* b, char* c, char* d, char* e, ScrapArr* f);
-extern "C" void* sub_140bde7b0(void* proj, ScrapArr* arr, const char* name, BehGraphTmp* g, NameMap* m1, NameMap* m2);
+extern "C" void* sub_140bde7b0(void* proj, ScrapArr* arr, const char* name, BehGraphTmp* g, hkbSymbolLinker* events, hkbSymbolLinker* variables);
 extern "C" bool BShkbHkxDB_ProjectDBData_BeginInit(char* obj, LoadInfo* info);  // 140bc4d90
 extern "C" void BShkbHkxDB_ProjectDBData_EndInit(char* obj);  // 140bc4ee0
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(char* map);  // 140ab5560
-extern "C" void hkLocalNamedMap_dtor(NameMap* m);  // 140adb640
+extern "C" void hkbSymbolLinker_dtor(hkbSymbolLinker* self);  // 140adb640
 extern "C" hkbCharacter* hkbCharacter_ctor_d72f0(BehGraphTmp* g);  // 140ad72f0
 extern "C" void hkbCharacter_dtor_d7500(BehGraphTmp* g);  // 140ad7500
 extern "C" void hkbCharacter_setBehavior(void* obj, void* p);  // 140ad7fa0
 extern "C" void hkbCharacter_setAnimationBindingSet(char* obj, void* p);  // 140ad7df0
-extern "C" void CollectIndexedNames(NameMap* m, void* a, void* b, char* c);  // 140bdeeb0
-extern "C" void BShkbUtils_FillNameToIndexMap(NameMap* m, void* a, char* b);  // 140bdf060
+extern "C" void CollectIndexedNames(hkbSymbolLinker* linker, void* a, void* b, char* c);  // 140bdeeb0
+extern "C" void BShkbUtils_FillNameToIndexMap(hkbSymbolLinker* linker, void* a, char* b);  // 140bdf060
 extern "C" void* BShkbUtils_CloneRootGraph(char* obj, void* proj);  // 140bdedd0
 extern "C" unsigned BShkbUtils_LoadCharacterAsset(const char* name, char* obj, bool useLoader, char* p, void* q);  // 140bdec20
 extern "C" void BSTArray_SetSize_dc160(void* a, unsigned b);  // 140bdc160
@@ -596,17 +587,16 @@ struct RefGuard {
     }
 };
 
-struct NameMapGuard {
-    NameMap m;
-    __forceinline NameMapGuard() {
-        m.size = 0;
-        m.i18 = 0;
-        m.data = 0;
-        m.cap = (int)0x80000000;
-        m.p10 = 0;
-        hkCachedHashMap_ctor_b5560(m.map);
+struct LocalSymbolLinker : hkbSymbolLinker {  // the names of the behaviours' events or variables, only while they are linked
+    __forceinline LocalSymbolLinker() {
+        idToNameMap.size = 0;
+        localCapacity = 0;
+        idToNameMap.data = 0;
+        idToNameMap.capacityAndFlags = (int)0x80000000;
+        localMemory = 0;
+        hkCachedHashMap_ctor_b5560((char*)&nameToIdMap);
     }
-    __forceinline ~NameMapGuard() { hkLocalNamedMap_dtor(&m); }
+    __forceinline ~LocalSymbolLinker() { hkbSymbolLinker_dtor(this); }
 };
 
 struct BehGraphGuard {
@@ -743,8 +733,8 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
             bool notLoaded = true;
             LoadInfo info;
             if (BShkbHkxDB_ProjectDBData_BeginInit((char*)self->projectDBData, &info)) {
-                NameMapGuard mB;
-                NameMapGuard mA;
+                LocalSymbolLinker variables;
+                LocalSymbolLinker events;
                 {
                     BehGraphGuard g;
                     void* rig = self->characterInstance.unk50;
@@ -753,11 +743,11 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
                     if (*slot) hkReferencedObject_RemoveReference(*slot);
                     *slot = rig;
                     hkbCharacter_setBehavior(&g.g, proj.p);
-                    void* r = sub_140bde7b0(proj.p, &scrap.a, CStr(dir.s), &g.g, &mA.m, &mB.m);
+                    void* r = sub_140bde7b0(proj.p, &scrap.a, CStr(dir.s), &g.g, &events, &variables);
                     ReleaseAssign((void**)info.p[11], r);
                 }
-                CollectIndexedNames(&mA.m, info.p[4], info.p[5], (char*)&self->projectName);
-                BShkbUtils_FillNameToIndexMap(&mB.m, info.p[3], (char*)&self->projectName);
+                CollectIndexedNames(&events, info.p[4], info.p[5], (char*)&self->projectName);
+                BShkbUtils_FillNameToIndexMap(&variables, info.p[3], (char*)&self->projectName);
 
                 hkbAnimationBindingSet* bs = (hkbAnimationBindingSet*)HeapAlloc(0x20);
                 ((Struct_140bcd240_bs*)bs)->unk0C = 0;

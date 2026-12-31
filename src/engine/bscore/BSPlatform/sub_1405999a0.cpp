@@ -38,9 +38,9 @@ extern "C" void* sub_1405999a0(Struct_1405869a0* self /* src: GUESS (medium) */)
     MarketplaceContent* entry;  // src: GUESS (medium) object found by sub_1405869a0
     Rec* r = (Rec*)BSPlatform_ContentId_ContentId_Copy(&copy, self);  // src: GUESS (medium)
     if (sub_14059b400(r) && (entry = FindMarketplaceContent(self)) != 0) {
-        if (entry->unk68) {
+        if (entry->priceId) {
             // entry has a cached handle at +0x68; use it directly
-            result = (Opaque_1405999a0_ret*)(BNETRequester_StartRequest_f54f0(g_pRequester, 0xfb, self, entry->unk68));
+            result = (Opaque_1405999a0_ret*)(BNETRequester_StartRequest_f54f0(g_pRequester, 0xfb, self, entry->priceId));
         } else {
             FnObj fo;  // src: GUESS (medium) callback descriptor
             fo.f = (void*)BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20;

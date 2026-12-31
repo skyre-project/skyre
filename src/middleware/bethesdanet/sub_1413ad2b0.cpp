@@ -24,7 +24,7 @@ extern "C" bnet::OwnedPointer* sub_1413ad2b0(bnet::Request* self, bnet::OwnedPoi
     if (bnet_HttpResponse_HasError(response) && error != kErrorWithAnswer)
         return bnet::Fail(self, result, error == kError6 ? kError7 : error);
 
-    bnet::JsonText text = {};
+    bnet::JsonText text;
     if (bnet_JsonNode_ReadStringView(bnet_HttpResponse_GetJson(response), "message", &text) != bnet::kJsonFound)
         return bnet::FailMissingMember(self, result, "\"message\" not found in Json",
                                        "JSON response error in AccountLinkingRequest: \"message\" not found");

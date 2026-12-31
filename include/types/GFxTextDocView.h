@@ -28,14 +28,14 @@ struct GFxTextDocView {
     void* __vftable;                          // 00
     const GFxTextDocView_vtbl* vtbl;
     };
-    int32_t RefCount;                         // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
+    volatile int32_t RefCount;                // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
     GFxTextDocView__DocumentText* pDocument;  // 10  // src: SCALEFORM_SDK (type)
     GFxFontManager* pFontManager;             // 18  // src: SCALEFORM_SDK (type)
     GFxTextDocView__DocumentListener* pDocumentListener; // 20  // src: SCALEFORM_SDK (type)
     GFxTextDocView__HighlightDesc* pHighlight; // 28
     GFxTextDocView__ImageSubstitutor* pImageSubstitutor; // 30  // src: SCALEFORM_SDK (type)
-    void* BeginSelection;                     // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
+    uint64_t BeginSelection;                  // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
     uint64_t EndSelection;                    // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
     void* LineBuffer_Lines;                   // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
     uint64_t LineBuffer_Lines_Size;           // 50  // src: SCALEFORM_SDK +0x50 (old: unk50)
@@ -54,7 +54,7 @@ struct GFxTextDocView {
     void* ViewRect_Right;                     // 160  // src: SCALEFORM_SDK +0x160 (old: unk160)
     int32_t TextWidth;                        // 168  // src: SCALEFORM_SDK +0x168 (old: unk168)
     int32_t TextHeight;                       // 16C  // src: SCALEFORM_SDK +0x16C (old: unk16C)
-    unsigned char _pad_170[0x4];
+    uint32_t MaxLength;                       // 170  // src: SCALEFORM_SDK (character limit, zero means none)
     int32_t MaxVScroll;                       // 174  // src: SCALEFORM_SDK +0x174 (old: unk174)
     uint16_t revision;                        // 178  // src: GUESS (confidence: medium) (document revision the scroll limits were computed for)
     unsigned char _pad_17A[0x6];
@@ -71,7 +71,9 @@ struct GFxTextDocView {
     uint8_t Filter_ShadowStrength;            // 19E  // src: SCALEFORM_SDK +0x19E (old: unk19E)
     unsigned char _pad_19F[0x1];
     uint8_t Filter_GlowSize;                  // 1A0  // src: SCALEFORM_SDK +0x1A0 (old: unk1A0)
-    unsigned char _pad_1A1[0x5];
+    unsigned char _pad_1A1[0x1];
+    uint16_t Filter_ShadowAngle;              // 1A2  // src: SCALEFORM_SDK
+    uint16_t Filter_ShadowDistance;           // 1A4  // src: SCALEFORM_SDK
     uint16_t Filter_ShadowOffsetX;            // 1A6  // src: SCALEFORM_SDK +0x1A6 (old: unk1A6)
     uint16_t Filter_ShadowOffsetY;            // 1A8  // src: SCALEFORM_SDK +0x1A8 (old: unk1A8)
     unsigned char _pad_1AA[0x2];
@@ -86,6 +88,8 @@ struct GFxTextDocView {
     uint8_t FlagsEx;                          // 1C7  // src: SCALEFORM_SDK +0x1C7 (old: unk1C7)
     uint8_t RTFlags;                          // 1C8  // src: SCALEFORM_SDK +0x1C8 (old: unk1C8)
     unsigned char _pad_1C9[0x7];
+
+    __forceinline GFxTextDocView__DocumentText* GetDocument() const { return pDocument; }
 };
 
 static_assert(sizeof(GFxTextDocView) == 0x1D0, "GFxTextDocView layout");

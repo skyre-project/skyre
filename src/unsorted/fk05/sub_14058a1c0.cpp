@@ -191,22 +191,22 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
     const char* defStr = str_Empty_19;
     {
         Rec rec((const Rec*)((Struct_14058a1c0_a2_2*)record)->unk98);
-        content->unk50 = rec.val;
+        content->versionNumber = rec.val;
         const char* s = defStr;
         if (rec.str)
             s = rec.str;
-        BSString_Set_0d710((BSStr*)&content->unk58, s, 0);
+        BSString_Set_0d710((BSStr*)&content->versionText, s, 0);
     }
 
-    (content->totalSize) = record->unk138;
+    (content->fileSize) = record->unk138;
     content->unk89 = record->unk10C;
-    (content->unk8F) = record->unk112;
+    (content->isAchievementFriendly) = record->unk112;
     if (record->unk298 > 0)
-        content->isOwned = record->unk105;
+        content->isAvailable = record->unk105;
     else
-        content->isOwned = record->unk104;
-    content->unk8A = record->unk104;
-    content->unk68 = record->unk290;
+        content->isAvailable = record->unk104;
+    content->isOwned = record->unk104;
+    content->priceId = record->unk290;
 
     const char* idString = (const char*)record->unk88;
     const char* arg = defStr;
@@ -217,7 +217,7 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
         const char* platformName = defStr;
         if (s88_2)
             platformName = s88_2;
-        BSString_Set_0d710((BSStr*)&content->unk98, platformName, 0);
+        BSString_Set_0d710((BSStr*)&content->downloadFilePath, platformName, 0);
     }
 
     void* obj1 = content->previewImage;
@@ -237,7 +237,7 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
         ReleaseCtrl(tmp1.c);
     }
 
-    void* obj2 = content->bannerImage;
+    void* obj2 = content->coverImage;
     if (!obj2 || !(**(bool (***)(void*))obj2)(obj2)) {  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
         RefBlock* secondBlock = (RefBlock*)record->unk1A8;
         if (secondBlock) {
@@ -250,14 +250,14 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
         } tmp2;
         tmp2.p = record->unk1A0;
         tmp2.c = secondBlock;
-        std_shared_ptr_assign_8eec0(&content->bannerImage, &tmp2.p);
+        std_shared_ptr_assign_8eec0(&content->coverImage, &tmp2.p);
         ReleaseCtrl(tmp2.c);
     }
 
-    if (content->screenshotCount == 0) {
+    if (content->detailedImageCount == 0) {
         unsigned int count = record->unk1C0;
         if (count != 0) {
-            Struct_14058a1c0_arr* arr = (Struct_14058a1c0_arr*)&content->screenshots;
+            Struct_14058a1c0_arr* arr = (Struct_14058a1c0_arr*)&content->detailedImages;
             for (unsigned int i = 0; i < count; ++i) {
                 SharedPtr sp;
                 uint64_t* src = (uint64_t*)BSPlatform_BSUserContent_GetImage((char*)record, (unsigned long long*)&sp, i);
@@ -278,14 +278,14 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
         }
     }
 
-    if (content->unk80 == 0) {
+    if (content->releaseNote.size == 0) {
         SharedPtr linkedObject;
         sub_14125e360((char*)record, &linkedObject.ptr);
         if (linkedObject.ptr) {
             const char* pstr = ((Struct_14058a1c0_ptr*)linkedObject.ptr)->unk98;
             if (pstr)
                 defStr = pstr;
-            BSString_Set_0d710((BSStr*)&content->unk78, defStr, 0);
+            BSString_Set_0d710((BSStr*)&content->releaseNote, defStr, 0);
         }
     }
 

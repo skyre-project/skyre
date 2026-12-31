@@ -13,6 +13,7 @@
 
 struct GFxTextClipboard;
 struct GFxTextCompositionString;
+struct GFxTextDocView;
 struct GFxTextKeyMap;
 struct GFxTextEditorKit;
 
@@ -29,30 +30,61 @@ struct GFxTextEditorKit {
 
     // flat union member was: const GFxTextEditorKit_vtbl* vtbl;            // classhdr: vtable access
 
-    uint32_t RefCount;                        // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
+    volatile int32_t RefCount;                // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
-    uint32_t pDocView;                        // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
-    unsigned char _pad_14[0x4];
+    GFxTextDocView* pDocView;                 // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     GFxTextClipboard* pClipboard;             // 18  // src: SCALEFORM_SDK (type)
     GFxTextKeyMap* pKeyMap;                   // 20  // src: SCALEFORM_SDK (type)
     GFxTextCompositionString* pComposStr;     // 28  // src: SCALEFORM_SDK (type)
     uint64_t CursorPos;                       // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
     uint32_t CursorColor;                     // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
     unsigned char _pad_3C[0x4];
-    uint64_t CursorRect;                      // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
-    uint64_t unk48;                           // 48
-    uint16_t unk50;                           // 50
+    float CursorRect_Left;                    // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
+    float CursorRect_Top;                     // 44  // src: SCALEFORM_SDK
+    float CursorRect_Right;                   // 48  // src: SCALEFORM_SDK
+    float CursorRect_Bottom;                  // 4C  // src: SCALEFORM_SDK
+    uint16_t FormatCounter;                   // 50  // src: SCALEFORM_SDK (of the document view when the rectangle was worked out)
     unsigned char _pad_52[0x6];
-    uint64_t CursorTimer;                     // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
-    uint64_t LastAdvanceTime;                 // 60  // src: SCALEFORM_SDK +0x60 (old: unk60)
-    uint32_t LastHorizCursorPos;              // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
-    unsigned char _pad_6C[0x4];
+    double CursorTimer;                       // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
+    double LastAdvanceTime;                   // 60  // src: SCALEFORM_SDK +0x60 (old: unk60)
+    float LastHorizCursorPos;                 // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
+    float LastMousePos_x;                     // 6C  // src: SCALEFORM_SDK
     float LastMousePos_y;                     // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
     uint32_t LastClickTime;                   // 74  // src: SCALEFORM_SDK +0x74 (old: unk74)
-    uint64_t ActiveSelectionBkColor;          // 78  // src: SCALEFORM_SDK +0x78 (old: unk78)
-    uint64_t InactiveSelectionBkColor;        // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
-    uint8_t Flags;                            // 88  // src: SCALEFORM_SDK +0x88 (old: unk88)
-    unsigned char _pad_89[0x7];
+    uint32_t ActiveSelectionBkColor;          // 78  // src: SCALEFORM_SDK +0x78 (old: unk78)
+    uint32_t ActiveSelectionTextColor;        // 7C  // src: SCALEFORM_SDK
+    uint32_t InactiveSelectionBkColor;        // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
+    uint32_t InactiveSelectionTextColor;      // 84  // src: SCALEFORM_SDK
+    uint16_t Flags;                           // 88  // src: SCALEFORM_SDK +0x88 (old: unk88)
+    unsigned char _pad_8A[0x6];
+
+    enum : uint16_t {  // Flags
+        kReadOnly = 1,
+        kSelectable = 2,
+        kUseRichClipboard = 4,
+        kCursorBlink = 8,  // the cursor is shown just now
+        kCursorBlinkStateUpdated = 0x10,
+        kMouseCaptured = 0x20,
+        kShiftPressed = 0x40,
+        kOverwriteMode = 0x80,
+        kWideCursor = 0x100,
+        kLastClick = 0x200,  // the second of two quick clicks
+        kFocused = 0x400,
+    };
+    __forceinline bool IsReadOnly() const { return (Flags & kReadOnly) != 0; }
+    __forceinline bool HasCursor() const { return (~Flags & kReadOnly) != 0; }
+    __forceinline bool IsSelectable() const { return (Flags & kSelectable) != 0; }
+    __forceinline bool IsCursorBlinkOn() const { return (Flags & kCursorBlink) != 0; }
+    __forceinline bool IsMouseCaptured() const { return (Flags & kMouseCaptured) != 0; }
+    __forceinline bool IsShiftPressed() const { return (Flags & kShiftPressed) != 0; }
+    __forceinline bool IsOverwriteMode() const { return (Flags & kOverwriteMode) != 0; }
+    __forceinline bool IsWideCursor() const { return (Flags & kWideCursor) != 0; }
+    __forceinline void SetCursorBlink(bool isShown) {
+        if (isShown)
+            Flags |= kCursorBlink;
+        else
+            Flags &= (uint16_t)~kCursorBlink;
+    }
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Advance(double now /* src: GUESS (high) */);                 // sub_140e50d20
@@ -69,9 +101,8 @@ static_assert(offsetof(GFxTextEditorKit, pKeyMap) == 0x20, "GFxTextEditorKit lay
 static_assert(offsetof(GFxTextEditorKit, pComposStr) == 0x28, "GFxTextEditorKit layout");
 static_assert(offsetof(GFxTextEditorKit, CursorPos) == 0x30, "GFxTextEditorKit layout");
 static_assert(offsetof(GFxTextEditorKit, CursorColor) == 0x38, "GFxTextEditorKit layout");
-static_assert(offsetof(GFxTextEditorKit, CursorRect) == 0x40, "GFxTextEditorKit layout");
-static_assert(offsetof(GFxTextEditorKit, unk48) == 0x48, "GFxTextEditorKit layout");
-static_assert(offsetof(GFxTextEditorKit, unk50) == 0x50, "GFxTextEditorKit layout");
+static_assert(offsetof(GFxTextEditorKit, CursorRect_Left) == 0x40, "GFxTextEditorKit layout");
+static_assert(offsetof(GFxTextEditorKit, FormatCounter) == 0x50, "GFxTextEditorKit layout");
 static_assert(offsetof(GFxTextEditorKit, CursorTimer) == 0x58, "GFxTextEditorKit layout");
 static_assert(offsetof(GFxTextEditorKit, LastAdvanceTime) == 0x60, "GFxTextEditorKit layout");
 static_assert(offsetof(GFxTextEditorKit, LastHorizCursorPos) == 0x68, "GFxTextEditorKit layout");

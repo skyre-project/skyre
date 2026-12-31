@@ -8,6 +8,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+struct hkpMtThreadStructure;
+
 namespace havok {
 namespace jobs {
 
@@ -29,7 +31,7 @@ struct DynamicsJob : Job {  // hkpDynamicsJob
     uint8_t pad12[6];
     void* island;              // 18 hkpSimulationIsland
     TaskHeader* taskHeader;    // 20 hkpBuildJacobianTaskHeader
-    void* mtThreadStructure;   // 28 hkpMtThreadStructure
+    hkpMtThreadStructure* mtThreadStructure;  // 28
 };
 static_assert(sizeof(DynamicsJob) == 0x30, "hkpDynamicsJob layout");
 
@@ -47,7 +49,7 @@ static_assert(offsetof(QueueEntryInput, job) == 0x10, "hkJobQueue::JobQueueEntry
 
 enum JobCreationStatus { kJobCreated = 0, kNoJobCreated = 1 };  // hkJobQueue::JobCreationStatus  src: HAVOK_SDK
 enum JobPriority { kHighPriority = 0, kLowPriority = 1 };       // hkJobQueue::JobPriority  src: HAVOK_SDK
-enum JobSpuType { kSpuDisabled = 1, kSpuEnabled = 2 };          // hkJobSpuType: values as the jobs use them  src: GUESS (low)
+enum JobSpuType { kSpuEnabled = 1, kSpuDisabled = 2 };          // hkJobSpuType  src: HAVOK_SDK
 
 // The shared state of one island's step (hkpBuildJacobianTaskHeader). src: GUESS (low) for every field name.
 struct TaskHeader {

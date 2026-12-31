@@ -11,7 +11,7 @@
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/ProcedureMagicCastSlot.h"
-#include "types/Struct_14048f1d0.h"
+#include "types/BGSLoadedReferenceCollection.h"
 #include "types/BGSProcedureUseMagic.h"
 #include "types/NiRefObject.h"
 #include "types/BGSEquipSlot.h"
@@ -509,17 +509,17 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     data->aimStatus = 2;
                 if (checkFriends) {
                     float range = actor->GetDistanceSqFromReference((TESObjectREFR*)tref, false, false);
-                    Struct_14048f1d0* hm = (Struct_14048f1d0*)pLoadedReferenceCollection;
+                    BGSLoadedReferenceCollection* hm = (BGSLoadedReferenceCollection*)pLoadedReferenceCollection;
                     Struct_14048f1d0_it* it = nullptr;
                     char* end = nullptr;
-                    char* tbl = (char*)hm->buckets;
+                    char* tbl = (char*)hm->actors.references.entries;
                     if (tbl) {
-                        end = tbl + 0x10ull * hm->bucketCount;
+                        end = tbl + 0x10ull * hm->actors.references.capacity;
                         it = (Struct_14048f1d0_it*)tbl;
                         while ((char*)it < end && !it->entryObject)
                             ++it;
                     }
-                    char* stop = tbl ? tbl + 0x10ull * hm->bucketCount : nullptr;
+                    char* stop = tbl ? tbl + 0x10ull * hm->actors.references.capacity : nullptr;
                     while ((char*)it != stop) {
                         unsigned h = 0;
                         if (it)

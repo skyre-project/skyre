@@ -7,6 +7,6 @@ struct OwnerOfVector {
     bnet::Vector<char> items;           // 10
 };
 
-extern "C" void sub_1412f5470(OwnerOfVector* self) {
+extern "C" void sub_1412f5470(OwnerOfVector* self) noexcept {
     self->items.FreeBlock();
 }

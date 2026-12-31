@@ -1,5 +1,6 @@
 // name: GiftMenu::~GiftMenu  // src: COMMONLIB (vtable slot 0x0: ~GiftMenu() override)
 // sub_140930f20: GiftMenu scalar deleting destructor
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -15,7 +16,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
-extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 
 namespace {
 struct Arr58 {
@@ -67,15 +67,8 @@ struct GiftMenu : IMenuBase {
 };
 }
 
-extern "C" void* sub_140930f20(GiftMenu* self, unsigned int flags) {
+extern "C" void* sub_140930f20(GiftMenu* self, unsigned flags) {
     self->GiftMenu::~GiftMenu();
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemoryHeap* heap = GMemory_pGlobalHeap;
-            heap->vtbl->Free(heap, self);
-            return self;
-        }
-        ((void (*)(void*, uint64_t))crt_global_delete)(self, 0x80);
-    }
+    gfx::FinishDelete(self, flags, 0x80);
     return self;
 }

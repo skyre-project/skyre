@@ -55,7 +55,7 @@ __forceinline unsigned long long* intern(long long* a2, const char* s, unsigned 
 }
 __forceinline void dropRef(unsigned long long* n) {
     int* rc = (int*)((char*)n + 0x10);
-    if ((*rc)-- == 1)
+    if (--*rc == 0)
         GASStringNode_ReleaseNode(n);
 }
 // register property `name` with value *val

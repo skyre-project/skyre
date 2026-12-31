@@ -1,5 +1,6 @@
 // name: hkpMountedBallGun::fireGun  // src: HAVOK_SDK (vtable slot 0x4 of hkpMountedBallGun, declared by hkpFirstPersonGun: void fireGun(hkpWorld* world, void* viewTransform))
 // sub_140ba83a0: creates a Havok sphere rigid body, adds it to the world, and pushes it to a bounded ring buffer
+#include "types/hkpRigidBodyCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140ba70a0.h"
@@ -35,28 +36,6 @@ struct RefObj {
     void* pad;
 };
 
-struct CInfo {
-    char pad0[8];
-    void* shape;
-    char pad10[0x10];
-    __m128 pos;
-    char pad30[0x10];
-    __m128 linVel;
-    char pad50[0x50];
-    float mass;
-    float fA4;
-    float fA8;
-    char padAC[0x08];
-    float fB4;
-    char padB8[0x04];
-    float fBC;
-    char padC0[0x08];
-    float fC8;
-    char cCC;
-    char padCD[2];
-    char cCF;
-    char padD0[0x10];
-};
 }
 
 extern "C" __m128 DAT_1419fb2c0;
@@ -68,7 +47,7 @@ extern "C" float DAT_1417ed69c;
 extern "C" float DAT_1418c1514;
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void hkpRigidBodyCinfo_ctor(void* info);  // 140b69bd0
+extern "C" hkpRigidBodyCinfo* hkpRigidBodyCinfo_ctor(hkpRigidBodyCinfo* self);  // 140b69bd0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpSphereShape_ctor(hkpSphereShape* self, float radius);  // 140b3a8f0
 extern "C" long long* hkpWorld_addEntity(long long self, long long* entity, unsigned int param_3);  // 140b54b70
@@ -86,7 +65,7 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* gun /* src: GUESS (medium) */, 
     __m128 nearCopy = startPos;
     __m128 farCopy = endPos;
 
-    CInfo info;
+    hkpRigidBodyCinfo info;
     hkpRigidBodyCinfo_ctor(&info);
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -97,27 +76,27 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* gun /* src: GUESS (medium) */, 
 
     float m = gun->bulletMass;
     info.mass = m;
-    info.shape = shape;
-    info.fC8 = kFloat_0p01_copy3;
-    info.fBC = kFloat_0p2_copy3;
-    info.pos = *(__m128*)&gun->position.x;
-    info.fB4 = kFloat_1_copy10;
-    info.cCF = 6;
-    info.cCC = 2;
+    info.shape = (hkpShape*)shape;
+    info.allowedPenetrationDepth = kFloat_0p01_copy3;
+    info.restitution = kFloat_0p2_copy3;
+    *(__m128*)&info.position = *(__m128*)&gun->position.x;
+    info.friction = kFloat_1_copy10;
+    info.qualityType = 6;
+    info.motionType = 2;
 
     ((long long(__fastcall*)(void*, float, void*))hkpInertiaTensorComputer_setShapeVolumeMassProperties)(shape, m * kFloat_2_copy2, &info);
 
     info.mass = gun->bulletMass;
-    info.fA8 = kFloat_0p4;
-    info.fA4 = 0.0f;
+    info.angularDamping = kFloat_0p4;
+    info.linearDamping = 0.0f;
 
     __m128 sweepHit[4];
     if (hkpFirstPersonGun_sweepSphere(worldPtr, &nearCopy, kFloat_0p05, &farCopy, sweepHit)) {
         __m128 s = _mm_load_ss(&gun->bulletVelocity);
         s = _mm_shuffle_ps(s, s, 0);
-        info.linVel = _mm_mul_ps(s, fireDir);
+        *(__m128*)&info.linearVelocity = _mm_mul_ps(s, fireDir);
     } else {
-        hkpFirstPersonGun_CalcAimVelocity(&info.pos, sweepHit, worldPtr + 2, gun->bulletVelocity, &info.linVel);
+        hkpFirstPersonGun_CalcAimVelocity((__m128*)&info.position, sweepHit, worldPtr + 2, gun->bulletVelocity, (__m128*)&info.linearVelocity);
     }
 
     __m128 aimPos = sweepHit[0];

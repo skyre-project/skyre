@@ -37,7 +37,7 @@ extern "C" char DAT_141b16500[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141435b00(Struct_141435b00_a1* self) {
+extern "C" void* sub_141435b00(Struct_141435b00_a1* self) noexcept {
     *(void**)self = bnet_TerminateNotificationsOperation_vftable;
     self->observable = bnet_TerminateNotificationsOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->observable);

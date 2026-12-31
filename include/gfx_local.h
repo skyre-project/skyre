@@ -1,6 +1,7 @@
 // gfx_local.h -- local variables of functions of Scaleform GFx that give back what they hold when the function ends.
 // Type names: src: SCALEFORM_SDK
 #pragma once
+#include <string.h>
 #include "gfx_action_object.h"
 #include "gfx_fn_call.h"
 #include "gfx_text.h"
@@ -51,8 +52,15 @@ struct LocalText {
 // Finds or makes the string with this text. The result has no reference yet, LocalText adds one.
 __forceinline ActionStringNode* CreateText(const StringContext* strings, const char* text, size_t length) {
     constexpr size_t kStringManager = 0x4F8;
-    return GASStringManager_CreateConstStringNode(*(void**)(strings->globalContext + kStringManager), text, length, 0);
+    void* const manager = *(void**)(strings->globalContext + kStringManager);
+    return GASStringManager_CreateConstStringNode(manager, text, length, 0);
 }
+__forceinline ActionStringNode* CreateConstText(const StringContext* strings, const char* text) {
+    constexpr size_t kStringManager = 0x4F8;
+    void* const manager = *(void**)(strings->globalContext + kStringManager);
+    return GASStringManager_CreateConstStringNode(manager, text, strlen(text), 0);
+}
+
 // Is this the name of a member that is not one of the player's own?
 template <size_t kSize>
 __forceinline bool IsName(const StringContext* strings, ActionStringNode* const* name, const char (&expected)[kSize]) {

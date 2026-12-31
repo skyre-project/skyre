@@ -2,10 +2,13 @@
 // Reads the list of files that belong to a mod from a JSON answer. Each member of the JSON object is one slot: its name, and the
 // file's size, tag, time and address.
 #include <string.h>
+#include "bnet_mods.h"
 #include "bnet_json.h"
 #include "bnet_support.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+
+using bnet::Mods::BinarySlot;
 
 // Opaque_1413fcc30_json: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1413fcc30_json;
@@ -24,15 +27,6 @@ struct JsonNode {
     const char* members;                // 38
 };
 constexpr size_t kMemberSize = 0x48;
-
-struct BinarySlot {
-    bnet::FixedString<0x40> name;          // 000
-    bnet::FixedString<0x28> tag;           // 060
-    bnet::FixedString<0x800> downloadUrl;  // 0A8
-    unsigned long long time;               // 8C8
-    unsigned long long size;               // 8D0
-};
-static_assert(sizeof(BinarySlot) == 0x8D8, "BinarySlot layout");
 
 struct StringView {
     const char* text;
@@ -64,7 +58,7 @@ template <size_t kRoom>
 static __forceinline void Clear(bnet::FixedString<kRoom>* string) {
     string->length = 0;
     string->text[0] = 0;
-    string->last = string->first;
+    string->heap.last = string->heap.first;
 }
 
 static __forceinline void Reserve(bnet::Vector<BinarySlot>* slots, size_t count) {
@@ -90,12 +84,14 @@ static __forceinline BinarySlot* AddSlot(bnet::Vector<BinarySlot>* slots) {
 static __forceinline void ConvertSlot(const JsonNode* node, BinarySlot* slot, long long* error, void* request) {
     if (!node->nameLength)
         return;
-    const JsonReadContext context = {"ConvertBinarySlotInfo", node, error, request};
+    const JsonReadContext ids = {"ConvertBinarySlotInfo", node, error, request};
+    const JsonReadContext texts = {"ConvertBinarySlotInfo", node, error, request};
+    const JsonReadContext times = {"ConvertBinarySlotInfo", node, error, request};
     const char* name = node->name;
     Clear(&slot->name);
     FixedString_Append_70cc0(&slot->name, name, node->nameLength);
-    if (!ReadJsonUInt64(&context, "size", &slot->size, false, false) || !ReadJsonString_ee720(&context, "etag", &slot->tag, false, false) ||
-        !ReadJsonTime(&context, "ctime", &slot->time, false, false))
+    if (!ReadJsonUInt64(&ids, "size", &slot->size, false, false) || !ReadJsonString_ee720(&texts, "etag", &slot->etag, false, false) ||
+        !ReadJsonTime(&times, "ctime", &slot->creationTime, false, false))
         return;
     StringView url = {nullptr, 0};
     if (bnet_JsonNode_ReadStringView(node, "download_url", &url) == 0)

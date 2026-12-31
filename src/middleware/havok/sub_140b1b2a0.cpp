@@ -8,11 +8,11 @@
 #include "havok_event_queue.h"
 
 struct hkbSequence;
-extern "C" int hkbSymbolIdMap_translateId(const hkbSymbolIdMapFields* from, const hkbSymbolIdMapFields* to, int id);  // 140af0420: hkbSymbolIdMap::translateId
+extern "C" int hkbSymbolIdMap_translateId(const hkbSymbolIdMap* from, const hkbSymbolIdMap* to, int id);  // 140af0420: hkbSymbolIdMap::translateId
 
 // `nextSample` is the first sample that is still to come; it only moves forward.
 extern "C" void sub_140b1b2a0(const hkbBoolVariableSequencedData* self, hkbSequence* sequence, const hkbContext* context, float time,
-                              hkbEventQueue* eventQueue, const hkbSymbolIdMapFields* variableIdMap, int* nextSample) {
+                              hkbEventQueue* eventQueue, const hkbSymbolIdMap* variableIdMap, int* nextSample) {
     const int numSamples = self->samples.size;
     if (numSamples == 0) return;
 
@@ -33,7 +33,7 @@ extern "C" void sub_140b1b2a0(const hkbBoolVariableSequencedData* self, hkbSeque
     }
 
     const hkbBehaviorGraph* graph = context->character->behaviorGraph;
-    const int variable = hkbSymbolIdMap_translateId(variableIdMap, (const hkbSymbolIdMapFields*)graph->variableIDMap.unk00, self->variableIndex);
+    const int variable = hkbSymbolIdMap_translateId(variableIdMap, (const hkbSymbolIdMap*)graph->variableIDMap.unk00, self->variableIndex);
     if (variable == -1) return;
     auto* values = (hkbVariableValueSet*)context->character->behaviorGraph->variableValueSet.unk00;
     ((int*)values->wordVariableValues.data)[variable] = value;

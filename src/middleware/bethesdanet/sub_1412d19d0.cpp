@@ -7,6 +7,6 @@ struct BufferHolder {
     bnet::Vector<char> bytes;           // 08
 };
 
-extern "C" void sub_1412d19d0(BufferHolder* self) {
+extern "C" void sub_1412d19d0(BufferHolder* self) noexcept {
     self->bytes.FreeBlock();
 }

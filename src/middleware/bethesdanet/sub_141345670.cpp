@@ -79,7 +79,7 @@ static __forceinline void Destroy(ThreadPlacement* self) {
 static __forceinline void StartJobs(JobQueue* self, WorkerPool* pool, const bnet::LibraryOptions* options) {
     bnet::LibraryOptions ownOptions;  // the constructor of the placement empties it
     bnet::CopyNumbers(&ownOptions, options);
-    bnet_LibrarySettings_LibrarySettings_Copy(ownOptions.unk0010, options->unk0010);
+    bnet_LibrarySettings_LibrarySettings_Copy(&ownOptions.network, &options->network);
     bnet::CopyFlags(&ownOptions, options);
     ThreadPlacement placement;
     JobQueue queue;
@@ -111,26 +111,28 @@ static __forceinline void ReportFailedThread(Client* self) {
 }
 
 extern "C" Client* sub_141345670(Client* self, const ServerTable* servers, const bnet::ProductInfo* product, const bnet::LibraryOptions* options,
-                                 bnet::OwnedPointer* callable1, bnet::OwnedPointer* callable2) {
-    const bnet::MoreOptions* more = bnet::MoreOf(options);
+                                 bnet::OwnedPointer* callable1, bnet::OwnedPointer* callable2) throw(...) {
+    const bnet::NetworkOptions* network = &options->network;
     self->vtbls[0] = DAT_141af1af8;
     self->vtbls[1] = DAT_141af1b08;
     self->vtbls[2] = DAT_141af1b30;
-    for (unsigned long long& word : self->events)
-        word = 0;
+    self->events[0] = 0;
+    self->events[1] = 0;
+    self->events[2] = 0;
+    self->events[3] = 0;
     bnet_CriticalSection_ctor(&self->eventsLock);
     StartWinSock(self, product);
     self->requests.vtbl = DAT_141af1ac0;
     self->requests.unk08 = 0;
     EHVectorConstructorIterator(self->requests.queues, sizeof(self->requests.queues[0]), 2, bnet_JobShard_ctor_45d30, bnet_JobShard_dtor_46a30);
-    CopyOptional(&self->unk0740, more->unk0000, more->hasUnk0000);
-    CopyOptional(&self->unk0750, more->unk0010, more->hasUnk0010);
+    CopyOptional(&self->unk0740, network->unk0000.value, network->unk0000.hasValue);
+    CopyOptional(&self->unk0750, network->unk0010.value, network->unk0010.hasValue);
     EHVectorConstructorIterator(self->workQueues, sizeof(self->workQueues[0]), 2, bnet_JobQueueSet_ctor, bnet_JobQueueSet_dtor_467b0);
 
-    const int unk0020 = more->unk0020;
+    const int waitTime = network->waitTime;
     bnet_ServerTable_ServerTable_CopyAddresses(&self->connections.servers, servers);
-    SetConnections(&self->connections, unk0020, self);
-    MakeWorkers(&self->pool, &self->connections, options->unk000c);
+    SetConnections(&self->connections, waitTime, self);
+    MakeWorkers(&self->pool, &self->connections, options->threadCount);
     self->callable1.object = nullptr;
     self->callable1.deleter = nullptr;
     bnet::MoveFunctional(&self->callable1, callable1, bnet_OwnedPointer_assign_59920);
@@ -143,12 +145,12 @@ extern "C" Client* sub_141345670(Client* self, const ServerTable* servers, const
     bnet_BlockAllocator_ctor(self->arena, 3 * 1024 * 1024);
     self->unkb648 = 10;
     self->requestQueues = &self->requests;
-    self->unkb658 = more->unk0024;
-    self->unkb659 = more->unk1430;
-    self->unkb660 = more->unk1438;
-    self->unkb668 = more->unk1440;
-    self->unkb670[0] = more->unk1448.words[0];
-    self->unkb670[1] = more->unk1448.words[1];
+    self->unkb658 = network->unk0024;
+    self->unkb659 = network->unk1430;
+    self->unkb660 = network->unk1438;
+    self->unkb668 = network->unk1440;
+    self->unkb670[0] = network->unk1448;
+    self->unkb670[1] = network->unk1450;
     self->unkb680[0] = nullptr;
     self->unkb680[1] = nullptr;
     bnet_CriticalSection_ctor(&self->unkb790);

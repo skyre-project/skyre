@@ -20,8 +20,6 @@ extern "C" bnet::OwnedPointer* sub_14125a600(void* /*self*/, bnet::OwnedPointer*
     TemporaryFunctional temporary;
     char emptyCallable;
     bnet::OwnedPointer* source = bnet_std_Functional_ctor_58810(&temporary, &emptyCallable, buffer, room);
-    *result = *source;
-    source->object = nullptr;
-    source->deleter = nullptr;
+    source->MoveTo(result);
     return result;
 }

@@ -84,12 +84,7 @@ __forceinline Struct_141486c70_bytes LeftToSend(Struct_141486c70_buffer* buffer)
 // ~Callback of a callback on the stack
 __forceinline void Destroy(Callback* callback) {
     bnet::FixedString<512>* message = &callback->params.message;  // src: GUESS (high)
-    if (message->first) {
-        bnet::Free(message->first);
-        message->first = nullptr;
-        message->last = nullptr;
-        message->end = nullptr;
-    }
+    message->heap.FreeBlock();
     if (callback->callable.deleter)
         callback->callable.deleter(callback->callable.object);
 }
@@ -109,10 +104,6 @@ extern "C" void sub_141486c70(Struct_141486c70_connection* self /* src: GUESS (h
     callback.params.operationId = ~0ull;
     callback.params.answer = {};
     callback.params.error = 0;
-    callback.params.message.first = nullptr;
-    callback.params.message.last = nullptr;
-    callback.params.message.end = nullptr;
-    bnet::ClearString(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = vtbl_141b1cae8;

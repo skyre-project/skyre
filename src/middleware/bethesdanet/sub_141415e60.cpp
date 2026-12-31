@@ -20,7 +20,6 @@ extern "C" Names* bnet_JoinNames(const SystemList* systems, Names* result);  // 
 extern "C" void bnet_Request_AddHeader_d4890(bnet::Request* self, const char* token);  // 1413d4890
 
 struct TemporaryNames : Names {
-    __forceinline ~TemporaryNames() { bnet::FreeText(this); }
 };
 
 struct SystemPath : Path {
@@ -31,7 +30,6 @@ struct SystemPath : Path {
         bnet_JoinNames(&list, &names);
         bnet_Url_AppendQuery(this, "system_list", &names);
     }
-    __forceinline ~SystemPath() { bnet::FreeText(this); }
 };
 
 extern "C" void* sub_141415e60(bnet::Request* self, const char* token, const SystemList* systems, bnet::OwnedPointer* callback) {

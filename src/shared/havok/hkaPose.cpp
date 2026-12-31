@@ -14,7 +14,6 @@
 #include "types/Struct_140a9f6c0_a1_el.h"
 #include "types/Struct_140a9f000.h"
 #include "types/Struct_140aa0150.h"
-#include "types/Struct_14106fbe0.h"
 
 namespace {
 // Struct_140a9f6c0_a2_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -62,8 +61,7 @@ extern "C" char DAT_1419ba680[];
 extern "C" char DAT_1419ba520[];
 extern "C" char DAT_141864da0[];
 extern "C" char DAT_1418ea7a0[];
-extern "C" char* hkaPose_calculateBoneModelSpace(void* pose, int bone);
-// 140aa0650
+#include "havok_b_pose.h"
 namespace {
 struct Pose {
     Struct_140a9f6c0_skel* skel;
@@ -378,7 +376,7 @@ char* hkaPose::accessBoneLocalSpace(int bone /* src: GUESS (high) */) {
                         char* localBase = pose->local;  // src: GUESS (medium) (local transform array)
                         char* parentXf;  // src: GUESS (medium) (transform used as parent)
                         if (flagsBase[parentIdx] & 2)
-                            parentXf = hkaPose_calculateBoneModelSpace(pose, parentIdx);
+                            parentXf = (char*)hkaPose_calculateBoneModelSpace((havok::Pose*)pose, parentIdx);
                         else
                             parentXf = (char*)&((Struct_140a9f6c0_a1_el*)localBase)[(long long)parentIdx];
                         MulInv(parentXf, childOff + localBase, pose->out + childOff);
@@ -410,7 +408,7 @@ char* hkaPose::accessBoneLocalSpace(int bone /* src: GUESS (high) */) {
         } else {
             char* parentXf;  // src: GUESS (medium) (transform used as parent)
             if (flags[pIdx] & 2)
-                parentXf = hkaPose_calculateBoneModelSpace(pose, pIdx);
+                parentXf = (char*)hkaPose_calculateBoneModelSpace((havok::Pose*)pose, pIdx);
             else
                 parentXf = (char*)&((Struct_140a9f6c0_a1_el*)localBase)[pIdx];
             MulInv(parentXf, (char*)&((Struct_140a9f6c0_a1_el*)localBase)[boneIdx], (char*)&((Struct_140a9f6c0_a2_el*)pose->out)[boneIdx]);
@@ -711,33 +709,26 @@ char* hkaPose::accessUnsyncedPoseModelSpace() {
 }
 
 // sub_140aa0150  name: hkaPose::setToReferencePose  // src: FO4_PDB (order: between 140aa00d0 and 140aa01e0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 144, here 132)
-namespace {
-// the two dirty bytes of the pose: local at +0x38, model at +0x39
-struct PoseDirtyFlags_140aa0150 {
-    unsigned char localDirty;  // 00
-    unsigned char modelDirty;  // 01
-};
-}
 
 // sub_140aa0150: init helper; calls sub_140aa5f70, fills dword array at +0x28 with 2 and zeroes array at +0x40.
 // body: MUDCRAB (bshavok/hkaPose_aa0150.cpp)
 void hkaPose::setToReferencePose() {
     SKD_FN(140aa0150);
-    Struct_14106fbe0* self /* src: GUESS (medium) */ = (Struct_14106fbe0*)this;
-    hkString_memCpy((char*)self->localPose, (char*)((hkaSkeleton*)self->skeleton)->referencePose.data,
-                    (char*)(unsigned int)((((Struct_140aa0150_unk00*)self->skeleton)->boneCount * 3) << 4));
+    havok::Pose* self = (havok::Pose*)this;  // src: HAVOK_SDK
+    hkString_memCpy((char*)self->localPose, (char*)self->skeleton->referencePose.data,
+                    (char*)(unsigned int)((self->skeleton->bones.size * 3) << 4));
     // fill the dword array at +0x28 with 2, one entry per bone
-    for (int i = 0; i < ((hkaSkeleton*)self->skeleton)->bones.size; ++i) {
-        ((int*)self->boneFlags)[i] = 2;
+    for (int i = 0; i < self->skeleton->bones.size; ++i) {
+        self->boneFlags[i] = havok::Pose::kIsModelDirty;
     }
-    PoseDirtyFlags_140aa0150* flags = (PoseDirtyFlags_140aa0150*)&self->unk38;
-    flags->localDirty = 0;
-    flags->modelDirty = 1;
+    bool* inSync = &self->isModelInSync;  // src: GUESS (high)
+    inSync[0] = false;
+    inSync[1] = true;  // the local space
     // zero the array at +0x40, one entry per float slot
-    const hkaSkeleton* source = (hkaSkeleton*)self->skeleton;
+    const hkaSkeleton* source = self->skeleton;
     int zeroIdx = 0;  // src: GUESS (medium)
     if (source->floatSlots.size > 0) {
-        unsigned int* cursor = (unsigned int*)self->floatSlotValues;  // src: GUESS (low)
+        unsigned int* cursor = (unsigned int*)self->floatSlotValues.items;  // src: GUESS (low)
         do {
             *cursor++ = 0;
             ++zeroIdx;

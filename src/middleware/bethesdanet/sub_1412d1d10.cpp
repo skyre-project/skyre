@@ -2,7 +2,7 @@
 // One of the library's copies of the functional's move assignment: the target's old functor is destroyed through source.
 #include "bnet_support.h"
 
-extern "C" bnet::OwnedPointer* sub_1412d1d10(bnet::OwnedPointer* target, bnet::OwnedPointer* source) {
+extern "C" bnet::OwnedPointer* sub_1412d1d10(bnet::OwnedPointer* target, bnet::OwnedPointer* source) noexcept {
     target->TakeFrom(*source);
     return target;
 }

@@ -3,6 +3,7 @@
 // (BSTArray<u32>: data +0, capacity +8, size +0x10). Snapshots the player's nearby handles into a
 // scrap array, drops stale/out-of-range entries, round-robin adds up to 10 new ones, sorts by
 // distance to the player and emits sub_14093c540 entries (max 15).
+#include "types/CompassMarkers.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
@@ -36,23 +37,6 @@ static_assert(sizeof(Struct_14093d1c0_ref) == 0x60, "Struct_14093d1c0_ref layout
 
 // Opaque_14093d1c0_proc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14093d1c0_proc;
-
-namespace {
-// Struct_14093d1c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14093d1c0_a1 {
-    unsigned char _pad_0[0x14A0];
-    unsigned char trackedIndices[0x8];         // 14A0  src: GUESS (medium)
-    unsigned int capacity;               // 14A8  src: GUESS (medium)
-    unsigned char _pad_14AC[0x4];
-    unsigned int trackedCount;  // 14B0  src: GUESS (medium)
-    unsigned char _pad_14B4[0x4];
-    float maxDistanceSq;                      // 14B8  src: GUESS (medium)
-    unsigned int targetCount;               // 14BC  src: GUESS (low)
-    unsigned int scanCursor;               // 14C0  src: GUESS (medium)
-    unsigned char _pad_14C4[0x4];
-};
-static_assert(sizeof(Struct_14093d1c0_a1) == 0x14C8, "Struct_14093d1c0_a1 layout");
-}
 
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned long sub_14075b510(PlayerCharacter* player, void* arr);
@@ -99,7 +83,7 @@ inline void Release(char* ref) {
 }
 }
 
-extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) */) {
+extern "C" void sub_14093d1c0(CompassMarkers* tracker /* src: GUESS (medium) */) {
     Scrap arr;
     arr.alloc = 0;
     arr.data = 0;
@@ -112,11 +96,11 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) *
     float playerY = player->data.location.y;  // src: GUESS (medium) player position y
     float playerZ = player->data.location.z;  // src: GUESS (medium) player position z
     char* playerCell = (char*)g_pPlayer->GetWorldSpace();  // src: GUESS (medium) player's parent cell/space
-    void** trackedRefs = (void**)&tracker->trackedIndices;  // src: GUESS (high) BSTArray<u32> at tracker+0x14a0
-    unsigned* cur = tracker->trackedCount ? (unsigned int*)*trackedRefs : 0;  // src: GUESS (medium) iteration cursor
+    unsigned** trackedRefs = &tracker->trackedIndices.data;  // src: GUESS (high)
+    unsigned* cur = tracker->trackedIndices.size ? *trackedRefs : 0;  // src: GUESS (medium) iteration cursor
     for (;;) {
-        unsigned sz = tracker->trackedCount;
-        unsigned* end = sz ? (unsigned int*)*trackedRefs + sz : 0;
+        unsigned sz = tracker->trackedIndices.size;
+        unsigned* end = sz ? *trackedRefs + sz : 0;
         if (cur == end)
             break;
         float distSq = FLT_MAX;  // src: GUESS (medium) squared distance to player
@@ -138,19 +122,19 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) *
                 continue;
             }
         }
-        unsigned curIdx = cur - (unsigned int*)*trackedRefs;  // src: GUESS (medium) index of stale entry
-        unsigned n = tracker->trackedCount;
+        unsigned curIdx = cur - *trackedRefs;  // src: GUESS (medium) index of stale entry
+        unsigned n = tracker->trackedIndices.size;
         unsigned left = n - curIdx - 1;
         unsigned cnt = 1;
         if (left < cnt)
             cnt = left;
-        BSTArrayBase_MoveItems(&tracker->trackedCount, (char*)*trackedRefs, curIdx, n - cnt, cnt, 4);
-        unsigned nn = tracker->trackedCount;
-        tracker->trackedCount = nn - 1;
+        BSTArrayBase_MoveItems(&tracker->trackedIndices.size, (char*)*trackedRefs, curIdx, n - cnt, cnt, 4);
+        unsigned nn = tracker->trackedIndices.size;
+        tracker->trackedIndices.size = nn - 1;
         if (nn == 1)
             cur = 0;
         else
-            cur = (unsigned int*)*trackedRefs + curIdx;
+            cur = *trackedRefs + curIdx;
     }
     unsigned scrapSize = arr.size;  // src: GUESS (medium) scrap array count
     if (scrapSize) {
@@ -167,13 +151,13 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) *
                 float d = ((dx * dx) + (dy * dy)) + (dz * dz);
                 if (!(d > tracker->maxDistanceSq)) {
                     unsigned foundIdx = 0xffffffff;  // src: GUESS (medium) index of existing entry
-                    unsigned count = tracker->trackedCount;  // src: GUESS (high) tracked list size
+                    unsigned count = tracker->trackedIndices.size;  // src: GUESS (high) tracked list size
                     unsigned long long j = 0;  // src: GUESS (medium) scan index
                     bool append = false;  // src: GUESS (medium) ref not already tracked
                     if (count) {
                         while (foundIdx == 0xffffffff) {
                             foundIdx = j;
-                            if ((((unsigned int*)*trackedRefs))[j] != tracker->scanCursor)
+                            if ((*trackedRefs)[j] != tracker->scanCursor)
                                 foundIdx = 0xffffffff;
                             j = (unsigned)(j + 1);
                             if ((unsigned)j >= count) {
@@ -190,10 +174,10 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) *
                         Functor f;
                         f.vtbl = vtbl_1417e16e8;
                         f.arr = &tracker->trackedIndices;
-                        unsigned r = BSTArrayBase_AddUninitialized(&tracker->trackedCount, &f, tracker->capacity, 4);
+                        unsigned r = BSTArrayBase_AddUninitialized(&tracker->trackedIndices.size, &f, tracker->trackedIndices.capacity, 4);
                         f.vtbl = vtbl_1417e1408;
                         if (r != 0xffffffff)
-                            (((unsigned int*)*trackedRefs))[r] = tracker->scanCursor;
+                            (*trackedRefs)[r] = tracker->scanCursor;
                     }
                 }
             }
@@ -210,19 +194,19 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) *
     cmp.x = playerX;
     cmp.y = playerY;
     cmp.z = playerZ;
-    unsigned sz = tracker->trackedCount;
+    unsigned sz = tracker->trackedIndices.size;
     if (sz > 1) {
         unsigned lastIdx = sz - 1;  // src: GUESS (medium) last valid index
         unsigned pivot = QuickSortPartition_ByDistance(trackedRefs, &cmp, 0, lastIdx);  // src: GUESS (medium) sort pivot
         if (pivot)
             QuickSortRange_3ad40(trackedRefs, &cmp, 0, pivot - 1);
-        if (pivot < tracker->trackedCount - 1)
+        if (pivot < tracker->trackedIndices.size - 1)
             QuickSortRange_3ad40(trackedRefs, &cmp, pivot + 1, lastIdx);
     }
-    for (unsigned long long i = 0; (unsigned)i < tracker->trackedCount; i = (unsigned)(i + 1)) {
-        if ((unsigned)i >= 0xf || tracker->targetCount >= 0x30)
+    for (unsigned long long i = 0; (unsigned)i < tracker->trackedIndices.size; i = (unsigned)(i + 1)) {
+        if ((unsigned)i >= 0xf || tracker->markerCount >= CompassMarkers::kMaxMarkers)
             break;
-        unsigned* handlePtr = &arr.data[(((unsigned int*)*trackedRefs))[i]];  // src: GUESS (medium) handle of sorted entry
+        unsigned* handlePtr = &arr.data[(*trackedRefs)[i]];  // src: GUESS (medium) handle of sorted entry
         Struct_14093d1c0_ref* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(handlePtr, (char**)&ref);
         if (ref) {
@@ -233,7 +217,7 @@ extern "C" void sub_14093d1c0(Struct_14093d1c0_a1* tracker /* src: GUESS (low) *
                     if (MapMarkerData_GetTravelLoc((char*)proc))
                         flagsBase = g_CalculateCompassMarkersFunctor_UpdateLocationMarkers_int;
                     unsigned levelOffset = MapMarkerData_GetMarkerType((char*)proc);  // src: GUESS (low) level offset
-                    int handle = arr.data[(((unsigned int*)*trackedRefs))[i]];  // src: GUESS (medium) handle to emit
+                    int handle = arr.data[(*trackedRefs)[i]];  // src: GUESS (medium) handle to emit
                     Compass_AddTargetEntry((char*)tracker, (char*)tracker, 0, &handle, levelOffset - 1 + flagsBase);
                 }
             }

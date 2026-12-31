@@ -11,6 +11,8 @@ enum ScePadStatus : unsigned int {
     kScePadInvalidArgument = 0x80920001,
     kScePadInvalidHandle = 0x80920003,
     kScePadNotInitialized = 0x80920005,
+    kScePadNotConnected = 0x80920007,
+    kScePadNoHandle = 0x80920008,
     kScePadFatal = 0x809200FF,
 };
 

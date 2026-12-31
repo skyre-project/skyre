@@ -85,56 +85,6 @@ struct Struct_1406cd850_data_el {
 }
 
 namespace {
-// Struct_1406cd850_rec: the fields this code uses; src: SHAPE (53 accesses, class not known)
-struct Struct_1406cd850_rec {
-    float posX;                        // 00  src: GUESS (medium)
-    float posY;                        // 04  src: GUESS (medium)
-    float posZ;                        // 08  src: GUESS (medium)
-    float normalX;                        // 0C  src: GUESS (medium)
-    float normalY;                        // 10  src: GUESS (medium)
-    float normalZ;                        // 14  src: GUESS (medium)
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned int ownerHandle;                 // 24  src: GUESS (low)
-    unsigned long long targetNode;           // 28  src: GUESS (medium)
-    unsigned long long unk30;           // 30
-    unsigned long long textureSet;           // 38  src: GUESS (medium)
-    unsigned long long secondTextureSet;           // 40  src: GUESS (medium)
-    unsigned int unk48;                 // 48
-    float decalWidth;                        // 4C  src: GUESS (low)
-    float decalHeight;                        // 50  src: GUESS (low)
-    unsigned int depth;                 // 54  src: GUESS (medium)
-    unsigned char rotation[0x10];          // 58  src: GUESS (medium)
-    unsigned char unk68[0x10];          // 68
-    unsigned int unk78;                 // 78
-    unsigned char _pad_7C[0x4];
-    unsigned long long unk80;           // 80
-    unsigned int parallaxScale;                 // 88  src: GUESS (medium)
-    unsigned char _pad_8C[0x4];
-    unsigned long long unk90;           // 90
-    float shininess;                        // 98  src: GUESS (medium)
-    float angleThreshold;                        // 9C  src: GUESS (medium)
-    float placementRadius;                        // A0  src: GUESS (low)
-    float colorRed;                        // A4  src: GUESS (medium)
-    float colorGreen;                        // A8  src: GUESS (medium)
-    float colorBlue;                        // AC  src: GUESS (medium)
-    unsigned int unkB0;                 // B0
-    unsigned char subtexIndex;                // B4  src: GUESS (medium)
-    unsigned char _pad_B5[0x2];
-    unsigned char unkB7;                // B7
-    unsigned char unkB8;                // B8
-    unsigned char unkB9;                // B9
-    unsigned char parallaxPasses;                // BA  src: GUESS (medium)
-    unsigned char _pad_BB[0x2];
-    unsigned char unkBD[0x2];           // BD
-    unsigned char unkBF;                // BF
-    unsigned int unkC0;                 // C0
-};
-static_assert(sizeof(Struct_1406cd850_rec) == 0xC8, "Struct_1406cd850_rec layout");
-}
-
-namespace {
 // Struct_1406cd850_aggrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_aggrPtr {
     unsigned char _pad_0[0x28];
@@ -398,6 +348,7 @@ extern "C" TES* DAT_1432303b8;
 extern "C" char* DAT_143230778;
 extern "C" float DAT_143275608;
 extern "C" float DAT_14331c458;
+#include "decal_creation_data.h"
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
@@ -920,78 +871,42 @@ char* Actor::ObjectHit() {
                             TESObjectCELL* bgCell = g_tes->GetCellForPoint(queryPos);
 
                             // decal request, retail [rbp+0x60 .. +0x128): written by offset (unaligned members)
-                            alignas(8) char rec[0xC8];
-                            ((Struct_1406cd850_rec*)rec)->targetNode = 0;
-                            ((Struct_1406cd850_rec*)rec)->unk18 = NiPoint3_ZERO;
-                            ((Struct_1406cd850_rec*)rec)->unk1C = g_HighProcessData_ctor_float;
-                            ((Struct_1406cd850_rec*)rec)->unk20 = g_HighProcessData_ctor_float_2;
-                            ((Struct_1406cd850_rec*)rec)->ownerHandle = BSUntypedPointerHandle_16_10_hNull;
-                            ((Struct_1406cd850_rec*)rec)->unk30 = 0;
-                            ((Struct_1406cd850_rec*)rec)->textureSet = 0;
-                            ((Struct_1406cd850_rec*)rec)->secondTextureSet = 0;
-                            ((Struct_1406cd850_rec*)rec)->unk48 = 0xFFFFFFFF;
-                            memcpy(((Struct_1406cd850_rec*)rec)->rotation, NiMatrix3_IDENTITY, 16);
-                            memcpy(((Struct_1406cd850_rec*)rec)->unk68, g_Sun_Update_float, 16);
-                            ((Struct_1406cd850_rec*)rec)->unk78 = g_Sun_Update_float_2;
-                            *(uint32_t*)&((Struct_1406cd850_rec*)rec)->subtexIndex = 0x10000;
-                            ((Struct_1406cd850_rec*)rec)->unk80 = 0;
-                            ((Struct_1406cd850_rec*)rec)->parallaxScale = 0;
-                            memset(&((Struct_1406cd850_rec*)rec)->unkB9, 0, 4);
-                            ((Struct_1406cd850_rec*)rec)->unk90 = 0;
-                            ((Struct_1406cd850_rec*)rec)->unkB8 = 1;
-                            ((Struct_1406cd850_rec*)rec)->shininess = 4.0f;
-                            ((Struct_1406cd850_rec*)rec)->angleThreshold = 15.0f;
-                            ((Struct_1406cd850_rec*)rec)->placementRadius = 16.0f;
-                            ((Struct_1406cd850_rec*)rec)->colorRed = 1.0f;
-                            ((Struct_1406cd850_rec*)rec)->colorGreen = 1.0f;
-                            ((Struct_1406cd850_rec*)rec)->colorBlue = 1.0f;
-                            memset(((Struct_1406cd850_rec*)rec)->unkBD, 0, 2);
-                            ((Struct_1406cd850_rec*)rec)->unkB0 = 0;
-                            ((Struct_1406cd850_rec*)rec)->unkBF = 0;
-                            ((Struct_1406cd850_rec*)rec)->unkC0 = 0;
-
-                            ((Struct_1406cd850_rec*)rec)->posX = savedHitPos[0];
-                            ((Struct_1406cd850_rec*)rec)->posY = savedHitPos[1];
-                            ((Struct_1406cd850_rec*)rec)->posZ = savedHitPos[2];
-                            ((Struct_1406cd850_rec*)rec)->normalX = hitNorm[0];
-                            ((Struct_1406cd850_rec*)rec)->normalY = hitNorm[1];
-                            ((Struct_1406cd850_rec*)rec)->normalZ = hitNorm[2];
-                            ((Struct_1406cd850_rec*)rec)->decalWidth = decalSize;
-                            ((Struct_1406cd850_rec*)rec)->decalHeight = decalSize;
-                            ((Struct_1406cd850_rec*)rec)->depth = *(uint32_t*)&impactEffect->dData.data.depth;
+                            decal::CreationData decal;
+                            decal.origin.x = savedHitPos[0];
+                            decal.origin.y = savedHitPos[1];
+                            decal.origin.z = savedHitPos[2];
+                            decal.direction.x = hitNorm[0];
+                            decal.direction.y = hitNorm[1];
+                            decal.direction.z = hitNorm[2];
+                            decal.width = decalSize;
+                            decal.height = decalSize;
+                            decal.depth = impactEffect->dData.data.depth;
 
                             if (targetNode) {
                                 _InterlockedIncrement((volatile long*)&targetNode->refCount);
-                                ((Struct_1406cd850_rec*)rec)->targetNode = (uint64_t)targetNode;
+                                decal.avObject = (NiAVObject*)targetNode;
                             }
-                            ((Struct_1406cd850_rec*)rec)->textureSet = (uint64_t)decalTexSet;
-                            ((Struct_1406cd850_rec*)rec)->secondTextureSet = (uint64_t)impactEffect->decalTextureSet2;
-                            memcpy(((Struct_1406cd850_rec*)rec)->rotation, m, 0x24);
+                            decal.textureSet = (BGSTextureSet*)decalTexSet;
+                            decal.textureSet2 = impactEffect->decalTextureSet2;
+                            memcpy(&decal.projection, m, 0x24);
 
                             uint8_t impFlags = impactEffect->dData.data.flags;
-                            ((Struct_1406cd850_rec*)rec)->subtexIndex = (impFlags & 8) ? 0xFF : (uint8_t)subIdx;
-                            ((Struct_1406cd850_rec*)rec)->unkB9 = (impFlags & 2) != 0;
-                            ((Struct_1406cd850_rec*)rec)->unkB8 = (impFlags & 4) != 0;
-                            ((Struct_1406cd850_rec*)rec)->unkB7 = impFlags & 1;
-                            ((Struct_1406cd850_rec*)rec)->parallaxScale = *(uint32_t*)&impactEffect->dData.data.parallaxScale;
-                            ((Struct_1406cd850_rec*)rec)->parallaxPasses = impactEffect->dData.data.parallaxPasses;
-                            *(uint32_t*)&((Struct_1406cd850_rec*)rec)->shininess = *(uint32_t*)&impactEffect->dData.data.shininess;
-                            *(uint32_t*)&((Struct_1406cd850_rec*)rec)->angleThreshold = *(uint32_t*)&impactEffect->data.angleThreshold;
+                            decal.subTexture = (impFlags & 8) ? 0xFF : (uint8_t)subIdx;
+                            decal.alphaBlending = (impFlags & 2) != 0;
+                            decal.alphaTesting = (impFlags & 4) != 0;
+                            decal.parallaxOcclusion = impFlags & 1;
+                            decal.parallaxScale = impactEffect->dData.data.parallaxScale;
+                            decal.parallaxMaxPasses = impactEffect->dData.data.parallaxPasses;
+                            decal.specular = impactEffect->dData.data.shininess;
+                            decal.epsilonAngle = impactEffect->data.angleThreshold;
 
                             uint32_t rgb = *(uint32_t*)&impactEffect->dData.data.color.red;
                             float colScale = kFloat_0p003921569;
-                            ((Struct_1406cd850_rec*)rec)->colorRed = (float)(rgb & 0xFF) * colScale;
-                            ((Struct_1406cd850_rec*)rec)->colorGreen = (float)((rgb >> 8) & 0xFF) * colScale;
-                            ((Struct_1406cd850_rec*)rec)->colorBlue = (float)((rgb >> 16) & 0xFF) * colScale;
+                            decal.vertexColor.red = (float)(rgb & 0xFF) * colScale;
+                            decal.vertexColor.green = (float)((rgb >> 8) & 0xFF) * colScale;
+                            decal.vertexColor.blue = (float)((rgb >> 16) & 0xFF) * colScale;
 
-                            TESObjectCELL_AddDecal(bgCell, rec, 0);
-
-                            NiRefObject* held = (NiRefObject*)((Struct_1406cd850_rec*)rec)->targetNode;
-                            if (held) {
-                                if (_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1) {
-                                    held->DeleteThis();
-                                }
-                            }
+                            TESObjectCELL_AddDecal(bgCell, &decal, 0);
                         }
 
                         ReleaseRef3FF((char*)nodeRef);

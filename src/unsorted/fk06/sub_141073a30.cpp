@@ -4,7 +4,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140aa0150.h"
-#include "types/Struct_14106fbe0.h"
+#include "havok_b_pose.h"
 #include "types/hkaSkeleton.h"
 #include "types/bhkRagdollController.h"
 #include <windows.h>
@@ -24,15 +24,6 @@ struct Struct_141073a30_lastBlock {
     unsigned long long next;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141073a30_lastBlock) == 0x108, "Struct_141073a30_lastBlock layout");
-}
-
-namespace {
-// Struct_141073a30_unk358: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141073a30_unk358 {
-    unsigned char _pad_0[0x18];
-    char* skeleton;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141073a30_unk358) == 0x20, "Struct_141073a30_unk358 layout");
 }
 
 namespace {
@@ -99,7 +90,7 @@ struct IAllocatorFunctor {
 
 typedef unsigned long long u64;
 
-extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* self);  // 140aa0150
+extern "C" void hkaPose_setToReferencePose(havok::Pose* self);  // 140aa0150
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
@@ -217,7 +208,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     dummyC8 = &loc;
     bhkRagdollController_CollectBoneNodes((char*)ragdollController, ragdollInstance, &fixedStrings, &dummyC8, &pendingPtrs);
 
-    Struct_141073a30_v7* boneNodes = (Struct_141073a30_v7*)&ragdollController->boneNodes[0];
+    Struct_141073a30_v7* boneNodes = (Struct_141073a30_v7*)&ragdollController->boneNodes;
     unsigned unk08 = boneNodes->capacity;
     unsigned neededTotal = boneNodes->count + pendingPtrs.count;
     if (neededTotal > unk08) {
@@ -264,7 +255,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     }
 
     bhkRagdollController* curRagdollController = ragdollController;
-    if (!((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton) {
+    if (!((char*)ragdollController->shareData->skeleton)) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = tls->heap;
         hkaSkeleton* skel = (hkaSkeleton*)heap->blockAlloc(0x78);
@@ -289,10 +280,10 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         skel->localFrames.data = nullptr;
         skel->localFrames.size = 0;
         skel->localFrames.capacityAndFlags = 0x80000000;
-        ((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton = (char*)skel;
+        ragdollController->shareData->skeleton = (hkaSkeleton*)skel;
 
         int count = fixedStrings.count;
-        Struct_140aa0150* unk18 = (Struct_140aa0150*)((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton;
+        Struct_140aa0150* unk18 = (Struct_140aa0150*)((char*)ragdollController->shareData->skeleton);
         int poseCapacity = unk18->unk34 & 0x3FFFFFFF;
         if (poseCapacity < count) {
             int twiceLimit = 2 * poseCapacity;
@@ -327,7 +318,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         unk18->entryCount = count;
 
         curRagdollController = ragdollController;
-        Struct_141073a30_v31* animRecord = (Struct_141073a30_v31*)((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton;
+        Struct_141073a30_v31* animRecord = (Struct_141073a30_v31*)((char*)ragdollController->shareData->skeleton);
         int v32 = animRecord->parentIndexCapacity & 0x3FFFFFFF;
         if (v32 < count) {
             int twiceAllocated = 2 * v32;
@@ -336,7 +327,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         }
         animRecord->parentIndexCount = count;
 
-        Struct_141073a30_v31* animRecordTwo = (Struct_141073a30_v31*)((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton;
+        Struct_141073a30_v31* animRecordTwo = (Struct_141073a30_v31*)((char*)ragdollController->shareData->skeleton);
         int trackAllocated = animRecordTwo->poseCapacity & 0x3FFFFFFF;
         if (trackAllocated < count) {
             int twiceTrack = 2 * trackAllocated;
@@ -373,16 +364,16 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
             int innerIndex = 0;
             do {
                 long long entryOffset = 0x10LL * innerIndex;
-                u64* stringEntry = (u64*)(*(char**)(((Struct_141073a30_unk358*)curRagdollController->shareData)->skeleton + 0x28) + entryOffset);
+                u64* stringEntry = (u64*)(*(char**)(((char*)curRagdollController->shareData->skeleton) + 0x28) + entryOffset);
                 Opaque_141073a30_v46* dupText = (Opaque_141073a30_v46*)hkString_strDup_a5e80(((Struct_141073a30_v41*)offset)->name);
                 hkStringPtr_ctor_a77f0(stringEntry, (u64)dupText, 0);
                 curRagdollController = ragdollController;
-                *(char*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton + 0x28) + entryOffset + 8) = 1;
-                __m128* xformDest = (__m128*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton + 0x38) + 0x30LL * innerIndex);
+                *(char*)(*(char**)(((char*)ragdollController->shareData->skeleton) + 0x28) + entryOffset + 8) = 1;
+                __m128* xformDest = (__m128*)(*(char**)(((char*)ragdollController->shareData->skeleton) + 0x38) + 0x30LL * innerIndex);
                 _mm_storeu_ps((float*)&xformDest[0], _mm_loadu_ps((const float*)(offset + 0x00)));
                 _mm_storeu_ps((float*)&xformDest[1], _mm_loadu_ps((const float*)(offset + 0x10)));
                 _mm_storeu_ps((float*)&xformDest[2], _mm_loadu_ps((const float*)(offset + 0x20)));
-                *(uint16_t*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton + 0x18) + 2LL * innerIndex) = ((Struct_141073a30_v41*)offset)->parentIndex;
+                *(uint16_t*)(*(char**)(((char*)ragdollController->shareData->skeleton) + 0x18) + 2LL * innerIndex) = ((Struct_141073a30_v41*)offset)->parentIndex;
                 offset += 0x40;
                 u64* chainLimit = (u64*)(reloadedHead + 0x800);
                 if (offset >= (u64)chainLimit) {
@@ -397,89 +388,90 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
 
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap2 = tls2->heap;
-    Struct_14106fbe0* outObject = (Struct_14106fbe0*)heap2->blockAlloc(0x50);
+    havok::Pose* outObject = (havok::Pose*)heap2->blockAlloc(0x50);
     if (outObject) {
-        outObject->skeleton = ((Struct_141073a30_unk358*)curRagdollController->shareData)->skeleton;
+        outObject->skeleton = curRagdollController->shareData->skeleton;
         outObject->localPose = 0;
-        outObject->unk10 = 0;
-        outObject->localPoseCapacity = 0x80000000;
+        outObject->numLocal = 0;
+        outObject->capacityLocal = 0x80000000;
         outObject->modelPose = nullptr;
-        outObject->unk20 = 0;
-        outObject->modelPoseCapacity = 0x80000000;
+        outObject->numModel = 0;
+        outObject->capacityModel = 0x80000000;
         outObject->boneFlags = nullptr;
-        outObject->unk30 = 0;
-        outObject->boneFlagsCapacity = 0x80000000;
-        outObject->unk38 = 0;
-        outObject->floatSlotValues = nullptr;
-        outObject->floatSlotCount = 0;
-        outObject->floatSlotCapacity = 0x80000000;
+        outObject->numFlags = 0;
+        outObject->capacityFlags = 0x80000000;
+        outObject->isModelInSync = false;
+        outObject->isLocalInSync = false;
+        outObject->floatSlotValues.items = nullptr;
+        outObject->floatSlotValues.size = 0;
+        outObject->floatSlotValues.capacityAndFlags = 0x80000000;
 
         int frameTotal = *(int*)((char*)outObject->skeleton + 0x30);
         int paddedTotal = (frameTotal + 3) & ~3;
-        if ((outObject->modelPoseCapacity & 0x3FFFFFFF) < paddedTotal)
+        if ((outObject->capacityModel & 0x3FFFFFFF) < paddedTotal)
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->modelPose, paddedTotal, 0x30);
-        if ((outObject->localPoseCapacity & 0x3FFFFFFF) < paddedTotal)
+        if ((outObject->capacityLocal & 0x3FFFFFFF) < paddedTotal)
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->localPose, paddedTotal, 0x30);
-        if ((outObject->boneFlagsCapacity & 0x3FFFFFFF) < paddedTotal)
+        if ((outObject->capacityFlags & 0x3FFFFFFF) < paddedTotal)
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->boneFlags, paddedTotal, 4);
 
-        int rawAllocated = outObject->modelPoseCapacity & 0x3FFFFFFF;
+        int rawAllocated = outObject->capacityModel & 0x3FFFFFFF;
         if (rawAllocated < frameTotal) {
             int twiceRaw = 2 * rawAllocated;
             int targetRaw = frameTotal < twiceRaw ? twiceRaw : frameTotal;
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->modelPose, targetRaw, 0x30);
         }
-        outObject->unk20 = frameTotal;
+        outObject->numModel = frameTotal;
 
-        int allocatedAlt = outObject->localPoseCapacity & 0x3FFFFFFF;
+        int allocatedAlt = outObject->capacityLocal & 0x3FFFFFFF;
         if (allocatedAlt < frameTotal) {
             int twiceAlt = 2 * allocatedAlt;
             int targetAlt = frameTotal < twiceAlt ? twiceAlt : frameTotal;
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->localPose, targetAlt, 0x30);
         }
-        outObject->unk10 = frameTotal;
+        outObject->numLocal = frameTotal;
 
-        int allocatedAux = outObject->boneFlagsCapacity & 0x3FFFFFFF;
+        int allocatedAux = outObject->capacityFlags & 0x3FFFFFFF;
         if (allocatedAux < frameTotal) {
             int twiceAux = 2 * allocatedAux;
             int targetAux = frameTotal < twiceAux ? twiceAux : frameTotal;
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->boneFlags, targetAux, 4);
         }
-        outObject->unk30 = frameTotal;
+        outObject->numFlags = frameTotal;
 
         int unk00 = *(int*)((char*)outObject->skeleton + 0x60);
         int paddedExtent = (unk00 + 3) & ~3;
-        int unk4C = outObject->floatSlotCapacity;
+        int unk4C = outObject->floatSlotValues.capacityAndFlags;
         if ((unk4C & 0x3FFFFFFF) < paddedExtent) {
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->floatSlotValues, paddedExtent, 4);
-            unk4C = outObject->floatSlotCapacity;
+            unk4C = outObject->floatSlotValues.capacityAndFlags;
         }
         int extentNow = unk4C & 0x3FFFFFFF;
         if (extentNow < unk00) {
             int targetExtent = unk00 < 2 * extentNow ? 2 * extentNow : unk00;
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&outObject->floatSlotValues, targetExtent, 4);
         }
-        int cur48 = outObject->floatSlotCount;
+        int cur48 = outObject->floatSlotValues.size;
         int extentGap = unk00 - cur48;
-        unsigned* cursor = (unsigned*)((char*)outObject->floatSlotValues + 4LL * cur48);
+        unsigned* cursor = (unsigned*)((char*)outObject->floatSlotValues.items + 4LL * cur48);
         if (extentGap > 0) {
             for (s64 i = extentGap; i; --i)
                 *cursor++ = 0;
         }
-        outObject->floatSlotCount = unk00;
+        outObject->floatSlotValues.size = unk00;
     }
 
-    *(char**)&ragdollController->animationPose = (char*)outObject;
+    ragdollController->animationPose = outObject;
     hkaPose_setToReferencePose(outObject);
 
-    int boneTotal = *(int*)(((Struct_141073a30_unk358*)ragdollController->shareData)->skeleton + 0x30);
-    int boneAllocNow = (int)ragdollController->boneTransformCapacity & 0x3FFFFFFF;
+    int boneTotal = *(int*)(((char*)ragdollController->shareData->skeleton) + 0x30);
+    int boneAllocNow = ragdollController->boneTransforms.capacityAndFlags & 0x3FFFFFFF;
     if (boneAllocNow < boneTotal) {
         int boneTwice = 2 * boneAllocNow;
         int boneTarget = boneTotal < boneTwice ? boneTwice : boneTotal;
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&ragdollController->boneTransforms, boneTarget, 0x30);
     }
-    ragdollController->boneTransformCount = boneTotal;
+    ragdollController->boneTransforms.size = boneTotal;
 
     bhkRagdollController_ClearAndFreeEntries((char*)&loc);
 

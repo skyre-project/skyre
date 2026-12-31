@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1412ed610_v2) == 0x18, "Struct_1412ed610_v2 layout")
 extern "C" void bnet_SharedState_Lock_ed660(char* a, void** out);  // 1412ed660
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
-extern "C" void sub_1412ed610(Struct_1412ed610_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_1412ed610(Struct_1412ed610_a1* self /* src: GUESS (medium) */) noexcept {
     void* out[2];
     try {
         bnet_SharedState_Lock_ed660((char*)&self->link, out);

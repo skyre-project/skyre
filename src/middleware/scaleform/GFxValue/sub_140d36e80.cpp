@@ -12,12 +12,12 @@ extern "C" long long sub_140d36e80(GFxCharacterHandle* self, GASStringContext* s
     Struct_140d30470* emptyNode = (Struct_140d30470*)*(char**)&stringContext->pContext->Builtins;
     ++emptyNode->refCount;
     Struct_140d30470* name = (Struct_140d30470*)self->Name;
-    if ((name->refCount)-- == 1)
+    if (--name->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)name);
     self->Name = emptyNode;
     ++emptyNode->refCount;
     Struct_140d30470* namePath = (Struct_140d30470*)self->NamePath;
-    if ((namePath->refCount)-- == 1)
+    if (--namePath->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)namePath);
     self->NamePath = emptyNode;
     return result;

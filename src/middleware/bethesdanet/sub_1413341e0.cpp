@@ -3,10 +3,9 @@
 #include "bnet_fixed_string.h"
 
 using String = bnet::FixedString<64>;
-extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
-extern "C" void FixedString_Append_70a00(String* self, const char* text, size_t length);  // 141270a00: Append
+extern "C" size_t bnet_StringLength(const char* text) throw(...);  // 14128eb90: strlen
+extern "C" void FixedString_Append_70a00(String* self, const char* text, size_t length) throw(...);  // 141270a00: Append
 
-extern "C" String* sub_1413341e0(String* self, const char* const* text) {
-    bnet::ConstructFromText(self, *text, bnet_StringLength, FixedString_Append_70a00);
-    return self;
+extern "C" String* sub_1413341e0(String* self, const char* const* text) throw(...) {
+    return new (self) String(*text, bnet_StringLength, FixedString_Append_70a00);
 }

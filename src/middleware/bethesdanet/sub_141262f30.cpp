@@ -3,12 +3,10 @@
 #include "bnet_fixed_string.h"
 
 using String = bnet::FixedString<64>;
-extern "C" void FixedString_Assign_OrWarn_70450(String* self, const char* text);  // 141270450: Append
+extern "C" void FixedString_Assign_OrWarn_70450(String* self, const char* text) throw(...);  // 141270450: Append
 
-extern "C" String* sub_141262f30(String* self, const char* const* text) {
-    const char* source = *text;
-    bnet::SetEmpty((bnet::Vector<char>*)self);
-    bnet::ClearString(self);
-    FixedString_Assign_OrWarn_70450(self, source);
-    return self;
-}
+struct Text : String {
+    explicit __forceinline Text(const char* text) { FixedString_Assign_OrWarn_70450(this, text); }
+};
+
+extern "C" String* sub_141262f30(String* self, const char* const* text) throw(...) { return new (self) Text(*text); }

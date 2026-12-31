@@ -42,11 +42,11 @@ struct GFxMovieDataDef__LoadTaskData {
     GMemoryHeap* pHeap;                       // 38
     GMemoryHeap* pImageHeap;                  // 40
     uint64_t FileURL;                         // 48
-    unsigned char Header[0x4];                        // 50
+    int32_t Header_FileLength;                // 50  // src: SCALEFORM_SDK
     int32_t Header_Version;                   // 54  // src: SCALEFORM_SDK +0x54 (old: unk54)
     uint64_t Header_FrameRect_Left;           // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     uint64_t Header_FrameRect_Right;          // 60  // src: SCALEFORM_SDK +0x60 (old: unk60)
-    uint32_t Header_FPS;                      // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
+    float Header_FPS;                         // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
     int32_t Header_FrameCount;                // 6C  // src: SCALEFORM_SDK +0x6C (old: unk6C)
     int32_t Header_SWFFlags;                  // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
     unsigned char _pad_74[0x4];
@@ -75,11 +75,11 @@ struct GFxMovieDataDef__LoadTaskData {
     GFxLoadUpdateSync* pFrameUpdate;          // E8
     unsigned char BindData[0x8];                      // F0
     uint64_t BindData_pFrameDataLast;         // F8  // src: SCALEFORM_SDK +0xF8 (old: unkF8)
-    uint64_t BindData_pImports;               // 100  // src: SCALEFORM_SDK +0x100 (old: unk100)
+    volatile uint64_t BindData_pImports;               // 100  // src: SCALEFORM_SDK +0x100 (old: unk100)
     uint64_t BindData_pImportsLast;           // 108  // src: SCALEFORM_SDK +0x108 (old: unk108)
-    uint64_t BindData_pFonts;                 // 110  // src: SCALEFORM_SDK +0x110 (old: unk110)
+    volatile uint64_t BindData_pFonts;                 // 110  // src: SCALEFORM_SDK +0x110 (old: unk110)
     uint64_t BindData_pFontsLast;             // 118  // src: SCALEFORM_SDK +0x118 (old: unk118)
-    uint64_t BindData_pResourceNodes;         // 120  // src: SCALEFORM_SDK +0x120 (old: unk120)
+    volatile uint64_t BindData_pResourceNodes;         // 120  // src: SCALEFORM_SDK +0x120 (old: unk120)
     uint64_t BindData_pResourceNodesLast;     // 128  // src: SCALEFORM_SDK +0x128 (old: unk128)
     uint32_t ResIndexCounter;                 // 130
     unsigned char _pad_134[0x4];
@@ -114,7 +114,7 @@ static_assert(offsetof(GFxMovieDataDef__LoadTaskData, pPathAllocator) == 0x30, "
 static_assert(offsetof(GFxMovieDataDef__LoadTaskData, pHeap) == 0x38, "GFxMovieDataDef__LoadTaskData layout");
 static_assert(offsetof(GFxMovieDataDef__LoadTaskData, pImageHeap) == 0x40, "GFxMovieDataDef__LoadTaskData layout");
 static_assert(offsetof(GFxMovieDataDef__LoadTaskData, FileURL) == 0x48, "GFxMovieDataDef__LoadTaskData layout");
-static_assert(offsetof(GFxMovieDataDef__LoadTaskData, Header) == 0x50, "GFxMovieDataDef__LoadTaskData layout");
+static_assert(offsetof(GFxMovieDataDef__LoadTaskData, Header_FileLength) == 0x50, "GFxMovieDataDef__LoadTaskData layout");
 static_assert(offsetof(GFxMovieDataDef__LoadTaskData, Header_Version) == 0x54, "GFxMovieDataDef__LoadTaskData layout");
 static_assert(offsetof(GFxMovieDataDef__LoadTaskData, Header_FrameRect_Left) == 0x58, "GFxMovieDataDef__LoadTaskData layout");
 static_assert(offsetof(GFxMovieDataDef__LoadTaskData, Header_FrameRect_Right) == 0x60, "GFxMovieDataDef__LoadTaskData layout");

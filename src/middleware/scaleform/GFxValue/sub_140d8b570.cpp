@@ -2,7 +2,7 @@
 // sub_140d8b570: checks this->+0x10 vtbl()==4, then gathers up to 3 args and calls sub_140e51400.
 #include "types/GASFnCall.h"
 #include "types/GFxTextEditorKit.h"
-#include "types/Struct_140e51400.h"
+#include "types/GFxTextDocView.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -44,10 +44,10 @@ extern "C" void sub_140d8b570(GASFnCall* self) {
         char* q = p ? (char*)&p->documentView : (char*)0x118;
         GFxTextEditorKit* d = (GFxTextEditorKit*)((Struct_140d8b570_140d8b570*)(*(char**)q))->editorKit;
         if (d) {
-            Struct_140e51400* info = *(Struct_140e51400**)&d->pDocView;
-            unsigned long long anchorIndex = info->unk38;
+            GFxTextDocView* info = d->pDocView;
+            unsigned long long anchorIndex = info->BeginSelection;
             bool copyFlag = ((d->Flags) >> 2) & 1;
-            unsigned long long endIndex = info->unk40;
+            unsigned long long endIndex = info->EndSelection;
             unsigned startIndex = endIndex;
             if (anchorIndex < endIndex) startIndex = anchorIndex;
             if (anchorIndex > endIndex) endIndex = anchorIndex;

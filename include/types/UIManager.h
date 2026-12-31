@@ -10,7 +10,7 @@ struct UIManager {
     SKD_METHOD long long Construct_141169070();         // sub_141169070
     static __declspec(noinline) long long Refresh();    // sub_1415f02b0
 
-    // members: the first method builds a UI (types/UI.h) in this place; its class file has the record with all of them
+    // the first method is the constructor of UI (types/UI.h); Refresh belongs to the UI_Manager of the creations menu
     unsigned char _pad_0[0x1C8];
 };
 static_assert(sizeof(UIManager) == 0x1C8, "UIManager layout");

@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbSymbolLinker.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbCharacter.h"
 #include "types/hkbStateMachine.h"
@@ -44,20 +45,10 @@ struct StateData {  // BSIStateManagerModifier::BSiStateData
 };
 static_assert(sizeof(StateData) == 0x10, "BSIStateManagerModifier::BSiStateData layout");
 
-struct SymbolLinker;  // numbers of variables, events or properties by their names
-struct AttributeLinker {  // src: GUESS (confidence: medium) (a list and a map from names)
-    void* names;                        // 00
-    int nameCount;                      // 08
-    unsigned capacityAndFlags;          // 0C
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* map[3];                       // 20  hkCachedHashMap
-
+struct AttributeLinker : hkbSymbolLinker {  // lives only while the graphs are linked
     AttributeLinker();
     ~AttributeLinker();
 };
-static_assert(offsetof(AttributeLinker, map) == 0x20 && sizeof(AttributeLinker) == 0x38, "layout");
 struct NodeIterator {  // src: GUESS (confidence: medium) (walks over all nodes below the one that it starts with)
     char unk00[0x40];                   // 00
     void* buckets;                      // 40
@@ -82,13 +73,13 @@ struct InspectionFunctor {  // BShkbUtils::GraphInspectionFunctor
 extern "C" char DAT_1420bce08[];  // the allocator for Havok's containers
 extern "C" char vtbl_141a08f20[];  // CompileExpressionFunctor
 extern "C" void hkCachedHashMap_ctor_b5560(void* map);  // 140ab5560: constructor of hkCachedHashMap
-extern "C" void hkLocalNamedMap_dtor(AttributeLinker* linker);  // 140adb640: destructor
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorAttributes(hkbBehaviorGraph* graph, AttributeLinker* attributes);  // 140b2b080: linkBehaviorAttributes
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorVariables(hkbBehaviorGraph* graph, SymbolLinker* variables);  // 140b2b0e0: linkBehaviorVariables
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* graph, SymbolLinker* events);  // 140b2b140: linkBehaviorEvents
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* graph, SymbolLinker* characterProperties);  // 140b2b360: linkBehaviorCharacterProperties
-extern "C" void hkbBehaviorLinkingUtils_linkSubBehavior(hkbBehaviorGraph* graph, hkbBehaviorGraph* subBehavior, AttributeLinker* attributes, SymbolLinker* variables,
-                                                        SymbolLinker* events, SymbolLinker* characterProperties);  // linkSubBehavior
+extern "C" void hkbSymbolLinker_dtor(hkbSymbolLinker* linker);  // 140adb640: destructor
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorAttributes(hkbBehaviorGraph* graph, hkbSymbolLinker* attributes);  // 140b2b080: linkBehaviorAttributes
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorVariables(hkbBehaviorGraph* graph, hkbSymbolLinker* variables);  // 140b2b0e0: linkBehaviorVariables
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* graph, hkbSymbolLinker* events);  // 140b2b140: linkBehaviorEvents
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* graph, hkbSymbolLinker* characterProperties);  // 140b2b360: linkBehaviorCharacterProperties
+extern "C" void hkbBehaviorLinkingUtils_linkSubBehavior(hkbBehaviorGraph* graph, hkbBehaviorGraph* subBehavior, hkbSymbolLinker* attributes, hkbSymbolLinker* variables,
+                                                        hkbSymbolLinker* events, hkbSymbolLinker* characterProperties);  // linkSubBehavior
 extern "C" void hkbBehaviorGraph_initializeGlobalTransitionData(hkbBehaviorGraph* graph);  // 140ace720: makes the data of global transitions
 extern "C" void GraphTraverser_ctor(NodeIterator* self, int, hkbNode* root);  // 140be07d0
 extern "C" hkbNode* GraphTraverser_Next(NodeIterator* self);  // 140be0960: the next node, null at the end
@@ -102,11 +93,15 @@ extern "C" void hkMapBase_insert_a6a60(void* map, void* allocator, unsigned long
 extern "C" void BShkbUtils_TagIStates(hkbCharacter* character);  // 140c44c50: sets the tags of iState
 extern "C" bool BShkbUtils_GraphTraverser_Traverse(const InspectionOptions* options, hkbCharacter* character, InspectionFunctor* functor);  // 140c43270
 
-AttributeLinker::AttributeLinker()
-    : names(nullptr), nameCount(0), capacityAndFlags(0x80000000), unk10(nullptr), unk18(0) {
-    hkCachedHashMap_ctor_b5560(map);
+AttributeLinker::AttributeLinker() {
+    idToNameMap.data = nullptr;
+    idToNameMap.size = 0;
+    idToNameMap.capacityAndFlags = 0x80000000;
+    localMemory = nullptr;
+    localCapacity = 0;
+    hkCachedHashMap_ctor_b5560(&nameToIdMap);
 }
-AttributeLinker::~AttributeLinker() { hkLocalNamedMap_dtor(this); }
+AttributeLinker::~AttributeLinker() { hkbSymbolLinker_dtor(this); }
 NodeIterator::NodeIterator(hkbNode* root) { GraphTraverser_ctor(this, 0, root); }
 NodeIterator::~NodeIterator() {
     MemoryManager_AutoScrapBuffer_dtor(&buckets);
@@ -136,8 +131,8 @@ static __forceinline bool BeginLinking(BehaviorFile* const* handle) {
     return true;
 }
 
-static __forceinline void LinkGraphs(const GraphList* list, AttributeLinker* attributes, SymbolLinker* events, SymbolLinker* variables,
-                                     SymbolLinker* characterProperties) {
+static __forceinline void LinkGraphs(const GraphList* list, hkbSymbolLinker* attributes, hkbSymbolLinker* events, hkbSymbolLinker* variables,
+                                     hkbSymbolLinker* characterProperties) {
     if (list->count == 0)
         return;
     hkbBehaviorGraph* graph = list->graphs[0];
@@ -196,7 +191,7 @@ static __forceinline void CompileExpressions(hkbCharacter* character) {
 }
 
 extern "C" bool sub_140be5130(BehaviorFile* const* handle, hkbBehaviorGraph* graph, const GraphList* list, hkbCharacter* character,
-                              SymbolLinker* events, SymbolLinker* variables, SymbolLinker* characterProperties) {
+                              hkbSymbolLinker* events, hkbSymbolLinker* variables, hkbSymbolLinker* characterProperties) {
     if (!(*handle)->IsLoaded() || !BeginLinking(handle))
         return true;
 

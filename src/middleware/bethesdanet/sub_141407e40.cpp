@@ -58,8 +58,7 @@ extern "C" void bnet_FixedString_Append_00740(bnet::FixedString<4096>* self, con
 template <class T>
 static __forceinline void WriteValue(JsonWriter* self, ValueText* (*write)(ValueText* result, T value), T value) {
     struct Buffer : ValueText {
-        __forceinline ~Buffer() { bnet::FreeText(this); }
-    } buffer;
+        } buffer;
     const char* text = write(&buffer, value)->Get();
     bnet::ClearString(&self->text);
     bnet_FixedString_Append_00740(&self->text, text);

@@ -29,7 +29,7 @@ struct ContentData {
     BSString unk18;  // 18
 };
 static_assert(sizeof(ContentData) == 0x28, "content data layout");
-extern "C" ContentData* BSPlatform_ContentId_ContentId_Copy(ContentData* self, const ContentData* other);  // 140584b00: copy constructor
+extern "C" ContentData* BSPlatform_ContentId_ContentId_Copy(ContentData* self, const ContentData* other) throw(...);  // 140584b00: copy constructor
 extern "C" void BSPlatform_ContentId_dtor(ContentData* self);  // 14125ad10: destructor
 
 constexpr unsigned long long kNoOperation = ~0ull;

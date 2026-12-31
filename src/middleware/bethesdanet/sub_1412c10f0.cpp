@@ -23,7 +23,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_1412c10f0(void* self) {
+extern "C" void sub_1412c10f0(void* self) noexcept {
     Struct_1412c10f0_a1* contentQuery = (Struct_1412c10f0_a1*)self;
     try {
         FreeBlockAndNull((void**)&contentQuery->unk90);

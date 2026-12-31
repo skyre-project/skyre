@@ -43,7 +43,7 @@ extern "C" long long sub_140d1c880(long long* tableRef /* src: GUESS (high) */) 
             char* b = (char*)*tableRef;
             if (((Struct_140d1c880_b*)((char*)b + off))->nextIndex != -2) {
                 Struct_140d1c880_rc* rc = (Struct_140d1c880_rc*)((Struct_140d1c880_b*)((char*)b + off))->name;
-                if ((rc->refCount)-- == 1)
+                if (--rc->refCount == 0)
                     GASStringNode_ReleaseNode((Obj*)rc);
                 ((Struct_140d1c880_b*)((char*)b + off))->nextIndex = -2;
             }

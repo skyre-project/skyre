@@ -15,7 +15,7 @@ struct ClearOnExit {
 }
 
 // sub_1413d8a10: if (self[1]) self[1](*self); then *self = 0
-extern "C" void sub_1413d8a10(void** self /* src: GUESS (medium) */) {
+extern "C" void sub_1413d8a10(void** self /* src: GUESS (medium) */) noexcept {
     ClearOnExit g;
     g.p = self;
     void (*fn)(void*) = (void (*)(void*))self[1];

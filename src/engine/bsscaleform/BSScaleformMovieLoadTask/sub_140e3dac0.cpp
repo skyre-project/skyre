@@ -80,7 +80,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         int* oldKey = (int*)obj->paragraphFormat;  // src: GUESS (medium)
         u64 newKey = keyRes;  // src: GUESS (medium)
         if (oldKey) {
-            if ((*oldKey)-- == 1) {
+            if (--*oldKey == 0) {
                 GFxTextParagraphFormat_FreeTabStops(oldKey);
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldKey);
             }
@@ -91,7 +91,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         Struct_140d403b0* oldRef = (Struct_140d403b0*)obj->ref;  // src: GUESS (medium)
         u64 newRef = relRes;  // src: GUESS (medium)
         if (oldRef) {
-            if ((oldRef->refCount)-- == 1) {
+            if (--oldRef->refCount == 0) {
                 GFxTextFormat_dtor(oldRef);
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldRef);
             }

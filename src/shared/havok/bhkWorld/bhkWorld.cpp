@@ -347,7 +347,7 @@ struct World {
         *(unsigned long long*)&self->pendingActionCount = 0;
         *(unsigned long long*)&self->pendingRemoveEntityCount = 0;
         *(unsigned short*)&self->added = 0;
-        self->unkC702 = 0;
+        self->toiPenetrationOverridden = 0;
         TagScope_141048b60 tag(0x30);
         ++bhkWorld_iCount;
         memset(self->pendingAddEntities, 0, 0x5dc0);

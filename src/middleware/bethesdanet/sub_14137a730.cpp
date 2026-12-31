@@ -52,7 +52,7 @@ extern "C" void std_vector_dtor_0a340(void* item);  // 14130a340: destructor
 extern "C" void CRT_EHVectorDestructorIterator(void* array, size_t size, size_t count, void (*destroy)(void* item));  // 1415a7e5c: destroys an array
 extern "C" void bnet_TaskList_dtor(BaseFileDownloader* self);  // 1413825b0: destructor of the base class
 
-extern "C" void sub_14137a730(BaseFileDownloader* self) {
+extern "C" void sub_14137a730(BaseFileDownloader* self) noexcept {
     self->vtbl = DAT_141afc010;
     self->vtbl018 = DAT_141afc088;
     self->link.vtbl = DAT_141afc098;

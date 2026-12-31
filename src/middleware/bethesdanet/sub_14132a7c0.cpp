@@ -3,20 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_service.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14132a7c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14132a7c0_ctx {
-    unsigned char _pad_0[0xD9D0];
-    char* sessId;  // D9D0  src: GUESS (low)
-    unsigned char _pad_D9D8[0x8];
-    char* capacityEnd;  // D9E0  src: GUESS (medium)
-    unsigned char _pad_D9E8[0x8];
-    unsigned char inlineBuffer[0x8];  // D9F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132a7c0_ctx) == 0xD9F8, "Struct_14132a7c0_ctx layout");
-}
 
 namespace {
 struct Buf;
@@ -35,7 +23,7 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
 extern "C" long long bnet_Telemetry_GetPlatformId(void);  // 1412f6200
-extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" char* sub_1412fc9e0(char* a);
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
@@ -53,9 +41,6 @@ extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int num
 extern "C" void* bnet_FailOperation_27fe0(void* self, void* a2);  // 141327fe0
 extern "C" void* sub_14132ac30(void* result, unsigned long long account, void* parameter, void* resolver);
 extern "C" long long _Xtime_get_ticks(void);
-
-extern "C" long long DAT_143356368;
-extern "C" void (*DAT_143356370)(void*);
 
 extern "C" char str_141aed6c8[];  // "platform_id"
 extern "C" char str_141aed5d8[];  // "session_id"
@@ -181,11 +166,7 @@ extern "C" void* sub_14132a7c0(void* out /* src: GUESS (medium) */, unsigned lon
     int platId = bnet_Telemetry_GetPlatformId();
     bnet_Telemetry_WideToJsonText(&jb, str_platformId, platId);
 
-    Struct_14132a7c0_ctx* ctx = (Struct_14132a7c0_ctx*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
-    const char* sessId = ctx->sessId;
-    if ((const char*)ctx->capacityEnd == sessId) {
-        sessId = (const char*)&ctx->inlineBuffer;
-    }
+    const char* sessId = bnet::ServiceOf(bnet_GetGlobalContext())->sessionId.Get();
 
     JsonWriter_BeginMember((char*)&jb);
     JsonWriter_WriteKey(&jb, str_sessionId);

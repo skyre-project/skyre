@@ -35,8 +35,8 @@ struct GameText : BSString {
     }
 };
 
-struct Entry {  // MarketplaceContentEntry, the same object as MarketplaceItem of marketplace_category.h
-    Text name;                          // 00  src: GUESS (medium) (gets the title of the creation)
+struct Entry {  // MarketplaceContentEntry with the assignment of its texts
+    Text title;                         // 00  src: GUESS (medium) (gets the title of the creation)
     Text description;                   // 20  src: GUESS (medium) (gets its description)
     Text authorName;                    // 40  src: GUESS (medium) (gets the name of its author)
     Text unk60;                         // 60
@@ -117,7 +117,7 @@ __forceinline void CopyTexts(BSTArray<BSString>* self, const BSTArray<BSString>*
 extern "C" void AddUniqueStringToVector(Entry* self, const char* tag);  // 1415bd630
 
 extern "C" Entry* sub_1415bd0a0(Entry* self /* src: GUESS (high) */, const Entry* other /* src: GUESS (high) */) {
-    self->name = other->name;
+    self->title = other->title;
     self->description = other->description;
     self->authorName = other->authorName;
     self->unk60 = other->unk60;

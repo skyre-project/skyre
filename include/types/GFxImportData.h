@@ -14,7 +14,7 @@ struct GFxImportData {
     unsigned char SourceUrl[0x8];                     // 18
     uint32_t Frame;                           // 20
     uint32_t ImportIndex;                     // 24
-    unsigned char pNext[0x8];                         // 28
+    GFxImportData* pNext;                     // 28
 };
 
 static_assert(sizeof(GFxImportData) == 0x30, "GFxImportData layout");

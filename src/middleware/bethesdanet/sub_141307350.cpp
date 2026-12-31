@@ -8,9 +8,7 @@ extern "C" void std_Destroy_range_02db0(OwnedPointer* first, OwnedPointer* last,
 
 extern "C" OwnedPointer* sub_141307350(void* allocator, OwnedPointer* first, OwnedPointer* last, OwnedPointer* to) {
     for (; first != last; ++first, ++to) {
-        *to = *first;
-        first->object = nullptr;
-        first->deleter = nullptr;
+        first->MoveTo(to);
     }
     std_Destroy_range_02db0(to, to, allocator);
     return to;

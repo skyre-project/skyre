@@ -7,7 +7,7 @@ struct Clr {
     ~Clr() { *p = 0; }
 };
 }
-extern "C" void* sub_1412dcb00(void** self /* src: GUESS (medium) */) {
+extern "C" void* sub_1412dcb00(void** self /* src: GUESS (medium) */) noexcept {
     Clr g{self};
     void* r = self[1];
     if (r) {

@@ -1,9 +1,11 @@
 // name: hkpWorld::hkpWorld  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.360, 12 matched callees agree; declared hkpWorld::hkpWorld(hkpWorldCinfo const &,unsigned int))
 // sub_140b531c0: hkpWorld::hkpWorld(const hkpWorldCinfo&, unsigned int)
+#include "types/hkpRigidBodyCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkError.h"
 #include "types/hkpCollisionFilter.h"
 #include "types/Struct_140b531c0.h"
+#include "types/CollisionQualitySetup.h"
 #include "types/hkpCollisionDispatcher.h"
 #include "types/hkpBroadPhaseBorder.h"
 #include "types/hkpBroadPhase.h"
@@ -43,39 +45,6 @@ static_assert(sizeof(Struct_140b531c0_p48) == 0x30, "Struct_140b531c0_p48 layout
 }
 
 namespace {
-// Struct_140b531c0_bodyCinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b531c0_bodyCinfo {
-    unsigned char _pad_0[0xA0];
-    unsigned int mass;  // A0  src: GUESS (low)
-    unsigned char _pad_A4[0x28];
-    unsigned char motionType;  // CC  src: GUESS (low)
-    unsigned char _pad_CD[0x3];
-};
-static_assert(sizeof(Struct_140b531c0_bodyCinfo) == 0xD0, "Struct_140b531c0_bodyCinfo layout");
-}
-
-namespace {
-// What hkpWorld_InitCollisionInputFromCinfo gets of the settings (the same record as in sub_140b35320.cpp).
-struct CollisionQualitySetup {
-    float gravityLength;                               // 00  src: GUESS (high) (the length of the gravity vector goes here)
-    float collisionTolerance;                          // 04  src: HAVOK_SDK (hkpWorldCinfo::collisionTolerance)
-    float expectedMinPsiDeltaTime;                     // 08  src: HAVOK_SDK (hkpWorldCinfo::expectedMinPsiDeltaTime)
-    float expectedMaxLinearVelocity;                   // 0C  src: HAVOK_SDK (hkpWorldCinfo::expectedMaxLinearVelocity)
-    float numToisTillAllowedPenetrationSimplifiedToi;  // 10  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationSimplifiedToi)
-    float numToisTillAllowedPenetrationToi;            // 14  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToi)
-    float numToisTillAllowedPenetrationToiHigher;      // 18  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToiHigher)
-    float numToisTillAllowedPenetrationToiForced;      // 1C  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToiForced)
-    uint16_t priorityPsi;                              // 20  src: GUESS (high) (becomes the constraintPriority of that quality)
-    uint16_t priorityToi;                              // 22  src: GUESS (high) (becomes the constraintPriority of the two TOI qualities)
-    uint16_t priorityToiHigher;                        // 24  src: GUESS (high) (becomes the constraintPriority of that quality)
-    uint16_t priorityToiForced;                        // 26  src: GUESS (high) (becomes the constraintPriority of that quality)
-    bool enableContinuous;                             // 28  src: GUESS (medium) (set for the simulation types from 2 on; switches the TOI qualities on)
-    bool rejectManyContactPoints;                      // 29  src: GUESS (low) (set when hkpWorldCinfo::contactPointGeneration is 2)
-    bool rejectDubiousContactPoints;                   // 2A  src: GUESS (low) (set when hkpWorldCinfo::contactPointGeneration is 1 or 2)
-    bool enableToiWeldRejection;                       // 2B  src: HAVOK_SDK (hkpWorldCinfo::enableToiWeldRejection)
-};
-static_assert(sizeof(CollisionQualitySetup) == 0x2C, "CollisionQualitySetup layout");
-
 // No speed is too high to sleep: the greatest number Havok uses.
 constexpr float kNoLimit = 2.1267625e37f;
 
@@ -109,7 +78,7 @@ extern "C" void* GetGlobal_3cbd0();  // 140b3cbd0
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
 extern "C" void hkpWorldExtension_requireExtension_hkpCollisionCallbackUtil(void* owner);  // 140b5c5c0
 extern "C" void hkWorld_setupContactMgrFactories(void* a, void* tbl);  // 140b5d480
-extern "C" void hkpRigidBodyCinfo_ctor(void* cinfo);  // 140b69bd0
+extern "C" hkpRigidBodyCinfo* hkpRigidBodyCinfo_ctor(hkpRigidBodyCinfo* self);  // 140b69bd0
 extern "C" char* hkpEntityEntityBroadPhaseListener_ctor(char* a, char* b);  // 140b7b450
 extern "C" hkpSimulationIsland* hkpSimulationIsland_ctor(hkpSimulationIsland* a, char* b);  // 140b7ba70
 extern "C" char* hkpBroadPhaseBorder_ctor(hkpBroadPhaseBorder* a, char* b, int c, unsigned int d);  // 140b7c550
@@ -659,13 +628,13 @@ extern "C" char* sub_140b531c0(hkpWorld* world /* src: HAVOK_SDK */, const Cinfo
         v135->storageIndex = 0;
     }
 
-    alignas(16) char bodyCinfo[0xe0];
-    hkpRigidBodyCinfo_ctor(bodyCinfo);
-    *(uint8_t*)&((Struct_140b531c0_bodyCinfo*)bodyCinfo)->motionType = 5;
-    *(uint32_t*)&((Struct_140b531c0_bodyCinfo*)bodyCinfo)->mass = 0;
+    hkpRigidBodyCinfo bodyCinfo;
+    hkpRigidBodyCinfo_ctor(&bodyCinfo);
+    bodyCinfo.motionType = 5;
+    bodyCinfo.mass = 0.0f;
     hkpRigidBody* p2d0 = (hkpRigidBody*)hkThreadAlloc(0x2d0);
     p2d0->memSizeAndFlags = 0x2d0;
-    char* v138 = p2d0->ctor(bodyCinfo);
+    char* v138 = p2d0->ctor((char*)&bodyCinfo);
     *(char**)&self_->fixedRigidBody = v138;
     self_->addEntity((long long*)v138, 1);
     hkReferencedObject_RemoveReference((RefObj*)self_->fixedRigidBody);

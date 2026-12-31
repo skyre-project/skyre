@@ -2,6 +2,7 @@
 // sub_1410e8580: splits mesh triangles across two outputs (and optional 0x20-byte child nodes) using sub_1410ea4c0/sub_1410eabf0/sub_1410eae30
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkpCompressedMeshShapeBuilder.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -39,8 +40,8 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
-extern "C" int hkpCompressedMeshShapeBuilder_getSideOfTriangle(void* self, __m128* v0, __m128* v1, __m128* v2, float tol, int axis);  // 1410ea4c0
-extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(void* self, void* vertexA, __int64 vertexB, __int64 vertexC, int material, char* map);  // 1410eabf0
+extern "C" int hkpCompressedMeshShapeBuilder_getSideOfTriangle(hkpCompressedMeshShapeBuilder* self, __m128* v0, __m128* v1, __m128* v2, float tol, int axis);  // 1410ea4c0
+extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(hkpCompressedMeshShapeBuilder* self, void* vertexA, __int64 vertexB, __int64 vertexC, int material, char* map);  // 1410eabf0
 extern "C" __m128* hkpCompressedMeshShapeBuilder_addTriangleWithMap(int indexA, int indexB, int indexC, int triangleMaterial, __m128* vertexA, __m128* vertexB, __m128* vertexC, ArrData* a8, int** vertexMap);  // 1410eae30
 
 namespace {
@@ -66,10 +67,9 @@ struct MeshInput {
 
 }  // namespace
 
-struct Opaque_1410e8580_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410e8580(
-    Opaque_1410e8580_a1* builder /* src: GUESS (low) */,
+    hkpCompressedMeshShapeBuilder* self,
     MeshInput* meshIn /* src: GUESS (low) */,
     ArrData* posArr /* src: GUESS (low) */,
     ArrData* negArr /* src: GUESS (low) */,
@@ -157,13 +157,13 @@ extern "C" void sub_1410e8580(
             __m128* vertexB = verts + i1;
             __m128* vertexC = verts + i2;
 
-            int side = hkpCompressedMeshShapeBuilder_getSideOfTriangle(builder, vertexA, vertexB, vertexC, place, axis);
+            int side = hkpCompressedMeshShapeBuilder_getSideOfTriangle(self, vertexA, vertexB, vertexC, place, axis);
             if (side == -1) {
                 char* extra = nullptr;
                 if (splitNode) {
                     extra = (char*)(splitNode->arr.data)[(intptr_t)triIdx].unk00;
                 }
-                hkpCompressedMeshShapeBuilder_addLeftOverTriangle(builder, vertexA, (__int64)vertexB, (__int64)vertexC, i3, extra);
+                hkpCompressedMeshShapeBuilder_addLeftOverTriangle(self, vertexA, (__int64)vertexB, (__int64)vertexC, i3, extra);
             } else if (side == 1) {
                 hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, vertexA, vertexB, vertexC, posArr, (int**)&map0);
                 if (node0) {

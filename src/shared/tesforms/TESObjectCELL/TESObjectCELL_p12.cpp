@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
+#include "types/DECAL_CREATION_DATA.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
 #include "types/BGSLightingTemplate.h"
@@ -185,14 +186,6 @@ extern "C" int TESObjectCELL_CheckRefWants3D(void* visitor, void* reference);  /
 extern "C" long long sub_1402cfbb0(void* references, void* visitor);
 static __forceinline bool AttachesFirst(const TESObjectCELL* cell) {
     return (cell->cellFlags & kInterior) || !cell->worldSpace || (cell->worldSpace->flags & kUnkFlag40);
-}
-namespace {
-// Struct_1402c3980_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402c3980_src {
-    unsigned char _pad_0[0x80];
-    void* parentCell;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c3980_src) == 0x88, "Struct_1402c3980_src layout");
 }
 typedef uint64_t u64;
 extern "C" char* DAT_1421a3df8;
@@ -1453,13 +1446,13 @@ void TESObjectCELL::QueueReferences(bool unk) {
 }
 
 // sub_1402c3980  name: TESObjectCELL::AddDecal  // src: FO4_PDB (order: between 1402c2e60 and 1402c42d0; same size, bytes alike, no other candidate close; FO4 size 32, here 32)
-// Sets owner pointer at src+0x80 if null and forwards to sub_1401fef30 on DAT_1421a3df8.
+// Has the decal manager make the decal; without a cell of its own it belongs to this one.
 void TESObjectCELL::AddDecal(void* src__p, bool force) {
     SKD_FN(1402c3980);
-    Struct_1402c3980_src* src = (Struct_1402c3980_src*)src__p;
-    if (src->parentCell == nullptr)
-        src->parentCell = this;
-    BGSDecalManager_AddDecal(BGSDecalManager_pInstance, src, force, 0);
+    DECAL_CREATION_DATA* data = (DECAL_CREATION_DATA*)src__p;
+    if (data->parentCell == nullptr)
+        data->parentCell = this;
+    BGSDecalManager_AddDecal(BGSDecalManager_pInstance, data, force, 0);
 }
 
 // sub_1402c3c00  name: TESObjectCELL::SetTempDataOffset  // src: LE_MAP (?SetTempDataOffset@TESObjectCELL@@QAEXI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

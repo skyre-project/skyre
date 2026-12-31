@@ -1,65 +1,24 @@
-// name: BSPlatform::PurchaseDetails::GetEntitlement  // src: GUESS (confidence: low) (copies a2 header fields into a1, selects an optional pointer, asserts entitlement type, then calls sub_141326720(a1+0x20, a2+0x38))
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_141380e50: copies a2 header fields into a1, selects an optional pointer, asserts entitlement type, then calls sub_141326720(a1+0x20, a2+0x38).
-#include <intrin.h>
+// name: CatalogFulfillment::CatalogFulfillment  // src: GUESS (confidence: medium) (makes the game's record of what a buyer gets from the library's)
+// sub_141380e50: makes the game's record of what the buyer of an item gets from the library's. It has to be an entitlement.
+#include "bs_catalog_items.h"
+
+extern "C" EntitlementInfo* sub_141326720(EntitlementInfo* self, const bnet::Catalog::EntitlementDetails* entitlement);  // constructor
 
 namespace {
-// Struct_141380e50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141380e50_a1 {
-    long long unk00;                    // 00
-    unsigned char unk08;                // 08
-    unsigned char _pad_9[0x7];
-    long long unk10;                    // 10
-    long long expiryTime;                    // 18  src: GUESS (medium)
-    unsigned char details[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141380e50_a1) == 0x28, "Struct_141380e50_a1 layout");
+__forceinline const bnet::Catalog::EntitlementDetails& EntitlementOf(const bnet::Catalog::Fulfillment* fulfillment) {
+    if (fulfillment->type != bnet::Catalog::kEntitlement &&
+        bnet_ReportAssert("GetType() == DetailsType::Entitlement", "Invalid details type",
+                          "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\sdk10\\bethesdanet\\bdk\\include\\bnet\\fulfillment\\fulfillmenttype.h", 0x90))
+        __debugbreak();
+    return fulfillment->entitlement;
 }
+}  // namespace
 
-namespace {
-// Struct_141380e50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141380e50_a2 {
-    long long unk00;  // 00
-    unsigned char _pad_8[0x30];
-    unsigned char details[0x238];         // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int detailsType;                         // 270  src: GUESS (medium)
-    unsigned char _pad_274[0x4];
-    long long unk278;                   // 278
-    unsigned char unk280;               // 280
-    unsigned char _pad_281[0x7];
-    long long expiryTime;                   // 288  src: GUESS (medium)
-    unsigned char hasExpiryTime;               // 290  src: GUESS (medium)
-    unsigned char _pad_291[0x7];
-};
-static_assert(sizeof(Struct_141380e50_a2) == 0x298, "Struct_141380e50_a2 layout");
-}
-
-extern "C" char bnet_ReportAssert(void* a, void* b, void* c, unsigned d);  // 14128e9d0
-extern "C" void sub_141326720(void* a, void* b);
-
-extern "C" void* sub_141380e50(Struct_141380e50_a1* self /* src: GUESS (medium) */, Struct_141380e50_a2* purchase /* src: GUESS (medium) */) {
-    long long undefinedValue;
-    try {
-        self->unk00 = purchase->unk00;
-        self->unk08 = purchase->unk280;
-        self->unk10 = purchase->unk278;
-        unsigned char f = purchase->hasExpiryTime;
-        long long expiryTime = f ? purchase->expiryTime : undefinedValue;
-        long long unk18 = 0;
-        if (f)
-            unk18 = expiryTime;
-        self->expiryTime = unk18;
-        char* unk38 = (char*)&purchase->details;
-        if (purchase->detailsType &&
-            bnet_ReportAssert(
-                "GetType() == DetailsType::Entitlement",
-                "Invalid details type",
-                "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\sdk10\\bethesdanet\\bdk\\include\\bnet\\fulfillment\\fulfillmenttype.h",
-                0x90))
-            __debugbreak();
-        sub_141326720(&self->details, unk38);
-    } catch (...) {
-        throw;
-    }
+extern "C" CatalogFulfillment* sub_141380e50(CatalogFulfillment* self, const bnet::Catalog::Fulfillment* fulfillment) throw(...) {
+    self->fulfillmentId = fulfillment->fulfillmentId;
+    self->isRepeatable = fulfillment->isRepeatable;
+    self->quantity = fulfillment->quantity;
+    self->displayPriority = fulfillment->displayPriority.ValueOr(0);
+    sub_141326720(&self->entitlement, &EntitlementOf(fulfillment));
     return self;
 }

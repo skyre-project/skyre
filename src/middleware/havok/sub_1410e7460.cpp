@@ -1,20 +1,12 @@
 // name: hkpCompressedMeshShapeBuilder::addConvexPiece  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.316))
 // sub_1410e7460: Havok geometry/polytope processing and array packing
-#include "types/Struct_1410e7460.h"
+#include "types/hkpCompressedMeshShape.h"
+#include "types/hkpCompressedMeshShapeBuilder.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410e7460_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410e7460_a3 {
-    unsigned char _pad_0[0xB8];
-    unsigned char convexPieces[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e7460_a3) == 0xC0, "Struct_1410e7460_a3 layout");
-}
 
 namespace {
 // Struct_1410e7460_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -32,15 +24,6 @@ struct Struct_1410e7460_data_el_2 {
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_1410e7460_data_el_2) == 0x50, "Struct_1410e7460_data_el_2 layout");
-}
-
-namespace {
-// Struct_1410e7460_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410e7460_a1 {
-    unsigned char _pad_0[0x58];
-    int totalVertexCount;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e7460_a1) == 0x5C, "Struct_1410e7460_a1 layout");
 }
 
 namespace {
@@ -100,9 +83,9 @@ __forceinline void FreeArr(ArrData& a, int elemShift) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (medium) */, Struct_1410e7460* pointSet /* src: GUESS (medium) */, Struct_1410e7460_a3* pieceList /* src: GUESS (medium) */) {
+extern "C" bool sub_1410e7460(hkpCompressedMeshShapeBuilder* self, const hkGeometry* geometry /* src: GUESS (high) */, hkpCompressedMeshShape* mesh /* src: GUESS (high) */) {
     __m128 bounds[2];
-    ComputeAABBFromPoints((void*)pointSet->unk00, pointSet->unk08, bounds);
+    ComputeAABBFromPoints(geometry->vertices.data, geometry->vertices.size, bounds);
 
     __m128 diff = _mm_sub_ps(bounds[1], bounds[0]);
     __m128 spanAbs = _mm_and_ps(_mm_and_ps(diff, kMask_AllA_copy2), kMask_FFF0_copy2);
@@ -111,7 +94,7 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (mediu
     int mask = _mm_movemask_ps(_mm_cmple_ps(spanMax, spanAbs));
     int idx = (0xAA50LL >> (unsigned char)(mask * 2)) & 3;
 
-    float thresh = (*(float*)quantCfg * kFloat_65535) - kFloat_1_copy10;
+    float thresh = (self->error * kFloat_65535) - kFloat_1_copy10;
     if (thresh <= ((float*)&diff)[idx]) {
         return false;
     }
@@ -124,8 +107,8 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (mediu
     hkgpConvexHull_ctor(hullObj);
 
     ArrSrc src;
-    src.ptr = pointSet->unk00;
-    src.count = pointSet->unk08;
+    src.ptr = (uint64_t)geometry->vertices.data;
+    src.count = geometry->vertices.size;
     src.stride = 0x10;
     hkgpConvexHull_build_f1130(hullObj, &src, config);
 
@@ -151,7 +134,7 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (mediu
         hkgpConvexHull_fetchPositions((char*)hullObj, 1, (char*)&arr29);
 
         if (arr29.size <= 0x20) {
-            quantCfg->totalVertexCount += arr29.size;
+            self->statistics.numVertices += arr29.size;
 
             Obj50 obj;
             obj.vec = bounds[0];
@@ -165,8 +148,8 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (mediu
             obj.a2.size = 0;
             *(uint64_t*)&obj.a2.capAndFlags = 0xFFFFFFFF80000000ULL;
 
-            hkpCompressedMeshShapeBuilder_snapVertex(&obj.vec, *(float*)quantCfg);
-            hkpCompressedMeshShapeBuilder_quantizeVertices(*(float*)quantCfg, &obj.vec, (char*)&arr29, (char*)&obj.a0);
+            hkpCompressedMeshShapeBuilder_snapVertex(&obj.vec, self->error);
+            hkpCompressedMeshShapeBuilder_quantizeVertices(self->error, &obj.vec, (char*)&arr29, (char*)&obj.a0);
 
             int n24 = arr23.size;
             int cap2 = obj.a2.capAndFlags & 0x3FFFFFFF;
@@ -200,7 +183,7 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (mediu
                 sum += ((Struct_1410e7460_data_el*)arr23.data)[i].vertexCount;
             }
 
-            ArrData* dstArr = (ArrData*)&pieceList->convexPieces;
+            ArrData* dstArr = (ArrData*)&mesh->convexPieces;
             if (dstArr->size == (dstArr->capAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dstArr, 0x50);
             }

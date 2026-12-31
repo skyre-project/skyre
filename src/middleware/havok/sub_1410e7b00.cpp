@@ -4,6 +4,7 @@
 #include "havok_array_copy.h"
 #include "havok_simd.h"
 #include "types/hkpCompressedMeshShape.h"
+#include "types/hkpCompressedMeshShapeBuilder.h"
 #include "types/hkpCompressedMeshShape__BigTriangle.h"
 #include "types/hkpCompressedMeshShape__Chunk.h"
 #include "types/hkpCompressedMeshShape__ConvexPiece.h"
@@ -14,26 +15,8 @@ using Chunk = hkpCompressedMeshShape__Chunk;
 using BigTriangle = hkpCompressedMeshShape__BigTriangle;
 using ConvexPiece = hkpCompressedMeshShape__ConvexPiece;
 
-struct Subpart {  // hkpCompressedMeshShapeBuilder::Subpart  src: HAVOK_SDK
-    int numInstances;                   // 00
-    int chunkOffset;                    // 04
-    int numChunks;                      // 08
-    int bigOffset;                      // 0C
-    int numBigTriangles;                // 10
-    int convexOffset;                   // 14
-    int numConvexPieces;                // 18
-    int geomOffset;                     // 1C
-    int numTriangles;                   // 20
-};
-struct Builder {  // hkpCompressedMeshShapeBuilder  src: HAVOK_SDK
-    unsigned char _pad_0[0x9C];
-    int numChunkClones;  // 9C  in the statistics
-    unsigned char _pad_A0[0x10];
-    clib::hkArrayOf<Subpart> subparts;    // B0
-    clib::hkArrayOf<unsigned> shapeKeys;  // C0
-    bool createMapping;                   // D0
-};
-static_assert(sizeof(Subpart) == 0x24 && offsetof(Builder, numChunkClones) == 0x9C && offsetof(Builder, createMapping) == 0xD0, "mesh builder layout");
+using Builder = hkpCompressedMeshShapeBuilder;
+using Subpart = hkpCompressedMeshShapeBuilder__Subpart;
 
 constexpr unsigned kInvalidKey = 0xFFFFFFFF;  // HK_INVALID_SHAPE_KEY
 constexpr unsigned short kNoTransform = 0xFFFF;
@@ -96,7 +79,7 @@ extern "C" void sub_1410e7b00(Builder* self, int subpart, const clib::hkMatrix4f
             havok::ReserveOneMore<sizeof(Chunk)>(mesh->chunks);
             hkpCompressedMeshShape_Chunk_ctor(&mesh->chunks.items[mesh->chunks.size], &clone);
             ++mesh->chunks.size;
-            ++self->numChunkClones;
+            ++self->statistics.numChunkClones;
             hkpCompressedMeshShape_Chunk_dtor(&clone);
         }
         LocalAabb aabb;

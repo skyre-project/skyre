@@ -198,6 +198,6 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     }
 
     Obj* sObj = (Obj*)strHolder;
-    if ((((Struct_140d89af0_sObj*)sObj)->refCount)-- == 1)
+    if (--((Struct_140d89af0_sObj*)sObj)->refCount == 0)
         GASStringNode_ReleaseNode(sObj);
 }

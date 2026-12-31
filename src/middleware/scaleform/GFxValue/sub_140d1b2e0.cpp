@@ -84,7 +84,7 @@ extern "C" void sub_140d1b2e0(HashSet* self, void* pmemAddr /* src: GUESS (high)
         KeyNode* newKey = pair->key;
         ++newKey->refCount;
         KeyNode* oldKey = target->key;
-        if (oldKey->refCount-- == 1) {
+        if (--oldKey->refCount == 0) {
             GASStringNode_ReleaseNode((Obj*)oldKey);
         }
         target->key = newKey;
@@ -109,7 +109,7 @@ extern "C" void sub_140d1b2e0(HashSet* self, void* pmemAddr /* src: GUESS (high)
         KeyNode* newKey = pair->key;
         ++newKey->refCount;
         KeyNode* oldKey = target->key;
-        if (oldKey->refCount-- == 1) {
+        if (--oldKey->refCount == 0) {
             GASStringNode_ReleaseNode((Obj*)oldKey);
         }
         target->key = newKey;

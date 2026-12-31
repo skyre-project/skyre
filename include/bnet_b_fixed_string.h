@@ -6,23 +6,13 @@
 namespace bnet {
 
 template <size_t kRoom> __forceinline void SetEmpty(FixedString<kRoom>* string) {
-    string->first = nullptr;
-    string->end = nullptr;
+    string->heap.first = nullptr;
+    string->heap.endOfBlock = nullptr;
     string->length = 0;
     string->text[0] = 0;
-    string->last = nullptr;
+    string->heap.last = nullptr;
 }
 
-// The heap part of a string that is about to disappear.
-template <size_t kRoom> __forceinline void FreeText(FixedString<kRoom>* string) {
-    if (string->first)
-        Free(string->first);
-}
-
-template <size_t kRoom> struct LocalFixedString : FixedString<kRoom> {
-    __forceinline LocalFixedString() { SetEmpty(this); }
-    __forceinline ~LocalFixedString() { FreeText(this); }
-    LocalFixedString(const LocalFixedString&) = delete;
-};
+template <size_t kRoom> using LocalFixedString = FixedString<kRoom>;
 
 }  // namespace bnet

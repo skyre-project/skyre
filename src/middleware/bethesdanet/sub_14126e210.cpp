@@ -9,13 +9,13 @@ struct Struct_14126e210_a1 {
 };
 static_assert(sizeof(Struct_14126e210_a1) == 0x10, "Struct_14126e210_a1 layout");
 }
-extern "C" void Entry_dtor_6e8c0(void* p);  // 14126e8c0
+extern "C" void BinaryReleaseInfo_dtor(void* p);  // 14126e8c0
 
 extern "C" void sub_14126e210(Struct_14126e210_a1* self /* src: GUESS (medium) */) {
     char* end = self->end;
     char* i = self->begin;
     for (; i != end; i += 0x108) {
         if (i)
-            Entry_dtor_6e8c0(i);
+            BinaryReleaseInfo_dtor(i);
     }
 }

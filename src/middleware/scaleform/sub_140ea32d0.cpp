@@ -4,65 +4,52 @@
 // the colour waits in the next one.
 #include "sce_pad_output.h"
 
-extern "C" int sub_140ea4930(pad::Pad* pad);  // sets pad->colour to the default one of its player; 0 if that worked
+extern "C" int pad_SetPlayerColour(pad::Pad* pad);  // 140ea4930: sets pad->colour to the default one of its player; 0 if that worked
 
-namespace {
-
-// The report the new colour goes in: a fresh one (isNew) if none is on its way, else the one that waits.
-__forceinline pad::OutputReport* ReportForChange(pad::Pad* pad, bool* isNew) {
-    if (!pad->sentReport) {
-        pad::OutputReport* const report = &pad->reports[0];
-        pad->sentReport = report;
-        *report = {};
-        *isNew = true;
-        return report;
-    }
-    if (!pad->waitingReport)
-        pad->waitingReport = pad->OtherReport(pad->sentReport);
-    *isNew = false;
-    return pad->waitingReport;
-}
-
-}  // namespace
-
-extern "C" int sub_140ea32d0(int user /* src: GUESS (high) */) {
-    pad::Pad* const found = FindEntryById(user, false);
-    if (!found)
+// scePadSetLightBar (140ea3700), inlined
+static __forceinline int SetLightBar(int handle, const pad::Colour* colour) {
+    int status = 0;
+    pad::Pad* pad = FindEntryById(handle, false);
+    if (!pad)
         return pad::kNoDevice;
-    int status = sub_140ea4930(found);
-    if (status != 0)
-        return status;
-    const unsigned char red = found->colour[0];
-    const unsigned char green = found->colour[1];
-    const unsigned char blue = found->colour[2];
-
-    // scePadSetLightBar, inlined
-    pad::Pad* const target = FindEntryById(user, false);
-    if (!target)
-        return pad::kNoDevice;
-    if (target->isUsed) {
+    if (pad->isUsed) {
         bool isNew;
-        pad::OutputReport* const report = ReportForChange(target, &isNew);
+        pad::OutputReport* report = pad::ReportForChange(pad, &isNew);
         if (!report)
             return pad::kOutOfMemory;
         if (isNew) {
-            *report = {};
+            memset(report, 0, sizeof(*report));
             report->id = pad::kOutputReportId;
             report->changes = pad::kChangesColour;
-            report->colour[0] = red;
-            report->colour[1] = green;
-            report->colour[2] = blue;
-            status = scePad_QueueOutputReport(target->handle, report, sizeof(*report), scePad_FinishOutputReport);
+            report->red = colour->red;
+            report->green = colour->green;
+            report->blue = colour->blue;
+            status = scePad_QueueOutputReport(pad->device, report, sizeof(*report), scePad_FinishOutputReport);
         } else {
             report->changes |= pad::kChangesColour;
             report->id = pad::kOutputReportId;
-            report->colour[0] = red;
-            report->colour[1] = green;
-            report->colour[2] = blue;
+            report->red = colour->red;
+            report->green = colour->green;
+            report->blue = colour->blue;
         }
     }
-    target->colour[0] = red;
-    target->colour[1] = green;
-    target->colour[2] = blue;
+    pad->colour.red = colour->red;
+    pad->colour.green = colour->green;
+    pad->colour.blue = colour->blue;
+    return status;
+}
+
+extern "C" int sub_140ea32d0(int handle /* src: GUESS (high) */) {
+    pad::Pad* const pad = FindEntryById(handle, false);
+    if (!pad)
+        return pad::kNoDevice;
+    int status = pad_SetPlayerColour(pad);
+    if (status == 0) {
+        pad::Colour colour;
+        colour.red = pad->colour.red;
+        colour.green = pad->colour.green;
+        colour.blue = pad->colour.blue;
+        status = SetLightBar(handle, &colour);
+    }
     return status;
 }

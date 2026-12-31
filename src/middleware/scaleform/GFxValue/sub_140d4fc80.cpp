@@ -74,7 +74,7 @@ extern "C" void* crt_memmove(void* d, const void* s, unsigned long long n);  // 
 extern "C" char sub_140d4fc80(GFxMovieRoot* self, unsigned int level /* src: GUESS (medium) */) {
     unsigned int index = 0;
     if (level == 0) {
-        self->CurrentDragState = 0;
+        self->CurrentDragState.pCharacter = nullptr;
         GFxMovieRoot_ShutdownTimers((char*)self);
         for (unsigned long long i = self->MovieLevels_Size; i;
              i = self->MovieLevels_Size) {

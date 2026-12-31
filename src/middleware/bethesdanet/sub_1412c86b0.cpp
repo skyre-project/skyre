@@ -12,7 +12,7 @@ static_assert(offsetof(OptionalVector, hasValue) == 0x1a0, "flag behind the vect
 
 }  // namespace
 
-extern "C" void sub_1412c86b0(OptionalVector* optional) {
+extern "C" void sub_1412c86b0(OptionalVector* optional) noexcept {
     if (!optional->hasValue)
         return;
     if (!optional->value.IsInline())

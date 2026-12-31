@@ -5,7 +5,7 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141418590(void* self /* src: GUESS (high) */) {
+extern "C" void sub_141418590(void* self /* src: GUESS (high) */) noexcept {
     try {
         if (self) {
             (*(void (**)(void*, int))(*(char**)self + 0x10))(self, 0);

@@ -7,7 +7,7 @@
 typedef void* (*RetFn)(void*);
 typedef void (*VoidFn)(void*);
 
-extern "C" void* sub_1413362c0(Struct_1412817b0* callback) {
+extern "C" void* sub_1413362c0(Struct_1412817b0* callback) noexcept {
     try {
         VoidFn function = *(VoidFn*)&callback->answerDeleter;
         if (function)

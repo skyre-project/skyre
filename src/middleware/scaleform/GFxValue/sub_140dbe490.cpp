@@ -3,7 +3,7 @@
 // keys as constants.
 #include <new>
 #include "gfx_local.h"
-#include "types/GFxMovieRoot.h"
+#include "types/GASKeyCtorFunction.h"
 
 extern "C" void GASCFunctionObject_ctor_16080(void* self, gfx::StringContext* strings, void* function);  // 140d16080
 extern "C" char GASKeyCtorFunction_GlobalCtor(char* call);  // 140dbf350
@@ -17,26 +17,6 @@ extern "C" char vtbl_141a359e0[];
 extern "C" char DAT_141a354c0[];  // getCode, isDown and the other functions
 
 namespace {
-
-struct LastKey {
-    int code;                 // 0  src: GUESS (high) (Key.getCode returns it)
-    unsigned char asciiCode;  // 4  src: GUESS (high) (Key.getAscii returns it)
-    int wideCharCode;         // 8  src: GUESS (medium) (the third value of a key event)
-
-    __forceinline LastKey() : code(0), asciiCode(0), wideCharCode(0) {}
-};
-static_assert(sizeof(LastKey) == 0xC, "LastKey layout");
-
-struct KeyObject {              // GASKeyCtorFunction
-    const void* vtbl;           // 000
-    char unk08[0x18];           // 008
-    const void* interfaceVtbl;  // 020
-    char unk28[0x48];           // 028
-    const void* listenerVtbl;   // 070  src: GUESS (high)
-    LastKey lastKeys[16];       // 078  src: GUESS (high) (one for every keyboard)
-    GFxMovieRoot* movieRoot;    // 138  src: SCALEFORM_SDK
-};
-static_assert(sizeof(KeyObject) == 0x140, "KeyObject layout");
 
 // The name of a member. The count of its text is unsigned here, which decides how the last reference is recognised.
 struct MemberName {
@@ -52,7 +32,7 @@ struct MemberName {
 };
 
 template <size_t kSize>
-__forceinline void AddKey(KeyObject* self, gfx::StringContext* strings, const char (&name)[kSize], int code) {
+__forceinline void AddKey(GASKeyCtorFunction* self, gfx::StringContext* strings, const char (&name)[kSize], int code) {
     constexpr size_t kStringManager = 0x4F8;
     gfx::LocalValue value;
     value.type = gfx::kInteger;
@@ -67,12 +47,12 @@ __forceinline void AddKey(KeyObject* self, gfx::StringContext* strings, const ch
 
 }  // namespace
 
-extern "C" void* sub_140dbe490(KeyObject* self, gfx::StringContext* strings, GFxMovieRoot* proot /* src: LE_MAP */) {
+extern "C" void* sub_140dbe490(GASKeyCtorFunction* self, gfx::StringContext* strings, GFxMovieRoot* proot /* src: LE_MAP */) {
     GASCFunctionObject_ctor_16080(self, strings, (void*)GASKeyCtorFunction_GlobalCtor);
     self->vtbl = vtbl_141a358b0;
     self->interfaceVtbl = vtbl_141a35938;
     self->listenerVtbl = vtbl_141a359e0;
-    new (&self->lastKeys) LastKey[16];
+    new (&self->lastKeys) GASKeyCtorFunction::LastKey[GASKeyCtorFunction::kNumKeyboards];
     self->movieRoot = proot;
     GASAsBroadcaster_InitializeInstance_b95c0(strings, &self->interfaceVtbl);
 

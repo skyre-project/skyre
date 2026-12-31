@@ -1,7 +1,7 @@
 // name: GFxEditTextCharacter::UpdateUrlStyles  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.649, 3 matched callees agree; declared void GFxEditTextCharacter::UpdateUrlStyles(void))
 // Reconstructs sub_140d9e360 (applies "a" and "a:link" style entries across a text run array)
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d96270.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -127,9 +127,9 @@ extern "C" void sub_140d9e360(GFxEditTextCharacter* self /* src: GUESS (medium) 
             long long end = start + elems[i].length;  // src: GUESS (medium)
             GFxTextDocView_SetTextFormat((char*)self->textDocView, &style, start, end);
 
-            Struct_140d96270* doc = (Struct_140d96270*)self->textDocView;  // src: GUESS (medium)
+            GFxTextDocView* doc = (GFxTextDocView*)self->textDocView;  // src: GUESS (medium)
             RunElem* elemsAfter = (((RunArray*)self->styleSheetHolder))->data;  // src: GUESS (medium)
-            char* newData = Create_3dac0((char*)doc->unk10, start, end);  // src: GUESS (medium)
+            char* newData = Create_3dac0((char*)doc->pDocument, start, end);  // src: GUESS (medium)
             void* oldData = elemsAfter[i].data;  // src: GUESS (medium)
             if (oldData)
                 GRefCountNTSImpl_Release(oldData);

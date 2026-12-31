@@ -79,11 +79,11 @@ extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
     result = (Struct_140d55cc0_result*)r;
     object = (Struct_140d55cc0_v8*)labelText;
     if (r) {
-        if ((object->refCount)-- == 1)
+        if (--object->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)object);
         goto LABEL_13;
     }
-    if ((object->refCount)-- == 1)
+    if (--object->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)object);
     return (long long)result;
 LABEL_13:

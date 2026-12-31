@@ -1,50 +1,33 @@
 // name: bnet::Account::ConvertExternalAccountInfo  // src: GUESS (confidence: high) (ConvertExternalAccountInfo: parse external_* fields from a1 into a2 (platform, username, account id, secondary id))
-// ConvertExternalAccountInfo: parse external_* fields from a1 into a2 (platform, username, account id, secondary id).
+// Reads the account at another platform that belongs to a session. The texts may be missing.
+#include "bnet_account.h"
+#include "bnet_b_json_readers.h"
+
+using bnet::Account::ExternalAccount;
+
+extern "C" bnet::Optional<int>* AuthSchemeStringToEnum(bnet::Optional<int>* result, const char* name);  // 141309750
+extern "C" bool ReadJsonEnum_2c790(const JsonReadContext* context, const char* name, bnet::Optional<int>* (*convert)(bnet::Optional<int>*, const char*),
+                                   int* out, bool optional);  // 14142c790
+extern "C" void UnescapeJsonText_f07a0(const bnet::JsonText* text, bnet::FixedString<64>* out);  // 1413f07a0: resolves the escapes and appends
+extern "C" void UnescapeJsonText_2d3c0(const bnet::JsonText* text, bnet::FixedString<50>* out);  // 14142d3c0: the same
+extern "C" void UnescapeJsonText_bf730(const bnet::JsonText* text, bnet::FixedString<40>* out);  // 1413bf730: the same
 
 namespace {
-// Struct_14142ef70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14142ef70_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned char externalUsername[0x60];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char externalAccountId[0x58];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char externalSecondaryId[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14142ef70_a2) == 0xC8, "Struct_14142ef70_a2 layout");
+template <size_t kRoom>
+__forceinline void ReadOptional(const void* json, const char* name, void (*unescape)(const bnet::JsonText*, bnet::FixedString<kRoom>*), bnet::FixedString<kRoom>* out) {
+    bnet::JsonText text;
+    if (bnet_JsonNode_ReadStringView(json, name, &text) == bnet::kJsonFound)
+        unescape(&text, out);
 }
-extern "C" __int64 AuthSchemeStringToEnum(__int64 result, const char* name);  // 141309750
-extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" void ReadJsonEnum_2c790(void* a, const char* b, void* c, void* d, bool e);  // 14142c790
-extern "C" void UnescapeJsonText_f07a0(void* a1, void* textOut, void* a3, void* a4);  // 1413f07a0
-extern "C" void UnescapeJsonText_2d3c0(void* a1, void* a2, void* a3, void* a4);  // 14142d3c0
-extern "C" void UnescapeJsonText_bf730(void* a1, void* a2, void* a3, void* a4);  // 1413bf730
-
-namespace {
-struct Ctx {
-    const char* name;
-    void* a1;
-    unsigned long long* a3;
-    void* a4;
-};
 }  // namespace
 
-extern "C" void sub_14142ef70(void* object /* src: GUESS (low) */, Struct_14142ef70_a2* account /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* request /* src: GUESS (low) */) {
-    Ctx ctx;
-    ctx.name = "ConvertExternalAccountInfo";
-    ctx.a1 = object;
-    ctx.a3 = out;
-    ctx.a4 = request;
-    *out = 0;
-    ReadJsonEnum_2c790(&ctx, "external_platform", (void*)AuthSchemeStringToEnum, account, true);
-    ctx.name = nullptr;
-    ctx.a1 = nullptr;
-    if (!bnet_JsonNode_ReadStringView(object, "external_username", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_f07a0)(&ctx, &account->externalUsername);
-    ctx.name = nullptr;
-    ctx.a1 = nullptr;
-    if (!bnet_JsonNode_ReadStringView(object, "external_account_id", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_2d3c0)(&ctx, &account->externalAccountId);
-    ctx.name = nullptr;
-    ctx.a1 = nullptr;
-    if (!bnet_JsonNode_ReadStringView(object, "external_secondary_id", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_bf730)(&ctx, &account->externalSecondaryId);
+extern "C" void sub_14142ef70(const void* json, ExternalAccount* account, long long* error, const void* request) {
+    *error = 0;
+    {
+        const JsonReadContext context = {"ConvertExternalAccountInfo", json, error, request};
+        ReadJsonEnum_2c790(&context, "external_platform", AuthSchemeStringToEnum, &account->externalPlatform, true);
+    }
+    ReadOptional(json, "external_username", UnescapeJsonText_f07a0, &account->externalUsername);
+    ReadOptional(json, "external_account_id", UnescapeJsonText_2d3c0, &account->externalAccountId);
+    ReadOptional(json, "external_secondary_id", UnescapeJsonText_bf730, &account->externalSecondaryId);
 }

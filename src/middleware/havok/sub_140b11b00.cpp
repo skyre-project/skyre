@@ -24,11 +24,6 @@
 using namespace hksimd;
 
 namespace {
-struct FullPose {  // hkaPose with its float slots  // src: HAVOK_SDK (m_floatSlotValues)
-    havok::Pose pose;                        // 00
-    clib::hkArrayOf<float> floatSlotValues;  // 40
-};
-static_assert(offsetof(FullPose, floatSlotValues) == 0x40 && sizeof(FullPose) == 0x50, "hkaPose layout");
 
 struct InternalHandData {  // hkbHandIkModifier::InternalHandData  src: HAVOK_SDK (names; 2013.1 Behavior header)
     clib::hkVector4f currentTargetMS;             // 00
@@ -66,15 +61,14 @@ __forceinline void SetSize(Array& array, int count) {
 }
 
 // hkaPose::hkaPose(const hkaSkeleton*), as inlined.
-__forceinline void ConstructPose(FullPose& full, const hkaSkeleton* skeleton) {
-    havok::Pose& pose = full.pose;
+__forceinline void ConstructPose(havok::Pose& pose, const hkaSkeleton* skeleton) {
     pose.skeleton = skeleton;
     havok::InitArray(LocalArray(pose));
     havok::InitArray(ModelArray(pose));
     havok::InitArray(FlagArray(pose));
     pose.isModelInSync = false;
     pose.isLocalInSync = false;
-    havok::InitArray(full.floatSlotValues);
+    havok::InitArray(pose.floatSlotValues);
     const int numBones = skeleton->bones.size;
     const int reserved = (numBones + 3) & ~3;
     ReserveAtLeast<0x30>(ModelArray(pose), reserved);
@@ -84,13 +78,13 @@ __forceinline void ConstructPose(FullPose& full, const hkaSkeleton* skeleton) {
     SetSize<0x30>(LocalArray(pose), numBones);
     SetSize<4>(FlagArray(pose), numBones);
     const int numFloats = skeleton->floatSlots.size;
-    ReserveAtLeast<4>(full.floatSlotValues, (numFloats + 3) & ~3);
-    const int capacity = full.floatSlotValues.capacityAndFlags & havok::kArrayCapacityMask;
+    ReserveAtLeast<4>(pose.floatSlotValues, (numFloats + 3) & ~3);
+    const int capacity = pose.floatSlotValues.capacityAndFlags & havok::kArrayCapacityMask;
     if (capacity < numFloats)
-        hkArrayUtil_reserve(havok::ContainerHeap(), &full.floatSlotValues, numFloats < 2 * capacity ? 2 * capacity : numFloats, 4);
-    float* added = full.floatSlotValues.items + full.floatSlotValues.size;
-    for (int i = numFloats - full.floatSlotValues.size; i > 0; --i) *added++ = 0.0f;
-    full.floatSlotValues.size = numFloats;
+        hkArrayUtil_reserve(havok::ContainerHeap(), &pose.floatSlotValues, numFloats < 2 * capacity ? 2 * capacity : numFloats, 4);
+    float* added = pose.floatSlotValues.items + pose.floatSlotValues.size;
+    for (int i = numFloats - pose.floatSlotValues.size; i > 0; --i) *added++ = 0.0f;
+    pose.floatSlotValues.size = numFloats;
 }
 
 // x + y + z + w, added as two pairs.
@@ -111,18 +105,18 @@ __forceinline __m128 MulInverse(__m128 a, __m128 b) {
 }
 }  // namespace
 
-extern "C" clib::hkArrayOf<clib::hkQsTransformf>* hkaPose_getSyncedPoseLocalSpace(FullPose* pose);  // 140a9f0e0: hkaPose::getSyncedPoseLocalSpace
-extern "C" clib::hkArrayOf<clib::hkQsTransformf>* hkaPose_accessSyncedPoseLocalSpace(FullPose* pose);  // 140aa0070: hkaPose::accessSyncedPoseLocalSpace
-extern "C" clib::hkArrayOf<clib::hkQsTransformf>* hkaPose_accessUnsyncedPoseLocalSpace(FullPose* pose);  // 140aa00d0: hkaPose::accessUnsyncedPoseLocalSpace
+extern "C" clib::hkArrayOf<clib::hkQsTransformf>* hkaPose_getSyncedPoseLocalSpace(havok::Pose* pose);  // 140a9f0e0: hkaPose::getSyncedPoseLocalSpace
+extern "C" clib::hkArrayOf<clib::hkQsTransformf>* hkaPose_accessSyncedPoseLocalSpace(havok::Pose* pose);  // 140aa0070: hkaPose::accessSyncedPoseLocalSpace
+extern "C" clib::hkArrayOf<clib::hkQsTransformf>* hkaPose_accessUnsyncedPoseLocalSpace(havok::Pose* pose);  // 140aa00d0: hkaPose::accessUnsyncedPoseLocalSpace
 extern "C" void hkbGeneratorOutputUtils_getPoseLocalSpace(havok::GeneratorOutput* output, const hkaSkeleton* skeleton, clib::hkQsTransformf* poseOut);  // 140ad87b0: the pose track into a pose
 extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(havok::GeneratorOutput* output);  // 140ad84b0
-extern "C" void hkaPose_dtor(FullPose* pose);  // 140ad6f80: ~hkaPose
+extern "C" void hkaPose_dtor(havok::Pose* pose);  // 140ad6f80: ~hkaPose
 extern "C" void hkString_memCpy(void* destination, const void* source, int byteCount);  // 140aa5f70: hkString::memCpy
 extern "C" float hkbBlendCurveUtils_blendParameterToWeight(int curve, float t);  // 140ad7280: hkbBlendCurveUtils::applyBlendCurve
 extern "C" void sub_140b12700(hkbHandIkModifier* self, int hand, float positionOnFraction, float rotationOnFraction, float onFraction,
-                              const clib::hkVector4f* targetMS, const clib::hkQuaternionf* targetRotationMS, FullPose* pose);  // the arm IK
+                              const clib::hkVector4f* targetMS, const clib::hkQuaternionf* targetRotationMS, havok::Pose* pose);  // the arm IK
 extern "C" void hkbHandIkModifier_AlignHandToNormal(hkbHandIkModifier* self, int hand, float onFraction, const clib::hkVector4f* normalMS,
-                                                    const clib::hkQsTransformf* worldFromModel, FullPose* pose);  // turns the hand for the normal
+                                                    const clib::hkQsTransformf* worldFromModel, havok::Pose* pose);  // turns the hand for the normal
 
 extern "C" void sub_140b11b00(hkbHandIkModifier* self /* src: FO4_PDB */, const hkbContext* context /* src: FO4_PDB */,
                               havok::GeneratorOutput* output /* src: FO4_PDB */) {
@@ -133,7 +127,7 @@ extern "C" void sub_140b11b00(hkbHandIkModifier* self /* src: FO4_PDB */, const 
     if (!numPoseBones) return;
 
     const hkaSkeleton* skeleton = context->character->setup->animationSkeleton;
-    FullPose pose;
+    havok::Pose pose;
     ConstructPose(pose, skeleton);
     hkbGeneratorOutputUtils_getPoseLocalSpace(output, skeleton, hkaPose_accessUnsyncedPoseLocalSpace(&pose)->items);
 

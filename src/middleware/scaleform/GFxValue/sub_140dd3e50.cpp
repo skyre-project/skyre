@@ -142,7 +142,7 @@ extern "C" void sub_140dd3e50(GFxIMEManager* imeManager /* src: GUESS (low) */, 
         entry->unk18 = nullptr;
         *(void (**)(char*))((Struct_140dd3e50_entry_2*)entry)->actionFunction = sub_140dd5790;
         GArray_GASValue_assign(&((Struct_140dd3e50_entry_2*)entry)->functionParams, (unsigned long long*)&arr);
-        if ((stringNode->refCount)-- == 1) {
+        if (--stringNode->refCount == 0) {
             GASStringNode_ReleaseNode((Obj*)stringNode);
         }
     }

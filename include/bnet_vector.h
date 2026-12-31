@@ -152,16 +152,12 @@ template <class T, class Destroy> __forceinline void DestroyVector(Vector<T>* se
     if (!self->first)
         return;
     DestroyItems(self->first, self->last, destroyItem);
-    self->FreeBlock();
+    self->ReleaseBlock();
 }
 
 // vector::_Emplace_reallocate for owned pointers: puts one into a full vector; the old items move. Returns its new address.
 __forceinline OwnedPointer* EmplaceReallocate(Vector<OwnedPointer>* self, OwnedPointer* place, OwnedPointer* item, void (*throwTooLong)(void* self)) {
-    auto move = [](OwnedPointer* from, OwnedPointer* to) {
-        *to = *from;
-        from->object = nullptr;
-        from->deleter = nullptr;
-    };
+    auto move = [](OwnedPointer* from, OwnedPointer* to) { from->MoveTo(to); };
     size_t index = place - self->first;
     size_t oldSize = self->last - self->first;
     if (oldSize == kMaxSize<OwnedPointer>)
@@ -216,27 +212,27 @@ __forceinline Vector<T>* CopyConstructPlain(Vector<T>* self, const Vector<T>* ot
     return self;
 }
 
-// The copy constructor for items whose copy constructor retail expanded in place: copyItem(to, from) builds one copy.
-// destroyRange also runs when all went well, for no items: the end of std::_Uninitialized_copy.
-template <class T, class CopyItem>
-__forceinline Vector<T>* CopyConstructEach(Vector<T>* self, const Vector<T>* other, CopyItem copyItem,
-                                           void (*destroyRange)(T* first, T* last, Vector<T>* allocator), void (*throwTooLong)(void* self),
-                                           void (*tidy)(Vector<T>* self)) {
-    if (!Buy(self, other->last - other->first, throwTooLong))
-        return self;
-    T* to = self->first;
-    try {
-        const T* last = other->last;
-        for (const T* item = other->first; item != last; ++item, ++to)
-            copyItem(to, item);
-        destroyRange(to, to, self);
-        self->last = to;
-    } catch (...) {
-        destroyRange(self->first, to, self);
-        tidy(self);
-        throw;
+// _Uninitialized_backout_al: what is in [first, last) is destroyed at the end; Release() makes that range empty.
+template <class Functions, class T, class Allocator> struct Backout {
+    T* first;               // 00
+    T* last;                // 08
+    Allocator* allocator;   // 10
+    __forceinline T* Release() {
+        first = last;
+        return last;
     }
-    return self;
+    __forceinline ~Backout() { Functions::Destroy(first, last, allocator); }
+};
+
+// Functions::Copy(to, from) copy-constructs one item, Functions::Destroy(first, last, allocator) destroys a range.
+template <class Functions, class T, class Allocator>
+__forceinline T* CopyGuarded(Allocator* allocator, const T* first, const T* last, T* to) {
+    Backout<Functions, T, Allocator> backout = {to, to, allocator};
+    for (; first != last; ++first) {
+        Functions::Copy(backout.last, first);
+        ++backout.last;
+    }
+    return backout.Release();
 }
 
 }  // namespace bnet

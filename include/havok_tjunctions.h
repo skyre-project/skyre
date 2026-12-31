@@ -2,6 +2,8 @@
 // Names src: HAVOK_SDK (hkTjunctionDetector.h, hkGeometry.h)
 #pragma once
 #include "havok_simd.h"
+#include "types/hkGeometry.h"
+#include "types/hkGeometry__Triangle.h"
 
 namespace havok {
 
@@ -19,12 +21,7 @@ struct ProximityInfo {          // hkTjunctionDetector::ProximityInfo
 };
 static_assert(sizeof(ProximityInfo) == 0x50, "ProximityInfo layout");
 
-struct GeometryTriangle {  // hkGeometry::Triangle
-    int a, b, c, material;
-};
-struct Geometry {                                   // hkGeometry
-    clib::hkArrayOf<clib::hkVector4f> vertices;     // 00
-    clib::hkArrayOf<GeometryTriangle> triangles;    // 10
-};
+using GeometryTriangle = hkGeometry__Triangle;
+using Geometry = hkGeometry;
 
 }  // namespace havok

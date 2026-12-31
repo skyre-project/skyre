@@ -16,7 +16,7 @@ extern "C" void BSPlatform_BSUserCollection_assign(ContentList* self, const Coll
 extern "C" void BSPlatform_BSUserContentCollection_dtor(ContentList* self);  // 141275170: destructor
 extern "C" __declspec(noreturn) void std_Xbad_function_call();  // std::_Xbad_function_call
 
-extern "C" void sub_1412caf20(void* self, Params* params) {
+extern "C" void sub_1412caf20(void* self, Params* params) noexcept {
     alignas(8) char room[sizeof(Params)];
     Params* moved = bnet_CallbackParams_ctor_c8320((Params*)room, params);
     unsigned long long operation = moved->operationId;

@@ -2,53 +2,25 @@
 // sub_14127da60: the library has answered a request for mods by their content ids: for each mod of the answer the game makes
 // a BSPlatform::ContentIdResolution (a number, the content id, the name and the newest version of a file for this platform)
 // and gives the list to the function that waits; then the request is forgotten and the answer let go of.
+#include "bnet_mods.h"
 #include "bnet_user_content_copy.h"
 #include "bs_async_request.h"
 #include "bs_string_list.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
+using bnet::Mods::BinaryReleaseInfo;
+using bnet::Mods::ContentDownloadInfo;
+using bnet::Mods::ListContent;
+
 namespace {
 
 using Params = bnet::CallbackParams<bnet::OwnedPointer>;  // passed by value: this function lets go of the answer
 
-struct ModVersion {  // src: SHAPE (one version of a file of a mod)
-    unsigned char unk000[0x30];
-    bnet::FixedString<0x68> name;       // 030
-    long long time;                     // 0B8  100 ns ticks
-    unsigned char unk0C0[0x48];
-};
-static_assert(offsetof(ModVersion, time) == 0xB8 && sizeof(ModVersion) == 0x108, "ModVersion layout");
-
-struct VersionList {
-    ModVersion* first;
-    ModVersion* last;
-    ModVersion* end;
-    __forceinline size_t Count() const { return last - first; }
-};
-
-struct ModFile {  // src: SHAPE (a file of a mod, for one platform)
-    VersionList versions;               // 00
-    VersionList otherVersions;          // 18  used when the first list is empty
-    unsigned long long platform;        // 30
-};
-static_assert(sizeof(ModFile) == 0x38, "ModFile layout");
-
-struct Mod {  // src: SHAPE
-    bnet::FixedString<0x1B8> contentId;  // 0000
-    bnet::FixedString<0x100> name;       // 01D8  its real room is not known
-    unsigned char unk02F8[0x5450];
-    unsigned long long unk5748;         // 5748
-    ModFile* filesFirst;                // 5750
-    ModFile* filesLast;                 // 5758
-    ModFile* filesEnd;                  // 5760
-};
-static_assert(offsetof(Mod, name) == 0x1D8 && offsetof(Mod, unk5748) == 0x5748 && sizeof(Mod) == 0x5768, "Mod layout");
-
 struct ModList {  // src: SHAPE (the library's answer)
     unsigned char unk00[0x28];
-    Mod* first;                         // 28
-    Mod* last;                          // 30
+    ListContent* first;                         // 28
+    ListContent* last;                          // 30
 };
 static_assert(offsetof(ModList, first) == 0x28, "ModList layout");
 
@@ -109,21 +81,21 @@ __forceinline void CopyContentId(ContentData* self, const ContentData* other) {
 }
 
 // The newest version of the mod's file for this platform (0 seconds and no text if there is none).
-__forceinline void FindNewestVersion(const Mod* mod, VersionRecord* newest) {
+__forceinline void FindNewestVersion(const ListContent* mod, VersionRecord* newest) {
     long long newestTime = 0;
-    for (const ModFile* file = mod->filesFirst; file != mod->filesFirst + (mod->filesLast - mod->filesFirst); ++file) {
-        if (!BSPlatform_IsForCurrentPlatform(file->platform))
+    for (const ContentDownloadInfo* file = mod->download.first; file != mod->download.first + (mod->download.last - mod->download.first); ++file) {
+        if (!BSPlatform_IsForCurrentPlatform(file->hardwarePlatform))
             continue;
-        VersionList versions = file->versions;
-        size_t count = versions.Count();
+        bnet::Vector<BinaryReleaseInfo> versions = file->unpublished;
+        size_t count = versions.last - versions.first;
         if (count == 0) {
-            versions = file->otherVersions;
-            count = versions.Count();
+            versions = file->published;
+            count = versions.last - versions.first;
         }
-        for (const ModVersion* version = versions.first; version != versions.first + count; ++version) {
-            if (newestTime < version->time) {
-                newestTime = version->time;
-                SetContentVersion(newest, (int)(version->time / usercontent::kTicksPerSecond), version->name.Get());
+        for (const BinaryReleaseInfo* version = versions.first; version != versions.first + count; ++version) {
+            if (newestTime < version->creationTime) {
+                newestTime = version->creationTime;
+                SetContentVersion(newest, (int)(version->creationTime / usercontent::kTicksPerSecond), version->versionName.Get());
             }
         }
     }
@@ -140,8 +112,8 @@ __forceinline void PushBack(BSTArray<ContentIdResolution>* array, const ContentI
     Rec_ctor_e7ac0(&item->version, &resolution->version);
 }
 
-__forceinline void AddResolution(BSTArray<ContentIdResolution>* resolutions, const Mod* mod) {
-    const unsigned long long unk5748 = mod->unk5748;
+__forceinline void AddResolution(BSTArray<ContentIdResolution>* resolutions, const ListContent* mod) {
+    const unsigned long long unk5748 = mod->legacyContentId;
     ContentData contentId;
     BSPlatform_ContentId_ctor_5b430(&contentId, mod->contentId.Get());
     VersionRecord newest;
@@ -153,7 +125,7 @@ __forceinline void AddResolution(BSTArray<ContentIdResolution>* resolutions, con
         VersionRecord* version = Rec_ctor_e7ac0(&versionRoom, &newest);
         ContentData id;
         CopyContentId(&id, &contentId);
-        const char* name = mod->name.Get();
+        const char* name = mod->title.Get();
         ContentIdResolution resolution;
         resolution.unk00 = unk5748;
         BSPlatform_ContentId_ContentId_Copy(&resolution.contentId, &id);
@@ -175,7 +147,7 @@ __forceinline void Finish(AsyncRequest* request, Params* params) {
     const BNetResult result = BSPlatform_GetBNetResultFromError(params->error);
     LocalResolutions resolutions;
     if (result == (BNetResult)0 && mods) {
-        for (const Mod* mod = mods->first; mod != mods->first + (mods->last - mods->first); ++mod)
+        for (const ListContent* mod = mods->first; mod != mods->first + (mods->last - mods->first); ++mod)
             AddResolution(&resolutions, mod);
     }
     if (msvc::FunctionImplementation* callable = request->onResult.callable) {

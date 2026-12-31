@@ -17,7 +17,7 @@ struct Record {
 };
 static_assert(sizeof(Record) == 0x30, "Record layout");
 
-extern "C" void sub_1412c8790(bnet::Vector<Record>* self) {
+extern "C" void sub_1412c8790(bnet::Vector<Record>* self) noexcept {
     bnet::DestroyVector(self, [](Record* record) {
         record->second.Reset();
         record->first.Reset();

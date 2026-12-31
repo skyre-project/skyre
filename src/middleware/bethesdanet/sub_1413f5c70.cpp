@@ -8,21 +8,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// A text that starts empty; src: SHAPE
-struct Struct_1413f5c70_text : bnet::FixedString<0x28> {
-    __forceinline Struct_1413f5c70_text() {
-        first = nullptr;
-        last = nullptr;
-        end = nullptr;
-        bnet::ClearString(this);
-    }
-};
-
 // Struct_1413f5c70_item: src: SHAPE
 struct Struct_1413f5c70_item {
-    Struct_1413f5c70_text unk00;        // 00  // src: GUESS (low)
-    Struct_1413f5c70_text unk48;        // 48  // src: GUESS (low)
-    Struct_1413f5c70_text unk90;        // 90  // src: GUESS (low)
+    bnet::FixedString<0x28> unk00;        // 00  // src: GUESS (low)
+    bnet::FixedString<0x28> unk48;        // 48  // src: GUESS (low)
+    bnet::FixedString<0x28> unk90;        // 90  // src: GUESS (low)
     unsigned long long unkD8 = 0;       // D8  (zero from the value-initialization)
 };
 static_assert(offsetof(Struct_1413f5c70_item, unk48) == 0x48 && offsetof(Struct_1413f5c70_item, unk90) == 0x90 &&

@@ -1,7 +1,7 @@
 // GFxMovieRoot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxMovieRoot.h
 #include "types/GASObject.h"
-#include "types/Struct_140d3db60.h"
+#include "types/GFxLoadQueueEntry.h"
 #include "types/GFxMovieRoot.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -125,47 +125,6 @@ struct Opaque_140d48d40_secondSub;
 // Opaque_140d48d40_subArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d48d40_subArg;
 extern "C" long long GFxAmpViewStats_GetStats(void* obj, void* a, unsigned char b);  // 140dea400
-namespace {
-// Struct_140d4c8a0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d4c8a0_self_2 {
-    unsigned char _pad_0[0x9CC];
-    unsigned char unk9CC[0x30];         // 9CC  src: SHAPE (embedded object: address only)
-    unsigned char unk9FC[0x30];         // 9FC  src: SHAPE (embedded object: address only)
-    unsigned char unkA2C[0x30];         // A2C  src: SHAPE (embedded object: address only)
-    unsigned char unkA5C[0x24];         // A5C  src: SHAPE (embedded object: address only)
-    unsigned char keyboardStates[0x8];          // A80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4c8a0_self_2) == 0xA88, "Struct_140d4c8a0_self_2 layout");
-}
-namespace {
-// Struct_140d4c8a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d4c8a0_self {
-    unsigned char _pad_0[0x9C0];
-    unsigned long long unk9C0;          // 9C0
-    unsigned int unk9C8;                // 9C8
-    unsigned char _pad_9CC[0x8];
-    unsigned char unk9D4;  // 9D4
-    unsigned char _pad_9D5[0x1B];
-    unsigned long long unk9F0;          // 9F0
-    unsigned int unk9F8;                // 9F8
-    unsigned char _pad_9FC[0x8];
-    unsigned char unkA04;  // A04
-    unsigned char _pad_A05[0x1B];
-    unsigned long long unkA20;          // A20
-    unsigned int unkA28;                // A28
-    unsigned char _pad_A2C[0x8];
-    unsigned char unkA34;  // A34
-    unsigned char _pad_A35[0x1B];
-    unsigned long long unkA50;          // A50
-    unsigned int unkA58;                // A58
-    unsigned char _pad_A5C[0x8];
-    unsigned char unkA64;  // A64
-    unsigned char _pad_A65[0x1B7B];
-    unsigned int unk25E0;  // 25E0
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140d4c8a0_self) == 0x25E8, "Struct_140d4c8a0_self layout");
-}
 struct RefObj_140d4c8a0;
 extern "C" long long GFxKeyboardState_ResetState(void* keyboardState);  // 140ded560
 extern "C" long RefCountImpl_AddRef(void* self);  // 140cf31e0
@@ -235,23 +194,6 @@ static_assert(sizeof(Struct_140d52580_acquired) == 0x20, "Struct_140d52580_acqui
 }
 // Appends a node to the singly-linked list at +0x2BC8 after assigning it the next ID from +0x2BD0.
 namespace {
-// Struct_140d41fc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d41fc0_self {
-    unsigned char _pad_0[0x2BC8];
-    void* head;                      // 2BC8  src: GUESS (medium)
-    unsigned int lastId;               // 2BD0  src: GUESS (medium)
-    unsigned char _pad_2BD4[0x4];
-};
-static_assert(sizeof(Struct_140d41fc0_self) == 0x2BD8, "Struct_140d41fc0_self layout");
-}
-namespace {
-struct Node {
-    Node* next;
-    char pad[0x68];
-    unsigned int id;
-};
-}
-namespace {
 // Struct_GFxMovieRoot_MovieLevels_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_GFxMovieRoot_MovieLevels_el {
     int unk00;  // 00
@@ -316,28 +258,28 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* targetObject /* src: GUESS (m
     *(unsigned int*)&strTemp = 0;
 
     void* heap = this->pHeap;
-    Struct_140d3db60* node = (Struct_140d3db60*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0xD0, 0);
+    GFxLoadQueueEntry* node = (GFxLoadQueueEntry*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0xD0, 0);
     if (node) {
         GString_ctor_fc860(&strTemp, varName);
-        GString_ctor_fc9d0(&node->url);
-        node->characterHandle = nullptr;
-        node->clipLoader = 0;
-        node->variablesTarget = 0;
-        node->xmlTarget = 0;
-        node->xmlLoader = nullptr;
-        node->cssTarget = 0;
-        node->cssLoader = nullptr;
-        node->loadType = 4;
+        GString_ctor_fc9d0(&node->URL);
+        node->pCharacter = nullptr;
+        node->MovieClipLoaderHolder = 0;
+        node->LoadVarsHolder = 0;
+        node->XMLHolder = 0;
+        node->XMLHolder_Loader = nullptr;
+        node->CSSHolder = 0;
+        node->CSSHolder_Loader = nullptr;
+        node->Type = 4;
         _ReadWriteBarrier();
         ClearNode20((char*)node);
-        node->loadMethod = loadMethod;
-        *(int*)&node->level = -1;
-        node->next = nullptr;
-        GString_assign_fd1f0(&node->url, &strTemp);
-        node->isQuietOpen = 0;
-        node->isCanceled = 0;
+        node->Method = loadMethod;
+        *(int*)&node->Level = -1;
+        node->pNext = nullptr;
+        GString_assign_fd1f0(&node->URL, &strTemp);
+        node->QueitOpen = 0;
+        node->Canceled = 0;
         flags = 1;
-        node->entryNumber = -1;
+        node->EntryTime = -1;
     } else {
         node = nullptr;
     }
@@ -350,23 +292,23 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* targetObject /* src: GUESS (m
     }
 
     if (node) {
-        GASValue_SetAsObject(&node->variablesTarget, targetObject);
+        GASValue_SetAsObject(&node->LoadVarsHolder, targetObject);
         RefObj* state = (*(RefObj * (**)(char*, uint64_t))((Struct_140d43350_unk10*)this->unk10)->unk18)((char*)&this->unk10, 0x17);
         if (state) {
             RefCountImpl_Release(state);
             GFxMovieRoot_AddLoadQueueEntryMT(this, node);
         } else {
             int id = ++*(int*)&this->LastLoadQueueEntryCnt;
-            node->entryNumber = id;
-            Struct_140d3db60* cur = (Struct_140d3db60*)this->pLoadQueueHead;
+            node->EntryTime = id;
+            GFxLoadQueueEntry* cur = (GFxLoadQueueEntry*)this->pLoadQueueHead;
             if (cur) {
-                char** next = (char**)cur->next;
+                char** next = (char**)cur->pNext;
                 while (next) {
                     char** n = (char**)*next;
-                    cur = (Struct_140d3db60*)next;
+                    cur = (GFxLoadQueueEntry*)next;
                     next = n;
                 }
-                cur->next = node;
+                cur->pNext = node;
             } else {
                 *(void**)&this->pLoadQueueHead = node;
             }
@@ -483,50 +425,40 @@ long long GFxMovieRoot::GetStats(void* subArg__p, unsigned char subFlag /* src: 
     return firstResult;  // src: GUESS (low)
 }
 
+struct ImeManager {  // GFxIMEManager
+    const void** vtbl;
+    __forceinline void OnFocus(GFxMovieRoot* movie) { ((void (*)(ImeManager*, GFxMovieRoot*))vtbl[0x88 / 8])(this, movie); }
+};
+struct LocalImeManager {
+    ImeManager* object;
+    __forceinline ~LocalImeManager() {
+        if (object)
+            RefCountImpl_Release(object);
+    }
+};
 // sub_140d4c8a0  name: GFxMovieRoot::OnMovieFocus  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.653, 1 matched callees agree; declared void GFxMovieRoot::OnMovieFocus(bool))
 // sub_140d4c8a0: toggles bit 18 on +0x25E0 (clearing 4 sub-entries when false) and notifies listener 0x1B
 void GFxMovieRoot::OnMovieFocus(bool enable) {
     SKD_FN(140d4c8a0);
     if (!enable) {
-        char* p = (char*)((Struct_140d4c8a0_self_2*)this)->keyboardStates;
-        for (size_t i = 4; i != 0; --i) {
-            GFxKeyboardState_ResetState(p);
-            p += 0x688;
-        }
-        this->mouseStateFlags &= 0xE0;
-        *(uint64_t*)((Struct_140d4c8a0_self_2*)this)->unk9CC = 0;
-        this->mouseButtons = 0;
-        this->mouseX = 0;
-        _ReadWriteBarrier();
-        *(uint64_t*)((Struct_140d4c8a0_self_2*)this)->unk9FC = 0;
-        this->unk9F0 = 0;
-        this->unk9F8 = 0;
-        this->unkA04 &= 0xE0;
-        _ReadWriteBarrier();
-        *(uint64_t*)((Struct_140d4c8a0_self_2*)this)->unkA2C = 0;
-        this->unkA20 = 0;
-        this->unkA28 = 0;
-        this->unkA34 &= 0xE0;
-        _ReadWriteBarrier();
-        *(uint64_t*)((Struct_140d4c8a0_self_2*)this)->unkA5C = 0;
-        this->unkA50 = 0;
-        this->unkA58 = 0;
-        this->unkA64 &= 0xE0;
+        constexpr int kMaxKeyboards = 4;
+        constexpr int kMaxMice = 4;
+        for (int i = 0; i < kMaxKeyboards; ++i)
+            GFxKeyboardState_ResetState(this->keyboardStates[i]);
+        for (int i = 0; i < kMaxMice; ++i)
+            this->mouseStates[i].Reset();
     }
 
-    uint32_t flags = this->Flags;
+    constexpr uint32_t kIsFocused = 0x40000;
     if (enable)
-        flags |= 0x40000u;
+        this->Flags |= kIsFocused;
     else
-        flags &= ~0x40000u;
-    this->Flags = flags;
+        this->Flags &= ~kIsFocused;
 
-    void* sub = &this->unk10;
-    RefObj_140d4c8a0* obj = (*(RefObj_140d4c8a0 * (**)(void*, uint32_t))(*(char**)sub + 0x18))(sub, 0x1B);
-    if (obj) {
-        (*(void (**)(RefObj_140d4c8a0*, char*))(*(char**)obj + 0x88))(obj, (char*)this);
-        RefCountImpl_Release(obj);
-    }
+    void* const states = &this->unk10;
+    const LocalImeManager ime = {(*(ImeManager * (**)(void*, uint32_t))(*(char**)states + 0x18))(states, 0x1B)};
+    if (ime.object)
+        ime.object->OnFocus(this);
 }
 
 // sub_140d4fc20  name: GFxMovieRoot::Release  // src: SCALEFORM_SDK (slot of a matched vtable 0.566; declared void GFxMovieRoot::Release(void))
@@ -623,18 +555,17 @@ void GFxMovieRoot::SetPerspectiveFOV(float value /* src: GUESS (medium) */) {
 // Appends a node to the singly-linked list at +0x2BC8 after assigning it the next ID from +0x2BD0.
 void GFxMovieRoot::GFxMovieRoot_AppendNodeWithNewId(void* node__p) {
     SKD_FN(140d41fc0);
-    Struct_140d41fc0_self* self = (Struct_140d41fc0_self*)this;
-    Node* node = (Node*)node__p;
-    ++self->lastId;
-    node->id = self->lastId;
-    Node* cur = (Node*)self->head;
+    GFxLoadQueueEntry* node = (GFxLoadQueueEntry*)node__p;
+    ++LastLoadQueueEntryCnt;
+    node->EntryTime = LastLoadQueueEntryCnt;
+    GFxLoadQueueEntry* cur = pLoadQueueHead;
     if (!cur) {
-        self->head = node;
+        pLoadQueueHead = node;
     } else {
-        for (Node* next = cur->next; next; next = next->next) {
+        for (GFxLoadQueueEntry* next = cur->pNext; next; next = next->pNext) {
             cur = next;
         }
-        cur->next = node;
+        cur->pNext = node;
     }
 }
 

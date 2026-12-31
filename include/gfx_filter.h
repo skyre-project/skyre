@@ -3,8 +3,11 @@
 #pragma once
 #include <stddef.h>
 #include "gfx_array.h"
+#include "types/GFxFilterDesc.h"
 
 extern "C" void GArrayData_Resize_36ed0(gfx::ArrayData* filters, size_t count);  // 140d36ed0: Resize
+
+extern "C" void* GRenderer_Cxform_ctor(void* self);  // 140d6dcf0: GRenderer::Cxform::Cxform: no change
 
 namespace gfx {
 
@@ -20,46 +23,20 @@ enum FilterType : unsigned char {
     kFilterTypeMask = 0x0F,  // the other bits say how the filter is drawn
 };
 
-struct BlurFilterParams {
-    unsigned mode;          // 00
-    float blurX;            // 04
-    float blurY;            // 08
-    unsigned passes;        // 0C
-    float offsetX;          // 10
-    float offsetY;          // 14
-    unsigned color;         // 18
-    unsigned color2;        // 1C
-    float strength;         // 20
-    float colorTransform[8];  // 24
-};
-static_assert(sizeof(BlurFilterParams) == 0x44, "GRenderer::BlurFilterParams layout");
+using BlurFilterParams = GRenderer__BlurFilterParams;
+using FilterDesc = GFxFilterDesc;
 
-struct ColorMatrix {
-    float values[20];
-};
+__forceinline unsigned TypeOf(const FilterDesc& filter) { return filter.Flags & kFilterTypeMask; }
 
-struct FilterDesc {          // GFxFilterDesc
-    unsigned char flags;     // 00  FilterType and more
-    char unk01;              // 01
-    short angle;             // 02  in tenths of a degree
-    short distance;          // 04  in twips
-    char unk06[2];           // 06
-    BlurFilterParams blur;   // 08
-    ColorMatrix colorMatrix;  // 4C
-
-    __forceinline unsigned Type() const { return flags & kFilterTypeMask; }
-    // The bytes between the members are not copied.
-    __forceinline FilterDesc& operator=(const FilterDesc& other) {
-        flags = other.flags;
-        angle = other.angle;
-        distance = other.distance;
-        blur = other.blur;
-        colorMatrix = other.colorMatrix;
-        return *this;
-    }
-};
-static_assert(offsetof(FilterDesc, blur) == 0x08 && offsetof(FilterDesc, colorMatrix) == 0x4C && sizeof(FilterDesc) == 0x9C,
-              "GFxFilterDesc layout");
+__forceinline void Initialize(BlurFilterParams* params) {
+    params->Mode = 0;
+    params->BlurX = 5.0f;
+    params->BlurY = 5.0f;
+    params->Passes = 1;
+    params->Offset.SetPoint(0.0f, 0.0f);
+    params->Strength = 1.0f;
+    GRenderer_Cxform_ctor(&params->cxform);
+}
 
 struct CharFilterDesc {         // GFxASCharacter::CharFilterDesc
     ArrayData filters;          // 00  of FilterDesc

@@ -1,5 +1,6 @@
 // BGSDecalEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDecalEmitter.h
+#include "types/DECAL_CREATION_DATA.h"
 #include "types/BGSDecalEmitter.h"
 #include "types/bhkCollisionFilter.h"
 #include "types/TES.h"
@@ -339,52 +340,52 @@ void BGSDecalEmitter::Update() {
         unsigned var = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 4);  // src: GUESS (low) (random variant)
         float cp[3] = {pos[0], pos[1], pos[2]};  // src: GUESS (low) (cell lookup point)
         TESObjectCELL* dcell = g_tes->GetCellForPoint(cp);  // src: GUESS (medium) (cell to add decal to)
-        alignas(16) char pr[0xd0];  // src: GUESS (medium) (decal creation params, retail rbp-0x30)
-        DECAL_CREATION_DATA_ctor(pr);
-        *(float*)(pr + 0x00) = pos[0];
-        *(float*)(pr + 0x04) = pos[1];
-        *(float*)(pr + 0x08) = pos[2];
-        *(float*)(pr + 0x0c) = nrm[0];
-        *(float*)(pr + 0x10) = nrm[1];
-        *(float*)(pr + 0x14) = nrm[2];
-        *(float*)(pr + 0x4c) = size;
-        *(float*)(pr + 0x50) = size;
-        *(float*)(pr + 0x54) = 48.0f;
+        alignas(16) DECAL_CREATION_DATA decal;  // src: LE_MAP (type)
+        DECAL_CREATION_DATA_ctor((char*)&decal);
+        decal.origin.x = pos[0];
+        decal.origin.y = pos[1];
+        decal.origin.z = pos[2];
+        decal.direction.x = nrm[0];
+        decal.direction.y = nrm[1];
+        decal.direction.z = nrm[2];
+        decal.width = size;
+        decal.height = size;
+        decal.depth = 48.0f;
         for (int k = 0; k < 9; ++k)
-            ((float*)(pr + 0x58))[k] = rm[k];
+            ((float*)&decal.projection)[k] = rm[k];
         Struct_140200bb0_d* d = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData;  // src: GUESS (high) (decal data)
-        *(unsigned char*)(pr + 0xb4) = (d->flags & 8) ? 0xff : (unsigned char)var;
-        char* old = *(char**)(pr + 0x28);  // src: GUESS (medium) (previous target ref)
+        decal.subTexture = (d->flags & 8) ? 0xff : (unsigned char)var;
+        char* old = (char*)decal.avObject;  // src: GUESS (medium) (previous target ref)
         if (old != (char*)obj) {
             if (obj)
                 _InterlockedIncrement((volatile long*)&obj->refCount);
-            *(char**)(pr + 0x28) = (char*)obj;
+            decal.avObject = (NiAVObject*)obj;
             if (old)
                 NiRelease(old);
         }
         d = (Struct_140200bb0_d*)((Struct_140200bb0_req*)this)->decalImpactData;
-        *(char**)(pr + 0x38) = tex;
-        *(void**)(pr + 0x40) = d->unk68;
-        *(unsigned char*)(pr + 0xb7) = d->flags & 1;
-        *(float*)(pr + 0x88) = d->unkA0;
-        *(unsigned char*)(pr + 0xba) = d->unkA4;
-        *(unsigned char*)(pr + 0xb8) = (d->flags >> 2) & 1;
-        *(unsigned char*)(pr + 0xb9) = (d->flags >> 1) & 1;
-        *(float*)(pr + 0x98) = d->unk9C;
-        *(float*)(pr + 0x9c) = d->unk50;
-        *(float*)(pr + 0xa0) = d->unk54;
+        decal.textureSet = (BGSTextureSet*)tex;
+        decal.textureSet2 = (BGSTextureSet*)d->unk68;
+        decal.parallaxOcclusion = d->flags & 1;
+        decal.parallaxScale = d->unkA0;
+        decal.parallaxMaxPasses = d->unkA4;
+        decal.alphaTesting = (d->flags >> 2) & 1;
+        decal.alphaBlending = (d->flags >> 1) & 1;
+        decal.specular = d->unk9C;
+        decal.epsilonAngle = d->unk50;
+        decal.placementRadius = d->unk54;
         unsigned col32 = d->color;  // src: GUESS (medium) (packed decal colour)
         const float byteScale = 0.003921569f;  // 1/255
         float cr = (float)(int)(unsigned char)(col32 >> 16) * byteScale;  // src: GUESS (medium) (red)
         float cg = (float)(int)((unsigned short)col32 >> 8) * byteScale;  // src: GUESS (medium) (green)
         float cb = (float)(int)(unsigned char)col32 * byteScale;  // src: GUESS (medium) (blue)
-        *(float*)(pr + 0xa4) = cb;
-        *(float*)(pr + 0xa8) = cg;
-        *(float*)(pr + 0xac) = cr;
-        TESObjectCELL_AddDecal(dcell, (float*)pr, false);
+        decal.vertexColor.red = cb;
+        decal.vertexColor.green = cg;
+        decal.vertexColor.blue = cr;
+        TESObjectCELL_AddDecal(dcell, (float*)&decal, false);
         placed = true;
-        if (*(char**)(pr + 0x28))
-            NiRelease(*(char**)(pr + 0x28));
+        if (decal.avObject)
+            NiRelease((char*)decal.avObject);
         if (owner)
             Release((char*)owner);
         break;

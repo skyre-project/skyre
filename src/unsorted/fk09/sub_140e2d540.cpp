@@ -1,32 +1,13 @@
 // name: BuildGlyphTexturePages  // src: GUESS (confidence: medium) (loops glyph nodes by page index, sizes a power-of-two image, rasterizes glyph shapes into it, then c)
 // sub_140e2d540: builds packed glyph texture pages and registers texture glyphs
-#include "types/GlyphTextureCache.h"
+#include "types/GFxFontGlyphPacker.h"
+#include "types/GFxFontResource.h"
+#include "types/GImage.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
 #include <math.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e2d540_pImg: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e2d540_pImg {
-    unsigned char _pad_0[0x14];
-    int width;                          // 14  src: GUESS (medium)
-    int height;                          // 18  src: GUESS (medium)
-    unsigned int pitch;                 // 1C  src: GUESS (medium)
-    void* pixels;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e2d540_pImg) == 0x28, "Struct_140e2d540_pImg layout");
-}
-
-namespace {
-// Struct_140e2d540_pFont_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e2d540_pFont_2 {
-    unsigned char _pad_0[0x18];
-    void* fontProvider;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e2d540_pFont_2) == 0x20, "Struct_140e2d540_pFont_2 layout");
-}
 
 namespace {
 // Struct_140e2d540_pTexInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -96,26 +77,9 @@ static_assert(sizeof(Struct_140e2d540_pImgRes) == 0x38, "Struct_140e2d540_pImgRe
 
 namespace {
 struct RefCountObj;
-struct GImage;
 
-struct GlyphNode {
-    char* pFont;                        // +0x00
-    uint32_t glyphIndex;                // +0x08
-    int32_t aliasIndex;                 // +0x0C
-    uint32_t pageIndex;                 // +0x10
-    float x0;                           // +0x14
-    float y0;                           // +0x18
-    float x1;                           // +0x1C
-    float y1;                           // +0x20
-    float ox;                           // +0x24
-    float oy;                           // +0x28
-    uint32_t pad2C;                     // +0x2C
-};
-
-struct GlyphNodeArray {
-    GlyphNode* data;                    // +0x00
-    uint64_t size;                      // +0x08
-};
+using GlyphNode = GFxFontGlyphPacker::GlyphInfo;
+using GlyphNodeArray = gfx::Array<GlyphNode>;
 
 struct StackGlyphEntry {
     uint32_t texId;                     // +0x00 (rsp+0x30)
@@ -184,12 +148,12 @@ extern "C" char vtbl_141a3be78[];
 extern "C" char vtbl_141a3cca8[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */, GlyphNodeArray* glyphs /* src: GUESS (medium) */, unsigned int pageCount /* src: GUESS (medium) */) {
+extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) */, GlyphNodeArray* glyphs /* src: GUESS (medium) */, unsigned int pageCount /* src: GUESS (medium) */) {
     if (!pageCount)
         return;
 
     unsigned int maxX = 0;
-    GlyphTextureCache* self = cache;
+    GFxFontGlyphPacker* self = cache;
     unsigned int pageIdx = 0;
     GlyphNodeArray* arr = glyphs;
     unsigned int curPage = 0;
@@ -200,13 +164,13 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
         unsigned int idx = 0;
         if (count) {
             size_t i = 0;
-            GlyphNode* nodes = glyphs->data;
+            GlyphNode* nodes = glyphs->items;
             do {
-                if (nodes[i].pageIndex == pageIdx) {
-                    int cx = ceilf(nodes[i].x1);
+                if (nodes[i].textureIndex == pageIdx) {
+                    int cx = ceilf(nodes[i].bounds.Right);
                     if (cx > (int)maxX)
                         maxX = cx;
-                    int cy = ceilf(nodes[i].y1);
+                    int cy = ceilf(nodes[i].bounds.Bottom);
                     pageIdx = curPage;
                     if (cy > (int)maxY)
                         maxY = cy;
@@ -215,8 +179,8 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
             } while (i < count);
         }
 
-        unsigned int w = self->maxTextureWidth;
-        unsigned int h = self->maxTextureHeight;
+        unsigned int w = self->config.TextureWidth;
+        unsigned int h = self->config.TextureHeight;
         if (maxX <= (w >> 1)) {
             w = 1;
             if (maxX > 1) {
@@ -234,8 +198,8 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
             }
         }
 
-        GlyphTextureCache* pSelf = cache;
-        void* heap = cache->heap;
+        GFxFontGlyphPacker* pSelf = cache;
+        void* heap = cache->fontHeap;
         GImage* rawImg = (*(GImage * (**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0x48, 0);
         GImage* pImg;
         if (rawImg) {
@@ -246,36 +210,36 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
             pImg = nullptr;
         }
 
-        memset(((Struct_140e2d540_pImg*)pImg)->pixels, 0, (unsigned int)(w * h));
+        memset(pImg->pData, 0, (unsigned int)(w * h));
 
         arr = glyphs;
         unsigned int k = 0;
         if (glyphs->size) {
             size_t idx2 = 0;
             do {
-                GlyphNode* node = &arr->data[idx2];
-                if (node->pageIndex == curPage) {
-                    void* fontProvider = ((Struct_140e2d540_pFont_2*)node->pFont)->fontProvider;
+                GlyphNode* node = &arr->items[idx2];
+                if (node->textureIndex == curPage) {
+                    void* fontProvider = node->font->pFont;
                     void* shape = (*(void* (**)(void*, unsigned int, uint64_t))(*(char**)fontProvider + 0x30))(
                         fontProvider, node->glyphIndex, 0);
                     if (shape) {
-                        float scale1 = (1024.0f / (float)pSelf->nominalGlyphSize) * 0.0625f;
-                        (*(void (**)(void*, char*, float))(*(char**)shape + 0x30))(shape, (char*)&pSelf->glyphShape, scale1);
+                        float scale1 = (1024.0f / (float)pSelf->config.NominalSize) * 0.0625f;
+                        (*(void (**)(void*, char*, float))(*(char**)shape + 0x30))(shape, (char*)&pSelf->shape, scale1);
                         char* rast = (char*)&pSelf->rasterizer;
                         sub_140e857b0(rast);
-                        float scale2 = (float)pSelf->nominalGlyphSize / 1024.0f;
-                        GRasterizer_AddShape(rast, &pSelf->glyphShape, scale2, 0xFFFFFFFF);
+                        float scale2 = (float)pSelf->config.NominalSize / 1024.0f;
+                        GRasterizer_AddShape(rast, &pSelf->shape, scale2, 0xFFFFFFFF);
                         if (GRasterizer_SortCells(rast)) {
-                            int dy = pSelf->rasterizerMaxY - cache->unk18C;
-                            int pad = cache->glyphPadding;
-                            int startX = pad + (int)floorf(node->x0);
-                            int startY = pad + (int)floorf(node->y0);
+                            int dy = pSelf->rasterizer.MaxY - cache->rasterizer.MinY;
+                            int pad = cache->config.PadPixels;
+                            int startX = pad + (int)floorf(node->bounds.Left);
+                            int startY = pad + (int)floorf(node->bounds.Top);
                             unsigned int row = 0;
                             unsigned int numRows = dy + 1;
                             if (numRows) {
                                 intptr_t sx = startX;
                                 do {
-                                    char* dst = (char*)((Struct_140e2d540_pImg*)pImg)->pixels + (unsigned int)((row + startY) * ((Struct_140e2d540_pImg*)pImg)->pitch) + sx;
+                                    char* dst = (char*)pImg->pData + (unsigned int)((row + startY) * pImg->Pitch) + sx;
                                     GRasterizer_SweepScanline(rast, row, dst, 1);
                                     ++row;
                                 } while (row < numRows);
@@ -291,18 +255,18 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
             maxX = 0;
         }
 
-        uint32_t* pIdGen = (uint32_t*)pSelf->textureIdCounter;
+        uint32_t* pIdGen = (uint32_t*)pSelf->textureIdGenerator;
         uint32_t texId = *pIdGen;
-        float invW = 1.0f / (float)((Struct_140e2d540_pImg*)pImg)->width;
-        float imgH = ((Struct_140e2d540_pImg*)pImg)->height;
+        float invW = 1.0f / (float)pImg->Width;
+        float imgH = pImg->Height;
         *pIdGen = texId + 1;
 
         ImageCreateInfoRaw info;
         void* pCreator = pSelf->imageCreator;
-        info.f28 = pSelf->unk38;
-        info.f30 = pSelf->unk40;
-        info.f50 = pSelf->unk220;
-        info.f48 = (uint64_t)pSelf->heap;
+        info.f28 = (uint64_t)pSelf->renderConfig;
+        info.f30 = (uint64_t)pSelf->log;
+        info.f50 = pSelf->isLoadingThreaded;
+        info.f48 = (uint64_t)pSelf->fontHeap;
         info.f0 = 1;
         info.pImage = pImg;
         info.f8 = 0;
@@ -315,7 +279,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
 
         RefCountObj* pTexInfo = (*(RefCountObj * (**)(void*, ImageCreateInfoRaw*))(*(char**)pCreator + 0x8))(pCreator, &info);
 
-        void* heap2 = pSelf->heap;
+        void* heap2 = pSelf->fontHeap;
         Struct_140e2d540_pImgRes* pImgRes = (Struct_140e2d540_pImgRes*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap2 + 0x50))(heap2, 0x38, 0);
         if (pImgRes) {
             pImgRes->pLib = 0;
@@ -339,18 +303,18 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
         if (arr->size) {
             size_t idx3 = 0;
             do {
-                GlyphNode* base = arr->data;
+                GlyphNode* base = arr->items;
                 GlyphNode* n = &base[idx3];
-                Struct_140e2d540_pFont* pFont = (Struct_140e2d540_pFont*)n->pFont;
-                float left = n->x0;
-                float top = n->y0;
-                float right = n->x1;
-                float bottom = n->y1;
-                float ox = n->ox;
-                float oy = n->oy;
-                uint32_t pIdx = n->pageIndex;
+                Struct_140e2d540_pFont* pFont = (Struct_140e2d540_pFont*)n->font;
+                float left = n->bounds.Left;
+                float top = n->bounds.Top;
+                float right = n->bounds.Right;
+                float bottom = n->bounds.Bottom;
+                float ox = n->origin.x;
+                float oy = n->origin.y;
+                uint32_t pIdx = n->textureIndex;
                 uint32_t gIdx = n->glyphIndex;
-                int32_t aIdx = n->aliasIndex;
+                int32_t aIdx = n->sameAs;
 
                 StackGlyphEntry entry;
                 entry.glyphIndex = gIdx;
@@ -366,13 +330,13 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
 
                 if (aIdx != -1) {
                     GlyphNode* aliasNode = &base[(uint32_t)aIdx];
-                    left = aliasNode->x0;
-                    top = aliasNode->y0;
-                    right = aliasNode->x1;
-                    bottom = aliasNode->y1;
-                    ox = aliasNode->ox;
-                    oy = aliasNode->oy;
-                    pIdx = aliasNode->pageIndex;
+                    left = aliasNode->bounds.Left;
+                    top = aliasNode->bounds.Top;
+                    right = aliasNode->bounds.Right;
+                    bottom = aliasNode->bounds.Bottom;
+                    ox = aliasNode->origin.x;
+                    oy = aliasNode->origin.y;
+                    pIdx = aliasNode->textureIndex;
                     entry.x0 = left;
                     entry.y0 = top;
                     entry.x1 = right;
@@ -383,7 +347,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
                 }
 
                 if (pIdx == curPage) {
-                    void* heap3 = cache->heap;
+                    void* heap3 = cache->fontHeap;
                     Struct_140e2d540_pTexGlyph* pTexGlyph = (Struct_140e2d540_pTexGlyph*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap3 + 0x50))(heap3, 0x38, 0);
                     if (pTexGlyph) {
                         *(void**)pTexGlyph = vtbl_1418ef390;

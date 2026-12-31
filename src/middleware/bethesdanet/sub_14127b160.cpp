@@ -18,9 +18,9 @@ struct Record {
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Record) == 0x30, "Record layout");
-extern "C" void std_vector_0x30_Emplace_reallocate(bnet::Vector<Record>* self, Record* place, const Record* record);  // 141278020: _Emplace_reallocate
+extern "C" void std_vector_0x30_Emplace_reallocate(bnet::Vector<Record>* self, Record* place, const Record* record) throw(...);  // 141278020: _Emplace_reallocate
 
-extern "C" void sub_14127b160(bnet::Vector<Record>* self, const Record* record) {
+extern "C" void sub_14127b160(bnet::Vector<Record>* self, const Record* record) noexcept {
     Record* place = self->last;
     if (self->endOfBlock == place) {
         std_vector_0x30_Emplace_reallocate(self, place, record);

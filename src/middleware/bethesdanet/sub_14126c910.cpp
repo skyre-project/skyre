@@ -1,38 +1,47 @@
 // name: std::vector::vector  // src: GUESS (confidence: high) (the runtime's copy constructor with bnet's allocator; items of 0x1C8 bytes)
 // Copies a vector and its items.
+#include "bnet_mods.h"
 #include "bnet_vector.h"
 #include "bnet_fixed_string.h"
 
-struct Item {
-    bnet::FixedString<40> unk000;       // 000
-    bnet::FixedString<256> unk048;      // 048
-    bnet::FixedString<32> unk168;       // 168
-    bool unk1a8;                        // 1a8
-    char pad1a9[7];                     // 1a9
-    void* unk1b0;                       // 1b0
-    void* unk1b8;                       // 1b8
-    int unk1c0;                         // 1c0
-    int pad1c4;                         // 1c4
-};
-static_assert(offsetof(Item, unk168) == 0x168 && offsetof(Item, unk1b0) == 0x1B0 && sizeof(Item) == 0x1C8, "Item layout");
-extern "C" void FixedString_39_Append(bnet::FixedString<40>* self, const char* text, size_t length);  // 141270740: Append
-extern "C" void FixedString_Append_70500(bnet::FixedString<256>* self, const char* text, size_t length);  // 141270500
-extern "C" bnet::FixedString<32>* FixedString_ctor_6ba90(bnet::FixedString<32>* self, const bnet::FixedString<32>* other);  // 14126ba90: copy constructor
-extern "C" void std_Destroy_range_0x1C8(Item* first, Item* last, bnet::Vector<Item>* allocator);  // 1412651b0: destroys a range
-extern "C" __declspec(noreturn) void std_vector_Xlen_742c0(void* self);  // throws std::length_error
-extern "C" void std_vector_dtor_73f60(bnet::Vector<Item>* self);  // 141273f60: _Tidy
+using bnet::Mods::ReleaseNote;
 
-static __forceinline void ConstructCopy(Item* self, const Item* other) {
-    bnet::ConstructCopy(&self->unk000, &other->unk000, FixedString_39_Append);
-    bnet::ConstructCopy(&self->unk048, &other->unk048, FixedString_Append_70500);
-    FixedString_ctor_6ba90(&self->unk168, &other->unk168);
-    self->unk1a8 = other->unk1a8;
-    self->unk1b0 = other->unk1b0;
-    self->unk1b8 = other->unk1b8;
-    self->unk1c0 = other->unk1c0;
+extern "C" void FixedString_39_Append(bnet::FixedString<40>* self, const char* text, size_t length) throw(...);  // 141270740: Append
+extern "C" void FixedString_Append_70500(bnet::FixedString<256>* self, const char* text, size_t length) throw(...);  // 141270500
+extern "C" bnet::FixedString<32>* FixedString_ctor_6ba90(bnet::FixedString<32>* self, const bnet::FixedString<32>* other) throw(...);  // 14126ba90: copy constructor
+
+// The copy constructor.
+__forceinline bnet::Mods::ReleaseNote::ReleaseNote(const ReleaseNote& other)
+    : noteId(other.noteId, FixedString_39_Append),
+      note(other.note, FixedString_Append_70500),
+      versionName(Uninitialized()),
+      isPublished(other.isPublished),
+      updateTime(other.updateTime),
+      creationTime(other.creationTime),
+      language(other.language) {
+    FixedString_ctor_6ba90(&versionName, &other.versionName);
 }
 
-extern "C" bnet::Vector<Item>* sub_14126c910(bnet::Vector<Item>* self, const bnet::Vector<Item>* other) {
-    return bnet::CopyConstructEach(
-        self, other, [](Item* to, const Item* from) { ConstructCopy(to, from); }, std_Destroy_range_0x1C8, std_vector_Xlen_742c0, std_vector_dtor_73f60);
+extern "C" void std_Destroy_range_0x1C8(ReleaseNote* first, ReleaseNote* last, bnet::Vector<ReleaseNote>* allocator) throw(...);  // 1412651b0: destroys a range
+extern "C" __declspec(noreturn) void std_vector_Xlen_742c0(void* self) throw(...);  // throws std::length_error
+extern "C" void std_vector_dtor_73f60(bnet::Vector<ReleaseNote>* self) throw(...);  // 141273f60: _Tidy
+
+namespace {
+struct Functions {
+    static __forceinline void Copy(ReleaseNote* to, const ReleaseNote* from) { to->ReleaseNote::ReleaseNote(*from); }
+    static __forceinline void Destroy(ReleaseNote* first, ReleaseNote* last, bnet::Vector<ReleaseNote>* allocator) { std_Destroy_range_0x1C8(first, last, allocator); }
+};
+}  // namespace
+
+extern "C" bnet::Vector<ReleaseNote>* sub_14126c910(bnet::Vector<ReleaseNote>* self, const bnet::Vector<ReleaseNote>* other) throw(...) {
+    bnet::SetEmpty<ReleaseNote>(self);
+    if (bnet::Buy(self, other->last - other->first, std_vector_Xlen_742c0)) {
+        try {
+            self->last = bnet::CopyGuarded<Functions>(self, (const ReleaseNote*)other->first, (const ReleaseNote*)other->last, self->first);
+        } catch (...) {
+            std_vector_dtor_73f60(self);
+            throw;
+        }
+    }
+    return self;
 }

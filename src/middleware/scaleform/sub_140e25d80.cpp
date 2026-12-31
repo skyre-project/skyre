@@ -3,18 +3,9 @@
 // sub_140e25d80: decode packed record from a1 into a2 buffer, advance cursor, return 16-bit size.
 #include "types/GFxPathData__PathsIterator.h"
 #include "types/GCompoundShape.h"
-#include "types/GCompoundShape__SPath.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140e25d80_row_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140e25d80_row_el {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140e25d80_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -98,19 +89,9 @@ extern "C" short sub_140e25d80(GFxPathData__PathsIterator* self, GCompoundShape*
         if (s.ok) {
             GCompoundShape_AddCurve(compoundShape, s.f[0], s.f[1], s.f[2], s.g);
         } else {
-            unsigned long long vertices = compoundShape->Vertices;
-            unsigned long long pageIndex = vertices >> 8;
-            if (pageIndex >= compoundShape->Vertices_NumPages) {
-                GArrayPagedBase_allocatePage_2bf20(&compoundShape->Vertices, compoundShape->Vertices >> 8);
-                vertices = compoundShape->Vertices;
-            }
-            float g = s.g;
-            unsigned long long savedVertices = (unsigned char)vertices;
-            char* row = (char*)((unsigned long long*)compoundShape->Vertices_Pages)[pageIndex];
-            ((Struct_140e25d80_row_el*)row)[savedVertices].x = s.f[2];
-            ((Struct_140e25d80_row_el*)row)[savedVertices].y = g;
-            ++compoundShape->Vertices;
-            ++*(int*)&compoundShape->CurrPath->NumVertices;
+            const GPointF point = {s.f[2], s.g};
+            compoundShape->Vertices.Append(point, GArrayPagedBase_allocatePage_2bf20);
+            ++compoundShape->CurrPath->NumVertices;
         }
     }
     unsigned long long nextPath = c.q;

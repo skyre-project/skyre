@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141481630_a1) == 0x38, "Struct_141481630_a1 layout")
 extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141481630(Struct_141481630_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_141481630(Struct_141481630_a1* self /* src: GUESS (high) */) noexcept {
     try {
         *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->deleter);

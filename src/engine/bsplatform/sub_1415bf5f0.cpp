@@ -1,6 +1,6 @@
 // name: AddUniqueStringEntry  // src: GUESS (confidence: medium) (linear scan of entries at +0xE0 using _stricmp on key strings, appends only when no match, else retu)
 // sub_1415bf5f0: deduplicating append of a 40-byte entry into array at +0xE0
-#include "types/Struct_1415bf5f0.h"
+#include "types/NamedObjectRecord.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <string.h>
@@ -58,15 +58,15 @@ struct ScopedEntry {
 };
 }  // namespace
 
-extern "C" void sub_1415bf5f0(Struct_1415bf5f0* self /* src: GUESS (medium) */, const EntryData* entry /* src: GUESS (medium) */) {
-    uint32_t entryCount = self->stringPairCount;  // src: GUESS (medium)
+extern "C" void sub_1415bf5f0(NamedObjectRecord* self /* src: GUESS (medium) */, const EntryData* entry /* src: GUESS (medium) */) {
+    uint32_t entryCount = self->items.size;  // src: GUESS (medium)
     uint32_t index = 0;  // src: GUESS (medium)
     if (entryCount) {
         for (;;) {
             int cmpResult;  // src: GUESS (medium)
             {
                 ScopedBSStr lhsStr(entry->first);  // src: GUESS (low)
-                const EntryData* entries = (const EntryData*)self->stringPairs;  // src: GUESS (medium)
+                const EntryData* entries = (const EntryData*)self->items.items;  // src: GUESS (medium)
                 ScopedBSStr rhsStr(entries[index].first);  // src: GUESS (low)
                 const char* rhsText = rhsStr.c_str();  // src: GUESS (low)
                 const char* lhsText = lhsStr.c_str();  // src: GUESS (low)
@@ -78,10 +78,10 @@ extern "C" void sub_1415bf5f0(Struct_1415bf5f0* self /* src: GUESS (medium) */, 
             }
             if (!cmpResult)
                 return;
-            if (++index >= self->stringPairCount)
+            if (++index >= self->items.size)
                 break;
         }
     }
     ScopedEntry newEntry(*entry);  // src: GUESS (medium)
-    AppendStringPairEntry(&self->stringPairs, &newEntry);
+    AppendStringPairEntry(&self->items, &newEntry);
 }

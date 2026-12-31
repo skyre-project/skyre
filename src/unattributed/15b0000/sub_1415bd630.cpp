@@ -66,8 +66,8 @@ extern "C" char sub_1415bd630(MarketplaceContentEntry* self, const char* name /*
     while (name[nameLen]);
     if (!nameLen)
         return 0;
-    Struct_1415bd630_vec* vec = (Struct_1415bd630_vec*)&self->tagsBegin;  // src: GUESS (medium)
-    for (Struct_1415bd630_it* it = (Struct_1415bd630_it*)vec->begin; (char*)it != (char*)self->tagsEnd; ++it) {  // src: GUESS (medium)
+    Struct_1415bd630_vec* vec = (Struct_1415bd630_vec*)&self->tags;  // src: GUESS (medium)
+    for (Struct_1415bd630_it* it = (Struct_1415bd630_it*)vec->begin; (char*)it != (char*)self->tags.last; ++it) {  // src: GUESS (medium)
         const char* cur = (char*)it;  // src: GUESS (medium)
         if (it->capacity >= 0x10u)
             cur = *(const char**)it;

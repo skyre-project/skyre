@@ -15,7 +15,7 @@ extern "C" void bnet_JobQueue_SetThreadCount(void* self, void* count);  // 14134
 extern "C" void bnet_Buffer_Close_463c0(void*);  // 1413463c0
 extern "C" long long bnet_Buffer_Close_81e30(void*);  // 141281e30
 
-extern "C" long long sub_141346a70(Struct_141346a70_a1* self /* src: GUESS (medium) */) {
+extern "C" long long sub_141346a70(Struct_141346a70_a1* self /* src: GUESS (medium) */) noexcept {
     try {
         bnet_JobQueue_DestroyWorkers(self);
         bnet_JobQueue_SetThreadCount(self, 0);

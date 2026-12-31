@@ -6,10 +6,10 @@
 
 using Result = bnet::CallbackParams<msvc::SharedPointer>;
 
-extern "C" Result* bnet_CallbackParams_ctor_81140(Result* self, Result* other);  // 141281140: move constructor
-extern "C" void sub_141423be0(void* target, Result* result);
+extern "C" Result* bnet_CallbackParams_ctor_81140(Result* self, Result* other) throw(...);  // 141281140: move constructor
+extern "C" void sub_141423be0(void* target, Result* result) throw(...);
 
-extern "C" void sub_141423af0(const bnet::PointerCallable* self, Result* result) {
+extern "C" void sub_141423af0(const bnet::PointerCallable* self, Result* result) noexcept {
     Result parameter;
     Result* moved = bnet_CallbackParams_ctor_81140(&parameter, result);
     sub_141423be0(self->target, moved);

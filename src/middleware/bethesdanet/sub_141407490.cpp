@@ -11,7 +11,9 @@ static_assert(offsetof(PurchasePreview, previewToken) == 0x5618, "PurchasePrevie
 extern "C" void DeserializeConvertBundlePreview(const void* json, void* bundle, long long* error, const void* request);  // 141453fd0: converts the preview of a bundle
 
 extern "C" void sub_141407490(const void* json, PurchasePreview* preview, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertPurchasePreviewResult", json, error, request);
-    if (bnet_Json_ReadString_Required(&context, "preview_token", &preview->previewToken, false, false))
-        bnet::ReadWith(&context, kJsonRoot, DeserializeConvertBundlePreview, preview->bundle, FindJsonMemberDefault);
+    const JsonReadContext texts = {"ConvertPurchasePreviewResult", json, error, request};
+    const JsonReadContext texts2 = {"ConvertPurchasePreviewResult", json, error, request};
+    *error = 0;
+    if (bnet_Json_ReadString_Required(&texts, "preview_token", &preview->previewToken, false, false))
+        bnet::ReadWith(&texts2, kJsonRoot, DeserializeConvertBundlePreview, preview->bundle, FindJsonMemberDefault);
 }

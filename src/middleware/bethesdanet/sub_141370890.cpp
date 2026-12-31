@@ -20,14 +20,13 @@ extern "C" void JsonWriter_WriteTextMember(JsonWriter* self, const char* name, c
 extern "C" void JsonWriter_BeginMember(JsonWriter* self);  // 1413006c0: a comma, if needed
 extern "C" void JsonWriter_WriteKey(JsonWriter* self, const char* name);  // 1413005b0: the name of a value
 extern "C" void FixedString_Append_8b8d0(JsonWriter* self, const char* text);  // 14128b8d0: Append
-extern "C" NumberText* JsonText_FromUInt64(NumberText* self, unsigned long long value);  // 1413003d0: formats the value
+static_assert(sizeof(NumberText) == 0x730, "NumberText");
+extern "C" NumberText JsonText_FromUInt64(unsigned long long value);  // 1413003d0: formats the value
 
 static __forceinline void WriteNumber(JsonWriter* json, const char* name, unsigned long long value) {
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, name);
-    NumberText text;
-    FixedString_Append_8b8d0(json, JsonText_FromUInt64(&text, value)->Get());
-    ((bnet::Vector<char>*)&text)->FreeBlock();
+    FixedString_Append_8b8d0(json, JsonText_FromUInt64(value).Get());
 }
 
 extern "C" void sub_141370890(Request* self, const String* uploadId, const Part* part) {

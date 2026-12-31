@@ -85,7 +85,7 @@ extern "C" unsigned char sub_140dcdb40(Struct_140dcdb40_stack* self /* src: GUES
         void** vtable = *(void***)subobject;
         unsigned char* value = GASValue_ctor_0bb00(valueBuf, obj);
         ((SetChildFn)vtable[3])(subobject, self->context, &key, value, &created);
-        if (((Struct_140dcdb40_refObject*)key)->refCount-- == 1)
+        if (--((Struct_140dcdb40_refObject*)key)->refCount == 0)
             GASStringNode_ReleaseNode(key);
     }
     GASValue_dtor(valueBuf);

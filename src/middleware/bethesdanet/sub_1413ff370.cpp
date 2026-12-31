@@ -1,13 +1,9 @@
 // name: ConvertContentDownloadInfo  // src: EXE (the name it gives itself in its messages)
 // Reads which releases of a content can be downloaded for one platform.
+#include "bnet_mods.h"
 #include "bnet_b_json_readers.h"
 
-struct ContentDownloadInfo {
-    char unpublished[0x18];             // 00
-    char published[0x18];               // 18
-    long long hardwarePlatform;         // 30
-};
-static_assert(offsetof(ContentDownloadInfo, hardwarePlatform) == 0x30, "ContentDownloadInfo layout");
+using bnet::Mods::ContentDownloadInfo;
 
 using PlatformResult = bnet::Optional<long long>;
 
@@ -19,9 +15,10 @@ extern "C" bool bnet_Json_ReadArray_e9ed0(const JsonReadContext* context, const 
 extern "C" void ConvertBinaryReleaseInfo(const void* json, void* release, long long* error, const void* request);  // 1413fcfd0: ConvertBinaryReleaseInfo
 
 extern "C" void sub_1413ff370(const void* json, ContentDownloadInfo* info, long long* error, const void* request) {
-    JsonReadContext context = {"ConvertContentDownloadInfo", json, error, request};
-    if (!ReadJsonEnum_ecab0(&context, "hardware_platform", PlatformFromText, &info->hardwarePlatform, false))
+    const JsonReadContext enums = {"ConvertContentDownloadInfo", json, error, request};
+    const JsonReadContext lists = {"ConvertContentDownloadInfo", json, error, request};
+    if (!ReadJsonEnum_ecab0(&enums, "hardware_platform", PlatformFromText, &info->hardwarePlatform, false))
         return;
-    bnet_Json_ReadArray_e9ed0(&context, "unpublished", ConvertBinaryReleaseInfo, info->unpublished, true, false);
-    bnet_Json_ReadArray_e9ed0(&context, "published", ConvertBinaryReleaseInfo, info->published, true, false);
+    bnet_Json_ReadArray_e9ed0(&lists, "unpublished", ConvertBinaryReleaseInfo, &info->unpublished, true, false);
+    bnet_Json_ReadArray_e9ed0(&lists, "published", ConvertBinaryReleaseInfo, &info->published, true, false);
 }

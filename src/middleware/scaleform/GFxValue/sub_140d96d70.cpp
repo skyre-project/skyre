@@ -175,7 +175,7 @@ __forceinline const char* GetPathStr(long long* a1) {
 }
 
 __forceinline void ReleaseGASString(unsigned long long* s) {
-    if (((int*)s)[4]-- == 1)
+    if (--((int*)s)[4] == 0)
         GASStringNode_ReleaseNode((Obj*)s);
 }
 

@@ -10,7 +10,7 @@ struct Download {
 static_assert(sizeof(Download) == 0x60, "Download layout");
 extern "C" void bnet_Buffer_dtor_7fad0(Download* self);  // 14137fad0: the base part
 
-extern "C" void sub_14137fbd0(Download* self) {
+extern "C" void sub_14137fbd0(Download* self) noexcept {
     self->data.FreeBlock();
     self->owner.Reset();
     bnet_Buffer_dtor_7fad0(self);

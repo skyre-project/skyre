@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14141d760_self) == 0x20, "Struct_14141d760_self layo
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14141d760(Struct_14141d760_self* self) {
+extern "C" void sub_14141d760(Struct_14141d760_self* self) noexcept {
     try {
         if (((char*)self)[0x7f8]) {
             void* p = self->entriesBegin;

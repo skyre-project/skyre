@@ -1,4 +1,5 @@
 // name: GFxFontResource::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxFontResource's vtable 141a3e110 in the GFx 3.3.94 library)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -33,10 +34,9 @@ extern "C" char DAT_141a2b938[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
-extern "C" void crt_global_delete();  // 141177a80
 
 // Object teardown: resets vtables, releases child list/members, optionally frees (flags flags).
-extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* fontResource /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* fontResource /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     Struct_140e18ac0_self* self = fontResource;
     self->__vftable = GFxFontResource_vftable;
     if (self->HandlerArrayFlag == 0) {
@@ -64,13 +64,6 @@ extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* fontResource /* src: GUESS
     if (r)
         RefCountImpl_Release(r);
     self->__vftable = GFxResource_vftable;
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemoryHeap* g = GMemory_pGlobalHeap;
-            g->vtbl->Free(g, self);
-            return fontResource;
-        }
-        ((void (*)(void*, int))crt_global_delete)(self, 0x58);
-    }
+    gfx::FinishDelete(self, flags, 0x58);
     return fontResource;
 }

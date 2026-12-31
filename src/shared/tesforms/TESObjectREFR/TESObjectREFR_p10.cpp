@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
+#include "types/bhkRigidBodyCinfo.h"
 #include "types/_nested.h"
 #include "types/ShadowSceneNode.h"
 #include "types/hkMemoryAllocator.h"
@@ -350,23 +351,6 @@ extern "C" void* bhkRigidBodyCinfo_ctor(void* cinfo);  // 141055d90
 extern "C" void* bhkRigidBody_ctor_f7c40(void* mem, void* cinfo);  // 1402f7c40
 extern "C" void NiQuaternion_FromRotation(float* q, void* matrix);  // 140ef9250
 extern "C" char vtbl_141828388[];
-namespace {
-// Struct_1402ed6a0_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ed6a0_cinfo {
-    unsigned char _pad_0[0x8];
-    void* shape;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* propertyData;                        // 18  src: GUESS (low)
-    int propertyCount;                          // 20  src: GUESS (low)
-    int capacityAndFlags;                          // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    unsigned int filterInfo;  // 30  src: GUESS (medium)
-    unsigned char _pad_34[0xC8];
-    unsigned char motionType;  // FC  src: GUESS (medium)
-    unsigned char _pad_FD[0x3];
-};
-static_assert(sizeof(Struct_1402ed6a0_cinfo) == 0x100, "Struct_1402ed6a0_cinfo layout");
-}
 namespace {
 // Struct_1402ed6a0_callbackShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ed6a0_callbackShape {
@@ -1204,31 +1188,18 @@ bhkShape* MakeShape(const BGSPrimitiveBox* primitive) {
     }
 }
 
-struct alignas(16) RigidBodySettings {  // bhkRigidBodyCinfo
-    unsigned collisionFilter;           // 00
-    void* shape;                        // 08
-    unsigned char _pad_10[8];
-    void* list;                         // 18  an hkArray of pointers
-    int listSize;                       // 20
-    int listCapacityAndFlags;           // 24
-    unsigned char _pad_28[8];
-    unsigned havokCollisionFilter;      // 30  from here on an hkpRigidBodyCinfo
-    void* havokShape;                   // 38
-    unsigned char _pad_40[0xBC];
-    unsigned char motionType;  // FC
-    unsigned char _pad_FD[0x13];
-
+struct RigidBodySettings : bhkRigidBodyCinfo {
     __forceinline RigidBodySettings() { bhkRigidBodyCinfo_ctor(this); }
     __forceinline ~RigidBodySettings() {
         const int kIsNotOwner = (int)0x80000000, kCapacity = 0x3FFFFFFF;
-        listSize = 0;
-        const int capacity = listCapacityAndFlags;
+        properties.size = 0;
+        const int capacity = properties.capacityAndFlags;
         if (capacity & kIsNotOwner) return;
         typedef void (*Free)(void*, void*, int);  // of an hkMemoryAllocator
-        ((void (*)(void*, void*, int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, list, (capacity & kCapacity) * sizeof(void*));  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*, void*, int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, properties.data, (capacity & kCapacity) * sizeof(void*));  // class: GUESS (confidence: medium) (read, not recorded)
     }
 };
-static_assert(sizeof(RigidBodySettings) == 0x110 && offsetof(RigidBodySettings, motionType) == 0xFC, "bhkRigidBodyCinfo layout");
+static_assert(sizeof(RigidBodySettings) == 0x110, "RigidBodySettings layout");
 
 __forceinline unsigned CollisionFilterOf(TESObjectREFR* reference) {
     const unsigned kTransparent = 3, kUnk16 = 3 << 16;  // the first a COL_LAYER; src: GUESS (medium)
@@ -1287,13 +1258,13 @@ void TESObjectREFR::InitHavokForCollisionObject() {
 
     const bhkShape* const shape = MakeShape(primitive);
     RigidBodySettings settings;
-    settings.shape = shape->referencedObject;
-    settings.havokShape = shape->referencedObject;
+    settings.shape = (hkpShape*)shape->referencedObject;
+    settings.hk.shape = (hkpShape*)shape->referencedObject;
     const unsigned filter = CollisionFilterOf(this);
-    settings.collisionFilter = filter;
-    settings.havokCollisionFilter = filter;
+    settings.collisionFilterInfo = filter;
+    settings.hk.collisionFilterInfo = filter;
     const unsigned char kFixed = 5;  // hkpMotion::MOTION_FIXED; src: GUESS (medium)
-    settings.motionType = kFixed;
+    settings.hk.motionType = kFixed;
     MarkAsHavok(this);
     void* const memory = AllocateObject(0x40);
     bhkRigidBody* const body = memory ? (bhkRigidBody*)bhkRigidBody_ctor_f7c40(memory, &settings) : nullptr;
@@ -1353,18 +1324,18 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     }
     hkReferencedObject_RemoveReference(boxShape);
 
-    alignas(16) char cinfo[0x180];
-    bhkRigidBodyCinfo_ctor(cinfo);
-    ((Struct_1402ed6a0_cinfo*)cinfo)->shape = shapeList;
-    ((Struct_1402ed6a0_cinfo*)cinfo)->motionType = 5;
+    bhkRigidBodyCinfo cinfo;
+    bhkRigidBodyCinfo_ctor(&cinfo);
+    cinfo.shape = (hkpShape*)shapeList;
+    cinfo.hk.motionType = 5;
     float rotation[4];  // src: GUESS (medium)
     NiQuaternion_FromRotation(rotation, (char*)this->Get3D2() + 0x48);
     __m128 position = _mm_set_ps(0.0f, ((float*)this)[0x17] * kFloat_0p0142875, ((float*)this)[0x16] * kFloat_0p0142875,  // src: GUESS (low)
                                  ((float*)this)[0x15] * kFloat_0p0142875);
-    _mm_store_ps((float*)(cinfo + 0x50), position);
-    _mm_store_ps((float*)(cinfo + 0x60), _mm_set_ps(rotation[0], rotation[3], rotation[2], rotation[1]));
-    *(unsigned*)cinfo = 0x50015;
-    ((Struct_1402ed6a0_cinfo*)cinfo)->filterInfo = 0x50015;
+    _mm_store_ps((float*)&cinfo.hk.position, position);
+    _mm_store_ps((float*)&cinfo.hk.rotation, _mm_set_ps(rotation[0], rotation[3], rotation[2], rotation[1]));
+    cinfo.collisionFilterInfo = 0x50015;
+    cinfo.hk.collisionFilterInfo = 0x50015;
 
     bhkRigidBody* body = (bhkRigidBody*)mmAlloc_1402ed6a0(0x40);  // src: GUESS (medium)
     if (body) {
@@ -1374,7 +1345,7 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
         (*(void**)body) = vtbl_141828198;
         BSTArrayHeapAllocator_ctor(&body->constraints);
         BSTArrayBase_ctor(&body->constraints.size);
-        bhkRigidBody_Init(body, cinfo);
+        bhkRigidBody_Init(body, &cinfo);
         ++bhkRigidBody_iCount;
     } else {
         body = nullptr;
@@ -1400,12 +1371,11 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     this->GetOrCreateHavokLink((bhkWorldObject*)body, (NiNode*)this->Get3D2());
     if (body)
         ((bhkSerializable*)body)->MoveToWorld(world);
-    // inline ~hkArray of the cinfo's array member (+0x18 data, +0x20 size, +0x24 capacityAndFlags)
-    ((Struct_1402ed6a0_cinfo*)cinfo)->propertyCount = 0;
-    int capacityAndFlags = ((Struct_1402ed6a0_cinfo*)cinfo)->capacityAndFlags;  // src: GUESS (high)
+    cinfo.properties.size = 0;
+    int capacityAndFlags = cinfo.properties.capacityAndFlags;  // src: GUESS (high)
     if (capacityAndFlags >= 0) {
         typedef void (*Dealloc)(void*, void*, int);
-        (*(Dealloc*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, ((Struct_1402ed6a0_cinfo*)cinfo)->propertyData, (capacityAndFlags & 0x3fffffff) * 8);
+        (*(Dealloc*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, cinfo.properties.data, (capacityAndFlags & 0x3fffffff) * 8);
     }
 }
 

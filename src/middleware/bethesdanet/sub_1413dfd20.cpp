@@ -17,13 +17,13 @@ static_assert(sizeof(bnet::HttpAnswer) == 0x228, "HttpResponse layout");
 static_assert(offsetof(HttpResponse, document) == 0x648, "HttpResponse layout");
 static_assert(offsetof(HttpResponse, content) == 0x1E28, "HttpResponse layout");
 
-extern "C" void* bnet_JsonDocument_ctor(JsonDocument* self, const char* text, size_t length, void* const* unk0);  // 1414465e0: constructor
-extern "C" const char* bnet_StrStr(const char* text, const char* wanted);  // 14128eea0: strstr
-extern "C" int crt_strnicmp(const char* first, const char* second, size_t length);  // 14128eb30: _strnicmp
-extern "C" const char* HttpResponse_ParseStatusLine(bnet::HttpAnswer* self, const char* text);  // 1413e1af0: ParseStatusLine
-extern "C" void HttpResponse_SetStatusParseError(bnet::HttpAnswer* self, const char* text);  // 1413e1730: SetStatusParseError
-extern "C" void bnet_HttpResponse_ParseHeaders(bnet::HttpAnswer* self, const char* text);  // 1413e18c0: reads the headers
-extern "C" int bnet_HttpResponse_GetCode(bnet::HttpAnswer* self);  // 1413e17e0: GetCode
+extern "C" void* bnet_JsonDocument_ctor(JsonDocument* self, const char* text, size_t length, void* const* unk0) throw(...);  // 1414465e0: constructor
+extern "C" const char* bnet_StrStr(const char* text, const char* wanted) throw(...);  // 14128eea0: strstr
+extern "C" int crt_strnicmp(const char* first, const char* second, size_t length) throw(...);  // 14128eb30: _strnicmp
+extern "C" const char* HttpResponse_ParseStatusLine(bnet::HttpAnswer* self, const char* text) throw(...);  // 1413e1af0: ParseStatusLine
+extern "C" void HttpResponse_SetStatusParseError(bnet::HttpAnswer* self, const char* text) throw(...);  // 1413e1730: SetStatusParseError
+extern "C" void bnet_HttpResponse_ParseHeaders(bnet::HttpAnswer* self, const char* text) throw(...);  // 1413e18c0: reads the headers
+extern "C" int bnet_HttpResponse_GetCode(bnet::HttpAnswer* self) throw(...);  // 1413e17e0: GetCode
 
 constexpr int kNoStatus = 5;
 
@@ -45,7 +45,7 @@ static __forceinline void Parse(HttpResponse* self, const char* headers) {
     bnet_HttpResponse_ParseHeaders(self, HttpResponse_ParseStatusLine(self, headers));
 }
 
-extern "C" HttpResponse* sub_1413dfd20(HttpResponse* self, void* unk00, const char* headers, const char* content, size_t contentLength, void* const* unk0) {
+extern "C" HttpResponse* sub_1413dfd20(HttpResponse* self, void* unk00, const char* headers, const char* content, size_t contentLength, void* const* unk0) noexcept {
     self->unk00 = unk00;
     self->statusClass = kNoStatus;
     self->status = 0;

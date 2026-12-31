@@ -19,6 +19,16 @@ __forceinline void CopyShared(msvc::SharedPointer* self, const msvc::SharedPoint
     self->object = other->object;
 }
 
+// The same as a local variable or a result: it gives its share back at the end of the block.
+struct LocalSharedPointer : msvc::SharedPointer {
+    // The result of a method that returns a shared pointer.
+    template <class Owner> __forceinline LocalSharedPointer(Owner* owner, msvc::SharedPointer* (*method)(Owner* owner, msvc::SharedPointer* result)) { method(owner, this); }
+    __forceinline ~LocalSharedPointer() {
+        if (count)
+            count->Release();
+    }
+};
+
 // std::_Ref_count of an object with the client library's allocator: the first owner.
 __forceinline void NewRefCount(msvc::SharedPointer* self, void* object, const void* vtbl) {
     msvc::RefCount* count = (msvc::RefCount*)DAT_143356368(sizeof(msvc::RefCount));

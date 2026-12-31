@@ -27,18 +27,57 @@ static_assert(offsetof(ProductInfo, version) == 0x110 && offsetof(ProductInfo, u
 static_assert(offsetof(ProductInfo, unk2d0) == 0x2D0 && offsetof(ProductInfo, unk3f8) == 0x3F8, "ProductInfo layout");
 static_assert(sizeof(ProductInfo) == 0x400, "ProductInfo layout");
 
+// Names of the members src: GUESS (confidence: medium), from what the readers do with them.
+template <class T> struct OptionalValue {
+    T value;        // 00
+    bool hasValue;  // 08  src: GUESS (high)
+};
+struct ThreadPlace {  // how one thread runs
+    int priority;             // 00  src: GUESS (high) (argument of bnet::Thread::Start)
+    unsigned long long mask;  // 08  src: GUESS (high) (argument of bnet::Thread::Start)
+};
+struct ThreadMasks {
+    size_t count;                  // 000  src: GUESS (high) (bnet::ThreadPlacement compares it with the number of threads)
+    unsigned long long masks[32];  // 008  src: GUESS (high)
+};
+struct NetworkOptions {
+    OptionalValue<unsigned long long> unk0000;  // 0000
+    OptionalValue<unsigned long long> unk0010;  // 0010
+    int waitTime;                        // 0020  how long the threads of the service sleep between two looks (1412fd640)
+    bool unk0024;                        // 0024
+    int threadPriority;                  // 0028  of all network threads
+    ThreadMasks threadMasks;             // 0030  one for each network thread
+    ThreadPlace queueThread;             // 0138  src: GUESS (high) ("BDK Queue Thread")
+    ThreadPlace userThread;              // 0148  src: GUESS (high) ("BDK User Thread")
+    InlineString<256> unk0158;           // 0158
+    InlineString<2048> unk0268;          // 0268
+    InlineString<2048> unk0a78;          // 0a78
+    InlineString<128> certificateName;   // 1288
+    bool unk1318;                        // 1318
+    InlineString<256> unk1320;           // 1320
+    bool unk1430;                        // 1430
+    double unk1438;                      // 1438
+    double unk1440;                      // 1440
+    double unk1448;                      // 1448
+    double unk1450;                      // 1450
+    bool unk1458;                        // 1458
+};
+static_assert(offsetof(NetworkOptions, waitTime) == 0x20 && offsetof(NetworkOptions, threadMasks) == 0x30, "NetworkOptions layout");
+static_assert(offsetof(NetworkOptions, queueThread) == 0x138 && offsetof(NetworkOptions, unk0268) == 0x268, "NetworkOptions layout");
+static_assert(offsetof(NetworkOptions, certificateName) == 0x1288 && offsetof(NetworkOptions, unk1438) == 0x1438, "NetworkOptions layout");
+static_assert(sizeof(NetworkOptions) == 0x1460, "NetworkOptions layout");
+
 struct LibraryOptions {
     int unk0000;             // 0000
     bool unk0004;            // 0004
-    char pad0005[3];         // 0005
-    int unk0008;             // 0008
-    int unk000c;             // 000c
-    char unk0010[0x1461];    // 0010  has constructors of its own
+    int loggingPlatform;     // 0008  src: GUESS (high) (1412fe2d0 prints its name)
+    int threadCount;         // 000c  src: GUESS (high) (the client makes so many workers)
+    NetworkOptions network;  // 0010
+    char unk1470;            // 1470
     bool unk1471;            // 1471
     bool unk1472;            // 1472
     bool unk1473;            // 1473
     bool unk1474;            // 1474
-    char pad1475[3];         // 1475
 };
 static_assert(offsetof(LibraryOptions, unk1471) == 0x1471 && sizeof(LibraryOptions) == 0x1478, "LibraryOptions layout");
 
@@ -56,8 +95,8 @@ __forceinline void MoveText(InlineString<kRoom>* self, InlineString<kRoom>* othe
 __forceinline void CopyNumbers(LibraryOptions* self, const LibraryOptions* other) {
     self->unk0000 = other->unk0000;
     self->unk0004 = other->unk0004;
-    self->unk0008 = other->unk0008;
-    self->unk000c = other->unk000c;
+    self->loggingPlatform = other->loggingPlatform;
+    self->threadCount = other->threadCount;
 }
 __forceinline void CopyFlags(LibraryOptions* self, const LibraryOptions* other) {
     self->unk1471 = other->unk1471;
@@ -94,38 +133,3 @@ struct LibraryStartInfo {
 };
 static_assert(offsetof(LibraryStartInfo, options) == 0x400 && offsetof(LibraryStartInfo, callable) == 0x1878, "LibraryStartInfo layout");
 static_assert(offsetof(LibraryStartInfo, unk18e8) == 0x18E8, "LibraryStartInfo layout");
-
-namespace bnet {
-
-// What is known of the part of the options with constructors of its own (LibraryOptions::unk0010)
-struct MoreOptions {
-    unsigned long long unk0000;        // 0000
-    bool hasUnk0000;                   // 0008
-    char pad0009[7];                   // 0009
-    unsigned long long unk0010;        // 0010
-    bool hasUnk0010;                   // 0018
-    char pad0019[7];                   // 0019
-    int unk0020;                       // 0020
-    bool unk0024;                      // 0024
-    char unk0025[0x24B];               // 0025
-    size_t unk0270;                    // 0270  the length of a text
-    char unk0278[0x808];               // 0278
-    size_t unk0a80;                    // 0a80  the length of another one
-    char unk0a88[0x808];               // 0a88
-    size_t certificateNameLength;      // 1290
-    char unk1298[0x198];               // 1298
-    bool unk1430;                      // 1430
-    char pad1431[7];                   // 1431
-    unsigned long long unk1438;        // 1438
-    unsigned long long unk1440;        // 1440
-    struct { unsigned long long words[2]; } unk1448;  // 1448
-    bool unk1458;                      // 1458
-    char pad1459[7];                   // 1459
-};
-static_assert(offsetof(MoreOptions, unk0270) == 0x270 && offsetof(MoreOptions, unk0a80) == 0xA80, "MoreOptions layout");
-static_assert(offsetof(MoreOptions, certificateNameLength) == 0x1290 && offsetof(MoreOptions, unk1430) == 0x1430, "MoreOptions layout");
-static_assert(offsetof(MoreOptions, unk1458) == 0x1458 && sizeof(MoreOptions) <= sizeof(LibraryOptions::unk0010), "MoreOptions layout");
-
-__forceinline const MoreOptions* MoreOf(const LibraryOptions* options) { return (const MoreOptions*)options->unk0010; }
-
-}  // namespace bnet

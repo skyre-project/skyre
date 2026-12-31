@@ -44,7 +44,7 @@ extern "C" void bnet_CriticalSection_dtor();  // 1412ed480
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" void sub_141462410(Struct_141462410_a* a) {
+extern "C" void sub_141462410(Struct_141462410_a* a) noexcept {
     a->unk00 = DAT_141b1cda0;
     a->jobCollectionVtable = DAT_141b1cdf0;
     a->webSocketInterface = DAT_141b1ce00;

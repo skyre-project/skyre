@@ -2,9 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e2a4b0: fill two local arrays via sub_140e29810, allocate per-array buffers via vtable+0x50, copy elements, destroy locals.
 #include "types/GFxConstShapeWithStyles.h"
-#include "types/Struct_140e05a40.h"
+#include "types/GFxLoadProcess.h"
 #include "types/Struct_140e03710.h"
-#include "types/Struct_140e05f90.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 
 namespace {
 // Struct_140e2a4b0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -26,7 +26,7 @@ struct Struct_140e2a4b0_a1_el {
     unsigned char unk00[0x20];  // 00
 };
 }
-extern "C" void GFxShapeBase_Read(void*, Struct_140e05a40*, int, int, char, void*, void*, void*);  // 140e29810
+extern "C" void GFxShapeBase_Read(void*, GFxLoadProcess*, int, int, char, void*, void*, void*);  // 140e29810
 extern "C" void GFxFillStyle_ctor_03710(void*, void*);  // 140e03710
 extern "C" void GFxLineStyle_ctor(void*, void*);  // 140e03940
 extern "C" void GArray_GFxLineStyle_dtor_250e0(void*);  // 140e250e0
@@ -40,7 +40,7 @@ struct Vec3 {
 };
 }
 
-extern "C" long long sub_140e2a4b0(GFxConstShapeWithStyles* self, Struct_140e05a40* process /* src: GUESS (medium) */, int tagType /* src: GUESS (medium) */, int lenInBytes /* src: GUESS (medium) */, char withStyle /* src: GUESS (medium) */) {
+extern "C" long long sub_140e2a4b0(GFxConstShapeWithStyles* self, GFxLoadProcess* process /* src: GUESS (medium) */, int tagType /* src: GUESS (medium) */, int lenInBytes /* src: GUESS (medium) */, char withStyle /* src: GUESS (medium) */) {
     unsigned index = 0;
     unsigned innerIndex;
     char* newFillStyles;
@@ -55,7 +55,7 @@ extern "C" long long sub_140e2a4b0(GFxConstShapeWithStyles* self, Struct_140e05a
     vector.count = 0;
     vector.cap = 0;
     GFxShapeBase_Read(self, process, tagType, lenInBytes, withStyle, &vec, &vector, nullptr);
-    char* heap = *(char**)&((Struct_140e05f90*)process->loadTaskData)->unk38;
+    char* heap = *(char**)&((GFxMovieDataDef__LoadTaskData*)process->pLoadData)->pHeap;
     if (vec.count) {
         unsigned count = vec.count;
         self->FillStylesNum = count;

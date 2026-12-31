@@ -83,20 +83,12 @@ extern "C" void sub_14141f7f0(Struct_14141f7f0_lambda* self /* src: GUESS (high)
         operation->systemId = parsed.systemId;
         operation->messageId = parsed.messageId;
         bnet::ClearString(&operation->payload);
-        FixedString_Append_93440(&operation->payload, parsed.payload.Get(), parsed.payload.length);
+        FixedString_Append_93440(&operation->payload, parsed.payload.Get(), parsed.payload.Length());
         operation->hasAnswer = true;
     } else {
         operation->error = kInvalidFrame;
         Message message;  // src: GUESS (high)
-        message.first = nullptr;
-        message.last = nullptr;
-        message.end = nullptr;
-        bnet::ClearString(&message);
         FixedString_512_Append(&message, str_InvalidFrame, bnet_StringLength(str_InvalidFrame));
         SetMessage_20260(operation, &message);
-        if (message.first)
-            bnet::Free(message.first);
     }
-    if (parsed.hasData && parsed.payload.first)
-        bnet::Free(parsed.payload.first);
 }

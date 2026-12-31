@@ -7,7 +7,7 @@ struct BufferedFunctional {
     bnet::Vector<char> bytes;           // 10
 };
 
-extern "C" void sub_141431400(BufferedFunctional* object) {
+extern "C" void sub_141431400(BufferedFunctional* object) noexcept {
     if (!object)
         return;
     object->bytes.FreeBlock();

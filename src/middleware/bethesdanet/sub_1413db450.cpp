@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1413db450_self) == 0x1D0, "Struct_1413db450_self lay
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 
-extern "C" void sub_1413db450(Struct_1413db450_self* self) {
+extern "C" void sub_1413db450(Struct_1413db450_self* self) noexcept {
     try {
         void* v2 = self->entriesBegin;
         if (v2) {

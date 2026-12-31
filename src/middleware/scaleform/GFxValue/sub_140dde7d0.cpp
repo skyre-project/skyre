@@ -1,4 +1,5 @@
 // name: GASPrototype<GASDropShadowFilterObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASDropShadowFilterObject,GASEnvironment>'s vtable 141a39ec8 in the GFx 3.3.94 library)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -16,7 +17,6 @@ static_assert(sizeof(Struct_140dde7d0_p) == 0x110, "Struct_140dde7d0_p layout");
 struct Rec;
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void GASBitmapFilterObject_dtor(char* a);  // 140ddd750
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a39ec8[];
 extern "C" char DAT_141a39f10[];
 extern "C" char DAT_141a39fb8[];
@@ -24,7 +24,7 @@ extern "C" char DAT_141a39dd8[];
 extern "C" char DAT_141a39e20[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140dde7d0(Struct_140dde7d0_p* self, char flags) {
+extern "C" void* sub_140dde7d0(Struct_140dde7d0_p* self, unsigned flags) {
     Struct_140dde7d0_p* p = self;
     p->vtbl = GASPrototype_GASDropShadowFilterObject_vftable;
     p->unk20 = GASPrototype_GASDropShadowFilterObject_vftable_20;
@@ -33,12 +33,6 @@ extern "C" void* sub_140dde7d0(Struct_140dde7d0_p* self, char flags) {
     p->vtbl = GASDropShadowFilterObject_vftable;
     p->unk20 = GASDropShadowFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)p);
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x148);
-    }
+    gfx::FinishDelete(self, flags, 0x148);
     return self;
 }

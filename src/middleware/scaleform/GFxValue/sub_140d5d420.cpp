@@ -76,7 +76,7 @@ ok: {
         if ((*(unsigned char (**)(char*))(*(char**)action + 0x20))(action))
             (*(void (**)(char*, char*))(*(char**)action + 8))(action, (char*)self);
     }
-    *(int*)&self->pRoot->ActionQueue_CurrentSessionId = currentSession;
+    self->pRoot->ActionQueue.CurrentSessionId = currentSession;
     return sub_140d46c50((char*)self->pRoot, sessionId);
 }
 }

@@ -9,7 +9,7 @@ struct OptionalValue {
 };
 static_assert(offsetof(OptionalValue, hasValue) == 0x40, "OptionalValue layout");
 
-extern "C" void sub_141299d70(OptionalValue* self) {
+extern "C" void sub_141299d70(OptionalValue* self) noexcept {
     if (!self->hasValue)
         return;
     self->text.FreeBlock();

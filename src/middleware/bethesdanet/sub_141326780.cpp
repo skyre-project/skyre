@@ -21,7 +21,7 @@ struct LibraryRecord {
     bnet::FixedString<8> unkd8;         // d8  its real room is not known
 };
 static_assert(offsetof(LibraryRecord, unk80) == 0x80 && offsetof(LibraryRecord, unkd8) == 0xD8, "LibraryRecord layout");
-extern "C" unsigned BSPlatform_ToEntitlementStatus(unsigned kind);  // 1412b4b00: the game's number for a kind
+extern "C" unsigned BSPlatform_ToEntitlementStatus(unsigned kind) throw(...);  // 1412b4b00: the game's number for a kind
 
 static __forceinline void ConstructString(BSString* self, const char* text) {
     self->text = nullptr;
@@ -30,7 +30,7 @@ static __forceinline void ConstructString(BSString* self, const char* text) {
     BSString_Set_0d710(self, text, 0);
 }
 
-extern "C" Summary* sub_141326780(Summary* self, const LibraryRecord* record) {
+extern "C" Summary* sub_141326780(Summary* self, const LibraryRecord* record) noexcept {
     self->unk00 = record->unk78;
     self->kind = BSPlatform_ToEntitlementStatus(record->kind);
     ConstructString(&self->unk18, record->unk80.Get());

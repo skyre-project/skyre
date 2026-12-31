@@ -31,24 +31,21 @@ extern "C" void JsonWriter_WriteNumberMember(JsonWriter* self, const char* name,
 extern "C" void JsonWriter_BeginMember(JsonWriter* self);  // 1413006c0: a comma, if needed
 extern "C" void JsonWriter_WriteKey(JsonWriter* self, const char* name);  // 1413005b0: the name of a value
 extern "C" void FixedString_Append_8b8d0(JsonWriter* self, const char* text);  // 14128b8d0: Append
-extern "C" ValueText* JsonText_FromString(ValueText* self, const char* text);  // 141300150: the text in quotes
-extern "C" ValueText* JsonText_FromUInt64(ValueText* self, unsigned long long value);  // 1413003d0: formats the value
+static_assert(sizeof(ValueText) == 0x730, "ValueText");
+extern "C" ValueText JsonText_FromString(const char* text);  // 141300150: the text in quotes
+extern "C" ValueText JsonText_FromUInt64(unsigned long long value);  // 1413003d0: formats the value
 extern "C" const char* GetPlatformName_d2850(unsigned long long platform);  // 1413d2850: its name
 extern "C" const char* GetNetRoleString(long long role);  // 1413d2940: its name
 
 static __forceinline void WriteText(JsonWriter* json, const char* value) {
     JsonWriter_BeginMember(json);
-    ValueText text;
-    FixedString_Append_8b8d0(json, JsonText_FromString(&text, value)->Get());
-    ((bnet::Vector<char>*)&text)->FreeBlock();
+    FixedString_Append_8b8d0(json, JsonText_FromString(value).Get());
 }
 
 static __forceinline void WriteNumber(JsonWriter* json, const char* name, unsigned long long value) {
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, name);
-    ValueText text;
-    FixedString_Append_8b8d0(json, JsonText_FromUInt64(&text, value)->Get());
-    ((bnet::Vector<char>*)&text)->FreeBlock();
+    FixedString_Append_8b8d0(json, JsonText_FromUInt64(value).Get());
 }
 
 static __forceinline const unsigned long long* Begin(const Platforms& platforms) {

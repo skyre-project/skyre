@@ -35,7 +35,6 @@ struct Opaque_1413726b0_operation;
 struct Opaque_1413726b0_callback;
 
 struct TemporaryAddress : Address {
-    __forceinline ~TemporaryAddress() { bnet::FreeText(this); }
 };
 }  // namespace
 

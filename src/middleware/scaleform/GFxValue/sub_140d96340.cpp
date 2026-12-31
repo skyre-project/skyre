@@ -156,7 +156,7 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
         GASValue_ctor_0b700((char*)(A.data - 0x20 + (size << 5)), (char*)&var);
         GASValue_dtor((char*)&var);
         int* rc = &constStringNode->refCount;
-        if ((*rc)-- == 1)
+        if (--*rc == 0)
             GASStringNode_ReleaseNode(constStringNode);
         GFxTaggedValueSlot* value = GASValue_ctor_0bc90(&ownerValue, (long long)owner);
         GArrayDataBase_GASValue_ResizeNoConstruct(&A.data, (long long)&A.data, size + 1);

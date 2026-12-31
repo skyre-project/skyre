@@ -1,47 +1,31 @@
 // name: GFxGlyphSlotQueue::releaseGlyphTree  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.647; declared void GFxGlyphSlotQueue::releaseGlyphTree(GFxGlyphNode *))
 // locals: src: GUESS (confidence: medium) (named from their use)
-#include "types/GFxGlyphNode.h"
 #include "types/GFxGlyphSlotQueue.h"
-#include <windows.h>
+
+extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void** table, const GFxGlyphParam* glyph);  // 140e9d2b0
 
 namespace {
-// Struct_140ea2360_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ea2360_v10 {
-    unsigned char _pad_0[0x40];
-    unsigned short textureIndex;  // 40  src: GUESS (medium)
-    unsigned char _pad_42[0x6];
+struct RectF {
+    float left, top, right, bottom;
 };
-static_assert(sizeof(Struct_140ea2360_v10) == 0x48, "Struct_140ea2360_v10 layout");
-}
-
-extern "C" void sub_140ea2360(GFxGlyphSlotQueue* self, GFxGlyphNode* glyph);
-extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void* self, void* glyph);  // 140e9d2b0
+struct GlyphEventHandler {  // GFxGlyphCacheEventHandler
+    virtual void Destroy(int flags);
+    virtual void OnErase(const GFxGlyphParam& glyph, const RectF& rect, unsigned textureId);  // 08
+};
+}  // namespace
 
 extern "C" void sub_140ea2360(GFxGlyphSlotQueue* self, GFxGlyphNode* glyph) {
-    if (glyph) {
-        sub_140ea2360(self, (GFxGlyphNode*)((void*)glyph->pNext));
-        sub_140ea2360(self, (GFxGlyphNode*)((void*)glyph->pNex2));
-        if (glyph->Param_pFont) {
-            void* unkF8 = (void*)self->pEventHandler;
-            if (unkF8) {
-                int unk2A = glyph->Rect_y;
-                int rightEdge = glyph->Rect + glyph->Rect_w;
-                float eraseRect[4];
-                eraseRect[0] = glyph->Rect;
-                float rightEdgeF = rightEdge;
-                unsigned int bottomEdge = unk2A + glyph->Rect_h;
-                eraseRect[2] = rightEdgeF;
-                eraseRect[1] = unk2A;
-                eraseRect[3] = (float)(int)bottomEdge;
-                Struct_140ea2360_v10* unk10 = (Struct_140ea2360_v10*)(void*)glyph->pSlot;
-                (*(void (**)(void*, void*, float*, unsigned int))(*(char**)unkF8 + 8))(
-                    unkF8, glyph, eraseRect, unk10->textureIndex & 0xffff3fff);
-            }
-            GFxGlyphRasterCache_GlyphTable_Remove(&self->GlyphHTable, glyph);
+    if (!glyph)
+        return;
+    sub_140ea2360(self, glyph->pNext);
+    sub_140ea2360(self, glyph->pNex2);
+    if (glyph->Param.pFont) {
+        if (auto* handler = (GlyphEventHandler*)self->pEventHandler) {
+            const RectF rect = {(float)glyph->Rect.x, (float)glyph->Rect.y, (float)(glyph->Rect.x + glyph->Rect.w), (float)(glyph->Rect.y + glyph->Rect.h)};
+            handler->OnErase(glyph->Param, rect, glyph->pSlot->TextureId & GFxGlyphDynaSlot::kTextureMask);
         }
-        glyph->Param_pFont = 0;
-        void* result = self->freeGlyphs;
-        glyph->Param_pFont = result;
-        self->freeGlyphs = glyph;
+        GFxGlyphRasterCache_GlyphTable_Remove(&self->GlyphHTable, &glyph->Param);
     }
+    glyph->Param.pFont = nullptr;
+    self->Glyphs.Free(glyph);
 }

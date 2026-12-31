@@ -132,13 +132,13 @@ struct BSTreeNode : public BSLeafAnimNode {
 
     // flat union member was: const BSTreeNode_vtbl* vtbl;                  // classhdr: vtable access
 
-    uint32_t distanceBetweenLODTrees;         // 170  std::uint32_t  // src: FO4_PDB (confidence: high) BSTreeNode::fDistanceBetweenLODTrees (copied first in the same three value run in CopyMembers and CreateClone)
+    float distanceBetweenLODTrees;            // 170  // src: FO4_PDB (confidence: high) BSTreeNode::fDistanceBetweenLODTrees (copied first in the same three value run in CopyMembers and CreateClone)
     uint32_t branchAnimationRangeStart;       // 174  std::uint32_t  // src: FO4_PDB +0x174 (old: unk174)
     uint32_t numBranchesToAnimate;            // 178  std::uint32_t  // src: FO4_PDB +0x178 (old: unk178)
     unsigned char _pad_17C[0x4];
     NiSwitchNode* switchNode;                 // 180  (run time: NiSwitchNode)  // src: GUESS (confidence: medium) +0x180 (old: unk180)
-    clib::BSTArray<void> trunkBones;          // 188  BSTArray<void>  // src: FO4_PDB +0x188 (old: unk188)
-    clib::BSTArray<void> branchBones;         // 1A0  BSTArray<void>  // src: FO4_PDB +0x1A0 (old: unk1A0)
+    clib::BSTArray<NiAVObject*> trunkBones;   // 188  // src: FO4_PDB +0x188 (old: unk188)
+    clib::BSTArray<NiAVObject*> branchBones;  // 1A0  // src: FO4_PDB +0x1A0 (old: unk1A0)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long UpdateParticleOrientations(float* params /* src: GUESS (medium) */, char* particles /* src: GUESS (medium) */, char* matrixTable /* src: GUESS (medium) */, float timeScale /* src: GUESS (medium) */); // sub_140440330
@@ -202,7 +202,7 @@ static_assert(offsetof(BSTreeNode, unk156) == 0x156, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, leafAmplitudeRefr) == 0x15C, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, leafFrequency) == 0x160, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, runningTime) == 0x164, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, unk168) == 0x168, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, previousTimer) == 0x168, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, distanceBetweenLODTrees) == 0x170, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, branchAnimationRangeStart) == 0x174, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, numBranchesToAnimate) == 0x178, "BSTreeNode layout");

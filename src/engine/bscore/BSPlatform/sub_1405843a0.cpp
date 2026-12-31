@@ -38,9 +38,9 @@ __forceinline bool SameContent(const ContentData* a, const ContentData* b) {
 __forceinline bool IsListed(const Struct_1405843a0_owner* self, const UserContent* content) {
     for (unsigned i = 0; i < self->contents.size; ++i) {
         ContentData mine;  // src: GUESS (high)
-        CopyContent(&mine, &content->unk0D0);
+        CopyContent(&mine, &content->contentId);
         ContentData theirs;  // src: GUESS (high)
-        CopyContent(&theirs, &self->contents.data[i].unk0D0);
+        CopyContent(&theirs, &self->contents.data[i].contentId);
         const bool same = SameContent(&mine, &theirs);  // src: GUESS (high)
         BSPlatform_ContentId_dtor(&theirs);
         BSPlatform_ContentId_dtor(&mine);
@@ -58,12 +58,12 @@ __forceinline void InsertAt(BSTArray<UserContent>* list, unsigned index, const U
 }  // namespace
 
 extern "C" void sub_1405843a0(Struct_1405843a0_owner* self /* src: GUESS (high) */, const UserContent* content /* src: GUESS (high) */) {
-    if (!BSPlatform_BSUserContent_IsDownloaded(content) && !content->unk259)
+    if (!BSPlatform_BSUserContent_IsDownloaded(content) && !content->price.isBundle)
         return;
     if (IsListed(self, content))
         return;
     for (unsigned i = 0; i < self->contents.size; ++i) {
-        if (self->contents.data[i].seconds < content->seconds) {
+        if (self->contents.data[i].updateTime < content->updateTime) {
             InsertAt(&self->contents, i, content);
             return;
         }

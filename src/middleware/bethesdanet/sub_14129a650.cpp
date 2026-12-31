@@ -11,7 +11,7 @@ extern "C" void FixedString_WarnUnless_71d50(String* self, bool isOk, const char
 namespace {
 const size_t kInlineCapacity = sizeof(String::text) - 1;
 
-__forceinline size_t HeapSize(const String* string) { return string->end - string->first; }
+__forceinline size_t HeapSize(const String* string) { return string->heap.endOfBlock - string->heap.first; }
 
 __forceinline void AppendInline(String* self, const char* text, size_t size) {
     FixedString_WarnUnless_71d50(self, true, "Source is bigger than available space on buffer");
@@ -28,11 +28,11 @@ __forceinline void AppendOnHeap(String* self, const char* text, size_t size, boo
     const size_t newLength = oldLength + size;
     FixedString_resize_68070(self, newLength + 1);
     if (wasInline) {
-        crt_memcpy_s_9b500(self->first, HeapSize(self), self->text, oldLength);
+        crt_memcpy_s_9b500(self->heap.first, HeapSize(self), self->text, oldLength);
         self->text[0] = '\0';
     }
-    crt_memcpy_s_9b500(self->first + oldLength, HeapSize(self) - oldLength, text, size);
-    self->first[newLength] = '\0';
+    crt_memcpy_s_9b500(self->heap.first + oldLength, HeapSize(self) - oldLength, text, size);
+    self->heap.first[newLength] = '\0';
     self->length = newLength;
 }
 }

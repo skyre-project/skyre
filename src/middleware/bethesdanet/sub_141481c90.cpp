@@ -33,7 +33,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 
-extern "C" void sub_141481c90(Struct_141481c90_self* self) {
+extern "C" void sub_141481c90(Struct_141481c90_self* self) noexcept {
     *(void**)self = bnet_SecureSocket_ReceiveOp_vftable;
     self->jobCollectionVtable = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
     self->observable = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;

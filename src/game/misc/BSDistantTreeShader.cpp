@@ -10,6 +10,7 @@
 #include "types/Struct_141541f40.h"
 #include "types/Struct_141558fd0.h"
 #include "types/BSPixelShaderState.h"
+#include "bs_shader_constants.h"
 #include "types/BSShaderProgramData.h"
 #include "types/BSShader.h"
 #include "types/BSDistantTreeShader.h"
@@ -19,6 +20,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+
+namespace constants = renderstate::distanttreeconstants;
 
 namespace {
 // Struct_141559470_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -215,15 +218,15 @@ long long BSDistantTreeShader::SetupGeometry(Struct_141559470* treeData /* src: 
         ((void (*)(void*, void*, unsigned int, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, cache.unk00, 0, 4, 0, &mapped);
         *(long long*)&cache.unk08 = mapped.pData;
     }
-    D3DXMatrixMultiplyTranspose(&((unsigned int*)cache.unk08)[globals->unk51], matA, g_BSGraphics_UpdatePerFrameConstants_vector_4);
-    D3DXMatrixTranspose_a9c78(&((unsigned int*)cache.unk08)[globals->unk52], matA);
+    D3DXMatrixMultiplyTranspose(&((unsigned int*)cache.unk08)[globals->constantOffsets[constants::kWorldViewProj]], matA, g_BSGraphics_UpdatePerFrameConstants_vector_4);
+    D3DXMatrixTranspose_a9c78(&((unsigned int*)cache.unk08)[globals->constantOffsets[constants::kWorld]], matA);
     float savedX = g_BSGraphics_UpdateCameraState_float;  // src: GUESS (medium) saved global, restored after transpose
     float savedY = g_BSGraphics_UpdateCameraState_float_2;  // src: GUESS (medium) saved global, restored after transpose
     float savedZ = g_BSGraphics_UpdateCameraState_float_3;  // src: GUESS (medium) saved global, restored after transpose
     g_BSGraphics_UpdateCameraState_float = g_BSGraphics_State_UpdateCameraState_float;
     g_BSGraphics_UpdateCameraState_float_3 = g_BSGraphics_State_UpdateCameraState_float_3;
     g_BSGraphics_UpdateCameraState_float_2 = g_BSGraphics_State_UpdateCameraState_float_2;
-    char* rowDst = (char*)&((unsigned int*)cache.unk08)[globals->unk53];  // src: GUESS (medium) destination row in cached buffer
+    char* rowDst = (char*)&((unsigned int*)cache.unk08)[globals->constantOffsets[constants::kPreviousWorld]];  // src: GUESS (medium) destination row in cached buffer
     NiTransform_ToCameraRelativeMatrix(matB, &geom->worldTransform);
     D3DXMatrixTranspose_a9c78(rowDst, matB);
     g_BSGraphics_UpdateCameraState_float = savedX;

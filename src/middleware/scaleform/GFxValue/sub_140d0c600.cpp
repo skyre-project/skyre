@@ -68,15 +68,15 @@ extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int a
         GASValue_ToStringImpl((char*)&var.tag, &valueText, (long long)environment, -1, 0);
         GASString_plus_08f30(&valueText, &combinedText, &amountText);
         Obj* resultNode = (Obj*)valueText;
-        if (RC(resultNode)-- == 1)
+        if (--RC(resultNode) == 0)
             GASStringNode_ReleaseNode(resultNode);
         GASValue_DropRefs((GASValue*)(&var.tag));
         var.tag = 5;
         var.pl = combinedText;
         ++RC(combinedText);
-        if (RC(combinedText)-- == 1)
+        if (--RC(combinedText) == 0)
             GASStringNode_ReleaseNode((Obj*)combinedText);
-        if (RC(amountText)-- == 1)
+        if (--RC(amountText) == 0)
             GASStringNode_ReleaseNode((Obj*)amountText);
         if (primitive.tag >= 5u)
             GASValue_DropRefs((GASValue*)(&primitive.tag));

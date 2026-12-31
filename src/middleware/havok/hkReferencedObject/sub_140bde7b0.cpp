@@ -1,6 +1,7 @@
 // name: BShkbUtils::LoadAndLinkBehavior  // src: GUESS (confidence: low) (loads the behaviour of a graph and binds its symbols to the character's tables; BShkbAnimationGraph::InitImpl calls it)
 // sub_140bde7b0: loads and binds shader/resource package data (.t/.x) and populates handle tables
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbSymbolLinker.h"
 #include "types/Struct_140bde7b0.h"
 #include "types/hkbCharacterStringData.h"
 #include "types/hkbCharacterSetup.h"
@@ -79,12 +80,12 @@ extern "C" char* DAT_1432045f0;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, u32 want);  // 14019ebc0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
-extern "C" void hkLocalNamedMap_dtor(long long* a);  // 140adb640
+extern "C" void hkbSymbolLinker_dtor(hkbSymbolLinker* self);  // 140adb640
 extern "C" void* BShkbHkxDB_NameContext_ctor(char* self, void* name);  // 140bc4f00
 extern "C" int BShkbHkxDB_Request_c5230(long long* id, long long* out, unsigned char flag, unsigned arg4, long long arg5);  // 140bc5230
 extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
-extern "C" bool sub_140be5130(long long* handle, void* graph, Struct_140bde7b0* list, hkbCharacter* character, void* events, void* variables, long long* characterProperties);
-extern "C" void* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
+extern "C" bool sub_140be5130(long long* handle, void* graph, Struct_140bde7b0* list, hkbCharacter* character, hkbSymbolLinker* events, hkbSymbolLinker* variables, hkbSymbolLinker* characterProperties);
+extern "C" void* hkbSymbolLinker_link(hkbSymbolLinker* linker, unsigned long long* src, int n);  // 140c01090
 extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
@@ -113,17 +114,15 @@ struct FixedStrBuf {
     }
 };
 
-struct Sub46 {
-    long long f0;
-    int f8;
-    unsigned int fc;
-    long long f10;
-    int f18;
-    int pad;
-    void* member[3];  // +0x20, built by sub_140ab5560, destroyed by sub_140adb640 (retail v51 = v46 + 0x20)
-
-    __forceinline Sub46() : f0(0), f8(0), fc(0x80000000), f10(0), f18(0) {}
-    __forceinline ~Sub46() { hkLocalNamedMap_dtor(&f0); }
+struct PropertyLinker : hkbSymbolLinker {  // the names of the character's properties, only while the graphs are linked
+    __forceinline PropertyLinker() {
+        idToNameMap.data = nullptr;
+        idToNameMap.size = 0;
+        idToNameMap.capacityAndFlags = 0x80000000;
+        localMemory = nullptr;
+        localCapacity = 0;
+    }
+    __forceinline ~PropertyLinker() { hkbSymbolLinker_dtor(this); }
 };
 
 struct HandleGuard {
@@ -176,16 +175,13 @@ struct PathBuf {
 
 }  // namespace
 
-struct Opaque_140bde7b0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140bde7b0_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140bde7b0* list /* src: GUESS (medium) */, const char* projectDir /* src: GUESS (low) */, hkbCharacter* character /* src: GUESS (medium) */, Opaque_140bde7b0_a5* events /* src: GUESS (medium) */, Opaque_140bde7b0_a6* variables /* src: GUESS (medium) */) {
-    Sub46 linkTable;
-    void* linkTarget = &linkTable;
+extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140bde7b0* list /* src: GUESS (medium) */, const char* projectDir /* src: GUESS (low) */, hkbCharacter* character /* src: GUESS (medium) */, hkbSymbolLinker* events /* src: GUESS (medium) */, hkbSymbolLinker* variables /* src: GUESS (medium) */) {
+    PropertyLinker characterProperties;
+    void* linkTarget = &characterProperties;
     (void)linkTarget;
 
-    // (fix: the +0x20 member was a separate local v51[3]; sub_140adb640 destroyed the stack slot after linkTable instead)
-    hkCachedHashMap_ctor_b5560(linkTable.member);
+    hkCachedHashMap_ctor_b5560((void**)&characterProperties.nameToIdMap);
 
     HandleGuard handleGuard;
     FixedStrBuf resolvedPath;
@@ -246,7 +242,7 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */
         BShkbHkxDB_Request_c5230(idB, &handleGuard.val, 0, 0, (long long)&reqArgsB);
     }
 
-    if (sub_140be5130(&handleGuard.val, graph, list, character, events, variables, &linkTable.f0)) {
+    if (sub_140be5130(&handleGuard.val, graph, list, character, events, variables, &characterProperties)) {
         uint32_t count = list->unk18;
         for (uint32_t i = 0; i < count; ++i) {
             Struct_140bde7b0_item* item = (Struct_140bde7b0_item*)((char**)list->unk08)[i];
@@ -266,7 +262,7 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */
             if (r1 && r1 != r2)
                 hkReferencedObject_RemoveReference(r1);
             linkTarget = r2;
-            RefObj* r3 = (RefObj*)hkbSymbolLinker_link(&linkTable.f0, (unsigned long long*)sub2->characterPropertyNames, sub2->characterPropertyCount);
+            RefObj* r3 = (RefObj*)hkbSymbolLinker_link(&characterProperties, (unsigned long long*)sub2->characterPropertyNames, sub2->characterPropertyCount);
             if (r2 && r2 != r3)
                 hkReferencedObject_RemoveReference(r2);
             if (r3)
@@ -283,7 +279,7 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */
         if (charData) {
             hkbCharacterStringData* p98 = charData->stringData;
             if (p98) {
-                result = hkbSymbolLinker_link(&linkTable.f0, (unsigned long long*)p98->characterPropertyNames.data, p98->characterPropertyNames.size);
+                result = hkbSymbolLinker_link(&characterProperties, (unsigned long long*)p98->characterPropertyNames.data, p98->characterPropertyNames.size);
             }
         }
     }

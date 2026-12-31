@@ -50,7 +50,7 @@ static __forceinline void LogFileTooBig(const Request* self) {
     const wchar_t* text = L"The file was bigger than the size returned by the server: %ls";
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 3))
         return;
-    if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, 3))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 3)
         bnet_Log_BDK_Network_74e30(3, text, self->file->vtbl->GetName(self->file));
     if (bnet_Logger_GoesToReport(3, g_bnet_WebSocketJob_CheckReceiveFrame_index))
         bnet_ReportLog_bdk_network_74e70(3, text, self->file->vtbl->GetName(self->file));

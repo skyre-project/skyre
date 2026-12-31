@@ -18,7 +18,7 @@ extern "C" void sub_140cf6e60(GFxValue* self) {
     int* payload = (int*)(*(void**)&self->Value);
     unsigned valueType = self->Type & 0x8f;
     if (valueType == 4) {
-        if (payload[4]-- == 1)
+        if (--payload[4] == 0)
             GASStringNode_ReleaseNode(payload);
         goto done;
     }

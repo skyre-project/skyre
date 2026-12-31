@@ -21,8 +21,8 @@ struct Struct_141308dc0_self {
 static_assert(sizeof(Struct_141308dc0_self) == 0x28, "Struct_141308dc0_self layout");
 }
 
-extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
-extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
+extern "C" void bnet_SharedMutex_lock_shared() throw(...);  // 141382200
+extern "C" void bnet_SharedMutex_unlock_shared() throw(...);  // 141382260
 
 namespace {
 typedef void (*LockFn)(void*);
@@ -38,7 +38,7 @@ struct SharedGuard {
 };
 }
 
-extern "C" bool sub_141308dc0(Struct_141308dc0_self* self) {
+extern "C" bool sub_141308dc0(Struct_141308dc0_self* self) throw(...) {
     SharedGuard g((char*)&self->lock);
     bool r;
     Struct_141308dc0_p* p = (Struct_141308dc0_p*)self->session;

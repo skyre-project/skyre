@@ -10,7 +10,7 @@ struct Element {
 
 extern "C" void bnet_Messages_Message_dtor(Element* element);  // 14137d220: the element's destructor
 
-extern "C" void sub_14137d190(bnet::Vector<Element>* self) {
+extern "C" void sub_14137d190(bnet::Vector<Element>* self) noexcept {
     self->Destroy([](Element* element) {
         if (element)
             bnet_Messages_Message_dtor(element);

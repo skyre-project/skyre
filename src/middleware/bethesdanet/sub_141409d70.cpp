@@ -12,9 +12,9 @@ struct Object {
 static_assert(sizeof(Object) == 0xB0, "Object size");
 
 extern "C" char DAT_141b10480[];  // vtable of the base class
-extern "C" void operator_delete_sized(void* memory, size_t size);  // 1415a743c: operator delete
+extern "C" void operator_delete_sized(void* memory, size_t size) throw(...);  // 1415a743c: operator delete
 
-extern "C" Object* sub_141409d70(Object* self, unsigned char flags) {
+extern "C" Object* sub_141409d70(Object* self, unsigned char flags) noexcept {
     self->items.FreeBlock();
     self->vtbl = bnet_CustomData_Value_vftable;
     if (flags & 1)

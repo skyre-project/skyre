@@ -98,7 +98,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
             cnt = asCharacter->RefCount + 1;
             asCharacter->RefCount = cnt;
         } else {
-            if ((capturedProxy->refCount)-- == 1) {
+            if (--capturedProxy->refCount == 0) {
                 o = GMemory_pGlobalHeap;
                 o->vtbl->Free(o, capturedProxy);
             }
@@ -122,7 +122,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
             cnt = asCharacter->RefCount + 1;
             asCharacter->RefCount = cnt;
         } else {
-            if ((focusedProxy->refCount)-- == 1) {
+            if (--focusedProxy->refCount == 0) {
                 o = GMemory_pGlobalHeap;
                 o->vtbl->Free(o, focusedProxy);
             }

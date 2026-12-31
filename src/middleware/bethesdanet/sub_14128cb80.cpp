@@ -18,9 +18,7 @@ static_assert(sizeof(JsonWriter) == 0x1070, "JsonWriter layout");
 
 // A text that a callee builds; it gives its heap block back at the end of the statement's block.
 template <size_t kRoom>
-struct BuiltText : bnet::FixedString<kRoom> {
-    __forceinline ~BuiltText() { bnet::FreeText(this); }
-};
+using BuiltText = bnet::FixedString<kRoom>;
 using NumberText = BuiltText<0x40>;  // src: GUESS (confidence: low) (room not seen)
 using QuotedText = BuiltText<0x400>;  // src: GUESS (confidence: low) (room not seen)
 

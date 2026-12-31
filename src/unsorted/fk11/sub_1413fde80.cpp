@@ -2,23 +2,10 @@
 // sub_1413fde80: ConvertCollectionBase JSON fields into collection base struct
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_mods.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1413fde80_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1413fde80_a2 {
-    unsigned char _pad_0[0x518];
-    int language;  // 518  src: GUESS (medium)
-    unsigned char _pad_51C[0x1AC];
-    unsigned long long publishTime;          // 6C8  src: GUESS (medium)
-    unsigned char hasPublishTime;               // 6D0  src: GUESS (medium)
-    unsigned char _pad_6D1[0x7];
-    unsigned long long deleteTime;          // 6D8  src: GUESS (medium)
-    unsigned char hasDeleteTime;               // 6E0  src: GUESS (medium)
-    unsigned char _pad_6E1[0x7];
-};
-static_assert(sizeof(Struct_1413fde80_a2) == 0x6E8, "Struct_1413fde80_a2 layout");
-}
+using bnet::Mods::CollectionInfo;
 
 namespace {
 struct Buf {
@@ -55,9 +42,6 @@ struct CustomDataGuard {
     __forceinline ~CustomDataGuard();
 };
 }  // namespace
-
-extern "C" uint64_t DAT_143356368;
-extern "C" void (*DAT_143356370)(void*);
 
 extern "C" long long std_vector_dtor_6dbf0(long long* self);  // 14126dbf0
 extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
@@ -165,7 +149,7 @@ extern "C" void sub_1413fde80(const char* jsonObject /* src: GUESS (low) */, cha
         char* s = lang.b.sso;
         if (lang.b.cap_end != lang.b.data)
             s = lang.b.data;
-        ((Struct_1413fde80_a2*)record)->language = bnet_ParseLanguage(s);
+        ((CollectionInfo*)record)->language = bnet_ParseLanguage(s);
     }
 
     if (!ReadJsonBool((void**)&ctxFlags, "deleted", record + 0x51C, 0, 0))
@@ -224,18 +208,18 @@ extern "C" void sub_1413fde80(const char* jsonObject /* src: GUESS (low) */, cha
 
     unsigned long long tval = 0;
     if (ReadJsonTime((void**)&ctxTimes, "ptime", &tval, 1, 1)) {
-        bool was_zero = ((Struct_1413fde80_a2*)record)->hasPublishTime == 0;
-        ((Struct_1413fde80_a2*)record)->publishTime = tval;
+        bool was_zero = ((CollectionInfo*)record)->publishTime.hasValue == 0;
+        ((CollectionInfo*)record)->publishTime.value = tval;
         if (was_zero)
-            ((Struct_1413fde80_a2*)record)->hasPublishTime = 1;
+            ((CollectionInfo*)record)->publishTime.hasValue = 1;
     }
 
     tval = 0;
     if (ReadJsonTime((void**)&ctxTimes, "dtime", &tval, 1, 1)) {
-        bool was_zero = ((Struct_1413fde80_a2*)record)->hasDeleteTime == 0;
-        ((Struct_1413fde80_a2*)record)->deleteTime = tval;
+        bool was_zero = ((CollectionInfo*)record)->deleteTime.hasValue == 0;
+        ((CollectionInfo*)record)->deleteTime.value = tval;
         if (was_zero)
-            ((Struct_1413fde80_a2*)record)->hasDeleteTime = 1;
+            ((CollectionInfo*)record)->deleteTime.hasValue = 1;
     }
 
     bnet_Json_ReadArray_e82a0(

@@ -1,5 +1,6 @@
 // name: GFxButtonCharacter::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxButtonCharacter's vtable 141a39110 in the GFx 3.3.94 library)
 // Object teardown: reset vtables, release +0x148 refcounted member, destroy +0x120 array, optionally free self (a2&1; a2&4 -> sub_141177a80 variant).
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxButtonCharacter.h"
 #include "global_names.h"  // global names
@@ -20,9 +21,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GFxASCharacter_dtor(void* self);  // 140d30720
-extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140dd6d20(void* self, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140dd6d20(void* self, unsigned flags /* src: GUESS (medium) */) {
     GFxButtonCharacter* p = (GFxButtonCharacter*)self;
     *(char**)p = DAT_141a39110;
     void* rd = p->scaleGrid;
@@ -57,13 +57,6 @@ extern "C" void* sub_140dd6d20(void* self, char flags /* src: GUESS (medium) */)
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, data);
     }
     GFxASCharacter_dtor(self);
-    if (flags & 1) {
-        if (flags & 4) {
-            ((void (*)(void*, int))crt_global_delete)(self, 0x150);
-        } else {
-            void* mm = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, self);
-        }
-    }
+    gfx::FinishDelete(self, flags, 0x150);
     return self;
 }

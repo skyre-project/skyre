@@ -1,6 +1,6 @@
 // sub_140d005b0: dispatch to one of two lookup routines, then swap a refcounted entry in the table at +0x24a8 and return its first qword.
 #include "types/GFxSprite.h"
-#include "types/Struct_140d3e830.h"
+#include "types/GFxMovieRoot__ReturnValueHolder.h"
 #include "types/GFxMovieRoot.h"
 
 namespace {
@@ -66,15 +66,15 @@ extern "C" long long sub_140d005b0(GFxMovieRoot* movieRoot /* src: GUESS (medium
         ok = GFxMovieRoot_InvokeAliasArgs(movieRoot, methodName, f, presult, argFormat, arguments);
     if (ok) {
         ((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->stringCount = 0;
-        Struct_140d3e830* retValHolder = (Struct_140d3e830*)movieRoot->pRetValHolder;
-        unsigned long long oldCount = retValHolder->stringCount;
-        retValHolder->stringCount = oldCount + 1;
-        Struct_140d3e830* holder = (Struct_140d3e830*)movieRoot->pRetValHolder;
-        unsigned long long newCount = holder->stringCount;
-        if (holder->stringCapacity < newCount) {
+        GFxMovieRoot__ReturnValueHolder* retValHolder = (GFxMovieRoot__ReturnValueHolder*)movieRoot->pRetValHolder;
+        unsigned long long oldCount = retValHolder->StringArrayPos;
+        retValHolder->StringArrayPos = oldCount + 1;
+        GFxMovieRoot__ReturnValueHolder* holder = (GFxMovieRoot__ReturnValueHolder*)movieRoot->pRetValHolder;
+        unsigned long long newCount = holder->StringArrayPos;
+        if (holder->StringArray_Size < newCount) {
             if (!(unsigned)newCount)
                 newCount = 1;
-            GArrayDataBase_GASString_Resize((char*)&holder->strings, newCount);
+            GArrayDataBase_GASString_Resize((char*)&holder->StringArray, newCount);
         }
         GFxSprite* obj = movieRoot->pLevel0Movie;
         long long ctx = ((long long (*)(void*))obj->vtbl->vf1C)(obj);

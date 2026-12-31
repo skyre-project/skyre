@@ -33,8 +33,8 @@ extern "C" int sub_14128e190(String* self, const char* prefix, size_t prefixSize
     bnet_FixedString_Append_8bbf0(self, prefix, prefixLength);
     char* text = self->text;
     if (bnet::HeapRoom(self) != 0) {
-        FixedString_resize_68070((bnet::Vector<char>*)self, wholeLength + 1);
-        text = self->first;
+        FixedString_resize_68070((bnet::Vector<char>*)self, wholeLength + 1, (bnet::Vector<char>*)self);
+        text = self->heap.first;
     }
     int length = bnet_FormatText_Thunk(text + prefixLength, bnet::CapacityOf(self) - prefixLength + 1, format, arguments);
     if (length >= 0 && (size_t)length <= bnet::CapacityOf(self)) {

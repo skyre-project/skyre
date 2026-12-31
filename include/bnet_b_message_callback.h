@@ -5,6 +5,9 @@
 #include "bnet_b_fixed_string.h"
 #include "bnet_callback.h"
 
+extern "C" void FixedString_FixedString_Move_60320(bnet::FixedString<512>* self, const bnet::FixedString<512>* other) throw(...);  // 141460320: copy constructor
+extern "C" void FixedString_FixedString_Move_86720(bnet::FixedString<512>* self, const bnet::FixedString<512>* other) throw(...);  // 141386720: the same, from another file
+
 namespace bnet {
 
 struct MessageResult {
@@ -14,6 +17,12 @@ struct MessageResult {
     long long error;                 // 010
     FixedString<512> message;        // 018
     void* userData;                  // 238
+
+    __forceinline MessageResult() {}
+    // The copy or move constructor; construct is the one of the text.
+    template <class Construct>
+    __forceinline MessageResult(const MessageResult& other, Construct* construct)
+        : operationId(other.operationId), error(other.error), message(other.message, construct), userData(other.userData) {}
 };
 static_assert(sizeof(MessageResult) == 0x240, "MessageResult layout");
 
@@ -41,16 +50,5 @@ __forceinline MessageCallback* MakeCallback(const MessageCallback* other, const 
     self->vtbl = vtbl;
     return self;
 }
-
-// The parameter of a lambda that takes the result by value.
-struct MessageParameter : MessageResult {
-    __forceinline MessageParameter(const MessageResult* other, FixedString<512>* (*copy)(FixedString<512>* self, const FixedString<512>* other)) {
-        operationId = other->operationId;
-        error = other->error;
-        copy(&message, &other->message);
-        userData = other->userData;
-    }
-    __forceinline ~MessageParameter() { FreeText(&message); }
-};
 
 }  // namespace bnet

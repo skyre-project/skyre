@@ -1,5 +1,6 @@
 // name: GFxGlyphRasterCache::recursiveBlurVertical  // src: GUESS (confidence: low) (recursive Gaussian blur along the columns of an 8-bit image)
 // sub_140e9cad0: vertical recursive Gaussian blur (Young-van Vliet IIR filter) over an 8-bit image region
+#include "gfx_glyph_cache.h"
 #include <stdint.h>
 #include <math.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
@@ -7,33 +8,9 @@
 extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f630
 extern "C" void GArrayUnsafeBase_float_Reserve(void* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f6d0
 
-namespace {
-struct ImageData {
-    char pad0[0x1C];
-    uint32_t pitch;
-    uint8_t* pixels;
-};
-
-struct ImageView {
-    ImageData* img;
-    uint32_t x0;
-    uint32_t y0;
-    int32_t width;
-    int32_t height;
-};
-
-struct FloatBuf {
-    float* data;
-};
-
-struct ByteBuf {
-    uint8_t* data;
-};
-}  // namespace
-
-extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float blurRadius /* src: GUESS (medium) */, FloatBuf* floatBuf /* src: GUESS (medium) */, ByteBuf* byteBuf /* src: GUESS (medium) */) {
-    int32_t width = pack->width;
-    int32_t height = pack->height;
+extern "C" void sub_140e9cad0(const GFxImageRegion* region /* src: GUESS (low) */, float blurRadius /* src: GUESS (medium) */, gfx::Array<float>* floatBuf /* src: GUESS (medium) */, gfx::Array<uint8_t>* byteBuf /* src: GUESS (medium) */) {
+    int32_t width = region->w;
+    int32_t height = region->h;
 
     float s = (0.62f > blurRadius) ? 0.62f : blurRadius;
     int32_t pad = (int32_t)ceilf(s) + 3;
@@ -69,15 +46,15 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float blur
         float w3 = 0.0f;
 
         for (int64_t i = 0; i < pad64; ++i) {
-            floatBuf->data[i] = 0.0f;
+            floatBuf->items[i] = 0.0f;
         }
 
         for (int32_t y = 0; y < height; ++y) {
-            uint8_t px = pack->img->pixels[(uint32_t)(pack->x0 + x) + (uint64_t)(uint32_t)((pack->y0 + y) * pack->img->pitch)];
+            uint8_t px = region->image->pData[(uint32_t)(region->x + x) + (uint64_t)(uint32_t)((region->y + y) * region->image->Pitch)];
             float val = (float)px * B + w1 * c1 + w2 * c2 + w3 * c3;
             w3 = w2;
             w2 = w1;
-            floatBuf->data[pad64 + y] = val;
+            floatBuf->items[pad64 + y] = val;
             w1 = val;
         }
 
@@ -85,7 +62,7 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float blur
             float val = w2 * c2 + w1 * c1 + w3 * c3;
             w3 = w2;
             w2 = w1;
-            floatBuf->data[height64 + pad64 + i] = val;
+            floatBuf->items[height64 + pad64 + i] = val;
             w1 = val;
         }
 
@@ -94,19 +71,19 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float blur
         w1 = 0.0f;
 
         for (int64_t i = height64 - 1 + 2 * pad64; i >= pad64; --i) {
-            float val = B * floatBuf->data[i] + w1 * c1 + w2 * c2 + w3 * c3;
+            float val = B * floatBuf->items[i] + w1 * c1 + w2 * c2 + w3 * c3;
             w3 = w2;
             w2 = w1;
             w1 = val;
-            byteBuf->data[i] = (uint8_t)(int32_t)(val + 0.5f);
+            byteBuf->items[i] = (uint8_t)(int32_t)(val + 0.5f);
         }
 
-        uint8_t* src = byteBuf->data + pad64;
-        uint8_t* dst = pack->img->pixels + (uint32_t)(pack->y0 * pack->img->pitch) + (uint32_t)pack->x0 + (uint32_t)x;
+        uint8_t* src = byteBuf->items + pad64;
+        uint8_t* dst = region->image->pData + (uint32_t)(region->y * region->image->Pitch) + (uint32_t)region->x + (uint32_t)x;
         for (int32_t y = height; y != 0; --y) {
             uint8_t v = *src++;
             *dst = v;
-            dst += pack->img->pitch;
+            dst += region->image->Pitch;
         }
     }
 }

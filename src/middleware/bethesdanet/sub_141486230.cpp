@@ -170,12 +170,10 @@ __forceinline void DecryptNext(ReceiveOperation* self) {
     callback.params.operationId = ~0ull;
     callback.params.answer.Describe();
     callback.params.error = 0;
-    bnet::SetEmpty(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = bnet_Callback_DecryptResult_vftable;
     void* operation = sub_141480ca0(memory, socket, sspi, context, readBuffer, &unk, &callback);
-    ((bnet::Vector<char>*)&callback.params.message)->FreeBlock();
     if (callback.callable.deleter)
         callback.callable.deleter(callback.callable.object);
     AddChild(self, operation);

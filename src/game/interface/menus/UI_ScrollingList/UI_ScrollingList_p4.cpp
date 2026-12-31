@@ -9,7 +9,8 @@
 #include "ui_tween.h"
 struct UI_element;
 struct UI_listEntry;
-struct MarketplaceItem;
+struct MarketplaceContentEntry;
+using MarketplaceItem = MarketplaceContentEntry;
 using Entries = msvc::Vector<UI_listEntry*>;
 extern "C" UI_listEntry* UI_listEntry_ctor(void* room, UI_element* list, void* item);  // 141624e90
 extern "C" UI_listEntry* UI_bannerEntry_ctor(void* room, UI_ScrollingList* list, MarketplaceItem* item);  // 141627820

@@ -9,12 +9,12 @@ struct Record {
 };
 using RecordVector = bnet::Vector<Record>;
 
-extern "C" __declspec(noreturn) void std_vector_Xlen_742c0();  // std::_Xlength_error
-extern "C" void std_allocator_construct_f9550(RecordVector* self, Record* where);  // 1413f9550: constructs one element
-extern "C" void std_Uninitialized_copy_0x1C8(Record* first, Record* last, Record* target, RecordVector* self);  // 1413f8dc0: moves elements
-extern "C" void std_Destroy_range_0x1C8(Record* first, Record* last, RecordVector* self);  // 1412651b0: destroys elements
-extern "C" void std_vector_Destroy_02b60(RecordVector* self, Record* first, Record* last);  // 141402b60: the same
-extern "C" void sub_141404830(RecordVector* self, Record* block);  // deallocates
+extern "C" __declspec(noreturn) void std_vector_Xlen_742c0() throw(...);  // std::_Xlength_error
+extern "C" void std_allocator_construct_f9550(RecordVector* self, Record* where) throw(...);  // 1413f9550: constructs one element
+extern "C" void std_Uninitialized_copy_0x1C8(Record* first, Record* last, Record* target, RecordVector* self) throw(...);  // 1413f8dc0: moves elements
+extern "C" void std_Destroy_range_0x1C8(Record* first, Record* last, RecordVector* self) throw(...);  // 1412651b0: destroys elements
+extern "C" void std_vector_Destroy_02b60(RecordVector* self, Record* first, Record* last) throw(...);  // 141402b60: the same
+extern "C" void sub_141404830(RecordVector* self, Record* block) throw(...);  // deallocates
 
 static __forceinline size_t GrownCapacity(size_t oldCapacity, size_t newSize, size_t maxSize) {
     if (oldCapacity > maxSize - oldCapacity / 2)
@@ -23,7 +23,7 @@ static __forceinline size_t GrownCapacity(size_t oldCapacity, size_t newSize, si
     return capacity < newSize ? newSize : capacity;
 }
 
-extern "C" Record* sub_1413f6b40(RecordVector* vector, Record* where) {
+extern "C" Record* sub_1413f6b40(RecordVector* vector, Record* where) throw(...) {
     const size_t kMaxSize = (size_t)-1 / sizeof(Record);
     const size_t index = where - vector->first;
     const size_t oldSize = vector->last - vector->first;

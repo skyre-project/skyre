@@ -3,27 +3,12 @@
 // (from the world's active islands by the job's island index). Jobs that work through a list of items (sub types 0xD
 // to 0x10 and 0x12 to 0x15) are split when the list is longer than one task's worth: the copy gets one task's worth,
 // the queued job keeps the rest and stays in the queue.
+#include "havok_dynamics_jobs.h"
+#include "types/hkpMtThreadStructure.h"
+#include "types/hkpWorld.h"
+
 namespace {
-struct Struct_141108510_island;
-
-struct Struct_141108510_world {  // hkpWorld
-    unsigned char _pad_0[0x40];
-    Struct_141108510_island** activeSimulationIslands;  // 40
-};
-static_assert(sizeof(Struct_141108510_world) == 0x48, "Struct_141108510_world layout");
-
-struct Struct_141108510_threadStructure {  // hkpMtThreadStructure
-    Struct_141108510_world* world;  // 00
-};
-
-struct Struct_141108510_job {  // hkpDynamicsJob and the collide jobs built on it; every job is 0x100 bytes
-    unsigned char subType;  // 00
-    unsigned char _pad_1[0xF];
-    unsigned short islandIndex;  // 10
-    unsigned char _pad_12[0x6];
-    Struct_141108510_island* island;  // 18
-    unsigned char _pad_20[0x8];
-    Struct_141108510_threadStructure* mtThreadStructure;  // 28
+struct Struct_141108510_job : havok::jobs::DynamicsJob {  // the collide jobs; every job is 0x100 bytes
     unsigned char _pad_30[0x8];
     unsigned short numSplits;           // 38 src: GUESS (medium)
     unsigned short numItems;            // 3A src: GUESS (medium)
@@ -65,7 +50,7 @@ extern "C" int sub_141108510(void* queue /* src: GUESS (medium) */, void* data /
     (void)queue;
     (void)data;
     *taken = *job;
-    taken->island = job->mtThreadStructure->world->activeSimulationIslands[taken->islandIndex];
+    taken->island = job->mtThreadStructure->world->activeSimulationIslands.items[taken->islandIndex];
     switch (job->subType) {
     case 0xD:
     case 0xF:

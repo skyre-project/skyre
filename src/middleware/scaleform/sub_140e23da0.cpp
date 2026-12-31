@@ -176,11 +176,11 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
     GCompoundShape_SetCurveTolerance(em, tolerance);
     rsi->unk78 = ((unsigned char)((char*)self)[0x38] >> 3) & 1;
     if (((char*)self)[0x38] & 0x10)
-        ComputeQuantizationScale(meshSet, &self->bounds, maxStrokeExtent);
+        ComputeQuantizationScale(meshSet, &self->Bound, maxStrokeExtent);
     if (scale9GridInfo) {
         GFxScale9GridInfo_Compute(scale9GridInfo);
         if (((char*)self)[0x38] & 0x10) {
-            float* m = GFxScale9GridInfo_AdjustBounds(scale9GridInfo, boundsOut, (float*)&self->bounds);
+            float* m = GFxScale9GridInfo_AdjustBounds(scale9GridInfo, boundsOut, (float*)&self->Bound);
             ComputeQuantizationScale(meshSet, m, maxStrokeExtent);
         }
         if (((char*)self)[0x38] & 0x40) {

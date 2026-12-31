@@ -73,7 +73,7 @@ extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /*
                 (char*)&asVal,
                 &propertyFlags);
             Obj* nameNode = constStringNode;
-            if (nameNode->refCount-- == 1)
+            if (--nameNode->refCount == 0)
                 GASStringNode_ReleaseNode(nameNode);
             GASValue_dtor((char*)&asVal);
             ++index;

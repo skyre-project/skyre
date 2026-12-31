@@ -58,7 +58,9 @@ extern "C" void sub_14142ebb0(const void* json, DeviceAuthentication* device, lo
         return;
     }
 
-    JsonReadContext linkContext = BeginJson(CONVERTER, links, error, request);
+    const JsonReadContext texts = {CONVERTER, links, error, request};
+    const JsonReadContext texts2 = {CONVERTER, links, error, request};
+    *error = 0;
     JsonReadContext context = {CONVERTER, authRequest, error, request};
     if (!bnet_Json_ReadString_Required(&context, "deviceCode", &device->deviceCode, false, false) ||
         !ReadJsonString_2cf30(&context, "userCode", &device->userCode, false, false))
@@ -74,6 +76,6 @@ extern "C" void sub_14142ebb0(const void* json, DeviceAuthentication* device, lo
     }
     if (ReadJsonDate(&context, "expiresAt", &device->expiryTime, false) &&
         ReadJsonDate(&context, "createdAt", &device->creationTime, false) &&
-        ReadJsonString_0dca0(&linkContext, "verification.href", &device->verificationAddress, false, false))
-        ReadJsonString_0dca0(&linkContext, "verificationFull.href", &device->fullVerificationAddress, false, false);
+        ReadJsonString_0dca0(&texts, "verification.href", &device->verificationAddress, false, false))
+        ReadJsonString_0dca0(&texts2, "verificationFull.href", &device->fullVerificationAddress, false, false);
 }

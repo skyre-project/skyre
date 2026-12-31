@@ -9,12 +9,12 @@ struct Item {
     char unka350[0x928];                // a350
 };
 static_assert(offsetof(Item, unk5f50) == 0x5F50 && offsetof(Item, unka350) == 0xA350 && sizeof(Item) == 0xAC78, "Item layout");
-extern "C" void bnet_FixedVector_dtor_6dfc0(void* self);  // 14126dfc0: the destructors of the parts
-extern "C" void bnet_FixedVector_dtor_6df90(void* self);  // 14126df90
-extern "C" void bnet_AccountRecord_dtor(void* self);  // 14126ee30
-extern "C" void bnet_Mods_BundleInfo_dtor(Item* self);  // 141354440
+extern "C" void bnet_FixedVector_dtor_6dfc0(void* self) throw(...);  // 14126dfc0: the destructors of the parts
+extern "C" void bnet_FixedVector_dtor_6df90(void* self) throw(...);  // 14126df90
+extern "C" void bnet_AccountRecord_dtor(void* self) throw(...);  // 14126ee30
+extern "C" void bnet_Mods_BundleInfo_dtor(Item* self) throw(...);  // 141354440
 
-extern "C" void sub_141359cc0(bnet::Vector<Item>* self) {
+extern "C" void sub_141359cc0(bnet::Vector<Item>* self) noexcept {
     bnet::DestroyVector(self, [](Item* item) {
         bnet_FixedVector_dtor_6dfc0(item->unka350);
         bnet_FixedVector_dtor_6df90(item->unk5f50);

@@ -17,7 +17,7 @@ extern "C" void bnet_TextBuffers_Clear(void* writer);  // 14128b600: destructor 
 extern "C" void bnet_Request_dtor_283c0(JsonRequest* self);  // 1413283c0: destructor of the base class
 extern "C" void operator_delete_sized(void* block, size_t bytes);  // 1415a743c: operator delete
 
-extern "C" JsonRequest* sub_14136c160(JsonRequest* self, unsigned flags) {
+extern "C" JsonRequest* sub_14136c160(JsonRequest* self, unsigned flags) noexcept {
     self->vtbl = bnet_Mods_CollectionRequest_Base_vftable;
     self->callback.Reset();
     bnet_TextBuffers_Clear(self->body);

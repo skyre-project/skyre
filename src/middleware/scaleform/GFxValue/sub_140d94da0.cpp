@@ -2,8 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d94da0: tab-enabled gate; checks flags, queries "tabEnabled" via a refcounted node, returns bool.
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d8f7e0.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextEditorKit.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxValueStorage.h"
 #include "types/GFxEditTextCharacter.h"
 #include <stddef.h>
@@ -55,11 +55,11 @@ extern "C" bool GASValue_ToBool(char* operand, GASEnvironment* environment);  //
 extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
     if (!((unsigned char (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetVisible)((char*)self))
         return false;
-    Struct_140d8f0a0* r = (Struct_140d8f0a0*)self->textDocView;
-    Struct_140d8f7e0* c = r->editorKit;
+    GFxTextDocView* r = (GFxTextDocView*)self->textDocView;
+    GFxTextEditorKit* c = r->pEditorKit;
     unsigned int t;
     if (c)
-        t = c->editorFlags;
+        t = c->Flags;
     else
         t = (((Struct_140d94da0_unk110*)self->textDefinition)->flags) >> 3;
     if (t & 1)

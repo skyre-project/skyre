@@ -259,18 +259,18 @@ __forceinline void Announce(UI* ui, const UIMessage* message, bool isOpening, co
     MenuOpenCloseEvent openClose;
     BSFixedString_ctor_b1040(&openClose.menuName, &message->menu);
     openClose.opening = isOpening;
-    BSTEventSource_SendEvent_6d4a0(&ui->sinks, &openClose);
+    BSTEventSource_SendEvent_6d4a0(&ui->menuOpenClose, &openClose);
     const bool isPaused = ui->numPausesGame != 0;
     if (isPaused != before.isPaused) {
         MenuModeChangeEvent modeChange;
         BSFixedString_ctor_b1040(&modeChange.menuName, &message->menu);
         modeChange.isPaused = isPaused;
-        BSTEventSource_ProcessPendingListeners(&ui->__vftable_BSTEventSource_, &modeChange);
+        BSTEventSource_ProcessPendingListeners(&ui->menuModeChange, &modeChange);
         BSFixedString_Release(&modeChange.menuName);
     }
     const CustomRenderingEvent rendering = {UI_IsOnlyCustomRendering(ui)};
     if (rendering.isOnlyCustomRendering != before.isOnlyCustomRendering)
-        BSTEventSource_FlushPendingChanges(&ui->__vftable_BSTEventSource__B8, &rendering);
+        BSTEventSource_FlushPendingChanges(&ui->customRenderingChange, &rendering);
     BSFixedString_Release(&openClose.menuName);
 }
 

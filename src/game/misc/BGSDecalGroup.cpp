@@ -9,6 +9,7 @@
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor, unsigned int capacity, unsigned int elementSize) throw(...);  // 140ce0a20
 #include "bst_array_push.h"
 #include "game_memory.h"
 #include "types/BGSLoadFormBuffer.h"
@@ -76,40 +77,13 @@ struct NiNode;
 struct TESObjectCELL;
 extern "C" const clib::NiMatrix3 DAT_1420ced98;
 extern "C" const clib::NiPoint3 DAT_14331c458;
-// the null handle
-// How to make a decal; src: COMMONLIB (name and most members; unk58 to unk7C are a matrix)
-struct DECAL_CREATION_DATA {
-    clib::NiPoint3 origin = NiPoint3_ZERO;                     // 00
-    clib::NiPoint3 direction = NiPoint3_ZERO;                  // 0C
-    clib::NiPoint3 surfaceNormal = NiPoint3_ZERO;              // 18
-    unsigned int objRef = BSUntypedPointerHandle_16_10_hNull;  // 24
-    NiAVObject* avObj = nullptr;                               // 28
-    NiNode* clone = nullptr;                                   // 30
-    BGSTextureSet* texSet = nullptr;                           // 38
-    BGSTextureSet* texSet2 = nullptr;                          // 40
-    int unk48 = -1;                                            // 48
-    float width = 0.0f;                                        // 4C  // src: GUESS (confidence: medium) (Explosion sets it to the size of the decal)
-    float height = 0.0f;                                       // 50  // src: GUESS (confidence: medium) (Explosion sets it to the size of the decal)
-    float depth = 0.0f;                                        // 54  // src: GUESS (confidence: medium) (Explosion sets it to the depth of the impact data's decal)
-    clib::NiMatrix3 rotation = NiMatrix3_IDENTITY;             // 58  // src: GUESS (confidence: medium) (the identity matrix)
-    unsigned int _pad_7C;
-    TESObjectCELL* parentCell = nullptr;  // 80
-    unsigned int unk88 = 0;               // 88
-    unsigned int _pad_8C;
-    unsigned long long unk90 = 0;                       // 90
-    float unk98 = 4.0f;                                 // 98
-    float unk9C = 15.0f;                                // 9C
-    float unkA0 = 16.0f;                                // A0
-    float unkA4[3] = {1.0f, 1.0f, 1.0f};                // A4
-    unsigned int unkB0 = 0;                             // B0
-    unsigned char unkB4[4] = {0, 0, 1, 0};              // B4
-    unsigned char unkB8[8] = {1, 0, 0, 0, 0, 0, 0, 0};  // B8
-    unsigned int unkC0 = 0;                             // C0
-    unsigned int _pad_C4;
+#include "decal_creation_data.h"
 
+namespace {
+struct NewDecal : decal::CreationData {
     static __forceinline void* operator new(size_t size) noexcept { return game::Allocate(size); }
 };
-static_assert(sizeof(DECAL_CREATION_DATA) == 0xC8, "DECAL_CREATION_DATA layout");
+}
 extern "C" void BSTempEffectSimpleDecal_LoadDecal(BGSLoadFormBuffer* buffer, DECAL_CREATION_DATA* decal);
 // 1404b4240: reads a decal
 namespace {
@@ -247,8 +221,9 @@ void BGSDecalGroup::FlushPendingDecals() {
 void BGSDecalGroup::Load(BGSLoadFormBuffer* buffer /* src: GUESS (high) */) {
     SKD_FN(140201780);
     Struct_140201780_decalGroup* self /* src: GUESS (high) */ = (Struct_140201780_decalGroup*)this;
-    for (unsigned int left = buffer->ReadVarCount(); left; --left) {
-        DECAL_CREATION_DATA* decal = new DECAL_CREATION_DATA;  // src: GUESS (high)
+    const unsigned int count = buffer->ReadVarCount();
+    for (unsigned int i = 0; i < count; ++i) {
+        DECAL_CREATION_DATA* decal = new NewDecal;  // src: GUESS (high)
         BSTempEffectSimpleDecal_LoadDecal(buffer, decal);
         bstarray::PushBack(self->orders, decal);
     }

@@ -48,7 +48,7 @@ extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
 extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
 extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void ProductManifest_SerializeToJson(void* self, void* manifest);  // 14134e9b0
+extern "C" void bnet_Mods_CreateCollectionParameters_WriteJson(void* self, void* manifest);  // 14134e9b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* src: GUESS (medium) */, void* manifest /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
@@ -99,7 +99,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* s
     }
     bnet_Request_AddPersistentUserIdHeader(self, &s2);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    ProductManifest_SerializeToJson(self, manifest);
+    bnet_Mods_CreateCollectionParameters_WriteJson(self, manifest);
 
     controlBlock = (Struct_14134dc00_v10*)sharedSession[1];
     if (controlBlock) {

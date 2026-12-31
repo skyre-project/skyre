@@ -15,7 +15,7 @@ struct MemberGuard {
 };
 }
 
-extern "C" void sub_141370220(Struct_141328320* self /* src: GUESS (medium) */) {
+extern "C" void sub_141370220(Struct_141328320* self /* src: GUESS (medium) */) noexcept {
     self->unk00 = bnet_Mods_UploadPartRequest_Base_vftable;
     void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (f)

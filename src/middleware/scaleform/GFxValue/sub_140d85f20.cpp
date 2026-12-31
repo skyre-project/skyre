@@ -63,7 +63,7 @@ extern "C" char* sub_140d85f20(GASMovieClipLoader* self, GASEnvironment* environ
     ++constStringNode->refCount;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, 1, firstArgBottomIndex);
     char* nameNode = (char*)constStringNode;
-    if ((constStringNode->refCount)-- == 1)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor((char*)environment->Stack);
     *(long long*)&environment->Stack -= 0x20;

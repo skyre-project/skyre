@@ -69,7 +69,6 @@ __forceinline void AddStatuses(Opaque_14135ec20_address* address, const bnet::Sm
         bnet_Url_AppendListItem(&list, EPublishedFileStatus_ToString(*status), kInt8_0_copy11);
     ListWriter_EndList(&list);
     bnet_Url_AppendQuery(address, "status", &list);
-    bnet::FreeText(&list.text);
 }
 }  // namespace
 

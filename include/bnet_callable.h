@@ -48,9 +48,7 @@ __forceinline OwnedPointer* CloneCallable(OwnedPointer* result, CallableConstruc
         }
     } temporary;
     OwnedPointer* created = construct(&temporary, lambda, buffer, room);
-    *result = *created;
-    created->object = nullptr;
-    created->deleter = nullptr;
+    created->MoveTo(result);
     return result;
 }
 

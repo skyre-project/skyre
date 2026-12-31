@@ -45,7 +45,7 @@ extern "C" char sub_140dc6480(GASFnCall* object /* src: GUESS (low) */) {
         long long markerType = markerNode->markerType;
         Struct_140dc6480_v7* movieRoot = (Struct_140dc6480_v7*)((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->Env);
         result = GFxAmpViewStats_AddMarker(movieRoot->viewStats, markerType);
-        if ((markerNode->refCount)-- == 1)
+        if (--markerNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)markerNode);
     }
     return result;

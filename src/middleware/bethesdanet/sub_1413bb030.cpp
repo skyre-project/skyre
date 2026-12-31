@@ -18,7 +18,7 @@ extern "C" bnet::OwnedPointer* sub_1413bb030(bnet::Request* self, bnet::OwnedPoi
         return bnet::FailMissingMember(self, result, "\"can_link\" not found in Json",
                                        "JSON response error in IsAccountLinkableRequest: \"can_link\" not found");
 
-    bnet::JsonText text = {};
+    bnet::JsonText text;
     if (bnet_JsonNode_ReadStringView(bnet_HttpResponse_GetJson(response), "message", &text) == bnet::kJsonFound) {
         bnet::LocalFixedString<1000> message;
         bnet_UnescapeJsonText_ba770(&text, &message);

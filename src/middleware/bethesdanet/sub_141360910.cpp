@@ -16,7 +16,7 @@ struct Object {
     bnet::Vector<Item> items;           // 48
 };
 static_assert(offsetof(Object, items) == 0x48, "Object layout");
-extern "C" void sub_141361130(Part* self);  // destructor
+extern "C" void sub_141361130(Part* self) throw(...);  // destructor
 
 extern "C" void sub_141360910(Object* self) {
     if (!self)

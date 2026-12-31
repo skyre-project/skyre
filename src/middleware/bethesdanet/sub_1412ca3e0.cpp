@@ -12,7 +12,7 @@ struct OptionalTexts {
 static_assert(sizeof(Text) == 0x48 && offsetof(OptionalTexts, hasData) == 0x140, "OptionalTexts layout");
 extern "C" void std_Destroy_range_0x48(void* allocator, Text* first, Text* last);  // 1412cbd60: destroys a range
 
-static __forceinline void Clear(Texts* self) {
+static __forceinline void Clear(Texts* self) noexcept {
     if (self->IsInline()) {
         for (size_t i = 0; i < self->size; ++i)
             ((bnet::Vector<char>*)&self->inlineItems[i])->FreeBlock();

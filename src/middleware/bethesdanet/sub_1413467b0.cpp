@@ -20,7 +20,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void* sub_1413467b0(Struct_1413467b0_a1* self /* src: GUESS (medium) */) {
+extern "C" void* sub_1413467b0(Struct_1413467b0_a1* self /* src: GUESS (medium) */) noexcept {
     try {
         ((void (*)(char*))bnet_CriticalSection_dtor)((char*)&self->criticalSection);
         CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);

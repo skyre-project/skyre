@@ -29,11 +29,11 @@ struct Struct_1412b3640_v5 {
 };
 static_assert(sizeof(Struct_1412b3640_v5) == 0x10, "Struct_1412b3640_v5 layout");
 }
-extern "C" void std_Tree_Erase_b3bd0(void* a1, void* arg);  // 1412b3bd0
+extern "C" void std_Tree_Erase_b3bd0(void* a1, void* arg) throw(...);  // 1412b3bd0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412b3640(void** self) {
+extern "C" void sub_1412b3640(void** self) noexcept {
     Struct_1412b3640_v2* unk08 = (Struct_1412b3640_v2*)*self;
     char* nodeCursor = unk08->nodeCursor;
     Struct_1412b3640_v4* unk00 = (Struct_1412b3640_v4*)nodeCursor;

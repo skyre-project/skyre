@@ -1,51 +1,88 @@
-// decal_creation_data.h -- what a caller fills in to have a decal placed (DECAL_CREATION_DATA).
-// Names: FO4_PDB, packed for this game; the bytes B7 to B9 are named from what BSTempEffectSimpleDecal::Finalize3D does with them.
+// decal_creation_data.h -- DECAL_CREATION_DATA with its constructor and destructor, as the original has them inlined.
+// Include it after the declarations of NiPoint3::ZERO, NiMatrix3::IDENTITY and the null handle.
 #pragma once
-#include <stddef.h>
-#include "types/_nested.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include "ref_release.h"
+#include "types/DECAL_CREATION_DATA.h"
+#include "types/NiAVObject.h"
 
-struct BGSTextureSet;
-struct BSTriShape;
-struct NiNode;
-struct TESObjectCELL;
+namespace decal {
+__forceinline void SetToZero(clib::NiPoint3& point) {
+    point.x = 0.0f;
+    point.y = 0.0f;
+    point.z = 0.0f;
+}
 
-struct DecalCreationData {
-    clib::NiPoint3 origin;                // 00
-    clib::NiPoint3 direction;             // 0C
-    clib::NiPoint3 surfaceNormal;         // 18
-    unsigned int objectReference;         // 24  a reference handle
-    BSTriShape* avObject;                 // 28  counted
-    NiNode* clone;                        // 30
-    BGSTextureSet* textureSet;            // 38
-    BGSTextureSet* textureSet2;           // 40
-    int index;                            // 48
-    float width;                          // 4C
-    float height;                         // 50
-    float depth;                          // 54
-    clib::NiMatrix3 projection;           // 58
-    unsigned int _pad_7C;
-    TESObjectCELL* parentCell;            // 80
-    float parallaxScale;                  // 88
-    unsigned int _pad_8C;
-    NiNode* skinnedDecalNode;             // 90
-    float specular;                       // 98
-    float epsilonAngle;                   // 9C  degrees; src: GUESS (high) for the unit
-    float placementRadius;                // A0
-    clib::NiColor vertexColor;            // A4
-    unsigned int bodyParts;               // B0
-    unsigned char subTexture;             // B4
-    bool permanent;                       // B5
-    unsigned char unkB6;                  // B6
-    bool parallaxOcclusion;               // B7  src: GUESS (high)
-    bool alphaTesting;                    // B8  src: GUESS (high)
-    bool alphaBlending;                   // B9  src: GUESS (high)
-    unsigned char parallaxMaxPasses;      // BA
-    bool modelSpace;                      // BB
-    bool forceFade;                       // BC
-    bool twoSided;                        // BD
-    bool preprocessed;                    // BE
-    bool manualSaveLoad;                  // BF
-    unsigned int sceneGraphIndex;         // C0
+__forceinline void SetToZeroPoint(clib::NiPoint3& point) {
+    const clib::NiPoint3& zero = (const clib::NiPoint3&)NiPoint3_ZERO;
+    point.x = zero.x;
+    point.y = zero.y;
+    point.z = zero.z;
+}
+
+__forceinline void SetDefaults(DECAL_CREATION_DATA& data) {
+    SetToZero(data.origin);
+    SetToZero(data.direction);
+    SetToZero(data.surfaceNormal);
+    data.objectReference = 0;
+    data.avObject = nullptr;
+    data.vertexColor.red = 0.0f;
+    data.vertexColor.green = 0.0f;
+    data.vertexColor.blue = 0.0f;
+
+    SetToZeroPoint(data.origin);
+    SetToZeroPoint(data.direction);
+    SetToZeroPoint(data.surfaceNormal);
+    data.objectReference = BSUntypedPointerHandle_16_10_hNull;
+    data.clone = nullptr;
+    data.textureSet = nullptr;
+    data.textureSet2 = nullptr;
+    data.index = -1;
+    data.width = 0.0f;
+    data.height = 0.0f;
+    data.depth = 0.0f;
+    data.projection = (const clib::NiMatrix3&)NiMatrix3_IDENTITY;
+    data.subTexture = 0;
+    data.permanent = false;
+    data.allowOcclusionQuery = true;
+    data.parallaxOcclusion = false;
+    data.parentCell = nullptr;
+    data.parallaxScale = 0.0f;
+    data.alphaBlending = false;
+    data.parallaxMaxPasses = 0;
+    data.modelSpace = false;
+    data.forceFade = false;
+    data.skinnedDecalNode = nullptr;
+    data.alphaTesting = true;
+    data.specular = 4.0f;
+    data.epsilonAngle = 15.0f;
+    data.placementRadius = 16.0f;
+    data.vertexColor = clib::NiColor{1.0f, 1.0f, 1.0f};
+    data.twoSided = false;
+    data.preprocessed = false;
+    data.bodyParts = 0;
+    data.manualSaveLoad = false;
+    data.sceneGraphIndex = 0;
+}
+
+// Gives the decal another object to be on, in place of the one it had.
+__forceinline void SetObject(DECAL_CREATION_DATA* data, NiAVObject* object) {
+    NiAVObject* const old = data->avObject;
+    if (old == object)
+        return;
+    if (object)
+        _InterlockedIncrement((volatile long*)&object->_refCount);
+    data->avObject = object;
+    if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+        old->DeleteThis();
+}
+
+struct CreationData : DECAL_CREATION_DATA {
+    __forceinline CreationData() { SetDefaults(*this); }
+    __forceinline ~CreationData() {
+        if (avObject)
+            refs::Release(avObject);
+    }
 };
-static_assert(offsetof(DecalCreationData, avObject) == 0x28 && offsetof(DecalCreationData, width) == 0x4C && offsetof(DecalCreationData, projection) == 0x58, "DecalCreationData layout");
-static_assert(offsetof(DecalCreationData, parentCell) == 0x80 && offsetof(DecalCreationData, vertexColor) == 0xA4 && offsetof(DecalCreationData, sceneGraphIndex) == 0xC0, "DecalCreationData layout");
+}  // namespace decal

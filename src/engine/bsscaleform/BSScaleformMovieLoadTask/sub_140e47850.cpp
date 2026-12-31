@@ -41,7 +41,7 @@ extern "C" void sub_140e47850(GFxStyledText* self /* src: GUESS (high) */) {
     // refcount held at +0x38
     int* refcnt38 = (int*)((self->pDefaultTextFormat));  // src: GUESS (medium)
     if (refcnt38) {
-        if ((*refcnt38)-- == 1) {
+        if (--*refcnt38 == 0) {
             GFxTextFormat_dtor(refcnt38);
             rel_free(refcnt38);
         }
@@ -50,7 +50,7 @@ extern "C" void sub_140e47850(GFxStyledText* self /* src: GUESS (high) */) {
     // refcount held at +0x30
     int* refcnt30 = (int*)self->pDefaultParagraphFormat;  // src: GUESS (medium)
     if (refcnt30) {
-        if ((*refcnt30)-- == 1) {
+        if (--*refcnt30 == 0) {
             GFxTextParagraphFormat_FreeTabStops(refcnt30);
             rel_free(refcnt30);
         }
@@ -67,7 +67,7 @@ extern "C" void sub_140e47850(GFxStyledText* self /* src: GUESS (high) */) {
                 DestroyEntryArray(&elem->entries);
                 int* elemRef = (int*)elem->elemRef;  // src: GUESS (medium)
                 if (elemRef) {
-                    if ((*elemRef)-- == 1) {
+                    if (--*elemRef == 0) {
                         GFxTextParagraphFormat_FreeTabStops(elemRef);
                         rel_free(elemRef);
                     }

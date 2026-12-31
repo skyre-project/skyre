@@ -214,7 +214,7 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
                 focusedCharacter = (Struct_140d4aa40_v23*)unk08;
                 focusedCharacter->refCount = unk08->refCount + 1;
             } else {
-                if ((unk28->refCount)-- == 1)
+                if (--unk28->refCount == 0)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk28);
                 focusGroup->focusedHandle = 0;
             }

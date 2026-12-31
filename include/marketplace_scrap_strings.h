@@ -2,9 +2,9 @@
 // src: GUESS (confidence: high) (the steps that retail inlined around its uses)
 #pragma once
 #include "bs_string_raw.h"
+#include "marketplace_category.h"
 
 struct ScrapStrings;
-struct MarketplaceItem;
 extern "C" void BSTArrayBase_ctor(unsigned int* size);  // 140ce0970: BSTArrayBase::BSTArrayBase
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned int* size);  // 140ce0ca0: and its destructor, which does nothing
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapStrings* array);  // 140ce11f0: BSScrapArrayAllocator::Deallocate

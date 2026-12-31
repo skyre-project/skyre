@@ -7,8 +7,8 @@
 #include "types/_nested.h"
 #include "types/_hk.h"
 
-
-struct hkpCollisionQualityInfo {
+// The dispatcher keeps its qualities on 16-byte boundaries.
+struct alignas(16) hkpCollisionQualityInfo {
     float keepContact;                        // 00
     float create4dContact;                    // 04
     float createContact;                      // 08

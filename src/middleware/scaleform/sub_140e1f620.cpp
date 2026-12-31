@@ -5,7 +5,7 @@
 // "HEFTUVWXZ" (stored at +0x52) and of "zxvwy" (stored at +0x50). If the probe already ran (either slot non-zero), the
 // font is missing or no glyph yields a non-zero height, log the "No hinting chars" warning through the log object at
 // a2+0x18 (when a2 is given) and store 0xFFFF in both slots. Returns the second height / 0xFFFFFFFF.
-#include "types/Struct_140e1f620.h"
+#include "types/GFxFontResource.h"
 
 namespace {
 // Struct_140e1f620_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,20 +28,20 @@ static_assert(sizeof(Struct_140e1f620_v14) == 0x20, "Struct_140e1f620_v14 layout
 }
 extern "C" long long GFxLogBase_GFxLog_LogWarning(long long self, const char* fmt, ...);  // 140d816c0
 
-extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a2* log) {
+extern "C" unsigned int sub_140e1f620(GFxFontResource* self, Struct_140e1f620_a2* log) {
     char upperLetters[16] = {'H', 'E', 'F', 'T', 'U', 'V', 'W', 'X', 'Z', 0};
     char lowerLetters[8] = {'z', 'x', 'v', 'w', 'y', 0};
     int unk52 = 0;
     unsigned int result = 0;
     bool found = false;
-    if (self->font && (unsigned short)self->unk50 == 0 && (unsigned short)self->unk52 == 0) {
+    if (self->pFont && (unsigned short)self->LowerCaseTop == 0 && (unsigned short)self->UpperCaseTop == 0) {
         bool firstOk = false;
         for (char* p = upperLetters; *p; ++p) {
-            char* font = (char*)self->font;
+            char* font = (char*)self->pFont;
             float glyphBounds[4] = {0.0f, 0.0f, 0.0f, 0.0f};
             unsigned int idx = ((unsigned int (*)(void*, unsigned int))(*(void***)font)[0x18 / 8])(font, (unsigned char)*p);
             if (idx != 0xffffffffu) {
-                char* f2 = (char*)self->font;
+                char* f2 = (char*)self->pFont;
                 ((void (*)(void*, unsigned int, float*))(*(void***)f2)[0x60 / 8])(f2, idx, glyphBounds);
                 unk52 = -glyphBounds[1];
                 if ((short)unk52) {
@@ -52,11 +52,11 @@ extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a
         }
         if (firstOk) {
             for (char* p = lowerLetters; *p; ++p) {
-                char* font = (char*)self->font;
+                char* font = (char*)self->pFont;
                 float glyphBounds[4] = {0.0f, 0.0f, 0.0f, 0.0f};
                 unsigned int idx = ((unsigned int (*)(void*, unsigned int))(*(void***)font)[0x18 / 8])(font, (unsigned char)*p);
                 if (idx != 0xffffffffu) {
-                    char* f2 = (char*)self->font;
+                    char* f2 = (char*)self->pFont;
                     ((void (*)(void*, unsigned int, float*))(*(void***)f2)[0x60 / 8])(f2, idx, glyphBounds);
                     result = (unsigned int)(int)(-glyphBounds[1]);
                     if ((short)result) {
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a
     }
     if (!found) {
         if (log) {
-            Struct_140e1f620_v14* unk18 = (Struct_140e1f620_v14*)self->font;
+            Struct_140e1f620_v14* unk18 = (Struct_140e1f620_v14*)self->pFont;
             const char* boldText = "";
             const char* italicText = "";
             if (unk18->fontFlags & 1)
@@ -85,7 +85,7 @@ extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a
         result = 0xffffffffu;
         unk52 = 0xffff;
     }
-    self->unk50 = (unsigned short)result;
-    self->unk52 = (unsigned short)unk52;
+    self->LowerCaseTop = (unsigned short)result;
+    self->UpperCaseTop = (unsigned short)unk52;
     return result;
 }

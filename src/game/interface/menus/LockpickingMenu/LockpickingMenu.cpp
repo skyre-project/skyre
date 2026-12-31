@@ -533,7 +533,7 @@ LockpickingMenu* LockpickingMenu::Construct() {
             BSSoundHandle_SetOutputModel((int*)&self->pickTensionSoundHandle, catObj);
         }
 
-        BSTEventSource_MenuOpenCloseEvent_RegisterSink(&((UI*)UI_pInstance)->sinks, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*self));
+        BSTEventSource_MenuOpenCloseEvent_RegisterSink(&((UI*)UI_pInstance)->menuOpenClose, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*self));
     }
 
     return self;
@@ -788,7 +788,7 @@ LockpickingMenu* LockpickingMenu::DeletingDtor(unsigned int flags /* src: GUESS 
     *(void**)menu = LockpickingMenu_vftable;
     *(void**)&static_cast<MenuEventHandler&>(*menu) = LockpickingMenu_vftable_MenuEventHandler;
     *(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu) = LockpickingMenu_vftable_BSTEventSink;
-    BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->sinks, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
+    BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->menuOpenClose, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
     menu->CleanupMenu();  // src: GUESS (low)
     LockpickingMenu_pLockTarget_S = 0;
     BSModelDB_ReleaseEntry((char*)menu->pickModel.entry);  // src: GUESS (low)

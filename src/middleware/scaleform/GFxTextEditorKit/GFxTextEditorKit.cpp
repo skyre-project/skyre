@@ -2,16 +2,13 @@
 // Layout: types/GFxTextEditorKit.h
 #include "types/GFxTextEditorKit.h"
 #include "types/Struct_140e4b740.h"
-#include "types/Struct_140d8f7e0.h"
 #include <stdint.h>
-#include "types/ScaleformTextEditState.h"
 #include "skd_ints.h"
-#include "types/Struct_140e52cb0.h"
 #include <math.h>
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct GFxTextDocView;
-struct ScaleformTextEditState;
+struct GFxTextEditorKit;
 namespace {
 // Struct_140e50d20_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e50d20_r {
@@ -32,7 +29,7 @@ extern "C" unsigned int GFxTextDocView_GetBottomVScroll(GFxTextDocView* self);  
 extern "C" long long GFxTextDocView_GetCursorPosInLine(void* self, unsigned int index, float a3);  // 140e4cec0
 extern "C" unsigned int GFxTextDocView_GetLinesCount(GFxTextDocView* self);  // 140e4da50
 extern "C" long long GFxTextDocView_GetViewRect(void* self);  // 140e4df10
-extern "C" char GFxTextEditorKit_SetCursorPos(ScaleformTextEditState* self, unsigned long long cursor, bool notify);  // 140e536d0
+extern "C" char GFxTextEditorKit_SetCursorPos(GFxTextEditorKit* self, unsigned long long cursor, bool notify);  // 140e536d0
 // 140e536d0
 namespace {
 __forceinline bool bit_u8(unsigned char v, int n) {
@@ -170,14 +167,14 @@ extern "C" double crt_floor(double);  // 1415a9a6e
 // sub_140e50d20: updates timer/blink flags at +0x58/+0x60/+0x88 and scrolls selection when cursor at +0x70 leaves bounds
 void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
     SKD_FN(140e50d20);
-    Struct_140d8f7e0* self = (Struct_140d8f7e0*)this;
-    unsigned char f0 = self->editorFlags;
-    double dt = now - self->unk60;
-    self->unk60 = now;
+    GFxTextEditorKit* self = (GFxTextEditorKit*)this;
+    unsigned char f0 = self->Flags;
+    double dt = now - self->LastAdvanceTime;
+    self->LastAdvanceTime = now;
     if (((~f0) & 1) != 0) {
-        double acc = dt + self->cursorBlinkElapsed;
+        double acc = dt + self->CursorTimer;
         if (acc > 0.5) {
-            unsigned short w = *(unsigned short*)&self->editorFlags;
+            unsigned short w = *(unsigned short*)&self->Flags;
             if (!bit_u8(w, 4)) {
                 unsigned char b = w;
                 unsigned short cleared = w & 0xFFF7;
@@ -186,34 +183,34 @@ void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
                     w = cleared;
                 }
             }
-            self->cursorBlinkElapsed = 0.0;
-            *(unsigned short*)&self->editorFlags = w & 0xFFEF;
+            self->CursorTimer = 0.0;
+            *(unsigned short*)&self->Flags = w & 0xFFEF;
         } else {
-            self->cursorBlinkElapsed = acc;
+            self->CursorTimer = acc;
         }
     }
 
-    if (bit_u8(self->editorFlags, 5)) {
-        Struct_140e50d20_r* r = (Struct_140e50d20_r*)GFxTextDocView_GetViewRect(self->docView);
-        float pos = self->unk70;
-        Struct_140e4b740* docView = (Struct_140e4b740*)self->docView;
+    if (bit_u8(self->Flags, 5)) {
+        Struct_140e50d20_r* r = (Struct_140e50d20_r*)GFxTextDocView_GetViewRect(self->pDocView);
+        float pos = self->LastMousePos_y;
+        Struct_140e4b740* docView = (Struct_140e4b740*)self->pDocView;
         if (r->top >= pos) {
             unsigned int idx = docView->firstVisibleLine;
             if (idx != 0) {
                 long long item = GFxTextDocView_GetCursorPosInLine(docView, idx - 1, pos);
-                if (item != (long long)self->unk30) {
-                    GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)self, item, bit_u8(self->editorFlags, 1));
+                if (item != (long long)self->CursorPos) {
+                    GFxTextEditorKit_SetCursorPos((GFxTextEditorKit*)self, item, bit_u8(self->Flags, 1));
                 }
             }
         } else {
             Struct_140e50d20_r2* r2 = (Struct_140e50d20_r2*)GFxTextDocView_GetViewRect(docView);
             if (pos >= r2->bottom) {
-                unsigned int next = GFxTextDocView_GetBottomVScroll((GFxTextDocView*)self->docView) + 1;
-                unsigned int count = GFxTextDocView_GetLinesCount((GFxTextDocView*)self->docView);
+                unsigned int next = GFxTextDocView_GetBottomVScroll((GFxTextDocView*)self->pDocView) + 1;
+                unsigned int count = GFxTextDocView_GetLinesCount((GFxTextDocView*)self->pDocView);
                 if (next < count) {
-                    long long item = GFxTextDocView_GetCursorPosInLine(self->docView, next, self->unk70);
-                    if (item != (long long)self->unk30) {
-                        GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)self, item, bit_u8(self->editorFlags, 1));
+                    long long item = GFxTextDocView_GetCursorPosInLine(self->pDocView, next, self->LastMousePos_y);
+                    if (item != (long long)self->CursorPos) {
+                        GFxTextEditorKit_SetCursorPos((GFxTextEditorKit*)self, item, bit_u8(self->Flags, 1));
                     }
                 }
             }
@@ -228,12 +225,12 @@ void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
 // Leading glyphs with a zero count and no flag are skipped first. Writes the found glyph's text position to *outPos.
 void* GFxTextEditorKit::GFxLineBuffer_FindGlyphAtTextPos(unsigned long long textPos /* src: GUESS (medium) */, u64* outPos /* src: GUESS (medium) */) {
     SKD_FN(140e51dd0);
-    ScaleformTextEditState* self = (ScaleformTextEditState*)this;
+    GFxTextEditorKit* self = (GFxTextEditorKit*)this;
     // FindEntryIndex
-    unsigned lineIdx = GFxTextDocView_GetLineIndexOfChar(self->lineBuffer, textPos);  // src: GUESS (medium)
+    unsigned lineIdx = GFxTextDocView_GetLineIndexOfChar(self->pDocView, textPos);  // src: GUESS (medium)
     if (lineIdx == 0xFFFFFFFFu)
         return nullptr;
-    int* line = (int*)sub_140e33220(((Struct_140e51dd0_lineBuffer*)self->lineBuffer)->lines, lineIdx);  // src: GUESS (medium)
+    int* line = (int*)sub_140e33220(((Struct_140e51dd0_lineBuffer*)self->pDocView)->lines, lineIdx);  // src: GUESS (medium)
     if (!line)
         return nullptr;
 
@@ -305,7 +302,7 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
     if ((buttons & 1) == 0)
         return;
 
-    float* rect = (float*)GFxTextDocView_GetViewRect((void*)((Struct_140e52cb0*)this)->docView);  // src: GUESS (medium) (origin of text rect)
+    float* rect = (float*)GFxTextDocView_GetViewRect((void*)((GFxTextEditorKit*)this)->pDocView);  // src: GUESS (medium) (origin of text rect)
     float fx = floor(x - rect[0]);  // src: GUESS (medium) (x relative to text origin)
     float fy = floor(y - rect[1]);  // src: GUESS (medium) (y relative to text origin)
     unsigned long long tick = GTimer_GetTicks();  // src: GUESS (medium) (timer value, converted to ms below)
@@ -315,44 +312,44 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
     unsigned int ms = tick / 1000ULL;  // src: GUESS (medium) (milliseconds)
 
     // Same spot within 300 ms of the previous click counts as a repeat click.
-    if (((Struct_140e52cb0*)this)->mouseX == fx && ((Struct_140e52cb0*)this)->mouseY == fy &&
-        ms <= ((Struct_140e52cb0*)this)->unk74 + 300U) {
-        uint16_t flags = ((Struct_140e52cb0*)this)->editorFlags;
+    if (((GFxTextEditorKit*)this)->LastMousePos_x == fx && ((GFxTextEditorKit*)this)->LastMousePos_y == fy &&
+        ms <= ((GFxTextEditorKit*)this)->LastClickTime + 300U) {
+        uint16_t flags = ((GFxTextEditorKit*)this)->Flags;
         tplClick = ((flags >> 9) & 1) != 0;
-        ((Struct_140e52cb0*)this)->editorFlags = flags | 0x200;
+        ((GFxTextEditorKit*)this)->Flags = flags | 0x200;
         dblClick = !tplClick;
     } else {
-        ((Struct_140e52cb0*)this)->editorFlags &= (uint16_t)~0x200;
+        ((GFxTextEditorKit*)this)->Flags &= (uint16_t)~0x200;
     }
 
-    ((Struct_140e52cb0*)this)->unk74 = ms;
-    Struct_140e52cb0_doc* doc = (Struct_140e52cb0_doc*)*(long long*)&((Struct_140e52cb0*)this)->docView;  // src: GUESS (medium) (text document)
-    ((Struct_140e52cb0*)this)->mouseX = fx;
-    ((Struct_140e52cb0*)this)->mouseY = fy;
+    ((GFxTextEditorKit*)this)->LastClickTime = ms;
+    Struct_140e52cb0_doc* doc = (Struct_140e52cb0_doc*)*(long long*)&((GFxTextEditorKit*)this)->pDocView;  // src: GUESS (medium) (text document)
+    ((GFxTextEditorKit*)this)->LastMousePos_x = fx;
+    ((GFxTextEditorKit*)this)->LastMousePos_y = fy;
 
     unsigned long long pos = GFxTextDocView_GetCursorPosAtPoint(doc, fx, fy);  // src: GUESS (medium) (character position under cursor)
     if (pos == ~0ULL)
         return;
 
-    GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)((Struct_140e52cb0*)this), pos, ((*(uint8_t*)&((Struct_140e52cb0*)this)->editorFlags >> 1) & 1) != 0);
+    GFxTextEditorKit_SetCursorPos((GFxTextEditorKit*)((GFxTextEditorKit*)this), pos, ((*(uint8_t*)&((GFxTextEditorKit*)this)->Flags >> 1) & 1) != 0);
 
-    uint16_t flags = ((Struct_140e52cb0*)this)->editorFlags;
+    uint16_t flags = ((GFxTextEditorKit*)this)->Flags;
     if (((uint8_t)(flags >> 1) & 1) == 0 || ((uint8_t)(flags >> 5) & 1) != 0)
         return;
 
     flags |= 0x20;
-    ((Struct_140e52cb0*)this)->editorFlags = flags;
+    ((GFxTextEditorKit*)this)->Flags = flags;
 
     if (!dblClick && !tplClick) {
         if (((uint8_t)(flags >> 6) & 1) == 0) {
-            GFxTextDocView_SetSelection((char*)((Struct_140e52cb0*)this)->docView, pos, pos);
+            GFxTextDocView_SetSelection((char*)((GFxTextEditorKit*)this)->pDocView, pos, pos);
         }
         return;
     }
 
     unsigned long long offInPara;  // src: GUESS (medium) (offset of pos within its paragraph)
     LineIter iter;  // src: GUESS (low) (paragraph array + index)
-    Struct_140e52cb0_doc* docPtr = (Struct_140e52cb0_doc*)*(char**)&((Struct_140e52cb0*)this)->docView;  // src: GUESS (medium) (text document)
+    Struct_140e52cb0_doc* docPtr = (Struct_140e52cb0_doc*)*(char**)&((GFxTextEditorKit*)this)->pDocView;  // src: GUESS (medium) (text document)
     GFxStyledText_GetParagraphByIndex((GFxStyledText*)docPtr->styledText, &iter.arr, pos, &offInPara);
 
     if (!iter.arr || iter.idx < 0 || iter.idx >= ((Struct_140e52cb0_arr*)iter.arr)->size)
@@ -391,30 +388,30 @@ void GFxTextEditorKit::OnMouseDown(float x /* src: GUESS (medium) */, float y /*
 
     unsigned long long basePos = para->basePos;  // src: GUESS (medium) (paragraph base position)
     unsigned long long finalEnd = basePos + endOff;  // src: GUESS (medium) (absolute selection end)
-    GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)((Struct_140e52cb0*)this), finalEnd, ((*(uint8_t*)&((Struct_140e52cb0*)this)->editorFlags >> 1) & 1) != 0);
-    GFxTextDocView_SetSelection((char*)((Struct_140e52cb0*)this)->docView, basePos + startOff, finalEnd);
+    GFxTextEditorKit_SetCursorPos((GFxTextEditorKit*)((GFxTextEditorKit*)this), finalEnd, ((*(uint8_t*)&((GFxTextEditorKit*)this)->Flags >> 1) & 1) != 0);
+    GFxTextDocView_SetSelection((char*)((GFxTextEditorKit*)this)->pDocView, basePos + startOff, finalEnd);
 }
 
 // sub_140e53010  name: GFxTextEditorKit::UpdateGridCellFromPosition  // src: GUESS (confidence: low) (gated by flag bit 5, stores offsets at +0x6C/+0x70, looks up a grid cell index, then calls follow-up)
 // sub_140e53010: gated coordinate floor/store, then cell lookup and optional follow-up call.
 char GFxTextEditorKit::UpdateGridCellFromPosition(float cursorX /* src: GUESS (medium) */, float cursorY /* src: GUESS (medium) */) {
     SKD_FN(140e53010);
-    Struct_140e52cb0* self /* src: GUESS (medium) */ = (Struct_140e52cb0*)this;
-    unsigned char flags = *(unsigned char*)&self->editorFlags;  // src: GUESS (medium)
+    GFxTextEditorKit* self /* src: GUESS (medium) */ = (GFxTextEditorKit*)this;
+    unsigned char flags = *(unsigned char*)&self->Flags;  // src: GUESS (medium)
     char result = flags >> 5;  // src: GUESS (medium)
     // bit 5 gates the whole update
     if ((flags >> 5) & 1) {
-        float* origin = (float*)GFxTextDocView_GetViewRect((void*)self->docView);  // src: GUESS (medium)
+        float* origin = (float*)GFxTextDocView_GetViewRect((void*)self->pDocView);  // src: GUESS (medium)
         float localX = crt_floor(cursorX - origin[0]);  // src: GUESS (medium)
         float localY = crt_floor(cursorY - origin[1]);  // src: GUESS (medium)
-        self->mouseX = localX;
-        self->mouseY = localY;
-        s64 cellIndex = GFxTextDocView_GetCursorPosAtPoint((void*)self->docView, localX, localY);  // src: GUESS (medium) [retyped cellIndex -> s64: GUESS (confidence: low), read off the code]
+        self->LastMousePos_x = localX;
+        self->LastMousePos_y = localY;
+        s64 cellIndex = GFxTextDocView_GetCursorPosAtPoint((void*)self->pDocView, localX, localY);  // src: GUESS (medium) [retyped cellIndex -> s64: GUESS (confidence: low), read off the code]
         if (cellIndex != -1) {
-            result = ((char (*)(ScaleformTextEditState*, unsigned long long, bool))GFxTextEditorKit_SetCursorPos)((ScaleformTextEditState*)self, cellIndex, ((*(unsigned char*)&self->editorFlags) >> 1) & 1);
+            result = ((char (*)(GFxTextEditorKit*, unsigned long long, bool))GFxTextEditorKit_SetCursorPos)((GFxTextEditorKit*)self, cellIndex, ((*(unsigned char*)&self->Flags) >> 1) & 1);
             // bit 1 selects the optional follow-up call
-            if ((*(unsigned char*)&self->editorFlags >> 1) & 1) {
-                result = ((char (*)(void*, long long, long long))GFxTextDocView_SetSelection)((void*)self->docView, *(long long*)((char*)self->docView + 0x38), cellIndex);
+            if ((*(unsigned char*)&self->Flags >> 1) & 1) {
+                result = ((char (*)(void*, long long, long long))GFxTextDocView_SetSelection)((void*)self->pDocView, *(long long*)((char*)self->pDocView + 0x38), cellIndex);
             }
         }
     }

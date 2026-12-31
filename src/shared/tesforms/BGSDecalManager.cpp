@@ -35,7 +35,7 @@
 #include "types/NiCamera.h"
 #include "types/BSShaderAccumulator.h"
 #include "types/BSTriShape.h"
-#include "types/Struct_1401ff3d0.h"
+#include "types/DECAL_CREATION_DATA.h"
 #include "types/BSFadeNode.h"
 #include "types/MemoryManager.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -1049,10 +1049,10 @@ long long BGSDecalManager::ReleaseSharedStateAndSubObjects() {
 
 // sub_1401ff3d0  name: BGSDecalManager::FindOrCreateHandleRecord  // src: GUESS (confidence: low) (searches owner's ext list for matching entry, else allocates Rec, registers in self's array, then pr)
 // sub_1401ff3d0: find-or-create the handle record for an entry, register it, then process it
-char BGSDecalManager::FindOrCreateHandleRecord(Struct_1401ff3d0* decalEntry /* src: GUESS (medium) */) {
+char BGSDecalManager::FindOrCreateHandleRecord(DECAL_CREATION_DATA* data /* src: GUESS (high) */) {
     SKD_FN(1401ff3d0);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
-    NiObject* obj = decalEntry->unk28;  // src: GUESS (low)
+    NiObject* obj = (NiObject*)data->avObject;  // src: GUESS (low)
     BSTriShape* owner = obj->AsTriShape();  // src: GUESS (medium)
     BSShaderProperty* ext = 0;  // src: GUESS (low)
     BSFadeNode* list = 0;  // src: GUESS (medium)
@@ -1096,7 +1096,7 @@ char BGSDecalManager::FindOrCreateHandleRecord(Struct_1401ff3d0* decalEntry /* s
         return 0;
     {
         TagScope_1401ff3d0 tag(0x23);  // src: GUESS (low)
-        BGSDecalManager_InitializeSkinnedDecal(self, decalEntry, handle, owner);
+        BGSDecalManager_InitializeSkinnedDecal(self, data, handle, owner);
     }
     return 1;
 }

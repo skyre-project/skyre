@@ -11,12 +11,12 @@
 struct GFxFont;
 
 struct GFxFontDataUseNode {
-    unsigned char Id[0x4];                            // 00
+    uint32_t Id;                              // 00
     unsigned char _pad_4[0x4];
     GFxFont* pFontData;                       // 08
     uint32_t BindIndex;                       // 10
     unsigned char _pad_14[0x4];
-    unsigned char pNext[0x8];                         // 18
+    GFxFontDataUseNode* pNext;                // 18
 };
 
 static_assert(sizeof(GFxFontDataUseNode) == 0x20, "GFxFontDataUseNode layout");

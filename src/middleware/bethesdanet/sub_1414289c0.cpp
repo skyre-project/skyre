@@ -2,7 +2,7 @@
 // Move assignment of a pointer that owns its object.
 #include "bnet_containers.h"
 
-extern "C" bnet::OwnedPointer* sub_1414289c0(bnet::OwnedPointer* self, bnet::OwnedPointer* other) {
+extern "C" bnet::OwnedPointer* sub_1414289c0(bnet::OwnedPointer* self, bnet::OwnedPointer* other) noexcept {
     self->TakeFrom(*other);
     return self;
 }

@@ -6,50 +6,9 @@
 #include "types/GASBitmapFilterObject.h"
 #include "types/GASEnvironment.h"
 #include "types/GASGlobalContext.h"
-#include "types/GFxFilterDesc.h"
+#include "gfx_filter.h"
 
 namespace {
-struct Point {  // GPointF
-    float x, y;  // 00
-    __forceinline void SetPoint(float ax, float ay) { x = ax; y = ay; }
-    __forceinline Point& operator=(const Point& other) {
-        SetPoint(other.x, other.y);
-        return *this;
-    }
-};
-struct ColorTransform {  // GRenderer::Cxform
-    float M_[4][2];  // 00
-};
-struct BlurFilterParams {  // GRenderer::BlurFilterParams
-    unsigned       Mode;           // 00
-    float          BlurX, BlurY;   // 04
-    unsigned       Passes;         // 0C
-    Point          Offset;         // 10
-    uint32_t       Color, Color2;  // 18
-    float          Strength;       // 20
-    ColorTransform cxform;         // 24
-};
-struct FilterDesc {  // GFxFilterDesc
-    uint8_t          Flags;            // 00  the kind in the low four bits
-    int16_t          Angle;            // 02  in 1/10 degree
-    int16_t          Distance;         // 04  in twips
-    BlurFilterParams Blur;             // 08
-    float            ColorMatrix[20];  // 4C
-};
-static_assert(sizeof(FilterDesc) == sizeof(GFxFilterDesc) && offsetof(FilterDesc, ColorMatrix) == offsetof(GFxFilterDesc, ColorMatrix), "GFxFilterDesc layout");
-
-struct FilterObject {  // GASBitmapFilterObject
-    unsigned char unk00[0x68];  // 00
-    FilterDesc    Filter;       // 68
-};
-static_assert(offsetof(FilterObject, Filter) == offsetof(GASBitmapFilterObject, Filter_Flags), "GASBitmapFilterObject layout");
-
-enum FilterType { Filter_DropShadow = 0,
-                  Filter_Blur = 1,
-                  Filter_Glow = 2,
-                  Filter_Bevel = 3,
-                  Filter_AdjustColor = 6 };  // src: SCALEFORM_SDK (GFxFilterDesc::FilterType)
-
 // Places of the class names among GASGlobalContext::Builtins; src: GUESS (high) (each belongs to one kind of filter)
 enum Builtin { kBuiltin_DropShadowFilter = 38,
                kBuiltin_GlowFilter,
@@ -59,26 +18,25 @@ enum Builtin { kBuiltin_DropShadowFilter = 38,
 constexpr size_t BuiltinOffset(Builtin name) { return offsetof(GASGlobalContext, Builtins) + name * sizeof(void*); }
 }  // namespace
 
-extern "C" FilterObject* GASEnvironment_OperatorNew_2c5e0(GASEnvironment* environment, GASObject* package, void** className, int numArgs, int argsTopOffset);  // 140d2c5e0
+extern "C" GASBitmapFilterObject* GASEnvironment_OperatorNew_2c5e0(GASEnvironment* environment, GASObject* package, void** className, int numArgs, int argsTopOffset);  // 140d2c5e0
 
-extern "C" FilterObject* sub_140ddd9e0(GASEnvironment* environment /* src: GUESS (medium) */, const FilterDesc* filter /* src: GUESS (medium) */) {
-    constexpr int kTypeMask = 0xF;
-    const uint8_t type = filter->Flags & kTypeMask;
+extern "C" GASBitmapFilterObject* sub_140ddd9e0(GASEnvironment* environment /* src: GUESS (medium) */, const GFxFilterDesc* filter /* src: GUESS (medium) */) {
+    const uint8_t type = gfx::TypeOf(*filter);
     size_t className;
-    if (type == Filter_Blur)
+    if (type == gfx::kBlur)
         className = BuiltinOffset(kBuiltin_BlurFilter);
-    else if (type == Filter_DropShadow)
+    else if (type == gfx::kDropShadow)
         className = BuiltinOffset(kBuiltin_DropShadowFilter);
-    else if (type == Filter_Glow)
+    else if (type == gfx::kGlow)
         className = BuiltinOffset(kBuiltin_GlowFilter);
-    else if (type == Filter_Bevel)
+    else if (type == gfx::kBevel)
         className = BuiltinOffset(kBuiltin_BevelFilter);
-    else if (type == Filter_AdjustColor)
+    else if (type == gfx::kAdjustColor)
         className = BuiltinOffset(kBuiltin_ColorMatrixFilter);
     else
         return nullptr;
     GASGlobalContext* context = environment->StringContext_pContext;
-    FilterObject* object = GASEnvironment_OperatorNew_2c5e0(environment, context->FlashFiltersPackage, (void**)((char*)context + className), 0, -1);
+    GASBitmapFilterObject* object = GASEnvironment_OperatorNew_2c5e0(environment, context->FlashFiltersPackage, (void**)((char*)context + className), 0, -1);
     if (object)
         object->Filter = *filter;
     return object;

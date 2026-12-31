@@ -5,21 +5,13 @@
 #include "types/CombatCoverSearch.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_1408141f0.h"
+#include "types/CombatCoverLocation.h"
+#include "types/CombatCoverSearchResult.h"
 #include "types/NiRefObject.h"
 #include <string.h>
 #include "types/Struct_140813880.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408141f0_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408141f0_refHolder {
-    unsigned char _pad_0[0x18];
-    void* coverLocation;  // 18  // src: FO4_PDB (confidence: medium) (CombatCoverSearchResult::spCoverLocation)
-};
-static_assert(sizeof(Struct_1408141f0_refHolder) == 0x20, "Struct_1408141f0_refHolder layout");
-}
 
 namespace {
 // Struct_1408142c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -111,14 +103,14 @@ CombatCoverSearch* CombatCoverSearch::Construct(char* initData /* src: GUESS (lo
 // sub_1408141f0  name: CombatCoverSearch::SetCoverLocation  // src: LE_MAP (?SetCoverLocation@CombatCoverSearch@@QAEXABV?$NiPointer@VCombatCoverLocation@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 int CombatCoverSearch::SetCoverLocation(long long* srcRef /* src: GUESS (medium) */) {
     SKD_FN(1408141f0);
-    Struct_1408141f0* srcObj = (Struct_1408141f0*)*srcRef;  // src: GUESS (medium)
-    *(int*)&this->coverLocation = *(int*)&srcObj->coverLocationX;  // src: GUESS (confidence: low) (read off the code: member CombatCoverSearch)
-    *(int*)&this->coverLocation[4] = *(int*)&srcObj->coverLocationY;
-    *(int*)&this->coverLocation[8] = *(int*)&srcObj->coverLocationZ;
+    CombatCoverLocation* srcObj = (CombatCoverLocation*)*srcRef;  // src: GUESS (medium)
+    *(int*)&this->coverLocation = *(int*)&srcObj->coverLocation.x;  // src: GUESS (confidence: low) (read off the code: member CombatCoverSearch)
+    *(int*)&this->coverLocation[4] = *(int*)&srcObj->coverLocation.y;
+    *(int*)&this->coverLocation[8] = *(int*)&srcObj->coverLocation.z;
     Struct_1408141f0_recLock* ownerLock;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&this->coverLocation[12]);
     int result = 0;  // src: GUESS (medium)
-    Struct_1408141f0_refHolder* refHolder = (Struct_1408141f0_refHolder*)this->coverSearchResult;  // src: GUESS (medium)
+    CombatCoverSearchResult* refHolder = (CombatCoverSearchResult*)this->coverSearchResult;  // src: GUESS (medium)
     if (refHolder) {
         // Swap the held reference; the old one is released when its count drops to zero.
         NiRefObject* oldRef = (NiRefObject*)refHolder->coverLocation;  // src: GUESS (medium)

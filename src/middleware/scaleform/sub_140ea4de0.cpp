@@ -2,39 +2,17 @@
 // Works out how the numbers of a pad's gyroscope and accelerometer become angles per second and multiples of g. The pad itself has told
 // what its sensors show in known positions. Returns an error code if that cannot be right.
 #include <math.h>
-#include <stddef.h>
+#include "sce_pad_state.h"
 
 namespace {
 constexpr int kErrorInvalidArgument = (int)0x80010002;
-
-// The answer of the pad. All names: src: GUESS (confidence: medium) (which numbers are used together)
-struct CalibrationReport {
-    short gyroBias[3];                  // 00  around three axes
-    short gyroRange[3][2];              // 06  the same axes: while the pad turns with the test speed, and the other way
-    short testSpeed[2];                 // 12  in degrees per second: forward, backward
-    short accelRange[3][2];             // 16  what 1 g and -1 g give along three axes
-};
-static_assert(sizeof(CalibrationReport) == 0x22 && offsetof(CalibrationReport, testSpeed) == 0x12, "layout");
-
-struct PadSensors {
-    char unk00[0x10];                   // 00
-    int model;                          // 10
-    char unk14[0x38];                   // 14
-    bool isCalibrated;                  // 4C
-    float gyroBias[3];                  // 50
-    float gyroScale[3];                 // 5C  to radians per second
-    float accelBias[3];                 // 68
-    float accelScale[3];                // 74  to g
-    float unk80;                        // 80
-};
-static_assert(offsetof(PadSensors, gyroBias) == 0x50 && offsetof(PadSensors, unk80) == 0x80, "layout");
-enum Model { kModel11 = 0x11,
-             kModel12 = 0x12 };
+constexpr int kVersion11 = 0x11;
+constexpr int kVersion12 = 0x12;
 }  // namespace
 
-extern "C" int sub_140ea4de0(PadSensors* self, CalibrationReport* report) {
+extern "C" int sub_140ea4de0(pad::Pad* self, pad::Calibration* report) {
     constexpr float kRadiansPerDegree = 0.017453292f;
-    if (self->model == kModel11)
+    if (self->versionNumber == kVersion11)
         report->testSpeed[0] = report->testSpeed[1] = 540;  // what this model tells is not used
 
     float gyroRange[3];
@@ -54,7 +32,7 @@ extern "C" int sub_140ea4de0(PadSensors* self, CalibrationReport* report) {
         self->accelBias[i] = highest - range * 0.5f;
         self->accelScale[i] = 2.0f / range;
     }
-    self->unk80 = self->model <= kModel12 ? 7.1f : 5.33f;
+    self->unk80 = self->versionNumber <= kVersion12 ? 7.1f : 5.33f;
     self->isCalibrated = true;
     return 0;
 }

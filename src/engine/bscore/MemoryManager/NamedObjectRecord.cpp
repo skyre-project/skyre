@@ -84,16 +84,16 @@ NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: G
     Assign(this->title, rhs->title);
     Assign(this->description, rhs->description);
     Assign(this->authorName, rhs->authorName);
-    Assign((clib::BSString&)this->name, (const clib::BSString&)rhs->name);
-    this->handle = rhs->handle;
+    Assign(this->name, rhs->name);
+    this->versionNumber = rhs->versionNumber;
     Assign(this->versionName, rhs->versionName);
-    this->unk88 = rhs->unk88;
-    this->unk89 = rhs->unk89;
+    this->isAuthorOfficial = rhs->isAuthorOfficial;
+    this->isAuthorVerified = rhs->isAuthorVerified;
     this->unk8A = rhs->unk8A;
-    this->unk8B = rhs->unk8B;
-    this->unk8C = rhs->unk8C;
-    this->unk90 = rhs->unk90;
-    this->unk98 = rhs->unk98;
+    this->isSubscribed = rhs->isSubscribed;
+    this->isAuthor = rhs->isAuthor;
+    this->updateTime = rhs->updateTime;
+    this->publishTime = rhs->publishTime;
     this->previewImage = rhs->previewImage;
     this->bannerImage = rhs->bannerImage;
 

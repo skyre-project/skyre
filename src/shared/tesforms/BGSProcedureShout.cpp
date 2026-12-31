@@ -171,7 +171,8 @@ extern "C" float DAT_1420a06b8;
 extern "C" float DAT_1420a06d0;
 extern "C" float DAT_1420a0e80;
 extern "C" unsigned int DAT_14219e55c;
-extern "C" char* DAT_1431a5730;
+#include "types/BGSLoadedReferenceCollection.h"
+extern "C" BGSLoadedReferenceCollection* DAT_1431a5730;
 namespace {
 
 // Values of BGSProcedureShoutExecState::shoutState; src: GUESS (medium) (how this function moves between them)
@@ -218,21 +219,7 @@ struct PackageParam {
 };
 static_assert(sizeof(PackageParam) == 0x18, "PackageParam layout");
 
-// HandleEntry: one 0x10-byte slot of the loaded actor table; src: SHAPE (class not known)
-struct HandleEntry {
-    unsigned char _pad_0[0x4];
-    unsigned int handle;                // 04
-    void* next;                         // 08  null = free slot
-};
-static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry layout");
-
-struct LoadedReferences {
-    unsigned char _pad_0[0x14C];
-    unsigned int actorCapacity;  // 14C
-    unsigned char _pad_150[0x18];
-    HandleEntry* actorEntries;  // 168
-};
-static_assert(sizeof(LoadedReferences) == 0x170, "LoadedReferences layout");
+typedef LoadedReferenceMap::Entry HandleEntry;
 
 typedef bool (*ActorTestFn)(void* self, void* ref);
 typedef bool (*TestFn)(void* self);
@@ -281,11 +268,12 @@ __forceinline HandleEntry* SkipFree(HandleEntry* entry, HandleEntry* end) {
 // Is another living actor, nearer than the target, inside the cone the shout goes through?
 __forceinline bool IsShoutBlocked(Actor* actor, char* target, float degToRad) {
     float targetDistanceSq = actor->GetDistanceSqFromReference((TESObjectREFR*)target, false, false);
-    LoadedReferences* loaded = (LoadedReferences*)pLoadedReferenceCollection;
-    if (!loaded->actorEntries)
+    const LoadedReferenceMap& actors = pLoadedReferenceCollection->actors;
+    HandleEntry* entries = (HandleEntry*)actors.references.entries;
+    if (!entries)
         return false;
-    HandleEntry* end = loaded->actorEntries + loaded->actorCapacity;
-    for (HandleEntry* entry = SkipFree(loaded->actorEntries, end); entry != end; entry = SkipFree(entry + 1, end)) {
+    HandleEntry* end = entries + actors.references.capacity;
+    for (HandleEntry* entry = SkipFree(entries, end); entry != end; entry = SkipFree(entry + 1, end)) {
         unsigned int handle = entry->handle;
         RefPtr ref;
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);

@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // GFx_ReadLineStyles: reads a line-style count and fills the style array at a1 (or reports a no-style shape).
 #include "types/Struct_140e279d0.h"
-#include "types/Struct_140e05a40.h"
+#include "types/GFxLoadProcess.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -74,7 +74,7 @@ extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" char* sub_140e03a20(char* a);
-extern "C" long long GFxLineStyle_Read(char* self, Struct_140e05a40* a2, int tagType);  // 140e05f90
+extern "C" long long GFxLineStyle_Read(char* self, GFxLoadProcess* a2, int tagType);  // 140e05f90
 extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* fmt, ...);  // 140e0ebb0
 extern "C" void GArrayDataBase_GFxLineStyle_Reserve_2b410(Struct_140e279d0* self, void* a2, size_t newCount);  // 140e2b410
 extern "C" char DAT_141a3e910[];
@@ -82,8 +82,8 @@ extern "C" char DAT_141a3e938[];
 extern "C" char DAT_141a3e960[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (low) */, Struct_140e05a40* process /* src: GUESS (medium) */, unsigned int tagType) {
-    Struct_140e279d0_v3* unk3E8 = (Struct_140e279d0_v3*)process->overrideStream;
+extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (low) */, GFxLoadProcess* process /* src: GUESS (medium) */, unsigned int tagType) {
+    Struct_140e279d0_v3* unk3E8 = (Struct_140e279d0_v3*)process->pAltStream;
     if (!unk3E8) unk3E8 = (Struct_140e279d0_v3*)((Struct_140e279d0_a2*)process)->stream;
     unsigned int unk4C = unk3E8->bufferPos;
     int bytesAvailable = unk3E8->bufferDataSize - (int)unk4C;
@@ -99,7 +99,7 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
         styleCount = GFxLoadProcess_ReadU16((char*)process);
         GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)process)->log, str_GFxReadLineStylesCount2, styleCount);
     }
-    Struct_140e279d0_v10* stream = (Struct_140e279d0_v10*)process->overrideStream;
+    Struct_140e279d0_v10* stream = (Struct_140e279d0_v10*)process->pAltStream;
     if (!stream) stream = (Struct_140e279d0_v10*)((Struct_140e279d0_a2*)process)->stream;
     unsigned int result = stream->bufferPos + stream->filePos - stream->bufferDataSize;
     if (object) {
@@ -133,7 +133,7 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
             }
         }
         for (unsigned int j = 0; j < styleCount; ++j) {
-            Struct_140e279d0_v20* styleStream = (Struct_140e279d0_v20*)process->overrideStream;
+            Struct_140e279d0_v20* styleStream = (Struct_140e279d0_v20*)process->pAltStream;
             if (!styleStream) styleStream = (Struct_140e279d0_v20*)((Struct_140e279d0_a2*)process)->stream;
             styleStream->unusedBits = 0;
             GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->lineStyles)[j + oldCount].lineStyle, process, tagType);

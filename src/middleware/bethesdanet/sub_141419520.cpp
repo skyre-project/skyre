@@ -27,9 +27,9 @@ extern "C" void std_swap_bnet_SystemName(Entry* left, Entry* right);  // 14141aa
 namespace {
 // The order: the first texts, with their terminating zeros.
 __forceinline bool IsLess(const Entry* left, const Entry* right) {
-    size_t leftSize = left->first.length + 1;
     size_t rightSize = right->first.length + 1;
-    const size_t* size = rightSize < leftSize ? &rightSize : &leftSize;  // std::min
+    size_t leftSize = left->first.length + 1;
+    const size_t* size = !(rightSize < leftSize) ? &leftSize : &rightSize;  // std::min
     return bnet_MemCompare(left->first.Get(), right->first.Get(), *size) < 0;
 }
 }  // namespace

@@ -25,7 +25,7 @@ extern "C" void* bnet_FixedVector_dtor_93bc0(void*);  // 141293bc0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1412eeb90(Struct_1412eeb90_a1* self /* src: GUESS (medium) */) {
+extern "C" void* sub_1412eeb90(Struct_1412eeb90_a1* self /* src: GUESS (medium) */) noexcept {
     try {
         self->unk219B8 = 0;
         self->unk217D0 = 0;

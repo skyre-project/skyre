@@ -5,6 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkMemorySystem.h"
+#include "types/hkpMtThreadStructure.h"
 #include "types/hkpBroadPhaseHandlePair.h"
 #include "types/hkpCollisionDispatcher.h"
 #include "types/hkpConstraintQueryIn.h"
@@ -502,19 +503,6 @@ struct WorldMemoryUsageInfo {  // hkpWorld::MemUsageInfo
 };
 
 namespace {
-
-// The data that all jobs of a step share. hkpMtThreadStructure
-struct MtThreadStructure {
-    hkpWorld* world;                           // 00  src: GUESS (high)
-    hkpConstraintQueryIn constraintQueryIn;    // 10  src: GUESS (high)
-    hkpProcessCollisionInput collisionInput;   // B0  src: GUESS (high)
-    hkpMultiThreadedSimulation* simulation;    // 150  src: GUESS (high)
-    hkpWorldDynamicsStepInfo* dynamicsStepInfo;  // 158  src: GUESS (high)
-    float tolerance;                           // 160  src: GUESS (high)
-    const clib::hkVector4f* weldingTable;      // 168  src: GUESS (medium)
-};
-static_assert(offsetof(MtThreadStructure, constraintQueryIn) == 0x10 && offsetof(MtThreadStructure, collisionInput) == 0xB0 &&
-              offsetof(MtThreadStructure, simulation) == 0x150 && offsetof(MtThreadStructure, weldingTable) == 0x168, "MtThreadStructure layout");
 
 struct alignas(16) StepInfo : hkStepInfo {};
 
@@ -1078,7 +1066,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
     Store(solver.globalAccelerationPerStep, _mm_mul_ps(Replicate(step.deltaTime), Load(this->world->gravity)));
     this->world->violatedConstraintArray->nextFreeElement = 0;
 
-    MtThreadStructure* const shared = (MtThreadStructure*)this->world->multithreadedSimulationJobData;
+    hkpMtThreadStructure* const shared = (hkpMtThreadStructure*)this->world->multithreadedSimulationJobData;
     shared->dynamicsStepInfo = &this->world->dynamicsStepInfo;
     Copy(shared->collisionInput, *this->world->collisionInput);
     {
@@ -1101,13 +1089,13 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float ste
         SplitSimulationIslandsJob job;
         *(uint16_t*)&job.subType = 0;  // both types
         job.size = sizeof(job);
-        job.spuType = havok::jobs::kSpuEnabled;
+        job.spuType = havok::jobs::kSpuDisabled;
         job.threadAffinity = -1;
         job.island = nullptr;
         job.taskHeader = nullptr;
         job.islandIndex = 0;
         job.numIslands = numIslands;
-        job.mtThreadStructure = this->world->multithreadedSimulationJobData;
+        job.mtThreadStructure = (hkpMtThreadStructure*)this->world->multithreadedSimulationJobData;
         hkJobQueue_setQueueCapacityForJobType(queue, 0, numIslands);
         hkJobQueue_setQueueCapacityForJobType(queue, 1, numIslands);
         hkJobQueue_addJob_f96b0(queue, &job, havok::jobs::kLowPriority);

@@ -8,9 +8,20 @@ struct Callable {
     unsigned long long operationId;     // 08  captured
 };
 
-extern "C" bnet::FixedString<512>* FixedString_FixedString_Move_60320(bnet::FixedString<512>* self, const bnet::FixedString<512>* other);  // 141460320: copy constructor
+constexpr char kText[] = "WebSocket - Ping send %s (WebSocketJob OperationId: %llu)";
+#define STATE (result.error == 0 ? "success" : "FAILED")  // retail works it out again for each sink
 
-extern "C" void sub_141468670(const Callable* self, const bnet::MessageResult* result) {
-    const bnet::MessageParameter parameter(result, FixedString_FixedString_Move_60320);
-    bnet::LogHttp(0, "WebSocket - Ping send %s (WebSocketJob OperationId: %llu)", parameter.error ? "FAILED" : "success", self->operationId);
+// The lambda takes the result by value.
+static __forceinline void Report(const Callable* self, bnet::MessageResult result) {
+    if (!bnet_Logger_IsMuted(DAT_1420d5020, 0)) {
+        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(DAT_1420d5020) <= 0)
+            bnet_Log_BDK_Network_f8170(0, kText, STATE, self->operationId);
+        if (bnet_Logger_GoesToReport(0, DAT_1420d5020))
+            bnet_ReportLog_bdk_network_f81e0(0, kText, STATE, self->operationId);
+    }
+}
+#undef STATE
+
+extern "C" void sub_141468670(const Callable* self, const bnet::MessageResult* result) throw(...) {
+    Report(self, bnet::MessageResult(*result, FixedString_FixedString_Move_60320));
 }

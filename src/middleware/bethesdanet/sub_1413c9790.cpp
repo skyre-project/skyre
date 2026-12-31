@@ -5,7 +5,7 @@
 
 extern "C" const char DAT_141b04770[];  // the vtable of the base class
 
-extern "C" void sub_1413c9790(bnet::Request* self) {
+extern "C" void sub_1413c9790(bnet::Request* self) noexcept {
     if (!self)
         return;
     bnet::DestroyJsonRequest(self, bnet_HttpRequest_SessionAuthResult_vftable);

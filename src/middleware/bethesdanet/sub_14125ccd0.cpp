@@ -5,7 +5,7 @@
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_14125ccd0(void** heldPointer /* src: GUESS (medium) */) {
+extern "C" void sub_14125ccd0(void** heldPointer /* src: GUESS (medium) */) noexcept {
     try {
         void* v = *heldPointer;
         if (v) {

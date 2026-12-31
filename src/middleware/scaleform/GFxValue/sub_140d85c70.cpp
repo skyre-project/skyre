@@ -59,7 +59,7 @@ extern "C" unsigned long long sub_140d85c70(GASMovieClipLoader* self, GASEnviron
     ++constStringNode->refCount;
     remaining = 2;
     GASAsBroadcaster_BroadcastMessage((char*)environment, self ? (char*)((long long)self + 0x20) : (char*)0, (unsigned long long**)&constStringNode, 2, firstArgBottomIndex);
-    if ((constStringNode->refCount)-- == 1)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     stackTop = (char*)environment->Stack;
     if ((unsigned long long)(stackTop - 0x40) >= (unsigned long long)environment->Stack_pPageStart) {

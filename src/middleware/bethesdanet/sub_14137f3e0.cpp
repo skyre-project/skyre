@@ -11,7 +11,7 @@ struct Answer {
 static_assert(offsetof(Answer, unk868) == 0x868 && offsetof(Answer, unk8e0) == 0x8E0, "Answer layout");
 extern "C" void sub_14137fbd0(Answer* self);  // the base part
 
-extern "C" void sub_14137f3e0(Answer* answer) {
+extern "C" void sub_14137f3e0(Answer* answer) noexcept {
     if (!answer)
         return;
     answer->unk8e0.FreeBlock();

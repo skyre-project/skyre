@@ -1846,7 +1846,7 @@ char PlayerCharacter::Wait(int hoursPassed /* src: GUESS (low) */) {
     timerPair[0] = currentTime;
     // 0.041666668 = 1/24: converts hours to game days for the second timer entry
     timerPair[1] = (float)hoursPassed * 0.041666668f + currentTime;
-    BSTEventSource_Event_SendEvent_6e430(&holder->__vftable_BSTEventSource__1130, timerPair);
+    BSTEventSource_Event_SendEvent_6e430(&static_cast<BSTEventSourceT<TESWaitStartEvent>&>(*holder), timerPair);
     const int seconds = hoursPassed * 0xE10;  // src: GUESS (medium) 0xE10 = 3600 s per hour
     g_PlayerCharacter_flag_8 = 0;
     g_PlayerCharacter_flag = 0;

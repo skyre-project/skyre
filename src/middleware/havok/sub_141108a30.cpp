@@ -17,7 +17,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkStepInfo.h"
 #include "types/hkpAction.h"
-#include "types/hkpConstraintQueryIn.h"
+#include "types/hkpMtThreadStructure.h"
 #include "types/hkpSolverInfo.h"
 #include "types/hkpWorld.h"
 #include "global_names.h"  // global names
@@ -55,15 +55,6 @@ struct Simulation {  // what tl.simulation is used for here. src: GUESS (confide
     uint8_t pad00[0x118];
     uint32_t minSizeForMultithreadedSolve;  // 118 islands with fewer bodies and constraints are solved in one job
 };
-
-struct MtThreadStructure {  // hkpMtThreadStructure  src: HAVOK_SDK (class name, forward declared in hkpWorld.h); fields GUESS (confidence: medium)
-    hkpWorld* world;  // 00
-    uint8_t pad08[8];
-    hkpConstraintQueryIn constraintQueryIn;  // 10
-    uint8_t padB0[0xA0];
-    Simulation* simulation;  // 150
-};
-static_assert(offsetof(MtThreadStructure, simulation) == 0x150, "hkpMtThreadStructure layout");
 
 struct MemoryRouter {  // hkMemoryRouter  src: HAVOK_SDK (names)
     uint8_t stack[0x50];                // 00 hkLifoAllocator
@@ -188,7 +179,7 @@ extern "C" void hkCpuSplitSimulationIslandJobImpl(Island* island, clib::hkArrayO
 extern "C" void hkpConstraintSolverSetup_buildJacobianTasks(Island* island, uint8_t coherentOrdering, BuildJacobianTaskHeader* header, BuildJacobianTaskCollection* tasks,
                                                             SolveJacobiansTaskCollection* solveTasks);  // createBuildJacobianAndSolveJacobianTaskCollection (LE_MAP)
 
-extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: medium) */, void* jobQueue /* src: GUESS (confidence: medium) */,
+extern "C" int sub_141108a30(hkpMtThreadStructure* tl /* src: GUESS (confidence: medium) */, void* jobQueue /* src: GUESS (confidence: medium) */,
                              QueueEntry* jobInOut /* src: GUESS (confidence: medium) */, bool* jobReplaced /* src: GUESS (confidence: medium) */) {
     Island* const island = (Island*)jobInOut->island;
     *jobReplaced = false;
@@ -301,21 +292,21 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
             const int numJobs = (int)((unsigned)(numEntities - 1) / kEntitiesPerJob) + 1;
             header->numUnfinishedJobsForBroadphase = numJobs + split;
             IntegrateMotionJob* job = (IntegrateMotionJob*)jobInOut;
-            SetJobHeader(job, kIntegrateMotion, kSpuEnabled, sizeof(IntegrateMotionJob));
+            SetJobHeader(job, kIntegrateMotion, kSpuDisabled, sizeof(IntegrateMotionJob));
             job->solveTasks = header->solveTasks.firstTask;
             job->firstEntity = 0;
             job->numEntities = header->numAllEntities;
             job->buffer = header->buffer;
             job->taskHeader = (TaskHeader*)header;
             job->applyForces = 1;
-            job->spuType = kSpuDisabled;
+            job->spuType = kSpuEnabled;
             header->exportFinished = 1;
             header->openJobs = numJobs;
             havok::MarkTimeListEnd();
             if (split) {
                 void* data = hkJobQueue_lockQueue(jobQueue);
                 DynamicsJob splitJob;
-                SetJobHeader(&splitJob, kSplitIsland, kSpuEnabled, sizeof(DynamicsJob));
+                SetJobHeader(&splitJob, kSplitIsland, kSpuDisabled, sizeof(DynamicsJob));
                 splitJob.islandIndex = job->islandIndex;
                 splitJob.island = job->island;
                 splitJob.taskHeader = job->taskHeader;
@@ -332,7 +323,7 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
         if (answer <= kDeactivate) header->islandShouldBeDeactivated = 0;
     } else {
         const int size = island->numConstraints > island->entities.size ? island->numConstraints : island->entities.size;
-        if ((unsigned)size >= tl->simulation->minSizeForMultithreadedSolve) {
+        if ((unsigned)size >= ((const Simulation*)tl->simulation)->minSizeForMultithreadedSolve) {
             // big enough to be solved by several threads: the jobs of the solver
             havok::MarkNextPart("StSetupJobs");
             hkpConstraintSolverSetup_calcBufferOffsetsForSolve(island, buffer, solverBufferSize, header);
@@ -351,7 +342,7 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
             job->taskHeader = (TaskHeader*)header;
             job->firstEntity = 0;
             job->numEntities = numEntities;
-            job->spuType = kSpuDisabled;
+            job->spuType = kSpuEnabled;
             hkJobQueue_addJob_f9700(jobQueue, jobInOut, kHighPriority);
             alignas(16) BuildJacobianTaskCollection tasks = {};
             alignas(16) SolveJacobiansTaskCollection solveTasks = {};
@@ -362,7 +353,7 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
             struct CreateJacobianTasksJob : DynamicsJob {
                 uint8_t pad30[0x10];
             } next;
-            SetJobHeader(&next, kCreateJacobianTasks, kSpuDisabled, sizeof(CreateJacobianTasksJob));
+            SetJobHeader(&next, kCreateJacobianTasks, kSpuEnabled, sizeof(CreateJacobianTasksJob));
             next.islandIndex = jobInOut->islandIndex;
             next.island = jobInOut->island;
             next.taskHeader = (TaskHeader*)header;
@@ -381,7 +372,7 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
     havok::MarkTimeListEnd();
     header->exportFinished = 1;
     IslandDoneJob* job = (IslandDoneJob*)jobInOut;
-    SetJobHeader(job, kIslandDone, kSpuEnabled, sizeof(IslandDoneJob));
+    SetJobHeader(job, kIslandDone, kSpuDisabled, sizeof(IslandDoneJob));
     job->numIslands = 1;
     job->taskHeader = (TaskHeader*)header;
     hkJobQueue_finishAddAndGetNextJob(jobQueue, 0, kHighPriority, jobInOut, 0);

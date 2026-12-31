@@ -2,7 +2,7 @@
 // Layout: types/BSImagespaceShaderWaterFlow.h
 #include "types/_nested.h"
 #include "d3d11_slots.h"
-#include "types/Struct_141010290.h"
+#include "types/BSPixelShaderState.h"
 #include "types/Struct_141586860.h"
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderWaterFlow.h"
@@ -39,8 +39,9 @@ extern "C" float DAT_143699188;
 extern "C" float DAT_143699198;
 extern "C" float DAT_14369919c;
 namespace {
-__forceinline void setf(char* table /* src: GUESS (medium) */, unsigned indexOffset /* src: GUESS (medium) */, unsigned slotOffset /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
-    *(float*)(*(char**)(table + 0x38) + 4 * (size_t)*(unsigned char*)(table + indexOffset) + slotOffset) = value;
+// Sets one component of a constant of the geometry.
+__forceinline void SetConstant(BSPixelShaderState* shader, int constant, int component, float value) {
+    *(float*)((char*)shader->perGeometryData + 4 * (size_t)shader->constantOffsets[constant] + 4 * component) = value;
 }
 }
 extern "C" int BSGraphics_UnbindPixelShaderTexture(void* p, int x);  // 141555260
@@ -67,36 +68,36 @@ long long BSImagespaceShaderWaterFlow::InitShaderConstants() {
         BSGraphics_State_SetPSTextureSlot(textureHandle, 0);
         sub_141555120(textureHandle, 0);
     }
-    Struct_141010290* waterTable = (Struct_141010290*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (medium)
-    char* tableKey = (char*)waterTable->constantBuffer;  // src: GUESS (low)
+    BSPixelShaderState* waterTable = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (medium)
+    char* tableKey = (char*)waterTable->perGeometryBuffer;  // src: GUESS (low)
     if (tableKey) {
         Opaque_1415866b0_floatTable* floatTable;  // src: GUESS (medium)
         // vfunc 0x70 returns the float table for this key
         ((void (*)(void*, void*, int, int, int, void**))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(
             BSGraphics_pContext, tableKey, 0, 4, 0, (void**)&floatTable);
-        waterTable->unk38 = floatTable;
+        waterTable->perGeometryData = floatTable;
     }
     // fill the nine constant slots of the float table from globals
-    setf((char*)waterTable, 0x40, 0, g_BSImagespaceShaderWaterFlow_float_6);
-    setf((char*)waterTable, 0x40, 4, g_BSImagespaceShaderWaterFlow_SetupGeometry_float);
-    setf((char*)waterTable, 0x41, 0, g_BSImagespaceShaderWaterFlow_float_9);
-    setf((char*)waterTable, 0x41, 4, g_BSImagespaceShaderWaterFlow_SetupGeometry_float_4);
-    setf((char*)waterTable, 0x42, 0, g_BSImagespaceShaderWaterFlow_float_8);
-    setf((char*)waterTable, 0x42, 4, g_BSImagespaceShaderWaterFlow_SetupGeometry_float_3);
-    setf((char*)waterTable, 0x43, 0, g_BSImagespaceShaderWaterFlow_float_3);
-    setf((char*)waterTable, 0x44, 0, g_BSImagespaceShaderWaterFlow_float_4);
-    setf((char*)waterTable, 0x45, 0, g_BSImagespaceShaderWaterFlow_float);
-    setf((char*)waterTable, 0x46, 0, g_BSImagespaceShaderWaterFlow_float_2);
-    setf((char*)waterTable, 0x47, 0, g_BSImagespaceShaderWaterFlow_float_5);
-    setf((char*)waterTable, 0x48, 0, g_BSImagespaceShaderWaterFlow_float_7);
-    setf((char*)waterTable, 0x48, 4, g_BSImagespaceShaderWaterFlow_SetupGeometry_float_2);
-    char* releasedKey = (char*)waterTable->constantBuffer;  // src: GUESS (low)
+    SetConstant(waterTable, 0, 0, g_BSImagespaceShaderWaterFlow_float_6);
+    SetConstant(waterTable, 0, 1, g_BSImagespaceShaderWaterFlow_SetupGeometry_float);
+    SetConstant(waterTable, 1, 0, g_BSImagespaceShaderWaterFlow_float_9);
+    SetConstant(waterTable, 1, 1, g_BSImagespaceShaderWaterFlow_SetupGeometry_float_4);
+    SetConstant(waterTable, 2, 0, g_BSImagespaceShaderWaterFlow_float_8);
+    SetConstant(waterTable, 2, 1, g_BSImagespaceShaderWaterFlow_SetupGeometry_float_3);
+    SetConstant(waterTable, 3, 0, g_BSImagespaceShaderWaterFlow_float_3);
+    SetConstant(waterTable, 4, 0, g_BSImagespaceShaderWaterFlow_float_4);
+    SetConstant(waterTable, 5, 0, g_BSImagespaceShaderWaterFlow_float);
+    SetConstant(waterTable, 6, 0, g_BSImagespaceShaderWaterFlow_float_2);
+    SetConstant(waterTable, 7, 0, g_BSImagespaceShaderWaterFlow_float_5);
+    SetConstant(waterTable, 8, 0, g_BSImagespaceShaderWaterFlow_float_7);
+    SetConstant(waterTable, 8, 1, g_BSImagespaceShaderWaterFlow_SetupGeometry_float_2);
+    char* releasedKey = (char*)waterTable->perGeometryBuffer;  // src: GUESS (low)
     if (releasedKey)
         // vfunc 0x78 releases the table fetched above
         ((void (*)(void*, void*, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, releasedKey, 0);
     // vfunc 0x80 is the tail call
     return ((long long (*)(void*, int, int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(
-        BSGraphics_pContext, 2, 1, &waterTable->constantBuffer);
+        BSGraphics_pContext, 2, 1, &waterTable->perGeometryBuffer);
 }
 
 // sub_141586860  name: BSImagespaceShaderWaterFlow::RestoreGeometry  // src: GUESS (confidence: high) (by vtable slot: slot 0x7 of BSShader; 4 of 4 other sourced functions in this slot have the name)

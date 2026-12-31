@@ -4,7 +4,7 @@
 typedef void (*FnA)(void*);
 typedef long long (*FnB)(void*);
 
-extern "C" long long sub_141336500(Struct_1412817b0* self) {
+extern "C" long long sub_141336500(Struct_1412817b0* self) noexcept {
     try {
         FnA f = *(FnA*)&self->answerDeleter;
         if (f)

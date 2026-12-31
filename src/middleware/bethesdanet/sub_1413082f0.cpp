@@ -14,11 +14,11 @@ struct HandlerList {
     Handlers handlers;                  // 10
 };
 static_assert(sizeof(HandlerList) == 0x130, "HandlerList layout");
-extern "C" void std_vector_0x20_clear(Handlers* self);  // 141309440: std::vector::clear
-extern "C" void std_Destroy_range_0x20(Handlers* self, Handler* first, Handler* last);  // 1413093e0: std::_Destroy_range
-extern "C" void operator_delete_sized(void* block, size_t bytes);  // 1415a743c: operator delete
+extern "C" void std_vector_0x20_clear(Handlers* self) throw(...);  // 141309440: std::vector::clear
+extern "C" void std_Destroy_range_0x20(Handlers* self, Handler* first, Handler* last) throw(...);  // 1413093e0: std::_Destroy_range
+extern "C" void operator_delete_sized(void* block, size_t bytes) throw(...);  // 1415a743c: operator delete
 
-extern "C" HandlerList* sub_1413082f0(HandlerList* self, unsigned flags) {
+extern "C" HandlerList* sub_1413082f0(HandlerList* self, unsigned flags) noexcept {
     Handlers* handlers = &self->handlers;
     if (handlers->IsInline()) {
         for (size_t i = 0; i < handlers->size; ++i)

@@ -23,7 +23,7 @@ static_assert(offsetof(MeshSetBag, listEnd) == 0x20, "GFxCachedMeshSetBag layout
 extern "C" void GFxMeshCache_deleteMeshSet(GFxMeshCache* cache, MeshSetNode* node);  // 140df22c0: deleteMeshSet
 
 extern "C" bool sub_140df2180(GFxMeshCache* self, GFxShapeBase* shape, GFxMeshSet* meshSet) {
-    auto* bag = (MeshSetBag*)shape->cachedMeshSets;
+    auto* bag = (MeshSetBag*)shape->pMeshSetBag;
     if (!bag)
         return false;
     for (MeshSetNode* node = bag->listEnd.next; node != &bag->listEnd; node = node->next) {

@@ -10,13 +10,14 @@
 
 
 struct GFxResourceDataNode {
-    unsigned char Data[0x10];                          // 00
+    void* Data_pInterface;                    // 00  // src: SCALEFORM_SDK (counts the references of the data)
+    void* Data_hData;                         // 08  // src: SCALEFORM_SDK
     uint32_t BindIndex;                       // 10
     unsigned char _pad_14[0x4];
-    unsigned char pNext[0x8];                         // 18
+    GFxResourceDataNode* pNext;               // 18
 };
 
 static_assert(sizeof(GFxResourceDataNode) == 0x20, "GFxResourceDataNode layout");
-static_assert(offsetof(GFxResourceDataNode, Data) == 0x00, "GFxResourceDataNode layout");
+static_assert(offsetof(GFxResourceDataNode, Data_pInterface) == 0x00, "GFxResourceDataNode layout");
 static_assert(offsetof(GFxResourceDataNode, BindIndex) == 0x10, "GFxResourceDataNode layout");
 static_assert(offsetof(GFxResourceDataNode, pNext) == 0x18, "GFxResourceDataNode layout");

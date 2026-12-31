@@ -9,10 +9,10 @@ struct OptionalList {
     bool hasValue;                      // 1a0
 };
 static_assert(offsetof(OptionalList, hasValue) == 0x1A0, "OptionalList layout");
-extern "C" void std_vector_0x60_vector_Copy(bnet::Vector<Item>* self, const List* other);  // 14126c060: copy constructor of the vector in it
-extern "C" void bnet_FixedVector_assign_6f200(List* self, const List* other);  // 14126f200: copy assignment
+extern "C" void std_vector_0x60_vector_Copy(bnet::Vector<Item>* self, const List* other) throw(...);  // 14126c060: copy constructor of the vector in it
+extern "C" void bnet_FixedVector_assign_6f200(List* self, const List* other) throw(...);  // 14126f200: copy assignment
 
-extern "C" OptionalList* sub_141261e30(OptionalList* self, const List* other) {
+extern "C" OptionalList* sub_141261e30(OptionalList* self, const List* other) noexcept {
     if (self->hasValue) {
         bnet_FixedVector_assign_6f200(&self->value, other);
         return self;

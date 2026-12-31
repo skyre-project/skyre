@@ -18,6 +18,6 @@ extern "C" UI_Button3* sub_1401312e0(UI_Button3* self, int flags) {
     }
     self->Destruct();
     if (flags & 1)
-        operator_delete_sized(self);
+        operator_delete_sized(self, 0xA8);
     return self;
 }

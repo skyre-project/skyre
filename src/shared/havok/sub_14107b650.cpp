@@ -1,6 +1,6 @@
 // name: `anonymous namespace'::CheckMapperForWarnings  // src: LE_MAP (?CheckMapperForWarnings@?A0x466e8b8c@@YA_NABVhkaSkeletonMapper@@ABVhkaRagdollInstance@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 8.2)
 // sub_14107b650: per-bone-pair alignment check; logs misaligned pairs and returns whether any failed.
-#include "types/Struct_14106df60.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/HavokError.h"
 #include <intrin.h>
 #include "types/Struct_140aaf000.h"
@@ -109,7 +109,7 @@ struct StrBuf {
 typedef void* (*StrAppendFn)(char*, const char*);
 }
 
-extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS (medium) */, Struct_14106df60* other /* src: GUESS (low) */, unsigned char failFlag /* src: GUESS (low) */) {
+extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS (medium) */, hkaRagdollInstance* other /* src: GUESS (low) */, unsigned char failFlag /* src: GUESS (low) */) {
     unsigned char anyFailed = 0;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (high)
     failFlag = 0;
@@ -121,12 +121,12 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
             Opaque_14107b650_boneA* boneA = (Opaque_14107b650_boneA*)(self->skeletonA->unk28 + 0x10 * (long long)rec->boneIndexA);  // src: GUESS (medium)
             int idxB = rec->idxB;  // src: GUESS (medium)
             Struct_14107b650_boneB* boneB = (Struct_14107b650_boneB*)(self->skeletonB->unk28 + 0x10 * (long long)idxB);  // src: GUESS (medium)
-            long long mapped = ((int*)other->boneToBodyMap)[(long long)idxB];  // src: GUESS (low)
+            long long mapped = other->boneToRigidBodyMap.items[(long long)idxB];  // src: GUESS (low)
             void* matched = 0;  // src: GUESS (medium)
             char* candidate = 0;  // src: GUESS (medium)
             bool valid = false;  // src: GUESS (medium)
             if ((int)mapped >= 0) {
-                Struct_14107b650_entry* entry = (Struct_14107b650_entry*)((char**)other->rigidBodies)[mapped];  // src: GUESS (low)
+                Struct_14107b650_entry* entry = (Struct_14107b650_entry*)other->rigidBodies.items[mapped];  // src: GUESS (low)
                 if (entry) {
                     candidate = (char*)entry->rigidBody;
                     if (candidate) valid = true;

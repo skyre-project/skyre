@@ -8,7 +8,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // Clears vptr, invokes stored callback at +0x23030, zeroes +0x23028, tears down members, optional sized free.
-extern "C" char* sub_141356410(Struct_141328320* self, unsigned int flags) {
+extern "C" char* sub_141356410(Struct_141328320* self, unsigned int flags) noexcept {
     try {
         self->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
         void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);

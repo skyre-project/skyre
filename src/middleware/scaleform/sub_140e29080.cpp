@@ -1,7 +1,6 @@
 // name: GFxConstShapeNoStyles::IsEqualGeometry  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.827; declared bool GFxConstShapeNoStyles::IsEqualGeometry(GFxShapeBase const &)const)
 // Compares two shape data objects by stream content or fallback comparator.
 #include "types/GFxConstShapeNoStyles.h"
-#include "types/GFxShapeBase.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -17,7 +16,7 @@ static_assert(sizeof(Struct_140e29080_unk00) == 0x88, "Struct_140e29080_unk00 la
 extern "C" bool GFxShapeBase_IsEqualGeometryImpl_GFxSwfPathData(void* self, void* cmpWith);  // 140e21b80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140e29080(GFxConstShapeNoStyles* shape /* src: GUESS (medium) */, GFxShapeBase* cmpWith /* src: GUESS (medium) */) {
+extern "C" bool sub_140e29080(GFxConstShapeNoStyles* shape /* src: GUESS (medium) */, GFxConstShapeNoStyles* cmpWith /* src: GUESS (medium) */) {
     if ((*(uint32_t (**)(void*))((Struct_140e29080_unk00*)cmpWith->__vftable)->unk80)(cmpWith))
         return GFxShapeBase_IsEqualGeometryImpl_GFxSwfPathData(shape, cmpWith);
 
@@ -37,7 +36,7 @@ extern "C" bool sub_140e29080(GFxConstShapeNoStyles* shape /* src: GUESS (medium
         } while (c1);
     }
 
-    uint8_t* otherPaths = (uint8_t*)cmpWith->pathData;
+    uint8_t* otherPaths = (uint8_t*)cmpWith->pPaths;
     int sh2 = 0;
     uint8_t* q2 = otherPaths + 1;
     uint32_t n2 = ((*otherPaths >> 3) & 3u) + 1;

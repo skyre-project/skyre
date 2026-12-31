@@ -12,9 +12,9 @@ struct Struct_141305b50_self {
 static_assert(sizeof(Struct_141305b50_self) == 0x18, "Struct_141305b50_self layout");
 }
 
-extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
-extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" bool bnet_Session_IsLoggedIn_Locked(void* p);  // 141308e90
+extern "C" void bnet_SharedMutex_lock_shared() throw(...);  // 141382200
+extern "C" void bnet_SharedMutex_unlock_shared() throw(...);  // 141382260
+extern "C" bool bnet_Session_IsLoggedIn_Locked(void* p) throw(...);  // 141308e90
 
 namespace {
 struct SharedLockGuard {
@@ -29,7 +29,7 @@ struct SharedLockGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_141305b50(Struct_141305b50_self* self) {
+extern "C" bool sub_141305b50(Struct_141305b50_self* self) throw(...) {
     SharedLockGuard g((void*)&self->lock);
     void* obj = self->session;
     bool loggedIn = obj && bnet_Session_IsLoggedIn_Locked(obj);

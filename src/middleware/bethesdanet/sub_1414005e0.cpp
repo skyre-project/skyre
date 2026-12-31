@@ -17,9 +17,11 @@ extern "C" bool ConvertPageInfo(const void* json, void* out, long long* error, c
 extern "C" char ConvertCollectionBase_Thunk(const void* json, void* out, long long* error, const void* request);  // 141400540
 
 extern "C" bool sub_1414005e0(const void* json, CuratedLists* response, long long* error, const void* request) {
-    const JsonReadContext listContext = BeginJson("ConvertListCollectionResponse", json, error, request);
-    const JsonReadContext pageContext = listContext;
-    if (!ReadJsonObject_ec890(&pageContext, str_Empty_19, ConvertPageInfo, response->page))
-        return false;
-    return bnet_Json_ReadArray_ebe20(&listContext, "data", ConvertCollectionBase_Thunk, response->lists, false, false);
+    const JsonReadContext lists = {"ConvertListCollectionResponse", json, error, request};
+    const JsonReadContext objects = {"ConvertListCollectionResponse", json, error, request};
+    *error = 0;
+    bool isRead = ReadJsonObject_ec890(&objects, str_Empty_19, ConvertPageInfo, response->page);
+    if (isRead)
+        isRead = bnet_Json_ReadArray_ebe20(&lists, "data", ConvertCollectionBase_Thunk, response->lists, false, false);
+    return isRead;
 }

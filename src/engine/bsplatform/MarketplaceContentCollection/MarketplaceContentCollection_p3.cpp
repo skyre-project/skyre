@@ -48,21 +48,21 @@ void MarketplaceContentCollection::Destruct_1415bfad0() noexcept {
     SKD_FN(1415bfad0);
     Struct_1415bf9b0* self = (Struct_1415bf9b0*)this;
     self->Construct();
-    BSTArray_0x28_Destructor(&self->arrayE0);
-    vector_Tidy_0cf70(&self->unkC8);
-    if (self->arrayB0.data != nullptr) {
-        BSTArrayHeapAllocator_Deallocate(&*(unsigned long long*)&self->arrayB0.data);
-        self->arrayB0.size = 0;
+    BSTArray_0x28_Destructor(&self->items);
+    vector_Tidy_0cf70(&self->categories);
+    if (self->images.items != nullptr) {
+        BSTArrayHeapAllocator_Deallocate(&self->images.items);
+        self->images.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->arrayB0.size);
-    BSTArrayHeapAllocator_dtor(&*(unsigned long long*)&self->arrayB0.data);
-    FreeBlockAndNull_Member08(&self->contentVersion[0]);
-    Opaque_1415bfad0_block* block = (Opaque_1415bfad0_block*)((*(void**)&self->contentName));  // src: GUESS (medium)
+    BSTArrayBase_dtor_e0ca0(&self->images.size);
+    BSTArrayHeapAllocator_dtor(&self->images.items);
+    FreeBlockAndNull_Member08(&self->versionNumber);
+    Opaque_1415bfad0_block* block = (Opaque_1415bfad0_block*)self->name.data;  // src: GUESS (medium)
     if (block) {
         MMFree(block);
-        ((*(void**)&self->contentName)) = 0;
+        self->name.data = 0;
     }
-    StrTidy((char*)&self->unk40);
-    StrTidy((char*)&self->unk20);
-    StrTidy((char*)self);
+    StrTidy((char*)&self->authorName);
+    StrTidy((char*)&self->description);
+    StrTidy((char*)&self->title);
 }

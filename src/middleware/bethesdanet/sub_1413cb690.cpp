@@ -33,7 +33,7 @@ extern "C" char DAT_141b09ba0[];
 extern "C" char DAT_141ae8920[];  // vtables of its members' base classes
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_1413cb690(Operation* self) {
+extern "C" void sub_1413cb690(Operation* self) noexcept {
     self->vtbl = DAT_141b09b40;
     self->secondVtbl = DAT_141b09b90;
     self->tracked.vtbl = DAT_141b09ba0;

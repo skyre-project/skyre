@@ -355,11 +355,11 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     }
     {
         TempRec rec(((char*)src));
-        self_->unk50 = rec.r.field0;
+        self_->versionNumber = rec.r.field0;
         if (rec.r.str) {
             def = rec.r.str;
         }
-        BSString_Set_0d710((BSStr*)&this->unk58, def, 0);
+        BSString_Set_0d710((BSStr*)&this->versionText, def, 0);
     }
 
     RefCtrl* controlBlock = (RefCtrl*)src->controlBlock;
@@ -389,7 +389,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     SharedPair secondPair;
     secondPair.ptr = src->unk110;
     secondPair.ctrl = secondControlBlock;
-    std_shared_ptr_assign_8eec0(&this->bannerImage, (void**)&secondPair);
+    std_shared_ptr_assign_8eec0(&this->coverImage, (void**)&secondPair);
     if (secondPair.ctrl) {
         if (_InterlockedExchangeAdd(&secondPair.ctrl->uses, -1) == 1) {
             RefCtrl* secondDying = secondPair.ctrl;
@@ -400,8 +400,8 @@ void MarketplaceContent::CopyFrom(void* src__p) {
         }
     }
 
-    self_->unk8A = src->unkDB;
-    Struct_140589ed0_arr* arr = (Struct_140589ed0_arr*)&this->screenshots;
+    self_->isOwned = src->unkDB;
+    Struct_140589ed0_arr* arr = (Struct_140589ed0_arr*)&this->detailedImages;
     BSTArray_ReleaseRefEntries(arr, true);
 
     unsigned int count = src->count;
@@ -438,11 +438,11 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
     SKD_FN(14058a580);
     {
         Rec_14058a580 rec(reinterpret_cast<const Rec_14058a580*>(source + 0x88));
-        this->unk50 = rec.unk0;
+        this->versionNumber = rec.unk0;
         const char* s = &(*(char*)&str_Empty_19);
         if (rec.str)
             s = rec.str;
-        BSString_Set_0d710((BSStr*)&this->unk58, s, 0);
+        BSString_Set_0d710((BSStr*)&this->versionText, s, 0);
     }
 
     void* pendingA = this->previewImage;  // src: GUESS (low)
@@ -468,7 +468,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         }
     }
 
-    void* pendingB = this->bannerImage;  // src: GUESS (low)
+    void* pendingB = this->coverImage;  // src: GUESS (low)
     if (!pendingB || !(**reinterpret_cast<unsigned char (***)(void*)>(pendingB))(pendingB)) {
         RefBlock* c = *reinterpret_cast<RefBlock**>(source + 0x118);
         if (c) {
@@ -478,7 +478,7 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         void* tmp[2];
         tmp[0] = *reinterpret_cast<void**>(source + 0x110);
         tmp[1] = c;
-        std_shared_ptr_assign_8eec0(&this->bannerImage, tmp);
+        std_shared_ptr_assign_8eec0(&this->coverImage, tmp);
         RefBlock* dyingBlock = reinterpret_cast<RefBlock*>(tmp[1]);
         if (dyingBlock) {
             if (_InterlockedExchangeAdd(&dyingBlock->useCount, -1) == 1) {
@@ -491,10 +491,10 @@ void MarketplaceContent::CopyFrom_14058a580(char* source /* src: GUESS (medium) 
         }
     }
 
-    if (this->screenshotCount == 0) {
+    if (this->detailedImageCount == 0) {
         unsigned int count = *reinterpret_cast<unsigned int*>(source + 0x130);
         if (count) {
-            Struct_14058a580_arrBase* arrBase = (Struct_14058a580_arrBase*)&this->screenshots;
+            Struct_14058a580_arrBase* arrBase = (Struct_14058a580_arrBase*)&this->detailedImages;
             for (unsigned int i = 0; i < count; ++i) {
                 SharedPtr sp;
                 uint64_t* src = static_cast<uint64_t*>(

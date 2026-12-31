@@ -25,7 +25,7 @@ extern "C" long long* sub_14093cd80(Struct_14093cd80_a1* array /* src: GUESS (me
     int unk10 = array->count;
     long long dstIdx = (*where - (long long)array->entries) >> 2;
     BSTArrayBase_MoveItems(&array->count, (char*)array->entries, dstIdx, unk10 - (unk10 - (int)dstIdx != 1), (unk10 - (int)dstIdx != 1), 4);
-    if ((array->count)-- == 1)
+    if (--array->count == 0)
         *out = 0;
     else
         *out = (unsigned long long)&((Struct_Container_data_el_2*)array->entries)[(unsigned)dstIdx];

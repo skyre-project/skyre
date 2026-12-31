@@ -341,7 +341,7 @@ struct HighProcess {
     float healthRegenDelay;                     // 01C  src: COMMONLIB (HighProcessData::healthRegenDelay)
     float staminaRegenDelay;                    // 020  src: COMMONLIB (HighProcessData::staminaRegenDelay)
     float magickaRegenDelay;                    // 024  src: COMMONLIB (HighProcessData::magickaRegenDelay)
-    void* sandboxLocation;                      // 028  src: GUESS (medium)
+    void* sandboxLocation;                      // 028  src: FO4_PDB (HighProcessData::pSandBoxLocation)
     Array lastSpokenToArray;                    // 030  src: COMMONLIB (HighProcessData::lastSpokenToArray)
     uint64_t lastSpokenToLock;                  // 048  src: GUESS (high)
     AnimationSequencer animSequencer;           // 050  src: COMMONLIB (HighProcessData::animSequencer)
@@ -958,7 +958,7 @@ void HighProcessData::Destruct() {
         headModel = nullptr;
         BSModelDB_ReleaseEntry(model);
     }
-    *(uint64_t*)&this->sandboxLocation = 0;
+    this->sandboxLocation = nullptr;
 
     // The members, the last one first
     ReleaseShared(this->animationSetCallbackFunctor);

@@ -189,7 +189,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                     GRefCountNTSImpl_Release(charRef);
                 } else {
                     unsigned int* rc = (unsigned int*)slot;
-                    if ((*rc)-- == 1) {
+                    if (--*rc == 0) {
                         void** gv = *(void***)GMemory_pGlobalHeap;
                         ((void (*)(void*, void*))gv[0x60 / 8])(GMemory_pGlobalHeap, slot);  // rdx = slot passes through
                     }

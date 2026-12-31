@@ -41,7 +41,7 @@ static_assert(offsetof(ASStringNode, RefCount) == 0x10, "RefCount");
 struct ASString {
     ASStringNode* pNode;
     __forceinline ~ASString() {
-        if (pNode->RefCount-- == 1) GASStringNode_ReleaseNode(pNode);
+        if (--pNode->RefCount == 0) GASStringNode_ReleaseNode(pNode);
     }
 };
 

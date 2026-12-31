@@ -5,6 +5,7 @@
 extern "C" bool bnet_Json_ReadStringMember(const JsonReadContext* context, const char* name, void* out, bool optional, bool nullable);  // 1413eeea0: reads a text
 
 extern "C" void sub_1413fdc60(const void* json, void* category, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertCategory", json, error, request);
+    const JsonReadContext context = {"ConvertCategory", json, error, request};
+    *error = 0;
     bnet_Json_ReadStringMember(&context, kJsonRoot, category, false, false);
 }

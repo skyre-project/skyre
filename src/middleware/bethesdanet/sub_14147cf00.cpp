@@ -44,11 +44,11 @@ struct Struct_14147cf00_self {
 
 // ~FixedString of a value parameter: the heap block goes, the string is not cleared
 __forceinline void FreeMessage(bnet::FixedString<512>* message) {
-    if (message->first) {
-        bnet::Free(message->first);
-        message->first = nullptr;
-        message->last = nullptr;
-        message->end = nullptr;
+    if (message->heap.first) {
+        bnet::Free(message->heap.first);
+        message->heap.first = nullptr;
+        message->heap.last = nullptr;
+        message->heap.endOfBlock = nullptr;
     }
 }
 
@@ -66,7 +66,7 @@ extern "C" void sub_14147cf00(Struct_14147cf00_self* self /* src: GUESS (high) *
     CallbackOf(self->object)->params.error = result->error;
     bnet::FixedString<512>* message = &CallbackOf(self->object)->params.message;  // src: GUESS (high)
     bnet::ClearString(message);
-    FixedString_512_Append(message, result->message.Get(), result->message.length);
+    FixedString_512_Append(message, result->message.Get(), result->message.Length());
     if (result->error == 0)
         _InterlockedExchange8(&self->object->succeeded, 1);
     else

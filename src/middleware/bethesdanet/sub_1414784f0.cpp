@@ -25,17 +25,26 @@ extern "C" bool ReadJsonString_38650(const JsonReadContext* context, const char*
 extern "C" void UnescapeJsonText_06b80(const bnet::JsonText* text, bnet::FixedString<80>* out);  // 141406b80: resolves the escapes and appends
 
 extern "C" void sub_1414784f0(const void* json, Entitlement* entitlement, long long* error, const void* request) {
-    JsonReadContext context = BeginJson("ConvertEntitlement", json, error, request);
-    if (!bnet_Json_ReadNumberMember(&context, "id", &entitlement->id, false, false) ||
-        !ReadJsonEnum_38460(&context, "status", bnet_Entitlements_ParseMode, &entitlement->status, false) ||
-        !ReadJsonString_389a0(&context, "name", &entitlement->name, false, false) ||
-        !ReadJsonBool(&context, "stackable", &entitlement->isStackable, false, false) ||
-        !ReadJsonBool(&context, "consumable", &entitlement->isConsumable, false, false) ||
-        !bnet_Json_ReadString_Required(&context, "category_name", &entitlement->categoryName, false, false))
+    const JsonReadContext bools = {"ConvertEntitlement", json, error, request};
+    const JsonReadContext enums = {"ConvertEntitlement", json, error, request};
+    const JsonReadContext texts = {"ConvertEntitlement", json, error, request};
+    {
+        *error = 0;
+        const JsonReadContext numbers = {"ConvertEntitlement", json, error, request};
+        if (!bnet_Json_ReadNumberMember(&numbers, "id", &entitlement->id, false, false))
+            return;
+    }
+    if (!ReadJsonEnum_38460(&enums, "status", bnet_Entitlements_ParseMode, &entitlement->status, false) ||
+        !ReadJsonString_389a0(&texts, "name", &entitlement->name, false, false) ||
+        !ReadJsonBool(&bools, "stackable", &entitlement->isStackable, false, false) ||
+        !ReadJsonBool(&bools, "consumable", &entitlement->isConsumable, false, false) ||
+        !bnet_Json_ReadString_Required(&texts, "category_name", &entitlement->categoryName, false, false))
         return;
 
-    bnet::JsonText businessId = {};
-    if (bnet_JsonNode_ReadStringView(json, "business_id", &businessId) == bnet::kJsonFound)
-        UnescapeJsonText_06b80(&businessId, &entitlement->businessId);
-    ReadJsonString_38650(&context, "in_game_id", &entitlement->inGameId, true, true);
+    {
+        bnet::JsonText businessId;
+        if (bnet_JsonNode_ReadStringView(json, "business_id", &businessId) == bnet::kJsonFound)
+            UnescapeJsonText_06b80(&businessId, &entitlement->businessId);
+    }
+    ReadJsonString_38650(&texts, "in_game_id", &entitlement->inGameId, true, true);
 }

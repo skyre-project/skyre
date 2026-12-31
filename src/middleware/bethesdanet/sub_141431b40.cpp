@@ -18,6 +18,5 @@ extern "C" Request* sub_141431b40(void* session, const int* language, const wcha
     bnet::FixedString<32> name;
     bnet::ConstructFromText(&name, bnet_Legal_GetFormatName(*language), bnet_StringLength, FixedString_Append_ae090);
     Request* request = bnet_Legal_ListDocumentsRequest_ctor_242a0(memory, session, &name, country);
-    bnet::FreeText(&name);
     return request;
 }

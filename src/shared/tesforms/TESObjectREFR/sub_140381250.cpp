@@ -3,7 +3,7 @@
 #include "types/ActorState.h"
 #include "types/Actor.h"
 #include "types/BSWin32AwardsSystemUtility.h"
-#include "types/Struct_14048f1d0.h"
+#include "types/BGSLoadedReferenceCollection.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -20,37 +20,6 @@
 #include <math.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140381250_DAT_1431a5730: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140381250_DAT_1431a5730 {
-    unsigned char _pad_0[0x74];
-    unsigned int itemCount;  // 74  src: GUESS (medium)
-    unsigned char _pad_78[0x3C];
-    unsigned int weaponCount;  // B4  src: GUESS (medium)
-    unsigned char _pad_B8[0x3C];
-    unsigned int ammoCount;  // F4  src: GUESS (medium)
-    unsigned char _pad_F8[0x7C];
-    unsigned int actorCount;  // 174  src: GUESS (medium)
-    unsigned char _pad_178[0x3C];
-    unsigned int teleportDoorCount;  // 1B4  src: GUESS (medium)
-    unsigned char _pad_1B8[0x3C];
-    unsigned int furnitureCount;  // 1F4  src: GUESS (medium)
-    unsigned char _pad_1F8[0x3C];
-    unsigned int idleMarkerCount;  // 234  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140381250_DAT_1431a5730) == 0x238, "Struct_140381250_DAT_1431a5730 layout");
-}
-
-namespace {
-// Struct_140381250_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140381250_cur {
-    unsigned char _pad_0[0x4];
-    unsigned int handle;                 // 04  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140381250_cur) == 0x10, "Struct_140381250_cur layout");
-}
 
 namespace {
 // Struct_140381250_combatGroup: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -83,7 +52,7 @@ extern "C" BSWin32AwardsSystemUtility* BSWin32AwardsSystemUtility_QInstance(void
 
 extern "C" void* DAT_1431dfb70;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" char* DAT_1431a5730;
+extern "C" BGSLoadedReferenceCollection* DAT_1431a5730;
 extern "C" char DAT_1432755f0[];
 extern "C" float DAT_141b5be28;
 
@@ -157,27 +126,27 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
         long long name = g_pPlayer->GetDisplayFullName();
         ConsoleLog_PrintLine(log, "( %9.2f, %9.2f, %9.2f ): %s", (double)playerPos.x, (double)playerPos.y, (double)playerPos.z, name);
         ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, "LoadedReferenceCollection:");
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nActors:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->actorCount);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nWeapons:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->weaponCount);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nAmmo:\t\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->ammoCount);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nItems:\t\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->itemCount);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nTeleportDoors:\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->teleportDoorCount);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nFurniture:\t\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->furnitureCount);
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nIdleMarkers:\t%d", ((Struct_140381250_DAT_1431a5730*)pLoadedReferenceCollection)->idleMarkerCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nActors:\t\t%d", pLoadedReferenceCollection->actors.referenceCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nWeapons:\t\t%d", pLoadedReferenceCollection->weapons.referenceCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nAmmo:\t\t\t%d", pLoadedReferenceCollection->ammo.referenceCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nItems:\t\t\t%d", pLoadedReferenceCollection->items.referenceCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nTeleportDoors:\t%d", pLoadedReferenceCollection->teleportDoors.referenceCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nFurniture:\t\t%d", pLoadedReferenceCollection->furniture.referenceCount);
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nIdleMarkers:\t%d", pLoadedReferenceCollection->idleMarkers.referenceCount);
         return 1;
     }
 
     if (FindSubstrCI("actors", 7, buf1)) {
-        Struct_14048f1d0* col = (Struct_14048f1d0*)pLoadedReferenceCollection;
-        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nActors:\t\t%d", col->unk174);
+        BGSLoadedReferenceCollection* col = (BGSLoadedReferenceCollection*)pLoadedReferenceCollection;
+        ((ConsoleLog*)g_pConsoleLog)->PrintLine("nActors:\t\t%d", col->actors.referenceCount);
 
-        Struct_140381250_cur* cur = nullptr;
+        LoadedReferenceMap::Entry* cur = nullptr;
         char* end = nullptr;
-        char* table = (char*)col->buckets;
+        char* table = (char*)col->actors.references.entries;
         char* stop = nullptr;
         if (table) {
-            end = table + 0x10ULL * col->bucketCount;
-            cur = (Struct_140381250_cur*)table;
+            end = table + 0x10ULL * col->actors.references.capacity;
+            cur = (LoadedReferenceMap::Entry*)table;
             bool found = false;
             do {
                 if ((char*)cur >= end)
@@ -187,7 +156,7 @@ extern "C" char sub_140381250(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
                 else
                     ++cur;
             } while (!found);
-            stop = table ? (table + 0x10ULL * col->bucketCount) : nullptr;
+            stop = table ? (table + 0x10ULL * col->actors.references.capacity) : nullptr;
         }
 
         unsigned handle = 0;

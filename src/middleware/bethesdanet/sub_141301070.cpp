@@ -15,9 +15,11 @@ struct Init {
 }
 
 extern "C" void sub_141301070(bnet::JsonWriter* self) {
-    Init init;
-    init.a = 0;
-    init.b = 0;
-    bnet_FixedVector_push_back_013c0(&self->open, &init);
+    {
+        Init init;
+        init.a = 0;
+        init.b = 0;
+        bnet_FixedVector_push_back_013c0(&self->open, &init);
+    }
     bnet_FixedString_Append_00740(self, DAT_141ae7024);
 }

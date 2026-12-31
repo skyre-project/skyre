@@ -1,5 +1,6 @@
 // CellMopp: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CellMopp.h
+#include "types/bhkRigidBodyCinfo.h"
 #include "types/bhkSerializable.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -174,35 +175,17 @@ struct HeightFieldInfo {  // bhkSampledHeightFieldShape's description; begins wi
 };
 static_assert(offsetof(HeightFieldInfo, heights) == 0x40 && offsetof(HeightFieldInfo, isWorkedOutNow) == 0x50, "height field info layout");
 
-struct BodyInfo {  // hkpRigidBodyCinfo with what bhkRigidBody has before it
-    unsigned filter;  // 00
-    unsigned _pad_4;
-    hkReferencedObject* shape;  // 08
-    unsigned char _pad_10[8];
-    void* unk18;  // 18  an hkArray
-    int unk20;
-    int unk24;  // 24  its capacity; negative: not its own memory
-    unsigned char _pad_28[8];
-    unsigned filterForHavok;  // 30
-    unsigned _pad_34;
-    hkReferencedObject* havokShape;  // 38
-    unsigned char _pad_40[0x90];
-    int unkD0;
-    unsigned char _pad_D4[0x10];
-    float friction;  // E4
-    unsigned char _pad_E8[0x14];
-    char motionType;  // FC
-    unsigned char _pad_FD[0x33];
+struct BodyInfo : bhkRigidBodyCinfo {
     __forceinline BodyInfo() { bhkRigidBodyCinfo_ctor((char*)this); }
     __forceinline ~BodyInfo() {
-        unk20 = 0;
+        properties.size = 0;
         const int kSizeMask = 0x3FFFFFFF;
         void* const allocator = hkContainerHeapAllocator_s_alloc;
         typedef void (*BufFree)(void*, void*, unsigned);
-        if (unk24 >= 0) ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, unk18, 8 * (unk24 & kSizeMask));  // class: GUESS (confidence: medium) (read, not recorded)
+        if (properties.capacityAndFlags >= 0) ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, properties.data, 8 * (properties.capacityAndFlags & kSizeMask));  // class: GUESS (confidence: medium) (read, not recorded)
     }
 };
-static_assert(sizeof(BodyInfo) == 0x130 && offsetof(BodyInfo, motionType) == 0xFC, "rigid body info layout");
+static_assert(sizeof(BodyInfo) == 0x110, "BodyInfo layout");
 
 struct MemoryTag {
     unsigned old;
@@ -296,8 +279,8 @@ __forceinline void AddQuarter(CellMopp* cell, const HeightFields& fields, unsign
     hkpSampledHeightFieldShape_ComputeHeightRange((char*)info.scale);
     const ni::Pointer<bhkTriSampledHeightFieldBvTreeShape> shape(MakeShape(&info));
     if (isInBackground) WorkOutInBackground(cell, index, shape.object->referencedObject);
-    bodyInfo->shape = shape.object->referencedObject;
-    bodyInfo->havokShape = shape.object->referencedObject;
+    bodyInfo->shape = (hkpShape*)shape.object->referencedObject;
+    bodyInfo->hk.shape = (hkpShape*)shape.object->referencedObject;
 
     const MemoryTag tag(kBodyTag);
     bhkRigidBody* const body = MakeBody(bodyInfo);
@@ -428,13 +411,13 @@ char CellMopp::Create(void* heightFields__p) {
     const HeightFields& fields = *(const HeightFields*)heightFields;
     if (this->rigidBodyCount != 0) return false;  // it has its bodies already
     if (!fields.shapes) return true;
-    alignas(16) BodyInfo bodyInfo;
+    BodyInfo bodyInfo;
     const char kFixed = 5;  // src: COMMONLIB (hkpMotion::MotionType)
-    bodyInfo.unkD0 = 0;
-    bodyInfo.motionType = kFixed;
-    bodyInfo.friction = fields.friction;
-    bodyInfo.filter = fields.filter;
-    bodyInfo.filterForHavok = fields.filter;
+    bodyInfo.hk.mass = 0.0f;
+    bodyInfo.hk.motionType = kFixed;
+    bodyInfo.hk.friction = fields.friction;
+    bodyInfo.collisionFilterInfo = fields.filter;
+    bodyInfo.hk.collisionFilterInfo = fields.filter;
     const bool isInBackground = fields.count <= kInBackground;
     char* const group = (char*)&this->taskGroup;  // of tasks
     if (isInBackground) {

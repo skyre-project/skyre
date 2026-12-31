@@ -2,11 +2,11 @@
 // sub_140e0c540: GFx export loop (count, per-entry id/name resolve, refcount release).
 #include "types/Struct_140cfe3d0.h"
 #include "types/Struct_140d271d0.h"
-#include "types/GFxSwfLoadContext.h"
+#include "types/GFxLoadProcess.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d7fde0.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct GFxMovieDataDef__LoadTaskData;
@@ -58,15 +58,15 @@ extern "C" char str_141a3d200[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 }  // namespace
-extern "C" void sub_140e0c540(GFxSwfLoadContext* self /* src: GUESS (medium) */) {
+extern "C" void sub_140e0c540(GFxLoadProcess* self /* src: GUESS (medium) */) {
     unsigned int count = (unsigned short)GFxLoadProcess_ReadU16(self);  // src: GUESS (medium)
-    GFxLogBase_LogParse_2b8b0(&self->parseLog, str_ExportCountD, count);
+    GFxLogBase_LogParse_2b8b0(&self->unk20, str_ExportCountD, count);
     if (count) {
         s64 remaining = count;  // src: GUESS (medium)
         do {
-            Struct_140d271d0* entry = (Struct_140d271d0*)self->overrideStream;  // src: GUESS (medium)
+            Struct_140d271d0* entry = (Struct_140d271d0*)self->pAltStream;  // src: GUESS (medium)
             if (!entry)
-                entry = (Struct_140d271d0*)&self->ownStream;
+                entry = (Struct_140d271d0*)self->ProcessInfo.Stream;
             unsigned int readIdx = entry->bufferPosition;  // src: GUESS (low)
             int avail = entry->bufferedSize - (int)readIdx;  // src: GUESS (low)
             entry->unusedBitCount = 0;
@@ -80,22 +80,22 @@ extern "C" void sub_140e0c540(GFxSwfLoadContext* self /* src: GUESS (medium) */)
             entry->bufferPosition = readIdx + 2;
             Struct_140cfe3d0 nodeRef;  // src: GUESS (medium) {node, heap @+8}: sub_140cfcc30 writes both [retyped nodeRef -> Struct_140cfe3d0: GUESS (confidence: low), read off the code]
             unsigned long long& nodeRaw = nodeRef.unk00;  // src: GUESS (medium) tagged node pointer with low bits
-            GFxValue_ctor_fcc30(&nodeRef, (GMemoryHeap*)self->inputStream->unk38);
+            GFxValue_ctor_fcc30(&nodeRef, self->pLoadData->pHeap);
             Struct_140d271d0* ctx = (Struct_140d271d0*)sub_140dd8870(self);  // src: GUESS (low)
             GFxStream_ReadString(ctx, &nodeRef);
             unsigned int key = loByte | (hiByte << 8);  // src: GUESS (medium)
-            GFxLogBase_LogParse_2b8b0(&self->parseLog, str_ExportIdDNameS, key, (char*)((nodeRaw & 0xFFFFFFFFFFFFFFFCull) + 0xC));
-            Struct_140d7fde0* handle = self->inputStream;  // src: GUESS (low)
+            GFxLogBase_LogParse_2b8b0(&self->unk20, str_ExportIdDNameS, key, (char*)((nodeRaw & 0xFFFFFFFFFFFFFFFCull) + 0xC));
+            GFxMovieDataDef__LoadTaskData* handle = self->pLoadData;  // src: GUESS (low)
             Val val;  // src: GUESS (low)
             val.type = 0;
             val.ptr = 0;
             unsigned int keyArg = key;  // src: GUESS (low)
             if (GFxMovieDataDef_LoadTaskData_GetResourceHandle(handle, &val, &keyArg)) {
-                Struct_140d7fde0* handle2 = self->inputStream;  // src: GUESS (low)
+                GFxMovieDataDef__LoadTaskData* handle2 = self->pLoadData;  // src: GUESS (low)
                 unsigned int keyArg2 = key;  // src: GUESS (low)
                 sub_140d7f260((GFxMovieDataDef__LoadTaskData*)handle2, &nodeRef, &keyArg2, &val);
             } else {
-                GFxLogBase_GFxLoadProcess_LogError((long long)&self->parseLog, str_ExportErrorDonTKnowHowToExportGFxResourceS,
+                GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20, str_ExportErrorDonTKnowHowToExportGFxResourceS,
                                                    (const char*)((nodeRaw & 0xFFFFFFFFFFFFFFFCull) + 0xC));
             }
             if (!val.type && val.ptr)

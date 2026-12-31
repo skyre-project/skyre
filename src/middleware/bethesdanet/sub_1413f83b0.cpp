@@ -36,9 +36,9 @@ extern "C" Struct_1413f83b0_item* sub_1413f83b0(Struct_1413f83b0_item* first /* 
     for (; first != last; ++first, ++to) {
         FixedString_FixedString_Move_f9910(&to->unk000, &first->unk000);
         FixedString_FixedString_Move_f9860(&to->unk060, &first->unk060);
-        to->text.first = nullptr;
-        to->text.last = nullptr;
-        to->text.end = nullptr;
+        to->text.heap.first = nullptr;
+        to->text.heap.last = nullptr;
+        to->text.heap.endOfBlock = nullptr;
         bnet::ClearString(&to->text);
         bnet::MoveAssign(&to->text, &first->text, FixedString_2047_Append);
         to->unk8C8 = first->unk8C8;

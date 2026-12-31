@@ -10,7 +10,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_Buffer_Close_61830(char* self);  // 141461830
 
-extern "C" void* sub_141481fb0(Struct_14147dd00* self) {
+extern "C" void* sub_141481fb0(Struct_14147dd00* self) noexcept {
     typedef void (*fn_t)(void*);
     self->unk00 = bnet_SecureSocket_SendOp_vftable;
     self->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;

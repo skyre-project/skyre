@@ -910,7 +910,7 @@ MenuTopicManager* MenuTopicManager::ctor() {
     {
         TagScope scope;  // src: GUESS (medium) (RAII tag set/restore around the call)
         // MenuControls::UnregisterHandler, tagged with the thread-local alloc tag
-        BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->sinks, (char*)self);  // src: GUESS (low)
+        BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->menuOpenClose, (char*)self);  // src: GUESS (low)
     }
     return (MenuTopicManager*)self;  // src: GUESS (low)
 }

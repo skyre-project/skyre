@@ -1,11 +1,12 @@
-// bhkRigidBodyCinfo -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
-// Declares the methods of src/shared/havok/bhkRigidBodyCinfo.cpp;
-// keep it in step with the class file.
+// bhkRigidBodyCinfo -- what a rigid body of the game is made from: the part of every entity, then Havok's own description. So it is also in the
+// files, but for the pointers.
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-#include "skd.h"
+#include "types/hkEntityCinfo.h"
+#include "types/hkpRigidBodyCinfo.h"
 
-struct bhkRigidBodyCinfo {
-    SKD_METHOD __int64 Construct_141055d90();           // sub_141055d90
+struct alignas(16) bhkRigidBodyCinfo : hkEntityCinfo {
+    hkpRigidBodyCinfo hk;                        // 30  // src: FNV_DECOMP
 };
+static_assert(sizeof(bhkRigidBodyCinfo) == 0x110 && offsetof(bhkRigidBodyCinfo, hk) == 0x30, "bhkRigidBodyCinfo layout");

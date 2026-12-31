@@ -441,18 +441,6 @@ static_assert(sizeof(Struct_140745200_cur) == 0x10, "Struct_140745200_cur layout
 }
 
 namespace {
-// Struct_140745200_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140745200_mgr {
-    unsigned char _pad_0[0x188];
-    unsigned char handleSet[0x4];          // 188  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int capacity;                // 18C  src: GUESS (low)
-    unsigned int freeCount;                // 190  src: GUESS (low)
-    unsigned char _pad_194[0x4];
-};
-static_assert(sizeof(Struct_140745200_mgr) == 0x198, "Struct_140745200_mgr layout");
-}
-
-namespace {
 // Struct_14074c180_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074c180_elem {
     unsigned char _pad_0[0x108];
@@ -688,6 +676,7 @@ extern "C" PlayerRegionState* DAT_1421a36f0;
 extern "C" PlayerControls* DAT_1431a5698;
 extern "C" unsigned int DAT_1431a56a0;
 extern "C" char* DAT_1431a5720;
+#include "types/BGSLoadedReferenceCollection.h"
 extern "C" char* DAT_1431a5730;
 extern "C" char* DAT_1431df410;
 extern "C" int DAT_143230774;
@@ -1616,8 +1605,8 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
         }
 
         if (bPreloadLinkedInteriors_General) {
-            Struct_140745200_mgr* mgr = (Struct_140745200_mgr*)pLoadedReferenceCollection;
-            unsigned int count = mgr->capacity - mgr->freeCount;
+            clib::BSTScatterTable* doors = &((BGSLoadedReferenceCollection*)pLoadedReferenceCollection)->teleportDoors.references;
+            unsigned int count = doors->capacity - doors->free;
             if (count) {
                 ScrapArray_140745200 arr1 = {};
                 BSTArrayBase_ctor((char*)&arr1.size);
@@ -1625,7 +1614,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
                 BSTArrayBase_InitialReserve(&arr1.size, (void***)&func1, count, 8);
                 func1.vtbl = vtbl_1417e1408;
                 ScrapArray_140745200* pArr1 = &arr1;
-                PlayerCharacter_CollectFlaggedRefsSortedByDistance(&mgr->handleSet, &pArr1);
+                PlayerCharacter_CollectFlaggedRefsSortedByDistance(&doors->pad08, &pArr1);
 
                 unsigned int n = arr1.size;
                 unsigned int lim = GetSetting_uInterior_Cell_Buffer_General(g_tes);

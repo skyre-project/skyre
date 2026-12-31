@@ -30,7 +30,7 @@ struct Parameter : bnet::CallbackParams<bnet::OwnedPointer> {
     }
 };
 
-extern "C" void sub_1413aa8c0(const bnet::PointerCallable* self, bnet::CallbackParams<bnet::OwnedPointer>* result) {
+extern "C" void sub_1413aa8c0(const bnet::PointerCallable* self, bnet::CallbackParams<bnet::OwnedPointer>* result) noexcept {
     constexpr int kFifthStep = 4;
     Parameter parameter(result);
     Operation* operation = (Operation*)self->target;

@@ -1,5 +1,6 @@
 // name: GFxLoadStates::`scalar deleting destructor'  // src: GUESS (confidence: medium) (the name fits: releases the members, frees by the flag; the load queue entries call it on their load states)
 // sub_140d40be0: teardown of object at a1 (sub-object dtors, refcount releases, conditional free); returns a1
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d40be0.h"
 #include <intrin.h>
@@ -29,10 +30,9 @@ static_assert(sizeof(Struct_140d40be0_a1) == 0xA8, "Struct_140d40be0_a1 layout")
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" Struct_140d40be0* sub_140d40be0(Struct_140d40be0* self, char flags) {
+extern "C" Struct_140d40be0* sub_140d40be0(Struct_140d40be0* self, unsigned flags) {
     char* unkC0 = (char*)self->unkC0;
     if (unkC0)
         RefCountImpl_Release(unkC0);
@@ -52,12 +52,6 @@ extern "C" Struct_140d40be0* sub_140d40be0(Struct_140d40be0* self, char flags) {
     }
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40be0_uintptr_t*)(self->unk10 & ~(uintptr_t)3))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk10 & ~(uintptr_t)3));
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(char*, int))crt_global_delete)((char*)self, 0xd0);
-    }
+    gfx::FinishDelete((char*)self, flags, 0xd0);
     return self;
 }

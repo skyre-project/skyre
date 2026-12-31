@@ -21,7 +21,7 @@ extern "C" msvc::SharedPointer* bnet_SharedOperation_GetUser(const void* owner, 
 extern "C" void* bnet_UserRegistry_FindKey(void* session);  // 141305380: the number of its player
 extern "C" void AddSessionTokenHeader(Request* self, msvc::SharedPointer* session, bool unk0);  // 1413d49e0: takes over the share
 
-extern "C" void sub_1413d4750(Request* self, const void* owner, bool isOptional) {
+extern "C" void sub_1413d4750(Request* self, const void* owner, bool isOptional) noexcept {
     constexpr long long kNoSession = 0x3000000000001;
     msvc::SharedPointer session;
     bnet_unknown_GetShared(owner, &session);

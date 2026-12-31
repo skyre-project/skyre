@@ -1,56 +1,58 @@
-// DECAL_CREATION_DATA -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// DECAL_CREATION_DATA -- how to make a decal: what a caller fills in to have one placed.
 // Declares the methods of src/shared/tesforms/DECAL_CREATION_DATA.cpp;
 // keep it in step with the class file.
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
+struct BGSTextureSet;
+struct NiAVObject;
+struct NiNode;
+struct TESObjectCELL;
+
 struct DECAL_CREATION_DATA {
-    // known in part: the members the code of this repository uses
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned int unk24;                 // 24
-    void* unk28;                        // 28
-    unsigned long long unk30;           // 30
-    char* unk38;                        // 38
-    unsigned long long unk40;           // 40
-    unsigned int index;                 // 48  src: GUESS (confidence: low) (named from its use)
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-    float unk54;                        // 54
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    unsigned int unk78;                 // 78
+    clib::NiPoint3 origin;                    // 00  // src: FO4_PDB (DECAL_CREATION_DATA::pOrigin)
+    clib::NiPoint3 direction;                 // 0C  // src: FO4_PDB (DECAL_CREATION_DATA::pDirection)
+    clib::NiPoint3 surfaceNormal;             // 18  // src: FO4_PDB (DECAL_CREATION_DATA::pSurfaceNormal)
+    uint32_t objectReference;                 // 24  // src: FO4_PDB (DECAL_CREATION_DATA::hObjRefr) a reference handle
+    NiAVObject* avObject;                     // 28  // src: FO4_PDB (DECAL_CREATION_DATA::spAVObj) NiPointer<NiAVObject>
+    NiNode* clone;                            // 30  // src: FO4_PDB (DECAL_CREATION_DATA::pClone)
+    BGSTextureSet* textureSet;                // 38  // src: FO4_PDB (DECAL_CREATION_DATA::pTexSet)
+    BGSTextureSet* textureSet2;               // 40  // src: FO4_PDB (DECAL_CREATION_DATA::pTexSet2)
+    int32_t index;                            // 48  // src: FO4_PDB (DECAL_CREATION_DATA::iIndex)
+    float width;                              // 4C  // src: FO4_PDB (DECAL_CREATION_DATA::fDecalWidth)
+    float height;                             // 50  // src: FO4_PDB (DECAL_CREATION_DATA::fDecalHeight)
+    float depth;                              // 54  // src: FO4_PDB (DECAL_CREATION_DATA::fDecalDepth)
+    clib::NiMatrix3 projection;               // 58  // src: FO4_PDB (DECAL_CREATION_DATA::kProjection)
     unsigned char _pad_7C[0x4];
-    unsigned long long unk80;           // 80
-    float unk88;                        // 88
+    TESObjectCELL* parentCell;                // 80  // src: FO4_PDB (DECAL_CREATION_DATA::pParentCell)
+    float parallaxScale;                      // 88  // src: FO4_PDB (DECAL_CREATION_DATA::fParallaxOcclusionScale)
     unsigned char _pad_8C[0x4];
-    unsigned long long unk90;           // 90
-    float unk98;                        // 98
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
-    float unkAC;                        // AC
-    unsigned int unkB0;                 // B0
-    unsigned char _pad_B4[0x3];
-    unsigned char unkB7;                // B7
-    unsigned char unkB8;                // B8
-    unsigned char unkB9;                // B9
-    unsigned char unkBA;                // BA
-    unsigned char _pad_BB[0x2];
-    unsigned char unkBD[0x2];           // BD  src: SHAPE (its address only)
-    unsigned char unkBF;                // BF
-    unsigned int unkC0;                 // C0
+    NiNode* skinnedDecalNode;                 // 90  // src: FO4_PDB (DECAL_CREATION_DATA::pSkinnedDecalNode)
+    float specular;                           // 98  // src: FO4_PDB (DECAL_CREATION_DATA::fSpecular)
+    float epsilonAngle;                       // 9C  // src: FO4_PDB (DECAL_CREATION_DATA::fDecalEpsilon) in degrees
+    float placementRadius;                    // A0  // src: FO4_PDB (DECAL_CREATION_DATA::fPlacementRadius)
+    clib::NiColor vertexColor;                // A4  // src: FO4_PDB (DECAL_CREATION_DATA::fVertexColor)
+    uint32_t bodyParts;                       // B0  // src: FO4_PDB (DECAL_CREATION_DATA::iBodyParts)
+    uint8_t subTexture;                       // B4  // src: FO4_PDB (DECAL_CREATION_DATA::cSubTex)
+    bool permanent;                           // B5  // src: FO4_PDB (DECAL_CREATION_DATA::bPermanent)
+    bool allowOcclusionQuery;                 // B6  // src: GUESS (confidence: medium) (without it the decal never gets an occlusion query, see InitializeNonSkinnedDecal)
+    bool parallaxOcclusion;                   // B7  // src: GUESS (confidence: high) (Finalize3D uses it so)
+    bool alphaTesting;                        // B8  // src: FO4_PDB (DECAL_CREATION_DATA::bAlphaTesting)
+    bool alphaBlending;                       // B9  // src: FO4_PDB (DECAL_CREATION_DATA::bAlphaBlending)
+    uint8_t parallaxMaxPasses;                // BA  // src: FO4_PDB (DECAL_CREATION_DATA::ucParallaxOcclusionMaxPasses)
+    bool modelSpace;                          // BB  // src: FO4_PDB (DECAL_CREATION_DATA::bModelSpace)
+    bool forceFade;                           // BC  // src: FO4_PDB (DECAL_CREATION_DATA::bForceFade)
+    bool twoSided;                            // BD  // src: FO4_PDB (DECAL_CREATION_DATA::bTwoSided)
+    bool preprocessed;                        // BE  // src: FO4_PDB (DECAL_CREATION_DATA::bPreprocessed)
+    bool manualSaveLoad;                      // BF  // src: FO4_PDB (DECAL_CREATION_DATA::bManualSaveLoad)
+    uint32_t sceneGraphIndex;                 // C0  // src: FO4_PDB (DECAL_CREATION_DATA::uiSceneGraphIndex)
+    unsigned char _pad_C4[0x4];
     SKD_METHOD char* Construct_140201f30();             // sub_140201f30
 };
+
+static_assert(sizeof(DECAL_CREATION_DATA) == 0xC8, "DECAL_CREATION_DATA layout");
+static_assert(offsetof(DECAL_CREATION_DATA, avObject) == 0x28 && offsetof(DECAL_CREATION_DATA, width) == 0x4C && offsetof(DECAL_CREATION_DATA, projection) == 0x58, "DECAL_CREATION_DATA layout");
+static_assert(offsetof(DECAL_CREATION_DATA, parentCell) == 0x80 && offsetof(DECAL_CREATION_DATA, vertexColor) == 0xA4 && offsetof(DECAL_CREATION_DATA, sceneGraphIndex) == 0xC0, "DECAL_CREATION_DATA layout");

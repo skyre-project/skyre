@@ -96,21 +96,21 @@ char* BSPlatform__BSUserContentCollection::BSUserContentCollection(char* a2) {
     STEP(BSPlatform_ContentId_ContentId_Copy(a1 + 0xb0, a2 + 0xb0));
     for (int off = 0xd8; off <= 0xe5; ++off)
         a1[off] = a2[off];
-    this->unkE8 = ((BSPlatform__BSUserContentCollection*)a2)->unkE8;
-    this->unkEC = ((BSPlatform__BSUserContentCollection*)a2)->unkEC;
-    this->unkF0 = ((BSPlatform__BSUserContentCollection*)a2)->unkF0;
-    this->unkF8 = ((BSPlatform__BSUserContentCollection*)a2)->unkF8;
-    this->unk100 = 0;
+    this->language = ((BSPlatform__BSUserContentCollection*)a2)->language;
+    this->moderationState = ((BSPlatform__BSUserContentCollection*)a2)->moderationState;
+    this->updateTime = ((BSPlatform__BSUserContentCollection*)a2)->updateTime;
+    this->publishTime = ((BSPlatform__BSUserContentCollection*)a2)->publishTime;
+    this->previewImage = 0;
     this->unk108 = nullptr;
     if ((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk108))
         _InterlockedIncrement((volatile long*)((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk108) + 8));
-    this->unk100 = ((BSPlatform__BSUserContentCollection*)a2)->unk100;
+    this->previewImage = ((BSPlatform__BSUserContentCollection*)a2)->previewImage;
     this->unk108 = (*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk108);
-    this->unk110 = 0;
+    this->coverImage = 0;
     this->unk118 = nullptr;
     if ((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk118))
         _InterlockedIncrement((volatile long*)((*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk118) + 8));
-    this->unk110 = ((BSPlatform__BSUserContentCollection*)a2)->unk110;
+    this->coverImage = ((BSPlatform__BSUserContentCollection*)a2)->coverImage;
     this->unk118 = (*(char**)&((BSPlatform__BSUserContentCollection*)a2)->unk118);
     STEP(sub_1405acb00(a1 + 0x120, a2 + 0x120));
     STEP(BSTArray_CopyAssign_ac8c0(a1 + 0x138, a2 + 0x138));
@@ -140,16 +140,16 @@ BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::BSUser
     CtorGuard g(((char*)self));  // src: GUESS (medium) EH unwind guard for constructor
     // vtable pointer, then zeroed 8/4-byte member pairs
     *(void**)self = BSPlatform_BSUserContentCollection_vftable;
-    this->unk08.data = nullptr;
-    *(uint32_t*)&self->unk08.size = 0;
-    this->unk18.data = nullptr;
-    *(uint32_t*)&self->unk18.size = 0;
-    this->unk28.data = nullptr;
-    *(uint32_t*)&self->unk28.size = 0;
-    this->unk38.data = nullptr;
-    *(uint32_t*)&self->unk38.size = 0;
-    this->unk48.data = nullptr;
-    *(uint32_t*)&self->unk48.size = 0;
+    this->title.data = nullptr;
+    *(uint32_t*)&self->title.size = 0;
+    this->description.data = nullptr;
+    *(uint32_t*)&self->description.size = 0;
+    this->overview.data = nullptr;
+    *(uint32_t*)&self->overview.size = 0;
+    this->authorName.data = nullptr;
+    *(uint32_t*)&self->authorName.size = 0;
+    this->authorId.data = nullptr;
+    *(uint32_t*)&self->authorId.size = 0;
     this->unk58.data = nullptr;
     *(uint32_t*)&self->unk58.size = 0;
     this->unk68.data = nullptr;
@@ -157,37 +157,37 @@ BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::BSUser
     this->unk78.data = nullptr;
     *(uint32_t*)&self->unk78.size = 0;
     // embedded BSPlatformRecord at +0x88
-    BSPlatform_ContentVersion_ctor((Rec*)&self->unk88[0], 0, nullptr, nullptr);
+    BSPlatform_ContentVersion_ctor((Rec*)&self->version[0], 0, nullptr, nullptr);
     this->unkA0.data = nullptr;
     *(uint32_t*)&self->unkA0.size = 0;
-    BSPlatform_ContentId_ctor_5ac80(&self->unkB0);
-    this->unk100 = 0;
+    BSPlatform_ContentId_ctor_5ac80(&self->id);
+    this->previewImage = 0;
     this->unk108 = nullptr;
-    this->unk110 = 0;
+    this->coverImage = 0;
     this->unk118 = nullptr;
     // five identical 0x18-byte sub-object entries
     {
-        char* entry = (char*)&self->unk120;  // src: GUESS (low) embedded sub-object
+        char* entry = (char*)&self->detailedImages;  // src: GUESS (low) embedded sub-object
         BSTArrayHeapAllocator_ctor(entry);
         BSTArrayBase_ctor(entry + 0x10);
     }
     {
-        char* entry = (char*)&self->unk138;  // src: GUESS (low) embedded sub-object
+        char* entry = (char*)&self->items;  // src: GUESS (low) embedded sub-object
         BSTArrayHeapAllocator_ctor(entry);
         BSTArrayBase_ctor(entry + 0x10);
     }
     {
-        char* entry = (char*)&self->unk150;  // src: GUESS (low) embedded sub-object
+        char* entry = (char*)&self->draftItems;  // src: GUESS (low) embedded sub-object
         BSTArrayHeapAllocator_ctor(entry);
         BSTArrayBase_ctor(entry + 0x10);
     }
     {
-        char* entry = (char*)&self->unk168;  // src: GUESS (low) embedded sub-object
+        char* entry = (char*)&self->platforms;  // src: GUESS (low) embedded sub-object
         BSTArrayHeapAllocator_ctor(entry);
         BSTArrayBase_ctor(entry + 0x10);
     }
     {
-        char* entry = (char*)&self->unk180;  // src: GUESS (low) embedded sub-object
+        char* entry = (char*)&self->categories;  // src: GUESS (low) embedded sub-object
         BSTArrayHeapAllocator_ctor(entry);
         BSTArrayBase_ctor(entry + 0x10);
     }
@@ -223,18 +223,18 @@ void BSPlatform__BSUserContentCollection::dtor() {
   // reset vtable to this class's before releasing members
   *(void**)self = BSPlatform_BSUserContentCollection_vftable;
   BSPlatform_BSUserContent_Reset_75330((char*)self);
-  BSTArray_BSString_dtor((char*)&self->unk180);
-  if (self->unk168.data) {
-    BSTArrayHeapAllocator_Deallocate((void**)&self->unk168);
-    self->unk168.size = 0;
+  BSTArray_BSString_dtor((char*)&self->categories);
+  if (self->platforms.data) {
+    BSTArrayHeapAllocator_Deallocate((void**)&self->platforms);
+    self->platforms.size = 0;
   }
-  BSTArrayBase_dtor_e0ca0(&self->unk168.size);
-  BSTArrayHeapAllocator_dtor(&self->unk168);
-  sub_14058eb10(&self->unk150);
-  sub_14058eb10(&self->unk138);
-  BSTArray_ReleaseRefEntries(&self->unk120, true);
-  BSTArrayBase_dtor_e0ca0(&self->unk120.size);
-  BSTArrayHeapAllocator_dtor(&self->unk120);
+  BSTArrayBase_dtor_e0ca0(&self->platforms.size);
+  BSTArrayHeapAllocator_dtor(&self->platforms);
+  sub_14058eb10(&self->draftItems);
+  sub_14058eb10(&self->items);
+  BSTArray_ReleaseRefEntries(&self->detailedImages, true);
+  BSTArrayBase_dtor_e0ca0(&self->detailedImages.size);
+  BSTArrayHeapAllocator_dtor(&self->detailedImages);
   {
     // refcounted pointer at +0x118: release strong ref, then weak ref
     volatile long* refCounted118 = (volatile long*)self->unk118;  // src: GUESS (low)
@@ -257,15 +257,15 @@ void BSPlatform__BSUserContentCollection::dtor() {
       }
     }
   }
-  BSPlatform_ContentId_dtor((char*)&self->unkB0);
+  BSPlatform_ContentId_dtor((char*)&self->id);
   FreeBlockAndNull((void**)&self->unkA0);
-  FreeBlockAndNull_Member08((char*)&self->unk88);
+  FreeBlockAndNull_Member08((char*)&self->version);
   FreeBlockAndNull((void**)&self->unk78);
   FreeBlockAndNull((void**)&self->unk68);
   FreeBlockAndNull((void**)&self->unk58);
-  FreeBlockAndNull((void**)&self->unk48);
-  FreeBlockAndNull((void**)&self->unk38);
-  FreeBlockAndNull((void**)&self->unk28);
-  FreeBlockAndNull((void**)&self->unk18);
-  FreeBlockAndNull((void**)&self->unk08);
+  FreeBlockAndNull((void**)&self->authorId);
+  FreeBlockAndNull((void**)&self->authorName);
+  FreeBlockAndNull((void**)&self->overview);
+  FreeBlockAndNull((void**)&self->description);
+  FreeBlockAndNull((void**)&self->title);
 }

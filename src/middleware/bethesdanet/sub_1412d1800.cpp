@@ -2,7 +2,7 @@
 // Destroys what a callback owns: the answer and the functional.
 #include "bnet_callback.h"
 
-extern "C" void sub_1412d1800(bnet::Callback<bnet::OwnedPointer>* self) {
+extern "C" void sub_1412d1800(bnet::Callback<bnet::OwnedPointer>* self) noexcept {
     self->params.answer.Reset();
     self->callable.Reset();
 }

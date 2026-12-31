@@ -23,14 +23,14 @@ struct Owner : msvc::SharedPointer {
 };
 
 extern "C" void* DAT_14335a1c0;  // the player that stands for "none"
-extern "C" msvc::SharedPointer* bnet_UserRegistry_Find(msvc::SharedPointer* result, unsigned long long handle);  // 1413050d0: finds the player
-extern "C" msvc::SharedPointer* bnet_User_GetSession_Locked_05930(void* player, msvc::SharedPointer* result);  // 141305930: its session
-extern "C" void* bnet_Session_GetNotifications(void* session);  // 141308a40: its notifications
-extern "C" Library* bnet_GetGlobalContext();  // 1412fc5f0: the only one
+extern "C" msvc::SharedPointer* bnet_UserRegistry_Find(msvc::SharedPointer* result, unsigned long long handle) throw(...);  // 1413050d0: finds the player
+extern "C" msvc::SharedPointer* bnet_User_GetSession_Locked_05930(void* player, msvc::SharedPointer* result) throw(...);  // 141305930: its session
+extern "C" void* bnet_Session_GetNotifications(void* session) throw(...);  // 141308a40: its notifications
+extern "C" Library* bnet_GetGlobalContext() throw(...);  // 1412fc5f0: the only one
 extern "C" RequestHandle* sub_141398c10(void* notifications, RequestHandle* result, msvc::SharedPointer* player, void* const* queues,
-                                        void* unk);  // releases the player
+                                        void* unk) throw(...);  // releases the player
 
-extern "C" RequestHandle* sub_141422d00(RequestHandle* result, unsigned long long handle, void* unk) {
+extern "C" RequestHandle* sub_141422d00(RequestHandle* result, unsigned long long handle, void* unk) noexcept {
     bnet::OwnedPointer request = {};
     int state = 0;
 
@@ -52,9 +52,7 @@ extern "C" RequestHandle* sub_141422d00(RequestHandle* result, unsigned long lon
         void* queues = bnet_GetGlobalContext()->callbacks + kCallbackQueues;
         RequestHandle temporary;
         RequestHandle* started = sub_141398c10(bnet_Session_GetNotifications(session.object), &temporary, &share, &queues, unk);
-        request = *started;
-        started->object = nullptr;
-        started->deleter = nullptr;
+        started->MoveTo(&request);
         state = started->state;
     }
     result->object = request.object;

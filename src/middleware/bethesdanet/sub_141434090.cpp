@@ -162,7 +162,7 @@ extern "C" void sub_141434090(SessionLogin* self, LoginResult* result) {
         bnet::FixedString<96>* kept = &self->callback->answer->account;
         kept->length = 0;
         kept->text[0] = 0;
-        kept->last = kept->first;
+        kept->heap.last = kept->heap.first;
         AppendText(kept, account, FixedString_Append_2e690);
     }
     if (result->error != kNoSession)

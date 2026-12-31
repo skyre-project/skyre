@@ -1,8 +1,8 @@
 // name: GASValueProperty::`scalar deleting destructor'_140d0c220  // src: SCALEFORM_SDK (slot 2 of GASValueProperty's vtable 141a27c48 in the GFx 3.3.94 library)
 // sub_140d0c220: refcounted-member destructor / deleting variant (vtable reset, release 4 members, optional free)
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/GASValueProperty.h"
-#include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -16,11 +16,10 @@ static_assert(sizeof(Struct_140d0c220_p) == 0x14, "Struct_140d0c220_p layout");
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a27c18[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     unsigned char f = self->SetterMethod_Flags;
     if ((f & 2) == 0) {
         Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->SetterMethod_Function;
@@ -70,12 +69,6 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS 
     }
     self->GetterMethod_LocalFrame = 0;
     *(void**)self = GRefCountBaseGC_323_vftable;
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x50);
-    }
+    gfx::FinishDelete((char*)self, flags, 0x50);
     return self;
 }

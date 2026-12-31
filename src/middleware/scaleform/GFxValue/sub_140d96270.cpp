@@ -1,7 +1,7 @@
 // name: GFxEditTextCharacter::OnMouseWheelEvent  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.708, 4 matched callees agree; declared bool GFxEditTextCharacter::OnMouseWheelEvent(int))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d96270: flag-gated clamp of a value via sub_140e4dee0/db20/50060, then vcall slot 0xa8 and set bit 0x400
-#include "types/Struct_140d96270.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 
 namespace {
@@ -39,8 +39,8 @@ extern "C" void GFxTextDocView_SetVScrollOffset(char* s, unsigned int v);  // 14
 extern "C" char sub_140d96270(GFxEditTextCharacter* self, int scrollDelta /* src: GUESS (medium) */) {
     if (!(((unsigned char)*(char*)&self->textFieldFlags >> 7) & 1))
         return 0;
-    Struct_140d96270* unk118 = (Struct_140d96270*)self->textDocView;
-    Struct_140d96270_v4* unk180 = (Struct_140d96270_v4*)unk118->editor;
+    GFxTextDocView* unk118 = (GFxTextDocView*)self->textDocView;
+    Struct_140d96270_v4* unk180 = (Struct_140d96270_v4*)unk118->pEditorKit;
     if (unk180)
         unk180 = (Struct_140d96270_v4*)(unk180->flags >> 1);
     else

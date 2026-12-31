@@ -1,35 +1,9 @@
 // name: ParseConvertItem  // src: GUESS (confidence: medium) (parses a "ConvertItem" JSON object field by field status, entitlementID, name, franchiseID, platform)
 // sub_14143ac60: BNet ConvertItem JSON field parser
 #include <stdint.h>
+#include "bnet_entitlements.h"
 
-namespace {
-// Struct_14143ac60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14143ac60_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned char entitlementValidity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char entitlementMappingId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char mappingValidity[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char inGameId[0x110];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char name[0x58];         // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char description[0xE8];         // 188  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char businessId[0x70];         // 270  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char status[0x8];          // 2E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char franchiseId[0x8];          // 2E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char productId[0x8];          // 2F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char publisherId[0x8];          // 2F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char categoryId[0x8];          // 300  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char creationTime[0x8];          // 308  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char creationDateText[0x48];         // 310  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isConsumable[0x1];          // 358  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isStackable[0x1];          // 359  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char isConsumed[0x6];          // 35A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char quantity[0x8];          // 360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char buid[0x48];         // 368  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char annotation[0x110];        // 3B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char platformIds[0x8];          // 4C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14143ac60_a2) == 0x4C8, "Struct_14143ac60_a2 layout");
-}
+using bnet::Entitlements::Item;
 
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" bool bnet_Json_ReadString_Required(char** context, void* memberName, void* out, bool optional, bool nullable);  // 1413ee540
@@ -63,7 +37,7 @@ struct TimeWindowCtx {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_14143ac60(void* jsonObject /* src: GUESS (low) */, Struct_14143ac60_a2* item /* src: GUESS (low) */, uint64_t* errorOut /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
+extern "C" bool sub_14143ac60(void* jsonObject /* src: GUESS (low) */, Item* item /* src: GUESS (low) */, uint64_t* errorOut /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     ParseCtx ctxStrings = {"ConvertItem", jsonObject, errorOut, extra};
     ParseCtx ctxBools = {"ConvertItem", jsonObject, errorOut, extra};
     ParseCtx ctxDates = {"ConvertItem", jsonObject, errorOut, extra};

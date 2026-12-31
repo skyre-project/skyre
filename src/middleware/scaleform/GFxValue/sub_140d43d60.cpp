@@ -391,7 +391,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                             if (--unk28->refCount == 0) GASStringNode_ReleaseNode(unk28);
                             int* unk20 = (int*)expiredTimer->unk20;
                             if (unk20) {
-                                if ((*unk20)-- == 1) freeBlock(unk20);
+                                if (--*unk20 == 0) freeBlock(unk20);
                             }
                             dropRef((char*)expiredTimer->targetObject);
                             unsigned char functionFlags = expiredTimer->functionFlags;

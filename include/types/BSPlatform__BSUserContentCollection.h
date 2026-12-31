@@ -9,50 +9,57 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSPlatform__ContentId {  // which content; src: GUESS (confidence: medium)
+    uint32_t kind;            // 00
+    uint32_t hasInnerFolder;  // 04
+    clib::BSString name;      // 08
+    clib::BSString path;      // 18
+};
+static_assert(sizeof(BSPlatform__ContentId) == 0x28, "BSPlatform__ContentId layout");
 
 struct BSPlatform__BSUserContentCollection {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSPlatform__BSUserContentCollection(); // slot 000 (no vtable struct)
 
-    clib::BSString unk08;                     // 08  BSString
-    clib::BSString unk18;                     // 18  BSString
-    clib::BSString unk28;                     // 28  BSString
-    clib::BSString unk38;                     // 38  BSString
-    clib::BSString unk48;                     // 48  BSString
+    clib::BSString title;                     // 08  BSString  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSString description;                     // 18  BSString  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSString overview;                     // 28  BSString  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSString authorName;                     // 38  BSString  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSString authorId;                     // 48  BSString  // src: GUESS (confidence: medium) (see bs_user_collection.h)
     clib::BSString unk58;                     // 58  BSString
     clib::BSString unk68;                     // 68  BSString
     clib::BSString unk78;                     // 78  BSString
-    uint8_t unk88[24];                        // 88  std::uint8_t [0x18]
+    uint8_t version[24];                        // 88  std::uint8_t [0x18]  // src: GUESS (confidence: medium) (see bs_user_collection.h)
     clib::BSString unkA0;                     // A0  BSString
-    uint8_t unkB0[40];                        // B0  std::uint8_t [0x28]
-    uint8_t unkD8;                            // D8  std::uint8_t
+    BSPlatform__ContentId id;                 // B0  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isPublished;                               // D8  // src: GUESS (confidence: medium) (see bs_user_collection.h)
     uint8_t unkD9;                            // D9  std::uint8_t
     uint8_t unkDA;                            // DA  std::uint8_t
-    uint8_t unkDB;                            // DB  std::uint8_t
-    uint8_t unkDC;                            // DC  std::uint8_t
-    uint8_t unkDD;                            // DD  std::uint8_t
-    uint8_t unkDE;                            // DE  std::uint8_t
-    uint8_t unkDF;                            // DF  std::uint8_t
-    uint8_t unkE0;                            // E0  std::uint8_t
+    bool isSubscribed;                               // DB  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isAuthorOfficial;                               // DC  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isAuthorVerified;                               // DD  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isDeleted;                               // DE  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isModerated;                               // DF  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isBookmarked;                               // E0  // src: GUESS (confidence: medium) (see bs_user_collection.h)
     uint8_t unkE1;                            // E1  std::uint8_t
-    uint8_t unkE2;                            // E2  std::uint8_t
-    uint8_t unkE3;                            // E3  std::uint8_t
-    uint8_t unkE4;                            // E4  std::uint8_t
-    uint8_t unkE5;                            // E5  std::uint8_t
+    bool isBeta;                               // E2  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isInMaintenance;                               // E3  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isAuthor;                               // E4  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    bool isEditable;                               // E5  // src: GUESS (confidence: medium) (see bs_user_collection.h)
     unsigned char _pad_E6[0x2];
-    uint32_t unkE8;                           // E8  std::uint32_t
-    uint32_t unkEC;                           // EC  std::uint32_t
-    uint64_t unkF0;                           // F0  std::uint64_t
-    uint64_t unkF8;                           // F8  std::uint64_t
-    uint64_t unk100;                          // 100  std::uint64_t
+    uint32_t language;                           // E8  std::uint32_t  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    uint32_t moderationState;                           // EC  std::uint32_t  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    uint64_t updateTime;                           // F0  std::uint64_t  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    uint64_t publishTime;                           // F8  std::uint64_t  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    uint64_t previewImage;                          // 100  std::uint64_t  // src: GUESS (confidence: medium) (see bs_user_collection.h)
     void* unk108;                             // 108
-    uint64_t unk110;                          // 110  std::uint64_t
+    uint64_t coverImage;                          // 110  std::uint64_t  // src: GUESS (confidence: medium) (see bs_user_collection.h)
     void* unk118;                             // 118
-    clib::BSTArray<void> unk120;              // 120  BSTArray<void>
-    clib::BSTArray<void> unk138;              // 138  BSTArray<void>
-    clib::BSTArray<void> unk150;              // 150  BSTArray<void>
-    clib::BSTArray<void> unk168;              // 168  BSTArray<void>
-    clib::BSTArray<void> unk180;              // 180  BSTArray<void>
+    clib::BSTArray<void> detailedImages;              // 120  BSTArray<void>  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSTArray<void> items;              // 138  BSTArray<void>  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSTArray<void> draftItems;              // 150  BSTArray<void>  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSTArray<void> platforms;              // 168  BSTArray<void>  // src: GUESS (confidence: medium) (see bs_user_collection.h)
+    clib::BSTArray<void> categories;              // 180  BSTArray<void>  // src: GUESS (confidence: medium) (see bs_user_collection.h)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* BSUserContentCollection(char* a2); // sub_1405acdb0
@@ -64,41 +71,41 @@ struct BSPlatform__BSUserContentCollection {
 };
 
 static_assert(sizeof(BSPlatform__BSUserContentCollection) == 0x198, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk08) == 0x08, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk18) == 0x18, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk28) == 0x28, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk38) == 0x38, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk48) == 0x48, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, title) == 0x08, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, description) == 0x18, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, overview) == 0x28, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, authorName) == 0x38, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, authorId) == 0x48, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unk58) == 0x58, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unk68) == 0x68, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unk78) == 0x78, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk88) == 0x88, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, version) == 0x88, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unkA0) == 0xA0, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkB0) == 0xB0, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkD8) == 0xD8, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, id) == 0xB0, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isPublished) == 0xD8, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unkD9) == 0xD9, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unkDA) == 0xDA, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkDB) == 0xDB, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkDC) == 0xDC, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkDD) == 0xDD, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkDE) == 0xDE, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkDF) == 0xDF, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkE0) == 0xE0, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isSubscribed) == 0xDB, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isAuthorOfficial) == 0xDC, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isAuthorVerified) == 0xDD, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isDeleted) == 0xDE, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isModerated) == 0xDF, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isBookmarked) == 0xE0, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unkE1) == 0xE1, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkE2) == 0xE2, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkE3) == 0xE3, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkE4) == 0xE4, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkE5) == 0xE5, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkE8) == 0xE8, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkEC) == 0xEC, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkF0) == 0xF0, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unkF8) == 0xF8, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk100) == 0x100, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isBeta) == 0xE2, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isInMaintenance) == 0xE3, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isAuthor) == 0xE4, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, isEditable) == 0xE5, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, language) == 0xE8, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, moderationState) == 0xEC, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, updateTime) == 0xF0, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, publishTime) == 0xF8, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, previewImage) == 0x100, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unk108) == 0x108, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk110) == 0x110, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, coverImage) == 0x110, "BSPlatform__BSUserContentCollection layout");
 static_assert(offsetof(BSPlatform__BSUserContentCollection, unk118) == 0x118, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk120) == 0x120, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk138) == 0x138, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk150) == 0x150, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk168) == 0x168, "BSPlatform__BSUserContentCollection layout");
-static_assert(offsetof(BSPlatform__BSUserContentCollection, unk180) == 0x180, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, detailedImages) == 0x120, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, items) == 0x138, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, draftItems) == 0x150, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, platforms) == 0x168, "BSPlatform__BSUserContentCollection layout");
+static_assert(offsetof(BSPlatform__BSUserContentCollection, categories) == 0x180, "BSPlatform__BSUserContentCollection layout");

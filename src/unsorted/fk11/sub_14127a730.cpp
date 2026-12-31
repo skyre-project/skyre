@@ -1,77 +1,55 @@
 // name: BSTArray_Entry::push_back  // src: GUESS (confidence: high) (reserves a slot via BSTArrayBase::ReserveSlot then copy-constructs Entry into it)
-// sub_14127a730: BSTArray<Entry>::push_back (64-byte element with base Rec + uint64 + BSString)
-#include <stdint.h>
+// sub_14127a730: BSTArray<CollectionItem>::push_back. Returns the index of the new item.
 #include <new>
-#include "global_names.h"  // global names
+#include "bs_user_collection.h"
+
+using usercontent::CollectionItem;
+
+extern "C" void* vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
+extern "C" void* vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
+extern "C" ContentData* BSPlatform_ContentId_ContentId_Copy(ContentData* self, const ContentData* other) throw(...);  // 140584b00: copy constructor
 
 namespace {
-struct BSStr;
-struct Rec;
-struct IAllocatorFunctor;
-}
-
-extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-
-extern "C" void* vtbl_1417e1408[];
-extern "C" void* vtbl_1417e16e8[];
-extern "C" char DAT_141b58020[];
-
-namespace {
-
-struct IAllocatorFunctor {
+struct AllocatorFunctor {
     void* vtbl;
-    void* alloc;
-    ~IAllocatorFunctor() {
-        vtbl = vtbl_1417e1408;
+    void* allocator;
+    __forceinline explicit AllocatorFunctor(void* array) : vtbl(vtbl_1417e16e8), allocator(array) {}
+    __forceinline ~AllocatorFunctor() { vtbl = vtbl_1417e1408; }
+};
+}  // namespace
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, AllocatorFunctor* functor, unsigned capacity, unsigned itemSize) throw(...);  // 140ce0a20
+
+namespace {
+__forceinline unsigned AddUninitialized(BSTArray<CollectionItem>* array) {
+    AllocatorFunctor functor(array);
+    return BSTArrayBase_AddUninitialized(&array->size, &functor, array->capacity, sizeof(CollectionItem));
+}
+struct Id : ContentData {
+    __forceinline Id(const ContentData& other) { BSPlatform_ContentId_ContentId_Copy(this, &other); }
+    __forceinline ~Id() {}
+};
+struct Text : BSString {
+    __forceinline Text(const BSString& other) {
+        text = nullptr;
+        length = 0;
+        capacity = 0;
+        BSString_Set_0d710(this, TextOf(other.text), 0);
     }
+    __forceinline ~Text() {}
 };
-
-struct Rec {
-    char pad[0x28];
-    __forceinline Rec(const Rec& rhs) {
-        BSPlatform_ContentId_ContentId_Copy(this, &rhs);
-    }
-    __forceinline ~Rec() {}
+struct NewItem {  // a CollectionItem with its copy constructor
+    Id id;
+    unsigned long long loadOrder;
+    Text noteId;
+    __forceinline NewItem(const CollectionItem& other) : id(other.id), loadOrder(other.loadOrder), noteId(other.noteId) {}
 };
-
-struct BSStr {
-    const char* data;
-    uint32_t lenAndCap;
-    __forceinline BSStr(const BSStr& rhs) : data(0), lenAndCap(0) {
-        const char* s = rhs.data ? rhs.data : str_Empty_19;
-        BSString_Set_0d710(this, s, 0);
-    }
-    __forceinline ~BSStr() {}
-};
-
-struct Entry : Rec {
-    uint64_t field28;
-    BSStr str;
-    __forceinline Entry(const Entry& rhs)
-        : Rec(rhs), field28(rhs.field28), str(rhs.str) {}
-};
-
-struct ArrayHeader {
-    Entry* data;
-    unsigned cap;
-    unsigned pad0C;
-    unsigned size;
-};
-
+static_assert(sizeof(NewItem) == sizeof(CollectionItem), "NewItem layout");
 }  // namespace
 
-extern "C" unsigned sub_14127a730(ArrayHeader* array /* src: GUESS (medium) */, const Entry* item /* src: GUESS (medium) */) {
-    unsigned idx;
-    {
-        IAllocatorFunctor fn;
-        fn.vtbl = vtbl_1417e16e8;
-        fn.alloc = array;
-        idx = BSTArrayBase_AddUninitialized(&array->size, &fn, array->cap, 0x40u);
-    }
-    Entry* slot = &array->data[idx];
-    __assume(slot != 0);
-    new (slot) Entry(*item);
-    return idx;
+extern "C" unsigned sub_14127a730(BSTArray<CollectionItem>* array, const CollectionItem* item) {
+    const unsigned index = AddUninitialized(array);
+    CollectionItem* place = &array->data[index];
+    __assume(place != nullptr);
+    new (place) NewItem(*item);
+    return index;
 }

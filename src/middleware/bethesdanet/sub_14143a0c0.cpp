@@ -26,8 +26,7 @@ extern "C" bnet::Optional<int>* sub_14143a0c0(const ItemReader* reader, bnet::Op
     const bool isFirst = ReadFlag(&reader->context, firstName);
     const bool isSecond = ReadFlag(&reader->context, secondName);
     if (isFirst && isSecond) {
-        const JsonReadContext item = {"ConvertItem", nullptr, reader->error, reader->request};
-        bnet::FailValue(&item, "\"ConvertItem\": \"%s\" and \"%s\" both true: conflicting state", firstName, secondName);
+        bnet::FailValue(reader->error, reader->request, "\"ConvertItem\": \"%s\" and \"%s\" both true: conflicting state", firstName, secondName);
         result->hasValue = false;
         return result;
     }

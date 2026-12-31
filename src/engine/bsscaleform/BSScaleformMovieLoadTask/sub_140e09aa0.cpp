@@ -2,7 +2,7 @@
 // sub_140e09aa0: GFx static text character definition reader (SWF DefineText / DefineText2)
 #include "types/Struct_140d271d0.h"
 #include "types/ScaleformByteBuffer.h"
-#include "types/Struct_140e090f0.h"
+#include "types/GFxLoadProcess.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GMemoryHeap.h"
@@ -105,11 +105,11 @@ struct FontHandle {
 };
 }
 
-extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_140e090f0* owner /* src: GUESS (medium) */, int version /* src: GUESS (low) */) {
-    Struct_140d271d0* reader = (Struct_140d271d0*)*(char**)&owner->unk3E8;  // src: GUESS (medium) stream reader, falls back to owner's embedded one
+extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, GFxLoadProcess* owner /* src: GUESS (medium) */, int version /* src: GUESS (low) */) {
+    Struct_140d271d0* reader = (Struct_140d271d0*)*(char**)&owner->pAltStream;  // src: GUESS (medium) stream reader, falls back to owner's embedded one
     Struct_140e09aa0_self* self = (Struct_140e09aa0_self*)textRec;
     if (!reader)
-        reader = (Struct_140d271d0*)&owner->unk48;
+        reader = (Struct_140d271d0*)owner->ProcessInfo.Stream;
 
     float* rect = (float*)(textRec + 0x20);
     GFxStream_ReadRect(reader, rect);
@@ -191,7 +191,7 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                 FontHandle fh;
                 fh.type = 0;
                 fh.ptr = nullptr;
-                GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)owner->loadTaskData, (char*)&fh, &tempId);
+                GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)owner->pLoadData, (char*)&fh, &tempId);
                 Opaque_140e09aa0_fontPtr* newPtr = (Opaque_140e09aa0_fontPtr*)fh.ptr;
                 if (!fh.type && newPtr) {
                     GFxResource_AddRef_077d0(newPtr);

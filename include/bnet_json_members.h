@@ -21,6 +21,7 @@ template <class T> struct OptionalValue {
 
 extern "C" void JsonWriter_BeginObject(bnet::JsonWriter* json);  // 141301070: {
 extern "C" void JsonWriter_BeginObject_Named(bnet::JsonWriter* json, const char* name);  // 141300ff0: a member that is an object
+extern "C" void JsonWriter_BeginObject_AsMember(bnet::JsonWriter* json);  // 141301190: an object in an array
 extern "C" void JsonWriter_EndObject(bnet::JsonWriter* json);  // 1413010b0: }
 extern "C" void JsonWriter_BeginArray_Named(bnet::JsonWriter* json, const char* name);  // 141300c80: a member that is an array
 extern "C" void JsonWriter_EndArray(bnet::JsonWriter* json);  // 141300d40: ]
@@ -30,9 +31,11 @@ extern "C" void JsonWriter_WriteString(bnet::JsonWriter* json, const char* value
 extern "C" void JsonWriter_BeginMember(bnet::JsonWriter* json);  // 1413006c0: the comma before a member
 extern "C" void JsonWriter_WriteKey(bnet::JsonWriter* json, const char* name);  // 1413005b0: the name of a member
 extern "C" void FixedString_Append_8b8d0(bnet::FixedString<0x1000>* self, const char* text);  // 14128b8d0: adds a text
-extern "C" const bnet::JsonValueText* JsonText_FromString(bnet::JsonValueText* result, const char* text);  // 141300150: these three make a value
-extern "C" const bnet::JsonValueText* JsonText_FromBool(bnet::JsonValueText* result, bool value);  // 141300420
-extern "C" const bnet::JsonValueText* FixedString_FixedString_Format_fffb0(bnet::JsonValueText* result, int value);  // 1412fffb0
+static_assert(sizeof(bnet::JsonValueText) == 0x720, "bnet::JsonValueText layout");
+extern "C" bnet::JsonValueText JsonText_FromString(const char* text);  // 141300150: these four make a value
+extern "C" bnet::JsonValueText JsonText_FromUInt64(unsigned long long value);  // 1413003d0
+extern "C" bnet::JsonValueText JsonText_FromBool(bool value);  // 141300420
+extern "C" bnet::JsonValueText FixedString_FixedString_Format_fffb0(int value);  // 1412fffb0
 
 namespace bnet {
 
@@ -40,14 +43,13 @@ template <class T, size_t kInline> __forceinline const T* Begin(const SmallVecto
     return self->IsInline() ? self->inlineItems : self->first;
 }
 
-__forceinline const JsonValueText* MakeJson(JsonValueText* result, const char* value) { return JsonText_FromString(result, value); }
-__forceinline const JsonValueText* MakeJson(JsonValueText* result, bool value) { return JsonText_FromBool(result, value); }
-__forceinline const JsonValueText* MakeJson(JsonValueText* result, int value) { return FixedString_FixedString_Format_fffb0(result, value); }
+__forceinline JsonValueText MakeJson(const char* value) { return JsonText_FromString(value); }
+__forceinline JsonValueText MakeJson(unsigned long long value) { return JsonText_FromUInt64(value); }
+__forceinline JsonValueText MakeJson(bool value) { return JsonText_FromBool(value); }
+__forceinline JsonValueText MakeJson(int value) { return FixedString_FixedString_Format_fffb0(value); }
 
 template <class T> __forceinline void WriteValue(JsonWriter* json, T value) {
-    JsonValueText buffer;  // the function constructs it
-    FixedString_Append_8b8d0(&json->text, MakeJson(&buffer, value)->Get());
-    FreeText(&buffer);
+    FixedString_Append_8b8d0(&json->text, MakeJson(value).Get());
 }
 template <class T> __forceinline void WriteValueMember(JsonWriter* json, const char* name, T value) {
     JsonWriter_BeginMember(json);

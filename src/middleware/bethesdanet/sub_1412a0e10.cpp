@@ -10,7 +10,7 @@ struct Entry {
 };
 static_assert(offsetof(Entry, hasValue) == 0x58, "Entry layout");
 
-extern "C" void sub_1412a0e10(Entry* entry) {
+extern "C" void sub_1412a0e10(Entry* entry) noexcept {
     if (!entry)
         return;
     if (entry->hasValue)

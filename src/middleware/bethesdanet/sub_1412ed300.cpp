@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_1412ed300_a1) == 0x18, "Struct_1412ed300_a1 layout")
 
 struct IAllocatorFunctor;
 
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg) throw(...);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
 
-extern "C" unsigned sub_1412ed300(Struct_1412ed300_a1* array /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1412ed300(Struct_1412ed300_a1* array /* src: GUESS (medium) */) noexcept {
     // retail: the functor is {lea 0x1417e16e8, array} at rsp+0x28 (was an invented C++ class with a compiler vtable
     // and no array pointer)
     void* f[2] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)array};

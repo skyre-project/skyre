@@ -1,55 +1,57 @@
-// havok_rigid_body_cinfo.h -- the description that a rigid body of the game is made from, as it is in memory and, but for the pointers, in the files.
-// It is hkpRigidBodyCinfo, after what the world object and the entity need; the names of the parts before it are guesses.
+// havok_rigid_body_cinfo.h -- a bhkRigidBodyCinfo that makes and cleans up itself, and the description as older files have it.
 #pragma once
 #include <stddef.h>
+#include "types/bhkRigidBodyCinfo.h"
+#include "types/hkMemoryAllocator.h"
+
+extern "C" bhkRigidBodyCinfo* bhkRigidBodyCinfo_ctor(bhkRigidBodyCinfo* self);  // 141055d90
+extern "C" char DAT_1420bce08[];  // the allocator of Havok's containers
 
 namespace havok {
-struct alignas(16) Vector4 {
-    float x, y, z, w;
-};
-struct Matrix3 {
-    Vector4 columns[3];
-};
 
-struct RigidBodyCinfo {
-    unsigned worldObjectFilterInfo;             // 00  src: GUESS (medium) (the same number as collisionFilterInfo)
-    void* worldObjectShape;                     // 08  src: GUESS (medium) (a number of 32 bits in the file)
-    unsigned char broadPhaseType;               // 10  src: GUESS (medium)
-    void* properties[2];                        // 18  src: GUESS (medium) (read over by the function that gets it)
-    signed char entityCollisionResponse;        // 28  src: GUESS (medium)
-    unsigned short entityContactPointCallbackDelay;  // 2A  src: GUESS (medium)
-    alignas(16) unsigned collisionFilterInfo;   // 30  src: HAVOK_SDK (hkpRigidBodyCinfo::m_collisionFilterInfo)
-    void* shape;                                // 38  src: HAVOK_SDK (hkpRigidBodyCinfo::m_shape)
-    void* localFrame;                           // 40  src: HAVOK_SDK (hkpRigidBodyCinfo::m_localFrame)
-    signed char collisionResponse;              // 48  src: HAVOK_SDK (hkpRigidBodyCinfo::m_collisionResponse)
-    unsigned short contactPointCallbackDelay;   // 4A  src: HAVOK_SDK (hkpRigidBodyCinfo::m_contactPointCallbackDelay)
-    Vector4 position;                           // 50  src: HAVOK_SDK (hkpRigidBodyCinfo::m_position)
-    Vector4 rotation;                           // 60  src: HAVOK_SDK (hkpRigidBodyCinfo::m_rotation)
-    Vector4 linearVelocity;                     // 70  src: HAVOK_SDK (hkpRigidBodyCinfo::m_linearVelocity)
-    Vector4 angularVelocity;                    // 80  src: HAVOK_SDK (hkpRigidBodyCinfo::m_angularVelocity)
-    Matrix3 inertiaTensor;                      // 90  src: HAVOK_SDK (hkpRigidBodyCinfo::m_inertiaTensor)
-    Vector4 centerOfMass;                       // C0  src: HAVOK_SDK (hkpRigidBodyCinfo::m_centerOfMass)
-    float mass;                                 // D0  src: HAVOK_SDK (hkpRigidBodyCinfo::m_mass)
-    float linearDamping;                        // D4  src: HAVOK_SDK (hkpRigidBodyCinfo::m_linearDamping)
-    float angularDamping;                       // D8  src: HAVOK_SDK (hkpRigidBodyCinfo::m_angularDamping)
-    float timeFactor;                           // DC  src: HAVOK_SDK (hkpRigidBodyCinfo::m_timeFactor)
-    float gravityFactor;                        // E0  src: HAVOK_SDK (hkpRigidBodyCinfo::m_gravityFactor)
-    float friction;                             // E4  src: HAVOK_SDK (hkpRigidBodyCinfo::m_friction)
-    float rollingFrictionMultiplier;            // E8  src: HAVOK_SDK (hkpRigidBodyCinfo::m_rollingFrictionMultiplier)
-    float restitution;                          // EC  src: HAVOK_SDK (hkpRigidBodyCinfo::m_restitution)
-    float maxLinearVelocity;                    // F0  src: HAVOK_SDK (hkpRigidBodyCinfo::m_maxLinearVelocity)
-    float maxAngularVelocity;                   // F4  src: HAVOK_SDK (hkpRigidBodyCinfo::m_maxAngularVelocity)
-    float allowedPenetrationDepth;              // F8  src: HAVOK_SDK (hkpRigidBodyCinfo::m_allowedPenetrationDepth)
-    signed char motionType;                     // FC  src: HAVOK_SDK (hkpRigidBodyCinfo::m_motionType)
-    bool enableDeactivation;                    // FD  src: HAVOK_SDK (hkpRigidBodyCinfo::m_enableDeactivation)
-    signed char solverDeactivation;             // FE  src: HAVOK_SDK (hkpRigidBodyCinfo::m_solverDeactivation)
-    signed char qualityType;                    // FF  src: HAVOK_SDK (hkpRigidBodyCinfo::m_qualityType)
-    signed char autoRemoveLevel;                // 100  src: HAVOK_SDK (hkpRigidBodyCinfo::m_autoRemoveLevel)
-    unsigned char responseModifierFlags;        // 101  src: HAVOK_SDK (hkpRigidBodyCinfo::m_responseModifierFlags)
-    signed char numShapeKeysInContactPoint;     // 102  src: HAVOK_SDK (hkpRigidBodyCinfo::m_numShapeKeysInContactPointProperties)
-    bool forceCollideOntoPpu;                   // 103  src: HAVOK_SDK (hkpRigidBodyCinfo::m_forceCollideOntoPpu)
+struct RigidBodyInfo : bhkRigidBodyCinfo {
+    __forceinline RigidBodyInfo() { bhkRigidBodyCinfo_ctor(this); }
+    __forceinline ~RigidBodyInfo() {
+        constexpr int kCapacityMask = 0x3FFFFFFF;  // a negative capacity: not its own memory
+        properties.size = 0;
+        const int capacity = properties.capacityAndFlags;
+        if (capacity >= 0) ((hkMemoryAllocator*)DAT_1420bce08)->bufFree(properties.data, (capacity & kCapacityMask) * (int)sizeof(void*));
+    }
 };
-static_assert(offsetof(RigidBodyCinfo, collisionFilterInfo) == 0x30 && offsetof(RigidBodyCinfo, mass) == 0xD0, "RigidBodyCinfo layout");
-static_assert(offsetof(RigidBodyCinfo, forceCollideOntoPpu) == 0x103 && sizeof(RigidBodyCinfo) == 0x110, "RigidBodyCinfo layout");
+static_assert(sizeof(RigidBodyInfo) == 0x110, "RigidBodyInfo layout");
+
+// In files before version 0x4D: Havok's part has neither timeFactor nor rollingFrictionMultiplier.
+struct alignas(16) OldRigidBodyCinfo : hkEntityCinfo {
+    alignas(16) uint32_t collisionFilterInfo;    // 30  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    hkpShape* shape;                             // 38  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    hkLocalFrame* localFrame;                    // 40  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t collisionResponse;                    // 48  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    uint16_t contactPointCallbackDelay;          // 4A  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkVector4f position;                   // 50  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkQuaternionf rotation;                // 60  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkVector4f linearVelocity;             // 70  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkVector4f angularVelocity;            // 80  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkMatrix3f inertiaTensor;              // 90  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    clib::hkVector4f centerOfMass;               // C0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float mass;                                  // D0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float linearDamping;                         // D4  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float angularDamping;                        // D8  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float gravityFactor;                         // DC  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float friction;                              // E0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float restitution;                           // E4  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float maxLinearVelocity;                     // E8  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float maxAngularVelocity;                    // EC  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    float allowedPenetrationDepth;               // F0  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t motionType;                           // F4  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    bool enableDeactivation;                     // F5  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t solverDeactivation;                   // F6  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t qualityType;                          // F7  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t autoRemoveLevel;                      // F8  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    uint8_t responseModifierFlags;               // F9  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    int8_t numShapeKeysInContactPointProperties; // FA  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+    bool forceCollideOntoPpu;                    // FB  // src: HAVOK_SDK (hkpRigidBodyCinfo)
+};
+static_assert(offsetof(OldRigidBodyCinfo, mass) == 0xD0 && offsetof(OldRigidBodyCinfo, forceCollideOntoPpu) == 0xFB &&
+              sizeof(OldRigidBodyCinfo) == 0x100, "OldRigidBodyCinfo layout");
 
 }  // namespace havok

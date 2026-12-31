@@ -49,7 +49,7 @@ static __forceinline void ReportInvalid(const JsonContext* context) {
     const int& channel = g_bnet_LogCategory_BdkInternal;
     if (bnet_Logger_IsMuted(channel, kError))
         return;
-    if (bnet::IsLogged(channel, kError))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(channel) <= kError)
         bnet_Log_BDK_Internal(kError, "JSON response error in %s", context->message->text);
     if (bnet_Logger_GoesToReport(kError, channel))
         bnet_ReportLog_bdk_internal(kError, "JSON response error in %s", context->message->text);
@@ -60,7 +60,7 @@ static __forceinline void ReportNotFound(const JsonContext* context, const char*
     const int& channel = g_bnet_LogCategory_BdkInternal;
     if (bnet_Logger_IsMuted(channel, kError))
         return;
-    if (bnet::IsLogged(channel, kError))
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(channel) <= kError)
         bnet_Log_BDK_Internal(kError, "JSON response error in %s: \"%s\" not found", context->converter, key);
     if (bnet_Logger_GoesToReport(kError, channel))
         bnet_ReportLog_bdk_internal(kError, "JSON response error in %s: \"%s\" not found", context->converter, key);

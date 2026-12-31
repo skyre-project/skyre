@@ -5,22 +5,11 @@
 #include "bnet_fixed_string.h"
 
 namespace {
-// A text that starts empty; src: SHAPE
-template <size_t kRoom>
-struct Struct_1413f5030_text : bnet::FixedString<kRoom> {
-    __forceinline Struct_1413f5030_text() {
-        this->first = nullptr;
-        this->last = nullptr;
-        this->end = nullptr;
-        bnet::ClearString(this);
-    }
-};
-
 // Struct_1413f5030_item: src: SHAPE
 struct Struct_1413f5030_item {
-    Struct_1413f5030_text<0x40> unk000;   // 000  // src: GUESS (low)
-    Struct_1413f5030_text<0x28> unk060;   // 060  // src: GUESS (low)
-    Struct_1413f5030_text<0x800> unk0A8;  // 0A8  // src: GUESS (low)
+    bnet::FixedString<0x40> unk000;   // 000  // src: GUESS (low)
+    bnet::FixedString<0x28> unk060;   // 060  // src: GUESS (low)
+    bnet::FixedString<0x800> unk0A8;  // 0A8  // src: GUESS (low)
     unsigned long long unk8C8 = 0;        // 8C8
     unsigned long long unk8D0 = 0;        // 8D0
 };

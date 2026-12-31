@@ -1,6 +1,7 @@
 // BGSRagdoll: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSRagdoll.h
 #include "types/BGSRagdoll.h"
+#include "bst_array_owner.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -34,9 +35,9 @@ extern "C" void TESModel_dtor_ea9e0(void* self) throw(...);  // 1401ea9e0
 extern "C" void TESModel_LoadModelChunk(TESModel* self, TESFile* file) throw(...);  // 1401eade0
 extern "C" void BGSRagdoll_InitializeData(void* self /* src: GUESS (high) */) throw(...);  // 14039dbd0
 extern "C" void SKD_MAY_THROW(14039de90)(void* self) throw(...);  // BGSRagdoll::ClearData
-extern "C" void sub_14039e790(void* self) throw(...);  // destroys the lists of a FootIK
-extern "C" void SKD_MAY_THROW(14039e820)(void* self) throw(...);  // BGSRagdoll::ReleaseHandles: destroys the lists of a GrabIK
-extern "C" void SKD_MAY_THROW(14039e8b0)(void* self) throw(...);  // BGSRagdoll::ReleaseHolders: destroys the lists of a LookIK
+extern "C" void BGSRagdoll_FootIK_dtor(void* self) throw(...);  // 14039e790: BGSRagdoll::FootIK::~FootIK
+extern "C" void SKD_MAY_THROW(14039e820)(void* self) throw(...);  // BGSRagdoll::GrabIK::~GrabIK
+extern "C" void SKD_MAY_THROW(14039e8b0)(void* self) throw(...);  // BGSRagdoll::LookIK::~LookIK
 extern "C" void BSTArray_resize_9ec80(void* self, unsigned count) throw(...);  // 14039ec80
 extern "C" void BSTArray_resize_9ed60(void* self, unsigned count) throw(...);  // 14039ed60
 extern "C" void BSTArray_resize_9ee30(void* self, unsigned count) throw(...);  // 14039ee30
@@ -44,13 +45,8 @@ extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, int* fence) throw
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* block, bool aligned) throw(...);  // 140cde6a0
 extern "C" void* MemoryManager_AutoScrapBuffer_ctor(void* self, unsigned long long size, unsigned long long align) throw(...);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* self) throw(...);  // 140cddfd0
-extern "C" void BSTArrayBase_ctor(void* self) throw(...);  // 140ce0970
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_ctor(void* self) throw(...);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* self, unsigned want, int elemSize) throw(...);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* self, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSize) throw(...);  // 140ce0d50
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* self) throw(...);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* p, long k, void* from, void* to, int z) throw(...);  // 1415a97da
 
@@ -97,27 +93,7 @@ __forceinline void ResetFootIK(BGSRagdoll* self) {
 }
 
 // The parts of the class, with their constructors and destructors.
-struct ArrayBlock {  // BSTArrayHeapAllocator
-    void* data;         // 00  src: GUESS (high)
-    uint32_t capacity;  // 08  src: GUESS (high)
-    __forceinline ArrayBlock() { BSTArrayHeapAllocator_ctor(this); }
-    __forceinline ~ArrayBlock() { BSTArrayHeapAllocator_dtor(this); }
-};
-struct ArraySize {  // BSTArrayBase
-    uint32_t size;      // 00  src: GUESS (high)
-    __forceinline ArraySize() { BSTArrayBase_ctor(this); }
-    __forceinline ~ArraySize() { BSTArrayBase_dtor_e0ca0(this); }
-};
-struct Array : ArrayBlock, ArraySize {  // BSTArray
-    __forceinline Array() {}
-    __forceinline ~Array() {
-        if (data) {
-            BSTArrayHeapAllocator_Deallocate(this);
-            size = 0;
-        }
-    }
-};
-static_assert(sizeof(Array) == 0x18, "BSTArray layout");
+using bst::Array;
 
 struct FeedbackPart {
     struct Settings : BGSRagdoll::FeedbackSettings {
@@ -296,7 +272,7 @@ struct DestroyedRagdoll : Bases<FormMemory> {  // the same object with the destr
     FeedbackPart feedback;                   // 058  src: GUESS (medium)
     struct FootIKLists {
         char data[0x50];
-        __forceinline ~FootIKLists() { sub_14039e790(this); }
+        __forceinline ~FootIKLists() { BGSRagdoll_FootIK_dtor(this); }
     } footIK;                                // 0B0  src: GUESS (low)
     struct LookIKLists {
         char data[0x38];
@@ -511,13 +487,12 @@ BGSRagdoll* BGSRagdoll::DeletingDtor(int flags /* src: GUESS (medium) */) noexce
     return this;
 }
 
-// sub_14039e950  name: BGSRagdoll::ClearPhysicsState  // src: GUESS (confidence: low) (releases the +0x40 sub-object, zeroes the int at +0x50, then tail-calls a release routine)
-// Destroys the list of bones of a Feedback, which is what this function gets as its object.
+// sub_14039e950  name: BGSRagdoll::Feedback::~Feedback  // src: GUESS (confidence: medium) (destroys the list of bones; ~BGSRagdoll calls it for the part at +0x58)
 namespace ragdoll {
 struct FeedbackPartFunction : FeedbackPart {  // its destructor as a function
     __declspec(noinline) ~FeedbackPartFunction() { SKD_FN(14039e950); }
 };
 }  // namespace ragdoll
-void BGSRagdoll::ClearPhysicsState() {
+void BGSRagdoll::Feedback::Destruct() {
     ((FeedbackPartFunction*)this)->FeedbackPartFunction::~FeedbackPartFunction();
 }

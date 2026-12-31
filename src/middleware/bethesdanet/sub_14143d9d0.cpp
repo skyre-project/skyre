@@ -6,7 +6,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" char DAT_141b178a0[];
 
 // Destructor: reset vtable, release optional handler at +0x23028/+0x23030, run member dtor, tail-call base dtor.
-extern "C" void sub_14143d9d0(Struct_141328320* self) {
+extern "C" void sub_14143d9d0(Struct_141328320* self) noexcept {
     self->unk00 = bnet_Catalog_ListCategoryPathRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)

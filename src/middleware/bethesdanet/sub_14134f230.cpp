@@ -22,7 +22,7 @@ extern "C" void bnet_AccountRecord_dtor(void* self);  // 14126ee30
 extern "C" void bnet_Mods_ContentBase_dtor(Answer* self);  // 14126eab0
 extern "C" void CRT_EHVectorDestructorIterator(void* items, size_t size, size_t count, void (*destroy)(void*));  // 1415a7e5c: `eh vector destructor iterator'
 
-extern "C" void sub_14134f230(Answer* answer) {
+extern "C" void sub_14134f230(Answer* answer) noexcept {
     if (!answer)
         return;
     std_vector_dtor_4fe40(answer->unkab38);

@@ -4,31 +4,11 @@
 // then the table that says which quality a pair of objects gets from the quality types of the two. Returns 1.
 #include <string.h>
 #include <math.h>
+#include "types/CollisionQualitySetup.h"
 #include "types/hkpCollisionDispatcher.h"
 #pragma float_control(precise, on)  // Havok was compiled with the default float setting
 
 namespace {
-// What the world hands over; the callers fill it from their hkpWorldCinfo.
-struct CollisionQualitySetup {
-    float gravityLength;                               // 00  src: GUESS (high) (the callers store the length of the gravity vector)
-    float collisionTolerance;                          // 04  src: HAVOK_SDK (hkpWorldCinfo::collisionTolerance)
-    float expectedMinPsiDeltaTime;                     // 08  src: HAVOK_SDK (hkpWorldCinfo::expectedMinPsiDeltaTime)
-    float expectedMaxLinearVelocity;                   // 0C  src: HAVOK_SDK (hkpWorldCinfo::expectedMaxLinearVelocity)
-    float numToisTillAllowedPenetrationSimplifiedToi;  // 10  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationSimplifiedToi)
-    float numToisTillAllowedPenetrationToi;            // 14  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToi)
-    float numToisTillAllowedPenetrationToiHigher;      // 18  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToiHigher)
-    float numToisTillAllowedPenetrationToiForced;      // 1C  src: HAVOK_SDK (hkpWorldCinfo::numToisTillAllowedPenetrationToiForced)
-    uint16_t priorityPsi;                              // 20  src: GUESS (high) (becomes the constraintPriority of that quality)
-    uint16_t priorityToi;                              // 22  src: GUESS (high) (becomes the constraintPriority of the two TOI qualities)
-    uint16_t priorityToiHigher;                        // 24  src: GUESS (high) (becomes the constraintPriority of that quality)
-    uint16_t priorityToiForced;                        // 26  src: GUESS (high) (becomes the constraintPriority of that quality)
-    bool enableContinuous;                             // 28  src: GUESS (medium) (set for the simulation types from 2 on; switches the TOI qualities on)
-    bool rejectManyContactPoints;                      // 29  src: GUESS (low) (set when hkpWorldCinfo::contactPointGeneration is 2)
-    bool rejectDubiousContactPoints;                   // 2A  src: GUESS (low) (set when hkpWorldCinfo::contactPointGeneration is 1 or 2)
-    bool enableToiWeldRejection;                       // 2B  src: HAVOK_SDK (hkpWorldCinfo::enableToiWeldRejection)
-};
-static_assert(sizeof(CollisionQualitySetup) == 0x2C, "CollisionQualitySetup layout");
-
 // The entries of hkpCollisionDispatcher::collisionQualityInfo this function fills.
 enum CollisionQuality {
     kQualityPsi = 1,            // src: GUESS (confidence: medium) (no time of impact is worked out; the others start as a copy of it)
@@ -37,10 +17,6 @@ enum CollisionQuality {
     kQualityToiHigher = 4,      // src: GUESS (confidence: high) (uses numToisTillAllowedPenetrationToiHigher)
     kQualityToiForced = 5,      // src: GUESS (confidence: high) (uses numToisTillAllowedPenetrationToiForced)
 };
-
-// The dispatcher keeps its qualities on 16-byte boundaries.
-struct alignas(16) QualityInfo : hkpCollisionQualityInfo {};
-static_assert(sizeof(QualityInfo) == 0x40, "QualityInfo layout");
 
 // Sets the qualities an object of one quality type has with the ten quality types; type 7 keeps what it has.
 __forceinline void SetQualityRow(int8_t* row, int8_t with0, int8_t with1, int8_t with2, int8_t with3, int8_t with4, int8_t with5, int8_t with6, int8_t with8, int8_t with9) {
@@ -57,12 +33,12 @@ __forceinline void SetQualityRow(int8_t* row, int8_t with0, int8_t with1, int8_t
 }  // namespace
 
 extern "C" __int64 sub_140b35320(hkpCollisionDispatcher* dispatcher /* src: GUESS (high) */, CollisionQualitySetup* setup /* src: GUESS (medium) */) {
-    QualityInfo* infos = (QualityInfo*)dispatcher->collisionQualityInfo;
+    hkpCollisionQualityInfo* infos = dispatcher->collisionQualityInfo;
 
     dispatcher->expectedMinPsiDeltaTime = setup->expectedMinPsiDeltaTime;
     dispatcher->expectedMaxLinearVelocity = setup->expectedMaxLinearVelocity;
 
-    QualityInfo& psi = infos[kQualityPsi];
+    hkpCollisionQualityInfo& psi = infos[kQualityPsi];
     const float gravityDistance = setup->gravityLength * 0.5f * setup->expectedMinPsiDeltaTime * setup->expectedMinPsiDeltaTime;
     psi.enableToiWeldRejection = setup->enableToiWeldRejection;
     psi.keepContact = setup->collisionTolerance;
@@ -97,7 +73,7 @@ extern "C" __int64 sub_140b35320(hkpCollisionDispatcher* dispatcher /* src: GUES
     infos[7].createContact = setup->collisionTolerance;
 
     if (setup->enableContinuous) {
-        QualityInfo& toi = infos[kQualitySimplifiedToi];
+        hkpCollisionQualityInfo& toi = infos[kQualitySimplifiedToi];
         toi.minSeparation = -0.5f;
         toi.minExtraSeparation = -0.5f / (setup->numToisTillAllowedPenetrationSimplifiedToi - 1.0f);
         toi.toiSeparation = -0.25f;
@@ -112,7 +88,7 @@ extern "C" __int64 sub_140b35320(hkpCollisionDispatcher* dispatcher /* src: GUES
         toi.useSimpleToiHandling = true;
     }
     if (setup->enableContinuous) {
-        QualityInfo& toi = infos[kQualityToi];
+        hkpCollisionQualityInfo& toi = infos[kQualityToi];
         toi.minSeparation = -0.5f;
         toi.minExtraSeparation = -0.5f / (setup->numToisTillAllowedPenetrationToi - 1.0f);
         toi.toiSeparation = -0.25f;
@@ -126,7 +102,7 @@ extern "C" __int64 sub_140b35320(hkpCollisionDispatcher* dispatcher /* src: GUES
         toi.useContinuousPhysics = 1;
     }
     if (setup->enableContinuous) {
-        QualityInfo& toi = infos[kQualityToiHigher];
+        hkpCollisionQualityInfo& toi = infos[kQualityToiHigher];
         toi.minSeparation = -0.5f;
         toi.minExtraSeparation = -0.5f / (setup->numToisTillAllowedPenetrationToiHigher - 1.0f);
         toi.toiSeparation = -0.25f;
@@ -141,7 +117,7 @@ extern "C" __int64 sub_140b35320(hkpCollisionDispatcher* dispatcher /* src: GUES
     }
     infos[kQualityToiForced].keepContact = setup->collisionTolerance;
     if (setup->enableContinuous) {
-        QualityInfo& toi = infos[kQualityToiForced];
+        hkpCollisionQualityInfo& toi = infos[kQualityToiForced];
         toi.minSeparation = -0.4f;
         toi.minExtraSeparation = -0.6f / (setup->numToisTillAllowedPenetrationToiForced - 1.0f);
         toi.toiSeparation = -0.2f;

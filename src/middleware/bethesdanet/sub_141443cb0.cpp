@@ -16,14 +16,12 @@ static_assert(offsetof(CatalogItemQuery, includesFulfillments) == 0xF0, "Catalog
 
 extern "C" Address* bnet_Url_ctor(Address* self, const char* path);  // 1413e5980: constructor
 extern "C" void bnet_Url_AppendParameter(Address* self, const char* name, const char* value);  // 1413e5fe0: adds a parameter
-extern "C" bnet::FixedString<32>* FixedString_FixedString_Format_9deb0(bnet::FixedString<32>* self, const char* format, ...);  // 14139deb0: a constructor that formats
+static_assert(sizeof(bnet::FixedString<32>) == 0x40, "bnet::FixedString<32>");
+extern "C" bnet::FixedString<32> FixedString_FixedString_Format_9deb0(const char* format, ...);  // 14139deb0: a constructor that formats
 extern "C" void sub_141336cd0(CatalogItemQuery* self);  // destructor
 
 static __forceinline void AddNumber(Address* address, const char* name, unsigned long long number) {
-    bnet::FixedString<32> text;
-    bnet_Url_AppendParameter(address, name, FixedString_FixedString_Format_9deb0(&text, "%llu", number)->Get());
-    if (text.first)
-        bnet::Free(text.first);
+    bnet_Url_AppendParameter(address, name, FixedString_FixedString_Format_9deb0("%llu", number).Get());
 }
 
 extern "C" Address* sub_141443cb0(void* /*self*/, Address* result, CatalogItemQuery* query) {

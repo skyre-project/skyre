@@ -14,7 +14,8 @@ extern "C" bool bnet_Json_ReadArray_4cdf0(const JsonReadContext* context, const 
                                           bool nullable);  // reads an array of items
 
 extern "C" void sub_141453f00(const void* json, Bundle* bundle, long long* error, const void* request, unsigned int option) {
-    JsonReadContext context = BeginJson("ConvertBundle", json, error, request);
+    const JsonReadContext context = {"ConvertBundle", json, error, request};
+    *error = 0;
     CatalogItem_ParseFromJson(json, bundle, error, request, option);
     if (*error == 0)
         bnet_Json_ReadArray_4cdf0(&context, "bundle_items", ConvertBundleItem, bundle->items, false, false);

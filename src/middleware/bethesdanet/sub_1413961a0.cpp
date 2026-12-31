@@ -30,7 +30,7 @@ constexpr long long kStreamEnded = 0x2000000000013;
 constexpr long long kTerminated = 0x7000000000001;
 constexpr unsigned short kNoMessageId = 0xFFFF;
 extern "C" const char* DAT_141b134a0;  // "Internal"
-extern "C" void FixedString_FixedString_Move_86720(Text* self, Text* other);  // 141386720: move constructor
+extern "C" Text FixedString_FixedString_Move_86720(Text* other);  // 141386720: move constructor
 extern "C" Connection* bnet_Session_GetNotifications(Session* session);  // 141308a40
 extern "C" void std_shared_ptr_ctor_8f980(msvc::SharedPointer* self, void* object);  // 14138f980: constructor
 extern "C" void std_atomic_store(msvc::SharedPointer* self, msvc::SharedPointer* other);  // 14138ff90: std::atomic_store; releases the old object
@@ -52,8 +52,6 @@ static __forceinline void OnClosed(Connection* connection, long long error, cons
 
 extern "C" void sub_1413961a0(const Callable* self, CloseParams* params) {
     long long error = params->error;
-    Text message;
-    FixedString_FixedString_Move_86720(&message, &params->message);
+    Text message = FixedString_FixedString_Move_86720(&params->message);
     OnClosed(bnet_Session_GetNotifications(self->session), error, &message);
-    bnet::FreeText(&message);
 }

@@ -111,7 +111,6 @@ __forceinline void Send(SendOperation* self, unsigned long size) {
     callback.callable.deleter = DestroyObject_86bb0;
     callback.params.operationId = ~0ull;
     callback.params.error = 0;
-    bnet::SetEmpty(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
     callback.vtbl = vtbl_141b1ca78;
@@ -120,7 +119,6 @@ __forceinline void Send(SendOperation* self, unsigned long size) {
     bnet::AsyncOperationProxy sent;
     bnet_MoveListNode_Locked(&self->sending, bnet_SocketOperation_StartSend_7c000(self->socket, &sent, &data, &unk, &callback));
     std_shared_ptr_dtor_84e80(&sent.link);
-    ((bnet::Vector<char>*)&callback.params.message)->FreeBlock();
     if (callback.callable.deleter)
         callback.callable.deleter(callback.callable.object);
 }

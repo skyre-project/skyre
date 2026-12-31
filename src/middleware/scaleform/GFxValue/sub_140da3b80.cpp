@@ -64,7 +64,7 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->refCount)-- == 1)
+    if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -77,7 +77,7 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->refCount)-- == 1)
+    if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -90,7 +90,7 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->refCount)-- == 1)
+    if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -103,7 +103,7 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->refCount)-- == 1)
+    if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -116,7 +116,7 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->refCount)-- == 1)
+    if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 
@@ -129,7 +129,7 @@ extern "C" void sub_140da3b80(Struct_140da3b80_a1* objectRef /* src: GUESS (medi
     ++strObj->refCount;
     (*(void (**)(char*, char**, unsigned long long**, GASValue*, unsigned char*))(*(uintptr_t*)target + 0x50))(
         target, contextRef, (unsigned long long**)&strObj, &val, &propFlags);
-    if ((strObj->refCount)-- == 1)
+    if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(strObj));
     GASValue_dtor(reinterpret_cast<char*>(&val));
 }

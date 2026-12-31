@@ -46,7 +46,6 @@ __forceinline void WriteAsText(void* writer, unsigned long long value) {
     {
         Number number;
         FixedString_assign_Move_28600(&text, JsonText_FromUInt64(&number, value));
-        ((bnet::Vector<char>*)&number)->FreeBlock();
     }
     FixedString_Append_8b8d0(writer, text.Get());
 }
@@ -86,8 +85,6 @@ extern "C" bnet::Request* sub_1413a1620(bnet::Request* self /* src: GUESS (high)
         JsonWriter_WriteKey(writer, "lto_viewer_time");
         Number number;
         FixedString_Append_8b8d0(writer, JsonText_FromInt64(&number, ltoViewerTime)->Get());
-        if (number.first)
-            bnet::Free(number.first);
     }
     JsonWriter_EndObject(writer);
     return self;

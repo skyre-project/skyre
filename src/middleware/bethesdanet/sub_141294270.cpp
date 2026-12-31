@@ -18,7 +18,7 @@ extern "C" ContentText* sub_141294270(ContentText* self, const ContentText* othe
     bnet_FixedString_64_ctor(&self->unk000, &other->unk000);
     bnet_FixedString_assign_93ef0(&self->unk060, &other->unk060);
     bnet::ClearString(&self->unk0a8);
-    FixedString_2047_Append(&self->unk0a8, other->unk0a8.Get(), other->unk0a8.length);
+    FixedString_2047_Append(&self->unk0a8, other->unk0a8.Get(), other->unk0a8.Length());
     self->unk8c8 = other->unk8c8;
     self->unk8d0 = other->unk8d0;
     return self;

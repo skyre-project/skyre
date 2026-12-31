@@ -285,7 +285,7 @@ __forceinline u64 LookupName(char* a1, PO* main) {
     }
     ++*(u32*)&((Struct_LookupName_LookupName*)t)->unk10;
     ++*(u32*)&((Struct_LookupName_LookupName*)t)->unk10;
-    if ((*(u32*)&((Struct_LookupName_LookupName*)t)->unk10)-- == 1) {
+    if (--*(u32*)&((Struct_LookupName_LookupName*)t)->unk10 == 0) {
         // temp reference released (nodes reaching zero here are freed)
     }
     return t;
@@ -356,7 +356,7 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                 GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, Sprite::ReplaceDisplayObject(): unknown cid = %d\n",
                                                  *(const char**)((Struct_140d5e240_v38*)characterHandle)->targetPathNode, characterId);
             }
-            if ((((Struct_140d5e240_v104*)nameNode)->refCount)-- == 1)
+            if (--((Struct_140d5e240_v104*)nameNode)->refCount == 0)
                 GASStringNode_ReleaseNode((void*)nameNode);
             HeapFree((void*)main.s0);
             break;
@@ -365,7 +365,7 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
             BuildInfo((char*)unk50, &main);
             u64 placedName = LookupName((char*)self, &main);
             GFxSprite_AddDisplayObject(self, &main, &placedName, main.f60, 0, unk50->createFrame, ((u8)unk50->elementFlags & 2) | 4, 0, 0);
-            if ((((Struct_140d5e240_v106*)placedName)->refCount)-- == 1)
+            if (--((Struct_140d5e240_v106*)placedName)->refCount == 0)
                 GASStringNode_ReleaseNode((void*)placedName);
             HeapFree((void*)main.s0);
             break;

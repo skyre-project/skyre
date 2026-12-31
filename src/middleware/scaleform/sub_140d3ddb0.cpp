@@ -3,7 +3,6 @@
 #include "types/GFxMovieRoot.h"
 #include "types/GFxLoadQueueEntry.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d3db60.h"
 #include "types/GFxLoadQueueEntryMT_LoadMovie.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -63,7 +62,7 @@ extern "C" RefObj* GFxCharacterHandle_ResolveCharacter(void* self, void* poot); 
 extern "C" void* GFxMoviePreloadTask_ctor(void* moviePreloadTask, void* src, void* url, bool stripped, bool quietOpen);  // 140d3e620
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GFxLoadQueueEntryMT_LoadMovie* sub_140d3ddb0(GFxLoadQueueEntryMT_LoadMovie* loadEntry /* src: GUESS (medium) */, Struct_140d3db60* queueRecord /* src: GUESS (medium) */, GFxMovieRoot* poot /* src: GUESS (medium) */) {
+extern "C" GFxLoadQueueEntryMT_LoadMovie* sub_140d3ddb0(GFxLoadQueueEntryMT_LoadMovie* loadEntry /* src: GUESS (medium) */, GFxLoadQueueEntry* queueRecord /* src: GUESS (medium) */, GFxMovieRoot* poot /* src: GUESS (medium) */) {
     *(void**)&loadEntry->pQueueEntry = queueRecord;
     loadEntry->pNext = nullptr;
     *(void**)loadEntry = vtbl_141a2ad40;
@@ -140,7 +139,7 @@ after_flag:
             loadEntry->pMovieRoot,
             &loadEntry->pQueueEntry->URL,
             flag,
-            *(bool*)&queueRecord->isQuietOpen);
+            *(bool*)&queueRecord->QueitOpen);
     }
 
     RefObj* old = (RefObj*)loadEntry->pPreloadTask;

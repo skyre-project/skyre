@@ -4,7 +4,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/hkMemoryRouter.h"
-#include "types/Struct_14106df60.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/bhkRagdollController.h"
 #include <windows.h>
 #include "types/NiAVObject.h"
@@ -13,6 +13,9 @@
 #include "types/Struct_140bf0bb0.h"
 #include "types/hkaSkeleton.h"
 #include "types/hkaSkeletonMapper.h"
+#include "types/hkaBone.h"
+#include "types/ahkpWorld.h"
+#include "types/hkaSkeletonMapperData__SimpleMapping.h"
 #include "types/bhkCollisionObject.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_140bf2450.h"
@@ -22,7 +25,6 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
-#include "types/Struct_1410792c0.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/BSFadeNode.h"
@@ -30,10 +32,7 @@
 #include "bhk_ragdoll_nodes.h"
 #include "types/bhkPoseArray.h"
 #include "types/hkpConstraintInstance.h"
-#include "types/Struct_14106d290.h"
-#include "types/Struct_14106cfb0.h"
-#include "types/Struct_141079490.h"
-#include "types/Struct_141075be0.h"
+#include "types/hkpRigidBody.h"
 #include "types/HavokError.h"
 
 namespace {
@@ -55,57 +54,6 @@ static_assert(sizeof(Struct_141076280_cur2) == 0x208, "Struct_141076280_cur2 lay
 }
 
 namespace {
-// Struct_141072ae0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141072ae0_unk40 {
-    unsigned char _pad_0[0x30];
-    int boneCount;                          // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141072ae0_unk40) == 0x34, "Struct_141072ae0_unk40 layout");
-}
-
-
-namespace {
-// Struct_141073930_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141073930_src {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char transform[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141073930_src) == 0x50, "Struct_141073930_src layout");
-}
-
-namespace {
-// Struct_141074bc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141074bc0_this {
-    unsigned char _pad_0[0x324];
-    int lastRootPositionY;                         // 324  src: GUESS (low)
-    unsigned char _pad_328[0x4D];
-    unsigned char isConstraintsDirty;               // 375  src: GUESS (low)
-    unsigned char _pad_376[0x2];
-};
-static_assert(sizeof(Struct_141074bc0_this) == 0x378, "Struct_141074bc0_this layout");
-}
-
-namespace { struct Struct_141076180_target; }
-namespace {
-// Struct_141076180_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141076180_unk00 {
-    unsigned char _pad_0[0x10];
-    Struct_141076180_target* unk10;                        // 10
-};
-static_assert(sizeof(Struct_141076180_unk00) == 0x18, "Struct_141076180_unk00 layout");
-}
-
-namespace {
-// Struct_141076280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141076280_this {
-    unsigned char _pad_0[0x371];
-    unsigned char isInitialized;               // 371  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141076280_this) == 0x372, "Struct_141076280_this layout");
-}
-
-namespace {
 // Struct_141076280_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141076280_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
@@ -114,47 +62,12 @@ struct Struct_141076280_DAT_1420bce08 {
 static_assert(sizeof(Struct_141076280_DAT_1420bce08) == 0x28, "Struct_141076280_DAT_1420bce08 layout");
 }
 
-
-namespace {
-// Struct_141074bc0_nodeTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141074bc0_nodeTable {
-    Struct_141076180_unk00* unk00;                        // 00
-};
-static_assert(sizeof(Struct_141074bc0_nodeTable) == 0x8, "Struct_141074bc0_nodeTable layout");
-}
-
 namespace { struct Struct_141076280_rtti; }
-
-// Opaque_141072ae0_entity: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141072ae0_entity;
 
 // Opaque_141076280_dummyOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141076280_dummyOut;
 
-// Opaque_141076280_m20: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141076280_m20;
-
-namespace {
-// Struct_141074bc0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141074bc0_node {
-    unsigned char _pad_0[0x4A];
-    unsigned char motionFlag;                // 4A  src: GUESS (low)
-    unsigned char _pad_4B[0x5];
-};
-static_assert(sizeof(Struct_141074bc0_node) == 0x50, "Struct_141074bc0_node layout");
-}
-
-namespace {
-// Struct_141076180_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141076180_target {
-    unsigned char _pad_0[0x430];
-    void* handler;                       // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141076180_target) == 0x438, "Struct_141076180_target layout");
-}
-
 // hkaSkeletonMapper in sub_141076280: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
 
 namespace {
 // Struct_141076280_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -165,78 +78,32 @@ struct Struct_141076280_rtti {
 static_assert(sizeof(Struct_141076280_rtti) == 0x10, "Struct_141076280_rtti layout");
 }
 
-namespace {
-// Struct_141076280_sdCheck_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141076280_sdCheck::unk18; class not known)
-struct Struct_141076280_sdCheck_unk18 {
-    unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-};
-static_assert(sizeof(Struct_141076280_sdCheck_unk18) == 0x30, "Struct_141076280_sdCheck_unk18 layout");
-}
-
-namespace {
-// Struct_141076280_sdCheck: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141076280_sdCheck {
-    unsigned char _pad_0[0x18];
-    Struct_141076280_sdCheck_unk18* skeleton; // 18  src: GUESS (low)
-    void* boneMapper;                        // 20  src: GUESS (low)
-    void* reverseMapper;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141076280_sdCheck) == 0x30, "Struct_141076280_sdCheck layout");
-}
-
-namespace {
-// Struct_1410778d0_constraint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410778d0_constraint {
-    unsigned char _pad_0[0x18];
-    void* constraintData;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410778d0_constraint) == 0x20, "Struct_1410778d0_constraint layout");
-}
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
-extern "C" void bhkWorld_LockForWrite(char* lockObj /* src: GUESS (low) */);  // 14104fce0
-extern "C" void bhkWorld_UnlockForWrite(char* lockObj /* src: GUESS (low) */);  // 14104fd00
+extern "C" void bhkWorld_LockForWrite(void* lockObj /* src: GUESS (low) */);  // 14104fce0
+extern "C" void bhkWorld_UnlockForWrite(void* lockObj /* src: GUESS (low) */);  // 14104fd00
 extern "C" void hkpRigidBody_enableDeactivation(char* a /* src: GUESS (low) */, int b /* src: GUESS (low) */);  // 140b4d2f0
 extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int extraFlag, int a4);  // 140b4d3f0
 namespace {
-struct ScopeGuard {
-    char* obj; // src: GUESS (medium)
-    ScopeGuard(char* o /* src: GUESS (medium) */) : obj(o) {
-        if (obj) {
-            char* lock = *(char**)(obj + 0x430); // src: GUESS (low)
-            if (lock) bhkWorld_LockForWrite(lock);
-        }
-    }
-    ~ScopeGuard() {
-        if (obj) {
-            char* lock = *(char**)(obj + 0x430); // src: GUESS (low)
-            if (lock) bhkWorld_UnlockForWrite(lock);
-        }
-    }
+enum ConstraintType {  // hkpConstraintData::ConstraintType  names src: HAVOK_SDK (hkpConstraintData.h)
+    kLimitedHinge = 2,
+    kRagdoll = 7,
+    kMalleable = 13,
 };
+__forceinline int GetConstraintType(char* data) { return (*(int (**)(char*))(*(char**)data + 0x58))(data); }
+
+// The body that a bone of the skeleton belongs to, or null.
+__forceinline hkpRigidBody* GetBodyOfBone(const hkaRagdollInstance* ragdoll, int bone) {
+    const int index = ragdoll->boneToRigidBodyMap.items[bone];
+    return index < 0 ? nullptr : ragdoll->rigidBodies.items[index];
+}
+// The constraint that ties it to the body above, or null.
+__forceinline hkpConstraintInstance* GetConstraintOfBone(const hkaRagdollInstance* ragdoll, int bone) {
+    const int index = ragdoll->boneToRigidBodyMap.items[bone] - 1;
+    return index < 0 ? nullptr : ragdoll->constraints.items[index];
+}
 }
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" __m128* NI2HK(__m128* out, const char* input);  // 14107b950
-namespace {
-// Struct_141074bc0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141074bc0_src {
-    unsigned char _pad_0[0xA0];
-    int lastRootPositionX;                          // A0  src: GUESS (medium)
-    int lastRootPositionY;                          // A4  src: GUESS (low)
-    int lastRootPositionZ;                          // A8  src: GUESS (medium)
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_141074bc0_src) == 0xB0, "Struct_141074bc0_src layout");
-}
-namespace {
-// Struct_141076280_sd3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141076280_sd3 {
-    unsigned char _pad_0[0x20];
-    void* warnMapper;                        // 20  src: GUESS (low)
-    void* reverseMapper;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141076280_sd3) == 0x30, "Struct_141076280_sd3 layout");
-}
 namespace {
 // Struct_141076280_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141076280_entry {
@@ -374,7 +241,7 @@ extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_7a030(NiObject* self
 extern "C" unsigned char CheckMapperForWarnings(void* a1, void* a2);  // 14107b650
 extern "C" unsigned int hkaRagdollUtils_reorderForRagdoll(void* a1, void* a2);  // 1410c5b00
 extern "C" void* hkaRagdollUtils_constructSkeletonForRagdoll(void* rigidBodies, void* constraints);  // 1410c62d0
-extern "C" Struct_14106df60* hkaRagdollUtils_createRagdollInstanceFromSkeleton(hkaSkeleton* self, void* rigidBodies, void* constraints);  // 1410c68d0
+extern "C" hkaRagdollInstance* hkaRagdollUtils_createRagdollInstanceFromSkeleton(hkaSkeleton* self, void* rigidBodies, void* constraints);  // 1410c68d0
 extern "C" void hkaSkeletonMapperUtils_createMapping(void* wanted, void* aToB, void* bToA);  // 1410cacf0
 extern "C" unsigned long long hkpMalleableConstraintData_getWrappedConstraintData(char* a);  // 140b79bc0
 extern "C" void hkpLimitedHingeConstraintData_setMotorEnabled(char* a, char* b, char* c);  // 140b64c60
@@ -412,14 +279,6 @@ struct Local {
 };
 }
 namespace {
-// Struct_14106fcc0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106fcc0_unk20 {
-    unsigned char _pad_0[0x20];
-    unsigned char simpleMappings[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14106fcc0_unk20) == 0x28, "Struct_14106fcc0_unk20 layout");
-}
-namespace {
 // Struct_14106fcc0_pName1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106fcc0_pName1 {
     void* name;                        // 00  src: GUESS (medium)
@@ -443,52 +302,6 @@ struct Struct_14106fcc0_extra {
     float radius;                        // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106fcc0_extra) == 0x8, "Struct_14106fcc0_extra layout");
-}
-namespace {
-// Struct_14106fcc0_sub20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14106fcc0_sub20 {
-    unsigned char _pad_0[0x28];
-    int mappingCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14106fcc0_sub20) == 0x30, "Struct_14106fcc0_sub20 layout");
-}
-namespace {
-// Struct_14106fcc0_u358_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14106fcc0_u358::unk20; class not known)
-struct Struct_14106fcc0_u358_unk20 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14106fcc0_u358_unk20) == 0x30, "Struct_14106fcc0_u358_unk20 layout");
-}
-namespace {
-// Struct_14106fcc0_u358: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14106fcc0_u358 {
-    unsigned char _pad_0[0x18];
-    void* skel;                        // 18  src: GUESS (low)
-    Struct_14106fcc0_u358_unk20* boneMapper; // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14106fcc0_u358) == 0x28, "Struct_14106fcc0_u358 layout");
-}
-namespace {
-// Struct_14106fcc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of bhkRagdollController at the same offsets
-struct Struct_14106fcc0_self {
-    unsigned char _pad_0[0x68];
-    void* rootNode;                        // 68
-    unsigned char _pad_70[0x260];
-    unsigned char footIkLegs[0x18];         // 2D0  src: GUESS (medium)
-    float unk2E8;                       // 2E8
-    unsigned char _pad_2EC[0x6C];
-    Struct_14106fcc0_u358* shareData;                       // 358
-    unsigned char _pad_360[0x11];
-    unsigned char isInitialized;               // 371  src: GUESS (medium)
-    unsigned char _pad_372[0xE];
-    bool hasFootIk;                        // 380  src: GUESS (medium)
-    unsigned char _pad_381[0x7];
-};
-static_assert(sizeof(Struct_14106fcc0_self) == 0x388, "Struct_14106fcc0_self layout");
 }
 namespace {
 struct RefObj;
@@ -611,7 +424,6 @@ struct ConstraintData {  // hkpConstraintData  src: SHAPE
     float maxAngle;                // EC  src: GUESS (medium)
 };
 static_assert(sizeof(ConstraintData) == 0xF0, "constraint data prefix layout");
-constexpr int kLimitedHinge = 2;   // hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE  src: HAVOK_SDK
 
 struct Constraint {  // bhkConstraint  src: SHAPE
     SLOTS8(0) SLOTS8(1) SLOTS8(2) SLOTS8(3) SLOTS8(4)
@@ -702,54 +514,6 @@ struct Struct_1410723d0_item {
 static_assert(sizeof(Struct_1410723d0_item) == 0xD8, "Struct_1410723d0_item layout");
 }
 namespace {
-// Struct_1410723d0_skel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410723d0_skel {
-    unsigned char _pad_0[0x18];
-    void* parentIndices;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x10];
-    int boneCount;                          // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1410723d0_skel) == 0x38, "Struct_1410723d0_skel layout");
-}
-namespace {
-// Struct_1410723d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410723d0_list {
-    unsigned char _pad_0[0x20];
-    void* constraints;                        // 20  src: GUESS (medium)
-    int count;                          // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1410723d0_list) == 0x30, "Struct_1410723d0_list layout");
-}
-namespace {
-// Struct_1410723d0_self_unk358: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1410723d0_self::unk358; class not known)
-struct Struct_1410723d0_self_unk358 {
-    unsigned char _pad_0[0x10];
-    Struct_1410723d0_skel* unk10;                        // 10
-};
-static_assert(sizeof(Struct_1410723d0_self_unk358) == 0x18, "Struct_1410723d0_self_unk358 layout");
-}
-namespace {
-// Struct_1410723d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410723d0_self {
-    unsigned char _pad_0[0x50];
-    Struct_1410723d0_list* list;                        // 50  src: GUESS (low)
-    unsigned char _pad_58[0x298];
-    void* poseMatch;                       // 2F0  src: GUESS (low)
-    unsigned char poseName[0x8];          // 2F8  src: GUESS (low)
-    void* anim;                       // 300  src: GUESS (low)
-    unsigned char _pad_308[0x50];
-    Struct_1410723d0_self_unk358* shareData; // 358  src: GUESS (medium)
-    unsigned char _pad_360[0x11];
-    char isInitialized;                        // 371  src: GUESS (medium)
-    unsigned char _pad_372[0x7];
-    char isBoneMatched;                        // 379  src: GUESS (low)
-    unsigned char _pad_37A[0x6];
-};
-static_assert(sizeof(Struct_1410723d0_self) == 0x380, "Struct_1410723d0_self layout");
-}
-namespace {
 struct Lifo_1410723d0 {
     void* v0;
     void* v1;
@@ -837,72 +601,8 @@ struct LifoBuf {
 };
 }
 // sub_141072b50: scan this->+0x50 list; per entry probe vtbl+0x58 and validate; returns bool.
-namespace {
-// Struct_141072b50_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141072b50_list {
-    unsigned char _pad_0[0x20];
-    void* constraints;                        // 20  src: GUESS (medium)
-    int constraintCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_141072b50_list) == 0x30, "Struct_141072b50_list layout");
-}
-namespace {
-// Struct_1410747e0_link2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410747e0_link2 {
-    unsigned char _pad_0[0x28];
-    void* mapper;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410747e0_link2) == 0x30, "Struct_1410747e0_link2 layout");
-}
-// Opaque_141074b40_subObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141074b40_subObj;
-namespace {
-// Struct_141074b40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141074b40_obj {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-};
-static_assert(sizeof(Struct_141074b40_obj) == 0x18, "Struct_141074b40_obj layout");
-}
 extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* ctx, void* obj);  // 140b87570
 extern "C" void hkpResponseModifier_disableConstraint(hkpConstraintInstance* ctx, void* obj);  // 140b87470
-namespace {
-// Struct_14106d290_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106d290_node_2 {
-    unsigned char _pad_0[0x230];
-    float linearVelocity;                       // 230  src: GUESS (medium)
-    unsigned char _pad_234[0xC];
-    float angularVelocity;                       // 240  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14106d290_node_2) == 0x244, "Struct_14106d290_node_2 layout");
-}
-namespace {
-// Struct_14106d290_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106d290_unk40 {
-    unsigned char _pad_0[0x30];
-    int boneCount;                          // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14106d290_unk40) == 0x34, "Struct_14106d290_unk40 layout");
-}
-namespace {
-// Struct_14106d290_d: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106d290_d {
-    unsigned char _pad_0[0x10];
-    char* rigidBodies;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    char* bodyIndices;                        // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14106d290_d) == 0x38, "Struct_14106d290_d layout");
-}
-namespace {
-// Struct_14106d290_firstElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14106d290_firstElem {
-    unsigned char _pad_0[0x10];
-    void* world;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14106d290_firstElem) == 0x18, "Struct_14106d290_firstElem layout");
-}
 struct Lifo_14106d290 {
     char pad00[0x10];
     int slabSize;
@@ -916,7 +616,7 @@ extern "C" float DAT_1420d1f20;
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" bool IsDynamicMotionType(void* a);  // 14105a590
-extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(char* self);  // 141073500
+extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(hkpRigidBody* body);  // 141073500
 extern "C" void bhkRagdollController_SetKeyframedWithoutCollisions(char* self);  // 1410735a0
 extern "C" void bhkRagdollController_UpdateConstraintsWorld(char* self, char enable);  // 141076180
 // 141076180
@@ -947,39 +647,6 @@ struct LockGuard {
     }
 };
 
-struct BoneMap {
-    char pad00[0x40];
-    uint16_t* data;
-    char pad48[0x08];
-    uint32_t size;
-};
-
-}
-namespace {
-// Struct_141075be0_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141075be0_unk50 {
-    unsigned char _pad_0[0x10];
-    void* rigidBodies;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x28];
-    char* skeleton;                        // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141075be0_unk50) == 0x48, "Struct_141075be0_unk50 layout");
-}
-namespace {
-// Struct_141075be0_unk358: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141075be0_unk358 {
-    unsigned char _pad_0[0x20];
-    void* skeletonMapper;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141075be0_unk358) == 0x28, "Struct_141075be0_unk358 layout");
-}
-namespace {
-// Struct_141075be0_v40_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141075be0_v40_2 {
-    unsigned char _pad_0[0x230];
-    float linearVelocity;                       // 230  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141075be0_v40_2) == 0x234, "Struct_141075be0_v40_2 layout");
 }
 namespace {
 // Struct_141075be0_v29: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -990,57 +657,11 @@ struct Struct_141075be0_v29 {
 static_assert(sizeof(Struct_141075be0_v29) == 0xD0, "Struct_141075be0_v29 layout");
 }
 namespace {
-// Struct_141075be0_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141075be0_v40 {
-    unsigned char _pad_0[0x21A];
-    unsigned char qualityType;               // 21A  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141075be0_v40) == 0x21B, "Struct_141075be0_v40 layout");
-}
-namespace {
 // Struct_141075be0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141075be0_v14 {
     void* bones;                        // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141075be0_v14) == 0x8, "Struct_141075be0_v14 layout");
-}
-namespace {
-// Struct_141075be0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141075be0_v18 {
-    unsigned char _pad_0[0x10];
-    void* world;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141075be0_v18) == 0x18, "Struct_141075be0_v18 layout");
-}
-namespace {
-// Struct_141075be0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141075be0_v28 {
-    unsigned char _pad_0[0x18];
-    void* wrappedData;                        // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141075be0_v28) == 0x20, "Struct_141075be0_v28 layout");
-}
-namespace {
-// Struct_141075be0_v24_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141075be0_v24::unk40; class not known)
-struct Struct_141075be0_v24_unk40 {
-    unsigned char _pad_0[0x30];
-    int unk30;                          // 30
-};
-static_assert(sizeof(Struct_141075be0_v24_unk40) == 0x34, "Struct_141075be0_v24_unk40 layout");
-}
-namespace {
-// Struct_141075be0_v24: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141075be0_v24 {
-    unsigned char _pad_0[0x10];
-    void* rigidBodies;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* constraints;                        // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    void* boneBodyMap;                        // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x8];
-    Struct_141075be0_v24_unk40* skeleton;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141075be0_v24) == 0x48, "Struct_141075be0_v24 layout");
 }
 namespace {
 struct Lifo_141075be0 {
@@ -1066,7 +687,7 @@ extern "C" void sub_140bf1210(char* a);
 extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, long long parentIndices, long long poseWorld, long long poseLocalOut);  // 140bf1410
 extern "C" void hkaRagdollInstance_setPoseModelSpace(void* ragdoll, char* pose, void* parent);  // 140bf4310
 extern "C" void bhkRagdollController_SetMotorTargets(void* self, char* pose);  // 141077590
-extern "C" void bhkRagdollController_ResetConstraintMotors(char* self);  // 1410778d0
+extern "C" void bhkRagdollController_ResetConstraintMotors(hkaRagdollInstance* ragdoll);  // 1410778d0
 // 1410778d0
 namespace {
 struct LifoBuf48 {
@@ -1156,153 +777,72 @@ struct LockGuard_141075be0 {
 // sub_141072ae0  name: bhkRagdollController::ActivateBodies  // src: GUESS (confidence: medium) (loops over a body index table and calls hkpEntity::Activate on each)
 void bhkRagdollController::ActivateBodies() {
     SKD_FN(141072ae0);
-    Struct_14106df60* ragdoll = this->ragdollInstance;  // src: GUESS (low)
-    int boneCount;  // src: GUESS (medium)
-    if (ragdoll)
-        boneCount = ((Struct_141072ae0_unk40*)ragdoll->unk40)->boneCount;
-    else
-        boneCount = 0;
-    s64 count = boneCount;  // src: GUESS (medium)
-    if (boneCount > 0) {
-        s64 i = 0;  // src: GUESS (high)
-        do {
-            // activate each body listed in the ragdoll's index table
-            Struct_14106df60* data = this->ragdollInstance;  // src: GUESS (low)
-            long long boneIndex = ((int*)data->boneToBodyMap)[i];  // src: GUESS (medium)
-            Opaque_141072ae0_entity* entity;  // src: GUESS (medium)
-            if ((int)boneIndex >= 0)
-                entity = (Opaque_141072ae0_entity*)((char**)data->rigidBodies)[boneIndex];
-            else
-                entity = 0;
-            hkpEntity_Activate((char*)entity);
-            ++i;
-        } while (i < count);
-    }
-}
-
-// sub_141073500  name: bhkRagdollController::SetDynamicWithoutCollisions  // src: GUESS (confidence: medium) (the counterpart of 1410735a0)
-// sub_141073500: lock-guarded state update on a1 (guard acquire/release around the body).
-void bhkRagdollController::SetDynamicWithoutCollisions() {
-    SKD_FN(141073500);
-    char* stateObj = *(char**)&this->unk10; // src: GUESS (low)
-    ScopeGuard stateGuard(stateObj); // src: GUESS (medium)
-    if (this->unk160 == 4 || this->unk4A != 4) {
-        hkpRigidBody_setMotionType((char*)this, 1, 1, 0);
-        this->unk4A = 4;
-        hkpRigidBody_enableDeactivation((char*)this, 0);
-    }
-}
-
-// sub_141073930  name: bhkRagdollController::bhkRagdollController  // src: GUESS (confidence: medium) (returns self after copy-initializing sub-objects at +0x30 and +0x48 from src; looks like a copy cons)
-bhkRagdollController* bhkRagdollController::Construct_141073930(void* src /* src: GUESS (medium) */, unsigned short value /* src: GUESS (low) */) {
-    SKD_FN(141073930);
-    try {
-        BSFixedString_ctor_b1040(&this->unk30, (void* const*)((Struct_141073930_src*)src)->unk10);
-        // 16-bit field at +0x38 of the object
-        this->unk38 = value;
-        NI2HK((__m128*)this, (char*)((Struct_141073930_src*)src)->transform);
-    } catch (...) {
-        throw;
-    }
-    return this;
+    const int boneCount = this->ragdollInstance ? this->ragdollInstance->skeleton->bones.size : 0;  // src: GUESS (high)
+    for (int bone = 0; bone < boneCount; ++bone)
+        hkpEntity_Activate((char*)GetBodyOfBone(this->ragdollInstance, bone));
 }
 
 // sub_141074bc0  name: bhkRagdollController::SetFullyDynamic  // src: LE_MAP (?SetFullyDynamic@bhkRagdollController@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 7.5)
 // sub_141074bc0: sets mode byte/flags on object, updates slot nodes via sub_140b4d3f0, tail-calls sub_141076180
-void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (medium) */) {
+void bhkRagdollController::SetFullyDynamic(bool mode /* src: GUESS (medium) */) {
     SKD_FN(141074bc0);
-    *(unsigned char*)&this->isFullyDynamic = mode;  // ragdoll mode flag
-    this->unk10 = 2 * (mode ^ 1);
-    int motionMode = 4;  // src: GUESS (medium) (1 when mode set, else 4)
-    NiAVObject* obj = (NiAVObject*)*(void**)&this->rootNode;  // src: GUESS (medium) (passed to SetMotionType)
-    if (mode)
-        motionMode = 1;
-    bhkWorld::SetMotion(obj, motionMode, 1, 1, 1);
-    Struct_14106df60* ragdollData = this->ragdollInstance;  // src: GUESS (medium) (node/slot table owner)
-    int i = 0;  // src: GUESS (high) (loop counter)
-    if (((Struct_141072ae0_unk40*)ragdollData->unk40)->boneCount > 0) {
-        s64 offset = 0;  // src: GUESS (high) (byte offset into index array)
-        do {
-            long long index = *(int*)((char*)ragdollData->boneToBodyMap + offset);  // src: GUESS (medium) (node index)
-            if ((int)index >= 0) {
-                char* nodeTable = (char*)ragdollData->rigidBodies;  // src: GUESS (medium)
-                Struct_141074bc0_node* node = (Struct_141074bc0_node*)*(char**)(nodeTable + 8 * index);  // src: GUESS (medium)
-                if (node) {
-                    hkpRigidBody_setMotionType((char*)node, motionMode, 1, 0);
-                    unsigned char motionFlag = 1;  // src: GUESS (medium) (4 when ragdoll flag set)
-                    if (*(unsigned char*)&this->isFullyDynamic)
-                        motionFlag = 4;
-                    node->motionFlag = motionFlag;
-                    ragdollData = this->ragdollInstance;
-                }
-            }
-            ++i;
-            offset += 4;
-        } while (i < ((Struct_141072ae0_unk40*)ragdollData->unk40)->boneCount);
+    this->isFullyDynamic = mode;
+    this->driveMode = 2 * (mode ^ 1);
+    const int motionType = mode ? 1 : 4;  // src: GUESS (medium) (dynamic or keyframed)
+    bhkWorld::SetMotion(this->rootNode, motionType, 1, 1, 1);
+    for (int bone = 0; bone < this->ragdollInstance->skeleton->bones.size; ++bone) {
+        hkpRigidBody* body = GetBodyOfBone(this->ragdollInstance, bone);  // src: GUESS (high)
+        if (body) {
+            hkpRigidBody_setMotionType((char*)body, motionType, 1, 0);
+            body->collidable.broadPhaseHandle.objectQualityType = this->isFullyDynamic ? 4 : 1;
+        }
     }
-    if (*(unsigned char*)&this->isFullyDynamic) {
-        Struct_141074bc0_src* src = (Struct_141074bc0_src*)*(char**)&this->rootNode;  // src: GUESS (medium) (source transform for copied values)
-        *(int*)&this->lastRootPositionX = src->lastRootPositionX;
-        ((Struct_141074bc0_this*)this)->lastRootPositionY = src->lastRootPositionY;
-        this->lastRootPositionZ = src->lastRootPositionZ;
-        this->UpdateConstraintsWorld(*(unsigned char*)&this->isFullyDynamic);
-        return;
+    if (this->isFullyDynamic) {
+        const NiAVObject* node = this->rootNode;  // src: GUESS (high)
+        this->lastRootPosition.x = node->world.translate.x;
+        this->lastRootPosition.y = node->world.translate.y;
+        this->lastRootPosition.z = node->world.translate.z;
+        this->UpdateConstraintsWorld(this->isFullyDynamic);
     } else {
-        ((Struct_141074bc0_this*)this)->isConstraintsDirty = 1;
+        this->isControllerResetPending = true;
         this->UpdateConstraintsWorld(0);
-        return;
     }
 }
 
 // sub_141076180  name: bhkRagdollController::UpdateConstraintsWorld  // src: LE_MAP (?UpdateConstraintsWorld@bhkRagdollController@@IAEX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 5.2)
 // sub_141076180: walks the 0x50 sub-object's pointer array, dispatching to sub_141049ef0 / sub_14104aa10 by flag.
-void bhkRagdollController::UpdateConstraintsWorld(char enable /* src: GUESS (medium) */) {
+void bhkRagdollController::UpdateConstraintsWorld(bool enable /* src: GUESS (medium) */) {
     SKD_FN(141076180);
-  Struct_14106df60* subObj = this->ragdollInstance;  // src: GUESS (medium)
-  if (!subObj)
-    return;
-  int count = subObj->constraintCount;  // src: GUESS (medium)
-  int index = 0;  // src: GUESS (high)
-  void** firstEntry;  // src: GUESS (low)
-  char* firstTarget = 0;  // src: GUESS (low)
-  if (count && (firstEntry = (void**)subObj->constraints) && (*firstEntry))
-    firstTarget = *(char**)((char*)*firstEntry + 0x10);
-  Struct_141074bc0_nodeTable* node = (Struct_141074bc0_nodeTable*)subObj->rigidBodies;  // src: GUESS (low)
-  if (node->unk00) {
-    Struct_141076180_target* target = (node->unk00)->unk10;  // src: GUESS (low)
-    if (target) {
-      if (enable) {
-        if (firstTarget)
-          return;
-      } else if (!firstTarget) {
+    hkaRagdollInstance* ragdoll = this->ragdollInstance;  // src: GUESS (high)
+    if (!ragdoll)
         return;
-      }
-      bhkWorld* handler = (bhkWorld*)target->handler;  // src: GUESS (low)
-      if (handler) {
-        // Loop over the entry array; the enable path links entries whose target is unset,
-        // the disable path unlinks entries whose target is set.
-        if (enable) {
-          if (count > 0) {
-            long long byteOffA = 0;  // src: GUESS (low)
-            do {
-              if (!*(char**)(*(char**)(byteOffA + (char*)subObj->constraints) + 0x10))
-                handler->Add((hkpConstraintInstance*)*(char**)(byteOffA + (char*)subObj->constraints));
-              ++index;
-              byteOffA += 8;
-            } while (index < subObj->constraintCount);
-          }
-        } else if (count > 0) {
-          long long byteOffB = 0;  // src: GUESS (low)
-          do {
-            if (*(char**)(*(char**)(byteOffB + (char*)subObj->constraints) + 0x10))
-              handler->Remove((hkpConstraintInstance*)*(char**)(byteOffB + (char*)subObj->constraints));
-            ++index;
-            byteOffB += 8;
-          } while (index < subObj->constraintCount);
-        }
-      }
+    const int count = ragdoll->constraints.size;  // src: GUESS (high)
+    const hkpConstraintInstance* first = nullptr;  // src: GUESS (high)
+    if (count)
+        first = ragdoll->constraints.items[0];
+    const void* owner = first ? first->owner : nullptr;  // src: GUESS (high) (null while the constraints are not in a world)
+    hkpRigidBody* body = ragdoll->rigidBodies.items[0];  // src: GUESS (high)
+    ahkpWorld* havokWorld = body ? (ahkpWorld*)body->world : nullptr;  // src: GUESS (high)
+    if (!havokWorld)
+        return;
+    if (!enable) {
+        if (!owner)
+            return;
+    } else if (owner) {
+        return;
     }
-  }
+    bhkWorld* world = havokWorld->userData;  // src: GUESS (high)
+    if (!world)
+        return;
+    if (enable) {
+        for (int i = 0; i < ragdoll->constraints.size; ++i)
+            if (!ragdoll->constraints.items[i]->owner)
+                world->Add(ragdoll->constraints.items[i]);
+    } else {
+        for (int i = 0; i < ragdoll->constraints.size; ++i)
+            if (ragdoll->constraints.items[i]->owner)
+                world->Remove(ragdoll->constraints.items[i]);
+    }
 }
 
 // sub_141076280  name: bhkRagdollController::Init  // src: LE_MAP (?Init@bhkRagdollController@@IAEXPAVNiAVObject@@PBD@Z, matched by call graph: the one unmatched caller of a matched callee)
@@ -1321,7 +861,7 @@ unsigned int bhkRagdollController::Init(NiNode* ownerNode /* src: GUESS (medium)
         BSFixedString_assign_b11e0((char**)&this->shareDataName, (char**)&ownerNode->name);
     }
 
-    const char* keyStr = (const char*)this->shareDataName;
+    const char* keyStr = this->shareDataName.data;
     volatile long** shareDataPtr = (volatile long**)&this->shareData;
     unsigned int hash = 0;
     BSCRC32_GenerateCRC_e2240(&hash, keyStr, 0);
@@ -1375,14 +915,14 @@ not_found:
                 ((NiRefObject*)oldObj)->DeleteThis();
             }
         }
-        void* keyCopy = (void*)this->shareDataName;
+        void* keyCopy = (void*)this->shareDataName.data;
         Opaque_141076280_dummyOut* dummyOut;
         BSTStringHashMap_Insert(g_bhkRagdollController_data, &keyCopy, shareDataPtr, &dummyOut);
     }
 
     if (ownerNode->FindCollisionObject()) {
         NiCollisionObject* obj = (NiCollisionObject*)ownerNode->FindCollisionObject();
-        *(void**)&this->rootNode = *(void**)((char*)obj->sceneObject + 0x30);
+        this->rootNode = (NiAVObject*)obj->sceneObject->parent;
 
         hkInplaceArray64 arrB;
         arrB.data = nullptr;
@@ -1500,7 +1040,7 @@ rtti_done:
 
             hkaSkeleton* skelObj = (hkaSkeleton*)sd->sceneObject;
             if (skelObj) {
-                Struct_14106df60* inst = hkaRagdollUtils_createRagdollInstanceFromSkeleton(skelObj, &arrB, &arrA);
+                hkaRagdollInstance* inst = hkaRagdollUtils_createRagdollInstanceFromSkeleton(skelObj, &arrB, &arrA);
                 this->ragdollInstance = inst;
                 if (inst) {
                     void*** tls = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -1509,7 +1049,7 @@ rtti_done:
                     float**ragdollInst = nullptr;
                     if (mem)
                         ragdollInst = (float**)hkaRagdollRigidBodyController_ctor(mem, this->ragdollInstance);
-                    *(float***)&this->rigidBodyController = ragdollInst;
+                    this->rigidBodyController = (hkaRagdollRigidBodyController*)ragdollInst;
                     float* flts = *ragdollInst;
                     flts[0] = fHierarchyGain_RagdollAnim;
                     flts[1] = fVelocityDamping_RagdollAnim;
@@ -1523,45 +1063,47 @@ rtti_done:
                     flts[9] = fSnapMaxAngularVelocity_RagdollAnim;
                     flts[10] = fSnapMaxLinearDistance_RagdollAnim;
                     flts[11] = fSnapMaxAngularDistance_RagdollAnim;
-                    ((Struct_141076280_this*)this)->isInitialized = 1;
+                    this->isInitialized = 1;
 
                     uint8_t hasArms = 1;
-                    Struct_140bf2450* skel = (Struct_140bf2450*)*(char**)((char*)*shareDataPtr + 0x18);
+                    Struct_140bf2450* skel = (Struct_140bf2450*)this->shareData->skeleton;
                     if (skel) {
-                        this->leftUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L UpperArm", nullptr);
-                        this->leftForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L ForeArm", nullptr);
-                        this->leftHandBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L Hand", nullptr);
-                        this->rightUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R UpperArm", nullptr);
-                        this->rightForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R ForeArm", nullptr);
-                        uint16_t rHand = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R Hand", nullptr);
-                        this->rightHandBoneIndex = rHand;
-                        if (this->leftUpperArmBoneIndex == 0xFFFF ||
-                            this->leftForearmBoneIndex == 0xFFFF ||
-                            this->leftHandBoneIndex == 0xFFFF) {
+                        this->limbBones[kLeft].upperArm = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L UpperArm", nullptr);
+                        this->limbBones[kLeft].forearm = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L ForeArm", nullptr);
+                        this->limbBones[kLeft].hand = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L Hand", nullptr);
+                        this->limbBones[kRight].upperArm = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R UpperArm", nullptr);
+                        this->limbBones[kRight].forearm = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R ForeArm", nullptr);
+                        unsigned short rHand = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R Hand", nullptr);
+                        this->limbBones[kRight].hand = rHand;
+                        if (this->limbBones[kLeft].upperArm == 0xFFFF ||
+                            this->limbBones[kLeft].forearm == 0xFFFF ||
+                            this->limbBones[kLeft].hand == 0xFFFF) {
                             hasArms = 0;
                         }
-                        if (this->rightUpperArmBoneIndex == 0xFFFF ||
-                            this->rightForearmBoneIndex == 0xFFFF ||
+                        if (this->limbBones[kRight].upperArm == 0xFFFF ||
+                            this->limbBones[kRight].forearm == 0xFFFF ||
                             rHand == 0xFFFF) {
                             hasArms = 0;
                         }
                     }
-                    this->unk240 = 0;
-                    this->unk248 = 0;
-                    this->unk270 = 0;
-                    this->unk280 = 0;
-                    this->unk288 = 0;
-                    this->unk2B0 = 0;
+                    this->limbs[kLeft].body = nullptr;
+                    this->limbs[kLeft].rate = 0.0f;
+                    this->limbs[kLeft].weight = 0.0f;
+                    this->limbs[kLeft].isActive = false;
+                    this->limbs[kRight].body = nullptr;
+                    this->limbs[kRight].rate = 0.0f;
+                    this->limbs[kRight].weight = 0.0f;
+                    this->limbs[kRight].isActive = false;
                     this->hasArms = hasArms;
                 }
             }
 
             sub_141073a30((char*)this);
 
-            Struct_141076280_sdCheck* sdCheck = (Struct_141076280_sdCheck*)*shareDataPtr;
-            if (!sdCheck->boneMapper && !sdCheck->reverseMapper) {
-                *((uint8_t*)sdCheck->skeleton->unk28 + 8) = 0;
-                *(*(uint8_t**)(*(char**)((char*)*shareDataPtr + 0x10) + 0x28) + 8) = 0;
+            ShareData* share = this->shareData;
+            if (!share->toRagdollMapper && !share->toAnimationMapper) {
+                share->skeleton->bones.items[0].lockTranslation = 0;
+                this->shareData->ragdollSkeleton->bones.items[0].lockTranslation = 0;
 
                 char mapDataA[128];
                 char mapDataB[128];
@@ -1589,9 +1131,8 @@ rtti_done:
                 minp.f64 = 0x3F800000;
                 minp.f68 = 0x3F800000;
 
-                hkaSkeletonMapper* mapperSource = (hkaSkeletonMapper*)*shareDataPtr;
-                minp.skelA = mapperSource->mapping.skeletonB;
-                minp.skelB = mapperSource->mapping.skeletonA;
+                minp.skelA = this->shareData->skeleton;
+                minp.skelB = this->shareData->ragdollSkeleton;
                 *((uint8_t*)&minp.flags + 1) = 0;
 
                 hkaSkeletonMapperUtils_createMapping(&minp, mapDataA, mapDataB);
@@ -1615,30 +1156,23 @@ rtti_done:
                     ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(minp.arr0_data, (unsigned int)((minp.arr0_cap & 0x3FFFFFFF) << 4));
                 }
 
-                Struct_141076280_sd3* mapperHolder = (Struct_141076280_sd3*)*shareDataPtr;
-                if (mapperHolder) {
-                    Opaque_141076280_m20* warnMapper = (Opaque_141076280_m20*)mapperHolder->warnMapper;
-                    if (warnMapper && mapperHolder->reverseMapper) {
-                        Struct_14106df60* instanceRef = this->ragdollInstance;
-                        if (instanceRef) {
-                            if (CheckMapperForWarnings(warnMapper, instanceRef)) {
-                                CheckMapperForWarnings(*(void**)((char*)*shareDataPtr + 0x28), this->ragdollInstance);
-                            }
-                        }
-                    }
+                ShareData* mappers = this->shareData;
+                if (mappers && mappers->toRagdollMapper && mappers->toAnimationMapper && this->ragdollInstance) {
+                    if (CheckMapperForWarnings(mappers->toRagdollMapper, this->ragdollInstance))
+                        CheckMapperForWarnings(this->shareData->toAnimationMapper, this->ragdollInstance);
                 }
 
                 void*** tls1 = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 void** heap1 = tls1[0xB];
                 hkaSkeletonMapper* mapperA = (hkaSkeletonMapper*)(*(char* (**)(void*, int))((char*)*heap1 + 8))(heap1, 0x90);
                 mapperA->memSizeAndFlags = 0x90;
-                *(void**)((char*)*shareDataPtr + 0x20) = hkaSkeletonMapper_ctor((char*)mapperA, mapDataA);
+                this->shareData->toRagdollMapper = (hkaSkeletonMapper*)hkaSkeletonMapper_ctor((char*)mapperA, mapDataA);
 
                 void*** tls2 = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 void** heap2 = tls2[0xB];
                 hkaSkeletonMapper* mapperB = (hkaSkeletonMapper*)(*(char* (**)(void*, int))((char*)*heap2 + 8))(heap2, 0x90);
                 mapperB->memSizeAndFlags = 0x90;
-                *(void**)((char*)*shareDataPtr + 0x28) = hkaSkeletonMapper_ctor((char*)mapperB, mapDataB);
+                this->shareData->toAnimationMapper = (hkaSkeletonMapper*)hkaSkeletonMapper_ctor((char*)mapperB, mapDataB);
 
                 hkaSkeletonMapperData_dtor(mapDataB);
                 hkaSkeletonMapperData_dtor(mapDataA);
@@ -1688,31 +1222,25 @@ rtti_done:
 }
 
 // sub_1410778d0  name: bhkRagdollController::ResetConstraintMotors  // src: GUESS (confidence: medium) (iterates the controller's constraint list, dispatches per motor type 2 and 7 to reset helpers; calle)
-// sub_1410778d0: disables or resets constraint motors across constraint list
-void bhkRagdollController::ResetConstraintMotors() {
-    SKD_FN(1410778d0);
-    long long constraintCount = *(int*)(((char *)this->unk40) + 0x30);  // src: GUESS (low)
-    if (constraintCount > 0) {
-        for (long long idx = 0; idx < constraintCount; ++idx) {  // src: GUESS (low)
-            long long constraintId = *(int*)(((char *)this->unk30) + 4 * idx);  // src: GUESS (low)
-            if ((int)constraintId - 1 >= 0) {
-                Struct_1410778d0_constraint* constraint = (Struct_1410778d0_constraint*)*(char**)(((char *)this->unk20) + 8 * constraintId - 8);  // src: GUESS (medium)
-                if (constraint) {
-                    char* motor = (char*)constraint->constraintData;  // src: GUESS (medium)
-                    if ((*(unsigned int (__fastcall **)(char*))(*(char**)motor + 0x58))(motor) == 13) {
-                        // type 13 is a wrapper; resolve to the underlying motor
-                        motor = (char*)hkpMalleableConstraintData_getWrappedConstraintData(motor);
-                    }
-                    if (motor) {
-                        int motorType = (*(int (__fastcall **)(char*))(*(char**)motor + 0x58))(motor);  // src: GUESS (medium)
-                        if (motorType == 2) {
-                            hkpLimitedHingeConstraintData_setMotorEnabled(motor, (char*)constraint, nullptr);
-                        } else if (motorType == 7) {
-                            hkpRagdollConstraintData_setMotorsEnabled(motor, (char*)constraint, nullptr);
-                        }
-                    }
-                }
-            }
+// sub_1410778d0: switches the motors of all constraints of a ragdoll off
+extern "C" void sub_1410778d0(hkaRagdollInstance* ragdoll) {
+    const int boneCount = ragdoll->skeleton->bones.size;  // src: GUESS (high)
+    for (int bone = 0; bone < boneCount; ++bone) {
+        hkpConstraintInstance* constraint = GetConstraintOfBone(ragdoll, bone);  // src: GUESS (high)
+        if (!constraint)
+            continue;
+        char* data = (char*)constraint->data;  // src: GUESS (high)
+        if (GetConstraintType(data) == kMalleable)
+            data = (char*)hkpMalleableConstraintData_getWrappedConstraintData(data);
+        if (!data)
+            continue;
+        switch (GetConstraintType(data)) {
+        case kLimitedHinge:
+            hkpLimitedHingeConstraintData_setMotorEnabled(data, (char*)constraint, nullptr);
+            break;
+        case kRagdoll:
+            hkpRagdollConstraintData_setMotorsEnabled(data, (char*)constraint, nullptr);
+            break;
         }
     }
 }
@@ -1721,31 +1249,32 @@ void bhkRagdollController::ResetConstraintMotors() {
 // sub_1410792c0: resolve six Bip01 arm bone indices from the skeleton; clear flag if any missing; zero state fields.
 unsigned char bhkRagdollController::InitGrabIK() {
     SKD_FN(1410792c0);
-  unsigned char armBonesValid = ((Struct_141076280_this*)this)->isInitialized;  // src: GUESS (medium)
+  unsigned char armBonesValid = this->isInitialized;  // src: GUESS (medium)
   if (armBonesValid) {
-    Struct_1410792c0* skeletonHolder = (Struct_1410792c0*)*(char**)&this->shareData;  // src: GUESS (low)
-    Struct_140bf2450* skeletonRoot = (Struct_140bf2450*)skeletonHolder->unk18;  // src: GUESS (low)
+    Struct_140bf2450* skeletonRoot = (Struct_140bf2450*)this->shareData->skeleton;  // src: GUESS (high)
     if (skeletonRoot) {
-      this->leftUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName((Struct_140bf2450*)(skeletonHolder->unk18), "Bip01 L UpperArm", nullptr);
-      this->leftForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L ForeArm", nullptr);
-      this->leftHandBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L Hand", nullptr);
-      this->rightUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R UpperArm", nullptr);
-      this->rightForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R ForeArm", nullptr);
+      this->limbBones[kLeft].upperArm = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L UpperArm", nullptr);
+      this->limbBones[kLeft].forearm = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L ForeArm", nullptr);
+      this->limbBones[kLeft].hand = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L Hand", nullptr);
+      this->limbBones[kRight].upperArm = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R UpperArm", nullptr);
+      this->limbBones[kRight].forearm = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R ForeArm", nullptr);
       unsigned short rightHandBone = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R Hand", nullptr);  // src: GUESS (medium)
-      this->rightHandBoneIndex = rightHandBone;
+      this->limbBones[kRight].hand = rightHandBone;
       // Any missing arm bone (0xFFFF) clears the flag.
-      if (this->leftUpperArmBoneIndex == 0xFFFF || this->leftForearmBoneIndex == 0xFFFF || this->leftHandBoneIndex == 0xFFFF)
+      if (this->limbBones[kLeft].upperArm == 0xFFFF || this->limbBones[kLeft].forearm == 0xFFFF || this->limbBones[kLeft].hand == 0xFFFF)
         armBonesValid = 0;
-      if (this->rightUpperArmBoneIndex == 0xFFFF || this->rightForearmBoneIndex == 0xFFFF || rightHandBone == 0xFFFF)
+      if (this->limbBones[kRight].upperArm == 0xFFFF || this->limbBones[kRight].forearm == 0xFFFF || rightHandBone == 0xFFFF)
         armBonesValid = 0;
     }
   }
-  this->unk240 = 0;
-  this->unk248 = 0;
-  this->unk270 = 0;
-  this->unk280 = 0;
-  this->unk288 = 0;
-  this->unk2B0 = 0;
+  this->limbs[kLeft].body = nullptr;
+  this->limbs[kLeft].rate = 0.0f;
+  this->limbs[kLeft].weight = 0.0f;
+  this->limbs[kLeft].isActive = false;
+  this->limbs[kRight].body = nullptr;
+  this->limbs[kRight].rate = 0.0f;
+  this->limbs[kRight].weight = 0.0f;
+  this->limbs[kRight].isActive = false;
   return armBonesValid;  // src: GUESS (low)
 }
 
@@ -1753,8 +1282,8 @@ unsigned char bhkRagdollController::InitGrabIK() {
 // sub_14106ce30: if !(a1->+0x394) && DAT_1420d1c50 && a1->+0x378 { sub_141072d10(a1); tail sub_141075740(a1); }
 void bhkRagdollController::DoRagdollAnimPostPhysics() {
     SKD_FN(14106ce30);
-    if (!*((char*)&this->isFullyDynamic) && bRagdollFeedback_RagdollAnim[0]) {
-        if (*((char*)&this->isRagdollEnabled)) {
+    if (!this->isFullyDynamic && bRagdollFeedback_RagdollAnim[0]) {
+        if (this->isRagdollEnabled) {
             ActorRagdoll_UpdateRagdollPoseBlend(this);
             bhkRagdollController_WritePoseToNodes(this);
             return;
@@ -1781,7 +1310,7 @@ long long bhkRagdollController::ApplyTetheredOffset(void* target__p) {
     SKD_FN(14106df00);
     Opaque_14106df00_target* target /* src: GUESS (medium) */ = (Opaque_14106df00_target*)target__p;
     if (!target)
-        target = (Opaque_14106df00_target*)(*(void**)&this->rootNode);  // fallback context stored at +0x68
+        target = (Opaque_14106df00_target*)this->rootNode;
     Local args;  // src: GUESS (low)
     args.v = (unsigned long long)this->ragdollInstance;
     args.f = 1;
@@ -1798,15 +1327,14 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
     TagScope_14106fcc0 tag(0x36);
 
     uint32_t count = boneNames->count;
-    if (!count || !((Struct_14106fcc0_self*)this)->isInitialized) {
+    if (!count || !this->isInitialized) {
         return;
     }
 
     CInfo info;
     hkaFootPlacementIkSolver_Setup_ctor(&info);
-    bool ok = bhkRagdollController_ExtractBipedSetupData((char*)((Struct_14106fcc0_self*)this), &info, boneNames);
-    Struct_14106fcc0_u358* unk358 = ((Struct_14106fcc0_self*)this)->shareData;
-    Struct_140bf2450* skel = (Struct_140bf2450*)(unk358->skel);
+    bool ok = bhkRagdollController_ExtractBipedSetupData((char*)this, &info, boneNames);
+    Struct_140bf2450* skel = (Struct_140bf2450*)this->shareData->skeleton;
     if (!ok) {
         return;
     }
@@ -1817,7 +1345,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
     info.f40 = xm;
     info.f50 = fOriginalGroundHeightMS_FootIK;
 
-    ArrData* arr = reinterpret_cast<ArrData*>((char*)&((Struct_14106fcc0_self*)this)->footIkLegs);
+    ArrData* arr = reinterpret_cast<ArrData*>((char*)&this->footIkLegs);
     int cap = arr->capAndFlags & 0x3FFFFFFF;
     if (cap < static_cast<int>(count)) {
         int newCap = cap * 2;
@@ -1856,7 +1384,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             NiNode* node1;
             {
                 FixedStrTemp tmp(str);
-                node1 = BSUtilities_GetObjectByName((Obj*)((Struct_14106fcc0_self*)this)->rootNode, &tmp.data, true);
+                node1 = BSUtilities_GetObjectByName((Obj*)this->rootNode, &tmp.data, true);
             }
 
             NiNode* node2 = nullptr;
@@ -1875,12 +1403,12 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             NiCollisionObject* collisionB = (NiCollisionObject*)(node2 ? reinterpret_cast<char*>(node2->FindCollisionObject()) : nullptr);
             NiCollisionObject* collisionC = (NiCollisionObject*)(node3 ? reinterpret_cast<char*>(node3->FindCollisionObject()) : nullptr);
 
-            Struct_14106fcc0_extra* extra = (Struct_14106fcc0_extra*)bhkRagdollController_GetCapsuleBoneShapeInfo((char*)((Struct_14106fcc0_self*)this), node3);
+            Struct_14106fcc0_extra* extra = (Struct_14106fcc0_extra*)bhkRagdollController_GetCapsuleBoneShapeInfo((char*)this, node3);
             float val = extra ? extra->radius : 0.0f;
             info.f6C = val + minWeight;
             float val2 = val + maxWeight;
             info.f70 = val2;
-            ((Struct_14106fcc0_self*)this)->unk2E8 = val2;
+            this->raycastDistanceDown = val2;
 
             Struct_14106fcc0_pName1* pName1 = (Struct_14106fcc0_pName1*)(collisionA ? reinterpret_cast<void**>((char*)&collisionA->sceneObject->name) : &g_EmptyFS);
             void* name1 = pName1->name;
@@ -1900,22 +1428,11 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
                 }
             }
 
-            Struct_14106fcc0_u358* skelHolder = ((Struct_14106fcc0_self*)this)->shareData;
-            Struct_14106fcc0_sub20* sub20 = (Struct_14106fcc0_sub20*)skelHolder->boneMapper;
-            if (sub20) {
-                int j = 0;
-                if (sub20->mappingCount > 0) {
-                    s64 off40 = 0;
-                    do {
-                        char* arr20 = *reinterpret_cast<char**>((char*)((Struct_14106fcc0_unk20*)skelHolder->boneMapper)->simpleMappings);
-                        if (*reinterpret_cast<uint16_t*>(arr20 + off40) == info.idx2) {
-                            *reinterpret_cast<uint16_t*>(arr->data + byteOff + 0xC0) =
-                                *reinterpret_cast<uint16_t*>(arr20 + off40 + 2);
-                            skelHolder = ((Struct_14106fcc0_self*)this)->shareData;
-                        }
-                        ++j;
-                        off40 += 0x40;
-                    } while (j < *(int*)&skelHolder->boneMapper->unk28);
+            if (this->shareData->toRagdollMapper) {
+                for (int j = 0; j < this->shareData->toRagdollMapper->mapping.simpleMappings.size; ++j) {
+                    const auto& mapping = this->shareData->toRagdollMapper->mapping.simpleMappings.items[j];
+                    if ((uint16_t)mapping.boneA == info.idx2)
+                        *reinterpret_cast<uint16_t*>(arr->data + byteOff + 0xC0) = mapping.boneB;
                 }
             }
 
@@ -1934,7 +1451,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             allValid = nonNull;
             if (k >= count) {
                 if (nonNull) {
-                    ((Struct_14106fcc0_self*)this)->hasFootIk = allValid;
+                    this->hasFootIk = allValid;
                     return;
                 }
                 break;
@@ -1948,7 +1465,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
         }
         arr->size = 0;
     }
-    ((Struct_14106fcc0_self*)this)->hasFootIk = allValid;
+    this->hasFootIk = allValid;
 }
 
 // sub_141071270  name: bhkRagdollController::ExtractBipedSetupData  // src: LE_MAP (?ExtractBipedSetupData@bhkRagdollController@@QAE_NAAUSetup@hkaFootPlacementIkSolver@@AAV?$BSTArray@PBDVBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 3.4)
@@ -1959,7 +1476,7 @@ bool bhkRagdollController::ExtractBipedSetupData(void* setup__p, const char* con
     FootSetup* setup = (FootSetup*)setup__p;
     using namespace hksimd;
     clib::BSFixedString name;
-    SceneNode* thigh = ((SceneNode* (*)(SceneNode* root, const clib::BSFixedString* name, bool canSearch))BSUtilities_GetObjectByName)(self->root, ((clib::BSFixedString* (*)(clib::BSFixedString* string, const char* text))BSFixedString_ctor_b0f90)(&name, **thighName), true);
+    SceneNode* thigh = ((SceneNode* (*)(SceneNode* root, const clib::BSFixedString* name, bool canSearch))BSUtilities_GetObjectByName)((SceneNode*)self->rootNode, ((clib::BSFixedString* (*)(clib::BSFixedString* string, const char* text))BSFixedString_ctor_b0f90)(&name, **thighName), true);
     ((void (*)(clib::BSFixedString* string))BSFixedString_Release)(&name);
     SceneNode* shin = FirstChild(thigh);
     SceneNode* foot = FirstChild(shin);
@@ -2012,17 +1529,16 @@ bool bhkRagdollController::ExtractBipedSetupData(void* setup__p, const char* con
 // sub_1410723d0: initializes ragdoll bone indices, constraint data, and animation tracks
 void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low) */, short boneNonAccum /* src: GUESS (medium) */, short boneHead /* src: GUESS (medium) */, short boneUpperArm /* src: GUESS (medium) */) {
     SKD_FN(1410723d0);
-    Struct_1410723d0_self* self /* src: GUESS (medium) */ = (Struct_1410723d0_self*)this;
     TagScope_1410723d0 tag(0x36);
-    if (!self->isInitialized)
+    if (!this->isInitialized)
         return;
 
     {
         FixedStr tmp(name);
-        BSFixedString_MoveAssign((char*)&self->poseName, (char*)&tmp);
+        BSFixedString_MoveAssign((char*)&this->poseArrayName, (char*)&tmp);
     }
 
-    Struct_1410723d0_skel* skel = self->shareData->unk10;  // src: GUESS (medium) skeleton from node at +0x358
+    hkaSkeleton* skel = this->shareData->ragdollSkeleton;  // src: GUESS (high)
     if (boneNonAccum == -1)
         boneNonAccum = ((int (*)(char* a1, void* a2, int (*a3)(void*, void*)))hkaSkeletonUtils_findBoneWithName)((char*)skel, "Bip01 NonAccum", nullptr);
     if (boneHead == -1)
@@ -2033,18 +1549,17 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
 
     __m128 identity = kVec4_0_0_1_0;  // src: GUESS (medium) identity transform for the pose match
     bool ok = true;  // src: GUESS (medium) all tracked bones are usable
-    Struct_1410723d0_list* list = self->list;  // src: GUESS (low) bone-type list
+    hkaRagdollInstance* list = this->ragdollInstance;  // src: GUESS (high)
     unsigned int trackIdx = 0;  // src: GUESS (low) loop index into animation tracks
 
     if (list) {
-        int count = list->count;
+        int count = list->constraints.size;
         if (count > 0) {
             int i = 0;
-            ptrdiff_t off = 0;
             do {
                 if (!ok)
                     goto check_bones;
-                Struct_1410723d0_item* item = (Struct_1410723d0_item*)*(char**)(*(char**)((char*)list->constraints + off) + 0x18);  // src: GUESS (low) bone entry
+                Struct_1410723d0_item* item = (Struct_1410723d0_item*)list->constraints.items[i]->data;  // src: GUESS (high) its constraint data
                 typedef unsigned int(__fastcall* GetTypeFn)(char*);
                 if ((*(GetTypeFn*)(item->unk00)->unk58)((char*)item) == 0xD ||
                     (*(GetTypeFn*)(item->unk00)->unk58)((char*)item) == 0xC) {
@@ -2060,12 +1575,11 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
                     }
                 }
                 ++i;
-                off += 8;
-            } while (i < list->count);
+            } while (i < list->constraints.size);
         }
     }
 
-    if (!ok || !self->list) {
+    if (!ok || !this->ragdollInstance) {
 check_bones:
         if (boneNonAccum != -1 && boneHead != -1 && upperArm != -1)
             return;
@@ -2077,18 +1591,18 @@ check_bones:
         typedef void* (__fastcall* AllocFn)(void*, int);
         Opaque_1410723d0_mem* mem = (Opaque_1410723d0_mem*)(*(AllocFn*)((char*)*heap + 8))(heap, 0x30);
         Opaque_1410723d0_poseMatch* poseMatch = (Opaque_1410723d0_poseMatch*)(mem ? hkaPoseMatchingUtility_ctor(mem, boneNonAccum, boneHead, upperArm, &identity) : nullptr);  // src: GUESS (medium) pose-matching object
-        self->poseMatch = poseMatch;
+        this->poseMatching = (hkaPoseMatchingUtility*)poseMatch;
     }
 
-    BSTHashMap_BSFixedString_NiPointer_Find(g_bhkRagdollController_InitPoseMatching_data, &name, &self->anim);
-    bhkPoseArray* anim = (bhkPoseArray*)self->anim;  // src: GUESS (medium) animation track container
+    BSTHashMap_BSFixedString_NiPointer_Find(g_bhkRagdollController_InitPoseMatching_data, &name, &this->poseArray);
+    bhkPoseArray* anim = this->poseArray;  // src: GUESS (medium) animation track container
     if (!anim)
         return;
 
     if (anim->numPose > 0) {
         do {
             Struct_1410723d0_track* track = (Struct_1410723d0_track*)((void***)anim->poseA)[trackIdx];  // src: GUESS (low) track entry
-            int boneCount = skel->boneCount;  // src: GUESS (medium) number of bones in skeleton
+            int boneCount = skel->bones.size;  // src: GUESS (medium) number of bones in skeleton
             int bufBytes = (boneCount * 0x30 + 0x7F) & ~0x7F;  // src: GUESS (low) aligned buffer size
 
             LifoBuf buf1(boneCount, bufBytes);
@@ -2102,18 +1616,18 @@ check_bones:
                 }
             }
 
-            hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skel->parentIndices, (__int64)buf1.m_data, (__int64)buf2.m_data);
-            hkaPoseMatchingUtility_addCandidatePose((char*)self->poseMatch, buf2.m_data, 0, 0.0f);
+            hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skel->parentIndices.items, (__int64)buf1.m_data, (__int64)buf2.m_data);
+            hkaPoseMatchingUtility_addCandidatePose((char*)this->poseMatching, buf2.m_data, 0, 0.0f);
 
             buf2.Release(bufBytes);
             buf1.Release(bufBytes);
 
             ++trackIdx;
-            anim = (bhkPoseArray*)self->anim;
+            anim = this->poseArray;
         } while (trackIdx < anim->numPose);
     }
 
-    self->isBoneMatched = anim->BoneMatch((Struct_140bf2450*)skel);
+    this->isPoseMatchingAvailable = anim->BoneMatch((Struct_140bf2450*)skel);
 }
 
 // sub_141072b50  name: bhkRagdollController::IsPoweredRagdoll  // src: LE_MAP (?IsPoweredRagdoll@bhkRagdollController@@QAE_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.9, 2.8 above the next one)
@@ -2121,16 +1635,16 @@ check_bones:
 bool bhkRagdollController::IsPoweredRagdoll() {
     SKD_FN(141072b50);
     bhkRagdollController* self /* src: GUESS (medium) */ = this;
-    Struct_141072b50_list* list = (Struct_141072b50_list*)self->ragdollInstance;  // src: GUESS (medium) (container at +0x50, count at +0x28)
+    hkaRagdollInstance* list = self->ragdollInstance;  // src: GUESS (high)
     bool ok = true;  // src: GUESS (medium) (cleared when any entry fails)
     if (list) {
         int index = 0;  // src: GUESS (high) (counts entries up to +0x28)
-        if (list->constraintCount > 0) {
-            for (long long offset = 0;; offset += 8) {
+        if (list->constraints.size > 0) {
+            for (;;) {
                 if (!ok)
                     return false;
-                unsigned long long* entry =  // src: GUESS (medium) (entry pointer loaded from list array)
-                    *(unsigned long long**)(*(char**)((char*)list->constraints + offset) + 0x18);
+                unsigned long long* entry =  // src: GUESS (high) (the data of the constraint)
+                    (unsigned long long*)list->constraints.items[index]->data;
                 if ((*(unsigned int (**)(void*))(*(char**)entry + 0x58))(entry) == 0xD ||
                     (*(unsigned int (**)(void*))(*(char**)entry + 0x58))(entry) == 0xC) {
                     goto LABEL_12;
@@ -2148,7 +1662,7 @@ LABEL_12:
                     ok = false;
                 }
 LABEL_13:
-                if (++index >= list->constraintCount) {
+                if (++index >= list->constraints.size) {
                     if (!ok)
                         return false;
                     return self->ragdollInstance != nullptr;
@@ -2163,40 +1677,29 @@ LABEL_13:
 // sub_1410747e0: returns true if any of a1->[0x358]/[0x20]/[0x28]/[0x50] is null, else tests sub_14107b650 on both pairs.
 bool bhkRagdollController::CheckMappersForWarnings() {
     SKD_FN(1410747e0);
-    Struct_1410792c0* link = (Struct_1410792c0*)*(void**)&this->shareData;  // src: GUESS (low)
-    if (!link) return true;
-    if (!link->unk20) return true;
-    if (!link->unk28) return true;
+    if (!this->shareData) return true;
+    if (!this->shareData->toRagdollMapper) return true;
+    if (!this->shareData->toAnimationMapper) return true;
     if (!this->ragdollInstance) return true;
-    if (!((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link->unk20, this->ragdollInstance))
+    if (!((bool (*)(void* mapper, hkaRagdollInstance* ragdoll))CheckMapperForWarnings)(this->shareData->toRagdollMapper, this->ragdollInstance))
         return false;
-    Struct_1410747e0_link2* link2 = (Struct_1410747e0_link2*)*(void**)&this->shareData;  // src: GUESS (low)
-    return ((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link2->mapper, this->ragdollInstance);
+    return ((bool (*)(void* mapper, hkaRagdollInstance* ragdoll))CheckMapperForWarnings)(this->shareData->toAnimationMapper, this->ragdollInstance);
 }
 
 // sub_141074b40  name: bhkRagdollController::EnableRagdollConstraints  // src: LE_MAP (?EnableRagdollConstraints@bhkRagdollController@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 6.7)
-void* bhkRagdollController::EnableRagdollConstraints(char flag /* src: GUESS (medium) */) {
+void bhkRagdollController::EnableRagdollConstraints(bool flag /* src: GUESS (medium) */) {
     SKD_FN(141074b40);
-    Struct_14106df60* list = this->ragdollInstance;  // src: GUESS (medium) list at +0x50 per header comment
-    void* result;  // src: GUESS (low) last callee return value
-    if (list) {
-        int index = 0;  // src: GUESS (medium) loop counter
-        if (list->constraintCount > 0) {  // count at +0x28
-            size_t byteOffset = 0;  // src: GUESS (medium) byte offset into the entry array (8-byte stride)
-            do {
-                char* entries = (char*)list->constraints;  // src: GUESS (medium) entry array at +0x20
-                Struct_141074b40_obj* obj = (Struct_141074b40_obj*)*(void**)(entries + byteOffset);  // src: GUESS (medium) entry object
-                Opaque_141074b40_subObj* subObj = (Opaque_141074b40_subObj*)obj->unk10;  // src: GUESS (low) object's inner pointer at +0x10
-                if (flag)
-                    result = hkpResponseModifier_enableConstraint(obj, subObj);
-                else
-                    result = ((void* (*)(void*, void**))hkpResponseModifier_disableConstraint)(obj, (void**)subObj);
-                ++index;
-                byteOffset += 8;
-            } while (index < list->constraintCount);
-        }
+    hkaRagdollInstance* ragdoll = this->ragdollInstance;  // src: GUESS (high)
+    if (!ragdoll)
+        return;
+    for (int i = 0; i < ragdoll->constraints.size; ++i) {
+        hkpConstraintInstance* constraint = ragdoll->constraints.items[i];  // src: GUESS (high)
+        void* owner = constraint->owner;  // src: GUESS (high)
+        if (flag)
+            hkpResponseModifier_enableConstraint(constraint, owner);
+        else
+            hkpResponseModifier_disableConstraint(constraint, owner);
     }
-    return result;
 }
 
 // sub_14106d290  name: bhkRagdollController::UpdateConstraintsWorld  // src: GUESS (confidence: medium) (takes an enable flag, toggles the state byte at +0x378, syncs bone transforms and activates rigid bo)
@@ -2204,31 +1707,30 @@ void* bhkRagdollController::EnableRagdollConstraints(char flag /* src: GUESS (me
 // sub_14106d290: updates ragdoll/character controller pose buffers and world state
 void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: GUESS (low) */) {
     SKD_FN(14106d290);
-    Struct_14106cfb0* self /* src: GUESS (medium) */ = (Struct_14106cfb0*)this;
-    if (!self->unk377)
+    if (!this->unk377)
         return;
-    if (!enable && !self->unk378)
+    if (!enable && !this->isRagdollEnabled)
         return;
 
-    if (self->unk378 && enable) {
+    if (this->isRagdollEnabled && enable) {
         float scale = fFeedbackTimeMS_RagdollAnim;
-        self->unk360 = BSPrecisionTimer_GetTimer();
-        self->feedbackDuration = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
+        this->feedbackStartTime = BSPrecisionTimer_GetTimer();
+        this->feedbackDuration = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
         return;
     }
 
-    bhkRagdollController_UpdateConstraintsWorld((char*)self, enable);
+    bhkRagdollController_UpdateConstraintsWorld((char*)this, enable);
     if (enable) {
         float scale = fFeedbackTimeMS_RagdollAnim;
-        self->unk360 = BSPrecisionTimer_GetTimer();
-        self->feedbackDuration = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
+        this->feedbackStartTime = BSPrecisionTimer_GetTimer();
+        this->feedbackDuration = (int64_t)(BSPrecisionTimer_fFrequencyMS * scale);
     } else {
-        self->feedbackDuration = 0;
-        self->unk33C = 0;
+        this->feedbackDuration = 0;
+        this->feedbackGain = 0;
     }
 
-    Struct_14106d290* ragdoll = self->unk50;  // src: GUESS (low) pose-source table owner
-    intptr_t count = ((Struct_14106d290_unk40*)ragdoll->unk40)->boneCount;
+    hkaRagdollInstance* ragdoll = this->ragdollInstance;  // src: GUESS (high)
+    intptr_t count = ragdoll->skeleton->bones.size;
     int count32 = count;
 
     hkMemoryRouter* tls1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -2262,15 +1764,15 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
         char* outCursor = buf2;
         ptrdiff_t diff = buf1 - buf2;
         do {
-            Struct_14106d290_d* d = (Struct_14106d290_d*)*(char**)&self->unk50;
-            intptr_t idx = *(int*)(d->bodyIndices + i * 4);
+            hkaRagdollInstance* d = this->ragdollInstance;
+            intptr_t idx = d->boneToRigidBodyMap.items[i];
             if ((int)idx >= 0) {
-                bhkRagdollController* node = (bhkRagdollController*)*(char**)(d->rigidBodies + idx * 8);
+                hkpRigidBody* node = d->rigidBodies.items[idx];
                 if (node) {
-                    uint32_t tmp = node->unk160;
+                    uint32_t tmp = node->motion.type;
                     if (IsDynamicMotionType(&tmp)) {
-                        _mm_storeu_ps((float*)(outCursor + diff), _mm_loadu_ps(&((Struct_14106d290_node_2*)node)->linearVelocity));
-                        _mm_storeu_ps((float*)outCursor, _mm_loadu_ps(&((Struct_14106d290_node_2*)node)->angularVelocity));
+                        _mm_storeu_ps((float*)(outCursor + diff), _mm_loadu_ps((const float*)&node->motion.linearVelocity));
+                        _mm_storeu_ps((float*)outCursor, _mm_loadu_ps((const float*)&node->motion.angularVelocity));
                     }
                 }
             }
@@ -2279,23 +1781,22 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
         } while (i < count);
     }
 
-    Struct_14106d290_firstElem* firstElem = (Struct_14106d290_firstElem*)**(char***)((char*)self->unk50 + 0x10);
+    hkpRigidBody* firstElem = this->ragdollInstance->rigidBodies.items[0];
     char* world = firstElem ? (char*)firstElem->world : nullptr;
     {
         LockGuard lock(world);
 
         if (count32 > 0) {
             int i = 0;
-            intptr_t off = 0;
             char* outCursor = buf2;
             ptrdiff_t diff = buf1 - buf2;
             do {
-                Struct_14106d290_d* d = (Struct_14106d290_d*)*(char**)&self->unk50;
-                intptr_t idx = *(int*)(d->bodyIndices + off);
+                hkaRagdollInstance* d = this->ragdollInstance;
+                intptr_t idx = d->boneToRigidBodyMap.items[i];
                 if ((int)idx >= 0) {
-                    char* node = *(char**)(d->rigidBodies + idx * 8);
+                    char* node = (char*)d->rigidBodies.items[idx];
                     if (node) {
-                        BoneMap* map = *(BoneMap**)((char*)self->unk358 + 0x30);
+                        const clib::BSTArray<unsigned short>* map = &this->shareData->feedbackBones->bones;
                         uint32_t found = 0xFFFFFFFFU;
                         uint32_t mapSize = map->size;
                         uint32_t k = 0;
@@ -2304,13 +1805,13 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
                                 if (found != 0xFFFFFFFFU)
                                     break;
                                 found = k;
-                                if (map->data[k] != (uint16_t)i)
+                                if (map->items[k] != (uint16_t)i)
                                     found = 0xFFFFFFFFU;
                                 ++k;
                             } while (k < mapSize);
                             if (found != 0xFFFFFFFFU) {
                                 if (enable)
-                                    bhkRagdollController_SetDynamicWithoutCollisions(node);
+                                    bhkRagdollController_SetDynamicWithoutCollisions((hkpRigidBody*)node);
                                 else
                                     bhkRagdollController_SetKeyframedWithoutCollisions(node);
                             }
@@ -2324,13 +1825,12 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
                     }
                 }
                 ++i;
-                off += 4;
                 outCursor += 0x10;
             } while (i < count32);
         }
     }
 
-    self->unk378 = enable;
+    this->isRagdollEnabled = enable;
 
     hkMemoryRouter* tlsFree2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int releaseSize = (allocSize + 0xf) & ~0xf;
@@ -2353,21 +1853,20 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
 // sub_141075be0: Ragdoll / Havok skeleton pose & controller update
 void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(141075be0);
-    Struct_141075be0* ragdoll = (Struct_141075be0*)this;
-    Struct_141079490* skelData = (Struct_141079490*)((Struct_141075be0_unk50*)ragdoll->ragdollInstance)->skeleton;
-    int boneCount = skelData->boneCount;
+    const hkaSkeleton* skelData = this->ragdollInstance->skeleton;
+    int boneCount = skelData->bones.size;
 
     int alignedSize;
     LifoBuf48 buf1(boneCount, alignedSize);
     LifoBuf48 buf2(boneCount, alignedSize);
 
-    int savedState = ragdoll->driveMode;
-    if (ragdoll->isPoseSetForced)
-        ragdoll->driveMode = 1;
+    int savedState = this->driveMode;
+    if (this->isPoseSetForced)
+        this->driveMode = 1;
 
-    if (ragdoll->isMotorResetPending) {
-        bhkRagdollController_ResetConstraintMotors((char*)ragdoll->ragdollInstance);
-        ragdoll->isMotorResetPending = 0;
+    if (this->isMotorResetPending) {
+        bhkRagdollController_ResetConstraintMotors(this->ragdollInstance);
+        this->isMotorResetPending = 0;
     }
 
     if (poseOverride) {
@@ -2384,83 +1883,81 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
             } while (n);
         }
     } else {
-        hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skelData->parentIndices, skelData->referencePose, (__int64)buf2.p);
-        long long modelBuf = skelData->referencePose;
-        Struct_141075be0_v14* syncedPose = (Struct_141075be0_v14*)hkaPose_getSyncedPoseModelSpace(ragdoll->unk78);
-        hkaSkeletonMapper_mapPose_ecaa0(((Struct_141075be0_unk358*)ragdoll->unk358)->skeletonMapper, (long long)syncedPose->bones, modelBuf, buf2.p, 2);
-        if (ragdoll->driveMode != 1)
-            hkaSkeletonUtils_transformModelPoseToLocalPose(boneCount, (long long)skelData->parentIndices, (long long)buf2.p, (long long)buf1.p);
+        hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skelData->parentIndices.items, (long long)skelData->referencePose.items, (__int64)buf2.p);
+        long long modelBuf = (long long)skelData->referencePose.items;
+        Struct_141075be0_v14* syncedPose = (Struct_141075be0_v14*)hkaPose_getSyncedPoseModelSpace(this->animationPose);
+        hkaSkeletonMapper_mapPose_ecaa0(this->shareData->toRagdollMapper, (long long)syncedPose->bones, modelBuf, buf2.p, 2);
+        if (this->driveMode != 1)
+            hkaSkeletonUtils_transformModelPoseToLocalPose(boneCount, (long long)skelData->parentIndices.items, (long long)buf2.p, (long long)buf1.p);
     }
 
-    Struct_141075be0_v18* rigidHolder = (Struct_141075be0_v18*)*(char**)((Struct_141075be0_unk50*)ragdoll->ragdollInstance)->rigidBodies;
+    hkpRigidBody* rigidHolder = this->ragdollInstance->rigidBodies.items[0];
     char* lockedWorld = rigidHolder ? (char*)rigidHolder->world : nullptr;
     {
         LockGuard_141075be0 guard(lockedWorld);
         int state = 1;
         if (lockedWorld)
-            state = ragdoll->driveMode;
+            state = this->driveMode;
         else
-            ragdoll->driveMode = 1;
+            this->driveMode = 1;
 
         if (state == 1) {
             HavokError* g = (HavokError*)hkSingleton_hkError_s_instance;
             ((void (*)(void*, unsigned int, uint8_t))(*(HavokError_vtbl**)(g))->vf4)(g, 0x71C72FE7u, 0);
-            hkaRagdollInstance_setPoseModelSpace(ragdoll->ragdollInstance, buf2.p, &ragdoll->worldTransform[0]);
+            hkaRagdollInstance_setPoseModelSpace(this->ragdollInstance, buf2.p, &this->worldFromModel);
             ((void (*)(void*, unsigned int, uint8_t))(*(HavokError_vtbl**)(g))->vf4)(g, 0x71C72FE7u, 1);
         } else if (state == 2) {
-            if (ragdoll->isControllerResetPending) {
-                sub_140bf1210((char*)ragdoll->rigidBodyController);
-                ragdoll->isControllerResetPending = 0;
+            if (this->isControllerResetPending) {
+                sub_140bf1210((char*)this->rigidBodyController);
+                this->isControllerResetPending = 0;
             }
             bool doUpdate = true;
             if (g_UpdateSimulationTimeStep_float_2 > 0.0f) {
                 int aligned4;
                 LifoBuf4 buf3(boneCount, aligned4);
-                hkaRagdollRigidBodyController_driveToPose(ragdoll->rigidBodyController, deltaTime, buf1.p, &ragdoll->worldTransform[0], buf3.p);
+                hkaRagdollRigidBodyController_driveToPose(this->rigidBodyController, deltaTime, buf1.p, &this->worldFromModel, buf3.p);
                 doUpdate = false;
-                Struct_141075be0_v24* motorStruct = (Struct_141075be0_v24*)ragdoll->ragdollInstance;
-                int motorCount = motorStruct->skeleton->unk30;
+                hkaRagdollInstance* motorStruct = this->ragdollInstance;
+                int motorCount = motorStruct->skeleton->bones.size;
                 if (motorCount > 0) {
                     int idx = 0;
-                    intptr_t off = 0;
                     do {
                         if (doUpdate)
                             break;
-                        intptr_t motorSlot = *(int*)((char*)motorStruct->boneBodyMap + off);
+                        intptr_t motorSlot = motorStruct->boneToRigidBodyMap.items[idx];
                         if (motorSlot >= 0) {
-                            Struct_141075be0_v40* motorConstraint = (Struct_141075be0_v40*)((char**)motorStruct->rigidBodies)[motorSlot];
-                            if (motorConstraint) {
-                                __m128 motorVelSq = _mm_loadu_ps(&((Struct_141075be0_v40_2*)motorConstraint)->linearVelocity);
+                            hkpRigidBody* motorBody = motorStruct->rigidBodies.items[motorSlot];
+                            if (motorBody) {
+                                __m128 motorVelSq = _mm_loadu_ps((const float*)&motorBody->motion.linearVelocity);
                                 motorVelSq = _mm_mul_ps(motorVelSq, motorVelSq);
                                 __m128 y = _mm_shuffle_ps(motorVelSq, motorVelSq, 0x55);
                                 __m128 sum = _mm_add_ss(y, motorVelSq);
                                 __m128 z = _mm_shuffle_ps(motorVelSq, motorVelSq, 0xAA);
                                 sum = _mm_add_ss(z, sum);
-                                float thr = str_Empty_11[motorConstraint->qualityType];
+                                float thr = str_Empty_11[motorBody->motion.motionState.maxLinearVelocity[0]];
                                 doUpdate = _mm_cvtss_f32(sum) > (thr * thr);
                             }
                         }
                         ++idx;
-                        off += 4;
                     } while (idx < motorCount);
                 }
             }
             if (doUpdate) {
                 if (poseOverride)
-                    hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skelData->parentIndices, skelData->referencePose, (__int64)buf2.p);
-                hkaRagdollInstance_setPoseModelSpace(ragdoll->ragdollInstance, buf2.p, &ragdoll->worldTransform[0]);
-                ragdoll->isControllerResetPending = 1;
+                    hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skelData->parentIndices.items, (long long)skelData->referencePose.items, (__int64)buf2.p);
+                hkaRagdollInstance_setPoseModelSpace(this->ragdollInstance, buf2.p, &this->worldFromModel);
+                this->isControllerResetPending = 1;
             }
         } else if (state == 3) {
-            Struct_141075be0_v24* motorOwner = (Struct_141075be0_v24*)ragdoll->ragdollInstance;
-            intptr_t count = motorOwner->skeleton->unk30;
+            hkaRagdollInstance* motorOwner = this->ragdollInstance;
+            intptr_t count = motorOwner->skeleton->bones.size;
             if (count > 0) {
                 for (intptr_t i = 0; i < count; ++i) {
-                    intptr_t motorIndex = ((int*)motorOwner->boneBodyMap)[i];
+                    intptr_t motorIndex = motorOwner->boneToRigidBodyMap.items[i];
                     if ((int)motorIndex - 1 >= 0) {
-                        Struct_141075be0_v28* motorTarget = (Struct_141075be0_v28*)*(char**)((char*)motorOwner->constraints + motorIndex * 8 - 8);
+                        hkpConstraintInstance* motorTarget = motorOwner->constraints.items[motorIndex - 1];
                         if (motorTarget) {
-                            char* wrappedData = (char*)motorTarget->wrappedData;
+                            char* wrappedData = (char*)motorTarget->data;
                             if ((*(unsigned int (**)(char*))(*(char**)wrappedData + 0x58))(wrappedData) == 0xD)
                                 wrappedData = (char*)hkpMalleableConstraintData_getWrappedConstraintData(wrappedData);
                             if (wrappedData) {
@@ -2477,13 +1974,13 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
                     }
                 }
             }
-            bhkRagdollController_SetMotorTargets(ragdoll->ragdollInstance, buf1.p);
-            ragdoll->driveMode = 0;
+            bhkRagdollController_SetMotorTargets(this->ragdollInstance, buf1.p);
+            this->driveMode = 0;
         }
     }
 
-    if (ragdoll->isPoseSetForced) {
-        ragdoll->driveMode = savedState;
-        ragdoll->isPoseSetForced = 0;
+    if (this->isPoseSetForced) {
+        this->driveMode = savedState;
+        this->isPoseSetForced = 0;
     }
 }

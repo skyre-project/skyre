@@ -9,7 +9,8 @@
 #include <stddef.h>
 #include "types/Struct_140bf2450.h"
 #include <string.h>
-#include "types/Struct_141079490.h"
+#include "types/hkaBone.h"
+#include "types/hkaSkeleton.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -152,9 +153,9 @@ bool bhkPoseArray::BoneMatch(Struct_140bf2450* nameList /* src: GUESS (low) (onl
 
 // sub_1410c3200  name: bhkPoseArray::CreatePoseForRagdoll  // src: LE_MAP (?CreatePoseForRagdoll@bhkPoseArray@@QAEXPAVhkQsTransform@@PBVhkaSkeleton@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 4.6)
 // sub_1410c3200: Extract pose transforms matching skeleton bone names
-void bhkPoseArray::CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, Struct_141079490* poseSet /* src: GUESS (low) */, unsigned poseIndex /* src: GUESS (medium) */) {
+void bhkPoseArray::CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, hkaSkeleton* skeleton /* src: GUESS (low) */, unsigned poseIndex /* src: GUESS (medium) */) {
     SKD_FN(1410c3200);
-    int64_t count = poseSet->boneCount;  // src: GUESS (low)
+    int64_t count = skeleton->bones.size;  // src: GUESS (low)
     s64 poseIdx = poseIndex;
     if (count > 0) {
         char* out = dst + 0x20;  // src: GUESS (low)
@@ -164,7 +165,7 @@ void bhkPoseArray::CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, Struct
             unsigned numBones = this->numBones;
             unsigned boneIdx = 0;  // src: GUESS (medium)
             // Name pointers in the list carry a low tag bit; mask it off before comparing.
-            const char* boneName = (const char*)(*(uint64_t*)((char*)poseSet->unk28 + offset) & ~1ULL);  // src: GUESS (medium)
+            const char* boneName = (const char*)(*(uint64_t*)((char*)skeleton->bones.items + offset) & ~1ULL);  // src: GUESS (medium)
             if (numBones) {
                 s64 nameOffset = 0;  // src: GUESS (medium)
                 do {

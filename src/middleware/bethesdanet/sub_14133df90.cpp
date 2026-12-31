@@ -6,7 +6,7 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14133df90(void** self) {
+extern "C" void sub_14133df90(void** self) noexcept {
     try {
         void* p = self[0x34];
         if (p) {

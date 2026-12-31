@@ -20,13 +20,13 @@ struct Operation {
 static_assert(offsetof(Operation, text) == 0x48, "Operation layout");
 static_assert(offsetof(Operation, unk100) == 0x100, "Operation layout");
 
-extern "C" void bnet_Subscription_Detach(Tracked* self);  // 14130a840: lets all pointers to the object go
+extern "C" void bnet_Subscription_Detach(Tracked* self) throw(...);  // 14130a840: lets all pointers to the object go
 extern "C" char DAT_141b1f340[];  // vtables of the class
 extern "C" char DAT_141b1f378[];
 extern "C" char DAT_141ae8920[];  // vtables of its base classes
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void sub_1414799e0(Operation* self) {
+extern "C" void sub_1414799e0(Operation* self) noexcept {
     self->vtbl = DAT_141b1f340;
     self->tracked.vtbl = DAT_141b1f378;
     bnet_Subscription_Detach(&self->tracked);

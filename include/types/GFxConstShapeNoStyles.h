@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "types/_nested.h"
 #include "types/_hk.h"
+#include "types/GFxShapeBase.h"
 
 struct GFxConstShapeNoStyles;
 
@@ -14,15 +15,9 @@ struct GFxConstShapeNoStyles_vtbl {
 };
 static_assert(sizeof(GFxConstShapeNoStyles_vtbl) == 0x8, "GFxConstShapeNoStyles vtable");
 
-struct GFxConstShapeNoStyles {
-    union {
-    void* __vftable;                          // 00
-    const GFxConstShapeNoStyles_vtbl* vtbl;
-    };
-    unsigned char _pad_8[0x38];
-    void* pPaths;                             // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
+struct GFxConstShapeNoStyles : public GFxShapeBase {
+    const uint8_t* pPaths;                    // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
 };
 
 static_assert(sizeof(GFxConstShapeNoStyles) == 0x48, "GFxConstShapeNoStyles layout");
-static_assert(offsetof(GFxConstShapeNoStyles, __vftable) == 0x00, "GFxConstShapeNoStyles layout");
 static_assert(offsetof(GFxConstShapeNoStyles, pPaths) == 0x40, "GFxConstShapeNoStyles layout");

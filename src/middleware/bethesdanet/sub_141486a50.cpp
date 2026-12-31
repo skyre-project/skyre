@@ -24,7 +24,8 @@ extern "C" long long bnet_ErrorFromSecurityStatus(long status);  // 1413e3000: t
 extern "C" bool bnet_SocketHolder_IsClosed(const void* socket);  // 14147b3c0: it is closed
 extern "C" void bnet_SecureSocket_HandshakeStep(HandshakeOperation* self);  // 141483810: sends the token
 extern "C" void sub_141487350(HandshakeOperation* self);  // receives the next one
-extern "C" bnet::FixedString<128>* FixedString_FixedString_Format_8d960(bnet::FixedString<128>* self, const char* format, ...);  // 14128d960: Format
+static_assert(sizeof(bnet::FixedString<128>) == 0xA0, "bnet::FixedString<128>");
+extern "C" bnet::FixedString<128> FixedString_FixedString_Format_8d960(const char* format, ...);  // 14128d960: Format
 
 extern "C" void sub_141486a50(HandshakeOperation* self, const bnet::MessageResult* result) {
     constexpr long kOk = 0;
@@ -42,7 +43,6 @@ extern "C" void sub_141486a50(HandshakeOperation* self, const bnet::MessageResul
         else
             sub_141487350(self);
     } else {
-        bnet::LocalFixedString<128> message;
-        Operation_SetError_86700(self, kUnknownError, FixedString_FixedString_Format_8d960(&message, "Unknown initialize security context status: %ld", self->status)->Get());
+        Operation_SetError_86700(self, kUnknownError, FixedString_FixedString_Format_8d960("Unknown initialize security context status: %ld", self->status).Get());
     }
 }

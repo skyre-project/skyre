@@ -17,7 +17,9 @@ struct GFxTextParagraph {
     GFxTextParagraphFormat* pFormat;          // 18  // src: SCALEFORM_SDK (type)
     void* FormatInfo;                         // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
     uint64_t unk28;                           // 28
-    unsigned char _pad_30[0x14];
+    uint64_t FormatInfo_Capacity;             // 30  // src: SCALEFORM_SDK
+    uint64_t StartIndex;                      // 38  // src: SCALEFORM_SDK (the paragraph's place in the document)
+    uint32_t UniqueId;                        // 40  // src: SCALEFORM_SDK
     uint16_t ModCounter;                      // 44  // src: SCALEFORM_SDK +0x44 (old: unk44)
     unsigned char _pad_46[0x2];
 };

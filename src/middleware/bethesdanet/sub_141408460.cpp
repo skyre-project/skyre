@@ -59,8 +59,6 @@ extern "C" Opaque_141408460_builder* sub_141408460(Opaque_141408460_builder* res
         const JsonWriter* json = JsonWriter_ctor_07e40(&writer, member->value);  // src: GUESS (high)
         JsonWriter_WriteKeyAndValue(result, member->name.Get(), json);
         bnet_Buffer_dtor_89b60(&writer.levels);
-        if (writer.text.first)
-            bnet::Free(writer.text.first);
     }
     JsonWriter_EndObject(result);
     return result;

@@ -15,6 +15,8 @@
 #include "types/GFxTextFormatRecord.h"
 #include "types/Struct_140e49d30.h"
 #include "types/Struct_140d4fb80.h"
+#include "types/GFxTextDocView.h"
+#include "types/GFxTextDocView__HighlightDesc.h"
 #include "alloc_tag_vslot_path_helpers.h"
 #include "skd_ints.h"
 #include <float.h>
@@ -122,18 +124,6 @@ static_assert(sizeof(Struct_140e487d0_self) == 0x1D0, "Struct_140e487d0_self lay
 extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* obj, void* text, unsigned long long textLen, int, void* format, const void* paraFormat);  // 140e3c730
 extern "C" long long GFxStyledText_AppendString_DefaultFormat(void* self, long long pstr, long long length, long long newLinePolicy);  // 140e3c710
 struct GFxDrawingContext;
-namespace {
-// Struct_140e48c80_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e48c80_allocated {
-    unsigned char _pad_0[0x38];
-    unsigned char drawingContext[0xC0];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int unkF8;                 // F8
-    unsigned int unkFC;                 // FC
-    unsigned short unk100;              // 100
-    unsigned char _pad_102[0x2];
-};
-static_assert(sizeof(Struct_140e48c80_allocated) == 0x104, "Struct_140e48c80_allocated layout");
-}
 extern "C" char* sub_140e75ec0(void* a);
 extern "C" GFxDrawingContext* GFxDrawingContext_ctor(GFxDrawingContext* a);  // 140e06900
 namespace {
@@ -483,7 +473,7 @@ extern "C" void Scaleform_Render_Text_LineBuffer_Scale(TextLines* lines, float s
 extern "C" void* GFxTextLineBuffer_Line_GetFormatData(TextLine* line);  // 140e331c0
 extern "C" void GFxTextLineBuffer_TextLineAllocator_FreeLine(void* allocator, TextLine* line);  // 140e32fc0
 extern "C" uint64_t GetWideStringLength_40870(Paragraph* paragraph);  // 140e40870
-extern "C" uint64_t sub_140e53a20(TextEditor* editor, uint64_t position);
+extern "C" uint64_t GFxTextEditorKit_TextPos2GlyphPos(TextEditor* editor, uint64_t position);  // 140e53a20
 extern "C" void Scaleform_Render_Text_ParagraphFormatter_Format(ParagraphFormatter* formatter, Paragraph* paragraph);  // 140e4a3c0
 extern "C" void Scaleform_Render_Text_GFxLineCursor_ctor(void* textFormat);  // 140e472c0
 extern "C" void GFxLineCursor_dtor(void* textFormat);  // 140e47730
@@ -547,7 +537,7 @@ struct TextSize {
 __forceinline void KeepParagraph(TextDocView* view, ParagraphFormatter& formatter, LineCursor& cursor, Paragraph* paragraph, TextSize& size) {
     uint64_t textPos = paragraph->startIndex;  // src: GUESS (high)
     if (view->editor)
-        textPos = sub_140e53a20(view->editor, textPos);
+        textPos = GFxTextEditorKit_TextPos2GlyphPos(view->editor, textPos);
     for (; cursor.IsValid(); cursor.Advance()) {
         TextLine* line = cursor.Line();  // src: GUESS (high)
         if (line->ParagraphId() != paragraph->id)
@@ -1171,25 +1161,23 @@ long long Scaleform__Render__Text__DocView::AppendText_140e487d0(long long text 
 // sub_140e48c80  name: Scaleform::Render::Text::DocView::CreateHighlighterManager  // src: FO4_PDB (?CreateHighlighterManager@DocView@Text@Render@Scaleform@@QEAAPEAVHighlighter@234@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 3.9 above the next one)
 char* Scaleform__Render__Text__DocView::CreateHighlighterManager() {
     SKD_FN(140e48c80);
-    Struct_140e503d0* self /* src: GUESS (medium) */ = (Struct_140e503d0*)this;
-    char* loaded = ((char*)self->highlight);  // src: GUESS (medium) cached object at +0x28
-    if (!loaded) {
-        unsigned int poolSize = 0x144;  // src: GUESS (low) in/out size for the allocator
-        Struct_140e48c80_allocated* allocated = (Struct_140e48c80_allocated*)((char* (*)(void*, char*, unsigned int, unsigned int*))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->AllocAutoHeap_E)((*(GMemoryHeap**)&GMemory_pGlobalHeap), (char*)self, 0x108, &poolSize);  // src: GUESS (low)
-        loaded = (char*)allocated;
-        if (allocated) {
-            sub_140e75ec0(allocated);  // src: GUESS (low)
-            GFxDrawingContext_ctor((GFxDrawingContext*)&allocated->drawingContext);  // src: GUESS (low)
-            allocated->unkF8 = 0xbf800000;
-            allocated->unk100 = 0;
-            allocated->unkFC = 0xbf800000;
-            (*(void**)&self->highlight) = allocated;
-            return (char*)allocated;  // src: GUESS (low)
+    GFxTextDocView* const self = (GFxTextDocView*)this;
+    if (!self->pHighlight) {
+        unsigned int statId = 0x144;
+        GMemoryHeap* const heap = *(GMemoryHeap**)&GMemory_pGlobalHeap;
+        GFxTextDocView__HighlightDesc* highlight = (GFxTextDocView__HighlightDesc*)heap->vtbl->AllocAutoHeap_E(heap, self, sizeof(GFxTextDocView__HighlightDesc), &statId);
+        if (highlight) {
+            sub_140e75ec0(highlight->HighlightManager);
+            GFxDrawingContext_ctor((GFxDrawingContext*)highlight->BackgroundDrawing);
+            highlight->HScrollOffset = -1.0f;
+            highlight->FormatCounter = 0;
+            highlight->VScrollOffset = -1.0f;
         } else {
-            (self->highlight) = 0;
+            highlight = nullptr;
         }
+        self->pHighlight = highlight;
     }
-    return loaded;  // src: GUESS (low)
+    return (char*)self->pHighlight->HighlightManager;
 }
 
 // sub_140e48ee0  name: Scaleform::Render::Text::DocView::CreateVisibleTextLayout  // src: FO4_PDB (?CreateVisibleTextLayout@DocView@Text@Render@Scaleform@@QEAAXAEAVBuilder@TextLayout@34@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 2.2 above the next one)

@@ -1,61 +1,31 @@
-// name: hkLocalNamedMap::hkLocalNamedMap_FromNames  // src: GUESS (confidence: low) (makes an array on the stack allocator and a name table and adds the given names (sub_140c01190))
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140c00d10: init a bump-allocated buffer header from TLS arena (returns a1)
-#include "types/hkMemoryRouter.h"
-#include "types/Struct_140c00d10.h"
-#include "types/Struct_140ab59a0.h"
-#include "global_names.h"  // global names
+// name: hkbSymbolLinker::hkbSymbolLinker  // src: GUESS (confidence: high) (makes the empty linker of 0x38 bytes with room for the names on the stack of the thread and adds the given ones; hkbWorld's constructor makes the same record without names)
+// A linker with a list of names; each gets its place in the list as its number.
+#include "havok_stack_memory.h"
+#include "types/hkbSymbolLinker.h"
 
-namespace {
-// Struct_140c00d10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c00d10_p {
-    unsigned char _pad_0[0x20];
-    unsigned char nameMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c00d10_p) == 0x28, "Struct_140c00d10_p layout");
+extern "C" void* hkCachedHashMap_ctor_b5560(clib::hkMapOf* map);  // 140ab5560
+extern "C" void hkbSymbolLinker_addNames(hkbSymbolLinker* self, const char** names, int numNames);  // 140c01190
+
+static __forceinline void* AllocateNames(int numNames) {
+    havok::ThreadStack* stack = havok::GetThreadStack();
+    const int bytes = havok::RoundUp(numNames * (int)sizeof(clib::hkStringPtr), 128);
+    char* block = stack->current;
+    char* end = block + bytes;
+    if (bytes > stack->slabSize || end > stack->slabEnd) return hkLifoAllocator_allocateFromNewSlab(stack, bytes);
+    stack->current = end;
+    return block;
 }
 
-namespace {
-// Struct_140c00d10_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c00d10_Value {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-};
-static_assert(sizeof(Struct_140c00d10_Value) == 0x28, "Struct_140c00d10_Value layout");
-}
-struct Lifo;
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
-extern "C" void* hkLocalNamedMap_addNames(void* a1, void* a2, unsigned a3);  // 140c01190
-extern "C" unsigned long DAT_14325a844;
-extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-
-struct Opaque_140c00d10_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140c00d10(Struct_140c00d10* self, Opaque_140c00d10_a2* a2, unsigned numNames /* src: GUESS (medium) */) {
-    Struct_140c00d10* p = self;
-    void* current = 0;
-    p->names = 0;
-    p->nameCount = 0;
-    p->nameCapacity = 0x80000000u;
-    p->unk18 = numNames;
-    if (numNames) {
-        hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int allocBytes = (8u * numNames + 0x7Fu) & 0xFFFFFF80u;
-        current = Value->stack.cur;
-        unsigned long long newCurrent = (long long)current + (long long)allocBytes;
-        if (allocBytes > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end)
-            current = hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, allocBytes);
-        else
-            *(unsigned long long*)&Value->stack.cur = newCurrent;
-    }
-    p->names = current;
-    p->unk10 = current;
-    p->nameCapacity = numNames | 0x80000000u;
-    hkCachedHashMap_ctor_b5560((void**)((Struct_140c00d10_p*)p)->nameMap);
-    hkLocalNamedMap_addNames(self, a2, numNames);
+extern "C" hkbSymbolLinker* sub_140c00d10(hkbSymbolLinker* self /* src: GUESS (high) */, const char** names /* src: GUESS (medium) */, int numNames /* src: GUESS (medium) */) {
+    self->idToNameMap.data = nullptr;
+    self->idToNameMap.size = 0;
+    self->idToNameMap.capacityAndFlags = 0x80000000;
+    self->localCapacity = numNames;
+    void* memory = numNames ? AllocateNames(numNames) : nullptr;
+    self->idToNameMap.data = memory;
+    self->localMemory = memory;
+    self->idToNameMap.capacityAndFlags = numNames | 0x80000000;  // the array does not own its memory
+    hkCachedHashMap_ctor_b5560(&self->nameToIdMap);
+    hkbSymbolLinker_addNames(self, names, numNames);
     return self;
 }

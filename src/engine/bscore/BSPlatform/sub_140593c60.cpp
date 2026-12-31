@@ -99,7 +99,7 @@ extern "C" bool sub_140593c60(void* self, SharedEvent* event) {
         MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)content);
         NamedEntry_SetBundleContents(&bundle, content);
         ContentData id;
-        CopyContent(&id, &content->unk0D0);
+        CopyContent(&id, &content->contentId);
         ContentData argument;
         CopyContent(&argument, &id);
         if (InstalledContent_HasEntry(g_pInstalledContent, &argument)) {

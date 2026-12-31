@@ -1,5 +1,6 @@
 // name: GASPrototype<GASTextSnapshotObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASTextSnapshotObject,GASEnvironment>'s vtable 141a37e20 in the GFx 3.3.94 library)
 // Scalar deleting-dtor style: reset vptrs, run base dtors, conditionally free (flags&1), via MM vtbl+0x60 or sized free.
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a37e20.h"
 #include "global_names.h"  // global names
@@ -30,10 +31,9 @@ extern "C" char DAT_141a37d78[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(char* r);  // 140dcfdc0
 
-extern "C" GVClass_141a37e20* sub_140dcfeb0(GVClass_141a37e20* self, char flags) {
+extern "C" GVClass_141a37e20* sub_140dcfeb0(GVClass_141a37e20* self, unsigned flags) {
     *(void**)self = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_20;
     Struct_140dcfeb0_v4* unk90 = (Struct_140dcfeb0_v4*)((Struct_140dcfeb0_a1*)self)->prototypeBase;
@@ -43,13 +43,6 @@ extern "C" GVClass_141a37e20* sub_140dcfeb0(GVClass_141a37e20* self, char flags)
     self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
     GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfeb0_a1*)self)->charRefs);
     GASObject_dtor((char*)self);
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            GMemoryHeap* mm = GMemory_pGlobalHeap;
-            mm->vtbl->Free(mm, self);
-            return self;
-        }
-        ((void (*)(char*, unsigned))crt_global_delete)((char*)self, 0xD0);
-    }
+    gfx::FinishDelete((char*)self, flags, 0xD0);
     return self;
 }

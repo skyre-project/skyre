@@ -56,12 +56,12 @@ extern "C" void sub_140e43020(GFxTextParagraph* table /* src: GUESS (medium) */,
                     GRangeDataArray_SetRange((char*)&table->FormatInfo, &c);
                     int* cur = c.p;  // src: GUESS (medium)
                     if (cur) {
-                        if ((*cur)-- == 1) {
+                        if (--*cur == 0) {
                             GFxTextFormat_dtor((char*)cur);
                             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, cur);
                         }
                     }
-                    if ((*refOut)-- == 1) {
+                    if (--*refOut == 0) {
                         GFxTextFormat_dtor((char*)refOut);
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, refOut);
                     }

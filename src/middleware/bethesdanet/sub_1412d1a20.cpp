@@ -10,7 +10,7 @@ struct Struct_1412d1a20_a1 {
 };
 static_assert(sizeof(Struct_1412d1a20_a1) == 0x18, "Struct_1412d1a20_a1 layout");
 }
-extern "C" void sub_1412d1a20(Struct_1412d1a20_a1* callable /* src: GUESS (medium) */) {
+extern "C" void sub_1412d1a20(Struct_1412d1a20_a1* callable /* src: GUESS (medium) */) noexcept {
     try {
         void (*fn)(void*) = *(void (**)(void*))(&callable->deleter);
         if (fn) {

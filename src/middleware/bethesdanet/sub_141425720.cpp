@@ -29,14 +29,14 @@ struct ListenOperation {
 static_assert(offsetof(ListenOperation, topic) == 0x70, "ListenOperation layout");
 static_assert(offsetof(ListenOperation, proxy) == 0x338, "ListenOperation layout");
 
-extern "C" msvc::SharedPointer* std_shared_ptr_shared_ptr_FromAt18(const SharedSession* self, msvc::SharedPointer* result);  // 141305a30: a new share of the session
-extern "C" void* sub_141308c80(void* session);
-extern "C" void* bnet_Session_GetNotifications(void* session);  // 141308a40: its notifications
+extern "C" msvc::SharedPointer* std_shared_ptr_shared_ptr_FromAt18(const SharedSession* self, msvc::SharedPointer* result) throw(...);  // 141305a30: a new share of the session
+extern "C" void* sub_141308c80(void* session) throw(...);
+extern "C" void* bnet_Session_GetNotifications(void* session) throw(...);  // 141308a40: its notifications
 extern "C" NotificationProxy* sub_141394170(void* notifications, NotificationProxy* result, const SharedSession* shared, void* unk068, void* unk,
-                                            const unsigned long long* topic, void* callback);  // registers the listener
-extern "C" void std_shared_ptr_dtor_84e80(bnet::AsyncOperation** operation);  // 141284e80: the proxy lets its operation go
-extern "C" void bnet_CriticalSection_Lock(void* criticalSection);  // 1412ed490: EnterCriticalSection
-extern "C" void bnet_CriticalSection_Unlock(void* criticalSection);  // 1412ed4a0: LeaveCriticalSection
+                                            const unsigned long long* topic, void* callback) throw(...);  // registers the listener
+extern "C" void std_shared_ptr_dtor_84e80(bnet::AsyncOperation** operation) throw(...);  // 141284e80: the proxy lets its operation go
+extern "C" void bnet_CriticalSection_Lock(void* criticalSection) throw(...);  // 1412ed490: EnterCriticalSection
+extern "C" void bnet_CriticalSection_Unlock(void* criticalSection) throw(...);  // 1412ed4a0: LeaveCriticalSection
 
 struct SessionShare : msvc::SharedPointer {
     __forceinline explicit SessionShare(const SharedSession* shared) { std_shared_ptr_shared_ptr_FromAt18(shared, this); }
@@ -67,7 +67,7 @@ static __forceinline void MoveAssign(NotificationProxy* self, NotificationProxy*
         bnet_CriticalSection_Unlock(state->criticalSection);
 }
 
-extern "C" void sub_141425720(ListenOperation* self) {
+extern "C" void sub_141425720(ListenOperation* self) throw(...) {
     SessionShare session(&self->shared);
     SessionShare sameSession(&self->shared);
     void* unk = sub_141308c80(session.object);

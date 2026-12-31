@@ -2,7 +2,7 @@
 // Makes all textures for the glyphs that do not exist yet.
 #include "gfx_glyph_cache.h"
 
-extern "C" void sub_140e9f4c0(gfx::GlyphTextures* self, gfx::TextureRenderer* renderer) {
-    for (unsigned i = 0; i < self->numTextures; ++i)
+extern "C" void sub_140e9f4c0(GFxGlyphRasterCache* self, GRenderer* renderer) {
+    for (unsigned i = 0; i < self->MaxNumTextures; ++i)
         gfx::MakeCacheTexture(self, renderer, i);
 }

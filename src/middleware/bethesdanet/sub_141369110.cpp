@@ -13,15 +13,14 @@ struct Request {
 };
 constexpr int kMethod = 10;
 extern "C" char DAT_141af8500[];  // vtable
-extern "C" Address* bnet_BuildContentSearchAddress(Address* self, const Filter* filter);  // 1413694e0: builds the address
+static_assert(sizeof(Address) == 0xFD0, "Address");
+extern "C" Address bnet_BuildContentSearchAddress(const Filter* filter);  // 1413694e0: builds the address
 extern "C" void bnet_Mods_ListContentRequest_Base_ctor(Request* self, int method, const char* address, int unk3, bnet::OwnedPointer* callback, bool unk5, bool unk6);  // 141368ec0: base class
 extern "C" void bnet_Request_AddStandardHeaders(Request* self);  // 1413d4000: adds the headers
 extern "C" bool bnet_Request_AddLanguageHeader(Request* self, unsigned user);  // 1413d4160: adds the ones of a user
 
 extern "C" Request* sub_141369110(Request* self, unsigned user, const Filter* filter, bnet::OwnedPointer* callback) {
-    Address address;
-    bnet_Mods_ListContentRequest_Base_ctor(self, kMethod, bnet_BuildContentSearchAddress(&address, filter)->Get(), 0, callback, false, false);
-    ((bnet::Vector<char>*)&address)->FreeBlock();
+    bnet_Mods_ListContentRequest_Base_ctor(self, kMethod, bnet_BuildContentSearchAddress(filter).Get(), 0, callback, false, false);
     self->vtbl = DAT_141af8500;
     bnet_Request_AddStandardHeaders(self);
     if (filter->isForUser)

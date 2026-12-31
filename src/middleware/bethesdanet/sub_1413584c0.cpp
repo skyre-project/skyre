@@ -1,5 +1,6 @@
 // name: bnet::GetContentStatusMinimalRequest::OnResponse  // src: GUESS (confidence: medium) (it reads this answer, 1413ffa70; the log text says GetContentRequest)
 // The server has answered a request for the state of one mod. Reads it from the JSON text and gives the callback away.
+#include <new>
 #include "bnet_request.h"
 #include "global_names.h"  // global names
 
@@ -23,8 +24,7 @@ extern "C" bnet::OwnedPointer* sub_1413584c0(bnet::Request* self, bnet::OwnedPoi
         self->vtbl->Fail(self, result, error);
         return result;
     }
-    ContentStatus* answer = (ContentStatus*)g_bnet_ModDetails_dtor_pItem(sizeof(ContentStatus));
-    *answer = {};
+    ContentStatus* answer = new (g_bnet_ModDetails_dtor_pItem(sizeof(ContentStatus))) ContentStatus();
     bnet::TemporaryPointer owner;
     owner.object = answer;
     owner.deleter = Delete_57eb0;

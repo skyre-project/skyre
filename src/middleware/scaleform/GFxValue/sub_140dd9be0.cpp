@@ -197,11 +197,11 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         sub_140ddb190(actArr, actArr->size + 1);
         char* s1 = (char*)process->pAltStream;
         if (!s1)
-            s1 = (char*)&process->ProcessInfo_Stream___vftable;
+            s1 = (char*)&process->ProcessInfo.Stream;
         int tagEndPosition = GFxStream_GetTagEndPosition(s1);
         Struct_140dd9be0_s2* s2 = (Struct_140dd9be0_s2*)(char*)process->pAltStream;
         if (!s2)
-            s2 = (Struct_140dd9be0_s2*)&process->ProcessInfo_Stream___vftable;
+            s2 = (Struct_140dd9be0_s2*)&process->ProcessInfo.Stream;
         unsigned int actionLength = s2->bufferedSize - s2->filePos - s2->bufferPos + tagEndPosition;
         GFxButtonAction_Read(actArr->data - 0x20 + (actArr->size << 5), (char*)s2, 7, actionLength);
     } else if (tagType == 0x11) {
@@ -211,7 +211,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         unsigned int skipOffset = GFxLoadProcess_ReadU16((char*)process);
         Struct_140d271d0* stream = (Struct_140d271d0*)(char*)process->pAltStream;
         if (!stream)
-            stream = (Struct_140d271d0*)&process->ProcessInfo_Stream___vftable;
+            stream = (Struct_140d271d0*)&process->ProcessInfo.Stream;
         int offsetPos = (int)(skipOffset - 2) + (stream->filePosition - stream->bufferedSize + (int)stream->bufferPosition);
         InitRecord(&rec);
         if (GFxButtonRecord_Read(&rec, (char*)process, 0x22, 0)) {
@@ -268,13 +268,13 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         if (skipOffset > 0) {
             char* s0 = (char*)process->pAltStream;
             if (!s0)
-                s0 = (char*)&process->ProcessInfo_Stream___vftable;
+                s0 = (char*)&process->ProcessInfo.Stream;
             GFxStream_SetPosition(s0, offsetPos);
             SkyArr32* actArr = (SkyArr32*)&buttonDef->ButtonActions_Data;
             for (;;) {
                 Struct_140d271d0* s = (Struct_140d271d0*)(char*)process->pAltStream;
                 if (!s)
-                    s = (Struct_140d271d0*)&process->ProcessInfo_Stream___vftable;
+                    s = (Struct_140d271d0*)&process->ProcessInfo.Stream;
                 unsigned int pos = s->bufferPosition;
                 int avail = s->bufferedSize - (int)pos;
                 s->unusedBitCount = 0;
@@ -317,7 +317,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
                 } else {
                     char* s2 = (char*)process->pAltStream;
                     if (!s2)
-                        s2 = (char*)&process->ProcessInfo_Stream___vftable;
+                        s2 = (char*)&process->ProcessInfo.Stream;
                     int endPos = GFxStream_GetTagEndPosition(s2);
                     actLen = endPos - Scaleform_GFx_LoadProcess_Tell((char*)process);
                 }
@@ -327,13 +327,13 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
                     break;
                 char* s3 = (char*)process->pAltStream;
                 if (!s3)
-                    s3 = (char*)&process->ProcessInfo_Stream___vftable;
+                    s3 = (char*)&process->ProcessInfo.Stream;
                 int limitPos = GFxStream_GetTagEndPosition(s3);
                 if (Scaleform_GFx_LoadProcess_Tell((char*)process) >= limitPos)
                     break;
                 char* s4 = (char*)process->pAltStream;
                 if (!s4)
-                    s4 = (char*)&process->ProcessInfo_Stream___vftable;
+                    s4 = (char*)&process->ProcessInfo.Stream;
                 GFxStream_SetPosition(s4, targetPos - 2);
             }
         }

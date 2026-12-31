@@ -98,10 +98,10 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
             (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
                 objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
-            if ((keyStr->refCount)-- == 1)
+            if (--keyStr->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)keyStr);
             GASValue_dtor((char*)&val);
-            if ((sVal->refCount)-- == 1)
+            if (--sVal->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)sVal);
 
             GStringBuffer_Clear((char*)&buf1);
@@ -139,10 +139,10 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS
         (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
             objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
-        if ((keyStr->refCount)-- == 1)
+        if (--keyStr->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)keyStr);
         GASValue_dtor((char*)&val);
-        if ((sVal->refCount)-- == 1)
+        if (--sVal->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)sVal);
     }
 

@@ -1,20 +1,17 @@
 // name: std::_Med3_unchecked  // src: GUESS (confidence: high) (sorts three events of which the second is the pivot of the sort)
-// Puts three events into the order of their time; an event without one comes last.
-struct Event {
-    char unk00[0x18];                   // 00
-    unsigned long long time;            // 18  0: none
-};
-extern "C" void std_swap_0x58(Event* a, Event* b);  // 1412f40f0: std::iter_swap
+// Puts three fulfillments into the order of their display priority; one without a priority comes last.
+#include "bs_catalog_items.h"
 
-static __forceinline unsigned long long OrderOf(const Event* event) {
-    return event->time ? event->time : ~0ull;
+extern "C" void std_swap_0x58(CatalogFulfillment* a, CatalogFulfillment* b);  // 1412f40f0: std::iter_swap
+
+static __forceinline unsigned long long OrderOf(const CatalogFulfillment* item) {
+    return item->displayPriority ? item->displayPriority : ~0ull;
 }
-
-static __forceinline bool IsBefore(const Event* a, const Event* b) {
+static __forceinline bool IsBefore(const CatalogFulfillment* a, const CatalogFulfillment* b) {
     return OrderOf(a) < OrderOf(b);
 }
 
-extern "C" void sub_1412f32e0(Event* first, Event* middle, Event* last) {
+extern "C" void sub_1412f32e0(CatalogFulfillment* first, CatalogFulfillment* middle, CatalogFulfillment* last) {
     if (IsBefore(middle, first))
         std_swap_0x58(middle, first);
     if (!IsBefore(last, middle))

@@ -61,7 +61,7 @@ extern "C" bnet::OwnedPointer* sub_14137fe60(bnet::Request* self, bnet::OwnedPoi
     if (!bnet::FindMember(response, "platform.response", &json))
         return bnet::FailMissingMember(self, result, "\"platform.response\" not found in JSON",
                                        "JSON response error in GetRequest: \"platform.response\" not found");
-    bnet::JsonText downloadUrl = {};
+    bnet::JsonText downloadUrl;
     if (bnet_JsonNode_ReadStringView(json, "download_url", &downloadUrl) != bnet::kJsonFound)
         return bnet::FailMissingMember(self, result, "\"download_url\" not found in JSON",
                                        "JSON response error in TitleStorageGetRequest: \"download_url\" not found");

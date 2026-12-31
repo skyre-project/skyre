@@ -54,7 +54,7 @@ extern "C" void GFxPathDataEncoder_WriteSInt15(void* data, int value);  // 140e8
 extern "C" void GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt30(void* stream, unsigned int number);  // 140e80c30
 extern "C" void GFxPathDataEncoder_GArrayPagedLH_POD_WriteHLine(void* streamRef, int delta);  // 140e80ff0
 extern "C" long long GArrayPagedBase_allocatePage_81170(void* p, unsigned long long page);  // 140e81170
-extern "C" void* GArrayPagedBase_GFxFontCompactor_VertexType_allocatePage(unsigned long long* container, unsigned long long page);  // 140e812a0
+extern "C" void* GArrayPagedBase_allocatePage(unsigned long long* container, unsigned long long page);  // 140e812a0
 extern "C" void GFxFontCompactor_ComputeBounds(void* path, int* minX, int* minY, int* maxX, int* maxY);  // 140e81470
 extern "C" unsigned int GFxFontCompactor_GlyphEnd(void* self, unsigned int start);  // 140e81930
 extern "C" void GFxFontCompactor_NormalizeLastContour(void* self);  // 140e81b20
@@ -399,7 +399,7 @@ finish:
     uint64_t rIdx = recArr->size;
     uint64_t rPage = rIdx >> 6;
     if (rPage >= recArr->cap) {
-        GArrayPagedBase_GFxFontCompactor_VertexType_allocatePage((unsigned long long*)recArr, rPage);
+        GArrayPagedBase_allocatePage((unsigned long long*)recArr, rPage);
         rIdx = recArr->size;
     }
     uint64_t packedRec = *(uint64_t*)&rec;

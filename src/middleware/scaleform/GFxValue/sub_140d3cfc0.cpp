@@ -162,7 +162,7 @@ extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* sr
         Struct_140d3cfc0_v18* unk00 = (Struct_140d3cfc0_v18*)key->nameRef;
         ++unk00->refCount;
         Struct_140d3cfc0_v19* dropNodeA = (Struct_140d3cfc0_v19*)occupiedEntry->key;
-        if ((dropNodeA->refCount)-- == 1)
+        if (--dropNodeA->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)dropNodeA);
         occupiedEntry->key = (uint64_t)unk00;
         uint64_t res = key->memberValue;
@@ -182,7 +182,7 @@ extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* sr
         Struct_140d3cfc0_v24* unk00 = (Struct_140d3cfc0_v24*)key->nameRef;
         ++unk00->refCount;
         Struct_140d3cfc0_v25* dropNodeB = (Struct_140d3cfc0_v25*)occupiedEntry->key;
-        if ((dropNodeB->refCount)-- == 1)
+        if (--dropNodeB->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)dropNodeB);
         occupiedEntry->key = (uint64_t)unk00;
         uint64_t res = key->memberValue;

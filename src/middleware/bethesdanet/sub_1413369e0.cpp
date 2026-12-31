@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" void sub_1413369e0(void** self /* src: GUESS (high) */) {
+extern "C" void sub_1413369e0(void** self /* src: GUESS (high) */) noexcept {
     try {
         void* v = *self;
         if (v) {

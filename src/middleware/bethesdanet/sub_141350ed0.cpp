@@ -10,7 +10,7 @@ struct Answer {
 static_assert(offsetof(Answer, unk048) == 0x48 && offsetof(Answer, unk168) == 0x168, "Answer layout");
 
 template <size_t kRoom>
-static __forceinline void Destroy(bnet::FixedString<kRoom>* text) {
+static __forceinline void Destroy(bnet::FixedString<kRoom>* text) noexcept {
     ((bnet::Vector<char>*)text)->FreeBlock();
 }
 

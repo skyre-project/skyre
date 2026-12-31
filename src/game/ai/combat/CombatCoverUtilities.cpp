@@ -2,12 +2,12 @@
 // Layout: types/CombatCoverUtilities.h
 #include "types/CombatCoverUtilities.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140815060.h"
 #include <intrin.h>
 #include <windows.h>
 #include "types/CombatCoverSearch.h"
-#include "types/Struct_140812370.h"
-#include "types/Struct_1408141f0.h"
+#include "types/CombatCoverEdge.h"
+#include "types/CombatCoverLocation.h"
+#include "types/CombatCoverSearchResult.h"
 #include <stdint.h>
 #include "types/_nested.h"
 #include <math.h>
@@ -76,21 +76,13 @@ static_assert(sizeof(Struct_1408154e0_vtable) == 0x10, "Struct_1408154e0_vtable 
 }
 // Opaque_1408154e0_ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408154e0_ref;
-namespace {
-// Struct_1408154e0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408154e0_holder {
-    unsigned char _pad_0[0x18];
-    void* coverLocation;  // 18  src: GUESS (low) (field of CombatCoverSearchResult)
-};
-static_assert(sizeof(Struct_1408154e0_holder) == 0x20, "Struct_1408154e0_holder layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" char sub_1408159b0(Struct_140812370* a1, char* a2, float a3, float* outPos, float* outAlt);
+extern "C" char sub_1408159b0(CombatCoverEdge* a1, char* a2, float a3, float* outPos, float* outAlt);
 extern "C" bool CombatUtilities_CheckNavmeshLocation(char* a1, void* a2, char v6);  // 140869390
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810
 extern "C" char BSPathingLocation_IsValidLocation(void* self, float radius);  // 1411b8000
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" Struct_1408141f0* CombatCoverMap_ReserveCover(void* self, Struct_140812370* edge, void* segment, float offset);
+extern "C" CombatCoverLocation* CombatCoverMap_ReserveCover(void* self, CombatCoverEdge* edge, void* segment, float offset);
 extern "C" float DAT_1420a2560;
 extern "C" float DAT_141945b5c;
 extern "C" char* DAT_143254a78;
@@ -188,14 +180,14 @@ extern "C" unsigned char BSNavmeshMath_LineToLineSegment2DIntersection(void* a, 
 
 // sub_140815060  name: CombatCoverUtilities::CheckCoverSafe  // src: LE_MAP (?CheckCoverSafe@CombatCoverUtilities@@SA_NPAVCombatCoverLocation@@ABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 7.7)
 // static
-bool CombatCoverUtilities::CheckCoverSafe(Struct_140815060* self /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */) {
+bool CombatCoverUtilities::CheckCoverSafe(CombatCoverLocation* location /* src: LE_MAP (type) */, void* ctx /* src: GUESS (low) */) {
     SKD_FN(140815060);
     bool result = true;  // src: GUESS (medium)
-    // Range check first; the handle path only runs when the flag at +0x94 bit 1 is set.
-    if (!CombatCoverEdge_CheckCover(&self->unk10[0], &self->locationX, ctx))
+    // On a ledge the height of the actor counts too.
+    if (!CombatCoverEdge_CheckCover(&location->coverEdge, &location->coverLocation, ctx))
         return false;
-    if ((((self->unk94) >> 1) & 1) != 0) {
-        int handleId = self->unk68;  // src: GUESS (medium)
+    if (((location->flags >> 1) & 1) != 0) {
+        int handleId = location->actorHandle;  // src: GUESS (medium)
         char* target = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &target);
         Rel guard = {target};  // src: GUESS (medium)
@@ -205,7 +197,7 @@ bool CombatCoverUtilities::CheckCoverSafe(Struct_140815060* self /* src: GUESS (
                 scale = Actor_GetSneakHeight((Actor*)target, false);
             else
                 scale = Actor_GetHeight((Actor*)target);
-            result = sub_140815cc0(&self->unk10[0], &self->locationX, ctx, scale);
+            result = sub_140815cc0(&location->coverEdge, &location->coverLocation, ctx, scale);
         }
     }
     return result;
@@ -215,18 +207,18 @@ bool CombatCoverUtilities::CheckCoverSafe(Struct_140815060* self /* src: GUESS (
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1408154e0: validates candidate pathing positions and updates target reference under spinlock
 // static
-bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUESS (medium) */, float radius /* src: GUESS (low) */, CombatCoverSearch* cfg /* src: GUESS (low) */) {
+bool CombatCoverUtilities::CheckCoverLocation(CombatCoverEdge* edge /* src: LE_MAP (type) */, float radius /* src: GUESS (low) */, CombatCoverSearch* cfg /* src: GUESS (low) */) {
     SKD_FN(1408154e0);
     int status = 0;  // src: GUESS (medium)
     Point3 firstPoint;  // src: GUESS (medium)
     Point3 secondPoint;  // src: GUESS (medium)
 
-    char hasPt2 = sub_1408159b0(self, (char*)&cfg->searchDataActorHandle, radius, &firstPoint.x, &secondPoint.x);  // src: GUESS (low)
+    char hasPt2 = sub_1408159b0(edge, (char*)&cfg->searchDataActorHandle, radius, &firstPoint.x, &secondPoint.x);  // src: GUESS (low)
 
-    bool reachable = ((bool (*)(Struct_140812370* self, char* probe, long long pos))CombatCoverEdge_CheckCover)(  // src: GUESS (low)
-        self, (char*)&firstPoint, (long long)&cfg->searchDataThreatLocation[0]);  // src: GUESS (low)
+    bool reachable = ((bool (*)(CombatCoverEdge* edge, char* probe, long long pos))CombatCoverEdge_CheckCover)(  // src: GUESS (low)
+        edge, (char*)&firstPoint, (long long)&cfg->searchDataThreatLocation[0]);  // src: GUESS (low)
 
-    if (!reachable || (self->unk03 != 0 && !((bool (*)(Struct_140812370* a1, float* a2, float* a3, float a4))sub_140815cc0)(self, &firstPoint.x, (float*)&cfg->searchDataThreatLocation[0], *(float*)&cfg->unk1C))) {
+    if (!reachable || (edge->heights.isLedge != 0 && !((bool (*)(CombatCoverEdge* a1, float* a2, float* a3, float a4))sub_140815cc0)(edge, &firstPoint.x, (float*)&cfg->searchDataThreatLocation[0], *(float*)&cfg->unk1C))) {
         status = 7;
     } else {
         float rMax = *(float*)&cfg->maxDistance;  // src: GUESS (medium)
@@ -272,7 +264,7 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
                 } while (idx < cfg->searchDataSize);
             }
 
-            Opaque_1408154e0_ref* ref = (Opaque_1408154e0_ref*)((Struct_1408154e0_unk08*)self->unk08)->unk38;  // src: GUESS (medium)
+            Opaque_1408154e0_ref* ref = (Opaque_1408154e0_ref*)((Struct_1408154e0_unk08*)edge->edgeHandle.navmeshInfo)->unk38;  // src: GUESS (medium)
             PathObj path1(&firstPoint, (char**)ref);  // src: GUESS (medium)
             if (!path1.check(*(float*)&cfg->searchDataActorRadius)) {
                 status = 11;
@@ -307,33 +299,33 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
                                              validator, &secondPoint, (char*)&cfg->searchDataThreatLocation[0])) {
                             status = 14;
                         } else {
-                            Struct_1408141f0* obj = CombatCoverMap_ReserveCover(((Struct_1408154e0_DAT_143254a78*)pCombatManager)->coverMap, self, &cfg->searchDataActorHandle, radius);  // src: GUESS (medium)
+                            CombatCoverLocation* obj = CombatCoverMap_ReserveCover(((Struct_1408154e0_DAT_143254a78*)pCombatManager)->coverMap, edge, &cfg->searchDataActorHandle, radius);  // src: GUESS (medium)
                             if (!obj) {
                                 status = 15;
                             } else {
-                                obj->coverLocationX = firstPoint.x;
-                                obj->coverLocationY = firstPoint.y;
-                                obj->coverLocationZ = firstPoint.z;
-                                obj->unk78 = secondPoint.x;
-                                obj->unk7C = secondPoint.y;
-                                obj->unk80 = secondPoint.z;
+                                obj->coverLocation.x = firstPoint.x;
+                                obj->coverLocation.y = firstPoint.y;
+                                obj->coverLocation.z = firstPoint.z;
+                                obj->attackLocation.x = secondPoint.x;
+                                obj->attackLocation.y = secondPoint.y;
+                                obj->attackLocation.z = secondPoint.z;
 
-                                if (obj->unk78 == obj->coverLocationX &&
-                                    obj->unk7C == obj->coverLocationY &&
-                                    obj->unk80 == obj->coverLocationZ) {
-                                    obj->unk94 &= ~4u;
+                                if (obj->attackLocation.x == obj->coverLocation.x &&
+                                    obj->attackLocation.y == obj->coverLocation.y &&
+                                    obj->attackLocation.z == obj->coverLocation.z) {
+                                    obj->flags &= ~CombatCoverLocation::kSeparateAttackLocation;
                                 } else {
-                                    obj->unk94 |= 4u;
+                                    obj->flags |= CombatCoverLocation::kSeparateAttackLocation;
                                 }
 
                                 RefPtr refGuard((RefObj*)obj);  // src: GUESS (medium)
-                                *(unsigned int*)&cfg->coverLocation = *(unsigned int*)&obj->coverLocationX;
-                                *(unsigned int*)&cfg->coverLocation[4] = *(unsigned int*)&obj->coverLocationY;
-                                *(unsigned int*)&cfg->coverLocation[8] = *(unsigned int*)&obj->coverLocationZ;
+                                *(unsigned int*)&cfg->coverLocation = *(unsigned int*)&obj->coverLocation.x;
+                                *(unsigned int*)&cfg->coverLocation[4] = *(unsigned int*)&obj->coverLocation.y;
+                                *(unsigned int*)&cfg->coverLocation[8] = *(unsigned int*)&obj->coverLocation.z;
 
                                 {  // publish under the spinlock guarding cfg+0x80
                                     SpinLockGuard lockGuard((volatile unsigned long*)&cfg->coverLocation[12]);  // src: GUESS (medium)
-                                    Struct_1408154e0_holder* holder = (Struct_1408154e0_holder*)cfg->coverSearchResult;  // src: GUESS (medium)
+                                    CombatCoverSearchResult* holder = (CombatCoverSearchResult*)cfg->coverSearchResult;  // src: GUESS (medium)
                                     if (holder) {
                                         RefObj* old = (RefObj*)holder->coverLocation;  // src: GUESS (medium)
                                         if (old != (RefObj*)obj) {
@@ -403,11 +395,11 @@ float* CombatCoverUtilities::GetDynamicCoverUpdateTimeStamp(float* out /* src: G
 // sub_140815cc0  name: CombatCoverUtilities::CheckLedgeCover  // src: LE_MAP (?CheckLedgeCover@CombatCoverUtilities@@KA_NABVCombatCoverEdge@@ABVNiPoint3@@1M@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 3.3 above the next one)
 // locals: src: GUESS (confidence: low) (named from their use)
 // static
-bool CombatCoverUtilities::CheckLedgeCover(Struct_140812370* self /* src: GUESS (medium) */, float* pivot /* src: GUESS (low) */, float* probe /* src: GUESS (low) */, float threshold /* src: GUESS (medium) */) {
+bool CombatCoverUtilities::CheckLedgeCover(CombatCoverEdge* edge /* src: LE_MAP (type) */, float* pivot /* src: GUESS (low) */, float* probe /* src: GUESS (low) */, float threshold /* src: GUESS (medium) */) {
     SKD_FN(140815cc0);
     float result = -1.0f;  // src: GUESS (medium) sentinel returned when no hit
-    float lo = self->unk38;  // src: GUESS (low) range bound at +0x38
-    float hi = self->startZ;  // src: GUESS (low) range bound at +0x2c
+    float lo = edge->vertices[1].z;  // src: GUESS (medium)
+    float hi = edge->vertices[0].z;  // src: GUESS (medium)
     float boundMin = lo < hi ? lo : hi;  // src: GUESS (medium) min of the two bounds
     if (boundMin > probe[2]) {
         struct Out {
@@ -417,7 +409,7 @@ bool CombatCoverUtilities::CheckLedgeCover(Struct_140812370* self /* src: GUESS 
         hit.lo = 0;
         hit.z = 0.0f;
         float* hitPos = (float*)&hit;  // src: GUESS (medium) hit point viewed as floats
-        if (BSNavmeshMath_LineToLineSegment2DIntersection(&self->startX, &self->endX, probe, pivot, &hit)) {
+        if (BSNavmeshMath_LineToLineSegment2DIntersection(&edge->vertices[0], &edge->vertices[1], probe, pivot, &hit)) {
             float spanX = hitPos[0] - pivot[0];  // src: GUESS (medium) x delta to pivot
             float spanY = hitPos[1] - pivot[1];  // src: GUESS (medium) y delta to pivot
             float spanLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(spanX * spanX + spanY * spanY)));  // src: GUESS (medium) planar distance to pivot

@@ -1,8 +1,8 @@
 // name: GFxConstShapeWithStyles::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxConstShapeWithStyles's vtable 141a3e758 in the GFx 3.3.94 library)
 // sub_140e256e0: teardown of object (vtable 141a3e758 then 141a3e628); frees self if (flags & 1).
+#include "gfx_delete.h"
 #include "types/GFxConstShapeWithStyles.h"
 #include "types/GMemoryHeap.h"
-#include <windows.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -22,12 +22,11 @@ struct Struct_140e256e0_unk50_el {
 
 extern "C" void GFxFillStyle_dtor(void*);  // 140e03a50
 extern "C" void GFxMeshCache_AddShapeToKillList(void*, void*);  // 140df1ac0
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a3e758[];
 extern "C" char DAT_141a3e628[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e256e0(GFxConstShapeWithStyles* self, char flags) {
+extern "C" void* sub_140e256e0(GFxConstShapeWithStyles* self, unsigned flags) {
     GFxConstShapeWithStyles* p = self;
     unsigned i = 0;
     (*(void**)p) = DAT_141a3e758;
@@ -48,12 +47,6 @@ extern "C" void* sub_140e256e0(GFxConstShapeWithStyles* self, char flags) {
     if (unk30)
         (*(void (**)(void*, int))(*(char**)unk30))(unk30, 1);
     p->pPreTessMesh = 0;
-    if (flags & 1) {
-        if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
-            return self;
-        }
-        ((void (*)(void*, int))crt_global_delete)(self, 0x78);
-    }
+    gfx::FinishDelete(self, flags, 0x78);
     return self;
 }

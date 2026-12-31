@@ -73,20 +73,6 @@ struct InputQueue {  // GFxInputEventsQueue, a ring
 };
 static_assert(offsetof(InputQueue, start) == 0x7D0 && offsetof(InputQueue, movedMice) == 0x800, "GFxInputEventsQueue layout");
 
-struct MouseState {  // GFxMouseState
-    enum Flags : unsigned char { kIsActive = 0x10 };  // src: GUESS (confidence: medium)
-    gfx::WeakPtrProxy* topmostEntity;          // 00
-    gfx::WeakPtrProxy* previousTopmostEntity;  // 08
-    gfx::WeakPtrProxy* activeEntity;           // 10
-    unsigned buttons;                          // 18
-    unsigned previousButtons;                  // 1C
-    Point position;                            // 20
-    char unk28[4];                             // 28
-    unsigned char flags;                       // 2C
-    char pad2D[3];                             // 2D
-};
-static_assert(sizeof(MouseState) == 0x30 && offsetof(MouseState, flags) == 0x2C, "GFxMouseState layout");
-
 struct FocusKeyInfo {  // GFxMovieRoot::ProcessFocusKeyInfo
     gfx::FocusGroup* focusGroup;        // 00
     void* focused;                      // 08  the character that gets the focus
@@ -113,18 +99,18 @@ extern "C" void GFxMovieRoot_ProcessMouse(GFxMovieRoot* self, void* environment,
 extern "C" void GFxMovieRoot_ProcessKeyboard(GFxMovieRoot* self, gfx::StringContext* strings, const QueueEntry* entry, FocusKeyInfo* focus);  // 140d4dc80: ProcessKeyboard
 extern "C" void GFxMovieRoot_FinalizeProcessFocusKey(GFxMovieRoot* self, const FocusKeyInfo* focus);  // 140d47b50: FinalizeProcessFocusKey
 extern "C" void* GFxMovieRoot_GetTopMostEntity(GFxMovieRoot* self, const Point* mouse, unsigned controller, bool testsAll, const void* ignored);  // 140d48ea0: GetTopMostEntity
-extern "C" void GFxMouseState_SetTopmostEntity(MouseState* state, void* topmostCharacter);  // 140d52920: SetTopmostEntity
+extern "C" void GFxMouseState_SetTopmostEntity(GFxMouseState* state, void* topmostCharacter);  // 140d52920: SetTopmostEntity
 extern "C" void GFxMovieRoot_CheckMouseCursorType(GFxMovieRoot* self, unsigned mouseIndex, void* topmostCharacter);  // 140d451a0: CheckMouseCursorType
-extern "C" void GFx_GenerateMouseButtonEvents(unsigned mouseIndex, MouseState* state, unsigned numButtons);  // 140dd75b0: GFx_GenerateMouseButtonEvents
+extern "C" void GFx_GenerateMouseButtonEvents(unsigned mouseIndex, GFxMouseState* state, unsigned numButtons);  // 140dd75b0: GFx_GenerateMouseButtonEvents
 
 template <class T>
 static __forceinline T& Member(GFxMovieRoot* root, size_t offset) { return *(T*)((char*)root + offset); }
 
-static __forceinline void LookUnderMouse(GFxMovieRoot* self, unsigned mouseIndex, MouseState* state, const gfx::StringContext* strings) {
+static __forceinline void LookUnderMouse(GFxMovieRoot* self, unsigned mouseIndex, GFxMouseState* state, const gfx::StringContext* strings) {
     constexpr size_t kExtensionsFlag = 0x558;  // in the global context
     constexpr unsigned kButtonsWithExtensions = 16;
-    state->previousButtons = state->buttons;
-    const Point position = state->position;
+    state->PrevButtonsState = state->CurButtonsState;
+    const Point position = *(const Point*)state->LastPosition;
     void* topmost = GFxMovieRoot_GetTopMostEntity(self, &position, mouseIndex, false, nullptr);
     if (topmost)
         gfx::AddLocalReference(topmost);
@@ -136,21 +122,17 @@ static __forceinline void LookUnderMouse(GFxMovieRoot* self, unsigned mouseIndex
 }
 
 extern "C" void sub_140d4d8f0(GFxMovieRoot* self) {
-    constexpr size_t kLevel0Movie = 0x58;
     constexpr size_t kInputQueue = 0x198;
-    constexpr size_t kMouseStates = 0x9A8;
-    constexpr size_t kNumMice = 0xA68;
     constexpr size_t kStrings = 0xF0;  // in the environment
-    constexpr size_t kFlags = 0x25E0;
     constexpr unsigned kIsMouseToBeChecked = 0x80;  // src: GUESS (confidence: medium) (something may have moved under the mouse)
-    void* level0 = Member<void*>(self, kLevel0Movie);
+    void* level0 = self->pLevel0Movie;
     if (!level0)
         return;
 
     FocusKeyInfo focus;
     void* environment = (*(void* (**)(void*))(*(char**)level0 + 0xE0))(level0);
     auto* strings = (gfx::StringContext*)((char*)environment + kStrings);
-    const unsigned allMice = (1u << Member<unsigned>(self, kNumMice)) - 1;
+    const unsigned allMice = (1u << self->MouseCursorCount) - 1;
     unsigned miceSeen = 0;
     while (const QueueEntry* entry = Member<InputQueue>(self, kInputQueue).Next()) {
         if (entry->type == QueueEntry::kKey)
@@ -159,13 +141,13 @@ extern "C" void sub_140d4d8f0(GFxMovieRoot* self) {
             GFxMovieRoot_ProcessMouse(self, environment, entry, &miceSeen);
     }
 
-    if ((Member<unsigned>(self, kFlags) & kIsMouseToBeChecked) && (miceSeen & allMice) != allMice) {
-        auto* states = &Member<MouseState>(self, kMouseStates);
-        for (unsigned i = 0; i < Member<unsigned>(self, kNumMice); ++i) {
-            if (!(miceSeen & (1u << i)) && (states[i].flags & MouseState::kIsActive))
+    if ((self->Flags & kIsMouseToBeChecked) && (miceSeen & allMice) != allMice) {
+        GFxMouseState* states = self->mouseStates;
+        for (unsigned i = 0; i < self->MouseCursorCount; ++i) {
+            if (!(miceSeen & (1u << i)) && states[i].Activated)
                 LookUnderMouse(self, i, &states[i], strings);
         }
     }
     GFxMovieRoot_FinalizeProcessFocusKey(self, &focus);
-    Member<unsigned>(self, kFlags) &= ~kIsMouseToBeChecked;
+    self->Flags &= ~kIsMouseToBeChecked;
 }

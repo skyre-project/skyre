@@ -4,8 +4,8 @@
 
 using Item = bnet::Item<0x948>;
 
-extern "C" void bnet_FixedVector_bnet_OwnedPointer_Destroy(Item* item);  // 141432350: the item's destructor
+extern "C" void bnet_FixedVector_bnet_OwnedPointer_Destroy(Item* item) throw(...);  // 141432350: the item's destructor
 
-extern "C" void sub_141432250(bnet::Vector<Item>* self) {
+extern "C" void sub_141432250(bnet::Vector<Item>* self) noexcept {
     bnet::DestroyVector(self, bnet_FixedVector_bnet_OwnedPointer_Destroy);
 }

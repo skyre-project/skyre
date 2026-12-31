@@ -156,8 +156,8 @@ struct TESFile {
     SKD_METHOD char ReadEndianCorrectedData_14027d2e0(Struct_14027d2e0* buf /* src: GUESS (low) */); // sub_14027d2e0
     SKD_METHOD bool ReadDNAMData(void* dst /* src: GUESS (medium) */); // sub_14028da20
     SKD_METHOD bool ReadWeaponData(void* dst /* src: GUESS (medium) */); // sub_14028da90
-    SKD_METHOD void LoadDNAMData(void* out__p, void* rawIn__p); // sub_14028dba0
-    SKD_METHOD void ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */); // sub_14028dff0
+    __declspec(noinline) void LoadDNAMData(void* out__p, void* rawIn__p); // sub_14028dba0
+    __declspec(noinline) void ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */); // sub_14028dff0
     SKD_METHOD char ReadEndianAware(uint16_t* swapBuf /* src: GUESS (medium) */); // sub_140313ae0
     SKD_METHOD bool ReadEndianAwareEntry(char* recordBuf /* src: GUESS (medium) */); // sub_1403b5c50
     SKD_METHOD char ReadRecordHeader_1403b5d40(unsigned short* header /* src: GUESS (medium) */); // sub_1403b5d40

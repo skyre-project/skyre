@@ -21,7 +21,7 @@ struct MemberGuard {
     ~MemberGuard() { bnet_TextBuffers_Clear((void**)(p + 0x21fb8)); }
 };
 }
-extern "C" void sub_1413733a0(Struct_1413733a0_self* self) {
+extern "C" void sub_1413733a0(Struct_1413733a0_self* self) noexcept {
     {
         MemberGuard g{(char*)self};
         *(void**)self = bnet_Mods_PurchaseRequest_Base_vftable;

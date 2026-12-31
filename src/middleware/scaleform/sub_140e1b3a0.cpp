@@ -196,7 +196,7 @@ inline void load_glyph(char* self, void* ctx, void* heap, int type, int size, un
 
 extern "C" unsigned long long sub_140e1b3a0(Struct_140e1b3a0_self* self, GFxLoadProcess* ctx, int* tag) {
     Struct_140e1b3a0_s* s = (Struct_140e1b3a0_s*)ctx->pAltStream;
-    if (!s) s = (Struct_140e1b3a0_s*)&ctx->ProcessInfo_Stream___vftable;
+    if (!s) s = (Struct_140e1b3a0_s*)&ctx->ProcessInfo.Stream;
     void* heap = (void*)((GFxMovieDataDef__LoadTaskData*)((void*)ctx->pLoadData))->pHeap;
     bool ok = true;
 

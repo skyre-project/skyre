@@ -139,7 +139,7 @@ inline void ReleaseMasked(long long p) {
 }
 
 inline void DecStr(long long p) {
-    if ((*(int*)&((GRefCountBaseGC_323*)p)->RefCount)-- == 1) GASStringNode_ReleaseNode((void*)p);
+    if (--*(int*)&((GRefCountBaseGC_323*)p)->RefCount == 0) GASStringNode_ReleaseNode((void*)p);
 }
 
 // Tail of the record initialisation shared by the three argument kinds (+0x30.. zero, word +0x68 = 1).

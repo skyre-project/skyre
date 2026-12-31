@@ -4,7 +4,7 @@
 // 2-field Vec left capacity as stack garbage, so the resize (sub_140d65850) skipped the allocation, data stayed 0 and
 // sub_140d0b700 wrote to address 0 (desktop console typing crash, boot_i258). The sub_140d92710 out-records are
 // {ptr, index} (16 bytes), not 8.
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView.h"
 #include "types/Struct_140d4aca0.h"
 #include "types/GFxEditTextCharacter.h"
 #include <windows.h>
@@ -83,8 +83,8 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
     long long rsi = startIndex;
     Struct_140d95950_rbp* rbp = (Struct_140d95950_rbp*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)(textField);
     if (!rbp) return 1;
-    Struct_140d8f0a0* r9 = (Struct_140d8f0a0*)textField->textDocView;
-    Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->editorKit;
+    GFxTextDocView* r9 = (GFxTextDocView*)textField->textDocView;
+    Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->pEditorKit;
     if (!rcx) return 1;
     if (((*(char*)&rcx->flags & 1) != 0) && ((rcx->flags >> 1) & 1) == 0) return 1;
     if (textField->focusedController != expectedSerial) return 1;

@@ -92,7 +92,7 @@ typedef void Client;
 extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void* bnet_Request_AddAgentHeader_4e500(char* self);  // 14134e500
-extern "C" void ContentMetadata_WriteManifest(void* self, void* a2);  // 14136d180
+extern "C" void bnet_Mods_UpdateCollectionParameters_WriteJson(void* self, void* a2);  // 14136d180
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
@@ -172,7 +172,7 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
 
     bnet_Request_AddSessionToken(self, sp, false);
     bnet_Request_AddHeader_d4050(self, "application/json");
-    ContentMetadata_WriteManifest(self, metadata);
+    bnet_Mods_UpdateCollectionParameters_WriteJson(self, metadata);
 
     Struct_14136cc40_v11* control = (Struct_14136cc40_v11*)object->control;
     if (control) {

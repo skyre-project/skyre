@@ -396,7 +396,7 @@ DialogueMenu* DialogueMenu::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     // install DialogueMenu primary vtable before base teardown
     (*(const DialogueMenu_vtbl**)this) = (const DialogueMenu_vtbl*)DialogueMenu_vftable;
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = DialogueMenu_vftable_BSTEventSink;
-    ::BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
+    ::BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
     BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     this->IMenu::Destruct();

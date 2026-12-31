@@ -15,7 +15,7 @@ extern "C" long long sub_140d5f3f0(Struct_140d125c0* self /* src: GUESS (medium)
     }
     int* rc = (int*)self->unk68;
     if (rc) {
-        if ((*rc)-- == 1)
+        if (--*rc == 0)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, rc);
     }
     return GASObject_Finalize_GC(self);

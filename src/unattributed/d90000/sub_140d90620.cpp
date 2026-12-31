@@ -2,8 +2,7 @@
 // sub_140d90620: lazy-init getter; caches two ref-counted children on a new object and returns it (or cached value at [[a1+0x118]+0x180]).
 #include "types/GFxStateBag.h"
 #include "types/GFxTextEditorKit.h"
-#include "types/Struct_140d8f7e0.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 #include <windows.h>
 
@@ -53,8 +52,8 @@ extern "C" void RefCountImpl_Release(void* refObj /* src: GUESS (medium) */);  /
 extern "C" GFxTextEditorKit* GFxTextDocView_CreateEditorKit(void* owner /* src: GUESS (medium) */);  // 140e48c00
 
 extern "C" void* sub_140d90620(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
-    Struct_140d8f0a0* owner = (Struct_140d8f0a0*)self->textDocView;  // src: GUESS (low)
-    Struct_140d8f7e0* cached = owner->editorKit;  // src: GUESS (medium)
+    GFxTextDocView* owner = (GFxTextDocView*)self->textDocView;  // src: GUESS (low)
+    GFxTextEditorKit* cached = owner->pEditorKit;  // src: GUESS (medium)
     if (cached)
         return cached;  // src: GUESS (low)
     Struct_140d90620_obj* obj = (Struct_140d90620_obj*)GFxTextDocView_CreateEditorKit(owner);  // src: GUESS (medium)

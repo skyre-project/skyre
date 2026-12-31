@@ -79,9 +79,9 @@ __forceinline msvc::WeakPointer WeakCopy(void* object, msvc::RefCount* count) {
 
 template <size_t kRoom>
 __forceinline void EmptyText(bnet::FixedString<kRoom>* text) {
-    text->first = nullptr;
-    text->last = nullptr;
-    text->end = nullptr;
+    text->heap.first = nullptr;
+    text->heap.last = nullptr;
+    text->heap.endOfBlock = nullptr;
     bnet::ClearString(text);
 }
 }  // namespace

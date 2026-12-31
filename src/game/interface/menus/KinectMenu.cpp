@@ -205,7 +205,7 @@ KinectMenu* KinectMenu::Construct() {
     this->menuFlags = 0x18800;
     this->depthPriority = 6;
     this->UpdateDisabledState();
-    ::BSTEventSource_MenuOpenCloseEvent_RegisterSink(&((UI*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
+    ::BSTEventSource_MenuOpenCloseEvent_RegisterSink(&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
     return this;
 }
 
@@ -389,7 +389,7 @@ void* KinectMenu::Create() {
         menu->menuFlags = 0x18800;
         menu->depthPriority = 6;
         menu->UpdateDisabledState();  // src: GUESS (low)
-        BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->sinks.data, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
+        BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->menuOpenClose, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
     }
     return menu;  // src: GUESS (low)
 }

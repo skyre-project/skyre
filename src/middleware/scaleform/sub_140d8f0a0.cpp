@@ -3,7 +3,7 @@
 // sub_140d8f0a0: flag-update routine on an object (vcall-driven state sync, conditional sub-calls).
 #include "types/GFxTextEditorKit.h"
 #include "types/GFxMovieRoot.h"
-#include "types/Struct_140d8f0a0.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxEditTextCharacter.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -57,9 +57,9 @@ extern "C" void GFxTextEditorKit_Advance(GFxTextEditorKit* self, double now);  /
 
 extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* src: GUESS (high) */) {
     if ((((unsigned char (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetStateChangeFlags)(self) & 3) != 0) {
-        Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->textDocView;
+        GFxTextDocView* unk118 = (GFxTextDocView*)self->textDocView;
         if (unk118) {
-            unk118->unk1C8 |= 2;
+            unk118->RTFlags |= 2;
             Struct_140d8f0a0_v5* object = (Struct_140d8f0a0_v5*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
             RefObj* refObj = (*(RefObj * (**)(void*, int))(object->stateBag + 0x18))(&object->stateBag, 3);
             if (refObj && ((Struct_140d8f0a0_v6*)refObj)->unk18 != 0)
@@ -89,8 +89,8 @@ extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* sr
     } else {
         self->textFieldFlags &= 0xffbf;
     }
-    Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
-    if (documentView->editorKit) {
+    GFxTextDocView* documentView = (GFxTextDocView*)self->textDocView;
+    if (documentView->pEditorKit) {
         GFxMovieRoot* movieRoot = (GFxMovieRoot*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         GFxTextEditorKit* unk180 = (GFxTextEditorKit*)((Struct_140d8f0a0_unk118*)self->textDocView)->editorKit;
         if (GFxMovieRoot_IsFocused(movieRoot, (char*)self) || ((unsigned char)(unk180->Flags >> 5) & 1)) {

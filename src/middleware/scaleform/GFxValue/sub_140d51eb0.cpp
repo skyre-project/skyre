@@ -27,19 +27,19 @@ extern "C" Character* GFxIMEManager_HandleFocus(void* imeManager, GFxMovieRoot* 
 extern "C" void sub_140d51eb0(GFxMovieRoot* self, Character* character, unsigned controller) {
     void* imeManager = ((StateBag*)((char*)self + kStateBag))->GetStateAddRef(kImeManagerState);
     if (imeManager) {
-        char* oldFocus = gfx::LockWeakPtr(&gfx::FocusGroupOf(self, controller).lastFocused);
+        char* oldFocus = gfx::LockWeakPtr(&gfx::FocusGroupOf(self, controller).LastFocused);
         character = GFxIMEManager_HandleFocus(imeManager, self, oldFocus, character, nullptr);
         gfx::ReleaseLocal(oldFocus);
     }
 
     gfx::FocusGroup& group = gfx::FocusGroupOf(self, controller);
-    group.isFocusRectShown = !character || character->GetType() != kTextField;
-    group.lastFocusKey = 0;
+    group.FocusRectShown = !character || character->GetType() != kTextField;
+    group.LastFocusKeyCode = 0;
     GFxMovieRoot_SetFocusTo(self, character, controller);
-    if (group.isFocusRectShown) {
+    if (group.FocusRectShown) {
         while (character && character->IsFocusRectEnabled())
             character = character->parent;
-        group.isFocusRectShown = character == nullptr;
+        group.FocusRectShown = character == nullptr;
     }
     gfx::ReleaseShared(imeManager);
 }

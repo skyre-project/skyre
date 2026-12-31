@@ -47,11 +47,11 @@ extern "C" unsigned long long sub_1405ab580(char* contentRef /* src: GUESS (medi
     BSString_Set_0d710(&s2, src2, 0);
 
     const char* titleText = str_Empty_19;
-    if (obj->title)
-        titleText = (const char*)obj->title;
+    if (obj->catalogItemExternalId.data)
+        titleText = obj->catalogItemExternalId.data;
     const char* descriptionText = str_Empty_19;
-    if (obj->description)
-        descriptionText = (const char*)obj->description;
+    if (obj->catalogExternalId.data)
+        descriptionText = obj->catalogExternalId.data;
 
     void* r = BNETRequester_StartRequest_f55d0(g_pRequester, 0xde, key, descriptionText, titleText, 0);
     return (unsigned long long)r;

@@ -264,7 +264,7 @@ InstalledContent* InstalledContent::DeletingDtor(unsigned int flags /* src: GUES
         operator_delete_sized(ownedObj, 0x60);
     }
     ScriptEventSourceHolder* singletonBase = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
-    BSTEventSource_RemoveSink_0b2e0(&singletonBase->__vftable_BSTEventSource__688, this);  // BSTEventSource::RemoveSink
+    BSTEventSource_RemoveSink_0b2e0(&static_cast<BSTEventSourceT<TESLoadGameEvent>&>(*singletonBase), this);  // BSTEventSource::RemoveSink
     if (*(void**)&this->registeredPluginEntries) {
         BSTArrayHeapAllocator_Deallocate(&this->registeredPluginEntries);  // BSTArrayBase::FreeBuffer
         this->registeredPluginEntries.size = 0;

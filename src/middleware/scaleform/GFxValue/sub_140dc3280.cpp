@@ -90,7 +90,7 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
             char variable = GASEnvironment_FindVariable((char*)reloadedEnvironment, &blk, 0, 0);
             long long textNode = (long long)targetText;
             char savedVariable = variable;
-            if ((targetText->refCount)-- == 1)
+            if (--targetText->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)textNode);
             if (savedVariable) {
                 if (buffer[0] == 7) {

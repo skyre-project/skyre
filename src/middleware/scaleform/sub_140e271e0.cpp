@@ -66,7 +66,7 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
     GFxMeshCache* unk28 = ((Struct_140e271e0_unkA8*)(void*)parent->pMeshCacheManager)->meshCache;
     unsigned char useEdgeAA;
     if ((*(unsigned char*)&unk68->renderFlags & 0x10) && (unk68->rendererCaps & 0x100) &&
-        ((unk68->rendererCaps & 0x200) || !(self->shapeFlags & 1)) && !edgeAADisabled &&
+        ((unk68->rendererCaps & 0x200) || !(self->Flags & 1)) && !edgeAADisabled &&
         !parent->MaskRenderCount)
         useEdgeAA = 1;
     else
@@ -74,10 +74,10 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
 
     GFxScale9GridInfo* scale9Grid = 0;
     GFxMeshSet* meshSet = 0;
-    if ((signed char)self->shapeFlags < 0 && inst && (*(unsigned char*)&inst->Flags & 1))
+    if ((signed char)self->Flags < 0 && inst && (*(unsigned char*)&inst->Flags & 1))
         scale9Grid = GFxCharacter_CreateScale9Grid((char*)inst, unk68->curveError * parent->PixelScale);
 
-    GFxMeshSet* cached = (GFxMeshSet*)(void*)self->meshSet;
+    GFxMeshSet* cached = (GFxMeshSet*)(void*)self->pPreTessMesh;
     if (cached && !scale9Grid && useEdgeAA == cached->EdgeAA) {
         GFxMeshSet_Display(cached, params, false);
         return;

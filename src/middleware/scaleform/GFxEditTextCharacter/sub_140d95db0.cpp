@@ -2,7 +2,7 @@
 // sub_140d95db0: state-transition helper on owner (flags at +0x160, +0x1b0 state word, dispatch via vtable +0x2f0/+0xa8).
 #include "types/GFxEditTextCharacter.h"
 #include "types/GFxASCharacter.h"
-#include "types/Struct_140d95db0.h"
+#include "types/GFxTextEditorKit.h"
 
 namespace {
 struct Struct_140d95db0_node3;
@@ -109,7 +109,7 @@ extern "C" void* StyledText_GetTextLength(void* p);  // 140e40800
 extern "C" void GFxTextEditorKit_OnSetFocus(void* p);  // 140e53120
 extern "C" char GFxASCharacter_OnFocus(void* self, int a2, void* a3, int a4, int a5);  // 140d364b0
 extern "C" void GFxTextDocView_SetSelection(void* p, unsigned long long, void* b);  // 140e4fe30
-extern "C" void sub_140e534d0(Struct_140d95db0* p, int a, int b);
+extern "C" void GFxTextEditorKit_ResetBlink(GFxTextEditorKit* p, int a, int b);  // 140e534d0
 extern "C" void GFxTextEditorKit_OnKillFocus(void* p);  // 140e52c70
 extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(void* self, void* p);  // 140d8be70
 
@@ -157,20 +157,20 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         }
     }
 L18: {
-    Struct_140d95db0* curNode = (Struct_140d95db0*)((Struct_140d95db0_self_unk118*)self->textDocView)->editorKit;  // src: GUESS (medium)
+    GFxTextEditorKit* curNode = (GFxTextEditorKit*)((Struct_140d95db0_self_unk118*)self->textDocView)->editorKit;  // src: GUESS (medium)
     unsigned char stateByte;  // src: GUESS (medium)
     if (curNode)
-        stateByte = *(unsigned char*)&curNode->editorFlags;
+        stateByte = *(unsigned char*)&curNode->Flags;
     else
         stateByte = ((Struct_140d95db0_self_unk110*)self->textDefinition)->editFlags >> 3;
     unsigned long long result = stateByte;  // src: GUESS (medium)
     if ((stateByte & 1) == 0 ||
         (!curNode ? (result = ((Struct_140d95db0_self_unk110*)self->textDefinition)->editFlags >> 5)
-                  : (result = curNode->editorFlags >> 1),
+                  : (result = curNode->Flags >> 1),
          (result & 1) != 0)) {
         if (mode == 1) {
             if (curNode) {
-                sub_140e534d0(curNode, 1, 1);
+                GFxTextEditorKit_ResetBlink(curNode, 1, 1);
                 Struct_140d95db0_refr2* refr2 = (Struct_140d95db0_refr2*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
                 if (refr2)
                     refr2->Flags |= 0x400u;

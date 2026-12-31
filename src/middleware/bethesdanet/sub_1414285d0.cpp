@@ -5,7 +5,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void sub_1414285d0(void** self /* src: GUESS (high) */) {
+extern "C" void sub_1414285d0(void** self /* src: GUESS (high) */) noexcept {
     try {
         void* buffer = self[0];
         if (buffer) {

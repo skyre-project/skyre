@@ -24,7 +24,7 @@ struct MemberGuard {
 };
 }
 
-extern "C" void sub_1414363a0(Struct_1414363a0_self* self) {
+extern "C" void sub_1414363a0(Struct_1414363a0_self* self) noexcept {
     {
         MemberGuard g(((char*)self));
         *(void**)self = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;

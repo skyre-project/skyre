@@ -50,6 +50,6 @@ extern "C" char* sub_140e17fb0(GFxFontResource* self, GFxFontData* pfont, void* 
     self->pTGData = fontData;
     self->HandlerArrayFlag = 0;
     self->pHandler = 0;
-    self->LowerCaseTop = 0;
+    *(int32_t*)&self->LowerCaseTop = 0;  // and UpperCaseTop
     return (char*)self;
 }

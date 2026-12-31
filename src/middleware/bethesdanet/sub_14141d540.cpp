@@ -2,6 +2,6 @@
 // Destroys a vector whose items need no destructor. Retail has one copy for each type of item.
 #include "bnet_containers.h"
 
-extern "C" void sub_14141d540(bnet::Vector<char>* self) {
+extern "C" void sub_14141d540(bnet::Vector<char>* self) noexcept {
     self->FreeBlock();
 }

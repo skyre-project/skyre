@@ -22,7 +22,7 @@ struct GFxFrameBindData {
     GFxImportData* pImportData;               // 18
     GFxFontDataUseNode* pFontData;            // 20
     GFxResourceDataNode* pResourceData;       // 28
-    unsigned char pNextFrame[0x8];                    // 30
+    GFxFrameBindData* pNextFrame;             // 30
 };
 
 static_assert(sizeof(GFxFrameBindData) == 0x38, "GFxFrameBindData layout");

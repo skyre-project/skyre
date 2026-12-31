@@ -35,7 +35,7 @@ extern "C" char* sub_140e3b7e0(Struct_140e3b7e0_self* self) {
     // release the previously held handle before replacing it
     char* oldHandle = (char*)self->placeHolder;  // src: GUESS (medium)
     if (oldHandle) {
-        if ((*(int*)oldHandle)-- == 1) {
+        if (--*(int*)oldHandle == 0) {
             GFxTextFormat_dtor(oldHandle);
             GMemoryHeap* releaser = GMemory_pGlobalHeap;  // src: GUESS (low)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldHandle);

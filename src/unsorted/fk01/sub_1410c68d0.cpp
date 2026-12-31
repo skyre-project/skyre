@@ -3,7 +3,6 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkaRagdollInstance.h"
-#include "types/Struct_14106df60.h"
 #include "types/hkaSkeleton.h"
 #include <windows.h>
 #include <stdint.h>
@@ -89,7 +88,7 @@ extern "C" void* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long 
 extern "C" void* hkaRagdollInstance_ctor_f35c0(char* self, void* a, void* b, void* c, long long* src);  // 140bf35c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigidBodies, ArrData* constraints) {
+extern "C" hkaRagdollInstance* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigidBodies, ArrData* constraints) {
     ArrData rigidBodiesOut;
     ArrData constraintsOut;
     ArrData boneToRigidBody;
@@ -276,5 +275,5 @@ cleanup:
             &hkContainerHeapAllocator_s_alloc, rigidBodiesOut.data, (rigidBodiesOut.capAndFlags & 0x3FFFFFFF) * 8);
     }
 
-    return (Struct_14106df60*)result;
+    return (hkaRagdollInstance*)result;
 }

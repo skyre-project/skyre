@@ -66,7 +66,7 @@ static __forceinline void SendKeyToLevels(GFxMovieRoot* root, const KeyEntry* en
 }
 
 static __forceinline void SendCharacterToFocus(GFxMovieRoot* root, const KeyEntry* entry) {
-    char* focused = gfx::LockWeakPtr(&gfx::FocusGroupOf(root, entry->keyboard).lastFocused);
+    char* focused = gfx::LockWeakPtr(&gfx::FocusGroupOf(root, entry->keyboard).LastFocused);
     if (!focused)
         return;
     ((Character*)focused)->OnCharEvent(entry->wcharCode, entry->keyboard);

@@ -59,6 +59,7 @@ struct DetectionSoundEvent;  // classhdr: method type
 struct TESShout;  // classhdr: method type
 struct bhkRefObject;  // classhdr: method type
 struct ReanimateEffect;  // classhdr: method type
+struct IAIWorldLocation;
 struct AIProcess {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -506,7 +507,7 @@ struct AIProcess {
     SKD_METHOD bool CheckforNewPackage_Priv(Actor* actor, bool isForced); // sub_1406ece20
     SKD_METHOD uint8_t IsSubObjectFlagSet();            // sub_1406f12b0
     SKD_METHOD void HandleDetectionActivation(Actor* obj /* src: GUESS (medium) */); // sub_1406f1f50
-    SKD_METHOD long long GetSandboxLocation();          // sub_1406f2210
+    SKD_METHOD IAIWorldLocation* GetSandboxLocation();  // sub_1406f2210
     SKD_METHOD HighProcessData* InitDialogueHighData(); // sub_1406f2750
     SKD_METHOD void* GetSubtitleItem();              // sub_1406f4030
     SKD_METHOD void* GetHighProcessUnk358();            // sub_1406f5140

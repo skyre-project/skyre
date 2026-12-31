@@ -8,7 +8,7 @@ extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1
 extern "C" char AddUniqueStringToVector(void* self, const char* s);  // 1415bd630
 extern "C" char DAT_141b58038[];
 
-extern "C" void sub_1415bd7d0(MarketplaceContentEntry* self /* src: GUESS (medium) */, char enable /* src: GUESS (medium) */) {
+extern "C" void sub_1415bd7d0(MarketplaceContentEntry* self /* src: GUESS (medium) */, bool enable /* src: GUESS (medium) */) {
     if (enable) {
         const char* tagStr = (const char*)StringInternMap_GetOrInsert(str_AchievementTag);  // src: GUESS (medium)
         if (!tagStr || !*tagStr)

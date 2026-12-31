@@ -50,36 +50,45 @@ extern "C" void bnet_Entitlements_ConvertPlatformId(const void* json, void* out,
 namespace {
 
 // A member object that must be there, read with ConvertData.
-__forceinline bool ReadData(const JsonReadContext* context, const char* name, EntitlementData* out, const char* idName) {
+__forceinline bool ReadData(const void* json, const char* name, EntitlementData* out, const char* idName, long long* error, const void* request) {
+    const JsonReadContext context = {"ConvertEntitlement", json, error, request};
     const void* member;
-    if (FindJsonMemberDefault(context->json, name, &member) != bnet::kJsonFound)
-        return bnet::FailMissing(context, name);
-    bnet_Entitlements_Converter_ConvertData(member, out, idName, context->error, context->request);
-    return *context->error == 0;
+    if (FindJsonMemberDefault(json, name, &member) == bnet::kJsonFound) {
+        bnet_Entitlements_Converter_ConvertData(member, out, idName, error, request);
+        return *error == 0;
+    }
+    return bnet::FailMissing(&context, name);
 }
 
 }  // namespace
 
 extern "C" void sub_14143a780(const void* json, Entitlement* entitlement, long long* error, const void* request) {
-    const JsonReadContext context = {"ConvertEntitlement", json, error, request};
-    bnet_Entitlements_Converter_ConvertData(json, &entitlement->entitlement, "entitlementID", error, request);
-    if (*error)
-        return;
-    if (!ReadData(&context, "category", &entitlement->category, "categoryID") ||
-        !ReadJsonObject_38350(&context, "publisher", bnet_Entitlements_ConvertPublisherID, &entitlement->publisher) ||
-        !ReadData(&context, "product", &entitlement->product, "productID") ||
-        !ReadData(&context, "franchise", &entitlement->franchise, "franchiseID") ||
-        !ReadJsonString_38d60(&context, "description", &entitlement->description, false, false) ||
-        !ReadJsonEnum_38460(&context, "consolidatedStatus", bnet_Entitlements_ParseStatus, &entitlement->status, false) ||
-        !ReadJsonBool(&context, "stackable", &entitlement->isStackable, false, false) ||
-        !ReadJsonBool(&context, "consumable", &entitlement->isConsumable, false, false) ||
-        !ReadJsonBool(&context, "expired", &entitlement->isExpired, false, false))
-        return;
-
-    bnet::JsonText businessId = {};
+    const JsonReadContext lists = {"ConvertEntitlement", json, error, request};
+    const JsonReadContext texts = {"ConvertEntitlement", json, error, request};
+    const JsonReadContext enums = {"ConvertEntitlement", json, error, request};
+    const JsonReadContext bools = {"ConvertEntitlement", json, error, request};
+    {
+        const JsonReadContext objects = {"ConvertEntitlement", json, error, request};
+        bnet_Entitlements_Converter_ConvertData(json, &entitlement->entitlement, "entitlementID", error, request);
+        if (*error)
+            return;
+        if (!ReadData(json, "category", &entitlement->category, "categoryID", error, request) ||
+            !ReadJsonObject_38350(&objects, "publisher", bnet_Entitlements_ConvertPublisherID, &entitlement->publisher) ||
+            !ReadData(json, "product", &entitlement->product, "productID", error, request) ||
+            !ReadData(json, "franchise", &entitlement->franchise, "franchiseID", error, request) ||
+            !ReadJsonString_38d60(&texts, "description", &entitlement->description, false, false) ||
+            !ReadJsonEnum_38460(&enums, "consolidatedStatus", bnet_Entitlements_ParseStatus, &entitlement->status, false) ||
+            !ReadJsonBool(&bools, "stackable", &entitlement->isStackable, false, false) ||
+            !ReadJsonBool(&bools, "consumable", &entitlement->isConsumable, false, false) ||
+            !ReadJsonBool(&bools, "expired", &entitlement->isExpired, false, false))
+            return;
+    }
+    {
+        bnet::JsonText businessId;
     if (bnet_JsonNode_ReadStringView(json, "businessID", &businessId) == bnet::kJsonFound)
         UnescapeJsonText_06b80(&businessId, &entitlement->businessId);
-    ReadJsonString_38650(&context, "inGameID", &entitlement->inGameId, true, true);
-    bnet_Json_ReadArray_38050(&context, "platformIDs", bnet_Entitlements_ConvertPlatformId, entitlement->platformIds, true, false);
+    }
+    ReadJsonString_38650(&texts, "inGameID", &entitlement->inGameId, true, true);
+    bnet_Json_ReadArray_38050(&lists, "platformIDs", bnet_Entitlements_ConvertPlatformId, entitlement->platformIds, true, false);
     *error = 0;
 }

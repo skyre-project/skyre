@@ -15,7 +15,7 @@ extern "C" char DAT_141ae7aa0[];  // vtable
 extern "C" volatile long long DAT_1433513f0;  // how many operations there are
 extern "C" msvc::SharedPointer* bnet_User_GetSession_Locked_05930(void* session, msvc::SharedPointer* result);  // 141305930
 
-extern "C" Operation* sub_141303b60(Operation* self, msvc::SharedPointer* session) {
+extern "C" Operation* sub_141303b60(Operation* self, msvc::SharedPointer* session) noexcept {
     self->vtbl = bnet_Operation_CounterBase_vftable;
     _InterlockedIncrement64(&g_bnet_OperationCount);
     self->vtbl = bnet_Operation_vftable;

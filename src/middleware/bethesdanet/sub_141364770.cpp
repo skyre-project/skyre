@@ -13,7 +13,7 @@ struct MemberDtorGuard {
 };
 }
 
-extern "C" void sub_141364770(Struct_141328320* self) {
+extern "C" void sub_141364770(Struct_141328320* self) noexcept {
     self->unk00 = bnet_Mods_MediaUploadRequest_Base_vftable;
     {
         MemberDtorGuard g = {(char*)self};

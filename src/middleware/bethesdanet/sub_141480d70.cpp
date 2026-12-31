@@ -104,20 +104,11 @@ extern "C" Request* sub_141480d70(Request* memory /* src: GUESS (high) */, Opaqu
     own.callable.deleter = DestroyObject_86c00;
     own.params.operationId = ~0ull;
     own.params.error = 0;
-    own.params.message.first = nullptr;
-    own.params.message.last = nullptr;
-    own.params.message.end = nullptr;
-    bnet::ClearString(&own.params.message);
     own.params.userData = nullptr;
     own.hasAnswer = false;
     own.vtbl = vtbl_141b1ca78;
     sub_14147b200(unk1A0, self->operation, text, kind, runner, &own);
-    if (own.params.message.first) {
-        bnet::Free(own.params.message.first);
-        own.params.message.first = nullptr;
-        own.params.message.last = nullptr;
-        own.params.message.end = nullptr;
-    }
+    own.params.message.heap.FreeBlock();
     own.callable.Reset();
 
     ((const Struct_141480d70_callbackVtbl*)callback->vtbl)->Clone(callback, &self->callback);

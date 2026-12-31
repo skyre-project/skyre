@@ -1,4 +1,5 @@
 // name: GFxResourceFileInfo::`scalar deleting destructor'  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.742; declared void * GFxResourceFileInfo::`scalar deleting destructor'(unsigned int))
+#include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -21,10 +22,9 @@ struct Struct_140d07300_obj {
 static_assert(sizeof(Struct_140d07300_obj) == 0x28, "Struct_140d07300_obj layout");
 }
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d07300(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140d07300(void* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     Struct_140d07300_obj* obj = (Struct_140d07300_obj*)self;
     Struct_140d07300_rc* rc = (Struct_140d07300_rc*)(*(uintptr_t*)&obj->text & ~(uintptr_t)3);
     if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1) {
@@ -32,13 +32,6 @@ extern "C" void* sub_140d07300(void* self /* src: GUESS (medium) */, char flags 
         ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(*(uintptr_t*)&obj->text & ~(uintptr_t)3));
     }
     GRefCountImplCore_dtor_f3100((void**)self);
-    if ((flags & 1) != 0) {
-        if ((flags & 4) == 0) {
-            void* g = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, self);
-            return self;
-        }
-        ((void (*)(void*, int))crt_global_delete)(self, 0x28);
-    }
+    gfx::FinishDelete(self, flags, 0x28);
     return self;
 }

@@ -31,7 +31,6 @@ extern "C" bool sub_1412fe190(const Settings* settings);  // uses the names of t
 extern "C" const char* bnet_GetPlatformName(int platform);  // 141309ae0: its name
 extern "C" bool bnet_IsNullOrEmpty(const char* text);  // 14128eed0: it is null or empty
 extern "C" const char* GetPresenceStatusString(unsigned char playerStatus);  // 141487b40: its name
-extern "C" void JsonWriter_BeginObject_AsMember(bnet::JsonWriter* json);  // 141301190: an object in an array
 extern "C" bnet::JsonWriter* JsonWriter_ctor_07e40(bnet::JsonWriter* result, const JsonValue* value);  // 141407e40: makes JSON of any value
 extern "C" void JsonWriter_WriteKeyAndValue(bnet::JsonWriter* json, const char* name, const bnet::JsonWriter* value);  // 141300650: a member that is JSON already
 extern "C" void FixedString_2047_Append(bnet::FixedString<0x800>* self, const char* text, size_t size);  // 1412716a0: adds a text
@@ -62,7 +61,6 @@ __forceinline void WriteExtendedStatus(bnet::JsonWriter* json, const Status* sta
         arguments.open.size = 0;
         if (arguments.open.first)
             bnet::Free(arguments.open.first);
-        bnet::FreeText(&arguments.text);
         JsonWriter_EndObject(json);
     }
     JsonWriter_EndArray(json);
@@ -93,7 +91,7 @@ extern "C" void sub_14146e8d0(bnet::JsonWriter* json, const char* productId, con
     WriteExtendedStatus(json, status);
     if (status->customData.hasValue) {
         bnet::LocalFixedString<0x800> customData;
-        FixedString_2047_Append(&customData, status->customData.value.Get(), status->customData.value.length);
+        FixedString_2047_Append(&customData, status->customData.value.Get(), status->customData.value.Length());
         JsonWriter_WriteTextMember(json, "custom_data", customData.Get());
     }
     WriteJoinableStatus(json, status);

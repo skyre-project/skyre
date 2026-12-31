@@ -114,6 +114,8 @@ struct GASObjectSlots_vtbl {
     /* 00D */ void* SetPrototype;
     void* unused_0E[2];
     /* 010 */ void* IsBuiltinPrototype;
+    void* unused_11[1];
+    /* 012 */ void* InstanceOf;
 };
 
 // GASFunctionObject

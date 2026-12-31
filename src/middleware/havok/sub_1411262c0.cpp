@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "havok_ray_cast_jobs.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,17 +21,6 @@ struct Struct_1411262c0_unk08 {
     unsigned char _pad_0[0x8];
     unsigned int timeStamp;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1411262c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411262c0_a2 {
-    unsigned char _pad_0[0x38];
-    void* cmdBase;                        // 38  src: GUESS (low)
-    int commandCount;                          // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_1411262c0_a2) == 0x48, "Struct_1411262c0_a2 layout");
 }
 
 namespace {
@@ -133,7 +123,7 @@ struct alignas(16) ShapeRayCastCommand {
 }  // namespace
 
 struct Opaque_1411262c0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCriticalSection, Struct_1411262c0_a2* rayJob /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCriticalSection, hkpShapeRayCastJob* rayJob /* src: GUESS (medium) */) {
     Struct_1411262c0_tls* tls = (Struct_1411262c0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     uint64_t cur = tls->streamCursor;
     if (cur < tls->streamEnd) {
@@ -143,10 +133,10 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
     }
 
     int cmdIdx = 0;
-    if (rayJob->commandCount > 0) {
+    if (rayJob->numCommands > 0) {
         int64_t cmdOffset = 0;
         do {
-            uint8_t* cmdBase = (uint8_t*)rayJob->cmdBase;
+            uint8_t* cmdBase = (uint8_t*)rayJob->commands;
             ShapeRayCastCommand* cmd = reinterpret_cast<ShapeRayCastCommand*>(cmdBase + cmdOffset);
             int collIdx = 0;
 
@@ -290,7 +280,7 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
             }
             ++cmdIdx;
             cmdOffset += 0x60;
-        } while (cmdIdx < rayJob->commandCount);
+        } while (cmdIdx < rayJob->numCommands);
     }
 
     Struct_1411262c0_tlsEnd* tlsEnd = (Struct_1411262c0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);

@@ -1,6 +1,7 @@
 // BGSProcedureUseWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseWeapon.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseWeapon.cpp.
+#include "types/BGSLoadedReferenceCollection.h"
 #include "types/TESActorBase.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
@@ -144,17 +145,6 @@ struct Struct_140491990_f {
     unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_f) == 0x1B, "Struct_140491990_f layout");
-}
-
-namespace {
-// Struct_140491990_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140491990_mgr {
-    unsigned char _pad_0[0x14C];
-    unsigned int capacity;  // 14C  src: GUESS (medium)
-    unsigned char _pad_150[0x18];
-    char* entries;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140491990_mgr) == 0x170, "Struct_140491990_mgr layout");
 }
 
 namespace {
@@ -920,17 +910,17 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             // 0xdfa: do not fire when another actor stands in the cone
             float maxDistSq = actor->GetDistanceSqFromReference(target, false, false);
             float nearSq = settingF((Struct_140491990_settingF_setting*)Setting_fAIAimBlockedHalfCircleRadius) * settingF((Struct_140491990_settingF_setting*)Setting_fAIAimBlockedHalfCircleRadius);
-            char* mgr = pLoadedReferenceCollection;
+            const clib::BSTScatterTable& actors = ((BGSLoadedReferenceCollection*)pLoadedReferenceCollection)->actors.references;
             Struct_140491990_it* it = 0;
             char* itEnd = 0;
             char* end = 0;
-            char* tbl = ((Struct_140491990_mgr*)mgr)->entries;
+            char* tbl = (char*)actors.entries;
             if (tbl) {
-                itEnd = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)((Struct_140491990_mgr*)mgr)->capacity];
+                itEnd = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)actors.capacity];
                 it = (Struct_140491990_it*)tbl;
                 while ((char*)it < itEnd && it->element == 0)
                     it = (Struct_140491990_it*)((Struct_140491990_it_2*)it)->next;
-                end = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)((Struct_140491990_mgr*)mgr)->capacity];
+                end = (char*)&((Struct_140491990_tbl_el*)tbl)[(unsigned long long)actors.capacity];
             }
             if ((char*)it != end) {
                 for (;;) {

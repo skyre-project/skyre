@@ -1,7 +1,7 @@
 // name: GFxVirtualPathIterator<GFxShapeNoStyles, GFxPathData>::GFxVirtualPathIterator<GFxShapeNoStyles, GFxPathData>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 1 matched callees agree; declared GFxVirtualPathIterator<GFxShapeNoStyles,GFxPathData>::GFxVirtualPathIterator<GFxShapeNoStyles,GFxPathData>(GFxShapeNoStyles const *))
 // Allocates and initializes a 0x98-byte Scaleform shape path iterator object.
 #include "types/GMemoryHeap.h"
-#include "types/GVClass_141a3e7f0.h"
+#include "types/GFxShapeWithStyles.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -67,7 +67,7 @@ struct Block56 {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140e289d0(GVClass_141a3e7f0* shape /* src: GUESS (medium) */) {
+extern "C" void* sub_140e289d0(GFxShapeWithStyles* shape /* src: GUESS (medium) */) {
     int stat = 2;
     GMemoryHeap* heap = GMemory_pGlobalHeap;
     Struct_140e289d0_v2* edgesIter = (Struct_140e289d0_v2*)(char*)heap->vtbl->AllocAutoHeap_E(heap, shape, 0x98, &stat);
@@ -78,13 +78,13 @@ extern "C" void* sub_140e289d0(GVClass_141a3e7f0* shape /* src: GUESS (medium) *
     edgesIter->vtbl = DAT_141a3eb88;
     edgesIter->refCount = 1;
     edgesIter->shape = shape;
-    edgesIter->paths = shape->unk58;
-    (*(Block24*)&edgesIter->curPaths) = *(const Block24*)&shape->unk58;
+    edgesIter->paths = (unsigned long long)shape->Paths.pPaths;
+    (*(Block24*)&edgesIter->curPaths) = *(const Block24*)&shape->Paths;
     edgesIter->curPathIndex = 0;
-    edgesIter->pathCount = shape->unk60;
+    edgesIter->pathCount = shape->Paths.PathsCount;
 
     float s;
-    if ((shape->shapeFlags & 2) != 0)
+    if ((shape->Flags & 2) != 0)
         s = kFloat_0p05;
     else
         s = kFloat_1_copy10;

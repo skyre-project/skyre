@@ -33,7 +33,6 @@ extern "C" void bnet_Network_StartRequest(void* requests, OperationProxy* result
 
 struct Text : String {
     __forceinline explicit Text(const char* text) { bnet::ConstructFromText(this, text, bnet_StringLength, FixedString_Append_71060); }
-    __forceinline ~Text() { ((bnet::Vector<char>*)this)->FreeBlock(); }
 };
 
 extern "C" OperationProxy* sub_1413d9b80(OperationProxy* result, const char* text, const RequestCallback* callback) {

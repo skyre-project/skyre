@@ -3,18 +3,10 @@
 // constructs the new element at `where` in the new block (memset 0, sub_14134f4e0, zero +0x5750..+0x5767), moves
 // [begin,where) and [where,end) around it (sub_1413f8c80), adopts the block (sub_1414025c0). Returns the new element.
 #include <stddef.h>
+#include "bnet_mods.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1413f6620_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413f6620_elem {
-    unsigned char _pad_0[0x5750];
-    long long unk5750;                  // 5750
-    long long unk5758;                  // 5758
-    long long unk5760;                  // 5760
-};
-static_assert(sizeof(Struct_1413f6620_elem) == 0x5768, "Struct_1413f6620_elem layout");
-}
+using bnet::Mods::ListContent;
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void* crt_memset(void* dst, int c, size_t n);  // 1415a97f8
@@ -42,13 +34,13 @@ extern "C" char* sub_1413f6620(long long* self, char* where) {
     }
     char* buf = (char*)g_bnet_ModDetails_dtor_pItem(newCap * kSize);
     long long off = idx * kSize;
-    Struct_1413f6620_elem* elem = (Struct_1413f6620_elem*)(buf + off);
+    ListContent* elem = (ListContent*)(buf + off);
     char* after = (char*)elem + kSize;
     crt_memset(elem, 0, kSize);
     bnet_Mods_ContentBase_ctor((char*)elem);
-    elem->unk5750 = 0;
-    elem->unk5758 = 0;
-    elem->unk5760 = 0;
+    elem->download.first = 0;
+    elem->download.last = 0;
+    elem->download.endOfBlock = 0;
     if (where == (char*)self[1]) {
         std_Uninitialized_move_0x5768((char*)self[0], (char*)self[1], buf, self);
     } else {

@@ -20,7 +20,7 @@ struct Struct_140e87b80_a1 {
 };
 static_assert(sizeof(Struct_140e87b80_a1) == 0x88, "Struct_140e87b80_a1 layout");
 }
-extern "C" void* GArrayPaged_AllocPage_87c70(Struct_140e87b80* self, unsigned long long page);  // 140e87c70
+extern "C" void* GArrayPagedBase_allocatePage_87c70(Struct_140e87b80* self, unsigned long long page);  // 140e87c70
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e87b80(Struct_140e87b80_a1* self, unsigned int firstVertex /* src: GUESS (medium) */, unsigned int secondVertex /* src: GUESS (medium) */, int thirdVertex /* src: GUESS (medium) */) {
@@ -32,7 +32,7 @@ extern "C" long long sub_140e87b80(Struct_140e87b80_a1* self, unsigned int first
     unsigned long long unk00 = unk78->triangleCount;
     unsigned long long page = unk00 >> 8;
     if (page >= self->trianglePageCount) {
-        GArrayPaged_AllocPage_87c70(unk78, page);
+        GArrayPagedBase_allocatePage_87c70(unk78, page);
         unk00 = unk78->triangleCount;
     }
     unsigned long long wordIndex = 3ULL * (unsigned char)unk00;

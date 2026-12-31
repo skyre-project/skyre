@@ -13,6 +13,5 @@ extern "C" Text* sub_14133edd0(Text* self) {
     Text uuid;
     const char* text = sub_1413db870(bnet_impl_UUID_ctor(&uuid));
     bnet::ConstructFromText(self, text, bnet_StringLength, FixedString_39_Append);
-    bnet::FreeText(&uuid);
     return self;
 }

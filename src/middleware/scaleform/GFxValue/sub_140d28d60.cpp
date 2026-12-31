@@ -227,7 +227,7 @@ __forceinline void RegBuiltinMethod(int64_t* a1, Context& ctx, Val212& v212, int
     char* target = (char*)&((Struct_RegGlobalProp_globalObj*)globalObj)->unk20;
     (*(SetMemberFn*)(*(char**)target + 0x50))(target, &ctx, &v236, val, &v233);
     unsigned long long* strNode = v236;
-    if ((((Struct_RegBuiltinMethod_a4*)strNode)->unk10)-- == 1) {
+    if (--((Struct_RegBuiltinMethod_a4*)strNode)->unk10 == 0) {
         GASStringNode_ReleaseNode((Obj*)strNode);
     }
     GASValue_dtor((char*)&v212);

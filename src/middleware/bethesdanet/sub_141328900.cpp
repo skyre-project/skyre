@@ -1,6 +1,7 @@
 // name: bnet::Telemetry::WriteCommonFields  // src: GUESS (confidence: medium) (writes what every event of the telemetry contains)
 // Writes what each event says about the game, the user and the computer: versions, ids and platforms.
 #include "bnet_support.h"
+#include "bnet_service.h"
 
 struct JsonWriter;
 struct Settings;
@@ -14,16 +15,6 @@ struct EventSource {
     unsigned long long hardwarePlatform;  // 20  0: the one that the library found
 };
 static_assert(offsetof(EventSource, hardwarePlatform) == 0x20, "EventSource layout");
-struct Service {
-    char unk0000[0xD9D0];               // 0000
-    bnet::FixedString<40> sessionId;    // d9d0
-};
-static_assert(offsetof(Service, sessionId) == 0xD9D0, "Service layout");
-struct Engine {
-    char unk0000[0x1A70];               // 0000
-    Service* service;                   // 1a70
-};
-static_assert(offsetof(Engine, service) == 0x1A70, "Engine layout");
 extern "C" Engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" Settings* bnet_GetLibrarySettings();  // 1412fc810
 extern "C" const char* sub_1412fc9f0(const Settings* settings);  // the game's version
@@ -49,6 +40,6 @@ extern "C" void sub_141328900(const EventSource* self, JsonWriter* json) {
     unsigned long long hardware = self->hardwarePlatform ? self->hardwarePlatform : sub_1412e28b0();
     JsonWriter_WriteTextMember(json, "hardware_platform", GetPlatformName_d2850(hardware));
     bnet_Telemetry_WideToJsonText(json, "logging_platform_id", bnet_Telemetry_GetPlatformId());
-    JsonWriter_WriteTextMember(json, "session_id", bnet_GetGlobalContext()->service->sessionId.Get());
+    JsonWriter_WriteTextMember(json, "session_id", bnet::ServiceOf(bnet_GetGlobalContext())->sessionId.Get());
     JsonWriter_WriteTextMember(json, "persistent_uuid", bnet_TextOrEmpty(self->device));
 }

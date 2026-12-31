@@ -9,6 +9,7 @@ extern "C" gfx::ActionStringNode* GASStringManager_CreateStringNode_09c80(void* 
 extern "C" bool GASEnvironment_GetVariable(gfx::Environment* environment, gfx::ActionStringNode* const* name, gfx::Value* value, const void* withStack,
                               char** target, gfx::Value* owner, unsigned excludeFlags);                       // GetVariable
 extern "C" gfx::FunctionRef* GASValue_ToFunction(const gfx::Value* value, gfx::FunctionRef* result, void* environment);  // 140d0df40: ToFunction
+extern "C" void GASFunctionRefBase_SetLocalFrame(gfx::FunctionRef* self, void* localFrame, unsigned char isNotCounted);  // SetLocalFrame
 extern "C" void* GASValue_ToObjectInterface(const gfx::Value* value, gfx::Environment* environment);  // 140d0e5f0: ToObjectInterface
 
 namespace gfx {
@@ -27,6 +28,16 @@ __forceinline void DropFunction(FunctionRef* reference) {
     reference->localFrame = nullptr;
 }
 
+__forceinline void CopyFunction(FunctionRef* self, const FunctionRef& other) {
+    self->flags = 0;
+    self->function = other.function;
+    if (self->function)
+        AddCollectedReference((CollectedObject*)self->function);
+    self->localFrame = nullptr;
+    if (other.localFrame)
+        GASFunctionRefBase_SetLocalFrame(self, other.localFrame, other.flags & kFrameNotCounted);
+}
+
 // The function that a value names. It is let go at the end.
 struct LocalFunction : FunctionRef {
     __forceinline LocalFunction() {
@@ -35,6 +46,7 @@ struct LocalFunction : FunctionRef {
         flags = 0;
     }
     __forceinline LocalFunction(const Value* value, void* environment) { GASValue_ToFunction(value, this, environment); }
+    __forceinline LocalFunction(const FunctionRef& other) { CopyFunction(this, other); }
     __forceinline ~LocalFunction() { DropFunction(this); }
 };
 

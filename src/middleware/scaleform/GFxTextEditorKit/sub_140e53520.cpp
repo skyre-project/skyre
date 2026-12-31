@@ -1,6 +1,6 @@
 // name: GFxTextEditorKit::ScrollToPosition  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.686, 3 matched callees agree; declared bool GFxTextEditorKit::ScrollToPosition(unsigned __int64,bool,bool))
 // Computes a clamped float/int result from the state at (*(uint32_t*)(self + 0x10)) and returns whether any follow-up update applies.
-#include "types/ScaleformTextEditState.h"
+#include "types/GFxTextEditorKit.h"
 #include "types/Struct_140e4b740.h"
 #include "types/BSTask.h"
 #include <intrin.h>
@@ -32,7 +32,7 @@ extern "C" bool GFxTextDocView_SetHScrollOffset(Struct_140e4b740* t, unsigned n)
 extern "C" char GFxTextDocView_SetVScrollOffset(Struct_140e4b740* p, unsigned n);  // 140e50060
 extern "C" char Scaleform_Render_Text_DocView_SetBottomVScroll(char* p, unsigned n);  // 140e4faf0
 
-extern "C" char sub_140e53520(ScaleformTextEditState* self /* src: GUESS (high) */, size_t count /* src: GUESS (low); src: SCALEFORM_SDK (declared UPInt position) */, char useFlag /* src: GUESS (low) */, char snapToEdge /* src: GUESS (low) */) {
+extern "C" char sub_140e53520(GFxTextEditorKit* self /* src: GUESS (high) */, size_t count /* src: GUESS (low); src: SCALEFORM_SDK (declared UPInt position) */, char useFlag /* src: GUESS (low) */, char snapToEdge /* src: GUESS (low) */) {
     char result;  // src: GUESS (medium)
     Struct_140e4b740* state;  // src: GUESS (medium)
     float baseX;  // src: GUESS (low)
@@ -52,7 +52,7 @@ extern "C" char sub_140e53520(ScaleformTextEditState* self /* src: GUESS (high) 
     _mm_storeu_ps(bounds, _mm_setzero_ps());
     if (!GFxTextEditorKit_CalcCursorRectOnScreen((BSTask*)self, count, bounds, &outCount, nullptr, useFlag, &hasFlag))
         return result;
-    state = (Struct_140e4b740*)self->lineBuffer;
+    state = (Struct_140e4b740*)self->pDocView;
     baseX = bounds[0];
     targetX = snapToEdge ? bounds[2] : bounds[0] + 20.0f;
     limitX = state->textRight;
@@ -79,7 +79,7 @@ extern "C" char sub_140e53520(ScaleformTextEditState* self /* src: GUESS (high) 
         delta += (int)((baseX - limitX) + (float)penalty);
         if (count && Scaleform_Render_Text_DocView_GetExactCharBoundaries(state, bounds, count - 1) && (int)(bounds[0] - 40.0f) < delta)
             delta = bounds[0] - 40.0f;
-        state = (Struct_140e4b740*)self->lineBuffer;
+        state = (Struct_140e4b740*)self->pDocView;
         negative = delta < 0;
     }
     if (negative)
@@ -87,13 +87,13 @@ extern "C" char sub_140e53520(ScaleformTextEditState* self /* src: GUESS (high) 
 LABEL_22:
     if ((state->layoutFlags & 8) == 0 || delta < savedDelta) {
         updated = GFxTextDocView_SetHScrollOffset(state, delta);
-        state = (Struct_140e4b740*)self->lineBuffer;
+        state = (Struct_140e4b740*)self->pDocView;
         result = updated;
     }
     outCountCopy = outCount;
     if (outCount < state->firstVisibleLine)
         return result | GFxTextDocView_SetVScrollOffset(state, outCount);
     if (outCountCopy > GFxTextDocView_GetBottomVScroll((char*)state))
-        return result | Scaleform_Render_Text_DocView_SetBottomVScroll((char*)self->lineBuffer, outCountCopy);
+        return result | Scaleform_Render_Text_DocView_SetBottomVScroll((char*)self->pDocView, outCountCopy);
     return result;
 }

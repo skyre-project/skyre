@@ -1,5 +1,6 @@
 // bhkWorldObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWorldObject.h
+#include "types/hkEntityCinfo.h"
 #include "types/hkpShape.h"
 #include "types/hkpWorldObject.h"
 #include "types/NiRefObject.h"
@@ -16,7 +17,6 @@
 #include "types/ahkpWorld.h"
 #include "types/bhkConstraint.h"
 #include "types/hkMemoryAllocator.h"
-#include "types/HavokCachedTransform.h"
 #include "global_names.h"  // global names
 #include "types/ahkpCharacterRigidBody.h"
 #include "types/NiCloningProcess.h"
@@ -194,37 +194,6 @@ struct TagScope_141047980 {
         tls_memContext = old;
     }
 };
-}
-namespace {
-// Struct_1410484b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410484b0_obj {
-    unsigned char _pad_0[0x4C];
-    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410484b0_obj) == 0x50, "Struct_1410484b0_obj layout");
-}
-namespace {
-// Struct_1410484b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410484b0_entry {
-    long long lastSyncTime;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x20];
-    unsigned char syncDirty;  // 28  src: GUESS (medium)
-    unsigned char _pad_29[0x7];
-};
-static_assert(sizeof(Struct_1410484b0_entry) == 0x30, "Struct_1410484b0_entry layout");
-}
-namespace {
-// Struct_1410484b0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410484b0_out {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0xF];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1410484b0_out) == 0x28, "Struct_1410484b0_out layout");
 }
 namespace {
 // Struct_141047be0_other: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -580,26 +549,26 @@ void bhkWorldObject::SaveBinary(NiStream* stream) {
 
 // sub_1410484b0  name: bhkWorldObject::GetCollisionFilterInfo  // src: GUESS (confidence: medium) (reads referencedObject's +0x20 entry and +0x4C value into an output struct, tags allocations 0x30)
 // sub_1410484b0: fills `out` from the entry at (*(self + 0x10) + 0x20) under alloc tag 0x30.
-unsigned long long bhkWorldObject::GetCollisionFilterInfo(HavokCachedTransform* out /* src: GUESS (medium) */) {
+unsigned long long bhkWorldObject::GetCollisionFilterInfo(hkWorldObjectCinfo* out /* src: GUESS (medium) */) {
     SKD_FN(1410484b0);
     bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;
     unsigned saved = tls_memContext;  // src: GUESS (medium) saved TLS alloc tag
     tls_memContext = 0x30;
     long long obj = (long long)self->referencedObject;  // src: GUESS (medium) referenced object address
-    Struct_1410484b0_entry* entry = (Struct_1410484b0_entry*)(obj ? (char*)&((hkpWorldObject*)obj)->collidable.shape : (char*)0);  // src: GUESS (medium) entry inside referenced object
-    if (entry) {
-        out->lastSyncTime = entry->lastSyncTime;
-        out->syncDirty = entry->syncDirty;
+    hkpLinkedCollidable* collidable = obj ? &((hkpWorldObject*)obj)->collidable : nullptr;
+    if (collidable) {
+        out->shape = collidable->shape;
+        out->broadPhaseType = collidable->broadPhaseHandle.type;
     }
-    out->collisionLayer = 0;
+    out->properties.size = 0;
     obj = (long long)self->referencedObject;
     unsigned long long result = obj;  // src: GUESS (low) return value
     if (!obj || obj == -0x20LL) {
-        out->collisionFilter = 0;
+        out->collisionFilterInfo = 0;
         tls_memContext = saved;
     } else {
-        result = ((Struct_1410484b0_obj*)obj)->collisionFilterInfo;
-        out->collisionFilter = result;
+        result = ((hkpWorldObject*)obj)->collidable.broadPhaseHandle.collisionFilterInfo;
+        out->collisionFilterInfo = result;
         tls_memContext = saved;
     }
     return result;

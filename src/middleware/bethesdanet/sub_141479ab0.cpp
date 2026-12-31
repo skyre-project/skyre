@@ -22,7 +22,7 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 
 // Destructor-like teardown: installs vtables, releases two callback slots, returns final vtable.
-extern "C" void* sub_141479ab0(Struct_141479ab0_self* self) {
+extern "C" void* sub_141479ab0(Struct_141479ab0_self* self) noexcept {
     *(void**)self = bnet_Socket_ReceiveOperation_vftable;
     self->observable = bnet_Socket_ReceiveOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->observable);

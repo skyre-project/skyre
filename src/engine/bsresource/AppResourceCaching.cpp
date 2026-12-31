@@ -2,54 +2,37 @@
 // Layout: types/AppResourceCaching.h
 #include "types/AppResourceCaching.h"
 #include "types/BSResource__CacheDrive.h"
+#include "app_resource_caching.h"
 #include "polymorphic_object.h"
 #include "global_names.h"  // global names
-// Sets the byte flag at g_ctx+0x12d to a1 and dispatches the matching enable/disable pair when it changes.
-namespace {
-// Struct_14063be60_ctx: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14063be60_ctx {
-    unsigned char _pad_0[0x8];
-    unsigned char nameFoundSink[0x8];           // 08  src: GUESS (medium)
-    unsigned char eventSink[0x11D];         // 10  src: GUESS (medium)
-    signed char flagValue;                 // 12D  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14063be60_ctx) == 0x12E, "Struct_14063be60_ctx layout");
-}
-extern "C" char* DAT_143230100;
-extern "C" void* DAT_1421a36d8;
-extern "C" void sub_140ecf240(char* a);
-extern "C" void BSResource_UnregisterNameFoundEventSink(char* a);  // 140ecf260
-extern "C" void sub_140ecf790(char* a);
-extern "C" void sub_140ecf7b0(char* a);
-extern "C" long long BSResourceContext_RemoveEntry(void* a, char* b);  // 14063d8d0
-extern "C" long long BSTEventSource_RemoveEventSink(void* a, char* b);  // 14063e1e0
+extern "C" void sub_140ecf240(void* archiveSink) throw(...);
+extern "C" void sub_140ecf790(void* nameFoundSink) throw(...);
+extern "C" void BSResourceContext_RemoveEntry(void* source, void* sink) throw(...);  // 14063d8d0
 extern "C" char* BSResource_GetCacheDrive(void* out);  // 140ed79d0
 extern "C" void* BSResource_CacheDrive_Pause(void* h, int flag);  // 140ed8180
 extern "C" long long BSResource_CacheDrive_Resume(long long handle /* src: GUESS (low) */);  // 140ed8250
 extern "C" void BSResource_CacheDrive_Exit(void* a);  // 140ed82a0
 
 // sub_14063be60  name: AppResourceCaching::Enable  // src: FO4_PDB (?Enable@AppResourceCaching@@YAX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 8.3)
-// Sets the byte flag at g_ctx+0x12d to a1 and dispatches the matching enable/disable pair when it changes.
+// Registers the manager for the three events it needs, or takes it off their lists.
 // static
-long long AppResourceCaching::Enable(unsigned char enable /* src: GUESS (high) */) {
+void AppResourceCaching::Enable(bool enable /* src: GUESS (high) */) {
     SKD_FN(14063be60);
-    long long flagValue = enable;  // src: GUESS (medium) (widened enable flag, also the return value)
-    Struct_14063be60_ctx* ctx = (Struct_14063be60_ctx*)g_pAppResourceCaching_Manager;  // src: GUESS (medium) (global context pointer)
-    if ((unsigned char)flagValue != (unsigned char)ctx->flagValue) {
-        char* sub8 = (char*)ctx->nameFoundSink;  // src: GUESS (medium) (subobject passed to enable/disable helpers)
-        char* sub10 = (char*)ctx->eventSink;  // src: GUESS (medium) (subobject passed to dispatch helpers)
-        ctx->flagValue = (char)flagValue;
-        if ((unsigned char)flagValue) {
-            sub_140ecf790((char*)ctx);
-            sub_140ecf240(sub8);
-            return BSResourceContext_RemoveEntry(TESDataHandlerPostBuildFileListS_pInstance, sub10);
+    AppResourceCachingManager* manager = g_pAppResourceCaching_Manager;
+    if (enable != manager->enabled) {
+        void* archiveSink = &manager->__vftable_BSTEventSink;
+        void* fileListSink = &manager->__vftable_BSTEventSink_10;
+        manager->enabled = enable;
+        if (enable) {
+            sub_140ecf790(manager);
+            sub_140ecf240(archiveSink);
+            BSResourceContext_RemoveEntry(TESDataHandlerPostBuildFileListS_pInstance, fileListSink);
         } else {
-            sub_140ecf7b0((char*)ctx);
-            BSResource_UnregisterNameFoundEventSink(sub8);
-            return BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, sub10);
+            sub_140ecf7b0(manager);
+            BSResource_UnregisterNameFoundEventSink(archiveSink);
+            BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, fileListSink);
         }
     }
-    return flagValue;  // src: GUESS (low)
 }
 
 // sub_14063bf40  name: AppResourceCaching::Pause  // src: FO4_PDB (order: between 14063b950 and 14063c9b0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 31, here 31)
@@ -84,14 +67,12 @@ void AppResourceCaching::Exit() {
 }
 
 // sub_14063bfd0  name: AppResourceCaching::KillSDM  // src: FO4_PDB (order: between 14063b950 and 14063c9b0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 39, here 39)
-// sub_14063bfd0: if g_obj non-null, call vtbl[0](g_obj, 0) and clear g_obj.
+// Destroys the manager. Its memory is not from the heap, so nothing is freed.
 // static
-long long AppResourceCaching::KillSDM() {
+void AppResourceCaching::KillSDM() {
     SKD_FN(14063bfd0);
-    long long result;
-    if ((*(void**)&g_pAppResourceCaching_Manager)) {
-        result = (long long)((PolymorphicObject*)(*(void**)&g_pAppResourceCaching_Manager))->DeletingDtor(0);
-        (*(void**)&g_pAppResourceCaching_Manager) = 0;
+    if (g_pAppResourceCaching_Manager) {
+        ((PolymorphicObject*)g_pAppResourceCaching_Manager)->DeletingDtor(0);
+        g_pAppResourceCaching_Manager = nullptr;
     }
-    return result;
 }

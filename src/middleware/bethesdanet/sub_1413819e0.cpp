@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" void sub_1413819e0(void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" void sub_1413819e0(void** ownedSlot /* src: GUESS (medium) */) noexcept {
     try {
         if (ownedSlot[0]) {
             if (g_bnet_ModDetails_dtor_pItem) {

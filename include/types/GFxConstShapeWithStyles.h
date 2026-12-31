@@ -9,9 +9,13 @@
 #include "types/_nested.h"
 #include "skd.h"
 #include "types/_hk.h"
+#include "types/GRect_float.h"
 
+struct GFxCachedMeshSetBag;
 struct GFxFillStyle;
 struct GFxLineStyle;
+struct GFxMeshCache;
+struct GFxMeshSet;
 struct GFxConstShapeWithStyles;
 
 struct GFxConstShapeWithStyles_vtbl {
@@ -40,7 +44,7 @@ static_assert(sizeof(GFxConstShapeWithStyles_vtbl) == 0x98, "GFxConstShapeWithSt
 struct GFxConstShapeWithStyles {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~GFxConstShapeWithStyles();          // slot 000
-    virtual SKD_METHOD unsigned* GetRectBoundsLocal(unsigned* out /* src: GUESS (high) */); // slot 001  sub_140e28d10
+    virtual SKD_METHOD GRect_float* GetRectBoundsLocal(GRect_float* out /* src: GUESS (high) */); // slot 001  sub_140e28d10
     virtual void SetRectBoundsLocal();                  // slot 002  signature unknown
     virtual void DefPointTestLocal();                   // slot 003  signature unknown
     virtual void Tessellate();                          // slot 004  signature unknown
@@ -61,20 +65,22 @@ struct GFxConstShapeWithStyles {
 
     // flat union member was: const GFxConstShapeWithStyles_vtbl* vtbl;     // classhdr: vtable access
 
-    unsigned char _pad_8[0x18];
-    void* pMeshCache;                         // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
-    unsigned char _pad_28[0x8];
-    void* pPreTessMesh;                       // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
-    unsigned char _pad_38[0x10];
+    GRect_float Bound;                        // 08  // src: SCALEFORM_SDK
+    volatile int32_t RefCount;                // 18  // src: SCALEFORM_SDK
+    unsigned char _pad_1C[0x4];
+    GFxMeshCache* pMeshCache;                 // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
+    GFxCachedMeshSetBag* pMeshSetBag;         // 28  // src: SCALEFORM_SDK
+    GFxMeshSet* pPreTessMesh;                 // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
+    uint8_t Flags;                            // 38  // src: SCALEFORM_SDK
+    uint8_t HintedGlyphSize;                  // 39  // src: SCALEFORM_SDK
+    unsigned char _pad_3A[0x6];
+    const uint8_t* pPaths;                    // 40  // src: SCALEFORM_SDK (GFxConstShapeNoStyles::pPaths)
     GFxFillStyle* pFillStyles;                // 48  // src: SCALEFORM_SDK (type)
     GFxLineStyle* pLineStyles;                // 50  // src: SCALEFORM_SDK (type)
     uint32_t FillStylesNum;                   // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     uint32_t LineStylesNum;                   // 5C  // src: SCALEFORM_SDK +0x5C (old: unk5C)
     float MaxStrokeExtent;                    // 60  // src: SCALEFORM_SDK +0x60 (old: unk60)
-    uint32_t RectBound;                       // 64  // src: SCALEFORM_SDK +0x64 (old: unk64)
-    float RectBound_Top;                      // 68  // src: SCALEFORM_SDK +0x68 (old: unk68)
-    float RectBound_Right;                    // 6C  // src: SCALEFORM_SDK +0x6C (old: unk6C)
-    float RectBound_Bottom;                   // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
+    GRect_float RectBound;                    // 64  // src: SCALEFORM_SDK +0x64 (old: unk64)
     unsigned char _pad_74[0x4];
 };
 
@@ -85,8 +91,5 @@ static_assert(offsetof(GFxConstShapeWithStyles, FillStylesNum) == 0x58, "GFxCons
 static_assert(offsetof(GFxConstShapeWithStyles, LineStylesNum) == 0x5C, "GFxConstShapeWithStyles layout");
 static_assert(offsetof(GFxConstShapeWithStyles, MaxStrokeExtent) == 0x60, "GFxConstShapeWithStyles layout");
 static_assert(offsetof(GFxConstShapeWithStyles, RectBound) == 0x64, "GFxConstShapeWithStyles layout");
-static_assert(offsetof(GFxConstShapeWithStyles, RectBound_Top) == 0x68, "GFxConstShapeWithStyles layout");
-static_assert(offsetof(GFxConstShapeWithStyles, RectBound_Right) == 0x6C, "GFxConstShapeWithStyles layout");
-static_assert(offsetof(GFxConstShapeWithStyles, RectBound_Bottom) == 0x70, "GFxConstShapeWithStyles layout");
 static_assert(offsetof(GFxConstShapeWithStyles, pMeshCache) == 0x20, "GFxConstShapeWithStyles layout");
 static_assert(offsetof(GFxConstShapeWithStyles, pPreTessMesh) == 0x30, "GFxConstShapeWithStyles layout");

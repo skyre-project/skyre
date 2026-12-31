@@ -40,8 +40,8 @@ static_assert(offsetof(ServerDocument, title) == 0x70 && offsetof(ServerDocument
 static_assert(offsetof(ServerDocument, unk8d0) == 0x8D0 && offsetof(ServerDocument, text) == 0x918, "ServerDocument layout");
 static_assert(offsetof(ServerDocument, hasText) == 0x928, "ServerDocument layout");
 
-extern "C" void* MemoryManager_Allocate_0ba30(size_t bytes);  // 14010ba30: operator new[]
-extern "C" void OwnedBuffer_Set(char** ownedText, char* newText);  // 14125cc80: std::unique_ptr::reset
+extern "C" void* MemoryManager_Allocate_0ba30(size_t bytes) throw(...);  // 14010ba30: operator new[]
+extern "C" void OwnedBuffer_Set(char** ownedText, char* newText) throw(...);  // 14125cc80: std::unique_ptr::reset
 
 static __forceinline DocumentKind KindOf(const char* name) {
     if (!name || !name[0])
@@ -71,7 +71,7 @@ static __forceinline void Clear(LegalDocument* self) {
         GameFree(oldText);
 }
 
-extern "C" void sub_14125c8a0(LegalDocument* self, const ServerDocument* document) {
+extern "C" void sub_14125c8a0(LegalDocument* self, const ServerDocument* document) noexcept {
     Clear(self);
     self->version = document->version;
     self->kind = KindOf(document->name.Get());

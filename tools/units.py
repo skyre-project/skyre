@@ -43,7 +43,7 @@ def functions(rel):
             i += 1
             if d == 0:
                 break
-        if re.match(r"\s*(?:noexcept\s*)?(?::[^:{;][^{;]*)?\{", s[i:i + 300]):
+        if re.match(r"\s*(?:(?:noexcept|throw\s*\([^()]*\))\s*)?(?::[^:{;][^{;]*)?\{", s[i:i + 300]):
             ln = s[s.rfind("\n", 0, m.start()) + 1:m.start()]
             if not re.search(r"[=(,!&|]\s*$|\b(?:if|while|for|return|else|do|switch)\b", ln):
                 out.add(m.group(1))

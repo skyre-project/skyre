@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "sce_pad_devices.h"
 #include "sce_pad_hid.h"
+#include "sce_pad_state.h"
 #include "global_names.h"
 
 namespace {
@@ -45,16 +46,6 @@ struct ValueCaps {  // HIDP_VALUE_CAPS (hidpi.h; field names from its documentat
 };
 static_assert(sizeof(ValueCaps) == 0x48 && offsetof(ValueCaps, usage) == 0x38, "HIDP_VALUE_CAPS layout");
 
-struct InputData {  // what 140ea9830 makes of a report; src: SHAPE
-    unsigned long long time;            // 00  microseconds (140ea43d0)
-    unsigned char unk08[0x30];          // 08
-};
-static_assert(sizeof(InputData) == 0x38, "layout");
-
-struct Calibration {  // from feature report 2 (140ea9b20); src: SHAPE
-    unsigned char unk00[0x24];  // 00
-};
-
 constexpr int kFeatureValueCapsCount = (0x3C - 0xA) / 2;  // HIDP_CAPS.NumberFeatureValueCaps, in HidCapabilities::unk0A
 constexpr int kHidFeature = 2;  // HidP_Feature
 constexpr unsigned kCableReportSize = 0x40;
@@ -78,13 +69,13 @@ extern "C" int crt_libpadDeleteDevice(int handle);  // 140ea4000: _libpadDeleteD
 extern "C" void scePad_StoreFirmwareInfo(void* pad, const void* report);  // 140ea9c90: keeps what the firmware report says
 extern "C" unsigned scePad_SendControlReport(HANDLE file, bool isOn);  // 140ea5cf0
 extern "C" bool libScePad_HasWrongChecksum(unsigned char seed, const void* report, unsigned size);  // 140ea4b20: is the checksum wrong?
-extern "C" void pad_ReadCalibration(Calibration* calibration, const unsigned char* report, bool isByRadio);  // 140ea9b20
+extern "C" void pad_ReadCalibration(pad::Calibration* calibration, const unsigned char* report, bool isByRadio);  // 140ea9b20
 extern "C" int crt_libpadCreateDevice(int handle, unsigned versionNumber, const char* serialNumber, const unsigned char* firmwareDate,
-                                      int isByRadio, const Calibration* calibration, bool unk);  // registers the pad; < 0 on failure
+                                      int isByRadio, const pad::Calibration* calibration, bool unk);  // registers the pad; < 0 on failure
 extern "C" int scePad_IsInitialized(void);  // 140e7b0d0: jediIsInitialized: the library still runs
 extern "C" unsigned long long scePad_GetTimeInMicroseconds(void);  // 140ea43d0: _libpadGetSystemTime: microseconds
-extern "C" void pad_ReadInputReport(const void* pad, const unsigned char* report, unsigned size, bool isByRadio, InputData* data);  // 140ea9830
-extern "C" long long sub_140ea3ae0(int handle, InputData* data);  // _libpadAppendReceiveData
+extern "C" void pad_ReadInputReport(const void* pad, const unsigned char* report, unsigned size, bool isByRadio, pad::InputData* data);  // 140ea9830
+extern "C" void sub_140ea3ae0(int handle, pad::InputData* data);  // _libpadAppendReceiveData
 
 namespace {
 
@@ -207,7 +198,7 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
         if (!isByRadio && (int)scePad_SendControlReport(device->file, false) < 0)
             goto close;
 
-        Calibration calibration = {};
+        pad::Calibration calibration = {};
         crt_memset(feature, 0, featureSize);
         feature[0] = isByRadio ? 5 : 2;  // the calibration report
         if (!GetFeature(device->file, feature, isByRadio ? 0x29 : 0x25))
@@ -231,7 +222,7 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
                 const unsigned char* report = input;
                 long long age = (int)(count * (unsigned)kReportInterval - (unsigned)kReportInterval);  // of the first one
                 for (unsigned long long i = 1; i <= count; ++i, report += kCableReportSize, age -= kReportInterval) {
-                    InputData data = {};
+                    pad::InputData data = {};
                     unsigned size;
                     if (isByRadio) {
                         data.time = now;
