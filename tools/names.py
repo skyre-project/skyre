@@ -144,7 +144,7 @@ def defined_in(t):
             i += 1
             if d == 0:
                 break
-        r = re.match(r"\s*(?:noexcept|const|\s)*(?::[^:{;][^{;]*)?\{", s[i:i + 400])
+        r = re.match(r"\s*(?:noexcept|const|throw\s*\([^()]*\)|\s)*(?::[^:{;][^{;]*)?\{", s[i:i + 400])
         ln = s[s.rfind("\n", 0, m.start()) + 1:m.start()]
         if r and not re.search(r"[=(,]\s*$|\b(?:if|while|for|return|else|do)\b", ln):
             out.add(m.group(1))
