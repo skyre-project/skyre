@@ -109,7 +109,7 @@ extern "C" char DAT_14209fe30[];
 extern "C" char Actor_CanUseMount(Actor* a);  // 1406acc10
 extern "C" char Actor_FindHorsetoRideOnLoad(Actor* a);  // 1406abc90
 extern "C" char DAT_1418d0db0[];
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 // Struct_1404882b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404882b0_tlsBlock {

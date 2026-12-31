@@ -110,7 +110,7 @@ extern "C" __int64 BGSProcedureWanderExecState_ProcessLow(void* a, void* b, bool
 extern "C" long long BGSVisitProceduresInitActorLocation_SetInitialLocation(long long, long long);  // 1404964b0
 extern "C" float DAT_14209fb48;
 extern "C" char DAT_1418d2c08[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140494cd0_factoryEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140494cd0_factoryEntry;
 namespace {

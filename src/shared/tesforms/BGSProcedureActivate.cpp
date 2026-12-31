@@ -63,7 +63,7 @@ extern "C" int Actor_GetProcessLevel_af250(char* a);  // 1406af250
 extern "C" long long BGSProcedureActivateExecState_ProcessHigh(char* a, char* b);  // 14045f920
 extern "C" long long BGSProcedureActivateExecState_ProcessLow(char* a, char* b);  // 140460f40
 extern "C" char DAT_1418c97a8[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_14045f160_factoryPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045f160_factoryPtr;
 extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0  // 14045c9f0

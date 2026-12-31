@@ -55,7 +55,7 @@ extern "C" void BGSProcessContext_SetNodeSucceeded(char** self);  // 1404965e0
 extern "C" void BGSProcedureTravelExecState_Process(char* self, char** arContext, unsigned char r8);  // 140488530
 extern "C" void BGSProcedureFlee_ProcessHigh(char* self, char** ctx);  // 140469c20
 extern "C" char DAT_1418cb608[];
-extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1431ec798[];
 extern "C" int DAT_1431ec7a8;
 extern "C" unsigned int DAT_14369a278;

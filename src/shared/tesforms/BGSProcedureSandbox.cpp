@@ -232,7 +232,7 @@ struct RefGuard_14047d950 {  // src: GUESS (low) scope guard that releases the r
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(char* a, char* b);  // 1404964b0
 extern "C" long long BGSVisitProceduresInitActorLocation_SetInitialRef(char* a, unsigned* b);  // 140496510
 extern "C" char* DAT_14219e5c0;
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418cf7c0[];
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250

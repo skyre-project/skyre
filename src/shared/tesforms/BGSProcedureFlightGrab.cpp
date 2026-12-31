@@ -73,7 +73,7 @@ struct HandleGuard {
 };
 }
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418cbab0[];
 namespace {
 // Struct_14046d710_DAT_1431eae18: the part of an object this function uses; src: SHAPE (a view, class not known)

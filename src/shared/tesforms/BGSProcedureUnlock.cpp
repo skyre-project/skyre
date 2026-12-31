@@ -27,7 +27,7 @@ extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec898[];
 extern "C" char DAT_1418cddb8[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140476db0_r: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140476db0_r;
 // Opaque_140476db0_v4: an object the code only passes on; src: SHAPE (class not known)

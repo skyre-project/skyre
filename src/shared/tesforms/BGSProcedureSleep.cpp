@@ -169,7 +169,7 @@ extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(char* a, ch
 extern "C" long long BGSProcedureSitSleepExecState_ProcessHigh(void* a, void* b);  // 140486dd0
 extern "C" long long BGSProcedureSitSleepExecState_ProcessLow(void* a, void* b);  // 1404871b0
 extern "C" char DAT_1418d08a8[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140486700_creatorBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140486700_creatorBase;
 // Opaque_140486700_registrar: an object the code only passes on; src: SHAPE (class not known)

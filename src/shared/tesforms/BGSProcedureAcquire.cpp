@@ -137,7 +137,7 @@ __forceinline bool test_bit1(Struct_14045d7e0_test_bit1_p* p) {
 }
 }
 extern "C" char DAT_1418c92c8[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_14045da70_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045da70_creatorSlot;
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100

@@ -84,7 +84,7 @@ extern "C" long long BGSProcedureUseIdleMarkerExecState_ProcessLow(char* a, void
 extern "C" long long BGSProcedureUseIdleMarkerExecState_Process(BGSProcedureUseIdleMarkerExecState* a, void** b);  // 14048d930
 extern "C" long long BGSProcedureUseIdleMarkerExecState_ProcessHigh(char* a, void** b);  // 14048dcf0
 extern "C" char DAT_1418d1650[];
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_14048d760_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048d760_creatorSlot;
 // Opaque_14048d760_key: an object the code only passes on; src: SHAPE (class not known)

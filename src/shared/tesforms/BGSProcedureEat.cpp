@@ -87,7 +87,7 @@ struct RefGuard {
 };
 }
 extern "C" char DAT_1418ca588[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 // Struct_1404648d0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404648d0_tlsBlock {
