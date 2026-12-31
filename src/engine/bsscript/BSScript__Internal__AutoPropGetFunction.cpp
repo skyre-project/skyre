@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-#include "types/Struct_14149e920.h"
+#include "types/BSScript__Stack.h"
 
 namespace {
 // Struct_1414d6b60_propArray_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -67,13 +67,13 @@ char** BSScript__Internal__AutoPropGetFunction::GetStringValue(void* unusedArg /
 long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GUESS (low) */, SkyrimScript__Logger* logger /* src: GUESS (low) */) {
     SKD_FN(1414d6b60);
     bool found = false;  // src: GUESS (medium) set once the property element is copied
-    Struct_1414d6b60_selfRecord* selfRecord = (Struct_1414d6b60_selfRecord*)*(char**)&((Struct_14149e920*)(*ctx))->topFrame;  // src: GUESS (medium) frame's this record
+    Struct_1414d6b60_selfRecord* selfRecord = (Struct_1414d6b60_selfRecord*)*(char**)&((BSScript__Stack*)(*ctx))->top;  // src: GUESS (medium) frame's this record
     unsigned varType = selfRecord->varType;  // src: GUESS (high) Variant type tag
     if (varType >= 0x10)
         varType = (*(unsigned long long*)&selfRecord->varType & 1) ? 0xb : 1;
     if (varType == 1 && selfRecord->boundObject != 0) {
         u64* propArray = (u64*)BSScript_Variable_AsObjectReference(&selfRecord->varType);  // src: GUESS (medium)
-        BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)(*ctx))->returnValue[0],
+        BSScript_Variable_Assign((unsigned long long*)&((BSScript__Stack*)(*ctx))->returnValue[0],
                                  (unsigned long long*)&((Struct_1414d6b60_propArray_el*)(*propArray))[(this->varIndex + 3ull)]);
         found = true;
     }
@@ -81,7 +81,7 @@ long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GU
     if (!found) {
         long long frame = *ctx;  // src: GUESS (medium) result frame base
         Opaque_1414d6b60_noneValue* noneValue = (Opaque_1414d6b60_noneValue*)BSScript_GetNoneVariable();  // src: GUESS (medium) None variant
-        BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)frame)->returnValue[0], noneValue);
+        BSScript_Variable_Assign((unsigned long long*)&((BSScript__Stack*)frame)->returnValue[0], noneValue);
         char buf[1024];  // src: GUESS (low) error message buffer
         char out[1024];  // src: GUESS (low) formatted error with stack
         crt_sprintf_s_18990(buf, 0x400, "Missing object for getting property");

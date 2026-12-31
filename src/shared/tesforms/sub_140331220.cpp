@@ -8,7 +8,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 struct TESNPC;
-struct Opaque_140331220_rhsType;
 
 // Opaque_140331220_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140331220_context;
@@ -21,9 +20,9 @@ extern "C" char DAT_141837030[];
 
 extern "C" char sub_140331220(TESObjectREFR* self /* src: GUESS (medium) */, Actor* rhs /* src: GUESS (medium) */, Opaque_140331220_context* context /* src: GUESS (low) */, double* result /* src: GUESS (high) */) {
     TESBoundObject* lhsType = 0;  // src: GUESS (medium)
-    Opaque_140331220_rhsType* rhsType = 0;  // src: GUESS (medium)
+    TESBoundObject* rhsType = 0;  // src: GUESS (medium)
     int lhsKey;  // src: GUESS (medium)
-    *((unsigned long long*)result) = 0;
+    *(result) = 0;
     if (self) {
         TESBoundObject* lhsBase = self->data.objectReference;  // src: GUESS (medium)
         if ((char)lhsBase->formType == 0x2b)
@@ -32,7 +31,7 @@ extern "C" char sub_140331220(TESObjectREFR* self /* src: GUESS (medium) */, Act
     if (rhs) {
         TESBoundObject* rhsBase = rhs->data.objectReference;  // src: GUESS (medium)
         if ((char)rhsBase->formType == 0x2b)
-            rhsType = (Opaque_140331220_rhsType*)(rhsBase);
+            rhsType = (TESBoundObject*)(rhsBase);
     }
     if (lhsType) {
         if (rhsType) {

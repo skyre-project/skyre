@@ -1,6 +1,7 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
@@ -33,7 +34,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 struct Variant;
 }
-struct Struct_14149c7d0;
 namespace {
 struct Variant_140a0f680;
 }
@@ -52,7 +52,7 @@ struct Variant_140a0f680 {
 }
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 struct Variant_140a589c0;
 extern "C" long long BSScript_TypeTraits_BGSKeyword_GetFromStackFrame(void* self, int edx, unsigned r8d);  // 140a188c0
@@ -120,7 +120,7 @@ inline bool UnpackBoolArgument(BSScript__StackFrame* frame, unsigned index, unsi
 bool NativeFunction1::MarshallAndDispatch_Actor_Bool_ToTESObjectWEAP(unsigned* type /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a0f680);
     BSScript__StackFrame* stack = (BSScript__StackFrame*)frame;
-    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stack->parent, (unsigned long long)stack);
+    unsigned page = BSScript_Stack_GetPageForFrame((BSScript__Stack*)stack->parent, (unsigned long long)stack);
     bool flag = UnpackBoolArgument(stack, 0, page);
     typedef void* (*Stub)(void*, unsigned, void*, bool);
     Stub callback = (Stub)this->stub;
@@ -170,7 +170,7 @@ struct PackedReference {
 bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToTESObjectREFR(int* calleeKey /* src: GUESS (low) */, void* vmContext /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (medium) */) {
     SKD_FN(140a589c0);
     BSScript__StackFrame* key = (BSScript__StackFrame*)key__p;
-    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)key->parent, (unsigned long long)key);
+    unsigned page = BSScript_Stack_GetPageForFrame((BSScript__Stack*)key->parent, (unsigned long long)key);
     long long keyword = ((long long (*)(void*, int, unsigned, void*))BSScript_TypeTraits_BGSKeyword_GetFromStackFrame)(key, 0, page, vmContext);
     typedef TESObjectREFR* (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;

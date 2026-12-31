@@ -40,7 +40,7 @@
 #include "types/CombatMeleeAimController.h"
 #include "types/ValueModifierEffect.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MagicItem.h"
 #include "types/PlayerCamera.h"
 #include "types/TESRace.h"

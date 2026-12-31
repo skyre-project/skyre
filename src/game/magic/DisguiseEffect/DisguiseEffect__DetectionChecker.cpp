@@ -1,6 +1,7 @@
 // DisguiseEffect__DetectionChecker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DisguiseEffect__DetectionChecker.h
 #include "types/NiRefObject.h"
+#include "types/MagicTarget.h"
 #include "types/DisguiseEffect.h"
 #include "types/Struct_1405c61e0.h"
 #include "types/DisguiseEffect__DetectionChecker.h"
@@ -35,8 +36,6 @@ struct Struct_1405c61e0_disguiseEffect {
 static_assert(sizeof(Struct_1405c61e0_disguiseEffect) == 0x48, "Struct_1405c61e0_disguiseEffect layout");
 }
 
-// Opaque_1405c6150_refData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405c6150_refData;
 struct Obj;
 extern "C" void* DetectionCollector_ctor(DetectionCollector* self, int n);  // 1407c4d10
 extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
@@ -74,9 +73,9 @@ DisguiseEffect__DetectionChecker* DisguiseEffect__DetectionChecker::DetectionChe
     this->disguiseEffect = target;
     this->effectTarget = 0;
     if (target) {
-        Opaque_1405c6150_refData* refData = (Opaque_1405c6150_refData*)target->target;  // src: GUESS (low)
+        MagicTarget* refData = target->target;  // src: GUESS (low)
         if (refData) {
-            Actor* resolvedRef = MagicTarget_GetTargetAsActor((MagicTarget*)refData);  // src: GUESS (low)
+            Actor* resolvedRef = MagicTarget_GetTargetAsActor(refData);  // src: GUESS (low)
             int detection;  // src: GUESS (low)
             // Unresolved ref or refcount-flagged ref: query the slow path instead of the cached value
             if (!resolvedRef || (resolvedRef->_refCount & 0x3FF) != 0) {

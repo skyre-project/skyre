@@ -2,6 +2,7 @@
 // Layout: types/ConditionCheckParams.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ConditionCheckParams.cpp.
 #include "placeholder_slots.h"
+#include "types/BGSStoryEvent.h"
 #include "types/ConditionCheckParams.h"
 #include "types/TESQuest.h"
 #include "types/Struct_1403ba390.h"
@@ -16,8 +17,6 @@ struct Struct_Actor_boolBits {
     char* unk40;  // 40
 };
 }
-// Opaque_1404a6660_ownerField: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404a6660_ownerField;
 
 // sub_1404a6630  name: ConditionCheckParams::ConditionCheckParams  // src: FO4_PDB (ConditionCheckParams::ConditionCheckParams; confidence: high; stands at the same place in 4 paired functions; size 0.59)
 char* ConditionCheckParams::Construct_1404a6630() {
@@ -58,7 +57,7 @@ Struct_1403ba390* ConditionCheckParams::Construct_1404a6660(Actor* first /* src:
         break;
     case 'O': {
         TESCustomPackageData* base = package->GetCustomPackageData();  // src: GUESS (low)
-        owner = (TESQuest*)((char*)package->ownerQuest);
+        owner = (package->ownerQuest);
         (*(void**)&self->quest) = owner;
         if (base) (*(void**)&self->unk30) = &base->data;
         break;
@@ -70,8 +69,8 @@ Struct_1403ba390* ConditionCheckParams::Construct_1404a6660(Actor* first /* src:
     default:
         return self;
     }
-    Opaque_1404a6660_ownerField* ownerField = 0;  // src: GUESS (low)
-    if (owner) ownerField = (Opaque_1404a6660_ownerField*)(owner->startEventData);
+    BGSStoryEvent* ownerField = 0;  // src: GUESS (low)
+    if (owner) ownerField = (owner->startEventData);
     self->unk18 = ownerField;
     return self;
 }

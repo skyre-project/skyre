@@ -12,7 +12,7 @@
 #include "types/IPathSmootherRayCast.h"
 #include "types/PathSmootherRayCastUsePreferredTris.h"
 #include <windows.h>
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include <intrin.h>
 #include "types/Struct_14036d610.h"
 #include "types/PathingLockData.h"
@@ -272,7 +272,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" unsigned BSTScrapArray_Push_e9760(char* self, char* e);  // 1404e9760
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
-extern "C" Struct_1411b6600* BSPathingNode_ctor_03c80(void* dst, void* arNode);  // 141203c80
+extern "C" BSPathingLocation* BSPathingNode_ctor_03c80(void* dst, void* arNode);  // 141203c80
 extern "C" void BSPathingNode_SetActionAtNode(void* self, void* srcRef);  // 141204030
 extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2, unsigned long long a3, unsigned long long a4,
                                               unsigned long long a5, unsigned long long a6, unsigned long long a7,

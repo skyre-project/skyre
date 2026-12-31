@@ -1,6 +1,6 @@
 // name: RemoveEntry  // src: GUESS (confidence: medium) (hashes key, finds bucket via FindIndex, frees stored value, unlinks chain node, decrements count)
 // sub_140e34a70: destroy and remove hash table entry by key
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "types/Struct_140e34a20.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -72,7 +72,7 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
     if (!valSlot)
         return;
 
-    Struct_140d403b0* val = (Struct_140d403b0*)(*valSlot);  // src: GUESS (medium) stored entry object
+    GFxTextFormat* val = (GFxTextFormat*)(*valSlot);  // src: GUESS (medium) stored entry object
     if (val) {
         GFxTextParagraphFormat_FreeTabStops(((Struct_140e34a70_val*)val)->paragraphFormat);
         GFxTextFormat_dtor(val);

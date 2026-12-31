@@ -1,6 +1,7 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
 #include "mem_context.h"
+#include "types/BSTMessageQueue.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__IStackCallbackFunctor.h"
@@ -14,7 +15,7 @@
 #include "types/Struct_1414b40e0.h"
 #include "types/Struct_1414b3b50.h"
 #include "types/SkyrimScript__Logger.h"
-#include "types/Struct_14149bce0.h"
+#include "types/BSScript__Array.h"
 #include "types/SkyrimScript__ObjectBindPolicy.h"
 #include "types/ScriptObjectHandleEntry.h"
 #include "types/BSScript__ObjectTypeInfo.h"
@@ -25,7 +26,7 @@
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
 #include "types/BSScript__StackFrame.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/Struct_141492010.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -425,9 +426,6 @@ struct Opaque_1414b5820_heapPtr;
 
 // Opaque_1414b7160_t0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b7160_t0;
-
-// Opaque_1414b7160_t1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414b7160_t1;
 
 // Opaque_1414b8eb0_tlsBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b8eb0_tlsBase;
@@ -3409,8 +3407,8 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
         StackPtr_1414b4840 waitingEntry;
         if ((unsigned char)((long long (*)(char* a1, int* a2, volatile long** a3))BSTHashMap_GetAt_c9f60)((char*)&this->waitingLatentReturns, &stackId, &waitingEntry.p)) {
             BSTScatterTable_Remove_ccc00((char*)&this->waitingLatentReturns, &stackId);
-            Struct_14149c7d0* stack = (Struct_14149c7d0*)runningStack.p;  // src: GUESS (medium)
-            BSScript__StackFrame* waitFrame = stack->topFrame;  // src: GUESS (medium)
+            BSScript__Stack* stack = (BSScript__Stack*)runningStack.p;  // src: GUESS (medium)
+            BSScript__StackFrame* waitFrame = stack->top;  // src: GUESS (medium)
             Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
                 unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->selfVariable;  // src: GUESS (low)
@@ -4015,7 +4013,7 @@ unsigned int BSScript__Internal__VirtualMachine::Load(BSMemStorage* reader /* sr
                     Opaque_1414b7160_t0* suspendQueue = (Opaque_1414b7160_t0*)(*(void**)&vm->suspendQueueLock.owningThread);
                     (*(void**)&vm->suspendQueueLock.owningThread) = (*(void**)&vm->overflowSuspendArray2.capacity);
                     (*(void**)&vm->overflowSuspendArray2.capacity) = suspendQueue;
-                    Opaque_1414b7160_t1* resumeQueue = (Opaque_1414b7160_t1*)vm->stacksToResume;
+                    BSTMessageQueue* resumeQueue = (BSTMessageQueue*)vm->stacksToResume;
                     *(void**)&vm->stacksToResume = (*(void**)&vm->overflowSuspendArray2.size);
                     (*(void**)&vm->overflowSuspendArray2.size) = resumeQueue;
                 }
@@ -4110,7 +4108,7 @@ unsigned int BSScript__Internal__VirtualMachine::FindObjectByHandle_1414b8c60(__
     unsigned* lock = (unsigned*)(((char*)this) + 0x9428);  // src: GUESS (medium)
     try {
         BSRecursiveLock_Lock(lock, 0);
-        Struct_14149bce0* obj = (Struct_14149bce0*)*out;  // src: GUESS (medium)
+        BSScript__Array* obj = (BSScript__Array*)*out;  // src: GUESS (medium)
         if (obj) {
             *out = 0;
             ReleaseRefCountedObject_cc9e0((__int64)obj);

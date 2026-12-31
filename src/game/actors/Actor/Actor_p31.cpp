@@ -3,7 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/PlayerCharacter.h"
 #include "ref_release.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/PathingLockData.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"

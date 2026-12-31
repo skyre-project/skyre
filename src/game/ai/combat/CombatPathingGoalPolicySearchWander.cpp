@@ -143,8 +143,6 @@ struct Struct_1408ca110_self {
 };
 static_assert(sizeof(Struct_1408ca110_self) == 0x18, "Struct_1408ca110_self layout");
 }
-// Opaque_1408ca110_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408ca110_self;
 namespace {
 // Struct_1408ce940_dstRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce940_dstRc {
@@ -211,7 +209,7 @@ int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     // Walk the collision chain until the key matches or we wrap to the sentinel.
     while (node->key != key) {
         node = (Struct_1408c9d50_node*)node->next;
-        if ((char*)node == (char*)table->sentinel)
+        if (node == table->sentinel)
             return 2;
     }
     unsigned index = node->triangleOffset + (unsigned)flags;  // src: GUESS (low)
@@ -241,7 +239,7 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
         if (smartPtr) {
             BSHandleRefObject* ptrBase = &static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (low)
             // release the smart pointer's refcount; destroy at last reference
-            if ((_InterlockedExchangeAdd((volatile long*)&smartPtr->_refCount, -1) - 1 & 0x3FF) == 0)
+            if ((_InterlockedExchangeAdd(&smartPtr->_refCount, -1) - 1 & 0x3FF) == 0)
                 ptrBase->DeleteThis();
         }
     }
@@ -285,7 +283,7 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
 // sub_140637e70 is BGSLoadGameBuffer::LoadDataEndian per known names; it reads 12 bytes into self+0x10.
 void CombatPathingGoalPolicySearchWander::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (low) */) {
     SKD_FN(1408ca110);
-    Opaque_1408ca110_self* self /* src: GUESS (low) */ = (Opaque_1408ca110_self*)this;
+    CombatPathingGoalPolicySearchWander* self /* src: GUESS (low) */ = this;
     loadBuffer->LoadFormID_140442b40((unsigned int*)self);
     // 12 bytes = one 3-float vector field, read straight into self+0x10
     return loadBuffer->LoadDataEndian(((Struct_1408ca110_self*)self)->centerPosition, 12u);
@@ -298,7 +296,7 @@ long long CombatPathingGoalPolicySearchWander::Destruct_1408ce880() {
     long long result = 0;  // src: GUESS (medium) value of the last refcount decrement
     Struct_141202c70* subA = (Struct_141202c70*)self->losMap;  // src: GUESS (low) first refcounted sub-object
     if (subA) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&subA->refCount, -1);
+        result = (unsigned int)_InterlockedExchangeAdd(&subA->refCount, -1);
         if ((int)result == 1) {
             BSPathingLOSMap_dtor(subA);
             operator_delete_sized(subA, 0x78);  // retail frees (p, size); this was sub_1415a743c() with no arguments
@@ -307,7 +305,7 @@ long long CombatPathingGoalPolicySearchWander::Destruct_1408ce880() {
     BSPathingLOSGridMap* subB = (BSPathingLOSGridMap*)self->searchVolume;  // src: GUESS (low) second refcounted sub-object [retyped subB -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
     if (subB) {
         // last reference: tail-call the object's virtual slot 0 (destructor-style release)
-        if (_InterlockedExchangeAdd((volatile long*)&subB->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&subB->refCount, -1) == 1)
             return (long long)((PolymorphicObject*)subB)->DeletingDtor(1);
     }
     return result;
@@ -336,9 +334,9 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
     Struct_141202c70* dstRc2 = (Struct_141202c70*)dst->losMap;  // src: GUESS (medium)
     if (srcRc2 != dstRc2) {
         if (srcRc2)
-            _InterlockedIncrement((volatile long*)&srcRc2->refCount);
+            _InterlockedIncrement(&srcRc2->refCount);
         dst->losMap = srcRc2;
-        if (dstRc2 && _InterlockedExchangeAdd((volatile long*)&dstRc2->refCount, neg) == 1) {
+        if (dstRc2 && _InterlockedExchangeAdd(&dstRc2->refCount, neg) == 1) {
             BSPathingLOSMap_dtor(dstRc2);
             int code = neg + 0x77;  // src: GUESS (low) (constant offset passed to callee)
             operator_delete_sized(dstRc2, code);

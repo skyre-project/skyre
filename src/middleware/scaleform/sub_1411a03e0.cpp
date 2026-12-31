@@ -1,6 +1,6 @@
 // name: png_set_crc_action  // src: GUESS (confidence: high) (the only function of libpng with this message; it sets the flags for wrong checksums)
 // Says what the PNG reader does when a checksum is wrong, for chunks that are necessary and for the others.
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 
 namespace {
 enum CrcAction { kErrorQuit = 1,
@@ -18,9 +18,9 @@ enum CrcFlags : unsigned {
 };
 }  // namespace
 
-extern "C" void png_warning_a16f0(PngReadContext* png, const char* message);  // 1411a16f0: png_warning
+extern "C" void png_warning_a16f0(png_struct* png, const char* message);  // 1411a16f0: png_warning
 
-extern "C" void sub_1411a03e0(PngReadContext* png, int criticalAction, int ancillaryAction) {
+extern "C" void sub_1411a03e0(png_struct* png, int criticalAction, int ancillaryAction) {
     if (!png)
         return;
     unsigned& flags = png->flags;

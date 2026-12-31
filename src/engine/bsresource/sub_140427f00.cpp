@@ -1,7 +1,7 @@
 // name: BSResource::OpenStream  // src: GUESS (confidence: low) (resolves path via hashed entry table, loads it, refcounts entry+0x28 into outRef)
 #include "types/BSResourceEntry.h"
 #include "types/Struct_140428120.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <intrin.h>
 #include "types/BSResourceEntryRecord.h"
 #include "skd_ints.h"

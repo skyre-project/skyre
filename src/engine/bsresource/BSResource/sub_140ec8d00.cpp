@@ -12,7 +12,7 @@
 #include "polymorphic_object.h"
 #include "types/BSResource__Stream.h"
 #include "types/BPlusTreeCursorState.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "archive_index_key12.h"
 #include "global_names.h"  // global names
 
@@ -86,7 +86,7 @@ struct Req {
 };
 }
 
-extern "C" bool sub_140ec8d00(BPlusTreeCursorState* cursor /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, void* outStream /* src: GUESS (medium) */) {
+extern "C" bool sub_140ec8d00(BPlusTreeCursorState* cursor /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (low) */, void* outStream /* src: GUESS (medium) */) {
     bool result = false;  // src: GUESS (high)
     if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec8d00_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->entryTree, cursor, key)) {
         int depth = ((Struct_140ec8d00_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth;  // src: GUESS (medium)

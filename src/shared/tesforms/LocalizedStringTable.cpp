@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-#include "types/Struct_14020e730.h"
+#include "types/LocalizedStringTable.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 
@@ -171,7 +171,7 @@ void LocalizedStringTable::ResolveID(int key /* src: GUESS (low) */, char** outS
                 bool ok;  // src: GUESS (high) read succeeded
                 Struct_140211cf0_obj* obj = (Struct_140211cf0_obj*)this->entries;  // src: GUESS (medium) stream object
                 if (((int (*)(void*, unsigned int, int, unsigned long long*))(*(const BSResource__Stream_vtbl**)obj)->DoSeek)(obj, this->count + idx, 0, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
-                    && !(*((unsigned char*)((Struct_140211cf0_entries*)this->entries)->streamFlags) & 1) && ((VRead30)(*(const BSResource__Stream_vtbl**)this->entries)->DoRead)(this->entries, &cnt, 4, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
+                    && !(*(((Struct_140211cf0_entries*)this->entries)->streamFlags) & 1) && ((VRead30)(*(const BSResource__Stream_vtbl**)this->entries)->DoRead)(this->entries, &cnt, 4, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
                     && nread == 4)
                     ok = true;
                 else
@@ -211,7 +211,7 @@ void LocalizedStringTable::ResolveID(int key /* src: GUESS (low) */, char** outS
 // read succeeded), closes (sub_14020f530) and releases the stream; without `cache` the stream stays open at +0x18 for
 // on-demand reads. Then the directory goes into the global {index,id} -> offset tree (sub_140210500). An empty table
 // (count or dataSize 0) closes and releases the stream instead. Written for the strings host (hosts2).
-Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* src: GUESS (high) */, const char* ext /* src: GUESS (high) */, unsigned char cache /* src: GUESS (high) */, int index /* src: GUESS (high) */) {
+LocalizedStringTable* LocalizedStringTable::Construct_14020e730(const char* name /* src: GUESS (high) */, const char* ext /* src: GUESS (high) */, unsigned char cache /* src: GUESS (high) */, int index /* src: GUESS (high) */) {
     SKD_FN(14020e730);
     *(unsigned*)this = 0;
     this->stringData = 0;
@@ -281,5 +281,5 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
             release(streamSlot);
         }
     }
-    return (Struct_14020e730*)this;
+    return this;
 }

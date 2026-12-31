@@ -3,30 +3,30 @@
 // chunk, locate the NUL-terminated purpose string, decode the two big-endian int32 calibration limits, the
 // equation type and parameter count (validated against the equation type), find the units string and build the
 // array of parameter-string pointers, then pass everything to sub_1411a32b0 and free the temporaries.
-#include "types/Struct_1411a32b0.h"
-#include "types/Struct_141196a30.h"
+#include "types/png_info.h"
+#include "types/png_struct.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 
 extern "C" void png_error(void*, const char*);  // 1411a14b0
 extern "C" void png_warning_a16f0(void*, const char*);  // 1411a16f0
 extern "C" void png_read_data_a18c0(void*, void*, unsigned long long);  // 1411a18c0
-extern "C" void png_calculate_crc(Struct_141196a30*, void*, unsigned long long);
+extern "C" void png_calculate_crc(png_struct*, void*, unsigned long long);
 extern "C" int png_crc_finish(void*, unsigned long long);  // 1411a7c10
 extern "C" void* png_malloc_warn(void*, unsigned);  // 1411a6fd0
 extern "C" void png_free(void*, void*);  // 1411a6ee0
-extern "C" void png_set_pCAL(void*, Struct_1411a32b0*, void*, unsigned, unsigned, unsigned char, int, void*, void*);
+extern "C" void png_set_pCAL(void*, png_info*, void*, unsigned, unsigned, unsigned char, int, void*, void*);
 
-extern "C" void sub_1411a9a60(Struct_141196a30* png, Struct_1411a32b0* info, unsigned len) {
+extern "C" void sub_1411a9a60(png_struct* png, png_info* info, unsigned len) {
     unsigned long long len64 = len;
-    if ((png->flags & 1) == 0) {
+    if ((png->mode & 1) == 0) {
         png_error(png, "Missing IHDR before pCAL");
     } else {
-        if ((png->flags & 4) != 0) {
+        if ((png->mode & 4) != 0) {
             png_warning_a16f0(png, "Invalid pCAL after IDAT");
             png_crc_finish(png, len64);
             return;
         }
-        if (info != 0 && (info->validChunks & 0x400) != 0) {
+        if (info != 0 && (info->valid & 0x400) != 0) {
             png_warning_a16f0(png, "Duplicate pCAL chunk");
             png_crc_finish(png, len64);
             return;

@@ -1,6 +1,7 @@
 // BGSProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProjectile.h
 #include "mem_context.h"
+#include "types/InventoryEntryData.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BSFadeNode.h"
 #include "types/Struct_1401a83d0.h"
@@ -49,7 +50,6 @@ struct Struct_140266630_unk80 {
 };
 static_assert(sizeof(Struct_140266630_unk80) == 0x28, "Struct_140266630_unk80 layout");
 }
-struct Opaque_140266030_prepResult;
 
 // Opaque_140266260_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140266260_arg3;
@@ -487,7 +487,7 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
 
     // Flag test on this's 0x80 word gates reuse of an existing 3D object for this ref.
     if ((*(uint32_t*)&this->data_80.flags & 0x7F0000) != 0x40000 ||
-        (result = this->TESBoundObject::Clone3D((char*)ref, 0)) == nullptr) {
+        (result = this->TESBoundObject::Clone3D(ref, 0)) == nullptr) {
         Struct_140265dd0_refSlot150* refSlot150 = (Struct_140265dd0_refSlot150*)*(void***)&((Struct_140265dd0_ref*)ref)->weaponSource;  // src: GUESS (low)
         if (refSlot150 && refSlot150->baseObject) {
             TESObject* obj = (TESObject*)refSlot150->baseObject;  // src: GUESS (low)
@@ -512,7 +512,7 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
             result = (NiAVObject*)sub_140222540(helper, (long long)graphics);
             if (!result) {
             fallback:
-                result = this->TESBoundObject::Clone3D((char*)ref, cloneFlag);
+                result = this->TESBoundObject::Clone3D(ref, cloneFlag);
                 if (graphics)
                     this->TESObject::UnClone3D(ref);
             }
@@ -535,12 +535,12 @@ NiAVObject* BGSProjectile::Clone3D(TESObjectREFR* ref__p /* src: GUESS (high) */
 void BGSProjectile::UnClone3D(TESObjectREFR* apRequester /* name src: FO4_PDB */) {
     SKD_FN(140266030);
     // return value of the pre-unclone helper; used as fallback result
-    Opaque_140266030_prepResult* prepResult = (Opaque_140266030_prepResult*)(((void* (*)(void*, void*))TESBoundObject_ClearNodeRecycleList)(this, apRequester));  // src: GUESS (low)
+    InventoryEntryData* prepResult = (InventoryEntryData*)(((void* (*)(void*, void*))TESBoundObject_ClearNodeRecycleList)(this, apRequester));  // src: GUESS (low)
     if (apRequester) {
         // flag bits 0x7F0000 == 0x40000 short-circuit to the base TESObject path
         if ((*(unsigned*)(&this->data_80) & 0x7F0000) == 0x40000)
             return (void)(this->TESObject::UnClone3D(apRequester));
-        prepResult = (Opaque_140266030_prepResult*)(((Projectile*)apRequester)->inventoryEntryData);
+        prepResult = (((Projectile*)apRequester)->inventoryEntryData);
         if (!prepResult || !*(void**)prepResult)
             return (void)(this->TESObject::UnClone3D(apRequester));
     }
@@ -577,7 +577,7 @@ unsigned int BGSProjectile::Activate(TESObjectREFR* targetRef, TESObjectREFR* ac
     bool result = resolved && resolved->ActivateRef((char*)activatorRef, (unsigned char)(unsigned long long)activationMode, (long long)object, targetCount, 0);  // src: GUESS (medium)
     projectile->Kill();
     if (resolved) {
-        if (((_InterlockedExchangeAdd((volatile long*)&resolved->_refCount, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&resolved->_refCount, -1) - 1) & 0x3ff) == 0)
             static_cast<BSHandleRefObject&>(*resolved).DeleteThis();
     }
     return (unsigned int)(bool)(result);
@@ -688,7 +688,7 @@ BGSProjectile* BGSProjectile::DeletingDtor(unsigned int deleteFlags /* src: GUES
     *(void**)&static_cast<BGSPreloadable&>(*this) = BaseFormComponent_vftable;
     TESModel_dtor_ea9e0((void**)&static_cast<TESModel&>(*this));
     *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
-    BSFixedString_Release((clib::BSFixedString*)&this->fullName);
+    BSFixedString_Release(&this->fullName);
     *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
     TESObject_dtor_76980((void**)this);
     if (deleteFlags & 1)

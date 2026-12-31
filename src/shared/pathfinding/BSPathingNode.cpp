@@ -2,7 +2,6 @@
 // Layout: types/BSPathingNode.h
 #include "types/BSPathingNode.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1411b6ab0.h"
 #include "mem_tag_field_vcall.h"
 #include "types/NiRefObject.h"
 #include "types/PathingStreamLoadGame.h"
@@ -10,12 +9,12 @@
 #include "types/Struct_1411b8320.h"
 #include "types/PathingStreamSaveGame.h"
 #include <stdint.h>
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "types/BSPathingNode.h"
 #include "skd_ints.h"
-#include "types/Struct_141204080.h"
+#include "types/BSPathingNode.h"
 #include "types/Struct_1412040c0.h"
 #include "types/Struct_1411b6bf0.h"
 #include "types/MovementMessageActivateDoor.h"
@@ -55,16 +54,6 @@ struct Struct_141203ee0_self {
 static_assert(sizeof(Struct_141203ee0_self) == 0x48, "Struct_141203ee0_self layout");
 }
 extern "C" void BSPathingLocation_Write(void* self, BSPathingStreamWrite* aStream);
-namespace {
-// Struct_141203f70_shared: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141203f70_shared {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141203f70_shared) == 0x10, "Struct_141203f70_shared layout");
-}
-// Opaque_141203c80_refPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141203c80_refPtr;
 struct MemoryManager;
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" int MovementMessageActivateDoor_GetClassType();
@@ -110,12 +99,11 @@ static_assert(sizeof(Struct_1412041b0_slot) == 0x8, "Struct_1412041b0_slot layou
 // sub_141203e30 -- release the intrusive ref at this->+0x30 (xadd -1 at +8; last -> vf[0](obj, 1)), then tail-call sub_1411b6ab0(this).
 void BSPathingNode::Destruct_141203e30() {
     SKD_FN(141203e30);
-    Struct_1411b6ab0* self = (Struct_1411b6ab0*)this;
-    NiRefObject* refObj = (NiRefObject*)(self->unk30);  // src: GUESS (medium) intrusive ref held at +0x30
+    MovementMessage* refObj = this->actionAtNode;  // src: GUESS (medium) (the counted reference)
     if (refObj) {
         if (_InterlockedExchangeAdd((long*)&refObj->_refCount, -1) == 1) ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
-    BSPathingLocation_dtor_b6ab0(self);
+    BSPathingLocation_dtor_b6ab0(this);
 }
 
 // sub_141203e70  name: BSPathingNode::Read  // src: FO4_PDB (BSPathingNode::Read, exact hash of the masked bytes, unique on both sides)
@@ -152,39 +140,38 @@ __int64 BSPathingNode::Write(PathingStreamSaveGame* arStream /* name src: FO4_PD
 }
 
 // sub_141203f70  name: BSPathingNode::Copy  // src: LE_MAP (?Copy@BSPathingNode@@QBEPAV1@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-Struct_1411b6600* BSPathingNode::Copy() {
+BSPathingNode* BSPathingNode::Copy() {
     SKD_FN(141203f70);
     BSPathingNode* src /* src: GUESS (medium) */ = this;
-    Struct_1411b6600* copy = (Struct_1411b6600*)MemoryManager::Instance().Allocate(0x48ull, 0u, false);  // src: GUESS (medium)
+    BSPathingNode* copy = (BSPathingNode*)MemoryManager::Instance().Allocate(0x48ull, 0u, false);  // src: GUESS (medium)
     if (!copy)
         return nullptr;
     BSPathingLocation_ctor_b6600(copy, src);  // src: GUESS (low)
-    copy->actionAtNode = (MovementMessageActivateDoor*)src->actionAtNode;
-    Opaque_141203c80_refPtr* shared = (Opaque_141203c80_refPtr*)src->actionAtNode;  // src: GUESS (low)
+    copy->actionAtNode = src->actionAtNode;
+    MovementMessage* shared = src->actionAtNode;  // src: GUESS (low)
     if (shared)
-        _InterlockedIncrement((volatile long*)((Struct_141203f70_shared*)shared)->refCount);  // refcount at +8
-    copy->tangentX = src->unk38;
-    copy->tangentY = src->unk3C;
-    copy->tangentZ = src->unk40;
+        _InterlockedIncrement((volatile long*)&shared->_refCount);  // refcount at +8
+    copy->tangent.x = src->tangent.x;
+    copy->tangent.y = src->tangent.y;
+    copy->tangent.z = src->tangent.z;
     return copy;  // src: GUESS (low)
 }
 
 // sub_141204030  name: BSPathingNode::SetActionAtNode  // src: FO4_PDB (?SetActionAtNode@BSPathingNode@@QEAAXAEBV?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)
 // sub_141204030: intrusive-ref assignment: this+0x30 = *a2 (refcount at +8), releasing the old object (vtbl slot 0, flag 1).
-void BSPathingNode::SetActionAtNode(s64* srcRef /* src: GUESS (medium) */) {
+void BSPathingNode::SetActionAtNode(MovementMessage** action /* src: GUESS (medium) */) {
     SKD_FN(141204030);
-    BSPathingNode* self /* src: GUESS (medium) */ = this;
-    long long newObj = *srcRef;  // src: GUESS (medium)
-    long long oldObj = (long long)self->actionAtNode;  // src: GUESS (medium)
-    if (newObj != oldObj) {
+    MovementMessage* newAction = *action;  // src: GUESS (medium)
+    MovementMessage* oldAction = this->actionAtNode;  // src: GUESS (medium)
+    if (newAction != oldAction) {
         // Take a reference on the new object before dropping the old one.
-        if (newObj)
-            _InterlockedIncrement((volatile long*)&((Struct_141204030_srcRef*)newObj)->refCount[0]);
-        self->actionAtNode = (void*)newObj;
-        if (oldObj) {
+        if (newAction)
+            _InterlockedIncrement((volatile long*)&newAction->_refCount);
+        this->actionAtNode = newAction;
+        if (oldAction) {
             // Last reference released: call the object's vtbl slot 0 with flag 1.
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_1411bf0c0_unk30*)oldObj)->unk08[0], -1) == 1)
-                ((PolymorphicObject*)oldObj)->DeletingDtor(1);
+            if (_InterlockedExchangeAdd((volatile long*)&oldAction->_refCount, -1) == 1)
+                ((PolymorphicObject*)oldAction)->DeletingDtor(1);
         }
     }
 }
@@ -192,8 +179,8 @@ void BSPathingNode::SetActionAtNode(s64* srcRef /* src: GUESS (medium) */) {
 // sub_141204080  name: BSPathingNode::IsTeleportDoorNode  // src: LE_MAP (?IsTeleportDoorNode@BSPathingNode@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 bool BSPathingNode::IsTeleportDoorNode() {
     SKD_FN(141204080);
-    Struct_141204080* self /* src: GUESS (medium) */ = (Struct_141204080*)this;
-    MovementMessage* target = self->actionAtNode;  // src: GUESS (medium)
+    BSPathingNode* self /* src: GUESS (medium) */ = this;
+    MovementMessage* target = (MovementMessage*)self->actionAtNode;  // src: GUESS (medium)
     if (!target)
         return false;
     int targetType = ((int (*)(void*))(*(MovementMessage_vtbl**)target)->GetType)(target);  // src: GUESS (low)

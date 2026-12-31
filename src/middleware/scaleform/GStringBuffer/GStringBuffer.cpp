@@ -1,6 +1,6 @@
 // GStringBuffer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GStringBuffer.h
-#include "types/Struct_140cfca50.h"
+#include "types/GStringBuffer.h"
 #include "skd_ints.h"
 #include "types/GStringBuffer.h"
 #include "global_names.h"  // global names
@@ -61,18 +61,18 @@ __forceinline unsigned int UpperLog2(unsigned int v) {
 // sub_140cfca50: init object header (fields +0x00..+0x28), call sub_140cfdf30 with masked ptr/size, return this.
 long long* GStringBuffer::Construct_140cfca50(u64* handle /* src: GUESS (medium) */, size_t capacity /* src: GUESS (medium) */) {
     SKD_FN(140cfca50);
-    Struct_140cfca50* self /* src: GUESS (medium) */ = (Struct_140cfca50*)this;
-    self->unk28 = capacity;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk20 = 0;
-    self->unk18 = 0x200;
+    GStringBuffer* self /* src: GUESS (medium) */ = this;
+    self->pHeap = (GMemoryHeap*)capacity;
+    self->pData = 0;
+    self->Size = 0;
+    self->BufferSize = 0;
+    self->LengthIsSize = 0;
+    self->GrowSize = 0x200;
     // low 2 bits of the handle are flags; strip them to get the header address
     unsigned long long hdr = *handle & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (medium)
     const void* dataPtr = (const void*)(hdr + 0xC);  // src: GUESS (medium)
     unsigned long long dataSize = *(unsigned long long*)hdr & 0x7FFFFFFFFFFFFFFFULL;  // src: GUESS (low)
-    Scaleform_StringBuffer_AppendString((GStringBuffer*)self, dataPtr, dataSize);  // src: GUESS (low)
+    Scaleform_StringBuffer_AppendString(self, dataPtr, dataSize);  // src: GUESS (low)
     return (long long*)self;  // src: GUESS (low)
 }
 
@@ -106,7 +106,7 @@ GStringBuffer* GStringBuffer::Construct_140cfcac0(const char* name /* src: GUESS
 // sub_140cff3c0: rounds requestedSize up to a power of two (min 0x10) and stores it at bufferObj + 0x18.
 void GStringBuffer::fk05_ComputeRoundedCapacity(u64 requestedSize /* src: GUESS (medium) */) {
     SKD_FN(140cff3c0);
-    void* bufferObj = (void*)this;
+    void* bufferObj = this;
     if (requestedSize <= 0x10) {
         *reinterpret_cast<uint64_t*>(static_cast<char*>(bufferObj) + 0x18) = 0x10;
     } else {

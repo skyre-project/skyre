@@ -248,7 +248,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_1404d3000(void* table);
 namespace {
 
-inline void incRef(char* p) { _InterlockedIncrement((volatile long*)&((BSNavmesh*)p)->_refCount); }
+inline void incRef(char* p) { _InterlockedIncrement(&((BSNavmesh*)p)->_refCount); }
 
 inline void decRef(char* p) {
     refs::Release((refs::CountedObject*)p);
@@ -284,7 +284,7 @@ inline char* mapFind(HashMapW* m, unsigned key, unsigned* hashSlot) {
         if (*(unsigned*)e == key)
             return e;
         e = *(char**)&((Struct_1404cbce0_mapFind_e*)e)->unk10;
-        if (e == (char*)m->sentinel)
+        if (e == m->sentinel)
             return 0;
     }
 }
@@ -488,8 +488,6 @@ struct ScatterEntry {
 };
 
 }
-// Opaque_1404d10d0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d10d0_ctx;
 namespace {
 // Struct_1404d10d0_listHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d10d0_listHandle {
@@ -608,7 +606,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
     }
 
     {
-        void* ctx[3] = {&A, &C, (char*)&this->pendingLinks[0]};
+        void* ctx[3] = {&A, &C, &this->pendingLinks[0]};
         if (A.size) {
             char* it = A.data;
             char* end = (char*)&((Struct_1404cbce0_data_el_b*)A.data)[(unsigned long long)A.size];
@@ -1182,7 +1180,7 @@ void NavMeshObstacleManager::CheckTasks() {
 // sub_1404d10d0  name: NavMeshObstacleManager::CheckNavMeshesVersusObstacle  // src: FO4_PDB (order: between 1404cf1e0 and 1404d1160; position, no other candidate close, 2 direct neighbours paired; FO4 size 98, here 130)
 void NavMeshObstacleManager::CheckNavMeshesVersusObstacle(void* listHandle__p) {
     SKD_FN(1404d10d0);
-    Opaque_1404d10d0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1404d10d0_ctx*)this;
+    NavMeshObstacleManager* ctx /* src: GUESS (low) */ = this;
     Struct_1404d10d0_listHandle* listHandle /* src: GUESS (medium) */ = (Struct_1404d10d0_listHandle*)listHandle__p;
     unsigned index = 0;  // src: GUESS (medium)
     Struct_1404d10d0_list* list = (Struct_1404d10d0_list*)listHandle->list;  // src: GUESS (medium)

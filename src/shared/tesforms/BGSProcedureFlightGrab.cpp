@@ -1,5 +1,6 @@
 // BGSProcedureFlightGrab: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFlightGrab.h
+#include "types/ProcedureFactory.h"
 #include "mem_context.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
@@ -16,7 +17,6 @@
 #include "types/BGSProcedureFlightGrab.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "types/Struct_14045c6b0.h"
 #include "types/Struct_14045c070.h"
@@ -97,9 +97,9 @@ extern "C" char DAT_1418c8870[];
 extern "C" char DAT_1418cbcb0[];
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c

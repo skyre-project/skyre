@@ -56,7 +56,6 @@ struct ReanimateEffect_vtbl {
 static_assert(sizeof(ReanimateEffect_vtbl) == 0xC8, "ReanimateEffect vtable");
 
 struct MagicTargetRefHandle;  // classhdr: method type
-struct Struct_1405baa30;  // classhdr: method type
 struct ReanimateEffect : public CommandEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~ReanimateEffect();                  // slot 000
@@ -79,7 +78,7 @@ struct ReanimateEffect : public CommandEffect {
     SKD_METHOD char Finish_1405daa70();                 // sub_1405daa70
     SKD_METHOD ReanimateEffect* DeletingDtor(unsigned int flags);       // sub_1405dabf0
     static SKD_METHOD bool CheckTarget(MagicTargetRefHandle* handle /* src: GUESS (low) */); // sub_1405dada0
-    SKD_METHOD ReanimateEffect* Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Struct_1405baa30* effectItem /* src: GUESS (low) */); // sub_1405dae00
+    SKD_METHOD ReanimateEffect* Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */); // sub_1405dae00
 };
 
 static_assert(sizeof(ReanimateEffect) == 0xA0, "ReanimateEffect layout");

@@ -10,7 +10,7 @@
 #include "skd_ints.h"
 #include "types/BSStream.h"
 #include "types/Struct_140f6ebf0.h"
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -178,7 +178,7 @@ int NiTCBPosKey::LoadBinary(BSStream* ctx /* src: GUESS (medium) */) {
 
 // sub_140f94c60  name: NiTCBPosKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiTCBPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.1)
 // static
-void NiTCBPosKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) */, void* records__p, unsigned int count /* src: GUESS (high) */) {
+void NiTCBPosKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void* records__p, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f94c60);
     Struct_140f94c60_records* records /* src: GUESS (low) */ = (Struct_140f94c60_records*)records__p;
     if (count) {
@@ -187,16 +187,16 @@ void NiTCBPosKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) */,
         do {
             NiPosKey_SaveBinary(self, cursor - 0x14);
             // stream is at self+0x2A0; its +0x18 slot is a read call and +0x8 is a running byte count
-            Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (low)
+            Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (low)
             int size = 4;  // src: GUESS (medium)
             int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor - 4, 4, &size, 1);  // src: GUESS (low)
             size = 4;
             stream->position += bytesRead;
-            stream = self->outputStream;
+            stream = (Struct_140f6ebf0*)self->oStr;
             bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor, 4, &size, 1);
             size = 4;
             stream->position += bytesRead;
-            stream = self->outputStream;
+            stream = (Struct_140f6ebf0*)self->oStr;
             stream->position += (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor + 4, 4, &size, 1);
             cursor += 0x4C;  // stride of one record
             --remaining;
@@ -207,20 +207,20 @@ void NiTCBPosKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) */,
 // sub_140f94d60  name: NiTCBPosKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiTCBPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.8)
 // Stream-read three 32-bit values via a1+0x2a0 vtable (+0x18), accumulating counts into obj+8.
 // static
-int NiTCBPosKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
+int NiTCBPosKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94d60);
     ((void (*)(char* a1, char* a2))NiPosKey_SaveBinary)((char*)self, data);
-    Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (medium)
+    Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int readSize = 4;  // src: GUESS (medium)
     // Vtable +0x18 is the stream read call; readSize is passed in and reset to 4 before each reuse.
     int count0 = (*(int (**)(void*, void*, int, int*, int))(stream->unk00 == nullptr ? 0 : (char*)&stream->writeFunction))(stream, data + 0x10, 4, &readSize, 1);  // src: GUESS (medium)
     readSize = 4;
     stream->position += count0;
-    Struct_140f6ebf0* stream2 = self->outputStream;  // src: GUESS (medium)
+    Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int count1 = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, data + 0x14, 4, &readSize, 1);  // src: GUESS (medium)
     readSize = 4;
     stream2->position += count1;
-    Struct_140f6ebf0* stream3 = self->outputStream;  // src: GUESS (medium)
+    Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int count2 = (((int (*)(void*, void*, int, int*, int))stream3->writeFunction))(stream3, data + 0x18, 4, &readSize, 1);  // src: GUESS (medium)
     stream3->position += count2;
     return count2;  // src: GUESS (low)

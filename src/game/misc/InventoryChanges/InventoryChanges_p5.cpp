@@ -1068,8 +1068,6 @@ struct Struct_14023ea40_buf {
 };
 static_assert(sizeof(Struct_14023ea40_buf) == 0x30, "Struct_14023ea40_buf layout");
 }
-// Opaque_14023ea40_savedPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14023ea40_savedPtr;
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* buf, void* form, unsigned flag);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, int a5);  // 140639f00
 extern "C" unsigned BGSSaveGameBuffer_StartVariableSizedValue(char* buf);  // 140639c70
@@ -4533,7 +4531,7 @@ char InventoryChanges::GetNextItem(void* cursor__p, void* outResult__p, char fla
 void* InventoryChanges::SaveGame(void* buf__p) {
     SKD_FN(14023ea40);
     Struct_14023ea40_buf* buf /* src: GUESS (medium) */ = (Struct_14023ea40_buf*)buf__p;
-    Opaque_14023ea40_savedPtr* savedPtr = (Opaque_14023ea40_savedPtr*)((BGSSaveGameBuffer*)buf)->GetForm();  // src: GUESS (low)
+    TESForm* savedPtr = ((BGSSaveGameBuffer*)buf)->GetForm();  // src: GUESS (low)
     unsigned savedMask = *(unsigned*)buf->saveMask;  // src: GUESS (medium)
     buf->form = 0;
     *(unsigned*)buf->saveMask = 0x400;

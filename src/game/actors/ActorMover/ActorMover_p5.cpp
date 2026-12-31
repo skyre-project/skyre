@@ -4,7 +4,7 @@
 #include "types/ActorMover.h"
 #include "ref_release.h"
 #include "types/PlayerCharacter.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/PathingLockData.h"
 #include "types/Actor.h"
 #include "mem_ref_release_array_helpers.h"
@@ -148,7 +148,7 @@ struct LocalRef {
 
 // sub_140792650  name: ActorMover::BuildRequest  // src: LE_MAP (?BuildRequest@ActorMover@@SAXPAVActor@@ABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABVBSPathingLocation@@MPAVBSPathingAvoidNodeArray@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, Struct_1411b6f20* dest /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p) {
+void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, BSPathingLocation* dest /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p) {
     SKD_FN(140792650);
     Opaque_140792650_trav__p* trav__p = (Opaque_140792650_trav__p*)trav__p__p;
     Traversal* trav /* src: GUESS (medium) */ = (Traversal*)trav__p;

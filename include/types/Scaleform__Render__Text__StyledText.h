@@ -8,12 +8,12 @@
 #include "skd_ints.h"
 
 struct ScaleformStyledTextRecord;  // classhdr: method type
-struct Struct_140dfd750;  // classhdr: method type
-struct Struct_140d403b0;  // classhdr: method type
+struct GFxTextParagraphFormat;
+struct GFxTextFormat;
 struct BSTask;  // classhdr: method type
 struct Scaleform__Render__Text__StyledText {
-    SKD_METHOD ScaleformStyledTextRecord* AppendNewParagraph(Struct_140dfd750* initData /* src: GUESS (low) */); // sub_140e3c150
-    SKD_METHOD long long AppendString(unsigned short* text /* src: GUESS (high) */, unsigned long long textLen /* src: GUESS (high) */, int noCrLfPairing /* src: GUESS (low) */, Struct_140d403b0* format /* src: GUESS (medium) */, long long paraFormat /* src: GUESS (medium) */); // sub_140e3c730
+    SKD_METHOD ScaleformStyledTextRecord* AppendNewParagraph(GFxTextParagraphFormat* initData /* src: GUESS (low) */); // sub_140e3c150
+    SKD_METHOD long long AppendString(unsigned short* text /* src: GUESS (high) */, unsigned long long textLen /* src: GUESS (high) */, int noCrLfPairing /* src: GUESS (low) */, GFxTextFormat* format /* src: GUESS (medium) */, long long paraFormat /* src: GUESS (medium) */); // sub_140e3c730
     SKD_METHOD unsigned long long* CopyStyledText(BSTask* dest /* src: GUESS (medium) */, uint64_t startPos /* src: GUESS (medium) */, uint64_t endPos /* src: GUESS (medium) */); // sub_140e3dc20
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

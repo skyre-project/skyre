@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+#include "types/Calendar.h"
 #include "mem_context.h"
 #include "types/DECAL_CREATION_DATA.h"
 #include "types/BSRandom.h"
@@ -108,7 +109,7 @@
 #include "types/Projectile__Manager.h"
 #include "types/Sky.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "mem_ref_release_rwlock_read_spin.h"
 #include "types/MovementParameters.h"
@@ -1137,7 +1138,6 @@ extern "C" unsigned int sub_1403bf490(char* a);
 struct Obj;
 struct BSStringPool__Entry;
 struct PackageProcedureNodeState;
-struct Struct_140645ef0;
 struct BGSDefaultObjectManager;
 struct BipedAnim;
 struct Pathing;
@@ -1247,7 +1247,7 @@ extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40
 extern "C" float TESFaction_RemoveResistArrestTimeStamp(char* a);  // 1403b5570
 extern "C" void* TESPackage_GetLocationCoord(TESPackage* param_1, void* param_2, void* param_3);  // 14049a190
 extern "C" char Calendar_GetDay(char* a);  // 140645fc0
-extern "C" long long Calendar_GetHoursPassed(Struct_140645ef0* self);  // 140646040
+extern "C" long long Calendar_GetHoursPassed(Calendar* self);  // 140646040
 extern "C" float Calendar_GetTimeScale(char* a);  // 140646160
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 14067ea40
 extern "C" void Actor_InitiateMovementBlockedPackage(void** self);  // 140680db0
@@ -3580,7 +3580,7 @@ timersDone:
                 TaskQueueInterface_QueueActorKill(TaskQueueInterface_pInstance, this, 0.0f, 0, true, false);
             }
         } else if (TESObjectREFR_GetRefRespawns(a) && !TES_IsCellLoaded(g_tes, (TESObjectCELL*)(*(char**)&this->parentCell), 0)) {
-            if (Actor_ShouldReset(this, Calendar_GetHoursPassed((Struct_140645ef0*)Calendar_pInstance), 0)) ProcessLists_AddActorToTempChangeList(ProcessLists_pInstance, this);
+            if (Actor_ShouldReset(this, Calendar_GetHoursPassed((Calendar*)Calendar_pInstance), 0)) ProcessLists_AddActorToTempChangeList(ProcessLists_pInstance, this);
         }
         goto tail;
     }
@@ -5534,7 +5534,7 @@ L9:
 // sub_1406a0ee0  name: Actor::SetLastSeenTime  // src: FO4_PDB (?SetLastSeenTime@Actor@@QEAAXI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 void Actor::TryUpdateActorLastSeenTime() {
     SKD_FN(1406a0ee0);
-    this->lastSeenTime = Calendar_GetHoursPassed((Struct_140645ef0*)(*(void**)&Calendar_pInstance));
+    this->lastSeenTime = Calendar_GetHoursPassed((Calendar*)(*(void**)&Calendar_pInstance));
     if (TESObjectREFR_GetLocationRefType(this)) {
         unsigned seenTime = this->lastSeenTime;  // src: GUESS (medium)
         // GetEncounterZone result; a flag byte at +0x32 marks the zone as never-seen
@@ -6005,7 +6005,7 @@ void Actor::RequestFlight() {
         Loc_1406a42f0 l;  // src: GUESS (medium) -- navmesh location of the this
         Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &l, this);
         const unsigned fmaxBits = 0x7F7FFFFF;  // src: GUESS (high) -- FLT_MAX bit pattern
-        ActorMover::BuildRequest(this, (char**)&a, (Struct_1411b6f20*)&l, *(const float*)&fmaxBits, 0);
+        ActorMover::BuildRequest(this, (char**)&a, (BSPathingLocation*)&l, *(const float*)&fmaxBits, 0);
     }
     Actor_SetPathfindingGoal_a56b0(this, &SP<1>(req.p));
 }
@@ -6171,7 +6171,7 @@ long long Actor::DestroyMovementController() {
 // sub_140792650(out, ...), then releases it (lock xadd on the +0x28 count, destroy through vtable slot 1
 // when the low 10 bits of the new count hit zero).  TLS tag word held at 0x4e throughout.
 // sub_1406d3890 is Actor::GetControllingActor, so p1 is the actor being queried.
-void Actor::BuildRequest(void* requestSlot /* src: GUESS (medium) */, Struct_1411b6f20* pathLocation /* src: GUESS (medium) */, float maxSpeed /* src: GUESS (medium) */, Opaque_1406a6250_p5* travelFunctor /* src: GUESS (medium) */) {
+void Actor::BuildRequest(void* requestSlot /* src: GUESS (medium) */, BSPathingLocation* pathLocation /* src: GUESS (medium) */, float maxSpeed /* src: GUESS (medium) */, Opaque_1406a6250_p5* travelFunctor /* src: GUESS (medium) */) {
     SKD_FN(1406a6250);
     AutoMemContext tag(MC_NM_PATH);
     RefG r;
@@ -6194,7 +6194,7 @@ void Actor::BuildRequest(void* requestSlot /* src: GUESS (medium) */, void* reco
     AutoMemContext tagB(MC_NM_PATH);
     RefGuard B;
     ((Actor*)A.p)->GetControllingActor((Actor**)&B.p);
-    ActorMover::BuildRequest(((Actor*)B.p), (char**)requestSlot, (Struct_1411b6f20*)rec.b, moveSpeed, (Opaque_140792650_trav__p*)travelFunctor);
+    ActorMover::BuildRequest(((Actor*)B.p), (char**)requestSlot, (BSPathingLocation*)rec.b, moveSpeed, (Opaque_140792650_trav__p*)travelFunctor);
 }
 
 // sub_1406a65b0  name: Actor::MakeMovementParametersWalk  // src: FO4_PDB (?MakeMovementParametersWalk@Actor@@QEAAXAEAV?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 21.8, gap 7.5)

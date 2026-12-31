@@ -99,7 +99,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // 140cde250: src: GUESS (low) (MemoryManager::GetThreadScrapHeap args)
 // 140cde250
-struct Opaque_140f8d090_a1;
 
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 namespace {
@@ -135,11 +134,11 @@ void BSTreadTransfInterpolator::LoadBinary_140f8c820(NiStream* stream) {
     }
     NiObject* result = NiStream_ResolveLinkID(stream);
     NiFloatData* previous = this->lerpData;
-    if ((void*)previous != (void*)result) {
+    if (previous != result) {
         if (result)
-            _InterlockedIncrement((volatile long*)(&result->_refCount));
+            _InterlockedIncrement((&result->_refCount));
         this->lerpData = (NiFloatData*)(result);
-        if (previous && _InterlockedDecrement((volatile long*)&previous->_refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->_refCount) == 0)
             ((NiRefObject*)previous)->DeleteThis();
     }
 }
@@ -236,7 +235,7 @@ void BSTreadTransfInterpolator::Destruct() {
     }
     NiFloatData* refObj = this->lerpData;  // src: GUESS (medium) refcounted object at +0x30
     // release one reference; destroy when the count drops to zero
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
         ((NiRefObject*)refObj)->DeleteThis();
     return NiKeyBasedInterpolator_dtor_6e600((void**)this);
 }
@@ -292,7 +291,7 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::DeletingDtor(unsigned int 
     }
     // unk30 is a refcounted object; drop one reference and destroy on last release
     NiFloatData* refObj = this->lerpData;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
         ((NiRefObject*)refObj)->DeleteThis();
     NiKeyBasedInterpolator_dtor_6e600((void**)this);
     if ((shouldFree & 1) != 0)
@@ -363,7 +362,7 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::CreateObject_140f8d1c0() {
 // sub_140f8d090: returns 6 if 16-bit second arg is non-zero, else 0
 unsigned int BSTreadTransfInterpolator::GetKeyContent_140f8d090(uint16_t keyIndex /* src: GUESS (medium) */) {
     SKD_FN(140f8d090);
-    Opaque_140f8d090_a1* self = (Opaque_140f8d090_a1*)this;
+    BSTreadTransfInterpolator* self = this;
     (void)self;
     return keyIndex != 0 ? 6u : 0u;
 }

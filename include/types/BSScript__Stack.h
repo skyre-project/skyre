@@ -17,6 +17,7 @@ struct BSScript__IVirtualMachine;  // classhdr: method type
 struct BSMemStorage;  // classhdr: method type
 struct BSScript__Internal__VirtualMachine;  // classhdr: method type
 struct BSScript__ErrorLogger;  // classhdr: method type
+struct BSScript__StackFrame;
 struct BSScript__Stack {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -24,12 +25,15 @@ struct BSScript__Stack {
     uint32_t pad04;                           // 04  std::uint32_t
     void* policy;                             // 08  IMemoryPagePolicy*
     void* profilePolicy;                      // 10  IProfilePolicy*
-    unsigned char pages[0x38];                         // 18  BSTSmallArray<MemoryPageData, 3>
+    int32_t pageCapacity;                     // 18  the pages, BSTSmallArray<MemoryPageData, 3>: capacity, negative while they stand in the array itself  // src: COMMONLIB
+    unsigned char _pad_1C[0x4];
+    void* pageData;                           // 20  the pages, or the first of them  // src: COMMONLIB
+    unsigned char _pad_28[0x28];
     uint32_t pagesSize;                       // 50  std::uint32_t  // src: FO4_PDB (confidence: high) Stack::kPages.iSize (page count read through the frame's parent stack in SaveFrame)
     unsigned char _pad_54[0x4];
     uint32_t frames;                          // 58  std::uint32_t
     uint32_t pad5C;                           // 5C  std::uint32_t
-    void* top;                                // 60  StackFrame*
+    BSScript__StackFrame* top;                // 60  StackFrame*
     uint32_t state;                           // 68  REX::TEnumSet<State, std::uint32_t>
     uint32_t freezeState;                     // 6C  REX::TEnumSet<FreezeState, std::uint32_t>
     unsigned char returnValue[0x10];                   // 70  Variable
@@ -60,7 +64,8 @@ static_assert(offsetof(BSScript__Stack, _refCount) == 0x00, "BSScript__Stack lay
 static_assert(offsetof(BSScript__Stack, pad04) == 0x04, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, policy) == 0x08, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, profilePolicy) == 0x10, "BSScript__Stack layout");
-static_assert(offsetof(BSScript__Stack, pages) == 0x18, "BSScript__Stack layout");
+static_assert(offsetof(BSScript__Stack, pageCapacity) == 0x18, "BSScript__Stack layout");
+static_assert(offsetof(BSScript__Stack, pageData) == 0x20, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, pagesSize) == 0x50, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, frames) == 0x58, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, pad5C) == 0x5C, "BSScript__Stack layout");

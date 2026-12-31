@@ -21,7 +21,6 @@ struct BGSProcedureTravelExecState;
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CustomActorPackageData;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
-struct Struct_140488390;  // classhdr: method type
 struct BGSAIWorldLocationRefRadius;  // classhdr: method type
 struct Struct_1404696e0;  // classhdr: method type
 struct BGSProcedureTravelExecState_vtbl {
@@ -65,7 +64,7 @@ struct BGSProcedureTravelExecState : public BGSTypedItem {
     SKD_METHOD void ProcessLow(char*** ctxRef /* src: GUESS (medium) */, char allowRepath /* src: GUESS (low) */);   // sub_1404899c0
     SKD_METHOD void UpdateActorSpeed(long long** refHandle /* src: GUESS (low) */, float radius /* src: GUESS (low) */);        // sub_140489d20
     SKD_METHOD BGSProcedureTravelExecState* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140489fe0
-    SKD_METHOD Struct_140488390* Construct();           // sub_140488390
+    SKD_METHOD BGSProcedureTravelExecState* Construct();           // sub_140488390
     SKD_METHOD void ProcessMiddleHigh(char*** processContext /* src: GUESS (medium) */, char allowRepath /* src: GUESS (medium) */); // sub_1404893d0
     SKD_METHOD long long Init(BGSAIWorldLocationRefRadius* apDestination /* name src: FO4_PDB */);          // sub_1404884f0
     SKD_METHOD void Process(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */);       // sub_140488530

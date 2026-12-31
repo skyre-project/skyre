@@ -3,7 +3,7 @@
 // (2026-11-26); it was a trap stub (asm2cpp cannot lift its paddb loops) reached by the book illuminated letters (PNG). The
 // retail sub / up loops are vectorized 32 bytes at a time behind overlap checks; the byte loops below give the same result.
 // row_info: rowbytes u32 +4, pixel_depth +0xb.
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 
 namespace {
 // Struct_1411ab040_rowInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_1411ab040_rowInfo) == 0x10, "Struct_1411ab040_rowInf
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern "C" void png_warning_a16f0(PngReadContext* png, const char* msg);  // 1411a16f0: png_warning
+extern "C" void png_warning_a16f0(png_struct* png, const char* msg);  // 1411a16f0: png_warning
 // retail passes its string at 0x141aba840 (no data label of its own here, so the same text as a literal)
 
-extern "C" void sub_1411ab040(PngReadContext* png /* src: GUESS (high) */, Struct_1411ab040_rowInfo* rowInfo /* src: GUESS (high) */, u8* row /* src: GUESS (high) */,
+extern "C" void sub_1411ab040(png_struct* png /* src: GUESS (high) */, Struct_1411ab040_rowInfo* rowInfo /* src: GUESS (high) */, u8* row /* src: GUESS (high) */,
                               u8* prev /* src: GUESS (high) previous row */, int filter /* src: GUESS (high) */) {
     u32 rowbytes = (u32)rowInfo->rowbytes;  // src: GUESS (high)
     u32 bpp = ((u32)(u8)rowInfo->pixelDepth + 7) >> 3;  // src: GUESS (high) bytes per pixel

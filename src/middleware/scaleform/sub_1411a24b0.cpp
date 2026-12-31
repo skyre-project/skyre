@@ -3,7 +3,7 @@
 // interlace/compression/filter, rejects with the diagnostics sub_1411a14b0 / sub_1411a16f0 (message text not
 // reproduced here), then stores the fields and derives the channel count (+0x21) and bytes-per-pixel (+0x22),
 // plus the row byte count (+0x18). PARTIAL: diagnostic strings replaced by generic literals.
-#include "types/Struct_1411a24b0.h"
+#include "types/png_struct.h"
 
 namespace {
 // Struct_1411a24b0_p2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,12 +22,12 @@ static_assert(sizeof(Struct_1411a24b0_p2) == 0x23, "Struct_1411a24b0_p2 layout")
 extern "C" void png_error(unsigned long long log, const char* msg);  // 1411a14b0
 extern "C" void png_warning_a16f0(unsigned long long log, const char* msg);  // 1411a16f0
 
-extern "C" void sub_1411a24b0(Struct_1411a24b0* pngStruct /* src: GUESS (medium) */, Struct_1411a24b0_p2* infoStruct /* src: GUESS (medium) */, unsigned int width /* src: GUESS (medium) */, unsigned int height /* src: GUESS (medium) */, unsigned int bitDepth /* src: GUESS (medium) */,
+extern "C" void sub_1411a24b0(png_struct* pngStruct /* src: GUESS (medium) */, Struct_1411a24b0_p2* infoStruct /* src: GUESS (medium) */, unsigned int width /* src: GUESS (medium) */, unsigned int height /* src: GUESS (medium) */, unsigned int bitDepth /* src: GUESS (medium) */,
                               unsigned int colorType /* src: GUESS (medium) */, int interlace /* src: GUESS (medium) */, int compression /* src: GUESS (medium) */, int filter /* src: GUESS (medium) */) {
     if (pngStruct == 0) return;
     if (infoStruct == 0) return;
     if (width == 0 || height == 0) png_error((long long)pngStruct, "Image width or height is zero in IHDR");
-    if (pngStruct->unk45C < width || pngStruct->unk460 < height) png_error((long long)pngStruct, "image size exceeds user limits in IHDR");
+    if (pngStruct->user_width_max < width || pngStruct->user_height_max < height) png_error((long long)pngStruct, "image size exceeds user limits in IHDR");
     if (0x7fffffffu < width || 0x7fffffffu < height) png_error((long long)pngStruct, "Invalid image size in IHDR");
     if (0x1fffff7eu < width) png_warning_a16f0((long long)pngStruct, "Width is too large for libpng to process pixels");
     if (bitDepth > 0x10 || ((0x10116u >> (bitDepth & 0x1f)) & 1) == 0) png_error((long long)pngStruct, "Invalid bit depth in IHDR");
@@ -41,13 +41,13 @@ extern "C" void sub_1411a24b0(Struct_1411a24b0* pngStruct /* src: GUESS (medium)
     if (combo_bad) png_error((long long)pngStruct, "Invalid color type/bit depth combination in IHDR");
     if (1 < interlace) png_error((long long)pngStruct, "Unknown interlace method in IHDR");
     if (compression != 0) png_error((long long)pngStruct, "Unknown compression method in IHDR");
-    if ((pngStruct->modeFlags & 0x1000) != 0 && pngStruct->unk410 != 0)
+    if ((pngStruct->mode & 0x1000) != 0 && pngStruct->mng_features_permitted != 0)
         png_warning_a16f0((long long)pngStruct, "MNG features are not allowed in a PNG datastream");
     if (filter != 0) {
-        if (((*(unsigned char*)&pngStruct->unk410 & 4) == 0) || (filter != 0x40) ||
-            ((pngStruct->modeFlags & 0x1000) != 0 || ((colorType - 2) & 0xfffffffbu) != 0))
+        if (((*(unsigned char*)&pngStruct->mng_features_permitted & 4) == 0) || (filter != 0x40) ||
+            ((pngStruct->mode & 0x1000) != 0 || ((colorType - 2) & 0xfffffffbu) != 0))
             png_error((long long)pngStruct, "Unknown filter method in IHDR");
-        if ((pngStruct->modeFlags & 0x1000) != 0) png_warning_a16f0((long long)pngStruct, "Invalid filter method in IHDR");
+        if ((pngStruct->mode & 0x1000) != 0) png_warning_a16f0((long long)pngStruct, "Invalid filter method in IHDR");
     }
     infoStruct->compression = compression;
     infoStruct->filter = filter;

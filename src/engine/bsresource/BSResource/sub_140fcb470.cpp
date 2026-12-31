@@ -1,6 +1,6 @@
 // name: BSResource::EntryDB::RemoveEntry  // src: GUESS (confidence: low) (spin-locks owner+0x110 table, tombstones hash slot for key, decrements count, rehashes when sparse)
 // sub_140fcb470: construct scrap buffer, spin-lock slot at a1+0x11C, store sentinel into table entry, unlock, destroy scrap buffer.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_14020b450.h"
 #include <windows.h>
 #include <intrin.h>
@@ -47,7 +47,7 @@ void AcquireLock_140fcb470(volatile long* state) {
 
 // sub_140ec83d0 = BSResource::Table::FindOrCreateRecord; sub_14020cde0 = BSScatterTable_FindKeyOrFreeSlot
 // body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
-extern "C" long long sub_140fcb470(long long owner /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (medium) key pointer passed to hash lookup */, void** record /* src: GUESS (low) third arg to FindOrCreateRecord */) throw(...) {
+extern "C" long long sub_140fcb470(long long owner /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (medium) key pointer passed to hash lookup */, void** record /* src: GUESS (low) third arg to FindOrCreateRecord */) throw(...) {
     Scrap g;  // src: GUESS (medium) scratch buffer for the call below
     BSResource_Table_FindOrCreateRecord(g.buf, key, record);
     Struct_14020b450* table = (Struct_14020b450*)(owner + 0x110);  // src: GUESS (medium) table block inside owner

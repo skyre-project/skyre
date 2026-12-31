@@ -138,9 +138,9 @@ struct SpinLockGuard {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -247,7 +247,7 @@ struct Collector {
 struct ItemPtr {
     char* p;
     __forceinline ~ItemPtr() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+        if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
             ((NiRefObject*)p)->DeleteThis();
     }
 };
@@ -258,7 +258,7 @@ struct Payload {
 };
 
 __forceinline bool Pop(char* queue, ItemPtr* out) {
-    return ((BSTMessageQueue*)queue)->TryPop((void*)out);  // class: GUESS (confidence: medium) (read, not recorded)
+    return ((BSTMessageQueue*)queue)->TryPop(out);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 }
 namespace {
@@ -422,8 +422,6 @@ struct Struct_1411f5ce0_self {
 };
 static_assert(sizeof(Struct_1411f5ce0_self) == 0x878, "Struct_1411f5ce0_self layout");
 }
-// Opaque_1411f5ce0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411f5ce0_self;
 // Opaque_1411f5ce0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f5ce0_unused;
 namespace {
@@ -497,7 +495,7 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
         return 0;
     }
 
-    void* task = new TaskObj(((unsigned long long*)taskData), (void*)taskArg);  // src: GUESS (medium)
+    void* task = new TaskObj(taskData, taskArg);  // src: GUESS (medium)
     SmartPtr sp(task);
     Tasklet tasklet(task);
 
@@ -513,7 +511,7 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
         Bucket* buckets = (Bucket*)self->requestMapEntries;  // src: GUESS (medium)
         if (buckets) {
             Bucket* b = &buckets[hash & (self->requestMapCapacity - 1)];
-            for (bool end = (b->next == nullptr); !end; end = (b == (Bucket*)self->requestMapSentinel)) {
+            for (bool end = (b->next == nullptr); !end; end = (b == self->requestMapSentinel)) {
                 if (b->key == key) {
                     found = true;
                     break;
@@ -526,7 +524,7 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
     char result = 1;  // src: GUESS (low)
     if (found) {
         {
-            SpinLockGuard slg((unsigned*)&self->updateLock);
+            SpinLockGuard slg(&self->updateLock);
             PathManagerImpl_ProcessTaskletMessages_f6910(self);
         }
         key = key_local;
@@ -538,7 +536,7 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
             result = 1;
             if (buckets) {
                 Bucket* b = &buckets[hash2 & (self->requestMapCapacity - 1)];
-                for (bool end = (b->next == nullptr);; end = (b == (Bucket*)self->requestMapSentinel)) {
+                for (bool end = (b->next == nullptr);; end = (b == self->requestMapSentinel)) {
                     result = 1;
                     if (end)
                         break;
@@ -591,12 +589,12 @@ void PathManagerImpl::Update(void* pool__p) {
     case 0: {
         TaskArray tasks;
         {
-            LockGuard lg((char*)&self->requestMapLock[0]);
+            LockGuard lg(&self->requestMapLock[0]);
             Collector c = {&tasks};
             sub_1411f6ed0(&self->unk10A0[0], &c);
             if (tasks.base.size > 1 && pool) {
                 for (unsigned i = 0; i < tasks.base.size; ++i)
-                    BSJobs_JobList_AddJob(pool, (void*)sub_1411f4940, tasks.alloc.data[i], 0);
+                    BSJobs_JobList_AddJob(pool, sub_1411f4940, tasks.alloc.data[i], 0);
             } else {
                 for (unsigned i = 0; i < tasks.base.size; ++i)
                     sub_1411f4940(tasks.alloc.data[i]);
@@ -647,7 +645,7 @@ unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, 
     RefObj* raw = nullptr;  // src: GUESS (medium)
     {
         // lock held for the whole table walk; released by guard destructor
-        LockGuard_1411f5e60 guard((unsigned*)&self->requestDataMapLock);  // src: GUESS (medium)
+        LockGuard_1411f5e60 guard(&self->requestDataMapLock);  // src: GUESS (medium)
         uint64_t key = *keyPtr;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key);
@@ -698,20 +696,20 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
                     if (entry->request == key) {
                         entryObj = (PathingTaskData*)entry->entryObj;
                         if (entryObj) {
-                            _InterlockedIncrement((volatile long*)&entryObj->_refCount);
+                            _InterlockedIncrement(&entryObj->_refCount);
                             lockWord = (char*)&self->requestDataMapLock;
                         }
                         result = PathingTaskData_GetRayCastPathToNavmesh(entryObj, (void*)ctxA, ctxB, ctxC, flag);
                         break;
                     }
                     entry = (Struct_1411f5f80_entry*)entry->next;
-                    if ((char*)entry == (char*)self->requestToTaskletDataMap.sentinel) break;
+                    if (entry == self->requestToTaskletDataMap.sentinel) break;
                 }
             }
         }
     }
     // last reference released; vtable slot 0 is the release hook
-    if (entryObj && _InterlockedExchangeAdd((volatile long*)&entryObj->_refCount, -1) == 1) {
+    if (entryObj && _InterlockedExchangeAdd(&entryObj->_refCount, -1) == 1) {
         ((void (*)(void*, unsigned char))(*(PathingTaskData_vtbl**)entryObj)->__vecDelDtor)(entryObj, 1);
     }
     return result;
@@ -741,9 +739,9 @@ unsigned PathManagerImpl::RequestPause() {
                 // last recursion level: clear owner, then release the lock word
                 *lock = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                return _InterlockedCompareExchange((lock + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lock + 1));
+                _InterlockedDecrement((lock + 1));
             }
         }
     }
@@ -971,7 +969,7 @@ bool PathManagerImpl::ProcessTaskletMessages(const unsigned long long* keyPtr /*
                 return true;
             }
             cur = cur->next;
-        } while (cur != (Entry*)table->sentinel);
+        } while (cur != table->sentinel);
 
         unsigned freeCount = table->free;  // src: GUESS (medium) (free-slot counter)
         Entry* freeSlot = nullptr;  // src: GUESS (medium)
@@ -1034,7 +1032,7 @@ bool PathManagerImpl::ProcessTaskletMessages(const unsigned long long* keyPtr /*
 // sub_1411f5ce0  name: PathManagerImpl::ResetSubobjectSlot  // src: GUESS (confidence: low) (picks subobject at +0x50 or +0x870 by flag, calls vtable slot 1 on it, returns 1)
 char PathManagerImpl::ResetSubobjectSlot(void* unused__p, char useAltSlot /* src: GUESS (low) */) {
     SKD_FN(1411f5ce0);
-    Opaque_1411f5ce0_self* self /* src: GUESS (medium) */ = (Opaque_1411f5ce0_self*)this;
+    PathManagerImpl* self /* src: GUESS (medium) */ = this;
     Opaque_1411f5ce0_unused* unused /* src: GUESS (low) */ = (Opaque_1411f5ce0_unused*)unused__p;
     char* sub;  // src: GUESS (medium) subobject at 0x50 or 0x870, chosen by flag
     if (useAltSlot) {
@@ -1055,7 +1053,7 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
     SmartPtr_1411f5d60 ref;  // src: GUESS (medium)
     RefObj_1411f5d60* found = nullptr;  // src: GUESS (medium)
     {
-        LockGuard_1411f5d60 guard((unsigned*)&((PathManagerImpl*)self)->requestDataMapLock);
+        LockGuard_1411f5d60 guard(&((PathManagerImpl*)self)->requestDataMapLock);
         uint64_t key = *keyPtr;  // src: GUESS (high)
         unsigned hash;  // src: GUESS (medium)
         ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);  // CRC32 of the key

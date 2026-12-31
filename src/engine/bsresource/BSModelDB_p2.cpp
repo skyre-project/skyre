@@ -2,7 +2,7 @@
 // Layout: types/BSModelDB.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSModelDB.cpp.
 #include "types/BSModelDB.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "global_names.h"  // global names
 extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
@@ -16,7 +16,7 @@ enum LoadResult {
     kPending = 6,
 };
 
-using ResourceId = Struct_140ec9c20;  // BSResource::ID
+using ResourceId = BSResource__ID;  // BSResource::ID
 struct Entry;
 struct Model;
 struct Arguments;

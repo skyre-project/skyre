@@ -8,7 +8,7 @@
 #include "types/BSScriptBitStreamCursor.h"
 #include "types/Struct_1414ce5e0.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include "types/SkyrimScript__Logger.h"
 #include "types/BSScript__Internal__CodeTasklet.h"
 #include <intrin.h>
@@ -243,7 +243,6 @@ extern "C" unsigned long long DAT_143259160;
 extern "C" unsigned long long DAT_143259168;
 extern "C" int DAT_143259170;
 struct BSStringPool__Entry;
-struct Struct_14149e920;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -258,7 +257,7 @@ struct Variant_1414ce660;
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_ErrorLogger_PostError_99d90(char* self, void* a, unsigned kind);  // 141499d90
-extern "C" void BSScript_FormatError_9ab10(Struct_14149e920* frameCtx, const char* message, int sevLevel, char* dst, unsigned BufferCount);  // 14149ab10
+extern "C" void BSScript_FormatError_9ab10(BSScript__Stack* frameCtx, const char* message, int sevLevel, char* dst, unsigned BufferCount);  // 14149ab10
 extern "C" unsigned long long BSScript_ByteCode_Argument_ReadBitStream(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4);  // 1414a23a0
 extern "C" void BSScript_Internal_VirtualMachine_QueueReturn(char* self, char* req);  // 1414b9b10
 extern "C" int sub_1414b9dc0(char* self, char* other);
@@ -1127,9 +1126,9 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 }
                 shouldContinue = false;
                 BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, returnSource);
-                Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
+                BSScript__Stack* stack = (BSScript__Stack*)(this->stack);
                 BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
-                if (stack->frameCount <= 1) {
+                if (stack->frames <= 1) {
                     BSScript_Internal_VirtualMachine_QueueReturn((char*)scriptInternalVirtualMachine, (char*)stack);
                 } else if (BSScript_Internal_VirtualMachine_AttemptFunctionReturn((char*)scriptInternalVirtualMachine, (char*)stack, 1, 1)) {
                     BSScript_Internal_CodeTasklet_SetupFromStack((char*)this, &cursor);
@@ -1163,7 +1162,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 char Buffer[1024];
                 char buffer[1104];
                 crt_sprintf_s_18990(Buffer, 0x400, "Unimplemented opcode %u - aborting function", opcode);
-                BSScript_FormatError_9ab10((Struct_14149e920*)(*(long long*)&this->stack), Buffer, 2, buffer, 0x400);
+                BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&this->stack), Buffer, 2, buffer, 0x400);
                 BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, buffer, 2);
                 goto end_of_code;
             }
@@ -1181,9 +1180,9 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             }
             shouldContinue = false;
             BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-            Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
+            BSScript__Stack* stack = (BSScript__Stack*)(this->stack);
             BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
-            if (stack->frameCount <= 1) {
+            if (stack->frames <= 1) {
                 BSScript_Internal_VirtualMachine_QueueReturn((char*)scriptInternalVirtualMachine, (char*)stack);
             } else if (BSScript_Internal_VirtualMachine_AttemptFunctionReturn((char*)scriptInternalVirtualMachine, (char*)stack, 1, 1)) {
                 BSScript_Internal_CodeTasklet_SetupFromStack((char*)this, &cursor);
@@ -1407,7 +1406,7 @@ unsigned long long BSScript__Internal__CodeTasklet::ExecuteNextOpcode(unsigned l
     unsigned fnRel = *(unsigned*)bitStream - *(unsigned*)&this->instructionDataStart;  // src: GUESS (low) (function-relative index)
     unsigned fnOff = ((Struct_1414cfb10_bitStream*)bitStream)->bitOffset + fnRel * 8;  // src: GUESS (low) (byte offset of instruction)
     if (fnOff >= this->instructionDataBitCount) {
-        BSScript_FormatError_9ab10((Struct_14149e920*)(*(long long*)&this->stack), "Instruction pointer went beyond the end of the function after returning from a function call.", 2, serrorText, 0x400u);
+        BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&this->stack), "Instruction pointer went beyond the end of the function after returning from a function call.", 2, serrorText, 0x400u);
         BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, serrorText, 2u);
         return 0;
     }
@@ -1441,7 +1440,7 @@ unsigned long long BSScript__Internal__CodeTasklet::ExecuteNextOpcode(unsigned l
         BSScript_ByteCode_Argument_SkipBitStream((__int64*)bitStream, *(unsigned char*)&this->localVarBitCount, *(unsigned char*)&this->memberVarBitCount);
     goto label9;
 invalid:
-    BSScript_FormatError_9ab10((Struct_14149e920*)(*(long long*)&this->stack), "Instruction pointer is invalid after returning from a function call.", 2, serrorText, 0x400u);
+    BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&this->stack), "Instruction pointer is invalid after returning from a function call.", 2, serrorText, 0x400u);
     BSScript_ErrorLogger_PostError_99d90((char*)this->errorLogger, serrorText, 2u);
     goto label14;
 label9:
@@ -1491,7 +1490,7 @@ void BSScript__Internal__CodeTasklet::OpCompareEq(long long* frame /* src: GUESS
             BSScript_Internal_CodeTasklet_SetVariable_d45c0(self, (int*)&dest, (unsigned long long*)&res, false, false, 0);
         } else if (lhs.type != 0 && rhs.type != 0) {
             char serrorText[1024] /* name src: FO4_PDB */;
-            BSScript_FormatError_9ab10((Struct_14149e920*)(*(long long*)&self->stack), "Cannot compare non-identical types", 2, serrorText, 0x400);
+            BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&self->stack), "Cannot compare non-identical types", 2, serrorText, 0x400);
             BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, serrorText, 2);
         } else {
             bool eq = BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&lhs) && BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&rhs);
@@ -1552,7 +1551,7 @@ void BSScript__Internal__CodeTasklet::OpCompareLT(void* insn /* src: GUESS (high
             msg = "Cannot compare non-identical types";
         }
         char errBuf[1024];  // src: GUESS (medium)
-        BSScript_FormatError_9ab10((Struct_14149e920*)(*(long long*)&self->stack), msg, 2, errBuf, 0x400);
+        BSScript_FormatError_9ab10((BSScript__Stack*)(*(long long*)&self->stack), msg, 2, errBuf, 0x400);
         BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, errBuf, 2);
     }
 }
@@ -1711,10 +1710,10 @@ char BSScript__Internal__CodeTasklet::ReturnFromFunction(unsigned long long* arR
     SKD_FN(1414cfa90);
     // copy the return value into the impl's slot at +0x70 (Variant::operator=)
     ((void (*)(void* dst, void* src))BSScript_Variable_Assign)((char*)this->stack + 0x70, arReturnValue);
-    Struct_14149c7d0* impl = (Struct_14149c7d0*)*(char**)&this->stack;  // src: GUESS (low)
+    BSScript__Stack* impl = (BSScript__Stack*)*(char**)&this->stack;  // src: GUESS (low)
     BSScript__Internal__VirtualMachine* target = (BSScript__Internal__VirtualMachine*)(*(char**)&this->vm);  // src: GUESS (low)
     // dispatch on the state word at impl+0x58; small values take the direct path
-    if (impl->frameCount <= 1u) {
+    if (impl->frames <= 1u) {
         target->DispatchOrQueueCommand(impl);
         return 0;
     }
@@ -1912,7 +1911,7 @@ bool BSScript__Internal__CodeTasklet::HandleCall(int* akArgStream /* name src: F
         RefGuard guard;  // src: GUESS (medium)
         guard.p = this;
         _InterlockedIncrement((volatile long*)&this->_refCount);
-        refResult = this->vm->DispatchMethodCall_1414ba380((Struct_14149c7d0*)this->stack, (char**)&guard.p, true);
+        refResult = this->vm->DispatchMethodCall_1414ba380((BSScript__Stack*)this->stack, (char**)&guard.p, true);
     }
     if (refResult) {
         int dispatch = refResult - 1;  // src: GUESS (medium)

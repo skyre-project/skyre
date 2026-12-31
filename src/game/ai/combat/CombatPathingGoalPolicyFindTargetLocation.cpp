@@ -39,7 +39,6 @@ extern "C" float DAT_1420a2428;
 extern "C" float DAT_1420a2458;
 extern "C" float DAT_1420a2488;
 extern "C" float DAT_1420a0e80;
-struct Struct_14085cce0_state;
 extern "C" Pathing* DAT_1431df208;
 extern "C" char* DAT_143254a78;
 extern "C" void sub_1408e3eb0(char*, char*);
@@ -271,7 +270,7 @@ extern "C" void CombatObject_Save();  // 140854fa0
 // locals: src: GUESS (confidence: high) (named from their use)
 void CombatPathingGoalPolicyFindTargetLocation::Setup(CombatNavmeshSearch* search /* src: GUESS (high) */) {
     SKD_FN(14085cce0);
-    Struct_14085cce0_state* state /* src: GUESS (medium) */ = (Struct_14085cce0_state*)this;
+    CombatPathingGoalPolicyFindTargetLocation* state /* src: GUESS (medium) */ = this;
     Task* const task = (Task*)state;
     sub_1408e3eb0((char*)task, (char*)search);
     task->search = search;

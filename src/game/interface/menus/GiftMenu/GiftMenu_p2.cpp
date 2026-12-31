@@ -6,7 +6,7 @@
 #include "types/GiftMenu.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_140913eb0.h"
+#include "types/InventoryChanges.h"
 #include "types/ItemList.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSHandleRefObject.h"
@@ -33,7 +33,7 @@ namespace {
 
 inline const char* CallSub2f0b30(char* a) {
     typedef const char* (*Fn)(char*);
-    return ((Fn)(void*)&TESObjectREFR_GetBaseFullName)(a);
+    return ((Fn)&TESObjectREFR_GetBaseFullName)(a);
 }
 
 struct GFxValue {
@@ -249,15 +249,15 @@ void GiftMenu::BindTargetInventoryChanges() {
     RefGuard_140930840 g;  // src: GUESS (low)
     TESObjectREFR* refTarget = out;  // src: GUESS (medium)
     g.p = (char*)refTarget;
-    Struct_140913eb0* changes = (Struct_140913eb0*)refTarget->MakeInventoryChanges();  // src: GUESS (medium)
-    GiftValidFunc_call(this->itemList, (InventoryChanges*)changes);
+    InventoryChanges* changes = refTarget->MakeInventoryChanges();  // src: GUESS (medium)
+    GiftValidFunc_call(this->itemList, changes);
 }
 
 // sub_140930290  name: GiftMenu::UpdatePlayerInfo  // src: LE_MAP (?UpdatePlayerInfo@GiftMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 4.2)
 // sub_140930290: builds a 2-element guarded vector, queries a handle, sends "UpdatePlayerInfo" to a provider, releases a held ref, tears down the vector.
 void GiftMenu::UpdatePlayerInfo() {
     SKD_FN(140930290);
-    IMenu* self = (IMenu*)this;
+    IMenu* self = this;
     VecGuard guard;  // src: GUESS (medium)
     TESObjectREFR* handleRef = 0;  // src: GUESS (medium)
     unsigned* handle = &(*(unsigned*)&GiftMenu_hSourceRef);  // src: GUESS (medium)
@@ -270,7 +270,7 @@ void GiftMenu::UpdatePlayerInfo() {
     if (handleRef) {
         BSHandleRefObject* obj = &static_cast<BSHandleRefObject&>(*handleRef);  // src: GUESS (low)
         // release the held ref; the last owner destroys the object
-        if (((_InterlockedExchangeAdd((volatile long*)&handleRef->_refCount, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd(&handleRef->_refCount, -1) - 1) & 0x3FF) == 0)
             obj->DeleteThis();
     }
 }

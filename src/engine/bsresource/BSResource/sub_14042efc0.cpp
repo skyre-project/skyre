@@ -1,5 +1,5 @@
 // name: BSResource::Table::Insert  // src: GUESS (confidence: medium) (spinlock at +0x110, insert into table)
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <intrin.h>
 // Table insert under spinlock at +0x110 with scratch-object guard (sub_14042efc0).
 #include <windows.h>
@@ -91,7 +91,7 @@ struct LockedEntryTable_14042efc0 {
 };
 
 // body: MUDCRAB (bssystem/EntryDB_42eed0.cpp)
-extern "C" long long sub_14042efc0(Struct_14042efc0_owner* owner /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (medium) */, void** value /* src: GUESS (medium) */) throw(...) {
+extern "C" long long sub_14042efc0(Struct_14042efc0_owner* owner /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (medium) */, void** value /* src: GUESS (medium) */) throw(...) {
     RecordPath_14042efc0 path;
     path.Refresh(key, value);
     ((LockedEntryTable_14042efc0*)((char*)owner + 0x110))->Remove(key, (void*)g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry);

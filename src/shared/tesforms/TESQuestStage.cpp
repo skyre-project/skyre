@@ -3,7 +3,7 @@
 #include "types/TESQuestStage.h"
 #include "types/TESFile.h"
 #include "types/TESQuest.h"
-#include "types/Struct_1403e1f60.h"
+#include "types/TESQuestStageItem.h"
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 struct TESFile;
@@ -101,22 +101,22 @@ bool TESQuestStage::HasJournalEntry() {
 unsigned char TESQuestStage::SetDone(TESForm* form /* src: GUESS (medium) */, unsigned char handlerArg /* src: GUESS (low) */) {
     SKD_FN(1403e19b0);
     Struct_1403e19b0_linkHeader* linkHeader /* src: GUESS (low) */ = (Struct_1403e19b0_linkHeader*)this;
-    unsigned char headerFlags = *((unsigned char*)linkHeader->stageFlags);  // src: GUESS (medium)
+    unsigned char headerFlags = *(linkHeader->stageFlags);  // src: GUESS (medium)
     unsigned char anyHandled = 0;  // src: GUESS (medium)
     if ((headerFlags & 1) == 0 || (form && (*(&((TESQuest*)form)->data.flags) & 8) != 0)) {
         unsigned char newFlags = headerFlags | 1;  // src: GUESS (medium)
         unsigned char logMask = newFlags & 6;  // src: GUESS (low)
-        *((unsigned char*)linkHeader->stageFlags) = newFlags;
+        *(linkHeader->stageFlags) = newFlags;
         if (newFlags & 8)
             TESQuest_SetEnabled_d0480((TESQuest*)form, 1);
         Struct_1403e19b0_cursor* cursor = (Struct_1403e19b0_cursor*)linkHeader->itemList;  // src: GUESS (medium)
         if (cursor) {
             do {
-                Struct_1403e1f60* node = (Struct_1403e1f60*)cursor->stageItem;  // src: GUESS (medium)
+                TESQuestStageItem* node = (TESQuestStageItem*)cursor->stageItem;  // src: GUESS (medium)
                 cursor = (Struct_1403e19b0_cursor*)cursor->next;
                 if (node) {
                     if (logMask)
-                        BGSStoryTeller_AddWaitingStageForQuest(BGSStoryTeller_pInstance, form->formID, *(unsigned short*)linkHeader, node->itemIndex);
+                        BGSStoryTeller_AddWaitingStageForQuest(BGSStoryTeller_pInstance, form->formID, *(unsigned short*)linkHeader, node->index);
                     TESQuestStageItem_Resolve(node, handlerArg);
                     anyHandled = 1;
                 }

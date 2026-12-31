@@ -1,6 +1,7 @@
 // GFxTextClipboard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxTextClipboard.h
 #include "types/BSTask.h"
+#include "types/GFxStyledText.h"
 #include "types/GFxTextClipboard.h"
 #include "types/GMemoryHeap.h"
 #include "skd_ints.h"
@@ -11,7 +12,6 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
-struct Opaque_140d9d270_oldObj;
 struct Opaque_140d9d270_target;
 // Opaque_140d9d270_newObjMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d9d270_newObjMem;
@@ -74,7 +74,7 @@ extern "C" void GFxWStringBuffer_SetString_2e800(void* self, void* srcChars, voi
 long long GFxTextClipboard::SetStyledText(void* target__p) {
     SKD_FN(140d9d270);
     Opaque_140d9d270_target* target /* src: GUESS (low) */ = (Opaque_140d9d270_target*)target__p;
-    Opaque_140d9d270_oldObj* oldObj = (Opaque_140d9d270_oldObj*)(this->pStyledText);  // src: GUESS (medium) slot at +0x38 holds the previous object
+    GFxStyledText* oldObj = (this->pStyledText);  // src: GUESS (medium) slot at +0x38 holds the previous object
     if (oldObj)
         GRefCountNTSImpl_Release(oldObj);
     GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (medium) global factory object

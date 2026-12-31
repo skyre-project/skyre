@@ -1,6 +1,6 @@
 // name: BSResource::GlobalTree::ResolveLocation  // src: GUESS (confidence: medium) (tries OpenRecordStream early-out, then falls back to LocationTree vtable lookup returning status)
 // sub_140ecee10: resolves a BSResource location via LocationTree lookup; returns 0 on early-out, else status code.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <new>
 #include "global_names.h"  // global names
 
@@ -43,7 +43,7 @@ extern "C" int sub_140ecee10(void* locator /* src: GUESS (low) */, void* ctx /* 
     char workBuf[184];  // src: GUESS (low) 184-byte work area passed to OpenRecordStream
     if (!skipEarlyOut) {
         // handle is a BSResource::ID built from the locator
-        Struct_140ec9c20* handle = (Struct_140ec9c20*)BSResource_ID_ctor(key, locator);  // src: GUESS (medium)
+        BSResource__ID* handle = (BSResource__ID*)BSResource_ID_ctor(key, locator);  // src: GUESS (medium)
         bool found;  // src: GUESS (medium) early-out lookup result
         {
             Guard8 g(guardBuf);

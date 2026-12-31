@@ -1,6 +1,7 @@
 // GFxLoadCSSTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxLoadCSSTask.h
 #include "types/GFxLoadCSSTask.h"
+#include "types/GFxFileOpener.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
@@ -8,8 +9,6 @@
 #include "types/GFxMovieDefBindStates.h"
 #include "global_names.h"  // global names
 struct GString;
-// Opaque_140d46e70_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d46e70_arg;
 // GFxLoadStates in sub_140d46e70: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // GFxMovieDefBindStates in sub_140d46e70: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);
@@ -49,9 +48,9 @@ void GFxLoadCSSTask::Execute() {
     Scaleform_GFx_LoadStates_BuildURL(self->pLoadStates, &ref, &mode);
     GString_ctor_fc860(&name, (const char*)((ref & ~3ULL) + 0xC));
     void* target = self->pLoader;  // src: GUESS (low)
-    GFxLoadStates* owner = (GFxLoadStates*)self->pLoadStates;  // src: GUESS (low)
+    GFxLoadStates* owner = self->pLoadStates;  // src: GUESS (low)
     GFxMovieDefBindStates* ownerParent = owner->pBindStates;  // src: GUESS (low)
-    Opaque_140d46e70_arg* arg = (Opaque_140d46e70_arg*)ownerParent->pFileOpener;  // src: GUESS (low)
+    GFxFileOpener* arg = ownerParent->pFileOpener;  // src: GUESS (low)
     (*(void (**)(void*, void*, void*))(*(char**)target + 8))(target, &name, arg);
     relref(name);
     self->Done = 1;

@@ -174,9 +174,9 @@ struct SpinLockGuard {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -201,9 +201,9 @@ struct SpinLockGuard_1409d8b30 {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -256,9 +256,9 @@ struct SpinLockGuard_1409d9120 {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -331,9 +331,9 @@ struct SpinLockGuard_1409d95b0 {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -527,9 +527,9 @@ struct SpinLockGuard_1409da3a0 {
                 if (lock[1] == 1) {
                     *lock = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                    _InterlockedCompareExchange((lock + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lock + 1));
+                    _InterlockedDecrement((lock + 1));
                 }
             }
         }
@@ -574,9 +574,9 @@ struct SpinLockGuard_1409da5f0 {
                 if (lock[1] == 1) {
                     *lock = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                    _InterlockedCompareExchange((lock + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lock + 1));
+                    _InterlockedDecrement((lock + 1));
                 }
             }
         }
@@ -612,9 +612,9 @@ struct AutoLock {
                 if (((clib::BSSpinLock*)p)->lockCount == 1) {
                     *(unsigned*)p = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)p)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)p)->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)p)->lockCount);
+                    _InterlockedDecrement(&((clib::BSSpinLock*)p)->lockCount);
                 }
             }
         }
@@ -807,22 +807,15 @@ struct SingleBoolArg {
 };
 }
 struct SkyrimVM_1409ef718;
-struct Opaque_1409ef718_a1;
 extern "C" SkyrimVM_1409ef718* SkyrimVM_dtor_f0d90(void* self, char deleteFlags);  // 1409f0d90
 struct SkyrimVM_1409ef7b4;
-struct Opaque_1409ef7b4_a1;
 struct SkyrimVM_1409ef7e4;
 struct SkyrimVM_1409ef814;
-struct Opaque_1409ef814_a1;
 struct SkyrimVM_1409ef868;
-struct Opaque_1409ef868_a1;
 struct SkyrimVM_1409ef8a4;
-struct Opaque_1409ef8a4_a1;
 struct SkyrimVM_1409ef8f8;
 struct SkyrimVM_1409ef910;
-struct Opaque_1409ef910_a1;
 struct SkyrimVM_1409ef934;
-struct Opaque_1409ef934_a1;
 extern "C" float DAT_1420bca70;
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" void sub_1409e88c0();
@@ -882,9 +875,9 @@ struct SpinLockGuard_1409e1dd0 {
                 if (lock[1] == 1) {
                     *lock = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                    _InterlockedCompareExchange((lock + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lock + 1));
+                    _InterlockedDecrement((lock + 1));
                 }
             }
         }
@@ -1112,9 +1105,9 @@ struct LockRelease {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                    _InterlockedCompareExchange((lock + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lock + 1));
+                    _InterlockedDecrement((lock + 1));
                 }
             }
         }
@@ -1155,9 +1148,9 @@ struct SpinLockGuard_1409e6b70 {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(l + 1), 0, 1);
+                    _InterlockedCompareExchange((l + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(l + 1));
+                    _InterlockedDecrement((l + 1));
                 }
             }
         }
@@ -1564,9 +1557,9 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
             if (lockWord->lockCount == 1) {
                 lockWord->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
+                _InterlockedCompareExchange(&lockWord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockWord->lockCount);
+                _InterlockedDecrement(&lockWord->lockCount);
             }
         }
     }
@@ -1600,7 +1593,7 @@ void SkyrimVM::RegisterForUpdateGameTime(float seconds /* src: GUESS (medium) */
     float mx = seconds > kFloat_0p01666667 ? seconds : kFloat_0p01666667;  // src: GUESS (medium)
     int dur = (int)(long long)(mx * kFloat_41p66667);  // src: GUESS (medium)
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
-    LockGuard lk((char*)&this->queuedOnUpdateEventLock);  // src: GUESS (medium)
+    LockGuard lk(&this->queuedOnUpdateEventLock);  // src: GUESS (medium)
     EntryRef ref;  // src: GUESS (medium)
     void** arr = (void**)&this->queuedOnUpdateGameEvents;  // BSTArray<Entry_1409d96a0*>: data +0, cap +8, size +0x10
     unsigned n = ((*(clib::BSSpinLock*)&this->queuedOnUpdateGameEvents.pad0C)).lockCount;  // src: GUESS (medium)
@@ -1716,7 +1709,7 @@ void SkyrimVM::RegisterEventKey(long long key /* src: GUESS (medium) */) {
 not_found: {
     // Scoped TLS tag so the insert below is attributed to this path
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
-    BSTScatterTable_Insert_4f8c0((long long)((char*)SCATTER_BODY(&this->registeredSleepEvents)), &key);
+    BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredSleepEvents)), &key);
     BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (medium)
     subObj->PersistHandle(key);
 }
@@ -1737,7 +1730,7 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
         if (node->next) {
             while (node->handle != handle) {
                 node = (Struct_1409da3a0_node*)node->next;
-                if ((long long*)node == (long long*)this->registeredStatsEvents.sentinel)
+                if (node == this->registeredStatsEvents.sentinel)
                     goto insert_item;
             }
             return;
@@ -1745,7 +1738,7 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
     }
 insert_item: {
     AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (low)
-    BSTScatterTable_Insert_4f8c0((long long)((char*)SCATTER_BODY(&this->registeredStatsEvents)), &handle);
+    BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredStatsEvents)), &handle);
     BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (low)
     subObj->PersistHandle(handle);
 }
@@ -1801,7 +1794,7 @@ void SkyrimVM::IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TES
             }
             cur = (Struct_1409da5f0_cur*)nodeGuard.p;
         }
-        BSScatterTable_Insert_ebc00((char*)SCATTER_BODY(&this->InventoryEventFilterMap), &key, &nodeGuard.p);
+        BSScatterTable_Insert_ebc00(SCATTER_BODY(&this->InventoryEventFilterMap), &key, &nodeGuard.p);
     }
     // form lists go into the +0x40 list, everything else into +0x10
     if (object->formType == FormType::kFormList) {
@@ -1829,9 +1822,9 @@ unsigned long SkyrimVM::ReleaseRecursiveLock_1409da960(unsigned long long key /*
                 if ((DWORD)recLock->lockCount == 1) {
                     recLock->owningThread = 0;
                     _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
+                    return _InterlockedCompareExchange(&recLock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&recLock->lockCount);
+                    _InterlockedDecrement(&recLock->lockCount);
                 }
             }
         }
@@ -1908,7 +1901,7 @@ __int64 SkyrimVM::IsFrozen() {
     Struct_1409daf60_lockWord* lockWord = (Struct_1409daf60_lockWord*)&this->frozenLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     // Byte read at +0x690 (currentVMMenuModeTime) is captured before the lock is released.
-    unsigned char savedByte = *((unsigned char*)&this->isFrozen);  // src: GUESS (low)
+    unsigned char savedByte = *(&this->isFrozen);  // src: GUESS (low)
     if (lockWord) {
         _mm_lfence();
         if (*(volatile long*)lockWord == (long)GetCurrentThreadId()) {
@@ -1962,7 +1955,7 @@ long long SkyrimVM::CallDebugInterface() {
     BSScript__IVirtualMachine* cached = GameVM_pInstance->impl;  // src: GUESS (low)
     if (cached) {
         debugIface = cached;
-        _InterlockedIncrement((volatile long*)&cached->_refCount);  // take a reference before the call
+        _InterlockedIncrement(&cached->_refCount);  // take a reference before the call
         heldIface = cached;
     }
     char* token = JobListManager_GetJobList((char*)1);  // src: GUESS (low) (handle returned by helper)
@@ -1972,7 +1965,7 @@ long long SkyrimVM::CallDebugInterface() {
     BSJobs_JobList_Submit((void**)token, 0, 0);
     TaskGroupHandle_Wait(token);
     sub_140ebb260(token);
-    unsigned int prevRefCount = _InterlockedExchangeAdd((volatile long*)&debugIface->_refCount, -1);  // src: GUESS (high) (InterlockedExchangeAdd returns previous count)
+    unsigned int prevRefCount = _InterlockedExchangeAdd(&debugIface->_refCount, -1);  // src: GUESS (high) (InterlockedExchangeAdd returns previous count)
     if (prevRefCount == 1)
         return ((long long (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)heldIface)->__vecDelDtor)(heldIface, 1);  // last reference: delete
     return prevRefCount;  // src: GUESS (low)
@@ -2021,7 +2014,7 @@ void SkyrimVM::SendAnimationEventUnregisteredEvent(uint64_t handle /* src: GUESS
             }
             AutoMemContext scope(MC_VM_SYSTEM);
             BSScript__IVirtualMachine* vm = this->impl;
-            AnimationEventArguments args((void*)ref, eventArgs, vm);
+            AnimationEventArguments args(ref, eventArgs, vm);
             vm->SendEvent(handle, &g_strOnAnimationEventUnregistered, &args);
         }
     }
@@ -2106,7 +2099,7 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
 
     ActorPtr ptr(actor);  // src: GUESS (medium)
     BSScript__IVirtualMachine* vmRef = this->impl;  // src: GUESS (low)
-    SingleActorArg arg(ptr, (void*)vmRef);  // src: GUESS (low)
+    SingleActorArg arg(ptr, vmRef);  // src: GUESS (low)
 
     BSScript__IVirtualMachine* vm = this->impl;  // src: GUESS (low)
     vm->SendEvent((uint64_t)handle, &g_strOnVampireFeed, &arg);
@@ -2134,7 +2127,7 @@ void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* sr
     void* handle = (*(void* (**)(void*, unsigned int, void*))(*(char**)policy + 0x20))(policy, formType, form);  // src: GUESS (medium) VMHandle from policy
 
     BSScript__IVirtualMachine* vm = this->impl;  // src: GUESS (high) debugInterface at 0x210
-    SingleBoolArg arg(isVampire, (void*)vm);  // src: GUESS (medium) event argument wrapper
+    SingleBoolArg arg(isVampire, vm);  // src: GUESS (medium) event argument wrapper
 
     vm->SendEvent((uint64_t)handle, &g_strOnVampirismStateChanged, &arg);
     // RelayEvent (sub_1409e3580) forwards the same event to the sinks
@@ -2146,7 +2139,7 @@ void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* sr
 // Adjustor thunk (-0x120) to sub_1409f0d90.
 void* SkyrimVM::Destruct_1409ef718(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef718);
-    Opaque_1409ef718_a1* subobject = (Opaque_1409ef718_a1*)this;
+    SkyrimVM* subobject = this;
     return SkyrimVM_dtor_f0d90((char*)subobject - 0x120, deleteFlags);
 }
 
@@ -2155,7 +2148,7 @@ void* SkyrimVM::Destruct_1409ef718(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0x180) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef7b4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef7b4);
-    Opaque_1409ef7b4_a1* subobject = (Opaque_1409ef7b4_a1*)this;
+    SkyrimVM* subobject = this;
     return ((SkyrimVM_1409ef7b4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x180, deleteFlags);
 }
 
@@ -2173,7 +2166,7 @@ void* SkyrimVM::Destruct_1409ef7e4(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0x30) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef814(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef814);
-    Opaque_1409ef814_a1* subobject = (Opaque_1409ef814_a1*)this;
+    SkyrimVM* subobject = this;
     return ((SkyrimVM_1409ef814 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x30, deleteFlags);
 }
 
@@ -2182,7 +2175,7 @@ void* SkyrimVM::Destruct_1409ef814(char deleteFlags /* src: GUESS (high) */) {
 // sub_1409ef868: adjustor thunk (-0x68) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef868(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef868);
-    Opaque_1409ef868_a1* subobject = (Opaque_1409ef868_a1*)this;
+    SkyrimVM* subobject = this;
     return ((SkyrimVM_1409ef868 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x68, deleteFlags);
 }
 
@@ -2191,7 +2184,7 @@ void* SkyrimVM::Destruct_1409ef868(char deleteFlags /* src: GUESS (high) */) {
 // sub_1409ef8a4: adjustor thunk (-0x90) to scalar deleting destructor sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef8a4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef8a4);
-    Opaque_1409ef8a4_a1* subobject = (Opaque_1409ef8a4_a1*)this;
+    SkyrimVM* subobject = this;
     return ((SkyrimVM_1409ef8a4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x90, deleteFlags);
 }
 
@@ -2209,7 +2202,7 @@ void* SkyrimVM::Destruct_1409ef8f8(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0xD8) forwarding to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef910(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef910);
-    Opaque_1409ef910_a1* subobject = (Opaque_1409ef910_a1*)this;
+    SkyrimVM* subobject = this;
     return ((SkyrimVM_1409ef910 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xD8, deleteFlags);
 }
 
@@ -2218,7 +2211,7 @@ void* SkyrimVM::Destruct_1409ef910(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0xF0) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef934(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef934);
-    Opaque_1409ef934_a1* subobject = (Opaque_1409ef934_a1*)this;
+    SkyrimVM* subobject = this;
     return ((SkyrimVM_1409ef934 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xF0, deleteFlags);
 }
 
@@ -2378,9 +2371,9 @@ done:
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }

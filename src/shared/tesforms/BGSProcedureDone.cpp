@@ -1,10 +1,10 @@
 // BGSProcedureDone: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDone.h
+#include "types/ProcedureFactory.h"
 #include "types/Struct_140463800.h"
 #include "types/BGSProcedureDone.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* p);  // 1404965e0
@@ -80,7 +80,7 @@ struct ProcCreatorBase14045c6e0 : ProcCreatorRoot14045c6e0 {
     ProcCreatorBase14045c6e0() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator14045c6e0 : ProcCreatorBase14045c6e0 {

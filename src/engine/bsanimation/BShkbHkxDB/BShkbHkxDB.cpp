@@ -6,7 +6,7 @@
 #include "types/Struct_140bc6940.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140546d20.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int, void*);
 extern "C" char sub_140bc7f40(void* self, char flag);
 extern "C" unsigned int DAT_1432678bc;
@@ -119,7 +119,7 @@ unsigned int BShkbHkxDB::Demand(char* Source, Struct_140bc6940** outPath /* src:
             loadResult = (unsigned char)sub_140bc94a0(BSResource_EntryDB_BShkbHkxDB_pInstance, outPath, false);  // src: GUESS (low)
     } else {
         Struct_140546d20* self = (Struct_140546d20*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) (global loader object)
-        Struct_140ec9c20* resolvedId = (Struct_140ec9c20*)BSResource_ID_ctor(idBuf, resolvedPath);  // src: GUESS (medium) (id produced from resolved path)
+        BSResource__ID* resolvedId = (BSResource__ID*)BSResource_ID_ctor(idBuf, resolvedPath);  // src: GUESS (medium) (id produced from resolved path)
         loadResult = sub_140bc7900(((Struct_140bc52e0_self*)self)->entryCache, resolvedPath, resolvedId, outPath, flag, ctx);  // src: GUESS (low)
     }
     // on failure, release and clear the output pointer

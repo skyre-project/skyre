@@ -3,7 +3,7 @@
 #include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140ddd240.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140de1b40_P: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -29,22 +29,22 @@ extern "C" void sub_140de1b40(Struct_140ddd240* objectBase /* src: GUESS (medium
         if (n) {
             unsigned long long i = 0;
             do {
-                Struct_140d87100* childRef = (Struct_140d87100*)((char**)(*(char**)(objectBase->unk140)))[i];
+                GRefCountBaseGC_323* childRef = (GRefCountBaseGC_323*)((char**)(*(char**)(objectBase->unk140)))[i];
                 if (childRef) {
-                    if ((--childRef->refCount) & 0x3FFFFFF) {
+                    if ((--childRef->RefCount) & 0x3FFFFFF) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)childRef);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(collector, (char*)childRef);
-                        childRef->refCount = childRef->refCount | 0x4000000u;
-                        unsigned f = childRef->refCount;
+                        childRef->RefCount = childRef->RefCount | 0x4000000u;
+                        unsigned f = childRef->RefCount;
                         if (((f >> 0x1B) & 1) == 0) {
-                            Struct_140d87100* rcx = (Struct_140d87100*)(char*)collector->pLastPtr->pNext;
-                            childRef->prev = rcx->prev;
-                            childRef->next = rcx;
-                            rcx->prev = childRef;
+                            GRefCountBaseGC_323* rcx = collector->pLastPtr->pNext;
+                            childRef->RootIndex = rcx->RootIndex;
+                            childRef->pRCC = rcx;
+                            rcx->RootIndex = childRef;
                             *(char**)&collector->pLastPtr->pNext = (char*)childRef;
-                            collector->pLastPtr = (GRefCountBaseGC_323*)childRef;
-                            childRef->refCount |= 0x8000000u;
+                            collector->pLastPtr = childRef;
+                            childRef->RefCount |= 0x8000000u;
                         }
                     }
                 }

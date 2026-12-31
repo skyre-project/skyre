@@ -14,7 +14,7 @@
 #include <windows.h>
 #include "mem_ref_release_array_helpers.h"
 #include "types/BSScript__Object.h"
-#include "types/Struct_14149bce0.h"
+#include "types/BSScript__Array.h"
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -705,7 +705,7 @@ __forceinline bool HasType(const ScopedVariant& v, unsigned int t) {
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSScript_Variable_FromArray(char* self, void** src);  // 141490a30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" void BSScript_Array_dtor(Struct_14149bce0* self);
+extern "C" void BSScript_Array_dtor(BSScript__Array* self);
 namespace {
 
 #pragma pack(push, 4)
@@ -756,7 +756,7 @@ struct ArrayPtr {
     __forceinline ~ArrayPtr() {
         if (p) {
             if (_InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
-                BSScript_Array_dtor((Struct_14149bce0*)p);
+                BSScript_Array_dtor((BSScript__Array*)p);
                 MemoryManager::Instance().Deallocate(p, false);
             }
         }
@@ -816,7 +816,7 @@ __forceinline bool isArrayType(unsigned t) {
 // drop a reference on an array object; on the last one run its destructor and free it
 __forceinline void releaseArray(long long* arr) {
     if (_InterlockedExchangeAdd((volatile long*)arr, -1) == 1) {
-        BSScript_Array_dtor((Struct_14149bce0*)arr);
+        BSScript_Array_dtor((BSScript__Array*)arr);
         MemoryManager::Instance().Deallocate(arr, 0);
     }
 }
@@ -903,7 +903,7 @@ struct Array {
 };
 static __forceinline void ReleaseArray(Array* a) {
     if (_InterlockedExchangeAdd(&a->rc, -1) - 1 == 0) {
-        BSScript_Array_dtor((Struct_14149bce0*)a);
+        BSScript_Array_dtor((BSScript__Array*)a);
         MMFree(a);
     }
 }
@@ -987,7 +987,7 @@ struct ArrRef {
     long long p;
     __forceinline ~ArrRef() {
         if (p && _InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
-            BSScript_Array_dtor((Struct_14149bce0*)p);
+            BSScript_Array_dtor((BSScript__Array*)p);
             MemoryManager::Instance().Deallocate((void*)p, 0);
         }
     }
@@ -1189,7 +1189,7 @@ void BSScript__Internal__CodeTasklet::OpFDiv(long long* stream /* src: GUESS (me
             errMsg = "Cannot do float division on non-floats";
         }
         char buf[1024];  // src: GUESS (medium)
-        BSScript_FormatError_9ab10((long long)this->stack, (char*)errMsg, 2, buf, 0x400);
+        BSScript_FormatError_9ab10((long long)this->stack, errMsg, 2, buf, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(buf, 2);
     }
 }
@@ -1211,12 +1211,12 @@ void BSScript__Internal__CodeTasklet::ExecuteAssignOp(long long* ctx /* src: GUE
     scopeSlot[0] = 0;
     scopeSlot[1] = 0;
     {
-        Rel g12{(void*)scopeSlot};  // src: GUESS (low) scope guard releasing scopeSlot
+        Rel g12{scopeSlot};  // src: GUESS (low) scope guard releasing scopeSlot
         if (okBoth && (unsigned char)this->SerializeArg(resultB, (unsigned long long)scopeSlot)) {
             char flag = this->VariantToBool((unsigned*)scopeSlot);  // src: GUESS (low)
             argPair[0] = (void*)(unsigned long long)5;
             argPair[1] = (void*)(unsigned long long)(flag == 0);
-            Rel g13{(void*)argPair};  // src: GUESS (low) scope guard releasing argPair
+            Rel g13{argPair};  // src: GUESS (low) scope guard releasing argPair
             this->AssignVariable((int*)resultA, (unsigned long long*)argPair, false, false, 0);
         }
     }
@@ -1400,7 +1400,7 @@ void BSScript__Internal__CodeTasklet::OpcodeStrCat(long long* opArgs /* src: GUE
         }
 
         char msgBuf[1024];  // src: GUESS (medium)
-        BSScript_FormatError_9ab10((long long)this->stack, (char*)errMsg, 2, msgBuf, 0x400);
+        BSScript_FormatError_9ab10((long long)this->stack, errMsg, 2, msgBuf, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(msgBuf, 2);
     }
 }
@@ -1454,8 +1454,8 @@ void BSScript__Internal__CodeTasklet::CreateArray(long long* ctx /* src: GUESS (
                         }
                         {
                             ArrayPtr arr;
-                            BSScript__Internal__VirtualMachine* mgr = (BSScript__Internal__VirtualMachine*)this->vm;
-                            bool created = mgr->CreateArray1((void*)&destType, size, (void*)&arr.p);
+                            BSScript__Internal__VirtualMachine* mgr = this->vm;
+                            bool created = mgr->CreateArray1(&destType, size, &arr.p);
                             if (created && arr.p) {
                                 ok = true;
                                 {
@@ -1598,7 +1598,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
                 BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)this->errorLogger, buf, 2);
                 return false;
             }
-            BSFixedString_assign_b11e0((char*)&st->unk00->unk10, BSScript_Variable_AsStringReference(src));
+            BSFixedString_assign_b11e0(&st->unk00->unk10, BSScript_Variable_AsStringReference(src));
         }
     }
     if (!ok || !dst) return ok;
@@ -1610,7 +1610,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
                 unsigned idx = 0;  // src: GUESS (low)
                 BSScript_ByteCode_Argument_GetLocalVarIndex((const unsigned*)op, &idx);
                 RcPtr fn((RcObj*)((Struct_1414d45c0_topFrame*)this->topFrame)->function);  // src: GUESS (low)
-                ((BSScript__IFunction*)fn.p)->GetVarNameForStackIndex(idx, (void*)&name);  // class: RECORDED (receiver seen in the original game)
+                ((BSScript__IFunction*)fn.p)->GetVarNameForStackIndex(idx, &name);  // class: RECORDED (receiver seen in the original game)
             } else if (*op == 7) {
                 int idx = 0;  // src: GUESS (low)
                 BSScript_ByteCode_Argument_GetMemberVarIndex((const unsigned*)op, (unsigned*)&idx);
@@ -1647,7 +1647,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
         }
     }
     if (ok) {
-        if (arr.p) BSRecursiveLock_Lock((char*)((Struct_1414d45c0_p*)arr.p)->lock, 0);
+        if (arr.p) BSRecursiveLock_Lock(((Struct_1414d45c0_p*)arr.p)->lock, 0);
         if (toNone || BSScript_Variant_IsNoneOrNullObject(src))
             BSScript_Variable_SetToNone(dst);
         else
@@ -1715,7 +1715,7 @@ char BSScript__Internal__CodeTasklet::AssignSelfVariable(int* key /* src: GUESS 
                     ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)(*slot + 0x10), (char**)castV);
                 }
             }
-            BSScript_Variable_Cleanup((Variant_1414d4cc0*)tmp);
+            BSScript_Variable_Cleanup(tmp);
         }
     }
     if (resolved) {
@@ -1723,7 +1723,7 @@ char BSScript__Internal__CodeTasklet::AssignSelfVariable(int* key /* src: GUESS 
         if (outRef) {
             copySrc = this->CastVariant((unsigned long long*)tmp, (unsigned long long*)outRef, (unsigned long long*)ctx);
             BSScript_Variable_Assign((unsigned long long*)outRef, (unsigned long long*)copySrc);
-            BSScript_Variable_Cleanup((Variant_1414d4cc0*)tmp);
+            BSScript_Variable_Cleanup(tmp);
         }
     }
     return resolved;  // src: GUESS (low)
@@ -1781,7 +1781,7 @@ struct ObjectReference {  // BSTSmartPointer<BSScript::Object>
     __forceinline ~ObjectReference() {
         if (!object || object->DecRef()) return;
         object->Dtor();
-        MemoryManager::Instance().Deallocate((void*)object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 
@@ -1834,7 +1834,7 @@ unsigned long long* BSScript__Internal__CodeTasklet::CastVariant(
             return result;
         }
         if (sourceKind() == kObject) {
-            CastObject((BSScript__Internal__VirtualMachine*)this->vm, result, type, source);
+            CastObject(this->vm, result, type, source);
             return result;
         }
         Set(result, *type, 0);
@@ -1901,7 +1901,7 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
     case 1:
         BSFixedString_ctor_b1040((void**)&local_res10, (void* const*)InputEvent_QUserEvent_7eed0());
         BSScript_ByteCode_Argument_GetVarName(arg, (const char**)&local_res10);
-        crt_sprintf_s_18990(messageBuf, 0x400, "Argument variable \"%s\" was not successfully looked up", (const char*)local_res10);
+        crt_sprintf_s_18990(messageBuf, 0x400, "Argument variable \"%s\" was not successfully looked up", local_res10);
         ((void (*)(unsigned long long, void*, int, void*, unsigned long long))BSScript_FormatError_9ab10)(*(unsigned long long*)&this->stack, messageBuf, 2, serrorText, 0x400);
         ((BSScript__ErrorLogger*)*(unsigned long long*)&this->errorLogger)->RecordError(serrorText, 2);
         retVal = 0;
@@ -1957,7 +1957,7 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
         } else {
             if ((int)local_res10 == 1) {
                 // static functions have no object state to serialize
-                s64* st = (s64*)((long long* (*)(long long))BSScript_Variable_AsObjectReference)(*(long long*)&this->topFrame + 0x28);
+                s64* st = ((long long* (*)(long long))BSScript_Variable_AsObjectReference)(*(long long*)&this->topFrame + 0x28);
                 if (*st == 0) {
                     ((void (*)(unsigned long long, void*, int, void*, unsigned long long))BSScript_FormatError_9ab10)(*(unsigned long long*)&this->stack,
                                                                                                                       (void*)"Static functions cannot retrieve object state", 2, serrorText, 0x400);
@@ -1974,7 +1974,7 @@ unsigned long long BSScript__Internal__CodeTasklet::SerializeArg(unsigned* arg /
                 return 0;
             if (BSScript_Variant_IsNoneOrNullObject((unsigned long long*)self) != '\0')
                 return 0;
-            s64* mp = (s64*)((long long* (*)(long long))BSScript_Variable_AsObjectReference)(self);
+            s64* mp = ((long long* (*)(long long))BSScript_Variable_AsObjectReference)(self);
             payload = ((unsigned long long)((int)local_res10 - 2) + 3) * 0x10 + *mp;
         }
     L_append:
@@ -2017,7 +2017,7 @@ char BSScript__Internal__CodeTasklet::ResolveVariableTarget(int* operand /* src:
                 return 1;
             }
             if (index == 1) {
-                if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((void*)((Struct_1414d58f0_topFrame*)this->topFrame)->selfVariable)) {
+                if (*(long long*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)(((Struct_1414d58f0_topFrame*)this->topFrame)->selfVariable)) {
                     *resolved = 0;
                     *isStateSlot = 1;
                     return 1;
@@ -2099,16 +2099,16 @@ bool BSScript__Internal__CodeTasklet::VariantToBool(unsigned* variant /* src: GU
     unsigned typeTag = *variant;  // src: GUESS (medium) (low byte is the variant type tag)
     if (typeTag - 0xB <= 4 || (typeTag >= 0x10 && (*(unsigned long long*)variant & 1))) {
         // heap-backed payload: take a reference, then release it on last drop
-        Struct_14149bce0* refData = (Struct_14149bce0*)*BSScript_Variable_AsArrayReference(variant);  // src: GUESS (medium) (refcounted payload)
+        BSScript__Array* refData = (BSScript__Array*)*BSScript_Variable_AsArrayReference(variant);  // src: GUESS (medium) (refcounted payload)
         if (refData) {
             _InterlockedIncrement((volatile long*)refData);
         }
         result = refData != 0;
         if (refData) {
-            result = (int)refData->unk10 != 0;
+            result = (int)refData->elementCount != 0;
             if (_InterlockedExchangeAdd((volatile long*)refData, -1) == 1) {
                 BSScript_Array_dtor(refData);
-                MemoryManager::Instance().Deallocate((char*)refData, false);
+                MemoryManager::Instance().Deallocate(refData, false);
             }
         }
     } else {

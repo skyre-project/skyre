@@ -1,6 +1,8 @@
 // NiGeometryData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiGeometryData.h
 #include "types/NiBinaryStream.h"
+#include "types/NiColorA.h"
+#include "types/NiPoint2.h"
 #include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -25,21 +27,15 @@ struct Struct_140efa110_newRef {
 static_assert(sizeof(Struct_140efa110_newRef) == 0x10, "Struct_140efa110_newRef layout");
 }
 
-// Opaque_140ef33a0_buffer: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ef33a0_buffer;
-
 // Opaque_140ef9cc0_norms: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef9cc0_norms;
-
-// Opaque_140ef9cc0_uvs: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ef9cc0_uvs;
 
 // Opaque_140ef9cc0_verts: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef9cc0_verts;
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void NiStream_GetGroupFromID(char* self, unsigned int index);  // 140ee54b0
-extern "C" int NiColorA_LoadBinary_f33a0(NiStream* a1, Opaque_140ef33a0_buffer* a2, int a3);
+extern "C" int NiColorA_LoadBinary_f33a0(NiStream* a1, NiColorA* a2, int a3);
 extern "C" int NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
 namespace {
 
@@ -100,8 +96,6 @@ struct Struct_140efa980_self {
 };
 static_assert(sizeof(Struct_140efa980_self) == 0x30, "Struct_140efa980_self layout");
 }
-// Opaque_140efaae0_oldArray: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140efaae0_oldArray;
 struct MemoryManager;
 // Opaque_14041b290_glareColors: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_glareColors;
@@ -205,7 +199,7 @@ void NiGeometryData::LoadBinary(NiStream* stream) {
 
     if (hasColors) {
         unsigned int colorBytes = 16 * (unsigned int)this->vertices;
-        Opaque_140ef33a0_buffer* colors = (Opaque_140ef33a0_buffer*)MMAlloc(colorBytes, 4);
+        NiColorA* colors = (NiColorA*)MMAlloc(colorBytes, 4);
         if (colors && colorBytes) {
             memset(colors, 0, colorBytes);
         }
@@ -217,7 +211,7 @@ void NiGeometryData::LoadBinary(NiStream* stream) {
 
     if ((*(unsigned char*)&this->dataFlags & 1) != 0) {
         unsigned short count = this->vertices;
-        Opaque_140ef9cc0_uvs* uvs = (Opaque_140ef9cc0_uvs*)MMAlloc(8ULL * count, 4);
+        NiPoint2* uvs = (NiPoint2*)MMAlloc(8ULL * count, 4);
         *(void**)&this->texture = uvs;
         if (this->saveVertexData != 0) {
             r = (StreamReader*)stream->iStr;
@@ -245,7 +239,7 @@ __int64 NiGeometryData::LinkObject_140efa110(NiStream* stream) {
             _InterlockedIncrement((volatile long*)((Struct_140efa110_newRef*)newRef)->_refCount);
         *(__int64*)&this->additionalGeomData = newRef;
         if (oldRef) {
-            newRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);
+            newRef = (unsigned int)_InterlockedExchangeAdd(&oldRef->_refCount, -1);
             if ((unsigned int)newRef == 1)
                 return ((__int64 (*)(volatile long*))(*(NiAdditionalGeometryData_vtbl**)(oldRef))->DeleteThis)((volatile long*)oldRef);
         }
@@ -314,7 +308,7 @@ void NiGeometryData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
 
     uint32_t uvCount = (this->dataFlags & 1u) * this->vertices;  // src: GUESS (medium)
     if (uvCount) {
-        Opaque_140ef9cc0_uvs* uvs = (Opaque_140ef9cc0_uvs*)this->texture;  // src: GUESS (medium)
+        NiPoint2* uvs = this->texture;  // src: GUESS (medium)
         if (uvs && this->saveVertexData) {
             WriteStream((Streamer*)stream->oStr, uvs, uvCount * 8, 4);
         }
@@ -416,7 +410,7 @@ bool NiGeometryData::IsEqual(NiObject* other__p /* src: GUESS (high) */) {
         return xb == 0;
     if (!xb)
         return false;
-    return xa->IsEqual((NiObject*)xb) != 0;
+    return xa->IsEqual(xb) != 0;
 }
 
 // sub_140efa800  name: NiGeometryData::~NiGeometryData  // src: FO4_PDB (order: between 140efa520 and 140efaa20; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 335, here 370)
@@ -434,7 +428,7 @@ void** NiGeometryData::Destruct() {
     if (refObj) {
         self->additionalGeomData = 0;
         // release a refcounted object; destroy it when the count hits zero
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
             ((NiRefObject*)refObj)->DeleteThis();
     }
     block5 = self->vertex;
@@ -451,7 +445,7 @@ void** NiGeometryData::Destruct() {
     MemoryManager::Instance().Deallocate(block8, 1);
     self->texture = 0;
     refObj2 = self->additionalGeomData;
-    if (refObj2 && _InterlockedExchangeAdd((volatile long*)&refObj2->_refCount, -1) == 1)
+    if (refObj2 && _InterlockedExchangeAdd(&refObj2->_refCount, -1) == 1)
         ((NiRefObject*)refObj2)->DeleteThis();
     (*(void**)self) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -464,7 +458,7 @@ void NiGeometryData::CreateColors(bool zeroFill /* src: GUESS (medium) */) {
     if (this->texture == nullptr) {
         unsigned short count = this->vertices;  // src: GUESS (medium)
         // Lazily initialise the memory manager once before the first allocation.
-        Opaque_140ef9cc0_uvs* buffer = (Opaque_140ef9cc0_uvs*)MemoryManager::Instance().Allocate((unsigned long long)count * 8, 4u, true);  // src: GUESS (medium)
+        NiPoint2* buffer = (NiPoint2*)MemoryManager::Instance().Allocate((unsigned long long)count * 8, 4u, true);  // src: GUESS (medium)
         this->dataFlags |= 1;
         *(void**)&this->texture = buffer;
     }
@@ -480,7 +474,7 @@ void NiGeometryData::AllocateBuffer(const void* src /* src: GUESS (medium) */) {
     if (this->texture)
         return;
     unsigned short count = this->vertices;  // src: GUESS (medium)
-    Opaque_140ef9cc0_uvs* buffer = (Opaque_140ef9cc0_uvs*)MemoryManager::Instance().Allocate((unsigned long long)count * 8, 4, true);  // src: GUESS (medium)
+    NiPoint2* buffer = (NiPoint2*)MemoryManager::Instance().Allocate((unsigned long long)count * 8, 4, true);  // src: GUESS (medium)
     u64 byteSize = (unsigned long long)this->vertices * 8;  // src: GUESS (high)
     // Flag bit set regardless of allocation result.
     this->dataFlags |= 1;
@@ -514,12 +508,12 @@ __int64 NiGeometryData::Replace(short stateWord /* src: GUESS (low) */, void* sl
         MemoryManager::Instance().Deallocate(oldSlotB, 1);
         *(void**)&this->normal = slotB;
     }
-    Opaque_140ef33a0_buffer* oldSlotC = (Opaque_140ef33a0_buffer*)this->color;  // src: GUESS (medium)
+    NiColorA* oldSlotC = this->color;  // src: GUESS (medium)
     if (slotC != oldSlotC) {
         MemoryManager::Instance().Deallocate(oldSlotC, 1);
         *(void**)&this->color = slotC;
     }
-    Opaque_140ef9cc0_uvs* oldSlotD = (Opaque_140ef9cc0_uvs*)this->texture;  // src: GUESS (medium)
+    NiPoint2* oldSlotD = this->texture;  // src: GUESS (medium)
     if (slotD != oldSlotD) {
         MemoryManager::Instance().Deallocate(oldSlotD, 1);
         *(void**)&this->texture = slotD;
@@ -629,7 +623,7 @@ NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (m
     NiAdditionalGeometryData* rc = this->additionalGeomData;  // src: GUESS (medium)
     if (rc) {
         this->additionalGeomData = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&rc->_refCount, -1) == 1)
             rc->DeleteThis();
     }
     NiPoint3* vertexBuf = this->vertex;  // src: GUESS (medium)
@@ -646,7 +640,7 @@ NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (m
     this->texture = 0;
     NiAdditionalGeometryData* additionalData = this->additionalGeomData;  // src: GUESS (medium)
     if (additionalData) {
-        if (_InterlockedExchangeAdd((volatile long*)&additionalData->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&additionalData->_refCount, -1) == 1)
             additionalData->DeleteThis();
     }
     (*(void**)this) = NiRefObject_vftable;
@@ -698,7 +692,7 @@ void NiGeometryData::StoreNormalBinormalTangent(int newType /* src: GUESS (mediu
             }
             if (newType)
                 ((void* (*)(void* dst, int c, unsigned long long n))crt_memset)(&newArray[3 * (unsigned short)countReload], 0, 0x18ULL * (unsigned short)countReload);
-            Opaque_140efaae0_oldArray* oldArrayPtr = (Opaque_140efaae0_oldArray*)obj->normal;  // src: GUESS (medium)
+            NiPoint3* oldArrayPtr = obj->normal;  // src: GUESS (medium)
             MemoryManager::Instance().Deallocate(oldArrayPtr, true);
             obj->normal = (NiPoint3*)newArray;
         }
@@ -722,7 +716,7 @@ void** NiGeometryData::AllocateColors(void** outPtr /* src: GUESS (high) */, int
 // Sorts the numbers of vertices so that equal vertices end up side by side.
 void NiGeometryData::IndexQSort(uint16_t* indices, int first, int last, const void* positions, const void* normals, const void* colors, const void* textures) {
     SKD_FN(140efb9c0);
-    const void* self = (const void*)this;
+    const void* self = this;
     const auto isBefore = [=](uint16_t a, uint16_t b) { return NiGeometryData_VertexCompare(self, a, b, positions, normals, colors, textures) < 0; };
     while (first < last) {
         // the middle one of three

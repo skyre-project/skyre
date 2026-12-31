@@ -4,8 +4,6 @@
 #include "types/GASValue.h"
 #include "types/GFxSprite.h"
 #include "types/GASFnCall.h"
-// Opaque_140dc5740_v6: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dc5740_v6;
 // Opaque_140dc5740_v4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140dc5740_v4;
 // Opaque_140dc5740_v3: an object the code only passes on; src: SHAPE (class not known)
@@ -30,6 +28,6 @@ extern "C" void sub_140dc5740(GASFnCall* fnCall) {
         Opaque_140dc5740_v4* argumentSlot = (Opaque_140dc5740_v4*)(GASFnCall_Arg(fnCall, 0));
         controllerIdx = GASValue_ToUInt32(argumentSlot, (unsigned long long)fnCall->Env);
     }
-    Opaque_140dc5740_v6* modalClip = (Opaque_140dc5740_v6*)(GFxMovieRoot_GetModalClip(movieRoot, controllerIdx));
+    GFxSprite* modalClip = (GFxMovieRoot_GetModalClip(movieRoot, controllerIdx));
     GASValue_SetAsCharacter(fnCall->Result, modalClip);
 }

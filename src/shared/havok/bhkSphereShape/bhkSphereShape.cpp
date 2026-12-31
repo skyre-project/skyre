@@ -10,7 +10,7 @@
 #include "types/bhkSphereShape.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkConvexShape.h"
-#include "types/Struct_141089e70.h"
+#include "types/bhkSphereShape.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/bhkShape.h"
@@ -59,7 +59,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141828f00[];
 extern "C" int DAT_143337978;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* bhkSphereShape_ctor_89e70(Struct_141089e70* p);
+extern "C" void* bhkSphereShape_ctor_89e70(bhkSphereShape* p);
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -147,7 +147,7 @@ void* bhkSphereShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(141089a50);
     unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium) (TLS tag field at +0x768)
     TagScope tag(tagSlot);  // src: GUESS (medium) (RAII tag set and restore)
-    Struct_141089e70* allocated = (Struct_141089e70*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation before init)
+    bhkSphereShape* allocated = (bhkSphereShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (raw allocation before init)
     bhkSphereShape* obj;  // src: GUESS (medium) (result of the init helper, or null) [retyped obj -> bhkSphereShape: GUESS (confidence: medium), read off the code]
     if (allocated)
         obj = (bhkSphereShape*)bhkSphereShape_ctor_89e70(allocated);  // src: GUESS (low)
@@ -231,7 +231,7 @@ bhkSphereShape* bhkSphereShape::Construct() {
     bhkSphereShape* self = this;
     self->bhkRefObject::Construct();
     void* volatile* vp = (void* volatile*)self;  // src: GUESS (low) (volatile vptr slot alias)
-    Struct_141089e70* p = (Struct_141089e70*)self;  // src: GUESS (low) (unused alias of self)
+    bhkSphereShape* p = self;  // src: GUESS (low) (unused alias of self)
     // each step installs the next vtable in the ctor chain and bumps that class's instance counter
     *vp = bhkShape_vftable;
     self->serializable = 0;
@@ -250,7 +250,7 @@ bhkSphereShape* bhkSphereShape::Construct() {
 // bhkSphereShape-family ctor: base init, vtable chain, optional 0.0142875 scale, virtual +0x170 call.
 bhkRefObject* bhkSphereShape::Construct_140804730(float value /* src: GUESS (low) */, bool scaled /* src: GUESS (medium) */) {
     SKD_FN(140804730);
-    bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;
+    bhkRefObject* self /* src: GUESS (high) */ = this;
     float scaledValue = value;  // src: GUESS (medium)
     self->Construct();
     ((Struct_140804730_self*)self)->unk18 = 0;

@@ -1,5 +1,6 @@
 // BGSProcedureWait: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWait.h
+#include "types/ProcedureFactory.h"
 #include "types/Struct_14045c650.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -7,7 +8,6 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -163,7 +163,7 @@ unsigned int BGSProcedureWait::InitSDM() {
             crt_Init_thread_header(&BGSProcedureWait_InitSDM_guard);  // enter thread-safe static guard
             if (BGSProcedureWait_InitSDM_guard == -1) {
                 Opaque_140494620_factoryEntry* factoryEntry = (Opaque_140494620_factoryEntry*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_32;  // src: GUESS (medium)
-                Opaque_140494620_factory* factory = (Opaque_140494620_factory*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (medium)
+                Opaque_140494620_factory* factory = (Opaque_140494620_factory*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium)
                 ((unsigned long long (*)(long long, long long*, long long*, char**))BSTScatterTable_InsertOrAssign_5c9f0)(
                     (long long)factory, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, (long long*)&factoryEntry, &nameHandle);
                 g_AutoRegisterFactory_BSFixedString_IProcedure_256_32 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_31;  // register BGSProcedureWait vtable

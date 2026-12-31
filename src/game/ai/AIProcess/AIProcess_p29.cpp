@@ -20,7 +20,7 @@
 #include <windows.h>
 #include "types/VATS.h"
 #include "types/TESTopicInfo.h"
-#include "types/Struct_1406fe110.h"
+#include "types/HighProcessData.h"
 #include "types/TESShout.h"
 #include "types/TESBoundObject.h"
 #include "types/MiddleHighProcessData.h"
@@ -175,7 +175,7 @@ __forceinline void ClearTarget(AIProcess* process) {
 __forceinline void UnlockDoorsAround(Actor* actor) {
     const float kRadius = 5000.0f;
     clib::NiPoint3* const place = &actor->data.location;
-    TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, actor->parentCell, place, kRadius, place, kRadius, (void*)&AIProcessUtils_UnLockDoorsatLocation, actor);
+    TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, actor->parentCell, place, kRadius, place, kRadius, &AIProcessUtils_UnLockDoorsatLocation, actor);
 }
 
 __forceinline void ForgetObjects(AIProcess* process) {
@@ -701,15 +701,15 @@ void AIProcess::HandleDetectionActivation(Actor* obj /* src: GUESS (medium) */) 
     SKD_FN(1406f1f50);
     (void)this;
     TESForm* form = BGSDefaultObjectManager_GetDefaultObject(0x164);  // src: GUESS (medium) form 0x164 lookup result
-    if (form != 0 && VF_(char (*)(void*, void*), (void*)obj, 0x7c8)(obj, form) != 0)
+    if (form != 0 && VF_(char (*)(void*, void*), obj, 0x7c8)(obj, form) != 0)
         return;
     int flag = 1;  // src: GUESS (low) out-parameter passed as &1
     // RequestHighestDetectionLevelAgainstActor; positive result means activate
-    int detectionLevel = ProcessLists_pInstance->RequestHighestDetectionLevelAgainstActor((TESObjectREFR*)g_pPlayer, &flag);  // src: GUESS (medium)
+    int detectionLevel = ProcessLists_pInstance->RequestHighestDetectionLevelAgainstActor(g_pPlayer, &flag);  // src: GUESS (medium)
     if (0 < detectionLevel) {
         Actor_AttackAlarm_82e70(obj, obj, 0);
         Actor_SetAngryAtPlayer(obj, true);
-        VF_(void (*)(void*), (void*)obj, 0x6f0)(obj);
+        VF_(void (*)(void*), obj, 0x6f0)(obj);
     }
 }
 
@@ -849,15 +849,15 @@ void AIProcess::FadeAndDisable(Actor* actor, void* p3__p, void* p4__p) {
     Struct_1406fe110_self* self = (Struct_1406fe110_self*)this;
     Opaque_1406fe110_p3* moveArgA = (Opaque_1406fe110_p3*)p3__p;
     Opaque_1406fe110_p4* moveArgB = (Opaque_1406fe110_p4*)p4__p;
-    Struct_1406fe110* p = (Struct_1406fe110*)self->stateBlock;
+    HighProcessData* p = self->stateBlock;
     if (p) {
-        p->unk130 = 5;
+        p->fadeState = 5;
         _ReadWriteBarrier();
         self->stateBlock->fadeTrigger = 0;
         _ReadWriteBarrier();
-        Struct_1406fe110* stateBlock = (Struct_1406fe110*)self->stateBlock;
-        if (stateBlock->unk134 <= 0.0f) {
-            stateBlock->unk134 = 1.0f;
+        HighProcessData* stateBlock = self->stateBlock;
+        if (stateBlock->fadeAlpha <= 0.0f) {
+            stateBlock->fadeAlpha = 1.0f;
         }
         actor->StopMoving(kFloat_1_copy10, (Opaque_1406a6050_arg3*)moveArgA, (Opaque_1406a6050_arg4*)moveArgB);
     }
@@ -969,7 +969,7 @@ void* AIProcess::GetAttackData() {
 // locals: src: GUESS (confidence: low) (named from their use)
 uint32_t AIProcess::GetPlayerActionReactionType() {
     SKD_FN(140700e70);
-    const void* procSelf = (const void*)this;
+    const void* procSelf = this;
     const Struct_140700e70_p* p = (Struct_140700e70_p*)*(const char**)&((AIProcess*)procSelf)->high;
     if (p)
         return *(const uint32_t*)&p->playerActionReaction;
@@ -1036,7 +1036,7 @@ char* AIProcess::QPathingDesiredOrientation() {
     HighProcessData* block = this->high;  // src: GUESS (medium)
     if (block)
         return (char*)&block->pathingDesiredOrientation;
-    return (char*)NiPoint3_ZERO;
+    return NiPoint3_ZERO;
 }
 
 // sub_140703030  name: AIProcess::QPathingDesiredMovementSpeed  // src: FO4_PDB (AIProcess::QPathingDesiredMovementSpeed, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
@@ -1055,7 +1055,7 @@ void AIProcess::ClearCurrentIdleAnimationData() {
     if (this->high != nullptr) {
         this->middleHigh->idleChangeClearTime = 0;
         this->middleHigh->isIdleClearTimerRunning = 0;
-        SpinG33 lk((char*)&this->middleHigh->lock.owningThread);
+        SpinG33 lk(&this->middleHigh->lock.owningThread);
         ReturnObjectArrayToPool(*(char**)&this->middleHigh->subGraphHandles.data + 0x68, true);
     }
 }
@@ -1081,7 +1081,7 @@ void AIProcess::StoreBonePointers(void* sourceObj__p, NiAVObject* keyObj /* src:
         }
         holder->middleHigh->weaponNode = (NiAVObject*)result;
     LABEL_7:
-        RemoveScabbard_237f0((long long*)holder->middleHigh->weaponNode);
+        RemoveScabbard_237f0(holder->middleHigh->weaponNode);
     }
 }
 
@@ -1201,7 +1201,7 @@ void AIProcess::InvalidateCommandedActorEffect(ReanimateEffect* target /* src: G
 // sub_1407270f0: returns float at [*(this+8) + 0x2cc], or 0.0f if null.
 float AIProcess::GetScriptRefractionPower() {
     SKD_FN(1407270f0);
-    const void* self = (const void*)this;
+    const void* self = this;
     const Struct_1407270f0_p* p = (Struct_1407270f0_p*)*reinterpret_cast<const char* const*>(static_cast<const char*>(self) + 0x8);
     if (p)
         return *(const float*)&p->scriptRefractPower;

@@ -62,7 +62,6 @@ struct PeakValueModifierEffect_vtbl {
 };
 static_assert(sizeof(PeakValueModifierEffect_vtbl) == 0x108, "PeakValueModifierEffect vtable");
 
-struct Struct_1405baa30;  // classhdr: method type
 struct PeakValueModifierEffect : public ValueModifierEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~PeakValueModifierEffect();          // slot 000
@@ -86,7 +85,7 @@ struct PeakValueModifierEffect : public ValueModifierEffect {
     SKD_METHOD PeakValueModifierEffect* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_1405da550
     SKD_METHOD bool IsPeakValueMatch(PeakValueModifierEffect* apEffect /* name src: FO4_PDB */); // sub_1405da3a0
     SKD_METHOD void FindAndLinkPeakEffect();            // sub_1405da420
-    static SKD_METHOD PeakValueModifierEffect* Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Struct_1405baa30* apEffect /* name src: FO4_PDB */); // sub_1405d9f60
+    static SKD_METHOD PeakValueModifierEffect* Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */); // sub_1405d9f60
 };
 
 static_assert(sizeof(PeakValueModifierEffect) == 0xA0, "PeakValueModifierEffect layout");

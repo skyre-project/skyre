@@ -1,6 +1,6 @@
 // name: png_write_info_before_PLTE  // src: FO4_PDB (png_write_info_before_PLTE, obj ?, callerprop sim 0.78)
 // sub_14119a850: libpng png_write_info_before_PLTE
-#include "types/Struct_141199f70.h"
+#include "types/png_info.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -47,7 +47,7 @@ struct PngUnknownChunk {
 };
 }  // namespace
 
-extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f70* info_ptr) {
+extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, png_info* info_ptr) {
     if (!png_ptr || !info_ptr)
         return;
 
@@ -63,51 +63,51 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f7
 
     png_write_IHDR(
         (char*)png_ptr,
-        info_ptr->unk00,
-        info_ptr->unk04,
-        info_ptr->unk1C,
-        info_ptr->colorType,
-        info_ptr->unk1E,
-        info_ptr->unk1F,
-        info_ptr->unk20);
+        info_ptr->width,
+        info_ptr->height,
+        info_ptr->bit_depth,
+        info_ptr->color_type,
+        info_ptr->compression_type,
+        info_ptr->filter_type,
+        info_ptr->interlace_type);
 
-    if ((*(uint8_t*)&info_ptr->validChunks & 1) != 0) {
-        WritePNGGammaChunk_ae690((char*)png_ptr, info_ptr->unk2C);
+    if ((*(uint8_t*)&info_ptr->valid & 1) != 0) {
+        WritePNGGammaChunk_ae690((char*)png_ptr, info_ptr->gamma);
     }
 
-    if ((info_ptr->validChunks & 0x800) != 0) {
-        png_write_sRGB((char*)png_ptr, info_ptr->unk30);
+    if ((info_ptr->valid & 0x800) != 0) {
+        png_write_sRGB((char*)png_ptr, info_ptr->srgb_intent);
     }
 
-    if ((info_ptr->validChunks & 0x1000) != 0) {
+    if ((info_ptr->valid & 0x1000) != 0) {
         png_write_iCCP(
             png_ptr,
-            (const char*)info_ptr->unkF0,
+            (const char*)info_ptr->iccp_name,
             0,
-            (const unsigned char*)info_ptr->unkF8,
-            info_ptr->unk100);
+            (const unsigned char*)info_ptr->iccp_profile,
+            info_ptr->iccp_proflen);
     }
 
-    if ((*(uint8_t*)&info_ptr->validChunks & 2) != 0) {
-        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->significantBits, info_ptr->colorType);
+    if ((*(uint8_t*)&info_ptr->valid & 2) != 0) {
+        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->significantBits, info_ptr->color_type);
     }
 
-    if ((*(uint8_t*)&info_ptr->validChunks & 4) != 0) {
+    if ((*(uint8_t*)&info_ptr->valid & 4) != 0) {
         png_write_cHRM(
             (char*)png_ptr,
-            info_ptr->unk98,
-            info_ptr->unk9C,
-            info_ptr->unkA0,
-            info_ptr->unkA4,
-            info_ptr->unkA8,
-            info_ptr->unkAC,
-            info_ptr->unkB0,
-            info_ptr->unkB4);
+            info_ptr->x_white,
+            info_ptr->y_white,
+            info_ptr->x_red,
+            info_ptr->y_red,
+            info_ptr->x_green,
+            info_ptr->y_green,
+            info_ptr->x_blue,
+            info_ptr->y_blue);
     }
 
-    if (info_ptr->unknownChunkCount != 0) {
-        PngUnknownChunk* up = (PngUnknownChunk*)info_ptr->unknownChunks;
-        for (; up < (PngUnknownChunk*)info_ptr->unknownChunks + info_ptr->unknownChunkCount; ++up) {
+    if (info_ptr->unknown_chunks_num != 0) {
+        PngUnknownChunk* up = (PngUnknownChunk*)info_ptr->unknown_chunks;
+        for (; up < (PngUnknownChunk*)info_ptr->unknown_chunks + info_ptr->unknown_chunks_num; ++up) {
             int keep = png_handle_as_unknown((char*)png_ptr, up->name);
             if (keep != 1 &&
                 up->location &&

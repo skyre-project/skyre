@@ -213,8 +213,6 @@ __forceinline bool var_is_array(const unsigned* v) {
 }
 }
 // sub_140340550 -- tiny EH-framed wrapper (atexit-dtor style): calls sub_141491a00 (args pass-through, none in Ghidra view)
-// Opaque_140340550_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140340550_arg;
 extern "C" void __cdecl _Init_thread_header(int* guard);
 extern "C" void __cdecl _Init_thread_footer(int* guard);
 extern "C" void __cdecl _Init_thread_abort(int* guard);
@@ -680,7 +678,7 @@ void BSScript__Variable::CastToString(char* buf /* src: GUESS (high) */, unsigne
                     refHeld = rawName;
                     _InterlockedIncrement((volatile long*)rawName);
                 }
-                crt_sprintf_s_18990(buf, bufSizeU64, "[%s <%s>]", (const char*)refHeld->name.data, objName);
+                crt_sprintf_s_18990(buf, bufSizeU64, "[%s <%s>]", refHeld->name.data, objName);
                 if (_InterlockedExchangeAdd((volatile long*)refHeld, -1) == 1) {
                     refHeld->Destruct_141491e00();
                     ((void (*)(void* p, unsigned long long size))operator_delete_sized)(refHeld, 0x38);
@@ -754,7 +752,7 @@ copy:
 // sub_140340550 -- tiny EH-framed wrapper (atexit-dtor style): calls sub_141491a00 (args pass-through, none in Ghidra view)
 void BSScript__Variable::Destruct_140340550() {
     SKD_FN(140340550);
-    Opaque_140340550_arg* arg /* src: GUESS (low) */ = (Opaque_140340550_arg*)this;
+    BSScript__Variable* arg /* src: GUESS (low) */ = this;
     try {
         BSScript_Variable_Cleanup(arg);
     } catch (...) { throw; }

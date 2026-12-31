@@ -1,6 +1,6 @@
 // name: BSResource::EntryDB::AddEntry  // src: GUESS (confidence: low) (spin-locked find-or-insert into embedded table at +0x110 with count and grow-at-half-load logic)
 // sub_14042eed0: lock-guarded table insert into a 192-byte scratch-initialised table (spin-lock at +0x1c).
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -60,7 +60,7 @@ void Acquire_14042eed0(Struct_14042eed0_table* table) {
 }
 
 // body: MUDCRAB (bssystem/EntryDB_42eed0.cpp)
-extern "C" __int64 sub_14042eed0(Struct_14042eed0_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) throw(...) {
+extern "C" __int64 sub_14042eed0(Struct_14042eed0_owner* owner /* src: GUESS (low) */, BSResource__ID* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) throw(...) {
     Scratch_14042eed0 s;  // src: GUESS (medium) RAII scratch buffer, destroyed on return
     BSResource_Table_FindOrCreateRecord(s.buf, key, value);
     Struct_14042eed0_table* table = (Struct_14042eed0_table*)&owner->entryTable;  // src: GUESS (medium) embedded table at +0x110

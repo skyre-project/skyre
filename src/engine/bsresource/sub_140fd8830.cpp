@@ -1,6 +1,6 @@
 // name: BSResource::ResolveEntryAndBindBuffer  // src: GUESS (confidence: low) (resolves node via cache GetOrCreate, swaps shared-ptr at node+0x28, dispatches on status)
 // sub_140fd8830: resolve node via sub_140fd4430, swap shared-ptr slot at node+0x28, dispatch on sub_140fd5730 status.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_140fd6a60.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -31,7 +31,7 @@ extern "C" void BSTSmartPointer_Assign_d8aa0(void* node, void* rhs);  // 140fd8a
 extern "C" void sub_140fd80b0(void* self, void* node);
 extern "C" void BSResource_EntryDB_HandleLoads(void* self);  // 140fd8120
 
-extern "C" unsigned sub_140fd8830(Struct_140fd8830_self* self /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, volatile signed __int32** newRef /* src: GUESS (medium) */, Struct_140fd8830_slot* slot /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140fd8830(Struct_140fd8830_self* self /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (low) */, volatile signed __int32** newRef /* src: GUESS (medium) */, Struct_140fd8830_slot* slot /* src: GUESS (medium) */) {
     Struct_140fd6a60* resolved = (Struct_140fd6a60*)BSResource_ConcurrentCache_GetOrCreate(&self->cacheTable, key);  // src: GUESS (medium)
     NiRefObject* prevNode = (NiRefObject*)(slot->entry);  // src: GUESS (medium)
     Struct_140fd6a60* node = resolved;  // src: GUESS (medium)

@@ -3,7 +3,7 @@
 #include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140ddd240.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140de4e40_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,22 +28,22 @@ extern "C" void sub_140de4e40(Struct_140ddd240* self, GRefCountCollector_323* pr
         unsigned long long n = unk140->count;
         for (unsigned long long i = 0; i < n; ++i) {
             char* obj = self->unk140;
-            Struct_140d87100* object = (Struct_140d87100*)((char**)*(char**)obj)[i];
+            GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)((char**)*(char**)obj)[i];
             if (object) {
-                --object->refCount;
-                if (object->refCount & 0x3ffffff) {
+                --object->RefCount;
+                if (object->RefCount & 0x3ffffff) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(prcc, (char*)object);
-                    unsigned e = object->refCount | 0x4000000u;
-                    object->refCount = e;
+                    unsigned e = object->RefCount | 0x4000000u;
+                    object->RefCount = e;
                     if (((e >> 0x1b) & 1) == 0) {
-                        *(void**)&object->prev = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        *(void**)&object->next = (char*)prcc->pLastPtr->pNext;
+                        *(void**)&object->RootIndex = ((GRefCountBaseGC_323*)(prcc->pLastPtr->pNext))->pPrev;
+                        *(void**)&object->pRCC = prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)object;
                         *(char**)&prcc->pLastPtr->pNext = (char*)object;
-                        prcc->pLastPtr = (GRefCountBaseGC_323*)object;
-                        object->refCount |= 0x8000000u;
+                        prcc->pLastPtr = object;
+                        object->RefCount |= 0x8000000u;
                     }
                 }
             }

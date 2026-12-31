@@ -1,7 +1,7 @@
 // name: png_set_unknown_chunks  // src: LE_MAP (_png_set_unknown_chunks, matched by unique string "Out of memory while processing unknown chunk.")
 // sub_1411a3b60 -- libpng png_set_unknown_chunks(png, info, chunks, num): grow and deep-copy the list
 #include <string.h>
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 
 namespace {
 // Struct_1411a3b60_in: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1411a3b60_d) == 0x20, "Struct_1411a3b60_d layout");
 extern "C" void png_warning_a16f0(void*, const char*);  // 1411a16f0
 extern "C" void* png_malloc_warn(void*, unsigned);  // 1411a6fd0
 extern "C" void png_free(void*, void*);  // 1411a6ee0
-extern "C" void sub_1411a3b60(PngReadContext* png, Struct_1411a3b60_info* info, Struct_1411a3b60_in* in, int num) {
+extern "C" void sub_1411a3b60(png_struct* png, Struct_1411a3b60_info* info, Struct_1411a3b60_in* in, int num) {
     if (png != 0 && info != 0 && num != 0) {
         void* dst = png_malloc_warn(png, (*(int*)&info->unknownCount + num) * 0x20);
         if (dst == 0) {
@@ -59,7 +59,7 @@ extern "C" void sub_1411a3b60(PngReadContext* png, Struct_1411a3b60_info* info, 
                     } else {
                         memcpy(buf, (void*)p[-1], *p);
                         d->size = *p;
-                        d->location = png->pngMode;
+                        d->location = png->mode;
                     }
                     i = i + 1;
                     p = p + 4;

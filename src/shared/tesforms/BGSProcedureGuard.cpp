@@ -1,5 +1,6 @@
 // BGSProcedureGuard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureGuard.h
+#include "types/ProcedureFactory.h"
 #include "ref_handle.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140473420.h"
@@ -13,7 +14,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -159,11 +159,11 @@ struct Struct_140473540_tlsSlot {
 };
 static_assert(sizeof(Struct_140473540_tlsSlot) == 0x2A10, "Struct_140473540_tlsSlot layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -377,7 +377,7 @@ void BGSProcedureGuard::InitSDM() {
         if (BGSProcedureGuard_InitSDM_guard == -1) {
             // Register the factory entry and its atexit cleanup once
             Opaque_140473540_factoryKey* factoryKey = (Opaque_140473540_factoryKey*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_14;  // src: GUESS (low) factory table key slot
-            Opaque_140473540_factoryObj* factoryObj = (Opaque_140473540_factoryObj*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low) factory instance
+            Opaque_140473540_factoryObj* factoryObj = (Opaque_140473540_factoryObj*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low) factory instance
             ((unsigned long long (*)(long long, long long*, long long*, char**))BSTScatterTable_InsertOrAssign_5c9f0)(
                 (long long)factoryObj, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, (long long*)&factoryKey, &key);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_14 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_14;

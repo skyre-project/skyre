@@ -293,8 +293,6 @@ static_assert(sizeof(Struct_1401f0780_listNode) == 0x10, "Struct_1401f0780_listN
 }
 // Opaque_1401f0780_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f0780_key;
-// Opaque_1401f0780_listNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401f0780_listNode;
 namespace {
 // Struct_1401f0780_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f0780_cursor {
@@ -311,7 +309,7 @@ void** TESReactionForm::Destruct() {
     *((void**)this) = TESReactionForm_vftable;
     this->ClearReactionList();
     // scoped member init at offset +8; the destructor is empty
-    { Comp c(((char*)&this->reactions)); }  // src: GUESS (low)
+    { Comp c((&this->reactions)); }  // src: GUESS (low)
     *((void**)this) = BaseFormComponent_vftable;
     return (void**)BaseFormComponent_vftable;
 }
@@ -395,7 +393,7 @@ uint32_t TESReactionForm::GetFactionCombatRelation(TESFaction* key /* src: GUESS
             ListItem* item = node->item;  // src: GUESS (medium)
             if (!item)
                 break;
-            if (item->key == (void*)key)
+            if (item->key == key)
                 return item->value;
             node = node->next;
         }
@@ -604,7 +602,7 @@ uint32_t TESReactionForm::GetReaction(void* key__p) {
     Struct_1401f00f0_self* self = (Struct_1401f00f0_self*)this;
     Opaque_1401f00f0_key* key = (Opaque_1401f00f0_key*)key__p;
     if (key) {
-        Node_1401f00f0* node = reinterpret_cast<Node_1401f00f0*>((char*)&self->reactions);
+        Node_1401f00f0* node = reinterpret_cast<Node_1401f00f0*>(&self->reactions);
         if (node) {
             do {
                 Entry* entry = node->item;
@@ -623,7 +621,7 @@ uint32_t TESReactionForm::GetReaction(void* key__p) {
 // sub_1401f0780: unlink node matching key from intrusive list at a1+8; free it via sub_1415a743c. Tag 0x65 scope.
 void* TESReactionForm::RemoveReactionItem(void* key__p) {
     SKD_FN(1401f0780);
-    Opaque_1401f0780_listNode* listNode /* src: GUESS (medium) */ = (Opaque_1401f0780_listNode*)this;
+    TESReactionForm* listNode /* src: GUESS (medium) */ = this;
     Opaque_1401f0780_key* key /* src: GUESS (medium) */ = (Opaque_1401f0780_key*)key__p;
     AutoMemContext guard(MC_GAME_FORMS);
     Struct_1401f0780_cursor* cursor = (Struct_1401f0780_cursor*)((Struct_1401f0780_listNode*)listNode)->reactions;  // src: GUESS (medium)

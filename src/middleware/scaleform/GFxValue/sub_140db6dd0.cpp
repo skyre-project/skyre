@@ -3,7 +3,7 @@
 // Computes atan2 of two projected components of a1, stores the angle in the state object and sets its tag to 3.
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140db6dd0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

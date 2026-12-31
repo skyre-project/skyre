@@ -2,7 +2,7 @@
 // Layout: types/BSFaceGenDB__TRI.h
 #include "types/BSFaceGenDB__TRI.h"
 #include "types/Struct_140429670.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_14042d8f0.h"
 #include "types/Struct_140427d10.h"
 #include "types/Struct_140428120.h"
@@ -45,7 +45,7 @@ char BSFaceGenDB__TRI::ExistsIn(char* Source /* src: GUESS (high) */) {
     const char* meshPath = BSResource_PrepareName(Destination, 0x104, Source, DAT_1417f75e0);  // src: GUESS (medium)
     Struct_140429670* resourceHandle = (Struct_140429670*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (low)
     resolvedSlot = (long long)meshPath;
-    Struct_140ec9c20* resolved = (Struct_140ec9c20*)BSResource_ID_ctor(resolveOut, meshPath);  // src: GUESS (low)
+    BSResource__ID* resolved = (BSResource__ID*)BSResource_ID_ctor(resolveOut, meshPath);  // src: GUESS (low)
     return BSResource_IEntryDB_ExistsIn(resourceHandle, resolved);
 }
 

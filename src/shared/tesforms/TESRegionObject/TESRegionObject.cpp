@@ -1,8 +1,9 @@
 // TESRegionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionObject.h
 #include "types/TESRegionDataManager.h"
+#include "types/TESRegion.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_140258710.h"
+#include "types/TESRegionObjectList.h"
 #include <windows.h>
 #include "types/TESRegionObject.h"
 #include "types/TESFile.h"
@@ -69,9 +70,6 @@ struct Struct_140257960_src {
 static_assert(sizeof(Struct_140257960_src) == 0x34, "Struct_140257960_src layout");
 }
 
-// Opaque_140257960_fileObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140257960_fileObj;
-
 // Opaque_140257960_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140257960_mem;
 
@@ -90,7 +88,7 @@ extern "C" int DAT_1431a5414;
 extern "C" int DAT_1431a5418;
 extern "C" int DAT_1431a541c;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" Struct_140258710* TESRegionObjectList_ctor(Struct_140258710* self, bool ownsFlag);
+extern "C" TESRegionObjectList* TESRegionObjectList_ctor(TESRegionObjectList* self, bool ownsFlag);
 extern "C" void TESRegionObject_ConstrainData(void* p);  // 140258070
 extern "C" void* RTDynamicCast_a97da(void* obj, long offset, void* srcType, void* dstType, int isRef);  // 1415a97da
 namespace {
@@ -344,7 +342,7 @@ TESRegionObject* TESRegionObject::Construct_140257590(TESRegionObject* parent /*
         float weight = 0.0f;  // src: GUESS (medium)
         if (form) {
             weight = 0.0f;
-            if (RTDynamicCast_a97da(form, 0, (void*)TESForm_TypeDescriptor, (void*)TESBoundObject_TypeDescriptor, 0)) {
+            if (RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0)) {
                 if (*(float*)&g_TESRegionObject_float == 0.0f && *(float*)&g_TESRegionObject_float_2 == 0.0f) {
                     weight = *(float*)&g_TESRegionObject_float_3;
                 } else {
@@ -358,16 +356,16 @@ TESRegionObject* TESRegionObject::Construct_140257590(TESRegionObject* parent /*
     } else {
         this->data.generateNearRadius = weightRaw;
     }
-    Struct_140258710* block = (Struct_140258710*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    Struct_140258710* node;  // src: GUESS (medium)
+    TESRegionObjectList* block = (TESRegionObjectList*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
+    TESRegionObjectList* node;  // src: GUESS (medium)
     if (block) {
         node = TESRegionObjectList_ctor(block, true);
     } else {
         node = 0;
     }
-    this->children = (TESRegionObjectList*)node;
+    this->children = node;
     this->parent = parent;
-    Struct_140257590_link* link = (Struct_140257590_link*)&node->childListHead;  // src: GUESS (medium)
+    Struct_140257590_link* link = (Struct_140257590_link*)&node->item;  // src: GUESS (medium)
     if (!node)
         link = 0;
     if (parent) {
@@ -450,17 +448,17 @@ TESRegionObject* TESRegionObject::Construct_140257730(char* parent /* src: GUESS
 L16:
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140258710* mem = (Struct_140258710*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x20, 0, 0);  // src: GUESS (medium)
-    Struct_140258710* list;  // src: GUESS (medium)
+    TESRegionObjectList* mem = (TESRegionObjectList*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, 0x20, 0, 0);  // src: GUESS (medium)
+    TESRegionObjectList* list;  // src: GUESS (medium)
     hdrBuf = (long long)mem;
     if (mem) {
         list = TESRegionObjectList_ctor(mem, true);
     } else {
         list = 0;
     }
-    this->children = (TESRegionObjectList*)list;
+    this->children = list;
     this->parent = (TESRegionObject*)parent;
-    Struct_140257590_link* cur = (Struct_140257590_link*)(list ? (char*)&list->childListHead : 0);  // src: GUESS (medium)
+    Struct_140257590_link* cur = (Struct_140257590_link*)(list ? (char*)&list->item : 0);  // src: GUESS (medium)
     if (parent) {
         unsigned char parentMax = ((Struct_140257730_parent*)parent)->minSlopeDegrees;  // src: GUESS (low)
         if (this->data.minSlopeDegrees < parentMax)
@@ -482,9 +480,9 @@ L16:
 TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src: GUESS (medium) */, char* src /* src: GUESS (high) */) {
     SKD_FN(140257960);
     unsigned formID;  // src: GUESS (medium)
-    Struct_140258710* childList;  // src: GUESS (medium)
+    TESRegionObjectList* childList;  // src: GUESS (medium)
     TESRegionDataManager* mgr;  // src: GUESS (low)
-    Opaque_140257960_fileObj* fileObj;  // src: GUESS (low)
+    TESRegion* fileObj;  // src: GUESS (low)
     TESFile* ctxObj;  // src: GUESS (low)
     Opaque_140257960_mem* mem;  // src: GUESS (medium)
     Struct_140257590_link* walk;  // src: GUESS (medium)
@@ -494,9 +492,9 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
     if (g_pTESDataHandler && (mgr = g_pTESDataHandler->regionDataManager) != 0 &&
         mgr->GetLastLoadedRegion()) {
         TESRegionDataManager* o = g_pTESDataHandler->regionDataManager;  // src: GUESS (low)
-        fileObj = (Opaque_140257960_fileObj*)o->GetLastLoadedRegion();
+        fileObj = o->GetLastLoadedRegion();
         unsigned hdrFormID = *(unsigned*)src;  // src: GUESS (medium)
-        ctxObj = TESForm_GetFile((TESForm*)fileObj, -1);
+        ctxObj = TESForm_GetFile(fileObj, -1);
         ((TESForm*)&hdrFormID)->AddCompileIndex(ctxObj);
         formID = hdrFormID;
     } else {
@@ -523,13 +521,13 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
 
     mem = (Opaque_140257960_mem*)MemoryManager::Instance().Allocate(0x20ull, 0u, false);
     if (mem) {
-        childList = TESRegionObjectList_ctor((Struct_140258710*)mem, true);
+        childList = TESRegionObjectList_ctor((TESRegionObjectList*)mem, true);
     } else {
         childList = 0;
     }
-    this->children = (TESRegionObjectList*)childList;
+    this->children = childList;
     this->parent = (TESRegionObject*)parentRegion;
-    walk = (Struct_140257590_link*)(childList ? (char*)&childList->childListHead : 0);
+    walk = (Struct_140257590_link*)(childList ? (char*)&childList->item : 0);
 
     // Inherit the parent's flag bounds when a parent region is given.
     if (parentRegion) {

@@ -45,7 +45,7 @@
 #include <windows.h>
 #include "types/InventoryEntryData.h"
 #include "types/MuzzleFlashEntry.h"
-#include "types/Struct_1406fe110.h"
+#include "types/HighProcessData.h"
 #include <math.h>
 #include "types/BSHandleRefObject.h"
 #include "types/SpellItem.h"
@@ -56,7 +56,7 @@
 #include "types/hkpWorld.h"
 #include "types/bhkWorld.h"
 #include "types/ahkpWorld.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 
 namespace {
 // Struct_1406f31a0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -3078,16 +3078,16 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
     || fabsf(cache->cachedPathingLocationLocationZ - refr->data.location.z) > 8.0f
     || (char*)cache->cachedPathingLocationNavMesh == 0
     || ((Struct_140703070_unk1B0*)cache->cachedPathingLocationNavMesh)->infoMap != (void*)cache->cachedPathingLocationNavmesh) {
-    Struct_1411b6ab0* src;  // src: GUESS (low) selected source Rec_140703070
+    BSPathingLocation* src;  // src: GUESS (low) selected source Rec_140703070
     if (BSPathingLocation_HasNavMeshData(&cache->cachedPathingLocation)) {
       Rec_140703070* tmpRec = (Rec_140703070*)BSPathingLocation_ctor_b6950(recTmpA, &refr->data.location.x,  // src: GUESS (low)
                                         &this->high->cachedPathingLocation, 0);  // src: GUESS (confidence: medium) (read off the code: member none)
       ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->cachedPathingLocation, tmpRec);  // src: GUESS (low)
-      src = (Struct_1411b6ab0*)recTmpA;
+      src = (BSPathingLocation*)recTmpA;
     } else {
       void* fromForm = Pathing_MakePathingLocation(Pathing_pInstance, recTmpB, refr);  // src: GUESS (low) form-sourced Rec_140703070
       ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->cachedPathingLocation, fromForm);
-      src = (Struct_1411b6ab0*)recTmpB;
+      src = (BSPathingLocation*)recTmpB;
     }
     BSPathingLocation_dtor_b6ab0(src);
     float height = refr->GetRelevantWaterHeight();  // src: GUESS (low) ground height at refr

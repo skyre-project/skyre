@@ -2,9 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140da1a10: validate 'Matrix' type, resolve sub-object at a1->+0x10 - 0x20, copy its matrix/float header and forward.
 #include "types/GASFnCall.h"
+#include "types/GASObjectInterface.h"
 #include "types/GASMatrixObject.h"
-// Opaque_140da1a10_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140da1a10_result;
 
 namespace {
 // Struct_140da1a10_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -39,7 +38,7 @@ extern "C" long long sub_140da1a10(GASFnCall* fnCall) {
         GASFnCall_ThisPtrError((char*)fnCall, "Matrix", 0, 0);
         return 0;
     }
-    Opaque_140da1a10_result* result = (Opaque_140da1a10_result*)fnCall->ThisPtr;
+    GASObjectInterface* result = fnCall->ThisPtr;
     GASMatrixObject* matrixObject = (GASMatrixObject*)((char*)result - 0x20);
     if (!result)
         matrixObject = 0;

@@ -3,7 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/DebugTextData.h"
-#include "types/Struct_141179e80.h"
+#include "types/DebugTextData.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/NiRefObject.h"
@@ -36,7 +36,7 @@ struct TagScope {
 
 // sub_141179e80  name: DebugTextData::DebugTextData  // src: LE_MAP (??0DebugTextData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Initializes a 0x48-byte record: clears fields, releases the ref at +0x10, resets the string at +0x18 via sub_14010d710, returns self.
-Struct_141179e80* DebugTextData::Construct_141179e80() {
+DebugTextData* DebugTextData::Construct_141179e80() {
     SKD_FN(141179e80);
     DebugTextData* self /* src: GUESS (high) */ = this;
     self->node = 0;
@@ -50,11 +50,11 @@ Struct_141179e80* DebugTextData::Construct_141179e80() {
     NiRefObject* refObj = (NiRefObject*)self->node;  // src: GUESS (low)
     if (refObj) {
         self->node = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
     }
     BSString_Set_0d710(&self->text, nullptr, 0u);
     self->die = 0xBF800000u;
     self->drawText = 0;
-    return (Struct_141179e80*)self;
+    return self;
 }

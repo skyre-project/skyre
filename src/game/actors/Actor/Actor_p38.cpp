@@ -72,8 +72,6 @@ static_assert(sizeof(Struct_140671ed0_unk00) == 0x90, "Struct_140671ed0_unk00 la
 }
 // Opaque_140671ed0_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140671ed0_child;
-// Opaque_140671ed0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140671ed0_ctx;
 namespace {
 // Struct_140671ed0_nodeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140671ed0_nodeData {
@@ -94,7 +92,7 @@ struct Struct_140671ed0_obj {
 };
 static_assert(sizeof(Struct_140671ed0_obj) == 0x130, "Struct_140671ed0_obj layout");
 }
-extern "C" unsigned long long Actor_FadeSkins(Opaque_140671ed0_ctx* ctx, void* node, float delta);
+extern "C" unsigned long long Actor_FadeSkins(Actor* ctx, void* node, float delta);
 extern "C" void TESDataHandler_FindCrimeWitness(long long self, unsigned char idx, long long* cur);  // 1406b83b0
 extern "C" long long DAT_14219ded8;
 struct NiNode;
@@ -888,7 +886,7 @@ float Actor::GetRefPairScaleFactor(Actor* refB /* src: GUESS (low) */, bool useS
 // Recursive walker: visits a2's children (array at +0x118, count at +0x122) and applies float f via vfunc +0x188.
 unsigned long long Actor::FadeSkins(void* node /* src: GUESS (medium) */, float delta /* src: GUESS (medium) */) {
     SKD_FN(140671ed0);
-    Opaque_140671ed0_ctx* ctx /* src: GUESS (low) */ = (Opaque_140671ed0_ctx*)this;
+    Actor* ctx /* src: GUESS (low) */ = this;
     Struct_140671ed0_obj* obj = (Struct_140671ed0_obj*)((NiAVObject*)node)->AsGeometry();  // src: GUESS (low)
     if (obj) {
         if (!(*(long long (**)(void*))(obj->vtbl)->unk88)(obj)) {

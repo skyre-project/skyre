@@ -2,7 +2,7 @@
 // sub_140dd5a40: if obj->+0x30 is set, resolve a handle via sub_140d0c7f0/0ead0, release it through sub_140dd2c90, and free the object when its refcount hits zero.
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140dd5a40_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)

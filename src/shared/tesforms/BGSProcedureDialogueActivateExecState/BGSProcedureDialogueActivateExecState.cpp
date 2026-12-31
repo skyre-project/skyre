@@ -1,6 +1,8 @@
 // BGSProcedureDialogueActivateExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogueActivateExecState.h
 #include "mem_context.h"
+#include "types/BSPathingLocation.h"
+#include "types/NiPoint3.h"
 #include "types/IBSTCreator.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -210,8 +212,6 @@ struct Struct_140463800_req {
 };
 static_assert(sizeof(Struct_140463800_req) == 0x10, "Struct_140463800_req layout");
 }
-// Opaque_140463800_argC: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140463800_argC;
 // Opaque_140463800_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140463800_mgr;
 namespace {
@@ -278,7 +278,7 @@ struct HandleRef {
     __forceinline ~HandleRef() {
         if (p) {
             char* base = (char*)&((Struct_ReqRef_p*)p)->unk20[0];
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)base)->DeleteThis();
             }
         }
@@ -443,7 +443,7 @@ int BGSProcedureDialogueActivateExecState::ExecuteState(char*** handleSlot /* sr
             handleState = BGSProcessContext_SetNodeSucceeded(handleSlot);  // src: GUESS (low)
             if (target) {
                 // Drop the reference taken on target; the low 10 bits of the count gate release.
-                long oldCount = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium)
+                long oldCount = _InterlockedExchangeAdd(&target->_refCount, -1);  // src: GUESS (medium)
                 unsigned refCount = oldCount - 1;  // src: GUESS (medium)
                 handleState = refCount;
                 if ((refCount & 0x3ff) == 0)
@@ -528,7 +528,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
             if (entry[2]) {
                 while (entry[0] != waitKey.data) {
                     entry = (u64*)entry[2];
-                    if (entry == (u64*)mgr->sentinel)
+                    if (entry == mgr->sentinel)
                         goto done1;
                 }
                 void* fac = (void*)entry[1];  // src: GUESS (medium)
@@ -555,7 +555,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
             if (entry[2]) {
                 while (entry[0] != targetKey.data) {
                     entry = (u64*)entry[2];
-                    if (entry == (u64*)mgr->sentinel)
+                    if (entry == mgr->sentinel)
                         goto done2;
                 }
                 void* fac = (void*)entry[1];  // src: GUESS (medium)
@@ -770,12 +770,12 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 u64 vtbl = *(u64*)waitSpot;
                 TESWorldSpace* argE = (TESWorldSpace*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)waitSpot)->GetWorldSpace)(waitSpot);  // class: GUESS (confidence: medium) (read, not recorded)
                 TESObjectCELL* argD = (TESObjectCELL*)(((void* (*)(char*))((const IAIWorldLocation_vtbl*)vtbl)->GetParentCell)(waitSpot));  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_140463800_argC* argC = (Opaque_140463800_argC*)((IAIWorldLocation*)waitSpot)->GetLocationCoord();
+                NiPoint3* argC = ((IAIWorldLocation*)waitSpot)->GetLocationCoord();
                 TempPathObj pathLocation;
                 pathing->MakePathingLocation(pathLocation.buf, argC, argD, argE);
                 IAIWorldLocation* c8_2 = this->waitLocation;
                 float waitRadius = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)c8_2)->GetRadius)((char*)c8_2);  // class: GUESS (confidence: medium) (read, not recorded)
-                actor->BuildRequest(&newRequest.p, (Struct_1411b6f20*)pathLocation.buf, waitRadius, nullptr);
+                actor->BuildRequest(&newRequest.p, (BSPathingLocation*)pathLocation.buf, waitRadius, nullptr);
                 newRequest.p[0x83] = (newRequest.p[0x83] & 0xFE) | 2;
                 BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(newRequest.p, target->formID);
                 Actor_SetPathfindingGoal_a56b0(actor, &newRequest.p);
@@ -823,7 +823,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 {
                     TempPathObj targetPathLocation;
                     Pathing_MakePathingLocation_d71a0((Self*)Pathing_pInstance, (T*)targetPathLocation.buf, target);
-                    actor->BuildRequest(&this->pathRequest, (Struct_1411b6f20*)targetPathLocation.buf, dialogueDistance, nullptr);
+                    actor->BuildRequest(&this->pathRequest, (BSPathingLocation*)targetPathLocation.buf, dialogueDistance, nullptr);
                     BSPathingRequest* activeRequest = (BSPathingRequest*)this->pathRequest;
                     activeRequest->goal.location.clientData = ((char)activeRequest->goal.location.clientData & 0xFE) | 2;
                     BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor((char*)this->pathRequest, target->formID);
@@ -836,7 +836,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
         if (actor->IsPathing())
             return;
 
-        if (((char*)target) != (char*)actor) {
+        if ((target) != actor) {
             Vec3 actorPos = {actor->data.location.x, actor->data.location.y, actor->data.location.z};
             float t = kFloat_Neg1;
             Actor_RequestRotate_a5bf0(target, &actorPos.x, t);
@@ -916,7 +916,7 @@ long long BGSProcedureDialogueActivateExecState::ProcessLow(Struct_14045c070* re
     }
     retVal = ((long long (*)(long long** a2))BGSProcessContext_SetNodeSucceeded)((long long**)refPtr);  // src: GUESS (low)
     if (obj) {
-        unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned refCount = (unsigned)_InterlockedExchangeAdd(&obj->_refCount, -1) - 1;  // src: GUESS (medium)
         retVal = refCount;
         if ((refCount & 0x3FF) == 0)
             return ((long long (*)(char*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis)((char*)&static_cast<BSHandleRefObject&>(*obj));

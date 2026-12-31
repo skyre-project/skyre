@@ -4,7 +4,6 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 struct BGSMoviePlayer;
-struct Opaque_1411b2750_obj;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -15,9 +14,9 @@ extern "C" long long sub_1411b4430(BGSMoviePlayer* g, void* obj);
 
 extern "C" long long sub_1411b2750(const char* name /* src: GUESS (low) */) {
     MoviePlaybackEntry* rawMem = (MoviePlaybackEntry*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw 0x30-byte allocation
-    Opaque_1411b2750_obj* obj;  // src: GUESS (medium) initialized object or null
+    MoviePlaybackEntry* obj;  // src: GUESS (medium) initialized object or null
     if (rawMem)
-        obj = (Opaque_1411b2750_obj*)(sub_1411b3930(rawMem));
+        obj = (sub_1411b3930(rawMem));
     else
         obj = 0;
     Movie_OpenBink(obj, name, true, true, true);

@@ -1,7 +1,7 @@
 // IPathingNodeGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IPathingNodeGenerator.h
 #include "types/Struct_1412418c0.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "types/IPathingNodeGenerator.h"
 #include "global_names.h"  // global names
 extern "C" char* BSPathingLocation_ctor_b6760(void* buf, void* arLoc);  // 1411b6760
@@ -14,7 +14,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 char IPathingNodeGenerator::AddPathingNode(Struct_1412418c0* arLocation /* name src: FO4_PDB */, float* arTangent /* name src: FO4_PDB */) {
     SKD_FN(1412418c0);
     char buf[56];  // src: GUESS (low) -- scratch buffer filled by sub_1411b6760
-    Struct_1411b6ab0* ret = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(buf, arLocation);  // src: GUESS (medium)
+    BSPathingLocation* ret = (BSPathingLocation*)BSPathingLocation_ctor_b6760(buf, arLocation);  // src: GUESS (medium)
     float x = arTangent[0];  // src: GUESS (medium)
     float y = arTangent[1];  // src: GUESS (medium)
     float vec[4];  // src: GUESS (medium) -- xyz vector, slot 3 unused

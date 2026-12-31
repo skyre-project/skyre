@@ -9,7 +9,7 @@
 // key was found exactly at the final slot.  Returns that flag.
 #include "types/BPlusTreeCursorState.h"
 #include "skd_ints.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 
 namespace {
 // Struct_140ecb020_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -79,12 +79,12 @@ extern "C" bool BSResource_BPlusTree_KeyLessThan(const void* key, const void* en
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
 namespace {
-static __forceinline unsigned long long Pack(Struct_140ec9c20* p) {
-    return (unsigned long long)p->extension << 32 | p->fileHash;
+static __forceinline unsigned long long Pack(BSResource__ID* p) {
+    return (unsigned long long)p->ext << 32 | p->file;
 }
 }
 
-extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS (medium) (tree header: root at +8, aux root at +0x10, depth at +0x1c) */, BPlusTreeCursorState* cur /* src: GUESS (medium) (path cursor, 16 B per level) */, Struct_140ec9c20* key /* src: GUESS (medium) (12-byte search key) */) {
+extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS (medium) (tree header: root at +8, aux root at +0x10, depth at +0x1c) */, BPlusTreeCursorState* cur /* src: GUESS (medium) (path cursor, 16 B per level) */, BSResource__ID* key /* src: GUESS (medium) (12-byte search key) */) {
     unsigned char found /* src: GUESS (high) (result flag: key found exactly) */ = 0;
     unsigned long long lo /* src: GUESS (medium) (lower bound of binary search) */ = 0;
     unsigned long long level /* src: GUESS (high) (current tree level) */ = lo;
@@ -107,7 +107,7 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
                 do {
                     mid = (unsigned)(hi + (unsigned)lo) >> 1;
                     Struct_140ecb020_e* entry = (Struct_140ecb020_e*)&((Struct_140ecb020_a1_el*)inner)[(unsigned long long)mid];  // src: GUESS (medium) (12-byte key at mid)
-                    if (key->directoryHash == entry->directoryHash && Pack((Struct_140ec9c20*)entry) == Pack((Struct_140ec9c20*)key)) break;
+                    if (key->dir == entry->directoryHash && Pack((BSResource__ID*)entry) == Pack((BSResource__ID*)key)) break;
                     if (BSResource_BPlusTree_KeyLessThan(key, entry) == 0) {
                         lo = mid + 1;
                         mid = hi;
@@ -141,8 +141,8 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
             F_(unsigned, cur, level * 4 + 0x80) = mid;
             Struct_140ecb020_e* e;  // src: GUESS (low) (leaf entry at the final slot)
             if (count <= mid ||
-                (e = (Struct_140ecb020_e*)(F_(char*, node, (unsigned long long)mid * 8)), e->directoryHash != key->directoryHash) ||
-                (found = 1, Pack((Struct_140ec9c20*)e) != Pack((Struct_140ec9c20*)key)))
+                (e = (Struct_140ecb020_e*)(F_(char*, node, (unsigned long long)mid * 8)), e->directoryHash != key->dir) ||
+                (found = 1, Pack((BSResource__ID*)e) != Pack((BSResource__ID*)key)))
                 found = 0;
             nextLevel = (unsigned)((int)level + 1);
         }

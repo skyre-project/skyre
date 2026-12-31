@@ -3,7 +3,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
 #include "types/GFxASCharacter.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include <string.h>

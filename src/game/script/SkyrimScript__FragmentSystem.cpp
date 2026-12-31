@@ -68,8 +68,6 @@ static_assert(sizeof(Struct_1409b2f50_self) == 0x38, "Struct_1409b2f50_self layo
 struct Opaque_1409b2f50_outA;
 // Opaque_1409b2f50_outB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409b2f50_outB;
-// Opaque_1409b2f50_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b2f50_self;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock /* src: GUESS (medium) */, unsigned spins /* src: GUESS (low) */);  // 1401b4d80
 // 1401b4d80
 struct BSStringPool__Entry;
@@ -95,10 +93,10 @@ struct Guard {
                 if (p[1] == 1) {
                     p[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(p + 1), 0, 1);
+                    _InterlockedCompareExchange((p + 1), 0, 1);
                     return;
                 }
-                _InterlockedDecrement((volatile long*)(p + 1));
+                _InterlockedDecrement((p + 1));
             }
         }
     }
@@ -156,9 +154,9 @@ struct SpinLockGuard {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -231,7 +229,7 @@ extern "C" char DAT_1420bc9e0[];
 // Recursive-lock guarded resolve of two shared-ptr pairs into a5/a6; returns success flag.
 bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low) */, int key1 /* src: GUESS (low) */, int key2 /* src: GUESS (low) */, void* outA__p, void* outB__p) {
     SKD_FN(1409b2f50);
-    Opaque_1409b2f50_self* self /* src: GUESS (medium) */ = (Opaque_1409b2f50_self*)this;
+    SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */ = this;
     Opaque_1409b2f50_outA* outA /* src: GUESS (medium) */ = (Opaque_1409b2f50_outA*)outA__p;
     Opaque_1409b2f50_outB* outB /* src: GUESS (medium) */ = (Opaque_1409b2f50_outB*)outB__p;
     // Lock lives at +0x30 of the owner object.

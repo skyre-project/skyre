@@ -303,8 +303,6 @@ struct Opaque_14100e6d0_result;
 extern "C" __int64 BSGraphics_SaveD3D11TextureToFile(void* obj, void* a3, unsigned a4);  // 141012f80
 extern "C" void* DAT_143330198;
 extern "C" char desc_141a74388[];
-// Opaque_14100f660_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14100f660_self;
 extern "C" unsigned long long DAT_1420cff00[];
 extern "C" unsigned DAT_1420cfc14;
 namespace {
@@ -323,8 +321,6 @@ struct Struct_1410108d0_owner {
 };
 static_assert(sizeof(Struct_1410108d0_owner) == 0x18, "Struct_1410108d0_owner layout");
 }
-// Opaque_1410108d0_context: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410108d0_context;
 
 // sub_141009360  name: BSGraphics::Renderer::WindowSizeChanged  // src: COMMONLIB (CommonLibSSE-po3)
 // The game's window has another size, or has become the whole screen, or a window again: makes everything anew that is as large as the picture.
@@ -986,7 +982,7 @@ __int64 BSGraphics__Renderer::SaveRenderTargetToFile(ptrdiff_t index /* src: GUE
 // sub_14100f660: set render-state slot idx of table DAT_1420cff00 to the pointer at obj+0x8 (or 0), marking dirty bit idx in DAT_1420cfc14 when it changed.
 void BSGraphics__Renderer::CSSetStructuredBufferUAV(unsigned idx /* src: GUESS (high) */, Struct_14100f570* src /* src: GUESS (low) */) {
     SKD_FN(14100f660);
-    Opaque_14100f660_self* self /* src: GUESS (low) */ = (Opaque_14100f660_self*)this;
+    BSGraphics__Renderer* self /* src: GUESS (low) */ = this;
     unsigned long long value = src ? src->unk08 : 0;  // src: GUESS (medium)
     if (g_BSGraphics_Renderer_CSSetStructuredBufferUAV_data[idx] != value) {
         g_BSGraphics_Renderer_CSSetStructuredBufferUAV_data[idx] = value;
@@ -1012,7 +1008,7 @@ void BSGraphics__Renderer::SetCSUnorderedAccessTarget(unsigned idx, int slot) {
 // sub_1410108d0 -- fetch the 8-byte value through the object at owner+0x10's vtbl slot 7 (out-param) and return it.
 unsigned long long BSGraphics__Renderer::GetScaleformTextureType(void* owner__p) {
     SKD_FN(1410108d0);
-    Opaque_1410108d0_context* context /* src: GUESS (low) */ = (Opaque_1410108d0_context*)this;
+    BSGraphics__Renderer* context /* src: GUESS (low) */ = this;
     Struct_1410108d0_owner* owner /* src: GUESS (low) */ = (Struct_1410108d0_owner*)owner__p;
     void* source = owner->resourceView;  // src: GUESS (medium) (object stored at +0x10 of owner)
     unsigned long long outValue[3];  // src: GUESS (medium) (slot 7 writes an 8-byte result through this out-param)

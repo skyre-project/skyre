@@ -13,7 +13,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
-#include "types/Struct_1404c5d80.h"
+#include "types/BSNavmeshInfo.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1404c3b90.h"
 #include "types/BSNavmeshInfo.h"
@@ -652,8 +652,8 @@ long long BSNavmeshInfo::SetBounds(void* attach__p) {
 // sub_1411eabd0  name: BSNavmeshInfo::RemoveAdjacentMeshByIndex  // src: FO4_PDB (order: between 1411ea0e0 and 1411eacf0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 270, here 276)
 void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS (high) */) {
     SKD_FN(1411eabd0);
-    Struct_1404c5d80* self = (Struct_1404c5d80*)this;
-    if (self->adjacentMeshesA) {
+    BSNavmeshInfo* self = this;
+    if (self->adjacentMeshes) {
         unsigned short count = self->adjacentMeshCount;  // src: GUESS (high)
         if (index < count) {
             unsigned short newCount = count - 1;  // src: GUESS (medium)
@@ -661,20 +661,20 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
             if (newCount) {
                 // Copy the prefix [0, index) and then the suffix (index, newCount] into the new buffer.
                 newData = (char*)MemoryManager_Allocate_0ba30(SatMul4(newCount));
-                ((void (*)(void* dst, unsigned long long dstSize, const void* src, unsigned long long count))crt_memcpy_s_0c240)(newData, (unsigned short)(index * 4), self->adjacentMeshesA, (unsigned short)(index * 4));
+                ((void (*)(void* dst, unsigned long long dstSize, const void* src, unsigned long long count))crt_memcpy_s_0c240)(newData, (unsigned short)(index * 4), self->adjacentMeshes, (unsigned short)(index * 4));
                 if (index < newCount) {
                     ((void (*)(void* dst, unsigned long long dstSize, const void* src, unsigned long long count))crt_memcpy_s_0c240)(newData + 4 * index,
                                                                                                                                      (unsigned short)((unsigned short)(newCount - index) << 2),
-                                                                                                                                     (const char*)self->adjacentMeshesA + 4 * index + 4,
+                                                                                                                                     (const char*)self->adjacentMeshes + 4 * index + 4,
                                                                                                                                      (unsigned short)((unsigned short)(newCount - index) << 2));
                 }
             }
-            unsigned short cap = self->unk40;  // src: GUESS (low)
+            unsigned short cap = self->preferredStartIndex;  // src: GUESS (low)
             if (index < cap)
-                self->unk40 = cap - 1;
-            Opaque_1404c5d80_ids* oldData = (Opaque_1404c5d80_ids*)self->adjacentMeshesA;  // src: GUESS (medium)
+                self->preferredStartIndex = cap - 1;
+            Opaque_1404c5d80_ids* oldData = (Opaque_1404c5d80_ids*)self->adjacentMeshes;  // src: GUESS (medium)
             MemoryManager::Instance().Deallocate(oldData, false);  // MemoryManager::Deallocate
-            self->adjacentMeshesA = newData;
+            self->adjacentMeshes = newData;
             self->adjacentMeshCount = newCount;
         }
     }

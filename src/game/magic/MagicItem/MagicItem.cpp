@@ -421,8 +421,6 @@ template <unsigned Off>
 inline int vcall_i_1401502a0(void* o) { return ((int (*)(void*))((*(void***)o)[Off / 8]))(o); }
 }
 // sub_1401502c0 (SkyrimSE.exe 1.7.104.0): vcall int-slot test
-// Opaque_1401502c0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401502c0_self;
 struct IOManager;
 extern "C" void BSTaskManager_CancelTask(void* registry, void* obj, int flags);  // 140fc2e10
 extern "C" extern IOManager* DAT_14331f570;
@@ -766,7 +764,7 @@ void MagicItem::Preload() {
     if (counter.count == 0)
         return;
     // use count lives at +0x80 (preloadCount)
-    _InterlockedIncrement((volatile long*)&self->preloadCount);
+    _InterlockedIncrement(&self->preloadCount);
     if (*(RefObj**)&self->preloadedItem != 0)
         return;
 
@@ -1011,7 +1009,7 @@ MagicItem* MagicItem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high)
     (*(void**)&static_cast<TESFullName&>(*this)) = BaseFormComponent_vftable;
     TESObject_dtor_76980((void**)this);
     if (deleteFlags & 1)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)this, 0x90);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x90);
     return this;
 }
 
@@ -1159,7 +1157,7 @@ bool MagicItem::IsSelfTargetedOnly() {
 // sub_1401502c0 (SkyrimSE.exe 1.7.104.0): vcall int-slot test
 bool MagicItem::IsTouchTargetedOnly() {
     SKD_FN(1401502c0);
-    Opaque_1401502c0_self* self = (Opaque_1401502c0_self*)this;
+    MagicItem* self = this;
     return vcall_i<0x2b8>(self) == 1;
 }
 
@@ -1169,7 +1167,7 @@ void MagicItem::Unload() {
     SKD_FN(140150df0);
     SpellItem* self /* src: GUESS (medium) */ = (SpellItem*)this;
     if (self->preloadCount == 0) return;
-    long iOld = _InterlockedExchangeAdd((long*)&self->preloadCount, -1);  // src: GUESS (medium)
+    long iOld = _InterlockedExchangeAdd(&self->preloadCount, -1);  // src: GUESS (medium)
     int oldCount = iOld;  // src: GUESS (high)
     if (oldCount == 1 && self->preloadedItem != 0) {
         // drop the global registration before releasing the inner object
@@ -1357,7 +1355,7 @@ long long MagicItem::CheckItemCost(Effect* apItem /* name src: FO4_PDB */, int a
     long long ret = (long long)apItem->baseEffect;  // src: GUESS (medium)
     int scoreInt = score;  // src: GUESS (medium)
     // Only consider unflagged candidates that beat the current best score.
-    if ((*((unsigned char*)((Struct_140151d70_ret*)ret)->flags) & 1) == 0 && scoreInt > *ariMaxCost) {
+    if ((*(((Struct_140151d70_ret*)ret)->flags) & 1) == 0 && scoreInt > *ariMaxCost) {
         if (!abAreaOnly || (ret = ((int (*)(const Effect* param_1))EffectItem_GetArea)(apItem), (int)ret > 0)) {
             // Type match: formType 5 accepts any candidate; otherwise compare base form type at +0xDC (5 if no parent).
             if (aeDelivery == 5 ||

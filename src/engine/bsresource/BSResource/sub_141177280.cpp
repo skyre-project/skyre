@@ -1,7 +1,7 @@
 // name: BSResource::EntryDB::RemoveEntry  // src: GUESS (confidence: medium) (removes the key's entry under the table's spin-lock; the record path is renewed first)
 // sub_141177280: init the 192-byte record path, renew the key's record, take the spin-lock of the table at a1+0x110, replace the key's entry by the removed mark, rehash check, release the lock, release the record path.
 #include "types/Struct_1411758a0.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -55,7 +55,7 @@ void AcquireTableLock_141177280(Struct_1411758a0* table) {
 }
 
 // body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
-extern "C" int sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Opaque_141177280_a3* recordOut /* src: GUESS (low) */) throw(...) {
+extern "C" int sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) */, BSResource__ID* key /* src: GUESS (low) */, Opaque_141177280_a3* recordOut /* src: GUESS (low) */) throw(...) {
     RecordPath_141177280 path;  // src: GUESS (medium) 192-byte scope object
     BSResource_Table_FindOrCreateRecord(&path, key, recordOut);
     Struct_1411758a0* lockTable = (Struct_1411758a0*)&owner->entryTable;  // src: GUESS (medium) spin-lock table

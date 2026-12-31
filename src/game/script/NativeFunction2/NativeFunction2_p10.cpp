@@ -83,7 +83,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 struct Variant;
 }
-struct Struct_14149c7d0;
 namespace {
 struct Variant_140a112f0;
 }
@@ -106,7 +105,7 @@ struct Variant_140a112f0 {
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
 struct BSScript__Stack;
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 namespace {
 struct Variant_140a11c10 {
     unsigned long long type;
@@ -359,7 +358,7 @@ inline bool UnpackBoolArgument(BSScript__StackFrame* frame, unsigned index, unsi
 bool NativeFunction2::MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* vm, unsigned stackId, unsigned long long* retVal, char** frame) {
     SKD_FN(140a112f0);
     BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)frame;
-    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)stackFrame);
+    unsigned page = BSScript_Stack_GetPageForFrame((BSScript__Stack*)stackFrame->parent, (unsigned long long)stackFrame);
     float arg0 = UnpackFloatArgument(stackFrame, 0, page);
     bool flag = UnpackBoolArgument(stackFrame, 1, page);
     typedef void (*Stub)(void*, unsigned, void*, float, bool);
@@ -382,7 +381,7 @@ bool NativeFunction2::MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* 
 unsigned int NativeFunction2::MarshallAndDispatch_Actor_BoolBool(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* frame__p) {
     SKD_FN(140a11c10);
     Frame* frame /* src: GUESS (high) */ = (Frame*)frame__p;
-    unsigned firstArgIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->v2, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned firstArgIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->v2, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned argCount = frame->count;  // src: GUESS (high)
     bool firstFlag;  // src: GUESS (medium)
     if (argCount) {
@@ -456,7 +455,7 @@ inline ScriptValue PackScriptFloat(float number) {
 bool NativeFunction2::Invoke(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a318c0);
     BSScript__StackFrame* frame = (BSScript__StackFrame*)arStackFrame;
-    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);
+    unsigned page = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);
     float arg0 = UnpackFloatArgument(frame, 0, page);
     float arg1 = UnpackFloatArgument(frame, 1, page);
     typedef float (*Stub)(void*, unsigned, void*, float, float);
@@ -562,7 +561,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_UIntBool_ToBool(uns
 // sub_140a59e40: Papyrus native function binder thunk (2 float params, void return)
 unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_FloatFloat(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a59e40);
-    unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
+    unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
     unsigned count = ((Struct_140a112f0_frame*)arStackFrame)->unk38;
     float arg0 = 0.0f;  // src: GUESS (medium)
     float arg1 = 0.0f;  // src: GUESS (medium)
@@ -604,7 +603,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_FloatFloat(unsig
 // returns its bool result as a Variant{5, bool} in a5.
 char NativeFunction2::CallNativeIntBool(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a5a560);
-    unsigned stackId = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
+    unsigned stackId = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
     unsigned intArg = 0;  // src: GUESS (medium)
     if (((Struct_140a112f0_frame*)arStackFrame)->unk38) {
         int* arg0Var = (int*)((BSScript__Stack*)*arStackFrame)->GetStackFrameVariable(arStackFrame, 0, stackId);  // src: GUESS (medium)
@@ -655,7 +654,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Global_UIntFloat(unsigned int fla
 // (the float is the 5th argument, on the stack) and stores the None Variable (inlined magic static) as the result.
 bool NativeFunction2::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a631e0);
-    unsigned argBase = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (low)
+    unsigned argBase = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (low)
     unsigned argCount = ((Struct_140a112f0_frame*)arStackFrame)->unk38;  // src: GUESS (medium)
     unsigned uintArg;  // src: GUESS (low)
     if (argCount != 0) {

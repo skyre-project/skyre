@@ -9,7 +9,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/Struct_141174150.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <string.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names

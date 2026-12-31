@@ -2,7 +2,7 @@
 // sub_141196d20 -- free the heap blocks owned by a mesh-data record `obj` selected by `mask` (bit 14: +0x40
 // array, 13: +0x58, 8, 7: +0xb8/+0xc8/+0xd0 list, 4: +0xf0/+0xf8, 5: +0x108 array, 9: +0xe0 array, 3: +0x90,
 // 12: +0x10, 6: +0x138 list); idx selects a single element or -1 for all. mgr is the allocator owner.
-#include "types/PngInfo.h"
+#include "types/png_info.h"
 #include "field_vcall_ref_extra_handle.h"
 
 namespace {
@@ -68,91 +68,91 @@ extern "C" void png_free(void* mgr, void* p);  // 1411a6ee0
 
 #define FREE_(p) png_free(mgr, (void*)(p))
 
-extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
+extern "C" void sub_141196d20(char* mgr, png_info* obj, unsigned mask, int idx) {
     if (!mgr) return;
     if (!obj) return;
     int i = 0;
-    if ((((obj->freeMe & mask) >> 14) & 1)) {
+    if ((((obj->free_me & mask) >> 14) & 1)) {
         if (idx != -1) {
-            if (obj->textChunks) {
-                char* slot = (char*)((Struct_141196d20_unk40_el*)obj->textChunks)[(long long)idx].buffer;
+            if (obj->text) {
+                char* slot = (char*)((Struct_141196d20_unk40_el*)obj->text)[(long long)idx].buffer;
                 if (*(void**)slot) {
                     FREE_(*(void**)slot);
-                    F_(void*, (*(char**)&obj->textChunks), (long long)idx * 0x20 + 8) = 0;
+                    F_(void*, (*(char**)&obj->text), (long long)idx * 0x20 + 8) = 0;
                 }
             }
         } else {
-            if (0 < obj->textCount) {
+            if (0 < obj->num_text) {
                 do {
                     sub_141196d20(mgr, obj, 0x4000, i);
                     i++;
-                } while (i < obj->textCount);
+                } while (i < obj->num_text);
             }
-            FREE_(obj->textChunks);
-            obj->textChunks = 0;
-            obj->textCount = 0;
+            FREE_(obj->text);
+            obj->text = 0;
+            obj->num_text = 0;
         }
     }
     unsigned long long z = 0;
-    if ((((obj->freeMe & mask) >> 13) & 1)) {
-        FREE_(obj->unk58);
+    if ((((obj->free_me & mask) >> 13) & 1)) {
+        FREE_(obj->trans);
         obj->valid &= 0xffffffef;
-        obj->unk58 = 0;
+        obj->trans = 0;
     }
-    unsigned m1 = obj->freeMe & mask;
+    unsigned m1 = obj->free_me & mask;
     if (((m1 >> 8) & 1)) obj->valid &= 0xffffbfff;
     if ((char)m1 < 0) {
-        FREE_(obj->unkB8);
-        FREE_(obj->unkC8);
-        obj->unkB8 = 0;
-        obj->unkC8 = 0;
-        if (obj->parameters) {
+        FREE_(obj->pcal_purpose);
+        FREE_(obj->pcal_units);
+        obj->pcal_purpose = 0;
+        obj->pcal_units = 0;
+        if (obj->pcal_params) {
             unsigned long long off = 0;
-            if (obj->unkD9 != 0) {
+            if (obj->pcal_nparams != 0) {
                 int k = 0;
                 do {
-                    FREE_(*(void**)((*(char**)&obj->parameters) + off));
+                    FREE_(*(void**)((*(char**)&obj->pcal_params) + off));
                     k++;
-                    *(void**)((char*)obj->parameters + off) = 0;
+                    *(void**)((char*)obj->pcal_params + off) = 0;
                     off += 8;
-                } while (k < (int)obj->unkD9);
+                } while (k < (int)obj->pcal_nparams);
             }
-            FREE_(obj->parameters);
-            obj->parameters = 0;
+            FREE_(obj->pcal_params);
+            obj->pcal_params = 0;
         }
         obj->valid &= 0xfffffbff;
     }
     i = 0;
-    if (obj->freeMe & mask & 0x10) {
-        FREE_(obj->unkF0);
-        FREE_(obj->unkF8);
+    if (obj->free_me & mask & 0x10) {
+        FREE_(obj->iccp_name);
+        FREE_(obj->iccp_profile);
         obj->valid &= 0xffffefff;
-        obj->unkF0 = 0;
-        obj->unkF8 = 0;
+        obj->iccp_name = 0;
+        obj->iccp_profile = 0;
     }
-    if (obj->freeMe & mask & 0x20) {
+    if (obj->free_me & mask & 0x20) {
         if (idx != -1) {
-            if (obj->suggestedPalettes) {
+            if (obj->splt_palettes) {
                 long long off = (long long)idx * 0x20;
-                FREE_(*(void**)((*(char**)&obj->suggestedPalettes) + off));
-                FREE_(((Struct_141196d20_unk108*)((char*)(*(char**)&obj->suggestedPalettes) + off))->entries);
-                *(void**)((char*)obj->suggestedPalettes + off) = 0;
-                ((Struct_141196d20_unk108_b*)((char*)obj->suggestedPalettes + off))->entries = 0;
+                FREE_(*(void**)((*(char**)&obj->splt_palettes) + off));
+                FREE_(((Struct_141196d20_unk108*)((char*)(*(char**)&obj->splt_palettes) + off))->entries);
+                *(void**)((char*)obj->splt_palettes + off) = 0;
+                ((Struct_141196d20_unk108_b*)((char*)obj->splt_palettes + off))->entries = 0;
             }
         } else {
-            if (obj->suggestedPaletteCount == 0) {
+            if (obj->splt_palettes_num == 0) {
                 obj->valid &= 0xffffdfff;
             } else {
-                if (0 < obj->suggestedPaletteCount) {
+                if (0 < obj->splt_palettes_num) {
                     do {
                         sub_141196d20(mgr, obj, 0x20, i);
                         i++;
-                    } while (i < obj->suggestedPaletteCount);
+                    } while (i < obj->splt_palettes_num);
                 }
-                FREE_(obj->suggestedPalettes);
+                FREE_(obj->splt_palettes);
                 obj->valid &= 0xffffdfff;
-                obj->suggestedPalettes = 0;
-                obj->suggestedPaletteCount = 0;
+                obj->splt_palettes = 0;
+                obj->splt_palettes_num = 0;
             }
         }
     }
@@ -161,54 +161,54 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
         ((Struct_141196d20_mgr*)mgr)->unk470 = 0;
     }
     i = 0;
-    if ((((obj->freeMe & mask) >> 9) & 1)) {
+    if ((((obj->free_me & mask) >> 9) & 1)) {
         if (idx != -1) {
-            if (obj->unknownChunks) {
-                FREE_(((Struct_141196d20_unkE0_el*)(*(char**)&obj->unknownChunks))[(long long)idx].buffer);
-                ((Struct_141196d20_unk08_el*)(((Struct_141196d20_unkE0*)obj->unknownChunks)->firstBuffer))[(long long)idx].buffer = 0;
+            if (obj->unknown_chunks) {
+                FREE_(((Struct_141196d20_unkE0_el*)(*(char**)&obj->unknown_chunks))[(long long)idx].buffer);
+                ((Struct_141196d20_unk08_el*)(((Struct_141196d20_unkE0*)obj->unknown_chunks)->firstBuffer))[(long long)idx].buffer = 0;
             }
         } else {
-            if (obj->unknownChunkCount) {
-                if (0 < (*(int*)&obj->unknownChunkCount)) {
+            if (obj->unknown_chunks_num) {
+                if (0 < (*(int*)&obj->unknown_chunks_num)) {
                     do {
                         sub_141196d20(mgr, obj, 0x200, i);
                         i++;
-                    } while (i < (*(int*)&obj->unknownChunkCount));
+                    } while (i < (*(int*)&obj->unknown_chunks_num));
                 }
-                FREE_(obj->unknownChunks);
-                obj->unknownChunks = 0;
-                obj->unknownChunkCount = 0;
+                FREE_(obj->unknown_chunks);
+                obj->unknown_chunks = 0;
+                obj->unknown_chunks_num = 0;
             }
         }
     }
-    if (obj->freeMe & mask & 8) {
-        FREE_(obj->histogram);
+    if (obj->free_me & mask & 8) {
+        FREE_(obj->hist);
         obj->valid &= 0xffffffbf;
-        obj->histogram = 0;
+        obj->hist = 0;
     }
-    if ((((obj->freeMe & mask) >> 12) & 1)) {
+    if ((((obj->free_me & mask) >> 12) & 1)) {
         FREE_(obj->palette);
         obj->valid &= 0xfffffff7;
         obj->palette = 0;
-        obj->numPalette = 0;
+        obj->num_palette = 0;
     }
-    if (obj->freeMe & mask & 0x40) {
-        if (obj->rowPointers) {
+    if (obj->free_me & mask & 0x40) {
+        if (obj->row_pointers) {
             if (0 < (int)obj->height) {
                 unsigned long long off = 0;
                 int k = 0;
                 do {
-                    FREE_(*(void**)((*(char**)&obj->rowPointers) + off));
+                    FREE_(*(void**)((*(char**)&obj->row_pointers) + off));
                     k++;
-                    *(void**)((char*)obj->rowPointers + off) = 0;
+                    *(void**)((char*)obj->row_pointers + off) = 0;
                     off += 8;
                 } while (k < (int)obj->height);
             }
-            FREE_(obj->rowPointers);
-            obj->rowPointers = 0;
+            FREE_(obj->row_pointers);
+            obj->row_pointers = 0;
         }
         obj->valid &= 0xffff7fff;
     }
     if (idx != -1) mask &= 0xffffbddf;
-    obj->freeMe &= ~mask;
+    obj->free_me &= ~mask;
 }

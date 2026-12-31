@@ -3,14 +3,14 @@
 #include "types/TESRegion.h"
 #include "polymorphic_object.h"
 #include "types/TESRegionDataManager.h"
-#include "types/Struct_140258710.h"
+#include "types/TESRegionObjectList.h"
 #include "types/MemoryManager.h"
 #include "types/TESRegionData.h"
 #include "types/TESRegionDataObjects.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/TESRegionObjectList.h"
-#include "types/Struct_140258810.h"
+#include "types/TESRegionObjectList.h"
 #include "types/TESRegionObject.h"
 #include "types/TESFile.h"
 #include <intrin.h>
@@ -59,7 +59,7 @@ extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
 extern "C" void TESRegionData_dtor_4fec0(void** a);  // 14024fec0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
-extern "C" void TESRegionObjectList_Add(Struct_140258810* a, void* b);
+extern "C" void TESRegionObjectList_Add(TESRegionObjectList* a, void* b);
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" TESDataHandler* DAT_14219ded8;  // class: TESDataHandler (te: singleton (methods retail calls on it))
 namespace {
@@ -85,10 +85,10 @@ TESRegionDataObjects* TESRegionDataObjects::Construct_140252110() {
     try {
         this->Construct();  // src: GUESS (low)
         (*(void**)this) = TESRegionDataObjects_vftable;
-        Struct_140258710* allocated = (Struct_140258710*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
+        TESRegionObjectList* allocated = (TESRegionObjectList*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
         if (allocated)
-            allocated = (Struct_140258710*)TESRegionObjectList_ctor(allocated, true);
-        this->objects = (TESRegionObjectList*)allocated;
+            allocated = (TESRegionObjectList*)TESRegionObjectList_ctor(allocated, true);
+        this->objects = allocated;
         this->generatedObjects = false;  // clear flag byte at +0x18
         return this;  // src: GUESS (low)
     } catch (...) {
@@ -120,10 +120,10 @@ TESRegionDataObjects* TESRegionDataObjects::Construct_140252200(TESRegionDataObj
         this->generatedObjects = src->generatedObjects;
     } else {
         // no shared list: allocate a fresh one on demand (sub_140cde250 = MemoryManager::GetThreadScrapHeap)
-        Struct_140258710* obj = (Struct_140258710*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
+        TESRegionObjectList* obj = (TESRegionObjectList*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (obj)
-            obj = (Struct_140258710*)TESRegionObjectList_ctor(obj, 1);
-        this->objects = (TESRegionObjectList*)obj;
+            obj = (TESRegionObjectList*)TESRegionObjectList_ctor(obj, 1);
+        this->objects = obj;
         this->generatedObjects = 0;
     }
     return this;
@@ -182,9 +182,9 @@ char TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile /* name src:
             *slot = newObj;
             if (newObj && ((unsigned long long (*)(TESRegionObject*))(*(TESRegionObject_vtbl**)newObj)->GetObjectA)(newObj)) {
                 if (entryObj) {
-                    TESRegionObjectList_Add((Struct_140258810*)(entryObj->children), *slot);
+                    TESRegionObjectList_Add((TESRegionObjectList*)(entryObj->children), *slot);
                 } else {
-                    Struct_140258810* owner = (Struct_140258810*)(((unsigned long long (*)(char*))(*(const TESRegionDataObjects_vtbl**)this)->GetObjectList)((char*)this));  // src: GUESS (low) owner from this vtbl
+                    TESRegionObjectList* owner = (TESRegionObjectList*)(((unsigned long long (*)(char*))(*(const TESRegionDataObjects_vtbl**)this)->GetObjectList)((char*)this));  // src: GUESS (low) owner from this vtbl
                     TESRegionObjectList_Add(owner, *slot);
                 }
             } else {
@@ -247,9 +247,9 @@ char TESRegionDataObjects::LoadRegionDataObjects(TESFile* file /* src: GUESS (me
         *slot = rec;
         if (rec && ((char (*)(void*))(*(TESRegionObject_vtbl**)rec)->GetObjectA)(rec)) {
             if (parent) {
-                TESRegionObjectList_Add((Struct_140258810*)(parent->children), *slot);
+                TESRegionObjectList_Add((TESRegionObjectList*)(parent->children), *slot);
             } else {
-                Struct_140258810* target = (Struct_140258810*)(((void* (*)(void*))(*(const TESRegionDataObjects_vtbl**)this)->GetObjectList)(this));  // src: GUESS (low)
+                TESRegionObjectList* target = (TESRegionObjectList*)(((void* (*)(void*))(*(const TESRegionDataObjects_vtbl**)this)->GetObjectList)(this));  // src: GUESS (low)
                 TESRegionObjectList_Add(target, *slot);
             }
         } else {

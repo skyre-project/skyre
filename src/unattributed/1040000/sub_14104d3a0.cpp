@@ -1,6 +1,6 @@
 // name: NiAVObject::SetRigidBodyMotionTypeRecursive  // src: COMMUNITY (CrashLogger; the code agrees: sends recursive visitor property 0x12 with motion type value)
 // sub_14104d3a0: validate/lookup target, build 0x20-byte visit record on stack, invoke optional visitor callback
-#include "types/Struct_1404059c0.h"
+#include "types/BSXFlags.h"
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
 struct BSXFlags;
@@ -26,8 +26,8 @@ extern "C" char sub_14104d3a0(NiNode* target /* src: GUESS (medium) */, int form
         return 0;
     if (!skipCheck) {
         // look up the entry and require flag bit 2 set
-        Struct_1404059c0* entry = (Struct_1404059c0*)NiObjectNET_GetTypedExtraData(target);  // src: GUESS (medium)
-        if (!entry || ((char)entry->havokFlags & 2) == 0)
+        BSXFlags* entry = NiObjectNET_GetTypedExtraData(target);  // src: GUESS (medium)
+        if (!entry || ((char)entry->value & 2) == 0)
             return 0;
     }
     Rec rec;  // src: GUESS (medium)

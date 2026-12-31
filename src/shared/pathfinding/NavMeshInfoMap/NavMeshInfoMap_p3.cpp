@@ -5,7 +5,7 @@
 #include "types/BSNavmeshInfoMap.h"
 #include "types/NavMesh.h"
 #include "types/Struct_1407b5a30.h"
-#include "types/Struct_1404c5d80.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/NiRefObject.h"
 #include "types/PathingDoor.h"
 #include "types/NavMeshInfoMap.h"
@@ -88,7 +88,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* size);
 extern "C" char* PathingCell_GetParentSpace(char* self);
 extern "C" TESForm* PathingCell_GetWorldSpace(char* s);
 extern "C" void NavMesh_FixPortalsFromNavMeshDeletion_bb920(void* info);
-extern "C" void BSNavmeshInfo_RemoveAdjacentMeshByIndex(Struct_1404c5d80* self, unsigned short i);
+extern "C" void BSNavmeshInfo_RemoveAdjacentMeshByIndex(BSNavmeshInfo* self, unsigned short i);
 extern "C" bool BSNavmesh_HasPortalTriangles(char* self, void* form);
 extern "C" bool sub_1411ebc10(const char* p);
 extern "C" void BSNavmesh_DeleteExtraEdgeInfo(char* self, unsigned short i);
@@ -193,22 +193,22 @@ void NavMeshInfoMap::CheckMap() {
                 break;
         }
     }
-    Struct_1404c5d80* info = 0;
+    BSNavmeshInfo* info = 0;
     for (;;) {
         char* entryBase = ((char*)this->infoMap.entries);
         char* stop = entryBase ? entryBase + (unsigned long long)this->infoMap.capacity * 0x18 : 0;
         if ((char*)it == stop)
             break;
         if (it)
-            info = (Struct_1404c5d80*)it->info;
+            info = (BSNavmeshInfo*)it->info;
         do
             ++it;
         while ((char*)it < end && !it->next);
-        if (!PathingCell_GetParentSpace((char*)info->pathingCell)) {
+        if (!PathingCell_GetParentSpace((char*)info->cell)) {
             Push(&dead, info);
             continue;
         }
-        char* nm = (char*)info->navMesh;
+        char* nm = info->navMesh;
         if (!nm) {
             NavMesh_FixPortalsFromNavMeshDeletion_bb920(info);
             Push(&dead, info);
@@ -218,7 +218,7 @@ void NavMeshInfoMap::CheckMap() {
         if (nm - 0x28) {
             _InterlockedIncrement((volatile long*)(nm - 0x28 + 0x30));
             nav1 = (Struct_1404c5d80_nav1*)(nm - 0x28);
-            nm = (char*)info->navMesh;
+            nm = info->navMesh;
         }
         if (!nm) {
             Push(&dead, info);
@@ -229,7 +229,7 @@ void NavMeshInfoMap::CheckMap() {
         if ((nav1->formFlags >> 5) & 1)
             Push(&dead, info);
         for (unsigned short b = 0; b < info->adjacentMeshCount;) {
-            char* ids = (char*)info->adjacentMeshesA;
+            char* ids = (char*)info->adjacentMeshes;
             unsigned id;
             if (ids && b < info->adjacentMeshCount && (id = *(unsigned*)(ids + (unsigned long long)b * 4)) != 0 &&
                 static_cast<BSNavmeshInfoMap&>(*this).GetNavmeshInfo(id))
@@ -239,8 +239,8 @@ void NavMeshInfoMap::CheckMap() {
         }
         ScrapArr near;
         Init(&near, 0x40);
-        if (PathingCell_GetWorldSpace((char*)info->pathingCell)) {
-            unsigned c = ((Struct_1404c5d80_unk38*)info->pathingCell)->cellCoords;
+        if (PathingCell_GetWorldSpace((char*)info->cell)) {
+            unsigned c = ((Struct_1404c5d80_unk38*)info->cell)->cellCoords;
             int cy = (short)(c >> 16);
             int cx = (short)c;
             for (int y = cy - 1; y <= cy + 1; ++y) {
@@ -248,7 +248,7 @@ void NavMeshInfoMap::CheckMap() {
                     if (y == cy && x == cx)
                         continue;
                     unsigned key = ((unsigned)(int)(short)y << 16) | (unsigned short)x;
-                    Struct_1407b5a30* arr = this->GetCkNavMeshInfo((TESWorldSpace*)PathingCell_GetWorldSpace((char*)info->pathingCell), key);
+                    Struct_1407b5a30* arr = this->GetCkNavMeshInfo((TESWorldSpace*)PathingCell_GetWorldSpace((char*)info->cell), key);
                     if (arr) {
                         for (unsigned k = 0; k < arr->unk10; ++k) {
                             void** d = (void**)arr->unk00;
@@ -266,12 +266,12 @@ void NavMeshInfoMap::CheckMap() {
         }
         NavMesh* nav = 0;  // retail rbp+0x2d8
         {
-            char* navPtr = (char*)info->navMesh;
+            char* navPtr = info->navMesh;
             NavMesh* o = (NavMesh*)(navPtr ? navPtr - 0x28 : 0);
             if (o) {
                 _InterlockedIncrement((volatile long*)&o->_refCount);
                 nav = o;
-                navPtr = (char*)info->navMesh;
+                navPtr = info->navMesh;
             }
             if (!navPtr)
                 goto release_nav;
@@ -328,7 +328,7 @@ void NavMeshInfoMap::CheckMap() {
                 for (unsigned j = 0; j < cnt; ++j, ++p) {
                     if (found != -1)
                         break;
-                    if (*p == (void*)tgt)
+                    if (*p == tgt)
                         found = j;
                 }
                 if (found != -1) {
@@ -337,8 +337,8 @@ void NavMeshInfoMap::CheckMap() {
                 }
             }
         doors:
-            for (unsigned short r = 0; r < info->unk20; ++r) {
-                PathingDoor* door = (PathingDoor*)((char**)info->doors)[(unsigned long long)r];
+            for (unsigned short r = 0; r < info->connectedDoorCount; ++r) {
+                PathingDoor* door = (PathingDoor*)((char**)info->connectedDoors)[(unsigned long long)r];
                 if (door)
                     _InterlockedIncrement((volatile long*)&door->_refCount);
                 unsigned htmp;
@@ -392,10 +392,10 @@ void NavMeshInfoMap::CheckMap() {
                 if (!slot || !*slot)
                     continue;
                 bool ok = false;
-                for (unsigned short r = 0; r < info->unk20; ++r) {
+                for (unsigned short r = 0; r < info->connectedDoorCount; ++r) {
                     if (ok)
                         break;
-                    char** doors = (char**)info->doors;
+                    char** doors = (char**)info->connectedDoors;
                     if (!doors[r]) {
                         ok = false;
                     } else {
@@ -403,7 +403,7 @@ void NavMeshInfoMap::CheckMap() {
                         if (tmp)
                             _InterlockedIncrement((volatile long*)(tmp + 8));
                         flags |= 2;
-                        char* dr = ((char**)info->doors)[r];
+                        char* dr = ((char**)info->connectedDoors)[r];
                         ok = (*(bool (**)(char*, char**))(*(char**)dr + 0x80))(dr, &tmp);
                         if (flags & 2) {
                             flags &= ~2u;

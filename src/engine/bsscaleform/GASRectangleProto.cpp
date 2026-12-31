@@ -3,7 +3,7 @@
 #include "types/GASRectangleProto.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d091b0.h"
-#include "types/Struct_140d0cd70.h"
+#include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -125,10 +125,10 @@ void GASRectangleProto::ToString(GASFnCall* fnCall /* src: GUESS (medium) */) {
     Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, &buf->chars, *(unsigned long long*)buf & 0x7FFFFFFFFFFFFFFFULL);
     ++node->refCount;
 
-    Struct_140d0cd70* res = (Struct_140d0cd70*)fnCall->Result;
-    if (res->valueType >= 5u)
+    GASValue* res = fnCall->Result;
+    if (res->T >= 5u)
         GASValue_DropRefs(res);
-    res->valueType = 5;
+    res->T = 5;
     res->payload = node;
 
     int rc = node->refCount;

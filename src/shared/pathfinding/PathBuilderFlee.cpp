@@ -2,7 +2,7 @@
 // Layout: types/PathBuilderFlee.h
 #include "types/PathBuilderFlee.h"
 #include "types/Struct_141204a20.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_140502030.h"
 #include "types/PathSmootherRayCastUseTrianglePath.h"
 #include <intrin.h>
@@ -87,7 +87,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" char* BSPathingLocation_ctor_b68b0(char* self, unsigned* srcData, char* a3);  // 1411b68b0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20

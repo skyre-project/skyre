@@ -1,6 +1,7 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
 #include "mem_context.h"
+#include "types/BSScript__Array.h"
 #include "mem_context.h"
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 #include "ref_release.h"
@@ -18,7 +19,7 @@
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include <intrin.h>
 #include "types/BSTCommonLLMessageQueue.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/MemoryManager.h"
@@ -482,12 +483,10 @@ struct Rec;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" unsigned BSScript_Object_IncRef(char* p);  // 14148eeb0
 struct BSStringPool__Entry;
-struct Struct_14149bce0;
-struct Struct_14149e920;
 extern "C" int BSScript_Object_DecRef(char* self);  // 14148ef60
 extern "C" void BSScript_Object_UnlockForRunning(long long self, volatile long* node);  // 14148f380
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* typeCodePtr);  // 141490780
-extern "C" void BSScript_FormatError_9ab10(Struct_14149e920* frameCtx, const char* message, int sevLevel, char* dst, unsigned BufferCount);  // 14149ab10
+extern "C" void BSScript_FormatError_9ab10(BSScript__Stack* frameCtx, const char* message, int sevLevel, char* dst, unsigned BufferCount);  // 14149ab10
 extern "C" char BSTHashMap_Insert_c5120(char* a1, int* a2, volatile long** a3, void* a4);  // 1414c5120
 extern "C" long long BSTHashMap_GetAt_c9f60(char* self, int* key, volatile long** out);  // 1414c9f60
 namespace {
@@ -582,8 +581,8 @@ extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" char BSScript_ObjectTypeInfo_GetStaticFunction(char* self, void** a2, void** outRef, char a4);  // 141492470
 extern "C" void* BSScript_PropertyTypeInfo_ctor(void* rec);  // 141496330
-extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* self);  // 14149e420
-extern "C" int BSScript_Stack_PushFrame(Struct_14149c7d0* self, void* apFunc, void* apObjType, void* akSelf, void* a5);  // 14149e660
+extern "C" char BSScript_Stack_PopFrame(BSScript__Stack* self);  // 14149e420
+extern "C" int BSScript_Stack_PushFrame(BSScript__Stack* self, void* apFunc, void* apObjType, void* akSelf, void* a5);  // 14149e660
 extern "C" char BSScript_Internal_VirtualMachine_GetProperty(BSScript__Internal__VirtualMachine* a1, Owner** owner, const char* memberName, void* a4, Rec_1414ba380* outRec);  // 1414b9360
 extern "C" bool BSScript_Internal_VirtualMachine_QueueFunctionCall(BSScript__Internal__VirtualMachine* self, char* block, char** ctlSlot);  // 1414b98f0
 extern "C" int BSScript_Internal_ValidateSignatureAndFixupNones(void* ifaceHolder, void* a2, char* errOut, unsigned errOutSize);  // 1414cdd10
@@ -1013,7 +1012,7 @@ struct MsgObj {
 };
 
 }
-extern "C" void ReleaseRefCountedObject_cc9e0(Struct_14149bce0* refObj);  // 1414cc9e0
+extern "C" void ReleaseRefCountedObject_cc9e0(BSScript__Array* refObj);  // 1414cc9e0
 extern "C" volatile int* BSScript_InitVariantArray(void* obj, long long* typeIn, unsigned n);  // 14149c290
 namespace {
 struct TagScope_1414bd670 {
@@ -1449,17 +1448,17 @@ unsigned char BSScript__Internal__VirtualMachine::GetMethod(volatile long** srcS
 
 // sub_1414b9b10  name: BSScript::Internal::VirtualMachine::QueueReturn  // src: FO4_PDB (BSScript::Internal::VirtualMachine::QueueReturn, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
 // sub_1414b9b10: dispatches a command packet through +0x8220 or queues it into +0x8248 under spinlock +0x200
-bool BSScript__Internal__VirtualMachine::DispatchOrQueueCommand(Struct_14149c7d0* req /* src: GUESS (medium) */) {
+bool BSScript__Internal__VirtualMachine::DispatchOrQueueCommand(BSScript__Stack* req /* src: GUESS (medium) */) {
     SKD_FN(1414b9b10);
     void* stateObj = this->profilePolicy;  // src: GUESS (low)
     if (stateObj) {
-        Struct_1414b9b10_ctx* ctx = (Struct_1414b9b10_ctx*)*(char**)&req->topFrame;  // src: GUESS (low)
+        Struct_1414b9b10_ctx* ctx = (Struct_1414b9b10_ctx*)*(char**)&req->top;  // src: GUESS (low)
         if (ctx) {
             BSScript__IFunction* refObj = (BSScript__IFunction*)ctx->function;  // src: GUESS (low)
             RefObj8Ptr guard(((RefObj8*)refObj));  // src: GUESS (low)
             stateObj = this->profilePolicy;
-            int argCount = req->frameCount;  // src: GUESS (low)
-            unsigned flags = req->stackId;  // src: GUESS (low)
+            int argCount = req->frames;  // src: GUESS (low)
+            unsigned flags = req->stackID;  // src: GUESS (low)
             Struct_1414b9b10_stateVtbl* stateVtbl = (Struct_1414b9b10_stateVtbl*)*(void**)stateObj;  // src: GUESS (low)
 
             // Gather three results from refObj before the dispatch call
@@ -1515,7 +1514,7 @@ void BSScript__Internal__VirtualMachine::SetStackWaitingOnLatent(int stackId /* 
                 AutoMemContext tag(MC_VM_SYSTEM);
                 char msgBuf[0x400];
                 BSScript_FormatError_9ab10(
-                    (Struct_14149e920*)runningStack,
+                    (BSScript__Stack*)runningStack,
                     "Stack is already waiting on a latent call (this should never happen) ignoring latent request",
                     2,
                     msgBuf,
@@ -1540,7 +1539,7 @@ void BSScript__Internal__VirtualMachine::SetStackWaitingOnLatent(int stackId /* 
                 0x400,
                 "Stack %d is waiting but was requested to wait on a latent call - ignoring request",
                 stackId);
-            BSScript_FormatError_9ab10((Struct_14149e920*)runningStack, fmtBuf, 2, msgBuf, 0x400);
+            BSScript_FormatError_9ab10((BSScript__Stack*)runningStack, fmtBuf, 2, msgBuf, 0x400);
             ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(msgBuf, 2);
         }
     } else {
@@ -1552,7 +1551,7 @@ void BSScript__Internal__VirtualMachine::SetStackWaitingOnLatent(int stackId /* 
             0x400,
             "Stack %d is not running but was requested to wait on a latent call - ignoring request",
             stackId);
-        BSScript_FormatError_9ab10((Struct_14149e920*)stack.p, fmtBuf, 2, msgBuf, 0x400);
+        BSScript_FormatError_9ab10((BSScript__Stack*)stack.p, fmtBuf, 2, msgBuf, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(msgBuf, 2);
     }
 }
@@ -1588,7 +1587,7 @@ char BSScript__Internal__VirtualMachine::GetOrCreateTasklet(char* holder /* src:
 
 // sub_1414ba380  name: BSScript::Internal::VirtualMachine::AttemptFunctionCall  // src: LE_MAP (?AttemptFunctionCall@VirtualMachine@Internal@BSScript@@QAE?AW4FunctionCallStatus@123@PAVStack@3@ABV?$BSTSmartPointer@VIFuncCallQuery@Internal@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z, matched by unique string "Property %s for property %s not found on %s. Abo...")
 // sub_1414ba380: Papyrus VM function / method / property call dispatcher
-unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct_14149c7d0* stack /* src: GUESS (medium) */, char** callInfo /* src: GUESS (medium) */, unsigned char allowSuspend /* src: GUESS (low) */) {
+unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(BSScript__Stack* stack /* src: GUESS (medium) */, char** callInfo /* src: GUESS (medium) */, unsigned char allowSuspend /* src: GUESS (low) */) {
     SKD_FN(1414ba380);
     AutoMemContext tagScope(MC_VM_SYSTEM);
     bool bError = false;
@@ -1622,7 +1621,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
     char outBuf11[1024];
 
     if (!stack || !*callInfo || !((BSScript__Internal__IFuncCallQuery*)(*callInfo))->GetFunctionCallInfo(&callType, &typeInfo, &funcName, &selfVar, &args)) {
-        BSScript_FormatError_9ab10((Struct_14149e920*)stack, "Unable to obtain function call information - returning None", 2, outBuf11, 0x400);
+        BSScript_FormatError_9ab10((BSScript__Stack*)stack, "Unable to obtain function call information - returning None", 2, outBuf11, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf11, 2);
         goto return_none;
     }
@@ -1641,11 +1640,11 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
             uint32_t flags = *(uint32_t*)oldObj;
             if (((flags >> 2) & 1) == 0) {
                 crt_sprintf_s_18990(fmtBuf1, 0x400, "%s.%s() being called on an invalid object, aborting function call", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name, funcName.data);
-                BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf1, 2, outBuf1, 0x400);
+                BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf1, 2, outBuf1, 0x400);
                 ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf1, 2);
                 goto return_none;
             }
-            if ((flags & 1) == 0 || (((flags >> 1) & 1) == 0 && (uint32_t)((int)stack->unk84 - 1) > 1)) {
+            if ((flags & 1) == 0 || (((flags >> 1) & 1) == 0 && (uint32_t)((int)stack->stackType - 1) > 1)) {
                 if (allowSuspend) {
                     BSScript_Internal_VirtualMachine_QueueFunctionCall(this, (char*)stack, callInfo);
                     return res;
@@ -1658,7 +1657,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
             }
         } else if (callType != 1) {
             crt_sprintf_s_18990(fmtBuf2, 0x400, "Cannot call %s() on a None object, aborting function call", funcName.data);
-            BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf2, 2, outBuf2, 0x400);
+            BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf2, 2, outBuf2, 0x400);
             ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf2, 2);
             goto return_none;
         }
@@ -1668,7 +1667,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
         bool bProceed = false;
         bool bLocked = false;
         {
-            BSScript__StackFrame* frame = stack->topFrame;
+            BSScript__StackFrame* frame = stack->top;
             Variant_1414ba380 frameVar;
             if (frame)
                 BSScript_Variable_Assign((unsigned long long*)&frameVar, (unsigned long long*)((void**)&frame->self.unk00));
@@ -1707,7 +1706,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                     BSScript_Variable_FromObject_908f0((long long*)&selfVar, (long long*)&objPtr.ptr, (long long*)&ownerType.ptr);
                 } else {
                     crt_sprintf_s_18990(fmtBuf6, 0x400, "Method %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
-                    BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf6, 2, outBuf6, 0x400);
+                    BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf6, 2, outBuf6, 0x400);
                     ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf6, 2);
                     bProceed = false;
                     bError = true;
@@ -1716,7 +1715,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                 BSScript_ObjectTypeInfo_GetStaticFunction((char*)typeInfo.ptr, (void**)&funcName.data, (void**)&func.ptr, 1);
                 if (!func.ptr) {
                     crt_sprintf_s_18990(fmtBuf5, 0x400, "Static function %s not found on object %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
-                    BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf5, 2, outBuf5, 0x400);
+                    BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf5, 2, outBuf5, 0x400);
                     ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf5, 2);
                     bError = true;
                     bProceed = false;
@@ -1733,14 +1732,14 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                     if (!func.ptr) {
                         const char* kind = (callType == 2) ? "getter" : "setter";
                         crt_sprintf_s_18990(fmtBuf3, 0x400, "Property %s for property %s not found on %s. Aborting call and returning None", kind, funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
-                        BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf3, 2, outBuf3, 0x400);
+                        BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf3, 2, outBuf3, 0x400);
                         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf3, 2);
                         bError = true;
                         bProceed = false;
                     }
                 } else {
                     crt_sprintf_s_18990(fmtBuf4, 0x400, "Property %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name);
-                    BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf4, 2, outBuf4, 0x400);
+                    BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf4, 2, outBuf4, 0x400);
                     ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf4, 2);
                     bError = true;
                     bProceed = false;
@@ -1752,7 +1751,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                     BSScript_Internal_VirtualMachine_QueueFunctionCall(this, (char*)stack, callInfo);
                 } else if (BSScript_Internal_ValidateSignatureAndFixupNones(&func.ptr, &args, errBuf, 0x400)) {
                     if (errBuf[0]) {
-                        BSScript_FormatError_9ab10((Struct_14149e920*)stack, errBuf, 1, outBuf7, 0x400);
+                        BSScript_FormatError_9ab10((BSScript__Stack*)stack, errBuf, 1, outBuf7, 0x400);
                         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf7, 1);
                     }
                     int pushRes = BSScript_Stack_PushFrame(stack, &func.ptr, &typeInfo.ptr, &selfVar, &args);
@@ -1766,7 +1765,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                         }
                     } else if (pushRes == 1) {
                         crt_sprintf_s_18990(fmtBuf8, 0x400, "Unable to push new stack frame to call %s.%s()", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name, funcName.data);
-                        BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf8, 2, outBuf8, 0x400);
+                        BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf8, 2, outBuf8, 0x400);
                         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf8, 2);
                         bError = true;
                     } else {
@@ -1784,7 +1783,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                                 stack->state = 8;
                             } else {
                                 crt_sprintf_s_18990(fmtBuf9, 0x400, "Unable to call %s.%s() and suspend failed - returning None", ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->name, funcName.data);
-                                BSScript_FormatError_9ab10((Struct_14149e920*)stack, fmtBuf9, 2, outBuf9, 0x400);
+                                BSScript_FormatError_9ab10((BSScript__Stack*)stack, fmtBuf9, 2, outBuf9, 0x400);
                                 ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf9, 2);
                                 bError = true;
                             }
@@ -1799,7 +1798,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
                         }
                     }
                 } else {
-                    BSScript_FormatError_9ab10((Struct_14149e920*)stack, errBuf, 2, outBuf10, 0x400);
+                    BSScript_FormatError_9ab10((BSScript__Stack*)stack, errBuf, 2, outBuf10, 0x400);
                     ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf10, 2);
                     bError = true;
                 }
@@ -1826,10 +1825,10 @@ return_none:
 // handle-wrapped tasklet/state objects, advances a2's state (+0x68) or reports an unrunnable
 // frame, under TLS alloc-tag 0x14. Returns true when the frame was deferred (a4 path with
 // nothing to run), false otherwise.
-bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* frame /* src: GUESS (high) */, char useParent /* src: GUESS (high) */, char defer /* src: GUESS (high) */) {
+bool BSScript__Internal__VirtualMachine::ResumeStackFrame(BSScript__Stack* frame /* src: GUESS (high) */, char useParent /* src: GUESS (high) */, char defer /* src: GUESS (high) */) {
     SKD_FN(1414bae50);
     AutoMemContext tag(MC_VM_SYSTEM);
-    Struct_1414bae50_parentFrame* parentFrame = (Struct_1414bae50_parentFrame*)(useParent ? (char*)frame->topFrame : 0);  // src: GUESS (medium)
+    Struct_1414bae50_parentFrame* parentFrame = (Struct_1414bae50_parentFrame*)(useParent ? (char*)frame->top : 0);  // src: GUESS (medium)
     long long* taskSrc = parentFrame ? (long long*)&parentFrame->self : (long long*)BSScript_GetNoneVariable();  // src: GUESS (low)
     Handle taskHandle;  // src: GUESS (medium)
     BSScript_Variable_Assign((unsigned long long*)&taskHandle, (unsigned long long*)taskSrc);
@@ -1842,14 +1841,14 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
             _InterlockedIncrement((volatile long*)refObj);
         }
     }
-    Struct_1414bae50_resumeFrame* resumeFrame = (Struct_1414bae50_resumeFrame*)(useParent ? parentFrame->previousFrame : *(char**)&frame->topFrame);  // src: GUESS (low)
+    Struct_1414bae50_resumeFrame* resumeFrame = (Struct_1414bae50_resumeFrame*)(useParent ? parentFrame->previousFrame : *(char**)&frame->top);  // src: GUESS (low)
     Handle resumeHandle;  // src: GUESS (medium)
     if (resumeFrame)
         BSScript_Variable_Assign((unsigned long long*)&resumeHandle, &resumeFrame->self);
     s64* resumeSlot = (s64*)BSScript_Variable_AsObjectReference((unsigned*)&resumeHandle);  // src: GUESS (medium)
     int* resumeObj = (int*)(*resumeSlot);  // src: GUESS (medium)
     bool result;
-    if (*resumeSlot && (*resumeObj & 2) == 0 && (unsigned)(frame->unk84 - 1) > 1) {
+    if (*resumeSlot && (*resumeObj & 2) == 0 && (unsigned)(frame->stackType - 1) > 1) {
         if (!defer) {
             long long outVal = 0;  // src: GUESS (low)
             bool r = this->SuspendStack((volatile long*)frame, (void**)&outVal);
@@ -1888,7 +1887,7 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
     }
     if (useParent)
         BSScript_Stack_PopFrame(frame);
-    if (!frame->frameCount) {
+    if (!frame->frames) {
         frame->state = 1;
         BSScript__IStackCallbackFunctor* callback = (BSScript__IStackCallbackFunctor*)frame->callback;  // src: GUESS (medium)
         if (callback) {
@@ -1896,7 +1895,7 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
             BSScript_Variable_Assign((unsigned long long*)argPair, (unsigned long long*)&frame->returnValue[0]);
             ((void (*)(char*, void*))(*(const BSScript__IStackCallbackFunctor_vtbl**)callback)->operator_)((char*)callback, argPair);
         }
-        int prevState = frame->unk84;  // src: GUESS (medium)
+        int prevState = frame->stackType;  // src: GUESS (medium)
         this->CleanupStackRequest((char*)frame);
         int* taskFlags = (int*)(*taskSlot);  // src: GUESS (medium)
         if (taskFlags) {
@@ -1914,10 +1913,10 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
         }
         return false;
     }
-    BSScript__Internal__CodeTasklet* tasklet = (BSScript__Internal__CodeTasklet*)*(char**)&frame->tasklet;  // src: GUESS (medium)
+    BSScript__Internal__CodeTasklet* tasklet = (BSScript__Internal__CodeTasklet*)*(char**)&frame->owningTasklet;  // src: GUESS (medium)
     if (!tasklet) {
         char serrorString[1024] /* name src: FO4_PDB */;
-        BSScript_FormatError_9ab10((Struct_14149e920*)frame, "Unable to resume function (missing tasklet information) - returning None", 2, serrorString, 0x400);
+        BSScript_FormatError_9ab10((BSScript__Stack*)frame, "Unable to resume function (missing tasklet information) - returning None", 2, serrorString, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(serrorString, 2);
         BSScript_Variable_Assign((unsigned long long*)&frame->returnValue[0], (unsigned long long*)BSScript_GetNoneVariable());
         this->DispatchOrQueueCommand(frame);
@@ -1956,9 +1955,9 @@ void BSScript__Internal__VirtualMachine::ProcessFunctionMessages(float budget /*
     if (hasMsg) {
         do {
             if (msg.type == 1) {
-                this->DispatchMethodCall_1414ba380((Struct_14149c7d0*)msg.msgData, (char**)&msg.obj, 0);
+                this->DispatchMethodCall_1414ba380((BSScript__Stack*)msg.msgData, (char**)&msg.obj, 0);
             } else if (msg.type == 2) {
-                this->ResumeStackFrame((Struct_14149c7d0*)msg.msgData, 1, 0);
+                this->ResumeStackFrame((BSScript__Stack*)msg.msgData, 1, 0);
             } else {
                 ((BSScript__ErrorLogger*)*(char**)&this->errorLogger)->RecordError("Internal Error: Unknown function message", 2);
             }
@@ -2012,7 +2011,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                         ::BSScript_Internal_VirtualMachine_PushTask(this, tasklet);
                     } else {
                         char buf[1024];
-                        BSScript_FormatError_9ab10((Struct_14149e920*)cur, "Unable to thaw stack (missing tasklet information)", 2, buf, 0x400);
+                        BSScript_FormatError_9ab10(cur, "Unable to thaw stack (missing tasklet information)", 2, buf, 0x400);
                         ((BSScript__ErrorLogger*)*(char**)&this->errorLogger)->RecordError(buf, 2);
                     }
                 }
@@ -2065,12 +2064,12 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
     unlock(lock);
     if (more) {
         for (;;) {
-            Struct_14149c7d0* item = (Struct_14149c7d0*)(popped[0]);
+            BSScript__Stack* item = (BSScript__Stack*)(popped[0]);
             if (item)
                 _InterlockedIncrement((volatile long*)item);
             Opaque_1414bb8b0_res* res = 0;
             BSScript__IVMSaveLoadInterface* handler = &static_cast<BSScript__IVMSaveLoadInterface&>(*this);  // src: GUESS (confidence: medium) (read off the code: handler -> BSScript__IVMSaveLoadInterface)
-            bool handled = ((unsigned char (*)(void*, unsigned int, char**))(*(const BSScript__IVMSaveLoadInterface_vtbl**)handler)->GetStackByID)(handler, item->stackId, (char**)&res);
+            bool handled = ((unsigned char (*)(void*, unsigned int, char**))(*(const BSScript__IVMSaveLoadInterface_vtbl**)handler)->GetStackByID)(handler, item->stackID, (char**)&res);
             if (res)
                 releaseRef((volatile long*)res);
             if (handled) {
@@ -2569,7 +2568,7 @@ bool BSScript__Internal__VirtualMachine::CreateArrayImpl(long long* src /* src: 
     volatile int* newRef = 0;  // src: GUESS (medium)
     if (oldRef) {
         *slot = 0;
-        ReleaseRefCountedObject_cc9e0((Struct_14149bce0*)oldRef);
+        ReleaseRefCountedObject_cc9e0((BSScript__Array*)oldRef);
     }
     bool result = true;  // src: GUESS (medium)
     void* block = MemoryManager::Instance().Allocate((count64 + 2) << 4, 0, false);  // src: GUESS (medium)
@@ -2582,7 +2581,7 @@ bool BSScript__Internal__VirtualMachine::CreateArrayImpl(long long* src /* src: 
         if (newRef)
             _InterlockedIncrement((volatile long*)newRef);
         *slot = newRef;
-        ReleaseRefCountedObject_cc9e0((Struct_14149bce0*)prevRef);
+        ReleaseRefCountedObject_cc9e0((BSScript__Array*)prevRef);
     }
     if (*slot) {
         allocArgs[0] = (long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -3217,7 +3216,7 @@ AFTER_LOOPS:
                     if (fObj)
                         BSScript_Object_UnlockForRunning((long long)fObj, req.stack);
                     frame = frame->next;
-                    BSScript_Stack_PopFrame((Struct_14149c7d0*)req.stack);
+                    BSScript_Stack_PopFrame((BSScript__Stack*)req.stack);
                 }
                 unsigned int stackId = *((unsigned int*)req.stack + 0x20);
                 unsigned int shash = 0;

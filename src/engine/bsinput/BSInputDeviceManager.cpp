@@ -139,8 +139,6 @@ struct Struct_140cf99a0_self {
 static_assert(sizeof(Struct_140cf99a0_self) == 0x68, "Struct_140cf99a0_self layout");
 }
 // Releases six object slots at this+0x60: vcall[3], then deleting dtor vcall[0](1), then null the slot.
-// Opaque_140cf99a0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cf99a0_self;
 
 // sub_140cf95f0  name: BSInputDeviceManager::PollInputDevices  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140cf95f0: notify six sub-objects at +0x60 (vslot 0x10), run global refresh helpers, clear flag +0xF0 and conditionally call sub_140cfa8f0.
@@ -204,7 +202,7 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
     char* volatile nextSub;  // src: GUESS (low)
     try {
         curSub = (char*)((Struct_140cf90c0_self*)this);
-        BSTArrayHeapAllocator_ctor(((Struct_140cf90c0_self*)this));  // src: GUESS (low)
+        BSTArrayHeapAllocator_ctor(this);  // src: GUESS (low)
         BSTArrayBase_ctor(&((Struct_140cf90c0_self*)this)->sinkCount);  // src: GUESS (low)
         curSub = (char*)&((Struct_140cf90c0_self*)this)->pendingRegisters;
         BSTArrayHeapAllocator_ctor(&((Struct_140cf90c0_self*)this)->pendingRegisters);  // src: GUESS (low)
@@ -215,7 +213,7 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
         int deviceIndex = 0;  // src: GUESS (medium)
         ((Struct_140cf90c0_self*)this)->lock = 0;
         ((Struct_140cf90c0_self*)this)->notifying = 0;
-        unsigned long long adj = (unsigned long long)&((Struct_140cf90c0_self*)((Struct_140cf90c0_self*)this))->unk58[0];  // src: GUESS (low)
+        unsigned long long adj = (unsigned long long)&((Struct_140cf90c0_self*)(this))->unk58[0];  // src: GUESS (low)
         (*(void**)&g_Main_ctor_ptr) = adj ? (void*)(adj - 0x58) : 0;
         ((Struct_140cf90c0_self*)this)->unk90 = 1;
         curSub = (char*)&((Struct_140cf90c0_self*)this)->otherSinks;
@@ -293,7 +291,7 @@ unsigned int BSInputDeviceManager::GetKeyFromName(int idx /* src: GUESS (medium)
 // sub_140cf99a0  name: BSInputDeviceManager::DestroyInputDevices  // src: FO4_PDB (order: between 140cf95f0 and 140cfa530; same size, bytes alike, no other candidate close; FO4 size 93, here 93)
 long long BSInputDeviceManager::DestroyInputDevices() {
     SKD_FN(140cf99a0);
-    Opaque_140cf99a0_self* self /* src: GUESS (medium) */ = (Opaque_140cf99a0_self*)this;
+    BSInputDeviceManager* self /* src: GUESS (medium) */ = this;
     void** slot = &((Struct_140cf99a0_self*)self)->devices;  // src: GUESS (medium)
     s64 remaining = 6;  // src: GUESS (high)
     long long lastResult;  // src: GUESS (low)

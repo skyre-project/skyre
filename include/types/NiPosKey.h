@@ -8,10 +8,10 @@
 #include "skd_ints.h"
 
 struct BSStream;  // classhdr: method type
-struct Struct_140f60230;  // classhdr: method type
+struct NiStream;
 struct NiPosKey {
     SKD_METHOD void LoadBinary(BSStream* stream /* name src: FO4_PDB */); // sub_140f6fcc0
-    static SKD_METHOD void SaveBinary(Struct_140f60230* stream /* name src: FO4_PDB */, char* pkKey /* name src: FO4_PDB */); // sub_140f6fd10
+    static SKD_METHOD void SaveBinary(NiStream* stream /* name src: FO4_PDB */, char* pkKey /* name src: FO4_PDB */); // sub_140f6fd10
     static SKD_METHOD bool Equal(float* lhs /* src: GUESS (low) */, float* rhs /* src: GUESS (low) */); // sub_140f6fd50
     static SKD_METHOD float* GenInterp(float* out /* src: GUESS (high) */, float time /* src: GUESS (medium) */, char* keyData /* src: GUESS (medium) */, int interpType /* src: GUESS (medium) */, unsigned keyCount /* src: GUESS (medium) */, int* cachedIndex /* src: GUESS (high) */, unsigned char keyStride /* src: GUESS (high) */); // sub_140f6fdb0
     static SKD_METHOD float* CoordinateFrame(float t /* src: GUESS (medium) */, long long keyA /* src: GUESS (medium) */, long long keyB /* src: GUESS (medium) */, int pathType /* src: GUESS (medium) */, float* tangent /* src: GUESS (medium) */, float* normal /* src: GUESS (medium) */, float* binormal /* src: GUESS (medium) */, float* curvatureOut /* src: GUESS (medium) */); // sub_140f6ffb0

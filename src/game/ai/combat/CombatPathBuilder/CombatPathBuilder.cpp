@@ -9,7 +9,7 @@
 #include "types/BSPathingCellManager.h"
 #include "types/_nested.h"
 #include "types/CombatNavmeshSearch.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingNode.h"
 #include "types/Struct_1408ded50.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPathBuilder.h"
@@ -934,15 +934,15 @@ void AddPoint(Struct_1408ded50* solution, const PathPoint* point) {
     PathingLocation location(point);
     PathingLocation copy(location.data);
     float direction[3] = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};
-    Struct_1411b6600* const nodes = (Struct_1411b6600*)&solution->nodes;  // BSPathingSolution::CurrentPathingNodes
+    clib::BSTArray<BSPathingNode>* const nodes = (clib::BSTArray<BSPathingNode>*)&solution->nodes;  // BSPathingSolution::CurrentPathingNodes
     unsigned index;
     {
         FunctorGuard allocator(vtbl_1417e16e8, nodes);
-        index = BSTArrayBase_AddUninitialized((unsigned*)&nodes->unk10, &allocator.f, nodes->unk08, kPathNodeSize);
+        index = BSTArrayBase_AddUninitialized((unsigned*)&nodes->size, &allocator.f, nodes->capacity, kPathNodeSize);
     }
     if (index == 0xFFFFFFFF) return;
     PathingLocation argument(copy.made);
-    BSPathBuilder_ctor_03cd0(*(char**)nodes + (size_t)kPathNodeSize * index, argument.made, (unsigned*)direction);
+    BSPathBuilder_ctor_03cd0((char*)nodes->data + (size_t)kPathNodeSize * index, argument.made, (unsigned*)direction);
 }
 
 }  // namespace

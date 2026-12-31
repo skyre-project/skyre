@@ -12,9 +12,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-// Opaque_140ef84e0_node: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ef84e0_node;
-
 namespace {
 // Struct_140ef84e0_geom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef84e0_geom {
@@ -160,12 +157,12 @@ void NiTimeController::LinkObject(NiStream* kStream /* name src: FO4_PDB */) {
     // Resolve the new next-controller and take a reference on it before swapping.
     NiTimeController* linked = (NiTimeController*)NiStream_GetObjectFromLinkID(kStream);  // src: GUESS (medium)
     NiTimeController* prevNext = this->next;  // src: GUESS (high)
-    if ((void*)prevNext != linked) {
+    if (prevNext != linked) {
         if (linked)
-            _InterlockedIncrement((volatile long*)&linked->_refCount);
+            _InterlockedIncrement(&linked->_refCount);
         this->next = linked;
         // Release the old next; destroy it when the last reference goes away.
-        if (prevNext && _InterlockedExchangeAdd((volatile long*)&prevNext->_refCount, -1) == 1)
+        if (prevNext && _InterlockedExchangeAdd(&prevNext->_refCount, -1) == 1)
             prevNext->DeleteThis();
     }
     NiObjectNET* targetObj = (NiObjectNET*)NiStream_GetObjectFromLinkID(kStream);  // src: GUESS (medium)
@@ -295,7 +292,7 @@ void NiTimeController::dtor() noexcept {
     NiTimeController* nextCtrl = this->next;  // src: GUESS (medium) (next controller released below)
     if (nextCtrl != 0) {
         // refcount lives at +0x08; last reference frees the object via DeleteThis (slot 1)
-        if (_InterlockedExchangeAdd((volatile long*)&nextCtrl->_refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd(&nextCtrl->_refCount, -1) == 1) {
             nextCtrl->DeleteThis();
         }
     }
@@ -308,7 +305,7 @@ void NiTimeController::dtor() noexcept {
 void NiTimeController::SetTarget(NiObjectNET* target /* src: GUESS (high) */) {
     SKD_FN(140ef8370);
     if (this->target != target) {
-        _InterlockedIncrement((volatile long*)&this->_refCount);
+        _InterlockedIncrement(&this->_refCount);
         NiObjectNET* oldTarget = this->target;  // src: GUESS (medium)
         if (oldTarget && oldTarget->controllers)
             oldTarget->RemoveController((NiTransformController*)this);
@@ -327,7 +324,7 @@ void NiTimeController::SetTarget(NiObjectNET* target /* src: GUESS (high) */) {
             }
         }
         // Drop the reference taken above; destroy this if it was the last one.
-        if (_InterlockedExchangeAdd((volatile long*)&this->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&this->_refCount, -1) == 1)
             this->DeleteThis();
     }
 }
@@ -349,7 +346,7 @@ void NiTimeController::StartAnimations() {
         NiObjectNET* childB = (NiObjectNET*)geom->childB;  // src: GUESS (low)
         if (childB != 0 && childB->controllers != nullptr) NiTimeController_StartAnimations((NiNode*)childB);
     }
-    Opaque_140ef84e0_node* node = (Opaque_140ef84e0_node*)self->AsNode();  // src: GUESS (medium)
+    NiNode* node = self->AsNode();  // src: GUESS (medium)
     if (node != 0 && self->children.freeIdx != 0) {
         unsigned long long index = 0;  // src: GUESS (medium)
         unsigned int nextIndex;  // src: GUESS (medium)
@@ -458,7 +455,7 @@ struct NextRef_140ef8940 {
     NiTimeController* ptr;
     explicit NextRef_140ef8940(NiTimeController* p) : ptr(p) {}
     ~NextRef_140ef8940() noexcept {
-        if (ptr && _InterlockedExchangeAdd((volatile long*)&ptr->_refCount, -1) == 1)
+        if (ptr && _InterlockedExchangeAdd(&ptr->_refCount, -1) == 1)
             ptr->DeleteThis();
     }
 };

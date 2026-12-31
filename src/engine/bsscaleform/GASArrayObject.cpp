@@ -2,8 +2,8 @@
 // Layout: types/GASArrayObject.h
 #include "types/GASArrayObject.h"
 #include "types/Struct_140da1da0.h"
-#include "types/Struct_140d5f5e0.h"
-#include "types/Struct_140d0cd70.h"
+#include "types/GASEnvironment.h"
+#include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140d12200.h"
 #include "types/GASEnvironment.h"
@@ -174,8 +174,8 @@ void GASArrayObject::GAS_ArrayJoin() {
     Struct_140d67b60_arrObj* arrObj = (Struct_140d67b60_arrObj*)(pThis ? (pThis - 0x20) : nullptr);
 
     long long buf[6];
-    Struct_140d5f5e0* env = (Struct_140d5f5e0*)fnCall->Env;
-    Struct_140da1da0* strMgr = env->stringContext;
+    GASEnvironment* env = fnCall->Env;
+    Struct_140da1da0* strMgr = (Struct_140da1da0*)env->StringContext_pContext;
     GStringBuffer_ctor_fcaa0((GStringBuffer*)buf, (GMemoryHeap*)strMgr->unk520);
 
     arrObj->unk94 = 0;
@@ -202,11 +202,11 @@ void GASArrayObject::GAS_ArrayJoin() {
 
     resStr->refCount++;
 
-    Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;
-    if (retVal->valueType >= 5u) {
+    GASValue* retVal = fnCall->Result;
+    if (retVal->T >= 5u) {
         GASValue_DropRefs(retVal);
     }
-    retVal->valueType = 5;
+    retVal->T = 5;
     retVal->payload = resStr;
 
     int rc = resStr->refCount;
@@ -234,13 +234,13 @@ void GASArrayObject::GAS_ArrayToString() {
 
     if (++arr->recursionDepth >= 255) {
         GFxLogBase_GFxLog_LogScriptError(arr->logContext + 0x18, "256 levels of recursion is reached\n");
-        Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> Struct_140d0cd70)
+        GASValue* retVal = fnCall->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> GASValue)
         Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
         Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
-        if (retVal->valueType >= 5u) {
+        if (retVal->T >= 5u) {
             GASValue_DropRefs(retVal);
         }
-        retVal->valueType = 5;
+        retVal->T = 5;
         Struct_140d693f0_emptyStr* emptyStr = (Struct_140d693f0_emptyStr*)strCtx->emptyStr;
         retVal->payload = emptyStr;
         ++emptyStr->refCount;
@@ -257,11 +257,11 @@ void GASArrayObject::GAS_ArrayToString() {
         Struct_140cf4d20* newStr = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(strCtx2->stringManager, cstr, buf.size);
         ++newStr->refCount;
 
-        Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;
-        if (retVal->valueType >= 5u) {
+        GASValue* retVal = fnCall->Result;
+        if (retVal->T >= 5u) {
             GASValue_DropRefs(retVal);
         }
-        retVal->valueType = 5;
+        retVal->T = 5;
         retVal->payload = newStr;
 
         int rc = newStr->refCount;

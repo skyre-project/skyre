@@ -1,6 +1,7 @@
 // Sky: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Sky.h
 #include "mem_context.h"
+#include "types/Calendar.h"
 #include "mem_context.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
@@ -490,9 +491,8 @@ extern "C" void Sky_UpdateFog(char* self);  // 140413a30
 extern "C" void Sky_UpdateSound(char* self);  // 140414180
 extern "C" void Sky_UpdateAurora(char* self);  // 140414780
 extern "C" void Sky_HandleClimateChange(char* self);  // 140414fe0
-struct Struct_140645ef0;
 extern "C" void Sky_UpdateEffects(char* self);  // 1404182d0
-extern "C" float Calendar_GetHour(const Struct_140645ef0* self);  // 140645fe0
+extern "C" float Calendar_GetHour(const Calendar* self);  // 140645fe0
 extern "C" unsigned Calendar_GetDaysPassed(void* self);  // 140646000
 extern "C" char* sub_14065c8d0();
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
@@ -524,7 +524,7 @@ struct RefGuard_140411ec0 {
     __forceinline ~RefGuard_140411ec0() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -682,12 +682,12 @@ inline void push_ref(char* arrayArg /* src: GUESS (high) */, void* ref /* src: G
     AllocFunctor functor;  // src: GUESS (medium) (heap array functor)
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = (char*)array;
-    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&array->size, &functor, array->capacity, 8);  // src: GUESS (medium) (index of new element)
+    unsigned slot = BSTArrayBase_AddUninitialized(&array->size, &functor, array->capacity, 8);  // src: GUESS (medium) (index of new element)
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFFu) {
         ((void**)*(char**)array)[slot] = ref;
         if (ref)
-            _InterlockedIncrement((volatile long*)&((NiRefObject*)ref)->_refCount);
+            _InterlockedIncrement(&((NiRefObject*)ref)->_refCount);
     }
 }
 }
@@ -800,7 +800,7 @@ __forceinline void ChangeWeather(Sky* sky, TESWeather* weather) {
 __forceinline void TellRegions(TESWeather* weather) {
     using RegionNode = clib::BSSimpleList<TESRegion*>;
     char* regions = reinterpret_cast<char*>(g_pTESDataHandler->regionList);
-    for (RegionNode* node = regions ? reinterpret_cast<RegionNode*>((RegionNode*)&((TESRegionList*)regions)->_listHead) : nullptr; node && node->item; node = node->next)
+    for (RegionNode* node = regions ? reinterpret_cast<RegionNode*>(&((TESRegionList*)regions)->_listHead) : nullptr; node && node->item; node = node->next)
         node->item->SetCurrentWeather(weather);
 }
 
@@ -823,8 +823,6 @@ struct Struct_140416a90_blendInts {
 };
 static_assert(sizeof(Struct_140416a90_blendInts) == 0x10, "Struct_140416a90_blendInts layout");
 }
-// Opaque_140416a90_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140416a90_owner;
 extern "C" long long TESWeatherList_GetWeatherOfType(void*, unsigned int);  // 14030a500
 namespace {
 // Struct_140418660_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1190,13 +1188,13 @@ after_cleanup:
 // sub_140411ec0: Sky::Update
 void Sky::Update(float delta /* src: GUESS (medium) */) {
     SKD_FN(140411ec0);
-    Sky* self /* src: GUESS (medium) */ = (Sky*)this;
+    Sky* self /* src: GUESS (medium) */ = this;
     AutoMemContext tagScope(MC_GAME_SKY);
 
     if (!g_pPlayer->parentCell)
         return;
 
-    this->currentGameHour = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+    this->currentGameHour = Calendar_GetHour((const Calendar*)Calendar_pInstance);
     unsigned int resolvedId = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (low)
     (void)appMain;
     char* lookupKey = sub_14065c8d0();  // src: GUESS (low)
@@ -1220,7 +1218,7 @@ void Sky::Update(float delta /* src: GUESS (medium) */) {
 after_lookup:
     bool resetBlend = false;  // src: GUESS (low)
     unsigned int flags1DC = this->flags;  // src: GUESS (low)
-    unsigned int* idPtr = (unsigned int*)&self->currentRoom;  // src: GUESS (low)
+    unsigned int* idPtr = &self->currentRoom;  // src: GUESS (low)
     if ((flags1DC & 2) != 0) {
         this->previousRoom = (BSUntypedPointerHandle_16_10_hNull);
         *idPtr = resolvedId;
@@ -1256,7 +1254,7 @@ after_lookup:
     long long blendA;  // src: GUESS (low)
     {
         RefGuard_140411ec0 previousRoomGuard;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)&self->previousRoom, &previousRoomGuard.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&self->previousRoom, &previousRoomGuard.p);
         blendA = previousRoomGuard.p ? ExtraDataList_GetRoomImageSpace((long long)(previousRoomGuard.p + 0x70)) : 0;
     }
 
@@ -1298,10 +1296,10 @@ after_blend:
         Sky_UpdateFog((char*)self);
         Atmosphere* atmosphereObj = this->atmosphere;
         if (atmosphereObj)
-            atmosphereObj->Update((Sky*)self, delta);
+            atmosphereObj->Update(self, delta);
         Sun* sunObj = this->sun;
         if (sunObj)
-            sunObj->Update((Sky*)self, delta);
+            sunObj->Update(self, delta);
 
         float x = this->skyColor[12].red * 0.83332998f;
         float y = this->skyColor[12].green * 0.83332998f;
@@ -1368,16 +1366,16 @@ after_blend:
         Sky_UpdateAurora((char*)self);
         Atmosphere* atmosphereNow = this->atmosphere;
         if (atmosphereNow)
-            atmosphereNow->Update((Sky*)self, delta);
+            atmosphereNow->Update(self, delta);
         Stars* starsObj = this->stars;
         if (starsObj)
-            starsObj->Update((Sky*)self, delta);
+            starsObj->Update(self, delta);
         Clouds* cloudsObj = this->clouds;
         if (cloudsObj)
-            cloudsObj->Update((Sky*)self, delta);
+            cloudsObj->Update(self, delta);
         Sun* sunNow = this->sun;
         if (sunNow)
-            sunNow->Update((Sky*)self, delta);
+            sunNow->Update(self, delta);
         NiNode* auroraNode = this->auroraRoot;
         if (auroraNode) {
             Arg28 arg;
@@ -1398,10 +1396,10 @@ after_blend:
         }
         SkyObject* masserNow = this->masser;
         if (masserNow)
-            masserNow->Update((Sky*)self, delta);
+            masserNow->Update(self, delta);
         SkyObject* secundaNow = this->secunda;
         if (secundaNow)
-            secundaNow->Update((Sky*)self, delta);
+            secundaNow->Update(self, delta);
         Precipitation* precipObj = this->precip;
         if (precipObj)
             precipObj->Update(delta);
@@ -1522,7 +1520,7 @@ uint32_t Sky::UpdateColors() {
             bool hasDist = false;
             if ((g_tes) && (g_tes)->interiorCell) {
                 TESObjectCELL* cell = (TESObjectCELL*)(*(char**)&(g_tes)->interiorCell);
-                cell->GetDataDirectionalColor((float*)&this->skyColor[4].red);
+                cell->GetDataDirectionalColor(&this->skyColor[4].red);
                 TESObjectCELL_GetDataAmbientColor((char*)(g_tes)->interiorCell, (float*)&this->skyColor[3].red);
                 TESObjectCELL_GetAmbientColor((char*)(g_tes)->interiorCell, (float*)&this->skyColor[1].red);
                 TESObjectCELL_GetLandColorRGB((char*)(g_tes)->interiorCell, (float*)&this->skyColor[12].red);
@@ -1700,13 +1698,13 @@ uint32_t Sky::UpdateColors() {
             int curMode = *(int*)&this->mode;
             if ((curMode == 2 && (g_tes)->interiorCell) || *(char**)&this->extLightingOverride) {
                 BGSLightingTemplate* is = (BGSLightingTemplate*)*(char**)&this->extLightingOverride;
-                float* directionalColorPtr = (float*)&this->skyColor[4].red;
+                float* directionalColorPtr = &this->skyColor[4].red;
                 float fadeStart, fadeEnd;
                 if (is) {
                     BGSLightingTemplate_GetDataDirectionalColor((char*)is, directionalColorPtr);
-                    BGSLightingTemplate_GetDataAmbientColor(*(char**)&this->extLightingOverride, (float*)&this->skyColor[3].red);
-                    BGSLightingTemplate_UnpackPackedColorRGB(*(char**)&this->extLightingOverride, (float*)&this->skyColor[1].red);
-                    BGSLightingTemplate_UnpackPackedRGBToFloat3(*(char**)&this->extLightingOverride, (float*)&this->skyColor[12].red);
+                    BGSLightingTemplate_GetDataAmbientColor(*(char**)&this->extLightingOverride, &this->skyColor[3].red);
+                    BGSLightingTemplate_UnpackPackedColorRGB(*(char**)&this->extLightingOverride, &this->skyColor[1].red);
+                    BGSLightingTemplate_UnpackPackedRGBToFloat3(*(char**)&this->extLightingOverride, &this->skyColor[12].red);
                     Sky_GetDirectionalAmbientColorsFromTemplate(((char*)this), *(void**)&this->extLightingOverride, nullptr, 0.0f, &blk, &ambientColorB, &ambientWeightB);
                     fadeStart = BGSLightingTemplate_GetLightFadeStart(*(char**)&this->extLightingOverride);
                     fadeEnd = BGSLightingTemplate_GetLightFadeEnd(*(char**)&this->extLightingOverride);
@@ -1995,7 +1993,7 @@ void Sky::UpdateAurora() {
             if (this->auroraRoot == nullptr) {
                 Struct_140414780_req* req = (Struct_140414780_req*)this->auroraModel.entry;
                 if (!req) {
-                    TESWeather* src = (TESWeather*)(hasCurr ? (char*)this->currentWeather : (char*)this->lastWeather);
+                    TESWeather* src = (hasCurr ? this->currentWeather : this->lastWeather);
                     TESModel* texObj = (TESModel*)&src->aurora;
                     const char* name = texObj->GetModel();
                     ModelLoadParams params;
@@ -2210,7 +2208,7 @@ void Sky::ForceWeather(TESWeather* x, bool flag) {
     *(unsigned*)&this->currentWeatherPct = 0x3f800000;
     this->UpdateHDRValues();
     PlayerRegionState_pInstance->lastKnownWeatherRegion = nullptr;
-    float gameHour = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);  // src: GUESS (medium)
+    float gameHour = Calendar_GetHour((const Calendar*)Calendar_pInstance);  // src: GUESS (medium)
     // set bit 1, clear bit 0
     this->flags = (this->flags & 0xfffffffe) | 2;
     this->currentGameHour = gameHour;
@@ -2351,7 +2349,7 @@ void Sky::PreloadWorldMapSkyTextures() {
     *(unsigned int*)&self->currentWeatherPct = 0x3f800000;
     self->UpdateHDRValues();
     PlayerRegionState_pInstance->lastKnownWeatherRegion = nullptr;
-    float currentTime = Calendar_GetHour((const Struct_140645ef0*)(*(char**)&Calendar_pInstance));  // src: GUESS (medium) (current game time)
+    float currentTime = Calendar_GetHour((const Calendar*)(*(char**)&Calendar_pInstance));  // src: GUESS (medium) (current game time)
     self->currentGameHour = currentTime;
     self->lastWeatherUpdate = currentTime;
     self->flags = (self->flags & ~1u) | 2u;
@@ -2490,7 +2488,7 @@ void Sky::SetWeather(TESWeather* x, bool useOverride /* src: GUESS (medium) */, 
 // Computes weighted float blend from two bone/transform sources into out-params (sub_140416a90).
 void Sky::FillCloudColorBlendColors(float* blendOut /* src: GUESS (medium) */, float* accum /* src: GUESS (medium) */, TESWeather* srcA /* src: GUESS (medium) */, TESWeather* srcB /* src: GUESS (medium) */, int key /* src: GUESS (low) */, int* idxA /* src: GUESS (medium) */, int* idxB /* src: GUESS (medium) */) {
     SKD_FN(140416a90);
-    Opaque_140416a90_owner* owner /* src: GUESS (low) */ = (Opaque_140416a90_owner*)this;
+    Sky* owner /* src: GUESS (low) */ = this;
     Struct_140416a90_blendInts* blendInts = (Struct_140416a90_blendInts*)blendOut;  // src: GUESS (medium) (same buffer viewed as ints)
     if (!srcA)
         return;
@@ -2571,7 +2569,7 @@ void Sky::StoreCloudTextures() {
     if (sub->numLayers == 0) {
         return;
     }
-    Array* arr = reinterpret_cast<Array*>((char*)&this->storedCloudTextures);
+    Array* arr = reinterpret_cast<Array*>(&this->storedCloudTextures);
     s64 off = 0x10;
     do {
         Struct_140418660_entry* entry = (Struct_140418660_entry*)*reinterpret_cast<char**>((char*)sub + off);

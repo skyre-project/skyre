@@ -1,6 +1,7 @@
 // CombatBehaviorTreeNodeObjectBase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeObjectBase.h
 #include "tls_block.h"
+#include "types/BSPathingLocation.h"
 #include "ref_release.h"
 #include "types/CombatMagicCaster.h"
 #include "polymorphic_object.h"
@@ -1710,7 +1711,6 @@ extern "C" char CombatBehaviorRangedAttack_Exit(long long);  // 14055dc90
 #include "array_element.h"
 struct Pathing;
 struct CombatTargetSaveRecord;
-struct Struct_1411b6ab0;
 extern "C" unsigned int DAT_14369a278;
 extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, Struct_14055f110* out, unsigned n);
 extern "C" void sub_140871190(unsigned long long p, float f);
@@ -1808,12 +1808,12 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, char* key);  // 1404d71a0
 extern "C" void Actor_SetPathfindingGoal_a56b0(char* self, char** param_2);  // 1406a56b0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
-extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
 extern "C" Pathing* DAT_1431df208;
 namespace {
 struct Tmp {
     char d[56];
-    ~Tmp() { BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)this); }
+    ~Tmp() { BSPathingLocation_dtor_b6ab0((BSPathingLocation*)this); }
 };
 struct Hdl {
     unsigned id;

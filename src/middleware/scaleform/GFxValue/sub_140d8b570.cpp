@@ -4,7 +4,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GFxTextEditorKit.h"
 #include "types/GFxTextDocView.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140d8b570_140d8b570: the fields this code uses; src: SHAPE (1 accesses, class not known)

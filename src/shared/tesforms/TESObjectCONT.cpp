@@ -194,9 +194,7 @@ namespace {
 typedef unsigned char (*fn68be80_t)(char*, void*, unsigned, unsigned, unsigned, void*);
 }
 struct TESObjectCONT;
-struct Opaque_140282354_a1;
 extern "C" TESObjectCONT* TESObjectCONT_dtor_82370(TESObjectCONT* self, char freeFlag);  // 140282370
-struct Opaque_140282360_a1;
 
 // sub_140281550  name: TESObjectCONT::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
 // sub_140281550: TESObjectTREE::Load
@@ -577,7 +575,7 @@ bool TESObjectCONT::CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Act
     Actor* actorForUnlock = 0;  // src: GUESS (medium) (same actor re-checked for the unlock path)
     if (actor->formType == 0x3e)
         actorForUnlock = actor;
-    if (((char*)actor) != (char*)(*(void**)&TESObjectREFR_pPlayerRefr)) {
+    if ((actor) != (*(void**)&TESObjectREFR_pPlayerRefr)) {
         if (refr->IsAnOwner((long long*)actorForUnlock, 1, 1))
             return true;
     }
@@ -595,7 +593,7 @@ bool TESObjectCONT::CanActivate(TESObjectREFR* refr /* src: GUESS (high) */, Act
 // sub_140282354: adjustor thunk (-0xA0) to sub_140282370
 TESObjectCONT* TESObjectCONT::DeletingDtor_140282354(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140282354);
-    Opaque_140282354_a1* subobject = (Opaque_140282354_a1*)this;
+    TESObjectCONT* subobject = this;
     return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)subobject - 0xA0), deleteFlags);
 }
 
@@ -604,6 +602,6 @@ TESObjectCONT* TESObjectCONT::DeletingDtor_140282354(char deleteFlags /* src: GU
 // Adjustor thunk to sub_140282370 (-0xb0)
 TESObjectCONT* TESObjectCONT::DeletingDtor_140282360(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140282360);
-    Opaque_140282360_a1* subobject = (Opaque_140282360_a1*)this;
+    TESObjectCONT* subobject = this;
     return TESObjectCONT_dtor_82370((TESObjectCONT*)((char*)subobject - 0xB0), deleteFlags);
 }

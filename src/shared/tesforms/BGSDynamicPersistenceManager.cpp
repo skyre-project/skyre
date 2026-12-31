@@ -303,8 +303,6 @@ struct ScrapPropArray {
 
 }
 // sub_1402043b0 (SkyrimSE.exe 1.7.104.0): f(); DAT_14219e5b8 = 0
-// Opaque_1402043b0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402043b0_ctx;
 extern "C" long long BSTArray_dtor_05c50(void*);  // 140205c50
 // 140205c50
 struct BGSDynamicPersistenceManager_1402043b0;
@@ -751,7 +749,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
 // sub_1402043b0 (SkyrimSE.exe 1.7.104.0): f(); DAT_14219e5b8 = 0
 void BGSDynamicPersistenceManager::Destruct_1402043b0() {
     SKD_FN(1402043b0);
-    Opaque_1402043b0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1402043b0_ctx*)this;
+    BGSDynamicPersistenceManager* ctx /* src: GUESS (low) */ = this;
     BSTArray_dtor_05c50(ctx);
     (*(BGSDynamicPersistenceManager_1402043b0**)&BGSDynamicPersistenceManager_pInstance) = 0;
 }

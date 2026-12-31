@@ -103,8 +103,6 @@ struct DummyEH {
     __forceinline ~DummyEH() {}
 };
 }
-// Opaque_1403ed3d0_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403ed3d0_unused;
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* src);
 extern "C" char DAT_1418245e0[];
 
@@ -497,7 +495,7 @@ bool TESResponse::GetAudioFullPath(char* apDest /* name src: FO4_PDB */, TESForm
 // sub_1403ed3d0: clear dst, append path pieces with "\\" separators via strcat_s (0x104 buffer), return 1
 char TESResponse::TestAudioFullPath(char* dst /* src: GUESS (high) */, const char* dirPath /* src: GUESS (medium) */, const char* subDir /* src: GUESS (medium) */, const char* Source /* src: GUESS (medium) */, const char* fileName /* src: GUESS (low) */, const char* suffix /* src: GUESS (low) */) {
     SKD_FN(1403ed3d0);
-    Opaque_1403ed3d0_unused* unused /* src: GUESS (low) */ = (Opaque_1403ed3d0_unused*)this;
+    TESResponse* unused /* src: GUESS (low) */ = this;
     // Build the path in dst; DAT_1418245e0 is the "\\" separator
     *dst = 0;
     strcat_s(dst, 0x104u, dirPath);

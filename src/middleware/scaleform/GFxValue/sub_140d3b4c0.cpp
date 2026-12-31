@@ -1,7 +1,7 @@
 // name: GFxDisplayList::ReplaceDisplayObject  // src: SCALEFORM_SDK (declared in GFxDlist.h; puts another character at a depth and takes over the old one's state where none is given)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d3b4c0: binary-search keyed replace of an entry in a pointer array, copying state from the source object
-#include "types/Struct_140d3a5a0.h"
+#include "types/GFxDisplayList.h"
 #include <intrin.h>
 
 namespace {
@@ -108,18 +108,18 @@ struct Struct_140d3b4c0_v11 {
 static_assert(sizeof(Struct_140d3b4c0_v11) == 0x98, "Struct_140d3b4c0_v11 layout");
 }
 
-extern "C" __int64 GFxDisplayList_AddDisplayObject(Struct_140d3a5a0* self, char* place, char* character, int flag);
+extern "C" __int64 GFxDisplayList_AddDisplayObject(GFxDisplayList* self, char* place, char* character, int flag);
 extern "C" __int64 GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" __int64* GArray_GFxFilterDesc_ctor(__int64* buf, char* obj);  // 140d301c0
 
-extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* position, Struct_140d3b4c0_a3* ch) {
-    unsigned long long unk08 = self->unk08;
+extern "C" __int64 sub_140d3b4c0(GFxDisplayList* self, Struct_140d3b4c0_a2* position, Struct_140d3b4c0_a3* ch) {
+    unsigned long long unk08 = self->DisplayObjectArray_Size;
     unsigned long long insertIndex = 0;
     int key = position->depth;
     long long sum = unk08;
     while (sum > 0) {
         long long idx = (sum >> 1) + (long long)insertIndex;
-        Struct_140d3b4c0_o* o = (Struct_140d3b4c0_o*)((void**)self->unk00)[idx];
+        Struct_140d3b4c0_o* o = (Struct_140d3b4c0_o*)((void**)self->DisplayObjectArray)[idx];
         if (o->depth >= key) {
             sum >>= 1;
         } else {
@@ -129,7 +129,7 @@ extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* po
     }
     if (insertIndex >= unk08)
         return GFxDisplayList_AddDisplayObject(self, (char*)position, (char*)ch, 1);
-    void** arr = (void**)self->unk00;
+    void** arr = (void**)self->DisplayObjectArray;
     Struct_140d3b4c0_v11* object = (Struct_140d3b4c0_v11*)arr[insertIndex];
     if (object->depth != key)
         return GFxDisplayList_AddDisplayObject(self, (char*)position, (char*)ch, 1);
@@ -188,6 +188,6 @@ extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* po
     __int64* handlerCopy = GArray_GFxFilterDesc_ctor(buf, (char*)position);
     (*(void (**)(void*, void*))vt3->unk60)(ch, handlerCopy);
     (*(void (**)(void*))(*(char**)object + 0x110))(object);
-    self->unk18 = 0;
+    self->pCachedChar = 0;
     return GRefCountNTSImpl_Release(object);
 }

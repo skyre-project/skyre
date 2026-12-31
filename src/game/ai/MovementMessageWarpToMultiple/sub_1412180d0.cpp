@@ -1,6 +1,6 @@
 // name: MovementMessageWarpToMultiple::FindAndDispatchEntry  // src: GUESS (confidence: low) (searches BSTArray 0x50 stride via functor, dispatches found element to sub_141217c00)
 // sub_1412180d0: find slot via BSTArray functor search (sub_140ce0a20); if found, dispatch element (+0x50*idx) to sub_141217c00.
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 struct MovementMessageWarpToLocation;
@@ -31,7 +31,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" void* sub_1412180d0(Struct_1412180d0_a1* object /* src: GUESS (low) */, Struct_1411b6f20* location /* src: GUESS (low) */, int* target /* src: GUESS (medium) */) {
+extern "C" void* sub_1412180d0(Struct_1412180d0_a1* object /* src: GUESS (low) */, BSPathingLocation* location /* src: GUESS (low) */, int* target /* src: GUESS (medium) */) {
     char* unk10 = (char*)&object->entries;
     unsigned r;
     {

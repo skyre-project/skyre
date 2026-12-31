@@ -31,8 +31,6 @@ struct Struct_140883400_unk00 {
 };
 static_assert(sizeof(Struct_140883400_unk00) == 0x138, "Struct_140883400_unk00 layout");
 }
-// Opaque_140883400_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140883400_owner;
 namespace {
 // Struct_140883400_ctxSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883400_ctxSlot {
@@ -93,7 +91,7 @@ extern "C" long long CombatBehaviorAdvance_Enter(void* owner /* src: GUESS (low)
 // sub_140883400: resolves two TLS-held refcounted handles, swaps a shared pointer slot, and releases temporaries.
 long long CombatBehaviorReposition::Enter() {
     SKD_FN(140883400);
-    Opaque_140883400_owner* owner /* src: GUESS (low) */ = (Opaque_140883400_owner*)this;
+    CombatBehaviorReposition* owner /* src: GUESS (low) */ = this;
     Struct_140883400_ctxSlot* ctxSlot = (Struct_140883400_ctxSlot*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x6A0);  // src: GUESS (low)
     Struct_140883400_ctx* ctx = (Struct_140883400_ctx*)ctxSlot->context;  // src: GUESS (low)
     Struct_140883400_ctxInfo* ctxInfo = ctx->behaviorController->unk20;  // src: GUESS (low)
@@ -158,7 +156,7 @@ long long CombatBehaviorReposition::Enter() {
             if (refSlot)
                 _InterlockedIncrement(refSlot + 2);
             *(volatile long**)&target->ref = newRef;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
         }
         CombatBehaviorThread_Ascend((char*)ctxSlot->context);
@@ -167,7 +165,7 @@ long long CombatBehaviorReposition::Enter() {
     }
     NiRefObject* held = (NiRefObject*)refSlot;  // src: GUESS (medium)
     if (held) {
-        long r = _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1);
+        long r = _InterlockedExchangeAdd(&held->_refCount, -1);
         if (r == 1)
             held->DeleteThis();
     }

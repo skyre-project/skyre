@@ -21,14 +21,9 @@ extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
-// Opaque_14027f4c0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14027f4c0_self;
 extern "C" char* BooksRead_GetEventSource(void* p);
-extern "C" void sub_140280cc0(BSTEventSource* r, Opaque_14027f4c0_self* p);
-struct Opaque_14027f4f0_evt;
+extern "C" void sub_140280cc0(BSTEventSource* r, BooksRead* p);
 extern "C" void sub_140280f10(BSTEventSource* r, void* p);
-// Opaque_1402805a0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402805a0_target;
 
 // sub_140280bd0  name: BooksRead::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // Thread-safe lazy init of the static record table at DAT_1431a54e0 (three pointer/value pairs); returns its address.
@@ -67,7 +62,7 @@ char* BooksRead::GetEventSource() {
 // sub_14027f4c0 -- r = sub_140280bd0(p); tail-call sub_140280cc0(r, p).
 void BooksRead::RegisterEventSink() {
     SKD_FN(14027f4c0);
-    Opaque_14027f4c0_self* self /* src: GUESS (high) */ = (Opaque_14027f4c0_self*)this;
+    BooksRead* self /* src: GUESS (high) */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)BooksRead_GetEventSource(self);  // src: GUESS (medium) -- BooksRead::GetEventSource result
     sub_140280cc0(eventSource, self);
 }
@@ -76,7 +71,7 @@ void BooksRead::RegisterEventSink() {
 // sub_14027f4f0 -- eventSource = BooksRead::GetEventSource(p); tail-call sub_140280f10(eventSource, p).
 void BooksRead::SendEvent() {
     SKD_FN(14027f4f0);
-    Opaque_14027f4f0_evt* evt /* src: GUESS (low) event object passed to GetEventSource */ = (Opaque_14027f4f0_evt*)this;
+    BooksRead* evt /* src: GUESS (low) event object passed to GetEventSource */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)BooksRead_GetEventSource(evt);  // src: GUESS (medium) returned by GetEventSource
     sub_140280f10(eventSource, evt);
 }
@@ -85,7 +80,7 @@ void BooksRead::SendEvent() {
 // sub_1402805a0 -- build a 16-byte local {ptr, byte} and pass its address with r = sub_140280bd0().
 void BooksRead::SendReadEvent(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1402805a0);
-    Opaque_1402805a0_target* target /* src: GUESS (low) */ = (Opaque_1402805a0_target*)this;
+    BooksRead* target /* src: GUESS (low) */ = this;
     struct Loc { void* a; unsigned char b; };
     Loc loc;
     loc.a = target;

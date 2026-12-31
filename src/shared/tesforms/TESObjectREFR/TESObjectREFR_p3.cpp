@@ -950,8 +950,6 @@ static_assert(sizeof(Struct_1402f5cd0_shape) == 0x68, "Struct_1402f5cd0_shape la
 namespace {
 struct Struct_1402f5cd0_rtti;
 }
-// Opaque_1402f5cd0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402f5cd0_ctx;
 namespace {
 // Struct_1402f5cd0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f5cd0_rtti {
@@ -1037,7 +1035,7 @@ struct OBBAlloc {
 };
 
 }
-extern "C" bool TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(Opaque_1402f5cd0_ctx* ctx, Struct_1402f5cd0_obj* obj);
+extern "C" bool TESObjectREFR_UpdateMultiboundShapeTransformsRecursive(TESObjectREFR* ctx, Struct_1402f5cd0_obj* obj);
 
 // sub_1402dd930  name: TESObjectREFR::Predestroy  // src: COMMONLIB (vtable slot 0x3b: virtual void Predestroy())
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -2360,7 +2358,7 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
 // sub_1402f5cd0: recursive BSMultiBoundNode multi-bound shape update / OBB conversion
 bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
     SKD_FN(1402f5cd0);
-    Opaque_1402f5cd0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1402f5cd0_ctx*)this;
+    TESObjectREFR* ctx /* src: GUESS (low) */ = this;
     Struct_1402f5cd0_obj* obj /* src: GUESS (medium) */ = (Struct_1402f5cd0_obj*)obj__p;
     bool result = false;  // src: GUESS (low)
     if (!obj)

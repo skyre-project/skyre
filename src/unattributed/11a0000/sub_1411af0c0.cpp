@@ -1,13 +1,12 @@
 // name: png_write_sBIT  // src: GUESS (confidence: high) (Matches libpng's png_write_sBIT: validates bit depths against png_ptr+0x258, emits "sBIT" chunk with)
 // png_write_sBIT - validates significant bit depths and writes the sBIT chunk
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include <stdint.h>
 #include <stddef.h>
-struct PngReadContext;
 
-extern "C" void png_calculate_crc(Struct_141196a30* self, __int64 aw2, __int64 aw3);
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
-extern "C" int png_warning_a16f0(PngReadContext* self, const char* msg);  // 1411a16f0
+extern "C" void png_calculate_crc(png_struct* self, __int64 aw2, __int64 aw3);
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
+extern "C" int png_warning_a16f0(png_struct* self, const char* msg);  // 1411a16f0
 extern "C" void png_write_data_a1850(char* self, const void* buf, size_t len);  // 1411a1850
 
 namespace {
@@ -27,7 +26,7 @@ __forceinline void png_save_uint_32(uint8_t* buf /* src: GUESS (medium) */, uint
 }
 }  // namespace
 
-extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */, const PngColor8* sbit /* src: GUESS (high) */, int color_type /* src: GUESS (high) */) {
+extern "C" void sub_1411af0c0(png_struct* png_ptr /* src: GUESS (high) */, const PngColor8* sbit /* src: GUESS (high) */, int color_type /* src: GUESS (high) */) {
     uint8_t buf[4];  // src: GUESS (medium)
     size_t size;  // src: GUESS (medium)
 
@@ -36,12 +35,12 @@ extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */,
         if (color_type == 3)
             max_bits = 8;
         else
-            max_bits = png_ptr->bitDepth;
+            max_bits = png_ptr->usr_bit_depth;
 
         if (sbit->red == 0 || sbit->red > max_bits ||
             sbit->green == 0 || sbit->green > max_bits ||
             sbit->blue == 0 || sbit->blue > max_bits) {
-            png_warning_a16f0((PngReadContext*)png_ptr, "Invalid sBIT depth specified");
+            png_warning_a16f0((png_struct*)png_ptr, "Invalid sBIT depth specified");
             return;
         }
         buf[0] = sbit->red;
@@ -49,8 +48,8 @@ extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */,
         buf[2] = sbit->blue;
         size = 3;
     } else {
-        if (sbit->gray == 0 || sbit->gray > png_ptr->bitDepth) {
-            png_warning_a16f0((PngReadContext*)png_ptr, "Invalid sBIT depth specified");
+        if (sbit->gray == 0 || sbit->gray > png_ptr->usr_bit_depth) {
+            png_warning_a16f0((png_struct*)png_ptr, "Invalid sBIT depth specified");
             return;
         }
         buf[0] = sbit->gray;
@@ -58,8 +57,8 @@ extern "C" void sub_1411af0c0(Struct_141196a30* png_ptr /* src: GUESS (high) */,
     }
 
     if (color_type & 4) {
-        if (sbit->alpha == 0 || sbit->alpha > png_ptr->bitDepth) {
-            png_warning_a16f0((PngReadContext*)png_ptr, "Invalid sBIT depth specified");
+        if (sbit->alpha == 0 || sbit->alpha > png_ptr->usr_bit_depth) {
+            png_warning_a16f0((png_struct*)png_ptr, "Invalid sBIT depth specified");
             return;
         }
         buf[size++] = sbit->alpha;

@@ -22,7 +22,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSTempEffect.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "ni_math.h"
 
@@ -507,7 +507,7 @@ SummonCreatureEffect* SummonCreatureEffect::DeletingDtor(unsigned int deleteSelf
 // sub_1405e3050  name: SummonCreatureEffect::Instantiate  // src: LE_MAP (?Instantiate@SummonCreatureEffect@@SAPAVActiveEffect@@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1405e3050: TLS-tagged once-init, pool-allocate 0xC0 SummonCreatureEffect, run base ctor, set vtable and fields.
 // static
-SummonCreatureEffect* SummonCreatureEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Struct_1405baa30* apEffect /* name src: FO4_PDB */) {
+SummonCreatureEffect* SummonCreatureEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405e3050);
     unsigned tlsSlotIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)

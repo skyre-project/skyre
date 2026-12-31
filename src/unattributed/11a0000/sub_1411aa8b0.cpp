@@ -1,13 +1,12 @@
 // name: png_handle_tIME  // src: LIBPNG (same string literals 0.704; declared png_handle_tIME)
 // sub_1411aa8b0 -- PNG tIME chunk handler (png, info, length); stack-cookie protected (7-byte chunk buffer).
-#include "types/Struct_1411a9910.h"
-#include "types/Struct_141196a30.h"
-struct PngReadContext;
-extern "C" void png_error(PngReadContext* png, const char* msg);  // 1411a14b0
-extern "C" int png_warning_a16f0(PngReadContext* png, const char* msg);  // 1411a16f0
+#include "types/png_info.h"
+#include "types/png_struct.h"
+extern "C" void png_error(png_struct* png, const char* msg);  // 1411a14b0
+extern "C" int png_warning_a16f0(png_struct* png, const char* msg);  // 1411a16f0
 extern "C" int png_crc_finish(void* png, unsigned len);  // 1411a7c10
 extern "C" void png_read_data_a18c0(void* png, void* buf, unsigned len);  // 1411a18c0
-extern "C" void png_calculate_crc(Struct_141196a30* png, void* buf, unsigned len);
+extern "C" void png_calculate_crc(png_struct* png, void* buf, unsigned len);
 extern "C" void sub_1411a3820(void* png, void* info, void* t);
 
 namespace {
@@ -17,20 +16,20 @@ struct PngTime {
 };
 }
 
-extern "C" void sub_1411aa8b0(Struct_141196a30* png /* src: GUESS (high) */, Struct_1411a9910* info /* src: GUESS (medium) */, unsigned length /* src: GUESS (high) */) {
-    if (*(unsigned char*)&png->flags & 1) {
-        if (info && (info->validChunks & 0x200)) {
-            png_warning_a16f0((PngReadContext*)png, "Duplicate tIME chunk");
+extern "C" void sub_1411aa8b0(png_struct* png /* src: GUESS (high) */, png_info* info /* src: GUESS (medium) */, unsigned length /* src: GUESS (high) */) {
+    if (*(unsigned char*)&png->mode & 1) {
+        if (info && (info->valid & 0x200)) {
+            png_warning_a16f0((png_struct*)png, "Duplicate tIME chunk");
             png_crc_finish(png, length);
             return;
         }
     } else {
-        png_error((PngReadContext*)png, "Out of place tIME chunk");
+        png_error((png_struct*)png, "Out of place tIME chunk");
     }
-    unsigned flags = png->flags;  // src: GUESS (medium)
-    if (flags & 4) png->flags = flags | 8;
+    unsigned flags = png->mode;  // src: GUESS (medium)
+    if (flags & 4) png->mode = flags | 8;
     if (length != 7) {
-        png_warning_a16f0((PngReadContext*)png, "Incorrect tIME chunk length");
+        png_warning_a16f0((png_struct*)png, "Incorrect tIME chunk length");
         png_crc_finish(png, length);
         return;
     }

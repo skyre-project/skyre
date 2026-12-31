@@ -1,6 +1,6 @@
 // name: BSTArray<BSPathingNode,BSScrapArrayAllocator>::AppendTo<BSPathingNode,BSTArrayHeapAllocator>  // src: FO4_PDB (order: between 1411c15a0 and 1411c4350; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 250, here 233)
 // sub_1411c15f0: appends 0x48-byte elements from a ScrapArray into a BSTArray
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/_nested.h"
 #include <stdint.h>
 
@@ -64,7 +64,7 @@ extern "C" unsigned char sub_1411c15f0(Struct_1411c15f0_scrap* scrap /* src: GUE
                 idx = BSTArrayBase_AddUninitialized(&dstArray->size, &f, dstArray->capacity, 0x48);
             }
             if (idx != 0xFFFFFFFF) {
-                Struct_1411b6600* dst = (Struct_1411b6600*)(*(char**)dstArray + (uintptr_t)idx * 0x48);  // src: GUESS (medium)
+                BSPathingLocation* dst = (BSPathingLocation*)(*(char**)dstArray + (uintptr_t)idx * 0x48);  // src: GUESS (medium)
                 BSPathingNode_ctor_03c80(dst, curElem);
             }
         }

@@ -1,7 +1,7 @@
 // name: GrabActorEffect::Create  // src: GUESS (confidence: medium) (allocates 0xB0 from pool, runs init, sets vptr to GrabActorEffect, returns instance)
 // sub_1405c79d0: TLS-tagged pool allocation (0xB0 bytes) of GrabActorEffect, init via sub_1405e6dd0, vptr + zeroed tail fields.
 #include "mem_context.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/ValueModifierEffect.h"
 #include "types/GrabActorEffect.h"
 #include "types/Actor.h"
@@ -26,7 +26,7 @@ struct TagScope {
 };
 }
 
-extern "C" GrabActorEffect* sub_1405c79d0(Actor* ctorArg0 /* src: GUESS (low) */, MagicItem* ctorArg1 /* src: GUESS (low) */, Struct_1405baa30* ctorArg2 /* src: GUESS (low) */) {
+extern "C" GrabActorEffect* sub_1405c79d0(Actor* ctorArg0 /* src: GUESS (low) */, MagicItem* ctorArg1 /* src: GUESS (low) */, Effect* ctorArg2 /* src: GUESS (low) */) {
     unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) thread tag field
     TagScope guard(tagSlot);  // src: GUESS (medium) RAII tag restore
     GrabActorEffect* effect = (GrabActorEffect*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium) allocated GrabActorEffect

@@ -6,7 +6,7 @@
 #include "types/BSPathingCellManager.h"
 #include "types/_nested.h"
 #include "types/CombatNavmeshSearch.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1408ded50.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPathBuilder.h"

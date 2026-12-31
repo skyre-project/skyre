@@ -21,18 +21,13 @@ extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void sub_14174b380(void);
-struct Opaque_14039b9a0_state;
 extern "C" void* ObjectiveState_GetEventSource(void* self);
 extern "C" long long sub_14039c430(BSTEventSource* a, void* b);
 // sub_14039b9d0: calls sub_14039c340(a1), then tail-calls sub_14039c610(result, a1).
 struct Opaque_14039b9d0_eventSource;
-// Opaque_14039b9d0_objectiveState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14039b9d0_objectiveState;
-extern "C" void* BSTEventSource_RemoveListener_9c610(void* self, Opaque_14039b9d0_objectiveState* a1);
+extern "C" void* BSTEventSource_RemoveListener_9c610(void* self, ObjectiveState* a1);
 // sub_14039ba00: if (a1) { tmp = {a1,a2,a3}; r = sub_14039c340(a1,a2); sub_14039c100(r,&tmp); }
 struct Opaque_14039ba00_eventSource;
-// Opaque_14039ba00_objectiveState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14039ba00_objectiveState;
 namespace {
 struct Tmp14039ba00 {
     void* target;  // src: GUESS (medium)
@@ -78,7 +73,7 @@ char* ObjectiveState::GetEventSource() {
 // sub_14039b9a0: forwards a1 through sub_14039c340, then tail-calls sub_14039c430(result, a1).
 long long ObjectiveState::RegisterEventSink() {
     SKD_FN(14039b9a0);
-    Opaque_14039b9a0_state* state /* src: GUESS (medium) (passed to ObjectiveState::GetEventSource) */ = (Opaque_14039b9a0_state*)this;
+    ObjectiveState* state /* src: GUESS (medium) (passed to ObjectiveState::GetEventSource) */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)ObjectiveState_GetEventSource(state);  // src: GUESS (medium) (returned by ObjectiveState::GetEventSource)
     return sub_14039c430(eventSource, state);
 }
@@ -87,7 +82,7 @@ long long ObjectiveState::RegisterEventSink() {
 // sub_14039b9d0: calls sub_14039c340(a1), then tail-calls sub_14039c610(result, a1).
 void* ObjectiveState::ProcessEventSource() {
     SKD_FN(14039b9d0);
-    Opaque_14039b9d0_objectiveState* objectiveState /* src: GUESS (medium) */ = (Opaque_14039b9d0_objectiveState*)this;
+    ObjectiveState* objectiveState /* src: GUESS (medium) */ = this;
     Opaque_14039b9d0_eventSource* eventSource = (Opaque_14039b9d0_eventSource*)(ObjectiveState_GetEventSource(objectiveState));  // src: GUESS (medium) (ObjectiveState::GetEventSource)
     return BSTEventSource_RemoveListener_9c610(eventSource, objectiveState);
 }
@@ -96,7 +91,7 @@ void* ObjectiveState::ProcessEventSource() {
 // sub_14039ba00: if (a1) { tmp = {a1,a2,a3}; r = sub_14039c340(a1,a2); sub_14039c100(r,&tmp); }
 void ObjectiveState::SendEvent(int eventId /* src: GUESS (high) */, int payload /* src: GUESS (medium) */) {
     SKD_FN(14039ba00);
-    Opaque_14039ba00_objectiveState* objectiveState /* src: GUESS (high) */ = (Opaque_14039ba00_objectiveState*)this;
+    ObjectiveState* objectiveState /* src: GUESS (high) */ = this;
     if (objectiveState) {
         Tmp14039ba00 record;  // src: GUESS (low)
         record.target = objectiveState;

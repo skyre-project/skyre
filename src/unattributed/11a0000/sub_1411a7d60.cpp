@@ -6,9 +6,9 @@
 // decoding problem it reports through sub_1411a16f0 using an error message formatted into a 56-byte stack
 // buffer.  Compiled with a stack cookie (-GS).
 #include "field_vcall_ref_lock_dyn_cast.h"
+#include "types/png_struct.h"
 #include <string.h>
 #include "skd_ints.h"
-struct PngReadContext;
 
 namespace {
 // Struct_1411a7d60_png: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -31,8 +31,8 @@ static_assert(sizeof(Struct_1411a7d60_png) == 0x250, "Struct_1411a7d60_png layou
 }
 
 extern "C" void crt_sprintf(char*, const char*, ...);  // 140226ba0
-extern "C" int png_warning_a16f0(PngReadContext*, const char*);  // 1411a16f0
-extern "C" void png_error(PngReadContext*, const char*);  // 1411a14b0
+extern "C" int png_warning_a16f0(png_struct*, const char*);  // 1411a16f0
+extern "C" void png_error(png_struct*, const char*);  // 1411a14b0
 extern "C" void* png_malloc_warn(void*, unsigned);  // 1411a6fd0
 extern "C" void png_free(void*, void*);  // 1411a6ee0
 extern "C" int inflate_95710(void*, int);  // 140a95710
@@ -50,7 +50,7 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
 
     if (comp != 0) {
         crt_sprintf(errbuf, "Unknown zTXt compression type %d", comp);
-        png_warning_a16f0((PngReadContext*)png, errbuf);
+        png_warning_a16f0((png_struct*)png, errbuf);
         text[prefix] = 0;
         *newlength = prefix;
         return text;
@@ -70,7 +70,7 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
         if (1 < inflateRet) {
             msg = (const char*)png->message;
             if (msg == 0) msg = "Error decoding compressed text";
-            png_warning_a16f0((PngReadContext*)png, msg);
+            png_warning_a16f0((png_struct*)png, msg);
             inflateReset(&png->nextIn);
             png->availIn = 0;
             if (outBuf == 0) {
@@ -78,7 +78,7 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
                 outBuf = (char*)png_malloc_warn(png, outLen & 0xffffffff);  // src: GUESS (low)
                 if (outBuf == 0) {
                     png_free(png, text);
-                    png_error((PngReadContext*)png, "Not enough memory to decompress chunk");
+                    png_error((png_struct*)png, "Not enough memory to decompress chunk");
                 }
                 memcpy(outBuf, text, prefix);
             }
@@ -97,7 +97,7 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
                 newBuf = (char*)png_malloc_warn(png, (int)outLen + 1);
                 if (newBuf == 0) {
                     png_free(png, text);
-                    png_error((PngReadContext*)png, "Not enough memory to decompress chunk.");
+                    png_error((png_struct*)png, "Not enough memory to decompress chunk.");
                 }
                 memcpy(newBuf + prefix, png->zBuffer, outLen - prefix);
                 memcpy(newBuf, text, prefix);
@@ -106,7 +106,7 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
                 if (newBuf == 0) {
                     png_free(png, outBuf);  // src: GUESS (low)
                     png_free(png, text);
-                    png_error((PngReadContext*)png, "Not enough memory to decompress chunk..");
+                    png_error((png_struct*)png, "Not enough memory to decompress chunk..");
                 }
                 memcpy(newBuf, outBuf, outLen);
                 png_free(png, outBuf);  // src: GUESS (low)
@@ -132,12 +132,12 @@ L8025:
     msg = "Incomplete compressed datastream in %s chunk";
 Lreport:
     crt_sprintf(errbuf, msg, (char*)&png->chunkName);
-    png_warning_a16f0((PngReadContext*)png, errbuf);
+    png_warning_a16f0((png_struct*)png, errbuf);
     if (outBuf == 0) {
         outBuf = (char*)png_malloc_warn(png, (int)prefix + 1);  // src: GUESS (low)
         if (outBuf == 0) {
             png_free(png, text);
-            png_error((PngReadContext*)png, "Not enough memory for text.");
+            png_error((png_struct*)png, "Not enough memory for text.");
         }
         memcpy(outBuf, text, prefix);
     }

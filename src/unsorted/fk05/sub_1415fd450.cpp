@@ -4,12 +4,10 @@
 // retail: 4 x call [rax+0xc0] / call [rax+0x88]; no call through a loaded slot value.
 // sub_1415fd450: UI menu event handler (select, focus, scroll up/down)
 #include "types/UI_homePage.h"
+#include "types/UIDisplayNode.h"
 #include "types/UI_Button3.h"
 #include <stdint.h>
 struct UIButtonControl;
-
-// Opaque_1415fd450_list: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415fd450_list;
 
 // UI_Button3 in sub_1415fd450: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
@@ -116,7 +114,7 @@ __forceinline void CallScrollDown(void* list) {
 extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* uiEvent /* src: GUESS (low) */) {
     UI_Button3* target = (UI_Button3*)uiEvent->target;
     if (target && (unsigned)(uiEvent->type - 3) <= 1) {
-        Opaque_1415fd450_list* list = (Opaque_1415fd450_list*)target->button3;
+        UIDisplayNode* list = target->button3;
         if (list) {
             long long data = CallGetSelectedData(list);
             if (data) {

@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "types/Struct_140f6ebf0.h"
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140f95f10_record) == 0x20, "Struct_140f95f10_record 
 }
 // Opaque_140f95f10_record: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f95f10_record;
-extern "C" void NiRotKey_SaveBinary(Struct_140f60230* self, void* p);  // 140f6f580
+extern "C" void NiRotKey_SaveBinary(NiStream* self, void* p);  // 140f6f580
 namespace {
 struct T {
     char d[0x40];
@@ -195,7 +195,7 @@ int NiTCBRotKey::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Loop a3 times over 0x40-byte records: sub_140f6f580 then three 4-byte transfers via obj->fn(+0x18), accumulating counts into obj+8.
 // static
-void NiTCBRotKey::SaveToStream(Struct_140f60230* self /* src: GUESS (high) */, void* record__p, unsigned int count /* src: GUESS (high) */) {
+void NiTCBRotKey::SaveToStream(NiStream* self /* src: GUESS (high) */, void* record__p, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f95f10);
     Opaque_140f95f10_record* record /* src: GUESS (medium) */ = (Opaque_140f95f10_record*)record__p;
     if (count) {
@@ -203,16 +203,16 @@ void NiTCBRotKey::SaveToStream(Struct_140f60230* self /* src: GUESS (high) */, v
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiRotKey_SaveBinary(self, cursor - 0x18);
-            Struct_140f6ebf0* stream = self->outputStream;  // src: GUESS (medium) transfer object
+            Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
             int xferSize = 4;  // src: GUESS (medium) in/out size argument
             int firstWritten = ((int (*)(void*, void*, int, int*, int))(stream->writeFunction))(stream, cursor - 4, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
             xferSize = 4;
             stream->position += firstWritten;
-            Struct_140f6ebf0* stream2 = self->outputStream;  // src: GUESS (medium) transfer object
+            Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
             int secondWritten = ((int (*)(void*, void*, int, int*, int))(stream2->writeFunction))(stream2, cursor, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
             xferSize = 4;
             stream2->position += secondWritten;
-            Struct_140f6ebf0* stream3 = self->outputStream;  // src: GUESS (medium) transfer object
+            Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
             stream3->position += ((int (*)(void*, void*, int, int*, int))(stream3->writeFunction))(stream3, cursor + 4, 4, &xferSize, 1);
             cursor += 0x40;
             --remaining;
@@ -222,23 +222,23 @@ void NiTCBRotKey::SaveToStream(Struct_140f60230* self /* src: GUESS (high) */, v
 
 // sub_140f96010  name: NiTCBRotKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiTCBRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
-int NiTCBRotKey::SaveBinary(Struct_140f60230* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */) {
+int NiTCBRotKey::SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */) {
     SKD_FN(140f96010);
-    Struct_140f60230* self = selfPtr;  // src: GUESS (medium)
+    NiStream* self = selfPtr;  // src: GUESS (medium)
     char* p = (char*)input;  // src: GUESS (low)
     int v;  // src: GUESS (low) (size/count argument passed by pointer)
     int r;  // src: GUESS (medium) (result of the sub-call, returned)
     NiRotKey_SaveBinary(selfPtr, input);
-    Struct_140f6ebf0* obj = self->outputStream;  // src: GUESS (low) (stream object at +0x2A0)
+    Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (low) (stream object at +0x2A0)
     v = 4;
     r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x14, 4, &v, 1);
     v = 4;
     obj->position += r;
-    obj = self->outputStream;
+    obj = (Struct_140f6ebf0*)self->oStr;
     r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x18, 4, &v, 1);
     v = 4;
     obj->position += r;
-    obj = self->outputStream;
+    obj = (Struct_140f6ebf0*)self->oStr;
     r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x1c, 4, &v, 1);
     obj->position += r;
     return r;

@@ -9,16 +9,15 @@
 #include "types/Pathing.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_1411b6f20.h"
 #include "mem_tag_scope_field64.h"
 #include "types/Struct_141208400.h"
 #include "types/BSPathing.h"
 #include "types/BSPathingCellManager.h"
 #include "types/BSNavmesh.h"
 #include "skd_ints.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1411b6b80.h"
 #include "types/HandleRefRecord.h"
 #include "types/Struct_1411b8000.h"
@@ -77,38 +76,6 @@ struct Struct_1411b65c0_base {
 static_assert(sizeof(Struct_1411b65c0_base) == 0x30, "Struct_1411b65c0_base layout");
 }
 namespace {
-// Struct_1411b6600_dstBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b6600_dstBytes {
-    unsigned int x;                 // 00  src: GUESS (medium)
-    unsigned int y;                 // 04  src: GUESS (medium)
-    unsigned int z;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned long long navMesh;           // 10  src: GUESS (low) (field of BSPathingLocation)
-    unsigned long long navMeshes;           // 18  src: GUESS (low) (field of BSPathingLocation)
-    unsigned long long pathingCell;           // 20  src: GUESS (low) (field of BSPathingLocation)
-    unsigned short triangle;               // 28  src: GUESS (low) (field of BSPathingLocation)
-    unsigned char flags;                // 2A  src: GUESS (low) (field of BSPathingLocation)
-    unsigned char clientData;                // 2B  src: GUESS (low) (field of BSPathingLocation)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1411b6600_dstBytes) == 0x30, "Struct_1411b6600_dstBytes layout");
-}
-namespace {
-// Struct_1411b6810_ref_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1411b6810_ref::unk00; class not known)
-struct Struct_1411b6810_ref_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411b6810_ref_unk00) == 0x10, "Struct_1411b6810_ref_unk00 layout");
-}
-namespace {
-// Struct_1411b6810_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b6810_ref {
-    Struct_1411b6810_ref_unk00* cell;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b6810_ref) == 0x8, "Struct_1411b6810_ref layout");
-}
-namespace {
 // Struct_1411b6810_resolved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6810_resolved {
     void* entries;  // 00  src: GUESS (medium)
@@ -117,19 +84,6 @@ struct Struct_1411b6810_resolved {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411b6810_resolved) == 0x18, "Struct_1411b6810_resolved layout");
-}
-namespace {
-// Struct_1411b6810_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b6810_base {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned char _pad_28[0x2];
-    char unk2A;  // 2A
-    unsigned char _pad_2B[0x5];
-};
-static_assert(sizeof(Struct_1411b6810_base) == 0x30, "Struct_1411b6810_base layout");
 }
 namespace {
 // Struct_1411b68b0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -540,25 +494,22 @@ void* BSPathingLocation::Construct_1411b65c0() {
 
 // sub_1411b6600  name: BSPathingLocation::BSPathingLocation  // src: FO4_PDB (BSPathingLocation::BSPathingLocation, exact hash of the masked bytes, unique on both sides)
 // sub_1411b6600: copy-construct a 0x2c-byte record (ref-counted pointer at +0x20, refcount at +8).
-Struct_1411b6600* BSPathingLocation::Construct_1411b6600(void* src__p) {
+BSPathingLocation* BSPathingLocation::Construct_1411b6600(const BSPathingLocation* src) {
     SKD_FN(1411b6600);
-    Struct_1411b6600* dst /* src: GUESS (high) */ = (Struct_1411b6600*)this;
-    const Struct_1411b6600_dstBytes* src /* src: GUESS (high) */ = (const Struct_1411b6600_dstBytes*)src__p;
-    const Struct_1411b6600_dstBytes* srcBytes = src;  // src: GUESS (high)
-    dst->unk00 = srcBytes->x;
-    dst->unk04 = srcBytes->y;
-    dst->unk08 = srcBytes->z;
-    dst->unk10 = srcBytes->navMesh;
-    dst->unk18 = srcBytes->navMeshes;
-    dst->unk20 = srcBytes->pathingCell;
-    NiRefObject* refObj = (NiRefObject*)srcBytes->pathingCell;  // src: GUESS (medium)
-    // AddRef on the shared object at +0x20; its refcount lives at +8.
-    if (refObj)
-        _InterlockedIncrement((volatile long*)&refObj->_refCount);
-    dst->unk28 = srcBytes->triangle;
-    dst->unk2A = srcBytes->flags;
-    dst->clientData = srcBytes->clientData;
-    return dst;
+    this->location.x = src->location.x;
+    this->location.y = src->location.y;
+    this->location.z = src->location.z;
+    this->navMesh = src->navMesh;
+    this->navMeshes = src->navMeshes;
+    this->pathingCell = src->pathingCell;
+    // the cell is counted (count at +8)
+    NiRefObject* cell = (NiRefObject*)src->pathingCell;  // src: GUESS (medium)
+    if (cell)
+        _InterlockedIncrement((volatile long*)&cell->_refCount);
+    this->triangle = src->triangle;
+    this->flags = src->flags;
+    this->clientData = src->clientData;
+    return this;
 }
 
 // sub_1411b6810  name: BSPathingLocation::ctor  // src: COMMONLIB (CommonLibSSE-po3)
@@ -566,37 +517,34 @@ Struct_1411b6600* BSPathingLocation::Construct_1411b6600(void* src__p) {
 // reset the cached id to 0xffff and resolve the object's data through the global manager
 // (DAT_1431ec8d8, vslot 1). If the resolved block has exactly one entry, inline its first value
 // (flag bit0 at +0x2a set) and drop the block; otherwise clear the value and the flag.
-unsigned* BSPathingLocation::ctor(unsigned* arLocation /* name src: FO4_PDB */, void* aspCell__p) {
+BSPathingLocation* BSPathingLocation::ctor(clib::NiPoint3* arLocation /* name src: FO4_PDB */, BSPathingCell** aspCell /* name src: FO4_PDB */) {
     SKD_FN(1411b6810);
-    Struct_1411b6f20* self = (Struct_1411b6f20*)this;
-    Struct_1411b6810_ref* aspCell /* name src: FO4_PDB */ = (Struct_1411b6810_ref*)aspCell__p;
-    Struct_1411b6f20* base = self;  // src: GUESS (low)
-    self->unk00 = arLocation[0];
-    self->unk04 = arLocation[1];
-    self->unk08 = arLocation[2];
-    *(void**)&base->unk20 = aspCell->cell;
-    if (aspCell->cell) _InterlockedIncrement((volatile long*)&aspCell->cell->unk08);
-    *(unsigned*)&self->triangle = 0xffff;
-    if (aspCell->cell == nullptr) {
-        base->navMesh = 0;
-        *(void**)&base->potentialNavMeshInfos = 0;
+    this->location.x = arLocation->x;
+    this->location.y = arLocation->y;
+    this->location.z = arLocation->z;
+    this->pathingCell = *aspCell;
+    if (*aspCell) _InterlockedIncrement((volatile long*)&((NiRefObject*)*aspCell)->_refCount);
+    *(unsigned*)&this->triangle = 0xffff;  // no triangle, no flags, no client data
+    if (*aspCell == nullptr) {
+        this->navMesh = 0;
+        this->navMeshes = 0;
     } else {
         Struct_1411b6810_resolved* resolved;  // src: GUESS (medium)
         try {
-            resolved = (Struct_1411b6810_resolved*)(void**)((Pathing*)(*(void***)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation((PathingCell*)aspCell->cell);
+            resolved = (Struct_1411b6810_resolved*)(void**)((Pathing*)(*(void***)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation((PathingCell*)*aspCell);
         } catch (...) { throw; }
-        *(void**)&base->potentialNavMeshInfos = resolved;
+        this->navMeshes = (clib::BSTArray<void>*)resolved;
         // single-entry block: inline its value and free the block
         if (resolved && resolved->count == 1) {
-            base->navMesh = *(void**)resolved->entries;
-            *(void**)&base->potentialNavMeshInfos = 0;
-            *(char*)&base->locationFlags |= 1;
+            this->navMesh = *(void**)resolved->entries;
+            this->navMeshes = 0;
+            this->flags |= 1;
         } else {
-            base->navMesh = 0;
-            *(char*)&base->locationFlags &= 0xfe;
+            this->navMesh = 0;
+            this->flags &= 0xfe;
         }
     }
-    return (unsigned*)self;
+    return this;
 }
 
 // sub_1411b68b0  name: BSPathingLocation::BSPathingLocation  // src: FO4_PDB (order: between 1411b6810 and 1411b6ae0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 60, here 60)
@@ -706,8 +654,8 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
 // sub_1411b6ab0: release refcounted object pointer at [this + 0x20]
 void BSPathingLocation::Destruct_1411b6ab0() {
     SKD_FN(1411b6ab0);
-    Struct_1411b6ab0* self = (Struct_1411b6ab0*)this;
-    PathingCell* refObj = (PathingCell*)self->unk20;  // src: GUESS (medium) [retyped refObj -> PathingCell: GUESS (confidence: medium), read off the code]
+    BSPathingLocation* self = (BSPathingLocation*)this;
+    PathingCell* refObj = (PathingCell*)self->pathingCell;  // src: GUESS (medium) [retyped refObj -> PathingCell: GUESS (confidence: medium), read off the code]
     if (refObj) {
         // refcount is at +0x8; the last release calls vtable slot 0 with flag 1 (destroy)
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {

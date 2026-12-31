@@ -9,7 +9,7 @@
 #include "types/DarknessEffect.h"
 #include <intrin.h>
 #include "types/NiAVObject.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -114,7 +114,7 @@ DarknessEffect* DarknessEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 
 // sub_1405c5620  name: DarknessEffect::Instantiate  // src: FO4_PDB (DarknessEffect::Instantiate, grow rv6 G3)
 // static
-DarknessEffect* DarknessEffect::Instantiate_1405c5620(Actor* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, Struct_1405baa30* initC /* src: GUESS (low) */) {
+DarknessEffect* DarknessEffect::Instantiate_1405c5620(Actor* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, Effect* initC /* src: GUESS (low) */) {
     SKD_FN(1405c5620);
     Opaque_1405c5620_tls* tls = (Opaque_1405c5620_tls*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned int* slot = (unsigned int*)(*((char**)tls + g_tls_index) + 0x768);  // src: GUESS (medium)

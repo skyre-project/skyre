@@ -1,5 +1,6 @@
 // name: GFxASCharacter::MoveNameHandle  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.826; declared void GFxASCharacter::MoveNameHandle(GFxASCharacter *))
 #include "types/Struct_140d361d0.h"
+#include "types/GFxCharacterHandle.h"
 #include "types/GFxASCharacter.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d31c00.h"
@@ -39,8 +40,6 @@ struct Struct_release_slot_v9 {
     int unk10;  // 10
 };
 }
-// Opaque_140d361d0_v10: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d361d0_v10;
 // Opaque_140d361d0_v5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d361d0_v5;
 struct Obj;
@@ -65,7 +64,7 @@ extern "C" Struct_140d361d0* sub_140d361d0(Struct_140d31c00* self, GFxASCharacte
     Opaque_140d361d0_v5* unkD0 = (Opaque_140d361d0_v5*)self->nameHandle;
     if (unkD0) release_slot((char*)unkD0);
     self->nameHandle = poldChar->pNameHandle;
-    Opaque_140d361d0_v10* reloadedNameHandle = (Opaque_140d361d0_v10*)poldChar->pNameHandle;
+    GFxCharacterHandle* reloadedNameHandle = poldChar->pNameHandle;
     if (reloadedNameHandle) release_slot((char*)reloadedNameHandle);
     poldChar->pNameHandle = 0;
     Struct_140d361d0* result = (Struct_140d361d0*)self->nameHandle;

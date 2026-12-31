@@ -61,7 +61,6 @@ struct AbsorbEffect_vtbl {
 };
 static_assert(sizeof(AbsorbEffect_vtbl) == 0x108, "AbsorbEffect vtable");
 
-struct Struct_1405baa30;  // classhdr: method type
 struct AbsorbEffect : public ValueModifierEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~AbsorbEffect();                     // slot 000
@@ -75,7 +74,7 @@ struct AbsorbEffect : public ValueModifierEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD AbsorbEffect* Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405b9d60
     SKD_METHOD AbsorbEffect* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_1405ba020
-    static SKD_METHOD AbsorbEffect* Instantiate_1405b9d90(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */); // sub_1405b9d90
+    static SKD_METHOD AbsorbEffect* Instantiate_1405b9d90(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Effect* ctorArg3 /* src: GUESS (low) */); // sub_1405b9d90
 };
 
 static_assert(sizeof(AbsorbEffect) == 0x98, "AbsorbEffect layout");

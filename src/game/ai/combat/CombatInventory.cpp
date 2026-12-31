@@ -1,6 +1,7 @@
 // CombatInventory: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventory.h
 #include "mem_context.h"
+#include "types/CombatInventoryItemMagicT.h"
 #include "types/CombatInventory.h"
 #include "mem_tag_field_ref_release.h"
 #include "types/NiRefObject.h"
@@ -8,7 +9,7 @@
 #include <intrin.h>
 #include "types/InventoryChanges.h"
 #include "types/Struct_1408272b0.h"
-#include "types/Struct_140823ef0.h"
+#include "types/CombatController.h"
 #include "types/MemoryManager.h"
 #include "types/BGSEquipSlot.h"
 #include "types/CombatInventoryItemOneHandedBlock.h"
@@ -147,7 +148,6 @@ struct Struct_140823ba0_EG_d {
 static_assert(sizeof(Struct_140823ba0_EG_d) == 0x38, "Struct_140823ba0_EG_d layout");
 }
 struct Opaque_140823ba0_owner;
-struct Opaque_140823ba0_self;
 extern "C" void sub_14082b170(void*);
 extern "C" void BSTArray_NiPointer_dtor_2b3e0(void*);  // 14082b3e0
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
@@ -960,8 +960,6 @@ struct Struct_1408269a0_ref {
 };
 static_assert(sizeof(Struct_1408269a0_ref) == 0x28, "Struct_1408269a0_ref layout");
 }
-// Opaque_1408269a0_childRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408269a0_childRef;
 namespace {
 // Struct_1408269a0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408269a0_bucket {
@@ -1097,8 +1095,6 @@ struct TmpRef {
 }
 struct CombatInventoryItemMagicT;
 struct CombatMagicItemSkillChecker;
-// Opaque_140827cd0_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140827cd0_r;
 extern "C" CombatMagicItemSkillChecker* CombatMagicItemSkillChecker_ctor(void* f, void* v, const MagicItem* o);  // 140833340
 extern "C" unsigned char CombatMagicItemSkillChecker_CheckValid(void* f);  // 1408333e0
 extern "C" CombatInventoryItemMagicT* CombatInventory_CreateMagicInventoryItem(void* a, unsigned int k, TESForm* x, MagicItem* y);  // 140828180
@@ -1483,7 +1479,7 @@ static_assert(sizeof(Struct_140829cc0_self) == 0x1C8, "Struct_140829cc0_self lay
 // sub_140823ba0 -- constructor of a large object: 7-element array, three {A,B} pairs, two Q members, tail fields.
 void* CombatInventory::Construct_140823ba0(void* owner__p) {
     SKD_FN(140823ba0);
-    Opaque_140823ba0_self* self = (Opaque_140823ba0_self*)this;
+    CombatInventory* self = (CombatInventory*)this;
     Opaque_140823ba0_owner* owner /* src: GUESS (high) */ = (Opaque_140823ba0_owner*)owner__p;
     __assume(self);
     new (self) Obj(owner);
@@ -1577,14 +1573,14 @@ void CombatInventory::Clear() {
 void CombatInventory::Init() {
     SKD_FN(140823ef0);
     CombatInventory* self /* src: GUESS (medium) */ = this;
-    Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (low)
+    CombatController* owner = (CombatController*)self->combatController;  // src: GUESS (low)
     Struct_140823ef0_actor* actor;
     unsigned int handle;
-    if (owner->hasCachedActor != 0) {
-        actor = (Struct_140823ef0_actor*)owner->cachedActor;
+    if (owner->cacheCount != 0) {
+        actor = (Struct_140823ef0_actor*)owner->cachedAttacker;
         handle = 0;
     } else {
-        handle = owner->actorHandle;
+        handle = owner->attackerHandle;
         actor = nullptr;
     }
 
@@ -2347,15 +2343,15 @@ void CombatInventory::UpdateInventory() {
     j->itemDataMap.free = spellCount;
     j->itemDataMap.good = spellCount;
 
-    Struct_140823ef0* baseForm = (Struct_140823ef0*)j->combatController;  // src: GUESS (medium)
+    CombatController* baseForm = (CombatController*)j->combatController;  // src: GUESS (medium)
     char* actor;
     uint32_t handle;
-    if (baseForm->hasCachedActor) {
-        actor = (char*)baseForm->cachedActor;
+    if (baseForm->cacheCount) {
+        actor = (char*)baseForm->cachedAttacker;
         chosenActor = (Struct_140825f10_actorCopy*)actor;
         handle = 0;
     } else {
-        handle = baseForm->actorHandle;
+        handle = baseForm->attackerHandle;
         actor = nullptr;
         chosenActor = 0;
     }
@@ -2728,7 +2724,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
         result = CombatInventory_AddItem_269a0(self, ref, (BGSEquipSlot*)(children[0]));
         for (unsigned i = 1; i < node->parentSlots.size; ++i) {  // src: GUESS (high) child index
             BGSEquipSlot* child = (BGSEquipSlot*)(children[i]);  // src: GUESS (medium) child node
-            Opaque_1408269a0_childRef* childRef = (Opaque_1408269a0_childRef*)((CombatInventoryItem*)ref)->Clone();  // src: GUESS (low) child ref
+            CombatInventoryItem* childRef = (CombatInventoryItem*)((CombatInventoryItem*)ref)->Clone();  // src: GUESS (low) child ref
             if (CombatInventory_AddItem_269a0(self, (volatile int*)childRef, child))
                 result = true;
         }
@@ -2839,7 +2835,7 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
     CombatInventory* ctx /* src: GUESS (low) */ = this;
     RefRel refGuard = {0};  // src: GUESS (medium) holds resolved ref, released on exit
     bool result = false;  // src: GUESS (medium)
-    Struct_140823ef0* owner = (Struct_140823ef0*)ctx->combatController;  // src: GUESS (medium)
+    CombatController* owner = (CombatController*)ctx->combatController;  // src: GUESS (medium)
     volatile int* handle = 0;  // src: GUESS (medium)
     Actor* targetRef;  // src: GUESS (medium)
     int handleId;  // src: GUESS (low)
@@ -2847,11 +2843,11 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
     unsigned handleKey;  // src: GUESS (low)
     char* handleOut[2];  // src: GUESS (low)
 
-    if (owner->hasCachedActor) {
-        targetRef = (Actor*)owner->cachedActor;
+    if (owner->cacheCount) {
+        targetRef = (Actor*)owner->cachedAttacker;
         handleId = 0;
     } else {
-        handleId = owner->actorHandle;
+        handleId = owner->attackerHandle;
         targetRef = 0;
     }
     handleKey = handleId;
@@ -2893,15 +2889,15 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
     SKD_FN(1408277f0);
     CombatInventory* handleSlot /* src: GUESS (medium) */ = this;
     bool result = false;  // src: GUESS (medium)
-    Struct_140823ef0* obj = (Struct_140823ef0*)handleSlot->combatController;  // src: GUESS (medium)
+    CombatController* obj = (CombatController*)handleSlot->combatController;  // src: GUESS (medium)
     volatile CombatInventoryItemRanged* signal = 0;  // src: GUESS (medium)
     char* refObj;  // src: GUESS (medium)
     int handleId;  // src: GUESS (medium)
-    if (obj->hasCachedActor) {
-        refObj = (char*)obj->cachedActor;
+    if (obj->cacheCount) {
+        refObj = (char*)obj->cachedAttacker;
         handleId = 0;
     } else {
-        handleId = obj->actorHandle;
+        handleId = obj->attackerHandle;
         refObj = 0;
     }
     // splitlocal_fix: retail stack record rsp+0x50..0x60 {handleKey +0x0, heldRef +0x8} as ONE object (were separate locals)
@@ -2950,7 +2946,7 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
     SKD_FN(1408279c0);
     CombatInventory* self /* src: GUESS (medium) */ = this;
     unsigned char result = 0;  // src: GUESS (medium) (returned flag)
-    Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (medium) (first deref of self)
+    CombatController* owner = (CombatController*)self->combatController;  // src: GUESS (medium) (first deref of self)
     volatile CombatInventoryItemShield* handleObj = 0;  // src: GUESS (low) (result of sub_14082dc20)
     char* refObj;  // src: GUESS (medium) (ref resolved from owner)
     unsigned handleId;  // src: GUESS (medium) (id used for handle lookup)
@@ -2960,11 +2956,11 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
     char* holder[2];  // src: GUESS (low)
     unsigned handleIdCopy;  // src: GUESS (low) (copy of handleId for sub_1402676c0)
 
-    if (owner->hasCachedActor) {
-        refObj = (char*)owner->cachedActor;
+    if (owner->cacheCount) {
+        refObj = (char*)owner->cachedAttacker;
         handleIdCopy = 0;
     } else {
-        handleIdCopy = owner->actorHandle;
+        handleIdCopy = owner->attackerHandle;
         refObj = 0;
     }
     handleId = handleIdCopy;
@@ -3072,7 +3068,7 @@ unsigned char CombatInventory::AddSpell(MagicItem* target /* src: GUESS (medium)
             Functor f;
             CombatMagicItemSkillChecker_ctor(&f, hpBase, target);  // src: GUESS (low)
             if (CombatMagicItemSkillChecker_CheckValid(&f)) {
-                Opaque_140827cd0_r* r = (Opaque_140827cd0_r*)CombatInventory_CreateMagicInventoryItem(magicItem, 4, target, target);  // src: GUESS (low)
+                CombatInventoryItemMagicT* r = (CombatInventoryItemMagicT*)CombatInventory_CreateMagicInventoryItem(magicItem, 4, target, target);  // src: GUESS (low)
                 result = ((bool (*)(void* a, void* b, BGSEquipSlot* c))CombatInventory_AddItem_269a0)(magicItem, r, resolved);
             }
             f.vt = MagicItemTraversalFunctor_vftable;
@@ -3093,7 +3089,7 @@ char CombatInventory::AddShout(TESShout* owner /* src: GUESS (low) */) {
     BGSEquipSlot* ctx = (BGSEquipSlot*)(((void* (*)(void*)) & BGSEquipType_GetEquipSlotForForm)(owner));  // src: GUESS (low)
     if (!CombatInventory_CheckSlot(self, ctx))
         return 0;
-    Opaque_140827cd0_r* dispatched = (Opaque_140827cd0_r*)CombatInventory_CreateMagicInventoryItem(self, 5, owner, entry);  // src: GUESS (low)
+    CombatInventoryItemMagicT* dispatched = (CombatInventoryItemMagicT*)CombatInventory_CreateMagicInventoryItem(self, 5, owner, entry);  // src: GUESS (low)
     return ((bool (*)(void* a, void* b, BGSEquipSlot* c))CombatInventory_AddItem_269a0)(self, dispatched, ctx);
 }
 
@@ -3145,7 +3141,7 @@ char CombatInventory::AddScroll(MagicItem* input /* src: GUESS (low) */) {
     BGSEquipSlot* resolved = (BGSEquipSlot*)(((void* (*)(void*))BGSEquipType_GetEquipSlotForForm)(input));  // src: GUESS (medium)
     if (!CombatInventory_CheckSlot(ctx, resolved))
         return 0;
-    Opaque_140827cd0_r* derived = (Opaque_140827cd0_r*)CombatInventory_CreateMagicInventoryItem(ctx, 8, input, input);  // src: GUESS (low)
+    CombatInventoryItemMagicT* derived = (CombatInventoryItemMagicT*)CombatInventory_CreateMagicInventoryItem(ctx, 8, input, input);  // src: GUESS (low)
     // Tail call; known as CombatInventory::InsertRecursive (name from comment list only).
     return ((bool (*)(void* a, void* b, BGSEquipSlot* c))CombatInventory_AddItem_269a0)(ctx, derived, resolved);
 }
@@ -3201,14 +3197,14 @@ void CombatInventory::DetermineEquipment() {
     uint64_t* object /* src: GUESS (low) */ = (uint64_t*)this;
     AutoMemContext tagGuard(MC_AI_COMBAT);
 
-    Struct_140823ef0* owner = (Struct_140823ef0*)*object;  // src: GUESS (medium) (object read from a1)
+    CombatController* owner = (CombatController*)*object;  // src: GUESS (medium) (object read from a1)
     char* refA;  // src: GUESS (medium) (first handle's resolved ref)
     unsigned int handleA;  // src: GUESS (medium) (first handle id)
-    if (owner->hasCachedActor) {
-        refA = (char*)owner->cachedActor;
+    if (owner->cacheCount) {
+        refA = (char*)owner->cachedAttacker;
         handleA = 0;
     } else {
-        handleA = owner->actorHandle;
+        handleA = owner->attackerHandle;
         refA = nullptr;
     }
     HandleLookup lookup1 = {handleA, 0, refA};
@@ -3216,17 +3212,17 @@ void CombatInventory::DetermineEquipment() {
     if (handleA) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&lookup1.handle, (char**)&ref1);
         refA = (char*)ref1;
-        owner = (Struct_140823ef0*)*object;
+        owner = (CombatController*)*object;
     }
     char* savedRefA = refA;  // src: GUESS (medium) (restored after list clears)
 
     char* refB;  // src: GUESS (medium) (second handle's resolved ref)
     unsigned int handleB;  // src: GUESS (medium) (second handle id)
-    if (owner->hasCachedActor) {
-        refB = (char*)owner->unkD8;
+    if (owner->cacheCount) {
+        refB = (char*)owner->cachedTarget;
         handleB = 0;
     } else {
-        handleB = owner->unk2C;
+        handleB = owner->targetHandle;
         refB = nullptr;
     }
     HandleLookup lookup2 = {handleB, 0, refB};

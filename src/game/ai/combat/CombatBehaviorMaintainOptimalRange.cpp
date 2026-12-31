@@ -3,7 +3,7 @@
 #include "types/CombatBehaviorMaintainOptimalRange.h"
 #include "types/CombatPathT.h"
 #include "types/Actor.h"
-#include "types/Struct_140834660.h"
+#include "types/CombatInventory.h"
 #include "types/Struct_14080a650.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
@@ -113,8 +113,6 @@ struct RefGuard {
 
 }
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -197,9 +195,9 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
         nz = 0.0f;
     }
 
-    Struct_140834660* combatSub = (Struct_140834660*)ctx->inventory;  // src: GUESS (medium)
-    float step = combatSub->unk1A0;  // src: GUESS (medium)
-    float maxDist = combatSub->unk1A4;  // src: GUESS (medium)
+    CombatInventory* combatSub = ctx->inventory;  // src: GUESS (medium)
+    float step = combatSub->optimalMinRange;  // src: GUESS (medium)
+    float maxDist = combatSub->optimalMaxRange;  // src: GUESS (medium)
     if (dist > maxDist) {
         step = maxDist;
     }

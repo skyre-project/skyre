@@ -3,10 +3,11 @@
 #include "types/BSVirtualPathingNode.h"
 #include "polymorphic_object.h"
 #include "types/MovementMessageActivateDoor.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include <intrin.h>
-#include "types/Struct_1411b6f20.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSVirtualPathingNode.h"
+#include "types/MovementMessage.h"
+#include "types/BSPathingLocation.h"
 #include "types/HandleRefRecord.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -21,16 +22,6 @@
 // sub_141203660: call sub_1411b65c0(this), clear qword +0x30 and byte +0x2B, return this.
 extern "C" void BSPathingLocation_ctor_b65c0(void* self);
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);
-namespace {
-// Struct_1412036d0_copied: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412036d0_copied {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412036d0_copied) == 0x10, "Struct_1412036d0_copied layout");
-}
-// Opaque_1412036d0_copied: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412036d0_copied;
 extern "C" void* BSPathingLocation_ctor_b6600(void* self, const void* a2);
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);
 namespace {
@@ -101,7 +92,7 @@ void* BSVirtualPathingNode::Construct_141203660() {
     BSVirtualPathingNode* self = this;
     BSPathingLocation_ctor_b65c0(self);
     self->actionAtNode = 0;
-    self->unk2B = 0;
+    self->clientData = 0;
     return self;
 }
 
@@ -110,8 +101,8 @@ void* BSVirtualPathingNode::Construct_141203660() {
 // with 1), then tail into the base cleanup sub_1411b6ab0(this).
 void BSVirtualPathingNode::Destruct_141203690() {
     SKD_FN(141203690);
-    Struct_1411b6ab0* self = (Struct_1411b6ab0*)this;
-    MovementMessageActivateDoor* refObj = (MovementMessageActivateDoor*)self->unk30;  // src: GUESS (medium) counted ref held at +0x30 [retyped refObj -> MovementMessageActivateDoor: GUESS (confidence: medium), read off the code]
+    BSVirtualPathingNode* self = this;
+    MovementMessage* refObj = self->actionAtNode;  // src: GUESS (medium) (the counted reference)
     // refcount at +8 of the held object; dropping the last reference runs its vslot 0 (destroy)
     if (refObj && _InterlockedExchangeAdd((long*)&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
@@ -120,22 +111,22 @@ void BSVirtualPathingNode::Destruct_141203690() {
 
 // sub_1412036d0  name: BSVirtualPathingNode::BSVirtualPathingNode  // src: FO4_PDB (order: between 141202ad0 and 141203770; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 56, here 56)
 // sub_1412036d0: copy-ctor — base copy via sub_1411b6600, copy ptr at +0x30 and addref its +8 count, return this.
-Struct_1411b6600* BSVirtualPathingNode::Construct_1412036d0(Struct_1411b6f20* src /* src: GUESS (medium) */) {
+BSVirtualPathingNode* BSVirtualPathingNode::Construct_1412036d0(BSVirtualPathingNode* src /* src: GUESS (medium) */) {
     SKD_FN(1412036d0);
-    Struct_1411b6600* dst /* src: GUESS (medium) */ = (Struct_1411b6600*)this;
+    BSVirtualPathingNode* dst /* src: GUESS (medium) */ = this;
     BSPathingLocation_ctor_b6600(dst, src);  // src: GUESS (low)
-    dst->actionAtNode = (MovementMessageActivateDoor*)src->activateDoorMessage;
-    Opaque_1412036d0_copied* copied = (Opaque_1412036d0_copied*)src->activateDoorMessage;  // src: GUESS (medium)
+    dst->actionAtNode = src->actionAtNode;
+    MovementMessage* copied = src->actionAtNode;  // src: GUESS (medium)
     if (copied)
-        _InterlockedIncrement((volatile long*)((Struct_1412036d0_copied*)copied)->refCount);  // refcount at +8 of the shared object
+        _InterlockedIncrement((volatile long*)&copied->_refCount);  // refcount at +8 of the shared object
     return dst;  // src: GUESS (low)
 }
 
 // sub_141203710  name: BSVirtualPathingNode::BSVirtualPathingNode  // src: FO4_PDB (order: between 1412036d0 and 141203770; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 68, here 83)
 // sub_141203710: init a 0x30-byte object (clear +0x30 ptr, set +0x2B state byte to 2 or 3 from sub_1411b70b0), returns self.
-Struct_1411b6600* BSVirtualPathingNode::Construct_141203710(Struct_1411b6ab0* initArg /* src: GUESS (low) */) {
+BSVirtualPathingNode* BSVirtualPathingNode::Construct_141203710(BSPathingLocation* initArg /* src: GUESS (low) */) {
     SKD_FN(141203710);
-    Struct_1411b6600* self /* src: GUESS (high) */ = (Struct_1411b6600*)this;
+    BSVirtualPathingNode* self /* src: GUESS (high) */ = this;
     try {
         BSPathingLocation_ctor_b6600(self, initArg);  // src: GUESS (low)
         self->actionAtNode = 0;
@@ -172,9 +163,9 @@ HandleRefRecord* BSVirtualPathingNode::Construct_141203770(unsigned int* apNavMe
 }
 
 // sub_1412037e0  name: BSVirtualPathingNode::BSVirtualPathingNode  // src: FO4_PDB (order: between 141203770 and 141203890; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 142, here 163)
-Struct_1411b6600* BSVirtualPathingNode::Construct_1412037e0(Struct_1411b6f20* baseArg /* src: GUESS (low) */, void** initArg /* src: GUESS (low) */) {
+BSVirtualPathingNode* BSVirtualPathingNode::Construct_1412037e0(BSPathingLocation* baseArg /* src: GUESS (low) */, void** initArg /* src: GUESS (low) */) {
     SKD_FN(1412037e0);
-    Struct_1411b6600* self /* src: GUESS (high) */ = (Struct_1411b6600*)this;
+    BSVirtualPathingNode* self /* src: GUESS (high) */ = this;
     MovementMessageActivateDoor* child;  // src: GUESS (medium)
     unsigned char hasFlag;  // src: GUESS (medium)
     unsigned char flagValue;  // src: GUESS (medium)
@@ -185,7 +176,7 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_1412037e0(Struct_1411b6f20* ba
         child = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, false);
         if (child)
             child = child->Construct((Struct_1412040c0*)initArg);
-        self->actionAtNode = child;
+        self->actionAtNode = (MovementMessage*)child;
         // the stored object is refcounted at +8
         if (child)
             _InterlockedIncrement((volatile long*)&child->_refCount);
@@ -322,16 +313,16 @@ char BSVirtualPathingNode::GetActionAtNode(void* dst__p) {
 
 // sub_141203aa0  name: BSVirtualPathingNode::Copy  // src: FO4_PDB (?Copy@BSVirtualPathingNode@@QEBAPEAV1@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 6.9 above the next one)
 // sub_141203aa0: allocate 0x38-byte object from MM, construct from a1, share a1+0x30 with refcount bump
-Struct_1411b6600* BSVirtualPathingNode::Copy() {
+BSVirtualPathingNode* BSVirtualPathingNode::Copy() {
     SKD_FN(141203aa0);
-    Struct_1411b6f20* src /* src: GUESS (medium) */ = (Struct_1411b6f20*)this;
+    BSVirtualPathingNode* src /* src: GUESS (medium) */ = this;
     try {
-        Struct_1411b6600* obj = (Struct_1411b6600*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
+        BSVirtualPathingNode* obj = (BSVirtualPathingNode*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (!obj)
             return nullptr;
         BSPathingLocation_ctor_b6600(obj, src);  // src: GUESS (low)
-        obj->actionAtNode = (MovementMessageActivateDoor*)src->activateDoorMessage;
-        NiRefObject* shared = (NiRefObject*)(src->activateDoorMessage);  // src: GUESS (medium)
+        obj->actionAtNode = src->actionAtNode;
+        MovementMessage* shared = src->actionAtNode;  // src: GUESS (medium)
         if (shared)
             _InterlockedIncrement((volatile long*)&shared->_refCount);  // bump refcount of shared object
         return obj;  // src: GUESS (low)

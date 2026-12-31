@@ -31,8 +31,6 @@ struct Struct_1401d72b0_vtbl {
 static_assert(sizeof(Struct_1401d72b0_vtbl) == 0x30, "Struct_1401d72b0_vtbl layout");
 }
 
-// Opaque_1401d72b0_value: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401d72b0_value;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
@@ -72,7 +70,7 @@ BGSEquipType* BGSEquipType::InitEquipSlotFromEquipType(BaseFormComponent* apCopy
     if (!equipType)
         return equipType;  // src: GUESS (low)
     Struct_1401d72b0_vtbl* vtbl = (Struct_1401d72b0_vtbl*)*(void***)this;  // src: GUESS (medium)
-    Opaque_1401d72b0_value* value = (Opaque_1401d72b0_value*)equipType->GetEquipSlot();  // src: GUESS (low)
+    BGSEquipSlot* value = equipType->GetEquipSlot();  // src: GUESS (low)
     return (BGSEquipType*)(((void* (*)(void*, void*))((const BGSEquipType_vtbl*)vtbl)->SetEquipSlot)(this, value));
 }
 

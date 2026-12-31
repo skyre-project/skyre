@@ -3,14 +3,14 @@
 #include "array_element.h"
 #include "types/Struct_141243470.h"
 #include "types/Struct_1412418c0.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "types/WaterPathPathingNodeGenerator.h"
 #include "types/Struct_141241da0.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingNode.h"
 
 namespace {
 // Struct_141241f80_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -171,7 +171,7 @@ unsigned char WaterPathPathingNodeGenerator::AddPathingNode(Struct_1412418c0* ar
         void* p[2];
     } u;  // src: GUESS (medium) float triple reused as pointer pair
     char scratch[0x38];  // src: GUESS (medium) stack buffer passed to 1411b6760
-    Struct_1411b6ab0* resultBuf = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(scratch, arLocation);  // src: GUESS (medium)
+    BSPathingLocation* resultBuf = (BSPathingLocation*)BSPathingLocation_ctor_b6760(scratch, arLocation);  // src: GUESS (medium)
     float x = arTangent[0];
     float y = arTangent[1];
     float z = arTangent[2];
@@ -182,7 +182,7 @@ unsigned char WaterPathPathingNodeGenerator::AddPathingNode(Struct_1412418c0* ar
     u.p[0] = ((Struct_141241da0_this*)this)->unk20;
     u.p[1] = ((Struct_141241da0_this*)this)->unk2C;
     unsigned char found = WaterNodeAndTangentModifyFunctor_call(u.p,  // src: GUESS (medium) boolean lookup result
-                                                                (char*)ARRAY_ELEMENT(Struct_1411b6f20, (((Struct_141241da0_owner*)this->outNodes)->outNodes), (unsigned)(((Struct_141241da0_owner*)this->outNodes)->nodeCount - 1)));  // src: GUESS (confidence: low) (read off the code: member Struct_141241da0_owner)
+                                                                (char*)ARRAY_ELEMENT(BSPathingNode, (((Struct_141241da0_owner*)this->outNodes)->outNodes), (unsigned)(((Struct_141241da0_owner*)this->outNodes)->nodeCount - 1)));  // src: GUESS (confidence: low) (read off the code: member Struct_141241da0_owner)
     if (!found) {
         Struct_141241da0_owner* owner = (Struct_141241da0_owner*)this->outNodes;  // src: GUESS (medium) inner object at self+8
         BSPathingNode_dtor((char*)ARRAY_ELEMENT(Struct_141241da0_unk08_el, owner->outNodes, (unsigned)(owner->nodeCount - 1)));

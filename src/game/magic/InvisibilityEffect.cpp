@@ -11,7 +11,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ActiveEffect.h"
 #include <stdint.h>
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -163,7 +163,7 @@ InvisibilityEffect* InvisibilityEffect::DeletingDtor(unsigned int flags) {
 // sub_1405c8e70  name: InvisibilityEffect::Instantiate  // src: FO4_PDB (InvisibilityEffect::Instantiate, grow rv6 G3)
 // sub_1405c8e70: TLS-tag-scoped MM allocate + construct InvisibilityEffect (0x98 bytes); returns object or null.
 // static
-ValueModifierEffect* InvisibilityEffect::Instantiate_1405c8e70(Actor* actor /* src: GUESS (low) */, MagicItem* magicItem /* src: GUESS (low) */, Struct_1405baa30* effectItem /* src: GUESS (low) */) {
+ValueModifierEffect* InvisibilityEffect::Instantiate_1405c8e70(Actor* actor /* src: GUESS (low) */, MagicItem* magicItem /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */) {
     SKD_FN(1405c8e70);
     AutoMemContext allocTag(MC_GAME_EFFECTS);  // src: GUESS (medium) scopes the MM allocation tag to this call
     // lazily initialise the memory manager once

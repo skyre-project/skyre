@@ -1,8 +1,8 @@
 // name: BSTArray<BSPathingNode,BSScrapArrayAllocator>::Add<BSPathingLocation,NiPoint3>  // src: FO4_PDB (BSTArray<BSPathingNode,BSScrapArrayAllocator>::Add<BSPathingLocation,NiPoint3>, grow rv6 G1)
 // sub_141242160: allocate a 0x48-byte slot in a scrap array on a1, copy a float3 into it, and release the temporaries.
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "types/_nested.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -27,7 +27,7 @@ extern "C" void* BSPathingLocation_ctor_b6600(void* buf /* src: GUESS (low) */, 
 extern "C" void BSPathingLocation_dtor_b6ab0(void* obj /* src: GUESS (low) */);  // 1411b6ab0
 extern "C" void* BSPathBuilder_ctor_03cd0(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */, const NiPoint3* v /* src: GUESS (low) */);  // 141203cd0
 
-extern "C" unsigned sub_141242160(clib::BSScrapArray<void>* scrapOwner /* src: GUESS (low) */, Struct_1411b6ab0* aP0 /* name src: FO4_PDB */, float* aP1 /* name src: FO4_PDB */) {
+extern "C" unsigned sub_141242160(clib::BSScrapArray<void>* scrapOwner /* src: GUESS (low) */, BSPathingLocation* aP0 /* name src: FO4_PDB */, float* aP1 /* name src: FO4_PDB */) {
     void* allocFunctor[2];  // src: GUESS (medium)
     unsigned slotIndex;  // src: GUESS (medium)
     float valueCopy[3];  // src: GUESS (medium)

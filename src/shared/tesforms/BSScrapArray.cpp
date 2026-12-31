@@ -68,7 +68,6 @@ struct ScrapAllocFunctor {
     __forceinline ~ScrapAllocFunctor() { vtbl = vtbl_1417e1408; }
 };
 }
-struct Opaque_140527820_self;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 namespace {
 
@@ -91,7 +90,7 @@ struct Functor {
     void* vt;
     void* owner;
 
-    __forceinline Functor(void* o) : vt(((char*)vtbl_1417efb40)), owner(o) {}
+    __forceinline Functor(void* o) : vt(vtbl_1417efb40), owner(o) {}
     __forceinline ~Functor() {}
 };
 
@@ -171,7 +170,7 @@ char* BSScrapArray::Construct_140205860(const BGSDynamicPersistenceManager* src 
     Struct_140205860_self* self = (Struct_140205860_self*)this;
     BaseInit base(((char*)self));  // src: GUESS (medium) - RAII init of the scrap array header
     {
-        ScrapAllocFunctor fn(((char*)self));  // src: GUESS (medium) - allocator functor for reserve
+        ScrapAllocFunctor fn(self);  // src: GUESS (medium) - allocator functor for reserve
         BSTArrayBase_InitialReserve(&self->entryCount, &fn, src->taskArray.size, 8);
     }
     unsigned count = src->taskArray.size;  // src: GUESS (high)
@@ -181,7 +180,7 @@ char* BSScrapArray::Construct_140205860(const BGSDynamicPersistenceManager* src 
         for (; it != end; ++it) {
             unsigned idx;  // src: GUESS (medium) - slot index returned by the allocator
             {
-                ScrapAllocFunctor fn(((char*)self));
+                ScrapAllocFunctor fn(self);
                 idx = BSTArrayBase_AddUninitialized(&self->entryCount, &fn, self->capacity, 8);
             }
             if (idx != 0xFFFFFFFFu) {
@@ -201,7 +200,7 @@ char* BSScrapArray::Construct_140205860(const BGSDynamicPersistenceManager* src 
 // sub_140527820: constructs a scrap-allocated array of 8-byte elements and sets the flag at +0x21
 void* BSScrapArray::Construct_140527820(unsigned int count, bool flag) {
     SKD_FN(140527820);
-    Opaque_140527820_self* self = (Opaque_140527820_self*)this;
+    BSScrapArray* self = this;
     __assume(self != nullptr);
     return new (self) ScrapArray(count, flag);
 }
@@ -255,10 +254,10 @@ void* BSScrapArray::Construct_140bc3680(unsigned reserveA /* src: GUESS (low) */
     unsigned reserveCount = count;  // src: GUESS (medium)
     if (count < reserveA) reserveCount = reserveA;
     AllocFunctor_140bc3680 functor;  // src: GUESS (medium)
-    functor.vt = ((char*)vtbl_1417efb40);
+    functor.vt = vtbl_1417efb40;
     functor.arr = self;
     char ok = ((char (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_InitialReserve)(&self->size, &functor, reserveCount, 0x20);  // src: GUESS (medium)
-    functor.vt = ((char*)vtbl_1417e1408);
+    functor.vt = vtbl_1417e1408;
     if (ok && count) {
         Struct_140bc3680_slot* slot = (Struct_140bc3680_slot*)self->data;  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (medium)

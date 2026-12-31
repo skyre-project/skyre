@@ -4,7 +4,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-struct Opaque_14084c2c0_val;
 
 // Opaque_14084c0c0_outResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14084c0c0_outResult;
@@ -202,7 +201,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMeleeAimC
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1063,7 +1062,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
     SKD_FN(140844950);
     *((void**)this) = IBSTCreator_CombatObject_vftable;  // store vtable pointer
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1094,7 +1093,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
     SKD_FN(140845d10);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1539,37 +1538,37 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::CombatInventoryItemMagicT_Re
 AutoRegisterCombatObject* AutoRegisterCombatObject::AutoRegisterCombatMagicCaster_14084c2c0() {
     SKD_FN(14084c2c0);
     unsigned int key;  // src: GUESS (medium) factory id for the current slot
-    Opaque_14084c2c0_val* val;         // src: GUESS (medium) pointer to the slot being registered
+    AutoRegisterCombatObject* val;         // src: GUESS (medium) pointer to the slot being registered
     char out[8];       // src: GUESS (low) hidden out-parameter for the registration call
     try {
     key = CombatMagicCasterTargetEffect_GetObjectType_50e70(this);  // src: GUESS (low)
     ((void**)this)[0] = AutoRegisterFactory_int_CombatObject_256_vftable_88;
-    val = (Opaque_14084c2c0_val*)this;
+    val = this;
     REG(0);
     ((void**)this)[0] = AutoRegisterCombatObject_CombatMagicCasterTargetEffect_vftable;
     key = CombatInventoryItemMagicT_GetObjectType_4e290();
     ((void**)this)[1] = AutoRegisterFactory_int_CombatObject_256_vftable_89;
-    val = (Opaque_14084c2c0_val*)((void**)this + 1);
+    val = (AutoRegisterCombatObject*)((void**)this + 1);
     REG(1);
     ((void**)this)[1] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_15;
     key = CombatInventoryItemMagicT_GetObjectType_4fbe0();
     ((void**)this)[2] = AutoRegisterFactory_int_CombatObject_256_vftable_90;
-    val = (Opaque_14084c2c0_val*)((void**)this + 2);
+    val = (AutoRegisterCombatObject*)((void**)this + 2);
     REG(2);
     ((void**)this)[2] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable;
     key = CombatInventoryItemMagicT_GetObjectType_50450();
     ((void**)this)[3] = AutoRegisterFactory_int_CombatObject_256_vftable;
-    val = (Opaque_14084c2c0_val*)((void**)this + 3);
+    val = (AutoRegisterCombatObject*)((void**)this + 3);
     REG(3);
     ((void**)this)[3] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable;
     key = CombatInventoryItemMagicT_GetObjectType_4eb00();
     ((void**)this)[4] = AutoRegisterFactory_int_CombatObject_256_vftable_2;
-    val = (Opaque_14084c2c0_val*)((void**)this + 4);
+    val = (AutoRegisterCombatObject*)((void**)this + 4);
     REG(4);
     ((void**)this)[4] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable;
     key = CombatInventoryItemMagicT_GetObjectType_4f370();
     ((void**)this)[5] = AutoRegisterFactory_int_CombatObject_256_vftable_3;
-    val = (Opaque_14084c2c0_val*)((void**)this + 5);
+    val = (AutoRegisterCombatObject*)((void**)this + 5);
     REG(5);
 
     // Final pass: install the most-derived vtable in every slot.
@@ -1750,7 +1749,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
     // Reset the vtable pointer to this class's vtable before the optional free.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1854,7 +1853,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 requests the free path (deleting destructor)
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

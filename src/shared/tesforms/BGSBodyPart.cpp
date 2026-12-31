@@ -90,8 +90,6 @@ struct FixedStr {
 }
 struct TESFile;
 struct TESForm;
-// Opaque_14038a300_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14038a300_self;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
@@ -318,7 +316,7 @@ bool BGSBodyPart::Load(TESFile* file /* src: GUESS (high) */) {
 // sub_14038a300: if form not flagged (bit 3 of +0x10), resolve six form-ref fields at this+0x88..0xe0 via lookup and RTTI cast.
 void BGSBodyPart::InitItem(BGSBodyPartData* form /* src: GUESS (medium) */) {
     SKD_FN(14038a300);
-    Opaque_14038a300_self* self /* src: GUESS (low) */ = (Opaque_14038a300_self*)this;
+    BGSBodyPart* self /* src: GUESS (low) */ = this;
     if (form && !(((form->formFlags) >> 3) & 1)) {
         ResolveRef((char*)self, (char*)form, offsetof(Struct_14038a300_refs, unk90), offsetof(Struct_14038a300_refs, unk90), BGSExplosion_TypeDescriptor);
         ResolveRef((char*)self, (char*)form, offsetof(Struct_14038a300_refs, unk88), offsetof(Struct_14038a300_refs, unk88), BGSDebris_TypeDescriptor);

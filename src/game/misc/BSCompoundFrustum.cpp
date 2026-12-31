@@ -235,7 +235,6 @@ struct Pair19 {
     }
 };
 }
-struct Opaque_140ff7350_result;
 extern "C" volatile long DAT_14332fd80;
 extern "C" char DAT_14332e470;
 extern "C" unsigned DAT_1420cfb70;
@@ -710,17 +709,17 @@ void BSCompoundFrustum::Destruct_140ff72a0() noexcept {
 void* BSCompoundFrustum::Allocate() {
     SKD_FN(140ff7350);
     SG lock(&BSCompoundFrustum_VerifyGroups_CacheLock);  // src: GUESS (medium)
-    Opaque_140ff7350_result* result;  // src: GUESS (high)
+    BSCompoundFrustum* result;  // src: GUESS (high)
     unsigned freeBits = 0;  // src: GUESS (medium)
     if (BSCompoundFrustum_bAllocateFromCache != 0) freeBits = BSCompoundFrustum_uiCompoundFrustumCacheFreeFlags;
     if (freeBits == 0) {
         BSCompoundFrustum* mem = (BSCompoundFrustum*)MMAlloc(200);  // src: GUESS (medium)
         result = 0;
-        if (mem != 0) result = (Opaque_140ff7350_result*)(BSCompoundFrustum_ctor(mem));
+        if (mem != 0) result = (BSCompoundFrustum*)(BSCompoundFrustum_ctor(mem));
     } else {
         unsigned slot = bsr32(freeBits);  // src: GUESS (medium)
         BSCompoundFrustum_uiCompoundFrustumCacheFreeFlags = freeBits & ~(1u << slot);
-        result = (Opaque_140ff7350_result*)&((BSCompoundFrustum*)BSCompoundFrustum_CompoundFrustumCache)[(unsigned long long)(unsigned)slot];
+        result = &((BSCompoundFrustum*)BSCompoundFrustum_CompoundFrustumCache)[(unsigned long long)(unsigned)slot];
     }
     return result;
 }

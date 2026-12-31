@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "types/Struct_140ce4c40.h"
 #include "skd_ints.h"
-#include "types/Struct_140ce6320.h"
+#include "types/CompactingStore__Store.h"
 #include <stdlib.h>
 #include "types/Struct_140ce70a0.h"
 #include "global_names.h"  // global names
@@ -945,7 +945,7 @@ void CompactingStore__Store::InsertFreeBlock(void* node__p, size_t size /* src: 
 // global activity counter DAT_143275638 around the work.
 void CompactingStore__Store::ProcessBatchDeallocate(Struct_140ce61d0* arBatch /* name src: FO4_PDB */) {
     SKD_FN(140ce61d0);
-    Struct_140ce6320* drainer /* src: GUESS (medium) */ = (Struct_140ce6320*)this;
+    CompactingStore__Store* drainer /* src: GUESS (medium) */ = this;
     if (arBatch->itemCount == 0)
         return;
 
@@ -1008,8 +1008,8 @@ void CompactingStore__Store::ProcessBatchDeallocate(Struct_140ce61d0* arBatch /*
 // sub_140ce61d0 is CompactingStore::Drain (known name, comment only).
 int CompactingStore__Store::EndBatchDeallocate(Struct_140ce61d0* arBatch /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140ce6320);
-    Struct_140ce6320* self /* src: GUESS (high) */ = (Struct_140ce6320*)this;
-    ((void (*)(Struct_140ce6320* store /* src: GUESS (medium) */, Struct_140ce61d0* arg2 /* src: GUESS (low) */))CompactingStore_Store_ProcessBatchDeallocate)(self, arBatch);  // retail forwards rdx
+    CompactingStore__Store* self /* src: GUESS (high) */ = this;
+    ((void (*)(CompactingStore__Store* store /* src: GUESS (medium) */, Struct_140ce61d0* arg2 /* src: GUESS (low) */))CompactingStore_Store_ProcessBatchDeallocate)(self, arBatch);  // retail forwards rdx
     // +0x298 holds the TLS index; passing NULL clears this thread's slot
     return TlsSetValue(self->batchDeallocateTlsSlot, nullptr);
 }

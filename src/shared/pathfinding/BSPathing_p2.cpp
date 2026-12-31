@@ -7,7 +7,7 @@
 #include "types/BSPathing.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/TESObjectREFR.h"
 #include "types/Pathing.h"
 #include "field_vcall_fixed_strings_ref.h"
@@ -93,14 +93,13 @@ struct TagScope_1411b94c0 {
 };
 }
 extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* self, float* startPos, float* endPos, long long a4, void* outDist, void* a6);  // 1411ba150
-struct Struct_1411b6f20;
-extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(Struct_1411b6f20* self, void* ctx, unsigned short* outId);
+extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(BSPathingLocation* self, void* ctx, unsigned short* outId);
 extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 namespace {
 struct TlsTag {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    TlsTag(char* blk /* src: GUESS (medium) */) : slot((unsigned*)&((ModuleTls*)blk)->memContext), old(((ModuleTls*)blk)->memContext) { *slot = 0x4b; }
+    TlsTag(char* blk /* src: GUESS (medium) */) : slot(&((ModuleTls*)blk)->memContext), old(((ModuleTls*)blk)->memContext) { *slot = 0x4b; }
     ~TlsTag() { *slot = old; }
 };
 }
@@ -151,8 +150,6 @@ struct NavPoint {
 };
 }
 struct BSPathBuilder;
-// Opaque_1411b92d0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411b92d0_a1;
 // Opaque_1411b92d0_ctorB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b92d0_ctorB;
 extern "C" BSPathBuilder* BSPathBuilder_ctor_04570(void* self /* src: GUESS (low) */, void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 141204570
@@ -414,7 +411,7 @@ bool BSPathing::GetNavMeshZForLocation(float* position /* src: GUESS (medium) */
     if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)position)) {
         navHandle[0] = 0;
         unsigned short triangle = 0;  // src: GUESS (medium)
-        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((Struct_1411b6f20*)position, navHandle, &triangle) && BSNavmesh_ComputeTriangleZForLocation((long long)navHandle[0], triangle, posCopy, outHeight))
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((BSPathingLocation*)position, navHandle, &triangle) && BSNavmesh_ComputeTriangleZForLocation((long long)navHandle[0], triangle, posCopy, outHeight))
             ok = !(fabsf(*outHeight - posCopy[2]) >= 180.0f);
         BSNavmesh* navObj = (BSNavmesh*)navHandle[0];  // src: GUESS (medium)
         // release the reference taken by GetNavMeshAndTriangle
@@ -642,7 +639,7 @@ float* BSPathing::ComputeInitialTangentForActor(float* outVec /* src: GUESS (med
 // sub_1411b92d0: set TLS tag word (+0x768) to 0x4E, run guarded object op, restore tag, return result.
 unsigned int BSPathing::UpdateSolution(void* aspRequest /* name src: FO4_PDB */, void* aspSolution__p, unsigned int aiCurrentVirtualNodeIndex /* name src: FO4_PDB */, clib::NiPoint3* aCurrentActorLocation__p /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(1411b92d0);
-    Opaque_1411b92d0_a1* a1 /* src: GUESS (low) */ = (Opaque_1411b92d0_a1*)this;
+    BSPathing* a1 /* src: GUESS (low) */ = this;
     Opaque_1411b92d0_ctorB* aspSolution /* name src: FO4_PDB */ = (Opaque_1411b92d0_ctorB*)aspSolution__p;
     NiPoint3* aCurrentActorLocation = (NiPoint3*)aCurrentActorLocation__p;
     Saved saved;  // src: GUESS (medium) holds previous tag word

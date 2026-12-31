@@ -26,7 +26,7 @@
 #include "types/TESWorldSpace.h"
 #include "types/Character.h"
 #include "types/TESObjectCELL.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 
 namespace {
 // Struct_140791750_x: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -581,7 +581,7 @@ unsigned long long ActorMover::SetGoalAndAngle(void* goalPos /* src: GUESS (low)
         _InterlockedIncrement((volatile long*)&req->_refCount);
     actor = (Character*)this->actor;
     (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(buf, goalPos, (TESObjectCELL*)(long long)goalCellId, goalWorld);
-    ActorMover::BuildRequest(actor, (char**)&req, (Struct_1411b6f20*)buf, tolerance, (Opaque_140792650_trav__p*)trav);
+    ActorMover::BuildRequest(actor, (char**)&req, (BSPathingLocation*)buf, tolerance, (Opaque_140792650_trav__p*)trav);
     BSPathingLocation_dtor_b6ab0(buf);
     obj = (Struct_140790020_obj*)req;
     obj->flags = ((unsigned char)obj->flags & 0xF7) | 4;
@@ -622,7 +622,7 @@ unsigned char ActorMover::SetGoalAndAngle_140790180(TESObjectREFR* request /* sr
     {
         Scratch s;
         (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(s.d, &request->data.location, parentCell, worldSpace);
-        ActorMover::BuildRequest(actorBase, (char**)&req, (Struct_1411b6f20*)s.d, tolerance, (Opaque_140792650_trav__p*)trav);
+        ActorMover::BuildRequest(actorBase, (char**)&req, (BSPathingLocation*)s.d, tolerance, (Opaque_140792650_trav__p*)trav);
     }
     Struct_140790180_reqBytes* reqBytes = (Struct_140790180_reqBytes*)req;  // src: GUESS (low)
     reqBytes->flags = (reqBytes->flags & 0xF7) | 4;  // keeps flag bit 2 set, clears bit 3
@@ -637,7 +637,7 @@ unsigned char ActorMover::SetGoalAndAngle_140790180(TESObjectREFR* request /* sr
 
 // sub_140792160  name: ActorMover::ComputeDistanceFromPathAndGoal  // src: LE_MAP (?ComputeDistanceFromPathAndGoal@ActorMover@@QBE_NABVBSPathingLocation@@AAUDistanceFromPointToPathInfo@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
-__int64 ActorMover::ComputeDistanceFromPathAndGoal(Struct_1411b6f20* targetLocation /* src: GUESS (low) */, void* arg3__p) {
+__int64 ActorMover::ComputeDistanceFromPathAndGoal(BSPathingLocation* targetLocation /* src: GUESS (low) */, void* arg3__p) {
     SKD_FN(140792160);
     ActorMover* self /* src: GUESS (medium) */ = this;
     Opaque_1406a6ea0_context* distanceInfo /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)arg3__p;

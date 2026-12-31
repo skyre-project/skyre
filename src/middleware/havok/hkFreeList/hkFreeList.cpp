@@ -1,7 +1,7 @@
 // hkFreeList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkFreeList.h
 #include <stdint.h>
-#include "types/Struct_140abc190.h"
+#include "types/hkFreeList.h"
 #include "skd_ints.h"
 #include "types/hkFreeList.h"
 #include "types/hkMemoryAllocator.h"
@@ -80,8 +80,8 @@ char* hkFreeList::bestBlockSize(void* a1__p, uint64_t blockSize /* src: GUESS (m
 // sub_140abc130: counts free/available elements in a pool allocator
 uint64_t hkFreeList::_calcNumFreeElements() {
     SKD_FN(140abc130);
-    Struct_140abc190* self = (Struct_140abc190*)this;
-    Struct_140abc130_node* node = (Struct_140abc130_node*)self->unk00;
+    hkFreeList* self = this;
+    Struct_140abc130_node* node = (Struct_140abc130_node*)self->free;
     u64 count = 0;
     while (node) {
         node = node->next;
@@ -90,7 +90,7 @@ uint64_t hkFreeList::_calcNumFreeElements() {
 
     count += (*(uint64_t*)((uintptr_t)self + 0x48) - *(uint64_t*)((uintptr_t)self + 0x40)) / self->elementSize;
 
-    for (Struct_140abc130_blk* blk = (Struct_140abc130_blk*)self->unk20; blk; blk = (Struct_140abc130_blk*)blk->next) {
+    for (Struct_140abc130_blk* blk = (Struct_140abc130_blk*)self->freeBlocks; blk; blk = (Struct_140abc130_blk*)blk->next) {
         count += blk->freeCount;
     }
 

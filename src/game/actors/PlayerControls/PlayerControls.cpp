@@ -1,6 +1,7 @@
 // PlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerControls.h
 #include "mem_context.h"
+#include "types/BSFixedString.h"
 #include "array_element.h"
 #include "types/VATS.h"
 #include "types/MenuOpenCloseEvent.h"
@@ -174,7 +175,6 @@ struct Obj {
 }
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(char* s, int* key);  // 1405503f0
 struct ControlMap;
-struct Struct_141169d20;
 extern "C" bool Actor_GetKillQueued(Actor* self);  // 140677c40
 extern "C" float PlayerCharacter_GetDialogueViewingOffsetAngle(TESObjectREFR* self);  // 14074a350
 extern "C" bool PlayerCharacter_TestAiControlledFromPos(char* a);  // 140756b80
@@ -188,7 +188,7 @@ struct BSStringPool__Entry;
 extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
+extern "C" bool UI_GetMenuOpen_69530(char* self, BSFixedString* lookupKey);  // 141169530
 extern "C" int MenuCursor_SetCursorBounds(char* self, float a2, float a3, float a4, float a5);  // 14117a210
 extern "C" float DAT_1417ed6a8;
 extern "C" __m128 DAT_1417ed6c0;
@@ -597,7 +597,7 @@ struct Cursor {  // MenuCursor; src: COMMONLIB for the names
 // The player can't do anything just now.
 __forceinline bool IsInputIgnored(const PlayerControls* self) {
     if (((const UI*)UI_pInstance)->numPausesGame > 0) return true;
-    if (UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->faderMenu)) {
+    if (UI_GetMenuOpen_69530(UI_pInstance, (BSFixedString*)&g_pInterfaceStrings->faderMenu)) {
         const unsigned handle = g_pPlayer->cartHandle;
         const refhandle::TableEntry& entry = ((const refhandle::TableEntry*)BSPointerHandleManager_5_HandleEntries)[handle & refhandle::kIndexMask];
         if (!(entry.state & refhandle::kInUse) || (entry.state & refhandle::kAgeMask) != (handle & refhandle::kAgeMask)) return true;
@@ -922,7 +922,7 @@ char PlayerControls::ResetCastingState() {
             PlayerControls_pInstance->DoAction(0x2f, 2u);
         playerActor = g_pPlayer;
         if ((unsigned)((playerActor->actorState1.lifeState >> 0x1c) - 8) <= 2u) {
-            if (*((char*)&PlayerCamera_pInstance->bowZoomedIn))
+            if (*(&PlayerCamera_pInstance->bowZoomedIn))
                 PlayerControls_pInstance->DoAction(0x2f, 2u);
             PlayerControls_pInstance->DoAction(0x34, 2u);
             playerActor = g_pPlayer;
@@ -1047,9 +1047,9 @@ unsigned PlayerControls::RegisterActor(unsigned* value /* src: GUESS (medium) */
             if (lockState->lockCount == 1) {
                 lockState->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
+                return _InterlockedCompareExchange(&lockState->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockState->lockCount);
+                _InterlockedDecrement(&lockState->lockCount);
             }
         }
     }
@@ -1477,7 +1477,7 @@ void PlayerControls::UpdateScaledValue() {
     SKD_FN(1407b0790);
     Struct_1407b0790_scaleOwner* scaleOwner /* src: GUESS (low) */ = (Struct_1407b0790_scaleOwner*)this;
     float scaledValue = 0.0f;  // src: GUESS (medium) -- zero unless the gate below passes
-    if (!PlayerCamera_QFreeRotationMode((PlayerCamera*)PlayerCamera_pInstance))
+    if (!PlayerCamera_QFreeRotationMode(PlayerCamera_pInstance))
         scaledValue = scaleOwner->unk2C * kFloat_3p141593;
     sub_1407234b0(g_pPlayer->currentProcess, scaledValue);
 }

@@ -2,7 +2,7 @@
 // sub_140da9ce0: flush/relink entries of self's pointer array into pool's intrusive list
 #include "types/GRefCountBaseGC_323.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 #include <windows.h>
 #include <stdint.h>
 
@@ -65,10 +65,10 @@ extern "C" char sub_140da9ce0(Struct_140da9ce0_self* self, GRefCountCollector_32
                     if (bit27 == 0) {
                         GRefCountBaseGC_323* L = pool->pLastPtr;
                         GRefCountBaseGC_323* S = L->pNext;
-                        v->pPrev = (char*)(Struct_140d87100*)S->pPrev;
+                        v->pPrev = (char*)(GRefCountBaseGC_323*)S->pPrev;
                         v->next = (char*)S;
-                        *(char**)(Struct_140d87100**)&S->pPrev = (char*)v;
-                        *(void**)(Struct_140d87100**)&L->pNext = v;
+                        *(char**)(GRefCountBaseGC_323**)&S->pPrev = (char*)v;
+                        *(void**)(GRefCountBaseGC_323**)&L->pNext = v;
                         pool->pLastPtr = (GRefCountBaseGC_323*)v;
                         *rc |= 0x8000000u;
                     }

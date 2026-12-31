@@ -2,6 +2,7 @@
 // Layout: types/TESObjectCELL.h
 // Part 20: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
+#include "types/BGSEncounterZone.h"
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
 #include <stdint.h>
@@ -25,12 +26,10 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "types/BSHandleRefObject.h"
-#include "types/Struct_1402da3b0.h"
+#include "types/TESObjectCELL.h"
 struct BGSLightingTemplate;
 extern "C" unsigned int BGSLightingTemplate_GetDirectionalZ(BGSLightingTemplate* a);
 struct BGSEncounterZone;
-// Opaque_1402be760_innerPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402be760_innerPtr;
 namespace {
 // Struct_1402be760_linkedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402be760_linkedObj {
@@ -408,7 +407,7 @@ uint32_t TESObjectCELL::GetCurrentWeather() {
 void* TESObjectCELL::HasLoadedCombinedObjects() {
     SKD_FN(1402be760);
     Struct_1402be760_self* self /* src: GUESS (medium) */ = (Struct_1402be760_self*)this;
-    Opaque_1402be760_innerPtr* innerPtr = (Opaque_1402be760_innerPtr*)ExtraDataList_GetEncounterZone(&self->extraList);  // src: GUESS (medium) first-stage lookup on embedded member at +0x48
+    BGSEncounterZone* innerPtr = ExtraDataList_GetEncounterZone(&self->extraList);  // src: GUESS (medium) first-stage lookup on embedded member at +0x48
     if (!innerPtr && !(self->cellFlags & 1)) {
         Struct_1402be760_linkedObj* linkedObj = (Struct_1402be760_linkedObj*)self->linkedObj;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
         if (linkedObj)
@@ -473,7 +472,7 @@ int TESObjectCELL::RegisterAllWaterRefs() {
                     ((heldRef->refCount) >> 11) == handleIndex) {
                     TESObjectREFR_AddWaterRefToWaterSystem((TESObjectREFR*)heldRef);
                 } else if (heldRef) {
-                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (medium)
+                    long prevRefCount = _InterlockedExchangeAdd(&heldRef->refCount, -1);  // src: GUESS (medium)
                     if (((prevRefCount - 1) & 0x3ff) == 0) {
                         void** vtblPtr = (void**)heldRef->unk20;  // src: GUESS (medium)
                         ((void (*)(void*))vtblPtr[1])(&heldRef->unk20);
@@ -483,7 +482,7 @@ int TESObjectCELL::RegisterAllWaterRefs() {
             }
             listNode = listNode->next;
             if (heldRef) {
-                long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (medium)
+                long prevRefCount = _InterlockedExchangeAdd(&heldRef->refCount, -1);  // src: GUESS (medium)
                 if (((prevRefCount - 1) & 0x3ff) == 0) {
                     void** vtblPtr = (void**)heldRef->unk20;  // src: GUESS (medium)
                     ((void (*)(void*))vtblPtr[1])(&heldRef->unk20);
@@ -499,9 +498,9 @@ int TESObjectCELL::RegisterAllWaterRefs() {
             if ((long)lock[1] == 1) {
                 lock[0] = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                result = _InterlockedCompareExchange((lock + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lock + 1));
+                _InterlockedDecrement((lock + 1));
             }
         }
     }
@@ -537,7 +536,7 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
                     ((held->refCount) >> 11) == index) {
                     TESObjectREFR_RemoveWaterRefFromWaterSystem(held);
                 } else if (held) {
-                    long prevCount = _InterlockedExchangeAdd((volatile long*)&held->refCount, -1);  // src: GUESS (medium) refcount before decrement
+                    long prevCount = _InterlockedExchangeAdd(&held->refCount, -1);  // src: GUESS (medium) refcount before decrement
                     if (((prevCount - 1) & 0x3ff) == 0) {
                         void** vtbl = (void**)held->unk20;  // src: GUESS (medium) vtable of held object
                         ((void (*)(void*))vtbl[1])(&held->unk20);
@@ -547,7 +546,7 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
             }
             node = node->next;
             if (held) {
-                long prevCount = _InterlockedExchangeAdd((volatile long*)&held->refCount, -1);  // src: GUESS (medium) refcount before decrement
+                long prevCount = _InterlockedExchangeAdd(&held->refCount, -1);  // src: GUESS (medium) refcount before decrement
                 if (((prevCount - 1) & 0x3ff) == 0) {
                     void** vtbl = (void**)held->unk20;  // src: GUESS (medium) vtable of held object
                     ((void (*)(void*))vtbl[1])(&held->unk20);
@@ -562,9 +561,9 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
             if ((long)lock[1] == 1) {
                 lock[0] = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                result = _InterlockedCompareExchange((lock + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lock + 1));
+                _InterlockedDecrement((lock + 1));
             }
         }
     }
@@ -603,9 +602,9 @@ unsigned long TESObjectCELL::Unlock_1402c1ed0() {
         if ((DWORD)lock->lockCount == 1) {
             lock->ownerThread = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
+            return _InterlockedCompareExchange(&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock->lockCount);
+            _InterlockedDecrement(&lock->lockCount);
         }
     }
     return threadId;  // src: GUESS (low)
@@ -751,7 +750,7 @@ bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
         handled = false;
     }
     // Drop the reference taken by sub_14017ebe0 when the refcount reaches zero.
-    if (held && (_InterlockedDecrement((volatile long*)&held->_refCount) & 0x3FF) == 0)
+    if (held && (_InterlockedDecrement(&held->_refCount) & 0x3FF) == 0)
         static_cast<BSHandleRefObject&>(*held).DeleteThis();
     return handled;  // src: GUESS (low)
 }
@@ -761,8 +760,8 @@ bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
 // sub_1402da3b0: returns field +0x130 offset by +0x100 if non-null
 HandleListNode* TESObjectCELL::GetWaterRefList() {
     SKD_FN(1402da3b0);
-    Struct_1402da3b0* cell = (Struct_1402da3b0*)this;
-    Struct_1402da3b0_p* p = (Struct_1402da3b0_p*)cell->unk130;
+    TESObjectCELL* cell = this;
+    Struct_1402da3b0_p* p = (Struct_1402da3b0_p*)cell->loadedData;
     if (p)
         return (HandleListNode*)&p->waterRefs;
     return nullptr;

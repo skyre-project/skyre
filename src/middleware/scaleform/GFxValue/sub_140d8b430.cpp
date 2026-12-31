@@ -4,7 +4,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
 #include "types/GFxEditTextCharacter.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 

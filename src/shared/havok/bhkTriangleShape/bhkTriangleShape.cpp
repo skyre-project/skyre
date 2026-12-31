@@ -8,7 +8,7 @@
 #include "types/bhkConvexShape.h"
 #include <windows.h>
 #include "types/bhkTriangleShape.h"
-#include "types/Struct_1410b2530.h"
+#include "types/bhkTriangleShape.h"
 #include <intrin.h>
 #include "types/bhkShape.h"
 #include <xmmintrin.h>
@@ -62,7 +62,7 @@ extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self, __int64 flags)
 extern "C" char DAT_141a8d588[];
 extern "C" int DAT_1433388f0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" Struct_1410b2530* bhkTriangleShape_ctor(Struct_1410b2530* p);
+extern "C" bhkTriangleShape* bhkTriangleShape_ctor(bhkTriangleShape* p);
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
@@ -148,18 +148,18 @@ void** bhkTriangleShape::Destruct(__int64 flags /* src: GUESS (medium) */) {
 // sub_1410b1d20  name: bhkTriangleShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_1410b1d20: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1d20: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
-Struct_1410b2530* bhkTriangleShape::Clone(void* cloning /* src: GUESS (low) */) {
+bhkTriangleShape* bhkTriangleShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410b1d20);
     unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsTag);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
-    Struct_1410b2530* allocated = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    Struct_1410b2530* obj;  // src: GUESS (medium)
+    bhkTriangleShape* allocated = (bhkTriangleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    bhkTriangleShape* obj;  // src: GUESS (medium)
     if (allocated)
         obj = bhkTriangleShape_ctor(allocated);  // src: GUESS (low)
     else
         obj = 0;
     SpinLock_Acquire();
-    this->CopyMembers((bhkShape*)obj, cloning);
+    this->CopyMembers(obj, cloning);
     SpinLock_Release();
     return obj;  // src: GUESS (low)
 }
@@ -361,31 +361,31 @@ void bhkTriangleShape::CopyCinfo(void* record__p) {
 bhkTriangleShape* bhkTriangleShape::Create_1410b1c80() {
     SKD_FN(1410b1c80);
     AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium)
-    Struct_1410b2530* block = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    bhkTriangleShape* block = (bhkTriangleShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
     if (block)
-        block = (Struct_1410b2530*)((void* (*)(void* p /* src: GUESS (medium) */))bhkTriangleShape_ctor)(block);  // src: GUESS (low)
-    return (bhkTriangleShape*)block;  // src: GUESS (low)
+        block = (bhkTriangleShape*)((void* (*)(void* p /* src: GUESS (medium) */))bhkTriangleShape_ctor)(block);  // src: GUESS (low)
+    return block;  // src: GUESS (low)
 }
 
 // sub_1410b24a0  name: bhkTriangleShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, then constructs via the bhkTriangleShape constructor sub_141)
 // sub_1410b24a0 -- allocating create for a 0x28-byte havok wrapper (bhk*): under alloc tag 0x35, MemoryManager
 // allocate(0x28) and, when non-null, construct it in place via sub_1410b2530. Returns the object (or null).
 // static
-Struct_1410b2530* bhkTriangleShape::Create_1410b24a0() {
+bhkTriangleShape* bhkTriangleShape::Create_1410b24a0() {
     SKD_FN(1410b24a0);
     AutoMemContext tag(MC_HAVOK_SHAPE);
-    Struct_1410b2530* wrapper = (Struct_1410b2530*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
+    bhkTriangleShape* wrapper = (bhkTriangleShape*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
     if (wrapper)
-        wrapper = (Struct_1410b2530*)((void* (*)(void* self))bhkTriangleShape_ctor)(wrapper);  // src: GUESS (low)
+        wrapper = (bhkTriangleShape*)((void* (*)(void* self))bhkTriangleShape_ctor)(wrapper);  // src: GUESS (low)
     return wrapper;  // src: GUESS (low)
 }
 
 // sub_1410b2530  name: bhkTriangleShape::bhkTriangleShape  // src: GUESS (confidence: medium) (ctor sets vtables in sequence, returns this)
 // bhkTriangleShape-chain ctor: base ctor, zero +0x18/+0x20, set vtables in sequence, bump counters, return this
-Struct_1410b2530* bhkTriangleShape::Construct_1410b2530() {
+bhkTriangleShape* bhkTriangleShape::Construct_1410b2530() {
     SKD_FN(1410b2530);
-    Struct_1410b2530* self = (Struct_1410b2530*)this;
-    bhkRefObject_ctor((bhkRefObject*)self);
+    bhkTriangleShape* self = this;
+    bhkRefObject_ctor(self);
     // volatile view of the vtable slot: each vtable store is kept as a separate write
     void* volatile* vp = (void* volatile*)self;  // src: GUESS (medium)
     *vp = bhkShape_vftable;

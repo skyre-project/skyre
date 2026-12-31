@@ -6,7 +6,7 @@
 #include "types/Struct_1405c0150.h"
 #include "types/SpellItem.h"
 #include "types/ActorMagicCaster.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESObjectARMO.h"
 #include "types/MemoryManager.h"
@@ -136,14 +136,14 @@ bool ActiveEffectFactory::CheckCast(ActorMagicCaster* self, SpellItem* spell /* 
 // sub_1405d0c20  name: ActiveEffectFactory::Activate  // src: FO4_PDB (ActiveEffectFactory::Activate, grow rv6 G3)
 // sub_1405d0c20: TLS-tagged dispatch: vtable-table fn or lazy-alloc+init path, sets +0x88 and calls sub_1405bb320.
 // static
-ActiveEffect* ActiveEffectFactory::Activate(TESObjectREFR* ctx /* src: GUESS (low) */, int tagValue /* src: GUESS (low) */, SpellItem* aux /* src: GUESS (low) */, Struct_1405baa30* source /* src: GUESS (medium) */, TESObjectARMO* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
+ActiveEffect* ActiveEffectFactory::Activate(TESObjectREFR* ctx /* src: GUESS (low) */, int tagValue /* src: GUESS (low) */, SpellItem* aux /* src: GUESS (low) */, Effect* source /* src: GUESS (medium) */, TESObjectARMO* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(1405d0c20);
     ActiveEffect* result = 0;  // src: GUESS (medium)
     // per-thread TLS block slot for this module; holds the tag word
     AutoMemContext tagGuard(MC_GAME_EFFECTS);  // src: GUESS (low)
     Struct_1405d0c20_info* info;  // src: GUESS (medium)
     if (source)
-        info = (Struct_1405d0c20_info*)source->effectSetting;
+        info = (Struct_1405d0c20_info*)source->baseEffect;
     else
         info = 0;
     if (info) {

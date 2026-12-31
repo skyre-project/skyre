@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include <stddef.h>
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -17,7 +17,7 @@ extern "C" int NiFloatKey_LoadBinary(void* self, NiStream* stream);  // 140f6eb8
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiLinFloatKey_ctor(void* p);  // 1402a8af0
 extern "C" void EmptyFunction_a8bb0(void* p);  // 1402a8bb0
-extern "C" void NiFloatKey_SaveBinary(Struct_140f60230* a1, long long a2);  // 140f6ebf0
+extern "C" void NiFloatKey_SaveBinary(NiStream* a1, long long a2);  // 140f6ebf0
 extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);  // 140f60810
 extern "C" float NiFloatKey_GenInterpDefault(float a1, float* a2, int a3, unsigned int a4, unsigned char a5);  // 140f6ee80
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -81,7 +81,7 @@ unsigned long long* NiLinFloatKey::CreateFromStream(BSStream* self /* src: GUESS
 
 // sub_140f90960  name: NiLinFloatKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
-long long NiLinFloatKey::SaveToStream(Struct_140f60230* context /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+long long NiLinFloatKey::SaveToStream(NiStream* context /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f90960);
     s64 retval;  // src: GUESS (low) (uninitialised return value, kept as-is)
     if (count) {

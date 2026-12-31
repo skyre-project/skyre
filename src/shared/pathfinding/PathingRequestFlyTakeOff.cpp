@@ -12,8 +12,6 @@ extern "C" unsigned DAT_1431ee9a8;
 extern "C" char DAT_1418dfb58[];
 extern "C" void PathingRequest_dtor(PathingRequest* obj /* src: GUESS (low) */);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// Opaque_1404f78e0_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f78e0_out;
 
 // sub_1404f7880  name: PathingRequestFlyTakeOff::PathingRequestFlyTakeOff  // src: LE_MAP (??0PathingRequestFlyTakeOff@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 11.3)
 // sub_1404f7880 -- base ctor call, then install the class vtable; returns self.
@@ -58,8 +56,8 @@ PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::DeletingDtor(unsigned int fl
 // sub_1404f78e0: virtual dispatch on a2 (slot +0x10) passing (a2, a1); returns a1.
 void* PathingRequestFlyTakeOff::sub_1404f78e0(PathingRequestFlyTakeOff* self /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(1404f78e0);
-    Opaque_1404f78e0_out* out /* src: GUESS (low) */ = (Opaque_1404f78e0_out*)this;
-    self->CopyTo((BSPathingRequest*)out);
+    PathingRequestFlyTakeOff* out /* src: GUESS (low) */ = this;
+    self->CopyTo(out);
     return out;  // src: GUESS (low)
 }
 

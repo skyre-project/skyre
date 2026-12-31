@@ -3,7 +3,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <float.h>
 #include <math.h>
 #include "skd_ints.h"
@@ -50,7 +50,7 @@ void NiPosKey::LoadBinary(BSStream* stream /* name src: FO4_PDB */) {
 // sub_140f6fd10  name: NiPosKey::SaveBinary  // src: FO4_PDB (NiPosKey::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
 // sub_140f6fd10: calls sub_140f60230(a1,a2), then tail-calls sub_140edc070(a2+4, a1)
 // static
-void NiPosKey::SaveBinary(Struct_140f60230* stream /* name src: FO4_PDB */, char* pkKey /* name src: FO4_PDB */) {
+void NiPosKey::SaveBinary(NiStream* stream /* name src: FO4_PDB */, char* pkKey /* name src: FO4_PDB */) {
     SKD_FN(140f6fd10);
     NiAnimationKey_SaveBinary(stream, pkKey);
     return NiPoint3_SaveBinary(pkKey + 4, (NiStream*)stream);

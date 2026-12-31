@@ -4,7 +4,6 @@
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-struct Opaque_1408dd5f0_a1;
 struct MemoryManager;
 extern "C" void CombatPath_ReleaseMembers(void* self);
 extern "C" void EmptyFunction_ddc40(void*, void*);
@@ -63,6 +62,6 @@ struct Table {
 // sub_1408dd5f0: scatter table clear + entry buffer deallocate
 void CombatPathManager__QueuedPathData::Destruct_1408dd5f0() {
     SKD_FN(1408dd5f0);
-    Opaque_1408dd5f0_a1* queuedData = (Opaque_1408dd5f0_a1*)this;
+    CombatPathManager__QueuedPathData* queuedData = this;
     reinterpret_cast<Table*>(queuedData)->Clear();
 }

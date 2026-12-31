@@ -1,7 +1,7 @@
 // BShkbHkxDB__QueuedHandles: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BShkbHkxDB__QueuedHandles.h
 #include "mem_context.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/QueuedFile.h"
 #include <stdint.h>
 #include "types/BShkbHkxDB__QueuedHandles.h"
@@ -137,7 +137,7 @@ void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (
     if (path && *path) {
         char* fullPath = BSResource_PrepareName(Destination, 0x104, path, sHkxDBNameContextPrefix_Animation);  // src: GUESS (medium) (path joined with root)
         mgr = BSResource_EntryDB_BShkbHkxDB_pInstance + 0xd0;
-        Struct_140ec9c20* idPtr = (Struct_140ec9c20*)BSResource_ID_ctor(idBuf, fullPath);  // src: GUESS (low) (id of path)
+        BSResource__ID* idPtr = (BSResource__ID*)BSResource_ID_ctor(idBuf, fullPath);  // src: GUESS (low) (id of path)
         status = 1;
         req = 0;
         if (BSResource_EntryCache_FindOrCreateEntry(mgr, idPtr, &req, create)) {

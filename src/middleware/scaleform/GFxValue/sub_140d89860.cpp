@@ -2,7 +2,7 @@
 // sub_140d89860: Scaleform GFx TextField replaceSelectedText handler
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include "global_names.h"  // global names

@@ -1723,9 +1723,6 @@ struct Opaque_1405d56c0_smartObj;
 // Opaque_1405d5af0_visitor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d5af0_visitor;
 
-// Opaque_14066ff80_v41: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14066ff80_v41;
-
 // Opaque_1406771e0_biped: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406771e0_biped;
 
@@ -1749,12 +1746,6 @@ struct Opaque_14068b0e0_rootNodes;
 
 // Opaque_14068ba50_bipedRoot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14068ba50_bipedRoot;
-
-// Opaque_14068f2e0_proxyAgent: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14068f2e0_proxyAgent;
-
-// Opaque_140696bc0_waterShape: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140696bc0_waterShape;
 
 // Opaque_140697870_skinSelf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140697870_skinSelf;
@@ -2483,7 +2474,6 @@ struct Struct_14017be10;
 struct Struct_140195980;
 struct Struct_1403b96d0;
 struct Struct_1406de5c0;
-struct Struct_14077be80;
 namespace {
 // Struct_1407550d0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407550d0_result {
@@ -3228,7 +3218,7 @@ extern "C" unsigned DAT_14324417c;
 extern "C" signed char DAT_143244178;
 extern "C" unsigned DAT_1420b6ec8;
 extern "C" bool Actor_OutsideSkyCellRange(Actor* a);  // 140675c30
-extern "C" unsigned ProcessLists_AddActorToTempChangeList(Struct_14077be80* listOwner, Actor* actor);  // 1407812e0
+extern "C" unsigned ProcessLists_AddActorToTempChangeList(ProcessLists* listOwner, Actor* actor);  // 1407812e0
 extern "C" unsigned char AIProcess_GetKillQueued(char* a);  // 140727f20
 extern "C" void TaskQueueInterface_QueueActorKill(void* self, long long r, float f, long long a4, unsigned char b5, unsigned char b6);  // 140668030
 extern "C" char* DAT_143242650;
@@ -6325,7 +6315,7 @@ char Actor::InitCharacterPhysics() {
         this->currentProcess->SetRagdollPenetrationUtil((long long*)&penetrationRef.p);
     }
 
-    Opaque_14066ff80_v41* bodyImpl = (Opaque_14066ff80_v41*)charCtrl->GetBodyImpl();
+    hkpWorldObject* bodyImpl = charCtrl->GetBodyImpl();
     long long avObjRef = bhkWorldObject_GetAVObject(bodyImpl, 0);
     BSFadeNode* rootNode = (BSFadeNode*)TESObjectREFR_Get3D2(this);
 
@@ -7524,7 +7514,7 @@ bool Actor::TryChangeSkyCellActorsProcessLevel() {
   return 0;
 L15:
   actorArg = ((this->formType == FormType::kActorCharacter) ? (this) : 0);
-  ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, actorArg);
+  ProcessLists_AddActorToTempChangeList(ProcessLists_pInstance, actorArg);
   return 1;
 }
 
@@ -9724,7 +9714,7 @@ void Actor::MoveHavok() {
   IAnimationGraphManagerHolder_SetRagdollPhysicsWorld((char*)&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)), &ctx);
 
   char needsRebind = 0;  // src: GUESS (medium)
-  Opaque_14068f2e0_proxyAgent* proxyAgent = (Opaque_14068f2e0_proxyAgent*)proxy->GetBodyImpl();  // src: GUESS (low)
+  hkpWorldObject* proxyAgent = proxy->GetBodyImpl();  // src: GUESS (low)
   long long agentKey = bhkWorldObject_GetAVObject(proxyAgent, 0);  // src: GUESS (low)
   BSFadeNode* objectRef = (BSFadeNode*)TESObjectREFR_Get3D2(this);  // src: GUESS (low)
   if (agentKey != (long long)objectRef) bhkCharacterController_SetNiObject(proxy, objectRef);
@@ -10020,7 +10010,7 @@ long long Actor::SetDelete_140690e50(bool isDeleting /* src: GUESS (high) */) {
     bool shouldDelete = isDeleting;  // src: GUESS (confidence: medium)
     this->TESObjectREFR::SetDelete(isDeleting);
     if (shouldDelete)
-        return ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, this);
+        return ProcessLists_AddActorToTempChangeList(ProcessLists_pInstance, this);
     return 0;
 }
 
@@ -10900,7 +10890,7 @@ bool Actor::ProcessInWater(char* collidable /* src: GUESS (high) */, float water
   if (((unsigned int (*)(char* a))hkpCharacterContext_getState)((char*)&aiProcess->context) == 5) {
     aiProcess->waterHeight = this->GetRelevantWaterHeight() * 0.0142875f;
   }
-  Opaque_140696bc0_waterShape* waterShape = (Opaque_140696bc0_waterShape*)aiProcess->GetBodyImpl();  // src: GUESS (low)
+  hkpWorldObject* waterShape = aiProcess->GetBodyImpl();  // src: GUESS (low)
   bool headAboveWater = false;  // src: GUESS (low)
   bool waterContact = BGSWaterCollisionManager_IsWorldObjBelowHeight(waterShape, waterHeight);  // src: GUESS (medium)
   if (waterContact && this->IsMoving()) {
@@ -12491,7 +12481,7 @@ void Actor::InitItemImpl() {
     if (((Struct_140694850_cell*)this->data.objectReference)->cellFlags & 0x20)
         TESNPC_StoreUniqueActor(this);
     if (this->formFlags & 0x800)
-        ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, this);
+        ProcessLists_AddActorToTempChangeList(ProcessLists_pInstance, this);
     TESBoundObject* returnValue = this->data.objectReference;  // src: GUESS (low)
     if (((Struct_140694850_cell*)this->data.objectReference)->cellFlags & 0x40)
         this->boolFlags |= 0x4000000u;

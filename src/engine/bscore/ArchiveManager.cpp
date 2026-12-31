@@ -192,8 +192,6 @@ struct Struct_140eb4e20_obj {
 };
 static_assert(sizeof(Struct_140eb4e20_obj) == 0x190, "Struct_140eb4e20_obj layout");
 }
-// Opaque_140eb4e20_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140eb4e20_obj;
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -434,7 +432,7 @@ long long ArchiveManager::GetFile(char* path /* src: GUESS (medium) */, s64 open
     BSHash_MakeDirAndFile(normPath, &hashKey, hashParts);
     ArcRef g;
     Archive* defaultArc = (Archive*)ArchiveManager_spLastArchive;  // src: GUESS (medium)
-    if (defaultArc) _InterlockedIncrement((volatile long*)&defaultArc->_refCount);
+    if (defaultArc) _InterlockedIncrement(&defaultArc->_refCount);
     g.p = (char*)defaultArc;
     if (defaultArc && ((unsigned short)typeMask & F_(unsigned short, defaultArc, 0x1b0)) &&
         Archive_FindDirectory(defaultArc, &hashKey, &archiveFolder, normPath) &&
@@ -679,7 +677,7 @@ char* ArchiveManager::TrimFileName(char* apFileName /* name src: FO4_PDB */) {
 // Append a ref-counted object to the global BSTArray at DAT_1433016c8 (grow via sub_140ce0ab0, then AddRef).
 void ArchiveManager::RegisterGlobalRefCountedObject() {
     SKD_FN(140eb4e20);
-    Opaque_140eb4e20_obj* obj /* src: GUESS (medium) */ = (Opaque_140eb4e20_obj*)this;
+    ArchiveManager* obj /* src: GUESS (medium) */ = this;
     try {
         BArr* arr = (BArr*)ArchiveManager_pArchiveList;  // src: GUESS (medium)
         if (arr) {
@@ -712,7 +710,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
     SKD_FN(140eb6770);
     unsigned int blockIdx = 0;  // src: GUESS (medium)
     unsigned long long sectionIdx = 0;  // src: GUESS (medium)
-    char* resolvedPath = ArchiveManager_TrimFileName(((char*)this));  // src: GUESS (medium)
+    char* resolvedPath = ArchiveManager_TrimFileName(this);  // src: GUESS (medium)
 
     size_t len = strlen(resolvedPath);
     if (archiveFlags == 0xFFFF && resolvedPath[len - 1] != '\\') {
@@ -825,7 +823,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
     }
 
 found_in_last:
-    _InterlockedIncrement((volatile long*)&lastArcRaw->_refCount);
+    _InterlockedIncrement(&lastArcRaw->_refCount);
     foundArc.p = (char*)lastArcRaw;
     folderEntry = (Struct_140eb6770_folderEntry*)((uintptr_t)lastArcRaw->directoryEntries + 0x18 * sectionIdx);
 

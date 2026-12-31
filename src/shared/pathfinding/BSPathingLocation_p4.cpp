@@ -2,7 +2,7 @@
 // Layout: types/BSPathingLocation.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSPathingLocation.cpp.
 #include "types/BSPathingLocation.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "mem_tag_scope_field64.h"
 #include "polymorphic_object.h"
 #include "field_vcall_fixed_strings_ref.h"
@@ -56,8 +56,6 @@ struct Struct_1411b81a0_fromPos {
 };
 static_assert(sizeof(Struct_1411b81a0_fromPos) == 0x28, "Struct_1411b81a0_fromPos layout");
 }
-// Opaque_1411b81a0_fromPos: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411b81a0_fromPos;
 extern "C" void* DAT_1431eccb8;
 typedef long long (*sub_1411b81a0_fn)(void*, void*, void*, void*, void*, float);
 namespace {
@@ -173,7 +171,7 @@ __forceinline uint64_t Resolve(Struct_1411b84b0_Resolve_e* e /* src: GUESS (medi
 // owner validates, output the id and return true.
 char BSPathingLocation::GetNavMeshAndTriangle_1411b6f20(void* ctx__p, unsigned short* outId /* src: GUESS (high) */) {
     SKD_FN(1411b6f20);
-    Struct_1411b6f20* self = (Struct_1411b6f20*)this;
+    BSPathingLocation* self = (BSPathingLocation*)this;
     Opaque_1411b6f20_ctx* ctx /* src: GUESS (low) */ = (Opaque_1411b6f20_ctx*)ctx__p;
     if (self->navMesh && self->triangle != 0xffff) {
         if (BSNavmeshInfo_GetNavMesh(self->navMesh, ctx)) {
@@ -189,7 +187,7 @@ char BSPathingLocation::GetNavMeshAndTriangle_1411b6f20(void* ctx__p, unsigned s
 // {h, index, +0,+4,+8 dwords} into the 0x20-byte out record; releases h. Returns success.
 bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
     SKD_FN(1411b6fc0);
-    BSPathingLocation* self /* src: GUESS (high) */ = (BSPathingLocation*)this;
+    BSPathingLocation* self /* src: GUESS (high) */ = this;
     Struct_1411b6fc0_out* out /* src: GUESS (medium) (0x20-byte out record) */ = (Struct_1411b6fc0_out*)out__p;
     bool success = false;  // src: GUESS (medium) (returned flag)
     if (self->navMesh != 0 && self->triangle != 0xffff) {
@@ -211,7 +209,7 @@ bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
 // body: MUDCRAB (unmapped/support/Obj11b81a0.cpp)
 long long BSPathingLocation::IsCloseTo(Struct_141207fd0* aOtherLoc /* name src: FO4_PDB */, float afTolerance /* name src: FO4_PDB */) {
     SKD_FN(1411b81a0);
-    Opaque_1411b81a0_fromPos* fromPos /* src: GUESS (medium) */ = (Opaque_1411b81a0_fromPos*)this;
+    BSPathingLocation* fromPos /* src: GUESS (medium) */ = this;
     BSPathingCellManager* obj = (BSPathingCellManager*)BSPathingCellManager_pInstance;  // src: GUESS (high) global agent object
     return ((sub_1411b81a0_fn)(*(const BSPathingCellManager_vtbl**)obj)->IsCloseTo)(obj, fromPos, ((Struct_1411b81a0_fromPos*)fromPos)->pathingCell, aOtherLoc, ((Struct_1411b81a0_fromPos*)aOtherLoc)->pathingCell, afTolerance);  // class: RECORDED (receiver seen in the original game)
 }
@@ -242,7 +240,7 @@ bool BSPathingLocation::AreAllMeshesReachable() {
         Push(closure, first);
 
         for (uint16_t i = 0; i < nIds; ++i) {  // src: GUESS (high) id loop index
-            uint64_t resolved = Resolve((Struct_1411b84b0_Resolve_e*)*(char**)(((Owner*)self->navMeshes))->data, i);  // src: GUESS (medium)
+            uint64_t resolved = Resolve((Struct_1411b84b0_Resolve_e*)*(char**)((self->navMeshes))->data, i);  // src: GUESS (medium)
             if (Contains((Owner*)self->navMeshes, resolved))
                 Push(closure, resolved);
         }

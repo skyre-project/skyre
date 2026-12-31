@@ -84,8 +84,6 @@ extern "C" float DAT_143699174;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" float crt_powf(float, float);  // 1415a98ca
-// Opaque_1415864c0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415864c0_ctx;
 
 // sub_1415851f0  name: ImageSpaceEffectNoise::ImageSpaceEffectNoise  // src: FO4_PDB (order: between 141585150 and 141585440; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 426, here 346)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -256,7 +254,7 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* renderCtx__p /* src: GUESS 
         slots = (Struct_14153d860*)this->effectParams.data;
     }
     slots->unk00 = helperA;
-    void* rtArg = rtBase ? (char*)&rtBase->imageSpaceEffect : 0;  // src: GUESS (low) render-target argument
+    void* rtArg = rtBase ? &rtBase->imageSpaceEffect : 0;  // src: GUESS (low) render-target argument
     this->SetEffect(0, (__int64)rtArg, helperA, 0);
 
     mem = (ImageSpaceShaderParam*)MMAlloc(0x80);
@@ -284,7 +282,7 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* renderCtx__p /* src: GUESS 
         slots = (Struct_14153d860*)this->effectParams.data;
     }
     slots->unk08 = helperB;
-    rtArg = rtBase ? (char*)&rtBase->imageSpaceEffect : 0;
+    rtArg = rtBase ? &rtBase->imageSpaceEffect : 0;
     return (void)(this->SetEffect(1, (__int64)rtArg, helperB, 0));
 }
 
@@ -396,7 +394,7 @@ float ImageSpaceEffectNoise::Bias(float a /* name src: FO4_PDB */, float b /* na
 // sub_1415864c0  name: ImageSpaceEffectNoise::Gain  // src: FO4_PDB (ImageSpaceEffectNoise::Gain, exact hash of the masked bytes, unique on both sides)
 float ImageSpaceEffectNoise::Gain(float x /* src: GUESS (medium) */, float b /* name src: FO4_PDB */) {
     SKD_FN(1415864c0);
-    Opaque_1415864c0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1415864c0_ctx*)this;
+    ImageSpaceEffectNoise* ctx /* src: GUESS (low) */ = this;
     if (x < 0.001f) return 0.0f;
     if (x > 0.999f) return 1.0f;
     float logScale = crt_logf(1.0f - b) * -1.442695f;  // -1/ln(2) scaling of log(1-p) (src: GUESS (low))

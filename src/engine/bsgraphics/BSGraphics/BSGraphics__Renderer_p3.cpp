@@ -234,8 +234,6 @@ struct Struct_14100f7e0_self_el {
 }
 extern "C" unsigned DAT_1420cfc0c;
 extern "C" unsigned DAT_1420cfc10;
-// Opaque_14100f850_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14100f850_self;
 extern "C" char DAT_143331f20[];
 extern "C" char DAT_143331f24[];
 extern "C" char DAT_143331f28[];
@@ -431,7 +429,7 @@ void BSGraphics__Renderer::SetCSTextureRenderTarget(unsigned idx /* src: GUESS (
 // sub_14100f850: set two dword render-state tables (DAT_1420cfc00+0x1c0 / +0x200) at idx to a and b, marking dirty bit idx in DAT_1420cfc10 on each change.
 void BSGraphics__Renderer::SetCSTextureMode(unsigned idx /* src: GUESS (medium) */, int valueA /* src: GUESS (medium) */, int valueB /* src: GUESS (medium) */) {
     SKD_FN(14100f850);
-    Opaque_14100f850_self* self = (Opaque_14100f850_self*)this;
+    BSGraphics__Renderer* self = this;
     int* stateA = (int*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x1c0) + idx;  // src: GUESS (medium)
     if (*stateA != valueA) {
         *stateA = valueA;

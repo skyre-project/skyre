@@ -31,7 +31,7 @@
 #include "types/IMovementSelectIdle.h"
 #include <math.h>
 #include "types/PathingRequest.h"
-#include "types/Struct_141204080.h"
+#include "types/BSPathingNode.h"
 #include "types/MovementMessage.h"
 #include "types/NiPoint3.h"
 #include <string.h>
@@ -255,7 +255,7 @@ struct Vec3 {
     float z;
 };
 }
-extern "C" bool BSPathingNode_IsTeleportDoorNode(Struct_141204080* self);
+extern "C" bool BSPathingNode_IsTeleportDoorNode(BSPathingNode* self);
 namespace {
 struct RefObj {
     void** vt;
@@ -687,7 +687,7 @@ double MovementAgentPathFollowerStandard::GetPathEndThreshold() {
             uint32_t count = pathData->pathNodes.size;  // src: GUESS (low) element count
             // last node: 0x48-byte entries after the node array
             Struct_1411d1bb0_unk90_el* last = (Struct_1411d1bb0_unk90_el*)pathData->pathNodes.data + (count - 1);
-            Struct_141204080* node = (Struct_141204080*)last;  // src: GUESS (low) 0x48-byte entries
+            BSPathingNode* node = (BSPathingNode*)last;  // src: GUESS (low) 0x48-byte entries
             if (node == 0 ||
                 (!pathData->isIncomplete &&
                  pathData->lastLoadedVirtualNodeIndex == pathData->virtualNodeCount - 1 &&
@@ -735,7 +735,7 @@ void MovementAgentPathFollowerStandard::UpdateGoalValue(Opaque_1411d1c80_queryCt
             if (table) {
                 unsigned int count = table->pathNodes.size;  // src: GUESS (medium)
                 if (count) {
-                    Struct_141204080* lastEntry = (Struct_141204080*)&((Struct_1411d1c80_rec*)table->pathNodes.data)[count - 1];  // src: GUESS (medium)
+                    BSPathingNode* lastEntry = (BSPathingNode*)&((Struct_1411d1c80_rec*)table->pathNodes.data)[count - 1];  // src: GUESS (medium)
                     if (!lastEntry ||
                         (!table->isIncomplete &&
                          table->lastLoadedVirtualNodeIndex == table->virtualNodeCount - 1 &&

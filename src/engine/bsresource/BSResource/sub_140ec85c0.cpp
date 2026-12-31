@@ -2,7 +2,7 @@
 // sub_140ec85c0 -- like sub_140ec83d0 but lookup-only: returns false when the key is absent from the global
 // tree (or the cached slot is stale/out of range); on a hit stores the record at +0xb0 and either binds the handle
 // directly (sign bit clear) or tears the record down under alloc-tag scope 8 and re-runs sub_140ec9cc0.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "archive_index_key12.h"
 #include "global_names.h"  // global names
 struct BPlusTreeCursorState;
@@ -44,7 +44,7 @@ extern "C" void* BSResourceStreamRequest_ctor(void*, const void*, void*);  // 14
 extern "C" char* BSResource_ArchiveStream_dtor_ca520(void*, unsigned int);  // 140eca520
 extern "C" void* BSTSmartPointer_assign_c6ab0(void*, void*);  // 1401c6ab0
 
-extern "C" bool sub_140ec85c0(Struct_140ec85c0_handle* handle /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (medium) */, void** extra /* src: GUESS (low) */) {
+extern "C" bool sub_140ec85c0(Struct_140ec85c0_handle* handle /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (medium) */, void** extra /* src: GUESS (low) */) {
     // FindWithCursor(global tree, handle+8 slot, key); miss means nothing to bind
     if (!BSResource_BPlusTree_FindWithCursor(g_BSResource_InitEntryDB_ptr + 0x10, (BPlusTreeCursorState*)&handle->cursor, key)) return false;
     int tableCount = F_(int, g_BSResource_InitEntryDB_ptr, 0x2c);  // src: GUESS (medium)

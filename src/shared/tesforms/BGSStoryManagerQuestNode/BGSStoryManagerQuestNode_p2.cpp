@@ -8,7 +8,7 @@
 #include "types/TESQuest.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -43,7 +43,7 @@ inline bool listHas(char* dataOff, char* cntOff,
     return matchIdx != 0xFFFFFFFFu;
 }
 }
-extern "C" float Calendar_GetDaysPassedExact(Struct_140645ef0* self);  // 140646020
+extern "C" float Calendar_GetDaysPassedExact(Calendar* self);  // 140646020
 extern "C" void* DAT_1421a05d0;
 extern "C" void* DAT_1421a3700;
 extern "C" float DAT_14186a100;
@@ -120,11 +120,11 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int matchId /* src: GUESS (medium)
         } else {
             float lastRun = ((float*)this->childrenLastRun.data)[(size_t)slot];  // src: GUESS (medium)
             if (lastRun != 0.0f) {
-                Struct_140645ef0* timer = (Struct_140645ef0*)Calendar_pInstance;  // src: GUESS (low)
+                Calendar* timer = (Calendar*)Calendar_pInstance;  // src: GUESS (low)
                 float resetTime = this->GetPerQuestHoursUntilReset(quest) * kFloat_0p04166667;  // src: GUESS (low)
                 float now = Calendar_GetDaysPassedExact(timer);  // src: GUESS (low)
                 if (now - lastRun < resetTime) {
-                    Struct_140645ef0* timer2 = (Struct_140645ef0*)Calendar_pInstance;  // src: GUESS (low)
+                    Calendar* timer2 = (Calendar*)Calendar_pInstance;  // src: GUESS (low)
                     BGSStoryManager* dispatcher = (BGSStoryManager*)BGSStoryEventManager_pInstance;  // src: GUESS (low)
                     keep = 0;
                     float rawHours = this->GetPerQuestHoursUntilReset(quest);  // src: GUESS (low)

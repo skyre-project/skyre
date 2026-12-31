@@ -17,7 +17,7 @@
 #include "types/NiObject.h"
 #include "types/hkpWorld.h"
 #include "types/Struct_140bcb290.h"
-#include "types/Struct_1404059c0.h"
+#include "types/BSXFlags.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/bhkWorld.h"
@@ -507,7 +507,7 @@ struct HeldBody {
         if (object) _InterlockedIncrement((volatile long*)&object->_refCount);
     }
     __forceinline ~HeldBody() {
-        if (object) refs::Release((NiRefObject*)object);
+        if (object) refs::Release(object);
     }
 };
 
@@ -517,7 +517,7 @@ __forceinline bhkRigidBodyT* ReplaceBody(bhkNiCollisionObject* collision, NiObje
     if (!body.object) return nullptr;
     collision->SetBody(nullptr);
     bhkRigidBodyT* const memory = (bhkRigidBodyT*)MemoryManager::Instance().Allocate(sizeof(bhkRigidBodyT), 16, true);
-    bhkRigidBodyT* const result = memory ? (bhkRigidBodyT*)memory->Construct((bhkRefObject*)body.object) : nullptr;
+    bhkRigidBodyT* const result = memory ? memory->Construct(body.object) : nullptr;
     __m128 position, rotation;
     body.object->GetPosition(&position);
     body.object->GetRotation(&rotation);
@@ -552,15 +552,15 @@ __forceinline void DropCollision(NiAVObject* object) {
     NiObject*& collision = *(NiObject**)&object->collisionObject;
     if (NiObject* const old = collision) {
         collision = nullptr;
-        refs::Release((NiRefObject*)old);
+        refs::Release(old);
     }
     typedef void (*SetSceneObject)(NiObject*, NiAVObject*);  // for the new one: there is none here
-    if (collision && (NiAVObject*)((Struct_14104ac30_DropCollision_collision*)collision)->unk10 != object) ((void (*)(NiObject*, NiAVObject*))(*(const NiCollisionObject_vtbl**)collision)->SetSceneGraphObject)(collision, object);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (collision && ((Struct_14104ac30_DropCollision_collision*)collision)->unk10 != object) ((void (*)(NiObject*, NiAVObject*))(*(const NiCollisionObject_vtbl**)collision)->SetSceneGraphObject)(collision, object);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // The root gets the collision of the object.
 __forceinline void GiveToRoot(NiAVObject* object, NiAVObject* root, bhkNiCollisionObject* collision) {
-    NiObject* const old = (NiObject*)collision->body;
+    NiObject* const old = collision->body;
     bhkRigidBodyT* body = AsBodyWithPlace(old);
     if (!body) body = ReplaceBody(collision, old);
     if (body) MoveToRoot(body, object->local);
@@ -599,12 +599,12 @@ unsigned int bhkWorld::InitHavok(NiAVObject* sceneObject /* src: COMMONLIB */, N
     const AutoMemContext tag(MC_HAVOK_RIGIDBODY);
     if (!sceneObject || !root) return false;
     const unsigned kHasHavok = 1 << 1;  // src: COMMONLIB (BSXFlags)
-    const Struct_1404059c0* const flags = (const Struct_1404059c0*)NiObjectNET_GetTypedExtraData(root);  // BSXFlags
-    if (!flags || !(flags->havokFlags & kHasHavok)) return false;
+    const BSXFlags* const flags = (const BSXFlags*)NiObjectNET_GetTypedExtraData(root);  // BSXFlags
+    if (!flags || !(flags->value & kHasHavok)) return false;
 
     bool canMove = false, isMoved = false;
-    NiObject* const object = (NiObject*)sceneObject->collisionObject;
-    if (bhkNiCollisionObject* const collision = object ? (bhkNiCollisionObject*)object->AsBhkNiCollisionObject() : nullptr) {
+    NiObject* const object = sceneObject->collisionObject;
+    if (bhkNiCollisionObject* const collision = object ? object->AsBhkNiCollisionObject() : nullptr) {
         canMove = !collision->QKeyframe();
         if (collision->body && canMove) {
             this->added = 1;
@@ -631,7 +631,7 @@ unsigned int bhkWorld::InitHavok(NiAVObject* sceneObject /* src: COMMONLIB */, N
 // sub_14104fb60  name: bhkWorld::UpdateCollisionFilter  // src: LE_MAP (?UpdateCollisionFilter@bhkWorld@@QAEXAAVbhkWorldObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 3.2)
 void bhkWorld::UpdateCollisionFilter(bhkRefObject* refObject /* src: GUESS (high) */) {
     SKD_FN(14104fb60);
-    bhkSerializable* self = (bhkSerializable*)this;
+    bhkSerializable* self = this;
     AutoMemContext tag(MC_HAVOK_WORLD);
     ahkpWorld* world = self->GetWorld2();  // src: GUESS (medium) world from self
     hkpEntity* target = (hkpEntity*)*(char**)&refObject->referencedObject;  // src: GUESS (medium) raw object behind refObject
@@ -668,7 +668,7 @@ void bhkWorld::AddBatchedConstraints() {
     unsigned& count = ((Struct_14104f0a0_self*)self)->pendingConstraintCount;  // src: GUESS (medium) (pending entry count)
     if (count && ((Struct_14104f0a0_self*)self)->pendingAddEntityCount == 0) {
         if (count >= 200) count = 200;
-        hkpWorld* target = (hkpWorld*)(((bhkSerializable*)self)->GetWorld1());  // src: GUESS (medium) (release target from vfunc +0x138)
+        hkpWorld* target = (((bhkSerializable*)self)->GetWorld1());  // src: GUESS (medium) (release target from vfunc +0x138)
         if (target) {
             LockGuard lock(((Ctx * (*)(Owner*))(*(const bhkSerializable_vtbl**)self)->GetWorld2)(self));  // src: GUESS (medium) (write lock held for the flush)
             for (unsigned i = 0; i < count; i++) {  // src: GUESS (high) (loop index over pending entries)

@@ -4,7 +4,7 @@
 #include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140d59770.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140dcbed0_pLastPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -36,30 +36,30 @@ extern "C" char sub_140dcbed0(Struct_140d59770* self, GRefCountCollector_323* pr
         unsigned long long unk08 = unkB0->count;
         for (unsigned long long i = 0; i < unk08; ++i) {
             char* arr = *(char**)(self->childObjects);
-            Struct_140d87100* object = (Struct_140d87100*)((char**)arr)[i];
+            GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)((char**)arr)[i];
             if (object) {
-                unsigned int rc = object->refCount;
+                unsigned int rc = object->RefCount;
                 rc = rc - 1;
-                object->refCount = rc;
+                object->RefCount = rc;
                 if ((rc & 0x3FFFFFFu) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(prcc, (char*)object);
-                    unsigned int t = object->refCount | 0x4000000u;
-                    object->refCount = t;
+                    unsigned int t = object->RefCount | 0x4000000u;
+                    object->RefCount = t;
                     if (((t >> 0x1B) & 1) == 0) {
-                        *(void**)&object->prev = ((Struct_140dcbed0_pLastPtr*)(*(char**)(prcc->pLastPtr)))->unk08;
-                        *(void**)&object->prev = (char*)prcc->pLastPtr->pNext + 0x18 - 0x18;
-                        *(void**)&object->prev = (char*)prcc->pLastPtr->pNext;
-                        *(void**)&object->prev = (char*)prcc->pLastPtr->pNext;
-                        *(void**)&object->prev = (char*)prcc->pLastPtr->pNext;
-                        *(void**)&object->prev = (char*)prcc->pLastPtr->pNext;
-                        *(void**)&object->prev = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        *(void**)&object->next = (char*)prcc->pLastPtr->pNext;
+                        *(void**)&object->RootIndex = ((Struct_140dcbed0_pLastPtr*)(*(char**)(prcc->pLastPtr)))->unk08;
+                        *(void**)&object->RootIndex = (char*)prcc->pLastPtr->pNext + 0x18 - 0x18;
+                        *(void**)&object->RootIndex = prcc->pLastPtr->pNext;
+                        *(void**)&object->RootIndex = prcc->pLastPtr->pNext;
+                        *(void**)&object->RootIndex = prcc->pLastPtr->pNext;
+                        *(void**)&object->RootIndex = prcc->pLastPtr->pNext;
+                        *(void**)&object->RootIndex = ((GRefCountBaseGC_323*)(prcc->pLastPtr->pNext))->pPrev;
+                        *(void**)&object->pRCC = prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)object;
                         *(char**)&prcc->pLastPtr->pNext = (char*)object;
-                        prcc->pLastPtr = (GRefCountBaseGC_323*)object;
-                        object->refCount |= 0x8000000u;
+                        prcc->pLastPtr = object;
+                        object->RefCount |= 0x8000000u;
                     }
                 }
             }

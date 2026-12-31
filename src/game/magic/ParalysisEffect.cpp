@@ -8,7 +8,7 @@
 #include "types/ParalysisEffect.h"
 #include "types/AIProcess.h"
 #include "types/ActiveEffect.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -118,7 +118,7 @@ ParalysisEffect* ParalysisEffect::DeletingDtor(unsigned int deleteFlags /* src: 
 // sub_1405d9b80  name: ParalysisEffect::Instantiate  // src: FO4_PDB (ParalysisEffect::Instantiate, grow rv6 G3)
 // sub_1405d9b80: TLS-tagged allocate-and-construct of a 0x98-byte ParalysisEffect (returns null on alloc failure).
 // static
-ParalysisEffect* ParalysisEffect::Instantiate_1405d9b80(Actor* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, Struct_1405baa30* initArg3 /* src: GUESS (low) */) {
+ParalysisEffect* ParalysisEffect::Instantiate_1405d9b80(Actor* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, Effect* initArg3 /* src: GUESS (low) */) {
     SKD_FN(1405d9b80);
     AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (high) (RAII tag restore)
     ValueModifierEffect* obj = (ValueModifierEffect*)MemoryManager::Instance().Allocate(0x98, 0, false);  // src: GUESS (medium) (allocated effect instance)

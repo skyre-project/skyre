@@ -1,21 +1,8 @@
 // name: `anonymous namespace'::WaterNodeAndTangentModifyFunctor::operator()  // src: FO4_PDB (`anonymous namespace'::WaterNodeAndTangentModifyFunctor::operator(), grow rv6 G1)
 // sub_141243a40: vec3 clamp/update on a2 using a1 bounds, sets flag 0x10 at +0x2B, returns true
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingNode.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141243a40_refData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141243a40_refData {
-    unsigned char _pad_0[0x2B];
-    unsigned char unk2B;  // 2B
-    unsigned char _pad_2C[0xC];
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_141243a40_refData) == 0x48, "Struct_141243a40_refData layout");
-}
 struct Rec;
 extern "C" void* BSPathingLocation_ctor_b6600(void* out, const void* src);  // 1411b6600
 extern "C" bool BSNavmeshMath_SnapPointToPlane(void* a, void* b, void* c, void* d);  // 1411fd240
@@ -31,7 +18,7 @@ struct Vec3Guard {
 };
 }
 
-extern "C" char sub_141243a40(float** bounds /* src: GUESS (medium) */, Struct_1411b6f20* refData /* src: GUESS (medium) */) {
+extern "C" char sub_141243a40(float** bounds /* src: GUESS (medium) */, BSPathingNode* refData /* src: GUESS (medium) */) {
     {
         Vec3Guard g;  // src: GUESS (medium)  // scoped guard, destructor runs on exit
         BSPathingLocation_ctor_b6600(g.v, refData);
@@ -47,16 +34,16 @@ extern "C" char sub_141243a40(float** bounds /* src: GUESS (medium) */, Struct_1
             g.v[2] = clampedZ;
             BSPathingLocation_assign(refData, g.v);
             float alt[3];  // src: GUESS (low)
-            alt[0] = refData->unk38;
-            alt[1] = refData->unk3C;
-            alt[2] = refData->unk40;
+            alt[0] = refData->tangent.x;
+            alt[1] = refData->tangent.y;
+            alt[2] = refData->tangent.z;
             if (BSNavmeshMath_SnapPointToPlane(alt, NiPoint3_ZERO, bounds[1], &alt[2])) {
-                refData->unk38 = alt[0];
-                refData->unk3C = alt[1];
-                refData->unk40 = alt[2];
+                refData->tangent.x = alt[0];
+                refData->tangent.y = alt[1];
+                refData->tangent.z = alt[2];
             }
         }
-        refData->unk2B |= 0x10;
+        refData->clientData |= 0x10;
     }
     return 1;
 }

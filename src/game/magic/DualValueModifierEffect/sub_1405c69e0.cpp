@@ -2,7 +2,7 @@
 // sub_1405c69e0: TLS-tag scoped alloc (0xA0) + ctor + vtable set + float field copy
 #include "module_tls.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "types/EffectSetting.h"
 #include "types/Actor.h"
@@ -44,7 +44,7 @@ struct TagScope {
 };
 }
 
-extern "C" DualValueModifierEffect* sub_1405c69e0(Actor* self /* src: GUESS (low) */, SpellItem* spell /* src: GUESS (medium) */, Struct_1405baa30* effectItem /* src: GUESS (low) */) {
+extern "C" DualValueModifierEffect* sub_1405c69e0(Actor* self /* src: GUESS (low) */, SpellItem* spell /* src: GUESS (medium) */, Effect* effectItem /* src: GUESS (low) */) {
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) per-thread block
     TagScope guard((char*)tls, 0x5F);  // src: GUESS (medium) scoped tag for the allocation

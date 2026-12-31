@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 #include "mem_context.h"
+#include "types/BSPathingLocation.h"
 #include "types/bhkBoxShape.h"
 #include "ref_release.h"
 #include "types/BSHandleRefObject.h"
@@ -262,9 +263,6 @@ struct Opaque_1406a57e0_e;
 // Opaque_1406ee810_v26: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406ee810_v26;
 
-// Opaque_14072d690_v9: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14072d690_v9;
-
 namespace {
 // Struct_1406f00a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f00a0_node {
@@ -376,7 +374,6 @@ struct IAnimationGraphManagerHolder;
 struct Struct_14017be10;
 struct Struct_1406e8240;
 struct Struct_140818d00;
-struct Struct_1411b6ab0;
 extern "C" {
 TESPackage* AIProcess_GetRunOncePackage(Struct_1406e8240* owner);
 void AIProcess_SetAnimationActiveFlag(void*, int);
@@ -415,14 +412,14 @@ extern "C" void Actor_PutItemInReference(TESObjectREFR* self, TESBoundObject* it
 extern "C" unsigned char Actor_SetPathfindingGoal_a57e0(Actor* self, void* a, TESObjectCELL* b, TESWorldSpace* c, float d, Opaque_1406a57e0_e* e);
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" char AIProcess_CheckIfHasObject_LowOrMiddleHigh(AIProcess* self, Actor* a2, int a3);  // 140732930
-extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 namespace {
 
 struct PathObj {
     char data[48];
     __forceinline ~PathObj() {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)this);
+        BSPathingLocation_dtor_b6ab0((BSPathingLocation*)this);
     }
 };
 
@@ -1600,7 +1597,7 @@ char AIProcess::ProcessWanderOneHour_High(Actor* actor /* src: GUESS (medium) */
             _InterlockedIncrement(&tmp.rc);
             void* pathResult = Pathing_MakePathingLocation_d7300(Pathing_pInstance, outBuf, pt, (char*)cellPtr);  // src: GUESS (medium)
             BSPathingLocation_assign((Rec*)rec60, (const Rec*)pathResult);
-            BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)outBuf);
+            BSPathingLocation_dtor_b6ab0((BSPathingLocation*)outBuf);
             searchRadius = 32.0f;
             unsigned scoreRaw = pkg->GetLocationRadius(actor);  // src: GUESS (low)
             pathScore = (float)(long long)scoreRaw;
@@ -1617,7 +1614,7 @@ char AIProcess::ProcessWanderOneHour_High(Actor* actor /* src: GUESS (medium) */
             Actor_SetPathfindingGoal_a57e0(actor, pt, cellNow, zoneNow, 100.0f, nullptr);
             tmp.vt = BSPathfindingTemporary_PathingRequestClosePoint_vftable;
             _InterlockedDecrement(&tmp.rc);
-            BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&pathLocation);
+            BSPathingLocation_dtor_b6ab0((BSPathingLocation*)&pathLocation);
             PathingRequest_dtor((void**)&tmp);
         }
     }
@@ -2118,7 +2115,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* subject /* src: GUESS (medium) *
         targetActor = (Actor*)targetRef;
 
     if (targetActor) {
-        Opaque_14072d690_v9* targetProcess = (Opaque_14072d690_v9*)targetActor->currentProcess;
+        AIProcess* targetProcess = (AIProcess*)targetActor->currentProcess;
         if (targetProcess && (unsigned char)AIProcess_GetEndAlarmOnActor((char*)targetProcess)) {
             subject->StopAlarmOnActor();
             return;

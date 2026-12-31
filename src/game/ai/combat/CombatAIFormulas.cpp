@@ -150,7 +150,7 @@
 #include "types/Projectile__Manager.h"
 #include "types/Sky.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "types/MovementParameters.h"
 #include "types/RefrInteraction.h"

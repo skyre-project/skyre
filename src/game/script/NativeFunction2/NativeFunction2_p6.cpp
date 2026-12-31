@@ -1,6 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "stored_function.h"
 #include "types/Character.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -24,7 +25,6 @@ static_assert(sizeof(Struct_140a22050_args) == 0x3C, "Struct_140a22050_args layo
 struct Opaque_140a11820_srcVariant;
 
 // Opaque_140a22050_resultPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Struct_14149c7d0;
 struct Opaque_140a22050_resultPtr;
 
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
@@ -35,7 +35,7 @@ extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* sel
 extern "C" void BSScript_Variable_Cleanup(Variant* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_TypeTraits_SpellItem_GetFromStackFrame(void* self, unsigned zero, unsigned idx, void* a);  // 140a0dce0
 struct Variant_140a22050 {
     unsigned long long w[2];
@@ -85,7 +85,7 @@ long long NativeFunction2::MarshallAndDispatch_Actor_SpellItemUInt(int* lookup /
     Opaque_140a11820_srcVariant* srcVariant;  // src: GUESS (medium)
     unsigned long long tmpVariant[2];  // src: GUESS (low)
 
-    slotIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);
+    slotIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);
     ctxArg = BSScript_TypeTraits_SpellItem_GetFromStackFrame(frame, 0, slotIdx, ctx);
     if (frame->size <= 1u) {
         intArg = 0;
@@ -139,7 +139,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Global_StringUInt(unsigned int fr
 char NativeFunction2::Execute(long long reserved /* src: GUESS (low) */, void* outBuf /* src: GUESS (low) */, unsigned argFlags /* src: GUESS (low) */, void* dst /* src: GUESS (low) */, void** args /* src: GUESS (medium) */) {
     SKD_FN(140a22050);
     Guard g;
-    unsigned idx0 = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*args, (unsigned long long)args);  // src: GUESS (low)
+    unsigned idx0 = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*args, (unsigned long long)args);  // src: GUESS (low)
     unsigned idx = idx0;  // src: GUESS (low)
     void* resultObj;  // src: GUESS (medium)
     if (((Struct_140a22050_args*)args)->argCount != 0) {

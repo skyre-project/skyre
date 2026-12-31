@@ -20,7 +20,6 @@
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 #include "types/GFxMovieView.h"
-struct Opaque_140975640_heap;
 extern "C" void SendHUDMessage_PushHUDMode(char* hudMode /* src: GUESS (low) */);  // 140935090
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" char DAT_14197f4e8[];
@@ -193,23 +192,23 @@ void SleepWaitMenu::Destruct() {
 long long SleepWaitMenu::Accept_140975190(FxDelegateHandler__CallbackProcessor* processor /* src: COMMONLIB (a_processor) */) {
     SKD_FN(140975190);
     long long invokeResult;  // src: GUESS (medium) (holds Process() return value)
-    (void)((void*)this);
+    (void)(this);
 
     {
         HandleGuard g;  // src: GUESS (low) (scoped guard instance)
         GString_ctor_fc860((void**)&g.h, str_OK);
-        processor->Process(&g.h, (void*)SleepWaitMenu_OK);
+        processor->Process(&g.h, SleepWaitMenu_OK);
     }
 
     {
         HandleGuard g;  // src: GUESS (low) (scoped guard instance)
         GString_ctor_fc860((void**)&g.h, str_Cancel);
-        processor->Process(&g.h, (void*)UIMessageQueue_AddMessage_On_75370);
+        processor->Process(&g.h, UIMessageQueue_AddMessage_On_75370);
     }
 
     long long handle;  // src: GUESS (medium) (refcounted handle filled by sub_140cfc860)
     GString_ctor_fc860((void**)&handle, str_PlaySound);
-    invokeResult = ((long long (*)(void*, void*, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &handle, (void*)PlayMenuAcceptSound);
+    invokeResult = ((long long (*)(void*, void*, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &handle, PlayMenuAcceptSound);
     if (_InterlockedExchangeAdd((volatile long*)((handle & ~3LL) + 8), -1) == 1)
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(handle & ~3LL));
     return invokeResult;  // src: GUESS (low)
@@ -223,7 +222,7 @@ SleepWaitMenu* SleepWaitMenu::DeletingDtor(unsigned int flags) {
     self->SleepWaitMenu_140975640::~SleepWaitMenu_140975640();
     if (flags & 1) {
         if ((flags & 4) == 0) {
-            Opaque_140975640_heap* heap = (Opaque_140975640_heap*)(GMemory_pGlobalHeap);
+            GMemoryHeap* heap = GMemory_pGlobalHeap;
             (*reinterpret_cast<void (**)(void*, void*)>(*reinterpret_cast<char**>(heap) + 0x60))(heap, self);
             return (SleepWaitMenu*)self;
         }

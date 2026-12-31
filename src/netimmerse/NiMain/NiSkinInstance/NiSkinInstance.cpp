@@ -172,7 +172,7 @@ __forceinline unsigned long long lookup(char* tbl /* src: GUESS (medium) */, uns
         if (*(long long*)&((Struct_140f0a290_lookup_n*)n)->unk10) {
             while (*(unsigned long long*)n != key) {
                 n = *(char**)&((Struct_140f0a290_lookup_n*)n)->unk10;
-                if (n == (char*)((NiCloningProcess*)tbl)->cloneMap.sentinel)
+                if (n == ((NiCloningProcess*)tbl)->cloneMap.sentinel)
                     return key;
             }
             return *(unsigned long long*)&((Struct_140f0a290_lookup_n*)n)->unk08;
@@ -195,7 +195,6 @@ struct TagScope_140f0a4a0 {
     ~TagScope_140f0a4a0() { *p = old; }
 };
 }
-struct Opaque_140f0a150_a1;
 namespace {
 struct Node_140f0a150 {
     char pad[0x30];
@@ -227,7 +226,7 @@ NiObject* NiSkinInstance::CreateClone(void* table__p /* src: GUESS (low) */) {
         if (bucket->next) {
             while (bucket->key != key) {
                 bucket = (Struct_140f09490_bucket*)bucket->next;
-                if ((uint64_t*)bucket == (uint64_t*)table->cloneMap.sentinel)
+                if (bucket == table->cloneMap.sentinel)
                     goto check_children;
             }
             goto found;
@@ -249,7 +248,7 @@ check_children: {
             if (bucket2->next) {
                 while (bucket2->key != boneKey) {
                     bucket2 = (Struct_140f09490_bucket*)bucket2->next;
-                    if ((uint64_t*)bucket2 == (uint64_t*)table->cloneMap.sentinel)
+                    if (bucket2 == table->cloneMap.sentinel)
                         goto next_iter;
                 }
                 break;
@@ -286,20 +285,20 @@ void* NiSkinInstance::LinkObject_140f096e0(NiStream* kStream /* name src: FO4_PD
     NiObject_LinkObject();
     NiSkinData* newSkinData = (NiSkinData*)NiStream_GetObjectFromLinkID(kStream);  // src: GUESS (medium) read from stream
     NiSkinData* oldSkinData = this->skinData;  // src: GUESS (medium) previous skinData slot
-    if (((void*)oldSkinData) != newSkinData) {
+    if ((oldSkinData) != newSkinData) {
         if (newSkinData)
-            _InterlockedIncrement((volatile long*)&newSkinData->_refCount);
+            _InterlockedIncrement(&newSkinData->_refCount);
         this->skinData = newSkinData;
-        if (oldSkinData && _InterlockedExchangeAdd((volatile long*)(&oldSkinData->_refCount), -1) == 1)
+        if (oldSkinData && _InterlockedExchangeAdd((&oldSkinData->_refCount), -1) == 1)
             oldSkinData->DeleteThis();
     }
     NiSkinPartition* newPartition = (NiSkinPartition*)NiStream_GetObjectFromLinkID(kStream);  // src: GUESS (medium) read from stream
     NiSkinPartition* oldPartition = this->skinPartition;  // src: GUESS (medium) previous partition slot
-    if (((void*)oldPartition) != newPartition) {
+    if ((oldPartition) != newPartition) {
         if (newPartition)
-            _InterlockedIncrement((volatile long*)&newPartition->_refCount);
+            _InterlockedIncrement(&newPartition->_refCount);
         this->skinPartition = newPartition;
-        if (oldPartition && _InterlockedExchangeAdd((volatile long*)(&oldPartition->_refCount), -1) == 1)
+        if (oldPartition && _InterlockedExchangeAdd((&oldPartition->_refCount), -1) == 1)
             oldPartition->DeleteThis();
     }
     *(void**)&this->rootParent = NiStream_GetObjectFromLinkID(kStream);
@@ -379,7 +378,7 @@ void NiSkinInstance::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     *(int*)&binStream->_absoluteCurrentPos += (int)ret;
     unsigned int i = 0;  // src: GUESS (medium)
     for (; i < boneCount; i++) {
-        stream->SaveLinkID((NiObject*)this->bones[i]);
+        stream->SaveLinkID(this->bones[i]);
     }
     return;  // src: GUESS (low)
 }
@@ -443,11 +442,11 @@ void* NiSkinInstance::Destruct() {
         DeleteCriticalSection((LPCRITICAL_SECTION)self->lock);
         // Release the refcounted object at +0x18; destroy it when the count hits zero.
         NiSkinPartition* skinPartition = self->skinPartition;
-        if (skinPartition && _InterlockedExchangeAdd((volatile long*)&skinPartition->_refCount, -1) == 1)
+        if (skinPartition && _InterlockedExchangeAdd(&skinPartition->_refCount, -1) == 1)
             skinPartition->DeleteThis();
         // Same release for the refcounted object at +0x10.
         NiSkinData* skinData = self->skinData;
-        if (skinData && _InterlockedExchangeAdd((volatile long*)&skinData->_refCount, -1) == 1)
+        if (skinData && _InterlockedExchangeAdd(&skinData->_refCount, -1) == 1)
             skinData->DeleteThis();
         // Restore the base NiRefObject vtable.
         (*(void**)self) = NiRefObject_vftable;
@@ -671,7 +670,7 @@ NiSkinInstance* NiSkinInstance::CreateAllocated() {
 // Finds the lowest common ancestor of two scene-graph nodes via their +0x30 parent pointers.
 void* NiSkinInstance::GetLowestCommonAncestor(void* a2__p, void* a3__p) {
     SKD_FN(140f0a150);
-    Opaque_140f0a150_a1* unusedArg /* src: GUESS (low) */ = (Opaque_140f0a150_a1*)this;
+    NiSkinInstance* unusedArg /* src: GUESS (low) */ = this;
     Node_140f0a150* startNode = (Node_140f0a150*)a2__p;
     Node_140f0a150* ancestorNode = (Node_140f0a150*)a3__p;
     (void)unusedArg;

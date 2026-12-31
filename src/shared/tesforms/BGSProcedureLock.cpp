@@ -1,5 +1,6 @@
 // BGSProcedureLock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureLock.h
+#include "types/ProcedureFactory.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/IBSTCreator.h"
 #include "types/Struct_1404696e0.h"
@@ -10,7 +11,6 @@
 #include "types/BGSProcedureLock.h"
 #include <stdint.h>
 #include <windows.h>
-#include "types/Struct_14045c9f0.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
@@ -65,7 +65,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -178,7 +178,7 @@ int BGSProcedureLock::InitSDM() {
             // array name): the factory map stores *a3 as the factory object pointer. Passing its VALUE registered the
             // object's vtable pointer as the factory. sub_14045c9f0 reads 3 arguments.
             long long factoryRef = (long long)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_18;  // src: GUESS (medium) (address passed as out-param)
-            Struct_14045c9f0* factoryObj = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (medium) (factory object, +8 subobject); ProcedureFactory::GetSingleton
+            ProcedureFactory::CreatorMap* factoryObj = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium) (factory object, +8 subobject); ProcedureFactory::GetSingleton
             BSTScatterTable_InsertOrAssign_5c9f0((long long)factoryObj, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, &factoryRef);  // BSTScatterTable::InsertOrAssign
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_18 = (long long)vtbl_1418cdfb8;
             crt_atexit(AtExit_AutoRegisterFactory_8b810);  // atexit

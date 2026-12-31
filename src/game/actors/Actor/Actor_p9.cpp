@@ -40,7 +40,7 @@
 #include "flag_bit_getter.h"
 #include "types/CombatMeleeAimController.h"
 #include "types/ValueModifierEffect.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MagicItem.h"
 #include "types/PlayerCamera.h"
 #include "types/TESRace.h"
@@ -360,7 +360,7 @@ struct Handle_140562bb0 {
 };
 
 __forceinline void RelRef(char* o) {
-    if ((_InterlockedDecrement((volatile long*)&((TESObjectREFR*)o)->_refCount) & 0x3ff) == 0)
+    if ((_InterlockedDecrement(&((TESObjectREFR*)o)->_refCount) & 0x3ff) == 0)
         ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)o)))->DeleteThis();
 }
 
@@ -520,8 +520,6 @@ struct Struct_1405e5380_unk10 {
 };
 static_assert(sizeof(Struct_1405e5380_unk10) == 0xC4, "Struct_1405e5380_unk10 layout");
 }
-// Opaque_1405e5380_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405e5380_result;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418fc6d0[];
@@ -549,10 +547,6 @@ static_assert(sizeof(Struct_1405f0a10_self) == 0x70, "Struct_1405f0a10_self layo
 }
 extern "C" unsigned DAT_14219e55c;
 struct PlayerCharacter;
-// Opaque_14066fe00_refA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14066fe00_refA;
-// Opaque_14066fe00_refB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14066fe00_refB;
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
@@ -810,7 +804,7 @@ int Actor::Add(int* handle /* src: GUESS (medium) */, s64 altHandle /* src: GUES
         }
     }
     if (target) {
-        long r = _InterlockedDecrement((volatile long*)&target->_refCount);
+        long r = _InterlockedDecrement(&target->_refCount);
         status = r;
         if ((r & 0x3ff) == 0) {
             status = ((long long (*)(long long))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*target))->DeleteThis)((long long)&static_cast<BSHandleRefObject&>(*target));
@@ -873,7 +867,7 @@ void Actor::MultiplyValue_8d3a0(int flag /* src: GUESS (low) */, unsigned char c
 int Actor::CalculateWeaponDamageBonus(Actor* ctx /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */, int scaleFlag /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int pct /* src: GUESS (low) */, int mult /* src: GUESS (low) */, char skipFalloff /* src: GUESS (low) */, int unk9 /* src: GUESS (low) */, int unk10 /* src: GUESS (low) */, int level /* src: GUESS (low) */, int count /* src: GUESS (low) */, char isHeavy /* src: GUESS (low) */) {
     SKD_FN(14041d230);
     const float baseAdd = *(float*)fSneakBaseValue;  // src: GUESS (low)
-    if (this && ((void*)this) == TESObjectREFR_pPlayerRefr)
+    if (this && (this) == TESObjectREFR_pPlayerRefr)
         baseValue = *(float*)fPlayerDetectionSneakMult * baseValue + *(float*)fPlayerDetectionSneakBase;
     BGSEntryPoint_HandleEntryPoint(0x39, (Obj*)this, (void*)ctx, &baseValue);
     const float curveBase = level >= *(int*)iSoundLevelVeryLoud ? *(float*)fDetectEventSneakDistanceVeryLoud : *(float*)fSneakMaxDistance;  // src: GUESS (low)
@@ -972,7 +966,7 @@ unsigned char Actor::IsValidForAIProcessing() {
 void Actor::RefreshPendingReevaluation() {
     SKD_FN(140561b10);
     CombatController_UpdateCurrentCombatStyle(this);
-    if (*((char*)((Struct_140561b10_self*)this)->hasPendingUpdate) != 0) {
+    if (*(((Struct_140561b10_self*)this)->hasPendingUpdate) != 0) {
         Hold28 hold;  // src: GUESS (low)
         Opaque_140561b10_listData* listData;  // src: GUESS (medium)
         int itemCount;  // src: GUESS (medium)
@@ -1058,7 +1052,7 @@ unsigned int Actor::IsTargetWithinReach(Actor* target /* src: GUESS (low) */) {
         return (unsigned int)(bool)(true);
     char* vtable = (char*)attached->unk00;  // src: GUESS (medium)
     float radius = target->GetBoundRadius();  // src: GUESS (medium)
-    bool ok = ((bool (*)(void*, void*, float))((const CombatArea_vtbl*)vtable)->CheckLocation_6)(*(void**)&this->refScale, (char*)&target->data.location.x, radius);  // src: GUESS (medium)
+    bool ok = ((bool (*)(void*, void*, float))((const CombatArea_vtbl*)vtable)->CheckLocation_6)(*(void**)&this->refScale, &target->data.location.x, radius);  // src: GUESS (medium)
     return (unsigned int)(bool)(ok);
 }
 
@@ -1077,7 +1071,7 @@ void Actor::ReleaseCombatRefs() {
         if (heldD8) {
             ((Struct_140563770_self*)this)->heldTarget = 0;
             NiRefObject* heldD8Obj = (NiRefObject*)&heldD8->handleRefObject;  // src: GUESS (medium)
-            if (((_InterlockedExchangeAdd((volatile long*)&heldD8Obj->_refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd(&heldD8Obj->_refCount, -1) - 1) & 0x3FF) == 0)
                 heldD8Obj->DeleteThis();
         }
     }
@@ -1269,7 +1263,7 @@ void Actor::BuildCollisionCapsule(const float* point /* src: GUESS (medium) */, 
 NiNode* Actor::GetNamedNodeOr3D() {
     SKD_FN(1405d58e0);
     // vf+0x380 virtual call returns the reference's 3D root
-    NiAVObject* root = (NiAVObject*)((char*)this->Get3D2());  // src: GUESS (medium)
+    NiAVObject* root = (this->Get3D2());  // src: GUESS (medium)
     // one-time init of the static BSFixedString holder (guarded)
     if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&StatsMenu_InitSkills_guard);
@@ -1291,12 +1285,12 @@ NiNode* Actor::GetNamedNodeOr3D() {
 
 // sub_1405e5380  name: TargetValueModifierEffect::Instantiate  // src: FO4_PDB (?Instantiate@TargetValueModifierEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.2, gap 17.2)
 // sub_1405e5380: TLS-tagged factory that allocates a status effect by type (switch on a3->+0x10->+0xC0).
-void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struct_1405baa30* sourceData /* src: GUESS (low) */) {
+void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Effect* sourceData /* src: GUESS (low) */) {
     SKD_FN(1405e5380);
     TagScope_1405e5380 tag((int*)&tls_memContext);
-    Opaque_1405e5380_result* result /* src: GUESS (high) */ = 0;
+    ValueModifierEffect* result /* src: GUESS (high) */ = 0;
     if (sourceData) {
-        int effectType /* src: GUESS (medium) */ = ((Struct_1405e5380_unk10*)sourceData->effectSetting)->archetype;
+        int effectType /* src: GUESS (medium) */ = ((Struct_1405e5380_unk10*)sourceData->baseEffect)->archetype;
         // Each archetype case allocates the same 0x98-byte effect and stores its own vtable pointer (case -> vtable from
         // retail's jump table 0x1405e5584 / 0x1405e55a0; the vtables were rotated: a Calm spell made a Demoralize effect).
         switch (effectType) {
@@ -1305,7 +1299,7 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struc
             if (effect) {
                 effect->Construct(this, context, (long long)sourceData);
                 *(void**)effect = CalmEffect_vftable;
-                result = (Opaque_1405e5380_result*)effect;
+                result = effect;
             }
             break;
         }
@@ -1314,7 +1308,7 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struc
             if (effect) {
                 effect->Construct(this, context, (long long)sourceData);
                 *(void**)effect = DemoralizeEffect_vftable;
-                result = (Opaque_1405e5380_result*)effect;
+                result = effect;
             }
             break;
         }
@@ -1323,7 +1317,7 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struc
             if (effect) {
                 effect->Construct(this, context, (long long)sourceData);
                 *(void**)effect = FrenzyEffect_vftable;
-                result = (Opaque_1405e5380_result*)effect;
+                result = effect;
             }
             break;
         }
@@ -1332,7 +1326,7 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struc
             if (effect) {
                 effect->Construct(this, context, (long long)sourceData);
                 *(void**)effect = TurnUndeadEffect_vftable;
-                result = (Opaque_1405e5380_result*)effect;
+                result = effect;
             }
             break;
         }
@@ -1341,7 +1335,7 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struc
             if (effect) {
                 effect->Construct(this, context, (long long)sourceData);
                 *(void**)effect = RallyEffect_vftable;
-                result = (Opaque_1405e5380_result*)effect;
+                result = effect;
             }
             break;
         }
@@ -1350,7 +1344,7 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struc
             if (effect) {
                 effect->Construct(this, context, (long long)sourceData);
                 *(void**)effect = BanishEffect_vftable;
-                result = (Opaque_1405e5380_result*)effect;
+                result = effect;
             }
             break;
         }
@@ -1390,16 +1384,16 @@ char Actor::ResetStateAfterTeleport() {
     this->actorState2.weaponState |= 0x80u;
     this->DrawWeaponMagicHands(0);
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
-    Opaque_14066fe00_refA* refA = 0;  // src: GUESS (low) (first cached ref, passed to ReparentWeapon)
+    TESBoundObject* refA = 0;  // src: GUESS (low) (first cached ref, passed to ReparentWeapon)
     if (process) {
         TESBoundObject* t = (TESBoundObject*)AIProcess_GetEquippedRightHand((char*)process);  // src: GUESS (low) [retyped t -> TESBoundObject: GUESS (confidence: medium), read off the code]
         process = this->currentProcess;
-        if (t && t->formType == 0x29) refA = (Opaque_14066fe00_refA*)t;
+        if (t && t->formType == 0x29) refA = t;
     }
-    Opaque_14066fe00_refB* refB = 0;  // src: GUESS (low) (second cached ref, passed to ReparentWeapon)
+    TESBoundObject* refB = 0;  // src: GUESS (low) (second cached ref, passed to ReparentWeapon)
     if (process) {
         TESBoundObject* t = (TESBoundObject*)AIProcess_GetEquippedLeftHand((char*)process);  // src: GUESS (low)
-        if (t && t->formType == 0x29) refB = (Opaque_14066fe00_refB*)t;
+        if (t && t->formType == 0x29) refB = t;
     }
     ((void (*)(char*, char*, int, int))(*(const Actor_vtbl**)(this))->ReparentWeapon)((char*)this, (char*)refA, 0, 0);
     if (refB)
@@ -1425,8 +1419,8 @@ char Actor::ResetStateAfterTeleport() {
     char updateResult;  // src: GUESS (low) (return value of the last call chain)
     if (targetHandle == camera->cameraTarget || (updateResult = Actor_IsOnHorse(this)))  // src: GUESS (low)
         updateResult = PlayerCamera_pInstance->UpdateThirdPerson(0);  // UpdateThirdPerson (src: GUESS (low))
-    if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr)) {
-        updateResult = Actor_IsOnHorse((Actor*)(*(PlayerCharacter**)&g_pPlayer));  // src: GUESS (low)
+    if (this == TESObjectREFR_pPlayerRefr) {
+        updateResult = Actor_IsOnHorse((*(PlayerCharacter**)&g_pPlayer));  // src: GUESS (low)
         if (updateResult)
             return ((char (*)(char*))SendHUDMessage_PopHUDMode)(str_WarHorseMode_copy2);  // SendHUDMessage::PopHUDMode
     }
@@ -1509,7 +1503,7 @@ void Actor::OffsetLocationByWaterLevel(float* arLocation /* name src: FO4_PDB */
     arLocation[2] = self->data.location.z;
     TESObjectCELL* cell = self->parentCell;  // src: GUESS (medium)
     // cell flag bit 2 (at +0x40, no member in the shown headers) enables the Z clamp
-    if (cell && (*((unsigned char*)&cell->cellFlags) & 2) != 0) {
+    if (cell && (*(&cell->cellFlags) & 2) != 0) {
         float baseZ = self->GetRelevantWaterHeight();  // src: GUESS (low)
         float zLimit = baseZ - 5.0f;  // src: GUESS (low)
         // sub_140685a30 is Actor::Unk_0C (comment only)
@@ -1631,7 +1625,7 @@ L11: {
     if (fallbackActor && TESPackage_GetDialogueTopic(fallbackActor)) {
         flag = 0;
         TESTopic* fallbackProc = (TESTopic*)TESPackage_GetDialogueTopic(fallbackActor);  // src: GUESS (low)
-        return fallbackProc->GetBestTopicInfo(&flag, this, (Actor*)(*(PlayerCharacter**)&g_pPlayer), 0, 0, 0);
+        return fallbackProc->GetBestTopicInfo(&flag, this, (*(PlayerCharacter**)&g_pPlayer), 0, 0, 0);
     }
     return BGSStoryTeller_pInstance->GetRunningQuestTopicInfo(0, 1, this, (Actor*)*(PlayerCharacter**)&g_pPlayer, 0, 0);
 }
@@ -1664,7 +1658,7 @@ bool Actor::HasBlood() {
     if ((this->race->data.flags & 0x6000) == 0x6000)
         return false;
     // low bit of the object reference's flag byte marks a disabled ref
-    if (*((char*)((Struct_140673880_objectReference*)this->data.objectReference)->baseFlags) & 1)
+    if (*(((Struct_140673880_objectReference*)this->data.objectReference)->baseFlags) & 1)
         return false;
     return true;
 }
@@ -1761,7 +1755,7 @@ char Actor::HasNoRumors() {
         entry = (Struct_140673ea0_entry*)BaseExtraList_GetComponentByTypeId((char*)&self->extraList, 0x4D);
     }
     if (entry)
-        return *((char*)entry->hasNoRumors);
+        return *(entry->hasNoRumors);
     unsigned baseFlags = ((Struct_140673ea0_objectReference*)self->data.objectReference)->actorBaseFlags;  // src: GUESS (low)
     return (baseFlags >> 13) & 1;
 }
@@ -1823,7 +1817,7 @@ bool Actor::QDoubleGravity() {
 bool Actor::CalculateBribeSuccess() {
     SKD_FN(1406882e0);
     Actor* const self_ = this;  // src: GUESS (medium)
-    Actor* player = (Actor*)((*(PlayerCharacter**)&g_pPlayer));  // src: GUESS (high)
+    Actor* player = ((*(PlayerCharacter**)&g_pPlayer));  // src: GUESS (high)
     int playerCount = 0;  // src: GUESS (low)
     InventoryChanges* foundExtra = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&player->extraList);  // src: GUESS (medium)
     if (foundExtra) playerCount = InventoryChanges_GetGoldAmount(foundExtra);

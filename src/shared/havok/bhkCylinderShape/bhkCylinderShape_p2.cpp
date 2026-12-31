@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "types/bhkCylinderShape.h"
 #include "types/bhkRefObject.h"
-#include "types/Struct_1410b04e0.h"
+#include "types/bhkCylinderShape.h"
 #include "types/hkpCylinderShape.h"
 #include "global_names.h"  // global names
 
@@ -55,7 +55,7 @@ void bhkCylinderShape::Init(void* dataA /* src: GUESS (low) */, void* dataB /* s
 // ctor: bhkCylinderShape-chain constructor (base ctor sub_141082510, vtable chain, counter bumps), returns this
 bhkCylinderShape* bhkCylinderShape::Construct() {
     SKD_FN(1410b04e0);
-    Struct_1410b04e0* const self_ = (Struct_1410b04e0*)this;  // src: GUESS (low)
+    bhkCylinderShape* const self_ = this;  // src: GUESS (low)
     this->bhkRefObject::Construct();
     // each step installs the next class's vtable, then bumps that class's instance counter
     ((void**)this)[0] = bhkShape_vftable;

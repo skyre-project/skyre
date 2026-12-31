@@ -44,8 +44,6 @@ struct Struct_140833780_this {
 static_assert(sizeof(Struct_140833780_this) == 0xD8, "Struct_140833780_this layout");
 }
 
-// Opaque_1408335f0_cachedResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408335f0_cachedResult;
 extern "C" char DAT_141953718[];
 extern "C" __int64 NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
 struct VObj;
@@ -78,7 +76,7 @@ struct Out {
 struct Rel {
     long long p;
     __forceinline ~Rel() {
-        if (p && (_InterlockedDecrement((volatile long*)&((TESObjectREFR*)p)->_refCount) & 0x3FF) == 0)
+        if (p && (_InterlockedDecrement(&((TESObjectREFR*)p)->_refCount) & 0x3FF) == 0)
             ((NiRefObject*)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p))->DeleteThis();
     }
 };
@@ -106,7 +104,7 @@ struct Rel_140833660 {
     char* p;
     __forceinline ~Rel_140833660() {
         if (p) {
-            long old = _InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)p)->_refCount, -1);
+            long old = _InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1);
             if (((old - 1) & 0x3ff) == 0)
                 ((NiRefObject*)(p + 0x20))->DeleteThis();
         }
@@ -123,7 +121,7 @@ struct MagicCastVisitor {
     void* vt;
     void* target;
     bool result;
-    MagicCastVisitor(void* t) : vt((void*)MagicCastOnTarget_vftable), target(t), result(false) {}
+    MagicCastVisitor(void* t) : vt(MagicCastOnTarget_vftable), target(t), result(false) {}
     ~MagicCastVisitor() {}
 };
 }
@@ -293,20 +291,20 @@ void CombatMagicCaster::LoadGame(BGSLoadGameBuffer* buf) {
     SKD_FN(1408335f0);
     CombatProjectileAimController* newObj;  // src: GUESS (medium)
     CombatInventoryItemMagic* prevObj;  // src: GUESS (medium)
-    Opaque_1408335f0_cachedResult* cachedResult;  // src: GUESS (medium)
+    MagicItem* cachedResult;  // src: GUESS (medium)
 
     CombatObject_LoadGame();
     newObj = ReadTaggedObject_55090(buf);
     prevObj = this->inventoryItem;
     if ((volatile long*)prevObj != (volatile long*)newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->_refCount);
+            _InterlockedIncrement(&newObj->_refCount);
         *(void**)&this->inventoryItem = newObj;
         // release the previous reference; destroy when the count hits zero
-        if (prevObj && _InterlockedExchangeAdd((volatile long*)&prevObj->_refCount, -1) == 1)
+        if (prevObj && _InterlockedExchangeAdd(&prevObj->_refCount, -1) == 1)
             ((NiRefObject*)prevObj)->DeleteThis();
     }
-    cachedResult = (Opaque_1408335f0_cachedResult*)this->inventoryItem->GetMagic();
+    cachedResult = this->inventoryItem->GetMagic();
     *(void**)&this->magicItem = cachedResult;
     return;  // src: GUESS (low)
 }
@@ -390,7 +388,7 @@ namespace {
 struct ItemRef_14084d930 {
     CombatInventoryItemMagic* item;
     ~ItemRef_14084d930() {
-        if (item && _InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1)
+        if (item && _InterlockedExchangeAdd(&item->_refCount, -1) == 1)
             ((NiRefObject*)item)->DeleteThis();
     }
 };
@@ -457,7 +455,7 @@ char CombatMagicCaster::CheckCost(CombatController* self, CombatInventoryItemMag
 // static
 char CombatMagicCaster::CheckAlreadyCast(Actor* self, MagicItem* target /* src: GUESS (high) */) {
     SKD_FN(1408338f0);
-    MagicCastVisitor visitor((void*)target);  // src: GUESS (medium)
+    MagicCastVisitor visitor(target);  // src: GUESS (medium)
     if (!self)
         return 0;
     // Casting type 2 skips the effect visit.

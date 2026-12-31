@@ -17,8 +17,6 @@ struct Struct_141246f40_self {
 };
 static_assert(sizeof(Struct_141246f40_self) == 0x20, "Struct_141246f40_self layout");
 }
-// Opaque_141246f40_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141246f40_self;
 // Opaque_141246f40_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141246f40_target;
 namespace {
@@ -134,7 +132,7 @@ unsigned* VelocityObstacle__Polygon::Polygon() {
 // sub_141246f40: if (*(int*)(a1+0x18) >= 0 ? *(void**)(a1+0x20) : a1+0x20) != null, call sub_140ce2900(a1+0x18) and zero dword at a1+0x98; then call sub_140ce0ca0.
 void VelocityObstacle__Polygon::Destruct_141246f40() {
     SKD_FN(141246f40);
-    Opaque_141246f40_self* self /* src: GUESS (low) */ = (Opaque_141246f40_self*)this;
+    VelocityObstacle__Polygon* self /* src: GUESS (low) */ = this;
     try {
         Struct_141246f40_recordBase* recordBase = (Struct_141246f40_recordBase*)((Struct_141246f40_self*)self)->points;  // src: GUESS (medium) (self+0x18 sub-record)
         Opaque_141246f40_target* target = (Opaque_141246f40_target*)((recordBase->capacityFlags >= 0) ? recordBase->storage : (void*)&recordBase->storage);  // src: GUESS (medium) (resolved pointer or inline slot)

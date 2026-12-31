@@ -174,7 +174,6 @@ extern "C" unsigned int BSPathingSearchRayCast_BuildPath(void* a, void* b, void*
 extern "C" char BSTArray_CopyTo_f3370(void* a, void* b);  // 1404f3370
 extern "C" long long BSPathingSearchRayCast_dtor(void* a);  // 14123fdd0
 extern "C" void PathingRequestClosestGoal_dtor(void* a);  // 1404f3660
-struct Opaque_1408e3330_self;
 // 140ce0ca0
 namespace {
 struct Sub30 {
@@ -304,7 +303,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
         if (self->result == 1) {
             char* items = (char*)self->resultPath;  // src: GUESS (medium) array of 0x30-byte records
             unsigned int count = self->unk80;  // src: GUESS (medium) record count
-            BSPathingLocation_assign(out, (char*)&((Struct_1408de410_unk70_el*)items)[(unsigned long long)(count - 1)]);
+            BSPathingLocation_assign(out, &((Struct_1408de410_unk70_el*)items)[(unsigned long long)(count - 1)]);
         }
         char* cur = (char*)secondaryHead.hi;  // src: GUESS (medium) cursor over 0x30-byte records
         if (cur) {
@@ -371,7 +370,7 @@ void CombatRayCastPath::BuildPath_1408deb50(void* a2__p) {
 // Constructs a pathing record and its member sub-objects.
 void* CombatRayCastPath::Construct_1408e3330() {
     SKD_FN(1408e3330);
-    Opaque_1408e3330_self* self = (Opaque_1408e3330_self*)this;
+    CombatRayCastPath* self = this;
     __assume(self != 0);
     return new (self) Obj8e3330();
 }

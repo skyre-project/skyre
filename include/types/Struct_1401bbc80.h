@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_14030db20;
+struct TESWorldSpace;
 
 struct Struct_1401bbc80 {
     void* unk00;                              // 00
@@ -33,7 +33,7 @@ struct Struct_1401bbc80 {
     unsigned char _pad_110[0x8];
     uint32_t unk118;                          // 118  std::uint32_t
     unsigned char _pad_11C[0xC];
-    Struct_14030db20* unk128;                 // 128
+    TESWorldSpace* unk128;                 // 128
 };
 
 static_assert(sizeof(Struct_1401bbc80) == 0x130, "Struct_1401bbc80 layout");

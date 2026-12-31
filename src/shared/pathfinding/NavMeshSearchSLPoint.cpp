@@ -14,7 +14,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "types/Pathing.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1418dea88[];
 extern "C" void BSNavmesh_GetCircumCenter2D(char* navmesh, unsigned short tri, float* outCentre);  // 1411e2620

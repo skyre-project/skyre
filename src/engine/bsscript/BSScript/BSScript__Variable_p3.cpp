@@ -12,8 +12,6 @@ struct Struct_1414dc360_dstWords {
 };
 static_assert(sizeof(Struct_1414dc360_dstWords) == 0x8, "Struct_1414dc360_dstWords layout");
 }
-// Opaque_1414d8e40_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414d8e40_result;
 // Opaque_1414d8e40_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414d8e40_value;
 extern "C" extern __declspec(thread) int _Init_thread_epoch;
@@ -40,7 +38,7 @@ static __forceinline unsigned KindOf(const Variant* v, unsigned t) {
 // tags 1 (identifier) and 2 (string) carry a BSFixedString; the rest carry a plain dword.
 void* BSScript__Variable::Variable(const unsigned* srcWords /* src: GUESS (medium) */) {
     SKD_FN(1414dc360);
-    Opaque_1414d8e40_result* dst = (Opaque_1414d8e40_result*)this;
+    BSScript__Variable* dst = this;
     unsigned* dstWords = (unsigned*)dst;  // src: GUESS (medium)
     *dstWords = *srcWords;
     // zero the 8-byte payload first so a fixed-string slot starts empty

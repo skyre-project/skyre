@@ -1,9 +1,8 @@
 // name: CompressDataToChunks  // src: GUESS (confidence: medium) (type -1 stores raw input; otherwise zlib deflate loops fill a chunk list; unknown-type error)
 // sub_1411abf00: compresses data using zlib into a chunk list (or stores uncompressed if type == -1)
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 #include <stdint.h>
 #include <string.h>
-struct PngReadContext;
 
 namespace {
 // Struct_1411abf00_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -19,10 +18,10 @@ static_assert(sizeof(Struct_1411abf00_input) == 0x8, "Struct_1411abf00_input lay
 
 extern "C" int crt_sprintf(char* dst, const char* fmt, ...);  // 140226ba0
 extern "C" int deflate(void* z, int flush);  // 140a985b0
-extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
-extern "C" int png_warning_a16f0(PngReadContext* obj, const char* s);  // 1411a16f0
+extern "C" void png_error(png_struct* obj, const char* s);  // 1411a14b0
+extern "C" int png_warning_a16f0(png_struct* obj, const char* s);  // 1411a16f0
 extern "C" void png_free(void* ctx, void* ptr);  // 1411a6ee0
-extern "C" void* png_malloc(PngReadContext* ctx, unsigned int size);  // 1411a6f40
+extern "C" void* png_malloc(png_struct* ctx, unsigned int size);  // 1411a6f40
 
 namespace {
 struct ChunkList {
@@ -35,7 +34,7 @@ struct ChunkList {
 };
 }
 
-extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_input* input, uint32_t input_len, int type, ChunkList* out) {
+extern "C" uint64_t sub_1411abf00(png_struct* ctx, const Struct_1411abf00_input* input, uint32_t input_len, int type, ChunkList* out) {
     out->count = 0;
     out->capacity = 0;
     out->chunks = nullptr;
@@ -55,20 +54,20 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
         png_warning_a16f0(ctx, buf);
     }
 
-    ctx->zstreamAvailOut = ctx->zbufSize;
-    ctx->zstreamNextOut = ctx->zbuf;
-    ctx->zstreamAvailIn = input_len;
-    *(const void**)&ctx->zstreamNextIn = input;
+    ctx->zstream.avail_out = (*(uint32_t*)&ctx->zbuf_size);
+    ctx->zstream.next_out = ctx->zbuf;
+    ctx->zstream.avail_in = input_len;
+    *(const void**)&ctx->zstream.next_in = input;
 
     // deflate pass: emit a chunk each time the output buffer fills, until input is consumed
     do {
-        if (deflate(&ctx->zstreamNextIn, 0)) {
-            const char* msg = ((const char*)ctx->zstreamMsg);
+        if (deflate(&ctx->zstream.next_in, 0)) {
+            const char* msg = ((const char*)ctx->zstream.msg);
             if (!msg)
                 msg = "zlib error";
             png_error(ctx, msg);
         }
-        if (ctx->zstreamAvailOut == 0) {
+        if (ctx->zstream.avail_out == 0) {
             if (out->count >= out->capacity) {
                 void** old_chunks = out->chunks;
                 int32_t old_cap = out->capacity;
@@ -79,19 +78,19 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
                     png_free(ctx, old_chunks);
                 }
             }
-            out->chunks[out->count] = png_malloc(ctx, ctx->zbufSize);
-            memcpy(out->chunks[out->count], ctx->zbuf, *(uint64_t*)&ctx->zbufSize);
+            out->chunks[out->count] = png_malloc(ctx, (*(uint32_t*)&ctx->zbuf_size));
+            memcpy(out->chunks[out->count], ctx->zbuf, *(uint64_t*)&(*(uint32_t*)&ctx->zbuf_size));
             out->count++;
-            ctx->zstreamAvailOut = ctx->zbufSize;
-            ctx->zstreamNextOut = ctx->zbuf;
+            ctx->zstream.avail_out = (*(uint32_t*)&ctx->zbuf_size);
+            ctx->zstream.next_out = ctx->zbuf;
         }
-    } while (ctx->zstreamAvailIn != 0);
+    } while (ctx->zstream.avail_in != 0);
 
     // finish pass: flush remaining output until the stream reports end (err == 1)
     for (;;) {
-        int err = deflate(&ctx->zstreamNextIn, 4);
+        int err = deflate(&ctx->zstream.next_in, 4);
         if (!err) {
-            if (ctx->zstreamAvailOut == 0) {
+            if (ctx->zstream.avail_out == 0) {
                 if (out->count >= out->capacity) {
                     void** old_chunks = out->chunks;
                     int32_t old_cap = out->capacity;
@@ -102,16 +101,16 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
                         png_free(ctx, old_chunks);
                     }
                 }
-                out->chunks[out->count] = png_malloc(ctx, ctx->zbufSize);
-                memcpy(out->chunks[out->count], ctx->zbuf, *(uint64_t*)&ctx->zbufSize);
+                out->chunks[out->count] = png_malloc(ctx, (*(uint32_t*)&ctx->zbuf_size));
+                memcpy(out->chunks[out->count], ctx->zbuf, *(uint64_t*)&(*(uint32_t*)&ctx->zbuf_size));
                 out->count++;
-                ctx->zstreamAvailOut = ctx->zbufSize;
-                ctx->zstreamNextOut = ctx->zbuf;
+                ctx->zstream.avail_out = (*(uint32_t*)&ctx->zbuf_size);
+                ctx->zstream.next_out = ctx->zbuf;
             }
         } else {
             if (err == 1)
                 break;
-            const char* msg = ((const char*)ctx->zstreamMsg);
+            const char* msg = ((const char*)ctx->zstream.msg);
             if (msg)
                 png_error(ctx, msg);
             else
@@ -120,9 +119,9 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
     }
 
     // total output size: full chunks plus the unused part of the current chunk
-    uint64_t chunk_sz = *(uint64_t*)&ctx->zbufSize;
+    uint64_t chunk_sz = *(uint64_t*)&(*(uint32_t*)&ctx->zbuf_size);
     uint64_t total = (uint64_t)(int64_t)out->count * chunk_sz;
-    uint64_t avail = ctx->zstreamAvailOut;
+    uint64_t avail = ctx->zstream.avail_out;
     if (avail < chunk_sz)
         total += chunk_sz - avail;
     return total;

@@ -1,5 +1,6 @@
 // BGSProcedurePursue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedurePursue.h
+#include "types/ProcedureFactory.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/Struct_14045c070.h"
@@ -9,7 +10,6 @@
 #include "types/BGSProcedureFollowExecState.h"
 #include <windows.h>
 #include "skd_ints.h"
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -154,11 +154,11 @@ extern "C" char DAT_1420b1a00[];
 extern "C" char DAT_1418cf160[];
 extern "C" char DAT_1418cf178[];
 extern "C" int DAT_14369a278;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -307,7 +307,7 @@ void BGSProcedurePursue::InitSDM() {
                 Opaque_14047d0e0_factory* factory;  // src: GUESS (low) (object returned by sub_14045d250 + 8)
                 factoryVtblRef = &g_AutoRegisterFactory_BSFixedString_IProcedure_256_22;
                 // InsertOrAssign into the factory table
-                factory = (Opaque_14047d0e0_factory*)((char*)ProcedureFactory_GetSingleton() + 8);
+                factory = (Opaque_14047d0e0_factory*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;
                 ((unsigned long long (*)(long long, void*, void*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
                     (long long)factory, BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, &factoryVtblRef, &fixedStr);
                 *(void**)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_22 = &AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_21;

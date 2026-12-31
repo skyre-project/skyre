@@ -408,8 +408,6 @@ extern "C" char NiControllerSequence_StartMorph(unsigned long long, unsigned lon
 namespace {
 __forceinline void rel_140eb1100(void* p) { ((void (*)(void* str))BSFixedString_Release)(p); }
 }
-// Opaque_140f51520_reserved: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f51520_reserved;
 namespace {
 // Struct_140f516f0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f516f0_chain {
@@ -503,8 +501,6 @@ struct RcHold {
     }
 };
 }
-// Opaque_140f50400_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f50400_ctx;
 // Opaque_140f50400_request: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f50400_request;
 // 140f50460
@@ -635,9 +631,9 @@ NiControllerManager* NiControllerManager::Construct(NiObjectNET* target /* src: 
         palette = 0;
     }
     NiAVObjectPalette* oldPalette = this->objectPalette;  // src: GUESS (medium) previous palette ref
-    if ((char*)oldPalette != (char*)palette) {
+    if (oldPalette != palette) {
         if (palette)
-            _InterlockedIncrement((volatile long*)&palette->_refCount);
+            _InterlockedIncrement(&palette->_refCount);
         this->objectPalette = palette;
         if (oldPalette && _InterlockedExchangeAdd((volatile long*)((char*)oldPalette + 8), -1) == 1)
             oldPalette->DeleteThis();
@@ -669,7 +665,7 @@ void NiControllerManager::Destruct() {
         CRT_EHVectorDestructorIterator(blendSeqs, 8, *(unsigned long long*)(blendSeqs - 8), NiPointer_Release_20e30);
         operator_delete_array_sized(blendHeader, 8 * *blendHeader + 8);
     }
-    sub_140f52fc0((char*)SCATTER_BODY(&this->stringMap));
+    sub_140f52fc0(SCATTER_BODY(&this->stringMap));
     crt_NiFree((char*)this->activeSequences.unk00);
     this->sequenceArray.__vftable = NiTArray_NiTNewInterface_NiPointer_NiControllerSequence_vftable;
     char* seqData = (char*)this->sequenceArray.data;  // src: GUESS (medium) (sequenceArray data pointer)
@@ -708,7 +704,7 @@ bool NiControllerManager::AddAllSequencesFromFile(char* ctx /* src: GUESS (low) 
                 if (obj) {
                     slot->unk00 = 0;
                     // Refcount drop; vtable slot 1 is the destructor path.
-                    if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&obj->_refCount, -1) == 1)
                         obj->DeleteThis();
                 }
             }
@@ -737,7 +733,7 @@ long long NiControllerManager::RemoveSequence(void* const* keySrc /* src: GUESS 
             if (node->next) {
                 while (node->unk00 != key) {
                     node = (Struct_140f50310_node*)node->next;
-                    if ((char*)node == (char*)this->stringMap.sentinel)
+                    if (node == this->stringMap.sentinel)
                         goto LABEL_7;
                 }
                 hitValue = (Opaque_140f50310_hitValue*)node->unk08;
@@ -846,7 +842,7 @@ char NiControllerManager::StopBlendFromSequence(void* const* nameA /* src: GUESS
         goto L5;
     while (nodeA->unk00 != keyA) {
         nodeA = (Struct_140f50310_node*)nodeA->next;
-        if ((char*)nodeA == (char*)this->stringMap.sentinel)
+        if (nodeA == this->stringMap.sentinel)
             goto L5;
     }
     sequenceA = (NiControllerSequence*)nodeA->unk08;
@@ -859,7 +855,7 @@ char NiControllerManager::StopBlendFromSequence(void* const* nameA /* src: GUESS
         if (nodeB->next) {
             while (nodeB->unk00 != keyB) {
                 nodeB = (Struct_140f50310_node*)nodeB->next;
-                if ((char*)nodeB == (char*)this->stringMap.sentinel)
+                if (nodeB == this->stringMap.sentinel)
                     goto L5;
             }
             sequenceB = (NiControllerSequence*)nodeB->unk08;
@@ -907,7 +903,7 @@ char NiControllerManager::StopMorph(void* const* firstName /* src: GUESS (medium
         goto NotFound;  // src: GUESS (low)
     while (node->unk00 != firstKey) {
         node = (Struct_140f50310_node*)node->next;
-        if ((char*)node == (char*)this->stringMap.sentinel)
+        if (node == this->stringMap.sentinel)
             goto NotFound;  // src: GUESS (low)
     }
     firstSeq = (NiControllerSequence*)node->unk08;
@@ -920,7 +916,7 @@ char NiControllerManager::StopMorph(void* const* firstName /* src: GUESS (medium
         if (secondNode->next) {
             while (secondNode->unk00 != secondKey) {
                 secondNode = (Struct_140f50310_node*)secondNode->next;
-                if ((char*)secondNode == (char*)this->stringMap.sentinel)
+                if (secondNode == this->stringMap.sentinel)
                     goto NotFound;  // src: GUESS (low)
             }
             secondSeq = (NiControllerSequence*)secondNode->unk08;
@@ -1029,7 +1025,7 @@ char NiControllerManager::ActivateSequenceByName(void* const* keySrc /* src: GUE
             if (bucket->next) {
                 while (bucket->unk00 != handle) {
                     bucket = (Struct_140f51900_bucket*)bucket->next;
-                    if ((long long*)bucket == (long long*)this->stringMap.sentinel)
+                    if (bucket == this->stringMap.sentinel)
                         goto LABEL_7;
                 }
                 seqPtr = (NiControllerSequence*)bucket->seqPtr;
@@ -1074,7 +1070,7 @@ char NiControllerManager::ActivateSequence(void** key /* src: GUESS (medium) */,
         if (node->next) {
             while (node->unk00 != key64) {
                 node = (Struct_140f50310_node*)node->next;
-                if ((char*)node == (char*)this->stringMap.sentinel)
+                if (node == this->stringMap.sentinel)
                     goto LABEL_7;
             }
             entry = (NiControllerSequence*)node->unk08;
@@ -1157,7 +1153,7 @@ bool NiControllerManager::TransitionSequences(void* const* keyA /* src: GUESS (m
             if (firstEntry->next) {
                 while (firstEntry->key != (unsigned long long)firstKey.p) {
                     firstEntry = firstEntry->next;
-                    if (firstEntry == (Entry*)this->stringMap.sentinel)
+                    if (firstEntry == this->stringMap.sentinel)
                         goto done_lookup;
                 }
                 val1 = (NiControllerSequence*)firstEntry->val;
@@ -1172,7 +1168,7 @@ bool NiControllerManager::TransitionSequences(void* const* keyA /* src: GUESS (m
                         if (secondEntry->next) {
                             while (secondEntry->key != (unsigned long long)secondKey.p) {
                                 secondEntry = secondEntry->next;
-                                if (secondEntry == (Entry*)this->stringMap.sentinel)
+                                if (secondEntry == this->stringMap.sentinel)
                                     goto done_k2;
                             }
                             val2 = (NiControllerSequence*)secondEntry->val;
@@ -1295,7 +1291,7 @@ NiControllerManager* NiControllerManager::CreateObject() {
     SKD_FN(140f4f9e0);
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) (TEB thread-local storage pointer)
     Struct_140f4f9e0_base* base = (Struct_140f4f9e0_base*)*(char**)(tls + (unsigned)g_tls_index * 8);  // src: GUESS (medium) (this thread's TLS block)
-    TagScope scope((int*)&base->memContext);  // src: GUESS (high) (RAII restore of tag at +0x768)
+    TagScope scope(&base->memContext);  // src: GUESS (high) (RAII restore of tag at +0x768)
     NiControllerManager* result = (NiControllerManager*)MemoryManager::Instance().Allocate(0xC8u, 0, false);  // src: GUESS (medium) (allocated object pointer) [retyped result -> NiControllerManager: GUESS (confidence: low), read off the code]
     if (result)
         result = NiControllerManager_ctor_52a70(result);
@@ -1355,7 +1351,7 @@ char NiControllerManager::CrossFade(void* manager__p, NiControllerSequence* sequ
 // sub_140f51160: calls vfunc+0x128(float, true) on a2 then a3, returns true
 bool NiControllerManager::StopBlendFromSequence_140f51160(void* first /* src: GUESS (low) */, void* second /* src: GUESS (low) */, float time /* src: GUESS (medium) */) {
     SKD_FN(140f51160);
-    void* context /* src: GUESS (low) */ = (void*)this;
+    void* context /* src: GUESS (low) */ = this;
     (void)context;
     // Slot 0x128 (index 0x25) takes (float, bool) here; the header's slot 025 is Start(self, float), so keep the raw cast.
     (*(void (**)(void*, float, bool))(*(char**)first + 0x128))(first, time, true);
@@ -1391,7 +1387,7 @@ char NiControllerManager::Morph(void* const* nameA /* src: GUESS (low) */, void*
         goto L5;
     while (bucketA->name != nameHandleA) {
         bucketA = (Struct_140f511b0_bucketA*)bucketA->next;
-        if ((char*)bucketA == (char*)this->stringMap.sentinel)
+        if (bucketA == this->stringMap.sentinel)
             goto L5;
     }
     seqA = (NiControllerSequence*)bucketA->sequence;
@@ -1402,7 +1398,7 @@ char NiControllerManager::Morph(void* const* nameA /* src: GUESS (low) */, void*
     if (entriesB && (bucketB = &((Struct_140f511b0_bucketA*)entriesB)[hashB & (this->stringMap.capacity - 1)], *(unsigned long long*)&bucketB->next)) {
         while (bucketB->name != nameHandleB) {
             bucketB = (Struct_140f511b0_bucketA*)bucketB->next;
-            if ((char*)bucketB == (char*)this->stringMap.sentinel)
+            if (bucketB == this->stringMap.sentinel)
                 goto L5;
         }
         seqB = (NiControllerSequence*)bucketB->sequence;
@@ -1422,7 +1418,7 @@ char NiControllerManager::Morph(void* const* nameA /* src: GUESS (low) */, void*
 // sub_140f51520  name: NiControllerManager::StopMorph  // src: FO4_PDB (?StopMorph@NiControllerManager@@QEAA_NPEAVNiControllerSequence@@0M@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 6.6 above the next one)
 char NiControllerManager::StopMorph_140f51520(void* ctrlA /* src: GUESS (medium) */, void* ctrlB /* src: GUESS (medium) */, float time /* src: GUESS (medium) */) {
     SKD_FN(140f51520);
-    Opaque_140f51520_reserved* reserved /* src: GUESS (low) */ = (Opaque_140f51520_reserved*)this;
+    NiControllerManager* reserved /* src: GUESS (low) */ = this;
     (*(void (**)(void*, float, bool))(*(char**)ctrlA + 0x128))(ctrlA, time, true);
     (*(void (**)(void*, float, bool))(*(char**)ctrlB + 0x128))(ctrlB, time, true);
     return 1;
@@ -1508,7 +1504,7 @@ char NiControllerManager::SetSumWeight(void* const* key1 /* src: GUESS (medium) 
             if (firstEntry->next) {
                 while (firstEntry->key != (unsigned long long)firstKey.p) {
                     firstEntry = firstEntry->next;
-                    if (firstEntry == (Entry_140f52020*)this->stringMap.sentinel)
+                    if (firstEntry == this->stringMap.sentinel)
                         goto done_lookup;
                 }
                 seq1 = (Struct_140f52020_seq1*)firstEntry->val;
@@ -1522,7 +1518,7 @@ char NiControllerManager::SetSumWeight(void* const* key1 /* src: GUESS (medium) 
                         if (secondEntry->next) {
                             while (secondEntry->key != (unsigned long long)secondKey.p) {
                                 secondEntry = secondEntry->next;
-                                if (secondEntry == (Entry_140f52020*)this->stringMap.sentinel)
+                                if (secondEntry == this->stringMap.sentinel)
                                     goto done_k2;
                             }
                             seq2 = (Struct_140f52020_seq2*)secondEntry->val;
@@ -1561,7 +1557,7 @@ NiControllerSequence* NiControllerManager::FindControllerSequence(void* apInterp
     for (;;) {
         seq = this->sequenceArray.data[seqIdx];
         if (seq) {
-            _InterlockedIncrement((volatile long*)&seq->_refCount);
+            _InterlockedIncrement(&seq->_refCount);
             if (!abActiveOnly || seq->state) {
                 unsigned int recIdx = 0;  // src: GUESS (high)
                 unsigned int recCount = seq->arraySize;  // src: GUESS (medium)
@@ -1578,14 +1574,14 @@ NiControllerSequence* NiControllerManager::FindControllerSequence(void* apInterp
             }
         }
         if (seq) {
-            if (_InterlockedExchangeAdd((volatile long*)&seq->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&seq->_refCount, -1) == 1)
                 ((NiRefObject*)seq)->DeleteThis();
         }
         if (++seqIdx >= this->sequenceArray.freeIdx)
             return nullptr;
     }
 found:
-    if (_InterlockedExchangeAdd((volatile long*)&seq->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&seq->_refCount, -1) == 1)
         ((NiRefObject*)seq)->DeleteThis();
     return seq;  // src: GUESS (low)
 }
@@ -1628,12 +1624,12 @@ void NiControllerManager::CopyMembers_140f4f270(NiControllerManager* dst /* src:
     if (palette) {
         NiObject* newPalette = palette->CreateClone(cloning);  // src: GUESS (medium)
         NiRefObject* oldPalette = (NiRefObject*)*(char**)&dstBytes->objectPalette;  // src: GUESS (medium)
-        if (((char*)oldPalette) != (void*)newPalette) {
+        if ((oldPalette) != newPalette) {
             if (newPalette)
-                _InterlockedIncrement((volatile long*)(&newPalette->_refCount));
+                _InterlockedIncrement((&newPalette->_refCount));
             *(void**)&dstBytes->objectPalette = newPalette;
             if (oldPalette) {
-                if (_InterlockedExchangeAdd((volatile long*)&oldPalette->_refCount, -1) == 1)
+                if (_InterlockedExchangeAdd(&oldPalette->_refCount, -1) == 1)
                     oldPalette->DeleteThis();
             }
         }
@@ -1663,7 +1659,7 @@ void* NiControllerManager::AddSequenceFromFile(void* handle /* src: GUESS (mediu
             result = (Opaque_140f4feb0_result*)slots[0];
     }
     // drop the reference taken by sub_140f55640; destroy when it was the last one
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, 0xFFFFFFFF) == 1)
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, 0xFFFFFFFF) == 1)
         refObj->DeleteThis();
     return result;
 }
@@ -1692,11 +1688,11 @@ char** NiControllerManager::AddSequenceFromFile_140f4ff80(NiStream* owner /* src
 // sub_140f50400: invoke sub_140f50460 and release returned refcounted pointer
 void NiControllerManager::RemoveSequence_140f50400(void* request__p) {
     SKD_FN(140f50400);
-    Opaque_140f50400_ctx* ctx /* src: GUESS (low) */ = (Opaque_140f50400_ctx*)this;
+    NiControllerManager* ctx /* src: GUESS (low) */ = this;
     Opaque_140f50400_request* request /* src: GUESS (low) */ = (Opaque_140f50400_request*)request__p;
     // the out-pointer receives a refcounted object that the guard releases on scope exit
     RefGuard g;
-    ((void (*)(NiControllerManager* a1, void* a2, void* a3))NiControllerManager_RemoveSequence_50460)((NiControllerManager*)ctx, request, &g.p);
+    ((void (*)(NiControllerManager* a1, void* a2, void* a3))NiControllerManager_RemoveSequence_50460)(ctx, request, &g.p);
 }
 
 // sub_140f517e0  name: NiControllerManager::UpdateCumulativeInterpolator  // src: GUESS (confidence: low) (gated on the cumulative flag; finds the first sequence's owner controller, then writes sentinel-filt)

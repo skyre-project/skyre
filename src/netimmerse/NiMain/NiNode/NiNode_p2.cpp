@@ -81,9 +81,6 @@ namespace {
 struct Struct_1402757e0_q;
 }
 
-// Opaque_1402757e0_asNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402757e0_asNode;
-
 // Opaque_1402757e0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402757e0_result;
 
@@ -333,7 +330,7 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
             if (++childIndex >= childCount) return false;
         }
     }
-    if (!(char*)node->AsGeometry()) return false;
+    if (!node->AsGeometry()) return false;
     unsigned key = *cursor;  // src: GUESS (medium) -- key read from cursor
     void** mapVtbl = *(void***)map;  // src: GUESS (high) -- map interface vtable
     Struct_1401ee0e0_bucket* bucket = (Struct_1401ee0e0_bucket*)((unsigned long long**)map->buckets)[((unsigned int (*)(void*, unsigned int))((BSMapBase_vtbl*)mapVtbl)->KeyToHashIndex)(map, key)];  // src: GUESS (medium) -- bucket head; class: RECORDED (receiver seen in the original game)
@@ -349,7 +346,7 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
             node->flags |= 1;  // mark owner
         } else {
             BSShaderProperty* proxy = (BSShaderProperty*)((Struct_1401ee0e0_node*)node)->shaderProperty;  // src: GUESS (medium) -- proxy object
-            if (proxy && ((char*)proxy->GetRTTI() == BSLightingShaderProperty_ms_RTTI || (char*)proxy->GetRTTI() == BSGrassShaderProperty_ms_RTTI)) {
+            if (proxy && (proxy->GetRTTI() == BSLightingShaderProperty_ms_RTTI || proxy->GetRTTI() == BSGrassShaderProperty_ms_RTTI)) {
                 Struct_1401ee0e0_newResource* newResource = (Struct_1401ee0e0_newResource*)BGSTextureSet_CreateShaderTextureSet((void*)(*entryData));  // src: GUESS (medium) -- resource to bind
                 Struct_1401ee0e0_material* material = (Struct_1401ee0e0_material*)*(char**)&proxy->material;  // src: GUESS (medium) -- proxy material
                 if (!material->unk30) {
@@ -365,8 +362,8 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
                 }
                 ((BSLightingShaderMaterialBase*)material)->ClearTextures();
                 BSLightingShaderProperty_LoadTextureSet(proxy, 0);
-                BSLightingShaderProperty_MakeValidForRendering(proxy, (char*)node->AsGeometry());
-                BSLightingShaderProperty_UpdateMaterialFromShaderFlags(proxy, (char*)node->AsGeometry());
+                BSLightingShaderProperty_MakeValidForRendering(proxy, node->AsGeometry());
+                BSLightingShaderProperty_UpdateMaterialFromShaderFlags(proxy, node->AsGeometry());
             }
         }
     }
@@ -420,7 +417,7 @@ void* NiNode::FindChildOfTypeRecursive() {
         do {
             RelPtr c(((char*)this->children.data[i]));  // src: GUESS (medium) (ref-counted child pointer)
             if (c.o) {
-                Opaque_1402757e0_asNode* asNode = (Opaque_1402757e0_asNode*)((NiObject*)c.o)->AsNode();  // src: GUESS (medium) (non-null when the child is a this)
+                NiNode* asNode = ((NiObject*)c.o)->AsNode();  // src: GUESS (medium) (non-null when the child is a this)
                 if (asNode) {
                     result = (Opaque_1402757e0_result*)((NiNode*)c.o)->FindChildOfTypeRecursive();  // recurse into child this
                 } else {

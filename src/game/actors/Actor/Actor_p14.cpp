@@ -154,9 +154,9 @@ struct LockGuard {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -391,8 +391,6 @@ struct Struct_1406b6cb0_pkgData {
 };
 static_assert(sizeof(Struct_1406b6cb0_pkgData) == 0x148, "Struct_1406b6cb0_pkgData layout");
 }
-// Opaque_1406b6cb0_actionTarget: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406b6cb0_actionTarget;
 struct ActionInput;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void ActionInput_ctor(ActionInput* self, unsigned int a2, void* refA, void* a4, void* refB);  // 1401f3a20
@@ -478,7 +476,7 @@ struct RefGuard_1406b6cb0 {
     __forceinline ~RefGuard_1406b6cb0() {
         if (p) {
             char* rc = (char*)&((Struct_PkgGuard_p*)p)->unk20[0];
-            if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)rc)->_refCount) & 0x3FF) == 0) {
+            if ((_InterlockedDecrement(&((NiRefObject*)rc)->_refCount) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -905,7 +903,7 @@ bool Actor::CanPlayAnimationGraphAction() {
 void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, char clearFlag /* src: GUESS (medium) */, void* obj__p, char useAltPath /* src: GUESS (medium) */) {
     SKD_FN(1406b2330);
     Obj* obj /* src: GUESS (medium) */ = (Obj*)obj__p;
-    (void)((void*)this);
+    (void)(this);
     if (state && obj) {
         unsigned char kind = state->weaponData.animationType;  // src: GUESS (medium)
         if ((((unsigned char)(kind - 7)) & 0xFD) == 0 && !clearFlag && !useAltPath) {
@@ -1112,7 +1110,7 @@ bool IsHeadTurnedAside(Actor* actor) {
     if (!controller) return false;
     typedef NiObject* (*GetInterpolator)(void**, void*);
     NiObject* const interpolator = ((GetInterpolator)(*(const NiInterpController_vtbl**)controller)->GetInterpolator)(controller, nullptr);  // class: GUESS (confidence: medium) (read, not recorded)
-    if (!interpolator || (char*)interpolator->GetRTTI() != NiBlendFloatInterpolator_ms_RTTI) return false;
+    if (!interpolator || interpolator->GetRTTI() != NiBlendFloatInterpolator_ms_RTTI) return false;
     const float angle = ((Struct_1406aff70_IsHeadTurnedAside_interpolator*)interpolator)->unk48;  // src: GUESS (medium)
     return angle >= 90.0f;
 }
@@ -1263,16 +1261,16 @@ void Actor::UpdateMovementType() {
                     refObj = newObj->Construct(&stateA.d[0], &stateB.d[0]);
                 holderB = refObj;
                 if (refObj)
-                    _InterlockedIncrement((volatile long*)&refObj->_refCount);
+                    _InterlockedIncrement(&refObj->_refCount);
                 holderA = refObj;
                 if (refObj)
-                    _InterlockedIncrement((volatile long*)&refObj->_refCount);
+                    _InterlockedIncrement(&refObj->_refCount);
                 handler->PostMessage(&holderA);
                 Struct_1406b5240_oldObj* oldObj = (Struct_1406b5240_oldObj*)holderA;  // src: GUESS (medium)
                 if (holderA && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                 if (refObj) {
-                    if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
                         ((PolymorphicObject*)refObj)->DeletingDtor(1);
                 }
             }
@@ -1581,9 +1579,9 @@ void Actor::StartFlightActionEntry() {
             Actor_SetFlyState((long long)this, 6, 0, 0);
             intptr_t furnIndex = pkgData->furnIndex;  // src: GUESS (low)
             TESForm* defaultObjMgr = BGSDefaultObjectManager_func();  // src: GUESS (medium)
-            Opaque_1406b6cb0_actionTarget* actionTarget = (Opaque_1406b6cb0_actionTarget*)(((BGSDefaultObjectManager*)defaultObjMgr)->objectInit[furnIndex] ? ((BGSDefaultObjectManager*)defaultObjMgr)->objects[furnIndex] : nullptr);  // src: GUESS (low)
+            TESForm* actionTarget = (((BGSDefaultObjectManager*)defaultObjMgr)->objectInit[furnIndex] ? ((BGSDefaultObjectManager*)defaultObjMgr)->objects[furnIndex] : nullptr);  // src: GUESS (low)
 
-            TESActionDataWrap actionData(0, (char*)this, (void*)actionTarget);
+            TESActionDataWrap actionData(0, this, actionTarget);
             BSFixedString_assign_b11e0(&actionData.str1.data, (char**)(pkgData->eventSource + 0x50));
 
             RefGuard_1406b6cb0 ref;
@@ -1964,7 +1962,7 @@ BGSSaveLoadGame* Actor::GetActiveProcessor() {
     // Bit 1 of the global's +0x340 flags selects the global itself; otherwise tail-call Actor::ForceUpdateCachedMovementType.
     if (!((pSaveLoadGame->globalFlags >> 1) & 1))
         return (BGSSaveLoadGame*)(((void* (*)(void*))Actor_ForceUpdateCachedMovementType)(this));
-    return (BGSSaveLoadGame*)cachedGlobal;  // src: GUESS (low)
+    return cachedGlobal;  // src: GUESS (low)
 }
 
 // sub_1406c6c40  name: Actor::UpdateConcentrationCast  // src: GUESS (confidence: low) (timer-expiry check, then fetches caster from slot 2, tests spell type 2, calls InterruptCast)
@@ -2193,7 +2191,7 @@ void Actor::InitLightingPropertyPtr(BSFadeNode* node /* src: GUESS (medium) */) 
     SKD_FN(140672750);
     if (!this->currentProcess) return;
     if (!node) return;
-    NiNode* rootNode = (NiNode*)(char*)node->AsNode();  // src: GUESS (medium) (vfunc[3] root node)
+    NiNode* rootNode = node->AsNode();  // src: GUESS (medium) (vfunc[3] root node)
     BSLightingShaderProperty* resolved = 0;  // src: GUESS (medium) (sub_1415199b0 result)
     if (!rootNode) return;
     NiNode* match = (NiNode*)((char* (*)(NiAVObject* node, void* key, bool b))BSUtilities_GetObjectByName)(node, &FixedStrings_GetSingleton()->skinAttachment, true);  // src: GUESS (medium) (bone/attach lookup)
@@ -2204,7 +2202,7 @@ void Actor::InitLightingPropertyPtr(BSFadeNode* node /* src: GUESS (medium) */) 
                 if (match) break;
                 Struct_140672750_child* child = (Struct_140672750_child*)(((char**)rootNode->children.data)[idx]);  // src: GUESS (medium) (child entry)
                 if (child && child->name && _strnicmp((char*)child->name, str_BIP, 3) != 0) {
-                    NiNode* childNode = (NiNode*)((char*)((NiObject*)child)->AsNode());  // src: GUESS (medium) (child node); class: RECORDED (receiver seen in the original game)
+                    NiNode* childNode = (((NiObject*)child)->AsNode());  // src: GUESS (medium) (child node); class: RECORDED (receiver seen in the original game)
                     if (childNode && childNode->children.freeIdx != 0 && childNode->worldBound.radius != 0.0f) {
                         resolved = (BSLightingShaderProperty*)BSLightingShaderProperty_FindPerPixelLighting(childNode);
                         if (resolved) match = childNode;

@@ -10,16 +10,15 @@
 #include "skd.h"
 
 
-struct Struct_140ec9c20;  // classhdr: method type
 struct BSResource__ID {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     uint32_t file;                            // 00  std::uint32_t  // src: FO4_PDB (confidence: high) ID::uiFile (file name CRC, first of file, extension, directory in the same order)
     uint32_t ext;                             // 04  std::uint32_t  // src: FO4_PDB +0x4
-    uint8_t dir[4];                           // 08  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) ID::uiDir (third value of the ID, copied and cleared like Fallout 4 in matched constructors)
+    uint32_t dir;                             // 08  std::uint32_t  // src: FO4_PDB (confidence: high) ID::uiDir (third value of the ID, copied and cleared like Fallout 4 in matched constructors)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD Struct_140ec9c20* ID(const void* apPath /* name src: FO4_PDB */); // sub_140ed3e80
+    SKD_METHOD BSResource__ID* ID(const void* apPath /* name src: FO4_PDB */); // sub_140ed3e80
     static SKD_METHOD void GenerateFromPath(unsigned* out /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */); // sub_140ed4140
 };
 

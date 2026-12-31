@@ -38,12 +38,11 @@ struct Opaque_140a2ded0_typeInfo;
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSScript__Internal__VirtualMachine;
-struct Struct_14149c7d0;
 struct TESObjectREFR;
 namespace {
 struct Variant;
 }
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" long long BSScript_TypeTraits_BGSKeyword_ExtractFromVariable(int* a1);  // 140a164e0
 extern "C" long long BSScript_TypeTraits_BGSLocation_GetFromStackFrame(char* self, unsigned index, unsigned a3);  // 140a165c0
@@ -202,7 +201,7 @@ NativeFunction5* NativeFunction5::DeletingDtor_BGSKeyword_BGSLocationTESObjectRE
 unsigned int NativeFunction5::MarshallAndDispatch_140a166e0(int* objectHandle /* src: GUESS (low) */, long long baseValue /* src: GUESS (low) */, unsigned int stackID /* src: GUESS (low) */, unsigned long long* resultValue /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a166e0);
-    unsigned int typeTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (low)
+    unsigned int typeTag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (low)
     long long objectPtr = BSScript_TypeTraits_BGSLocation_GetFromStackFrame((char*)frame, 0, typeTag);  // src: GUESS (low)
     unsigned long long nameArg = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 1u, typeTag);  // src: GUESS (low)
     unsigned long long objNameArg = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 2u, typeTag);  // src: GUESS (low)
@@ -257,7 +256,7 @@ unsigned int NativeFunction5::MarshallAndDispatch_140a166e0(int* objectHandle /*
 bool NativeFunction5::CallNativeFunction_Bool_3Obj_2Int(int* objHandle /* src: GUESS (low) */, void* vmCtx /* src: GUESS (medium) */, unsigned int funcId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a16960);
-    unsigned int typeTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)args);  // src: GUESS (medium)
+    unsigned int typeTag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)args->parent, (unsigned long long)args);  // src: GUESS (medium)
     long long location = ((long long (*)(char*, unsigned, unsigned, void*))BSScript_TypeTraits_BGSLocation_GetFromStackFrame)((char*)args, 0, typeTag, vmCtx);  // src: GUESS (low)
     unsigned long long objectOne = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)args, 1, typeTag, vmCtx);  // src: GUESS (low)
     unsigned long long objectTwo = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)args, 2, typeTag, vmCtx);  // src: GUESS (low)
@@ -331,7 +330,7 @@ NativeFunction5* NativeFunction5::DeletingDtor_Global_StringBoolBoolBoolBool(uns
 // sub_140a2dba0: Papyrus native function binder thunk (1 form + 4 floats -> return value)
 bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GUESS (low) */, void* vm, unsigned stackID, unsigned long long* retVal, char** frame) {
     SKD_FN(140a2dba0);
-    unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned baseOffset = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned count = ((Struct_140a2dba0_frame*)frame)->argumentCount;  // src: GUESS (medium)
     Opaque_140a2dba0_arg0* listForm = 0;  // form argument, null unless listForm resolves to a valid object  // src: GUESS (medium)
 
@@ -419,7 +418,7 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
 // (sub_140a29480). Always returns true.
 bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned stackID /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a2ded0);
-    unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (low)
+    unsigned baseOffset = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (low)
     unsigned count = ((Struct_140a2dba0_frame*)frame)->argumentCount;  // src: GUESS (low)
     Opaque_140a2ded0_arg0* form = 0;  // src: GUESS (medium)
 

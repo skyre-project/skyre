@@ -15,7 +15,7 @@
 #include "types/Struct_1401bb0c0.h"
 #include "types/NiNode.h"
 #include "types/BSFadeNode.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/TESSound.h"
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"

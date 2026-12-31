@@ -196,7 +196,7 @@ __forceinline void MeasureCreatedReferences(Struct_140633c40_stats* self, const 
         Struct_140633c40_initialData data;  // src: GUESS (high)
         BGSSaveLoadInitialData_LoadInitialDataStruct_208f0(&change.data, kind, &data);
         if (TESObjectREFR* reference = BGSSaveLoadInitialData_CreateReference(formID, &data, nullptr))
-            BGSSaveLoadStatsMap_AddUnloadedForm(self, (TESForm*)reference, &change);
+            BGSSaveLoadStatsMap_AddUnloadedForm(self, reference, &change);
     }
 }
 
@@ -528,8 +528,6 @@ static __forceinline void WriteStreamStr(void* stream, const char* buf, int* out
 
 }
 struct TESForm;
-// Opaque_140635870_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140635870_unused;
 typedef unsigned long long u64;
 extern "C" char DAT_1420b5690;
 extern "C" int deflate(void* z, int flush);  // 140a985b0
@@ -645,7 +643,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags
     unsigned int reloadedFormType = form->formType;
     unsigned int reloadedFormID = form->formID;
     unsigned int overhead = BGSSaveFormBuffer_GetOverhead((char*)&buf);
-    BGSSaveLoadStatsMap_AddForm(((Opaque_1406339a0_a1*)this), reloadedFormID, form, reloadedFormType, *saveFlags, unk14, compressedSize, overhead, 0, unk20, true);
+    BGSSaveLoadStatsMap_AddForm(this, reloadedFormID, form, reloadedFormType, *saveFlags, unk14, compressedSize, overhead, 0, unk20, true);
 
     if (refr) {
         _InterlockedIncrement((volatile long*)&refr->_refCount);
@@ -869,9 +867,9 @@ void BGSSaveLoadStatsMap::OutputStats() {
                             if (baseTable.entries) {
                                 Struct_140634210_slotPtr* slotPtr = (Struct_140634210_slotPtr*)(baseTable.entries + 0x28ULL * (hashOut & (baseTable.cap - 1)));
                                 if (slotPtr->next) {
-                                    while (slotPtr->key != (void*)baseForm) {
+                                    while (slotPtr->key != baseForm) {
                                         slotPtr = slotPtr->next;
-                                        if ((void*)slotPtr == baseTable.sentinel)
+                                        if (slotPtr == baseTable.sentinel)
                                             goto insert_base;
                                     }
                                     memcpy(&entry, &slotPtr->stats, 0x18);
@@ -1238,7 +1236,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 0x3E8u,
                 "  %8i      %s\r\n",
                 miscItem->size + miscItem->mDbg,
-                (char*)miscItem);
+                miscItem);
             WriteStreamStr(this->file, Buffer, &outFlag1);
 
             unsigned int mDbg = miscItem->mDbg;
@@ -1268,7 +1266,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
 
     WriteStreamStr(this->file, Buffer, &outFlag1);
 
-    BGSSaveLoadGame* histObj = (BGSSaveLoadGame*)pSaveLoadGame;
+    BGSSaveLoadGame* histObj = pSaveLoadGame;
     historyMgr = histObj;
     unsigned int histCount = histObj->history.notes.size;
     int indent = 0;
@@ -1303,7 +1301,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
 // sub_140635870: init out-record a4 from request a2, dispatch a2's vfunc +0x70 tail-call.
 long long BGSSaveLoadStatsMap::SaveForm(TESForm* request /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, Struct_1406397e0* outRecord /* src: GUESS (medium) */) {
     SKD_FN(140635870);
-    Opaque_140635870_unused* unused /* src: GUESS (low) */ = (Opaque_140635870_unused*)this;
+    BGSSaveLoadStatsMap* unused /* src: GUESS (low) */ = this;
     (void)*(char* volatile*)&pSaveLoadManager;
     outRecord->unk14 = 0;
     int formType = request->formType;  // src: GUESS (medium)
@@ -1320,7 +1318,7 @@ long long BGSSaveLoadStatsMap::SaveForm(TESForm* request /* src: GUESS (medium) 
 // Deflate-compresses a2's input buffer (Z_FINISH) into a stack/heap buffer; returns compressed size.
 unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: GUESS (medium) */) {
     SKD_FN(140635910);
-    void* unused /* src: GUESS (high) */ = (void*)this;
+    void* unused /* src: GUESS (high) */ = this;
     ZStr strm;  // src: GUESS (medium)
     u64 zWork[2];  // src: GUESS (medium)
     char stackBuf[0x1000];  // src: GUESS (medium)
@@ -1351,8 +1349,8 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
         heap = MemoryManager::Instance().GetThreadScrapHeap(0);
         zWork[0] = (u64)heap->Allocate(0x41720, 8);
         zWork[1] = 0x41720;
-        strm.zalloc = (void*)SaveLoadInflateArenaAlloc;
-        strm.zfree = (void*)EmptyFunction_36c80;
+        strm.zalloc = SaveLoadInflateArenaAlloc;
+        strm.zfree = EmptyFunction_36c80;
         strm.opaque = zWork;
         strm.zero28 = 0;
 

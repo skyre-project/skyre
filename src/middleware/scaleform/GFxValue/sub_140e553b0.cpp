@@ -3,7 +3,7 @@
 #include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140da44f0.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140e553b0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -58,11 +58,11 @@ extern "C" void sub_140e553b0(Struct_140da44f0* self, GRefCountCollector_323* po
                     *rc = v;
                     if (((v >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* tail = pool->pLastPtr;
-                        rbx->prev = (char*)(Struct_140d87100*)tail->pNext->pPrev;
+                        rbx->prev = (char*)(GRefCountBaseGC_323*)tail->pNext->pPrev;
                         rbx->next = (char*)&pool->pLastPtr->pNext;
                         ((Struct_140e553b0_unk08*)(&pool->pLastPtr->pNext))->unk10 = (char*)rbx;
                         GRefCountBaseGC_323* t2 = pool->pLastPtr;
-                        *(char**)(Struct_140d87100**)&t2->pNext = (char*)rbx;
+                        *(char**)(GRefCountBaseGC_323**)&t2->pNext = (char*)rbx;
                         pool->pLastPtr = (GRefCountBaseGC_323*)rbx;
                         *rc |= 0x8000000u;
                     }

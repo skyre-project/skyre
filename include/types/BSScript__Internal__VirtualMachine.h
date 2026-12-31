@@ -31,7 +31,7 @@ struct BSScript__SimpleAllocMemoryPagePolicy;  // classhdr: method type
 struct SkyrimScript__HandlePolicy;  // classhdr: method type
 struct BSMemStorage;  // classhdr: method type
 struct BSScript__CompiledScriptLoader;  // classhdr: method type
-struct Struct_14149c7d0;  // classhdr: method type
+struct BSScript__Stack;
 struct ScriptBoundObjectRef;  // classhdr: method type
 struct BSScript__IHandleReaderWriter;  // classhdr: method type
 struct SaveStorageWrapper;  // classhdr: method type
@@ -297,11 +297,11 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD unsigned int Save(BSMemStorage* stream /* src: GUESS (high) */, char* ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1414b6850
     SKD_METHOD unsigned ClearRuntimeState();            // sub_1414b7e90
     SKD_METHOD unsigned char GetMethod(volatile long** srcSlot /* src: GUESS (medium) */, void* ctxA /* src: GUESS (low) */, void** ctxB /* src: GUESS (low) */, volatile long** globalSlot /* src: GUESS (medium) */, void** outFlag /* src: GUESS (low) */); // sub_1414b9750
-    SKD_METHOD bool DispatchOrQueueCommand(Struct_14149c7d0* req /* src: GUESS (medium) */); // sub_1414b9b10
+    SKD_METHOD bool DispatchOrQueueCommand(BSScript__Stack* req /* src: GUESS (medium) */); // sub_1414b9b10
     SKD_METHOD void SetStackWaitingOnLatent(int stackId /* src: GUESS (high) */); // sub_1414b9ee0
     SKD_METHOD char GetOrCreateTasklet(char* holder /* src: GUESS (low) */); // sub_1414ba260
-    SKD_METHOD unsigned DispatchMethodCall_1414ba380(Struct_14149c7d0* stack /* src: GUESS (medium) */, char** callInfo /* src: GUESS (medium) */, unsigned char allowSuspend /* src: GUESS (low) */); // sub_1414ba380
-    SKD_METHOD bool ResumeStackFrame(Struct_14149c7d0* frame /* src: GUESS (high) */, char useParent /* src: GUESS (high) */, char defer /* src: GUESS (high) */); // sub_1414bae50
+    SKD_METHOD unsigned DispatchMethodCall_1414ba380(BSScript__Stack* stack /* src: GUESS (medium) */, char** callInfo /* src: GUESS (medium) */, unsigned char allowSuspend /* src: GUESS (low) */); // sub_1414ba380
+    SKD_METHOD bool ResumeStackFrame(BSScript__Stack* frame /* src: GUESS (high) */, char useParent /* src: GUESS (high) */, char defer /* src: GUESS (high) */); // sub_1414bae50
     SKD_METHOD void ProcessFunctionMessages(float budget /* src: GUESS (medium) */, unsigned* out1 /* src: GUESS (medium) */, unsigned* out2 /* src: GUESS (medium) */); // sub_1414bb630
     SKD_METHOD void UpdateStacks(float budgetScale /* src: GUESS (medium) */, unsigned* queuedOut /* src: GUESS (medium) */); // sub_1414bb8b0
     SKD_METHOD void ProcessArrayCleanup_bbf00(float timeScale /* src: GUESS (medium) */); // sub_1414bbf00

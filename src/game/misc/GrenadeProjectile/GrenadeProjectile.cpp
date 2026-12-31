@@ -1,6 +1,7 @@
 // GrenadeProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GrenadeProjectile.h
 #include "types/NiRefObject.h"
+#include "types/BGSDecalGroup.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/Struct_1407dfe20.h"
 #include "types/BGSLoadFormBuffer.h"
@@ -91,8 +92,6 @@ struct Struct_1407eb550_self {
 static_assert(sizeof(Struct_1407eb550_self) == 0x40, "Struct_1407eb550_self layout");
 }
 
-// Opaque_1407ebd40_spinLock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407ebd40_spinLock;
 extern "C" void Projectile_ctor_f8850(char* self);  // 1407f8850
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
@@ -393,16 +392,16 @@ void GrenadeProjectile::UpdateImpl(float dt /* src: GUESS (high) */) {
 // Recursive spin-lock enter/leave around vtable slot +0x360 (owner tid at +0x90, count at +0x94).
 unsigned long GrenadeProjectile::OnKill_1407ebd40() {
     SKD_FN(1407ebd40);
-    Opaque_1407ebd40_spinLock* spinLock = (Opaque_1407ebd40_spinLock*)this->decalGroup;  // src: GUESS (medium) (pointer at +0x1E0 passed to lock helper)
+    BGSDecalGroup* spinLock = this->decalGroup;  // src: GUESS (medium) (pointer at +0x1E0 passed to lock helper)
     if (spinLock)
         BGSDecalGroup_RemoveAllDecals((unsigned char*)spinLock);  // known as GrenadeProjectile::UnregisterHandles
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (high) (current thread id used as owner)
     _mm_lfence();
     long status;  // src: GUESS (medium) (holds lock acquire/owner result)
     if (this->referenceLock.owningThread == threadId) {
-        _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);  // recursive re-entry: bump count
+        _InterlockedIncrement(&this->referenceLock.lockCount);  // recursive re-entry: bump count
     } else {
-        status = _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 1, 0);
+        status = _InterlockedCompareExchange(&this->referenceLock.lockCount, 1, 0);
         if (status)
             return status;
         this->referenceLock.owningThread = threadId;
@@ -416,9 +415,9 @@ unsigned long GrenadeProjectile::OnKill_1407ebd40() {
         if ((long)(this->referenceLock.lockCount) == 1) {
             this->referenceLock.owningThread = 0;  // release owner before dropping count
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 0, 1);
+            return _InterlockedCompareExchange(&this->referenceLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
+            _InterlockedDecrement(&this->referenceLock.lockCount);
         }
     }
     return status;
@@ -498,9 +497,9 @@ unsigned int GrenadeProjectile::FinishLoadGame(BGSLoadGameBuffer* a_buf /* src: 
 void GrenadeProjectile::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(1407ec820);
     BGSLoadFormBuffer* buf = buf__p;
-    this->Projectile::Revert((char*)buf);
+    this->Projectile::Revert(buf);
     // Clear the flag at +0x1E8 after the base Projectile revert.
-    *((char*)(&this->collisionGroupReset)) = 0;
+    *((&this->collisionGroupReset)) = 0;
 }
 
 // sub_1407ecca0  name: GrenadeProjectile::Handle3DLoaded  // src: COMMONLIB (vtable slot 0xc0: void Handle3DLoaded() override)
@@ -527,13 +526,13 @@ void GrenadeProjectile::Handle3DLoaded() {
 // Known from call sites: sub_140404e40 = SetHavokPositionFromGameUnits, sub_140801510 = TESObjectREFR::UpdateNodeScale.
 void GrenadeProjectile::HitBackToShooter() {
     SKD_FN(1407ec670);
-    Projectile* self /* src: GUESS (medium) */ = (Projectile*)this;
+    Projectile* self /* src: GUESS (medium) */ = this;
     // flag at +0x128 gates the explosion path
     if (self->shooter) {
         // vfunc at +0x380 is called twice; the first result is only tested for non-null
         if (self->Get3D2()) {
             BSFadeNode* target = (BSFadeNode*)self->Get3D2();  // src: GUESS (low)
-            TESHavokUtilities_AddVelocity(target, ((char*)NiPoint3_ZERO), 1);
+            TESHavokUtilities_AddVelocity(target, NiPoint3_ZERO, 1);
             Projectile_AddInitialVelocity(self);
         }
     }

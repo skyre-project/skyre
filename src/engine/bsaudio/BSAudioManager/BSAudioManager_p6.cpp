@@ -15,7 +15,7 @@
 #include <stdint.h>
 #include "types/BSXAudio2GameSound.h"
 #include "types/AudioLoadForPlaybackTask.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_140ccdc90.h"
 #include "types/QueuedFile.h"
 #include "types/QueuedReference.h"
@@ -201,7 +201,7 @@ extern "C" unsigned char TrackPendingIO(char* sound);  // 140cd35f0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* self, unsigned char prio, QueuedReference* arg);  // 140fc7900
 extern "C" void BSTScatterTable_Insert_d1b40(char* map, unsigned* key, char** value, void* out);  // 140cd1b40
-extern "C" Struct_140ec9c20* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
+extern "C" BSResource__ID* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 extern "C" void BSAudioManager_HandleRegisterMovingSound(char* self, Struct_140ccdc90* msg);  // 140ccf8c0
 extern "C" long long BSAudioManager_HandleUnRegisterMovingSound(BSAudioManager* self, unsigned long long id);  // 140ccfb00
 extern "C" void sub_140cd1570(char* map, void* pair);

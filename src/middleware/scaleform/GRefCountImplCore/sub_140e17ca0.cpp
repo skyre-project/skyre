@@ -7,8 +7,6 @@
 #include "global_names.h"  // global names
 // Opaque_140e17ca0_v7: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e17ca0_v7;
-// Opaque_140e17ca0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e17ca0_obj;
 
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3df30[];
@@ -37,7 +35,7 @@ extern "C" GFxFontData* sub_140e17ca0(GFxFontData* self, const char* name /* src
     do
         ++position;
     while (name[position]);
-    Opaque_140e17ca0_obj* obj = (Opaque_140e17ca0_obj*)GMemory_pGlobalHeap;
+    GMemoryHeap* obj = GMemory_pGlobalHeap;
     Opaque_140e17ca0_v7* nameBuffer = (Opaque_140e17ca0_v7*)((void* (*)(void*, unsigned long long, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(obj, position + 1, 0);
     self->Name = nameBuffer;
     if (nameBuffer) {

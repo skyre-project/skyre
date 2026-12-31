@@ -40,7 +40,7 @@ struct IPathSmootherRayCast;  // classhdr: method type
 struct PathingLockData;  // classhdr: method type
 struct Struct_14036d610;  // classhdr: method type
 struct Struct_141207fd0;  // classhdr: method type
-struct Struct_1411b6f20;  // classhdr: method type
+struct BSPathingLocation;
 struct BSPathingRequest;  // classhdr: method type
 struct Struct_1411be520;  // classhdr: method type
 struct Struct_140502030;  // classhdr: method type
@@ -80,11 +80,11 @@ struct BSPathing : public BSTSingletonExplicit {
     SKD_METHOD bool FindClosestEdges_1411b9630(float* queryPos /* src: GUESS (medium) */, unsigned int maxResults /* src: GUESS (medium) */, void* meshes__p, float maxDist /* src: GUESS (medium) */, void* results__p); // sub_1411b9630
     SKD_METHOD bool FindClosestOpenEdge(float* position /* src: GUESS (medium) */, float searchRange /* src: GUESS (medium) */, void* a4__p); // sub_1411b9af0
     SKD_METHOD float ComputeApproxPathLengthFromInfoSearchResults(const float* startPt, const float* endPt, Struct_14036d610* path); // sub_1411b9f00
-    SKD_METHOD __int64 CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx__p, Struct_1411b6f20* out /* src: GUESS (low) */, __int64 flags /* src: GUESS (low) */); // sub_1411bae00
-    SKD_METHOD unsigned int CheckLineOfSight_1411bae60(float* key /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, Struct_1411b6f20* outItem /* src: GUESS (medium) */, void* queryCtx__p); // sub_1411bae60
-    SKD_METHOD unsigned char CheckLineOfSight_1411bb0d0(void* queryData__p, void* queryRef__p, void* expectedObj /* src: GUESS (medium) */, unsigned short expectedWord /* src: GUESS (medium) */, Struct_1411b6f20* outBuf /* src: GUESS (medium) */, void* extraArg__p); // sub_1411bb0d0
+    SKD_METHOD __int64 CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx__p, BSPathingLocation* out /* src: GUESS (low) */, __int64 flags /* src: GUESS (low) */); // sub_1411bae00
+    SKD_METHOD unsigned int CheckLineOfSight_1411bae60(float* key /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, BSPathingLocation* outItem /* src: GUESS (medium) */, void* queryCtx__p); // sub_1411bae60
+    SKD_METHOD unsigned char CheckLineOfSight_1411bb0d0(void* queryData__p, void* queryRef__p, void* expectedObj /* src: GUESS (medium) */, unsigned short expectedWord /* src: GUESS (medium) */, BSPathingLocation* outBuf /* src: GUESS (medium) */, void* extraArg__p); // sub_1411bb0d0
     SKD_METHOD unsigned char CheckLineOfSightRadius_1411bb5b0(void* target__p, void* params__p, float scale /* src: GUESS (low) */, void* outA__p, void* outB__p); // sub_1411bb5b0
-    SKD_METHOD bool GetNavmeshNormalForLocation(Struct_1411b6f20* b /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) */); // sub_1411bc210
+    SKD_METHOD bool GetNavmeshNormalForLocation(BSPathingLocation* b /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) */); // sub_1411bc210
     SKD_METHOD unsigned char CheckArc(void* holderRef__p, int flagsA /* src: GUESS (low) */, int flagsB /* src: GUESS (low) */, long long extra0 /* src: GUESS (low) */, long long extra1 /* src: GUESS (low) */, long long extra2 /* src: GUESS (low) */, long long extra3 /* src: GUESS (low) */, long long extra4 /* src: GUESS (low) */); // sub_1411bc7f0
     SKD_METHOD char MakeSimpleRequestFromPath(void* request__p, volatile long** slot /* src: GUESS (medium) */); // sub_1411be3c0
     SKD_METHOD void AdjustPathStartTangent(BSPathingRequest* request /* src: GUESS (medium) */, Struct_1411be520* movement /* src: GUESS (low) */); // sub_1411be520

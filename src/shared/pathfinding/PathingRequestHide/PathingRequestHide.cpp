@@ -34,8 +34,6 @@ extern "C" long long BSPathingLocation_Read(void*, BSPathingStreamRead*);  // 14
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// Opaque_1404f7c70_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f7c70_arg;
 
 // sub_1404f7b80  name: PathingRequestHide::PathingRequestHide  // src: LE_MAP (??0PathingRequestHide@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // PathingRequestHide ctor: base ctor, vptr, member ctor at +0x100, set float 128.0 at +0x130, flag |= 2 at +0x82.
@@ -126,8 +124,8 @@ PathingRequestHide* PathingRequestHide::DeletingDtor(unsigned int flags /* src: 
 // Calls virtual slot +0x10 of a2 with (a2, a1); returns a1.
 void* PathingRequestHide::sub_1404f7c70(PathingRequestHide* self /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f7c70);
-    Opaque_1404f7c70_arg* arg /* src: GUESS (low) */ = (Opaque_1404f7c70_arg*)this;
-    self->CopyTo((BSPathingRequest*)arg);
+    PathingRequestHide* arg /* src: GUESS (low) */ = this;
+    self->CopyTo(arg);
     return arg;
 }
 

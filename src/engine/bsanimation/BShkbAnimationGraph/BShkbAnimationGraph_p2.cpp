@@ -2,6 +2,7 @@
 // Layout: types/BShkbAnimationGraph.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BShkbAnimationGraph.cpp.
 #include "types/MemoryManager.h"
+#include "types/ahkpWorld.h"
 #include "types/ScrapHeap.h"
 #include "types/bhkWorld.h"
 #include "types/BShkbAnimationGraph.h"
@@ -43,9 +44,6 @@ static_assert(sizeof(Struct_140bd3b70_p) == 0x38, "Struct_140bd3b70_p layout");
 
 // Opaque_140bd3b70_base: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bd3b70_base;
-
-// Opaque_140bd3b70_world2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bd3b70_world2;
 
 namespace {
 // Struct_140bd3b70_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -133,9 +131,9 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
         Opaque_140bd3b70_base* base = (Opaque_140bd3b70_base*)hkbCharacter_accessPoseLocal((char*)&this->characterInstance);  // src: GUESS (low) base pointer from helper
         hkString_memCpy(dst, (char*)base, (char*)(unsigned long long)byteCount);
         bhkWorld* world = this->physicsWorld;  // src: GUESS (low) physics world of the graph
-        Opaque_140bd3b70_world2* world2;  // src: GUESS (medium) world from GetWorld2 slot, null-guarded
+        ahkpWorld* world2;  // src: GUESS (medium) world from GetWorld2 slot, null-guarded
         if (world)
-            world2 = (Opaque_140bd3b70_world2*)world->GetWorld2();
+            world2 = world->GetWorld2();
         else
             world2 = 0;
         char buffer[0x50];  // src: GUESS (low) stack struct passed to sub_140acae30
@@ -199,7 +197,7 @@ void* BShkbAnimationGraph::GetProjectDBEntry(int16_t slotIndex /* src: GUESS (me
     if (slotIndex >= 0) {
         ShkbGraphVariableStore* arr = (ShkbGraphVariableStore*)this->projectDBData;
         if ((uint32_t)(int32_t)slotIndex < arr->animationSlots.size) {
-            return (char*)&((Struct_140bd0660_a1_el*)arr->animationSlots.data)[(uint64_t)(uint32_t)(int32_t)slotIndex];
+            return &((Struct_140bd0660_a1_el*)arr->animationSlots.data)[(uint64_t)(uint32_t)(int32_t)slotIndex];
         }
     }
     return GetGlobal_c5160();

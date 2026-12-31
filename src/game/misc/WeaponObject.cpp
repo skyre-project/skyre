@@ -72,7 +72,6 @@ struct Pair {
 };
 }
 struct NiNode;
-struct Opaque_14107fd40_ctx;
 struct Obj;
 extern "C" char DAT_143337678[];
 extern "C" char* DAT_1433377e0;
@@ -110,7 +109,7 @@ __forceinline NiNode* FindStopNode(NiNode* start /* src: GUESS (medium) */, void
                 void* rtti = (*(VFunc10*)(*(char**)sub + 0x10))(sub);  // src: GUESS (low)
                 bool match = false;  // src: GUESS (low)
                 while (rtti) {
-                    if (rtti == (void*)bhkRigidBody_ms_RTTI) {
+                    if (rtti == bhkRigidBody_ms_RTTI) {
                         match = true;
                         break;
                     }
@@ -289,7 +288,7 @@ __int64 WeaponObject::UpdateChain(NiAVObject* self) {
 // sub_14107fd40: ancestor node search and update for weapon/backpack nodes
 void WeaponObject::UpdateConstraints(unsigned char mode /* src: GUESS (low) */, int index /* src: GUESS (low) */, void* stopLimit__p, NiNode* node /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     SKD_FN(14107fd40);
-    Opaque_14107fd40_ctx* ctx /* src: GUESS (low) */ = (Opaque_14107fd40_ctx*)this;
+    WeaponObject* ctx /* src: GUESS (low) */ = this;
     Obj* stopLimit /* src: GUESS (medium) */ = (Obj*)stopLimit__p;
     (void)ctx;
     NiNode* parentNode = node->parent;  // src: GUESS (low)

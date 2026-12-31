@@ -17,8 +17,6 @@ static_assert(sizeof(Struct_140575960_self) == 0x18, "Struct_140575960_self layo
 }
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 // sub_140575550 -- zero-initialise a {pointer, uint32} pair; returns this.
-namespace {
-}
 struct Opaque_14093cf80_payload;
 namespace {
 // Struct_14093cf80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,8 +38,6 @@ struct Struct_14093cfe0_self {
 };
 static_assert(sizeof(Struct_14093cfe0_self) == 0x18, "Struct_14093cfe0_self layout");
 }
-// Opaque_140e59d90_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e59d90_self;
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);
 extern "C" void crt_global_delete(void* block, int size);
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -151,7 +147,7 @@ long long GFxValue::Clear() {
 // sub_140e59d90: conditional init/release helper; calls sub_140cf3100, then vtable[0x60] on DAT_143275ae0 or sub_141177a80(this,0x10); returns this.
 void* GFxValue::Destruct_140e59d90(char flags /* src: GUESS (medium) */) {
     SKD_FN(140e59d90);
-    Opaque_140e59d90_self* self /* src: GUESS (medium) */ = (Opaque_140e59d90_self*)this;
+    GFxValue* self /* src: GUESS (medium) */ = this;
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)
     if ((flags & 1) != 0) {
         // bit 2 clear takes the global's vtable path; bit 2 set takes the direct call

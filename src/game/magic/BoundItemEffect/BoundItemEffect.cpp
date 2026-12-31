@@ -195,8 +195,6 @@ static_assert(sizeof(Struct_1405c3d60_candidate) == 0x20, "Struct_1405c3d60_cand
 struct TESForm;
 struct Opaque_1405c39e0_itemType_1405c3d60;
 struct ActiveEffect_1405c3d30;
-// Opaque_1405c3d30_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405c3d30_self;
 
 // sub_1405c33c0  name: BoundItemEffect::BoundItemEffect  // src: LE_MAP (order: between 1405c3280 and 1405c35d0, callees or strings agree)
 // BoundItemEffect constructor
@@ -543,7 +541,7 @@ long long BoundItemEffect::DoSummon(void** handler /* src: GUESS (low) */) {
 // sub_1405c3d30  name: BoundItemEffect::GetChildOfType29  // src: GUESS (confidence: low) (reads pointer at +0x70 of sub_1405bb090's result, returns it only if byte +0x1a equals 0x29)
 char* BoundItemEffect::GetChildOfType29() {
     SKD_FN(1405c3d30);
-    Opaque_1405c3d30_self* self /* src: GUESS (medium) */ = (Opaque_1405c3d30_self*)this;
+    BoundItemEffect* self /* src: GUESS (medium) */ = this;
     // Follow the pointer at +0x70 of the object returned by sub_1405bb090 (no header to type it).
     char* child = *(char**)(((char*)((EffectSetting * (*)(ActiveEffect_1405c3d30 * a)) ActiveEffect_QEffectSetting)((ActiveEffect_1405c3d30*)self)) + 0x70);  // src: GUESS (low)
     // Return the child only if its byte at +0x1a is 0x29; otherwise null.

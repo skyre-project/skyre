@@ -3,7 +3,6 @@
 #include "types/BSResource__LooseFileStreamBase.h"
 #include <new>
 struct Opaque_140ed5460_root;
-struct Opaque_140ed5460_self;
 // Opaque_140ed5460_dir: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed5460_dir;
 // Opaque_140ed5460_file: an object the code only passes on; src: SHAPE (class not known)
@@ -41,11 +40,11 @@ struct Obj : Base {
 // +0x18 file; each copy-constructed from the given handle) and the file-handle record at +0x20.
 void* BSResource__LooseFileStreamBase::LooseFileStreamBase_140ed5460(void* root__p, void* dir__p, void* file__p) {
     SKD_FN(140ed5460);
-    Opaque_140ed5460_self* self = (Opaque_140ed5460_self*)this;
+    BSResource__LooseFileStreamBase* self = this;
     Opaque_140ed5460_root* root /* src: GUESS (medium) */ = (Opaque_140ed5460_root*)root__p;
     Opaque_140ed5460_dir* dir /* src: GUESS (medium) */ = (Opaque_140ed5460_dir*)dir__p;
     Opaque_140ed5460_file* file /* src: GUESS (medium) */ = (Opaque_140ed5460_file*)file__p;
     __assume(self);
-    new (self) Obj(root, (void*)dir, (void*)file);
+    new (self) Obj(root, dir, file);
     return self;
 }

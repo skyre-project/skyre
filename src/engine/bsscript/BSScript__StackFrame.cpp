@@ -2,7 +2,7 @@
 // Layout: types/BSScript__StackFrame.h
 #include "mem_context.h"
 #include "types/BSScript__StackFrame.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include "types/ScriptStackFrameData.h"
 #include <intrin.h>
 #include "polymorphic_object.h"
@@ -79,8 +79,8 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 // 141491b00
 namespace {
 __forceinline unsigned long long* tabBase(char* ownerArg) {
-    Struct_14149c7d0* owner = (Struct_14149c7d0*)ownerArg;
-    unsigned long long* t = (unsigned long long*)(&owner->pages);  // src: GUESS (low) block table pointer
+    BSScript__Stack* owner = (BSScript__Stack*)ownerArg;
+    unsigned long long* t = (unsigned long long*)(&owner->pageData);  // src: GUESS (low) block table pointer
     if ((int)owner->pageCapacity >= 0)
         t = (unsigned long long*)*t;
     return t;
@@ -89,8 +89,8 @@ __forceinline bool inBlock(unsigned long long a /* src: GUESS (medium) */, unsig
     return a >= (unsigned long long)(blk + 1) && a < (unsigned long long)blk + *blk + 4;
 }
 __forceinline unsigned findBlock(char* ownerArg /* src: GUESS (medium) */, unsigned long long a /* src: GUESS (medium) */) {
-    Struct_14149c7d0* owner = (Struct_14149c7d0*)ownerArg;
-    unsigned count = owner->pageCount;  // src: GUESS (medium) block count
+    BSScript__Stack* owner = (BSScript__Stack*)ownerArg;
+    unsigned count = owner->pagesSize;  // src: GUESS (medium) block count
     unsigned i = 0;  // src: GUESS (medium) loop index
     bool hit = false;  // src: GUESS (high) found flag
     if (count) {
@@ -411,7 +411,7 @@ __forceinline unsigned findBlock_1414a1bf0(char* ownerArg /* src: GUESS (medium)
 // {block*, offset}) contains a1, then for each of the a3 slots walk the block table to the slot's address
 // (a1 + 0x3c + 16*i relative to the block start) and initialise that slot from the static empty value
 // DAT_143259160 (sub_141491b00). The static's thread-safe init (guard DAT_143259170) is the usual magic-static.
-BSScript__StackFrame* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
+BSScript__StackFrame* BSScript__StackFrame::StackFrame(BSScript__Stack* owner /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     SKD_FN(14149c7d0);
     ScriptStackFrameData* cursor /* src: GUESS (medium) */ = (ScriptStackFrameData*)this;
     cursor->vtable = owner;
@@ -437,9 +437,9 @@ BSScript__StackFrame* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /
                     crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                 }
             }
-            Struct_14149c7d0* blockOwner = (Struct_14149c7d0*)cursor->vtable;  // src: GUESS (medium) re-read of the owner stored above
+            BSScript__Stack* blockOwner = (BSScript__Stack*)cursor->vtable;  // src: GUESS (medium) re-read of the owner stored above
             unsigned idx = cached;  // src: GUESS (low) block index
-            if (idx >= blockOwner->pageCount || !inBlock((unsigned long long)cursor, (unsigned*)tabBase((char*)blockOwner)[2 * idx]))
+            if (idx >= blockOwner->pagesSize || !inBlock((unsigned long long)cursor, (unsigned*)tabBase((char*)blockOwner)[2 * idx]))
                 idx = findBlock((char*)blockOwner, (unsigned long long)cursor);
             unsigned off = 0x10 * i - (unsigned)tabBase((char*)blockOwner)[2 * idx] + (unsigned)(unsigned long long)cursor + 0x3c;  // src: GUESS (low) offset within block
             for (;;) {

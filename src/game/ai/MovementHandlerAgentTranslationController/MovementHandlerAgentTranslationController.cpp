@@ -1,6 +1,7 @@
 // MovementHandlerAgentTranslationController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentTranslationController.h
 #include "types/IMovementQueryDeltas.h"
+#include "types/MovementMessageFreezeDirection.h"
 #include "types/Struct_141221370.h"
 #include "types/IMovementMessageInterface.h"
 #include "types/MovementHandlerAgent.h"
@@ -111,8 +112,6 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 struct MovementMessageFreezeDirection;
-// Opaque_141221b60_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141221b60_result;
 // 14121ad70
 namespace {
 struct Scratch {
@@ -430,6 +429,6 @@ void* MovementHandlerAgentTranslationController::GetControllerName() {
 void MovementHandlerAgentTranslationController::SendFreezeDirectionMessage(IMovementMessageInterface* obj /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(141221b60);
     Scratch scratch;  // src: GUESS (medium)
-    Opaque_141221b60_result* result = (Opaque_141221b60_result*)((MovementMessageFreezeDirection * (*)(void* a, void* b)) MovementMessageFreezeDirection_ctor)(&scratch, (char*)(uintptr_t)key);  // src: GUESS (medium)
+    MovementMessageFreezeDirection* result = ((MovementMessageFreezeDirection * (*)(void* a, void* b)) MovementMessageFreezeDirection_ctor)(&scratch, (char*)(uintptr_t)key);  // src: GUESS (medium)
     obj->SendMessageA(result);
 }

@@ -1,7 +1,7 @@
 // CombatTrackTargetAimController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTrackTargetAimController.h
 #include "types/Actor.h"
-#include "types/Struct_14080abe0.h"
+#include "types/CombatInventory.h"
 #include "types/CombatController.h"
 #include "types/MemoryManager.h"
 #include "types/CombatAimController.h"
@@ -39,7 +39,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (ref) {
             char* base = ref + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)base)->DeleteThis();
             }
         }
@@ -139,9 +139,9 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
     *(unsigned*)&this->ownerID &= ~1u;
 
     CombatController* owner = this->combatController;
-    Struct_14080abe0* ownerSub = (Struct_14080abe0*)owner->inventory;  // src: GUESS (low)
+    CombatInventory* ownerSub = owner->inventory;  // src: GUESS (low)
     float dist = this->maxDistance;  // src: GUESS (medium)
-    float totalDist = dist + ownerSub->unk1A8;  // src: GUESS (medium)
+    float totalDist = dist + ownerSub->actorExtents;  // src: GUESS (medium)
 
     if (target2) {
         if (dist == kFloat_Max || CombatUtilities_CalculateDistanceSquared_6a730(target1, target2) < (totalDist * totalDist)) {

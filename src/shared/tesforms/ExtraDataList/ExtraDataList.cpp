@@ -202,7 +202,7 @@ struct ExtraLinkedRef : MMObj {
         f8 = 0;
         vtbl = &ExtraLinkedRef_vftable;
         f10 = 0x80000000;
-        BSTArrayBase_ctor((char*)size);
+        BSTArrayBase_ctor(size);
     }
 };
 extern "C" char DAT_1417e9ed8[];
@@ -307,8 +307,6 @@ struct Struct_14016d000_self {
 };
 static_assert(sizeof(Struct_14016d000_self) == 0x20, "Struct_14016d000_self layout");
 }
-// Opaque_14016d000_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14016d000_self;
 namespace {
 // Struct_14016d000_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016d000_holder {
@@ -390,8 +388,6 @@ struct Struct_1401682c0_self {
 };
 static_assert(sizeof(Struct_1401682c0_self) == 0x20, "Struct_1401682c0_self layout");
 }
-// Opaque_1401682c0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401682c0_self;
 namespace {
 // Struct_1401682c0_activateRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401682c0_activateRef {
@@ -430,8 +426,6 @@ struct Struct_14016c9f0_lightData {
 };
 static_assert(sizeof(Struct_14016c9f0_lightData) == 0x20, "Struct_14016c9f0_lightData layout");
 }
-// Opaque_14016c9f0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14016c9f0_self;
 extern "C" char DAT_1417ea558[];
 namespace {
 // Struct_140174800_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -441,8 +435,6 @@ struct Struct_140174800_self {
 };
 static_assert(sizeof(Struct_140174800_self) == 0x20, "Struct_140174800_self layout");
 }
-// Opaque_140174800_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140174800_self;
 namespace {
 // Struct_140174800_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140174800_record {
@@ -497,7 +489,7 @@ BSExtraData* ExtraDataList::SetAnimationGraphManager(void** initArg /* src: GUES
 void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */) {
     SKD_FN(1401675c0);
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock((char*)&this->_lock);
+    LockGuard lock(&this->_lock);
 
     Struct_1401675c0_pairHolder* pairHolder = (Struct_1401675c0_pairHolder*)((BaseExtraList*)this)->GetExtraByType(0x50);  // src: GUESS (medium)
     if (value != nullptr) {
@@ -575,7 +567,7 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
 void ExtraDataList::SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */, float value /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */) {
     SKD_FN(140168780);
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
-    LockGuard lock((char*)&this->_lock);  // src: GUESS (medium)
+    LockGuard lock(&this->_lock);  // src: GUESS (medium)
     if (key == nullptr) return;
 
     Struct_140168780_activateHolder* activateHolder = (Struct_140168780_activateHolder*)((BaseExtraList*)this)->GetExtraByType(0x52);  // src: GUESS (medium)
@@ -615,7 +607,7 @@ void ExtraDataList::SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */,
 void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medium) */) {
     SKD_FN(140168b30);
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock((char*)&this->_lock);  // src: GUESS (medium) scoped read/write lock on this+0x18
+    LockGuard lock(&this->_lock);  // src: GUESS (medium) scoped read/write lock on this+0x18
     if (reference == 0) return;
 
     Struct_140168b30_holder* holder = (Struct_140168b30_holder*)((BaseExtraList*)this)->GetExtraByType(0x53);  // src: GUESS (medium) child-record holder
@@ -746,7 +738,7 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
 void ExtraDataList::SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char set /* src: GUESS (medium) */) {
     SKD_FN(1401726c0);
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
-    LockGuard lock((char*)&this->_lock);  // src: GUESS (low)
+    LockGuard lock(&this->_lock);  // src: GUESS (low)
 
     Struct_1401726c0_holder* holder = (Struct_1401726c0_holder*)((BaseExtraList*)this)->GetExtraByType(0xa0);  // src: GUESS (medium)
     if (holder == 0) {
@@ -817,7 +809,7 @@ void* ExtraDataList::Add(BSExtraData* arg) {
 void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS (low) */, long long reserved /* src: GUESS (low) */, long long freeCtx /* src: GUESS (low) */) {
     SKD_FN(140168590);
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock((char*)&this->_lock);
+    LockGuard lock(&this->_lock);
 
     Struct_140168590_extra* extra;  // src: GUESS (medium) ExtraActivateRef holder from BaseExtraList::GetExtraByType(this, 0x52)
     long long record;  // src: GUESS (medium) record found by BaseExtraList::FindActivateRecord
@@ -864,9 +856,9 @@ void ExtraDataList::RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS 
 // 0x80) embedded-head list; create the holder when adding to an absent one. tag(0x61)+lock.
 void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char add /* src: GUESS (high) */) {
     SKD_FN(14016d000);
-    Opaque_14016d000_self* self /* src: GUESS (high) */ = (Opaque_14016d000_self*)this;
+    ExtraDataList* self /* src: GUESS (high) */ = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock((char*)((Struct_14016d000_self*)self)->_lock);
+    LockGuard lock(((Struct_14016d000_self*)self)->_lock);
 
     Struct_14016d000_holder* holder = (Struct_14016d000_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x80);  // src: GUESS (medium)
     if (holder == 0) {
@@ -978,7 +970,7 @@ void ExtraDataList::SetRegionList(TESRegionList* apList /* name src: FO4_PDB */)
     SKD_FN(14016f3f0);
     BaseExtraList* self /* src: GUESS (high) */ = (BaseExtraList*)this;  // src: GUESS (confidence: low) (read off the code: regionList -> TESRegionList)
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
-    LockGuard lock((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
+    LockGuard lock(&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
 
     // holder 4 slot; 0 if no ExtraRegionList holder exists yet
     ExtraPersistentCell* holder = (ExtraPersistentCell*)self->GetExtraByType(4);  // src: GUESS (medium)
@@ -1111,9 +1103,9 @@ void* ExtraDataList::GetLeveledItemBase() {
 // new activate record onto its list. TLS tag(0x61) + lock on self+0x18.
 void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS (low) */) {
     SKD_FN(1401682c0);
-    Opaque_1401682c0_self* self = (Opaque_1401682c0_self*)this;
+    ExtraDataList* self = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock((char*)((Struct_1401682c0_self*)self)->_lock);
+    LockGuard lock(((Struct_1401682c0_self*)self)->_lock);
 
     if (parentHandle != nullptr) {
         // holder 0x52 is the existing ExtraActivateRef, if any
@@ -1156,9 +1148,9 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS 
 // clear when default. tag(0x61)+lock. Sibling of 16c330.
 void ExtraDataList::SetLightShadowDepthBias(char flag /* src: GUESS (high) */) {
     SKD_FN(14016c9f0);
-    Opaque_14016c9f0_self* self = (Opaque_14016c9f0_self*)this;
+    ExtraDataList* self = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock((char*)((Struct_14016c9f0_self*)self)->_lock);
+    LockGuard lock(((Struct_14016c9f0_self*)self)->_lock);
 
     // Remove the holder when the flag is default and all light values are default.
     Struct_14016c9f0_lightData* lightData;  // src: GUESS (medium)
@@ -1197,9 +1189,9 @@ void ExtraDataList::SetLightShadowDepthBias(char flag /* src: GUESS (high) */) {
 // assigns, two int3 vectors, two trailing ints. tag(0x61)+lock.
 void ExtraDataList::AddGroupConstraint(unsigned id /* src: GUESS (low) */, unsigned* subId /* src: GUESS (low) */, long long handleA /* src: GUESS (low) */, long long handleB /* src: GUESS (low) */, unsigned* vecA /* src: GUESS (medium) */, unsigned* vecB /* src: GUESS (medium) */, unsigned extraA /* src: GUESS (low) */, unsigned extraB /* src: GUESS (low) */) {
     SKD_FN(140174800);
-    Opaque_140174800_self* self = (Opaque_140174800_self*)this;
+    ExtraDataList* self = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock((char*)((Struct_140174800_self*)self)->_lock);
+    LockGuard lock(((Struct_140174800_self*)self)->_lock);
 
     Struct_140174800_record* record = (Struct_140174800_record*)((BSExtraData * (*)(void*, unsigned long long)) BaseExtraList_GetExtraByType)(self, 0xae);  // src: GUESS (medium)
     if (record == 0) {

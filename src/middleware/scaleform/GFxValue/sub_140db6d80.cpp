@@ -3,7 +3,7 @@
 // sub_140db6d80: tan() of a sub_140d0e090 result stored into *(self->+8)+8, tag byte 3
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 #include <math.h>
 
 namespace {

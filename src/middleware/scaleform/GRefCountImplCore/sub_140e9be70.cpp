@@ -1,6 +1,7 @@
 // name: GSysFile::GSysFile  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.972; declared GSysFile::GSysFile(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GSysFile.h"
+#include "types/GFile.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -12,8 +13,6 @@ struct Struct_140e9be70_self_2 {
 };
 static_assert(sizeof(Struct_140e9be70_self_2) == 0xC, "Struct_140e9be70_self_2 layout");
 }
-// Opaque_140e9be70_v4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e9be70_v4;
 
 namespace {
 // Struct_140e9be70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -58,7 +57,7 @@ extern "C" void* sub_140e9be70(GSysFile* sysFile) {
     } else {
         newFile = 0;
     }
-    Opaque_140e9be70_v4* file = (Opaque_140e9be70_v4*)(self->pFile);
+    GFile* file = (self->pFile);
     if (file)
         RefCountImpl_Release(file);
     *(void**)&self->pFile = newFile;

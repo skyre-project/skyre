@@ -1,10 +1,10 @@
 // name: `anonymous namespace'::NodeAndTangentFunctor<`anonymous namespace'::WaterNodeAndTangentModifyFunctor>::operator()  // src: FO4_PDB (`anonymous namespace'::NodeAndTangentFunctor<`anonymous namespace'::WaterNodeAndTangentModifyFunctor>::operator(), Diaphora partial match (Local affinity, ratio 0.739), agrees with candidate rank 1)
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1412419a0.h"
 #include <stddef.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingNode.h"
 
 namespace {
 // Struct_1412438f0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -89,7 +89,7 @@ extern "C" unsigned char sub_1412438f0(Struct_1412438f0_pathArray* pathArray /* 
     float scale = arPOV->unk10 * 3.0f;  // src: GUESS (medium)
     float zOffset = *(float*)g_HighProcessData_ctor_float_2 * scale;  // src: GUESS (low)
     char buf[104];  // src: GUESS (medium)
-    Struct_1411b6ab0* converted = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(buf, &blk);  // src: GUESS (medium)
+    BSPathingLocation* converted = (BSPathingLocation*)BSPathingLocation_ctor_b6760(buf, &blk);  // src: GUESS (medium)
     float vec[4];  // src: GUESS (medium)
     Struct_1412438f0_owner* owner = pathArray->nodes;  // src: GUESS (medium)
     vec[0] = dy * scale;
@@ -99,7 +99,7 @@ extern "C" unsigned char sub_1412438f0(Struct_1412438f0_pathArray* pathArray /* 
     // the last 0x48-byte node of the BSTArray at *pathArray (data +8, size +0x18). This read the array's allocator word (+0)
     // as the data pointer until 2026-11-11 -> a garbage location, wild write in sub_1411b6600 (guard heap, route.txt)
     unsigned char ok = WaterNodeAndTangentModifyFunctor_call((void*)pathArray->functor,  // src: GUESS (medium)
-                                                             (char*)&((Struct_1411b6f20*)((pathArray->nodes)->entries))[(unsigned int)(pathArray->nodes->count - 1)]);  // src: GUESS (medium) [retyped member Struct_1412438f0_owner: GUESS (confidence: low), read off the code]
+                                                             (char*)&((BSPathingNode*)((pathArray->nodes)->entries))[(unsigned int)(pathArray->nodes->count - 1)]);  // src: GUESS (medium) [retyped member Struct_1412438f0_owner: GUESS (confidence: low), read off the code]
     if (!ok) {
         Struct_1412438f0_owner* arr = pathArray->nodes;  // src: GUESS (medium)
         BSPathingNode_dtor((arr->entries)[(unsigned int)(arr->count - 1)].unk00);

@@ -8,7 +8,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GFxTextFormatRecord.h"
 #include <intrin.h>
-#include "types/Struct_140dfd750.h"
+#include "types/GFxTextParagraphFormat.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_140e416c0_run) == 0x20, "Struct_140e416c0_run layout
 
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" Struct_140dfd750* GFxTextParagraphFormat_assign(char* dst, char* src);
+extern "C" GFxTextParagraphFormat* GFxTextParagraphFormat_assign(char* dst, char* src);
 extern "C" char* GFxTextFormat_Intersection(char* firstFmt, char* outFmt, char* secondFmt);  // 140dff1d0
 extern "C" char* BSScaleform_TextFormatIntersect(char* left, char* result, char* right);  // 140dff6f0
 extern "C" char* GFxTextParagraph_GetTextFormat(char* text, char* out, unsigned long long begin, unsigned long long end);  // 140e41f10
@@ -152,9 +152,9 @@ inline void dropXadd(unsigned long long o) {
 inline void assignTF(TF& L, const char* sArg) {
     GFxTextFormatRecord* s = (GFxTextFormatRecord*)sArg;
     L.rc = *(const unsigned*)s;
-    GString_assign_fd1f0(&L.o1a, (unsigned long long*)(&s->fontList));
+    GString_assign_fd1f0(&L.o1a, (&s->fontList));
     L.o1b = (const unsigned long long)s->fontListHeap;
-    GString_assign_fd1f0(&L.o2a, (unsigned long long*)(&s->url));
+    GString_assign_fd1f0(&L.o2a, (&s->url));
     L.o2b = s->urlHeap;
     Struct_140d8e400* p28 = (Struct_140d8e400*)(const long long)s->imageDesc;
     if (p28)
@@ -185,7 +185,7 @@ inline void destroyTFRefs(TF& T) {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (medium) */, Struct_140e416c0_outChar* outChar /* src: GUESS (medium) */, Struct_140dfd750* outPara /* src: GUESS (medium) */, unsigned long long rangeBegin /* src: GUESS (medium) */, unsigned long long rangeEnd /* src: GUESS (medium) */) {
+extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (medium) */, Struct_140e416c0_outChar* outChar /* src: GUESS (medium) */, GFxTextParagraphFormat* outPara /* src: GUESS (medium) */, unsigned long long rangeBegin /* src: GUESS (medium) */, unsigned long long rangeEnd /* src: GUESS (medium) */) {
     u64 rangeOffset;  // retail reads this stack slot uninitialised when rangeBegin is outside every paragraph
     unsigned long long lo = 0;  // src: GUESS (medium) (binary search lower index)
     Struct_140e416c0_paraList* paraList = (Struct_140e416c0_paraList*)&text->paragraphs;  // src: GUESS (medium) (paragraph array at text+0x18)
@@ -293,11 +293,11 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
             }
             offset = rangeOffset;
             if (!rangeOffset) {
-                Struct_140dfd750* paraFmtSrc = (Struct_140dfd750*)run->paraFmtSrc;  // src: GUESS (low) (paragraph format source)
+                GFxTextParagraphFormat* paraFmtSrc = (GFxTextParagraphFormat*)run->paraFmtSrc;  // src: GUESS (low) (paragraph format source)
                 if (paraFmtSrc) {
                     if (paraFormatCount++) {
                         char tmp[0x20];
-                        Struct_140dfd750* paraMerged = (Struct_140dfd750*)BSScaleform_TextFormatIntersect((char*)paraFmtSrc, tmp, (char*)&P);  // src: GUESS (low) (merged paragraph format)
+                        GFxTextParagraphFormat* paraMerged = (GFxTextParagraphFormat*)BSScaleform_TextFormatIntersect((char*)paraFmtSrc, tmp, (char*)&P);  // src: GUESS (low) (merged paragraph format)
                         GFxTextParagraphFormat_assign((char*)&P, (char*)paraMerged);
                         GFxTextParagraphFormat_FreeTabStops(tmp);
                     } else {

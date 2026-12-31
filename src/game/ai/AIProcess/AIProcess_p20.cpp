@@ -100,9 +100,6 @@ struct Opaque_1406f45c0_ctx;
 // Opaque_14070a780_actionRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14070a780_actionRef;
 
-// Opaque_14070a780_curAction: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14070a780_curAction;
-
 // Opaque_140716530_otherRef: an object the code only passes on; src: SHAPE (class not known)
 
 extern "C" PlayerCharacter* DAT_143230778;
@@ -264,7 +261,7 @@ void AIProcess::PackageDone(Actor* actor /* src: GUESS (medium) */, TESPackage* 
 void AIProcess::UpdateDetection(Actor* skipRef /* src: GUESS (medium) */) {
     SKD_FN(1406ff780);
     if (!this->high) return;
-    if (((ProcessLists*)ProcessLists_pInstance)->runDetection && ((char*)skipRef) != TESObjectREFR_pPlayerRefr) {
+    if (((ProcessLists*)ProcessLists_pInstance)->runDetection && (skipRef) != TESObjectREFR_pPlayerRefr) {
         for (unsigned i = 0; i < ((ProcessLists*)ProcessLists_pInstance)->highActorHandles.size;) {
             RefG ref;  // src: GUESS (medium)
             ref.p = 0;
@@ -276,7 +273,7 @@ void AIProcess::UpdateDetection(Actor* skipRef /* src: GUESS (medium) */) {
         }
         this->UpdateDetection(skipRef, g_pPlayer);
     }
-    LockG lock((char*)&this->high->knowledgeLock);  // src: GUESS (medium)
+    LockG lock(&this->high->knowledgeLock);  // src: GUESS (medium)
     char* cur = (unsigned)this->high->knowledgeArray.size ? (char*)this->high->knowledgeArray.data : 0;  // src: GUESS (medium)
     for (;;) {
         HighProcessData* highData = this->high;  // src: GUESS (medium)
@@ -445,7 +442,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
                         *(unsigned char*)&highPtr->isDoingSayTo = result;
                         highPtr = this->high;
                         if (highPtr) {
-                            Opaque_14070a780_curAction* curAction = (Opaque_14070a780_curAction*)highPtr->greetTopic;  // src: GUESS (medium)
+                            DialogueItem* curAction = highPtr->greetTopic;  // src: GUESS (medium)
                             if (curAction) {
                                 highPtr->greetTopic = 0;
                                 action_release((char*)curAction);
@@ -518,7 +515,7 @@ __forceinline Intrusion Measure(TESPackage* package, Actor* intruder, const TESO
 
 __forceinline void TurnTo(AIProcess* process, Actor* guard, Actor* intruder) {
     const float kDegree = *(const float*)kFloat_0p01745329;
-    const TESObjectWEAP* const weapon = (const TESObjectWEAP*)guard->GetCurrentWeapon(0);
+    const TESObjectWEAP* const weapon = guard->GetCurrentWeapon(0);
     const unsigned kLastMelee = 7;  // src: GUESS (medium)
     if (weapon && (unsigned)(*(const signed char*)&weapon->weaponData.animationType + 1) > kLastMelee) {
         const float maximalAngle = ((Struct_1406fd710_TurnTo_DAT_1420a0650*)Setting_fAIUseWeaponToleranceDegrees)->unk08;  // a setting, degrees
@@ -557,7 +554,7 @@ __forceinline void Attack(AIProcess* process, Actor* guard, Actor* intruder, War
         AIProcess_StartCombatFleePackage(process, (long long*)guard, intruder);  // flees; src: GUESS (medium)
     } else {
         const bool fights = (unsigned char)AIProcess_EnterCombat(process, guard, intruder, 0) != 0;
-        if ((char*)intruder == (char*)g_pPlayer) Actor_SetAngryAtPlayer(guard, 1);
+        if (intruder == g_pPlayer) Actor_SetAngryAtPlayer(guard, 1);
         if (!fights) return;
     }
     if ((void*)process->currentPackage.data == warning) warning->isRunning = 0;

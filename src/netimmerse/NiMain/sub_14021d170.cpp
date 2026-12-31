@@ -1,6 +1,7 @@
 // name: BipedAnim::AttachSkinnedObject  // src: LE_MAP (order: between 14021b950 and 14021f0c0, callees or strings agree)
 // sub_14021d170: clones and attaches scene/geometry children and shader properties
 #include "types/MemoryManager.h"
+#include "types/BSGeometry.h"
 #include "types/NiRefObject.h"
 #include "types/NiNode.h"
 #include "types/BipedAnim.h"
@@ -185,9 +186,6 @@ struct Struct_14021d170_rtti {
 static_assert(sizeof(Struct_14021d170_rtti) == 0x10, "Struct_14021d170_rtti layout");
 }
 struct MemoryManager;
-
-// Opaque_14021d170_geom1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14021d170_geom1;
 
 // Opaque_14021d170_hasData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14021d170_hasData;
@@ -407,7 +405,7 @@ void* sub_14021d170(
             if (container->children.freeIdx != 0) {
                 do {
                     void* child = ((void**)container->children.data)[j];
-                    Opaque_14021d170_geom1* geom1 = (Opaque_14021d170_geom1*)((NiObject*)child)->AsGeometry();
+                    BSGeometry* geom1 = ((NiObject*)child)->AsGeometry();
                     if (geom1) {
                         Struct_14021d170_geom2* geom2 = (Struct_14021d170_geom2*)((NiObject*)child)->AsGeometry();
                         if (geom2->skinInstance != nullptr) {

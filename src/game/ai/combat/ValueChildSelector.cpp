@@ -6,14 +6,12 @@
 #include <windows.h>
 #include <stddef.h>
 #include "skd_ints.h"
-// Opaque_14086ffe0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14086ffe0_ctx;
 extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
 
 // sub_14086ffe0  name: ValueChildSelector::SelectChild  // src: FO4_PDB (ValueChildSelector::SelectChild, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.888), agrees with candidate rank 1)
 unsigned int ValueChildSelector::SelectChild(CombatBehaviorTreeValueNodeT* apNode /* name src: FO4_PDB */, unsigned int auiCurrentChild /* name src: FO4_PDB */) {
     SKD_FN(14086ffe0);
-    Opaque_14086ffe0_ctx* ctx /* src: GUESS (low) */ = (Opaque_14086ffe0_ctx*)this;
+    ValueChildSelector* ctx /* src: GUESS (low) */ = this;
     unsigned int index = auiCurrentChild + 1;  // start scanning after startIndex (src: GUESS (low))
     unsigned int key = ((unsigned int (*)(void*))(*(const CombatBehaviorTreeValueNodeT_vtbl**)apNode)->GetValue)(apNode);  // src: GUESS (medium)
     if (index >= apNode->childCount)

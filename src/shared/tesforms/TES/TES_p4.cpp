@@ -3,7 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
 #include "mem_context.h"
 #include "types/ProcessLists.h"
-#include "types/Struct_14030db20.h"
+#include "types/TESWorldSpace.h"
 #include "types/Struct_1401bbc80.h"
 #include "types/GridCellArray.h"
 #include "types/TES.h"
@@ -381,9 +381,9 @@ void TES::RemoveBufferedExteriorCellsByOwner(void* target /* src: GUESS (high) *
         TESObjectCELL** slots = this->exteriorBuffer;  // src: GUESS (medium) exterior slot table at +0xD0
         TESObjectCELL* entry = slots[i];  // src: GUESS (medium) slot entry
         if (entry) {
-            Struct_14030db20* owner = nullptr;  // src: GUESS (medium) owner pointer of entry
+            TESWorldSpace* owner = nullptr;  // src: GUESS (medium) owner pointer of entry
             if (((char)*(uint8_t*)&entry->cellFlags & 1) == 0)
-                owner = (Struct_14030db20*)entry->worldSpace;
+                owner = (TESWorldSpace*)entry->worldSpace;
             if (owner == target) {
                 unsigned int slot = 0;  // src: GUESS (medium) index of matched entry
                 if (count) {

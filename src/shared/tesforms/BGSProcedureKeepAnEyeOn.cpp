@@ -1,5 +1,6 @@
 // BGSProcedureKeepAnEyeOn: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureKeepAnEyeOn.h
+#include "types/ProcedureFactory.h"
 #include "types/Struct_14045c6b0.h"
 #include "types/ObjectListIterInterface.h"
 #include "types/BGSProcedureKeepAnEyeOnExecState.h"
@@ -14,7 +15,6 @@
 #include "types/DetectionState.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_14045c9f0.h"
 #include <intrin.h>
 #include "types/IAITarget.h"
 #include "types/NiRefObject.h"
@@ -41,7 +41,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -183,7 +183,7 @@ long long BGSProcedureKeepAnEyeOn::InitSDM() {
     SKD_FN(140475e30);
     long long threadState;  // src: GUESS (low) TLS-slot value compared against guard
     long long keepAnEyeOnName;  // src: GUESS (medium) string built from "KeepAnEyeOn"
-    Struct_14045c9f0* procFactory;  // src: GUESS (low) factory object + 8
+    ProcedureFactory::CreatorMap* procFactory;  // src: GUESS (low) factory object + 8
     void** registrySlot;  // src: GUESS (low) address of registration global
     {
         KeepTemp keepTemp;  // src: GUESS (medium) temporary string holder, destroyed at scope end
@@ -196,7 +196,7 @@ long long BGSProcedureKeepAnEyeOn::InitSDM() {
         crt_Init_thread_header(&BGSProcedureKeepAnEyeOn_InitSDM_guard);
         if (BGSProcedureKeepAnEyeOn_InitSDM_guard == -1) {
             registrySlot = &g_AutoRegisterFactory_BSFixedString_IProcedure_256_17;
-            procFactory = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);
+            procFactory = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;
             BSTScatterTable_InsertOrAssign_5c9f0((long long)procFactory, (long long*)BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, (long long*)&registrySlot);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_17 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_17;
             crt_atexit(sub_14178b7d0);

@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "module_tls.h"
+#include "types/NiAVObject.h"
 #include "types/TESRace.h"
 #include "types/TESActorBase.h"
 #include "types/TESAIForm.h"
@@ -174,8 +175,6 @@ static_assert(sizeof(Struct_1406a1cb0_soundHandle) == 0x5, "Struct_1406a1cb0_sou
 }
 struct BGSSoundDescriptorForm;
 struct NiAVObject;
-// Opaque_1406a1cb0_canPlay: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406a1cb0_canPlay;
 // Opaque_1406a1cb0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a1cb0_unused;
 extern "C" BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_59a70(const void*);  // 140559a70
@@ -535,7 +534,7 @@ void Actor::TakeRagdollFallDamage() {
 void Actor::QueueDeferredUpdate() {
     SKD_FN(14067de40);
     // Skip when obj is the sentinel global.
-    if (((void**)this) != TESObjectREFR_pPlayerRefr) {
+    if ((this) != TESObjectREFR_pPlayerRefr) {
         Opaque_14067de40_taskQueue* taskQueue = (Opaque_14067de40_taskQueue*)this->Get3D2();  // src: GUESS (low)
         if (taskQueue) {
             // TaskQueueInterface::ShouldUseTaskQueue gates the queued call.
@@ -587,7 +586,7 @@ bool Actor::IsTargetInAggroRadius(TESObjectREFR* other /* src: GUESS (medium) */
 // sub_1406a1cb0  name: Actor::PlaySoundByEditorName  // src: LE_MAP (?PlaySoundByEditorName@Actor@@QAE?AVBSSoundHandle@@PBD_NI1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* Actor::PlaySoundByEditorName(unsigned* soundHandle /* src: GUESS (medium) */, Struct_1401bb0c0* node /* src: GUESS (low) */, void* unused__p, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1406a1cb0);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     Opaque_1406a1cb0_unused* unused /* src: GUESS (low) */ = (Opaque_1406a1cb0_unused*)unused__p;
     soundHandle[0] = 0xffffffff;
     ((Struct_1406a1cb0_soundHandle*)soundHandle)->unk04 = 0;
@@ -596,7 +595,7 @@ void* Actor::PlaySoundByEditorName(unsigned* soundHandle /* src: GUESS (medium) 
     if (audioNode) {
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (BSAudioManager::GetSingleton)
         audioManager->GetSoundHandle((int*)soundHandle, &static_cast<BSISoundDescriptor&>(*audioNode), flags);  // src: GUESS (low)
-        Opaque_1406a1cb0_canPlay* canPlay = (Opaque_1406a1cb0_canPlay*)self->Get3D1(false);  // src: GUESS (low)
+        NiAVObject* canPlay = self->Get3D1(false);  // src: GUESS (low)
         if (canPlay && (flags & 2) == 0) {
             BSSoundHandle_SetPosition_c99c0(soundHandle, self->data.location.x, self->data.location.y, self->data.location.z);  // src: GUESS (low)
             NiNode* followTarget = (NiNode*)(self->Get3D2());  // src: GUESS (medium)

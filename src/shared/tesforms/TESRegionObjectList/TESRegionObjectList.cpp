@@ -6,8 +6,8 @@
 #include "types/Struct_1402589f0.h"
 #include <windows.h>
 #include "types/MemoryManager.h"
-#include "types/Struct_140258710.h"
-#include "types/Struct_140258810.h"
+#include "types/TESRegionObjectList.h"
+#include "types/TESRegionObjectList.h"
 #include "types/TESRegionGrassObject.h"
 #include "global_names.h"  // global names
 #include <stddef.h>
@@ -189,8 +189,6 @@ struct Struct_140258ea0_container {
 };
 static_assert(sizeof(Struct_140258ea0_container) == 0x10, "Struct_140258ea0_container layout");
 }
-// Opaque_140258ea0_children: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140258ea0_children;
 namespace {
 // Struct_140258ea0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258ea0_cursor {
@@ -213,7 +211,7 @@ struct Struct_140258ea0_node {
 static_assert(sizeof(Struct_140258ea0_node) == 0x48, "Struct_140258ea0_node layout");
 }
 extern "C" char DAT_1420dba80[];
-extern "C" void* TESRegionObjectList_CheckForZeroRadius(Opaque_140258ea0_children* container /* src: GUESS (medium) */, Struct_140258ea0_node* parentNode /* src: GUESS (medium) */);
+extern "C" void* TESRegionObjectList_CheckForZeroRadius(TESRegionObjectList* container /* src: GUESS (medium) */, Struct_140258ea0_node* parentNode /* src: GUESS (medium) */);
 
 // sub_1402589f0  name: TESRegionObjectList::Clear  // src: FO4_PDB (TESRegionObjectList::Clear, Diaphora partial match (Local affinity, ratio 0.719), agrees with candidate rank 1)
 void TESRegionObjectList::Clear() {
@@ -280,15 +278,15 @@ TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto /
 
 // sub_140258710  name: TESRegionObjectList::TESRegionObjectList  // src: EXE (RTTI TESRegionObjectList; stores vtbl_14180a4a8 as its own vptr)
 // TESRegionObjectList::ctor (sub_140258710)
-Struct_140258710* TESRegionObjectList::Construct_140258710(bool ownsFlag /* src: GUESS (high) */) {
+TESRegionObjectList* TESRegionObjectList::Construct_140258710(bool ownsFlag /* src: GUESS (high) */) {
     SKD_FN(140258710);
-    Struct_140258710* self = (Struct_140258710*)this;
-    TESRegionObjectList* p = (TESRegionObjectList*)self;
-    self->childListHead = 0;
-    self->unk10 = 0;
+    TESRegionObjectList* self = this;
+    TESRegionObjectList* p = self;
+    self->item = 0;
+    self->next = 0;
     *(void**)p = vtbl_14180a4a8;
-    self->unk18 = ownsFlag;
-    self->unk1C = 0;
+    self->ownsTESRegionObjectMemory = ownsFlag;
+    self->count = 0;
     return self;
 }
 
@@ -296,10 +294,10 @@ Struct_140258710* TESRegionObjectList::Construct_140258710(bool ownsFlag /* src:
 // sub_140258810: append a2 to the intrusive list at a1+0x10 (alloc node if tail occupied), ++count at +0x1C; returns true (false if a2 null)
 char TESRegionObjectList::Add(void* item /* src: GUESS (medium) */) {
     SKD_FN(140258810);
-    Struct_140258810* self = (Struct_140258810*)this;
+    TESRegionObjectList* self = this;
     if (!item)
         return 0;
-    Struct_140258810_node* node = (Struct_140258810_node*)self->unk10;  // src: GUESS (medium) first list node
+    Struct_140258810_node* node = (Struct_140258810_node*)self->next;  // src: GUESS (medium) first list node
     Struct_140258810_slot* slot = (Struct_140258810_slot*)((Struct_140258810_self*)self)->item;  // src: GUESS (medium) link slot to fill
     while (node) {
         slot = (Struct_140258810_slot*)node;
@@ -318,7 +316,7 @@ char TESRegionObjectList::Add(void* item /* src: GUESS (medium) */) {
     } else {
         slot->regionObject = item;
     }
-    ++self->unk1C;
+    ++self->count;
     return 1;
 }
 
@@ -463,7 +461,7 @@ long long TESRegionObjectList::FindByFormID(unsigned int key /* src: GUESS (medi
 // Recursive search of a linked list for a TESBoundObject-typed node with matching flags, descending into children.
 void* TESRegionObjectList::CheckForZeroRadius(void* parentNode__p) {
     SKD_FN(140258ea0);
-    Opaque_140258ea0_children* container /* src: GUESS (medium) */ = (Opaque_140258ea0_children*)this;
+    TESRegionObjectList* container /* src: GUESS (medium) */ = this;
     Struct_140258ea0_node* parentNode /* src: GUESS (medium) */ = (Struct_140258ea0_node*)parentNode__p;
     Struct_140258ea0_cursor* cursor = (Struct_140258ea0_cursor*)((Struct_140258ea0_container*)container)->item;  // src: GUESS (medium) list head slot
     if (!container)
@@ -485,7 +483,7 @@ void* TESRegionObjectList::CheckForZeroRadius(void* parentNode__p) {
                 }
             }
         }
-        Opaque_140258ea0_children* children = (Opaque_140258ea0_children*)node->children;  // src: GUESS (medium) child list
+        TESRegionObjectList* children = (TESRegionObjectList*)node->children;  // src: GUESS (medium) child list
         if (children) {
             void* found = TESRegionObjectList_CheckForZeroRadius(children, node);  // src: GUESS (medium) recurse into child list
             if (found)

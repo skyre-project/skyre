@@ -7,7 +7,7 @@
 #include "polymorphic_object.h"
 #include "types/Struct_1403dab70.h"
 #include "types/BGSRefAlias.h"
-#include "types/Struct_1403e1f60.h"
+#include "types/TESQuestStageItem.h"
 #include "types/TESQuestStageItem.h"
 #include "types/Struct_140399350.h"
 #include "types/Struct_14038ce30.h"
@@ -597,7 +597,7 @@ void addAlias(char* a1Arg, char* a2, char* obj) {
     unsigned idx;
     {
         HeapFunctor f(&a1->aliases);
-        idx = BSTArrayBase_AddUninitialized((unsigned*)&a1->aliases.size, &f, a1->aliases.capacity, 8);
+        idx = BSTArrayBase_AddUninitialized(&a1->aliases.size, &f, a1->aliases.capacity, 8);
     }
     if (idx != 0xFFFFFFFFu)
         ((char**)a1->aliases.data)[idx] = obj;
@@ -909,7 +909,7 @@ inline void appendU32(char* a1Arg, unsigned v) {
         void* vt;
         void* arr;
     } f = {vtbl_1417e16e8, &a1->promotedRefs};  // src: GUESS (medium) (temporary array wrapper)
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&a1->promotedRefs.size, &f, a1->promotedRefs.capacity, 4);
+    unsigned idx = BSTArrayBase_AddUninitialized(&a1->promotedRefs.size, &f, a1->promotedRefs.capacity, 4);
     f.vt = vtbl_1417e1408;
     if (idx != 0xFFFFFFFFu)
         ((unsigned*)a1->promotedRefs.data)[idx] = v;
@@ -1300,7 +1300,7 @@ bool TESQuest::Load(TESFile* mod) {
     if ((unsigned char)mod->GetTESForm() != 0x4D)
         return 0;
     Struct_1403ce9d0_stage* stage = 0;  // src: GUESS (medium) current stage (INDX/QSTA target)
-    Struct_1403e1f60* logEntry = 0;  // src: GUESS (medium) current log entry (QSDT target)
+    TESQuestStageItem* logEntry = 0;  // src: GUESS (medium) current log entry (QSDT target)
     char* objective = 0;  // src: GUESS (medium) current objective (QSTA target)
     BGSQuestObjective* qobj = 0;  // src: GUESS (medium) current QOBJ object
     bool inNext = false;  // src: GUESS (medium) set by NEXT, routes CTDA to the next-list
@@ -1325,7 +1325,7 @@ bool TESQuest::Load(TESFile* mod) {
             case 0x4D414E43:  // CNAM
                 if (logEntry) {
                     TESQuestStageItem_LoadLogEntry((char*)logEntry, (char*)mod);
-                    logEntry->unk16 = 1;
+                    logEntry->hasLogEntry = 1;
                 }
                 break;
             case 0x4D414E44: {  // DNAM
@@ -1421,9 +1421,9 @@ bool TESQuest::Load(TESFile* mod) {
                 if (stage) {
                     char* o = (char*)mmAlloc(0x28);
                     if (o) o = TESQuestStageItem_ctor(o);
-                    logEntry = (Struct_1403e1f60*)o;
+                    logEntry = (TESQuestStageItem*)o;
                     TESQuestStageItem_Load(o, mod);
-                    logEntry->itemIndex = idx++;
+                    logEntry->index = idx++;
                     Struct_1403ce9d0_last* last = (Struct_1403ce9d0_last*)&stage->logEntries;
                     for (char** i = (char**)stage->nextLogEntry; i; i = (char**)i[1])
                         last = (Struct_1403ce9d0_last*)i;
@@ -1492,7 +1492,7 @@ bool TESQuest::Load(TESFile* mod) {
                 }
                 unsigned i;
                 {
-                    HeapFunctor f(((char*)arr));
+                    HeapFunctor f(arr);
                     i = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 8);
                 }
                 ((unsigned long long*)(*(char**)arr))[i] = v;
@@ -2330,7 +2330,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
                     Struct_1403d9200_e* e = &((Struct_1403d9200_e*)g_BGSRefAlias_KillSDM_ptr)[(hashCode & (g_BGSRefAlias_KillSDM_qword - 1))];
                     if (e->next) {
                         bool found = true;  // src: GUESS (medium) (bucket search hit)
-                        while ((char*)e->key != (char*)slotObj) {
+                        while (e->key != slotObj) {
                             e = (Struct_1403d9200_e*)e->next;
                             if ((char*)e == g_BGSLocAlias_dtor_92450_pScatterEntry) {
                                 found = false;
@@ -2540,7 +2540,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
         struct {
             void* vt;
             void* arr;
-        } f = {vtbl_1417e16e8, (char*)&holder->instanceData};  // src: GUESS (medium) (temporary array wrapper)
+        } f = {vtbl_1417e16e8, &holder->instanceData};  // src: GUESS (medium) (temporary array wrapper)
         unsigned idx = BSTArrayBase_AddUninitialized(&holder->instanceData.size, &f, self_->instanceData.capacity, 8);
         f.vt = vtbl_1417e1408;
         if (idx != 0xFFFFFFFFu)

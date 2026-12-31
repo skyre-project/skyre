@@ -23,8 +23,6 @@ struct Struct_140ce3510_p {
 };
 static_assert(sizeof(Struct_140ce3510_p) == 0x8, "Struct_140ce3510_p layout");
 }
-// Opaque_140ce3510_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ce3510_p;
 
 // sub_140ce3230  name: BSReadWriteLock::BSReadWriteLock  // src: FO4_PDB (order: between 140ce2780 and 140ce3250; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 11, here 11)
 // sub_140ce3230 -- zero-initialise two dwords.
@@ -45,7 +43,7 @@ void BSReadWriteLock::LockForRead() {
     SKD_FN(140ce3250);
     unsigned* lock /* src: GUESS (high) */ = (unsigned*)this;
     if (lock[0] == GetCurrentThreadId()) {
-        _InterlockedIncrement((volatile long*)&lock[1]);
+        _InterlockedIncrement(&lock[1]);
         return;
     }
     long expected = lock[1] & 0xfffffff;  // src: GUESS (medium)
@@ -77,11 +75,11 @@ void BSReadWriteLock::LockForWrite() {
     volatile unsigned long* lock /* src: GUESS (high) */ = (volatile unsigned long*)this;
     unsigned long tid = GetCurrentThreadId();  // src: GUESS (high)
     if (lock[0] == tid) {
-        _InterlockedIncrement((volatile long*)&lock[1]);
+        _InterlockedIncrement(&lock[1]);
         return;
     }
     unsigned spins = 0;  // src: GUESS (high)
-    while (_InterlockedCompareExchange((volatile long*)&lock[1], 0x80000001, 0) != 0) {
+    while (_InterlockedCompareExchange(&lock[1], 0x80000001, 0) != 0) {
         if (spins < 10000) {
             ++spins;
             Sleep(0);
@@ -100,12 +98,12 @@ unsigned long BSReadWriteLock::LockForReadAndWrite() {
     unsigned long lastValue = GetCurrentThreadId();  // src: GUESS (low)
     if ((unsigned long)lock->_writerThread == lastValue) {
         // Same owning thread already holds the lock: just bump the recursion count.
-        _InterlockedIncrement((volatile long*)&lock->_lock);
+        _InterlockedIncrement(&lock->_lock);
     } else {
         unsigned int spinCount = 0;  // src: GUESS (medium)
-        for (lastValue = _InterlockedCompareExchange((volatile long*)&lock->_lock, 1, 0);
+        for (lastValue = _InterlockedCompareExchange(&lock->_lock, 1, 0);
              lastValue;
-             lastValue = _InterlockedCompareExchange((volatile long*)&lock->_lock, 1, 0)) {
+             lastValue = _InterlockedCompareExchange(&lock->_lock, 1, 0)) {
             unsigned int sleepMs;  // src: GUESS (medium)
             if (spinCount >= 0x2710) {
                 // After 10000 spins, back off with a 1 ms sleep instead of a plain yield.
@@ -159,16 +157,16 @@ bool BSReadWriteLock::TryLockForRead() {
     long observed;  // src: GUESS (medium)
     // Recursive case: the calling thread already owns the lock, so just bump the count.
     if ((long)lockBase->_writerThread == (long)GetCurrentThreadId()) {
-        _InterlockedIncrement((volatile long*)&lockBase->_lock);
+        _InterlockedIncrement(&lockBase->_lock);
         return true;
     }
     expected = (long)lockBase->_lock & 0xFFFFFFF;  // src: GUESS (medium)
-    observed = _InterlockedCompareExchange((volatile long*)&lockBase->_lock, expected + 1, expected);
+    observed = _InterlockedCompareExchange(&lockBase->_lock, expected + 1, expected);
     while (observed >= 0) {
         if (observed == expected)
             break;
         expected = observed & 0xFFFFFFF;
-        observed = _InterlockedCompareExchange((volatile long*)&lockBase->_lock, expected + 1, expected);
+        observed = _InterlockedCompareExchange(&lockBase->_lock, expected + 1, expected);
     }
     return observed >= 0;
 }
@@ -183,10 +181,10 @@ bool BSReadWriteLock::TryLockForWrite() {
     unsigned long tid = GetCurrentThreadId();  // src: GUESS (high)
     if (lock->_writerThread == tid) {
         // Owner re-entry: only the recursion count changes.
-        _InterlockedIncrement((volatile long*)&lock->_lock);
+        _InterlockedIncrement(&lock->_lock);
         return true;
     }
-    bool ok = _InterlockedCompareExchange((volatile long*)&lock->_lock, 0x80000001, 0) == 0;  // src: GUESS (high)
+    bool ok = _InterlockedCompareExchange(&lock->_lock, 0x80000001, 0) == 0;  // src: GUESS (high)
     if (ok) {
         // Publish the owner only after winning the CAS, then fence.
         lock->_writerThread = tid;
@@ -206,6 +204,6 @@ bool BSReadWriteLock::IsWritingThread() {
 // MemoryManager/refcount: atomically decrement the dword at +4.
 void BSReadWriteLock::UnlockForRead() {
     SKD_FN(140ce3510);
-    Opaque_140ce3510_p* p = (Opaque_140ce3510_p*)this;
+    BSReadWriteLock* p = this;
     _InterlockedDecrement((volatile long*)((Struct_140ce3510_p*)p)->readerCount);
 }

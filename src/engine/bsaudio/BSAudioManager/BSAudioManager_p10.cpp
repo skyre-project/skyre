@@ -4,7 +4,7 @@
 #include "types/BSGameSound.h"
 #include "types/BSAudioManager.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/BSXAudio2Audio.h"
 #include <intrin.h>
 

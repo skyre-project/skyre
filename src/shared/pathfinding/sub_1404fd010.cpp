@@ -1,8 +1,8 @@
 // name: PathBuilderFlight::BuildFlightHoverPath  // src: LE_MAP (?BuildFlightHoverPath@PathBuilderFlight@@YA_NABV?$BSTSmartPointer@VPathingRequestFlyHover@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404fd010: flight path builder step: for each start point and landing offset, snap to the ground height, check the path (sub_140501a40) and append the path nodes; debug lines when the actor is selected (asm-checked block by block).
-#include "types/Struct_1411b6ab0.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_140502030.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -369,15 +369,15 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810
-extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);  // 1411d6040
-extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* self, Struct_1411b6ab0* a2);  // 141203710
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, Struct_1411b6ab0* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, BSPathingLocation* a2);  // 141203710
+extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 
@@ -586,7 +586,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 unsigned char unk83 = pathState->flags;
                 BSPathingLocation_assign((Rec*)&pathState->goalLocation, locationRecord);
                 pathState->flags = unk83;
-                BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)(&tmp161));
+                BSPathingLocation_dtor_b6ab0((BSPathingLocation*)(&tmp161));
             }
 
             if (processLevel <= 1) {
@@ -622,7 +622,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 {
                     Struct_140502030* outputPath = *pathSlot;
                     Rec tmp162;
-                    Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp162, &curObject->request->unk10);
+                    BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp162, &curObject->request->unk10);
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
@@ -634,7 +634,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     builderAllocator.vtbl = vtbl_1417e1408;
                     if (newIndex != 0xFFFFFFFFu) {
                         Rec tmp163;
-                        Struct_1411b6ab0* locationCopy = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp163, pathingLocation);
+                        BSPathingLocation* locationCopy = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp163, pathingLocation);
                         float col[4];
                         col[0] = originX;
                         col[1] = originY;
@@ -651,7 +651,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     void* locationPtr = BSPathingLocation_ctor_b6810((unsigned*)&tmp166, (unsigned*)(data + 0xCULL * i), (char**)startCell);
                     Struct_140502030* targetPath = *pathOut;
                     Rec tmp164;
-                    Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp164, locationPtr);
+                    BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp164, locationPtr);
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
@@ -663,7 +663,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     pointAllocator.vtbl = vtbl_1417e1408;
                     if (targetIndex != 0xFFFFFFFFu) {
                         Rec tmp165;
-                        Struct_1411b6ab0* pointLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp165, pathingLocation);
+                        BSPathingLocation* pointLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp165, pathingLocation);
                         float col[4];
                         col[0] = originX;
                         col[1] = originY;
@@ -672,13 +672,13 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         BSPathingLocation_dtor_b6ab0(pointLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
-                    BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)(&tmp166));
+                    BSPathingLocation_dtor_b6ab0((BSPathingLocation*)(&tmp166));
                 }
                 curObject = object;
                 {
                     Struct_140502030* finalPath = *pathOut;
                     Rec tmp167;
-                    Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp167, &curObject->request->unk58);
+                    BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp167, &curObject->request->unk58);
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
@@ -690,7 +690,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     trailAllocator.vtbl = vtbl_1417e1408;
                     if (finalIndex != 0xFFFFFFFFu) {
                         Rec tmp168;
-                        Struct_1411b6ab0* finalLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp168, pathingLocation);
+                        BSPathingLocation* finalLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp168, pathingLocation);
                         float col[4];
                         col[0] = originX;
                         col[1] = originY;
@@ -778,7 +778,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 {
                     Struct_1404fd010_v92* virtualPathOut = (Struct_1404fd010_v92*)*pathSlot;
                     Rec tmp169;
-                    Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp169, &curObject->request->unk10);
+                    BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp169, &curObject->request->unk10);
                     Struct_1404fd010_v94* unk08 = (Struct_1404fd010_v94*)&virtualPathOut->virtualNodes;
                     IAllocatorFunctor nodeAllocator;
                     nodeAllocator.vtbl = vtbl_1418defb8;
@@ -787,7 +787,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     nodeAllocator.vtbl = vtbl_1417e1408;
                     if (virtualIndex != 0xFFFFFFFFu) {
                         Rec tmp170;
-                        Struct_1411b6ab0* virtualLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp170, pathingLocation);
+                        BSPathingLocation* virtualLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp170, pathingLocation);
                         char* basePtr = (*(int*)unk08 < 0) ? ((char*)&unk08->buffer) : unk08->buffer;
                         BSVirtualPathingNode_ctor_03710(basePtr + 0x38ULL * virtualIndex, virtualLocation);
                         BSPathingLocation_dtor_b6ab0(virtualLocation);
@@ -797,7 +797,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 {
                     Struct_1404fd010_v101* virtualTarget = (Struct_1404fd010_v101*)*pathOut;
                     Rec tmp171;
-                    Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp171, &curObject->request->unk58);
+                    BSPathingLocation* pathingLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp171, &curObject->request->unk58);
                     Struct_1404fd010_v94* unk08 = (Struct_1404fd010_v94*)&virtualTarget->virtualNodes;
                     IAllocatorFunctor virtualAllocator;
                     virtualAllocator.vtbl = vtbl_1418defb8;
@@ -806,7 +806,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     virtualAllocator.vtbl = vtbl_1417e1408;
                     if (virtualTargetIndex != 0xFFFFFFFFu) {
                         Rec tmp172;
-                        Struct_1411b6ab0* virtualTargetLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp172, pathingLocation);
+                        BSPathingLocation* virtualTargetLocation = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp172, pathingLocation);
                         char* basePtr = (*(int*)unk08 < 0) ? ((char*)&unk08->buffer) : unk08->buffer;
                         BSVirtualPathingNode_ctor_03710(basePtr + 0x38ULL * virtualTargetIndex, virtualTargetLocation);
                         BSPathingLocation_dtor_b6ab0(virtualTargetLocation);

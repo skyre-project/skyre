@@ -27,7 +27,7 @@
 #include "polymorphic_object.h"
 #include "types/QueuedTerrainDowngradeLink.h"
 #include "types/Struct_14051e690.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_14051e180.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -1947,7 +1947,7 @@ extern "C" unsigned long long BSResource_EntryDB_ReleaseEntry_0c050(void* self, 
 extern "C" void MergeSortLinkedListByKey_ca080(void* unusedPrimary, void* listHeadSlot);  // 140fca080
 extern "C" void BSResource_ScopedGlobalRef_ctor(void* holder);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void* holder);
-extern "C" char BSResource_BPlusTree_Cursor_RefreshEntry(void* scratch, Struct_140ec9c20* path, long long* out);  // 140ec8700
+extern "C" char BSResource_BPlusTree_Cursor_RefreshEntry(void* scratch, BSResource__ID* path, long long* out);  // 140ec8700
 // 140ec8700
 namespace {
 struct Holder {
@@ -3095,7 +3095,7 @@ long long BSResource::LoadVisData(char* Source /* src: GUESS (high) */, long lon
     const char* pathEnd = BSResource_PrepareName(visPath, 0x104, Source, "vis\\");  // src: GUESS (medium)
     int pathEndLow = (int)(long long)pathEnd;  // src: GUESS (low)
     Struct_14051d820_globalObj* globalObj = (Struct_14051d820_globalObj*)g_pBSResource_EntryDB;  // src: GUESS (medium)
-    Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(strTemp, pathEnd);  // src: GUESS (low)
+    BSResource__ID* key = (BSResource__ID*)BSResource_ID_ctor(strTemp, pathEnd);  // src: GUESS (low)
     Struct_14051e690* entry = (Struct_14051e690*)BSResource_GetOrCreateEntry(&globalObj->entryMap, key);  // src: GUESS (medium)
     if (entry)
         return sub_14051ef40((char*)&globalObj->streamQueue, pathEndLow, entry, (long long*)outList, extra);
@@ -3873,7 +3873,7 @@ void BSResource::RegisterArchiveEntries(void* archive /* src: GUESS (low) */, cl
 // sub_140ecd6d0: register (a2, a3) in the global resource-location tree under the write
 // guard (sub_140ec7e70 acquire / sub_140ec7ee0 release around sub_140ec83d0). Always returns 0.
 // static
-unsigned BSResource::RegisterLocation_140ecd6d0(s64 unusedArg /* src: GUESS (high) */, Struct_140ec9c20* key /* src: GUESS (low) */, void* location__p) {
+unsigned BSResource::RegisterLocation_140ecd6d0(s64 unusedArg /* src: GUESS (high) */, BSResource__ID* key /* src: GUESS (low) */, void* location__p) {
     SKD_FN(140ecd6d0);
     Opaque_140ecd6d0_location* location /* src: GUESS (low) */ = (Opaque_140ecd6d0_location*)location__p;
     TreeGuard g;
@@ -4175,7 +4175,7 @@ unsigned long long BSResource::DrainDeferredQueue_140fca1f0(void* self__p, void*
 // sub_140ec8700 on `path`, store the resolved handle into *out and return the resolver's success
 // byte.
 // static
-unsigned char BSResource::FindResourceEntry(Struct_140ec9c20* path /* src: GUESS (medium) resource path passed to resolver */, s64* out /* src: GUESS (medium) receives resolved handle */) {
+unsigned char BSResource::FindResourceEntry(BSResource__ID* path /* src: GUESS (medium) resource path passed to resolver */, s64* out /* src: GUESS (medium) receives resolved handle */) {
     SKD_FN(140fd3d90);
     Holder holder;  // src: GUESS (medium) scoped lock-holder
     s64 resolvedHandle = 0;  // src: GUESS (medium) resolver output slot

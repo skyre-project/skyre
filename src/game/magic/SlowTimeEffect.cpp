@@ -9,7 +9,7 @@
 #include <windows.h>
 #include "types/MagicItem.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -164,7 +164,7 @@ SlowTimeEffect* SlowTimeEffect::DeletingDtor(unsigned int flags /* src: GUESS (m
 
 // sub_1405e2500  name: SlowTimeEffect::Instantiate  // src: FO4_PDB (?Instantiate@SlowTimeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 13.2)
 // static
-SlowTimeEffect* SlowTimeEffect::Instantiate_1405e2500(void* initA__p, void* initB__p, Struct_1405baa30* initC /* src: GUESS (low) */) {
+SlowTimeEffect* SlowTimeEffect::Instantiate_1405e2500(void* initA__p, void* initB__p, Effect* initC /* src: GUESS (low) */) {
     SKD_FN(1405e2500);
     Opaque_1405e2500_initA* initA /* src: GUESS (low) */ = (Opaque_1405e2500_initA*)initA__p;
     Opaque_1405e2500_initB* initB /* src: GUESS (low) */ = (Opaque_1405e2500_initB*)initB__p;

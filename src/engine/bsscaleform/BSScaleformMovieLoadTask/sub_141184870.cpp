@@ -10,7 +10,7 @@
 // (sub_140e50030/140e4fe00), installs the descriptors into the field's renderer at +0x10
 // (sub_140e45180 / sub_140e450a0), tears descriptor B down (sub_140dfeaf0) and releases A's
 // handles / pooled strings inline.
-#include "types/Struct_140dfd750.h"
+#include "types/GFxTextParagraphFormat.h"
 #include "types/BSScaleformMovieLoadTask.h"
 #include "types/GFxTextDocView.h"
 #include "types/Struct_140dff030.h"
@@ -105,7 +105,7 @@ struct DescB {  // 0x24 bytes
 };
 }
 
-extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Struct_141184870_style* style, Struct_140dff030* base, Struct_140dfd750* extra) {
+extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Struct_141184870_style* style, Struct_140dff030* base, GFxTextParagraphFormat* extra) {
     void* poolCtx = (self->heap);  // src: GUESS (high) (string-pool context at +0x20)
     DescA descA;  // src: GUESS (medium) (descriptor A, 0x48 bytes)
     descA.mode = 1;

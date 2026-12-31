@@ -1254,8 +1254,6 @@ extern "C" unsigned char DAT_1420ccd50;
 extern "C" float DAT_1420d8fb0;
 extern "C" void* DAT_1431e0138;
 extern "C" float DAT_1434364e4;
-// Opaque_14065d070_context: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14065d070_context;
 // Opaque_14065d070_param2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065d070_param2;
 struct TESForm;
@@ -2932,7 +2930,7 @@ int Main::ProcessEvent_14065cdf0(void* a2__p) {
 // sub_14065d070: init/update sequence over DAT_143203348 / DAT_1432303b8, tail-calls sub_1401a1da0.
 void Main::CleanUpWorld(void* param2__p) {
     SKD_FN(14065d070);
-    Opaque_14065d070_context* context /* src: GUESS (low) */ = (Opaque_14065d070_context*)this;
+    Main* context /* src: GUESS (low) */ = this;
     Opaque_14065d070_param2* param2 /* src: GUESS (low) */ = (Opaque_14065d070_param2*)param2__p;
     ((void (*)(void* a, void* b))ProcessListJobs_Clear)(context, param2);
     JobListManager_WaitForAllJobLists();

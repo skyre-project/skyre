@@ -5,14 +5,14 @@
 #include "types/GFxTextDocView__DocumentText.h"
 #include "types/Struct_140dc7270.h"
 #include "types/Struct_140d4fb80.h"
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASValue.h"
 #include "types/GFxTextDocView.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
-#include "types/Struct_140d0e090.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140cfea00.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -133,7 +133,7 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
 extern "C" char* GFxTextFormat_GetFontList(char* self);  // 140dfebb0
 extern "C" void GFxTextFormat_InitByDefaultValues(char* self);  // 140dff030
 extern "C" void GFxTextParagraphFormat_InitByDefaultValues(char* self);  // 140dff170
-extern "C" unsigned int* GFxTextFormat_Merge(long long self, unsigned int* param_2, Struct_140d403b0* addedFormat);  // 140dffb60
+extern "C" unsigned int* GFxTextFormat_Merge(long long self, unsigned int* param_2, GFxTextFormat* addedFormat);  // 140dffb60
 extern "C" Fmt* GFxTextParagraphFormat_Merge(Fmt* self, Fmt* out, Fmt* other);  // 140e00070
 extern "C" void GFxStyledText_SetDefaultParagraphFormat_450a0(char* self, void* x);  // 140e450a0
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(void* self, void* src);  // 140e45180
@@ -164,9 +164,9 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
         return;
     }
 
-    Struct_140d0e090* env = (Struct_140d0e090*)fnCall->Env;
+    GASEnvironment* env = fnCall->Env;
     Struct_140dc7270_thisPtr* thisPtr = (Struct_140dc7270_thisPtr*)fnCall->ThisPtr;
-    Struct_140dc7270_movieRoot* movieRoot = (Struct_140dc7270_movieRoot*)env->unkE8;
+    Struct_140dc7270_movieRoot* movieRoot = (Struct_140dc7270_movieRoot*)env->Target;
     if (!movieRoot)
         return;
 
@@ -176,7 +176,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
     GASObject* rawObj = (GASObject*)(*(void** (**)(char*, size_t, uint64_t))(*(uint64_t*)gstate + 0x50))(gstate, 0x68, 0);
     GASObject* obj = (GASObject*)(rawObj ? (char*)GASObject_ctor_10f50((void**)rawObj, (char*)fnCall->Env) : nullptr);
 
-    Struct_140d0e090* env2 = (Struct_140d0e090*)fnCall->Env;
+    GASEnvironment* env2 = fnCall->Env;
     char* firstInput = GASFnCall_Arg((char*)fnCall, 0);
     Struct_140dc7270_strHandle* strHandle = 0;
     GASValue_ToStringImpl(firstInput, (long long*)&strHandle, (long long)env2, -1, 0);
@@ -234,7 +234,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
     GFxTextParagraphFormat_InitByDefaultValues((char*)&pf);
 
     TextFormatObj tfTmp;
-    Struct_140d403b0* tfOther = (Struct_140d403b0*)(thisPtr ? (long long)&thisPtr->textFormat : 0x68LL);
+    GFxTextFormat* tfOther = (GFxTextFormat*)(thisPtr ? (long long)&thisPtr->textFormat : 0x68LL);
     unsigned int* tfMerged = GFxTextFormat_Merge((long long)&tf, (unsigned int*)&tfTmp, tfOther);
     GFxTextFormat_assign(&tf, tfMerged);
     GFxTextFormat_dtor((char*)&tfTmp);

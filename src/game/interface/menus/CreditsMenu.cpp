@@ -186,8 +186,6 @@ extern "C" char DAT_1418ef260[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct BSResourceNiBinaryStream;
-// Opaque_140929910_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140929910_ctx;
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_011e0(void* self, const void* path, bool a3, void* a4);  // 140f011e0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
@@ -384,7 +382,7 @@ CreditsMenu* CreditsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
     void* handle = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, sizeX, sizeY, 0.0f, 0);  // src: GUESS (low)
     UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, handle);
     this->__vftable_GFxFunctionHandler_ = GFxFunctionHandler_vftable;
-    GRefCountImplCore_dtor_f3100((void**)&this->__vftable_GFxFunctionHandler_);
+    GRefCountImplCore_dtor_f3100(&this->__vftable_GFxFunctionHandler_);
     this->IMenu::Destruct();
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
@@ -400,7 +398,7 @@ CreditsMenu* CreditsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 // sub_140929910: reads lines from a file stream and invokes "appendHtml" on the GFx object
 void CreditsMenu::SendCreditsText(void* target__p, void* path /* src: GUESS (medium) */) {
     SKD_FN(140929910);
-    Opaque_140929910_ctx* ctx /* src: GUESS (low) */ = (Opaque_140929910_ctx*)this;
+    CreditsMenu* ctx /* src: GUESS (low) */ = this;
     TargetObj* target /* src: GUESS (medium) */ = (TargetObj*)target__p;
     FileStream stream(path);  // src: GUESS (medium)
     if (stream.IsValid()) {

@@ -17,7 +17,7 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_14149e920.h"
+#include "types/BSScript__Stack.h"
 #include <string.h>
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/Struct_1409bfad0.h"
@@ -378,7 +378,7 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
 // sub_14149ab10  name: BSScript::FormatError  // src: LE_MAP (?FormatError@BSScript@@YAXPAVStack@1@PBDW4Severity@ErrorLogger@1@PADI@Z, matched by call graph: the one unmatched caller of a matched callee)
 // sub_14149ab10 -- format "<sev>: <msg>\nstack:" and append stack frames into caller buffer
 // static
-void BSScript::FormatError(Struct_14149e920* apStack /* name src: FO4_PDB */, const char* asText /* name src: FO4_PDB */, int aeSeverity /* name src: FO4_PDB */, char* apOut /* name src: FO4_PDB */, unsigned auiStringSize /* name src: FO4_PDB */) {
+void BSScript::FormatError(BSScript__Stack* apStack /* name src: FO4_PDB */, const char* asText /* name src: FO4_PDB */, int aeSeverity /* name src: FO4_PDB */, char* apOut /* name src: FO4_PDB */, unsigned auiStringSize /* name src: FO4_PDB */) {
     SKD_FN(14149ab10);
     if (BSScript_FormatError_9ab10_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_FormatError_9ab10_guard);

@@ -19,10 +19,8 @@ extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void sub_1417a58e0(void);
-// Opaque_140915fe0_itemCrafted: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140915fe0_itemCrafted;
 extern "C" void* ItemCrafted_GetEventSource(void* a);
-extern "C" void* EventSource_RegisterSink(BSTEventSource* a, Opaque_140915fe0_itemCrafted* b);
+extern "C" void* EventSource_RegisterSink(BSTEventSource* a, ItemCrafted* b);
 extern "C" __int64 ListenerSet_Remove_26df0(__int64 self, __int64 listener);
 
 // sub_140924920  name: ItemCrafted::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
@@ -58,7 +56,7 @@ long long* ItemCrafted::GetEventSource() {
 // sub_140915fe0: return sub_140924a40(sub_140924920(a1), a1)
 void* ItemCrafted::RegisterSink() {
     SKD_FN(140915fe0);
-    Opaque_140915fe0_itemCrafted* itemCrafted /* src: GUESS (medium) */ = (Opaque_140915fe0_itemCrafted*)this;
+    ItemCrafted* itemCrafted /* src: GUESS (medium) */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_GetEventSource(itemCrafted);  // src: GUESS (medium)
     return EventSource_RegisterSink(eventSource, itemCrafted);
 }

@@ -9,14 +9,14 @@
 #include "types/BSStream.h"
 #include "skd_ints.h"
 #include <stdint.h>
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl NiBezRotKey_ctor(void* p);  // 140f8fa70
 extern "C" void __cdecl EmptyFunction_8faa0(void* p);  // 140f8faa0
 extern "C" void NiRotKey_LoadBinary(char* elem, BSStream* ctx);  // 140f6f530
-extern "C" long long NiRotKey_SaveBinary(Struct_140f60230* a1, char* a2);  // 140f6f580
+extern "C" long long NiRotKey_SaveBinary(NiStream* a1, char* a2);  // 140f6f580
 namespace {
 // Struct_140f8f6e0_newSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f6e0_newSlot {
@@ -128,7 +128,7 @@ unsigned long long* NiBezRotKey::CreateFromStream(BSStream* ctx /* src: GUESS (l
 // sub_140f8f550  name: NiBezRotKey::SaveToStream  // src: LE_MAP (?SaveToStream@NiBezRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f8f550: if count != 0, call sub_140f6f580(obj, p) for each 0x24-byte record, return last result
 // static
-long long NiBezRotKey::SaveToStream(Struct_140f60230* obj /* src: GUESS (medium) */, char* records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
+long long NiBezRotKey::SaveToStream(NiStream* obj /* src: GUESS (medium) */, char* records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f8f550);
     long long lastResult;  // src: GUESS (high) - value returned by the last call
     if (count) {

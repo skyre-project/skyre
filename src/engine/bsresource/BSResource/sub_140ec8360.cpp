@@ -3,7 +3,7 @@
 // without it, forward to the plain insert (sub_140ec83d0) with the embedded key at +0x20; with it, unpack
 // packed size (+0xc & 0x3fffffff, bit 30 = compressed), raw size (+0x10 & 0x7fffffff, bit 31) and the name at +0x18
 // and call the full initialiser sub_140ec8080.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 
 namespace {
 // Struct_140ec8360_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140ec8360_owner) == 0xB8, "Struct_140ec8360_owner la
 }
 extern "C" void BSResource_Table_FindOrCreateRecord(void*, void*, void*);  // 140ec83d0
 extern "C" void sub_140ec8080(void* self, void* a2, void* a3, unsigned int a4, unsigned int a5, void* a6, unsigned char a7, char a8);
-extern "C" void sub_140ec8360(Struct_140ec8360_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Struct_140ec8360_record* record /* src: GUESS (medium) */) {
+extern "C" void sub_140ec8360(Struct_140ec8360_owner* owner /* src: GUESS (low) */, BSResource__ID* key /* src: GUESS (low) */, Struct_140ec8360_record* record /* src: GUESS (medium) */) {
     // flags word at +0xc; sign bit selects the stream-info path
     int flags = record->flags;  // src: GUESS (medium)
     if (flags < 0) {

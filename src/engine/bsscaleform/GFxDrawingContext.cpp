@@ -4,7 +4,7 @@
 #include "types/GFxDrawingContext.h"
 #include "types/Struct_140e323a0.h"
 #include "skd_ints.h"
-#include "types/Struct_140e06ae0.h"
+#include "types/GFxDrawingContext.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -101,7 +101,7 @@ void GFxDrawingContext::PackPath() {
 // sub_140e06f20: init-and-dispatch helper; builds a 0x58-byte arg block and forwards to sub_140e271e0 when a1->0x10 has a pending object.
 char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, void* a3__p, void* a4__p, int a5 /* src: GUESS (low) */, unsigned char displayFlags /* src: GUESS (low) */) {
     SKD_FN(140e06f20);
-    Struct_140e06ae0* self /* src: GUESS (high) */ = (Struct_140e06ae0*)this;
+    GFxDrawingContext* self /* src: GUESS (high) */ = this;
     __m128i* source /* src: GUESS (low) */ = (__m128i*)a3__p;
     __m128i* a4 /* src: GUESS (low) */ = (__m128i*)a4__p;
     // the matrix is at +0x18 and the last qword at +0x54 in retail's frame: packed, with byte-wise vectors
@@ -119,15 +119,15 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
 #pragma pack(pop)
     static_assert(sizeof(Blk) == 0x5C, "Blk layout");
     char initResult = GFxDrawingContext_AcquirePath(self, 0);  // src: GUESS (medium)
-    Struct_140e06f20_obj* obj = (Struct_140e06f20_obj*)self->unk10;  // src: GUESS (medium)
+    Struct_140e06f20_obj* obj = (Struct_140e06f20_obj*)self->Shapes;  // src: GUESS (medium)
     if (obj->unk90 || obj->unkA8) {
         // Lazily initialise the object's state block once.
         if (!(obj->flags & 0x10)) {
             __m128i zeroVec = _mm_setzero_si128();  // src: GUESS (high)
             (*(void (**)(char*, __m128i*))(obj->vtbl)->unk28)((char*)obj, &zeroVec);
-            *(__m128i*)((Struct_140e06f20_unk10*)self->unk10)->bounds = zeroVec;
-            ((Struct_140e06f20_unk10*)self->unk10)->flags |= 0x10;
-            obj = (Struct_140e06f20_obj*)self->unk10;
+            *(__m128i*)((Struct_140e06f20_unk10*)self->Shapes)->bounds = zeroVec;
+            ((Struct_140e06f20_unk10*)self->Shapes)->flags |= 0x10;
+            obj = (Struct_140e06f20_obj*)self->Shapes;
         }
         alignas(16) Blk blk;  // src: GUESS (medium)
         int a3Hi = *((int*)source + 5);  // src: GUESS (low)
@@ -144,7 +144,7 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
         blk.v21 = a4Hi;
         blk.v22 = a5;
         (*(void (**)(char*, void**))(obj->vtbl)->unk58)((char*)obj, blk.v16);
-        return GFxShapeBase_Display_271e0(self->unk10, blk.v16, displayFlags, 0);
+        return GFxShapeBase_Display_271e0(self->Shapes, blk.v16, displayFlags, 0);
     }
     return initResult;  // src: GUESS (low)
 }

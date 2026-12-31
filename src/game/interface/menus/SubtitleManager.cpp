@@ -3,7 +3,7 @@
 #include "mem_context.h"
 #include "types/SubtitleManager.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140378e80.h"
+#include "types/InterfaceStrings.h"
 #include "types/UIMessageQueue.h"
 #include "types/AIProcess.h"
 #include "types/IUIMessageData.h"
@@ -196,9 +196,9 @@ struct SpinLockGuard {
                 if (p[1] == 1) {
                     p[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&p[1], 0, 1);
+                    _InterlockedCompareExchange(&p[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&p[1]);
+                    _InterlockedDecrement(&p[1]);
                 }
             }
         }
@@ -212,7 +212,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rcObj = p + 0x20;  // src: GUESS (medium)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -276,7 +276,7 @@ struct RefGuard_1409847c0 {
     __forceinline ~RefGuard_1409847c0() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -303,7 +303,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
     Struct_140984080_lockOwner* lockOwner;  // src: GUESS (low)
     int stamp;  // src: GUESS (low)
     UIMessageQueue* uiQueue;  // src: GUESS (medium)
-    Struct_140378e80* msgSource;  // src: GUESS (low)
+    InterfaceStrings* msgSource;  // src: GUESS (low)
     HUDData* hudData;  // src: GUESS (medium)
     s64 result;
     void* lockGuard[2];  // src: GUESS (low)
@@ -321,7 +321,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
         CreateRefHandle(&ownerHandle, actor);
     else
         ownerHandle = BSUntypedPointerHandle_16_10_hNull;
-    BSAutoLock_BSSpinLock_ctor(lockGuard, (void*)&handleArray->lock[0]);
+    BSAutoLock_BSSpinLock_ctor(lockGuard, &handleArray->lock[0]);
     charActor = 0;
     cursor = nullptr;
     if (handleArray->count)
@@ -364,9 +364,9 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
             sub_14098e3a0();
         uiQueue = g_pUIMessageQueue;
         if (uiQueue) {
-            msgSource = (Struct_140378e80*)g_pInterfaceStrings;
+            msgSource = g_pInterfaceStrings;
             hudData = HUDData_CreateHUDData_8dab0(6, nullptr);
-            uiQueue->AddMessage(&msgSource->unkA0, 0, hudData);
+            uiQueue->AddMessage(&msgSource->hudMenu, 0, hudData);
         }
         if (actor->formType == FormType::kActorCharacter)
             charActor = actor;
@@ -418,9 +418,9 @@ unsigned int SubtitleManager::KillSubtitles() {
             if (owner->lockCount == 1) {
                 owner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
+                _InterlockedCompareExchange(&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->lockCount);
+                _InterlockedDecrement(&owner->lockCount);
             }
         }
     }
@@ -505,7 +505,7 @@ bool SubtitleManager::DisplayNextSubtitle() {
 
                 if (bShowSubtitleSpeakerName_Interface != 0) {
                     const char* speakerName = nullptr;  // src: GUESS (medium)
-                    TESForm* asChar = (TESForm*)((ref->formType == FormType::kActorCharacter) ? ((char*)ref) : nullptr);  // src: GUESS (low)
+                    TESForm* asChar = ((ref->formType == FormType::kActorCharacter) ? (ref) : nullptr);  // src: GUESS (low)
                     if (!asChar || ExtraDataList_GetTextData(((Struct_140984530_ref*)ref)->extraList) != nullptr) {
                         speakerName = (const char*)TESObjectREFR_GetDisplayFullName((long long)ref);
                     } else {

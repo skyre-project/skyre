@@ -244,7 +244,6 @@ struct StackArg {
     uint64_t f2;
 };
 }
-struct Opaque_14106df00_target;
 // Opaque_14106df00_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14106df00_ctx;
 extern "C" unsigned int sub_14107a150(void*, void*);
@@ -846,7 +845,7 @@ unsigned int bhkRagdollController::Init(NiNode* ownerNode /* src: GUESS (medium)
         Struct_141076280_entry* entry = (Struct_141076280_entry*)(g_bhkRagdollController_ptr + 0x18ULL * (hash & (g_bhkRagdollController_Init_int - 1)));
         if (entry->next != nullptr) {
             void* sentinel = g_bhkRagdollController_Init_ptr;
-            while ((const char*)entry->key != keyStr) {
+            while (entry->key != keyStr) {
                 entry = (Struct_141076280_entry*)entry->next;
                 if (entry == sentinel)
                     goto not_found;
@@ -889,14 +888,14 @@ not_found:
                 ((NiRefObject*)oldObj)->DeleteThis();
             }
         }
-        void* keyCopy = (void*)this->shareDataName.data;
+        void* keyCopy = this->shareDataName.data;
         Opaque_141076280_dummyOut* dummyOut;
         BSTStringHashMap_Insert(g_bhkRagdollController_data, &keyCopy, shareDataPtr, &dummyOut);
     }
 
     if (ownerNode->FindCollisionObject()) {
         NiCollisionObject* obj = (NiCollisionObject*)ownerNode->FindCollisionObject();
-        this->rootNode = (NiAVObject*)obj->sceneObject->parent;
+        this->rootNode = obj->sceneObject->parent;
 
         hkInplaceArray64 arrB;
         arrB.data = nullptr;
@@ -1153,14 +1152,14 @@ rtti_done:
 
         int32_t szA = arrA.size;
         char* stA = (char*)arrA.initialStorage;
-        if (stA == (char*)arrA.data)
+        if (stA == arrA.data)
             szA = 0;
         arrA.size = szA;
         int32_t capA = arrA.initialCapacity;
         hkMemoryRouter* lifoFreeA = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int32_t bA = (capA * 8 + 0x7F) & ~0x7F;
         int32_t rA = (bA + 0xF) & ~0xF;
-        if (bA > lifoFreeA->stack.slabSize || stA + rA != (char*)lifoFreeA->stack.cur || (char*)lifoFreeA->stack.firstNonLifoEnd == stA)
+        if (bA > lifoFreeA->stack.slabSize || stA + rA != lifoFreeA->stack.cur || lifoFreeA->stack.firstNonLifoEnd == stA)
             hkLifoAllocator_slowBlockFree((Lifo*)lifoFreeA, stA, rA);
         else
             lifoFreeA->stack.cur = stA;
@@ -1173,14 +1172,14 @@ rtti_done:
 
         int32_t szB = arrB.size;
         char* stB = (char*)arrB.initialStorage;
-        if (stB == (char*)arrB.data)
+        if (stB == arrB.data)
             szB = 0;
         arrB.size = szB;
         int32_t capB = arrB.initialCapacity;
         hkMemoryRouter* lifoFreeB = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int32_t bB = (capB * 8 + 0x7F) & ~0x7F;
         int32_t rB = (bB + 0xF) & ~0xF;
-        if (bB > lifoFreeB->stack.slabSize || stB + rB != (char*)lifoFreeB->stack.cur || (char*)lifoFreeB->stack.firstNonLifoEnd == stB)
+        if (bB > lifoFreeB->stack.slabSize || stB + rB != lifoFreeB->stack.cur || lifoFreeB->stack.firstNonLifoEnd == stB)
             hkLifoAllocator_slowBlockFree((Lifo*)lifoFreeB, stB, rB);
         else
             lifoFreeB->stack.cur = stB;
@@ -1280,9 +1279,9 @@ unsigned int bhkRagdollController::FindBones(BSFadeNode* self /* src: GUESS (med
 // sub_14106df00: pick ctx (a2 or a1+0x68), call sub_14107a150 with {a1+0x50, flag=1}, return flag
 long long bhkRagdollController::ApplyTetheredOffset(void* target__p) {
     SKD_FN(14106df00);
-    Opaque_14106df00_target* target /* src: GUESS (medium) */ = (Opaque_14106df00_target*)target__p;
+    NiAVObject* target /* src: GUESS (medium) */ = (NiAVObject*)target__p;
     if (!target)
-        target = (Opaque_14106df00_target*)this->rootNode;
+        target = this->rootNode;
     Local args;  // src: GUESS (low)
     args.v = (unsigned long long)this->ragdollInstance;
     args.f = 1;
@@ -1311,13 +1310,13 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
         return;
     }
 
-    info.f00 = reinterpret_cast<uint64_t>((char*)skel);
+    info.f00 = reinterpret_cast<uint64_t>(skel);
     __m128 xm = kVec4_0_0_1_0;
     info.f30 = xm;
     info.f40 = xm;
     info.f50 = fOriginalGroundHeightMS_FootIK;
 
-    ArrData* arr = reinterpret_cast<ArrData*>((char*)&this->footIkLegs);
+    ArrData* arr = reinterpret_cast<ArrData*>(&this->footIkLegs);
     int cap = arr->capAndFlags & 0x3FFFFFFF;
     if (cap < static_cast<int>(count)) {
         int newCap = cap * 2;
@@ -1444,7 +1443,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
 // Works out how a leg may bend from the ragdoll parts of its thigh, shin and foot. False if the leg is not built that way.
 bool bhkRagdollController::ExtractBipedSetupData(void* setup__p, const char* const* const* thighName) {
     SKD_FN(141071270);
-    Controller* self = (Controller*)this;
+    Controller* self = this;
     FootSetup* setup = (FootSetup*)setup__p;
     using namespace hksimd;
     clib::BSFixedString name;
@@ -1806,14 +1805,14 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
 
     hkMemoryRouter* tlsFree2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int releaseSize = (allocSize + 0xf) & ~0xf;
-    if (allocSize > tlsFree2->stack.slabSize || buf2 + (intptr_t)releaseSize != (char*)tlsFree2->stack.cur || (char*)tlsFree2->stack.firstNonLifoEnd == buf2) {
+    if (allocSize > tlsFree2->stack.slabSize || buf2 + (intptr_t)releaseSize != tlsFree2->stack.cur || tlsFree2->stack.firstNonLifoEnd == buf2) {
         ((void (*)(Lifo_14106d290* self, void* p, int n))hkLifoAllocator_slowBlockFree)((Lifo_14106d290*)tlsFree2, buf2, releaseSize);
     } else {
         tlsFree2->stack.cur = buf2;
     }
 
     hkMemoryRouter* tlsFree1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    if (allocSize > tlsFree1->stack.slabSize || buf1 + (intptr_t)releaseSize != (char*)tlsFree1->stack.cur || (char*)tlsFree1->stack.firstNonLifoEnd == buf1) {
+    if (allocSize > tlsFree1->stack.slabSize || buf1 + (intptr_t)releaseSize != tlsFree1->stack.cur || tlsFree1->stack.firstNonLifoEnd == buf1) {
         ((void (*)(Lifo_14106d290* self, void* p, int n))hkLifoAllocator_slowBlockFree)((Lifo_14106d290*)tlsFree1, buf1, releaseSize);
     } else {
         tlsFree1->stack.cur = buf1;

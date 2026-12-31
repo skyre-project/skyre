@@ -1,6 +1,7 @@
 // CombatTargetLocationSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetLocationSearch.h
 #include "types/TESObjectREFR.h"
+#include "types/BSPathingLocation.h"
 #include "types/Actor.h"
 #include "types/TESForm.h"
 #include <intrin.h>
@@ -299,8 +300,6 @@ struct Struct_140859230_cand_arr {
 };
 static_assert(sizeof(Struct_140859230_cand_arr) == 0x18, "Struct_140859230_cand_arr layout");
 }
-// Opaque_140859230_posPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140859230_posPtr;
 // Opaque_140859230_v33: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140859230_v33;
 namespace {
@@ -1012,7 +1011,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
         this->goalLocationArray.size = 0;
     this->state = 0;
 
-    Opaque_140859230_posPtr* posPtr = (Opaque_140859230_posPtr*)&((BSPathingRequest*)actor->request)->goal.location;  // src: GUESS (medium)
+    BSPathingLocation* posPtr = (BSPathingLocation*)&((BSPathingRequest*)actor->request)->goal.location;  // src: GUESS (medium)
     float* pos = (float*)posPtr;  // src: GUESS (medium)
     this->targetLocation.x = pos[0];
     this->targetLocation.y = pos[1];
@@ -1229,7 +1228,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             uint32_t flags = ((Struct_140859230_data_el*)navMesh->triangles.data)[hit.idx].flags;
                             if ((flags >> 9) & 1) {
                                 char* water_sys = (char*)&((Pathing*)Pathing_pInstance)->__vftable_BSPathingCellManager_;
-                                float water_h = ((BSPathingCellManager*)water_sys)->GetWaterHeight((void*)&rg.col);  // class: GUESS (confidence: medium) (read, not recorded)
+                                float water_h = ((BSPathingCellManager*)water_sys)->GetWaterHeight(&rg.col);  // class: GUESS (confidence: medium) (read, not recorded)
                                 float char_h = ((BSPathingRequest*)actor->request)->actorAttributes.height * half;
                                 float max_z = (fCombatTargetLocationSwimmingOffset - char_h) + this->targetLocation.z;
                                 navMesh = (BSNavmesh*)hit.obj;
@@ -1284,7 +1283,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             float angle_val = candEntry[0];
                             Struct_140859230_cand_arr* cand_arr = (Struct_140859230_cand_arr*)&this->goalLocationArray;
                             {
-                                AllocFunctorGuard afg2(((char*)cand_arr));
+                                AllocFunctorGuard afg2(cand_arr);
                                 unsigned int new_idx = BSTArrayBase_AddUninitialized((unsigned*)&cand_arr->count, &afg2.func, cand_arr->capacity, 0x20);
                                 if (new_idx != 0xFFFFFFFF) {
                                     Struct_140859230_elem* elem = &((Struct_140859230_elem*)(*(char**)cand_arr))[new_idx];

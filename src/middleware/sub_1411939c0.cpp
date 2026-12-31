@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocator: size-class free-list fast path, then refill/slow path (sub_1411939c0).
 #include "types/GHeapSegment.h"
-#include "types/Struct_141193720.h"
+#include "types/GHeapAllocEngine.h"
 #include <stdint.h>
 
 namespace {
@@ -35,43 +35,43 @@ __forceinline __int64 TakeBlk(char* a1, void** b, unsigned int idx) {
 
 extern "C" __int64 GHeapAllocBitSet2_Alloc_a6100(void* p, unsigned long long size, void* out);  // 1411a6100
 extern "C" void* GHeapAllocEngine_allocSegmentTiny(void* self, unsigned int idx);  // 141194f20
-extern "C" __int64 GHeapAllocEngine_calcDynaSize(Struct_141193720* self);  // 141195170
-extern "C" GHeapSegment* GHeapAllocEngine_allocSegmentBitSet_94a80(Struct_141193720* self, unsigned long long size, unsigned long long idx, __int64 p4, void* flag);  // 141194a80
+extern "C" __int64 GHeapAllocEngine_calcDynaSize(GHeapAllocEngine* self);  // 141195170
+extern "C" GHeapSegment* GHeapAllocEngine_allocSegmentBitSet_94a80(GHeapAllocEngine* self, unsigned long long size, unsigned long long idx, __int64 p4, void* flag);  // 141194a80
 extern "C" __int64 GHeapAllocEngine_allocSysDirect(void* self, unsigned long long size, unsigned long long);  // 141195030
 
-extern "C" __int64 sub_1411939c0(Struct_141193720* self, unsigned long long size /* src: GUESS (medium) */) {
-    Struct_141193720* heapAllocEngine = self;
+extern "C" __int64 sub_1411939c0(GHeapAllocEngine* self, unsigned long long size /* src: GUESS (medium) */) {
+    GHeapAllocEngine* heapAllocEngine = self;
     unsigned long long curSize = size;
     if (size < 0x20) curSize = 0x20;
-    unsigned long long dataSize = ~heapAllocEngine->minAlignMask & (heapAllocEngine->minAlignMask + curSize);
-    if (heapAllocEngine->unk6E8) {
-        unsigned long long unk18 = heapAllocEngine->minAlignShift;
+    unsigned long long dataSize = ~heapAllocEngine->MinAlignMask & (heapAllocEngine->MinAlignMask + curSize);
+    if (heapAllocEngine->AllowTinyBlocks) {
+        unsigned long long unk18 = heapAllocEngine->MinAlignShift;
         if (dataSize <= (8ULL << unk18)) {
             unsigned long long tinyIndex = (dataSize - 1) >> unk18;
             unsigned int i6 = tinyIndex;
             void** tinyBin = *(void***)((char*)heapAllocEngine + 0x10 * (i6 + 0x67));
             if (tinyBin != (void**)((char*)((Struct_1411939c0_a1*)heapAllocEngine)->tinyBins + 0x10 * i6) || (tinyBin = (void**)GHeapAllocEngine_allocSegmentTiny(heapAllocEngine, i6)) != 0)
                 return TakeBlk((char*)heapAllocEngine, tinyBin, i6);
-            unsigned long long binIndex = (dataSize - 1) >> heapAllocEngine->minAlignShift;
+            unsigned long long binIndex = (dataSize - 1) >> heapAllocEngine->MinAlignShift;
             unsigned int i8 = binIndex;
             void** smallBin = *(void***)((char*)heapAllocEngine + 0x10 * (i8 + 0x67));
             if (smallBin != (void**)((char*)((Struct_1411939c0_a1*)heapAllocEngine)->tinyBins + 0x10 * i8) || (smallBin = (void**)GHeapAllocEngine_allocSegmentTiny(heapAllocEngine, i8)) != 0)
                 return TakeBlk((char*)heapAllocEngine, smallBin, i8);
         }
     }
-    if (dataSize >= heapAllocEngine->unk708)
+    if (dataSize >= heapAllocEngine->Threshold)
         return GHeapAllocEngine_allocSysDirect(heapAllocEngine, dataSize, 0x1000);
     char limHandlerOK = 0;
     Struct_1411939c0_v14* allocSeg;
     __int64 result;
     for (;;) {
-        result = GHeapAllocBitSet2_Alloc_a6100(&heapAllocEngine->bitSetShift, dataSize, &allocSeg);
+        result = GHeapAllocBitSet2_Alloc_a6100(&heapAllocEngine->Allocator_MinAlignShift, dataSize, &allocSeg);
         if (result) break;
-        unsigned long long unk20 = heapAllocEngine->minAlignMask;
+        unsigned long long unk20 = heapAllocEngine->MinAlignMask;
         __int64 calcDynaSize = GHeapAllocEngine_calcDynaSize(heapAllocEngine);
         if (!GHeapAllocEngine_allocSegmentBitSet_94a80(heapAllocEngine, dataSize, unk20 + 1, calcDynaSize, &limHandlerOK)) {
             if (!limHandlerOK) return 0;
-            GHeapAllocEngine_allocSegmentBitSet_94a80(heapAllocEngine, dataSize, unk20 + 1, heapAllocEngine->granularity, &limHandlerOK);
+            GHeapAllocEngine_allocSegmentBitSet_94a80(heapAllocEngine, dataSize, unk20 + 1, heapAllocEngine->Granularity, &limHandlerOK);
         }
         if (!limHandlerOK) return 0;
     }

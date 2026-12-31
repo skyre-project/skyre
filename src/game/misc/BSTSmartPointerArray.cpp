@@ -35,8 +35,6 @@ struct Struct_140650300_element {
 };
 static_assert(sizeof(Struct_140650300_element) == 0x10, "Struct_140650300_element layout");
 }
-// Opaque_140650300_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140650300_self;
 
 // sub_140222980  name: BSTSmartPointerArray::~BSTSmartPointerArray  // src: GUESS (confidence: medium) (releases each refcounted element via xadd at +8, frees the array buffer, tail-calls a base dtor; des)
 // sub_140222980 -- array-of-refcounted destroy: data@0, count@+0x10; release each element (xadd -1 at +8; last -> vf[1]), free the array
@@ -59,7 +57,7 @@ void BSTSmartPointerArray::Destruct_140222980() {
                 remaining = remaining - 1;
             } while (remaining != 0);
         }
-        T_(BSTArrayHeapAllocator_Deallocate((char*)self));
+        T_(BSTArrayHeapAllocator_Deallocate(self));
         *count = 0;
     }
     T_(BSTArrayBase_dtor_e0ca0(count));
@@ -151,7 +149,7 @@ void BSTSmartPointerArray::Destruct_140557160() noexcept {
 // sub_140650300  name: BSTSmartPointerArray::~BSTSmartPointerArray  // src: GUESS (confidence: medium) (releases each element's refcount via InterlockedExchangeAdd, frees the buffer, zeroes count, then ru)
 void BSTSmartPointerArray::Destruct_140650300() {
     SKD_FN(140650300);
-    Opaque_140650300_self* self /* src: GUESS (high) */ = (Opaque_140650300_self*)this;
+    BSTSmartPointerArray* self /* src: GUESS (high) */ = this;
     try {
         clib::BSTArray<void>* base = (clib::BSTArray<void>*)self;  // byte view of self, used for the 0x10 count offset (src: GUESS (low))
         void** elements = (void**)base->data;  // src: GUESS (medium)

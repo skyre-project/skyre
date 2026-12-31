@@ -132,8 +132,6 @@ struct Opaque_1401ff3d0_slotArr;
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 struct ProcessLists;
-// Opaque_140200700_updateArg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140200700_updateArg;
 extern "C" ProcessLists* DAT_14219e570;
 struct BGSDecalNode;
 struct BSTempEffect;
@@ -169,10 +167,10 @@ struct Mid : MMAlloc_140200700 {
 struct Ref {
     char* p;
     Ref(char* x) : p(x) {
-        if (p) _InterlockedIncrement((volatile long*)&((NiRefObject*)p)->_refCount);
+        if (p) _InterlockedIncrement(&((NiRefObject*)p)->_refCount);
     }
     ~Ref() {
-        if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
             ((NiRefObject*)p)->DeleteThis();
     }
 };
@@ -222,9 +220,9 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
     BSShaderAccumulator* oldObj = obj->shaderAccumulator;  // src: GUESS (low)
     if (oldObj != newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->_refCount);
+            _InterlockedIncrement(&newObj->_refCount);
         obj->shaderAccumulator = newObj;
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
             ((NiRefObject*)oldObj)->DeleteThis();
     }
     NiCamera* camMem = (NiCamera*)MemoryManager::Instance().Allocate(0x188, 0, 0);  // src: GUESS (low)
@@ -233,9 +231,9 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
     NiCamera* oldCam = obj->camera;  // src: GUESS (low)
     if (oldCam != cameraRef) {
         if (cameraRef)
-            _InterlockedIncrement((volatile long*)&cameraRef->_refCount);
+            _InterlockedIncrement(&cameraRef->_refCount);
         obj->camera = cameraRef;
-        if (oldCam && _InterlockedExchangeAdd((volatile long*)&oldCam->_refCount, -1) == 1)
+        if (oldCam && _InterlockedExchangeAdd(&oldCam->_refCount, -1) == 1)
             ((NiRefObject*)oldCam)->DeleteThis();
     }
     return obj;
@@ -346,7 +344,7 @@ int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src:
     }
 L25:
     AutoMemContext tag(MC_RENDER_DECAL);  // src: GUESS (low)
-    BSTempEffectSimpleDecal* rec = (BSTempEffectSimpleDecal*)new Rec(((char*)activeHandler), fDecalLifetime_Display, (char*)data);  // src: GUESS (medium) [retyped rec -> BSTempEffectSimpleDecal: GUESS (confidence: medium), read off the code]
+    BSTempEffectSimpleDecal* rec = (BSTempEffectSimpleDecal*)new Rec(activeHandler, fDecalLifetime_Display, data);  // src: GUESS (medium) [retyped rec -> BSTempEffectSimpleDecal: GUESS (confidence: medium), read off the code]
     unsigned id = rec->effectID;  // src: GUESS (medium)
     // high-count entries with a flag set get a marker byte copied from self
     if (((BSTriShape*)data->avObject)->triangleCount > 0x3E8 && bDecalOcclusionQuery_Decals && data->allowOcclusionQuery && !TES_bLoadingMenuOpen) {
@@ -373,7 +371,7 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* parent /* src: GUESS (med
     else
         obj = 0;
     if (obj)
-        _InterlockedIncrement((volatile long*)&obj->_refCount);
+        _InterlockedIncrement(&obj->_refCount);
     void* functor[2];  // src: GUESS (low)
     functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor[1] = &self->decals;
@@ -383,10 +381,10 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* parent /* src: GUESS (med
     ((void**)slotArray)[index] = obj;
     // extra reference for the array slot
     if (obj)
-        _InterlockedIncrement((volatile long*)&obj->_refCount);
+        _InterlockedIncrement(&obj->_refCount);
     ((void**)slotArray)[index] = obj;
     // drop our reference; release the object if it was the last one
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+    if (obj && _InterlockedExchangeAdd(&obj->_refCount, -1) == 1)
         ((NiRefObject*)obj)->DeleteThis();
     return obj;  // src: GUESS (low)
 }
@@ -399,7 +397,7 @@ void BGSDecalManager::InitializeSkinnedDecal(DECAL_CREATION_DATA* data /* src: L
     float posOut[3];  // src: GUESS (low)
     BSTempEffectGeometryDecal* node;  // src: GUESS (medium) (object built from entry; holds the shared handle)
     {
-        Big* m = new Big(data->parentCell, fDecalLifetime_Display, (char*)data, (void*)ctx, posOut, boundsOut, data->width, (char*)&data->projection, data->bodyParts);  // src: GUESS (medium)
+        Big* m = new Big(data->parentCell, fDecalLifetime_Display, data, ctx, posOut, boundsOut, data->width, &data->projection, data->bodyParts);  // src: GUESS (medium)
         node = (BSTempEffectGeometryDecal*)m;
     }
     (void)boundsOut;
@@ -419,22 +417,22 @@ void BGSDecalManager::InitializeSkinnedDecal(DECAL_CREATION_DATA* data /* src: L
         NiNode* child = data->skinnedDecalNode;  // src: GUESS (medium)
         if (ownedRef) {
             NiNode* prevChild = node->decalNode;  // src: GUESS (medium)
-            if ((char*)prevChild != (char*)child) {
-                if (child) _InterlockedIncrement((volatile long*)&child->_refCount);
+            if (prevChild != child) {
+                if (child) _InterlockedIncrement(&child->_refCount);
                 node->decalNode = child;
-                if (prevChild && _InterlockedExchangeAdd((volatile long*)&prevChild->_refCount, -1) == 1)
+                if (prevChild && _InterlockedExchangeAdd(&prevChild->_refCount, -1) == 1)
                     ((NiRefObject*)prevChild)->DeleteThis();
             }
         } else {
             long long vt = *(long long*)child;  // src: GUESS (low)
-            Opaque_140200700_updateArg* updateArg = (Opaque_140200700_updateArg*)node->Get3D();  // src: GUESS (low)
+            NiAVObject* updateArg = node->Get3D();  // src: GUESS (low)
             ((void (*)(void*, void*, char))((const NiNode_vtbl*)vt)->AttachChild)(data->skinnedDecalNode, updateArg, 1);
             NiNode* newChild = data->skinnedDecalNode;  // src: GUESS (medium)
             char* prevChild = (char*)node->decalNode;  // src: GUESS (medium)
             if (prevChild != (char*)newChild) {
-                if (newChild) _InterlockedIncrement((volatile long*)&newChild->_refCount);
+                if (newChild) _InterlockedIncrement(&newChild->_refCount);
                 node->decalNode = newChild;
-                if (prevChild && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)prevChild)->_refCount, -1) == 1)
+                if (prevChild && _InterlockedExchangeAdd(&((NiRefObject*)prevChild)->_refCount, -1) == 1)
                     ((NiRefObject*)prevChild)->DeleteThis();
             }
             BGSDecalNode_AddDecal((BGSDecalNode*)parent, node);

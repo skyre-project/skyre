@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "polymorphic_object.h"
-#include "types/Struct_1403e1f60.h"
+#include "types/TESQuestStageItem.h"
 #include "types/_A0xa5eef477__StageItemFinishedCallback.h"
 #include "types/MemoryManager.h"
 #include "types/ScriptEventSourceHolder.h"
@@ -84,7 +84,7 @@ static_assert(sizeof(Struct_1403e1f60_holder2) == 0xAB0, "Struct_1403e1f60_holde
 struct PlayerCharacter;
 extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, char* p);  // 1404a6660
 extern "C" bool TESCondition_IsTrue_a6e70(char* self, void* p);  // 1404a6e70
-extern "C" void PlayerCharacter_AddQuestStageItem(void* a, Struct_1403e1f60* b);  // 14074a750
+extern "C" void PlayerCharacter_AddQuestStageItem(void* a, TESQuestStageItem* b);  // 14074a750
 extern "C" void TESQuest_SetCurrentJournalText(void* p, unsigned short w, unsigned char b);  // 1403d8bd0
 extern "C" void* BSTEventSource_SendEvent_e24e0(void* self, void* p);  // 1403e24e0
 extern "C" void BSTEventSource_Event_SendEvent_e2720(void* self, void* p);  // 1403e2720
@@ -146,7 +146,7 @@ const char* TESQuestStageItem::GetLogEntry(void** ownerForm /* src: GUESS (mediu
         return nullptr;
 
     // cache key: skip work if this stage item was already resolved
-    if (((char*)this) != pCurrentItemS) {
+    if ((this) != pCurrentItemS) {
         pCurrentItemS = this;
         BSString_Set_0d710(&LogEntryS, nullptr, 0);
         TESFile* file = TESForm_GetFile((char*)ownerForm, -1);  // src: GUESS (medium)
@@ -211,8 +211,8 @@ const char* TESQuestStageItem::GetLogEntry(void** ownerForm /* src: GUESS (mediu
 // sub_1403e1f60  name: TESQuestStageItem::Resolve  // src: LE_MAP (?Resolve@TESQuestStageItem@@QAEX_N@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (caller flag; when clear, runs the lookup first) */) {
     SKD_FN(1403e1f60);
-    Struct_1403e1f60* self = (Struct_1403e1f60*)this;
-    char** heldSlot = (char**)&self->quest;  // src: GUESS (medium) (slot at +0x18 holding the object)
+    TESQuestStageItem* self = this;
+    char** heldSlot = (char**)&self->owner;  // src: GUESS (medium) (slot at +0x18 holding the object)
     char keyBuf[80];  // src: GUESS (low) (scratch buffer for the lookup)
     Struct_1403e1f60_holder* holder;  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     long long eventResult = 0;  // src: GUESS (medium) (return value of the event sink)
@@ -222,18 +222,18 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
             goto L28;
     }
     {
-        unsigned char flags = self->unk14;  // src: GUESS (medium) (bit flags tested below)
+        unsigned char flags = self->data;  // src: GUESS (medium) (bit flags tested below)
         if (flags & 1) {
-            heldSlot = (char**)&self->quest;
+            heldSlot = (char**)&self->owner;
             TESQuest* held = (TESQuest*)(*heldSlot);  // src: GUESS (medium) (object released by bit 1)
             if (held) {
                 held->SetCompleted(true);
                 g_pPlayer->RemoveQuestTargets((TESQuest*)*heldSlot);
-                flags = self->unk14;
+                flags = self->data;
             }
         }
         if (flags & 2) {
-            heldSlot = (char**)&self->quest;
+            heldSlot = (char**)&self->owner;
             TESQuest* held2 = (TESQuest*)(*heldSlot);  // src: GUESS (medium) (object released by bit 2)
             if (held2) {
                 held2->SetRunning(true);
@@ -241,15 +241,15 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
             }
         }
     }
-    if (self->unk16) {
+    if (self->hasLogEntry) {
         PlayerCharacter_AddQuestStageItem(g_pPlayer, self);
-        heldSlot = (char**)&self->quest;
-        TESQuest_SetCurrentJournalText(*heldSlot, *(unsigned short*)self->stage, self->itemIndex);
+        heldSlot = (char**)&self->owner;
+        TESQuest_SetCurrentJournalText(*heldSlot, *(unsigned short*)self->owningStage, self->index);
     }
-    if (*heldSlot && self->stage) {
+    if (*heldSlot && self->owningStage) {
         int formId = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
-        short stage = *(short*)self->stage;  // src: GUESS (medium) (stage value from record at +0x20)
-        unsigned char item = self->itemIndex;  // src: GUESS (medium) (item byte from +0x15)
+        short stage = *(short*)self->owningStage;  // src: GUESS (medium) (stage value from record at +0x20)
+        unsigned char item = self->index;  // src: GUESS (medium) (item byte from +0x15)
         _A0xa5eef477__StageItemFinishedCallback* cb = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (ref counted callback object)
         if (cb) {
             cb->_refCount = 0;
@@ -285,8 +285,8 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         return eventResult;  // src: GUESS (low)
     }
 L28: {
-    unsigned char item2 = self->itemIndex;  // src: GUESS (medium) (item byte from +0x15)
-    short stage2 = *(short*)self->stage;  // src: GUESS (medium) (stage value from record at +0x20)
+    unsigned char item2 = self->index;  // src: GUESS (medium) (item byte from +0x15)
+    short stage2 = *(short*)self->owningStage;  // src: GUESS (medium) (stage value from record at +0x20)
     int formId2 = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
     Struct_1403e1f60_holder2* holder2 = (Struct_1403e1f60_holder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     Pack8 pk;
@@ -342,7 +342,7 @@ bool TESQuestStageItem::Load(TESFile* stream /* src: GUESS (medium) */) {
 // sub_1403e1bd0: resolve dynamic form at a1+8 (TESForm->TESQuest cast) and store fields at +0x18/+0x20.
 TESQuest* TESQuestStageItem::InitItem(TESForm* hostObj /* src: GUESS (low) */, char* stageHolder /* src: GUESS (low) */) {
     SKD_FN(1403e1bd0);
-    TESQuestStageItem* self /* src: GUESS (low) */ = (TESQuestStageItem*)this;
+    TESQuestStageItem* self /* src: GUESS (low) */ = this;
     if (self)
         TESCondition_InitItem(self, hostObj);
     unsigned int formId = (*(unsigned int*)&self->nextQuest);  // src: GUESS (medium)

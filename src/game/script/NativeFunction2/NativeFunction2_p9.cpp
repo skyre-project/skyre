@@ -1,6 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/TESEffectShader.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction2.h"
@@ -63,12 +64,11 @@ struct Variant;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
-struct Struct_14149c7d0;
 extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(Variant* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 namespace {
 struct VarTmp {
     unsigned long long d[2];
@@ -233,7 +233,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_TESObjectREFRFloat_ToBool(u
 long long NativeFunction2::Invoke(void* ctx /* src: GUESS (low) */, long long handle /* src: GUESS (medium) */, unsigned extra /* src: GUESS (low) */, unsigned long long* outVal /* src: GUESS (medium) */, char* args__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a10fe0);
-    unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)args);  // src: GUESS (medium)
+    unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)args->parent, (unsigned long long)args);  // src: GUESS (medium)
     char* strArg;  // src: GUESS (medium)
     if (args->size != 0) {
         Variant* r = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)args->parent, args, nullptr, idx);  // src: GUESS (low) [retyped r -> Variant: GUESS (confidence: low), read off the code]
@@ -276,7 +276,7 @@ long long NativeFunction2::Invoke(void* ctx /* src: GUESS (low) */, long long ha
 char NativeFunction2::MarshallAndDispatch_Actor_TESObjectREFRFloat_ToBool(void* target /* src: GUESS (low) */, void* context /* src: GUESS (low) */, unsigned argIndex /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a121f0);
-    unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned tag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned long long lookupValue = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 0, tag, context);  // src: GUESS (medium)
     float floatArg;  // src: GUESS (low)
     if ((int)frame->size <= 1u)
@@ -330,7 +330,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_BGSLocation_BGSKeywordFloat(unsig
 unsigned int NativeFunction2::MarshallAndDispatch_BGSLocation_BGSKeywordFloat(void* source /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (low) */, unsigned long long* stack__p /* src: GUESS (low) */) {
     BSScript__StackFrame* stack = (BSScript__StackFrame*)stack__p;
     SKD_FN(140a19150);
-    unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stack->parent, (unsigned long long)(stack));  // src: GUESS (low)
+    unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)stack->parent, (unsigned long long)(stack));  // src: GUESS (low)
     long long ctx = BSScript_TypeTraits_BGSKeyword_GetFromStackFrame(stack, 0, idx, target);  // src: GUESS (low)
     float floatArg = 0.0f;  // src: GUESS (low)
     if (stack->size > 1u) {
@@ -382,7 +382,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Global_StringFloat(unsigned int d
 char NativeFunction2::MarshallAndDispatch_StaticFunctionTag(void* arg2 /* src: GUESS (low) */, void* target /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* stackFrame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)stackFrame__p;
     SKD_FN(140a2cd00);
-    unsigned kind = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)stackFrame);  // src: GUESS (medium)
+    unsigned kind = BSScript_Stack_GetPageForFrame((BSScript__Stack*)stackFrame->parent, (unsigned long long)stackFrame);  // src: GUESS (medium)
     unsigned kindCopy = kind;  // src: GUESS (medium)
     void* valueObj;  // src: GUESS (medium)
     if (stackFrame->size) {
@@ -448,7 +448,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESEffectShader(unsigned int flag
 unsigned int NativeFunction2::MarshallAndDispatch_TESEffectShader(int* vm /* src: GUESS (medium) */, void* stackID_ptr /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a34600);
-    unsigned int offset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned int offset = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned long long arg0 = ((unsigned long long (*)(unsigned long long* self, unsigned int idx, unsigned int tag))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)frame, 0, offset);  // src: GUESS (medium)
 
     float arg1;  // src: GUESS (medium)
@@ -502,7 +502,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESImageSpaceModifier(unsigned in
 unsigned int NativeFunction2::MarshallAndDispatch_TESImageSpaceModifier(int* obj /* src: GUESS (medium) */, void* result /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a3aeb0);
-    unsigned int variantType = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned int variantType = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned int argCount = frame->size;  // src: GUESS (medium)
     long long imageSpaceModifier;  // src: GUESS (medium)
     if (argCount) {
@@ -573,7 +573,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_ActorFloat(unsigned
 // sub_140a59b80: resolves a Variant-typed arg via helpers, dispatches through a1->fn+0x50, then folds result into a5.
 unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringFloat(int* key /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned code /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, void** argRef /* src: GUESS (medium) */) {
     SKD_FN(140a59b80);
-    unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*argRef, (unsigned long long)(argRef));  // src: GUESS (low)
+    unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*argRef, (unsigned long long)(argRef));  // src: GUESS (low)
     void* resolved;  // src: GUESS (low)
     if (((Struct_140a59b80_argRef*)argRef)->argCount) {
         long long handle = BSScript_Stack_GetStackFrameVariable((char*)*argRef, argRef, nullptr, idx);  // src: GUESS (low)
@@ -624,7 +624,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringFloat(int*
 // sub_140a5a140: Papyrus native function binder thunk (1 object + 1 float param, void return)
 unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_ActorFloat(unsigned* handle /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned extra /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (low) */, char** frame /* src: GUESS (low) */) {
     SKD_FN(140a5a140);
-    unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
     long long actor = BSScript_TypeTraits_Actor_GetFromStackFrame((char*)frame, 0, idx);  // src: GUESS (medium)
     float arg1 = 0.0f;  // src: GUESS (medium)
 

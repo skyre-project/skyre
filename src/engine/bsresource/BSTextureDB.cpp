@@ -2,7 +2,7 @@
 // Layout: types/BSTextureDB.h
 #include "mem_context.h"
 #include "types/BSTextureDB.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/NiRefObject.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include <windows.h>
@@ -410,7 +410,7 @@ int BSTextureDB::Request(const char* name /* src: GUESS (high) */, int64_t* out 
         options.c = optC;
         options.d = 0;
         char keyBuf[24];  // src: GUESS (low)
-        Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, path);  // src: GUESS (low)
+        BSResource__ID* key = (BSResource__ID*)BSResource_ID_ctor(keyBuf, path);  // src: GUESS (low)
         long long cacheEntry = 0;  // src: GUESS (low)
         if (BSResource_ConcurrentCache_FindOrCreateEntry(&manager->database, key, &cacheEntry, reuseCache)) {
             status = BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry((BSResourceLoaderContext*)&manager->database, path, (void*)cacheEntry, out, loadFlags, &options);  // src: GUESS (low)
@@ -458,7 +458,7 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
 
             char* mgr = g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (medium) (texture manager)
             long long keyBuf1[2];  // src: GUESS (medium) (key scratch)
-            unsigned* key = (unsigned*)((Struct_140ec9c20 * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf1, path);  // src: GUESS (medium) (hash key)
+            unsigned* key = (unsigned*)((BSResource__ID * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf1, path);  // src: GUESS (medium) (hash key)
             void* slot = nullptr;  // src: GUESS (medium) (cache slot out-param)
             if (((bool (*)(char* self, unsigned* key, void** out, bool locked))BSResource_ConcurrentCache_FindOrCreateEntry)(mgr + 0xD0, key, &slot, locked)) {
                 result = ((unsigned (*)(char* a1, const char* a2, char* a3, long long* a4, int a5, char* a6))BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry)(mgr + 0xD0, path, (char*)slot, &guard.p, 1, (char*)&params1);
@@ -532,7 +532,7 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
 
         char* mgr = g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (medium) (texture manager)
         long long keyBuf2[3];  // src: GUESS (medium) (key scratch)
-        unsigned* key = (unsigned*)((Struct_140ec9c20 * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf2, path);  // src: GUESS (medium) (hash key)
+        unsigned* key = (unsigned*)((BSResource__ID * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf2, path);  // src: GUESS (medium) (hash key)
         result = 1;
         void* slot = nullptr;  // src: GUESS (medium) (cache slot out-param)
         if (((bool (*)(char* self, unsigned* key, void** out, bool locked))BSResource_ConcurrentCache_FindOrCreateEntry)(mgr + 0xD0, key, &slot, locked)) {
@@ -628,7 +628,7 @@ bool BSTextureDB::GetCached(char* base_dir /* src: GUESS (low) */, s64* out_hand
     char key_buf[16];  // src: GUESS (low) (key object passed by address)
     const char* texture_path = ((char* (*)(void* dst, unsigned long long size, const char* a, const void* b))BSResource_PrepareName)(path_buffer, 0x104u, base_dir, "textures\\");  // src: GUESS (low)
     Struct_140fd4010_cache* cache = (Struct_140fd4010_cache*)(g_BSTSingletonSDMBase_QInstancePtr_pinstanceS + 0x110);  // src: GUESS (low) (cache sub-object of global)
-    Struct_140ec9c20* key_ptr = (Struct_140ec9c20*)BSResource_ID_ctor(key_buf, texture_path);  // src: GUESS (medium)
+    BSResource__ID* key_ptr = (BSResource__ID*)BSResource_ID_ctor(key_buf, texture_path);  // src: GUESS (medium)
     unsigned spin_count = 0;  // src: GUESS (medium) (backoff counter for spin lock)
     long long handle = 0;  // src: GUESS (medium) (result handle, null if not found)
     long lock_state = cache->lock;  // src: GUESS (low) (spin lock word)
@@ -651,7 +651,7 @@ bool BSTextureDB::GetCached(char* base_dir /* src: GUESS (low) */, s64* out_hand
         Struct_140fd4010* node = (Struct_140fd4010*)*entry;  // src: GUESS (medium)
         if (node) {
             // match on key, skip sentinel, and require refcount/flag bits clear
-            if ((char*)node != BSResource_QTombstone_deadbeef && (int)node->unk08 == (int)key_ptr->directoryHash && (long long)node->unk00 == *(long long*)key_ptr && ((((node->refCount) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+            if ((char*)node != BSResource_QTombstone_deadbeef && (int)node->unk08 == (int)key_ptr->dir && (long long)node->unk00 == *(long long*)key_ptr && ((((node->refCount) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
                 _InterlockedIncrement((volatile long*)&node->refCount);
                 ++cache->hitCount;
                 handle = (long long)node;

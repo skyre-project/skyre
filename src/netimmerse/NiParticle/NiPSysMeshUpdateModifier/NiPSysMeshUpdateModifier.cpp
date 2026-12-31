@@ -172,7 +172,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" __declspec(thread) unsigned tls_memContext;
-struct Opaque_140fa1410_self;
 extern "C" void* vtbl_141a60ab0[];
 extern "C" void* vtbl_141a46530[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0

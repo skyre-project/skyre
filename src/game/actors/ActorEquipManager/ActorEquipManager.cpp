@@ -217,8 +217,6 @@ extern "C" char str_14191e218[];
 extern "C" __declspec(thread) unsigned long long tls_slotCurrentlyBeingReplaced;
 struct BGSEquipType;
 struct TESForm;
-// Opaque_1406dd5b0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406dd5b0_ctx;
 struct Actor;
 struct BGSEquipSlot;
 struct SpellItem;
@@ -765,7 +763,7 @@ bool ActorEquipManager::IsWeaponValidForAttack(Actor* actor /* src: GUESS (high)
     Struct_1406de5c0* unused /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
     bool result = false;  // src: GUESS (high)
     if ((((TESRace*)(*(char**)&actor->race))->data.flags >> 0x1e) & 1) {
-        if (((void*)expected) == ((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || ((void*)expected) == ((void* (*)())BGSEquipSlot_GetRightHandSlot)()) {
+        if ((expected) == ((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || (expected) == ((void* (*)())BGSEquipSlot_GetRightHandSlot)()) {
             if ((form->formType) == FormType::kWeapon) result = true;
         }
     }
@@ -779,7 +777,7 @@ bool ActorEquipManager::IsWeaponUsableByRace(Actor* actor /* src: GUESS (medium)
     bool result = false;  // src: GUESS (high)
     // Race flag bit 30 gates the check; expected must match one of the two globals.
     if ((*(unsigned*)((char*)((*(char**)&actor->race)) + 0x108) >> 0x1e) & 1) {
-        if (((void*)expected) == ((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || ((void*)expected) == ((void* (*)())BGSEquipSlot_GetRightHandSlot)()) {
+        if ((expected) == ((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || (expected) == ((void* (*)())BGSEquipSlot_GetRightHandSlot)()) {
             if ((form->formType) == FormType::kWeapon) result = true;
         }
     }
@@ -851,11 +849,11 @@ long long ActorEquipManager::FinishEquipItem(Actor* actor /* src: GUESS (medium)
 // sub_1406dd5b0  name: ActorEquipManager::IsSlotCurrentlyBeingReplaced  // src: LE_MAP (?IsSlotCurrentlyBeingReplaced@ActorEquipManager@@QBE_NPAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 bool ActorEquipManager::IsSlotCurrentlyBeingReplaced(TESBoundObject* refr /* src: GUESS (low) */) {
     SKD_FN(1406dd5b0);
-    Opaque_1406dd5b0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1406dd5b0_ctx*)this;
+    ActorEquipManager* ctx /* src: GUESS (low) */ = this;
     void** handle = (void**)((BGSEquipType * (*)(TESForm*)) BGSEquipType_GetFormAsEquipType)(refr);  // src: GUESS (medium)  // typed subobject of refr
     BGSEquipSlot* item;  // src: GUESS (low)
     if (handle)
-        item = (BGSEquipSlot*)((BGSEquipType*)handle)->GetEquipSlot();  // vtable slot 4 on handle; class: GUESS (confidence: medium) (read, not recorded)
+        item = ((BGSEquipType*)handle)->GetEquipSlot();  // vtable slot 4 on handle; class: GUESS (confidence: medium) (read, not recorded)
     else
         item = 0;  // src: GUESS (low)
     BGSEquipSlot* manager = (BGSEquipSlot*)tls_slotCurrentlyBeingReplaced;  // src: GUESS (medium)
@@ -868,7 +866,7 @@ bool ActorEquipManager::IsSlotCurrentlyBeingReplaced(TESBoundObject* refr /* src
 // the two singletons sub_14038fa30() / sub_14038fa40(), and p3's form-type byte (+0x1a) is 0x29.
 bool ActorEquipManager::IsWeaponValidForSlot(Actor* actor /* src: GUESS (medium) */, TESForm* form /* src: GUESS (medium) */, BGSEquipSlot* candidate /* src: GUESS (low) */) {
     SKD_FN(1406de4c0);
-    void* self = (void*)this;
+    void* self = this;
     (void)self;
     if (((((TESRace*)(*(char**)&actor->race))->data.flags >> 0x1e) & 1) != 0 &&
         (((long long)candidate) == BGSEquipSlot_GetLeftHandSlot() || ((long long)candidate) == BGSEquipSlot_GetRightHandSlot()))
@@ -896,7 +894,7 @@ void ActorEquipManager::ProcessEquipChange(Actor* actor /* src: GUESS (medium) *
     if (target) {
         unsigned int raceFlags = ((TESRace*)actor->race)->data.flags;  // src: GUESS (low)
         if (((unsigned char)(raceFlags >> 0x1e) & 1) &&
-            (target == (BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || target == (BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetRightHandSlot)()) &&
+            (target == ((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || target == ((void* (*)())BGSEquipSlot_GetRightHandSlot)()) &&
             item->formType == 0x29 && cache->equipSlot != nullptr) {
             target = (BGSEquipSlot*)cache->equipSlot;
         } else if (!((unsigned char)target->flags & 1) && target->parentSlots.size != 0 &&

@@ -31,7 +31,7 @@
 #include <new>
 #include "types/PathingRequest.h"
 #include "types/Struct_1406de5c0.h"
-#include "types/Struct_140488390.h"
+#include "types/BGSProcedureTravelExecState.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -93,20 +93,8 @@ struct Opaque_140488470_key;
 // Opaque_140488470_manager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140488470_manager;
 
-// Opaque_140488980_v39: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140488980_v39;
-
 // Opaque_140488980_v52: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140488980_v52;
-
-// Opaque_140488980_v69: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140488980_v69;
-
-// Opaque_140488980_v79: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140488980_v79;
-
-// Opaque_1404899c0_r8_val: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404899c0_r8_val;
 
 // Opaque_140489fe0_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140489fe0_mgr;
@@ -326,7 +314,7 @@ char* BGSProcedureTravelExecState::Destruct() {
     this->destination = 0;
     PathingRequest* refCounted = this->request;  // src: GUESS (medium)
     // release the refcount; free the object when it drops to zero
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+    if (refCounted && _InterlockedExchangeAdd(&refCounted->_refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     *(void**)this = IProcedureTreeExecState_vftable;
     return IProcedureTreeExecState_vftable;
@@ -375,10 +363,10 @@ void BGSProcedureTravelExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
     PathingRequest* request = this->request;  // src: GUESS (medium)
     BSPathingRequest* reqCopy = request;  // src: GUESS (medium)
     if (request)
-        _InterlockedIncrement((volatile long*)&request->_refCount);
+        _InterlockedIncrement(&request->_refCount);
     (*(void (**)(void*, char**))(*(char**)ser.d + 0x60))(ser.d, (char**)&reqCopy);
     BSPathingRequest* released = reqCopy;  // src: GUESS (low)
-    if (reqCopy && _InterlockedExchangeAdd((volatile long*)&reqCopy->_refCount, -1) == 1)
+    if (reqCopy && _InterlockedExchangeAdd(&reqCopy->_refCount, -1) == 1)
         ((PolymorphicObject*)released)->DeletingDtor(1);
 }
 
@@ -410,7 +398,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
             if (node->next) {
                 while (node->key != refKey) {
                     node = (Struct_140488760_node*)node->next;
-                    if ((char*)node == (char*)table->sentinel)
+                    if (node == table->sentinel)
                         goto LABEL_9;
                 }
                 BSTDerivedCreator* entry = (BSTDerivedCreator*)node->creator;  // src: GUESS (low) stored entry
@@ -590,7 +578,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                         uintptr_t vt = *(uintptr_t*)toleranceDest;
                         TESForm* reqWorldSpace = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)toleranceDest)->GetWorldSpace)(toleranceDest);
                         TESObjectCELL* reqCell = (TESObjectCELL*)(((unsigned long long (*)(void*))((const IAIWorldLocation_vtbl*)(vt))->GetParentCell)(toleranceDest));
-                        Opaque_140488980_v39* reqPosition = (Opaque_140488980_v39*)toleranceDest->GetLocationCoord();
+                        NiPoint3* reqPosition = toleranceDest->GetLocationCoord();
                         actor->BuildRequest(&requestHolder.p, reqPosition, reqCell, reqWorldSpace, timeScale, nullptr);
                     }
                 }
@@ -628,7 +616,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
 
                 Actor_DidPathingFail(actor);
                 isPathing = Actor_IsPathingComplete(actor);
-                pathValid = (isPathing || ((char*)actor) == TESObjectREFR_pPlayerRefr) && this->atDestination;
+                pathValid = (isPathing || (actor) == TESObjectREFR_pPlayerRefr) && this->atDestination;
             }
         }
     }
@@ -679,7 +667,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                                 uintptr_t vt = *(uintptr_t*)headingDest;
                                 TESForm* repathWorldSpace = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)headingDest)->GetWorldSpace)(headingDest);
                                 TESObjectCELL* repathCell = (TESObjectCELL*)(((unsigned long long (*)(void*))((const IAIWorldLocation_vtbl*)(vt))->GetParentCell)(headingDest));
-                                Opaque_140488980_v69* repathPosition = (Opaque_140488980_v69*)headingDest->GetLocationCoord();
+                                NiPoint3* repathPosition = headingDest->GetLocationCoord();
                                 actor->BuildRequest(&repathHolder.p, repathPosition, repathCell, repathWorldSpace, timeScale, nullptr);
                             }
 
@@ -715,7 +703,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                                 return;
 
                             IAIWorldLocation* lastSeenDest = this->destination;
-                            Opaque_140488980_v79* lastSeenPosition = (Opaque_140488980_v79*)lastSeenDest->GetLocationCoord();
+                            NiPoint3* lastSeenPosition = lastSeenDest->GetLocationCoord();
                             AIProcess_SetLastSeenLocation((char*)aiProcess, (char*)lastSeenPosition);
                             Actor_DidPathingFail(actor);
                             Actor_IsPathingComplete(actor);
@@ -806,7 +794,7 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
             Struct_14047eee0* vt = (Struct_14047eee0*)*(uintptr_t*)obj2;  // src: GUESS (low)
             TESForm* rsi_val = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)obj2)->GetWorldSpace)(obj2);  // src: GUESS (low)
             TESObjectCELL* rbx_val = (TESObjectCELL*)(((unsigned long long (*)(void*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)(obj2));
-            Opaque_1404899c0_r8_val* r8_val = (Opaque_1404899c0_r8_val*)obj2->GetLocationCoord();
+            NiPoint3* r8_val = obj2->GetLocationCoord();
 
             actor->BuildRequest(&refArg, r8_val, rbx_val, rsi_val, threshold, nullptr);
 
@@ -873,7 +861,7 @@ BGSProcedureTravelExecState* BGSProcedureTravelExecState::DeletingDtor(unsigned 
     this->destination = 0;
     PathingRequest* refCounted = this->request;  // src: GUESS (medium)
     // drop one reference; destroy when the count hits zero
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+    if (refCounted && _InterlockedExchangeAdd(&refCounted->_refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     *(void**)this = IProcedureTreeExecState_vftable;
     if (freeFlags & 1)
@@ -883,7 +871,7 @@ BGSProcedureTravelExecState* BGSProcedureTravelExecState::DeletingDtor(unsigned 
 
 // sub_140488390  name: BGSProcedureTravelExecState::BGSProcedureTravelExecState  // src: FO4_PDB (BGSProcedureTravelExecState::BGSProcedureTravelExecState, Diaphora partial match (Same low complexity and names, ratio 0.844), agrees with candidate rank 1)
 // sub_140488390: ctor for BGSProcedureTravelExecState (vtable 0x1418d0f20).
-Struct_140488390* BGSProcedureTravelExecState::Construct() {
+BGSProcedureTravelExecState* BGSProcedureTravelExecState::Construct() {
     SKD_FN(140488390);
     // word 0 is the vtable pointer; the header has no vtable struct, so it is written raw
     ((void**)this)[0] = BGSProcedureTravelExecState_vftable;
@@ -891,5 +879,5 @@ Struct_140488390* BGSProcedureTravelExecState::Construct() {
     *(void**)&(*(int64_t*)&this->packLocData) = 0;
     *(void**)&(*(int64_t*)&this->request) = 0;
     (*(uint32_t*)&this->newPackage) = 1;
-    return (Struct_140488390*)this;
+    return this;
 }

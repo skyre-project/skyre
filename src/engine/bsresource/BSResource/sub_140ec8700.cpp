@@ -4,7 +4,7 @@
 // return it via *out.
 #include "types/Struct_140ec8d00.h"
 #include "types/BPlusTreeCursorState.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "global_names.h"  // global names
 
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140ec8700_level) == 0x400, "Struct_140ec8700_level l
 extern "C" char* DAT_14331b4c0;
 extern "C" unsigned char BSResource_BPlusTree_FindWithCursor(void* cont, BPlusTreeCursorState* self, void* key);  // 140ecb020
 
-extern "C" bool sub_140ec8700(BPlusTreeCursorState* self /* src: GUESS (high) */, Struct_140ec9c20* key /* src: GUESS (medium) */, Struct_140ec8700_out* out /* src: GUESS (high) */) {
+extern "C" bool sub_140ec8700(BPlusTreeCursorState* self /* src: GUESS (high) */, BSResource__ID* key /* src: GUESS (medium) */, Struct_140ec8700_out* out /* src: GUESS (high) */) {
     if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec8700_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->tree, self, key)) {
         unsigned levelCount = ((Struct_140ec8700_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth;  // src: GUESS (medium)
         if ((unsigned int)self->entryIndex == levelCount) {

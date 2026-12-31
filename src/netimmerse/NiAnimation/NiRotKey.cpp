@@ -3,7 +3,7 @@
 #include "types/NiRotKey.h"
 #include "types/NiStream.h"
 #include "types/BSStream.h"
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -25,8 +25,6 @@ struct Struct_NiTransformData_rotKeys {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];  // 04
 };
-}
-namespace {
 }
 extern "C" void NiAnimationKey_LoadBinary(void* self, NiStream* a2);
 extern "C" long long NiQuaternion_LoadBinary(void* self, NiStream* stream);
@@ -102,7 +100,7 @@ long long NiRotKey::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
 // sub_140f6f580  name: NiRotKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f6f580: calls sub_140f60230(a1,a2), then tail-calls sub_140ef9580(a2+4,a1).
 // static
-void NiRotKey::SaveBinary(Struct_140f60230* ctx /* src: GUESS (low) */, long long base /* src: GUESS (low) */) {
+void NiRotKey::SaveBinary(NiStream* ctx /* src: GUESS (low) */, long long base /* src: GUESS (low) */) {
     SKD_FN(140f6f580);
     NiAnimationKey_SaveBinary(ctx, (void*)base);
     NiQuaternion_SaveBinary((float*)(base + 4), (NiStream*)ctx);  // float at +4 of base is passed on

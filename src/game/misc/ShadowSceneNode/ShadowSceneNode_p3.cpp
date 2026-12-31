@@ -129,12 +129,6 @@ namespace {
 struct Struct_1415120a0_rtti;
 }
 
-// Opaque_14150e500_childNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14150e500_childNode;
-
-// Opaque_141511ff0_geom: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141511ff0_geom;
-
 namespace {
 // Struct_14150d240_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150d240_obj {
@@ -200,9 +194,9 @@ struct Guard {
                 if (*((int*)v + 1) == 1) {
                     ((clib::BSSpinLock*)v)->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)v)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)v)->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)v)->lockCount);
+                    _InterlockedDecrement(&((clib::BSSpinLock*)v)->lockCount);
                 }
             }
         }
@@ -230,9 +224,9 @@ struct SpinLockGuard {
                 if (p[1] == 1) {
                     p[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&p[1], 0, 1);
+                    _InterlockedCompareExchange(&p[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&p[1]);
+                    _InterlockedDecrement(&p[1]);
                 }
             }
         }
@@ -446,8 +440,8 @@ void ShadowSceneNode::AddObject(NiAVObject* obj /* src: GUESS (medium) */) {
     SKD_FN(14150cf20);
     if (obj != nullptr) {
         // flags byte at +0xF4; bit 0 marks the object as excluded
-        if ((*((unsigned char*)&obj->flags) & 1) == 0) {
-            LockGuard g((char*)&this->objectListLock);  // src: GUESS (low)
+        if ((*(&obj->flags) & 1) == 0) {
+            LockGuard g(&this->objectListLock);  // src: GUESS (low)
             {
                 AutoMemContext tag(MC_RENDER_ACCUMULATOR);  // src: GUESS (low)
                 BSTArray_NiPointer_NiAVObject_Add(&this->objectList1, obj);
@@ -604,7 +598,7 @@ long long ShadowSceneNode::UpdateLightHavokCaster(BSLight* collector /* src: GUE
         do {
             NiAVObject* /* src: FO4_PDB */ child = (NiAVObject*)((char**)this->children.data)[(size_t)childIdx];  // src: GUESS (medium)
             if (child) {
-                Opaque_14150e500_childNode* childNode = (Opaque_14150e500_childNode*)child->AsNode();  // src: GUESS (low)
+                NiNode* childNode = child->AsNode();  // src: GUESS (low)
                 if (childNode)
                     BSLight_AddObject(collector, (long long*)childNode, 0, 0);
             }
@@ -973,10 +967,10 @@ void ShadowSceneNode::UnlinkChildLights_11ff0(NiNode* node /* src: GUESS (medium
             BSGeometry* child = (BSGeometry*)(((void**)*(void**)&node->children.data)[childIndex]);  // src: GUESS (high)
             if (child != 0) {
                 // vtbl slot 7 (AsGeometry): a non-null result means the child is geometry
-                Opaque_141511ff0_geom* geom = (Opaque_141511ff0_geom*)child->AsGeometry();  // src: GUESS (medium)
+                BSGeometry* geom = child->AsGeometry();  // src: GUESS (medium)
                 if (geom == 0) {
                     // vtbl slot 3 (AsNode): recurse into child node
-                    NiNode* childNode = (NiNode*)(child->AsNode());  // src: GUESS (medium)
+                    NiNode* childNode = (child->AsNode());  // src: GUESS (medium)
                     if (childNode != 0) ShadowSceneNode_UnlinkChildLights(this, childNode);
                 } else {
                     BSShaderProperty* cb = child->shaderProperty;  // src: GUESS (low)

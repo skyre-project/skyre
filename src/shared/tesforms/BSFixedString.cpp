@@ -17,8 +17,6 @@ struct Struct_14019a7d0_fixedStr {
 };
 static_assert(sizeof(Struct_14019a7d0_fixedStr) == 0x8, "Struct_14019a7d0_fixedStr layout");
 }
-// Opaque_1401f3330_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401f3330_out;
 extern "C" extern __declspec(thread) int _Init_thread_epoch;
 extern "C" void __cdecl _Init_thread_header(int* guard);
 extern "C" void __cdecl _Init_thread_footer(int* guard);
@@ -128,7 +126,7 @@ void* BSFixedString::Construct_14019a7d0() {
 // under the thread-safe-static guard DAT_14219e548, registers atexit dtor, then copy-constructs into *out (sub_140eb1040).
 void* BSFixedString::Construct_1401f3330() {
     SKD_FN(1401f3330);
-    Opaque_1401f3330_out* out /* src: GUESS (medium) */ = (Opaque_1401f3330_out*)this;
+    BSFixedString* out /* src: GUESS (medium) */ = this;
     if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
         _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
@@ -158,12 +156,12 @@ char** BSFixedString::Construct_14034c4c0(const char* str /* src: GUESS (high) *
         if ((*(int*)&PathFollowerStatePlayIdle_LoadGame_guard) > _Init_thread_epoch) {
             crt_Init_thread_header(&(*(int*)&PathFollowerStatePlayIdle_LoadGame_guard));
             if ((*(int*)&PathFollowerStatePlayIdle_LoadGame_guard) == -1) {
-                ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(((char*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString), ((char*)str_Empty_19));
+                ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)((PathFollowerStatePlayIdle_LoadGame_static_BSFixedString), str_Empty_19);
                 crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
                 crt_Init_thread_footer(&(*(int*)&PathFollowerStatePlayIdle_LoadGame_guard));
             }
         }
-        BSFixedString_assign_b11e0(out, ((char*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString));
+        BSFixedString_assign_b11e0(out, PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
     }
     return out;
 }

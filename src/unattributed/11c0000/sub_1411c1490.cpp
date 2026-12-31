@@ -2,7 +2,7 @@
 // sub_1411c1490: append-copy all 0x48-byte elements of src's array (+8, count +0x18) onto this->arr (+0x90, heap
 // BSTArray: data +0, cap +8, size +0x10), growing first; returns the new last index (size - 1).
 #include "types/Struct_140502030.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_1411c1490_elem_el.h"

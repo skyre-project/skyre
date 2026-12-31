@@ -3,7 +3,7 @@
 #include "types/WorldCameraMode.h"
 #include "types/NiBillboardNode.h"
 #include "types/MapCameraStates__Transition.h"
-#include "types/Struct_14099c180.h"
+#include "types/TESWaterReflections.h"
 #include "types/Sky.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -192,9 +192,9 @@ __int64 WorldCameraMode::DoCameraMoveTransition(MapCameraStates__Transition* ctx
         if (*(unsigned char*)g_Clouds_CollectTexturePaths_flag && *(long long*)g_Clouds_CollectTexturePaths_ptr) {
             sky->ForceWeather((TESWeather*)*(long long*)g_Clouds_CollectTexturePaths_ptr, true);
         }
-        Struct_14099c180* obj = (Struct_14099c180*)TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);  // src: GUESS (low)
+        TESWaterReflections* obj = TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);  // src: GUESS (low)
         if (obj)
-            obj->unk10 |= 0x1000;
+            obj->flags |= 0x1000;
         *(unsigned long long*)WorldCameraMode_pPreviousLightingTemplate = (unsigned long long)sky->extLightingOverride;
         sky->extLightingOverride = nullptr;
         sky->Update(0.0f);

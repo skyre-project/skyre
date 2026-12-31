@@ -1,6 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/Character.h"
 #include "types/BGSRefAlias.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -27,13 +28,12 @@ struct Variant;
 extern "C" __int64 BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* variant);  // 1409fdef0
 extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
-struct Struct_14149c7d0;
 namespace {
 struct Variant_1409fe750;
 }
 extern "C" void BSScript_Variable_Cleanup(Variant_1409fe750* variant) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -109,7 +109,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_ActiveEffect_ActorTESObjectREFR(u
 unsigned int NativeFunction2::MarshallAndDispatch_1409fe750(int* callTarget /* src: GUESS (low) */, __int64 resultSlot /* src: GUESS (low) */, unsigned int argIdx /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* stackFrame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)stackFrame__p;
     SKD_FN(1409fe750);
-    unsigned int varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)stackFrame);  // src: GUESS (medium)
+    unsigned int varIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)stackFrame->parent, (unsigned long long)stackFrame);  // src: GUESS (medium)
     unsigned int tag = varIdx;  // src: GUESS (medium)
     __int64 callResult;  // src: GUESS (low)
 
@@ -199,7 +199,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_TESIdleFormTESObjectREFR_To
 unsigned int NativeFunction2::MarshallAndDispatch_Actor_SpellItemTESObjectREFR(int* keyPtr /* src: GUESS (low) */, void* arg /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* handle = (BSScript__StackFrame*)handle__p;
     SKD_FN(140a10ee0);
-    unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)handle->parent, (unsigned long long)(handle));  // src: GUESS (medium)
+    unsigned int tag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)handle->parent, (unsigned long long)(handle));  // src: GUESS (medium)
     Opaque_140a10ee0_ptrA* ptrA = (Opaque_140a10ee0_ptrA*)BSScript_NF_util_GetArgument_SpellItem(handle, 0, tag, arg);  // src: GUESS (low)
     unsigned long long valB = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)handle, 1, tag);  // src: GUESS (low)
     void (*callback)(void*, unsigned int, void*, void*, unsigned long long) =  // src: GUESS (medium)
@@ -250,7 +250,7 @@ struct Guard_140a120e0 {
 char NativeFunction2::MarshallAndDispatch_Actor_TESIdleFormTESObjectREFR_ToBool(int* handle /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned arg /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* lookup__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* lookup = (BSScript__StackFrame*)lookup__p;
     SKD_FN(140a120e0);
-    unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)lookup->parent, (unsigned long long)(lookup));  // src: GUESS (medium)
+    unsigned tag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)lookup->parent, (unsigned long long)(lookup));  // src: GUESS (medium)
     unsigned long long addr0 = ((unsigned long long (*)(void*, unsigned, unsigned, long long))BSScript_TypeTraits_TESIdleForm_GetFromStackFrame)(lookup, 0, tag, ctx);  // src: GUESS (medium)
     unsigned long long addr1 = ((unsigned long long (*)(void*, unsigned, unsigned, long long))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)(lookup, 1u, tag, ctx);  // src: GUESS (medium)
     // vfunc stored at this+0x50 of the object (past the last header member, so no named field)
@@ -286,7 +286,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_ActorTESObjectREF
     SKD_FN(140a15a00);
     typedef void (*fn_t)(void*, unsigned int, void*, unsigned long long, unsigned long long);
     unsigned char ok;  // src: GUESS (low)
-    unsigned int varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned int varIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned long long result;  // src: GUESS (low)
     unsigned long long resolved;  // src: GUESS (low)
     if (frame->size > 0) {
@@ -361,7 +361,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESForm_ActorTESObjectREFR(unsign
 unsigned int NativeFunction2::SendScriptEvent(int* argList /* src: GUESS (low) */, unsigned long long target /* src: GUESS (low) */, unsigned slot /* src: GUESS (low) */, unsigned long long outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a399d0);
-    unsigned handleId = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned handleId = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned long long resultValue = 0;  // src: GUESS (medium)
     if (frame->size) {
         int* varPtr = (int*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 0, handleId);  // src: GUESS (medium)

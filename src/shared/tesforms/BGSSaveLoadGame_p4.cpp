@@ -1,6 +1,7 @@
 // BGSSaveLoadGame: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadGame.h
 #include "types/BGSSaveLoadGame.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESNPC.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSSaveDataSystemUtilityFile.h"
@@ -106,8 +107,6 @@ struct LoadFormBuffer : LoadFormBase {
 
 }
 struct TESDataHandler;
-// Opaque_140616ce0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140616ce0_owner;
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void BGSSaveLoadChangesMap_AddChangeFlags(char* self, int key, unsigned flags);  // 140613570
@@ -136,8 +135,8 @@ void BGSSaveLoadGame::LoadGameFormData(BSSaveDataSystemUtilityFile* stream /* sr
 
     stream->seek_6((unsigned int)(hdr.height * width * channels), kInt32_1);
 
-    unsigned char savedByte = *(unsigned char*)(uint16_t*)&this->currentMinorVersion;  // src: GUESS (medium) saved flag, restored at end
-    NiBinaryStream_Read(stream, (long long)(uint16_t*)&this->currentMinorVersion, 1);
+    unsigned char savedByte = *(unsigned char*)&this->currentMinorVersion;  // src: GUESS (medium) saved flag, restored at end
+    NiBinaryStream_Read(stream, (long long)&this->currentMinorVersion, 1);
 
     uint64_t buf[6];  // src: GUESS (low) read buffer
     buf[0] = 0;
@@ -205,7 +204,7 @@ char BGSSaveLoadGame::AddChange(int* form /* src: GUESS (low) */, unsigned flags
     if (!formId)
         return 0;
     if ((formFlags & 0x20) && TESDataHandler_IsFormIDCreated((char*)g_pTESDataHandler, (char*)(uintptr_t)formId)) {
-        Opaque_140616ce0_owner* owner = (Opaque_140616ce0_owner*)((TESForm*)form)->AsReference2();  // src: GUESS (low)
+        TESObjectREFR* owner = ((TESForm*)form)->AsReference2();  // src: GUESS (low)
         if (!owner || !TESObjectREFR_GetRefPersists((char*)owner))
             return 0;
     }

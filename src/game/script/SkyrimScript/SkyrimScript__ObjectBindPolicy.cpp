@@ -1,6 +1,7 @@
 // SkyrimScript__ObjectBindPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__ObjectBindPolicy.h
 #include "mem_context.h"
+#include "types/SkyrimScript__FragmentSystem.h"
 #include "mem_context.h"
 #include "types/TESForm.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
@@ -157,12 +158,6 @@ struct Struct_1409be250_ent {
 static_assert(sizeof(Struct_1409be250_ent) == 0x10, "Struct_1409be250_ent layout");
 }
 
-// Opaque_1409b3140_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b3140_self;
-
-// Opaque_1409b3640_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b3640_self;
-
 namespace {
 // Struct_1409bcba0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bcba0_list {
@@ -210,9 +205,9 @@ struct Guard {
                 if (((volatile clib::BSSpinLock*)lk)->lockCount == 1) {
                     ((volatile clib::BSSpinLock*)lk)->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)lk)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)lk)->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)lk)->lockCount);
+                    _InterlockedDecrement(&((clib::BSSpinLock*)lk)->lockCount);
                 }
             }
         }
@@ -249,9 +244,9 @@ struct LockGuard {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -744,7 +739,7 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
                                 break;
                             }
                             node = node->next;
-                        } while ((char*)node != (char*)this->boundHandles.sentinel);
+                        } while (node != this->boundHandles.sentinel);
                     }
                 }
                 if (!found) {
@@ -1160,7 +1155,7 @@ void SkyrimScript__ObjectBindPolicy::RebuildAttachedTable(uint64_t keyArg /* src
 // the VM object at (char*)DAT_1421a36e0 + 0x488 (sub_1409b2b40). Returns the saved allocation tag.
 unsigned long long SkyrimScript__ObjectBindPolicy::LoadRegistrationRecords(unsigned int recordType /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */) {
     SKD_FN(1409bdee0);
-    (void)((void*)this);
+    (void)(this);
     unsigned prevTag = tls_memContext;  // src: GUESS (high) saved and returned
     tls_memContext = MC_VM_BINDING;
     SkyrimVM* vmObj = GameVM_pInstance;  // src: GUESS (medium) VM object base
@@ -1220,9 +1215,9 @@ unsigned long long SkyrimScript__ObjectBindPolicy::LoadRegistrationRecords(unsig
 // to the VM object at (char*)DAT_1421a36e0 + 0x488 (sub_1409b3140), removing the matching entry from a ref-counted array.
 void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchArg /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */, char* entryList /* src: GUESS (medium) */) {
     SKD_FN(1409be250);
-    (void)((void*)this);
+    (void)(this);
     AutoMemContext contextScope(MC_VM_BINDING);
-    Opaque_1409b3140_self* vmObj = (Opaque_1409b3140_self*)&GameVM_pInstance->fragmentSystem;  // VM object used for dispatch (src: GUESS (low))
+    SkyrimScript__FragmentSystem* vmObj = (SkyrimScript__FragmentSystem*)&GameVM_pInstance->fragmentSystem;  // VM object used for dispatch (src: GUESS (low))
 
     char recordFlags = 0;  // src: GUESS (medium)
     char flagByte;  // src: GUESS (medium)
@@ -1265,7 +1260,7 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
         do {
             Struct_1409be250_ent* ent = (Struct_1409be250_ent*)((char**)(((Struct_1409be250_entryList*)entryList)->entries))[idx];
             if (!ent) break;
-            if ((char*)ent->scriptName == name0) break;
+            if (ent->scriptName == name0) break;
             ++idx;
         } while (idx < count);
     }
@@ -1286,7 +1281,7 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
             }
         } else {
             BSScript_BoundScript_DecRef(*(int**)(off + ((Struct_1409be250_entryList*)entryList)->entries));
-            BSTArrayBase_MoveItems((char*)&((Struct_1409be250_entryList*)entryList)->count, ((Struct_1409be250_entryList*)entryList)->entries, idx, idx + 1, ((Struct_1409be250_entryList*)entryList)->count - idx - 1, 8);
+            BSTArrayBase_MoveItems(&((Struct_1409be250_entryList*)entryList)->count, ((Struct_1409be250_entryList*)entryList)->entries, idx, idx + 1, ((Struct_1409be250_entryList*)entryList)->count - idx - 1, 8);
             --((Struct_1409be250_entryList*)entryList)->count;
         }
     }
@@ -1305,10 +1300,10 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
 // name, name} records from a script stream and register them with the VM object at (char*)DAT_1421a36e0 + 0x488.
 unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int sourceId /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(1409be660);
-    (void)((void*)this);
+    (void)(this);
     unsigned oldTag = tls_memContext;  // src: GUESS (medium) tag to restore on exit
     tls_memContext = MC_VM_BINDING;
-    Opaque_1409b3640_self* vm = (Opaque_1409b3640_self*)&GameVM_pInstance->fragmentSystem;  // src: GUESS (medium) VM object
+    SkyrimScript__FragmentSystem* vm = (SkyrimScript__FragmentSystem*)&GameVM_pInstance->fragmentSystem;  // src: GUESS (medium) VM object
 
     char flags = 0;  // src: GUESS (high) bit 0: first record, bit 1: second record
     char flagByte;  // src: GUESS (low) raw flags byte
@@ -1392,7 +1387,7 @@ unsigned long long SkyrimScript__ObjectBindPolicy::sub_1409be660(unsigned int so
 // sub_1409beb10: reads flag byte and string pairs from stream into manager at (char*)DAT_1421a36e0 + 0x488
 void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (high) */) {
     SKD_FN(1409beb10);
-    (void)((void*)this);
+    (void)(this);
     AutoMemContext outerTag(MC_VM_BINDING);  // src: GUESS (medium) RAII tag save/restore
 
     char* mgr = (char*)&GameVM_pInstance->fragmentSystem;  // src: GUESS (medium) manager at global + 0x488
@@ -1443,7 +1438,7 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beb10(unsigned int slot /* src: GUE
 // sub_1409beea0: stream reader registering entries into global table +0x488
 void SkyrimScript__ObjectBindPolicy::sub_1409beea0(int registerArg /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(1409beea0);
-    (void)((void*)this);
+    (void)(this);
     AutoMemContext outerTag(MC_VM_BINDING);
     SkyrimVM* table = GameVM_pInstance;  // src: GUESS (medium)
 
@@ -1622,9 +1617,9 @@ unsigned long SkyrimScript__ObjectBindPolicy::StartSaveLoad() {
             if (entry->lockCount == 1) {
                 entry->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&entry->lockCount, 0, 1);
+                return _InterlockedCompareExchange(&entry->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&entry->lockCount);
+                _InterlockedDecrement(&entry->lockCount);
             }
         }
     }
@@ -1681,9 +1676,9 @@ unsigned int SkyrimScript__ObjectBindPolicy::ProcessAllBindings() {
                 if (lockRec[1] == 1) {
                     lockRec[0] = 0;
                     _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)(lockRec + 1), 0, 1);
+                    return _InterlockedCompareExchange((lockRec + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lockRec + 1));
+                    _InterlockedDecrement((lockRec + 1));
                 }
             }
         }
@@ -1697,7 +1692,7 @@ unsigned int SkyrimScript__ObjectBindPolicy::ProcessAllBindings() {
 // sub_1409be180: read a (optionally byte-swapped) count word via a4's vtable, then loop v8 times calling sub_14148ada0/sub_14148a0c0.
 __int64 SkyrimScript__ObjectBindPolicy::ReadAliases(unsigned short flags /* src: GUESS (low) */, SkyrimScript__DataFileHandleReaderWriter* buffer /* src: GUESS (low) */, BSMemStorage* reader /* src: GUESS (medium) */) {
     SKD_FN(1409be180);
-    BSScript__ObjectBindPolicy* owner /* src: GUESS (low) */ = (BSScript__ObjectBindPolicy*)this;
+    BSScript__ObjectBindPolicy* owner /* src: GUESS (low) */ = this;
     unsigned short word;  // src: GUESS (medium)
     size_t count = 0;  // src: GUESS (medium)
     __int64 key;  // src: GUESS (low)

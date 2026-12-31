@@ -279,8 +279,6 @@ static_assert(sizeof(Struct_140618000_entry) == 0x10, "Struct_140618000_entry la
 }
 extern "C" bool BSTHashSet_Contains_13220(void*, unsigned int);  // 140613220
 struct NiBinaryStream;
-// Opaque_140619670_unusedA1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140619670_unusedA1;
 extern "C" BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* a);  // 140639900
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
@@ -862,7 +860,7 @@ unsigned int BGSSaveLoadGame::GetCurrentMinorVersion() {
 // sub_140619670: builds a 48-byte object via 900, feeds two arrays (0xD80/0xD70, 0xD98/0xD88) through f00/b90, finalises with 990 then 920.
 void BGSSaveLoadGame::SavePluginList(NiBinaryStream* record /* src: GUESS (medium) */, unsigned char count8 /* src: GUESS (low) */, unsigned short count16 /* src: GUESS (low) */) {
     SKD_FN(140619670);
-    Opaque_140619670_unusedA1* unusedA1 /* src: GUESS (high) */ = (Opaque_140619670_unusedA1*)this;
+    BGSSaveLoadGame* unusedA1 /* src: GUESS (high) */ = this;
     Buf buf;  // src: GUESS (medium)
     TESDataHandler* globals = (*(TESDataHandler**)&g_pTESDataHandler);  // src: GUESS (medium)
     count8 = globals->compiledFileCollection.files.size;

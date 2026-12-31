@@ -15,8 +15,8 @@
 #include "types/NiRefObject.h"
 #include "types/BSPathingSpace.h"
 #include "types/BSPathingCell.h"
-#include "types/Struct_1411b6ab0.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_140502030.h"
 #include "types/Actor.h"
 struct Actor;
@@ -318,12 +318,12 @@ extern "C" void PathBuilderFlight_GetFlightPositions(char** builder, ScrapArray_
 extern "C" void PathBuilderFlight_PadSolution(void** a1, char** a2, float a3);
 extern "C" void PathBuilderFlight_CalculateTangents(char** a1);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);
-extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* self, void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* self, void* src);
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);
 extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);
+extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);
 struct NiPoint3;
 namespace {
 // Struct_140502030_heightObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -675,7 +675,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
                 unsigned* pathLoc2 = BSPathingLocation_ctor_b6810(ptLocStore, (unsigned*)(pointBase + 0xC * (size_t)i), (char**)slot);  // src: GUESS (low)
                 Struct_140502030* ctxCur = *ctx;  // src: GUESS (low)
                 char recCopy[48];  // src: GUESS (low)
-                Struct_1411b6600* recCopyRef = BSPathingLocation_ctor_b6600(recCopy, pathLoc2);  // src: GUESS (low)
+                BSPathingLocation* recCopyRef = BSPathingLocation_ctor_b6600(recCopy, pathLoc2);  // src: GUESS (low)
 
                 float dfltX = NiPoint3_ZERO;  // src: GUESS (low)
                 float dfltY = g_HighProcessData_ctor_float;  // src: GUESS (low)
@@ -690,7 +690,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
 
                 if (newIndex != 0xFFFFFFFF) {
                     char recCopy2[48];  // src: GUESS (low)
-                    Struct_1411b6600* recCopy2Ref = BSPathingLocation_ctor_b6600(recCopy2, recCopyRef);  // src: GUESS (low)
+                    BSPathingLocation* recCopy2Ref = BSPathingLocation_ctor_b6600(recCopy2, recCopyRef);  // src: GUESS (low)
                     float dir[3];  // src: GUESS (low)
                     dir[0] = dfltX;
                     dir[1] = dfltY;

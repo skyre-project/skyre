@@ -20,9 +20,9 @@
 #include "types/CombatFormulas.h"
 #include "types/ExtraDataList.h"
 #include "types/Struct_140228290.h"
-#include "types/Struct_140926150.h"
+#include "types/ItemChange.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_140228b40.h"
+#include "types/ItemChange.h"
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
@@ -377,11 +377,11 @@ void ItemChange::InitLoadGame(Struct_140178f70* obj /* src: GUESS (low) */) {
 // prepend a new node to the head. Allocation via a pooled allocator guarded by DAT_14369ac98.
 void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) */, bool mergeExisting /* src: GUESS (medium) */) {
     SKD_FN(140228290);
-    Struct_140926150* owner /* src: GUESS (low) */ = (Struct_140926150*)this;
+    ItemChange* owner /* src: GUESS (low) */ = this;
     if (newNode == nullptr) {
         return;
     }
-    Struct_140228290* head = owner->extraLists;  // src: GUESS (medium)
+    Struct_140228290* head = (Struct_140228290*)owner->extraLists;  // src: GUESS (medium)
     bool notMerged = true;  // src: GUESS (medium)
     void** created = nullptr;  // src: GUESS (medium)
     Struct_140228290* node = nullptr;  // src: GUESS (medium)
@@ -410,7 +410,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
                 short sizeB = ExtraDataList_GetCount_648f0(newNode);  // src: GUESS (low)
                 ExtraDataList_SetCount(match, (unsigned int)(unsigned short)(sizeA + sizeB));
                 if (match->_extraData.data == nullptr) {
-                    node = owner->extraLists;
+                    node = (Struct_140228290*)owner->extraLists;
                     headNext = (Struct_140228290*)node->next;
                     cur = node;
                     prev = (void**)node;
@@ -422,7 +422,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
                     while (cur = (Struct_140228290*)nextCur, curData != nullptr) {
                     LAB_140228408:
                         if (cur->item == match) {
-                            if ((void**)cur == (void**)node) {
+                            if (cur == node) {
                                 if (headNext == nullptr) {
                                     node->item = nullptr;
                                     break;
@@ -457,7 +457,7 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
             return;
         }
     }
-    head = owner->extraLists;
+    head = (Struct_140228290*)owner->extraLists;
     if (head->item != nullptr) {
         node = (Struct_140228290*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (node != nullptr) {
@@ -475,9 +475,9 @@ void ItemChange::AddExtraDataHead(ExtraDataList* newNode /* src: GUESS (medium) 
 // sub_140228b40: reads a1[1]->[0] and calls sub_140164980 on it (tail-returning if true), else returns byte at +0x108 of a1[0] when its +0x1a byte is 0x34, else 0.
 unsigned int ItemChange::GetSoulLevel() {
     SKD_FN(140228b40);
-    Struct_140228b40* pair /* src: GUESS (low) */ = (Struct_140228b40*)this;
+    ItemChange* pair /* src: GUESS (low) */ = this;
     unsigned int result = 0;  // src: GUESS (medium) default return when no branch matches
-    Struct_140228b40_inner* inner = (Struct_140228b40_inner*)pair->unk08;  // src: GUESS (medium) second slot of the pair
+    Struct_140228b40_inner* inner = (Struct_140228b40_inner*)pair->extraLists;  // src: GUESS (medium) second slot of the pair
     if (inner) {
         BaseExtraList* target = (BaseExtraList*)(inner->extraList);  // src: GUESS (medium) object passed to sub_140164980
         if (target) {
@@ -487,7 +487,7 @@ unsigned int ItemChange::GetSoulLevel() {
     }
     Struct_140228b40_obj* obj = (Struct_140228b40_obj*)pair->unk00;  // src: GUESS (medium) first slot of the pair
     if (obj) {
-        if (*((char*)((Struct_140228b40_obj_2*)obj)->formType) == 0x34)
+        if (*(((Struct_140228b40_obj_2*)obj)->formType) == 0x34)
             return obj->soulLevel;
     }
     return result;
@@ -507,7 +507,7 @@ bool ItemChange::HasUniqueID() {
             break;
         bool ok;
         {
-            LockGuard guard((unsigned*)&((Struct_140229260_item*)item)->lock);
+            LockGuard guard(&((Struct_140229260_item*)item)->lock);
             ok = BaseExtraList_HasExtra(item, 0x9Fu);
         }
         res = ok != false;

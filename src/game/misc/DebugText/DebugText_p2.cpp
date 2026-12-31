@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_141179e80.h"
+#include "types/DebugTextData.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <new>
@@ -179,7 +179,7 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void DebugText_SetColor(void* self, __int64 a2);  // 141179a10
-extern "C" Struct_141179e80* DebugTextData_ctor(char* self);
+extern "C" DebugTextData* DebugTextData_ctor(char* self);
 extern "C" DebugText* CreateTextField_815b0(char* self, char* field, char* style, char* base);  // 1411815b0
 extern "C" char* sub_141181d10(char* a);
 namespace {
@@ -803,7 +803,7 @@ void DebugText::DeleteAllDebugText() {
             volatile signed __int32* refCtrl = (volatile int*)entry->refCtrl;  // src: GUESS (medium)
             if (refCtrl && _InterlockedExchangeAdd((long volatile*)(refCtrl + 2), -1) == 1)
                 ((NiRefObject*)refCtrl)->DeleteThis();
-            ((void (*)(...))operator_delete_sized)((char*)entry, 0x48u);
+            ((void (*)(...))operator_delete_sized)(entry, 0x48u);
         }
         ((void (*)(...))operator_delete_sized)(*(void**)((char*)this->printData + 8 * (size_t)index), 0x20u);  // src: GUESS (low)
     }
@@ -875,7 +875,7 @@ float DebugText::GetDebugTextFontHeight() throw(...) {
 // sub_141178fa0: under a TLS tag, find-or-insert keyed record in locked array, update string; returns id.
 unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to store */, unsigned id /* src: GUESS (high) record key */) {
     SKD_FN(141178fa0);
-    DebugText* self = (DebugText*)this;
+    DebugText* self = this;
     AutoMemContext tagScope(MC_DEBUG_SYSTEM);  // src: GUESS (medium) re-entrancy tag, restored on exit
     Struct_141178fa0_lockRec* lockGuard;  // src: GUESS (medium) BSAutoLock storage
     bool found = false;  // src: GUESS (high) set when an existing record matched
@@ -892,10 +892,10 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
         if (found) break;
     }
     if (!found) {
-        Struct_141179e80* rawMem = (Struct_141179e80*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) raw allocation
-        Struct_141179e80* newStr = 0;  // src: GUESS (medium) new string holder
-        if (rawMem) newStr = (Struct_141179e80*)((void* (*)(void* p))DebugTextData_ctor)(rawMem);
-        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&newStr->str18, src, 0);
+        DebugTextData* rawMem = (DebugTextData*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) raw allocation
+        DebugTextData* newStr = 0;  // src: GUESS (medium) new string holder
+        if (rawMem) newStr = (DebugTextData*)((void* (*)(void* p))DebugTextData_ctor)(rawMem);
+        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&newStr->text, src, 0);
         unsigned* newEntry = (unsigned*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) keyed record
         newEntry[3] = id;
         *(void**)newEntry = newStr;
@@ -913,9 +913,9 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
             if (lockRec->lockCount == 1) {
                 lockRec->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
+                _InterlockedCompareExchange(&lockRec->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRec->lockCount);
+                _InterlockedDecrement(&lockRec->lockCount);
             }
         }
     }
@@ -1037,9 +1037,9 @@ int DebugText::Render() {
                 if (lockOwner->lockCount == 1) {
                     lockOwner->ownerThread = 0;
                     _mm_mfence();
-                    result = _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
+                    result = _InterlockedCompareExchange(&lockOwner->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
+                    _InterlockedDecrement(&lockOwner->lockCount);
                 }
             }
         }

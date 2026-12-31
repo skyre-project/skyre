@@ -3,7 +3,7 @@
 #include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140d59770.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140d87100_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,21 +27,21 @@ extern "C" void sub_140d87100(Struct_140d59770* self /* src: GUESS (medium) */, 
         unsigned long long n = r14->count;
         for (unsigned long long i = 0; i < n; ++i) {
             char* v = self->childObjects;
-            Struct_140d87100* b = (Struct_140d87100*)((char**)(*(char**)v))[i];
+            GRefCountBaseGC_323* b = (GRefCountBaseGC_323*)((char**)(*(char**)v))[i];
             if (b) {
-                if ((--*(int*)&b->refCount & 0x3ffffff) != 0) {
+                if ((--*(int*)&b->RefCount & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)b);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(collector, (char*)b);
-                    unsigned e = b->refCount | 0x4000000u;
-                    b->refCount = e;
+                    unsigned e = b->RefCount | 0x4000000u;
+                    b->RefCount = e;
                     if (((e >> 0x1b) & 1) == 0) {
-                        *(char**)&b->prev = (char*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
-                        *(char**)&b->next = (char*)collector->pLastPtr->pNext;
+                        *(char**)&b->RootIndex = (char*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
+                        *(char**)&b->pRCC = (char*)collector->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = (char*)b;
                         *(char**)&collector->pLastPtr->pNext = (char*)b;
-                        collector->pLastPtr = (GRefCountBaseGC_323*)b;
-                        b->refCount |= 0x8000000u;
+                        collector->pLastPtr = b;
+                        b->RefCount |= 0x8000000u;
                     }
                 }
             }

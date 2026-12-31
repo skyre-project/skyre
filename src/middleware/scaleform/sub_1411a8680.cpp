@@ -26,27 +26,27 @@ extern "C" void sub_1411a8680(png::Struct* png, png::Info* info, unsigned length
 
     png->width = width;
     png->height = height;
-    png->bitDepth = bitDepth;
+    png->bit_depth = bitDepth;
     png->interlaced = interlaceType;
-    png->colorType = colorType;
-    png->filterType = filterType;
-    png->compressionType = compressionType;
+    png->color_type = colorType;
+    png->filter_type = filterType;
+    png->compression_type = compressionType;
     switch (colorType) {
     case png::kGray:
     case png::kPalette:
-        png->numChannels = 1;
+        png->channels = 1;
         break;
     case png::kRgb:
-        png->numChannels = 3;
+        png->channels = 3;
         break;
     case png::kGrayAlpha:
-        png->numChannels = 2;
+        png->channels = 2;
         break;
     case png::kRgbAlpha:
-        png->numChannels = 4;
+        png->channels = 4;
         break;
     }
-    png->pixelDepth = (unsigned char)(bitDepth * png->numChannels);
-    png->rowBytes = png::RowBytes(png->pixelDepth, width);
+    png->pixel_depth = (unsigned char)(bitDepth * png->channels);
+    png->rowbytes = png::RowBytes(png->pixel_depth, width);
     png_set_IHDR(png, info, width, height, bitDepth, colorType, interlaceType, compressionType, filterType);
 }

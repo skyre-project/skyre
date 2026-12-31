@@ -1,5 +1,6 @@
 // AutoRegisterCreator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AutoRegisterCreator.h
+#include "types/ProcedureFactory.h"
 #include "types/AutoRegisterCreator.h"
 #include <windows.h>
 #include <stdint.h>
@@ -1348,7 +1349,7 @@ void AutoRegisterCreator::init() {
         crt_Init_thread_header(&BGSProcedureFind_InitSDM_guard);
         if (BGSProcedureFind_InitSDM_guard == -1) {
             Opaque_140468940_creatorSlot* creatorSlot = (Opaque_140468940_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_8;  // src: GUESS (low)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_ProcedureTypeName, &creatorSlot);
+            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_ProcedureTypeName, &creatorSlot);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_8 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_8;
             crt_atexit(dtor_14178b5f0);
             crt_Init_thread_footer(&BGSProcedureFind_InitSDM_guard);

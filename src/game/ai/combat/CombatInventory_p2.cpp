@@ -24,7 +24,7 @@
 #include "types/TESForm.h"
 #include <windows.h>
 #include "types/ActorValueOwner.h"
-#include "types/Struct_140823ef0.h"
+#include "types/CombatController.h"
 
 namespace {
 // Struct_RelGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -168,8 +168,6 @@ struct Struct_140824f60_a1 {
     unsigned int itemCount;  // 18  src: GUESS (medium)
 };
 }
-// Opaque_140824f60_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140824f60_a1;
 namespace {
 // Struct_140824f60_p_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140824f60_p::unk00; class not known)
 struct Struct_140824f60_p_unk00 {
@@ -622,7 +620,7 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumRangeItem(int listKind /
 // Reads a float from an indexed entry in a 24-byte stride table, or 0.0f if empty.
 float CombatInventory::GetMaximumScore(int index /* src: GUESS (high) */) {
     SKD_FN(140824f60);
-    Opaque_140824f60_a1* self = (Opaque_140824f60_a1*)this;
+    CombatInventory* self = this;
     int64_t idx = (int64_t)index * 0x18;
     if (((Struct_140824f60_a1*)((char*)self + idx))->itemCount != 0) {
         Struct_140824f60_p* p = (Struct_140824f60_p*)((Struct_140824f60_a1*)((char*)self + idx))->items;
@@ -872,14 +870,14 @@ void CombatInventory::UpdateTargetStateFromOwnerHandle() {
     CombatInventory* self /* src: GUESS (medium) */ = this;
     CombatInventory* s = self;  // src: GUESS (medium) (alias of self for byte offsets)
     s->itemRestrictions = 0;
-    Struct_140823ef0* owner = (Struct_140823ef0*)s->combatController;  // src: GUESS (medium) (first field of self is owner ref)
+    CombatController* owner = s->combatController;  // src: GUESS (medium) (first field of self is owner ref)
     Struct_140829b20_ownerRef* ownerRef;  // src: GUESS (low) (owner or handle-resolved object)
     unsigned ownerHandle;  // src: GUESS (low) (handle taken from owner +0x28)
-    if (owner->hasCachedActor != 0) {
-        ownerRef = (Struct_140829b20_ownerRef*)owner->cachedActor;
+    if (owner->cacheCount != 0) {
+        ownerRef = (Struct_140829b20_ownerRef*)owner->cachedAttacker;
         ownerHandle = 0;
     } else {
-        ownerHandle = owner->actorHandle;
+        ownerHandle = owner->attackerHandle;
         ownerRef = nullptr;
     }
 

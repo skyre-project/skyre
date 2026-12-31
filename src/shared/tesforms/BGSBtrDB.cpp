@@ -7,7 +7,7 @@
 #include "types/TESForm.h"
 #include "types/Struct_1405108c0.h"
 #include "types/Struct_140510210.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 // sub_140510660: cloned from sub_140504d50 (same instruction shape; address references re-pointed by shapeclone.py)
@@ -110,7 +110,7 @@ unsigned int BGSBtrDB::Request(Struct_1405108c0* outRef /* src: GUESS (medium) *
     BGSTerrainUtils_BuildMeshFileName(frame.scratch, 0x104, (const char*)resolved, kind, extra, ctx);
     void* resolveCtx = BGSBtrDB_DBTraits_ArgsType_ctor(frame.outBuf, (BGSTerrainNode*)srcRef, ctx, kind, extra);  // src: GUESS (low)
     Struct_1405108c0_mgr* mgr = (Struct_1405108c0_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium)
-    Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(frame.tmpRef, frame.path);  // src: GUESS (medium)
+    BSResource__ID* key = (BSResource__ID*)BSResource_ID_ctor(frame.tmpRef, frame.path);  // src: GUESS (medium)
     result = 1;
     lookupOut = 0;
     if (BSResource_EntryDB_GetEntry(&mgr->entryDatabase, key, &lookupOut, 0)) {

@@ -3,8 +3,6 @@
 #include "types/PriorityChildSelector.h"
 #include <stdint.h>
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
-// Opaque_14086fb00_unusedCtx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14086fb00_unusedCtx;
 namespace {
 // Struct_14086fb00_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086fb00_list {
@@ -22,7 +20,7 @@ extern "C" bool ChildSelectorBase_ValidateChildren(CombatBehaviorTreeNodeObjectB
 // sub_14086fb00  name: PriorityChildSelector::SelectChild  // src: FO4_PDB (order: between 14086ec30 and 14086ffe0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 105, here 105)
 unsigned int PriorityChildSelector::SelectChild(void* list__p, unsigned int startIndex /* src: GUESS (medium) */) {
     SKD_FN(14086fb00);
-    Opaque_14086fb00_unusedCtx* unusedCtx /* src: GUESS (high) */ = (Opaque_14086fb00_unusedCtx*)this;
+    PriorityChildSelector* unusedCtx /* src: GUESS (high) */ = this;
     Struct_14086fb00_list* list /* src: GUESS (low) */ = (Struct_14086fb00_list*)list__p;
     unsigned int bestScore = 0;  // src: GUESS (medium)
     unsigned int index = startIndex + 1;  // src: GUESS (medium)  // scan begins after startIndex

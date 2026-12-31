@@ -14,7 +14,7 @@
 #include "types/BSResource__Stream.h"
 #include "types/BSResource__Location.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -90,7 +90,7 @@ struct Tree {
 extern "C" unsigned sub_140eceac0(void* loc /* src: GUESS (high) */, RCObj** pout /* src: GUESS (high) */, bool flag /* src: GUESS (high) */, void* context /* src: GUESS (medium) */) {
     if (!flag) {
         char keybuf[24];  // src: GUESS (low)
-        Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keybuf, loc);  // src: GUESS (medium)
+        BSResource__ID* key = (BSResource__ID*)BSResource_ID_ctor(keybuf, loc);  // src: GUESS (medium)
         int res = 0;  // src: GUESS (medium)
         bool miss = true;  // src: GUESS (medium)
         {

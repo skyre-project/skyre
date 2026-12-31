@@ -8,7 +8,7 @@
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSTMessageQueue.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSMemStorage.h"
 #include <windows.h>
 #include <intrin.h>
@@ -117,7 +117,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void BSScript_Object_UnlockForRunning(void* rcx, void* rdx);  // 14148f380
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350
-extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* self);  // 14149e420
+extern "C" char BSScript_Stack_PopFrame(BSScript__Stack* self);  // 14149e420
 extern "C" bool BSScript_Internal_IFuncCallQuery_ReadQuery(void* stream, void* a2, BSScript__IVirtualMachine* vm, bool* outValid, void* outPtr);  // 1414ddbb0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 
@@ -304,12 +304,12 @@ extern "C" bool sub_1414c1fe0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                     char* sentinel = (char*)vm->allRunningStacks.sentinel;
                     for (;;) {
                         if (node->stackID == key) {
-                            Struct_14149c7d0* val = (Struct_14149c7d0*)node->stack;
+                            BSScript__Stack* val = (BSScript__Stack*)node->stack;
                             if (val) {
                                 _InterlockedIncrement((volatile long*)val);
                                 stackPtr.p = (char*)val;
 
-                                for (Struct_1414c1fe0_frame* frame = (Struct_1414c1fe0_frame*)*(char**)&val->topFrame; frame;) {
+                                for (Struct_1414c1fe0_frame* frame = (Struct_1414c1fe0_frame*)*(char**)&val->top; frame;) {
                                     BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned*)&frame->variable);
                                     if (obj) {
                                         BSScript_Object_UnlockForRunning(obj, val);

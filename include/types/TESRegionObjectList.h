@@ -16,7 +16,6 @@ struct TESRegionObjectList_vtbl {
 };
 static_assert(sizeof(TESRegionObjectList_vtbl) == 0x8, "TESRegionObjectList vtable");
 
-struct Struct_140258710;  // classhdr: method type
 struct TESRegionGrassObject;  // classhdr: method type
 struct TESRegionObjectList {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -33,7 +32,7 @@ struct TESRegionObjectList {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Clear();                            // sub_1402589f0
     SKD_METHOD TESRegionObjectList* Copy(TESRegionObjectList* apCopyInto /* name src: FO4_PDB */);     // sub_140258d90
-    SKD_METHOD Struct_140258710* Construct_140258710(bool ownsFlag /* src: GUESS (high) */); // sub_140258710
+    SKD_METHOD TESRegionObjectList* Construct_140258710(bool ownsFlag /* src: GUESS (high) */); // sub_140258710
     SKD_METHOD char Add(void* item /* src: GUESS (medium) */); // sub_140258810
     SKD_METHOD char IsInListTOL(TESRegionGrassObject* target /* src: GUESS (low) */, unsigned char skipFilter /* src: GUESS (low) */, unsigned char useFilter /* src: GUESS (low) */); // sub_140258c00
     SKD_METHOD void* Destruct_140259000(uint32_t flags); // sub_140259000

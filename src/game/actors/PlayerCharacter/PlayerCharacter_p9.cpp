@@ -69,7 +69,7 @@
 #include "types/_enums.h"
 #include "types/TESActorBase.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include "types/TES.h"
 #include "types/BGSEncounterZone.h"
 #include "types/NiNode.h"
@@ -2871,7 +2871,7 @@ float PlayerCharacter::GetCachedFloatSetting() {
 unsigned short PlayerCharacter::GetHeadingAdjustedValue(float heading /* src: GUESS (low) */, int packedKey /* src: GUESS (medium) */, short baseValue /* src: GUESS (low) */) {
     SKD_FN(140758770);
     TESObjectREFR* ref /* src: GUESS (low) */ = this;
-    Struct_140645ef0* keyObj = (Struct_140645ef0*)(*(void**)&Calendar_pInstance);  // global lookup object for the sub_140645xxx accessors (src: GUESS (low))
+    Calendar* keyObj = (Calendar*)(*(void**)&Calendar_pInstance);  // global lookup object for the sub_140645xxx accessors (src: GUESS (low))
     int hiPart = 0x10 * Calendar_GetYear(keyObj);  // src: GUESS (low)
     unsigned int packed = (unsigned int)(hiPart | Calendar_GetMonth(keyObj)) << 9;  // src: GUESS (low)
     int key = packed | (int)Calendar_GetDay(keyObj);  // src: GUESS (medium)

@@ -1,6 +1,6 @@
 // name: WritePNGGammaChunk  // src: GUESS (confidence: medium) (writes PNG gAMA chunk: length 4, type, big-endian gamma*100000, CRC from stream state)
 // PNG gAMA chunk writer: packs gamma (a2*100000+0.5) big-endian and emits the chunk into stream a1.
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -16,15 +16,15 @@ struct Struct_1411ae690_crcBytes {
 static_assert(sizeof(Struct_1411ae690_crcBytes) == 0x8, "Struct_1411ae690_crcBytes layout");
 }
 extern "C" void png_write_data_a1850(char* self, const void* p, unsigned int n);  // 1411a1850
-extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
+extern "C" void png_calculate_crc(png_struct* self, const unsigned char*, unsigned);
 extern "C" void sub_141196a30_3(char* self, const void* p, unsigned int n);
 #pragma comment(linker, "/alternatename:sub_141196a30_3=sub_141196a30")
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
 extern "C" char DAT_141ab820c[];
 extern "C" double DAT_141ab8ca0;
 extern "C" double DAT_141976ea0;
 
-extern "C" void sub_1411ae690(Struct_141196a30* stream /* src: GUESS (medium) */, double gamma /* src: GUESS (medium) */) {
+extern "C" void sub_1411ae690(png_struct* stream /* src: GUESS (medium) */, double gamma /* src: GUESS (medium) */) {
     unsigned char gammaBytes[4];  // src: GUESS (medium) big-endian gamma field
     unsigned int chunkWord;  // src: GUESS (medium) chunk length, then CRC scratch
     s64 scaled = gamma * kDouble_100000 + kDouble_0p5;  // src: GUESS (medium) gamma*100000 rounded

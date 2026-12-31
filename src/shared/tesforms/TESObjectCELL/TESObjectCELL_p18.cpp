@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 #include "mem_context.h"
+#include "types/NiAVObject.h"
 #include "types/TESBoundObject.h"
 #include "engine_slots.h"
 #include "types/BSHandleRefObject.h"
@@ -62,9 +63,6 @@ struct Struct_1402d94b0_parent {
 };
 static_assert(sizeof(Struct_1402d94b0_parent) == 0x120, "Struct_1402d94b0_parent layout");
 }
-
-// Opaque_1402d94b0_v7: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402d94b0_v7;
 
 // Opaque_1402d9b30_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Struct_14017be10;
@@ -164,7 +162,7 @@ void TESObjectCELL::RemoveEmittanceRef(int* key /* src: GUESS (medium) (key sear
     SKD_FN(1402d9280);
     AutoMemContext tagScope(MC_GAME_CELL);  // src: GUESS (high) (RAII restore of the alloc tag)
     if (this->loadedData != nullptr) {
-        tArray_RemoveFirstInt((char*)&((BGSLightingTemplate*)(*(BGSLightingTemplate**)&this->loadedData))->data.clipDist, key);
+        tArray_RemoveFirstInt(&((BGSLightingTemplate*)(*(BGSLightingTemplate**)&this->loadedData))->data.clipDist, key);
         LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (low) (base pointer for the +0x30 list head and +0x58 array)
         Node* head = (Node*)&tmpl->largeAnimatedRefs;  // src: GUESS (medium) (sentinel head of the keyed list)
         Node* headNext = head->next;  // src: GUESS (medium) (node after the list head)
@@ -208,7 +206,7 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
     if (this->loadedData && ref && ((TESObjectREFR*)ref)->Get3D2()) {  // class: RECORDED (receiver seen in the original game)
         if (((TESBoundObject*)(((TESObjectREFR*)ref)->data.objectReference))->formType == 0x1f) {
             unsigned key = *handle;
-            Opaque_1402d94b0_v7* object3D = (Opaque_1402d94b0_v7*)((TESObjectREFR*)ref)->Get3D2();  // class: RECORDED (receiver seen in the original game)  // src: GUESS (confidence: medium)
+            NiAVObject* object3D = ((TESObjectREFR*)ref)->Get3D2();  // class: RECORDED (receiver seen in the original game)  // src: GUESS (confidence: medium)
             LOADED_CELL_DATA* owner = (LOADED_CELL_DATA*)(*(BGSLightingTemplate**)&this->loadedData);
             char* map = (char*)((Struct_1402d94b0_owner_2*)owner)->emittanceLightMap;
             unsigned lookupKey = key;

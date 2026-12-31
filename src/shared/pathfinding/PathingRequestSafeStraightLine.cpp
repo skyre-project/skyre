@@ -13,8 +13,6 @@ extern "C" char DAT_1418e0298[];
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// Opaque_1404f9330_value: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f9330_value;
 
 // sub_1404f92a0  name: PathingRequestSafeStraightLine::PathingRequestSafeStraightLine  // src: FO4_PDB (PathingRequestSafeStraightLine::PathingRequestSafeStraightLine, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.820), agrees with candidate rank 1)
 // sub_1404f92a0: PathingRequestSafeStraightLine ctor; base ctor, zero +0x140, set vptr, return this.
@@ -30,7 +28,7 @@ PathingRequestSafeStraightLine* PathingRequestSafeStraightLine::Construct_1404f9
 // sub_1404f92e0: PathingRequestSafeStraightLine copy ctor (base ctor, vptr store, copy qword +0x140)
 PathingRequestSafeStraightLine* PathingRequestSafeStraightLine::Construct_1404f92e0(PathingRequestSafeStraightLine* other /* src: GUESS (high) */) {
     SKD_FN(1404f92e0);
-    this->Construct_1404f22c0((const PathingRequestClosePoint*)other);
+    this->Construct_1404f22c0(other);
     *(void**)this = PathingRequestSafeStraightLine_vftable;
     this->target = other->target;
     return this;
@@ -82,8 +80,8 @@ int PathingRequestSafeStraightLine::GetClassType_1404f93e0() {
 // sub_1404f9330: invoke vtable slot 2 of target as (target, value); return value.
 void* PathingRequestSafeStraightLine::sub_1404f9330(void* target /* src: GUESS (low) */) {
     SKD_FN(1404f9330);
-    Opaque_1404f9330_value* value /* src: GUESS (low) */ = (Opaque_1404f9330_value*)this;
+    PathingRequestSafeStraightLine* value /* src: GUESS (low) */ = this;
     // Slot 2 of target's vtable is called with value as its second argument; value is returned.
-    ((PathingRequestSafeStraightLine*)target)->CopyTo((BSPathingRequest*)value);
+    ((PathingRequestSafeStraightLine*)target)->CopyTo(value);
     return value;  // src: GUESS (low)
 }

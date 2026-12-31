@@ -53,7 +53,7 @@
 #include <stddef.h>
 #include "types/bhkRigidBody.h"
 #include "types/NiObject.h"
-#include "types/Struct_1404059c0.h"
+#include "types/BSXFlags.h"
 #include "types/NiAVObject.h"
 #include "types/Struct_140752630.h"
 #include "types/bhkMouseSpringAction.h"
@@ -2806,8 +2806,8 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
     }
 
     {
-        Struct_1404059c0* fl = (Struct_1404059c0*)NiObjectNET_GetTypedExtraData(node3D);
-        if (fl && (fl->havokFlags & 8)) {
+        BSXFlags* fl = (BSXFlags*)NiObjectNET_GetTypedExtraData(node3D);
+        if (fl && (fl->value & 8)) {
             flagged = true;
         } else {
             flagged = false;

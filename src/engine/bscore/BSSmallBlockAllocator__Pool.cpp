@@ -3,8 +3,6 @@
 #include "types/BSSmallBlockAllocator__Pool.h"
 #include <windows.h>
 namespace {
-}
-namespace {
 // Struct_140ceb0b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ceb0b0_self {
     unsigned char _pad_0[0x20];
@@ -12,8 +10,6 @@ struct Struct_140ceb0b0_self {
 };
 static_assert(sizeof(Struct_140ceb0b0_self) == 0x28, "Struct_140ceb0b0_self layout");
 }
-// Opaque_140ceb0b0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ceb0b0_self;
 
 // sub_140ceab70  name: BSSmallBlockAllocator::Pool::Pool  // src: FO4_PDB (BSSmallBlockAllocator::Pool::Pool, Diaphora partial match (Same low complexity and names, ratio 0.716), agrees with candidate rank 1)
 // sub_140ceab70 -- BSSmallBlockAllocator size-class bucket constructor (0x48 bytes):
@@ -34,6 +30,6 @@ void* BSSmallBlockAllocator__Pool::Pool() {
 // critical section at +0x20 (tail-jump through the IAT).
 void BSSmallBlockAllocator__Pool::Destruct_140ceb0b0() {
     SKD_FN(140ceb0b0);
-    Opaque_140ceb0b0_self* self = (Opaque_140ceb0b0_self*)this;
+    BSSmallBlockAllocator__Pool* self = this;
     DeleteCriticalSection((CRITICAL_SECTION*)((Struct_140ceb0b0_self*)self)->criticalSection);
 }

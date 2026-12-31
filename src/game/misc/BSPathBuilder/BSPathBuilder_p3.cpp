@@ -5,7 +5,7 @@
 #include "types/IPathBuilderTracker.h"
 #include "types/BSPathBuilder.h"
 #include <intrin.h>
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingNode.h"
 #include "skd_ints.h"
 #include "types/Struct_141204a20.h"
 #include <stdint.h>
@@ -123,7 +123,7 @@ int BSPathBuilder::UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* 
         }
 
         if (pathData6->pathNodeCount == 1) {
-            Struct_1411b6ab0* firstNode = (Struct_1411b6ab0*)(pathData6->pathNodes);  // src: GUESS (medium)
+            BSPathingNode* firstNode = (BSPathingNode*)(pathData6->pathNodes);  // src: GUESS (medium)
             if (firstNode) {
                 BSPathingNode_dtor(firstNode);
                 pathData6->pathNodeCount = 0;

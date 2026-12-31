@@ -1,6 +1,6 @@
 // name: PathingSpline::BuildNodeArray  // src: GUESS (confidence: low) (builds 0x38-stride output array, normalizes tangents at 0x38 offsets, stores squared segment lengths)
 // sub_1411c6ca0: builds path/spline node array and computes normalized tangents and squared segment lengths
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1411c74c0.h"
 #include <intrin.h>
 #include <stdint.h>

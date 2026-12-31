@@ -23,7 +23,7 @@
 #include "types/TESPackage.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include "types/ExtraFollower.h"
 #include "types/NiRefObject.h"
 #include <math.h>

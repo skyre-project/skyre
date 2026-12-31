@@ -211,7 +211,7 @@ struct RelGuard {
     char* p;  // src: GUESS (medium) refcounted entry to release on scope exit
     RelGuard() : p(0) {}
     ~RelGuard() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+        if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
             ((NiRefObject*)p)->DeleteThis();
     }
 };
@@ -221,7 +221,7 @@ namespace {
 struct HeldRef {
     char* p;  // src: GUESS (medium) (refcounted object currently held)
     ~HeldRef() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+        if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
             ((NiRefObject*)p)->DeleteThis();
     }
 };
@@ -352,7 +352,7 @@ static __forceinline bool Contains(char* tblArg /* src: GUESS (medium) */, unsig
             do {
                 if (e->key == key) return true;
                 e = e->next;
-            } while (e != (Ent*)tbl->sentinel);
+            } while (e != tbl->sentinel);
         }
     }
     return false;
@@ -407,9 +407,9 @@ __forceinline void UnlockSpin(unsigned* lock /* src: GUESS (medium) */) {
         if (lock[1] == 1) {
             lock[0] = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+            _InterlockedCompareExchange(&lock[1], 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock[1]);
+            _InterlockedDecrement(&lock[1]);
         }
     }
 }
@@ -623,7 +623,7 @@ extern "C" char DAT_1417c8fb0[];
 typedef void (*invparam_fn)();
 namespace {
 __forceinline void relPtr(char* refPtr /* src: GUESS (medium) */) {
-    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refPtr)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((NiRefObject*)refPtr)->_refCount, -1) == 1)
         ((NiRefObject*)refPtr)->DeleteThis();
 }
 }
@@ -771,7 +771,7 @@ extern "C" char vtbl_1417e1408[];
 struct IAllocatorFunctor_1404ce230 {
     void* vtbl;
     void* alloc;
-    __forceinline IAllocatorFunctor_1404ce230(void* a) : vtbl(((char*)vtbl_1417e16e8)), alloc(a) {}
+    __forceinline IAllocatorFunctor_1404ce230(void* a) : vtbl(vtbl_1417e16e8), alloc(a) {}
     __forceinline ~IAllocatorFunctor_1404ce230() { vtbl = vtbl_1417e1408; }
 };
 struct ScrapArray {
@@ -840,7 +840,7 @@ struct G {
         ahkpWorld* s = (ahkpWorld*)sArg;
         o = (char*)s;
         f = 1;
-        if ((char*)s && s->userData) bhkWorld_LockForWrite(s->userData);
+        if (s && s->userData) bhkWorld_LockForWrite(s->userData);
     }
     ~G() {
         if (o && ((ahkpWorld*)o)->userData) bhkWorld_UnlockForWrite(((ahkpWorld*)o)->userData);
@@ -872,9 +872,9 @@ __forceinline void ReleaseLock(char* lock) {
         if (*(volatile long*)&((clib::BSSpinLock*)lock)->lockCount == 1) {
             *(volatile long*)lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)lock)->lockCount, 0, 1);
+            _InterlockedCompareExchange(&((clib::BSSpinLock*)lock)->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)lock)->lockCount);
+            _InterlockedDecrement(&((clib::BSSpinLock*)lock)->lockCount);
         }
     }
 }
@@ -1144,8 +1144,8 @@ struct ObstaclePtr {
 struct Opaque_1404cad50_key;
 namespace {
 struct LockGuard_1404cad50 {
-    LockGuard_1404cad50() { ((void (*)(void* lock))BSReadWriteLock_LockForRead)(((char*)UpdateLock)); }
-    ~LockGuard_1404cad50() { BSReadWriteLock_UnlockForRead(((char*)UpdateLock)); }
+    LockGuard_1404cad50() { ((void (*)(void* lock))BSReadWriteLock_LockForRead)((UpdateLock)); }
+    ~LockGuard_1404cad50() { BSReadWriteLock_UnlockForRead(UpdateLock); }
 };
 }
 namespace {
@@ -1213,8 +1213,6 @@ struct AllocFunctor_1404cb8f0 {
 };
 }
 struct NiAVObject;
-// Opaque_1404d0a00_dispatchResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d0a00_dispatchResult;
 namespace {
 // Struct_1404d0a00_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d0a00_request {
@@ -1286,7 +1284,7 @@ void NavMeshObstacleManager::ProcessNewReferences() {
                         goto next_iter;
                     }
                     cur = cur->next;
-                    if (cur == (HashEntry*)this->formIDMap.sentinel)
+                    if (cur == this->formIDMap.sentinel)
                         break;
                 }
             }
@@ -1341,7 +1339,7 @@ long long NavMeshObstacleManager::ProcessRemovedReferences() {
             Struct_1404cb000_bucket* bucket = &((Struct_1404cb000_bucket*)table)[(hash & (unsigned)(this->formIDMap.capacity - 1))];  // src: GUESS (medium) first bucket in chain
             bool atEnd;  // src: GUESS (medium) chain walk reached end
             // chain links are stored at bucket+0x10; the walk stops at the sentinel kept at this+0x28
-            for (atEnd = bucket->next == nullptr; !atEnd; atEnd = ((char*)bucket == (char*)this->formIDMap.sentinel)) {
+            for (atEnd = bucket->next == nullptr; !atEnd; atEnd = (bucket == this->formIDMap.sentinel)) {
                 if (bucket->key == key) {
                     Struct_1404cb000_listEntry* listEntry = (Struct_1404cb000_listEntry*)bucket->listEntry;  // src: GUESS (medium) refcounted entry list
                     if (listEntry) {
@@ -1406,7 +1404,7 @@ void NavMeshObstacleManager::ProcessAllObstacles() {
                     _InterlockedIncrement((volatile long*)&ref->refCount);
                 held.p = (char*)ref;
                 if (prevRef) {
-                    if (_InterlockedExchangeAdd((volatile long*)&prevRef->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&prevRef->_refCount, -1) == 1)
                         prevRef->DeleteThis();
                     curRef = (Struct_1404cb4e0_curRef*)held.p;
                 }
@@ -1529,7 +1527,7 @@ long long NavMeshObstacleManager::ProcessClosedDoors_1404cd090() {
                 // release one reference on the handle's refcount at +8
                 void*** handleObj = (void***)handle;  // src: GUESS (medium) object with vtable
                 if (handle) {
-                    returnValue = (unsigned int)_InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1);
+                    returnValue = (unsigned int)_InterlockedExchangeAdd(&handle->_refCount, -1);
                     if ((int)returnValue == 1)
                         ((PolymorphicObject*)handleObj)->DeletingDtor(1);
                 }
@@ -1560,7 +1558,7 @@ ObstacleTaskData* NavMeshObstacleManager::GetTaskForNavMesh(unsigned* keyPtr /* 
                 if (node->key == key)
                     return (ObstacleTaskData*)node->value;
                 node = node->next;
-            } while (node != (HNode*)this->currentNavMeshTaskMap.sentinel);
+            } while (node != this->currentNavMeshTaskMap.sentinel);
         }
     }
     ObstacleTaskData* newNode = (ObstacleTaskData*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium)
@@ -1692,10 +1690,10 @@ unsigned int NavMeshObstacleManager::sub_1404d4510() {
             // last recursion level: clear owner and drop the count
             *lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+            _InterlockedCompareExchange((lock + 1), 0, 1);
             return value;  // src: GUESS (low)
         }
-        _InterlockedDecrement((volatile long*)(lock + 1));
+        _InterlockedDecrement((lock + 1));
     }
     return value;  // src: GUESS (low)
 }
@@ -1779,7 +1777,7 @@ void NavMeshObstacleManager::Update() {
 void NavMeshObstacleManager::ForceUpdateAllObstacles() {
     SKD_FN(1404ca020);
     AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low) scoped TLS alloc tag for this flush
-    RWLockScope rwLock(((char*)UpdateLock));  // src: GUESS (low) RW lock guarding the flush
+    RWLockScope rwLock(UpdateLock);  // src: GUESS (low) RW lock guarding the flush
 
     WaitIdle((char*)this);
 
@@ -1831,8 +1829,8 @@ void NavMeshObstacleManager::AddObstacleToUpdateList(u64 value /* src: GUESS (lo
     clib::BSTArray<void>* lockedArray = (clib::BSTArray<void>*)&this->obstaclesToAddToUpdates;  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
     {
-        IAllocatorFunctor allocFunctor(((char*)lockedArray));  // src: GUESS (medium)
-        index = BSTArrayBase_AddUninitialized((unsigned*)&lockedArray->size, &allocFunctor, lockedArray->capacity, 8);
+        IAllocatorFunctor allocFunctor(lockedArray);  // src: GUESS (medium)
+        index = BSTArrayBase_AddUninitialized(&lockedArray->size, &allocFunctor, lockedArray->capacity, 8);
     }
     if (index != 0xFFFFFFFF) {
         ((uint64_t*)lockedArray->data)[index] = value;
@@ -1899,9 +1897,9 @@ unsigned long NavMeshObstacleManager::AddProcessedTask(ObstacleTaskData* item /*
         if (lock[1] == 1) {
             lock[0] = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+            _InterlockedCompareExchange(&lock[1], 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock[1]);
+            _InterlockedDecrement(&lock[1]);
         }
         return tag.iOldMemContext;
     }
@@ -3131,7 +3129,7 @@ int NavMeshObstacleManager::UpdateObstacleDataForReference(TESObjectREFR* owner 
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&refArrayOwner->refs);
         refArrayOwner->count = 0;
     }
-    Opaque_1404d0a00_dispatchResult* dispatchResult = (Opaque_1404d0a00_dispatchResult*)owner->Get3D2();  // src: GUESS (low)
+    NiAVObject* dispatchResult = (NiAVObject*)owner->Get3D2();  // src: GUESS (low)
     if (dispatchResult) {
         bool hasOwnerFlag = owner->GetWorldSpace() != 0;  // src: GUESS (low)
         NiAVObject* target = owner->Get3D2();  // src: GUESS (low)

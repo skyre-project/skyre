@@ -2,7 +2,7 @@
 // Layout: types/BSFaceGenDB__FG.h
 #include "types/BSFaceGenDB__FG.h"
 #include "types/Struct_14042fb00.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -125,7 +125,7 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** refSlot /* sr
 
     if (useWait) {
         char flagA = 0;  // src: GUESS (low)
-        Struct_140ec9c20* request = (Struct_140ec9c20*)BSResource_ID_ctor(reqBuf1, fullPath);  // src: GUESS (medium)
+        BSResource__ID* request = (BSResource__ID*)BSResource_ID_ctor(reqBuf1, fullPath);  // src: GUESS (medium)
         status = 1;
         Struct_14042fb00* node = (Struct_14042fb00*)BSResource_EntryDB_GetOrCreateEntry_2b810(manager + 0x110, request);  // src: GUESS (medium)
         if (node) {
@@ -181,7 +181,7 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** refSlot /* sr
         }
     } else {
         char flagB = 0;  // src: GUESS (low)
-        Struct_140ec9c20* request2 = (Struct_140ec9c20*)BSResource_ID_ctor(reqBuf2, fullPath);  // src: GUESS (medium)
+        BSResource__ID* request2 = (BSResource__ID*)BSResource_ID_ctor(reqBuf2, fullPath);  // src: GUESS (medium)
         status = 1;
         Struct_14042fb00* node2 = (Struct_14042fb00*)BSResource_EntryDB_GetOrCreateEntry_2b810(manager + 0x110, request2);  // src: GUESS (medium)
         if (node2)
@@ -232,7 +232,7 @@ __int64 BSFaceGenDB__FG::ExistsIn(char* relPath /* src: GUESS (medium) */) {
     const char* prefixedPath = BSResource_PrepareName(Destination, 0x104, relPath, str_Meshes);  // src: GUESS (medium)
     long long helperArg = (*(long long*)&BSResource_EntryDB_BSFaceGenDB_pInstance);  // src: GUESS (low)
     savedPath = (__int64)prefixedPath;
-    Struct_140ec9c20* helperResult = (Struct_140ec9c20*)BSResource_ID_ctor(pathState, prefixedPath);  // src: GUESS (low)
+    BSResource__ID* helperResult = (BSResource__ID*)BSResource_ID_ctor(pathState, prefixedPath);  // src: GUESS (low)
     return BSResource_IEntryDB_ExistsIn((void*)helperArg, helperResult);
 }
 
@@ -247,7 +247,7 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
     char keyBuf[16];  // src: GUESS (medium) scratch buffer for the lookup key
     long long normalizedPath = (long long)BSResource_PrepareName(Destination, 0x104u, Source, "meshes\\");  // src: GUESS (medium) path returned by the normalizer
     Struct_140428a80_cache* cache = (Struct_140428a80_cache*)(BSResource_EntryDB_BSFaceGenDB_pInstance + 0x110);  // src: GUESS (medium) cache struct, lock word at +0x1C
-    Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, (const void*)normalizedPath);  // src: GUESS (medium) lookup key
+    BSResource__ID* key = (BSResource__ID*)BSResource_ID_ctor(keyBuf, (const void*)normalizedPath);  // src: GUESS (medium) lookup key
     unsigned spinCount = 0;  // src: GUESS (medium) number of yields so far
     long long result = 0;  // src: GUESS (medium) entry found, or 0
     int expected = cache->expected;  // src: GUESS (medium) current lock value
@@ -269,7 +269,7 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
     if (slot) {
         BSResourceCachedMeshEntry* entry = (BSResourceCachedMeshEntry*)*slot;  // src: GUESS (medium) entry pointer in the bucket
         if (entry) {
-            if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->dirCRC == (int)key->directoryHash && (long long)entry->unk00 == *(long long*)key && (((entry->stateAndRefCount & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
+            if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->dirCRC == (int)key->dir && (long long)entry->unk00 == *(long long*)key && (((entry->stateAndRefCount & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
                 _InterlockedIncrement((volatile long*)&entry->stateAndRefCount);
                 ++cache->hitCount;
                 result = (long long)entry;

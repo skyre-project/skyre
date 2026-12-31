@@ -12,7 +12,7 @@
 #include "types/BSScript__Object.h"
 #include "types/BSScript__IFunction.h"
 #include "types/Struct_14149fc70.h"
-#include "types/Struct_14149e920.h"
+#include "types/BSScript__Stack.h"
 #include "types/MemoryManager.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include <intrin.h>
@@ -86,7 +86,7 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 
-extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */, Struct_14149e920_out* out /* src: GUESS (medium) */) {
+extern "C" void sub_14149e920(BSScript__Stack* stack /* src: GUESS (medium) */, Struct_14149e920_out* out /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_VM_SYSTEM);
     char* data = (char*)out->entries;  // src: GUESS (high)
     unsigned* sizePtr = &out->count;  // src: GUESS (high)
@@ -101,7 +101,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         }
         *sizePtr = 0;
     }
-    int frameCount = stack->unk58;  // src: GUESS (high)
+    int frameCount = (int)stack->frames;  // src: GUESS (high)
     if (!frameCount) {
         // No frames: append one shared empty-string entry.
         void* allocCtx[2];  // src: GUESS (medium)
@@ -121,7 +121,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         allocCtx[1] = out;
         BSTArrayBase_SetAllocSize(sizePtr, allocCtx, capacity, required, 8);
     }
-    Struct_14149fc70* frame = stack->topFrame;  // src: GUESS (high)
+    Struct_14149fc70* frame = (Struct_14149fc70*)stack->top;  // src: GUESS (high)
     if (!frame)
         return;
     do {

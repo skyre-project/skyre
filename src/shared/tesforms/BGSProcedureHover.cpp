@@ -1,5 +1,6 @@
 // BGSProcedureHover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureHover.h
+#include "types/ProcedureFactory.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140474aa0.h"
@@ -15,7 +16,6 @@
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/BGSProcedureBase.h"
@@ -109,10 +109,10 @@ static_assert(sizeof(Struct_140474c00_DAT_1431eae18) == 0x18, "Struct_140474c00_
 }
 // Opaque_140474c00_factoryRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474c00_factoryRef;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

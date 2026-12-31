@@ -19,15 +19,11 @@ extern "C" void sub_14179ab50();
 extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(int* guard);
 extern "C" void crt_Init_thread_header(int* guard);
-// Opaque_14073aef0_param: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14073aef0_param;
 extern "C" void* SkillIncrease_GetEventSource(void);
 extern "C" long long LockedList_RemovePointer(BSTEventSource* a, void* b);
 // sub_14073af20: forwards self through sub_14073b8f0 (GetEventSource), then tail-calls sub_14073bf30(eventSource, self).
 struct Opaque_14073af20_eventSource;
-// Opaque_14073af20_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14073af20_self;
-extern "C" long long BSTEventSource_RemoveListener_3bf30(void* a, Opaque_14073af20_self* b);
+extern "C" long long BSTEventSource_RemoveListener_3bf30(void* a, SkillIncrease* b);
 
 // sub_14073b8f0  name: SkillIncrease::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14073b8f0: thread-safe function-local static accessor. First call builds the static at DAT_1432448c0:
@@ -62,7 +58,7 @@ char* SkillIncrease::GetEventSource() {
 // sub_14073aef0: calls sub_14073b8f0() and tail-calls sub_14073bb60(result, a1).
 long long SkillIncrease::UnregisterEventSink() {
     SKD_FN(14073aef0);
-    Opaque_14073aef0_param* param /* src: GUESS (low) */ = (Opaque_14073aef0_param*)this;
+    SkillIncrease* param /* src: GUESS (low) */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)SkillIncrease_GetEventSource();  // src: GUESS (medium) SkillIncrease::GetEventSource result
     return LockedList_RemovePointer(eventSource, param);
 }
@@ -71,7 +67,7 @@ long long SkillIncrease::UnregisterEventSink() {
 // sub_14073af20: forwards self through sub_14073b8f0 (GetEventSource), then tail-calls sub_14073bf30(eventSource, self).
 long long SkillIncrease::SendEvent() {
     SKD_FN(14073af20);
-    Opaque_14073af20_self* self /* src: GUESS (low) */ = (Opaque_14073af20_self*)this;
+    SkillIncrease* self /* src: GUESS (low) */ = this;
     Opaque_14073af20_eventSource* eventSource = (Opaque_14073af20_eventSource*)(((void* (*)(void* a))SkillIncrease_GetEventSource)(self));  // src: GUESS (medium)
     return BSTEventSource_RemoveListener_3bf30(eventSource, self);
 }

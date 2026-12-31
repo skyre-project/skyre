@@ -55,8 +55,6 @@ struct Struct_1401aa880_e {
 static_assert(sizeof(Struct_1401aa880_e) == 0x18, "Struct_1401aa880_e layout");
 }
 
-// Opaque_1401a1500_pl: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401a1500_pl;
 extern "C" {
 void ScrapHeap_SetKeepPages(void*);
 void ScrapHeap_ClearKeepPages(void*);
@@ -144,7 +142,7 @@ void TES::UpdateCellAnimations(float dt /* src: GUESS (high) */) {
     TESObjectCELL* world = this->interiorCell;  // src: GUESS (medium) active cell world
     float ax = 0.0f, ay = 0.0f;  // src: GUESS (low) player position offsets
     if (world == 0) {
-        Opaque_1401a1500_pl* pl = (Opaque_1401a1500_pl*)this->sky;  // src: GUESS (medium) player ref
+        Sky* pl = this->sky;  // src: GUESS (medium) player ref
         ax = ((Sky*)pl)->windSpeed;
         ay = ((Sky*)pl)->windAngle;
     }
@@ -167,11 +165,11 @@ void TES::UpdateCellAnimations(float dt /* src: GUESS (high) */) {
         if (this->worldSpace != 0) skyCell = (TESObjectCELL*)TESWorldSpace_GetSkyCell(this->worldSpace);
         {
             ScopeGuard g(g_TES_SystemInit_ptr);  // src: GUESS (medium) guard for free update queue
-            BSJobs_JobList_AddJob(g_TES_SystemInit_ptr, (void*)sub_1402b79a0, 0, 0);
+            BSJobs_JobList_AddJob(g_TES_SystemInit_ptr, sub_1402b79a0, 0, 0);
             sub_140ebb120(g_TES_SystemInit_ptr, 1);
             if (skyCell) sub_1402b9d60(skyCell, g_TES_SystemInit_ptr, g_TES_SystemInit_ptr_2);
             sub_140ebb120(g_TES_SystemInit_ptr, 2);
-            if (skyCell) BSJobs_JobList_AddJob(g_TES_SystemInit_ptr, (void*)sub_1402b7ba0, skyCell, 0);
+            if (skyCell) BSJobs_JobList_AddJob(g_TES_SystemInit_ptr, sub_1402b7ba0, skyCell, 0);
             this->gridCells->UpdateManagedNodes(fCellAppTime, (Opaque_140227750_target*)g_TES_SystemInit_ptr);
         }
         BSJobs_JobList_Submit(g_TES_SystemInit_ptr, 0, 0);
@@ -233,7 +231,7 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy) {
                                             break;
                                         }
                                         e = (Struct_1401aa880_e*)e->next;
-                                        end = &e->cellKey == (unsigned*)world->cellMap.sentinel;
+                                        end = &e->cellKey == world->cellMap.sentinel;
                                     }
                                 }
                             }
@@ -281,7 +279,7 @@ void TES::GridArrayLoad() {
             do {
                 unsigned cellY = (int)originY + (int)col;  // src: GUESS (medium)
                 this->LoadGridCell((int)row, (int)col, cellX, cellY);
-                TESObjectCELL* cell = g_pTESDataHandler->GetCellFromCellCoord(cellX, cellY, (TESWorldSpace*)(this->worldSpace), 0);  // src: GUESS (medium) [retyped cell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
+                TESObjectCELL* cell = g_pTESDataHandler->GetCellFromCellCoord(cellX, cellY, (this->worldSpace), 0);  // src: GUESS (medium) [retyped cell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
                 if (cell != 0) {
                     if ((*(u8*)&cell->cellFlags & 1) == 0) {
                         u64 idx = 0;  // src: GUESS (low)

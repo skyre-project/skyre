@@ -28,9 +28,6 @@ struct Struct_140540360_table {
 static_assert(sizeof(Struct_140540360_table) == 0x10, "Struct_140540360_table layout");
 }
 
-// Opaque_140540360_hi: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140540360_hi;
-
 // Opaque_140540360_lo: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140540360_lo;
 
@@ -109,7 +106,7 @@ extern "C" __int64 sub_140540360(Struct_140540360_table* table /* src: GUESS (me
         if (span > *(float*)kFloat_1p192093em7) t = (target - loKey) / span;
         const char* base = (const char*)(table->keys & ~1ull);  // src: GUESS (medium)
         const Opaque_140540360_lo* lo = (Opaque_140540360_lo*)(seg ? (const void*)&((NiQuaternion*)base)[(seg - 1)] : (const void*)NiQuaternion_IDENTITY);  // src: GUESS (medium)
-        const Opaque_140540360_hi* hi = (Opaque_140540360_hi*)&((NiQuaternion*)base)[seg];  // src: GUESS (medium)
+        const NiQuaternion* hi = &((NiQuaternion*)base)[seg];  // src: GUESS (medium)
         return NiQuaternion_Slerp(out, t, lo, hi);
     }
     return ret;  // src: GUESS (low)

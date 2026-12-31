@@ -85,7 +85,6 @@ struct Coll {
 };
 }
 struct AnimationSystemUtils__TESModelAndAnimationHandles;
-struct Opaque_140152454_a1;
 extern "C" AnimationSystemUtils__TESModelAndAnimationHandles* TESModelDB_TESQueuedHandles_dtor_52890(void* self, char freeFlags);  // 140152890
 
 // sub_140151f40  name: AnimationSystemUtils::TESModelAndAnimationHandles::TESModelAndAnimationHandles  // src: FO4_PDB (AnimationSystemUtils::TESModelAndAnimationHandles::TESModelAndAnimationHandles, vtref sim 0.85)
@@ -94,7 +93,7 @@ extern "C" AnimationSystemUtils__TESModelAndAnimationHandles* TESModelDB_TESQueu
 // qwords at +0x88/+0x90; returns self.
 AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESModelAndAnimationHandles::TESModelAndAnimationHandles(unsigned long long baseArg /* src: GUESS (low) */, QueuedFile* baseParam /* src: GUESS (low) */) {
     SKD_FN(140151f40);
-    GUARD(BSQueuedResourceCollectionBase_ctor_c8380((void**)this, baseArg, baseParam));
+    GUARD(BSQueuedResourceCollectionBase_ctor_c8380(this, baseArg, baseParam));
     ((void**)this)[0] = vtbl_1417e2c48;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_1417e2ce8;
     Struct_140151f40_arrayHeader* arrayHeader = (Struct_140151f40_arrayHeader*)&this->entryCapacity;  // src: GUESS (medium) array header at +0x58
@@ -181,6 +180,6 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
 // Adjustor thunk for sub_140152890 (-0x38)
 AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESModelAndAnimationHandles::Destruct_140152454(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140152454);
-    Opaque_140152454_a1* handlesBase = (Opaque_140152454_a1*)this;
+    AnimationSystemUtils__TESModelAndAnimationHandles* handlesBase = this;
     return TESModelDB_TESQueuedHandles_dtor_52890((char*)handlesBase - 0x38, freeFlag);
 }

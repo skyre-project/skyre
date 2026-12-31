@@ -355,7 +355,6 @@ struct ModeDesc {
     int scaling;
 };
 }
-struct Opaque_141009960_unused;
 extern "C" char DAT_143335600[];
 extern "C" int DAT_1433364c8;
 extern "C" float DAT_1433364b4;
@@ -1295,7 +1294,7 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
 // sub_141009960  name: BSGraphics::Renderer::UpdateViewPort  // src: COMMONLIB (CommonLibSSE-po3)
 float BSGraphics__Renderer::UpdateViewPort(int width /* src: GUESS (medium) */, unsigned int height /* src: GUESS (medium) */, char skipScale /* src: GUESS (low) */) {
     SKD_FN(141009960);
-    Opaque_141009960_unused* unused /* src: GUESS (low) */ = (Opaque_141009960_unused*)this;
+    BSGraphics__Renderer* unused /* src: GUESS (low) */ = this;
     float unitScale = kFloat_1_copy10;  // src: GUESS (low)
     float scaleX = unitScale;  // src: GUESS (low)
     float scaleY = unitScale;  // src: GUESS (low)
@@ -1378,11 +1377,11 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
     char* self /* src: GUESS (medium) */ = (char*)this;
     if (desc[4] == -1) {
         Desc viewDesc;  // src: GUESS (medium)
-        char eFlag = *((char*)((Struct_14100a590_desc*)desc)->allowMipGeneration);  // src: GUESS (low)
+        char eFlag = *(((Struct_14100a590_desc*)desc)->allowMipGeneration);  // src: GUESS (low)
         viewDesc.a = desc[0];
         viewDesc.b = desc[1];
         viewDesc.d = 1;
-        bool bigFmt = *((char*)((Struct_14100a590_desc*)desc)->hasUnorderedAccess) != 0;  // src: GUESS (low)
+        bool bigFmt = *(((Struct_14100a590_desc*)desc)->hasUnorderedAccess) != 0;  // src: GUESS (low)
         viewDesc.c = (eFlag == 0);
         viewDesc.e = desc[2];
         int stride = 0x28;  // src: GUESS (low)
@@ -1394,19 +1393,19 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
         viewDesc.k = (eFlag != 0);
         char* slotBase = (char*)&((Struct_14100a590_self_el*)self)[slot];  // src: GUESS (medium)
         void* dev = (*(void**)&BSGraphics_pDevice);  // src: GUESS (medium)
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->texture);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, &((Struct_14100a590_slotBase*)slotBase)->texture);  // class: GUESS (confidence: medium) (read, not recorded)
         dev = (*(void**)&BSGraphics_pDevice);
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->renderTargetView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, 0, &((Struct_14100a590_slotBase*)slotBase)->renderTargetView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         dev = (*(void**)&BSGraphics_pDevice);
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->shaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
-        if (*((char*)((Struct_14100a590_desc*)desc)->hasCopy)) {
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, 0, &((Struct_14100a590_slotBase*)slotBase)->shaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        if (*(((Struct_14100a590_desc*)desc)->hasCopy)) {
             viewDesc.i = 8;
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->textureCopy);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateTexture2D)(dev, &viewDesc, 0, &((Struct_14100a590_slotBase*)slotBase)->textureCopy);  // class: GUESS (confidence: medium) (read, not recorded)
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->textureCopy, 0, (char*)&((Struct_14100a590_slotBase*)slotBase)->copyShaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_slotBase*)slotBase)->textureCopy, 0, &((Struct_14100a590_slotBase*)slotBase)->copyShaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        if (*((char*)((Struct_14100a590_desc*)desc)->hasUnorderedAccess)) {
+        if (*(((Struct_14100a590_desc*)desc)->hasUnorderedAccess)) {
             Desc5 mipDesc;  // src: GUESS (low)
             mipDesc.a = desc[2];
             mipDesc.b = 4;
@@ -1414,7 +1413,7 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
             mipDesc.d = 0;
             mipDesc.e = 0;
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, &mipDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unorderedAccessView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_slotBase*)slotBase)->texture, &mipDesc, &((Struct_14100a590_slotBase*)slotBase)->unorderedAccessView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     } else {
         Desc5 srcDesc;  // src: GUESS (low)
@@ -1425,15 +1424,15 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
         srcDesc.e = 0;
         char* slotBase = (char*)&((Struct_14100a590_self_el*)self)[slot];  // src: GUESS (medium)
         void* dev = (*(void**)&BSGraphics_pDevice);  // src: GUESS (low)
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &srcDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->renderTargetView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateRenderTargetView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &srcDesc, &((Struct_14100a590_slotBase*)slotBase)->renderTargetView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         Desc5 copyDesc;  // src: GUESS (low)
         copyDesc.a = desc[2];
         copyDesc.b = 4;
         copyDesc.c = desc[4];
         copyDesc.d = 1;
         dev = (*(void**)&BSGraphics_pDevice);
-        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &copyDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->shaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
-        if (*((char*)((Struct_14100a590_desc*)desc)->hasUnorderedAccess)) {
+        ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateShaderResourceView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &copyDesc, &((Struct_14100a590_slotBase*)slotBase)->shaderResourceView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+        if (*(((Struct_14100a590_desc*)desc)->hasUnorderedAccess)) {
             Desc5 lastDesc;  // src: GUESS (low)
             lastDesc.a = desc[2];
             lastDesc.b = 4;
@@ -1441,7 +1440,7 @@ void BSGraphics__Renderer::CreateRenderTarget(unsigned int slot /* src: GUESS (h
             lastDesc.d = 0;
             lastDesc.e = 0;
             dev = (*(void**)&BSGraphics_pDevice);
-            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &lastDesc, (char*)&((Struct_14100a590_slotBase*)slotBase)->unorderedAccessView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((Fn)(*(const ID3D11Device_vtbl**)dev)->CreateUnorderedAccessView)(dev, ((Struct_14100a590_self_el_b*)((Struct_14100a590_self_h*)self)->renderTargets)[(unsigned)desc[5]].texture, &lastDesc, &((Struct_14100a590_slotBase*)slotBase)->unorderedAccessView[0]);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 }
@@ -1602,7 +1601,7 @@ long long BSGraphics__Renderer::DrawDynamicLineShape(Struct_14100bcd0* desc /* s
     flags1 = desc->dynamicBufferOffset;
     buffers[0] = *(long long*)desc;
     offsets[1] = (unsigned)(packedKey >> 2) & 0x3c;
-    buffers[1] = ((long long*)((char*)g_BSGraphics_DispatchCurrentTableEntry_data))[g_AllocateDynamicBufferRange_index];
+    buffers[1] = ((long long*)(g_BSGraphics_DispatchCurrentTableEntry_data))[g_AllocateDynamicBufferRange_index];
     ((void (*)(void*, int, int, long long*, int*, int*))(*(ID3D11DeviceContext_vtbl**)(*(void**)&BSGraphics_pContext))->IASetVertexBuffers)((*(void**)&BSGraphics_pContext), 0, 2, buffers, offsets, &flags0);
     long long result = ((long long (*)(void*, int, unsigned, int))(*(ID3D11DeviceContext_vtbl**)(*(void**)&BSGraphics_pContext))->DrawIndexed)((*(void**)&BSGraphics_pContext), 2 * count, flags, 0);
     desc->dynamicBufferOffset = -1;  // reset the descriptor's state field after the draw
@@ -1613,7 +1612,7 @@ long long BSGraphics__Renderer::DrawDynamicLineShape(Struct_14100bcd0* desc /* s
 // min(0xffff / (3 * u16 at +0x158), 0xffff / u16 at +0x15a) of the second argument.
 unsigned int BSGraphics__Renderer::UpdateIndexBufferForInstancing(BSTriShape* shape /* src: GUESS (medium) */) {
     SKD_FN(14100d950);
-    void* context /* src: GUESS (low) */ = (void*)this;
+    void* context /* src: GUESS (low) */ = this;
     (void)context;
     unsigned int maxByTriangles = 0xffffu / (unsigned)(shape->triangleCount * 3u);  // src: GUESS (medium)
     unsigned int maxByVertices = 0xffffu / (unsigned)shape->vertexCount;  // src: GUESS (medium)
@@ -2044,7 +2043,7 @@ void* BSGraphics__Renderer::CleanupCommandBuffer(unsigned long long* key /* src:
     // walk the collision chain until the key matches or the chain end is reached
     while (entry->key != *key) {
         entry = (Struct_141010ae0_entry*)entry->next;
-        if ((char*)entry == (char*)table->sentinel) return entry;
+        if (entry == table->sentinel) return entry;
     }
     Struct_141010ae0_node* node = (Struct_141010ae0_node*)entry->timer;  // src: GUESS (medium)
     if (node) {

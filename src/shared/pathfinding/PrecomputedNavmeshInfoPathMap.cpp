@@ -1,6 +1,7 @@
 // PrecomputedNavmeshInfoPathMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PrecomputedNavmeshInfoPathMap.h
 #include "types/PrecomputedNavmeshInfoPathMap.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1411f0590.h"
 #include "types/TES.h"
 #include "types/TESDataHandler.h"
@@ -11,8 +12,6 @@
 #include "global_names.h"  // global names
 extern "C" void sub_1411f0590(void* self);
 struct Pathing;
-namespace {
-}
 namespace {
 // Struct_1404c83b0_tlsObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c83b0_tlsObj {
@@ -43,7 +42,6 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" Pathing* DAT_1431df208;
-struct Struct_1411b6f20;
 struct TES;
 struct TESObjectREFR;
 extern "C" TES* DAT_1432303b8;
@@ -52,7 +50,7 @@ extern "C" void EmptyFunction_c3370();  // 1404c3370
 extern "C" long long NavMeshInfoMap_ClearAllPrecomputedPathFlags(char* self);  // 1404c6a80
 extern "C" __int64 sub_1404c8780(char* owner, unsigned char index, unsigned long long* out);
 extern "C" unsigned int TESObjectCELL_CollectReferencesOfBase(TESObjectCELL* a1, void* a2);  // 1404c8960
-extern "C" void* Pathing_MakePathingLocation(Pathing* self, Struct_1411b6f20* result, TESObjectREFR* owner);  // 1404d7280
+extern "C" void* Pathing_MakePathingLocation(Pathing* self, BSPathingLocation* result, TESObjectREFR* owner);  // 1404d7280
 extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -106,7 +104,7 @@ struct ScrapArrayGuard {
 struct HandleGuard {
     char buf[48];
     __forceinline HandleGuard(char* item) {
-        Pathing_MakePathingLocation(Pathing_pInstance, (Struct_1411b6f20*)buf, (TESObjectREFR*)item);
+        Pathing_MakePathingLocation(Pathing_pInstance, (BSPathingLocation*)buf, (TESObjectREFR*)item);
     }
     __forceinline ~HandleGuard() {
         BSPathingLocation_dtor_b6ab0(buf);

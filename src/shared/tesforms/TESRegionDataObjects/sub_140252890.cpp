@@ -1,7 +1,7 @@
 // name: TESRegionDataObjects::CopyFrom  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of TESRegionData; the name our header has for it from CommonLib; LE: BlendInto)
 // sub_140252890: merges or replaces crime/detection list data between two actors/packages based on flags and priority
 #include "polymorphic_object.h"
-#include "types/Struct_140258710.h"
+#include "types/TESRegionObjectList.h"
 #include "types/TESRegionDataObjects.h"
 #include "types/TESRegionData.h"
 #include "types/TESRegionObjectList.h"

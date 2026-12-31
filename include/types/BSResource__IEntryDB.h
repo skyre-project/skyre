@@ -21,7 +21,7 @@ struct BSResource__IEntryDB_vtbl {
 };
 static_assert(sizeof(BSResource__IEntryDB_vtbl) == 0x30, "BSResource__IEntryDB vtable");
 
-struct Struct_140ec9c20;  // classhdr: method type
+struct BSResource__ID;
 struct BSResource__IEntryDB {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSResource__IEntryDB();             // slot 000
@@ -43,7 +43,7 @@ struct BSResource__IEntryDB {
     SKD_METHOD void FlushLoads(unsigned int count /* src: GUESS (low) */, unsigned int floor /* src: GUESS (low) */); // sub_140ecd7c0
     SKD_METHOD BSResource__IEntryDB* Destruct_140ecddb0(unsigned flags /* src: GUESS (medium) */) noexcept; // sub_140ecddb0
     SKD_METHOD int ProcessDeferredJobs(long long context /* src: GUESS (medium) */, long long param_3 /* src: GUESS (low) */, long long extra /* src: GUESS (low) */); // sub_140ecd910
-    __declspec(noinline) char ExistsIn(Struct_140ec9c20* b);      // sub_140ecd760
+    __declspec(noinline) char ExistsIn(BSResource__ID* b);      // sub_140ecd760
     static SKD_METHOD bool QIsPrimaryLoadingThread();   // sub_140ecdb80
 };
 

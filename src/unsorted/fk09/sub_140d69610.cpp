@@ -1,6 +1,6 @@
 // name: GASArrayObject::ToString  // src: GUESS (confidence: high) (joins elements with "," into a string, guards recursion depth at 255, writes the string result)
 // sub_140d69610: Scaleform GASArrayObject::ToString native method implementation
-#include "types/Struct_140d0cd70.h"
+#include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140cf4d20.h"
 #include "types/Struct_140d12200.h"
@@ -94,13 +94,13 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
         __int64 logPtr = (long long)arr->unk68;
         GFxLogBase_GFxLog_LogScriptError(logPtr + 0x18, "256 levels of recursion is reached\n");
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->Result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
+        GASValue* res = call->Result;  // src: GUESS (confidence: low) (read off the code: res -> GASValue)
         Struct_140d69610_env* env = (Struct_140d69610_env*)call->Env;
         Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->stringContext;
-        if (res->valueType >= 5u) {
+        if (res->T >= 5u) {
             GASValue_DropRefs(res);
         }
-        res->valueType = 5;
+        res->T = 5;
         Struct_140d69610_emptyStr* emptyStr = (Struct_140d69610_emptyStr*)sc->emptyStr;
         res->payload = emptyStr;
         ++emptyStr->refCount;
@@ -119,11 +119,11 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
         Struct_140cf4d20* strNode = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(stringContext->stringManager, strData, strLen);
         ++strNode->refCount;
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->Result;
-        if (res->valueType >= 5u) {
+        GASValue* res = call->Result;
+        if (res->T >= 5u) {
             GASValue_DropRefs(res);
         }
-        res->valueType = 5;
+        res->T = 5;
         res->payload = strNode;
 
         int rc = strNode->refCount - 1;

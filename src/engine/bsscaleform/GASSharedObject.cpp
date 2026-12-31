@@ -8,8 +8,6 @@ struct GASEnvironment;
 struct GASObject;
 struct GASPropFlags;
 struct GASValue;
-// Opaque_140dce3b0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dce3b0_a1;
 // Opaque_140dce3b0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140dce3b0_a4;
 // Opaque_140dce3b0_a5: an object the code only passes on; src: SHAPE (class not known)
@@ -20,7 +18,7 @@ extern "C" char GASObject_SetMember(GASObject* owner, GASEnvironment* environmen
 // sub_140dce3b0: returns 1 if **a3 equals "Data", else tail-calls sub_140d13d30
 bool GASSharedObject::SetMember(GASEnvironment* environment, s64* name, void* value__p, void* flags__p) {
     SKD_FN(140dce3b0);
-    Opaque_140dce3b0_a1* self = (Opaque_140dce3b0_a1*)this;
+    GASSharedObject* self = this;
     Opaque_140dce3b0_a4* value = (Opaque_140dce3b0_a4*)value__p;
     Opaque_140dce3b0_a5* flags = (Opaque_140dce3b0_a5*)flags__p;  // src: GUESS (confidence: low) (read off the code: a2 -> GASEnvironment)
     if (strcmp(*(const char**)(*name), "Data") == 0)

@@ -1,6 +1,6 @@
 // name: BSScript::Internal::VirtualMachine::EmptyStack  // src: FO4_PDB (BSScript::Internal::VirtualMachine::EmptyStack, exact hash of the masked bytes, unique on both sides)
 // sub_1414bcf20: walk list at a2+0x60, resolve node+0x28, dispatch per node
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__Object.h"
 
 namespace {
@@ -21,8 +21,8 @@ extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 14149
 extern "C" void BSScript_Object_UnlockForRunning(void* a, void* b);  // 14148f380
 extern "C" char BSScript_Stack_PopFrame(void* a);  // 14149e420
 
-extern "C" void sub_1414bcf20(Opaque_1414bcf20_ctx* ctx /* src: GUESS (low) */, Struct_14149c7d0* apStack /* name src: FO4_PDB */) {
-    Struct_1414bcf20_node* node = (Struct_1414bcf20_node*)*(char**)&apStack->topFrame;  // src: GUESS (medium)
+extern "C" void sub_1414bcf20(Opaque_1414bcf20_ctx* ctx /* src: GUESS (low) */, BSScript__Stack* apStack /* name src: FO4_PDB */) {
+    Struct_1414bcf20_node* node = (Struct_1414bcf20_node*)*(char**)&apStack->top;  // src: GUESS (medium)
     while (node) {
         BSScript__Object* resolved = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference(&node->selfVariable);  // src: GUESS (medium)
         if (resolved)

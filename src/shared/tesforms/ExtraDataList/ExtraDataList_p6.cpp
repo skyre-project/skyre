@@ -95,8 +95,6 @@ struct Struct_1401749e0_x19 {
 };
 }
 
-// Opaque_1401749e0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401749e0_ctx;
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 // lock enter
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
@@ -175,12 +173,12 @@ struct LockGuard {
 // entries written is patched back into the buffer header at the end.
 void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1401749e0);
-    RLock outer((char*)&this->_lock);  // src: GUESS (low)
+    RLock outer(&this->_lock);  // src: GUESS (low)
     unsigned count = 0;  // src: GUESS (medium)
     unsigned scratch = 0;  // src: GUESS (low)
     unsigned startPos = buf->StartVariableSizedValue();  // src: GUESS (medium)
-    TESObjectREFR* ref = (TESObjectREFR*)(buf->GetReference());  // src: GUESS (medium)
-    Opaque_1401749e0_ctx* ctx = (Opaque_1401749e0_ctx*)buf->GetActor();  // src: GUESS (low)
+    TESObjectREFR* ref = (buf->GetReference());  // src: GUESS (medium)
+    Actor* ctx = buf->GetActor();  // src: GUESS (low)
     char refFlag;  // src: GUESS (low)
     if (ref == 0)
         refFlag = 0;
@@ -218,7 +216,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 break;
             case 0x18:
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
-                W((char*)&((Struct_1401749e0_n*)n)->unk18, 0xc, 4);
+                W(&((Struct_1401749e0_n*)n)->unk18, 0xc, 4);
                 fieldPtr = n + 0x24;
                 goto write4;
             case 0x19: {
@@ -249,7 +247,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                     char* e = FLD<char*>(p, 0);  // src: GUESS (low)
                     if (e != 0) {
                         WF(FLD<void*>(e, 0));
-                        W((char*)&((Struct_1401749e0_1401749e0*)e)->unk08[0], 1, 1);
+                        W(&((Struct_1401749e0_1401749e0*)e)->unk08[0], 1, 1);
                         acc = (unsigned)(acc + 1);
                     }
                 }
@@ -331,7 +329,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
             }
             case 0x32:
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk28);
-                ActiveEffect_SaveActiveEffectList(buf, (char*)&((Struct_1401749e0_n*)n)->unk30);
+                ActiveEffect_SaveActiveEffectList(buf, &((Struct_1401749e0_n*)n)->unk30);
                 break;
             case 0x34:
                 pos = buf->StartVariableSizedValue();
@@ -370,13 +368,13 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 MenuTopic_SaveGame(*(void**)&((Struct_1401749e0_n*)n)->unk10, buf);
                 break;
             case 0x4f:
-                W((char*)&((Struct_1401749e0_n*)n)->unk10, 1, 1);
+                W(&((Struct_1401749e0_n*)n)->unk10, 1, 1);
                 fieldPtr = n + 0x11;
             write1:
                 W(fieldPtr, 1, 1);
                 break;
             case 0x53:
-                W((char*)&((Struct_1401749e0_n*)n)->unk20, 4, 4);
+                W(&((Struct_1401749e0_n*)n)->unk20, 4, 4);
                 break;
             case 0x58: {
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk18);
@@ -399,16 +397,16 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                     } while (left != 0);
                 }
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk28);
-                W((char*)&((Struct_1401749e0_n*)n)->unk30, 1, 1);
+                W(&((Struct_1401749e0_n*)n)->unk30, 1, 1);
                 break;
             }
             case 0x5c: {
-                W((char*)&((Struct_1401749e0_n*)n)->unk10, 2, 2);
+                W(&((Struct_1401749e0_n*)n)->unk10, 2, 2);
                 W(n + 0x14, 4, 4);
                 W(n + 0x38, 4, 4);
                 W(n + 0x12, 1, 1);
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk18);
-                if ((char*)&((Struct_1401749e0_n*)n)->unk20 == 0)
+                if (&((Struct_1401749e0_n*)n)->unk20 == 0)
                     acc = 0;
                 else
                     acc = *(unsigned*)&((Struct_1401749e0_n*)n)->unk30;
@@ -484,8 +482,8 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                     char* e = FLD<char*>(p, 0);  // src: GUESS (low)
                     if (e != 0) {
                         WF(FLD<void*>(e, 0));
-                        W((char*)&((Struct_1401749e0_1401749e0*)e)->unk08[0], 4, 4);
-                        W((char*)&((Struct_1401749e0_1401749e0*)e)->unk0C, 4, 4);
+                        W(&((Struct_1401749e0_1401749e0*)e)->unk08[0], 4, 4);
+                        W(&((Struct_1401749e0_1401749e0*)e)->unk0C, 4, 4);
                         acc = (unsigned)(acc + 1);
                     }
                 }
@@ -493,8 +491,8 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 break;
             case 0x71: {
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
-                W((char*)&((Struct_1401749e0_n*)n)->unk18, 1, 1);
-                W((char*)&((Struct_1401749e0_n*)n)->unk1C, 4, 4);
+                W(&((Struct_1401749e0_n*)n)->unk18, 1, 1);
+                W(&((Struct_1401749e0_n*)n)->unk1C, 4, 4);
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk20);
                 if (ExtraSayToTopicInfo_GetTopic(n) == 0) {
                     Struct_140528cd0* mem = (Struct_140528cd0*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (low)
@@ -522,16 +520,16 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
             case 0x87: {
                 W(n + 0x14, 0xc, 4);
                 BGSSaveGameBuffer_SaveFormID_39a80(buf, *(long long*)&((Struct_1401749e0_n*)n)->unk20, 0);
-                W((char*)&((Struct_1401749e0_n*)n)->unk10, 4, 4);
+                W(&((Struct_1401749e0_n*)n)->unk10, 4, 4);
                 pos = buf->StartVariableSizedValue();
                 for (char* p = (char*)&((Struct_1401749e0_n*)n)->unk28; p != 0; p = NODE_NEXT(p)) {  // src: GUESS (low)
                     char* e = FLD<char*>(p, 0);  // src: GUESS (low)
                     if (e != 0) {
                         W(e, 0xc, 4);
                         BGSSaveGameBuffer_SaveFormID_39a80(buf, *(int*)&((Struct_1401749e0_1401749e0*)e)->unk0C, 0);
-                        W((char*)&((Struct_1401749e0_1401749e0*)e)->unk10[0], 0xc, 4);
+                        W(&((Struct_1401749e0_1401749e0*)e)->unk10[0], 0xc, 4);
                         BGSSaveGameBuffer_SaveFormID_39a80(buf, *(int*)&((Struct_1401749e0_1401749e0*)e)->unk1C, 0);
-                        W((char*)&((Struct_1401749e0_1401749e0*)e)->unk20[0], 1, 1);
+                        W(&((Struct_1401749e0_1401749e0*)e)->unk20[0], 1, 1);
                         acc = (unsigned)(acc + 1);
                     }
                 }
@@ -560,7 +558,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 break;
             case 0x95:
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
-                W((char*)&((Struct_1401749e0_n*)n)->unk18, 4, 4);
+                W(&((Struct_1401749e0_n*)n)->unk18, 4, 4);
                 break;
             case 0x98:
                 sub_14018a340(n, buf);
@@ -603,7 +601,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 ExtraScriptedAnimDependence_SaveGame(n, buf);
                 break;
             case 0xb0:
-                W((char*)&((Struct_1401749e0_n*)n)->unk10, 4, 4);
+                W(&((Struct_1401749e0_n*)n)->unk10, 4, 4);
                 W(n + 0x14, 4, 4);
                 break;
             }
@@ -619,6 +617,6 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
 // unlock (sub_140ce3520) in the guard dtor if the lock ptr is non-null.  Modelled with an RAII guard (EH -2 frame).
 void ExtraDataList::RemoveExtraLocked(ExtraPersistentCell* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(14017fa30);
-    LockGuard guard((char*)&this->_lock);  // src: GUESS (high) RAII unlock on scope exit
+    LockGuard guard(&this->_lock);  // src: GUESS (high) RAII unlock on scope exit
     ((BaseExtraList*)this)->Remove(extra, flag);
 }

@@ -1,12 +1,12 @@
 // name: WritePNGGammaChunk  // src: GUESS (confidence: medium) (writes length 4, "gAMA" type, big-endian gamma value, then CRC-style calls; returns a2>>8 when self )
 // Writes a PNG gAMA-style chunk (length, type, data, CRC) to a stream object; returns a2>>8 when self is null.
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include "skd_ints.h"
-extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
+extern "C" void png_calculate_crc(png_struct* self, const unsigned char*, unsigned);
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
 extern "C" unsigned long long png_write_data_a1850(char* self, const void* p, unsigned int n);  // 1411a1850
 
-extern "C" unsigned long long sub_1411ae790(Struct_141196a30* self, unsigned int value /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1411ae790(png_struct* self, unsigned int value /* src: GUESS (medium) */) {
     unsigned char gammaBE[4];  // src: GUESS (medium) big-endian copy of the value
     gammaBE[0] = value >> 24;
     gammaBE[1] = value >> 16;

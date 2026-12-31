@@ -3,10 +3,6 @@
 #include "gfx_png.h"
 
 namespace {
-struct InfoHead {  // png_info
-    char unk00[8];                      // 00
-    unsigned isPresent;                 // 08  the chunks that were read
-};
 constexpr unsigned kHasChromaticities = 0x4;
 constexpr unsigned kHasSrgb = 0x800;
 
@@ -17,9 +13,9 @@ struct Point {
 constexpr unsigned kOne = 100000;
 }  // namespace
 
-extern "C" void png_set_cHRM(png::Struct* png, InfoHead* info, double whiteX, double whiteY, double redX, double redY, double greenX,
+extern "C" void png_set_cHRM(png::Struct* png, png::Info* info, double whiteX, double whiteY, double redX, double redY, double greenX,
                              double greenY, double blueX, double blueY);  // png_set_cHRM
-extern "C" void png_set_cHRM_fixed(png::Struct* png, InfoHead* info, int whiteX, int whiteY, int redX, int redY, int greenX, int greenY, int blueX,
+extern "C" void png_set_cHRM_fixed(png::Struct* png, png::Info* info, int whiteX, int whiteY, int redX, int redY, int greenX, int greenY, int blueX,
                                    int blueY);  // png_set_cHRM_fixed
 extern "C" void* crt_acrt_iob_func(unsigned index);  // 1415a9912: __acrt_iob_func
 extern "C" int fprintf_0f160(void* file, const char* format, ...);  // 14090f160: fprintf
@@ -49,7 +45,7 @@ static __forceinline void IgnoreChunk(png::Struct* png, const char* warning, uns
     png_crc_finish(png, bytesLeft);
 }
 
-extern "C" void sub_1411a8c90(png::Struct* png, InfoHead* info, unsigned length) {
+extern "C" void sub_1411a8c90(png::Struct* png, png::Info* info, unsigned length) {
     constexpr unsigned kLength = 32;
     constexpr unsigned kMaxWhite = 80000;
     constexpr unsigned kStdErr = 2;
@@ -61,7 +57,7 @@ extern "C" void sub_1411a8c90(png::Struct* png, InfoHead* info, unsigned length)
     } else if (png->mode & png::kHavePLTE) {
         png_warning_a16f0(png, "Missing PLTE before cHRM");  // it should have come before the palette, but is taken anyway
     }
-    if (info && (info->isPresent & (kHasChromaticities | kHasSrgb)) == kHasChromaticities) {
+    if (info && (info->valid & (kHasChromaticities | kHasSrgb)) == kHasChromaticities) {
         IgnoreChunk(png, "Duplicate cHRM chunk", length);
         return;
     }
@@ -91,7 +87,7 @@ extern "C" void sub_1411a8c90(png::Struct* png, InfoHead* info, unsigned length)
         return;
     }
 
-    if (!info || !(info->isPresent & kHasSrgb)) {
+    if (!info || !(info->valid & kHasSrgb)) {
         png_set_cHRM(png, info, ToDouble(white.x), ToDouble(white.y), ToDouble(red.x), ToDouble(red.y), ToDouble(green.x), ToDouble(green.y),
                      ToDouble(blue.x), ToDouble(blue.y));
         png_set_cHRM_fixed(png, info, (int)white.x, (int)white.y, (int)red.x, (int)red.y, (int)green.x, (int)green.y, (int)blue.x, (int)blue.y);

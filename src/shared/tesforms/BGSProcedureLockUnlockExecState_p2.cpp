@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureLockUnlockExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureLockUnlockExecState.cpp.
 #include "polymorphic_object.h"
+#include "types/NiPoint3.h"
 #include "types/TESObjectREFR.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BGSProcedureLockUnlockExecState.h"
@@ -26,8 +27,6 @@ struct Struct_140476fd0_cur_el {
 // Opaque_140476fd0_fn: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140476fd0_fn;
 
-// Opaque_140476fd0_loc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140476fd0_loc;
 namespace {
 // Struct_140476fd0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140476fd0_arr {
@@ -147,7 +146,7 @@ void BGSProcedureLockUnlockExecState::Process(void*** pkgData /* src: GUESS (low
             AIProcess* procList = actor->currentProcess;  // src: GUESS (low)
 
             IAIWorldLocation* refObj2 = (IAIWorldLocation*)(this->location);  // src: GUESS (medium) same owner as refObj
-            Opaque_140476fd0_loc* loc = (Opaque_140476fd0_loc*)refObj2->GetLocationCoord();  // src: GUESS (low)
+            NiPoint3* loc = refObj2->GetLocationCoord();  // src: GUESS (low)
 
             TESObjectREFR* foundObj = nullptr;  // src: GUESS (low)
 

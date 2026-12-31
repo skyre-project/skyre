@@ -1,12 +1,12 @@
 // name: png_write_sRGB  // src: FO4_PDB (png_write_sRGB, obj ?, string sim 0.78)
 // sub_1411af620: validate sRGB rendering intent and emit sRGB/intent records on a1
-#include "types/Struct_141196a30.h"
-extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
+#include "types/png_struct.h"
+extern "C" void png_calculate_crc(png_struct* self, const unsigned char*, unsigned);
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
 extern "C" long long png_warning_a16f0(char* self, const char* msg);  // 1411a16f0
 extern "C" long long png_write_data_a1850(char* self, const void* data, unsigned size);  // 1411a1850
 
-extern "C" long long sub_1411af620(Struct_141196a30* self /* src: GUESS (medium) */, int intent /* src: GUESS (medium) */) {
+extern "C" long long sub_1411af620(png_struct* self /* src: GUESS (medium) */, int intent /* src: GUESS (medium) */) {
     long long status;  // src: GUESS (medium)
     if (intent >= 4)
         status = png_warning_a16f0((char*)self, "Invalid sRGB rendering intent specified");  // src: GUESS (low)

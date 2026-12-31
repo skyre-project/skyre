@@ -24,8 +24,6 @@ struct Actor;
 struct MagicItem;
 struct TESObjectREFR;
 // CombatState in sub_1408341b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-// Opaque_1408341b0_lateRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408341b0_lateRef;
 extern "C" float Actor_GetActorValuePercentage(Actor* p, unsigned int n);  // 140679a00
 extern "C" char CombatMagicCaster_CheckAlreadyCast_338f0(Actor* a, MagicItem* b);  // 1408338f0
 extern "C" bool CombatMagicCaster_CheckTargetValid_33780(void* a, Actor* b, void* c);  // 140833780
@@ -57,7 +55,7 @@ struct Rel {
 unsigned char CombatMagicCasterWard::CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */) {
     SKD_FN(1408341b0);
     unsigned char result = 0;  // src: GUESS (medium) (returned selection byte)
-    Opaque_1408341b0_lateRef* lateRef = 0;  // src: GUESS (low) (ref-counted, released at exit)
+    Actor* lateRef = 0;  // src: GUESS (low) (ref-counted, released at exit)
     char* resolvedA = 0;  // src: GUESS (low) (out of first handle resolve)
     Rel g16 = {&resolvedA};
     // splitlocal_fix: retail stack record rsp+0x48..0x58 {handleId +0x0, handlePtr +0x8} as ONE object (were separate locals)
@@ -101,7 +99,7 @@ unsigned char CombatMagicCasterWard::CheckShouldEquip(CombatController* apCombat
             Actor* resolvedB = 0;  // src: GUESS (low) (out of second handle resolve)
             if (handleIdB) {
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleIdC, &resolvedB);
-                lateRef = (Opaque_1408341b0_lateRef*)resolvedB;
+                lateRef = resolvedB;
                 weaponObj = resolvedB;
             }
             if (CombatUtilities_IsInAttackRange(weaponObj, (TESObjectREFR*)targetObj, fCombatMagicWardAttackRangeDistance)) {
@@ -111,7 +109,7 @@ unsigned char CombatMagicCasterWard::CheckShouldEquip(CombatController* apCombat
                 } else if (x > fCombatMagicDefaultShortDuration) {
                     result = CombatState_CheckTargetEngaged(apCombatController->state);
                 } else {
-                    result = weaponObj->IsPointInViewCone((float*)&((TESObjectREFR*)targetObj)->data.location.x, kFloat_2p094395);
+                    result = weaponObj->IsPointInViewCone(&((TESObjectREFR*)targetObj)->data.location.x, kFloat_2p094395);
                 }
             }
             if (lateRef) {

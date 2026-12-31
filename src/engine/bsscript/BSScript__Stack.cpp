@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "types/Struct_14149e420.h"
 #include "types/BSScript__StackFrame.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include <string.h>
 #include "types/Struct_14149e660.h"
 #include "types/BSScript__IFunction.h"
@@ -25,7 +25,7 @@
 #include <stddef.h>
 #include "types/BSScript__Internal__CodeTasklet.h"
 #include "types/BSScript__IStackCallbackSaveInterface.h"
-#include "types/Struct_14149e920.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__ErrorLogger.h"
 #include "skd_ints.h"
 #include <windows.h>
@@ -456,8 +456,8 @@ struct ScrapArray_14149fc70 {
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSScript_Variable_CastToString(unsigned* self, char* buf, unsigned bufSize, char quoteStr, unsigned char nameOnly);  // 1414915c0
-extern "C" void BSScript_Stack_ConvertToStackTrace(Struct_14149e920* stack, char* out);
-extern "C" void BSScript_Stack_DumpBaseDebugInfo(Struct_14149e920* self, BSScript__ErrorLogger* arkErrorLogger);  // 1414a0ac0
+extern "C" void BSScript_Stack_ConvertToStackTrace(BSScript__Stack* stack, char* out);
+extern "C" void BSScript_Stack_DumpBaseDebugInfo(BSScript__Stack* self, BSScript__ErrorLogger* arkErrorLogger);  // 1414a0ac0
 extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* self, unsigned int targetOffset);  // 1414a3350
 // 1414a3350
 namespace {
@@ -583,7 +583,7 @@ void BSScript__Stack::Dtor() {
         if (_InterlockedExchangeAdd(&taskletRef->rc, -1) == 1) ((PolymorphicObject*)taskletRef)->DeletingDtor(1);
     }
     BSScript_Variable_Cleanup(this->returnValue);
-    BSScript_Stack_ClearEntries(this->pages);
+    BSScript_Stack_ClearEntries((char*)&this->pageCapacity);
 }
 
 // sub_14149e860  name: BSScript::Stack::GetStackFrameVariable  // src: COMMONLIB (CommonLibSSE-po3)
@@ -596,7 +596,7 @@ long long BSScript__Stack::GetStackFrameVariable(void* argA /* src: GUESS (low) 
     BSScript_Stack_CalculateVariablePosition(this, argA, (int)argB, &idx, &adj);
     // inline small-buffer check: length >= 0 means the storage is heap-allocated
     char* base = (char*)&((Struct_14149e860_this*)this)->pages;  // src: GUESS (medium)
-    if ((*(int*)&this->pages) >= 0)
+    if (this->pageCapacity >= 0)
         base = *(char**)base;
     return ((Struct_14149e860_base_el*)base)[(unsigned long long)idx].page + 4 + adj;
 }
@@ -650,14 +650,14 @@ struct Struct_14149e420_v26_a {
 // records) it spanned and zeroes its storage. Runs under allocation tag 0x14.
 char BSScript__Stack::PopFrame() {
     SKD_FN(14149e420);
-    Struct_14149c7d0* self /* src: GUESS (medium) */ = (Struct_14149c7d0*)this;
+    BSScript__Stack* self /* src: GUESS (medium) */ = (BSScript__Stack*)this;
     AutoMemContext tag(MC_VM_SYSTEM);
     char result = 0;
-    if (self->frameCount) {
-        if (self->pageCount) {
-            BSScript__StackFrame* headNode = self->topFrame;  // src: GUESS (high)
+    if (self->frames) {
+        if (self->pagesSize) {
+            BSScript__StackFrame* headNode = self->top;  // src: GUESS (high)
             if (headNode) {
-                if (self->unk10) {
+                if (self->profilePolicy) {
                     volatile long* rcHeld = 0;  // src: GUESS (medium)
                     volatile long* rcHeldCopy = 0;  // src: GUESS (medium)
                     volatile long* rc = (volatile long*)headNode->owningFunction;  // src: GUESS (medium)
@@ -665,20 +665,20 @@ char BSScript__Stack::PopFrame() {
                         rcHeld = rc;
                         _InterlockedIncrement(rc + 2);
                         rcHeldCopy = rc;
-                        Struct_14149e420_nodeData* nodeData = (Struct_14149e420_nodeData*)*(char**)&self->topFrame;  // src: GUESS (medium)
-                        Struct_14149e420* owner = self->unk10;  // src: GUESS (medium)
+                        Struct_14149e420_nodeData* nodeData = (Struct_14149e420_nodeData*)*(char**)&self->top;  // src: GUESS (medium)
+                        Struct_14149e420* owner = (Struct_14149e420*)self->profilePolicy;  // src: GUESS (medium)
                         Struct_14149e660* obj = owner->unk00;  // src: GUESS (medium)
                         __int64 functionName = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rc)->GetName)(rc);  // class: GUESS (confidence: medium) (read, not recorded)
                         __int64 stateName = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rcHeld)->GetStateName)(rcHeld);  // class: GUESS (confidence: medium) (read, not recorded)
                         __int64 objectTypeName = ((long long (*)(volatile long*))(*(const BSScript__IFunction_vtbl**)rcHeld)->GetObjectTypeName)(rcHeld);  // class: GUESS (confidence: medium) (read, not recorded)
                         (*(void(__fastcall**)(void*, unsigned, unsigned, void*, __int64, __int64, __int64))(&((BSScript__IProfilePolicy_vtbl*)obj)->StackFramePopped))(  // class: GUESS (confidence: medium) (read, not recorded)
-                            owner, self->stackId, self->frameCount - 1, &nodeData->unk28, objectTypeName, stateName, functionName);
+                            owner, self->stackID, self->frames - 1, &nodeData->unk28, objectTypeName, stateName, functionName);
                     }
                     if (rcHeld && _InterlockedExchangeAdd(rcHeld + 2, -1) == 1)
                         ((PolymorphicObject*)rcHeldCopy)->DeletingDtor(1);
                 }
-                BSScript__StackFrame* popped = self->topFrame;  // src: GUESS (high)
-                self->topFrame = popped->previousFrame;
+                BSScript__StackFrame* popped = self->top;  // src: GUESS (high)
+                self->top = popped->previousFrame;
                 unsigned bytes = 0x10 * (popped->size + 4);  // src: GUESS (medium)
                 BSScript_StackFrame_Clear(popped);
                 unsigned blockIdx = BSScript_Stack_GetPageForFrame(self, popped);  // src: GUESS (medium)
@@ -686,44 +686,44 @@ char BSScript__Stack::PopFrame() {
                 char** blockArr;  // src: GUESS (low)
                 char* blockBase;  // src: GUESS (low)
                 if (*(int*)&self->pageCapacity >= 0) {
-                    blockArr = (char**)&self->pages;
-                    blockBase = (char*)self->pages;
+                    blockArr = (char**)&self->pageData;
+                    blockBase = (char*)self->pageData;
                 } else {
-                    blockBase = (char*)&self->pages;
-                    blockArr = (char**)&self->pages;
+                    blockBase = (char*)&self->pageData;
+                    blockArr = (char**)&self->pageData;
                 }
                 char* blockEnd = ((Struct_14149e420_blockBase_el*)blockBase)[blockIdx].page + 4;  // src: GUESS (low)
                 unsigned nextIdx = blockIdx + 1;  // src: GUESS (low)
                 if ((char*)popped != blockEnd)
                     trimFrom = nextIdx;
-                for (unsigned i = self->pageCount - 1; i >= trimFrom; --i) {  // src: GUESS (medium)
-                    if (!self->pageCount)
+                for (unsigned i = self->pagesSize - 1; i >= trimFrom; --i) {  // src: GUESS (medium)
+                    if (!self->pagesSize)
                         break;
                     int mode = self->pageCapacity;  // src: GUESS (low)
-                    char* blockTable = (char*)&self->pages;
+                    char* blockTable = (char*)&self->pageData;
                     if (mode >= 0)
                         blockTable = *blockArr;
-                    char** blockSlots = (char**)&self->pages;
+                    char** blockSlots = (char**)&self->pageData;
                     if (mode >= 0)
                         blockSlots = blockArr;
                     unsigned long long slotIndex = 2ull * i;
                     int startOffset = **(int**)&((int**)blockTable)[slotIndex];
                     char** sizeSlots = blockSlots;
                     if (mode >= 0)
-                        sizeSlots = (char**)self->pages;
+                        sizeSlots = (char**)self->pageData;
                     bytes += *(unsigned*)&((Struct_14149e420_v26_a*)sizeSlots)->pageSizes[slotIndex].unk00 - startOffset;
                     if (mode >= 0)
-                        blockSlots = (char**)self->pages;
-                    ((void (*)(void*, void*))(*(const BSScript__IMemoryPagePolicy_vtbl**)self->unk08)->DisposePage)(self->unk08, &((unsigned long long*)blockSlots)[slotIndex]);  // class: GUESS (confidence: medium) (read, not recorded)
+                        blockSlots = (char**)self->pageData;
+                    ((void (*)(void*, void*))(*(const BSScript__IMemoryPagePolicy_vtbl**)self->policy)->DisposePage)(self->policy, &((unsigned long long*)blockSlots)[slotIndex]);  // class: GUESS (confidence: medium) (read, not recorded)
                     BSTSmallArray_PopBack(&self->pageCapacity);
                 }
                 if (bytes && trimFrom) {
                     memset(popped, 0, bytes);
                     if (*(int*)&self->pageCapacity >= 0)
-                        blockArr = (char**)self->pages;
+                        blockArr = (char**)self->pageData;
                     *(unsigned*)&blockArr[2ull * trimFrom - 1] += bytes;
                 }
-                --self->frameCount;
+                --self->frames;
                 result = 1;
             }
         }
@@ -765,15 +765,15 @@ unsigned int BSScript__Stack::PushFrame(Struct_14149ca70* apFunc /* name src: FO
 // negative, else it is a pointer stored at +0x20. Entries are 16 bytes, pointer first.
 unsigned BSScript__Stack::GetPageForFrame(unsigned long long addr /* src: GUESS (high) */) {
     SKD_FN(14149e7f0);
-    Struct_14149c7d0* self = (Struct_14149c7d0*)this;
-    unsigned entryCount = self->pageCount;  // src: GUESS (high)
+    BSScript__Stack* self = (BSScript__Stack*)this;
+    unsigned entryCount = self->pagesSize;  // src: GUESS (high)
     unsigned index = 0;  // src: GUESS (high)
     bool found = false;  // src: GUESS (high)
     if (entryCount) {
         do {
             if (found)
                 break;
-            unsigned long long* table = &self->pages;  // src: GUESS (medium)
+            unsigned long long* table = (unsigned long long*)&self->pageData;  // src: GUESS (medium)
             if ((int)self->pageCapacity >= 0)
                 table = (unsigned long long*)*table;
             unsigned* block = (unsigned*)table[2 * index];  // src: GUESS (medium)
@@ -1075,7 +1075,7 @@ after2:
 // sub_14149f7c0: loads a BSScript::Internal::CodeTasklet / stack and its frames from a save game stream
 bool BSScript__Stack::LoadStack(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* vm /* src: GUESS (low) */, BSScript__IVirtualMachine* log /* src: GUESS (medium) */, void* loader /* src: GUESS (low) */, bool* okOut /* src: GUESS (medium) */) {
     SKD_FN(14149f7c0);
-    Struct_14149c7d0* stack /* src: GUESS (medium) */ = (Struct_14149c7d0*)this;
+    BSScript__Stack* stack /* src: GUESS (medium) */ = (BSScript__Stack*)this;
     AutoMemContext tagScope(MC_VM_SYSTEM);
 
     unsigned char b = 0;  // src: GUESS (medium) last header byte read
@@ -1095,7 +1095,7 @@ bool BSScript__Stack::LoadStack(BSMemStorage* stream /* src: GUESS (medium) */, 
         if (b < 3u)
             isModeValid = true;
     }
-    (stack->unk6C) = b;
+    (stack->freezeState) = b;
 
     bool* pFlag = okOut;  // src: GUESS (medium) success flag passed back to caller
     char flags;  // src: GUESS (medium) feature bits from stream
@@ -1119,7 +1119,7 @@ bool BSScript__Stack::LoadStack(BSMemStorage* stream /* src: GUESS (medium) */, 
     ok = false;
 
 after_header:
-    stack->unk84 = b;
+    stack->stackType = b;
     unsigned int i = 0;  // src: GUESS (high) frame index loop counter (used in log messages)
 
     if (flags & 1) {
@@ -1141,7 +1141,7 @@ after_header:
         *pFlag = res && *pFlag;
     } else {
         SmartPtr empty;
-        Struct_14149c7d0* old = (Struct_14149c7d0*)(((Struct_14149f7c0_stack_2*)stack)->nextStack);
+        BSScript__Stack* old = (BSScript__Stack*)(((Struct_14149f7c0_stack_2*)stack)->nextStack);
         if (old) {
             (((Struct_14149f7c0_stack_2*)stack)->nextStack) = nullptr;
             BSScript_Stack_DecRefAndFree(old);
@@ -1174,7 +1174,7 @@ after_header:
             if (readErr == 0) {
                 int createErr = BSScript_Stack_PushBlankFrame(stack, frameSize, true);
                 ok = (createErr == 0);
-                BSScript__StackFrame* frameData = stack->topFrame;  // src: GUESS (medium) frame object created above
+                BSScript__StackFrame* frameData = stack->top;  // src: GUESS (medium) frame object created above
                 if (createErr == 0 && frameData != nullptr) {
                     bool bframeValid /* name src: FO4_PDB */ = true;  // name was: frameOk (GUESS medium) per-frame load result
                     {
@@ -1188,7 +1188,7 @@ after_header:
                             0x400,
                             "Failed to load frame %u data for stack %u from save game",
                             i,
-                            stack->stackId);
+                            stack->stackID);
                         log->PostErrorToLogger_3(buf1, 2);
                         *pFlag = false;
                     }
@@ -1199,7 +1199,7 @@ after_header:
                         0x400,
                         "Failed to create and put frame %u data for stack %u",
                         i,
-                        stack->stackId);
+                        stack->stackID);
                     log->PostErrorToLogger_3(buf2, 2);
                 }
             } else {
@@ -1209,7 +1209,7 @@ after_header:
                     0x400,
                     "Failed read frame %u size for stack %u from save game",
                     i,
-                    stack->stackId);
+                    stack->stackID);
                 log->PostErrorToLogger_3(buf3, 2);
             }
             ++i;
@@ -1217,9 +1217,9 @@ after_header:
     }
 
     if (ok && (flags & 2)) {
-        if (vm->CreateEmptyTasklet(stack, &stack->tasklet) &&
-            stack->tasklet != nullptr) {
-            ok = ((bool (*)(void*, void*, void*))BSScript_Internal_CodeTasklet_LoadTasklet)(stack->tasklet, stream, log);
+        if (vm->CreateEmptyTasklet(stack, &stack->owningTasklet) &&
+            stack->owningTasklet != nullptr) {
+            ok = ((bool (*)(void*, void*, void*))BSScript_Internal_CodeTasklet_LoadTasklet)(stack->owningTasklet, stream, log);
         } else {
             ok = false;
             char buf4[1024];  // src: GUESS (medium) error message buffer
@@ -1227,7 +1227,7 @@ after_header:
                 buf4,
                 0x400,
                 "Failed to create and set up tasklet for stack %u while loading from save game",
-                stack->stackId);
+                stack->stackID);
             log->PostErrorToLogger_3(buf4, 2);
         }
     }
@@ -1240,13 +1240,13 @@ done:
 // sub_14149fc70: dumps Papyrus callstack frames, instruction pointers, line numbers, and local variable values
 void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (medium) */) {
     SKD_FN(14149fc70);
-    Struct_14149e920* self /* src: GUESS (high) */ = (Struct_14149e920*)this;
+    BSScript__Stack* self /* src: GUESS (high) */ = (BSScript__Stack*)this;
     BSScript_Stack_DumpBaseDebugInfo(self, out);
 
     ScrapFixedStrArray arr;
     BSScript_Stack_ConvertToStackTrace(self, (char*)&arr.s);
 
-    unsigned long long frame = (unsigned long long)self->topFrame;  // src: GUESS (medium)
+    unsigned long long frame = (unsigned long long)self->top;  // src: GUESS (medium)
     SmartPtr_14149fc70 sp;
     volatile Struct_14149fc70_frameObj* frameObj = nullptr;  // src: GUESS (medium)
     FixedStr source(InputEvent_QUserEvent_7eed0());
@@ -1309,14 +1309,14 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
         unsigned int varCount = ((Struct_14149fc70_frame*)frame)->variableCount;  // src: GUESS (medium)
         unsigned int rangeStart = 0;  // src: GUESS (medium)
         bool rangeHit = false;  // src: GUESS (medium)
-        unsigned int rangeCount = self->pageCount;  // src: GUESS (medium)
+        unsigned int rangeCount = self->pagesSize;  // src: GUESS (medium)
         unsigned int nextRange;  // src: GUESS (medium)
         if (rangeCount) {
             do {
                 if (rangeHit) break;
-                char* rangeBase = (char*)&self->pages;  // src: GUESS (medium)
+                char* rangeBase = (char*)&self->pageData;  // src: GUESS (medium)
                 if (self->pageCapacity >= 0) {
-                    rangeBase = (char*)self->pages;
+                    rangeBase = (char*)self->pageData;
                 }
                 unsigned int* rangeHdr = *(unsigned int**)(rangeBase + 16ULL * rangeStart);  // src: GUESS (medium)
                 if (frame >= (unsigned long long)(rangeHdr + 1) && frame < (unsigned long long)((char*)rangeHdr + *rangeHdr + 4)) {
@@ -1332,12 +1332,12 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
 
         for (unsigned int j = 0; j < varCount; ++j) {
             unsigned int searchIdx = rangeStart;  // src: GUESS (medium)
-            unsigned int rangeCount2 = self->pageCount;  // src: GUESS (medium)
+            unsigned int rangeCount2 = self->pagesSize;  // src: GUESS (medium)
             bool need_search = true;
             if (rangeStart < rangeCount2) {
-                char* rangeBase2 = (char*)&self->pages;  // src: GUESS (medium)
+                char* rangeBase2 = (char*)&self->pageData;  // src: GUESS (medium)
                 if (self->pageCapacity >= 0) {
-                    rangeBase2 = (char*)self->pages;
+                    rangeBase2 = (char*)self->pageData;
                 }
                 unsigned int* rangeHdr2 = *(unsigned int**)(rangeBase2 + 16ULL * rangeStart);  // src: GUESS (medium)
                 if (frame >= (unsigned long long)(rangeHdr2 + 1) && frame < (unsigned long long)((char*)rangeHdr2 + *rangeHdr2 + 4)) {
@@ -1351,9 +1351,9 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
                 if (rangeCount2) {
                     do {
                         if (hit2) break;
-                        char* rangeBase3 = (char*)&self->pages;  // src: GUESS (medium)
+                        char* rangeBase3 = (char*)&self->pageData;  // src: GUESS (medium)
                         if (self->pageCapacity >= 0) {
-                            rangeBase3 = (char*)self->pages;
+                            rangeBase3 = (char*)self->pageData;
                         }
                         unsigned int* rangeHdr3 = *(unsigned int**)(rangeBase3 + 16ULL * searchIdx);  // src: GUESS (medium)
                         if (frame >= (unsigned long long)(rangeHdr3 + 1) && frame < (unsigned long long)((char*)rangeHdr3 + *rangeHdr3 + 4)) {
@@ -1369,7 +1369,7 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
             }
 
             int flag = self->pageCapacity;  // src: GUESS (medium)
-            char** rangesSlot = (char**)&self->pages;  // src: GUESS (medium)
+            char** rangesSlot = (char**)&self->pageData;  // src: GUESS (medium)
             char* rangesBase = (char*)rangesSlot;  // src: GUESS (medium)
             if (flag >= 0) {
                 rangesBase = *rangesSlot;
@@ -1378,28 +1378,28 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
             while (1) {
                 char** slotA = rangesSlot;  // src: GUESS (medium)
                 if (flag >= 0) {
-                    slotA = (char**)self->pages;
+                    slotA = (char**)self->pageData;
                 }
                 if ((unsigned long long)addr + 0x10 <= *(unsigned int*)slotA[2 * searchIdx]) {
                     break;
                 }
                 char** slotB = rangesSlot;  // src: GUESS (medium)
                 if (flag >= 0) {
-                    slotB = (char**)self->pages;
+                    slotB = (char**)self->pageData;
                 }
                 unsigned int rangeLo = *(unsigned int*)slotB[2 * searchIdx];  // src: GUESS (medium)
                 char** slotC = rangesSlot;  // src: GUESS (medium)
                 if (flag >= 0) {
-                    slotC = (char**)self->pages;
+                    slotC = (char**)self->pageData;
                 }
                 addr += *(unsigned int*)((char*)&slotC[2 * searchIdx] + 8) - rangeLo;
                 ++searchIdx;
                 if (flag >= 0) {
-                    rangesSlot = (char**)&self->pages;
+                    rangesSlot = (char**)&self->pageData;
                 }
             }
             if (flag >= 0) {
-                rangesSlot = (char**)self->pages;
+                rangesSlot = (char**)self->pageData;
             }
             BSScript_Variable_CastToString((unsigned*)(rangesSlot[2 * searchIdx] + (unsigned long long)addr + 4), varText, 0x3D8, 1, 0);
 
@@ -1465,19 +1465,19 @@ LABEL_done:
 // sub_1414a0ac0: dumps Papyrus VM stack header and state info to a logger/stream
 void BSScript__Stack::DumpBaseDebugInfo(BSScript__ErrorLogger* arkErrorLogger /* name src: FO4_PDB */) {
     SKD_FN(1414a0ac0);
-    Struct_14149e920* stack /* src: GUESS (medium) */ = (Struct_14149e920*)this;
+    BSScript__Stack* stack /* src: GUESS (medium) */ = (BSScript__Stack*)this;
     char fmt[24] = "\tReturn register: %s";  // src: GUESS (medium) (format string for the return-register line)
     char buffer[1024];  // src: GUESS (high) (shared 0x400 output buffer for every line)
     char valBuf[1003];  // src: GUESS (medium) (receives the formatted return value)
 
-    crt_sprintf_s_18990(buffer, 0x400, "Dumping stack %d:", stack->unk80);
+    crt_sprintf_s_18990(buffer, 0x400, "Dumping stack %d:", stack->stackID);
     arkErrorLogger->RecordError(buffer, 0);
 
-    crt_sprintf_s_18990(buffer, 0x400, "\tFrame count: %d (Page count: %d)", (unsigned int)stack->unk58, stack->pageCount);
+    crt_sprintf_s_18990(buffer, 0x400, "\tFrame count: %d (Page count: %d)", (unsigned int)(int)stack->frames, stack->pagesSize);
     arkErrorLogger->RecordError(buffer, 0);
 
     const char* freezeState = g_pszInvalidFreezeState;  // src: GUESS (medium) (freeze state label, default case)
-    switch (stack->unk6C) {
+    switch ((int)stack->freezeState) {
     case 0:
         freezeState = g_pszUnfrozen;
         break;
@@ -1492,7 +1492,7 @@ void BSScript__Stack::DumpBaseDebugInfo(BSScript__ErrorLogger* arkErrorLogger /*
     }
 
     const char* state = g_pszInvalidStackState;  // src: GUESS (medium) (VM state label, default case)
-    switch (stack->unk68) {
+    switch ((int)stack->state) {
     case 0:
         state = g_pszRunning;
         break;
@@ -1549,7 +1549,7 @@ void BSScript__Stack::DumpBaseDebugInfo(BSScript__ErrorLogger* arkErrorLogger /*
     crt_sprintf_s_18990(buffer, 0x400, fmt, valBuf);
     arkErrorLogger->RecordError(buffer, 0);
 
-    const char* hasCallback = (stack->unk90 != nullptr) ? str_Yes : str_No;  // src: GUESS (medium) (yes/no label chosen by callback pointer)
+    const char* hasCallback = (stack->callback != nullptr) ? str_Yes : str_No;  // src: GUESS (medium) (yes/no label chosen by callback pointer)
     crt_sprintf_s_18990(buffer, 0x400, "\tHas stack callback: %s", hasCallback);
     arkErrorLogger->RecordError(buffer, 0);
 

@@ -5,7 +5,7 @@
 // (sub_1411cb160); the last candidate is taken without the line test. Mode (sub_1406af250 of the actor, default
 // 3) <= 1 also builds the intermediate spline points (sub_140500470) into the path's 0x48-byte point array.
 // Returns true when a candidate was accepted.
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_140502030.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -198,8 +198,8 @@ extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
 extern "C" void* BSPathingLocation_ctor_b6810(void* out, void* pos, void* space);  // 1411b6810
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
-extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
+extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
 extern "C" void NavMeshSearchFitSphere_ctor(void* q);  // 1404ea8a0
 extern "C" void NavMeshSearchFitSphere_dtor_ea9e0(void* q);  // 1404ea9e0
 extern "C" bool NavMeshSearchFitSphere_FindClosestLocationForSphere(void* q, void* from, float speed, float radius, void* dest, void* ref, bool flagA, bool flagB);  // 1404eaa20

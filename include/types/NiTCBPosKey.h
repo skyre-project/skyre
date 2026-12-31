@@ -8,12 +8,11 @@
 
 struct NiStream;  // classhdr: method type
 struct BSStream;  // classhdr: method type
-struct Struct_140f60230;  // classhdr: method type
 struct NiTCBPosKey {
     static SKD_METHOD void* CreateFromStream(NiStream* self /* src: GUESS (low) */, unsigned recordCount /* src: GUESS (medium) */); // sub_140f94a20
     SKD_METHOD int LoadBinary(BSStream* ctx /* src: GUESS (medium) */); // sub_140f94ba0
-    static SKD_METHOD void SaveToStream(Struct_140f60230* self /* src: GUESS (medium) */, void* records__p, unsigned int count /* src: GUESS (high) */); // sub_140f94c60
-    static SKD_METHOD int SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */); // sub_140f94d60
+    static SKD_METHOD void SaveToStream(NiStream* self /* src: GUESS (medium) */, void* records__p, unsigned int count /* src: GUESS (high) */); // sub_140f94c60
+    static SKD_METHOD int SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */); // sub_140f94d60
     static SKD_METHOD void Copy(unsigned int* dst, const unsigned int* src); // sub_140f94e20
     static SKD_METHOD void* CreateArray(unsigned int count /* src: GUESS (medium) */); // sub_140f94ea0
     static SKD_METHOD bool Insert(float time /* src: GUESS (medium) */, void* keys__p, unsigned int* keyCount /* src: GUESS (medium) */); // sub_140f94fb0

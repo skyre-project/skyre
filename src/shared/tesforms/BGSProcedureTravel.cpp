@@ -1,5 +1,6 @@
 // BGSProcedureTravel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTravel.h
+#include "types/ProcedureFactory.h"
 #include "types/BGSAIWorldLocation.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/BGSAIWorldLocationInteriorCell.h"
@@ -14,7 +15,6 @@
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -119,11 +119,11 @@ struct Struct_1404882b0_tlsBlock {
 };
 static_assert(sizeof(Struct_1404882b0_tlsBlock) == 0x2A10, "Struct_1404882b0_tlsBlock layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -272,7 +272,7 @@ long long BGSProcedureTravel::InitSDM() {
             crt_Init_thread_header(&BGSProcedureTravel_InitSDM_guard);
             if (BGSProcedureTravel_InitSDM_guard == -1) {
                 travelArgs = (long long)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_28;
-                char* registry = (char*)ProcedureFactory_GetSingleton() + 8;  // src: GUESS (low)
+                char* registry = (char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low)
                 ((unsigned long long (*)(char*, char*, long long*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
                     registry, BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName, &travelArgs, &travelName);
                 g_AutoRegisterFactory_BSFixedString_IProcedure_256_28 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_27;

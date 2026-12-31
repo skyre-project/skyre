@@ -8,10 +8,10 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_140d09ef0;
+struct GMemoryHeap;
 
 struct Struct_140cf4d20 {
-    Struct_140d09ef0* chars;                  // 00  // src: GUESS (confidence: medium) (allocated text buffer of the string node)
+    GMemoryHeap* chars;                  // 00  // src: GUESS (confidence: medium) (allocated text buffer of the string node)
     Struct_140cf4d20* unk08;                  // 08
     int32_t refCount;                         // 10  std::int32_t  // src: GUESS (confidence: medium) (counted up on use, node freed at zero)
     uint32_t unk14;                           // 14  std::uint32_t

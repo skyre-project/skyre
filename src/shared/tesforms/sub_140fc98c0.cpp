@@ -2,7 +2,7 @@
 // sub_140fc98c0: resolves a mesh path, requests its stream entry, and appends the handle+name pair to the small array at +0x58.
 #include "types/BSResourceEntry.h"
 #include "types/Struct_140197870.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/BSQueuedResourceCollectionBase.h"
 #include <intrin.h>
 #include <stddef.h>

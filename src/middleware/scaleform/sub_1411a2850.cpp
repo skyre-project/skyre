@@ -1,6 +1,6 @@
 // name: png_set_cHRM  // src: GUESS (confidence: medium) (libpng: stores the eight chromaticity numbers as floating point)
 // Notes what color the white, red, green and blue of a picture really are. libpng's png_set_cHRM. locals: src: GUESS (confidence: high) (named from their use)
-#include "types/Struct_1411a3740.h"
+#include "types/png_info.h"
 #pragma float_control(precise, on)  // libpng was compiled with the default float setting
 extern "C" void png_warning_a16f0(unsigned long long log, const char* msg);  // 1411a16f0
 
@@ -14,7 +14,7 @@ struct Chromaticities {  // part of libpng's png_info
 static_assert(offsetof(Chromaticities, asFixed) == 0x144, "retail layout");
 }
 
-extern "C" void sub_1411a2850(long long png, Struct_1411a3740* info, double whiteX, double whiteY, double redX, double redY,
+extern "C" void sub_1411a2850(long long png, png_info* info, double whiteX, double whiteY, double redX, double redY,
                               double greenX, double greenY, double blueX, double blueY) {
     if (!png || !info) return;
     if (whiteX < 0.0 || whiteY < 0.0 || redX < 0.0 || redY < 0.0 ||
@@ -29,7 +29,7 @@ extern "C" void sub_1411a2850(long long png, Struct_1411a3740* info, double whit
         return;
     }
     const unsigned int kHasChromaticities = 1 << 2;  // PNG_INFO_cHRM
-    info->validChunks |= kHasChromaticities;
+    info->valid |= kHasChromaticities;
     Chromaticities& stored = *(Chromaticities*)info;
     stored.asFloat[0] = (float)whiteX;
     stored.asFloat[1] = (float)whiteY;

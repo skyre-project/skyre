@@ -1,5 +1,6 @@
 // BGSProcedureFollowTo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFollowTo.h
+#include "types/ProcedureFactory.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_14046f670.h"
 #include "types/IBSTCreator.h"
@@ -9,7 +10,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/BGSProcedureFollowExecState.h"
-#include "types/Struct_14045c9f0.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -212,7 +212,7 @@ extern "C" char DAT_1420b1660[];
 extern "C" char DAT_1418cc630[];
 extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
-extern "C" void BSFixedString_Release(char** self);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void AtExit_AutoRegisterFactory_8b6f0(void);  // 14178b6f0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -427,7 +427,7 @@ struct ProcCreatorBase14046f710 : ProcCreatorRoot14046f710 {
     ProcCreatorBase14046f710() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureFollowToParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureFollowToParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator14046f710 : ProcCreatorBase14046f710 {

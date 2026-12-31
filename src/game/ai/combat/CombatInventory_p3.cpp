@@ -4,7 +4,7 @@
 #include "types/CombatInventory.h"
 #include "types/CombatInventoryItem.h"
 #include "types/TESBoundObject.h"
-#include "types/Struct_140823ef0.h"
+#include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -147,14 +147,14 @@ void CombatInventory::PeriodicUpdate() {
         } while (groupsLeft);
 
         {
-            Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (medium)
+            CombatController* owner = self->combatController;  // src: GUESS (medium)
             Struct_140824260_resolved* resolved;  // src: GUESS (medium)
             unsigned int handle;  // src: GUESS (medium)
-            if (owner->hasCachedActor != 0) {
-                resolved = (Struct_140824260_resolved*)owner->cachedActor;
+            if (owner->cacheCount != 0) {
+                resolved = (Struct_140824260_resolved*)owner->cachedAttacker;
                 handle = 0;
             } else {
-                handle = owner->actorHandle;
+                handle = owner->attackerHandle;
                 resolved = nullptr;
             }
 

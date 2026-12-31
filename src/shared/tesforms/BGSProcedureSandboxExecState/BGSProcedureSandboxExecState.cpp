@@ -1,6 +1,8 @@
 // BGSProcedureSandboxExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSandboxExecState.h
 #include "mem_context.h"
+#include "types/BSPathingLocation.h"
+#include "types/Calendar.h"
 #include "types/BSPathingRequest.h"
 #include "ref_release.h"
 #include "types/BSHandleRefObject.h"
@@ -190,9 +192,6 @@ struct Opaque_14047e0d0_lookupA;
 // Opaque_14047e0d0_lookupB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047e0d0_lookupB;
 
-// Opaque_14047e230_s7: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047e230_s7;
-
 // Opaque_14047e230_spotRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047e230_spotRef;
 
@@ -204,12 +203,6 @@ struct Opaque_14047e230_v87;
 
 // Opaque_14047e230_v88: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047e230_v88;
-
-// Opaque_14047eee0_v25: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047eee0_v25;
-
-// Opaque_14047eee0_v36: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047eee0_v36;
 
 // Opaque_140481b10_tbl: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140481b10_tbl;
@@ -287,8 +280,6 @@ struct MM18 {
 typedef unsigned long long u64;
 extern "C" char DAT_1418cf930[];
 extern "C" char DAT_1418c6910[];
-struct Struct_140645ef0;
-struct Struct_1411b6ab0;
 extern "C" void BGSProcedureSandboxExecState_ReleaseReservations(BGSProcedureSandboxExecState* self /* src: GUESS (high) */);  // 140482320
 extern "C" void* BSTSingletonImplicit_QInstance();  // 140449860
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance();  // 14045adc0
@@ -317,7 +308,7 @@ extern "C" void* BSTSmartPointer_assign_sub(void** self, void* p);  // 140461760
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
 extern "C" void Actor_InitiateMovementBlockedPackage(void** self);  // 140680db0
-extern "C" float Calendar_GetHour(const Struct_140645ef0* self);  // 140645fe0
+extern "C" float Calendar_GetHour(const Calendar* self);  // 140645fe0
 extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* self);  // 1404478e0
 extern "C" bool BGSProcedureSandboxExecState_ShouldPickNewProcedure(char* self, char* actor);  // 140480dd0
 extern "C" void BGSAIOperationsMeter_LogPathing(char* a);  // 140447920
@@ -343,7 +334,7 @@ struct Ctx {  // {package execution record (*a2; the field keeps its old name), 
     unsigned char c;
 };
 inline void rel(TESObjectREFR* o) {  // ref held through the +0x20 base: count at +0x28, vslot 1
-    if ((_InterlockedDecrement((volatile long*)&o->_refCount) & 0x3FF) == 0)
+    if ((_InterlockedDecrement(&o->_refCount) & 0x3FF) == 0)
         ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*o))->DeleteThis)(&static_cast<BSHandleRefObject&>(*o));  // class: GUESS (confidence: medium) (read, not recorded)
 }
 inline void relobj(Struct_14047dd90_relobj_o* o) {  // count at +8, vslot 0 with 1
@@ -371,7 +362,7 @@ extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObje
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" char BSTArrayBase_InitialReserve(void* obj, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
 extern "C" bool BSPathingLocation_GetNavMeshInfos(void* self, void* a2);  // 1411b6df0
 namespace {
 
@@ -439,7 +430,7 @@ struct StackObj42 {
         Pathing_MakePathingLocation_d71a0(mgr, buf, (Actor*)actor);
     }
     __forceinline ~StackObj42() {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)buf);
+        BSPathingLocation_dtor_b6ab0((BSPathingLocation*)buf);
     }
 };
 
@@ -476,7 +467,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -502,7 +493,7 @@ struct RefGuard_14047fb20 {
     __forceinline ~RefGuard_14047fb20() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -571,7 +562,7 @@ struct RefGuard_140482090 {
     __forceinline ~RefGuard_140482090() {
         if (p) {
             char* rcx = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcx)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcx)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcx)->DeleteThis();
             }
         }
@@ -632,7 +623,7 @@ struct RefGuard_1404823e0 {
     __forceinline ~RefGuard_1404823e0() {
         if (p) {
             char* rc_base = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc_base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc_base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc_base)->DeleteThis();
             }
         }
@@ -642,12 +633,12 @@ struct RefGuard_1404823e0 {
 struct RecObj {
     Rec r;
     __forceinline RecObj() { BSPathingLocation_ctor_b65c0(&r); }
-    __forceinline ~RecObj() { BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&r); }
+    __forceinline ~RecObj() { BSPathingLocation_dtor_b6ab0((BSPathingLocation*)&r); }
 };
 
 struct RecTemp {
     Rec r;
-    __forceinline ~RecTemp() { BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&r); }
+    __forceinline ~RecTemp() { BSPathingLocation_dtor_b6ab0((BSPathingLocation*)&r); }
 };
 
 }
@@ -664,7 +655,7 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     __assume(self != nullptr);
     *(void**)self = vtbl_1418cf930;
 
-    new ((char*)&self->potentialTargets) Pair10();
+    new (&self->potentialTargets) Pair10();
 
     this->pathRequest = nullptr;
 
@@ -746,7 +737,7 @@ void** BGSProcedureSandboxExecState::Destruct() {
     long rc = 0;  // src: GUESS (low) (unused, kept for code identity)
     // +0x30 is a refcounted object; drop one reference and destroy it at zero
     PathingRequest* refObj = this->pathRequest;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     if (*(void**)&this->potentialTargets) {
         BSTArrayHeapAllocator_Deallocate(&this->potentialTargets);
@@ -938,7 +929,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
             } else {
                 TESForm* anchorSpace = (TESForm*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetWorldSpace)(anchor);
                 TESObjectCELL* anchorParentCell = (TESObjectCELL*)(((IAIWorldLocation*)anchor)->GetParentCell());
-                Opaque_14047e230_s7* anchorPoint = (Opaque_14047e230_s7*)((IAIWorldLocation*)anchor)->GetLocationCoord();
+                NiPoint3* anchorPoint = ((IAIWorldLocation*)anchor)->GetLocationCoord();
                 actor->BuildRequest(&this->pathRequest, anchorPoint, anchorParentCell, anchorSpace, rad, 0);
             }
             char* nr = (char*)*reqSlot;
@@ -964,7 +955,7 @@ L59:
         if (state == 0 || state == 1) {
             if (state == 0)
                 this->state = 1;
-            this->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+            this->lastTimeChanged = Calendar_GetHour((const Calendar*)Calendar_pInstance);
             if ((unsigned)(this->procedure - 2) <= 1 && stateCode == 3) {
                 this->state = (int)stateCode;
                 toL88 = true;
@@ -997,11 +988,11 @@ L59:
                 case 0:
                 case 3:
                 case 6:
-                    this->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+                    this->lastTimeChanged = Calendar_GetHour((const Calendar*)Calendar_pInstance);
                     fin = stateCode == 3;
                     break;
                 case 1:
-                    this->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+                    this->lastTimeChanged = Calendar_GetHour((const Calendar*)Calendar_pInstance);
                     fin = stateCode == 7;
                     break;
                 case 2:
@@ -1011,7 +1002,7 @@ L59:
                     this->state = 3;
                     break;
                 case 5:
-                    this->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+                    this->lastTimeChanged = Calendar_GetHour((const Calendar*)Calendar_pInstance);
                     break;
                 }
             }
@@ -1286,7 +1277,7 @@ void BGSProcedureSandboxExecState::ProcessLow(char*** targetHolder /* src: GUESS
                 }
                 IAIWorldLocation* ownerObj = this->location;  // src: GUESS (low)
                 TESWorldSpace* ownerSpace = (TESWorldSpace*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)ownerObj)->GetWorldSpace)((char*)ownerObj);  // src: GUESS (low)
-                Opaque_14047eee0_v25* ownerPoint = (Opaque_14047eee0_v25*)ownerObj->GetLocationCoord();  // src: GUESS (low)
+                NiPoint3* ownerPoint = ownerObj->GetLocationCoord();  // src: GUESS (low)
                 Actor_WarpTo(actor, (long long)ownerPoint, facing, 0.0f, (long long)ownerCell, (long long)ownerSpace, 0);  // src: GUESS (low)
             } else {
                 AutoMemContext tag(MC_NM_PATH);
@@ -1296,7 +1287,7 @@ void BGSProcedureSandboxExecState::ProcessLow(char*** targetHolder /* src: GUESS
                 Struct_14047eee0* vtblPtr = (Struct_14047eee0*)*(uintptr_t*)owner3;  // src: GUESS (low)
                 TESForm* newSpace = (TESForm*)((void* (*)(char*))(*(const IAIWorldLocation_vtbl**)owner3)->GetWorldSpace)((char*)owner3);  // src: GUESS (low)
                 TESObjectCELL* res = (TESObjectCELL*)(((void* (*)(char*))((const IAIWorldLocation_vtbl*)vtblPtr)->GetParentCell)((char*)owner3));  // src: GUESS (low)
-                Opaque_14047eee0_v36* newPoint = (Opaque_14047eee0_v36*)owner3->GetLocationCoord();  // src: GUESS (low)
+                NiPoint3* newPoint = owner3->GetLocationCoord();  // src: GUESS (low)
                 actor->BuildRequest(heldRef, newPoint, res, newSpace, dist, nullptr);  // src: GUESS (low)
                 Struct_14047eee0_b83* requestFlags = (Struct_14047eee0_b83*)((unsigned char*)*heldRef + 0x83);
                 requestFlags->flags = (requestFlags->flags & 0xFE) | 2;
@@ -1335,7 +1326,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
 
     self->procedure = stateId;
     self->currentTargetObjectHandle = *stateWord;
-    self->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));
+    self->lastTimeChanged = Calendar_GetHour((const Calendar*)(*(void**)&Calendar_pInstance));
     self->procedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(self->energy, self->procedure);
 
     char* subObj = (char*)self->targetWrapperPointer;  // src: GUESS (medium) (sub-object owned by self)
@@ -1444,7 +1435,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
             if (cell_target) {
                 return res;
             }
-            same_space = (((void*)ws_a2) == (void*)ws_target);
+            same_space = ((ws_a2) == ws_target);
         }
 
         if (!same_space) {
@@ -1526,10 +1517,10 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
     } else {
         IAIWorldLocation* obj28 = this->location;
         typedef bool (*VFunc28)(void*, void*);
-        res = obj28->IsRefAt((void*)actor);
+        res = obj28->IsRefAt(actor);
         if (mount) {
             obj28 = this->location;
-            if (obj28->IsRefAt((void*)mount)) {
+            if (obj28->IsRefAt(mount)) {
                 mount_ok = true;
             }
         }
@@ -2215,7 +2206,7 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::DeletingDtor(unsigne
     this->location = 0;
     ((BGSPackageDataPointerTemplate*)&this->targetWrapper)->Destruct_140454360();
     PathingRequest* pathReq = this->pathRequest;  // src: GUESS (medium) -- refcounted, released on last ref
-    if (pathReq && _InterlockedExchangeAdd((volatile long*)&pathReq->_refCount, -1) == 1)
+    if (pathReq && _InterlockedExchangeAdd(&pathReq->_refCount, -1) == 1)
         ((PolymorphicObject*)pathReq)->DeletingDtor(1);
     char* lockBase;  // src: GUESS (medium)
     if (*(void**)&this->potentialTargets) {

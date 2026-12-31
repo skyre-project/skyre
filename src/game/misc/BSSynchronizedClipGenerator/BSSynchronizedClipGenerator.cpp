@@ -214,7 +214,6 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" long long BSSynchronizedClipGeneratorUtils_generateInternal(char* a1, char* a2, long long a3, long long a4, long long a5, float a6);  // 140bbca40
 extern "C" void* BSSynchronizedClipGenerator_dtor(BSSynchronizedClipGenerator* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);  // 140bb0810
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-struct Opaque_140bb12e0_a1;
 struct Opaque_140bb12e0_a2;
 namespace {
 // Struct_140bb12e0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -681,7 +680,7 @@ void BSSynchronizedClipGenerator::canRecycleOutput() {
 // Initializes fields at +0x48 and +0x40 on the output object to 0x3F800000 and 0, returning 0.
 uint64_t BSSynchronizedClipGenerator::UpdateSync_140bb12e0(void* masterClip__p, void* out__p) {
     SKD_FN(140bb12e0);
-    Opaque_140bb12e0_a1* unusedArg /* src: GUESS (low) */ = (Opaque_140bb12e0_a1*)this;
+    BSSynchronizedClipGenerator* unusedArg /* src: GUESS (low) */ = this;
     Opaque_140bb12e0_a2* masterClip /* src: GUESS (medium) */ = (Opaque_140bb12e0_a2*)masterClip__p;
     Struct_140bb12e0_a3* out /* src: GUESS (medium) */ = (Struct_140bb12e0_a3*)out__p;
     (void)unusedArg;

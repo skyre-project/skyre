@@ -10,8 +10,6 @@
 #include "global_names.h"  // global names
 struct BGSDefaultObjectManager;
 struct IAnimationGraphManagerHolder;
-// Opaque_1407d7ac0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407d7ac0_self;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219deb8;
 extern "C" int DAT_14219e520;
@@ -37,7 +35,7 @@ extern "C" void dtor_14173cf60();
 // Two thread-safe local statics (guards 14219deb8 / 14219e520) are lazily initialised on the way.
 char AnimationGraph::ProcessEvent(BGSActionData* event /* src: GUESS (medium) */) {
     SKD_FN(1407d7ac0);
-    Opaque_1407d7ac0_self* self = (Opaque_1407d7ac0_self*)this;
+    AnimationGraph* self = this;
     if (event->source) {
         if (event->animObjIdle) {
             unsigned long long owner = (unsigned long long)event->action;  // src: GUESS (medium) event owner

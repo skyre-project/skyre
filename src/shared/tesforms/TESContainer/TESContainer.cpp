@@ -2,7 +2,7 @@
 // Layout: types/TESContainer.h
 #include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_1401dff00.h"
+#include "types/ContainerObject.h"
 #include "types/_nested.h"
 #include "types/ContainerObject.h"
 #include "types/Struct_1401e0610.h"
@@ -78,7 +78,7 @@ extern "C" char DAT_1417f92a8[];
 extern "C" char DAT_1417df548[];
 extern "C" void TESContainer_ClearDataComponent_e0360(TESContainer* self);  // 1401e0360
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" char ContainerObject_Copy(Struct_1401dff00*, void*);
+extern "C" char ContainerObject_Copy(ContainerObject*, void*);
 extern "C" char DAT_1420dff38[];
 extern "C" char DAT_1420db9a8[];
 namespace {
@@ -150,7 +150,6 @@ struct TagScope_1401e0450 {
 };
 }
 struct Opaque_1401e07e0_initArg;
-struct Opaque_1401e07e0_owner;
 namespace {
 struct TagScope_1401e07e0 {
     int* p;
@@ -228,10 +227,10 @@ int TESContainer::CopyComponent_1401e0060(BaseFormComponent* rhs) {
             char* nodeArray = (char*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium)
             unsigned long long byteOffset = 0;  // src: GUESS (medium)
             do {
-                Struct_1401dff00* node = (Struct_1401dff00*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+                ContainerObject* node = (ContainerObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                 if (node) {
                     node->count = 1;
-                    node->item = 0;
+                    node->object = 0;
                     node->itemExtra = 0;
                 } else {
                     node = 0;
@@ -254,7 +253,7 @@ int TESContainer::CopyComponent_1401e0060(BaseFormComponent* rhs) {
 TESBoundObject* TESContainer::InitItem(TESBoundObject* ctx /* src: GUESS (low) */) {
     SKD_FN(1401e01d0);
     ModuleTlsBlock* tb = (ModuleTlsBlock*)*(void**)(__readgsqword(0x58) + 8ull * g_tls_index);  // src: GUESS (low) thread-local block
-    TagGuard tg((unsigned*)&tb->memContext, 0x65);
+    TagGuard tg(&tb->memContext, 0x65);
     TESBoundObject* ret = 0;  // src: GUESS (low) last resolve result [retyped ret -> TESBoundObject*: GUESS (confidence: low), read off the code]
     unsigned idx;  // src: GUESS (medium) loop index
     for (idx = 0; idx < this->numContainerObjects; ++idx) {
@@ -415,7 +414,7 @@ void TESContainer::CollectUniqueInventoryObjects(Opaque_1401e0f90_scrap__p* scra
                 }
             }
             s64* srcSlot = srcElems + srcIdx;  // src: GUESS (low)
-            ScrapFunctor functor(((char*)scrap));
+            ScrapFunctor functor(scrap);
             unsigned slot = BSTArrayBase_AddUninitialized(&scrap->size, &functor, scrap->capacity, 8);  // src: GUESS (medium)
             if (slot != 0xffffffffu) ((long long*)scrap->data)[(unsigned long long)slot] = *srcSlot;
             srcIdx++;
@@ -442,7 +441,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
     SKD_FN(1401e0450);
     TESContainer* list /* src: GUESS (medium) */ = this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    TagScope_1401e0450 tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
+    TagScope_1401e0450 tagScope(&tlsBlock->memContext);  // src: GUESS (medium)
     Struct_1401e0450_entry* entry = 0;  // src: GUESS (high)
     if (key == 0 || delta == 0)
         return 0;
@@ -493,18 +492,18 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
 // Sets TLS tag +0x768 to 0x65 around allocating/initialising a 0x18-byte object and calling sub_1401dff00 / sub_1401e1070.
 void TESContainer::AddDuplicateObject(void* initArg__p) {
     SKD_FN(1401e07e0);
-    Opaque_1401e07e0_owner* owner /* src: GUESS (low) */ = (Opaque_1401e07e0_owner*)this;
+    TESContainer* owner /* src: GUESS (low) */ = this;
     Opaque_1401e07e0_initArg* initArg /* src: GUESS (low) */ = (Opaque_1401e07e0_initArg*)initArg__p;
     if (initArg) {
         unsigned int tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
         int* tlsTag = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
         TagScope_1401e07e0 tag(tlsTag, 0x65);
         // sub_140cde250 is MemoryManager::GetThreadScrapHeap (allocator on the global MemoryManager instance)
-        Struct_1401dff00* allocated = (Struct_1401dff00*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
-        Struct_1401dff00* obj;  // src: GUESS (medium)
+        ContainerObject* allocated = (ContainerObject*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
+        ContainerObject* obj;  // src: GUESS (medium)
         if (allocated) {
             allocated->count = 1;
-            allocated->item = 0;
+            allocated->object = 0;
             allocated->itemExtra = 0;
             obj = allocated;
         } else {

@@ -1,5 +1,6 @@
 // BGSProcedureSleep: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSleep.h
+#include "types/ProcedureFactory.h"
 #include "types/NiRefObject.h"
 #include "types/IBSTCreator.h"
 #include "types/IAITarget.h"
@@ -15,7 +16,6 @@
 #include <intrin.h>
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "skd_ints.h"
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
@@ -182,7 +182,7 @@ extern "C" void* DAT_1420b1cf8;
 extern "C" char DAT_1418d0b08[];
 extern "C" void sub_14178ba30(void);
 struct BSStringPool__Entry;
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -395,7 +395,7 @@ struct ProcCreatorBase140486700 : ProcCreatorRoot140486700 {
     ProcCreatorBase140486700() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureSleepParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureSleepParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator140486700 : ProcCreatorBase140486700 {

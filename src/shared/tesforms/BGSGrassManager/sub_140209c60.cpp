@@ -9,7 +9,7 @@
 #include "types/Struct_140206b80.h"
 #include "types/NiAlphaProperty.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include "types/BSGrassShaderProperty.h"
@@ -264,7 +264,7 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" bool ReturnFalse_cdbb0();  // 140ecdbb0
 extern "C" char* BSResource_PrepareName(char* dst, unsigned long long size, char* a, char* b);  // 140ecdeb0
 extern "C" char* BSResource_FileID_ctor_d3d40(char* a, char* b, char* c);  // 140ed3d40
-extern "C" Struct_140ec9c20* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
+extern "C" BSResource__ID* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, char bit, char on);  // 1414e7ef0
 extern "C" void BSShaderProperty_SetMaterial(char* self, char* a, bool force);  // 1414e8000
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930

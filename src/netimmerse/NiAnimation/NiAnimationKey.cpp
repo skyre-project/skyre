@@ -4,7 +4,7 @@
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/Struct_140f6ebf0.h"
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <stddef.h>
 #include "skd_ints.h"
 #include <intrin.h>
@@ -41,10 +41,10 @@ int NiAnimationKey::LoadBinary(NiStream* self /* src: GUESS (high) */) {
 // sub_140f60230  name: NiAnimationKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiAnimationKey@@KAXAEAVNiStream@@PEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 11.3)
 // sub_140f60230: forwards a2 to the function pointer at (*(a1+0x2a0))+0x18 with count 4, accumulates result into obj+8, returns it.
 // static
-int NiAnimationKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, void* input__p) {
+int NiAnimationKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, void* input__p) {
     SKD_FN(140f60230);
     Opaque_140f60230_input* input /* src: GUESS (low) */ = (Opaque_140f60230_input*)input__p;
-    Struct_140f6ebf0* obj = self->outputStream;  // src: GUESS (medium)
+    Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
     int result = ((int (*)(void*, void*, int, int*, int))(obj->writeFunction))(obj, input, 4, &count, 1);  // src: GUESS (medium)
     obj->position += result;

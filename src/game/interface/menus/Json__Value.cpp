@@ -15,8 +15,6 @@ struct TaggedVal {
 };
 }
 // sub_140a818e0: returns -1 if cmp(a,b), else (cmp(b,a) != 0).
-// Opaque_140a818e0_lhs: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a818e0_lhs;
 // Opaque_140a818e0_rhs: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a818e0_rhs;
 extern "C" unsigned char Json_Value_less(void* a, void* b);
@@ -46,7 +44,7 @@ bool Json__Value::isUInt() {
 // sub_140a818e0: returns -1 if cmp(a,b), else (cmp(b,a) != 0).
 int Json__Value::compare(void* rhs__p) {
     SKD_FN(140a818e0);
-    Opaque_140a818e0_lhs* lhs /* src: GUESS (low) */ = (Opaque_140a818e0_lhs*)this;
+    Json__Value* lhs /* src: GUESS (low) */ = this;
     Opaque_140a818e0_rhs* rhs /* src: GUESS (low) */ = (Opaque_140a818e0_rhs*)rhs__p;
     // Ordering check: lhs < rhs gives -1; otherwise report whether rhs < lhs.
     if (Json_Value_less(lhs, rhs))

@@ -130,7 +130,6 @@ extern "C" __int64 hkpAabbPhantom_dtor_4e440(hkpAabbPhantom* self);  // 140b4e44
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 struct BGSWaterCollisionManager__bshkAutoWater;
-struct Opaque_140527a68_a1;
 extern "C" BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager_bshkAutoWater_delete(void* self, unsigned int flags);
 
 // sub_1405272e0  name: bshkAutoWater::bshkAutoWater  // src: GUESS (confidence: high) (Constructs self and embedded BGSWaterUpdateI at +0x130, sets vtables, links the global update list)
@@ -301,6 +300,6 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
 // sub_140527a68: adjuster thunk (-0x130) forwarding to sub_140527ac0
 BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater::Destruct_140527a68(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140527a68);
-    Opaque_140527a68_a1* subobject = (Opaque_140527a68_a1*)this;
+    BGSWaterCollisionManager__bshkAutoWater* subobject = this;
     return BGSWaterCollisionManager_bshkAutoWater_delete((char*)subobject - 0x130, deleteFlags);
 }

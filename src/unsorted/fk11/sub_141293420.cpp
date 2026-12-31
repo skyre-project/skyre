@@ -2,12 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141293420: BSBNETFile::marketplaceDownload::marketplaceModStream::marketplaceStreamRequest async callback handler
 #include "types/BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest.h"
+#include "types/BSAsyncRequest.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSAsyncRequest;
-
-// Opaque_141293420_v11: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141293420_v11;
 
 namespace {
 // Struct_141293420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -102,7 +100,7 @@ extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */
         result = 2;
         curStatus = status;
     } else {
-        Opaque_141293420_v11* asyncRequestMap = (Opaque_141293420_v11*)BSPlatform_BSAsyncRequestMap_Find(key);
+        BSAsyncRequest* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(key);
         BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest* marketplaceStreamRequest = (BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest*)RTDynamicCast_a97da(asyncRequestMap, 0, desc_14217baf8, desc_14217e020, 0);
         if (marketplaceStreamRequest) {
             char unk90 = marketplaceStreamRequest->isCancelled;

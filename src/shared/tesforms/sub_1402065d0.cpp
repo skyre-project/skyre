@@ -3,7 +3,7 @@
 #include "types/Struct_140197870.h"
 #include "types/BSQueuedResourceCollection.h"
 #include "types/TESModel.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/QueuedFile.h"
 #include "types/BSQueuedResourceCollectionBase.h"
 #include "types/TESGrass.h"

@@ -15,8 +15,6 @@ extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  /
 extern "C" int DAT_1431ee998;
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// Opaque_1404f7470_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f7470_self;
 extern "C" char DAT_1418dfa30[];
 
 // sub_1404f7310  name: PathingRequestFlyOrbit::PathingRequestFlyOrbit  // src: LE_MAP (??0PathingRequestFlyOrbit@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -75,7 +73,7 @@ int PathingRequestFlyOrbit::GetTypeId() {
 // Calls sub_1404f5440, then a chain of vtable calls on the second argument using float/uint fields of the first; last call is a tail call.
 void PathingRequestFlyOrbit::Save(BSPathingStreamWrite* writer /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f7570);
-    this->PathingRequestFly::Write((char*)writer);
+    this->PathingRequestFly::Write(writer);
     writer->DoWrite_1(this->radius);
     writer->DoWrite_4(this->direction);
     writer->DoWrite_1(this->unk130);
@@ -96,8 +94,8 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::DeletingDtor(unsigned int freeFl
 // sub_1404f7470  name: PathingRequestFlyOrbit::operator=  // src: FO4_PDB (PathingRequestFlyOrbit::operator=, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
 void* PathingRequestFlyOrbit::sub_1404f7470(PathingRequestFlyOrbit* visitor /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f7470);
-    Opaque_1404f7470_self* self /* src: GUESS (medium) */ = (Opaque_1404f7470_self*)this;
-    visitor->CopyTo((BSPathingRequest*)self);
+    PathingRequestFlyOrbit* self /* src: GUESS (medium) */ = this;
+    visitor->CopyTo(self);
     return self;  // src: GUESS (low)
 }
 
@@ -120,11 +118,11 @@ unsigned int PathingRequestFlyOrbit::GetClassType_1404f7530() {
 void PathingRequestFlyOrbit::Read_1404f75f0(long long* readStream /* src: GUESS (medium) */) {
     SKD_FN(1404f75f0);
     this->PathingRequestFly::Read(readStream);
-    ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->radius);
-    ((BSPathingStreamRead*)readStream)->DoRead_4((void*)&this->direction);
+    ((BSPathingStreamRead*)readStream)->DoRead_1(&this->radius);
+    ((BSPathingStreamRead*)readStream)->DoRead_4(&this->direction);
     if ((*(unsigned int (**)(long long*))(*readStream + 0x98))(readStream) >= 0x43) {
-        ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->unk130);
-        ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->unk134);
-        ((BSPathingStreamRead*)readStream)->DoRead_1((void*)&this->unk138);
+        ((BSPathingStreamRead*)readStream)->DoRead_1(&this->unk130);
+        ((BSPathingStreamRead*)readStream)->DoRead_1(&this->unk134);
+        ((BSPathingStreamRead*)readStream)->DoRead_1(&this->unk138);
     }
 }

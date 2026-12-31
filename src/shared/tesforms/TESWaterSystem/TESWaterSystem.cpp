@@ -292,9 +292,6 @@ struct Opaque_14052afb0_disp;
 // Opaque_14052afb0_normals: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14052afb0_normals;
 
-// Opaque_14052afb0_sub: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14052afb0_sub;
-
 namespace {
 // Struct_14052afb0_tgt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052afb0_tgt {
@@ -1177,7 +1174,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
             *(unsigned*)&node->flags &= 0xfffffffeu;
         else
             *(unsigned*)&node->flags |= 1u;
-        Opaque_14052afb0_sub* sub = (Opaque_14052afb0_sub*)((NiObject*)wobj->waterRippleObject)->AsFadeNode();
+        BSFadeNode* sub = ((NiObject*)wobj->waterRippleObject)->AsFadeNode();
         if (sub) {
             *(unsigned*)&((BSFadeNode*)sub)->flags |= 0x8000u;
             *(unsigned*)&((BSFadeNode*)sub)->currentFade = 0x3f800000;

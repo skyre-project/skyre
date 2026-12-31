@@ -1,6 +1,7 @@
 // NiSkinPartition: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSkinPartition.h
 #include "mem_context.h"
+#include "types/BSDynamicTriShape.h"
 #include "mem_context.h"
 #include "types/NiBoneMatrixSetterI.h"
 #include "types/BSShaderResourceManager.h"
@@ -118,9 +119,6 @@ struct Opaque_140f07200_otherPtr20;
 
 // Opaque_140f07200_ptr20: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f07200_ptr20;
-
-// Opaque_140f084c0_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f084c0_child;
 
 namespace {
 // Struct_140f084c0_ctxFirst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -490,7 +488,7 @@ char NiSkinPartition::Render(void** ctx /* src: GUESS (low) */, unsigned int rec
     if (((NiObject*)second)->AsDynamicTriShape()) {  // class: RECORDED (receiver seen in the original game)
         Struct_140f084c0_second* secondRef = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->geometry;  // src: GUESS (low)
         Struct_140f084c0_secondRefVt* secondRefVt = secondRef->unk00;  // src: GUESS (low)
-        Opaque_140f084c0_child* child = (Opaque_140f084c0_child*)((NiObject*)secondRef)->AsDynamicTriShape();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+        BSDynamicTriShape* child = ((NiObject*)secondRef)->AsDynamicTriShape();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
         void* mgr = IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager
         void** mgrVt = *(void***)mgr;  // src: GUESS (low)
         ((void (*)(void*, void*, void*, void*, unsigned, unsigned))((const BSShaderResourceManager_vtbl*)mgrVt)->vf6)(  // class: GUESS (confidence: medium) (read, not recorded)

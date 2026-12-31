@@ -17,8 +17,6 @@ extern "C" unsigned DAT_1431ee968;
 extern "C" char DAT_1418df5a0[];
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-// Opaque_1404f5a00_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f5a00_self;
 namespace {
 // Struct_1404f5b40_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f5b40_v4 {
@@ -181,9 +179,9 @@ PathingRequestFlyAction* PathingRequestFlyAction::DeletingDtor(unsigned int flag
 // sub_1404f5a00  name: PathingRequestFlyAction::operator=  // src: FO4_PDB (PathingRequestFlyAction::operator=, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
 void* PathingRequestFlyAction::sub_1404f5a00(PathingRequestFlyAction* handler /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f5a00);
-    Opaque_1404f5a00_self* self /* src: GUESS (low) */ = (Opaque_1404f5a00_self*)this;
+    PathingRequestFlyAction* self /* src: GUESS (low) */ = this;
     // Double dispatch: handler's vtable slot 0x10 is called with self as its argument.
-    handler->CopyTo((BSPathingRequest*)self);
+    handler->CopyTo(self);
     return self;  // src: GUESS (low)
 }
 

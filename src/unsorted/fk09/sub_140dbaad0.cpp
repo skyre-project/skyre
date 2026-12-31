@@ -1,6 +1,6 @@
 // name: GASDatePrototype::setMonth  // src: GUESS (confidence: medium) (Scaleform Date native; reads month arg, recomputes day-of-month via leap-year month table, updates t)
 // sub_140dbaad0: Scaleform GFx Date.setMonth native method
-#include "types/Struct_140d0cd70.h"
+#include "types/GASValue.h"
 #include "types/Struct_140db9d40.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -78,8 +78,8 @@ extern "C" void sub_140dbaad0(Struct_140db9d40* call /* src: GUESS (medium) */) 
         d->day = newDay;
         d->time += 86400000LL * (int64_t)(newDay - oldDay);
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;
+        GASValue* res = (GASValue*)call->result;
         GASValue_DropRefs(res);
-        res->valueType = 0;
+        res->T = 0;
     }
 }

@@ -580,9 +580,6 @@ struct Opaque_1407f8850_argUnused4;
 // Opaque_1408030b0_dummy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408030b0_dummy;
 
-// Opaque_1408030b0_v20: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408030b0_v20;
-
 namespace {
 // Struct_1407fa910_ownerBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fa910_ownerBase {
@@ -957,7 +954,7 @@ struct Projectile_1407f8a50 : RefrBase {
         TESObjectREFR* s28 = (TESObjectREFR*)(long long)d->unk28;
         if (!s28 || (s28->_refCount & 0x3ff) != 0) {
             // CreateRefHandle
-            CreateRefHandle(&h, (TESObjectREFR*)s28);
+            CreateRefHandle(&h, s28);
         } else {
             h = BSUntypedPointerHandle_16_10_hNull;
         }
@@ -1014,7 +1011,7 @@ namespace {
 
 // Drop one reference (count at +8); destroy through vtable slot 1 when it reaches zero.
 __forceinline void ReleaseRef(char* p /* src: GUESS (high) */) {
-    if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+    if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
         ((NiRefObject*)p)->DeleteThis();
 }
 // Detach a ref-counted pointer member, then release it.
@@ -1291,7 +1288,7 @@ struct HkInplaceArray128 {
         if (cap >= 0) {
             unsigned int byteSize = (cap & 0x3fffffff) << 4;
             void* alloc = &hkContainerHeapAllocator_s_alloc;
-            ((hkMemoryAllocator*)alloc)->bufFree((void*)data, byteSize);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((hkMemoryAllocator*)alloc)->bufFree(data, byteSize);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         data = nullptr;
         capacityAndFlags = 0x80000000;
@@ -1482,7 +1479,7 @@ struct TempCollector {
         if (cap >= 0) {
             uint32_t bytes = (uint32_t)(cap & 0x3FFFFFFF) << 5;
             // retail: lea rcx,[(*(void***)&DAT_1420bce00)]; mov rax,[(*(void***)&DAT_1420bce00)]; call [rax+0x20]
-            ((hkMemoryAllocator*)&(*(void***)&hkContainerTempAllocator_s_alloc))->bufFree((void*)data, bytes);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((hkMemoryAllocator*)&(*(void***)&hkContainerTempAllocator_s_alloc))->bufFree(data, bytes);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 };
@@ -1497,7 +1494,7 @@ struct TESObjRefGuard {
     __forceinline ~TESObjRefGuard() {
         if (p) {
             char* rc = (char*)&((Struct_p_a0_17*)p)->unk20[0];
-            long prev = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1);
+            long prev = _InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1);
             if (((prev - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
@@ -1516,7 +1513,7 @@ struct NiObjRefGuard {
     }
     __forceinline ~NiObjRefGuard() {
         if (p) {
-            if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1) {
                 ((NiRefObject*)p)->DeleteThis();
             }
         }
@@ -1656,7 +1653,7 @@ struct NiRefPtrGuard {
     __forceinline NiRefPtrGuard() : p(nullptr) {}
     __forceinline ~NiRefPtrGuard() {
         if (p) {
-            if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1) {
                 ((PolymorphicObject*)p)->DeletingDtor(1);
             }
         }
@@ -1670,7 +1667,7 @@ struct HandleRefGuard {
         char* v = p;
         if (v) {
             char* rcObj = v + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -1739,12 +1736,12 @@ Projectile* Projectile::Construct_1407f8850() {
     this->sndCountdown.soundID = 0xFFFFFFFFu;
     *(unsigned char*)&this->sndCountdown.assumeSuccess = 0;
     this->sndCountdown.state = 0;
-    *(unsigned long long*)&((InventoryEntryData*)this->aimTargetHandle) = 0;
-    *(unsigned long long*)&((BGSExplosion*)this->inventoryEntryData) = 0;
-    *(unsigned long long*)&((MagicItem*)this->explosion) = 0;
+    *(unsigned long long*)&(this->aimTargetHandle) = 0;
+    *(unsigned long long*)&(this->inventoryEntryData) = 0;
+    *(unsigned long long*)&(this->explosion) = 0;
     this->spell = nullptr;
     this->castingSource = 4;
-    *(unsigned long long*)&((void*)this->avEffect) = 0;
+    *(unsigned long long*)&(this->avEffect) = 0;
     this->projectileDBFiles = nullptr;
     this->muzzleFlashDBHandle.entry = nullptr;
     this->clonePoolKey = nullptr;
@@ -1753,8 +1750,8 @@ Projectile* Projectile::Construct_1407f8850() {
     *(unsigned long long*)&this->livingTime = 0;
     (*(uint32_t*)&this->alpha) = 0x3F800000u;
     *(unsigned long long*)&this->explosionTimer = 0x7F7FFFFFull;
-    *(unsigned long long*)&((TESObjectWEAP*)this->spreadAngles) = 0;
-    *(unsigned long long*)&((TESAmmo*)this->weaponSource) = 0;
+    *(unsigned long long*)&(this->spreadAngles) = 0;
+    *(unsigned long long*)&(this->weaponSource) = 0;
     this->ammoSource = nullptr;
     *(unsigned long long*)&this->distanceMoved = 0;
     *(unsigned long long*)&this->scale = 0x3F800000ull;
@@ -1916,7 +1913,7 @@ void* Projectile::InitHavok_1407f9fc0() {
                     bhkShape* shape = this->GetCollisionShape();  // src: GUESS (medium)
                     unsigned int filterInfo = (unsigned int)(collisionGroup << 16) | (BGSProjectile_GetCollisionLayer(this->data.objectReference) & 0x7Fu);  // src: GUESS (medium)
 
-                    PhantomCinfo cinfo(filterInfo, (void*)shape->referencedObject);  // src: GUESS (medium)
+                    PhantomCinfo cinfo(filterInfo, shape->referencedObject);  // src: GUESS (medium)
 
                     {
                         AutoMemContext tag(MC_HAVOK_PHANTOM);
@@ -1981,7 +1978,7 @@ unsigned int Projectile::DetachHavok() {
         bhkRefObject* heldObj = this->collisionObject;  // src: GUESS (medium) object at +0xE8
         if (heldObj) {
             this->collisionObject = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&heldObj->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&heldObj->_refCount, -1) == 1)
                 ((NiRefObject*)heldObj)->DeleteThis();
         }
     }
@@ -2271,34 +2268,34 @@ void Projectile::Update3D() {
 // Retail passes five args to the buffer writer (buf, src, n, elemSize, 0); the callee uses only the first three.
 void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1407fb000);
-    this->TESObjectREFR::SaveGame((char*)buf);
-    W4((char*)&this->flags);
-    W4((char*)&this->power);
-    W4((char*)&this->range);
-    W4((char*)&this->speedMult);
-    W4((char*)&this->livingTime);
-    W4((char*)&this->weaponDamage);
-    W4((char*)&this->alpha);
-    W4((char*)&this->explosionTimer);
-    W4((char*)&this->minesBlinkSlow);
+    this->TESObjectREFR::SaveGame(buf);
+    W4(&this->flags);
+    W4(&this->power);
+    W4(&this->range);
+    W4(&this->speedMult);
+    W4(&this->livingTime);
+    W4(&this->weaponDamage);
+    W4(&this->alpha);
+    W4(&this->explosionTimer);
+    W4(&this->minesBlinkSlow);
     BGSSaveGameBuffer_SaveFormID_39b00((char*)buf, *(unsigned long long*)&((TESAmmo*)this->weaponSource), 0);
     BGSSaveGameBuffer_SaveFormID_39b00((char*)buf, (unsigned long long)this->ammoSource, 0);
     int shooterRefId = this->shooter;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle((char*)buf, &shooterRefId, 0);
     shooterRefId = this->desiredTarget;
     BGSSaveGameBuffer_WriteRefHandle((char*)buf, &shooterRefId, 0);
-    W12((char*)&this->velocity);
-    W4((char*)&this->distanceMoved);
-    W4((char*)&this->decidedDecalWidth);
+    W12(&this->velocity);
+    W4(&this->distanceMoved);
+    W4(&this->decidedDecalWidth);
     BGSSaveGameBuffer_SaveData((char*)buf, &this->followOffset, 0x24, 0);
-    W12((char*)&this->followOffset.translate);
-    W4((char*)&this->followOffset.scale);
-    W4((char*)&this->spreadAngles);
-    W4((char*)((Struct_1407fb000_this*)this)->unk1B4);
+    W12(&this->followOffset.translate);
+    W4(&this->followOffset.scale);
+    W4(&this->spreadAngles);
+    W4(((Struct_1407fb000_this*)this)->unk1B4);
     ActorCause* actorCauseRef = this->actorCause;  // src: GUESS (medium)
     unsigned actorCauseRefId = actorCauseRef ? actorCauseRef->actorCauseID : 0xFFFFFFFFu;  // src: GUESS (medium)
     W4(&actorCauseRefId);
-    bool hasExplosion = *(unsigned long long*)&((BGSExplosion*)this->inventoryEntryData) != 0;  // src: GUESS (medium)
+    bool hasExplosion = *(unsigned long long*)&(this->inventoryEntryData) != 0;  // src: GUESS (medium)
     BGSSaveGameBuffer_SaveDataEndian((char*)buf, &hasExplosion, 1, 1, 0);
     if (hasExplosion)
         ItemChange_SaveGame((char*)this->inventoryEntryData, (char*)buf);
@@ -2315,11 +2312,11 @@ void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
         } while (listNode);
     }
     buf->WriteVariableSizedInt(activeCount, listMark);
-    W12((char*)&this->linearVelocity);
+    W12(&this->linearVelocity);
     BGSSaveGameBuffer_SaveFormID_39b00((char*)buf, *(unsigned long long*)&((MagicItem*)this->explosion), 0);
-    W4((char*)&this->scale);
+    W4(&this->scale);
     BGSSaveGameBuffer_SaveFormID_39b00((char*)buf, (unsigned long long)this->spell, 0);
-    return (void)(W4((char*)&this->castingSource));
+    return (void)(W4(&this->castingSource));
 }
 
 // sub_1407fbaf0  name: Projectile::InitLoadGame  // src: COMMONLIB (vtable slot 0x10: void InitLoadGame(BGSLoadFormBuffer* a_buf) override)
@@ -2331,16 +2328,16 @@ void Projectile::InitLoadGame(BGSLoadFormBuffer* buf__p /* src: COMMONLIB (vtabl
     LOADED_REF_DATA* refData = this->loadedData;  // src: GUESS (medium) (loaded ref data at +0x68)
     if (refData)
         refData->flags &= 0xfffe;  // clear flag bit
-    this->TESObjectREFR::InitLoadGame((char*)buf);  // src: GUESS (low)
+    this->TESObjectREFR::InitLoadGame(buf);  // src: GUESS (low)
     InventoryEntryData* explosionPtr = this->inventoryEntryData;  // src: GUESS (low) (pointer at +0x150)
     if (explosionPtr)
         retval = ItemChange_InitLoadGame((char*)explosionPtr, (unsigned long long)buf);  // src: GUESS (low)
     MagicItem* spellPtr = this->spell;  // src: GUESS (low) (spell at +0x160 region)
     if (spellPtr) {
         retval = (unsigned long long)spellPtr->GetAVEffect();  // src: GUESS (low)
-        *(unsigned long long*)&((void*)this->avEffect) = retval;
+        *(unsigned long long*)&(this->avEffect) = retval;
     } else {
-        *(unsigned long long*)&((void*)this->avEffect) = 0;
+        *(unsigned long long*)&(this->avEffect) = 0;
     }
     return;  // src: GUESS (low)
 }
@@ -2410,20 +2407,20 @@ unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
     this->velocity.x = this->linearVelocity.x;
     this->velocity.y = this->linearVelocity.y;
     this->velocity.z = this->linearVelocity.z;
-    *(unsigned long long*)&((TESAmmo*)this->weaponSource) = 0;
+    *(unsigned long long*)&(this->weaponSource) = 0;
     this->ammoSource = nullptr;
     this->shooter = BSUntypedPointerHandle_16_10_hNull;
     this->desiredTarget = BSUntypedPointerHandle_16_10_hNull;
     BSLight* light = this->light;  // src: GUESS (medium)
     if (light) {
         this->light = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&light->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&light->_refCount, -1) == 1)
             light->DeleteThis();
     }
     NiRefObject* unk118Ref = (NiRefObject*)this->pickCache;  // src: GUESS (low)
     if (unk118Ref) {
         this->pickCache = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&unk118Ref->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&unk118Ref->_refCount, -1) == 1)
             unk118Ref->DeleteThis();
     }
     ActorCause* actorCauseObj = this->actorCause;  // src: GUESS (medium)
@@ -2434,18 +2431,18 @@ unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
     (*(uint32_t*)&this->decidedDecalWidth) = 0;
     *(unsigned long long*)&this->explosionTimer = 0x7f7fffffull;
     ((float (*)(char* a /* src: GUESS (low) */))NiTransform_MakeIdentity)((char*)&this->followOffset);
-    *(unsigned long long*)&((InventoryEntryData*)this->aimTargetHandle) = 0;
-    *(unsigned long long*)&((TESObjectWEAP*)this->spreadAngles) = 0;
+    *(unsigned long long*)&(this->aimTargetHandle) = 0;
+    *(unsigned long long*)&(this->spreadAngles) = 0;
     InventoryEntryData* explosion = this->inventoryEntryData;  // src: GUESS (medium)
     if (explosion) {
         InventoryEntryData_dtor(explosion);
         operator_delete_sized(explosion, 0x18);
     }
-    *(unsigned long long*)&((BGSExplosion*)this->inventoryEntryData) = 0;
+    *(unsigned long long*)&(this->inventoryEntryData) = 0;
     this->spell = nullptr;
     this->castingSource = 4;
-    *(unsigned long long*)&((MagicItem*)this->explosion) = 0;
-    *(unsigned long long*)&((void*)this->avEffect) = 0;
+    *(unsigned long long*)&(this->explosion) = 0;
+    *(unsigned long long*)&(this->avEffect) = 0;
     this->scale = 1.0f;
     if ((((((Struct_1407fbcf0_buf*)buf)->flags) >> 2) & 1) != 0 && ((unsigned char)(((Struct_1407fbcf0_this*)this)->flags) & 1) == 0) {
         Projectile_AddUniqueHandleToHitList((Projectile__Manager*)(*(void**)&Projectile_Manager_pInstance), this);
@@ -2519,7 +2516,7 @@ bool Projectile::TestProjectileInTriggerZone() {
             aabb.max[3] = 0.0f;
 
             HkInplaceArray128 hits;  // src: GUESS (high)
-            ((hkpBroadPhase*)broadPhase)->querySingleAabb((void*)&aabb, (void*)&hits);
+            ((hkpBroadPhase*)broadPhase)->querySingleAabb(&aabb, &hits);
 
             int hitIndex = 0;  // src: GUESS (medium)
             char* entry = hits.data + 8;  // src: GUESS (medium)
@@ -2568,10 +2565,10 @@ void Projectile::CleanUpPointersOnDisable() {
         this->actorCause = nullptr;
         actorCauseRaw->DecRefCount();
     }
-    __int64 inv148 = *(__int64*)&((InventoryEntryData*)this->aimTargetHandle);  // src: GUESS (low) pointer-sized value at +0x148
+    __int64 inv148 = *(__int64*)&(this->aimTargetHandle);  // src: GUESS (low) pointer-sized value at +0x148
     if (inv148) {
         ((void (*)(__int64 aw1))operator_delete_sized)(inv148);
-        *(__int64*)&((InventoryEntryData*)this->aimTargetHandle) = 0;
+        *(__int64*)&(this->aimTargetHandle) = 0;
     }
 }
 
@@ -3192,7 +3189,7 @@ void SetToTarget(Projectile__ImpactData* impact, Projectile* projectile) {
     impact->closestBone = (NiNode*)Actor_GetClosestBone(actor, &location.x, &projectile->velocity.x);
     if (impact->closestBone) {
         impact->damageLimb = Actor_GetDamageLocation(actor, (long long)impact->closestBone);
-        const bhkRefObject* const body = (bhkRefObject*)((bhkNiCollisionObject*)impact->closestBone->collisionObject)->body;  // bhkNiCollisionObject::body
+        const bhkRefObject* const body = ((bhkNiCollisionObject*)impact->closestBone->collisionObject)->body;  // bhkNiCollisionObject::body
         impact->colObj = body ? (hkpWorldObject*)body->referencedObject : nullptr;
     }
     if (impact->colObj) ((hkReferencedObject*)impact->colObj)->AddReference();
@@ -3615,12 +3612,12 @@ bool Projectile::Check3DLoaded() {
                 }
                 NiObject* clonedNode = NiObject_Clone_dc850((void**)((Struct_1407f8e30_DAT_143254a78*)self->muzzleFlashDBHandle.entry)->threatMap);  // src: GUESS (medium)
                 NiObject* prevClone = self->clonePoolKey;  // src: GUESS (medium)
-                if (prevClone != (void*)clonedNode) {
+                if (prevClone != clonedNode) {
                     if (clonedNode) {
-                        _InterlockedIncrement((volatile long*)(&clonedNode->_refCount));
+                        _InterlockedIncrement((&clonedNode->_refCount));
                     }
                     self->clonePoolKey = clonedNode;
-                    if (prevClone && _InterlockedExchangeAdd((volatile long*)&prevClone->_refCount, -1) == 1) {
+                    if (prevClone && _InterlockedExchangeAdd(&prevClone->_refCount, -1) == 1) {
                         ((NiRefObject*)prevClone)->DeleteThis();
                     }
                 }
@@ -3691,7 +3688,7 @@ bool Projectile::Check3DLoaded() {
         Struct_1402ffd70* lightData = (Struct_1402ffd70*)*(long long**)&((Struct_1408030b0_objectReference*)self->data.objectReference)->lightForm;
         if (lightData) {
             if (((self->formFlags >> 5) & 1) == 0) {
-                Opaque_1408030b0_v20* parentNode = (Opaque_1408030b0_v20*)this->Get3D2();
+                NiAVObject* parentNode = this->Get3D2();
                 Struct_1408030b0_v22* dynamicLight = (Struct_1408030b0_v22*)TESObjectLIGH_GenDynamic((long long*)lightData, (long long*)self, (long long*)parentNode, 1, 0, 0);
                 BSLight* previousLight = self->light;
                 if ((long long*)previousLight != (long long*)dynamicLight) {
@@ -3699,7 +3696,7 @@ bool Projectile::Check3DLoaded() {
                         _InterlockedIncrement((volatile long*)&dynamicLight->_refCount);
                     }
                     *(long long**)&self->light = (long long*)dynamicLight;
-                    if (previousLight && _InterlockedExchangeAdd((volatile long*)&previousLight->_refCount, -1) == 1) {
+                    if (previousLight && _InterlockedExchangeAdd(&previousLight->_refCount, -1) == 1) {
                         ((NiRefObject*)previousLight)->DeleteThis();
                     }
                 }

@@ -2,8 +2,8 @@
 // sub_1404f3a10: appends a 0x38-byte element (copy-constructed from a2 via a temp) to the
 // BSTSmallArray-like container at a1+8; returns the new slot index or -1.
 // sub_140ce0a20 is BSTArrayBase::ReserveSlot; sub_141203710 is PathBuilder::PathBuilder (copy).
-#include "types/Struct_1411b6f20.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -39,7 +39,7 @@ struct TempGuard {
 };
 }
 
-extern "C" unsigned sub_1404f3a10(char* self /* src: GUESS (medium) */, Struct_1411b6f20* src /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404f3a10(char* self /* src: GUESS (medium) */, BSPathingLocation* src /* src: GUESS (medium) */) {
     void* descr[2];  // src: GUESS (low)
     char tmpIn[48];  // src: GUESS (low)
     char tmpElem[80];  // src: GUESS (low)

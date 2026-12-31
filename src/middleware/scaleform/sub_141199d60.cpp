@@ -1,6 +1,6 @@
 // name: png_write_destroy  // src: GUESS (confidence: medium) (frees the write structure's buffers and clears it, keeping the jump buffer and the error and memory functions)
 // sub_141199d60: cleans up a libpng write struct while preserving jmpbuf, error, and memory fields.
-#include "types/Struct_1411991e0.h"
+#include "types/png_struct.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -22,33 +22,33 @@ struct JmpBufBlock {
 };
 }
 
-extern "C" void sub_141199d60(Struct_1411991e0* png_ptr) {
+extern "C" void sub_141199d60(png_struct* png_ptr) {
     deflateEnd((char*)((Struct_141199d60_png_ptr*)png_ptr)->zstream);
-    png_free((char*)png_ptr, png_ptr->unk1B0);
-    png_free((char*)png_ptr, png_ptr->unk200);
-    png_free((char*)png_ptr, png_ptr->unk1F8);
-    png_free((char*)png_ptr, png_ptr->unk208);
-    png_free((char*)png_ptr, png_ptr->unk210);
-    png_free((char*)png_ptr, png_ptr->unk218);
-    png_free((char*)png_ptr, png_ptr->unk220);
-    png_free((char*)png_ptr, png_ptr->unk3D8);
-    png_free((char*)png_ptr, png_ptr->unk3B0);
-    png_free((char*)png_ptr, png_ptr->unk3B8);
-    png_free((char*)png_ptr, png_ptr->unk3C0);
-    png_free((char*)png_ptr, png_ptr->unk3C8);
-    png_free((char*)png_ptr, png_ptr->unk3D0);
+    png_free((char*)png_ptr, png_ptr->zbuf);
+    png_free((char*)png_ptr, png_ptr->row_buf);
+    png_free((char*)png_ptr, png_ptr->prev_row);
+    png_free((char*)png_ptr, png_ptr->sub_row);
+    png_free((char*)png_ptr, png_ptr->up_row);
+    png_free((char*)png_ptr, png_ptr->avg_row);
+    png_free((char*)png_ptr, png_ptr->paeth_row);
+    png_free((char*)png_ptr, png_ptr->time_buffer);
+    png_free((char*)png_ptr, png_ptr->prev_filters);
+    png_free((char*)png_ptr, png_ptr->filter_weights);
+    png_free((char*)png_ptr, png_ptr->inv_filter_weights);
+    png_free((char*)png_ptr, png_ptr->filter_costs);
+    png_free((char*)png_ptr, png_ptr->inv_filter_costs);
 
     JmpBufBlock tmp_jmpbuf = *(JmpBufBlock*)png_ptr;
-    uint64_t error_fn = png_ptr->unk100;
-    uint64_t warning_fn = png_ptr->unk108;
-    uint64_t error_ptr = png_ptr->unk110;
-    uint64_t free_fn = png_ptr->freeFunction;
+    uint64_t error_fn = (uint64_t)png_ptr->error_fn;
+    uint64_t warning_fn = (uint64_t)png_ptr->warning_fn;
+    uint64_t error_ptr = (uint64_t)png_ptr->error_ptr;
+    uint64_t free_fn = (uint64_t)png_ptr->free_fn;
 
     memset(png_ptr, 0, 0x490);
 
-    png_ptr->unk100 = error_fn;
-    png_ptr->unk108 = warning_fn;
-    png_ptr->unk110 = error_ptr;
-    png_ptr->freeFunction = free_fn;
+    png_ptr->error_fn = (void*)error_fn;
+    png_ptr->warning_fn = (void*)warning_fn;
+    png_ptr->error_ptr = (void*)error_ptr;
+    png_ptr->free_fn = (void*)free_fn;
     *(JmpBufBlock*)png_ptr = tmp_jmpbuf;
 }

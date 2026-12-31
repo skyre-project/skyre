@@ -54,7 +54,6 @@ struct DisarmEffect_vtbl {
 static_assert(sizeof(DisarmEffect_vtbl) == 0xC8, "DisarmEffect vtable");
 
 struct MagicTargetRefHandle;  // classhdr: method type
-struct Struct_1405baa30;  // classhdr: method type
 struct DisarmEffect : public StaggerEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~DisarmEffect();                     // slot 000
@@ -68,7 +67,7 @@ struct DisarmEffect : public StaggerEffect {
     SKD_METHOD void* Update();                          // sub_1405c5a60
     SKD_METHOD DisarmEffect* DeletingDtor(unsigned int flags);       // sub_1405c5ad0
     static SKD_METHOD bool CheckTarget_1405c5b10(MagicTargetRefHandle* holder /* src: GUESS (low) */); // sub_1405c5b10
-    static SKD_METHOD DisarmEffect* Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */); // sub_1405c5b90
+    static SKD_METHOD DisarmEffect* Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Effect* ctorArg3 /* src: GUESS (low) */); // sub_1405c5b90
 };
 
 static_assert(sizeof(DisarmEffect) == 0x90, "DisarmEffect layout");

@@ -89,9 +89,6 @@ namespace {
 struct Struct_14040b740_rtti;
 }
 
-// Opaque_14040b740_asNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14040b740_asNode;
-
 namespace {
 // Struct_14040b740_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040b740_res {
@@ -277,7 +274,7 @@ void Atmosphere::Initialize(BSMultiBoundNode* skyParam /* src: GUESS (low) */, N
         Struct_14040b740_res* res = h.ptr;  // src: GUESS (medium) — loaded model root
         NiObject* node = (NiObject*)res->rootNode;  // src: GUESS (medium) — first scene child
         if (node) {
-            Opaque_14040b740_asNode* asNode = (Opaque_14040b740_asNode*)((NiNode*)node)->AsNode();  // src: GUESS (confidence: medium) (read off the code: vcall NiNode)
+            NiNode* asNode = ((NiNode*)node)->AsNode();  // src: GUESS (confidence: medium) (read off the code: vcall NiNode)
             if (asNode) {
                 if ((((NiNode*)node)->children.freeIdx) <= 0)
                     goto done_mesh;
@@ -294,11 +291,11 @@ void Atmosphere::Initialize(BSMultiBoundNode* skyParam /* src: GUESS (low) */, N
             }
             if (node) {
                 BSTriShape* old = this->atmosphere;  // src: GUESS (medium) — previous sky quad
-                if (((char*)old) != (char*)node) {
+                if ((old) != node) {
                     _InterlockedIncrement((volatile long*)&(*(unsigned char(*)[272])(&((NiNode*)node)->_refCount)));
                     *(char**)&this->atmosphere = (char*)node;
                     if (old) {
-                        if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) {
+                        if (_InterlockedExchangeAdd(&old->_refCount, -1) == 1) {
                             old->DeleteThis();
                         }
                     }
@@ -311,12 +308,12 @@ void Atmosphere::Initialize(BSMultiBoundNode* skyParam /* src: GUESS (low) */, N
     }
 done_mesh:
     BSFogProperty* oldFog = this->fog;  // src: GUESS (high) — previous fog property
-    if (((char*)oldFog) != (char*)newFog) {
+    if ((oldFog) != newFog) {
         if (newFog)
-            _InterlockedIncrement((volatile long*)&newFog->_refCount);
+            _InterlockedIncrement(&newFog->_refCount);
         *(char**)&this->fog = (char*)newFog;
         if (oldFog) {
-            if (_InterlockedExchangeAdd((volatile long*)&oldFog->_refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&oldFog->_refCount, -1) == 1) {
                 oldFog->DeleteThis();
             }
         }

@@ -3,10 +3,9 @@
 // images need PLTE first), verify the chunk length matches the colour type (1 byte palette index / 2 bytes gray /
 // 6 bytes RGB), read it with CRC and fill the background record at png+0x268 (index or 16-bit big-endian
 // components, resolving the palette entry for indexed images) before handing it to sub_1411a2820.  Stack cookie (-GS).
-#include "types/PngInfoStruct.h"
-#include "types/Struct_141196a30.h"
+#include "types/png_info.h"
+#include "types/png_struct.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
-struct PngReadContext;
 
 namespace {
 // Struct_1411a8a50_palEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -19,75 +18,75 @@ struct Struct_1411a8a50_palEntry {
 static_assert(sizeof(Struct_1411a8a50_palEntry) == 0x8, "Struct_1411a8a50_palEntry layout");
 }
 
-extern "C" void png_error(PngReadContext*, const char*);  // 1411a14b0
-extern "C" int png_warning_a16f0(PngReadContext*, const char*);  // 1411a16f0
+extern "C" void png_error(png_struct*, const char*);  // 1411a14b0
+extern "C" int png_warning_a16f0(png_struct*, const char*);  // 1411a16f0
 extern "C" void png_read_data_a18c0(void*, void*, unsigned long long);  // 1411a18c0
-extern "C" void png_calculate_crc(Struct_141196a30*, void*, unsigned long long);
+extern "C" void png_calculate_crc(png_struct*, void*, unsigned long long);
 extern "C" int png_crc_finish(void*, int);  // 1411a7c10
-extern "C" void sub_1411a2820(Struct_141196a30*, void*, void*);
+extern "C" void sub_1411a2820(png_struct*, void*, void*);
 
-extern "C" void sub_1411a8a50(Struct_141196a30* self /* src: GUESS (high) */, PngInfoStruct* info /* src: GUESS (medium) */, int len /* src: GUESS (medium) */) {
+extern "C" void sub_1411a8a50(png_struct* self /* src: GUESS (high) */, png_info* info /* src: GUESS (medium) */, int len /* src: GUESS (medium) */) {
     unsigned char bkgd[6];  // src: GUESS (medium) raw bKGD chunk bytes
-    unsigned flags = self->flags;  // src: GUESS (high) png chunk-state flags
+    unsigned flags = self->mode;  // src: GUESS (high) png chunk-state flags
     if ((flags & 1) == 0) {
-        png_error((PngReadContext*)self, "Missing IHDR before bKGD");
+        png_error((png_struct*)self, "Missing IHDR before bKGD");
     } else {
         if ((flags & 4) != 0) {
-            png_warning_a16f0((PngReadContext*)self, "Invalid bKGD after IDAT");
+            png_warning_a16f0((png_struct*)self, "Invalid bKGD after IDAT");
             png_crc_finish(self, len);
             return;
         }
-        if ((self->colorType) == 3 && (flags & 2) == 0) {
-            png_warning_a16f0((PngReadContext*)self, "Missing PLTE before bKGD");
+        if ((self->color_type) == 3 && (flags & 2) == 0) {
+            png_warning_a16f0((png_struct*)self, "Missing PLTE before bKGD");
             png_crc_finish(self, len);
             return;
         }
-        if (info != 0 && (info->bitDepth & 0x20) != 0) {
-            png_warning_a16f0((PngReadContext*)self, "Duplicate bKGD chunk");
+        if (info != 0 && ((*(uint8_t*)&info->valid) & 0x20) != 0) {
+            png_warning_a16f0((png_struct*)self, "Duplicate bKGD chunk");
             png_crc_finish(self, len);
             return;
         }
     }
     int need;  // src: GUESS (high) expected chunk length from colour type
-    if (self->colorType == 3)
+    if (self->color_type == 3)
         need = 1;
     else
-        need = ((self->colorType & 2) | 1) * 2;
+        need = ((self->color_type & 2) | 1) * 2;
     if (len == need) {
         png_read_data_a18c0(self, bkgd, need);
         png_calculate_crc(self, bkgd, need);
         if (png_crc_finish(self, 0) == 0) {
-            if (self->colorType == 3) {
-                self->unk268 = bkgd[0];
-                if (info->paletteCount != 0) {
-                    if (info->paletteCount < (unsigned short)bkgd[0]) {
-                        png_warning_a16f0((PngReadContext*)self, "Incorrect bKGD chunk index value");
+            if (self->color_type == 3) {
+                self->background.index = bkgd[0];
+                if (info->num_palette != 0) {
+                    if (info->num_palette < (unsigned short)bkgd[0]) {
+                        png_warning_a16f0((png_struct*)self, "Incorrect bKGD chunk index value");
                         return;
                     }
                     // resolve the palette entry for the indexed background colour
                     Struct_1411a8a50_palEntry* palEntry = (Struct_1411a8a50_palEntry*)((unsigned long long)bkgd[0] * 3 + (self->palette));  // src: GUESS (medium)
-                    self->unk26A = palEntry->red;
-                    self->backgroundGreen = palEntry->backgroundGreen;
-                    self->backgroundBlue = palEntry->backgroundBlue;
+                    self->background.red = palEntry->red;
+                    self->background.green = palEntry->backgroundGreen;
+                    self->background.blue = palEntry->backgroundBlue;
                 }
             } else {
                 short value;  // src: GUESS (medium) 16-bit gray value
-                if ((self->colorType & 2) == 0) {
+                if ((self->color_type & 2) == 0) {
                     value = (unsigned short)bkgd[0] * 0x100 + (unsigned short)bkgd[1];
-                    self->unk270 = value;
-                    (*(short*)&self->backgroundBlue) = value;
-                    (*(short*)&self->backgroundGreen) = value;
+                    self->background.gray = value;
+                    (*(short*)&self->background.blue) = value;
+                    (*(short*)&self->background.green) = value;
                 } else {
                     value = (unsigned short)bkgd[0] * 0x100 + (unsigned short)bkgd[1];
-                    self->backgroundGreen = (unsigned short)bkgd[2] * 0x100 + (unsigned short)bkgd[3];
-                    self->backgroundBlue = (unsigned short)bkgd[4] * 0x100 + (unsigned short)bkgd[5];
+                    self->background.green = (unsigned short)bkgd[2] * 0x100 + (unsigned short)bkgd[3];
+                    self->background.blue = (unsigned short)bkgd[4] * 0x100 + (unsigned short)bkgd[5];
                 }
-                self->unk26A = value;
+                self->background.red = value;
             }
-            sub_1411a2820(self, info, &self->unk268);
+            sub_1411a2820(self, info, &self->background.index);
         }
     } else {
-        png_warning_a16f0((PngReadContext*)self, "Incorrect bKGD chunk length");
+        png_warning_a16f0((png_struct*)self, "Incorrect bKGD chunk length");
         png_crc_finish(self, len);
     }
 }

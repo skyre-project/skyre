@@ -8,7 +8,7 @@
 #include "types/Struct_1402549f0.h"
 #include <stddef.h>
 #include "types/TESRegionGrassObjectList.h"
-#include "types/Struct_1402545b0.h"
+#include "types/TESRegionGrassObjectList.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_14180a0b8[];
 extern "C" void* BSSimpleList_TESRegionGrassObject_dtor(void* self);  // 140254e90
@@ -425,14 +425,14 @@ void TESRegionGrassObjectList::MergeLists(float percentA /* src: GUESS (low) */,
 
 // sub_1402545b0  name: TESRegionGrassObjectList::TESRegionGrassObjectList  // src: FO4_PDB (TESRegionGrassObjectList::TESRegionGrassObjectList, confidence: high; stands at the same place in 2 paired functions; 3 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
 // sub_1402545b0: constructs TESRegionGrassObjectList
-Struct_1402545b0* TESRegionGrassObjectList::Construct_1402545b0(char ownsFlag /* src: GUESS (medium) */) {
+TESRegionGrassObjectList* TESRegionGrassObjectList::Construct_1402545b0(char ownsFlag /* src: GUESS (medium) */) {
     SKD_FN(1402545b0);
     (this->item) = 0;
     (this->next) = 0;
     *(void**)this = vtbl_14180a0b8;
     this->ownsTESRegionGrassObjectMemory = ownsFlag;
     (this->count) = 0;
-    return (Struct_1402545b0*)this;
+    return this;
 }
 
 // sub_1402549f0  name: TESRegionGrassObjectList::RemoveFormEntry  // src: GUESS (confidence: low) (looks up an entry, unlinks its node from the list at self+8, decrements count at +0x1c, conditionall)

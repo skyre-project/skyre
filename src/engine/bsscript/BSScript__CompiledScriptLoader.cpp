@@ -216,8 +216,6 @@ struct RC_1414a4270 {
 struct CompiledScriptStringTable_1414a4910;
 struct Store;
 extern "C" char DAT_141b25ee0[];
-// Opaque_1414a45c0_store: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414a45c0_store;
 extern "C" bool CompiledScriptLoader_ReadStringIndex_aa930(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aa930
 
 // sub_1414a40b0  name: BSScript::CompiledScriptLoader::CompiledScriptLoader  // src: LE_MAP (??0CompiledScriptLoader@BSScript@@QAE@AAVErrorLogger@1@_N1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -227,7 +225,7 @@ extern "C" bool CompiledScriptLoader_ReadStringIndex_aa930(CompiledScriptStringT
 BSScript__CompiledScriptLoader* BSScript__CompiledScriptLoader::CompiledScriptLoader(void* log /* src: GUESS (high) */, bool loadDebugInfo /* src: GUESS (high) */, bool loadDocstrings /* src: GUESS (high) */) {
     SKD_FN(1414a40b0);
     __assume(this != 0);
-    new ((void*)this) Loader(log, loadDebugInfo, loadDocstrings);
+    new (this) Loader(log, loadDebugInfo, loadDocstrings);
     return this;
 }
 
@@ -424,7 +422,7 @@ L7:
                 ok = false;
                 msg = "Error reading debug function type from store.";
             Llog:
-                BSScript_ErrorLogger_PostError_99f20(self_->errorHandler, *STNAME((char*)self_->scriptStore), msg, 3);
+                BSScript_ErrorLogger_PostError_99f20(self_->errorHandler, *STNAME(self_->scriptStore), msg, 3);
             L41:
                 cnt16 = 0;
                 w = 0;
@@ -584,7 +582,7 @@ bool BSScript__CompiledScriptLoader::ReadStringTable() {
 bool BSScript__CompiledScriptLoader::ReadDocString(char** out /* src: GUESS (low) */) {
     SKD_FN(1414a45c0);
     BSScript__CompiledScriptLoader* self = this;
-    Opaque_1414a45c0_store* store = (Opaque_1414a45c0_store*)self->scriptStore;  // src: GUESS (medium)
+    SkyrimScript__Store* store = self->scriptStore;  // src: GUESS (medium)
     CompiledScriptStringTable* strtab = (CompiledScriptStringTable*)(&self->readableStringTable);  // src: GUESS (medium)
     if ((self->loadDebugInfo & 3) == 3)
         return CompiledScriptLoader_ReadStringIndex_aa930(strtab, store, out);

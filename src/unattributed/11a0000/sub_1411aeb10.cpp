@@ -1,11 +1,10 @@
 // name: png_write_oFFs  // src: FO4_PDB (png_write_oFFs, obj ?, string sim 0.79)
 // Writes oFFs chunk header (unit type check, big-endian packed fields) to a1 stream.
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include <windows.h>
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-struct PngReadContext;
 
 namespace {
 // Struct_1411aeb10_body: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -24,20 +23,20 @@ struct Struct_1411aeb10_body {
 static_assert(sizeof(Struct_1411aeb10_body) == 0x10, "Struct_1411aeb10_body layout");
 }
 
-extern "C" int png_warning_a16f0(PngReadContext* self, const char* msg);  // 1411a16f0
+extern "C" int png_warning_a16f0(png_struct* self, const char* msg);  // 1411a16f0
 extern "C" void png_write_data_a1850(char* self, void* buf, int n);  // 1411a1850
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
-extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
+extern "C" void png_calculate_crc(png_struct* self, const unsigned char*, unsigned);
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" unsigned long long DAT_1420da488;
 
-extern "C" void sub_1411aeb10(Struct_141196a30* stream /* src: GUESS (medium) */, int value0 /* src: GUESS (low) */, int value1 /* src: GUESS (low) */, int unitType /* src: GUESS (medium) */) {
+extern "C" void sub_1411aeb10(png_struct* stream /* src: GUESS (medium) */, int value0 /* src: GUESS (low) */, int value1 /* src: GUESS (low) */, int unitType /* src: GUESS (medium) */) {
     unsigned char header[0x18];  // src: GUESS (medium)
     Struct_1411aeb10_body* body = (Struct_1411aeb10_body*)(header + 8);  // src: GUESS (medium) - packed payload starts 8 bytes in
     // stack cookie guards the local buffer
     u64 cookie = security_cookie ^ (unsigned long long)header;  // src: GUESS (medium) [retyped cookie -> u64: GUESS (confidence: low), read off the code]
     if (unitType >= 2)
-        png_warning_a16f0((PngReadContext*)stream, "Unrecognized unit type for oFFs chunk");
+        png_warning_a16f0((png_struct*)stream, "Unrecognized unit type for oFFs chunk");
     body->firstOffsetLow = value0;
     body->firstOffsetHigh = value0 >> 24;
     body->firstOffsetUpperMid = value0 >> 16;

@@ -1,5 +1,6 @@
 // BGSProcedureForceGreet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureForceGreet.h
+#include "types/ProcedureFactory.h"
 #include "types/NiRefObject.h"
 #include "types/IBSTCreator.h"
 #include "types/Actor.h"
@@ -264,7 +265,7 @@ struct ProcCreatorBase140472ef0 : ProcCreatorRoot140472ef0 {
     ProcCreatorBase140472ef0() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator140472ef0 : ProcCreatorBase140472ef0 {

@@ -110,8 +110,6 @@ struct Struct_14016ed10_self {
 static_assert(sizeof(Struct_14016ed10_self) == 0x20, "Struct_14016ed10_self layout");
 }
 struct BSExtraData_14016fd20;
-// Opaque_14016fd20_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14016fd20_self;
 struct BSExtraData_14016fe90;
 extern "C" char DAT_14219e538[];
 struct BSExtraData_1401702d0;
@@ -244,7 +242,7 @@ long long ExtraDataList::GetSoundHandle() {
 // sub_14016fd20  name: ExtraDataList::RefreshExtraDataOfType  // src: GUESS (confidence: low) (looks up a record by fixed key 0x57, then passes it to a follow-up routine only when found)
 void ExtraDataList::RefreshExtraDataOfType() {
     SKD_FN(14016fd20);
-    Opaque_14016fd20_self* self /* src: GUESS (medium) */ = (Opaque_14016fd20_self*)this;
+    ExtraDataList* self /* src: GUESS (medium) */ = this;
     long long* found = (long long*)((BSExtraData_14016fd20 * (*)(void* param_1, unsigned long long param_2)) BaseExtraList_GetExtraByType)(self, 0x57);  // src: GUESS (low)
     if (found) {
         ((void (*)(void* self, void* extraData /* src: GUESS (low) */, bool notify /* src: GUESS (low) */))ExtraDataList_RemoveExtra)(self, found, true);

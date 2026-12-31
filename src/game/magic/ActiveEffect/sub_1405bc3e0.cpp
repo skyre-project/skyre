@@ -1,6 +1,6 @@
 // name: ActiveEffect::LoadActiveEffectList  // src: GUESS (confidence: medium) (clears the existing effect list, then reads effect records from the save buffer and inserts each int)
 // sub_1405bc3e0: loads active magic effects from a save game stream into a sorted BSSimpleList
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
 #include "types/TESForm.h"
@@ -98,12 +98,12 @@ extern "C" void sub_1405bc3e0(BGSLoadGameBuffer* self, ListNode* effectList /* s
         BGSLoadGameBuffer_LoadDataEndian(stream, &effectIdx, 1, 1);
         unsigned archId = stream->ReadVarCount();
 
-        Struct_1405baa30* effectItem = nullptr;
+        Effect* effectItem = nullptr;
         unsigned actualArch = 0xFFFFFFFFu;
         if (magicItem && (unsigned)effectIdx < magicItem->effects.size) {
-            effectItem = (Struct_1405baa30*)((char**)magicItem->effects.data)[effectIdx];
+            effectItem = (Effect*)((char**)magicItem->effects.data)[effectIdx];
             if (effectItem) {
-                Struct_1405bc3e0_baseEffect* baseEffect = (Struct_1405bc3e0_baseEffect*)effectItem->effectSetting;
+                Struct_1405bc3e0_baseEffect* baseEffect = (Struct_1405bc3e0_baseEffect*)effectItem->baseEffect;
                 actualArch = baseEffect->actualArch;
             }
         } else {

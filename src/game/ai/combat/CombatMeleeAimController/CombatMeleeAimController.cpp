@@ -1,7 +1,7 @@
 // CombatMeleeAimController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMeleeAimController.h
 #include "types/Actor.h"
-#include "types/Struct_14080abe0.h"
+#include "types/CombatInventory.h"
 #include "types/CombatController.h"
 #include "types/MemoryManager.h"
 #include "types/CombatAimController.h"
@@ -59,7 +59,7 @@ struct ResolvedRef {
     __forceinline ~ResolvedRef() {
         if (refPtr) {
             char* rcObj = refPtr + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -95,7 +95,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* ref = p + 0x20;  // src: GUESS (medium)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)ref)->DeleteThis();
             }
         }
@@ -177,8 +177,8 @@ void CombatMeleeAimController::UpdateAimRangeState() {
         ResolvedRef targetGuard(targetRef);  // src: GUESS (medium) (second resolved target ref)
 
         CombatController* ctx3 = this->combatController;  // src: GUESS (medium) (owner context pointer)
-        Struct_14080abe0* subObj = (Struct_14080abe0*)ctx3->inventory;  // src: GUESS (low) (sub-object holding reach)
-        float thresh = subObj->unk1A8 + this->minDistance;  // src: GUESS (low) (max reach plus margin)
+        CombatInventory* subObj = ctx3->inventory;  // src: GUESS (low) (sub-object holding reach)
+        float thresh = subObj->actorExtents + this->minDistance;  // src: GUESS (low) (max reach plus margin)
         float distSq = CombatUtilities_CalculateDistanceSquared_6a730(attackerGuard.ptr, targetGuard.ptr);  // src: GUESS (medium) (squared distance between targets)
         // Compare squared distance to squared threshold; state 5 means in range.
         if (distSq < thresh * thresh) {

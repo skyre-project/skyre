@@ -1,5 +1,6 @@
 // BGSProcedureSit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSit.h
+#include "types/ProcedureFactory.h"
 #include "types/NiRefObject.h"
 #include "types/IBSTCreator.h"
 #include "types/TESObjectCELL.h"
@@ -13,7 +14,6 @@
 #include <intrin.h>
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "skd_ints.h"
-#include "types/Struct_14045c9f0.h"
 #include "global_names.h"  // global names
 #include "types/BGSProcessContext.h"
 
@@ -137,7 +137,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1420b1cf0;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -420,7 +420,7 @@ void BGSProcedureSit::InitSDM() {
         crt_Init_thread_header(&BGSProcedureSit_InitSDM_guard);
         if (BGSProcedureSit_InitSDM_guard == -1) {
             Opaque_140486090_factoryNode* factoryNode = (Opaque_140486090_factoryNode*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_26;  // src: GUESS (low)
-            Struct_14045c9f0* factory = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low)
+            ProcedureFactory::CreatorMap* factory = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low)
             // registers the factory entry in the procedure table
             BSTScatterTable_InsertOrAssign_5c9f0((long long)factory, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, (long long*)&factoryNode);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_26 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_25;

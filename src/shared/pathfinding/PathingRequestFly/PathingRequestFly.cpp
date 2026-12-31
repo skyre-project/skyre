@@ -58,8 +58,6 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" int DAT_14219e55c;
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-// Opaque_1404f5320_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f5320_target;
 
 // sub_1404f5230  name: PathingRequestFly::PathingRequestFly  // src: LE_MAP (??0PathingRequestFly@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404f5230 -- PathingRequestFly-style ctor: base sub_1404e3260((PathingRequest*)this), vptr = vtbl_1418df418, zero request fields (+0x100..+0x120),
@@ -143,12 +141,12 @@ long long PathingRequestFly::Read(long long* reader /* src: GUESS (low) */) {
     PathingRequest_Read((char*)this, reader);
     long long vtable = *reader;  // src: GUESS (medium)
     char hasPrimary = 0;  // src: GUESS (low)
-    ((BSPathingStreamRead*)reader)->DoRead_A((void*)&hasPrimary);
+    ((BSPathingStreamRead*)reader)->DoRead_A(&hasPrimary);
     long long secondRef = 0;  // src: GUESS (medium)
     unsigned formId = 0;  // src: GUESS (medium)
     int refHandle = 0;  // src: GUESS (medium)
     if (hasPrimary) {
-        ((BSPathingStreamRead*)reader)->DoReadNumericID_C((uint32_t*)&formId);
+        ((BSPathingStreamRead*)reader)->DoReadNumericID_C(&formId);
         TESForm* primaryForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
         TESObjectREFR* primaryRef = 0;  // src: GUESS (medium)
         if (primaryForm) {
@@ -166,19 +164,19 @@ long long PathingRequestFly::Read(long long* reader /* src: GUESS (low) */) {
     }
     long long vtableB = *reader;  // src: GUESS (low)
     char hasSecondary = 0;  // src: GUESS (low)
-    ((BSPathingStreamRead*)reader)->DoRead_A((void*)&hasSecondary);
+    ((BSPathingStreamRead*)reader)->DoRead_A(&hasSecondary);
     if (hasSecondary) {
-        ((BSPathingStreamRead*)reader)->DoReadNumericID_C((uint32_t*)&formId);
+        ((BSPathingStreamRead*)reader)->DoReadNumericID_C(&formId);
         TESForm* secondaryForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
         if (secondaryForm && secondaryForm->formType == 0x4E)
             secondRef = (long long)secondaryForm;
         *(long long*)&this->idle = secondRef;
     }
-    ((BSPathingStreamRead*)reader)->DoRead_1((void*)&this->idleTargetSpeed);
+    ((BSPathingStreamRead*)reader)->DoRead_1(&this->idleTargetSpeed);
     if ((*(unsigned (**)(long long*))(*reader + 0x98))(reader) >= 0x3C) {
-        ((BSPathingStreamRead*)reader)->DoRead_A((void*)&this->keepsGroundClearance);
-        ((BSPathingStreamRead*)reader)->DoRead_1((void*)&this->heightOffsetMin);
-        ((BSPathingStreamRead*)reader)->DoRead_1((void*)&this->heightOffsetMax);
+        ((BSPathingStreamRead*)reader)->DoRead_A(&this->keepsGroundClearance);
+        ((BSPathingStreamRead*)reader)->DoRead_1(&this->heightOffsetMin);
+        ((BSPathingStreamRead*)reader)->DoRead_1(&this->heightOffsetMax);
     }
     long long result = (*(long long (**)(long long*))(*reader + 0x98))(reader);  // src: GUESS (medium)
     if ((unsigned)result >= 0x45)
@@ -200,7 +198,7 @@ PathingRequestFly* PathingRequestFly::DeletingDtor(unsigned int flags /* src: GU
 // sub_1404f5320: calls a2->vt[+0x10](a2, a1) and returns a1.
 void* PathingRequestFly::sub_1404f5320(PathingRequestFly* visitor /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f5320);
-    Opaque_1404f5320_target* target /* src: GUESS (low) */ = (Opaque_1404f5320_target*)this;
+    PathingRequestFly* target /* src: GUESS (low) */ = this;
     ((void* (*)(void*, void*))(*(PathingRequestFly_vtbl**)visitor)->CopyTo)(visitor, target);
     return target;  // src: GUESS (low)
 }
@@ -212,7 +210,7 @@ unsigned int PathingRequestFly::GetClassType_1404f5400() {
     SKD_FN(1404f5400);
     unsigned int cachedValue = (*(unsigned int*)&PathingRequestFly_GetClassType_icrc);  // src: GUESS (high) snapshot of the global before the lazy-init check
     if (!(*(unsigned int*)&PathingRequestFly_GetClassType_icrc)) {
-        BSCRC32_GenerateCRC_e2240(&(*(unsigned int*)&PathingRequestFly_GetClassType_icrc), ((const char*)str_PathingRequestFly), 0);
+        BSCRC32_GenerateCRC_e2240(&(*(unsigned int*)&PathingRequestFly_GetClassType_icrc), str_PathingRequestFly, 0);
         return (*(unsigned int*)&PathingRequestFly_GetClassType_icrc);
     }
     return cachedValue;  // src: GUESS (low)

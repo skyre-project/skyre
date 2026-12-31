@@ -1,4 +1,4 @@
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 
 namespace {
 // Struct_1411ad400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,7 +33,7 @@ struct Struct_1411ad400_slots {
 };
 static_assert(sizeof(Struct_1411ad400_slots) == 0x20, "Struct_1411ad400_slots layout");
 }
-extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
+extern "C" void png_calculate_crc(png_struct* self, const unsigned char*, unsigned);
 extern "C" void png_write_data_a1850(char* self, void* p, long long n);  // 1411a1850
 extern "C" void png_free(void* self, void* p);  // 1411a6ee0
 extern "C" void deflateReset(char* self);  // 140a99960

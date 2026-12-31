@@ -22,7 +22,6 @@ struct BSFaceGenModel_vtbl {
 };
 static_assert(sizeof(BSFaceGenModel_vtbl) == 0x10, "BSFaceGenModel vtable");
 
-struct Struct_140435020;  // classhdr: method type
 struct BSFaceGenModel : public NiRefObject {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSFaceGenModel();                   // slot 000
@@ -41,7 +40,7 @@ struct BSFaceGenModel : public NiRefObject {
     SKD_METHOD BSFaceGenModel* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140435cb0
     SKD_METHOD bool LoadModelMesh(void* modelDB /* src: GUESS (medium) */, const char* animPath /* src: GUESS (medium) */, bool animFlag /* src: GUESS (low) */); // sub_1404357a0
     SKD_METHOD BSFaceGenModel* Construct_140434f80();   // sub_140434f80
-    SKD_METHOD Struct_140435020* Construct_140435020(BSFaceGenModel* source /* src: GUESS (low) */); // sub_140435020
+    SKD_METHOD BSFaceGenModel* Construct_140435020(BSFaceGenModel* source /* src: GUESS (low) */); // sub_140435020
     SKD_METHOD void UnloadMeshData();                   // sub_140435720
 };
 

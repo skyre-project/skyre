@@ -2,9 +2,7 @@
 // Layout: types/CompactingStore__BatchDeallocateOperation.h
 #include "types/CompactingStore__BatchDeallocateOperation.h"
 #include <windows.h>
-#include "types/Struct_140ce7470.h"
-namespace {
-}
+#include "types/CompactingStore__BatchDeallocateOperation.h"
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);
 namespace {
 // Struct_140ce72b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,8 +12,6 @@ struct Struct_140ce72b0_owner {
     unsigned char _pad_29C[0x4];
 };
 static_assert(sizeof(Struct_140ce72b0_owner) == 0x2A0, "Struct_140ce72b0_owner layout");
-}
-namespace {
 }
 extern "C" void sub_140ce7470(void* pool /* src: GUESS (low) */, unsigned char release /* src: GUESS (low) */);
 extern "C" void ScrapHeapAllocator_Dtor(void* self) throw(...);
@@ -99,54 +95,54 @@ void CompactingStore__BatchDeallocateOperation::Destruct_140ce72b0() noexcept {
 // and finally (when a2) releases the free list too.
 void CompactingStore__BatchDeallocateOperation::Reset(unsigned char releaseChunks /* src: GUESS (medium) */) {
     SKD_FN(140ce7470);
-    Struct_140ce7470* pool /* src: GUESS (medium) */ = (Struct_140ce7470*)this;
+    CompactingStore__BatchDeallocateOperation* pool /* src: GUESS (medium) */ = this;
     typedef unsigned long long ull;
-    if (pool->unk38) {
+    if (pool->handleArenaSize) {
         do {
-            *(ull*)pool->headCursor = 0;
-            ull chunkStart = pool->headBlock;  // src: GUESS (medium)
-            *(ull*)&pool->headCursor += 8;
-            if ((ull)pool->headCursor >= chunkStart + 0x100)
+            *(ull*)pool->handleArenaCurrHeadPos = 0;
+            ull chunkStart = pool->handleArenaHead;  // src: GUESS (medium)
+            *(ull*)&pool->handleArenaCurrHeadPos += 8;
+            if ((ull)pool->handleArenaCurrHeadPos >= chunkStart + 0x100)
                 sub_140ce7590(pool, releaseChunks);
-        } while ((pool->unk38)-- != 1);
+        } while ((pool->handleArenaSize)-- != 1);
     }
-    ull chunk = pool->headBlock;  // src: GUESS (medium)
-    ull* headLink = &pool->headBlock;  // src: GUESS (medium)
+    ull chunk = pool->handleArenaHead;  // src: GUESS (medium)
+    ull* headLink = &pool->handleArenaHead;  // src: GUESS (medium)
     ull nextChunk;  // src: GUESS (medium)
     if (chunk) {
         do {
             nextChunk = *(ull*)((Struct_140ce7470_chunk*)chunk)->next;
             ull nextPending;  // src: GUESS (low)
-            if (chunk == (ull)pool->tailBlock) {
-                pool->tailCursor = 0;
+            if (chunk == (ull)pool->handleArenaCurr) {
+                pool->handleArenaCurrAddPos = 0;
                 nextPending = 0;
-                pool->tailLink = headLink;
-                pool->tailBlock = 0;
+                pool->handleArenaTail = headLink;
+                pool->handleArenaCurr = 0;
             } else {
                 nextPending = *(ull*)((Struct_140ce7470_chunk*)chunk)->next;
             }
-            *(ull*)&pool->headCursor = nextPending;
+            *(ull*)&pool->handleArenaCurrHeadPos = nextPending;
             if (releaseChunks) {
                 DeallocateFromScrapHeap((char*)pool, *headLink);
             } else {
-                ((Struct_140ce7470_link*)*headLink)->next = pool->freeBlocks;
-                pool->freeBlocks = *headLink;
+                ((Struct_140ce7470_link*)*headLink)->next = pool->handleArenaAvail;
+                pool->handleArenaAvail = *headLink;
             }
             *headLink = nextChunk;
             chunk = nextChunk;
         } while (nextChunk);
     }
-    pool->tailLink = headLink;
-    pool->tailBlock = 0;
-    pool->tailCursor = 0;
-    pool->headCursor = 0;
-    if (releaseChunks && pool->freeBlocks) {
+    pool->handleArenaTail = headLink;
+    pool->handleArenaCurr = 0;
+    pool->handleArenaCurrAddPos = 0;
+    pool->handleArenaCurrHeadPos = 0;
+    if (releaseChunks && pool->handleArenaAvail) {
         ull nextFree;  // src: GUESS (medium)
         do {
-            ull freeChunk = pool->freeBlocks;  // src: GUESS (medium)
+            ull freeChunk = pool->handleArenaAvail;  // src: GUESS (medium)
             nextFree = *(ull*)((Struct_140ce7470_chunk*)freeChunk)->next;
             DeallocateFromScrapHeap((char*)pool, freeChunk);
-            pool->freeBlocks = nextFree;
+            pool->handleArenaAvail = nextFree;
         } while (nextFree);
     }
 }

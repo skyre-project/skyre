@@ -1,6 +1,6 @@
 // name: BSResource::RemoveEntry  // src: GUESS (confidence: medium) (spin-locks self+0x110, finds key's node, resets it to the sentinel, updates count and rebuilds past )
 // sub_140bc8690: spin-lock guarded sentinel swap with counter update on self+0x110, returns 0.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_140bc70d0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -23,7 +23,7 @@ struct ScopedTable_140bc8690 {
 }
 
 // body: MUDCRAB (bssystem/DBTraits_bc8690.cpp)
-extern "C" long long sub_140bc8690(long long self /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** extra /* src: GUESS (low) */) throw(...) {
+extern "C" long long sub_140bc8690(long long self /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (low) */, void** extra /* src: GUESS (low) */) throw(...) {
     ScopedTable_140bc8690 guard;  // src: GUESS (medium), scoped table access held for the whole removal
     BSResource_Table_FindOrCreateRecord(guard.b, key, extra);
     Struct_140bc70d0* lockBase = (Struct_140bc70d0*)(self + 0x110);  // src: GUESS (medium)

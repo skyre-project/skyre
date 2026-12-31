@@ -1,5 +1,6 @@
 // BGSProcedureAcquire: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureAcquire.h
+#include "types/ProcedureFactory.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/PackageTarget.h"
 #include "ref_release.h"
@@ -432,7 +433,7 @@ struct ProcCreatorBase14045da70 : ProcCreatorRoot14045da70 {
     ProcCreatorBase14045da70() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator14045da70 : ProcCreatorBase14045da70 {

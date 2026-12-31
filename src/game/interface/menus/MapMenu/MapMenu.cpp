@@ -14,7 +14,7 @@
 #include "types/Struct_14020d100.h"
 #include "types/UserEvents.h"
 #include "types/GFxValue.h"
-#include "types/Struct_14099c180.h"
+#include "types/TESWaterReflections.h"
 #include "types/MapLookHandler.h"
 #include "types/MenuCursorState.h"
 #include "types/MapMoveHandler.h"
@@ -1410,9 +1410,9 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             BSShaderAccumulator_bSimpleWaterMode = 0;
             (g_tes)->forceUpdateMultiBoundExterior = 0;
             BSShaderManager_SetInterior((g_tes)->interiorCell != nullptr);
-            Struct_14099c180* waterCube = (Struct_14099c180*)TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);
+            TESWaterReflections* waterCube = (TESWaterReflections*)TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);
             if (waterCube) {
-                waterCube->unk10 &= 0xEFFFu;
+                waterCube->flags &= 0xEFFFu;
             }
             TESWaterSystem_pInstance->worldSpace = nullptr;
             NiNode* grassNode = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->grassNode;

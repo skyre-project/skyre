@@ -843,8 +843,6 @@ struct Struct_140720440_dataBlock {
 };
 static_assert(sizeof(Struct_140720440_dataBlock) == 0x1C, "Struct_140720440_dataBlock layout");
 }
-// Opaque_140720440_subPackage: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140720440_subPackage;
 extern "C" bool TESPackage_GetShouldReserveTarget(void*);  // 14049d1c0
 extern "C" unsigned TESObjectREFR_SetFirstFreeMarkerReserved_ff940(TESObjectREFR*, Actor*, bool);  // 1402ff940
 namespace {
@@ -2198,8 +2196,8 @@ void Actor::RetargetProcessHandle(Actor* actor /* src: GUESS (medium) */, unsign
     if (oldRef.p) MiddleHighUtil::ClearReservation(this, (MiddleHighProcessData*)this->sourceFiles.array);
     unsigned newTargetHandle = *handle;  // src: GUESS (medium)
     MiddleHighProcessData* pkg = (MiddleHighProcessData*)(this->sourceFiles.array);  // src: GUESS (medium)
-    Opaque_140720440_subPackage* subPackage = 0;  // src: GUESS (medium)
-    if (pkg) subPackage = (Opaque_140720440_subPackage*)pkg->runOncePackage.package;
+    TESPackage* subPackage = 0;  // src: GUESS (medium)
+    if (pkg) subPackage = pkg->runOncePackage.package;
     Struct_140720440_dataBlock* dataBlock = (Struct_140720440_dataBlock*)(subPackage ? (char*)&pkg->runOncePackage : (char*)&this->inGameFormFlags);  // src: GUESS (low)
     dataBlock->targetHandle = newTargetHandle;
     *(unsigned int*)&this->underWaterTimer = *handle;

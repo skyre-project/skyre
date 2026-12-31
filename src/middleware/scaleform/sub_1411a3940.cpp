@@ -3,7 +3,7 @@
 // `info` (count +0x34, capacity +0x38, array +0x40, 0x20-byte entries {int compression; char* key; char* text;
 // size_t len}), growing it by n+8 entries when needed; iTXt (compression > 0) is rejected with a warning.
 // Returns 1 on allocation failure, else 0.
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "global_names.h"
 
@@ -55,7 +55,7 @@ extern "C" void* png_malloc_warn(void*, unsigned);  // 1411a6fd0
 extern "C" void png_free(void*, void*);  // 1411a6ee0
 extern "C" void png_warning_a16f0(void*, const char*);  // 1411a16f0
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
-extern "C" int sub_1411a3940(PngReadContext* png, Struct_1411a3940_info* info, Struct_1411a3940_in* in, int n) {
+extern "C" int sub_1411a3940(png_struct* png, Struct_1411a3940_info* info, Struct_1411a3940_in* in, int n) {
     if (png == 0 || info == 0 || n == 0) return 0;
     int need = info->textCount + n;
     long long cap = info->textCapacity;

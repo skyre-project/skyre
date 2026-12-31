@@ -35,7 +35,6 @@ struct Struct_140668b90_obj {
 };
 static_assert(sizeof(Struct_140668b90_obj) == 0x2C, "Struct_140668b90_obj layout");
 }
-struct Opaque_1406691f0_q;
 struct MemoryManager;
 namespace {
 // Struct_140669610_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,7 +64,6 @@ struct Struct_140668de0_m {
     char* actor;  // 08  src: GUESS (medium)
 };
 }
-struct Opaque_140668de0_q;
 namespace {
 // Struct_140669410_msg: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140669410_msg {
@@ -75,14 +73,13 @@ struct Struct_140669410_msg {
     void* worldSpace;                        // 18  src: GUESS (medium)
 };
 }
-struct Opaque_140669410_queue;
 // Opaque_140669410_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140669410_payload;
 
 // sub_140668b90  name: TaskQueueInterface::QueueSetOpenState  // src: LE_MAP (?QueueSetOpenState@TaskQueueInterface@@QAEXPAVTESObjectREFR@@_N1@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 6.2)
 void TaskQueueInterface::QueueSetOpenState(void* obj__p, unsigned char flagB /* src: GUESS (low) */, unsigned char flagC /* src: GUESS (low) */) {
     SKD_FN(140668b90);
-    void* taskQueue /* src: GUESS (medium) */ = (void*)this;
+    void* taskQueue /* src: GUESS (medium) */ = this;
     Struct_140668b90_obj* obj /* src: GUESS (medium) */ = (Struct_140668b90_obj*)obj__p;
     Msg m;  // src: GUESS (low)
     m.type = 0x1d;
@@ -97,7 +94,7 @@ void TaskQueueInterface::QueueSetOpenState(void* obj__p, unsigned char flagB /* 
 // sub_140668c80  name: TaskQueueInterface::QueueActorSetHavokWeapon  // src: LE_MAP (?QueueActorSetHavokWeapon@TaskQueueInterface@@QAEXPAVActor@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 7.4)
 void TaskQueueInterface::QueueActorSetHavokWeapon(Actor* obj /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140668c80);
-    void* msgQueue /* src: GUESS (low) */ = (void*)this;
+    void* msgQueue /* src: GUESS (low) */ = this;
     Msg msg;  // src: GUESS (medium)
     msg.type = 0x29;
     ((Struct_140668c80_msg*)(&msg))->actor = (char*)obj;
@@ -109,7 +106,7 @@ void TaskQueueInterface::QueueActorSetHavokWeapon(Actor* obj /* src: GUESS (medi
 // sub_1406691f0  name: TaskQueueInterface::QueueRemoveDecal  // src: LE_MAP (?QueueRemoveDecal@TaskQueueInterface@@QAEXI_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 3.4 above the next one)
 void TaskQueueInterface::QueueRemoveDecal(int value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406691f0);
-    Opaque_1406691f0_q* q /* src: GUESS (low) */ = (Opaque_1406691f0_q*)this;
+    TaskQueueInterface* q /* src: GUESS (low) */ = this;
     Msg msg;  // src: GUESS (medium)
     F_(int, &msg, 8) = value;
     msg.type = 0x44;
@@ -120,11 +117,11 @@ void TaskQueueInterface::QueueRemoveDecal(int value /* src: GUESS (low) */, unsi
 // sub_140669610  name: TaskQueueInterface::QueueWeaponKillForce  // src: LE_MAP (?QueueWeaponKillForce@TaskQueueInterface@@QAEXABVHitData@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 7.6 above the next one)
 void TaskQueueInterface::QueueWeaponKillForce(void* obj__p) {
     SKD_FN(140669610);
-    void* queue /* src: GUESS (low) */ = (void*)this;
+    void* queue /* src: GUESS (low) */ = this;
     Struct_140669610_obj* obj /* src: GUESS (low) */ = (Struct_140669610_obj*)obj__p;
     Msg msg;  // src: GUESS (medium) message wrapper sent to the queue
     msg.type = 0x5c;
-    *(Obj90**)&((Struct_140669610_msg*)(&msg))->hitData = new Obj90(((char*)obj));
+    *(Obj90**)&((Struct_140669610_msg*)(&msg))->hitData = new Obj90(obj);
     unsigned formId = *(unsigned int*)&obj->targetHandle;  // src: GUESS (medium) id read from obj+0x20
     char* raw = 0;  // src: GUESS (low) pointer resolved from formId
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, &raw);
@@ -143,7 +140,7 @@ void TaskQueueInterface::QueueWeaponKillForce(void* obj__p) {
 // post message 0x30 {refcounted obj (rc@+0x28)}.
 void TaskQueueInterface::PostAddRefMessage(Actor* obj /* src: GUESS (high) */) {
     SKD_FN(140668de0);
-    Opaque_140668de0_q* q /* src: GUESS (medium) */ = (Opaque_140668de0_q*)this;
+    TaskQueueInterface* q /* src: GUESS (medium) */ = this;
     Msg m;  // src: GUESS (medium)
     m.type = 0x30;
     ((Struct_140668de0_m*)(&m))->actor = (char*)obj;
@@ -155,7 +152,7 @@ void TaskQueueInterface::PostAddRefMessage(Actor* obj /* src: GUESS (high) */) {
 // post message 0x54 {refcounted obj (rc@+0x28), payload, worldSpace}.
 void TaskQueueInterface::QueueRefCountedMessage(Actor* obj, void* payload__p, TESWorldSpace* worldSpace /* src: GUESS (low) */) {
     SKD_FN(140669410);
-    Opaque_140669410_queue* queue /* src: GUESS (medium) */ = (Opaque_140669410_queue*)this;
+    TaskQueueInterface* queue /* src: GUESS (medium) */ = this;
     Opaque_140669410_payload* payload /* src: GUESS (low) */ = (Opaque_140669410_payload*)payload__p;
     Msg msg;  // src: GUESS (medium)
     msg.type = 0x54;

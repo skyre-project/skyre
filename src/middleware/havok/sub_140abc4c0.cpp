@@ -1,6 +1,6 @@
 // name: hkFreeList::_checkFreeBlocks  // src: FO4_PDB (hkFreeList::_checkFreeBlocks, callerprop (fixpoint) sim 0.98)
 // sub_140abc4c0: validates a1 (two-field check), walks a chain of blocks with a modulo test, writes bool result to *a2 and returns a2.
-#include "types/Struct_140abc190.h"
+#include "types/hkFreeList.h"
 #include <windows.h>
 
 namespace {
@@ -14,18 +14,18 @@ struct Struct_140abc4c0_v6 {
 static_assert(sizeof(Struct_140abc4c0_v6) == 0x20, "Struct_140abc4c0_v6 layout");
 }
 
-extern "C" unsigned long long hkFreeList_calcNumFreeElements(Struct_140abc190*);  // 140abc130
-extern "C" unsigned long long hkFreeList_calcTotalNumElements(Struct_140abc190*);
+extern "C" unsigned long long hkFreeList_calcNumFreeElements(hkFreeList*);  // 140abc130
+extern "C" unsigned long long hkFreeList_calcTotalNumElements(hkFreeList*);
 
-extern "C" char* sub_140abc4c0(Struct_140abc190* self, char* out /* src: GUESS (medium) */) {
+extern "C" char* sub_140abc4c0(hkFreeList* self, char* out /* src: GUESS (medium) */) {
     unsigned long long unk00, unk10;
     Struct_140abc4c0_v6* unk18;
-    if (hkFreeList_calcNumFreeElements(self) != self->unk68 || hkFreeList_calcTotalNumElements(self) != self->unk60)
+    if (hkFreeList_calcNumFreeElements(self) != self->numFreeElements || hkFreeList_calcTotalNumElements(self) != self->totalNumElements)
         goto fail;
-    unk00 = self->unk00;
+    unk00 = (unsigned long long)self->free;
     if (unk00) {
-        while (((self->unk30 - 1) & unk00) == 0) {
-            unk18 = (Struct_140abc4c0_v6*)self->unk18;
+        while (((self->align - 1) & unk00) == 0) {
+            unk18 = (Struct_140abc4c0_v6*)self->activeBlocks;
             if (!unk18)
                 break;
             for (;;) {

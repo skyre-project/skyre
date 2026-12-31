@@ -1,12 +1,10 @@
 // name: ReleaseGlobalSingleton  // src: GUESS (confidence: low) (tears down member subobjects at fixed offsets, frees a 0x348-byte block, then nulls the global; owni)
 // sub_140615570: tear down global singleton at DAT_143223e18 (member cleanups, free 0x348-byte object, clear global)
 #include "types/BGSSaveLoadGame.h"
+#include "types/BGSSaveLoadChangesMap.h"
 #include <windows.h>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
-
-// Opaque_140615570_sub330: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140615570_sub330;
 
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 
@@ -31,7 +29,7 @@ extern "C" void sub_140615570() {
     BGSSaveLoadGame* singleton = pSaveLoadGame;  // src: GUESS (medium)
     if (singleton) {
         // sub-object at +0x330 is released first, then its storage is freed
-        Opaque_140615570_sub330* sub330 = (Opaque_140615570_sub330*)singleton->changesMap;  // src: GUESS (low)
+        BGSSaveLoadChangesMap* sub330 = singleton->changesMap;  // src: GUESS (low)
         if (sub330) {
             BGSSaveLoadChangesMap_dtor(sub330);
             ((fn_pu)operator_delete_sized)(sub330, 0x38);
@@ -46,9 +44,9 @@ extern "C" void sub_140615570() {
         BGSSaveLoadFormIDMap_dtor(&singleton->formIDMap);
         BGSSaveLoadQueuedSubBufferMap_dtor(&singleton->queuedSubBuffersMap);
         sub_140612e60(&singleton->reconstructFormsMap);
-        BSTHashMap_dtor_93b10((char*)SCATTER_BODY(&singleton->changedFormIDs));
+        BSTHashMap_dtor_93b10(SCATTER_BODY(&singleton->changedFormIDs));
         sub_140631740(&singleton->references);
-        sub_14061b060((char*)SCATTER_BODY(&singleton->queuedInitPackageLocations));
+        sub_14061b060(SCATTER_BODY(&singleton->queuedInitPackageLocations));
         BGSSaveLoadFormIDMap_dtor(&singleton->worldspaceFormIDMap);
         TESFileCollection_dtor(singleton);
         // the singleton block itself is 0x348 bytes; free it after its members are torn down

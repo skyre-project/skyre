@@ -2,7 +2,7 @@
 // sub_140db8700: refresh two sub-objects, then walk the entry array at self+0xa0 releasing/relinking entries.
 #include "types/GRefCountBaseGC_323.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140db8700_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,23 +46,23 @@ extern "C" void sub_140db8700(Struct_140db8700_self* self, GRefCountCollector_32
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
                 h = (Struct_140db8700_h*)self->listeners;
-                Struct_140d87100* e = (Struct_140d87100*)((char**)h->entries)[i];
+                GRefCountBaseGC_323* e = (GRefCountBaseGC_323*)((char**)h->entries)[i];
                 if (e) {
-                    unsigned* rc = &e->refCount;
+                    unsigned* rc = &e->RefCount;
                     --*rc;
                     if (*rc & 0x3ffffffu) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(pool, (char*)e);
-                        unsigned v = e->refCount | 0x4000000u;
-                        e->refCount = v;
+                        unsigned v = e->RefCount | 0x4000000u;
+                        e->RefCount = v;
                         if (((v >> 0x1b) & 1u) == 0) {
-                            *(char**)&e->prev = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
-                            *(char**)&e->next = (char*)pool->pLastPtr->pNext;
+                            *(char**)&e->RootIndex = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
+                            *(char**)&e->pRCC = (char*)pool->pLastPtr->pNext;
                             *(char**)&((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev = (char*)e;
                             *(char**)&pool->pLastPtr->pNext = (char*)e;
-                            pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->refCount |= 0x8000000u;
+                            pool->pLastPtr = e;
+                            e->RefCount |= 0x8000000u;
                         }
                     }
                 }

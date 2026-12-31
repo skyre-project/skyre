@@ -18,7 +18,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/Struct_140152970.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/MemoryManager.h"
 extern "C" void sub_1401d1510(TESModel* obj, QueuedFile* src);
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);
@@ -26,7 +26,7 @@ extern "C" void* DAT_14219dee8;
 extern "C" const char str_1417f75e0[];
 extern "C" char* BSResource_PrepareName(void*, unsigned long long, const char*, const void*);
 extern "C" void* BSResource_ID_ctor(void*, const void*);
-extern "C" bool BSResource_IEntryDB_ExistsIn(void*, Struct_140ec9c20*);
+extern "C" bool BSResource_IEntryDB_ExistsIn(void*, BSResource__ID*);
 // Opaque_1401d1670_ctorResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d1670_ctorResult;
 struct MemoryManager;
@@ -70,7 +70,7 @@ bool TESModelDB::ExistsIn(const char* apNameText /* name src: FO4_PDB */) {
     char pathObj[16];  // src: GUESS (medium) path object passed to the manager
     buffer.text = BSResource_PrepareName(buffer.chars, 0x104, apNameText, str_Meshes);  // src: GUESS (medium)
     Struct_140152970* resMgr = (Struct_140152970*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium) resource manager global
-    return BSResource_IEntryDB_ExistsIn(resMgr, (Struct_140ec9c20*)BSResource_ID_ctor(pathObj, buffer.text));
+    return BSResource_IEntryDB_ExistsIn(resMgr, (BSResource__ID*)BSResource_ID_ctor(pathObj, buffer.text));
 }
 
 // sub_1401d1670  name: TESModelDB::InitSDM  // src: FO4_PDB (TESModelDB::InitSDM, Diaphora partial match (Same rare constant, ratio 0.558) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))

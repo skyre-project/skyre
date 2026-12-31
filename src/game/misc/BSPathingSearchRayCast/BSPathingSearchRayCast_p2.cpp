@@ -107,9 +107,6 @@ static_assert(sizeof(Struct_141240df0_xformB) == 0x68, "Struct_141240df0_xformB 
 // Opaque_141240310_blockEnd: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141240310_blockEnd;
 
-// Opaque_141240310_guardCell: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141240310_guardCell;
-
 namespace {
 // Struct_141240310_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141240310_holder {
@@ -205,7 +202,7 @@ void BSPathingSearchRayCast::PerformRayCast() {
         guardNode = ((bhkSerializable*)node)->GetWorld2();
         g.p = (char*)guardNode;
         if (guardNode) {
-            Opaque_141240310_guardCell* guardCell = (Opaque_141240310_guardCell*)guardNode->userData;  // src: GUESS (low)
+            bhkWorld* guardCell = guardNode->userData;  // src: GUESS (low)
             if (guardCell) bhkWorld_LockForRead((char*)guardCell);
         }
     }
@@ -296,7 +293,7 @@ void BSPathingSearchRayCast::ReleaseBuffers() {
         // round the size up to a 128-byte multiple before handing it back to the TLS block
         int allocSize = ((int)this->aabbCacheSize + 0x7f) & 0xffffff80;  // src: GUESS (medium)
         hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread allocator state
-        if (allocSize > tlsBlock->stack.slabSize || bufA90 + allocSize != (char*)tlsBlock->stack.cur || (char*)tlsBlock->stack.firstNonLifoEnd == bufA90)
+        if (allocSize > tlsBlock->stack.slabSize || bufA90 + allocSize != tlsBlock->stack.cur || tlsBlock->stack.firstNonLifoEnd == bufA90)
             hkLifoAllocator_slowBlockFree(tlsBlock, bufA90, allocSize);
         else
             tlsBlock->stack.cur = bufA90;
