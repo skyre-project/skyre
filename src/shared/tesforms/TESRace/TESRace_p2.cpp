@@ -213,9 +213,6 @@ __forceinline void readPair(char* rec /* src: GUESS (medium) */, unsigned* v /* 
     }
 }
 
-__forceinline void ensureMM() {
-    if (*(int*)MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-}
 
 struct SpeedEntry {  // MTYP form id + SPED block (11 floats)
     unsigned long long type;  // src: GUESS (medium)
@@ -410,16 +407,14 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 if (!tint) break;
                 Struct_1403e3da0_hd* hd = (Struct_1403e3da0_hd*)((char**)(&this->faceRelatedData[0]))[(long long)sex];  // src: GUESS (medium)
                 if (!hd) {
-                    ensureMM();
-                    void* m = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xc8, 0, 0);  // src: GUESS (medium)
+                    void* m = MemoryManager::Instance().Allocate(0xc8, 0, 0);  // src: GUESS (medium)
                     if (m) m = TESRace_FaceRelatedData_ctor(m);
                     hd = (Struct_1403e3da0_hd*)m;
                     ((char**)(&this->faceRelatedData[0]))[(long long)sex] = (char*)hd;
                 }
                 char* list = hd->list;  // src: GUESS (medium)
                 if (!list) {
-                    ensureMM();
-                    char* m = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
+                    char* m = (char*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                     if (m) {
                         BSTArrayHeapAllocator_ctor(m);
                         BSTArrayBase_ctor(m + 0x10);
@@ -615,8 +610,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 if (n) {
                     Struct_1401f1440* sp = (Struct_1401f1440*)(*(char**)&this->actorEffects);  // src: GUESS (medium)
                     if (!sp) {
-                        ensureMM();
-                        sp = (Struct_1401f1440*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+                        sp = (Struct_1401f1440*)MemoryManager::Instance().Allocate(0x28, 0, 0);
                         if (sp) {
                             sp->spellsA = 0;
                             sp->leveledSpells = 0;
@@ -630,8 +624,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                         unsigned long long cnt = n;  // src: GUESS (medium)
                         u64 bytes = cnt * 8;  // src: GUESS (medium)
                         if (cnt > 0x1FFFFFFFFFFFFFFFull) bytes = 0xFFFFFFFFFFFFFFFFull;
-                        ensureMM();
-                        *((void**)this->actorEffects) = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+                        *((void**)this->actorEffects) = MemoryManager::Instance().Allocate(bytes, 0, 0);
                         memset(**(void***)((char*)this + offsetof(TESRace, actorEffects)), 0, cnt * 8);
                         ((Struct_1403e3da0_actorEffects*)(*(char**)((char*)this + offsetof(TESRace, actorEffects))))->spellCount = n;
                     }

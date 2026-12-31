@@ -400,16 +400,12 @@ struct HeapFunctor {
     ~HeapFunctor() { vt = vtbl_1417e1408; }
 };
 
-inline void guard() {
-}
 // MemoryManager scrap-heap block (guarded manager access)
 inline char* scrapG(unsigned long long size) {
-    guard();
     return (char*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(size, 8);
 }
 inline void scrapFreeG(void* p) {
-    guard();
-    MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)p);
+    MemoryManager::Instance().GetThreadScrapHeap(0)->Deallocate((unsigned long long)p);
 }
 // the same through the manager accessor sub_14010b9b0
 inline char* scrap9(unsigned long long size) {
@@ -938,8 +934,7 @@ bool BGSLocation::Load(TESFile* mod) {
         case 0x44494341:  // ACID
         case 0x4449434C: {  // LCID
             unsigned n = mod->actualChunkSize >> 2;
-            guard();
-            unsigned* ids = (unsigned*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Allocate(4ull * n, 8);
+            unsigned* ids = (unsigned*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(4ull * n, 8);
             mod->ReadUInt32Array_1401d8e30(ids, n);
             char one = 1;
             for (unsigned i = 0; i < n; i++) {
@@ -986,8 +981,7 @@ bool BGSLocation::Load(TESFile* mod) {
         case 0x52504341: {  // ACPR
             char* obj = (char*)this->overrideData;
             if (!obj) {
-                guard();
-                char* m = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+                char* m = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager::Instance(), 0x48, 0, false);
                 obj = m ? OverrideData_ctor(m) : 0;
                 *(char**)&this->overrideData = obj;
             }

@@ -2397,7 +2397,7 @@ void AIProcess::SetupPhantom(Actor* actor) {
     float scaledZ = extentZ * actorScale;  // src: GUESS (low)
     float scaledY = actorScale * extentY;  // src: GUESS (low)
 
-    once_init((volatile int*)MemoryManager_Instance_uiinitFence);
+    once_init(&MemoryManager_Instance_uiinitFence);
     Struct_140701e60_boxShape* boxShape = (Struct_140701e60_boxShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
     float posScale = *(float*)kFloat_0p0142875;  // src: GUESS (low)
     if (boxShape) {
@@ -2449,7 +2449,7 @@ void AIProcess::SetupPhantom(Actor* actor) {
     phantomInfo.pos[2] = actor->data.location.z * posScale;
     phantomInfo.pos[3] = 0.0f;
 
-    once_init((volatile int*)MemoryManager_Instance_uiinitFence);
+    once_init(&MemoryManager_Instance_uiinitFence);
     bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) [retyped phantom -> bhkSimpleShapePhantom: GUESS (confidence: medium), read off the code]
     if (phantom) {
       phantom->Construct();

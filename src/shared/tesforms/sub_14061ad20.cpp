@@ -20,7 +20,7 @@ extern "C" char* sub_14061ad20(Struct_14061ad20_self* self /* src: GUESS (high) 
         self->buffer = (char*)self;
         return (char*)self;
     }
-    volatile int* once = (volatile int*)MemoryManager_Instance_uiinitFence;  // src: GUESS (medium) one-time init guard for MemoryManager
+    volatile int* once = &MemoryManager_Instance_uiinitFence;  // src: GUESS (medium) one-time init guard for MemoryManager
     if (*once != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(once);
     ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) returns the ScrapHeap from MemoryManager::GetThreadScrapHeap

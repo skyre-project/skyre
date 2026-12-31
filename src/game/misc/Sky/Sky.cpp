@@ -277,10 +277,7 @@ struct MemoryManager;
 extern "C" long long Precipitation_CreatePrecip(void* a1, BGSShaderParticleGeometryData* a2, float* a3, float* a4);  // 14040f470
 extern "C" void Sky_SetMode(Sky* self, int newState);  // 140411660
 namespace {
-inline void mm_ensure() {
-}
 inline void mm_free(void* p) {
-    mm_ensure();
     MemoryManager::Instance().Deallocate(p, false);
 }
 }
@@ -951,8 +948,7 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
         Sky_PerformWeatherStateOp_uibufferSize = copySize;
         unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
         tls_memContext = 0x5b;
-        mm_ensure();
-        Opaque_140410900_newCopy* newCopy = (Opaque_140410900_newCopy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, copySize, 0, false);  // src: GUESS (medium)
+        Opaque_140410900_newCopy* newCopy = (Opaque_140410900_newCopy*)MemoryManager::Instance().Allocate(copySize, 0, false);  // src: GUESS (medium)
         Sky_PerformWeatherStateOp_holdBuffer = newCopy;
         tls_memContext = savedTlsTag;
         crt_memcpy_s_0c240(newCopy, copySize, snapshot, copySize);
@@ -976,8 +972,7 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
                 ((Struct_140410900_stream*)stream)->capacity = copySize;
                 unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
                 tls_memContext = 0x5b;
-                mm_ensure();
-                ScrapHeap* heapPtr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
+                ScrapHeap* heapPtr = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
                 *(void**)((Struct_140410900_stream*)stream)->heap = heapPtr;
                 dest = heapPtr->Allocate(copySize, 8);
                 ((Struct_140410900_stream*)stream)->buffer = dest;

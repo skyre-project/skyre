@@ -271,8 +271,8 @@ char IOManager::AddTask(char* request /* src: GUESS (low) */) {
 void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
     SKD_FN(140fc6be0);
     if (this->loadingQueuedPriority == 7) return;
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
-    MemoryManager_CleanPools(&MemoryManager_Instance_cbuffer);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
+    MemoryManager_CleanPools(&MemoryManager::Instance());
     BSTaskThread_sDoUpdateSleep = 0;
     int busy = ((int (*)(void*))(*(const BSTaskManager_vtbl**)this)->vf10)(this);  // src: GUESS (low)
     if (busy == 0) {
@@ -315,8 +315,8 @@ void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
     this->loadingQueuedPriority = 6;
     if (*(PFn*)&this->loadQueuedPriorityCallback) (*(PFn*)&this->loadQueuedPriorityCallback)(100.0f);
     BSTaskThread_sDoUpdateSleep = 1;
-    MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
-    MemoryManager_CleanPools(&MemoryManager_Instance_cbuffer);
+    MemoryManager_CleanCompactingStore(&MemoryManager::Instance(), 0);
+    MemoryManager_CleanPools(&MemoryManager::Instance());
 }
 
 // sub_140fc7040  name: IOManager::CancelAllTasks  // src: LE_MAP (?CancelAllTasks@IOManager@@UAEXXZ, matched by vtable slot 0x14 of IOManager)

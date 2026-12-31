@@ -194,7 +194,6 @@ void NiStandardAllocator::DeallocateExternal(void* memory /* src: GUESS (high) *
     bool aligned;  // src: GUESS (medium)
     if (memory) {
         if (alignment == 0x10) {
-            // Lazily initialise the memory manager singleton before first use.
             aligned = true;
         } else {
             aligned = false;

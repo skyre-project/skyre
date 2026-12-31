@@ -38,7 +38,7 @@ extern "C" long long sub_1403b2030(TESAnimGroup* self /* src: GUESS (medium) */,
             crt_memcpy(oldData, self->sounds, 0x18ULL * oldCount);
             Opaque_1403b0930_v69* oldElems = (Opaque_1403b0930_v69*)self->sounds;  // src: GUESS (medium)
             unsigned long long copySize = 0x18ULL * self->soundCount;  // src: GUESS (medium)
-            Opaque_1403b0930_v69* newData = (Opaque_1403b0930_v69*)MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, oldElems, copySize, 0, 0);  // src: GUESS (medium)
+            Opaque_1403b0930_v69* newData = (Opaque_1403b0930_v69*)MemoryManager_func_de4a0(&MemoryManager::Instance(), oldElems, copySize, 0, 0);  // src: GUESS (medium)
             bool fitsOld = oldCount <= self->soundCount;  // src: GUESS (medium)
             int copyCount = oldCount;  // src: GUESS (medium)
             self->sounds = newData;

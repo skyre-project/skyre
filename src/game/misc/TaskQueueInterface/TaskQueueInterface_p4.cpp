@@ -487,10 +487,6 @@ __forceinline void SpinUnlock(char* g) {
     }
 }
 
-__forceinline void HeapInit() {
-    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
-}
 
 struct Vec3 {
     float x, y, z;
@@ -980,8 +976,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             Struct_140228200* list = (Struct_140228200*)entry->extraLists;
             if (xlist) {
                 if (list->extraList) {
-                    HeapInit();
-                    char** node = (char**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+                    char** node = (char**)MemoryManager::Instance().Allocate(0x10, 0, false);
                     if (node) {
                         node[0] = (char*)list->extraList;
                         node[1] = 0;
@@ -1429,8 +1424,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         char* sky = *(char**)g_pSky;
         if (!sky) {
             tls_memContext = 0x5d;
-            HeapInit();
-            void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2c8, 0, false);
+            void* mem = MemoryManager::Instance().Allocate(0x2c8, 0, false);
             sky = mem ? Sky_ctor(mem) : 0;
             *(char**)g_pSky = sky;
             tls_memContext = 0x59;
@@ -1508,8 +1502,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             ((bool (*)(char*, char**))(*(const BSTMessageQueue_vtbl**)messageQueue)->Push)(messageQueue, &item);  // class: GUESS (confidence: medium) (read, not recorded)
             ++queue->poolUsed;
         } else {
-            HeapInit();
-            Struct_140669920_m* m = (Struct_140669920_m*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+            Struct_140669920_m* m = (Struct_140669920_m*)MemoryManager::Instance().Allocate(0x20, 0, false);
             if (m) {
                 BSFixedString_ctor_b1040(m, InputEvent_QUserEvent_7eed0());
                 m->messageType = 0xe;
