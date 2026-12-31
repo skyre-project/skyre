@@ -145,7 +145,7 @@ struct RefRel {
     }
 };
 }
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_14047d0e0_factory: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047d0e0_factory;
 extern "C" char DAT_1431ec8e0[];

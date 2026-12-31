@@ -67,7 +67,7 @@ extern "C" u64* AIProcess_ClearGreetingInfoData(AIProcess* self);  // 1406f3e70
 extern "C" void AIProcess_ClearLipAnim(AIProcess* self, Actor* other);  // 1406f6130
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_143230778;
 namespace {

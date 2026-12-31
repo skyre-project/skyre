@@ -126,7 +126,7 @@ extern "C" long long Actor_SetFlyState(long long self, unsigned newState, long l
 extern "C" __int64 BGSProcedureSitSleepExecState_ProcessHigh(void*, __int64*);  // 140486dd0
 extern "C" __int64 BGSProcedureSitSleepExecState_ProcessLow(void*, __int64*);  // 1404871b0
 extern "C" char DAT_1418d0668[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140486090_factoryNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140486090_factoryNode;
 extern "C" char DAT_1418a80e8[];

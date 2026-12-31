@@ -118,7 +118,7 @@ struct TableEntry {
 }
 extern "C" TableEntry DAT_1421a4280[];
 extern "C" char DAT_1418cc820[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140472ef0_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140472ef0_creatorSlot;
 // Opaque_140472ef0_key: an object the code only passes on; src: SHAPE (class not known)

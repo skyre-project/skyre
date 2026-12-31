@@ -145,7 +145,7 @@ inline void release(char* o) {
 }
 }
 extern "C" char DAT_1418ccbf8[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140473540_factoryKey: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140473540_factoryKey;
 // Opaque_140473540_factoryObj: an object the code only passes on; src: SHAPE (class not known)

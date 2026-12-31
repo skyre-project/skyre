@@ -37,7 +37,7 @@ extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned idx, void* key);  // 14045c380
 extern "C" void Actor_InitiateKeepAnEyeOnPackage(void* self, Actor* a, void* b, void* c);  // 140681560
 extern "C" char DAT_1418cd758[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90

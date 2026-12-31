@@ -132,7 +132,7 @@ struct RefGuard {
 
 }
 extern "C" char DAT_1418ca140[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140462d20_factoryBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140462d20_factoryBase;
 // Opaque_140462d20_factoryRef: an object the code only passes on; src: SHAPE (class not known)

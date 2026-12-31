@@ -96,7 +96,7 @@ extern "C" unsigned char Actor_DoesFly(char* obj /* src: GUESS (low) */);  // 14
 extern "C" long long BGSProcedureHover_ProcessLow(char* a, char** b);  // 1404751f0
 extern "C" long long BGSProcedureHover_ProcessHigh(char* a, char** b);  // 140474d60
 extern "C" char DAT_1418cd320[];
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 // Struct_140474c00_DAT_1431eae18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140474c00_DAT_1431eae18 {

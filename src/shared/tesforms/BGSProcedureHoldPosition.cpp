@@ -38,7 +38,7 @@ struct Struct_1404740b0_x18 {
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" __int64 CombatController_StartHoldPosition(char* obj, void* arg, void* ctx);  // 140562e80
 extern "C" char DAT_1418ccf38[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct Opaque_140474160_keyHandle;
 // Opaque_140474160_creatorInst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474160_creatorInst;

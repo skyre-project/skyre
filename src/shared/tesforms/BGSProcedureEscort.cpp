@@ -158,7 +158,7 @@ struct HandlePair {
 
 }
 extern "C" char DAT_1418cab40[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140465730_factoryArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140465730_factoryArg;
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
