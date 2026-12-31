@@ -10,7 +10,7 @@
 #include "msvc_shared_ptr.h"
 #include "global_names.h"  // global names
 
-namespace {
+namespace user_content {
 // Struct_14125cf90_src: the part of the library's record of a mod this function uses
 struct Struct_14125cf90_src {
     unsigned char _pad_0[0x7C1];
@@ -24,7 +24,8 @@ struct Struct_14125cf90_src {
     unsigned long long legacyContentId;  // 5748  src: EXE (JSON member legacy_content_id)
 };
 static_assert(sizeof(Struct_14125cf90_src) == 0x5750, "Struct_14125cf90_src layout");
-}
+}  // namespace user_content
+using namespace user_content;
 // sub_140585a10: scalar deleting destructor for a 0x2a8-byte object (dtor, then optional sized free); returns this.
 struct UserContent;
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
@@ -48,7 +49,7 @@ extern "C" void BSTArray_Destroy_85610(void*);  // 140585610
 extern "C" void sub_140585780(void*);
 extern "C" void sub_140585550(void*);
 extern "C" void BSPlatform_BSUserContent_Reset_5e550(void*) throw(...);  // 14125e550
-namespace {
+namespace user_content {
 struct Str16 {
     long long p;
     int n;
@@ -151,14 +152,14 @@ struct Obj : Base {  // the members of BSPlatform__BSUserContent, with their con
         BSPlatform_BSUserContent_Reset_5e550(this);
     }
 };
-}
+}  // namespace user_content
 extern "C" void BSPlatform_BSUserContent_ctor_5cd20(void* self) throw(...);  // 14125cd20
 extern "C" void BSPlatform_BSUserContent_CopyFromContentDetails(void* self, long long a2) throw(...);  // 14125e910
 extern "C" void sub_14126ae70(void* self, void* record) throw(...);
 extern "C" void GetDownloadInfo_92260(void* entry, void* options, void* version, void* title, void* size) throw(...);  // 141292260
 extern "C" void BSPlatform_BSUserContent_CopyFromBundle(void* self /* src: GUESS (high) */, long long arg2 /* src: GUESS (low) */) throw(...);  // 14125f0c0
 extern "C" void sub_14125f4b0(void* self, long long details) throw(...);
-namespace {
+namespace user_content {
 // the user-content base, built and destroyed by its own functions
 struct ContentBase {
     __forceinline ContentBase() { BSPlatform_BSUserContent_ctor_5cd20(this); }
@@ -190,7 +191,7 @@ struct ContentFromContentDetails : ContentBase {
         BSPlatform_BSUserContent_CopyFromContentDetails(this, details);
     }
 };
-}
+}  // namespace user_content
 extern "C" void BSTArray_ReleaseRefEntries(void* self, bool a2);  // 140575d80
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void sub_140ce80e0(void* version);  // empties the version

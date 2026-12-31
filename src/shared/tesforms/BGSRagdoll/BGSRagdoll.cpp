@@ -54,7 +54,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* p, long k, void* from, void* to, int z) throw(...);  // 1415a97da
 
-namespace {
+namespace ragdoll {
 constexpr uint8_t kRagdollFormType = 0x6A;
 
 template <class T> __forceinline void FreeArray(clib::BSTArray<T>& array) {
@@ -282,7 +282,8 @@ template <class Form> __forceinline void ReadFormID(TESFile* file, Form*& form) 
         SwapBytes(formID);
     form = (Form*)(uintptr_t)formID;
 }
-}  // namespace
+}  // namespace ragdoll
+using namespace ragdoll;
 
 // sub_14039d8d0  name: BGSRagdoll::BGSRagdoll  // src: LE_MAP (??0BGSRagdoll@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 3.8 above the next one)
 void* BGSRagdoll::Construct() {
@@ -512,11 +513,11 @@ BGSRagdoll* BGSRagdoll::DeletingDtor(int flags /* src: GUESS (medium) */) noexce
 
 // sub_14039e950  name: BGSRagdoll::ClearPhysicsState  // src: GUESS (confidence: low) (releases the +0x40 sub-object, zeroes the int at +0x50, then tail-calls a release routine)
 // Destroys the list of bones of a Feedback, which is what this function gets as its object.
-namespace {
+namespace ragdoll {
 struct FeedbackPartFunction : FeedbackPart {  // its destructor as a function
     __declspec(noinline) ~FeedbackPartFunction() { SKD_FN(14039e950); }
 };
-}  // namespace
+}  // namespace ragdoll
 void BGSRagdoll::ClearPhysicsState() {
     ((FeedbackPartFunction*)this)->FeedbackPartFunction::~FeedbackPartFunction();
 }

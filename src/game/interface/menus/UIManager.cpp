@@ -96,7 +96,7 @@ struct BottomBar {
 };
 }
 
-namespace {
+namespace user_interface {
 struct ArrayAllocator {  // BSTArrayHeapAllocator
     void* data;
     unsigned capacity;
@@ -264,7 +264,8 @@ __declspec(noinline) UserInterface::UserInterface()
     if (!g_UIManager_ctor_pMenuCursorState)
         g_UIManager_ctor_pMenuCursorState = new (g_UIManager_ctor_data_3) Cursor;
 }
-}  // namespace
+}  // namespace user_interface
+using namespace user_interface;
 
 // sub_141169070  name: UIManager::UIManager  // src: GUESS (confidence: medium) (singleton ctor publishing instance)
 // The constructor of the user interface: it publishes itself, empties its event sources, menu stack and menu map,

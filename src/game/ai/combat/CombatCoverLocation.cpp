@@ -66,7 +66,7 @@ struct EdgeReader {  // PathingStreamLoadGame
 };
 }
 extern "C" unsigned int BSCRC32_Hash(const char* s) throw(...);
-namespace {
+namespace cover_location {
 struct Point : clib::NiPoint3 {  // NiPoint3, copied member by member
     __forceinline Point() {
         x = 0.0f;
@@ -118,7 +118,8 @@ struct CoverEdge {
     float length;                             // 54  src: FO4_PDB (CombatCoverEdge::fLength)
 };
 static_assert(sizeof(CoverEdge) == 0x58, "CoverEdge layout");
-}
+}  // namespace cover_location
+using namespace cover_location;
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419452d8[];
 extern "C" volatile long DAT_14331c620;
@@ -126,7 +127,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
-namespace {
+namespace cover_location {
 struct ReferenceCounted {  // NiRefObject
     void* vtable;                             // 00
     unsigned referenceCount;                  // 08
@@ -172,7 +173,7 @@ struct CoverLocation : CoverLocationVtable {  // CombatCoverLocation
     }
 };
 static_assert(sizeof(CoverLocation) == 0xA0, "CoverLocation layout");
-}
+}  // namespace cover_location
 namespace {
 // The slots of the pathing streams that write and read one number.
 enum StreamSlot { kEdgeIndexSlot = 0x28, kTriangleSlot = 0x30, kWriteFormSlot = 0x58, kReadFormSlot = 0x60 };
@@ -221,7 +222,7 @@ __forceinline void LoadEdge(CoverEdge* self, BGSLoadGameBuffer* buffer) {  // Co
 }
 }
 
-namespace {
+namespace cover_location {
 struct CoverObject {  // NiRefObject
     void* vtable;
 
@@ -240,7 +241,7 @@ struct ReservedCoverFunction : CoverObject {  // the same as a function
         CombatCoverMap_UnreserveCover(((CombatManager*)pCombatManager)->coverMap, (CombatCoverLocation*)this);
     }
 };
-}
+}  // namespace cover_location
 
 // sub_140814a90  name: CombatCoverLocation::~CombatCoverLocation  // src: LE_MAP (??1CombatCoverLocation@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Gives the cover back to the map of reserved covers.
