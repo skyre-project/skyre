@@ -28,7 +28,7 @@ struct TESObjectREFR;  // classhdr: method type
 struct TESForm;  // classhdr: method type
 struct PathingQueryObject;  // classhdr: method type
 struct Struct_1402c31f0;  // classhdr: method type
-struct Struct_1404dcf90;  // classhdr: method type
+struct BSNavmeshInfo;
 struct PathingSpace;  // classhdr: method type
 struct PathingDoor;  // classhdr: method type
 struct Struct_141207fd0;  // classhdr: method type
@@ -59,7 +59,6 @@ static_assert(sizeof(Pathing_vtbl) == 0x48, "Pathing vtable");
 struct BSPathing;  // classhdr: method type
 struct Actor;  // classhdr: method type
 struct Struct_1411b6600;  // classhdr: method type
-struct Struct_1404dd070;  // classhdr: method type
 struct Struct_1404dab30;  // classhdr: method type
 struct Pathing {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -112,7 +111,7 @@ struct Pathing {
     SKD_METHOD unsigned long long FindTeleportDoorsForLocation(TESWorldSpace* form /* src: GUESS (low) */, void* target /* src: GUESS (low) */, float radius /* src: GUESS (low) */, Struct_1402c31f0* owner /* src: GUESS (low) */); // sub_1404da410
     SKD_METHOD bool ComputeLowPathDistance(void* position /* src: GUESS (low) */, void* filter /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */); // sub_1404da4d0
     SKD_METHOD bool GetNavMeshZForLocation(void* key /* src: GUESS (medium) */, TESObjectCELL* lookupA /* src: GUESS (low) */, TESWorldSpace* lookupB /* src: GUESS (low) */, void* out /* src: GUESS (medium) */); // sub_1404da580
-    SKD_METHOD bool FindConnectedNavmeshes(Struct_1404dcf90* ctx /* src: GUESS (low) */, long long value /* src: GUESS (low) */); // sub_1404daaa0
+    SKD_METHOD bool FindConnectedNavmeshes(BSNavmeshInfo* ctx /* src: GUESS (low) */, long long value /* src: GUESS (low) */); // sub_1404daaa0
     SKD_METHOD char GetPathingCell(TESObjectCELL* cell /* src: GUESS (medium) */, long long outParam /* src: GUESS (low) */);     // sub_1404daf00
     __declspec(noinline) bool GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long* aspRetCell /* name src: FO4_PDB */);          // sub_1404db240
     SKD_METHOD PathingSpace* MakePathingSpace(unsigned key /* src: GUESS (medium) lookup key */, volatile long** outEntry /* src: GUESS (medium) refcounted out-pointer */); // sub_1404db5d0
@@ -131,7 +130,7 @@ struct Pathing {
     SKD_METHOD unsigned int GetCoverPoints(float** requestHolder /* src: GUESS (low) */, clib::BSScrapArray<void>* coverOutput /* src: GUESS (low) */); // sub_1404d8cc0
     SKD_METHOD void FindConnectedNavmeshesForLocation(void* location__p, float radius /* src: GUESS (high) */, void* navMeshesOut /* src: GUESS (medium) */); // sub_1404da740
     SKD_METHOD void FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long navMeshOutput /* src: GUESS (low) */); // sub_1404da860
-    SKD_METHOD bool FindConnectedNavmeshes_1404daa70(Struct_1404dd070* target /* src: GUESS (low) */, long long key /* src: GUESS (low) */); // sub_1404daa70
+    SKD_METHOD bool FindConnectedNavmeshes_1404daa70(BSNavmeshInfo* target /* src: GUESS (low) */, long long key /* src: GUESS (low) */); // sub_1404daa70
     SKD_METHOD char CheckNavmeshesConnected(Struct_1404dab30* lhs /* src: GUESS (medium) */, void* rhs /* src: GUESS (medium) */); // sub_1404dac70
     __declspec(noinline) bool GetPathingCell_1404dafd0(float* pos, void* unk3__p, long long* outParam); // sub_1404dafd0
     SKD_METHOD bool GetPathingCell_1404db170(float* pos /* src: GUESS (medium) */, long long* outParam /* src: GUESS (low) */); // sub_1404db170

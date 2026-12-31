@@ -1,4 +1,6 @@
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/TESFaction.h"
+#include "types/BSRandom.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "slot_call.h"
 #include "types/BGSLargeRefData.h"
@@ -51,7 +53,7 @@
 #include "types/ExtraDataListNode.h"
 #include "types/Struct_140676610.h"
 #include "types/Struct_1402f3330.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/Struct_1402ddd00.h"
 #include "types/NiControllerManager.h"
 #include "types/BSAnimationGraphEvent.h"
@@ -976,15 +978,6 @@ static_assert(sizeof(Struct_140300560_resolved) == 0x78, "Struct_140300560_resol
 }
 
 namespace {
-// Struct_140300cf0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140300cf0_owner {
-    unsigned char _pad_0[0x1A];
-    char formType;                         // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140300cf0_owner) == 0x1B, "Struct_140300cf0_owner layout");
-}
-
-namespace {
 // Struct_140300cf0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140300cf0_target {
     unsigned char _pad_0[0x1A];
@@ -1076,9 +1069,6 @@ struct Opaque_14026f340_activatorData;
 // Opaque_1402de330_base: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402de330_base;
 
-// Opaque_1402e40c0_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402e40c0_rng;
-
 // Opaque_1402e6870_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402e6870_item;
 
@@ -1096,9 +1086,6 @@ struct Opaque_1402e9ee0_v29;
 
 // Opaque_1402ea8c0_decalGroup: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402ea8c0_decalGroup;
-
-// Opaque_1402ef720_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402ef720_obj;
 
 // Opaque_1402f08d0_nextNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402f08d0_nextNode;
@@ -2218,7 +2205,7 @@ extern "C" void sub_140526720(void* ph, void* a);
 extern "C" void sub_140525000(void* p, void* a);
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(void* a, char b, unsigned c);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* a, int b, int c);  // 140fcc8a0
-extern "C" void BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* a, void* b, void* c);  // 140fcc5a0
+extern "C" void BSCurrent_ActionArray_Add_cc5a0(BSCurrent__ActionArray* a, void* b, void* c);  // 140fcc5a0
 extern "C" void BSCurrent_Velocities_SetVel(void* dst, void* src);  // 140fcb7c0
 extern "C" void bhkNiCollisionObject_ctor_6ae10(void* mem, NiNode* root);  // 14106ae10
 extern "C" void bhkWorld_LockForWrite(void* w, void* o);  // 14104fce0
@@ -4174,7 +4161,7 @@ void TESObjectREFR::ApplyDecal() {
                 if (effectData->flags & 8) {
                     variantIndex = 0xFF;
                 } else {
-                    Opaque_1402e40c0_rng* rng = (Opaque_1402e40c0_rng*)GetSharedRandomGenerator();
+                    BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
                     variantIndex = BSRandom_UnsignedInt(rng, 4);
                 }
                 unsigned i = 0;
@@ -6060,7 +6047,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         if (slotIndex != 0xffffffffu)
           ((char**)waterList->placeableWater)[slotIndex] = (char*)waterShape;
         sub_140526740(waterShape, waterForm);
-        Struct_1402edbb0* actionArray = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 0, 0x400);
+        BSCurrent__ActionArray* actionArray = (BSCurrent__ActionArray*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 0, 0x400);
         float linearY = waterForm->linearVelocity.y;
         float linearZ = waterForm->linearVelocity.z;
         if (waterForm->linearVelocity.x != NiPoint3_ZERO || linearY != g_HighProcessData_ctor_float || linearZ != g_HighProcessData_ctor_float_2 ||
@@ -6087,7 +6074,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
                 BSCurrent_Velocities_SetVel(angularVector, angularPart);
             }
           } else {
-            actionArray = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 1, 6);
+            actionArray = (BSCurrent__ActionArray*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 1, 6);
             BSCurrent_ActionArray_Add_cc5a0(actionArray, linearVector, angularVector);
           }
         }
@@ -6149,7 +6136,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
           }
         }
         placeableWater->waterForm = waterForm;
-        Struct_1402edbb0* waterActions = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 0, 0x400);
+        BSCurrent__ActionArray* waterActions = (BSCurrent__ActionArray*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 0, 0x400);
         sub_140525000(&placeableWater->collisionManager, waterActions);
         float q[4];
         NiQuaternion_FromRotation(q, &rootNode->local);
@@ -6416,7 +6403,7 @@ __int64* TESObjectREFR::GetBiped2() {
 // sub_1402ef720 -- forward to sub_140180880 (SetMatchingEntryByteField) on the object returned by sub_140171370(this+0x70).
 void TESObjectREFR::SetLimbRemoved(unsigned value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1402ef720);
-  Opaque_1402ef720_obj* obj = (Opaque_1402ef720_obj*)ExtraDataList_GetDismembermentExtra(&this->extraList);  // src: GUESS (medium)
+  ExtraDismemberedLimbs* obj = (ExtraDismemberedLimbs*)ExtraDataList_GetDismembermentExtra(&this->extraList);  // src: GUESS (medium)
   if (obj) ExtraDismemberedLimbs_RemoveLimb(obj, value, flag);
 }
 
@@ -8559,7 +8546,7 @@ long long TESObjectREFR::GetActorCause() {
 //   player special-case. -2 EH frame (handle temp). Returns a byte.
 unsigned char TESObjectREFR::IsAnOwner(long long* candidate /* src: GUESS (medium) */, char checkOwnership /* src: GUESS (medium) */, unsigned char defaultResult /* src: GUESS (medium) */) {
     SKD_FN(140300cf0);
-    Struct_140300cf0_owner* owner = (Struct_140300cf0_owner*)((ExtraDataList*)((TESObjectREFR*)&this->extraList))->GetOwner();  // src: GUESS (medium)
+    TESFaction* owner = (TESFaction*)((ExtraDataList*)((TESObjectREFR*)&this->extraList))->GetOwner();  // src: GUESS (medium)
     Struct_140300cf0_target* target = 0;  // src: GUESS (medium)
     if ((char)this->formType == '>')
         target = (Struct_140300cf0_target*)this;
@@ -8575,7 +8562,7 @@ unsigned char TESObjectREFR::IsAnOwner(long long* candidate /* src: GUESS (mediu
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleRes, smartPtr);
             target = (Struct_140300cf0_target*)smartPtr[0];
             if (smartPtr[0] != 0) {
-                owner = (Struct_140300cf0_owner*)((ExtraDataList*)((TESObjectREFR*)&((Struct_140300cf0_smartPtr*)smartPtr[0])->extraList[0]))->GetOwner();
+                owner = (TESFaction*)((ExtraDataList*)((TESObjectREFR*)&((Struct_140300cf0_smartPtr*)smartPtr[0])->extraList[0]))->GetOwner();
                 // release the temporary handle reference
                 int oldRefCount = _InterlockedExchangeAdd((long*)&target->refCount, -1);  // src: GUESS (medium)
                 if (((unsigned)(oldRefCount - 1) & 0x3ff) == 0)
@@ -8590,10 +8577,10 @@ unsigned char TESObjectREFR::IsAnOwner(long long* candidate /* src: GUESS (mediu
         if (target == 0 || ((refType = target->formType) != 0x28 && refType != 0x1d && refType != 0x18)) {
             target = (Struct_140300cf0_target*)this->GetEncounterZone();
             if (target != 0 && (long long)target != ((long long)BGSEncounterZone_pNoZone) &&
-                (owner = (Struct_140300cf0_owner*)target->zoneOwner) != 0)
+                (owner = (TESFaction*)target->zoneOwner) != 0)
                 goto L_e0d;
             if (this->parentCell != nullptr)
-                owner = (Struct_140300cf0_owner*)((TESObjectCELL*)*(long long*)&this->parentCell)->GetOwner();
+                owner = (TESFaction*)((TESObjectCELL*)*(long long*)&this->parentCell)->GetOwner();
         }
     }
     if (owner == 0)

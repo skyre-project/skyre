@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::CopyToClipboard  // src: GUESS (confidence: medium) (ActionScript copyToClipboard: copies the selection or a given range, with or without format)
 // sub_140d8b570: checks this->+0x10 vtbl()==4, then gathers up to 3 args and calls sub_140e51400.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxTextEditorKit.h"
 #include "types/GFxTextDocView.h"
 #include "types/Struct_140d0c7f0.h"
@@ -54,17 +55,17 @@ extern "C" void sub_140d8b570(GASFnCall* self) {
             int n = (self->NArgs);
             if (n >= 1) {
                 char* r0 = GASFnCall_Arg(self, 0);
-                copyFlag = GASValue_ToBool(r0, (long long)(Struct_140d192f0*)self->Env);
+                copyFlag = GASValue_ToBool(r0, (long long)self->Env);
                 n = (self->NArgs);
             }
             if (n >= 2) {
                 char* r1 = GASFnCall_Arg(self, 1);
-                startIndex = reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r1, (long long)(Struct_140d192f0*)self->Env);
+                startIndex = reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r1, (long long)self->Env);
                 n = (self->NArgs);
             }
             if (n >= 3) {
                 char* r2 = GASFnCall_Arg(self, 2);
-                endIndex = (unsigned)reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r2, (long long)(Struct_140d192f0*)self->Env);
+                endIndex = (unsigned)reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r2, (long long)self->Env);
             }
             GFxTextEditorKit_CopyToClipboard(d, startIndex, (unsigned)endIndex, copyFlag);
         }

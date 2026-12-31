@@ -170,7 +170,6 @@ extern "C" void NiSmartPointerRelease(void* p);  // 140152030
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-struct Opaque_140fa1410_self;
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a60ab0[];
 extern "C" void* vtbl_141a46530[];
@@ -274,7 +273,7 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
         do {
             NiRefObject* obj = (NiRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
             if (obj)
-                _InterlockedIncrement((volatile long*)&obj->_refCount);
+                _InterlockedIncrement(&obj->_refCount);
             if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > (int)*tlsSlot) {
                 crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
                 if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
@@ -286,7 +285,7 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
             long long slotArray;  // src: GUESS (medium)
             if (index < this->meshes.freeIdx) {
                 slotArray = (long long)this->meshes.data;
-                if (((char*)obj) == (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
+                if ((obj) == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
                     if (*(void**)(byteOffset + slotArray) != NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
                         --this->meshes.size;
                 } else if (*(void**)(byteOffset + slotArray) == NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
@@ -294,7 +293,7 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
                 }
             } else {
                 this->meshes.freeIdx = index + 1;
-                if (((char*)obj) != (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
+                if ((obj) != NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
                     ++this->meshes.size;
                 slotArray = (long long)this->meshes.data;
             }
@@ -302,7 +301,7 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
             Struct_140fa1710_oldObj* oldObj = (Struct_140fa1710_oldObj*)*(char**)(byteOffset + slotArray);  // src: GUESS (medium)
             if ((char*)oldObj != (char*)obj) {
                 if (obj)
-                    _InterlockedIncrement((volatile long*)&obj->_refCount);
+                    _InterlockedIncrement(&obj->_refCount);
                 *(char**)retval = (char*)obj;
                 if (oldObj) {
                     retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1);
@@ -311,7 +310,7 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
                 }
             }
             if (obj) {
-                retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
+                retval = (unsigned)_InterlockedExchangeAdd(&obj->_refCount, -1);
                 if ((int)retval == 1)
                     retval = ((long long (*)(char*))(*(const NiRefObject_vtbl**)(obj))->DeleteThis)((char*)obj);
             }
@@ -512,7 +511,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::DeletingDtor(unsigned int fl
 // sub_140fa1410: NiPSysMeshUpdateModifier::CreateClone
 void* NiPSysMeshUpdateModifier::CreateClone_140fa1410(NiCloningProcess* cloningProcess) {
     SKD_FN(140fa1410);
-    Opaque_140fa1410_self* self = (Opaque_140fa1410_self*)this;
+    NiPSysMeshUpdateModifier* self = this;
     TagScope scope(0x42);
     NiPSysMeshUpdateModifier_140fa1410* clone = new NiPSysMeshUpdateModifier_140fa1410();
     NiPSysMeshUpdateModifier_CopyMembers(self, clone, cloningProcess);

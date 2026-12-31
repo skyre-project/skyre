@@ -20,9 +20,6 @@ struct Struct_1415eddb0_DAT_14369acb8 {
 static_assert(sizeof(Struct_1415eddb0_DAT_14369acb8) == 0xA8, "Struct_1415eddb0_DAT_14369acb8 layout");
 }
 
-// Opaque_1415eddb0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415eddb0_ctx;
-
 namespace {
 // Struct_1415eddb0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415eddb0_list {
@@ -50,7 +47,7 @@ extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b5aec8[];
 extern "C" char DAT_141b5c670[];
 
-extern "C" long long* sub_1415eddb0(Opaque_1415eddb0_ctx* ctx /* src: GUESS (medium) */, char* unusedA2 /* src: GUESS (low) */, Struct_1415eddb0_srcPtr* srcPtr /* src: GUESS (medium) */) {
+extern "C" long long* sub_1415eddb0(UI_DialogDownloadCC* ctx /* src: GUESS (medium) */, char* unusedA2 /* src: GUESS (low) */, Struct_1415eddb0_srcPtr* srcPtr /* src: GUESS (medium) */) {
     try {
         __m128i initParams = _mm_load_si128((__m128i*)kVec4_1220_680_2620_1480);  // src: GUESS (medium)
         long long* ret = (long long*)srcPtr->unk00;  // src: GUESS (medium)

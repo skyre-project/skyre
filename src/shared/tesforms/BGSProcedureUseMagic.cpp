@@ -1,6 +1,7 @@
 // BGSProcedureUseMagic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseMagic.h
 #include "types/BGSAIWorldLocationRefRadius.h"
+#include "types/BSRandom.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
 #include "types/Struct_14048ef20.h"
@@ -28,9 +29,6 @@ struct Struct_14048efa0_arContext {
     long long execState;  // 08  src: GUESS (medium)
 };
 }
-
-// Opaque_14048edf0_rngState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14048edf0_rngState;
 
 // Opaque_14048efa0_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048efa0_mgr;
@@ -111,7 +109,7 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
             }
             if (loVal < 1)
                 loVal = 1;
-            Opaque_14048edf0_rngState* rngState = (Opaque_14048edf0_rngState*)GetSharedRandomGenerator();  // src: GUESS (low) rng source
+            BSRandom* rngState = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (low) rng source
             if (hiVal < 1)
                 hiVal = 1;
             int rolled = loVal + (int)BSRandom_UnsignedInt((unsigned*)rngState, hiVal - loVal);  // src: GUESS (medium) clamped roll

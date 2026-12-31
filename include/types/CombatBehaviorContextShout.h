@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
-struct Struct_1408b3f80;  // classhdr: method type
+struct CombatInventoryItemMagicT;
 struct CombatBehaviorContextShout {
-    SKD_METHOD long long* Construct_1408d0b00(Struct_1408b3f80* src /* src: GUESS (medium) */); // sub_1408d0b00
+    SKD_METHOD long long* Construct_1408d0b00(CombatInventoryItemMagicT* src /* src: GUESS (medium) */); // sub_1408d0b00
 };

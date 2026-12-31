@@ -18,7 +18,7 @@
 #include "skd_ints.h"
 #include "types/TESObjectWEAP.h"
 #include "types/TESBoundObject.h"
-#include "types/Struct_14088ce20.h"
+#include "types/CombatBehaviorEquipContext.h"
 #include "types/BGSEquipSlot.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/MagicCaster.h"
@@ -194,7 +194,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (ref) {
             char* c = ref + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)c)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)c)->DeleteThis();
             }
         }
@@ -930,10 +930,10 @@ unsigned int CombatBehaviorThread::Load(BGSLoadGameBuffer* apLoadGameBuffer /* n
 void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(140873750);
     CombatBehaviorThread* self /* src: GUESS (medium) */ = this;
-    BGSLoadGameBuffer_LoadDataEndian(stream, ((uint8_t*)&self->threadID), 4u, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(stream, (&self->threadID), 4u, 4u);
     unsigned* statusWord = (unsigned*)((uint8_t*)&self->status);  // src: GUESS (low) header flags word
     BGSLoadGameBuffer_LoadDataEndian(stream, statusWord, 4u, 4u);
-    BGSLoadGameBuffer_LoadDataEndian(stream, (uint32_t*)&self->state, 4u, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &self->state, 4u, 4u);
     unsigned* flagWord = (uint32_t*)&self->flags;  // src: GUESS (low) header flags word
     BGSLoadGameBuffer_LoadDataEndian(stream, flagWord, 4u, 4u);
 
@@ -970,8 +970,8 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
                     void* prevNode = childIndex ? self->previousNode : nullptr;  // src: GUESS (low)
                     Struct_140873750_curNode* curNode = (Struct_140873750_curNode*)self->previousNode;  // src: GUESS (low)
                     self->currentNode = (CombatBehaviorTreeNode*)prevNode;
-                    const char* curName = curNode ? (const char*)curNode->name : "Unknown";  // src: GUESS (low)
-                    SaveGameWarning("Could not find child node '%s' of node '%s'", (const char*)nameStr.data, curName);
+                    const char* curName = curNode ? curNode->name : "Unknown";  // src: GUESS (low)
+                    SaveGameWarning("Could not find child node '%s' of node '%s'", nameStr.data, curName);
                     break;
                 }
             }
@@ -981,7 +981,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
             Struct_140873750_arrBase* arrBase = (Struct_140873750_arrBase*)&self->stackFrames;
             unsigned idx;
             {
-                SmallArrFunctor fn(((char*)arrBase));
+                SmallArrFunctor fn(arrBase);
                 unsigned cap = arrBase->capacityFlags & 0x7fffffff;
                 idx = BSTArrayBase_AddUninitialized((unsigned*)&arrBase->size, &fn, cap, 0x10);
             }
@@ -1031,7 +1031,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
             }
         }
         if (!count118) {
-            CombatBehaviorController_RemoveThread((CombatBehaviorController*)self->controller, self);
+            CombatBehaviorController_RemoveThread(self->controller, self);
             CombatBehaviorThread* linked = self->parent;  // src: GUESS (low)
             if (linked) {
                 unsigned linkedFlags = linked->flags & 0xfffffffe;  // src: GUESS (low)
@@ -1077,9 +1077,9 @@ void CombatBehaviorThread::ValidateCombatTarget() {
     if (entries1) {
         ScatterEntry* e = &entries1[hash1 & (tbl1->tableCapacity - 1)];
         if (e->next) {
-            while (e->key != (void*)g_CombatBlackboardKey_AITimer) {
+            while (e->key != g_CombatBlackboardKey_AITimer) {
                 e = e->next;
-                if (e == (ScatterEntry*)tbl1->chainEnd) {
+                if (e == tbl1->chainEnd) {
                     goto not_found_1;
                 }
             }
@@ -1108,9 +1108,9 @@ found_1:
     if (entries2) {
         ScatterEntry* e = &entries2[hash2 & (tbl2->tableCapacity - 1)];
         if (e->next) {
-            while (e->key != (void*)g_CombatBlackboardKey_AITimeStamp) {
+            while (e->key != g_CombatBlackboardKey_AITimeStamp) {
                 e = e->next;
-                if (e == (ScatterEntry*)tbl2->chainEnd) {
+                if (e == tbl2->chainEnd) {
                     goto not_found_2;
                 }
             }
@@ -1254,7 +1254,7 @@ void CombatBehaviorThread::UpdateTimedAction() {
         HashNode* cur_node = &bucket_array[hash_result & bucket_mask];  // src: GUESS (medium) current chain node
         if (cur_node->next != nullptr) {
             HashNode* end_node = (HashNode*)hash_table->sentinel;  // src: GUESS (medium) chain sentinel
-            while (cur_node->key != (void*)g_CombatBlackboardKey_AITimeStamp_2) {
+            while (cur_node->key != g_CombatBlackboardKey_AITimeStamp_2) {
                 cur_node = cur_node->next;
                 if (cur_node == end_node) {
                     goto not_found;
@@ -1439,9 +1439,9 @@ __int64 CombatBehaviorThread::CheckStateTimeout() {
     Struct_1408d3030_entry* entry;  // src: GUESS (medium) current bucket node
     float* valuePtr;  // src: GUESS (medium) pointer to stored float
     if (buckets && (entry = (Struct_1408d3030_entry*)(buckets + 0x18ull * (hashKey & (unsigned long long)(table->mapCapacity - 1))), *(char**)&entry->next)) {
-        while (entry->key != (void*)g_CombatBlackboardKey_AITimeStamp_3) {
+        while (entry->key != g_CombatBlackboardKey_AITimeStamp_3) {
             entry = (Struct_1408d3030_entry*)entry->next;
-            if ((char*)entry == (char*)table->sentinel)
+            if (entry == table->sentinel)
                 goto L5;
         }
         valuePtr = (float*)((char*)table->storage + entry->storageOffset);

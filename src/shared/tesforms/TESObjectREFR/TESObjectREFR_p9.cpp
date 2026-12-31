@@ -2,6 +2,7 @@
 // Layout: types/TESObjectREFR.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "polymorphic_object.h"
+#include "types/SubtitleManager.h"
 #include "types/BSExtraData.h"
 #include "types/NiRefObject.h"
 #include "types/ExtraMapMarker.h"
@@ -449,8 +450,6 @@ extern "C" void operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);  // 140ce2900
 extern "C" __declspec(dllimport) int _finite(double);
 extern "C" __declspec(dllimport) int _isnan(double);
-// Opaque_1402e0660_soundList: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402e0660_soundList;
 extern "C" void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* self, int* out, TESTopic* p3, long long p4, long long p5);  // 1402dfef0
 extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" long long AIProcess_ProcessGreet_e9d90(long long param_1, long long* param_2, long long param_3, long long param_4, char param_5);  // 1406e9d90
@@ -1147,8 +1146,8 @@ void TESObjectREFR::CollectMatchingNodes(BSFadeNode* node /* src: GUESS (medium)
                 crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
             }
         }
-        if ((char*)refNode->name == g_BGSDestructibleObjectForm_FindModelSwapNodes_ptr) {
-            Functor fn(((char*)outArray));
+        if (refNode->name == g_BGSDestructibleObjectForm_FindModelSwapNodes_ptr) {
+            Functor fn(outArray);
             unsigned insertIdx = BSTArrayBase_AddUninitialized(&outArray->count, &fn, outArray->capacity, 8);  // src: GUESS (low)
             if (insertIdx != 0xffffffffu) ((char**)(*(char**)outArray))[insertIdx] = (char*)refNode;
         }
@@ -1239,7 +1238,7 @@ unsigned TESObjectREFR::RemoveHandleReference(int* key /* src: GUESS (low) */) {
     SKD_FN(1402d93a0);
     unsigned idx = g_tls_index;  // src: GUESS (low)
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low)
-    TagScope_1402d93a0 tag((unsigned*)&base->memContext);
+    TagScope_1402d93a0 tag(&base->memContext);
     TESObjectREFR* resolved = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)key, (char**)&resolved);
     TESObjectREFR* target = resolved;  // src: GUESS (low)
@@ -1338,7 +1337,7 @@ char TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* ctx /* src: GUESS 
                 DialogueItem_RunResult(dialogueItem, 1, false);
             }
             if (AIProcess_GetGreetingFlag((char*)gateRef->currentProcess)) {
-                Opaque_1402e0660_soundList* soundList = (Opaque_1402e0660_soundList*)SubtitleManager_pInstance;  // src: GUESS (medium) (passed to SoundCallBackList::AddEntry)
+                SubtitleManager* soundList = (SubtitleManager*)SubtitleManager_pInstance;  // src: GUESS (medium) (passed to SoundCallBackList::AddEntry)
                 DialogueSoundQueueNode* entryName = (DialogueSoundQueueNode*)AIProcess_GetSubtitleItem((char*)gateRef->currentProcess);  // src: GUESS (low)
                 SubtitleManager_ShowSubtitle((char*)soundList, gateRef, entryName, true);
             }
@@ -1378,7 +1377,7 @@ void TESObjectREFR::SaveHavokData(BGSSaveGameBuffer* stream) {
     SKD_FN(1402e1810);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     NiNode* refData;  // src: GUESS (low) [retyped refData -> NiNode: GUESS (confidence: medium), read off the code]
-    if (((char*)this) == (char*)tls->backgroundLoadingRef) {
+    if ((this) == tls->backgroundLoadingRef) {
         refData = (NiNode*)tls->backgroundLoading3D;
     } else {
         if (this->loadedData == nullptr) return;
@@ -1409,7 +1408,7 @@ void TESObjectREFR::SaveHavokData(BGSSaveGameBuffer* stream) {
         c.k = 0x13;
         c.one = 1;
         c.rec = r;
-        bhkWorld_DoObjectRec(refData, &c, (void*)TESObjectREFR_SaveHavokDataForCollisionObject);
+        bhkWorld_DoObjectRec(refData, &c, TESObjectREFR_SaveHavokDataForCollisionObject);
     }
 }
 
@@ -1516,7 +1515,7 @@ unsigned char TESObjectREFR::HasEffectKeyword(BGSKeyword* apKeyword /* name src:
     MagicTarget* magicTarget = (MagicTarget*)(this->GetMagicTarget());  // src: GUESS (medium)
     if (magicTarget)
         return magicTarget->HasMagicEffectWithKeyword(apKeyword, 0);
-    return (unsigned char)((void*)magicTarget);
+    return (unsigned char)(magicTarget);
 }
 
 // sub_1402e66b0  name: TESObjectREFR::IsDragonLandMarker  // src: FO4_PDB (?IsDragonLandMarker@TESObjectREFR@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 7.3 above the next one)
@@ -1566,7 +1565,7 @@ unsigned int* TESObjectREFR::SetStartingPosition(float* aposition /* name src: F
 void TESObjectREFR::RefreshInventoryScripts(void* unusedParam2 /* src: GUESS (low) */, TESLevItem* unusedParam3 /* src: GUESS (low) */, void* unusedParam4 /* src: GUESS (low) */) {
     SKD_FN(1402e7400);
     (void)unusedParam2;
-    (void)((void*)unusedParam3);
+    (void)(unusedParam3);
     (void)unusedParam4;
     if ((this->formFlags >> 5 & 1) != 0) return;
     TagScope_1402e7400 guard;
@@ -1649,7 +1648,7 @@ void* TESObjectREFR::SetSpellEffectLight(NiPointLight* refHandle /* src: GUESS (
     if (node) {
         node->refHandle = 0;
         if (refHandle) {
-            _InterlockedIncrement((volatile long*)&refHandle->_refCount);
+            _InterlockedIncrement(&refHandle->_refCount);
             node->refHandle = refHandle;
         }
         node->unk08 = 0xBF800000;
@@ -1700,7 +1699,7 @@ void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* outList /* src
     int maxY = (int)FloorToFloat(posY + radius) >> 12;
 
     {
-        ScrapAllocFunctor fn(((char*)outList));
+        ScrapAllocFunctor fn(outList);
         BSTArrayBase_SetAllocSize(
             &outList->size,
             &fn.base.vftable,
@@ -1739,7 +1738,7 @@ void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* outList /* src
                     }
 
                     if (foundCell && (((foundCell->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0)) {
-                        ScrapAllocFunctor fn(((char*)outList));
+                        ScrapAllocFunctor fn(outList);
                         unsigned idx = BSTArrayBase_AddUninitialized(
                             &outList->size,
                             &fn.base,
@@ -1974,7 +1973,7 @@ void TESObjectREFR::ResetFloatToOne() {
 // sub_1402e4a20  name: TESObjectREFR::HasTemp3D  // src: FO4_PDB (TESObjectREFR::HasTemp3D, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
 bool TESObjectREFR::HasTemp3D() {
     SKD_FN(1402e4a20);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     return ((self->formFlags >> 19) & 1) != 0;
 }
 
@@ -2017,7 +2016,7 @@ int TESObjectREFR::HavokActivateCallback(NiNode* node /* src: GUESS (medium) */)
     TESObjectREFR* ref = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(node);  // src: GUESS (medium) resolved reference
     unsigned result = 0;  // src: GUESS (medium) return value accumulator
     if (ref) {
-        _InterlockedIncrement((volatile long*)&ref->_refCount);
+        _InterlockedIncrement(&ref->_refCount);
         NiAVObject* child = 0;  // src: GUESS (medium) child node used for the virtual call
         NiAVObject* root3D = 0;  // src: GUESS (medium) 3D root of the reference
         TESObjectREFR* match = 0;  // src: GUESS (low) self when formType is 0x3e
@@ -2039,7 +2038,7 @@ int TESObjectREFR::HavokActivateCallback(NiNode* node /* src: GUESS (medium) */)
     }
     if (ref) {
         // release: drop refcount and free when the low 10 bits reach zero
-        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1;
+        result = (unsigned)_InterlockedExchangeAdd(&ref->_refCount, -1) - 1;
         if ((result & 0x3ff) == 0)
             result = ((unsigned int (*)(void*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis)(&static_cast<BSHandleRefObject&>(*ref));
     }
@@ -2128,7 +2127,7 @@ float TESObjectREFR::GetDistanceFromPoint(const float* targetVector /* src: GUES
 // Float getter/updater for the object at +0x40 (type byte 0x1f/0x22/0x32 selects the value source); stores result to +0x68->+0x24.
 float TESObjectREFR::GetMagnitude() {
     SKD_FN(1403000e0);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     Struct_1403000e0_obj* obj = (Struct_1403000e0_obj*)self->data.objectReference;  // src: GUESS (medium) object at +0x40
     if (obj->typeByte != 0x1f)
         return 0.0f;
@@ -2151,7 +2150,7 @@ float TESObjectREFR::GetMagnitude() {
         float base = ExtraDataList_GetRadius(&self->extraList);  // src: GUESS (medium) base value; TESObjectREFR::GetExtraFloatValue
         result = base + (float)(long long)extra;
     } else if (typeByte == 0x22) {
-        if ((void*)obj == pMapMarker) {
+        if (obj == pMapMarker) {
             float rawValue = ExtraDataList_GetRadius(&self->extraList);  // src: GUESS (medium) raw value; TESObjectREFR::GetExtraFloatValue
             result = rawValue;
             bool inRange;  // src: GUESS (low) clamp range check

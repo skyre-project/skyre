@@ -1,6 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::LoadStacks  // src: LE_MAP (?LoadStacks@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@IAA_N@Z, matched by unique string "Unable to load stack %u from save game")
 // sub_1414c11e0: loads VM stacks from save game stream and cleans up failed/unloaded stacks
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/BSScript__Object.h"
 #include "types/Struct_14149c7d0.h"
 #include "types/BSMemStorage.h"
 #include <intrin.h>
@@ -37,9 +38,6 @@ struct Struct_1414c11e0_entryNode {
 };
 static_assert(sizeof(Struct_1414c11e0_entryNode) == 0x30, "Struct_1414c11e0_entryNode layout");
 }
-
-// Opaque_1414c11e0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414c11e0_obj;
 
 namespace {
 // Struct_1414c11e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -169,7 +167,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
         }
         loadOk = (err == 0);
         if (err) {
-            ((void (*)(char*, const char*, unsigned long long))(*(const BSScript__Internal__VirtualMachine_vtbl**)((char*)vm))->PostErrorToLogger_3)(  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(char*, const char*, unsigned long long))(*(const BSScript__Internal__VirtualMachine_vtbl**)(vm))->PostErrorToLogger_3)(  // class: GUESS (confidence: medium) (read, not recorded)
                 (char*)vm, "Unable to load stack ID from save game", 2);
             allOk = allLoaded;
         } else {
@@ -178,7 +176,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             char* bucketTable = (char*)vm->allRunningStacks.entries;  // src: GUESS (medium)
             if (bucketTable) {
                 Struct_1414c11e0_bucket* bucket = (Struct_1414c11e0_bucket*)(bucketTable + 0x18ULL * (hash & (vm->allRunningStacks.capacity - 1)));  // src: GUESS (medium)
-                for (bool done = (bucket->next == nullptr); !done; done = ((char*)bucket == (char*)vm->allRunningStacks.sentinel)) {  // src: GUESS (medium)
+                for (bool done = (bucket->next == nullptr); !done; done = (bucket == vm->allRunningStacks.sentinel)) {  // src: GUESS (medium)
                     if (bucket->stackID == stackId) {
                         volatile long* newStack = (volatile long*)bucket->stack;  // src: GUESS (medium)
                         if (newStack != sp.p) {
@@ -289,7 +287,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             remove_stack:
                 Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->topFrame;  // src: GUESS (medium)
                 while (entryNode) {
-                    Opaque_1414c11e0_obj* obj = (Opaque_1414c11e0_obj*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->variable);  // src: GUESS (low)
+                    BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->variable);  // src: GUESS (low)
                     if (obj)
                         BSScript_Object_UnlockForRunning(obj, stackData);
                     entryNode = entryNode->next;

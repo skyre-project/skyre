@@ -1,6 +1,7 @@
 // name: GASStyleSheetProto::Transform  // src: SCALEFORM_SDK (matching code (stage gap, score 0.838))
 // sub_140e551b0: StyleSheet method handler
 #include "types/GASObject.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140cf42d0.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
@@ -12,15 +13,6 @@ struct Struct_140e551b0_v5 {
     unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e551b0_v5) == 0x28, "Struct_140e551b0_v5 layout");
-}
-
-namespace {
-// Struct_140e551b0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e551b0_ctx {
-    unsigned char _pad_0[0xF0];
-    char* stringContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e551b0_ctx) == 0xF8, "Struct_140e551b0_ctx layout");
 }
 
 namespace {
@@ -67,8 +59,8 @@ extern "C" void sub_140e551b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         char* argValue = GASFnCall_Arg((void**)fnCall, 0);
         Struct_140e551b0_v5* childObject = (Struct_140e551b0_v5*)GASValue_ToObject(argValue, (char*)fnCall->Env);
         if (childObject) {
-            Struct_140e551b0_ctx* ctx = (Struct_140e551b0_ctx*)fnCall->Env;
-            Struct_140e551b0_r8_base* r8_base = (Struct_140e551b0_r8_base*)ctx->stringContext;
+            GASEnvironment* ctx = fnCall->Env;
+            Struct_140e551b0_r8_base* r8_base = (Struct_140e551b0_r8_base*)ctx->StringContext_pContext;
             GASObject* newObject = GASEnvironment_OperatorNew_2c5e0(
                 ctx,
                 r8_base->package,

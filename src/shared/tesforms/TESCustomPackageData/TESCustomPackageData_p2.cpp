@@ -2,6 +2,7 @@
 // Layout: types/TESCustomPackageData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESCustomPackageData.cpp.
 #include "types/IProcedureTreeItem.h"
+#include "types/PackageLocation.h"
 #include <intrin.h>
 #include "types/TESCustomPackageData.h"
 #include "types/MemoryManager.h"
@@ -38,8 +39,6 @@ struct MemoryManager;
 struct PackageLocation;
 // Opaque_14049f880_alloc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049f880_alloc;
-// Opaque_14049f880_wrapper: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14049f880_wrapper;
 namespace {
 // Struct_14049f880_obj0: a record only this function uses (the mode-0 sub-object); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14049f880_obj0 {
@@ -57,7 +56,7 @@ static_assert(sizeof(Struct_14049f880_obj1) == 0x10, "Struct_14049f880_obj1 layo
 // Struct_14049f880_obj2: a record only this function uses (the mode-2 sub-object); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14049f880_obj2 {
     unsigned char _pad_0[0x10];
-    Opaque_14049f880_wrapper* location;  // 10  src: GUESS (medium)
+    PackageLocation* location;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f880_obj2) == 0x18, "Struct_14049f880_obj2 layout");
 }
@@ -96,23 +95,23 @@ void* TESCustomPackageData::Destruct() {
 long long TESCustomPackageData::InitWaitForDialoguePackageData() {
     SKD_FN(14049f880);
     Struct_14049f880_obj0* obj0 = (Struct_14049f880_obj0*)sub_1404508f0(kPackageDataFloatTypeName);  // src: GUESS (medium) (first sub-object, mode 0)
-    Opaque_14049f880_wrapper* wrapper = 0;  // src: GUESS (low) (handle built from a 0x18 allocation)
+    PackageLocation* wrapper = 0;  // src: GUESS (low) (handle built from a 0x18 allocation)
     obj0->floatValue = 0;
     Struct_14049f880_obj1* obj1 = (Struct_14049f880_obj1*)sub_1404508f0(kPackageDataBoolTypeName);  // src: GUESS (medium) (second sub-object, mode 1)
     obj1->flags |= 2;
     Struct_14049f880_obj2* obj2 = (Struct_14049f880_obj2*)sub_1404508f0(kPackageDataLocationTypeName);  // src: GUESS (medium) (third sub-object, mode 2)
     Struct_14049f880_obj2* obj2Arg = obj2;  // src: GUESS (low) (mode-2 argument, falls back to a sentinel)
-    Opaque_14049f880_wrapper** slot;  // src: GUESS (low) (field inside obj2 that receives the wrapper)
+    PackageLocation** slot;  // src: GUESS (low) (field inside obj2 that receives the wrapper)
     if (obj2) {
         slot = &obj2->location;
     } else {
-        slot = (Opaque_14049f880_wrapper**)0x18;  // retail null-adjusted sentinel
+        slot = (PackageLocation**)0x18;  // retail null-adjusted sentinel
         obj2Arg = (Struct_14049f880_obj2*)8;
     }
     Opaque_14049f880_alloc* alloc = (Opaque_14049f880_alloc*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) (MemoryManager::GetThreadScrapHeap allocation)
     if (alloc)
-        wrapper = (Opaque_14049f880_wrapper*)PackageLocation_ctor_a3370(alloc);
-    PackageLocation_SetLocType((PackageLocation*)wrapper, 2);
+        wrapper = PackageLocation_ctor_a3370(alloc);
+    PackageLocation_SetLocType(wrapper, 2);
     *slot = wrapper;
     BGSPackageDataList_DeleteData(&this->data);  // clear the registration list before re-adding
     BGSPackageDataList_Add((char*)&this->data, obj0, 0);

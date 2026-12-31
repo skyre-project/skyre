@@ -2,16 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dae9e0: constructs the object at a1 from ctx a2 and ref a3, then runs two vfunc dispatches and a two-element cleanup loop.
 #include "types/GVClass_141a327d8.h"
+#include "types/GASEnvironment.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140dae9e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dae9e0_a2 {
-    unsigned char _pad_0[0xF0];
-    long long globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dae9e0_a2) == 0xF8, "Struct_140dae9e0_a2 layout");
-}
 
 namespace {
 // Struct_140dae9e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,14 +20,14 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
-extern "C" void** sub_140dae9e0(GVClass_141a327d8* self, Struct_140dae9e0_a2* environment /* src: GUESS (medium) */, Struct_140dae9e0_a3* sourceObject /* src: GUESS (medium) */) {
+extern "C" void** sub_140dae9e0(GVClass_141a327d8* self, GASEnvironment* environment /* src: GUESS (medium) */, Struct_140dae9e0_a3* sourceObject /* src: GUESS (medium) */) {
     struct Pair {
         char a[32];
         char b[32];
     };
     Pair p;
     char propertyFlags;
-    long long* stringContext = &environment->globalContext;
+    long long* stringContext = (long long*)&environment->StringContext_pContext;
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASPointObject_vftable;
     self->objectInterface = GASPointObject_vftable_GASObjectInterface;

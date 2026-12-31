@@ -12,9 +12,6 @@ struct Struct_1414c3620_ptr {
 static_assert(sizeof(Struct_1414c3620_ptr) == 0x10, "Struct_1414c3620_ptr layout");
 }
 
-// Opaque_1414c3620_repo: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414c3620_repo;
-
 namespace {
 // Struct_1414c3620_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3620_table {
@@ -43,6 +40,7 @@ extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 #include "types/_nested.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 struct BSScript__ObjectTypeInfo;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -118,7 +116,7 @@ extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium
             if (BSStorage_Write_unsigned_int64(ctx->stream, handle) == 0) {
                 ctx->cont = true;
                 void* policy = ctx->policy;  // src: GUESS (medium)
-                Opaque_1414c3620_repo* repo = (Opaque_1414c3620_repo*)(*(void* (**)(void*))(*(char**)policy + 0x80))(policy);  // src: GUESS (medium)
+                BSScript__Internal__WritableStringTable* repo = (BSScript__Internal__WritableStringTable*)(*(void* (**)(void*))(*(char**)policy + 0x80))(policy);  // src: GUESS (medium)
                 if (BSScript_Internal_WritableStringTable_WriteStringCI(repo, ctx->stream, &name.data)) {
                     ok = true;
                 }

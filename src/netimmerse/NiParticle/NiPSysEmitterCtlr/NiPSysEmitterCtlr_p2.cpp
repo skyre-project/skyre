@@ -2,6 +2,7 @@
 // Layout: types/NiPSysEmitterCtlr.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPSysEmitterCtlr.cpp.
 #include "types/NiRefObject.h"
+#include "types/NiFloatKey.h"
 #include "types/NiStream.h"
 #include "types/MemoryManager.h"
 #include "types/NiBoolInterpolator.h"
@@ -16,9 +17,6 @@
 
 // Opaque_140f9a4d0_bKeys: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f9a4d0_bKeys;
-
-// Opaque_140f9a4d0_fKeys: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f9a4d0_fKeys;
 
 namespace {
 // Struct_140f9a4d0_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -156,7 +154,7 @@ void NiPSysEmitterCtlr::LinkObject(NiStream* stream) {
             FloatInterp* fInterp = new FloatInterp();
             int fNumKeys = d->fNumKeys;
             int fKeyType = d->fKeyType;
-            Opaque_140f9a4d0_fKeys* fKeys = (Opaque_140f9a4d0_fKeys*)d->fKeys;
+            NiFloatKey* fKeys = (NiFloatKey*)d->fKeys;
             if (fNumKeys) {
                 if (!fInterp->data) {
                     FloatDataObj* fd = new FloatDataObj();

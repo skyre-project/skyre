@@ -50,16 +50,6 @@ struct Struct_1406210b0_ref {
 };
 }
 namespace {
-// Struct_1406210b0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406210b0_c {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x2C];
-    unsigned char cellFlags;  // 40  src: GUESS (medium)
-    unsigned char _pad_41[0x3];
-};
-}
-namespace {
 // Struct_1406210b0_parentCell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406210b0_parentCell {
     unsigned char _pad_0[0x10];
@@ -330,7 +320,7 @@ __forceinline void SetOriginalPlace(MovedReference& data, TESObjectREFR* referen
         data.y = WorldToCellCoord(location.y);
         return;
     }
-    TESForm* const base = (TESForm*)reference->data.objectReference;
+    TESForm* const base = reference->data.objectReference;
     const char* const canBeMoved = TESObjectREFR_CanBeMoved((char*)reference) ? "true" : "false";
     const char* const baseName = base->GetFormEditorID();
     ((void (*)(const char* fmt, const char* nameA, unsigned idA, const char* nameB, unsigned idB, const char* flag))SaveGameWarning)("Could not get editor location for reference '%s' (%08X) of type '%s' (%08X), %s",
@@ -370,14 +360,6 @@ struct Struct_1406218e0_refFromVtbl {
 static_assert(sizeof(Struct_1406218e0_refFromVtbl) == 0x48, "Struct_1406218e0_refFromVtbl layout");
 }
 // BGSProjectile in sub_1406218e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1406218e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406218e0_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406218e0_ref) == 0x14, "Struct_1406218e0_ref layout");
-}
 namespace {
 // Struct_1406218e0_placement: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406218e0_placement {
@@ -508,7 +490,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialData(BGSLoadGameBuffer* self, ch
             if (!skipApply)
                 goto LABEL_97;
         } else if (!skipApply) {
-            Struct_1406210b0_c* c = (Struct_1406210b0_c*)cell;
+            TESObjectCELL* c = (TESObjectCELL*)cell;
             if (c && (c->cellFlags & 1) != 0) {
                 if ((char*)c != ((Struct_1406210b0_ref*)ref)->parentCell)
                     TESObjectREFR_MoveRefToNewSpace((long long*)ref, (long long*)c, nullptr);
@@ -525,7 +507,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialData(BGSLoadGameBuffer* self, ch
             if (!c)
                 goto LABEL_74;
             if ((char*)c != ((Struct_1406210b0_ref*)ref)->parentCell) {
-                if (!TES_IsCellLoaded(g_tes, (TESObjectCELL*)c, 0)) {
+                if (!TES_IsCellLoaded(g_tes, c, 0)) {
                 LABEL_74:
                     if (!TESObjectREFR_GetRefPersists(ref)) {
                         unsigned int refId = ((Struct_1406210b0_ref*)ref)->formID;
@@ -539,7 +521,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialData(BGSLoadGameBuffer* self, ch
                         goto LABEL_97;
                     }
                 }
-                c = (Struct_1406210b0_c*)cell;
+                c = (TESObjectCELL*)cell;
             }
             if (c) {
                 if ((char*)c == ((Struct_1406210b0_ref*)ref)->parentCell)
@@ -893,7 +875,7 @@ unsigned BGSSaveLoadInitialData::SaveInitialData(BGSSaveGameBuffer* buf, TESForm
         break;
     }
     }
-    TESObjectREFR* const moved = (TESObjectREFR*)form->AsReference2();
+    TESObjectREFR* const moved = form->AsReference2();
     if (moved && flags & kHavokMoved) SaveHavokData(moved, buf);
     return type;
 }
@@ -906,9 +888,9 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
     SKD_FN(1406218e0);
     Struct_1406218e0_placement* placement /* src: GUESS (medium) */ = (Struct_1406218e0_placement*)placement__p;
     try {
-        Struct_1406218e0_ref* ref = (Struct_1406218e0_ref*)existingRef;  // src: GUESS (medium)
+        TESForm* ref = existingRef;  // src: GUESS (medium)
         if (!existingRef)
-            ref = (Struct_1406218e0_ref*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(formId);
+            ref = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(formId);
         TESForm* boundForm = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(placement->boundObjectFormId);  // src: GUESS (medium)
         TESObjectREFR* newRef = 0;  // src: GUESS (low) [retyped newRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         BGSProjectile* boundObject = (BGSProjectile*)RTDynamicCast_a97da(boundForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);  // src: GUESS (high)
@@ -921,7 +903,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
             bool dropRef = false;  // src: GUESS (medium)
             if (!refFromVtbl) {
                 dropRef = true;
-            } else if ((char*)refFromVtbl->data.objectReference != (char*)boundObject) {
+            } else if (refFromVtbl->data.objectReference != boundObject) {
                 char* maybeRef = 0;  // src: GUESS (low)
                 if (refFromVtbl->formType == 0x3E)
                     maybeRef = (char*)refFromVtbl;
@@ -948,7 +930,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
             } else if (formType == 0x57) {
                 int handleTmp;  // src: GUESS (low)
                 Explosion* allocation = (Explosion*)MemoryManager_Allocate_0b9f0(0x148);  // src: GUESS (medium)
-                Explosion* refObj = (Explosion*)(allocation ? (char*)allocation->Construct_1407e3be0() : 0);  // src: GUESS (medium)
+                Explosion* refObj = (allocation ? allocation->Construct_1407e3be0() : 0);  // src: GUESS (medium)
                 ownedRef = 0;
                 if (refObj) {
                     _InterlockedIncrement((volatile long*)&*(int*)&refObj->_refCount);
@@ -967,15 +949,15 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
                     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &newRefOut);
                     newRef = newRefOut;
                 }
-                newRef->SetObjectReference((TESBoundObject*)boundObject);
+                newRef->SetObjectReference(boundObject);
                 ((void (*)(char*, unsigned, unsigned long long))(*(TESObjectREFR_vtbl**)newRef)->SetFormID)((char*)newRef, formId, 1);
-                ref = (Struct_1406218e0_ref*)newRef;
+                ref = newRef;
                 ownedRef = (Explosion*)newRef;
             } else {
                 ((void (*)(const char* fmt, ...))SaveGameWarning)("Invalid created reference type %i for form %08X with bound object %08X in location %08X", refFlags, formId,
                                                                   placement->boundObjectFormId, placement->locationFormId);
             }
-            if (ownedRef && (_InterlockedDecrement((volatile long*)&ownedRef->_refCount) & 0x3FF) == 0)
+            if (ownedRef && (_InterlockedDecrement(&ownedRef->_refCount) & 0x3FF) == 0)
                 static_cast<BSHandleRefObject&>(*ownedRef).DeleteThis();
             if (!ref)
                 return (TESObjectREFR*)ref;

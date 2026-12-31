@@ -1,6 +1,7 @@
 // name: TestCode_Execute  // src: EXE (script command table entry 14208ea30 "TestCode": its execute function)
 // sub_1403715c0: iterates actor/reference table entries and formats package/location debug strings
 #include "types/TESObjectCELL.h"
+#include "types/InventoryChanges.h"
 #include "types/BSExtraData.h"
 #include "types/TESObjectREFR.h"
 #include "types/Struct_14036efb0.h"
@@ -11,9 +12,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-// Opaque_1403715c0_loc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403715c0_loc;
 
 namespace {
 // Struct_1403715c0_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -211,7 +209,7 @@ extern "C" char sub_1403715c0() {
 
         Struct_1403715c0_extra* extra = nullptr;
         {
-            LockGuard lg(reinterpret_cast<unsigned*>((char*)&obj->extraList._lock));
+            LockGuard lg(reinterpret_cast<unsigned*>(&obj->extraList._lock));
             extra = (Struct_1403715c0_extra*)BaseExtraList_GetComponentByTypeId((char*)&obj->extraList, 0x8C);
         }
 
@@ -263,7 +261,7 @@ extern "C" char sub_1403715c0() {
         TESObjectREFR* t = (TESObjectREFR*)target.p;
         if (t) {
             bool inLoc = false;
-            Opaque_1403715c0_loc* loc = (Opaque_1403715c0_loc*)reinterpret_cast<long long**(__fastcall*)(char*)>(TESObjectREFR_GetInventoryChanges)((char*)t);
+            InventoryChanges* loc = (InventoryChanges*)reinterpret_cast<long long**(__fastcall*)(char*)>(TESObjectREFR_GetInventoryChanges)((char*)t);
             if (loc) {
                 inLoc = InventoryChanges_RemoveReference((long long**)loc, obj, 0, 0);
             }

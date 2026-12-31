@@ -2,7 +2,7 @@
 // sub_1408b2560: updates timer and state for object relative to TLS context
 #include "types/Struct_140882010.h"
 #include "types/CombatBehaviorTreeNode.h"
-#include "types/Struct_14086d870.h"
+#include "types/CombatBehaviorThread.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CombatBehaviorThread;
@@ -43,9 +43,9 @@ extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 
 extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium) */) {
     Struct_140882010* threadCtx = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium) (TLS thread context)
-    Struct_14086d870* owner = (Struct_14086d870*)node->childThread;  // src: GUESS (medium) (owner object of the node)
+    CombatBehaviorThread* owner = (CombatBehaviorThread*)node->childThread;  // src: GUESS (medium) (owner object of the node)
     CombatBehaviorTreeNode* tlsChild = (CombatBehaviorTreeNode*)threadCtx->unk138;  // src: GUESS (low) (child pointer from TLS context)
-    if ((owner->unk138) == 0) {
+    if ((owner->currentNode) == 0) {
         int childState = owner->status;  // src: GUESS (medium) (child state switch value)
         if (childState == 2) {
             // Child state 2: restart or stamp the timer
@@ -77,7 +77,7 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
             node->now = now;
             return;
         }
-        Struct_14086d870* ownerRef = (Struct_14086d870*)node->childThread;  // src: GUESS (medium) (owner re-read before deactivate)
+        CombatBehaviorThread* ownerRef = (CombatBehaviorThread*)node->childThread;  // src: GUESS (medium) (owner re-read before deactivate)
         node->currentChild = found;
         CombatBehaviorThread_Abort(ownerRef);
         ((Struct_1408b2560_currentThread*)tls_currentThread)->flags |= 1u;

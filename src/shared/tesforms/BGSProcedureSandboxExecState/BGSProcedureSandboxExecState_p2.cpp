@@ -17,9 +17,6 @@ struct Struct_14047fff0_this {
 };
 }
 
-// Opaque_14047fff0_newCur: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047fff0_newCur;
-
 // Opaque_14047fff0_oldRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14047fff0_oldRef;
 
@@ -204,7 +201,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             bump((char*)&this->idleMarkerWeight);
             bump((char*)&this->unkAA);
 
-            Opaque_14047fff0_newCur* newCur /* src: GUESS (medium) */ = 0;
+            TESObjectREFR* newCur /* src: GUESS (medium) */ = 0;
             BSPointerHandleManagerInterface_GetSmartPointer(curHandle, (char**)&newCur);
             unsigned reserved /* src: GUESS (medium) */;
             unsigned char newFlag /* src: GUESS (medium) */;
@@ -244,7 +241,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             this->lastTimeChanged = Calendar_GetHour(Calendar_pInstance);
             this->state = 1;
             if (newCur)
-                rel((TESObjectREFR*)newCur);
+                rel(newCur);
         }
 
         // keep / common tail

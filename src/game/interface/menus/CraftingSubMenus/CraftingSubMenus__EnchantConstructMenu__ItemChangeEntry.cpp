@@ -7,8 +7,6 @@
 #include "types/InventoryEntryData.h"
 #include "global_names.h"  // global names
 
-// Opaque_14091d930_owned: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14091d930_owned;
 // CraftingSubMenus::EnchantConstructMenu entry scalar deleting dtor (ItemChangeEntry -> CategoryListEntry)
 struct Owner;
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
@@ -55,7 +53,7 @@ CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry* CraftingSubMenus__Encha
     SKD_FN(14091d930);
     CraftingSubMenus__EnchantConstructMenu__ItemChangeEntry* self = this;
     // Swap vptr to the ItemChangeEntry table first, then release the owned member if present.
-    Opaque_14091d930_owned* owned = (Opaque_14091d930_owned*)self->data;  // src: GUESS (medium)
+    InventoryEntryData* owned = self->data;  // src: GUESS (medium)
     (*(void**)self) = CraftingSubMenus_EnchantConstructMenu_ItemChangeEntry_vftable;
     if (owned) {
         InventoryEntryData_dtor(owned);

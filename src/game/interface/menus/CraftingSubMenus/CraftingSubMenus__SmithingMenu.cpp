@@ -1,6 +1,7 @@
 // CraftingSubMenus__SmithingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CraftingSubMenus__SmithingMenu.h
 #include "types/TESObjectREFR.h"
+#include "types/InventoryChanges.h"
 #include "types/BSHandleRefObject.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
 #include "types/TESDataHandler.h"
@@ -224,8 +225,6 @@ static_assert(sizeof(Struct_1409228d0_unk100_el) == 0x30, "Struct_1409228d0_unk1
 }
 // Opaque_14023ee00_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14023ee00_key;
-// Opaque_1409228d0_itemMgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409228d0_itemMgr;
 namespace {
 // Struct_1409228d0_reqList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409228d0_reqList {
@@ -582,7 +581,7 @@ void* CraftingSubMenus__SmithingMenu::Destruct_14091c630() {
             static_cast<BSHandleRefObject&>(*holder).DeleteThis();
         }
     }
-    sub_14091be00((char*)SCATTER_BODY(&this->recipesByItemFormID));
+    sub_14091be00(SCATTER_BODY(&this->recipesByItemFormID));
     CraftingSubMenu_DestroyEntryArray(&this->recipes);
     return CraftingSubMenus_CraftingSubMenu_dtor(this);
 }
@@ -611,7 +610,7 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::Destruct_14091da
         if (((_InterlockedExchangeAdd(refCount, -1) - 1) & 0x3ff) == 0)
             refObj->DeleteThis();
     }
-    sub_14091be00((char*)SCATTER_BODY(&base->recipesByItemFormID));  // src: GUESS (low)
+    sub_14091be00(SCATTER_BODY(&base->recipesByItemFormID));  // src: GUESS (low)
     CraftingSubMenu_DestroyEntryArray(&base->recipes);  // src: GUESS (low)
     self->Destruct_14091c1f0();
     if ((flagBits & 1) != 0) {
@@ -633,37 +632,37 @@ __int64 CraftingSubMenus__SmithingMenu::RegisterUICallbacks(void* obj /* src: GU
     {
         Ref handle;  // src: GUESS (medium)
         GString_ctor_fc860(&handle.p, str_SetSelectedItem);
-        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)CraftingSubMenus_SmithingMenu_SetSelectedItem);
+        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, CraftingSubMenus_SmithingMenu_SetSelectedItem);
     }
     {
         Ref handle;  // src: GUESS (medium)
         GString_ctor_fc860(&handle.p, str_ChooseItem);
-        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)CraftingSubMenus_SmithingMenu_ChooseItem);
+        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, CraftingSubMenus_SmithingMenu_ChooseItem);
     }
     {
         Ref handle;  // src: GUESS (medium)
         GString_ctor_fc860(&handle.p, str_ShowItem3D);
-        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)CraftingSubMenu_Update3DInventoryItem);
+        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, CraftingSubMenu_Update3DInventoryItem);
     }
     {
         Ref handle;  // src: GUESS (medium)
         GString_ctor_fc860(&handle.p, str_CloseMenu);
-        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)SendUIMessage_On_16ac0);
+        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, SendUIMessage_On_16ac0);
     }
     {
         Ref handle;  // src: GUESS (medium)
         GString_ctor_fc860(&handle.p, str_CraftButtonPress);
-        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)SendUIMessage_On_16af0);
+        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, SendUIMessage_On_16af0);
     }
     {
         Ref handle;  // src: GUESS (medium)
         GString_ctor_fc860(&handle.p, str_StartMouseRotation);
-        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)MenuConfirm_SetTrue);
+        ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, MenuConfirm_SetTrue);
     }
     {
         Ref handle;  // src: GUESS (medium)
         GString_ctor_fc860(&handle.p, str_StopMouseRotation);
-        lastResult = ((long long (*)(void*, void**, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)obj)->Process)(obj, &handle.p, (void*)MenuConfirm_SetFalse);
+        lastResult = ((long long (*)(void*, void**, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)obj)->Process)(obj, &handle.p, MenuConfirm_SetFalse);
     }
     return lastResult;  // src: GUESS (low)
 }
@@ -715,7 +714,7 @@ void CraftingSubMenus__SmithingMenu::PopulateItemsList() {
                 if (constructible->CanBeCreatedOnWorkbench((char*)ctx, 0)) {
                     unsigned int formId = *(unsigned int*)((char*)constructible->createdItem + 0x14);  // src: GUESS (medium)
                     char dummy[8];  // src: GUESS (low)
-                    BSTHashMap_InsertOrAssign_U32U64((char*)SCATTER_BODY(&this->recipesByItemFormID), &formId, &itemRef, dummy);
+                    BSTHashMap_InsertOrAssign_U32U64(SCATTER_BODY(&this->recipesByItemFormID), &formId, &itemRef, dummy);
                 }
             }
         }
@@ -733,7 +732,7 @@ void CraftingSubMenus__SmithingMenu::PopulateItemsList() {
 // CraftingSubMenus::SmithingMenu - improve selected item
 void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     SKD_FN(1409228d0);
-    CraftingSubMenus__SmithingMenu* self = (CraftingSubMenus__SmithingMenu*)this;
+    CraftingSubMenus__SmithingMenu* self = this;
     // index of the selected entry in the smithing list
     unsigned int entryIndex = (*(unsigned int*)&self->selectedIndex);  // src: GUESS (medium)
     if (entryIndex >= self->recipes.size)
@@ -766,7 +765,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     }
 
     Struct_1409228d0_itemPtr* itemPtr = entry->itemData;
-    Opaque_1409228d0_itemMgr* itemMgr = (Opaque_1409228d0_itemMgr*)((Fn22b2c0)TESObjectREFR_GetInventoryChanges)((char*)g_pPlayer);  // src: GUESS (low)
+    InventoryChanges* itemMgr = (InventoryChanges*)((Fn22b2c0)TESObjectREFR_GetInventoryChanges)((char*)g_pPlayer);  // src: GUESS (low)
     if (itemMgr) {
         void** extraPtr = (void**)itemPtr->extraPtr;  // src: GUESS (low)
         ExtraDataList* extraData = (ExtraDataList*)(extraPtr ? *extraPtr : nullptr);  // src: GUESS (low)
@@ -922,7 +921,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
                         break;
                     }
                     node = node->next;
-                    if (node == (ScatterNode*)menu->recipesByItemFormID.sentinel)
+                    if (node == menu->recipesByItemFormID.sentinel)
                         break;
                 }
             }
@@ -956,7 +955,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
 
             while (node2->key != subFormId) {
                 node2 = node2->next;
-                if (node2 == (ScatterNode*)menu->recipesByItemFormID.sentinel)
+                if (node2 == menu->recipesByItemFormID.sentinel)
                     goto check_found;
             }
             found = node2->val;

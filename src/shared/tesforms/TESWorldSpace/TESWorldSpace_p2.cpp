@@ -13,7 +13,7 @@
 #include "mem_tag_ref20_rwlock_guards.h"
 #include "types/TESObjectREFR.h"
 #include <string.h>
-#include "types/Struct_1402b7ce0.h"
+#include "types/TESObjectCELL.h"
 #include "mem_ref_release_rwlock_read_spin.h"
 #include "types/ShadowSceneNode.h"
 #include "types/TESDataHandler.h"
@@ -283,10 +283,10 @@ __forceinline void assign_ref(char** slot, char* p) {
     char* old = *slot;
     if (old != p) {
         if (p) {
-            _InterlockedIncrement((volatile long*)&((NiRefObject*)p)->_refCount);
+            _InterlockedIncrement(&((NiRefObject*)p)->_refCount);
         }
         *slot = p;
-        if (old && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)old)->_refCount, -1) == 1) {
+        if (old && _InterlockedExchangeAdd(&((NiRefObject*)old)->_refCount, -1) == 1) {
             ((NiRefObject*)old)->DeleteThis();
         }
     }
@@ -692,7 +692,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
     unsigned* allocTag /* src: GUESS (medium) */ = &tls_memContext;
     unsigned prevAllocTag /* src: GUESS (medium) */ = *allocTag;
     *allocTag = 0x6b;
-    if (ref && ((void*)ref->data.objectReference == pBoundMarker || (void*)ref->data.objectReference == pRoomMarker)) {
+    if (ref && (ref->data.objectReference == pBoundMarker || ref->data.objectReference == pRoomMarker)) {
         unsigned handle /* src: GUESS (medium) */;
         ref->GetHandle(&handle);
         float* extents /* src: GUESS (medium) */ = ref->GetMultiBoundHalfExtent();
@@ -812,7 +812,7 @@ TESObjectCELL* TESWorldSpace::GetSkyCell() {
         if (parent && (*(char*)&this->parentUseFlags & 0x40)) {
             cell = parent->GetSkyCell();  // src: GUESS (low)
         } else {
-            Struct_1402b7ce0* rawMem = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium) raw node storage
+            TESObjectCELL* rawMem = (TESObjectCELL*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium) raw node storage
             cell = rawMem ? (TESObjectCELL*)TESObjectCELL_ctor(rawMem) : 0;  // src: GUESS (low)
             TESObjectCELL_SetInterior(cell, 0);  // src: GUESS (low)
             cell->formFlags |= 0x2000;  // 0x2000 set on the new sky cell before its land is built
@@ -1059,7 +1059,7 @@ void* TESWorldSpace::ClearFormHashTable() {
     LABEL_20:
         ret = (void*)NiTMapBase_RemoveAll_15600(owner->overlappedMultiboundMap);  // src: GUESS (low)
         Struct_14030f470_tableObj* tableObj = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table object for vcall delete
-        if (tableObj) ret = (void*)((PolymorphicObject*)tableObj)->DeletingDtor(1);
+        if (tableObj) ret = ((PolymorphicObject*)tableObj)->DeletingDtor(1);
         owner->overlappedMultiboundMap = nullptr;
     }
     return ret;  // src: GUESS (low)

@@ -1,6 +1,7 @@
 // ExteriorCellLoader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExteriorCellLoader.h
 #include "polymorphic_object.h"
+#include "types/TESObjectCELL.h"
 #include "types/CellLoaderTask.h"
 #include "types/TESWorldSpace.h"
 #include "types/ExteriorCellLoader.h"
@@ -47,18 +48,6 @@ struct TES;
 
 namespace {
 struct Struct_1402a1d90_probe;
-}
-
-namespace {
-// Struct_1402a1d90_cellForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a1d90_cellForm {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_14[0x2C];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_1402a1d90_cellForm) == 0x48, "Struct_1402a1d90_cellForm layout");
 }
 
 namespace {
@@ -320,7 +309,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
     if (!worldSpace) return;
     int cellXInt = cellX;  // src: GUESS (medium) -- sign-extended copy stored into the task
     u32 cellKey = cellY | ((u32)cellX << 16);  // src: GUESS (medium)
-    Struct_1402a1d90_cellForm* cellForm = 0;  // src: GUESS (medium)
+    TESObjectCELL* cellForm = 0;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(CellMapLock);
     u32 hashes[2];  // src: GUESS (medium) -- two hash results, one per table
     BSCRC32_CRC_4Bytes(&hashes[0], cellKey);
@@ -328,9 +317,9 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
     if (bucketArr) {
         Struct_1402a1d90_node* node = &((Struct_1402a1d90_node*)bucketArr)[(hashes[0] & ((u32)worldSpace->cellMap.capacity - 1))];  // src: GUESS (low)
         bool end = node->next == nullptr;  // src: GUESS (low)
-        for (; !end; end = (char*)node == (char*)worldSpace->cellMap.sentinel) {
+        for (; !end; end = node == worldSpace->cellMap.sentinel) {
             if ((u32)node->key == cellKey) {
-                cellForm = (Struct_1402a1d90_cellForm*)node->cellForm;
+                cellForm = (TESObjectCELL*)node->cellForm;
                 break;
             }
             node = (Struct_1402a1d90_node*)node->next;
@@ -361,7 +350,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
                         break;
                     }
                     probe = probe->next;
-                    if ((char*)probe == (char*)this->queuedCellMap.sentinel) break;
+                    if (probe == this->queuedCellMap.sentinel) break;
                 }
             }
         }
@@ -391,7 +380,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
             }
             CellLoaderTask* ref = task;  // src: GUESS (low) -- extra reference held across the insert
             if (task) _InterlockedIncrement((volatile long*)&task->refCount);
-            BSTScatterTable_Insert_a2a20((char*)SCATTER_BODY(&this->queuedCellMap), &keyCopy, &ref, &taskPtr, *(u64*)hashes);
+            BSTScatterTable_Insert_a2a20(SCATTER_BODY(&this->queuedCellMap), &keyCopy, &ref, &taskPtr, *(u64*)hashes);
             pIOManager->AddTask(task);
             if (task) {
                 if (_InterlockedExchangeAdd((volatile long*)&task->refCount, -1) == 1)
@@ -444,7 +433,7 @@ void ExteriorCellLoader::Release() {
         ExteriorCellLoader* singleton = (ExteriorCellLoader*)pExteriorCellLoader;  // src: GUESS (medium) global singleton instance
         if (singleton) {
             ExteriorCellLoader_ClearData(singleton);
-            BSScatterTable_Clear_a2c10((char*)SCATTER_BODY(&singleton->queuedCellMap));  // tear down embedded sub-object at +0x10
+            BSScatterTable_Clear_a2c10(SCATTER_BODY(&singleton->queuedCellMap));  // tear down embedded sub-object at +0x10
             operator_delete_sized(singleton, 0x38);  // free instance (size 0x38)
             pExteriorCellLoader = 0;
         }
@@ -467,7 +456,7 @@ __int64 ExteriorCellLoader::CellIsQueued(short keyHi /* src: GUESS (medium) */, 
     unsigned char found = 0;  // src: GUESS (high)
     if (bucketArray) {
         Struct_1402a1950_node* node = (Struct_1402a1950_node*)(bucketArray + 0x18ULL * (bucket & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)self->sentinel) {  // src: GUESS (medium)
+        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = node == self->sentinel) {  // src: GUESS (medium)
             if (node->key == key) {
                 found = 1;
                 break;
@@ -515,7 +504,7 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
                     break;
                 }
                 node = (Struct_1402a1aa0_node*)node->next;
-                if ((char*)node == (char*)table->sentinel)
+                if (node == table->sentinel)
                     break;
             }
         }
@@ -577,7 +566,7 @@ void ExteriorCellLoader::ClearData() {
             do {
                 --count;
                 if (((Struct_1402a2940_entry*)entry)->next) {
-                    BSTaskManager_CancelTask((BSTaskManager*)pIOManager, (BSTask*)*entry, 0, 0);
+                    BSTaskManager_CancelTask(pIOManager, (BSTask*)*entry, 0, 0);
                     ((Struct_1402a2940_entry*)entry)->next = 0;
                     Struct_1402a2940_obj* obj = (Struct_1402a2940_obj*)*entry;  // src: GUESS (medium)
                     if (obj) {
@@ -643,7 +632,7 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
     if (!entry)
         return 0;
     BSReadWriteLock_LockForRead(table);
-    UnlockGuard lockGuard(((char*)table));  // src: GUESS (high) RAII unlock on every return
+    UnlockGuard lockGuard(table);  // src: GUESS (high) RAII unlock on every return
     unsigned key = entry->formID;  // src: GUESS (medium) key read from entry+0x14
     unsigned hashValue;  // src: GUESS (medium) output of sub_140ce2570 hash of key
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashValue, key);
@@ -660,7 +649,7 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
                 break;
             }
             node = node->next;
-            atEnd = (char*)node == (char*)table->queuedCellMap.sentinel;
+            atEnd = node == table->queuedCellMap.sentinel;
         }
     }
     return found;  // src: GUESS (low)
@@ -695,7 +684,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         if (node->next) {
             while (node->key != cellKey) {
                 node = node->next;
-                if ((char*)node == (char*)queue->unk20)
+                if (node == queue->unk20)
                     goto LABEL_11;
             }
             found = true;
@@ -716,7 +705,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
             task->refCount = 0;
             task->taskState = 0;
             *(void**)&task->priority = 0;
-            _InterlockedIncrement((volatile long*)&g_QueuedReference_AttachDistant3D_data);
+            _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
             ((Struct_1402a1b90_task*)task)->unk12 = 0;
             *(void**)task = CellLoaderTask_vftable;
             *(char**)&task->loader = (char*)queue;
@@ -761,6 +750,6 @@ void ExteriorCellLoader::UpdateRequestKey(int16_t hiPart /* src: GUESS (low) */,
 // sub_1402a2020  name: ExteriorCellLoader::CancelAllCellLoads  // src: FO4_PDB (ExteriorCellLoader::CancelAllCellLoads; confidence: medium; stands at the same place in 1 paired function; size 1.0)
 void ExteriorCellLoader::CancelAllCellLoads() {
     SKD_FN(1402a2020);
-    void* a = (void*)this;
+    void* a = this;
     ExteriorCellLoader_ClearData(a);
 }

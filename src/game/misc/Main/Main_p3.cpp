@@ -19,7 +19,7 @@
 #include "types/Pathing.h"
 #include "types/ConsoleLog.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140eb3e80.h"
+#include "types/FileFinder.h"
 #include "types/Struct_140650a90.h"
 #include "types/BSWin32TaskletManager.h"
 #include "types/INISettingCollection.h"
@@ -655,7 +655,7 @@ __forceinline void ReleaseRefObj(void*& ptr) {
     void* p = ptr;
     if (p) {
         ptr = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1) {
             ((NiRefObject*)p)->DeleteThis();
         }
     }
@@ -1268,15 +1268,6 @@ static_assert(sizeof(Struct_14065cdf0_v7) == 0x21, "Struct_14065cdf0_v7 layout")
 }
 // Opaque_14065cdf0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065cdf0_a2;
-namespace {
-// Struct_14065cdf0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065cdf0_p {
-    unsigned char _pad_0[0x170];
-    float masterVolume;  // 170  src: GUESS (low) (field of BSAudioManager)
-    unsigned char _pad_174[0x4];
-};
-static_assert(sizeof(Struct_14065cdf0_p) == 0x178, "Struct_14065cdf0_p layout");
-}
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
 extern "C" long long BGSSoundCategory_LoadVolumeFromSettings(void* self);  // 1403297b0
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
@@ -1375,7 +1366,7 @@ void Main::Run() {
             TranslateMessage(&Msg);
             DispatchMessageA(&Msg);
         }
-        if (GetActiveWindow() == mainWindow || *((char*)&g_tes->runningCellTests) || *((char*)&g_tes->runningCellTests2) || NiPointer_NiNode_spcameraPath || bAlwaysActive_General) {
+        if (GetActiveWindow() == mainWindow || *(&g_tes->runningCellTests) || *(&g_tes->runningCellTests2) || NiPointer_NiNode_spcameraPath || bAlwaysActive_General) {
             appMain->OnIdle();
             if (idling) {
                 resumeRequest = 0;
@@ -1394,9 +1385,9 @@ void Main::Run() {
             }
             Sleep(0x32u);
         }
-        if (*((char*)&appMain->quitGame))
+        if (*(&appMain->quitGame))
             break;
-        if (*((char*)&appMain->resetGame))
+        if (*(&appMain->resetGame))
             Main_PerformGameReset(appMain);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
     }
 }
@@ -1726,7 +1717,7 @@ void Main::Shutdown() {
     const char* srcStr = (const char*)&((INISettingCollection*)(SettingT_INIPrefSettingCollection_InitCollection()))->subKey;
     INISettingCollection* dstObj = SettingT_INIPrefSettingCollection_InitCollection();
     if (srcStr) {
-        if (srcStr != (char*)dstObj->subKey) {
+        if (srcStr != dstObj->subKey) {
             strcpy_s(dstObj->subKey, 0x104, srcStr);
         }
     } else {
@@ -1740,7 +1731,7 @@ void Main::Shutdown() {
     BSShaderSDM_KillSDM();
     BSBatchRenderer_KillSDM();
 
-    Struct_140eb3e80* fileFinder = (Struct_140eb3e80*)FileFinder_pFinder;
+    FileFinder* fileFinder = (FileFinder*)FileFinder_pFinder;
     if (fileFinder) {
         FileFinder_dtor((char*)fileFinder);
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(fileFinder, 0x18);
@@ -1963,9 +1954,9 @@ void Main::Main_AudioInit() {
         BSFixedString_MoveAssign(&cfg.s38.p, &tmp.p);
     }
     cfg.f30 = GetGlobal_42e80();
-    cfg.f40 = (void*)&BGSAudio_ResolveSoundID;
-    cfg.f48 = (void*)&BGSAudio_ResolveSoundName;
-    cfg.f50 = (void*)&sub_1405597c0;
+    cfg.f40 = &BGSAudio_ResolveSoundID;
+    cfg.f48 = &BGSAudio_ResolveSoundName;
+    cfg.f50 = &sub_1405597c0;
     BSAudioManager_InitSDM();
     BSAudioManager* inst = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) audio manager singleton
     inst->Initialize((char*)&cfg);
@@ -2012,7 +2003,7 @@ void Main::DrawWorld_UpdateWater() {
         return;
     }
 
-    BSCompoundFrustum_PrethreadOpList((char*)&((BSPortalGraphEntry*)((*(BSGeometryListCullingProcess**)&g_pVirtualReleaseObj)->portalGraphEntry))->compoundFrustum);
+    BSCompoundFrustum_PrethreadOpList(&((BSPortalGraphEntry*)((*(BSGeometryListCullingProcess**)&g_pVirtualReleaseObj)->portalGraphEntry))->compoundFrustum);
     ShadowSceneNode* lightNode = g_pMainShadowSceneNode;  // src: GUESS (medium)
     // pause light updates while the queued copies are drained
     bool savedLightUpdate = lightNode->disableLightUpdate;  // src: GUESS (medium)
@@ -2090,7 +2081,7 @@ long long Main::OnIdle_GeneralUpdate() {
     char* self /* src: GUESS (low) */ = (char*)this;
     s64 ret;  // src: GUESS (high) (uninitialised fall-through return value)
     if (!Main_bInMenuMode[0] && !self[0x16]) {
-        BSSceneGraph* obj = (BSSceneGraph*)(*(SceneGraph**)&Main_spWorldRoot);  // src: GUESS (medium) (singleton passed as vcall receiver)
+        BSSceneGraph* obj = (*(SceneGraph**)&Main_spWorldRoot);  // src: GUESS (medium) (singleton passed as vcall receiver)
         obj->SetViewDistanceBasedOnFrameRate(appTimer_2);
         Calendar_Update((*(void**)&Calendar_pInstance), appTimer_2);
         return (*(BGSImpactManager**)&BGSImpactManager_pInstance)->CleanCollisionSoundHistory(appTimer);
@@ -2148,7 +2139,7 @@ void Main::OnIdle_MemoryCleanup() {
             do {
                 idx = *(volatile unsigned int*)&qbase->activeQueueIndex;
             } while (static_cast<long>(idx) != _InterlockedCompareExchange(
-                                                   reinterpret_cast<volatile long*>((char*)&qbase->activeQueueIndex),
+                                                   reinterpret_cast<volatile long*>(&qbase->activeQueueIndex),
                                                    (idx - 1) & 1,
                                                    idx));
 
@@ -2317,7 +2308,7 @@ void Main::OnIdle_UpdateTimer() {
 // sub_14065a250: under a global lock, walks a refcounted intrusive list at DAT_1432303b8+0x108, unlinking/releasing entries, then unlocks.
 void Main::OnIdle_UpdateImageSpace(char applyDelta /* src: GUESS (medium) */) {
     SKD_FN(14065a250);
-    void* ctx /* src: GUESS (low) */ = (void*)this;
+    void* ctx /* src: GUESS (low) */ = this;
     char flag = applyDelta;  // src: GUESS (medium)
     ImageSpaceModifierInstanceForm_UpdateCrossFade(ctx, applyDelta);  // UpdateActiveModifiers
     ImageSpaceManager_ResetToBaseData_eec10(ImageSpaceManager_pInstance);  // BSGraphics_ApplyResourceWithFallback
@@ -2331,7 +2322,7 @@ void Main::OnIdle_UpdateImageSpace(char applyDelta /* src: GUESS (medium) */) {
             if (entry) {
                 if ((*(unsigned char (**)(volatile long*))(*(char**)entry + 0x128))((volatile long*)entry)) {
                     // hold a reference while the entry is unlinked
-                    _InterlockedIncrement((volatile long*)&entry->_refCount);
+                    _InterlockedIncrement(&entry->_refCount);
                     volatile long** next = (volatile long**)node[1];  // src: GUESS (medium)
                     if (next || *node) {
                         volatile long** cur = node;  // src: GUESS (medium)
@@ -2365,7 +2356,7 @@ void Main::OnIdle_UpdateImageSpace(char applyDelta /* src: GUESS (medium) */) {
                     }
                 LABEL_20:
                     // drop the reference taken above; free on last release
-                    if (_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&entry->_refCount, -1) == 1)
                         entry->DeleteThis();
                     continue;
                 }
@@ -2474,7 +2465,7 @@ bool Main::CheckForExit() {
     SKD_FN(14065b6a0);
     // +0x11d lies inside unk060 (no named member), so the access stays a raw byte offset.
     BSWin32SystemUtility* singleton = BSWin32SystemUtility_func();  // src: GUESS (medium)
-    return *((char*)((Struct_14065b6a0_singleton*)singleton)->isExitRequested) != 0;
+    return *(((Struct_14065b6a0_singleton*)singleton)->isExitRequested) != 0;
 }
 
 // sub_14065b6c0  name: Main::PerformGameReset  // src: FO4_PDB (order: between 140658870 and 14065bfd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1756, here 2213)
@@ -2504,7 +2495,7 @@ void Main::PerformGameReset() {
     TESAudio_StopPlayerHeartbeatSound();
     sub_140757410();
 
-    BGSSaveLoadGame* sky = (BGSSaveLoadGame*)pSaveLoadGame;
+    BGSSaveLoadGame* sky = pSaveLoadGame;
     bool wasNotSet = (*(unsigned char*)&sky->globalFlags & 1) == 0;
     sky->globalFlags |= 1u;
 
@@ -2541,10 +2532,10 @@ void Main::PerformGameReset() {
         _mm_lfence();
         bool locked;
         if (p->referenceLock.owningThread == tid) {
-            _InterlockedIncrement((volatile long*)&p->referenceLock.lockCount);
+            _InterlockedIncrement(&p->referenceLock.lockCount);
             locked = true;
         } else {
-            locked = (_InterlockedCompareExchange((volatile long*)&p->referenceLock.lockCount, 1, 0) == 0);
+            locked = (_InterlockedCompareExchange(&p->referenceLock.lockCount, 1, 0) == 0);
             if (locked) {
                 p->referenceLock.owningThread = tid;
                 _mm_sfence();
@@ -2557,9 +2548,9 @@ void Main::PerformGameReset() {
                 if (p->referenceLock.lockCount == 1) {
                     p->referenceLock.owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&p->referenceLock.lockCount, 0, 1);
+                    _InterlockedCompareExchange(&p->referenceLock.lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&p->referenceLock.lockCount);
+                    _InterlockedDecrement(&p->referenceLock.lockCount);
                 }
             }
         }
@@ -2676,7 +2667,7 @@ void Main::PerformGameReset() {
         BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, GameVM_pInstance ? (GameVM_pInstance + 0x1a0) : 0);
 
         void* arg = 0;
-        NiNode* worldRootNode = (NiNode*)(*(SceneGraph**)&Main_spWorldRoot);
+        NiNode* worldRootNode = (*(SceneGraph**)&Main_spWorldRoot);
         if (worldRootNode->children.freeIdx > 0) {
             arg = *(void**)worldRootNode->children.data;
         }
@@ -2791,7 +2782,7 @@ SceneGraph* Main::CreateMenuRootNode() {
     if ((long long)prevMenu != (long long)menu) {
         // Take a reference on the new object before publishing it to the global.
         if (menu)
-            _InterlockedIncrement((volatile long*)&menu->_refCount);
+            _InterlockedIncrement(&menu->_refCount);
         g_pSceneGraph = menu;
         // Drop the global's reference on the old object; destroy it when the count hits zero.
         if (prevMenu) {
@@ -2815,11 +2806,11 @@ SceneGraph* Main::CreateMenuRootNode3D() {
     oldMenu = (NiRefObject*)Main_sp3DMenuRoot;
     if (Main_sp3DMenuRoot != menu3D) {
         if (menu3D)
-            _InterlockedIncrement((volatile long*)&menu3D->_refCount);
+            _InterlockedIncrement(&menu3D->_refCount);
         Main_sp3DMenuRoot = menu3D;
         if (oldMenu) {
             long rc;  // src: GUESS (medium) refcount value before decrement; 1 means last reference
-            rc = _InterlockedExchangeAdd((volatile long*)&oldMenu->_refCount, -1);
+            rc = _InterlockedExchangeAdd(&oldMenu->_refCount, -1);
             if (rc == 1)
                 oldMenu->DeleteThis();
         }
@@ -2840,7 +2831,7 @@ void Main::AddLoadedComplexSceneObject(TESObjectREFR* object /* src: GUESS (medi
     } catch (...) { throw; }
     if (slot != 0xFFFFFFFFu) {
         g_Main_UpdateComplexCount_data[slot] = (long long)object;
-        if (object) _InterlockedIncrement((volatile long*)&object->_refCount);  // AddRef
+        if (object) _InterlockedIncrement(&object->_refCount);  // AddRef
     }
 }
 
@@ -2865,7 +2856,7 @@ long long Main::UpdateComplexCount() {
             return arrayEnd;  // src: GUESS (low)
         obj = (TESObjectREFR*)*cursor;
         if (obj)
-            _InterlockedIncrement((volatile long*)&obj->_refCount);
+            _InterlockedIncrement(&obj->_refCount);
         if (obj && obj->Get3D2() && (entry = obj->parentCell) != 0) {
             if (entry->cellState == 7)
                 ++Main_iSceneIsComplex;
@@ -2901,7 +2892,7 @@ long long Main::UpdateComplexCount() {
         }
     LABEL_23:
         if (obj) {
-            if ((_InterlockedDecrement((volatile long*)&obj->_refCount) & 0x3FF) == 0)
+            if ((_InterlockedDecrement(&obj->_refCount) & 0x3FF) == 0)
                 static_cast<BSHandleRefObject&>(*obj).DeleteThis();
         }
         continue;
@@ -2920,7 +2911,7 @@ long long Main::UpdateComplexCount() {
 // What each operation stands for (probably load / save / delete of the settings) is a GUESS (confidence: low).
 int Main::ProcessEvent_14065cdf0(void* a2__p) {
     SKD_FN(14065cdf0);
-    void* eventOwner = (void*)this;
+    void* eventOwner = this;
     Opaque_14065cdf0_a2* eventPayload = (Opaque_14065cdf0_a2*)a2__p;
     (void)eventOwner;
     if (sub_140cfac70(eventPayload) == 2) {
@@ -2948,9 +2939,9 @@ int Main::ProcessEvent_14065cdf0(void* a2__p) {
 
             if (BSAudioManager_QInitialized()) {
                 float f = *((float*)TESAudio_QMasterAudioVolumeSetting() + 2);
-                Struct_14065cdf0_p* p = (Struct_14065cdf0_p*)BSAudioManager_GetSingleton_ca610();
+                BSAudioManager* p = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
                 p->masterVolume = f;
-                BSAudioManager_RefreshAllSounds((BSAudioManager*)p);
+                BSAudioManager_RefreshAllSounds(p);
             }
 
             unsigned char b = (bGamePadRumble_Controls && bGamepadEnable) ? 1 : 0;
@@ -3017,7 +3008,7 @@ void Main::InitTES() {
 
     g_pPlayer->SetObjectReference(boundObj);
 
-    PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;
+    PlayerCharacter* player = g_pPlayer;
     Vec3 pos;  // src: GUESS (medium)
     pos.x = 2048.0f;  // the middle of a cell
     pos.y = 2048.0f;
@@ -3026,7 +3017,7 @@ void Main::InitTES() {
 
     g_pPlayer->SetRotation(NiPoint3_ZERO);
     g_pPlayer->InitItemImpl();
-    ((long long (*)(void* a1))CharacterProgression_InitializeData)(PlayerSkillsOf((PlayerCharacter*)g_pPlayer));
+    ((long long (*)(void* a1))CharacterProgression_InitializeData)(PlayerSkillsOf(g_pPlayer));
 
     // Health check: if the value is 0 and the bound object's source file resolves, report it.
     if (((ActorValueOwner*)((Struct_14065d510_DAT_143230778*)g_pPlayer)->actorValueOwner)->GetActorValue(0x18) == 0.0f && TESForm_GetFile(boundObj, 0)) {

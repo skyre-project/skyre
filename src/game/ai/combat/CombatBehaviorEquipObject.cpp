@@ -19,7 +19,7 @@
 #include "skd_ints.h"
 #include "types/TESObjectWEAP.h"
 #include "types/TESBoundObject.h"
-#include "types/Struct_14088ce20.h"
+#include "types/CombatBehaviorEquipContext.h"
 #include "types/BGSEquipSlot.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/MagicCaster.h"
@@ -119,7 +119,7 @@ struct HandleGuard {
     __forceinline ~HandleGuard() {
         if (p) {
             char* rc = p + 0x20;
-            long prev = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1);
+            long prev = _InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1);
             if (((prev - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
@@ -187,9 +187,9 @@ void CombatBehaviorEquipObject::Enter() {
             } s;
         } refUnion;  // src: GUESS (low)
         refUnion.v = refXmm;
-        Struct_14088ce20* target;  // src: GUESS (low)
+        CombatBehaviorEquipContext* target;  // src: GUESS (low)
         if (refUnion.s.base != nullptr) {
-            target = (Struct_14088ce20*)(*refUnion.s.base + refUnion.s.off);
+            target = (CombatBehaviorEquipContext*)(*refUnion.s.base + refUnion.s.off);
         } else {
             target = nullptr;
         }

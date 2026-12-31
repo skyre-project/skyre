@@ -1,6 +1,7 @@
 // IAnimationGraphManagerLoadingTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IAnimationGraphManagerLoadingTask.h
 #include "types/_nested.h"
+#include "types/IAnimationGraphManagerHolder.h"
 #include "types/BShkbHkxDB__QueuedHandles.h"
 #include "types/IAnimationGraphManagerLoadingTask.h"
 #include <windows.h>
@@ -21,9 +22,6 @@ namespace {
 struct Struct_140554990_unk98_el {
     unsigned char projectFilename[0x118];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
 }
 
 namespace {
@@ -77,8 +75,6 @@ struct Opaque_140554f00_param4;
 // Opaque_140554990_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140554990_entries;
 
-// Opaque_140554990_loader: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140554990_loader;
 extern "C" char DAT_1418eb2b0[];
 extern "C" char DAT_1418eb360[];
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
@@ -143,7 +139,7 @@ long long IAnimationGraphManagerLoadingTask::Construct_140554780() {
 char IAnimationGraphManagerLoadingTask::Execute() {
     SKD_FN(1405547e0);
     if (*(volatile long*)&this->loadState == 1 &&
-        _InterlockedCompareExchange((volatile long*)&this->loadState, 2, 1) == 1) {
+        _InterlockedCompareExchange(&this->loadState, 2, 1) == 1) {
         Loader* loader = ((Loader * (*)(void*))(*(const IAnimationGraphManagerLoadingTask_vtbl**)this)->GetGraphManagerToLoad)(this);  // src: GUESS (medium)
         // ONE BSScrapArray (retail rsp+0x38): {+0 alloc, +8 entries, +0x10 capacity, +0x18 size}; retail's v12 is its
         // size field (v10 + 0x18). As two locals, sub_1405537e0 read its count (src+0x18) from unrelated stack.
@@ -212,10 +208,10 @@ char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
     SKD_FN(140554990);
     // try-lock: bail out if already busy or claimed
     if (*(volatile long*)&this->loadState ||
-        _InterlockedCompareExchange((volatile long*)&this->loadState, 2, 0))
+        _InterlockedCompareExchange(&this->loadState, 2, 0))
         return 0;
 
-    Opaque_140554990_loader* loader = (Opaque_140554990_loader*)((void* (*)(void*))(*(const IAnimationGraphManagerLoadingTask_vtbl**)this)->GetGraphManagerToLoad)(this);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+    IAnimationGraphManagerHolder* loader = (IAnimationGraphManagerHolder*)((void* (*)(void*))(*(const IAnimationGraphManagerLoadingTask_vtbl**)this)->GetGraphManagerToLoad)(this);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
 
     // ONE scrap-array object at retail rsp0-0x40 (room 0x28): tmp (+0x0) and the guard g (+0x18, its size block,
     // retail rsp0-0x28); sub_140555e40 / sub_1405537e0 read and grow the size at +0x18

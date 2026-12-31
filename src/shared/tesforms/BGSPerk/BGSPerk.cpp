@@ -123,8 +123,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-// Opaque_1403974c0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403974c0_target;
 namespace {
 // Struct_1403974c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403974c0_node {
@@ -362,7 +360,7 @@ bool BGSPerk::Load(TESFile* mod) {
                 if (idx != 0xFFFFFFFFu) {
                     bool ok;
                     {
-                        HeapFunctor f((char*)&this->perkEntries);
+                        HeapFunctor f(&this->perkEntries);
                         ok = BSTArrayBase_InsertUninitialized(&this->perkEntries.size, &f, (char*)this->perkEntries.data,
                                                               this->perkEntries.capacity, idx, 8);
                     }
@@ -497,7 +495,7 @@ bool BGSPerk::IsPerkAttainable(TESObjectREFR* ctx /* src: GUESS (low) */) {
     bool conditionMet = true;  // src: GUESS (medium)
     while (node) {
         if (node->functionID == 0x46) {
-            Opaque_1403974c0_target* target = (Opaque_1403974c0_target*)node->parameter;  // src: GUESS (medium)
+            TESObjectREFR* target = (TESObjectREFR*)node->parameter;  // src: GUESS (medium)
             double out = 0.0;  // src: GUESS (medium)
             Script_GetIsSexConditionFunction(ctx, target, 0, &out);
             conditionMet = (out == 1.0);

@@ -5,6 +5,7 @@
 // the child-library array at impl+0x80/+0x88 (excluding `skip`) into a local GArray<GPtr> under impl+0x98 and recurses
 // into every child (skip = 0) until one resolves the key.
 #include "types/GFxResource.h"
+#include "types/GFxResourceBindData.h"
 #include "types/Struct_140d7f870.h"
 #include "types/GFxMovieDefImpl__BindTaskData.h"
 #include "types/GFxMovieDefImpl.h"
@@ -61,14 +62,6 @@ struct Struct_140d7f870_state {
 static_assert(sizeof(Struct_140d7f870_state) == 0x140, "Struct_140d7f870_state layout");
 }
 
-namespace {
-// Struct_140d7f870_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d7f870_a2 {
-    void* resource;                        // 00  src: GUESS (medium)
-    void* resourceBinding;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7f870_a2) == 0x10, "Struct_140d7f870_a2 layout");
-}
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0: AddRef
 extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0: Release
 extern "C" long long BSTHashMap_BSFixedString_FindIndex(char* tbl, unsigned long long* key);  // 140d7ae60
@@ -92,7 +85,7 @@ struct PtrArr {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140d7f870(GFxMovieDefImpl* movieDef /* src: GUESS (medium) */, Struct_140d7f870_a2* pdata /* src: GUESS (medium) */, unsigned long long bindKey /* src: GUESS (medium) */, void* skipMovie /* src: GUESS (medium) */) {
+extern "C" bool sub_140d7f870(GFxMovieDefImpl* movieDef /* src: GUESS (medium) */, GFxResourceBindData* pdata /* src: GUESS (medium) */, unsigned long long bindKey /* src: GUESS (medium) */, void* skipMovie /* src: GUESS (medium) */) {
     Struct_140d7f870_state* state = (Struct_140d7f870_state*)((Struct_140d7f870_unk18*)(((Struct_140d7f870_unk38*)(*(void**)&movieDef->pBindData))->dataDef))->loadData;
     int hitKind = 0;
     HitRec hit;
@@ -134,15 +127,15 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* movieDef /* src: GUESS (medium) *
     if (found) {
         if (hit.kind == 1) {
             GFxResourceBinding_GetResourceData_Locked_80f00((char*)&impl->ResourceBinding_pHeap, (void**)pdata, (unsigned int)(unsigned long long)hit.res);
-            result = pdata->resource != 0;
+            result = pdata->pResource != 0;
         } else {
-            pdata->resourceBinding = &impl->ResourceBinding_pHeap;
+            pdata->pBinding = (GFxResourceBinding*)&impl->ResourceBinding_pHeap;
             void* r = GFxResourceHandle_GetResourceAndBinding(&hit, (char*)((Struct_140d7f870_unk38*)(*(void**)&movieDef->pBindData))->resourceBinding);
             if (r)
                 GFxResource_AddRef_077d0(r);
-            if (pdata->resource)
-                GFxResource_Release_07fb0(pdata->resource);
-            pdata->resource = r;
+            if (pdata->pResource)
+                GFxResource_Release_07fb0(pdata->pResource);
+            pdata->pResource = (GFxResource*)r;
             result = r != 0;
         }
     } else {

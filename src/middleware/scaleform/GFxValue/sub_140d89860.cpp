@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::ReplaceSel  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 5 matched callees agree; declared static void GFxEditTextCharacter::ReplaceSel(GASFnCall const &))
 // sub_140d89860: Scaleform GFx TextField replaceSelectedText handler
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
@@ -112,7 +113,7 @@ extern "C" void GFxTextDocView_SetTextFormat(char* self, void* a2, unsigned long
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 
 extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
-    void* obj = (void*)fnCall->ThisPtr;
+    void* obj = fnCall->ThisPtr;
     if (!obj)
         return;
     if ((*(unsigned int (**)(void*))(*(char**)obj + 0x10))(obj) != 4)
@@ -122,14 +123,14 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     Struct_140d89860_tf* tf = (Struct_140d89860_tf*)(p ? (p - 0x98) : nullptr);
 
     void** unk170 = (void**)tf->styleSheet;
-    if ((unk170 && *unk170) || (*(int*)(uint32_t*)&fnCall->NArgs) < 1)
+    if ((unk170 && *unk170) || (*(int*)&fnCall->NArgs) < 1)
         return;
 
     Struct_140d89860_doc* doc = (Struct_140d89860_doc*)tf->doc;
     if (!doc->editorKit)
         return;
 
-    long long ctx = (long long)(Struct_140d192f0*)fnCall->Env;
+    long long ctx = (long long)fnCall->Env;
     char* arg = GASFnCall_Arg(fnCall, 0);
 
     long long str;

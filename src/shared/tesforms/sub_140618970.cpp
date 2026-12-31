@@ -48,18 +48,6 @@ static_assert(sizeof(Struct_140618970_rec) == 0x28, "Struct_140618970_rec layout
 }
 
 namespace {
-// Struct_140618970_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140618970_form {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESForm)
-    unsigned char _pad_14[0x6];
-    unsigned char now;  // 1A  src: GUESS (low)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_140618970_form) == 0x1C, "Struct_140618970_form layout");
-}
-
-namespace {
 // Struct_140618970_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140618970_b {
     unsigned char _pad_0[0x8];
@@ -316,7 +304,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
         saveGame->changesMap = (BGSSaveLoadChangesMap*)p;
     }
     BGSSaveLoadGlobalData_RevertGlobalData_1ce50(0);
-    *((char*)&g_pTESDataHandler->dontRemoveIDs) = 1;
+    *(&g_pTESDataHandler->dontRemoveIDs) = 1;
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(saveFile, hdr[6]);
     Seek((char*)saveFile, hdr[4], kInt32_0);
     BGSSaveLoadChangesMap* newMap = saveGame->changesMap;
@@ -325,7 +313,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     Struct_140618970_recs* recs = (Struct_140618970_recs*)&saveGame->loadFormData;  // BSTArray<record*>: data +0, capacity +8, size +0x10
     if (recs->entries) recs->count = 0;
     {
-        Functor f(((char*)recs));
+        Functor f(recs);
         BSTArrayBase_SetAllocSize(&recs->count, &f, recs->capacity, hdr[9], 8);
     }
     saveGame->globalFlags |= 1;
@@ -358,12 +346,12 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
             *(char**)&rec->form = TESForm_GetFormByNumericID(id);
             unsigned n = BGSSaveLoadGame_CheckInitialData((char*)saveGame, (char*)saveFile, (char*)rec, tables.b);
             BGSLoadFormData_SkipData(rec, saveFile, n);
-            Struct_140618970_form* form = (Struct_140618970_form*)BGSLoadFormData_GetForm((char*)rec);
+            TESForm* form = (TESForm*)BGSLoadFormData_GetForm((char*)rec);
             TESFaction* pform /* name src: FO4_PDB */ = (TESFaction*)form;  // retail rsp+0x38
             cur.d = rec->currentFlags;
             bool drop = true;  // remove the id from the current map
             if (form) {
-                if (form->now == type) {
+                if (form->formType == type) {
                     memcpy(buf.b + 0x28, rec, 0x28);
                     ((Struct_140618970_b*)buf.b)->bufferPosition = 0;
                     ((TESForm*)form)->Revert((BGSLoadFormBuffer*)buf.b);
@@ -379,7 +367,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
                     rec->form = 0;
                     rec->currentFlags = 0;
                 } else {
-                    const char* nowName = TypeName(form->now);
+                    const char* nowName = TypeName(form->formType);
                     const char* savedName = type < 0x8a ? TypeName(type) : "";
                     const char* edid = ((TESForm*)form)->GetFormEditorID();
                     SaveGameWarning(
@@ -392,7 +380,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
             if (drop) BGSSaveLoadChangesMap_RemoveChanges((char*)saveGame->changesMap, id);
         }
         if (skip) rec->loadFlags |= 1;
-        Functor f(((char*)recs));
+        Functor f(recs);
         unsigned idx = BSTArrayBase_AddUninitialized(&recs->count, &f, recs->capacity, 8);
         if (idx != 0xffffffff) ((char**)recs->entries)[idx] = (char*)rec;
     }
@@ -402,7 +390,7 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
     TaskQueueInterface_RunQueuedTasks(TaskQueueInterface_pInstance);
     Seek((char*)saveFile, hdr[3], kInt32_0);
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(saveFile, hdr[7]);
-    *((char*)&g_pTESDataHandler->dontRemoveIDs) = 0;
+    *(&g_pTESDataHandler->dontRemoveIDs) = 0;
     BGSSaveLoadGame_PerformQueuedInitPackageLocations((char*)saveGame);
     for (unsigned k = 0; k < saveGame->loadFormData.size; ++k) {
         Struct_140618970_rec* rec = (Struct_140618970_rec*)((char**)saveGame->loadFormData.data)[k];
@@ -413,11 +401,11 @@ extern "C" unsigned char sub_140618970(BGSSaveLoadGame* saveGame /* src: GUESS (
             freeIt = true;
         } else {
             unsigned id = *(unsigned*)rec;
-            Struct_140618970_form* form = (Struct_140618970_form*)BGSLoadFormData_GetForm((char*)rec);
+            TESForm* form = (TESForm*)BGSLoadFormData_GetForm((char*)rec);
             if (form) {
                 BGSLoadFormData_LoadHeader((char*)rec, saveFile);
                 unsigned t = BGSSaveLoadFormInfo_GetFormType((char*)((Struct_140618970_rec_2*)rec)->formInfo);
-                unsigned now = form->now;
+                unsigned now = form->formType;
                 if (now != t) {
                     const char* nowName = TypeName(now);
                     const char* savedName = t < 0x8a ? TypeName(t) : "";

@@ -1,6 +1,7 @@
 // name: CombatManager::ClearData  // src: LE_MAP (?ClearData@CombatManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Teardown of subsystem object: releases slot table, global caches, and owned sub-objects.
 #include "types/Struct_1408514f0.h"
+#include "types/CombatGroup.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -32,9 +33,6 @@ struct Struct_1408514f0_arr {
 };
 static_assert(sizeof(Struct_1408514f0_arr) == 0x18, "Struct_1408514f0_arr layout");
 }
-
-// Opaque_1408514f0_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408514f0_entry;
 
 namespace {
 // Struct_1408514f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -101,7 +99,7 @@ extern "C" void sub_1408514f0(Struct_1408514f0_self* self /* src: GUESS (medium)
     if (count) {
         do {
             char* slots = (char*)self->combatGroupsBase;  // src: GUESS (medium)
-            Opaque_1408514f0_entry* entry = (Opaque_1408514f0_entry*)*ARRAY_ELEMENT(char*, slots, i);  // src: GUESS (medium)
+            CombatGroup* entry = (CombatGroup*)*ARRAY_ELEMENT(char*, slots, i);  // src: GUESS (medium)
             if (entry) {
                 CombatGroup_dtor_18310(entry);
                 rel(entry, 0x168);

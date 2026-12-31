@@ -1,6 +1,7 @@
 // BSTCommonStaticMessageQueue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTCommonStaticMessageQueue.h
 #include "types/NiRefObject.h"
+#include "types/BSScript__Internal__SuspendedStack.h"
 #include "types/BSTCommonStaticMessageQueue.h"
 #include <windows.h>
 #include <intrin.h>
@@ -97,9 +98,6 @@ struct Struct_1414c9ef0_this {
 };
 static_assert(sizeof(Struct_1414c9ef0_this) == 0x818, "Struct_1414c9ef0_this layout");
 }
-
-// Opaque_1414c9ce0_slot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414c9ce0_slot;
 
 namespace {
 // Struct_1411f7d70_ringSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -224,14 +222,14 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_NiPointer(void** outRef /*
     NiRefObject* slotPtr = (NiRefObject*)ringSlot->queuedRef;  // src: GUESS (medium) pointer stored in ring slot
     if (oldPtr != slotPtr) {
         if (slotPtr)
-            _InterlockedIncrement((volatile long*)&slotPtr->_refCount);
+            _InterlockedIncrement(&slotPtr->_refCount);
         *outRef = slotPtr;
-        if (oldPtr && _InterlockedDecrement((volatile long*)&oldPtr->_refCount) == 0)
+        if (oldPtr && _InterlockedDecrement(&oldPtr->_refCount) == 0)
             oldPtr->DeleteThis();
     }
     NiRefObject* currentPtr = (NiRefObject*)ringSlot->queuedRef;  // src: GUESS (low) re-read of slot entry
     if (currentPtr) {
-        if (_InterlockedExchangeAdd((volatile long*)&currentPtr->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&currentPtr->_refCount, -1) == 1)
             currentPtr->DeleteThis();
     }
     ((Struct_1411f7d70_this*)this)->readIndex = (unsigned char)(((Struct_1411f7d70_this*)this)->readIndex + 1);
@@ -259,7 +257,7 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_1414c9ce0(char* out /* src
     bool wasNonEmpty = count != 0;  // src: GUESS (medium) result flag
     if (!count)
         return 0;
-    Opaque_1414c9ce0_slot* slot = (Opaque_1414c9ce0_slot*)((Struct_1414c9ce0_this_el*)this)[((unsigned long long)((Struct_1411f7d70_this*)this)->readIndex + 1)].stack;  // src: GUESS (medium) 16-byte slot after head
+    BSScript__Internal__SuspendedStack* slot = (BSScript__Internal__SuspendedStack*)((Struct_1414c9ce0_this_el*)this)[((unsigned long long)((Struct_1411f7d70_this*)this)->readIndex + 1)].stack;  // src: GUESS (medium) 16-byte slot after head
     BSScript_Stack_CopyAssign(out, (char*)slot);
     BSScript_Internal_SuspendedStack_dtor((char*)slot);
     unsigned newHead = (((Struct_1411f7d70_this*)this)->readIndex + 1) & 0x7f;  // src: GUESS (high) head wraps mod 0x80

@@ -1,6 +1,7 @@
 // name: GASIme::OnSetSupportedLanguages_FnCall  // src: GUESS (confidence: low) (takes the first argument's text and calls the broadcast function; BroadcastSetSupportedLanguages queues it)
 // sub_140dd59d0: if a1->+0x30 is non-null, resolve via sub_140d0c7f0/0ead0, then release refcount and call sub_140d0a7e0 on zero.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -20,12 +21,12 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd59d0(GASFnCall* self /* src: GUESS (medium) */) {
-    long long unk30 = (long long)(Struct_140d192f0*)self->Env;
+    long long unk30 = (long long)self->Env;
     if (unk30) {
         char* argValue = GASFnCall_Arg(self, 0);
         long long supportedLangs;
         GASValue_ToStringImpl(argValue, &supportedLangs, unk30, -1, 0);
-        GASIme_BroadcastOnSetSupportedLanguages((long long)(Struct_140d192f0*)self->Env, &supportedLangs);
+        GASIme_BroadcastOnSetSupportedLanguages((long long)self->Env, &supportedLangs);
         Struct_140dd59d0_v4* stringNode = (Struct_140dd59d0_v4*)supportedLangs;
         if (--stringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringNode);

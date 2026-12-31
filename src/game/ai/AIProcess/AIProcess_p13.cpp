@@ -47,7 +47,7 @@
 #include "ni_point_copy.h"
 #include "types/BSFaceGenAnimationData.h"
 #include "skd_ints.h"
-#include "types/Struct_14071a2d0.h"
+#include "types/AIProcess.h"
 #include "types/TESNPC.h"
 #include "types/BSTask.h"
 #include "types/BGSSoundDescriptorForm.h"
@@ -336,7 +336,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rcObj = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -611,7 +611,7 @@ struct RefPtr_1407152c0 {
     __forceinline ~RefPtr_1407152c0() {
         if (p) {
             char* r = p + 0x20;
-            if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)r)->_refCount) & 0x3FF) == 0) {
+            if ((_InterlockedDecrement(&((NiRefObject*)r)->_refCount) & 0x3FF) == 0) {
                 ((NiRefObject*)r)->DeleteThis();
             }
         }
@@ -1197,7 +1197,7 @@ __forceinline void SetModel(AIProcess* process, Obj_140720740* model, bool isPla
         process->middleHigh->weaponBone = nullptr;
         if (isPlayer) p1stPersonWeaponBone = 0;
     } else if (process->middleHigh) {
-        *(unsigned long long*)&process->middleHigh->weaponNode = BSUtilities_GetObjectByName(model, (char*)&FixedStrings_GetSingleton()->weapon, true);
+        *(unsigned long long*)&process->middleHigh->weaponNode = BSUtilities_GetObjectByName(model, &FixedStrings_GetSingleton()->weapon, true);
         RemoveScabbard_237f0(*(long long**)&process->middleHigh->weaponNode);  // the scabbard goes
     }
 }
@@ -1399,9 +1399,9 @@ struct SpinLockGuard {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -1779,7 +1779,7 @@ struct RefPtr_14072bb00 {
     __forceinline ~RefPtr_14072bb00() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -1841,7 +1841,7 @@ struct RefGuard_14072eb90 {
         char* v = p;
         if (v) {
             char* rc = v + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -2125,7 +2125,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* actor /* src: GUESS (medium) 
 
     {
         int detectionLevel = actor->RequestDetectionLevel(g_pPlayer, 3);  // src: GUESS (medium) (RequestDetectionLevel)
-        RefGuard guard((unsigned*)&this->target);
+        RefGuard guard(&this->target);
         float guardRadius = fAIMinGreetingDistance;  // src: GUESS (low)
         float distSq = g_pPlayer->GetDistanceSqFromReference(actor, false, false);
         bool withinRange = (guardRadius * guardRadius) >= distSq;  // src: GUESS (medium) (compare against squared distance)
@@ -2990,7 +2990,7 @@ void AIProcess::ProcessClearMountPosition_High(Actor* actor /* src: GUESS (high)
             AIProcess_SetHorseMountEntryPosition((char*)this, (char*)&pos);
 
             PathingRequest* mem1 = (PathingRequest*)MemoryManager::Instance().Allocate(0x100, 0, false);
-            PathingRequest* obj1 = (PathingRequest*)(mem1 ? (IntrusiveObj*)mem1->Construct_1404e3260() : nullptr);
+            PathingRequest* obj1 = (mem1 ? mem1->Construct_1404e3260() : nullptr);
             SmartPtr sp1(((IntrusiveObj*)obj1));
 
             {
@@ -3141,7 +3141,7 @@ void AIProcess::ProcessAvoidArea_High(TESObjectREFR* subjectRef /* src: GUESS (m
             goalRef.p = (char*)high2->request;
             PathingRequestFlee* cur = high2->request;
             if (cur)
-                _InterlockedIncrement((volatile long*)&cur->_refCount);
+                _InterlockedIncrement(&cur->_refCount);
             ((bool (*)(char* self, char** param_2))Actor_SetPathfindingGoal_a56b0)((char*)ref, &goalRef.p);
         }
     } else {
@@ -3162,7 +3162,7 @@ void AIProcess::ProcessAvoidArea_High(TESObjectREFR* subjectRef /* src: GUESS (m
 void AIProcess::ProcessUseIdleMarker_High(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* furnitureRef /* src: GUESS (medium) */) {
     SKD_FN(140716bf0);
     unsigned int hTmp;
-    RefGuard_140716bf0 ref((unsigned*)&this->target);
+    RefGuard_140716bf0 ref(&this->target);
     TESObjectREFR* markerRef;
 
     if (furnitureRef) {
@@ -3250,14 +3250,14 @@ void AIProcess::ProcessUseIdleMarker_High(Actor* actor /* src: GUESS (medium) */
 void AIProcess::ProcessAccompany_High(TESObjectREFR* target /* src: GUESS (medium) */) {
     SKD_FN(140717eb0);
     Struct_140717eb0_aiProcess* aiProcess = (Struct_140717eb0_aiProcess*)this->GetPackageThatIsRunning();  // src: GUESS (medium) (AIProcess of this)
-    HandleGuard_140717eb0 guard((unsigned*)&this->target);  // src: GUESS (medium) (handle at +0x114)
+    HandleGuard_140717eb0 guard(&this->target);  // src: GUESS (medium) (handle at +0x114)
 
     if (!aiProcess || (aiProcess->packageFlags & 1) != 0) {
         return;
     }
 
     TESObjectREFR* targetRef = (TESObjectREFR*)guard.p;  // src: GUESS (medium) (handle-resolved ref)
-    TESObjectREFR* validTarget = (TESObjectREFR*)((targetRef && targetRef->formType == 0x3E) ? (char*)targetRef : nullptr);  // src: GUESS (low)
+    TESObjectREFR* validTarget = ((targetRef && targetRef->formType == 0x3E) ? targetRef : nullptr);  // src: GUESS (low)
     if (!validTarget) {
         this->SetTargetForPackage((Actor*)target);
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->target, &guard.p);
@@ -3267,7 +3267,7 @@ void AIProcess::ProcessAccompany_High(TESObjectREFR* target /* src: GUESS (mediu
             Actor_IsPathingComplete((Actor*)target);
             return;
         }
-        TESObjectREFR* validTarget2 = (TESObjectREFR*)((targetRef->formType == 0x3E) ? (char*)targetRef : nullptr);  // src: GUESS (low)
+        TESObjectREFR* validTarget2 = ((targetRef->formType == 0x3E) ? targetRef : nullptr);  // src: GUESS (low)
         if (!validTarget2 && !TESObjectREFR_HasObjectId(target, targetRef->formID)) {
             this->AddToProcedureIndexRunning((Actor*)target, 1);
             Actor_IsPathingComplete((Actor*)target);
@@ -3754,7 +3754,7 @@ void AIProcess::ProcessSleep_High(Actor* actor) {
     } else {
         if (!cur) {
             Struct_1407199e0_mid* mid = (Struct_1407199e0_mid*)*(char**)&this->middleHigh;
-            if ((char*)mid->next == cur && (char*)mid->chairBedList == cur) {
+            if (mid->next == cur && mid->chairBedList == cur) {
                 *(unsigned*)((char*)this->high + 0x2CC) = 0x41A00000;
                 this->AddToProcedureIndexRunning(sleeper, 1);
                 return;
@@ -3781,8 +3781,8 @@ void AIProcess::ProcessSleep_High(Actor* actor) {
 // sub_14071a2d0: dispatches on this->+0x10 actor state (word +0x2d8) and a3 flag bit 1 (+0x19e), returning a status byte.
 char AIProcess::FireAtObject(Actor* ctx /* src: GUESS (low) */, char* state /* src: GUESS (low) */) {
     SKD_FN(14071a2d0);
-    Struct_14071a2d0* self /* src: GUESS (medium) */ = (Struct_14071a2d0*)this;
-    Struct_14071a2d0_stateBlock* stateBlock = (Struct_14071a2d0_stateBlock*)self->unk10;  // src: GUESS (low) (pointer at +0x10)
+    AIProcess* self /* src: GUESS (medium) */ = this;
+    Struct_14071a2d0_stateBlock* stateBlock = (Struct_14071a2d0_stateBlock*)self->high;  // src: GUESS (low) (pointer at +0x10)
     unsigned status = 0;  // src: GUESS (medium) (returned status byte)
     if (stateBlock) {
         int stateWord = stateBlock->stateWord;  // src: GUESS (medium) (actor state word)
@@ -3812,7 +3812,7 @@ char AIProcess::FireAtObject(Actor* ctx /* src: GUESS (low) */, char* state /* s
     status = ok;
     if (ok) {
         unsigned char flagBit = (unsigned char)((unsigned char)state[0x19e] >> 1) & 1;  // src: GUESS (medium) (flag bit 1)
-        sub_1407274a0((AIProcess*)self, (char*)(uintptr_t)flagBit);
+        sub_1407274a0(self, (char*)(uintptr_t)flagBit);
     }
     return status;
 }
@@ -3953,7 +3953,7 @@ bool AIProcess::GetAnimationEventResponse(void* smartPtr__p) {
     if (newPtr != oldPtr) {
         // AddRef the new target before publishing it, so it cannot be freed under us
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->_refCount);
+            _InterlockedIncrement(&newPtr->_refCount);
         smartPtr->ptr = newPtr;
         // Release the old target; call its destructor slot when the count hits zero
         if (oldPtr) {
@@ -4058,14 +4058,14 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
     {
         RefPtr_140723ff0 animGraphRef;
         char* prop = (char*)&static_cast<IAnimationGraphManagerHolder&>(*knockedActor);
-        if (((IAnimationGraphManagerHolder*)prop)->GetAnimationGraphManagerImpl((void*)&animGraphRef.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        if (((IAnimationGraphManagerHolder*)prop)->GetAnimationGraphManagerImpl(&animGraphRef.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_140723ff0_v6* animGraphMgr = (Struct_140723ff0_v6*)animGraphRef.p;  // src: GUESS (confidence: medium)
             unsigned* tlsSlot = &tls_memContext;
             unsigned oldTag = *tlsSlot;
             *tlsSlot = 0x3a;
 
             {
-                SpinLockGuard lockGuard((unsigned*)&animGraphMgr->lock);
+                SpinLockGuard lockGuard(&animGraphMgr->lock);
                 int continueScan = 1;  // src: GUESS (low) (loop continue flag)
                 if (animGraphMgr->graphCount > entryIndex) {
                     do {
@@ -4109,7 +4109,7 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
     }
 
     knockedActor->actorState1.lifeState &= 0xf1ffffff;
-    if (((char*)knockedActor) == TESObjectREFR_pPlayerRefr) {
+    if ((knockedActor) == TESObjectREFR_pPlayerRefr) {
         PlayerCamera_StopBleedoutMode(PlayerCamera_pInstance, 1);
     }
 
@@ -4120,7 +4120,7 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
             Struct_140723ff0_v17* weaponShape = (Struct_140723ff0_v17*)weaponBone->weaponShape;
             if (weaponShape->geometry) {
                 weaponShape->geometry->unkF4 &= ~1u;
-                if (((char*)knockedActor) == TESObjectREFR_pPlayerRefr) {
+                if ((knockedActor) == TESObjectREFR_pPlayerRefr) {
                     Struct_140723ff0_g* g = (Struct_140723ff0_g*)(*(char**)&p1stPersonWeaponBone);
                     if (g && g->childCount > 0) {
                         Struct_140723ff0_v18* playerWeaponShape = (Struct_140723ff0_v18*)*(char**)g->weaponShape;
@@ -4150,30 +4150,30 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
 // non-positive. Returns the (pointer & ~0xff) value as retail. Partial: transcribed from the decompiled flow.
 unsigned long long AIProcess::GetAutomaticShotsToFire(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(140724450);
-    Struct_14071a2d0* self /* src: GUESS (medium) */ = (Struct_14071a2d0*)this;
+    AIProcess* self /* src: GUESS (medium) */ = this;
     float scale = appTimer_2;  // src: GUESS (medium)
-    Struct_140724450_owner* owner = (Struct_140724450_owner*)self->middleHighProcess;  // src: GUESS (medium)
+    Struct_140724450_owner* owner = (Struct_140724450_owner*)self->middleHigh;  // src: GUESS (medium)
     if (owner != 0 && owner->equippedWeapon != 0) {
         Struct_140724450_subRecord* subRecord = (Struct_140724450_subRecord*)*(char**)owner->equippedWeapon;  // src: GUESS (medium)
         if ((subRecord->weaponFlags & 2) != 0) {
             if (target == (*(void**)&g_pPlayer)) {
                 float value = owner->shotTimer;  // src: GUESS (medium)
                 float step = VATS_GetPlayerUpdateMult(VATS_pInstance);  // retail 0x140724492: rcx = DAT_1431a5720 (src: GUESS (low))
-                ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer = value - step * scale;
+                ((Struct_140724450_unk08*)self->middleHigh)->shotTimer = value - step * scale;
             } else if (target == ((Struct_140724450_DAT_1431a5720*)VATS_pInstance)->attacker) {
                 float value = owner->shotTimer;  // src: GUESS (medium)
                 float step = VATS_GetTargetUpdateMult((VATS*)VATS_pInstance);  // retail 0x140724492: rcx = DAT_1431a5720 (src: GUESS (low))
-                ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer = value - step * scale;
+                ((Struct_140724450_unk08*)self->middleHigh)->shotTimer = value - step * scale;
             } else {
                 owner->shotTimer = owner->shotTimer - appTimer_2;
             }
             Struct_140724450_rateRecord* rateRecord = subRecord->rateRecord;  // src: GUESS (low)
             float rate = g_TESFile_LoadDNAMData_float;  // src: GUESS (low)
             if (rateRecord != 0) rate = rateRecord->rate;
-            owner = (Struct_140724450_owner*)self->middleHighProcess;
+            owner = (Struct_140724450_owner*)self->middleHigh;
             while (owner->shotTimer <= 0.0f && owner->shotTimer != 0.0f) {
-                ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer = 1.0f / rate + ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer;
-                owner = (Struct_140724450_owner*)self->middleHighProcess;
+                ((Struct_140724450_unk08*)self->middleHigh)->shotTimer = 1.0f / rate + ((Struct_140724450_unk08*)self->middleHigh)->shotTimer;
+                owner = (Struct_140724450_owner*)self->middleHigh;
             }
         }
         return (unsigned long long)owner & 0xffffffffffffff00ull;
@@ -4347,11 +4347,11 @@ loop: {
     node = (Struct_1407277f0_node*)*nextSlot;
     // release the node's own ref object, freeing it when the last ref drops
     NiRefObject* nodeRef = (NiRefObject*)expiredNode->nodeRef;  // src: GUESS (low)
-    if (nodeRef && _InterlockedExchangeAdd((volatile long*)&nodeRef->_refCount, -1) == 1)
+    if (nodeRef && _InterlockedExchangeAdd(&nodeRef->_refCount, -1) == 1)
         nodeRef->DeleteThis();
     NiRefObject* slotRef = (NiRefObject*)*refSlot;  // src: GUESS (low)
     if (slotRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&slotRef->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&slotRef->_refCount, -1) == 1)
             slotRef->DeleteThis();
     }
     result = ((void* (*)(void*, unsigned))operator_delete_sized)(expiredNode, 0x28);
@@ -4404,7 +4404,7 @@ __int64 AIProcess::AddActorToDeadBodyArray(unsigned int* value /* src: GUESS (me
 long long AIProcess::RemovePerkEntry(unsigned char* form /* src: GUESS (medium) */) {
     SKD_FN(1407282d0);
     AIProcess* self /* src: GUESS (medium) */ = this;
-    MiddleHighProcessData* ret = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (low)
+    MiddleHighProcessData* ret = self->middleHigh;  // src: GUESS (low)
     if (ret) {
         if (ret->perkData) {
             if (form) {
@@ -4414,7 +4414,7 @@ long long AIProcess::RemovePerkEntry(unsigned char* form /* src: GUESS (medium) 
                     unsigned char formKey = form[0x10];  // src: GUESS (low)
                     if (formKey < 0x5C) {
                         s64 bucketIdx = 3LL * formKey;  // src: GUESS (low)
-                        ret = (MiddleHighProcessData*)self->middleHigh;
+                        ret = self->middleHigh;
                         unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
                         long long table = (long long)ret->perkData;  // src: GUESS (medium)
                         unsigned int count = *(unsigned int*)(table + 8 * bucketIdx + 0x10);  // src: GUESS (medium)
@@ -4619,7 +4619,7 @@ void AIProcess::DispelCommandedActor(void* arCommandedActorData__p) {
 void AIProcess::SetupAnimationForSitSleep(Actor* secondary /* src: GUESS (low) */, void* primary__p) {
     SKD_FN(14072b7b0);
     Struct_14072b7b0_primary* primary /* src: GUESS (low) */ = (Struct_14072b7b0_primary*)primary__p;
-    (void)((void*)this);
+    (void)(this);
     PtrGuard firstRef;  // src: GUESS (low)
     PtrGuard secondRef;  // src: GUESS (low)
     if (primary) {
@@ -4648,15 +4648,15 @@ void AIProcess::StartDeferredKillTimer() {
 void AIProcess::UpdateMountDismountTimer(Actor* actor /* src: GUESS (high) (passed to Actor::GetMount) */, float dt /* src: GUESS (medium) (subtracted from timer each call) */) {
     SKD_FN(14072b9f0);
     AIProcess* self = this;
-    MiddleHighProcessData* timerOwner = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (medium)
+    MiddleHighProcessData* timerOwner = self->middleHigh;  // src: GUESS (medium)
     if (timerOwner && timerOwner->headHeightOffset > 0.0f) {
         RefGuard_14072b9f0 mountRefGuard;  // src: GUESS (low) (scoped ref release)
         // Timer only ticks down while the actor has no mount flags set in the ref.
         if (!actor->GetMount(&mountRefGuard.ref) || (*(unsigned int*)&static_cast<ActorState&>(*(Actor*)mountRefGuard.ref).actorState1 & 0x1C0000) == 0) {
-            MiddleHighProcessData* owner = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (medium)
+            MiddleHighProcessData* owner = self->middleHigh;  // src: GUESS (medium)
             owner->headHeightOffset = owner->headHeightOffset - dt;
         }
-        MiddleHighProcessData* ownerAfter = (MiddleHighProcessData*)self->middleHigh;  // src: GUESS (medium)
+        MiddleHighProcessData* ownerAfter = self->middleHigh;  // src: GUESS (medium)
         if (ownerAfter->headHeightOffset <= 0.0f) {
             // Timer expired: reset to -FLT_MAX and notify the actor.
             *(unsigned int*)&ownerAfter->headHeightOffset = 0xFF7FFFFFu;
@@ -4703,9 +4703,9 @@ void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
             _mm_lfence();
             bool locked = false;
             if ((DWORD)actor->referenceLock.owningThread == tid) {
-                _InterlockedIncrement((volatile long*)&actor->referenceLock.lockCount);
+                _InterlockedIncrement(&actor->referenceLock.lockCount);
                 locked = true;
-            } else if (_InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 1, 0) == 0) {
+            } else if (_InterlockedCompareExchange(&actor->referenceLock.lockCount, 1, 0) == 0) {
                 actor->referenceLock.owningThread = tid;
                 _mm_sfence();
                 locked = true;
@@ -4717,9 +4717,9 @@ void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
                     if ((DWORD)actor->referenceLock.lockCount == 1) {
                         actor->referenceLock.owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 0, 1);
+                        _InterlockedCompareExchange(&actor->referenceLock.lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&actor->referenceLock.lockCount);
+                        _InterlockedDecrement(&actor->referenceLock.lockCount);
                     }
                 }
             }
@@ -5323,7 +5323,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
             Actor_IsPathingComplete((Actor*)target);
             return;
         }
-        TESObjectREFR* refActor = (TESObjectREFR*)((refr->formType == 0x3E) ? (char*)refr : nullptr);
+        TESObjectREFR* refActor = ((refr->formType == 0x3E) ? refr : nullptr);
         if (!refActor && !TESObjectREFR_HasObjectId(target, refr->formID)) {
             this->AddToProcedureIndexRunning((Actor*)target, 1);
             Actor_IsPathingComplete((Actor*)target);
@@ -5334,7 +5334,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
     bool isActorTarget = false;
     if (refr) {
         Struct_1407309b0_v10* targetActor = (Struct_1407309b0_v10*)((refr->formType == 0x3E) ? (char*)refr : nullptr);
-        if (targetActor && (char*)refr != (char*)target) {
+        if (targetActor && refr != target) {
             isActorTarget = true;
             Struct_1407309b0_f8* targetInfo = (Struct_1407309b0_f8*)targetActor->targetInfo;
             Struct_1407309b0_v11* unk20 = targetInfo->currentPackage;

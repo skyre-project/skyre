@@ -1,6 +1,7 @@
 // MovementControllerNPC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementControllerNPC.h
 #include "types/IMovementSetTweener.h"
+#include "types/MovementPlannerAgentDirectControl.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/BSPathingStreamWrite.h"
 #include "types/IMovementSetTranslationControllerType.h"
@@ -200,32 +201,12 @@ static_assert(sizeof(Struct_140797d30_heldObj) == 0x10, "Struct_140797d30_heldOb
 }
 
 namespace {
-// Struct_140797f80_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140797f80_helper {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140797f80_helper) == 0x10, "Struct_140797f80_helper layout");
-}
-
-namespace {
 // Struct_1407980c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407980c0_result {
     unsigned char _pad_0[0x8];
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407980c0_result) == 0xC, "Struct_1407980c0_result layout");
-}
-
-namespace {
-// Struct_140798210_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140798210_refHandle {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140798210_refHandle) == 0x10, "Struct_140798210_refHandle layout");
 }
 
 namespace {
@@ -261,12 +242,6 @@ struct Opaque_140795350_res78;
 
 // Opaque_1407963c0_argument: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407963c0_argument;
-
-// Opaque_1407972f0_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407972f0_arg;
-
-// Opaque_140797dc0_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140797dc0_out;
 
 // Opaque_140798e20_v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140798e20_v;
@@ -629,9 +604,9 @@ struct Guard_140795d90 {
                 if (((volatile clib::BSSpinLock*)guardEntry)->lockCount == 1) {
                     ((volatile clib::BSSpinLock*)guardEntry)->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)guardEntry)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)guardEntry)->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)guardEntry)->lockCount);
+                    _InterlockedDecrement(&((clib::BSSpinLock*)guardEntry)->lockCount);
                 }
             }
         }
@@ -1165,7 +1140,7 @@ void MovementControllerNPC::Init() {
 
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(MovementManager_CurrentMovementStateInterfaceName)) {
         Opaque_140795120_ctrlObj* ctrlObj = (Opaque_140795120_ctrlObj*)*(void**)&this->actorPtr;  // src: GUESS (low)
-        void* ctrlSub = ctrlObj ? (char*)((Struct_140795120_ctrlObj*)ctrlObj)->actorState : 0;  // src: GUESS (low)
+        void* ctrlSub = ctrlObj ? ((Struct_140795120_ctrlObj*)ctrlObj)->actorState : 0;  // src: GUESS (low)
         ((IMovementControllerRegisterInterface*)this)->RegisterInterface(MovementManager_CurrentMovementStateInterfaceName, (IMovementInterface*)ctrlSub);
     }
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(IMovementSelectIdle_TypeString))
@@ -1378,7 +1353,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                                 (long long)&picked->str,
                                 (char*)self->actor,
                                 0x2F,
-                                ((char*)self->actor == TESObjectREFR_pPlayerRefr) ? 2 : 1,
+                                (self->actor == TESObjectREFR_pPlayerRefr) ? 2 : 1,
                                 (long long)&self->movementArbiters,
                                 (long long)&self->lock,
                                 1);
@@ -1440,7 +1415,7 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
     if (newValue != oldValue) {
         // refcounted slot swap: take a ref on the new value, release the old one
         if (newValue)
-            _InterlockedIncrement((volatile long*)&newValue->_refCount);
+            _InterlockedIncrement(&newValue->_refCount);
         *(void**)&self->unk080 = newValue;
         if (oldValue && _InterlockedExchangeAdd((volatile long*)((Struct_140795c60_oldValue*)oldValue)->refCount, -1) == 1)
             ((PolymorphicObject*)oldValue)->DeletingDtor(1);
@@ -1456,9 +1431,9 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
             if ((unsigned long)lockRecord->lockCount == 1) {
                 lockRecord->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
+                return _InterlockedCompareExchange(&lockRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRecord->lockCount);
+                _InterlockedDecrement(&lockRecord->lockCount);
             }
         }
     }
@@ -1601,7 +1576,7 @@ void* MovementControllerNPC::GetSprinting() {
 void MovementControllerNPC::RegisterInterface() {
     SKD_FN(140796460);
     MovementControllerNPC* self /* src: GUESS (medium) */ = this;
-    if (!*(char*)(unsigned short*)&self->unk0A0 || !((char*)&self->unk0A0)[1]) {
+    if (!*(char*)&self->unk0A0 || !((char*)&self->unk0A0)[1]) {
         Struct_140796460_owner* owner = (Struct_140796460_owner*)self->actor;  // src: GUESS (low)
         void* target;  // src: GUESS (low)
         if (!owner->race) {
@@ -1623,7 +1598,7 @@ void MovementControllerNPC::RegisterInterface() {
 void MovementControllerNPC::OnMoveToNotHigh() {
     SKD_FN(1407964d0);
     MovementControllerNPC* self /* src: GUESS (medium) */ = this;
-    if (!*(char*)(unsigned short*)&self->unk0A0 || ((char*)&self->unk0A0)[1]) {
+    if (!*(char*)&self->unk0A0 || ((char*)&self->unk0A0)[1]) {
         Struct_1407964d0_owner* owner = (Struct_1407964d0_owner*)self->actor;  // src: GUESS (low)
         long long behavior;  // src: GUESS (low)
         if (owner->race != 0 && Actor_DoesFly((char*)owner)) {
@@ -1633,7 +1608,7 @@ void MovementControllerNPC::OnMoveToNotHigh() {
         }
         if (MovementControllerAI_LoadSet((MovementControllerNPC*)((char*)self - 0x128), (int*)behavior))
             *(unsigned short*)&self->unk0A0 = 1;
-        ((IMovementSelectIdle*)(uint32_t*)&((MovementControllerNPC*)&((Struct_1407964d0_this*)this)[-1].unk00[0])->__vftable_IMovementSelectIdle_)->FlushIdle();
+        ((IMovementSelectIdle*)&((MovementControllerNPC*)&((Struct_1407964d0_this*)this)[-1].unk00[0])->__vftable_IMovementSelectIdle_)->FlushIdle();
     }
 }
 
@@ -1921,7 +1896,7 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
         MovementMessagePlayIdle* oldObj = this->idleMessage;  // src: GUESS (medium) (previously held object)
         if (oldObj) {
             this->idleMessage = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
 
@@ -1934,7 +1909,7 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
                 if (newObj)
                     _InterlockedIncrement(&newObj->refCount);
                 *(AllocObj**)&this->idleMessage = newObj;
-                if (curObj && _InterlockedExchangeAdd((volatile long*)&curObj->_refCount, -1) == 1)
+                if (curObj && _InterlockedExchangeAdd(&curObj->_refCount, -1) == 1)
                     ((PolymorphicObject*)curObj)->DeletingDtor(1);
             }
             AllocObj* activeObj = (AllocObj*)this->idleMessage;  // src: GUESS (medium) (object now held)
@@ -1950,8 +1925,8 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
 
     int curState = this->movementType;  // src: GUESS (medium) (state after dispatch)
     if (curState == 2 || curState == 8 || (unsigned int)(curState - 12) <= 1) {
-        Opaque_1407972f0_arg* arg = (Opaque_1407972f0_arg*)((long long* (*)(char*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)((char*)this);  // src: GUESS (low) (result of slot 5)
-        bool res = IMovementState_CanStrafe((IMovementInterface*)arg);  // src: GUESS (low) (result flag)
+        IMovementState* arg = (IMovementState*)((long long* (*)(char*))(*(MovementControllerNPC_vtbl**)(this))->QCurrentState)((char*)this);  // src: GUESS (low) (result of slot 5)
+        bool res = IMovementState_CanStrafe(arg);  // src: GUESS (low) (result flag)
         if ((int)this->movementType != 14) {
             void* obj = ((void* (*)(char*, char*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)((char*)this, IMovementSetTranslationControllerType_TypeString);  // src: GUESS (medium) (sub-object from slot 3)
             if (obj)
@@ -1965,7 +1940,7 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
 // return true if any element's type id (vfn 1) equals the lazily-registered "MovementMessageNewPath" id.
 bool MovementControllerNPC::HasNewPathMessage() {
     SKD_FN(140797b70);
-    LockAcq g((char*)&this->messageLock);
+    LockAcq g(&this->messageLock);
     unsigned idx = 0;  // src: GUESS (high) (loop index over the message array)
     bool found;  // src: GUESS (high) (result flag returned after the scan)
     for (;;) {
@@ -2000,7 +1975,7 @@ void MovementControllerNPC::SetMovementDirection(Opaque_140797d30_target* target
     MovementHandlerAgentDirectControl* heldObj = ownerObj;  // src: GUESS (low)
     if (heldObj) {
         // refcount at +8; last reference releases through vtable slot 0 with flags 1
-        if (_InterlockedExchangeAdd((volatile long*)(int*)&heldObj->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&heldObj->_refCount, -1) == 1)
             ((PolymorphicObject*)heldObj)->DeletingDtor(1);
     }
 }
@@ -2011,7 +1986,7 @@ void MovementControllerNPC::SetMovementSpeed(float f /* src: GUESS (medium) */) 
     SKD_FN(140797dc0);
     // vtbl slot 1 (Unk_01) is unnamed; call it through the raw slot
     ((void (*)(void*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
-    Opaque_140797dc0_out* out = 0;  // src: GUESS (medium)
+    MovementHandlerAgentDirectControl* out = 0;  // src: GUESS (medium)
     RefGuard guard;  // src: GUESS (high)
     guard.p = 0;
     void* directControlName = ((void* (*)())MovementHandlerAgentDirectControl_GetAgentType_a2b00)();  // src: GUESS (medium)
@@ -2056,13 +2031,13 @@ void MovementControllerNPC::RampToMovementDirection(Opaque_140797ee0_payload* pa
 void MovementControllerNPC::RampToMovementSpeed(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */) {
     SKD_FN(140797f80);
     ((void (*)(void*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
-    Struct_140797f80_helper* helper = 0;  // src: GUESS (low) out-ref from lookup
+    MovementHandlerAgentDirectControl* helper = 0;  // src: GUESS (low) out-ref from lookup
     void* directControlName = ((void* (*)())MovementHandlerAgentDirectControl_GetAgentType_a2b00)();  // src: GUESS (medium) GetDirectControlName result
     // lookup is keyed on the interface subobject at +0x138
     if (MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)directControlName, (unsigned long long*)&helper))
         MovementHandlerAgentDirectControl_RampToMovementSpeed(helper, x, y);
     if (helper) {
-        if (_InterlockedExchangeAdd((volatile long*)&helper->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&helper->_refCount, -1) == 1)
             ((PolymorphicObject*)helper)->DeletingDtor(1);
     }
 }
@@ -2130,7 +2105,7 @@ __int64 MovementControllerNPC::SetTargetSpeed(float f) {
     SKD_FN(140798210);
     IMovementPlannerDirectControl* self = (IMovementPlannerDirectControl*)this;
     __int64 result;
-    Struct_140798210_refHandle* refHandle;  // src: GUESS (medium) out-ref filled by sub_1412155c0, refcounted
+    MovementPlannerAgentDirectControl* refHandle;  // src: GUESS (medium) out-ref filled by sub_1412155c0, refcounted
     ((void (*)(void*))(*(IMovementPlannerDirectControl_vtbl**)(self))->SetPlannerDirectControl)(self);
     refHandle = 0;
     void* target = MovementPlannerAgentDirectControl_GetAgentType_a78d0();  // src: GUESS (low) lookup result passed to sub_1412155c0
@@ -2139,7 +2114,7 @@ __int64 MovementControllerNPC::SetTargetSpeed(float f) {
         MovementPlannerAgentDirectControl_SetTargetSpeed(refHandle, f);
     if (refHandle) {
         // release the reference taken by sub_1412155c0; delete when count hits zero
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refHandle->refCount, -1) + 1 - 1;
+        result = (unsigned int)_InterlockedExchangeAdd(&refHandle->_refCount, -1) + 1 - 1;
         if ((int)result == 1)
             ((PolymorphicObject*)refHandle)->DeletingDtor(1);
     }
@@ -2238,7 +2213,7 @@ int MovementControllerNPC::PostMessageA(unsigned long long* aspMessage /* name s
         arr[idx] = *aspMessage;
         Opaque_140798e20_v* v = (Opaque_140798e20_v*)*aspMessage;
         if (v)
-            _InterlockedIncrement((volatile long*)&((MovementMessage*)v)->_refCount);
+            _InterlockedIncrement(&((MovementMessage*)v)->_refCount);
     }
     return r;
 }
@@ -2262,9 +2237,9 @@ unsigned MovementControllerNPC::SendMessageA(MovementMessageFreezeDirection* cal
             if (lockRec[1] == 1) {
                 lockRec[0] = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)(lockRec + 1), 0, 1);
+                return _InterlockedCompareExchange((lockRec + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lockRec + 1));
+                _InterlockedDecrement((lockRec + 1));
             }
         }
     }

@@ -1,6 +1,7 @@
 // name: CreateNodeCollisionObject  // src: GUESS (confidence: medium) (allocates a bhkNiCollisionObject, calls SetBody on the node's attach target, then clears flag bits)
 // sub_1403fac90: allocates and attaches a bhkCollisionObject to a node if sub_1403fb930 is non-null
 #include "types/MemoryManager.h"
+#include "types/Container.h"
 #include "types/bhkSimpleShapePhantom.h"
 #include "types/bhkNiCollisionObject.h"
 #include <stdint.h>
@@ -9,9 +10,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct NiNode;
-
-// Opaque_1403fac90_node: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403fac90_node;
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141828388[];
@@ -50,7 +48,7 @@ struct CollisionObj {
 };
 }
 
-extern "C" void sub_1403fac90(Opaque_1403fac90_node* node /* src: GUESS (medium) */, s64 ctorArg /* src: GUESS (low) */) {
+extern "C" void sub_1403fac90(Container* node /* src: GUESS (medium) */, s64 ctorArg /* src: GUESS (low) */) {
     TagScope scope(0x33);
     if (sub_1403fb930(node)) {
         CollisionObj* obj = new CollisionObj(ctorArg);  // src: GUESS (medium)

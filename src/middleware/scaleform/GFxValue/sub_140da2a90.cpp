@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reads a 2D matrix (members a, b, c, d, tx, ty) from a GFx object into a2 as floats; missing members default
 // to the identity values (a = d = 1, others 0).
+#include "types/GASMatrixObject.h"
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_getMember_v6: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -19,23 +21,6 @@ struct Struct_getMember_str {
 };
 }
 
-namespace {
-// Struct_140da2a90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da2a90_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da2a90_a1) == 0x28, "Struct_140da2a90_a1 layout");
-}
-
-namespace {
-// Struct_140da2a90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da2a90_a3 {
-    unsigned char _pad_0[0xF0];
-    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da2a90_a3) == 0xF8, "Struct_140da2a90_a3 layout");
-}
 extern "C" void GFxMatrix2D_SetIdentity(void* m);  // 140d03aa0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* str);  // 140d0a7e0
@@ -56,11 +41,11 @@ __forceinline bool getMember(char* obj, char* v6, char* val, const char* name, u
 }
 }
 
-extern "C" float* sub_140da2a90(Struct_140da2a90_a1* self /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, Struct_140da2a90_a3* env /* src: GUESS (medium) */) {
+extern "C" float* sub_140da2a90(GASMatrixObject* self /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, GASEnvironment* env /* src: GUESS (medium) */) {
     GFxMatrix2D_SetIdentity(out);
     char buffer[32];
     buffer[0] = 0;
-    char* unkF0 = (char*)&env->stringContext;
+    char* unkF0 = (char*)&env->StringContext_pContext;
     char* unk20 = (char*)&self->objectInterface;
     float one = 1.0f;
     float zero = 0.0f;

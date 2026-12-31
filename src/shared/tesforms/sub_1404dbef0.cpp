@@ -5,6 +5,7 @@
 // if flagged, else a 3x3 grid of cells), filtered by flag bit 0x20, then the owners looked up by id and added when
 // their bounds overlap. Returns true when something was found.
 #include "types/BSNavmesh.h"
+#include "types/BSNavmeshInfo.h"
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"
 #include "types/TESObjectCELL.h"
@@ -95,9 +96,6 @@ struct Struct_1404dbef0_val {
 };
 static_assert(sizeof(Struct_1404dbef0_val) == 0x14, "Struct_1404dbef0_val layout");
 }
-
-// Opaque_1404dbef0_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404dbef0_r;
 
 // Opaque_1404dbef0_tmp1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dbef0_tmp1;
@@ -229,7 +227,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
         found = BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)pos) && BSPathingLocation_GetNavMesh((char*)pos, (void**)&navMesh) && BSNavmesh_QNavmeshInfo((char*)navMesh) &&
                 BSScrapArray_Insert_df180((char*)scrap, (void**)&navMesh) != 0xFFFFFFFFu;
         if (navMesh && _InterlockedDecrement((volatile long*)&navMesh->_refCount) == 0)
-            ((PolymorphicObject*)((char*)navMesh))->DeletingDtor(1);
+            ((PolymorphicObject*)(navMesh))->DeletingDtor(1);
     } else {
         ScrapArr arr;
         arr.heap = 0;
@@ -281,7 +279,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                         break;
                                     }
                                     n = (Struct_1404dbef0_n*)n->next;
-                                    end = (char*)n == (char*)cells->cellMap.sentinel;
+                                    end = n == cells->cellMap.sentinel;
                                 }
                             }
                         }
@@ -335,7 +333,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                             if (cp) {
                                 _InterlockedIncrement((volatile long*)&cp->refCount);
                                 if (_InterlockedExchangeAdd((volatile long*)&cp->refCount, -1) == 1)
-                                    ((PolymorphicObject*)((char*)cp))->DeletingDtor(1);
+                                    ((PolymorphicObject*)(cp))->DeletingDtor(1);
                             }
                         }
                         relRef30((char*)slotObject);
@@ -367,7 +365,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
             unsigned id = 0;
             if (d->adjacentMeshes && k < d->adjacentMeshCount)
                 id = ((unsigned int*)d->adjacentMeshes)[k];
-            Opaque_1404dbef0_r* r = (Opaque_1404dbef0_r*)((char*(__fastcall*)(char*, unsigned))(*(const NavMeshFinder_vtbl**)mgr)->FindById)(mgr, id);  // class: GUESS (confidence: low) (placeholder: class not known)
+            BSNavmeshInfo* r = (BSNavmeshInfo*)((char*(__fastcall*)(char*, unsigned))(*(const NavMeshFinder_vtbl**)mgr)->FindById)(mgr, id);  // class: GUESS (confidence: low) (placeholder: class not known)
             if (!r)
                 continue;
             char* navMeshObject = 0;
@@ -393,7 +391,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     if (p) {
                         bool ok;
                         if (*(char*)&world->cellFlags & 1) {
-                            ok = ((char*)p) == (char*)world;
+                            ok = p == world;
                         } else {
                             char* wl = 0;
                             if (!(*(char*)&p->cellFlags & 1))

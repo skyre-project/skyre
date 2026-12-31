@@ -1,6 +1,7 @@
 // name: GASIme::OnSetSupportedIMEs_FnCall  // src: GUESS (confidence: low) (takes the first argument's text and calls the broadcast function; BroadcastSetSupportedIMEs queues it)
 // sub_140dd5960: if a1->+0x30 is set, resolve a sub-object, fill an out-ref, then drop one ref and release at zero.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -20,12 +21,12 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd5960(GASFnCall* self /* src: GUESS (medium) */) {
-    long long unk30 = (long long)(Struct_140d192f0*)self->Env;
+    long long unk30 = (long long)self->Env;
     if (unk30) {
         void* argValue = GASFnCall_Arg(self, 0);
         long long supportedIMEs;
         GASValue_ToStringImpl((char*)argValue, &supportedIMEs, unk30, -1, 0);
-        GASIme_BroadcastOnSetSupportedIMEs((Struct_140d192f0*)self->Env, &supportedIMEs);
+        GASIme_BroadcastOnSetSupportedIMEs(self->Env, &supportedIMEs);
         Struct_140dd5960_v4* stringNode = (Struct_140dd5960_v4*)supportedIMEs;
         if (--stringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringNode);

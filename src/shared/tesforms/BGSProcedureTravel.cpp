@@ -1,7 +1,7 @@
 // BGSProcedureTravel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTravel.h
 #include "types/BGSAIWorldLocation.h"
-#include "types/Struct_140469c20.h"
+#include "types/BGSProcedureFleeExecState.h"
 #include "types/BGSAIWorldLocationInteriorCell.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
 #include "types/Struct_1404696e0.h"
@@ -179,12 +179,12 @@ long long BGSProcedureTravel::Process(void** arContext /* name src: FO4_PDB */) 
 // body: MUDCRAB (skyrim/ai/BGSProcedureTravel_4880c0.cpp)
 char BGSProcedureTravel::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(1404880c0);
-    Struct_140469c20* refData = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped travelCtx -> Struct_1404696e0: GUESS (confidence: low), read off the code]
+    BGSProcedureFleeExecState* refData = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped travelCtx -> Struct_1404696e0: GUESS (confidence: low), read off the code]
     BGSAIWorldLocation* child = (BGSAIWorldLocation*)refData->location;  // src: GUESS (low)
     char flag;  // src: GUESS (medium)
     // if no child, or its vtbl+0x90 probe reports false, re-resolve and store the flag
     if (!child || (flag = child->IsValid()) == 0) {
-        refData->unk10 = this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&refData->location);
+        refData->travelExecState = this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&refData->location);
         void* ownerUnk10 = ((Struct_1404880c0_arContext*)(*(char**)arContext))->parameterContext;
         unsigned char* found = (unsigned char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2, (Struct_14044bcd0*)ownerUnk10);  // src: GUESS (medium)
         if (found)

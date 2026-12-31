@@ -1,6 +1,7 @@
 // BGSProcedureShout: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureShout.h
 #include "types/AutoRegisterCreator.h"
+#include "types/PackageTarget.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/BSHandleRefObject.h"
 #include "types/IAIWorldLocation.h"
@@ -127,8 +128,6 @@ static_assert(sizeof(Struct_140483b70_base) == 0xB0, "Struct_140483b70_base layo
 struct Opaque_140483b70_creator;
 // Opaque_140483b70_package: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140483b70_package;
-// Opaque_140483b70_shoutRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140483b70_shoutRef;
 namespace {
 // Struct_140483b70_shouts: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140483b70_shouts {
@@ -306,8 +305,6 @@ __forceinline MagicCaster* ShoutCaster(Actor* actor) {
 
 }
 struct BGSProcedureTravelExecState;
-namespace {
-}
 // Opaque_1404847a0_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404847a0_mgr;
 namespace {
@@ -402,7 +399,7 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
                 Struct_140483950_found* found = (Struct_140483950_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (unsigned long long)obj->packageData);  // src: GUESS (low)
                 state = (unsigned long long)found;
                 if (!found || (state = found->flags >> 1, (state & 1) == 0)) {
-                    state = ((IAIWorldLocation*)ctx->helper)->IsInSameSpaceAs((void*)firstQword);  // class: GUESS (confidence: medium) (read, not recorded)
+                    state = ((IAIWorldLocation*)ctx->helper)->IsInSameSpaceAs(firstQword);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (!(char)state) {
                         BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)ctx->travelExecState;  // src: GUESS (low)
                         if (!cached) {
@@ -500,7 +497,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
 
         if (!state->shout && !state->shoutObjectType) {
             // Package parameter 1: the shout itself, or the kind of shout to use.
-            Opaque_140483b70_shoutRef* shoutRef = (Opaque_140483b70_shoutRef*)((PackageParam*)((void* (*)(void* params, unsigned index, void* package))BGSProcedureBase_ParameterArray_GetParam)(params, 1, package))->dataRef;
+            PackageTarget* shoutRef = (PackageTarget*)((PackageParam*)((void* (*)(void* params, unsigned index, void* package))BGSProcedureBase_ParameterArray_GetParam)(params, 1, package))->dataRef;
             switch (PackageTarget_GetTargType((char*)shoutRef)) {
             case 1: {
                 TESShout* shout = (TESShout*)PackageTarget_GetTargObject((char*)shoutRef);

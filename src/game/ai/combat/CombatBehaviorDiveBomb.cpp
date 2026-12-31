@@ -1,6 +1,7 @@
 // CombatBehaviorDiveBomb: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorDiveBomb.h
 #include "types/CombatBehaviorDiveBomb.h"
+#include "types/BSRandom.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include "types/Struct_140877130.h"
@@ -32,8 +33,6 @@ struct Struct_1408a9550_newCtrl {
 };
 static_assert(sizeof(Struct_1408a9550_newCtrl) == 0xC, "Struct_1408a9550_newCtrl layout");
 }
-// Opaque_1408a9550_rngState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408a9550_rngState;
 namespace {
 // Struct_1408a9550_subCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a9550_subCtx {
@@ -221,7 +220,7 @@ void CombatBehaviorDiveBomb::Enter() {
     float speedBase = subCtx->speedBase;  // src: GUESS (low)
     float speedScaled = fCombatDiveBombOffsetPercent * speedBase;  // src: GUESS (low)
 
-    Opaque_1408a9550_rngState* rngState = (Opaque_1408a9550_rngState*)GetSharedRandomGenerator();  // src: GUESS (medium)
+    BSRandom* rngState = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium)
     unsigned randVal = BSRandom_UnsignedInt((unsigned*)rngState, 0xFFFFFFFFu);  // src: GUESS (medium)
 
     // random offset along the spread basis
@@ -242,7 +241,7 @@ void CombatBehaviorDiveBomb::Enter() {
             _InterlockedIncrement((volatile long*)&*(int*)&newCtrl->_refCount);
         }
         ctrlSlot->path = newCtrl;
-        if (oldCtrl && _InterlockedExchangeAdd((volatile long*)&oldCtrl->_refCount, -1) == 1) {
+        if (oldCtrl && _InterlockedExchangeAdd(&oldCtrl->_refCount, -1) == 1) {
             oldCtrl->DeleteThis();
         }
     }

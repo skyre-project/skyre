@@ -84,8 +84,6 @@ struct Held {
     volatile int* extra;
 };
 }
-// Opaque_1408dcd70_context: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408dcd70_context;
 // Opaque_1408dcd70_flagArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408dcd70_flagArg;
 extern "C" bool CombatPathManager_GetPath_dcdd0(void* a, void* b, void* out, void* c);  // 1408dcdd0
@@ -188,7 +186,7 @@ struct PairGuard {
             BSPathingSolution_dtor((MovementControllerAI*)bigObj);
             operator_delete_sized((void*)bigObj, 0xb0);
         }
-        if (hiObj && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)hiObj)->_refCount, -1) == 1) {
+        if (hiObj && _InterlockedExchangeAdd(&((NiRefObject*)hiObj)->_refCount, -1) == 1) {
             ((PolymorphicObject*)hiObj)->DeletingDtor(1);
         }
         if (loObj && _InterlockedExchangeAdd(loObj, -1) == 1) {
@@ -362,7 +360,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
 // sub_1408dcd70  name: CombatPathManager::GetPath  // src: FO4_PDB (order: between 1408dc9a0 and 1408dcdd0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 72, here 85)
 unsigned char CombatPathManager::GetPath(CombatPath* refHandle /* src: GUESS (low) */, void* flagArg__p) {
     SKD_FN(1408dcd70);
-    Opaque_1408dcd70_context* context /* src: GUESS (low) */ = (Opaque_1408dcd70_context*)this;
+    CombatPathManager* context /* src: GUESS (low) */ = this;
     Opaque_1408dcd70_flagArg* flagArg /* src: GUESS (low) */ = (Opaque_1408dcd70_flagArg*)flagArg__p;
     RefSlot r;
     r.p = 0;
@@ -380,7 +378,7 @@ bool CombatPathManager::GetPath_1408dcdd0(CombatPath* key /* src: GUESS (low) */
     bool res = false;  // src: GUESS (medium)
     SmartTuple tup;  // src: GUESS (medium)
     {
-        LockGuard lg((unsigned*)&self->lock);  // src: GUESS (medium)
+        LockGuard lg(&self->lock);  // src: GUESS (medium)
         unsigned char ok = BSTHashMapBase_GetAt_dda00(&self->pathMap.pad08, &key, &tup);  // src: GUESS (medium)
         lg.~LockGuard();  // early unlock; the guard must not unlock again at scope end
         lg.lock = nullptr;

@@ -7,7 +7,7 @@
 #include "types/MemoryManager.h"
 #include "types/Struct_1402549f0.h"
 #include <stddef.h>
-#include "types/Struct_1402546b0.h"
+#include "types/TESRegionGrassObjectList.h"
 #include "types/Struct_1402545b0.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_14180a0b8[];
@@ -399,7 +399,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
 // sub_1402546b0 is BSSimpleList::PushBackUnique (per known names).
 void TESRegionGrassObjectList::MergeLists(float percentA /* src: GUESS (low) */, void* listHead__p, float percentB /* src: GUESS (low) */) {
     SKD_FN(140254de0);
-    Struct_1402546b0* ctx /* src: GUESS (low) */ = (Struct_1402546b0*)this;
+    TESRegionGrassObjectList* ctx /* src: GUESS (low) */ = this;
     Opaque_1402503d0_srcSub* listHead /* src: GUESS (medium) */ = (Opaque_1402503d0_srcSub*)listHead__p;
     if (percentA > 1.0f)
         percentA = percentA * 0.01f;  // values above 1 are whole percents

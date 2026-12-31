@@ -1,6 +1,7 @@
 // NiPSysEmitterCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterCtlr.h
 #include "engine_views.h"
+#include "types/NiBlendInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
 #include "module_tls.h"
 #include "types/NiPSysMeshEmitter.h"
@@ -42,33 +43,6 @@ struct Struct_140f9aaf0_unk20_el {
     char* interpolator;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
-}
-
-namespace {
-// Struct_140f9aaf0_s: the part of an object this function uses; src: SHAPE (a view, passed to methods of NiBlendInterpolator, field names from there)
-struct Struct_140f9aaf0_s {
-    unsigned char _pad_0[0x1A];
-    unsigned char interpCount;                // 1A
-    unsigned char singleIdx;                // 1B
-    unsigned char _pad_1C[0x4];
-    char* interpArray;  // 20
-    unsigned char _pad_28[0xC];
-    float singleTime;  // 34
-};
-static_assert(sizeof(Struct_140f9aaf0_s) == 0x38, "Struct_140f9aaf0_s layout");
-}
-
-namespace {
-// Struct_140f9aaf0_bl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f9aaf0_bl {
-    unsigned char _pad_0[0x1A];
-    unsigned char interpCount;                // 1A  src: GUESS (medium)
-    unsigned char singleIndex;                // 1B  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    char* interpArray;                        // 20  src: GUESS (medium)
-    char* singleInterpolator;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9aaf0_bl) == 0x30, "Struct_140f9aaf0_bl layout");
 }
 
 namespace {
@@ -370,11 +344,11 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateClone(void* cloning /* src: GUESS (m
     if (interp) {
         NiObject* copy /* src: GUESS (medium) */ = interp->CreateClone(cloning);
         NiInterpolator* prev /* src: GUESS (medium) */ = clone->emitterActiveInterpolator;
-        if ((volatile long*)prev != (volatile long*)copy) {
+        if (prev != copy) {
             if (copy)
-                _InterlockedIncrement((volatile long*)&copy->_refCount);
+                _InterlockedIncrement(&copy->_refCount);
             *(void**)&clone->emitterActiveInterpolator = copy;
-            if (prev && _InterlockedExchangeAdd((volatile long*)&prev->_refCount, -1) == 1)
+            if (prev && _InterlockedExchangeAdd(&prev->_refCount, -1) == 1)
                 ((NiRefObject*)prev)->DeleteThis();
         }
     }
@@ -503,7 +477,7 @@ void NiPSysEmitterCtlr::Update(float* time) {
     float srcT = NEG;  // src: GUESS (low)
     {
         bool blend = isKindOf((char*)this->emitterActiveInterpolator, NiBlendBoolInterpolator_ms_RTTI);  // src: GUESS (medium)
-        Struct_140f9aaf0_s* s = (Struct_140f9aaf0_s*)this->emitterActiveInterpolator;  // src: GUESS (medium)
+        NiBlendInterpolator* s = (NiBlendInterpolator*)this->emitterActiveInterpolator;  // src: GUESS (medium)
         if (blend) {
             NiBlendInterpolator_ComputeNormalizedWeights((char*)s);
             unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)s);  // src: GUESS (low)
@@ -519,12 +493,12 @@ void NiPSysEmitterCtlr::Update(float* time) {
     if (!a) {
         char* s = (char*)this->emitterActiveInterpolator;
         if (s) {
-            Struct_140f9aaf0_bl* bl = (Struct_140f9aaf0_bl*)(isKindOf(s, NiBlendBoolInterpolator_ms_RTTI) ? s : 0);  // src: GUESS (medium)
+            NiBlendInterpolator* bl = (NiBlendInterpolator*)(isKindOf(s, NiBlendBoolInterpolator_ms_RTTI) ? s : 0);  // src: GUESS (medium)
             if (bl) {
                 unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)bl);
                 if (k != NOKEY) {
-                    if (bl->interpCount == 1 && k == bl->singleIndex)
-                        a = bl->singleInterpolator;
+                    if (bl->interpCount == 1 && k == bl->singleIdx)
+                        a = (char*)bl->singleInterpolator;
                     else
                         a = ((Struct_140f9aaf0_unk20_el*)bl->interpArray)[(unsigned long long)k].interpolator;
                 }
@@ -537,7 +511,7 @@ void NiPSysEmitterCtlr::Update(float* time) {
     float dstT = NEG;  // src: GUESS (low)
     if (this->interpolator) {
         bool blend = isKindOf((char*)this->interpolator, NiBlendFloatInterpolator_ms_RTTI);  // src: GUESS (medium)
-        Struct_140f9aaf0_s* s = (Struct_140f9aaf0_s*)this->interpolator;
+        NiBlendInterpolator* s = (NiBlendInterpolator*)this->interpolator;
         if (blend) {
             NiBlendInterpolator_ComputeNormalizedWeights((char*)s);
             unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)s);
@@ -557,12 +531,12 @@ void NiPSysEmitterCtlr::Update(float* time) {
     if (!b) {
         char* s = (char*)this->interpolator;
         if (s) {
-            Struct_140f9aaf0_bl* bl = (Struct_140f9aaf0_bl*)(isKindOf(s, NiBlendFloatInterpolator_ms_RTTI) ? s : 0);  // src: GUESS (medium)
+            NiBlendInterpolator* bl = (NiBlendInterpolator*)(isKindOf(s, NiBlendFloatInterpolator_ms_RTTI) ? s : 0);  // src: GUESS (medium)
             if (bl) {
                 unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)bl);
                 if (k != NOKEY) {
-                    if (bl->interpCount == 1 && k == bl->singleIndex)
-                        b = bl->singleInterpolator;
+                    if (bl->interpCount == 1 && k == bl->singleIdx)
+                        b = (char*)bl->singleInterpolator;
                     else
                         b = ((Struct_140f9aaf0_unk20_el*)bl->interpArray)[(unsigned long long)k].interpolator;
                 }
@@ -578,7 +552,7 @@ void NiPSysEmitterCtlr::Update(float* time) {
     if (haveSrc || haveDst) tgt = dstT;
     if ((*(unsigned char*)&this->flags & 0x20) && (char*)this->lastBirthRateInterpolator != b) {
         this->lastScaledTime = tgt;
-        ((NiInterpolator*)a)->Update6(tgt, this->target, (void*)&this->lastActive);
+        ((NiInterpolator*)a)->Update6(tgt, this->target, &this->lastActive);
         *(char**)&this->lastBirthRateInterpolator = b;
         return;
     }
@@ -606,7 +580,7 @@ haveKeys:
         // continuous birth rate: spawn over [prev, tgt]
         char active;  // src: GUESS (medium)
         float carryOver = 0.0f;  // src: GUESS (low)
-        ((NiInterpolator*)a)->Update6(0.0f, this->target, (void*)&active);
+        ((NiInterpolator*)a)->Update6(0.0f, this->target, &active);
         if (!active) return;
         float prev = this->lastScaledTime;  // src: GUESS (medium)
         float life = ((Struct_140f9aaf0_target*)this->target)->lastUpdateTime;  // src: GUESS (medium)
@@ -618,7 +592,7 @@ haveKeys:
                 prev = 0.0f;
                 dt = tgt;
             }
-            if (!((NiInterpolator*)b)->Update5(0.0f, this->target, (void*)&rate)) return;
+            if (!((NiInterpolator*)b)->Update5(0.0f, this->target, &rate)) return;
             this->EmitParticles(dt + life, tgt, prev, carryOver, tgt, rate);
         } else {
             NiFloatData* bd = (NiFloatData*)((Struct_140f9aaf0_a*)b)->keyData;  // src: GUESS (medium)
@@ -638,12 +612,12 @@ haveKeys:
             float lastK = *(float*)((char*)bk + (bn - 1) * (unsigned)bs);  // src: GUESS (medium)
             if (prev > tgt) {
                 carryOver = lastK - prev;
-                ((NiInterpolator*)b)->Update5(carryOver * half + prev, this->target, (void*)&rate);
+                ((NiInterpolator*)b)->Update5(carryOver * half + prev, this->target, &rate);
                 this->EmitParticles(carryOver + life, lastK, prev, first, lastK, rate);
             }
             float firstKeyTime = bk->unk00;  // src: GUESS (medium)
             float d = tgt - firstKeyTime;  // src: GUESS (medium)
-            ((NiInterpolator*)b)->Update5(d * half + firstKeyTime, this->target, (void*)&rate);
+            ((NiInterpolator*)b)->Update5(d * half + firstKeyTime, this->target, &rate);
             this->EmitParticles(d + life + carryOver, tgt, firstKeyTime, first, tgt, rate);
         }
         return;
@@ -714,7 +688,7 @@ haveKeys:
                 x = tgt;
             }
         }
-        ((NiInterpolator*)b)->Update5(x, this->target, (void*)&rate);
+        ((NiInterpolator*)b)->Update5(x, this->target, &rate);
         float dt = ((Struct_140f9aaf0_target*)this->target)->lastUpdateTime;  // src: GUESS (medium)
         if (wrapped) dt = dt + (this->hiKeyTime - this->loKeyTime);
         dt = dt + tgt;
@@ -861,19 +835,19 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Construct_140f9ba70() {
 char NiPSysEmitterCtlr::InterpolatorIsCorrectType(void* list_owner /* src: GUESS (medium) */, short list_pair /* src: GUESS (medium) */) {
     SKD_FN(140f9bad0);
     void* node;  // src: GUESS (medium)
-    (void)((void*)this);
+    (void)(this);
     // list_pair 0 selects the first list pair, 1 the second (needs a non-null owner)
     // list_owner vtable slot 0x10 returns a list head; each node links to the next via [1]
     if (list_pair == 0) {
         if (!list_owner) return 0;
         node = ((NiInterpolator*)list_owner)->GetRTTI();
         while (node) {
-            if (node == (void*)NiFloatInterpolator_ms_RTTI) return 1;
+            if (node == NiFloatInterpolator_ms_RTTI) return 1;
             node = ((void**)node)[1];
         }
         node = ((NiInterpolator*)list_owner)->GetRTTI();
         while (node) {
-            if (node == (void*)NiBlendFloatInterpolator_ms_RTTI) return 1;
+            if (node == NiBlendFloatInterpolator_ms_RTTI) return 1;
             node = ((void**)node)[1];
         }
         return 0;
@@ -881,12 +855,12 @@ char NiPSysEmitterCtlr::InterpolatorIsCorrectType(void* list_owner /* src: GUESS
     if (list_pair == 1 && list_owner) {
         node = ((NiInterpolator*)list_owner)->GetRTTI();
         while (node) {
-            if (node == (void*)NiBoolInterpolator_ms_RTTI) return 1;
+            if (node == NiBoolInterpolator_ms_RTTI) return 1;
             node = ((void**)node)[1];
         }
         node = ((NiInterpolator*)list_owner)->GetRTTI();
         while (node) {
-            if (node == (void*)NiBlendBoolInterpolator_ms_RTTI) return 1;
+            if (node == NiBlendBoolInterpolator_ms_RTTI) return 1;
             node = ((void**)node)[1];
         }
     }
@@ -908,7 +882,7 @@ char NiPSysEmitterCtlr::InterpTargetIsCorrectType(char* particleSystem /* src: G
         entryNode = listEntry->entryNode;
         listEntry = (Struct_140f9bbb0_entryNode*)listEntry->next;
         if (entryNode) {
-            if ((char*)entryNode->entryNode == (char*)(*(void**)&this->modifierName))
+            if (entryNode->entryNode == (*(void**)&this->modifierName))
                 break;
         }
         if (!listEntry)
@@ -941,7 +915,7 @@ char NiPSysEmitterCtlr::TargetIsRequiredType() {
         handler = listNode->handler;
         listNode = listNode->next;
         if (handler) {
-            if (handler->name == (char*)(*(void**)&this->modifierName))
+            if (handler->name == (*(void**)&this->modifierName))
                 break;
         }
         if (!listNode)
@@ -966,7 +940,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::DeletingDtor(unsigned int freeMemory /* sr
     crt_NiFree((char*)this->emitTimes);
     NiInterpolator* interp = this->emitterActiveInterpolator;  // src: GUESS (medium)
     // Drop the interpolator's reference; destroy it when this was the last one.
-    if (interp && _InterlockedExchangeAdd((volatile long*)&interp->_refCount, -1) == 1)
+    if (interp && _InterlockedExchangeAdd(&interp->_refCount, -1) == 1)
         interp->DeleteThis();
     ((NiPSysModifierCtlr*)this)->Destruct();
     if ((freeMemory & 1) != 0)

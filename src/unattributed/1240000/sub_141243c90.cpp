@@ -1,6 +1,7 @@
 // name: BSTArray<BSFastNavmeshEdgeLocation,BSScrapArrayAllocator>::Add  // src: FO4_PDB (BSTArray<BSFastNavmeshEdgeLocation,BSScrapArrayAllocator>::Add, confidence: medium; stands at the same place in 1 paired function; 5 neighbours of the same source file paired; size 0.95; callees same 1, other 0)
 // sub_141243c90: allocate/find a slot in the scrap array at this+0x18 via sub_140ce0a20 and copy a 0x28-byte record from a2 into it; returns the slot index (or -1).
 #include "types/_nested.h"
+#include "types/PathSmootherAddNodeForWaterPath.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -16,9 +17,6 @@ struct Struct_141243c90_entries {
     unsigned int unk20;                 // 20
 };
 }
-
-// Opaque_141243c90_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141243c90_obj;
 
 namespace {
 // Struct_141243c90_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +44,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_141243c90(Opaque_141243c90_obj* obj /* src: GUESS (medium) */, Struct_141243c90_record* record /* src: GUESS (medium) */) {
+extern "C" unsigned sub_141243c90(PathSmootherAddNodeForWaterPath* obj /* src: GUESS (medium) */, Struct_141243c90_record* record /* src: GUESS (medium) */) {
     clib::BSScrapArray<void>* self = (clib::BSScrapArray<void>*)obj;  // src: GUESS (medium) scrap array object the function works on
     Struct_141243c90_record* src = record;  // src: GUESS (medium) record being copied
     unsigned slot;  // src: GUESS (medium) slot index returned by the allocator

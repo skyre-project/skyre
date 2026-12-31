@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "types/CombatInventory.h"
-#include "types/Struct_14088ce20.h"
+#include "types/CombatBehaviorEquipContext.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/Struct_140399070.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -78,8 +78,6 @@ namespace {
 struct Struct_14088ce20_owner;
 struct Struct_14088ce20_subsys;
 }
-// Opaque_14088ce20_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14088ce20_ctx;
 namespace {
 // Struct_14088ce20_owner_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14088ce20_owner::unk20; class not known)
 struct Struct_14088ce20_owner_unk20 {
@@ -158,12 +156,12 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
     CombatInventory* ctx = (CombatInventory*)node->context;  // src: GUESS (low) passed to the helpers as p
     CombatInventoryItem* found = CombatEquipment_GetItem(&ctx->currentEquipment, 1u << entry->slot);  // src: GUESS (medium) lookup result
     CombatInventoryItem* newRef = found;  // src: GUESS (medium) candidate to store
-    if (((void*)found) == entry->item || !CombatInventory_CanEquip((CombatInventory*)ctx, entry->slot, found)) {
+    if ((found) == entry->item || !CombatInventory_CanEquip(ctx, entry->slot, found)) {
         // Keep the current ref unless it is still valid for this context.
         if (!entry->equipped)
             return 0;
         CombatInventoryItem* current = (CombatInventoryItem*)entry->item;  // src: GUESS (medium) pointer currently held
-        if (!current || CombatInventory_IsItemEquipped((CombatInventory*)ctx, current))
+        if (!current || CombatInventory_IsItemEquipped(ctx, current))
             return 0;
     }
     RefObj* oldRef = (RefObj*)entry->item;  // src: GUESS (medium) previously held ref
@@ -197,12 +195,12 @@ bool CombatBehaviorEquipContext::CanEquipItem() {
 // sub_14088ce20: TLS-indexed context lookup, call sub_140824610(ctx, a1->dword0, a1->qword8), set a1->byte10 = 1, return 1.
 char CombatBehaviorEquipContext::EquipItem() {
     SKD_FN(14088ce20);
-    Struct_14088ce20* request /* src: GUESS (low) */ = (Struct_14088ce20*)this;
+    CombatBehaviorEquipContext* request /* src: GUESS (low) */ = this;
     // per-thread slot table indexed by the TLS index global
     Struct_14088ce20_tlsBlock* tlsBlock /* src: GUESS (medium) */ = (Struct_14088ce20_tlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     Struct_14088ce20_subsys* subsys /* src: GUESS (low) */ = tlsBlock->currentThread;
     Struct_14088ce20_owner* owner /* src: GUESS (low) */ = subsys->controller;
-    Opaque_14088ce20_ctx* ctx /* src: GUESS (low) */ = (Opaque_14088ce20_ctx*)owner->combatController->unk10;
+    CombatInventory* ctx /* src: GUESS (low) */ = (CombatInventory*)owner->combatController->unk10;
     CombatInventory_Equip(ctx, request->slot, (CombatInventoryItem*)request->item);
     request->equipped = 1;
     return 1;
@@ -225,12 +223,12 @@ void CombatBehaviorEquipContext::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     Struct_140399070* obj = self;  // src: GUESS (medium)
     CombatProjectileAimController* newTarget = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldTarget = (NiRefObject*)obj->unk08;  // src: GUESS (medium)
-    if (((char*)oldTarget) != (char*)newTarget) {
+    if ((oldTarget) != newTarget) {
         if (newTarget)
-            _InterlockedIncrement((volatile long*)&newTarget->_refCount);
+            _InterlockedIncrement(&newTarget->_refCount);
         obj->unk08 = (TESTopic*)newTarget;
         // refcount at +8; last reference releases through vtable slot 1
-        if (oldTarget && _InterlockedExchangeAdd((volatile long*)&oldTarget->_refCount, -1) == 1)
+        if (oldTarget && _InterlockedExchangeAdd(&oldTarget->_refCount, -1) == 1)
             oldTarget->DeleteThis();
     }
     stream->LoadDataEndian(obj, 4);

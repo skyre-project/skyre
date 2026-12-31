@@ -2,6 +2,7 @@
 // Layout: types/TESObjectREFR.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "polymorphic_object.h"
+#include "types/BSRandom.h"
 #include "slot_call.h"
 #include "types/bhkWorldObject.h"
 #include "types/NiBinaryStream.h"
@@ -375,7 +376,7 @@ __forceinline bool badVec(char* off) {
 // Form-id of an object: from its owner when it holds references, else the fallback id.
 __forceinline void idOf(TESObjectREFR* obj, unsigned* out) {
     if (obj->_refCount & 0x3ff)
-        CreateRefHandle(out, (TESObjectREFR*)obj);
+        CreateRefHandle(out, obj);
     else
         *out = BSUntypedPointerHandle_16_10_hNull;
 }
@@ -525,7 +526,7 @@ struct SmallArr {
     int pad;
     void* data;
     u32 size;
-    __forceinline void* Data() { return cap < 0 ? (void*)&data : data; }
+    __forceinline void* Data() { return cap < 0 ? &data : data; }
     __forceinline ~SmallArr() {
         if (Data()) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
@@ -752,8 +753,6 @@ struct TESDataHandler;
 namespace {
 struct Struct_1402e5c00_rtti;
 }
-// Opaque_1402e5c00_clock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402e5c00_clock;
 namespace {
 // Struct_1402e5c00_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e5c00_rtti {
@@ -1186,7 +1185,7 @@ void TESObjectREFR::ClearData() {
     TESObjectCELL* savedHolder = (TESObjectCELL*)ExtraDataList_GetPersistentCell((char*)&this->extraList);  // src: GUESS (low)
     bool loading = ((*threadFlags >> 2) & 1) != 0;  // src: GUESS (high) (TLS loading bit)
     char* specialExtra6d = 0;  // src: GUESS (medium) (extra type 0x6d)
-    if ((char*)this->Get3D2()) {
+    if (this->Get3D2()) {
         specialExtra58 = BaseExtraList_GetExtraByType((char*)&this->extraList, 0x58);
         if (specialExtra58)
             ExtraDataList_RemoveExtra((char*)&this->extraList, specialExtra58, false);
@@ -1352,7 +1351,7 @@ void TESObjectREFR::InitItemImpl() {
         if (!Actor_HasEditorLocation(actor))
             ((Actor*)actor)->SetActorStartingPosition();  // class: RECORDED (receiver seen in the original game)
         if (actor != TESObjectREFR_pPlayerRefr) {
-            TESObjectREFR* actorRef = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);
+            TESObjectREFR* actorRef = ((this->formType == FormType::kActorCharacter) ? this : 0);
             bool hit;
             if (!actorRef || this->formID == 7)
                 hit = ((this->formFlags >> 0x17) & 1) != 0;
@@ -1490,12 +1489,12 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
     BGSLoadFormBuffer* changeBuf = changeBuf__p;
     TESForm_FinishLoadGame((char*)this);
 
-    TESObjectREFR* actor = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);
+    TESObjectREFR* actor = ((this->formType == FormType::kActorCharacter) ? this : 0);
     unsigned mask = actor ? 0xa6061840u : 0xa6021c40u;
     if (changeBuf->changeFlags & mask)
         ExtraDataList_FinishLoadGame((char*)&this->extraList, (char*)changeBuf);
 
-    TESObjectREFR* actor2 = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);
+    TESObjectREFR* actor2 = ((this->formType == FormType::kActorCharacter) ? this : 0);
     if (!actor2) {
         if ((changeBuf->changeFlags >> 0x17) & 1) {
             char mgrBit = BGSSaveLoadGame_GetChange(pSaveLoadGame, (char*)this, 0x400000);  // src: GUESS (low)
@@ -1547,7 +1546,7 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
     if (((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->globalFlags >> 1) & 1) == 0) {
         if (this->formFlags & 0x820) {
             TESObjectREFR_TrySet3D(this, 0, false);
-        } else if (!(char*)this->Get3D2()) {
+        } else if (!this->Get3D2()) {
             TESObjectCELL* attachCell = this->parentCell;  // src: GUESS (medium)
             if (attachCell && attachCell->cellState == 7) {
                 char* registry = ModelLoader_pInstance;  // src: GUESS (medium)
@@ -1590,10 +1589,10 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
         this->loadedData->flags &= 0xffef;
     }
 
-    TESObjectREFR* isActor = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);  // src: GUESS (medium)
+    TESObjectREFR* isActor = ((this->formType == FormType::kActorCharacter) ? this : 0);  // src: GUESS (medium)
     if (!isActor && ((loadBuf->oldChangeFlags >> 0x15) & 1)) {
         TESForm_SetEmpty((char*)this, false);
-        if ((char*)this->Get3D2()) {
+        if (this->Get3D2()) {
             if (((loadBuf->changeFlags >> 0x15) & 1) == 0)
                 TESProduceForm_UpdateProduce3D((char*)this, (char*)this->Get3D2());
         }
@@ -1614,7 +1613,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
     }
 
     if ((loadBuf->oldChangeFlags >> 0x1c) & 1) {
-        TESObjectREFR* isActorA = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);  // src: GUESS (medium)
+        TESObjectREFR* isActorA = ((this->formType == FormType::kActorCharacter) ? this : 0);  // src: GUESS (medium)
         if (!isActorA)
             this->ResetAnimation();
     }
@@ -1629,7 +1628,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
             this->TESObjectREFR::ResetInventory(((flags2 >> 5) & 1) == 0);
     }
 
-    TESObjectREFR* isActorB = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);  // src: GUESS (medium)
+    TESObjectREFR* isActorB = ((this->formType == FormType::kActorCharacter) ? this : 0);  // src: GUESS (medium)
     if (!isActorB) {
         if ((loadBuf->oldChangeFlags >> 0x16) & 1) {
             if (ExtraDataList_GetAction((char*)&this->extraList, 8))
@@ -1641,10 +1640,10 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
         BGSOpenCloseForm_SetOpenState((char*)this, (unsigned char)v, true);
     }
 
-    if ((char*)this->Get3D2()) {
+    if (this->Get3D2()) {
         BSFadeNode* extraRef = (BSFadeNode*)((char*)this->Get3D2());  // src: GUESS (low)
         if (TESHavokUtilities_Should3DRagDoll((char*)this, (char*)extraRef)) {
-            TESObjectREFR* isActorC = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);  // src: GUESS (medium)
+            TESObjectREFR* isActorC = ((this->formType == FormType::kActorCharacter) ? this : 0);  // src: GUESS (medium)
             if (!isActorC)
                 this->RestoreRagDollData(0);
         }
@@ -1765,7 +1764,7 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
         do {
             if (!res)
                 break;
-            res = UpdateAnimationBIPObjectVisitor_call(t, (char*)&((Struct_1402fd930_recs_el*)recs)[(unsigned long long)i].bipObject[0]);
+            res = UpdateAnimationBIPObjectVisitor_call(t, &((Struct_1402fd930_recs_el*)recs)[(unsigned long long)i].bipObject[0]);
             ++i;
         } while (i < 0x2a);
     }
@@ -1784,7 +1783,7 @@ void TESObjectREFR::ApplyArtObject(BGSArtObject* target /* src: GUESS (medium) *
     SKD_FN(14036d190);
     void* ctrl;  // src: GUESS (medium)
     if (simple)
-        ctrl = new SimpleCtrl((void*)target, simpleFlag);
+        ctrl = new SimpleCtrl(target, simpleFlag);
     else
         ctrl = new OwnedCtrl((void*)this, (void*)target, (char*)ref, extra);
     ReferenceEffect_InitializeTransientHitEffect(new Task(ctrl), delay, queueFlag);
@@ -1827,7 +1826,7 @@ bool TESObjectREFR::Script_IsRegistered() {
     EnterCriticalSection(g_Script_AddPendingDisabledReference_data);  // guards the global list
     if (this) {
         Struct_140345c50_node* node = (Struct_140345c50_node*)g_Script_data_2;  // src: GUESS (medium)
-        while (node->reference != (void*)this) {
+        while (node->reference != this) {
             node = (Struct_140345c50_node*)node->next;
             if (!node)
                 goto done;
@@ -2168,7 +2167,7 @@ char TESObjectREFR::AddAddonNodes(BSFadeNode* node /* src: GUESS (medium) */) {
                         BSFadeNode* target = subObj->AsFadeNode();  // src: GUESS (medium)
                         if (target)
                             target->userData = 0;
-                        Opaque_1402e5c00_clock* clock = (Opaque_1402e5c00_clock*)GetSharedRandomGenerator();  // src: GUESS (low) clock source
+                        BSRandom* clock = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (low) clock source
                         unsigned int seed = BSRandom_UnsignedInt(clock, -1);  // src: GUESS (low) random seed
                         TESObjectREFR::RandomizeAddons(subObj, (float)(seed % 1000u) * 0.01f);
                         ((NiNode*)self)->AttachChild(subObj, true);
@@ -2327,7 +2326,7 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         if (!((*(unsigned short*)&self->flags >> 10) & 1)) self->hktoNiTransform();
     }
 
-    NiAVObject* root3d = (NiAVObject*)(((*(unsigned short*)&self->flags >> 10) & 1) ? (char*)collObj->sceneObject : 0);
+    NiAVObject* root3d = (((*(unsigned short*)&self->flags >> 10) & 1) ? collObj->sceneObject : 0);
     float startX = NiPoint3_ZERO[0], startY = NiPoint3_ZERO[1], startZ = NiPoint3_ZERO[2];
     float endX = startX, b1 = startY, b2 = startZ;
     bhkRefObject* stored = 0;

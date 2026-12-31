@@ -12,15 +12,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1407cf6d0_targetBone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407cf6d0_targetBone {
-    unsigned char _pad_0[0x10];
-    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407cf6d0_targetBone) == 0x18, "Struct_1407cf6d0_targetBone layout");
-}
-
-namespace {
 // Struct_1407cf6d0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
 struct Struct_1407cf6d0_self {
     unsigned char _pad_0[0x38];
@@ -162,12 +153,12 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
                 bhkWorld* world = (bhkWorld*)(cell ? TESObjectCELL_GetbhkWorld(cell) : nullptr);
 
                 TESObjectREFR* targetActor = (TESObjectREFR*)((target[0x1a] == 0x3e) ? target : nullptr);
-                Struct_1407cf6d0_targetBone* targetBone = nullptr;
+                NiAVObject* targetBone = nullptr;
                 Struct_1407cf6d0_targetBody* targetBody = nullptr;
-                if (!targetActor || (targetBone = (Struct_1407cf6d0_targetBone*)Actor_GetNodeFromBodyPart((char*)targetActor, 4)) == nullptr || (targetBody = (Struct_1407cf6d0_targetBody*)((NiAVObject*)targetBone)->GetBhkCollisionObject()) == nullptr) {
+                if (!targetActor || (targetBone = (NiAVObject*)Actor_GetNodeFromBodyPart((char*)targetActor, 4)) == nullptr || (targetBody = (Struct_1407cf6d0_targetBody*)((NiAVObject*)targetBone)->GetBhkCollisionObject()) == nullptr) {
                     targetBody = (Struct_1407cf6d0_targetBody*)targetRoot;
                     if (targetRoot && (targetBody = (Struct_1407cf6d0_targetBody*)NiNode_FindCollisionObject(targetRoot)) != nullptr) {
-                        targetBone = (Struct_1407cf6d0_targetBone*)targetBody->targetBone;
+                        targetBone = (NiAVObject*)targetBody->targetBone;
                     } else {
                         targetBone = nullptr;
                     }

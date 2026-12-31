@@ -62,7 +62,6 @@ struct Struct_1404acc30_DAT_1421a3df8 {
 static_assert(sizeof(Struct_1404acc30_DAT_1421a3df8) == 0x14, "Struct_1404acc30_DAT_1421a3df8 layout");
 }
 struct ProcessLists;
-struct Opaque_1404acb00_allocated;
 extern "C" char DAT_1418d7090[];
 extern "C" char vtbl_1418d7090[];
 extern "C" __m128 DAT_141b54be0;
@@ -130,7 +129,7 @@ __forceinline void relRef0(BSTask* obj) {
 }
 
 __forceinline void relRef8(void* obj) {
-    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)obj)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((NiRefObject*)obj)->_refCount, -1) == 1)
         ((NiRefObject*)obj)->DeleteThis();
 }
 }
@@ -349,9 +348,9 @@ long long BSTempEffectGeometryDecal::Initialize_1404acb00() {
             this->attachedGeometryParent->_refCount > 1u &&
             this->attachedGeometry->_refCount > 1u) {
             if (bBackgroundInitializeGeometryDecals_Decals[0] && !this->queuedDecal) {
-                Opaque_1404acb00_allocated* allocated = (Opaque_1404acb00_allocated*)(MemoryManager_Allocate_0b9f0(0x20));  // src: GUESS (medium)
+                QueuedTempEffect* allocated = (QueuedTempEffect*)(MemoryManager_Allocate_0b9f0(0x20));  // src: GUESS (medium)
                 if (allocated)
-                    allocated = (Opaque_1404acb00_allocated*)(QueuedTempEffect_ctor(allocated, this, 0));
+                    allocated = (QueuedTempEffect_ctor(allocated, this, 0));
                 NiPointer_assign_NiObject_newObj(&this->queuedDecal, allocated);
                 QueuedTempEffect* queuedEff = this->queuedDecal;  // src: GUESS (medium)
                 queuedEff->QueueMe();
@@ -424,7 +423,7 @@ bool BSTempEffectGeometryDecal::Update(float deltaTime /* src: GUESS (medium) */
 unsigned int BSTempEffectGeometryDecal::Attach_1404acd50() {
     SKD_FN(1404acd50);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    TagScope_1404acd50 ts((unsigned*)&tlsBase->memContext, 0x23);  // src: GUESS (low)
+    TagScope_1404acd50 ts(&tlsBase->memContext, 0x23);  // src: GUESS (low)
     NiNode* attachedParent = this->attachedGeometryParent;  // src: GUESS (medium)
     char* parentNode;  // src: GUESS (medium)
     NiAVObject* handle;  // src: GUESS (low)
@@ -458,7 +457,7 @@ unsigned int BSTempEffectGeometryDecal::Attach_1404acd50() {
         LABEL_14:
             if (attachedParent) {
                 this->attachedGeometryParent = nullptr;
-                if (_InterlockedExchangeAdd((volatile long*)&attachedParent->_refCount, -1) == 1)
+                if (_InterlockedExchangeAdd(&attachedParent->_refCount, -1) == 1)
                     attachedParent->DeleteThis();
             }
             {
@@ -492,7 +491,7 @@ LABEL_11:
     if (geomRef) {
         this->attachedGeometryParent = nullptr;
     LABEL_24:
-        if (_InterlockedExchangeAdd((volatile long*)&geomRef->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&geomRef->_refCount, -1) == 1)
             ((NiRefObject*)geomRef)->DeleteThis();
     }
 LABEL_26:

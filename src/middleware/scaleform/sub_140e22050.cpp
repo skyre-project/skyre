@@ -4,6 +4,7 @@
 // buttons go through here (trapping stub on the play-test 2026-11-21: Tween menu buttons not clickable).
 // From the fk09 draft, checked block by block against the retail asm (stack records at retail's rsp+0x68 / rbp-0x60).
 #include "types/GFxPathData__PathsIterator.h"
+#include "types/GCompoundShape__SPath.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -41,15 +42,6 @@ struct Struct_140e22050_pageBase {
     int usedBytes;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e22050_pageBase) == 0xC, "Struct_140e22050_pageBase layout");
-}
-
-namespace {
-// Struct_140e22050_pathEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e22050_pathEntry {
-    unsigned char _pad_0[0x18];
-    int lineStyle;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e22050_pathEntry) == 0x1C, "Struct_140e22050_pathEntry layout");
 }
 
 namespace {
@@ -348,8 +340,8 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
             uint32_t i = 0;
             if (helper->pathCount > 0) {
                 do {
-                    Struct_140e22050_pathEntry* pathEntry = (Struct_140e22050_pathEntry*)ARRAY_ELEMENT(Struct_140e22050_unk90_el, (*(char**)((uintptr_t)helper->pathPages + ((uintptr_t)(i >> 6) * 8))), (i & 0x3F));
-                    Struct_140e22050_style* style = &((Struct_140e22050_style*)strokeStyles)[(ptrdiff_t)pathEntry->lineStyle];
+                    GCompoundShape__SPath* pathEntry = (GCompoundShape__SPath*)ARRAY_ELEMENT(Struct_140e22050_unk90_el, (*(char**)((uintptr_t)helper->pathPages + ((uintptr_t)(i >> 6) * 8))), (i & 0x3F));
+                    Struct_140e22050_style* style = &((Struct_140e22050_style*)strokeStyles)[(ptrdiff_t)pathEntry->LineStyle];
                     float w = style->lineWidth;
                     float halfW = ((20.0f > w) ? 20.0f : w) * 0.5f;
                     helper->widthLeft = halfW;

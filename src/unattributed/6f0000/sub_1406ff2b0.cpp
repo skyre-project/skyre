@@ -1,8 +1,8 @@
 // name: InitLazyObj40Member  // src: GUESS (confidence: low) (lazily allocates a 0x40-byte object into a null slot at o+0x3c8, via the MemoryManager allocator)
 #include "types/TESForm.h"
+#include "types/Projectile.h"
 #include "types/MemoryManager.h"
 #include "task_msg_ref28_spin_guard.h"
-struct Opaque_1406ff2b0_initA;
 
 namespace {
 struct Struct_1406ff2b0_owner;
@@ -39,10 +39,10 @@ struct Obj40 {
     __declspec(noinline) Obj40(void* a, void* b) { sub_1407f5750(this, a, b); }
 };
 }
-extern "C" void sub_1406ff2b0(Struct_1406ff2b0_self* self /* src: GUESS (low) */, Opaque_1406ff2b0_initA* initA /* src: GUESS (low) */, TESForm* initB /* src: GUESS (low) */) throw(...) {
+extern "C" void sub_1406ff2b0(Struct_1406ff2b0_self* self /* src: GUESS (low) */, Projectile* initA /* src: GUESS (low) */, TESForm* initB /* src: GUESS (low) */) throw(...) {
     Struct_1406ff2b0_owner* owner = self->owner;  // src: GUESS (medium)
     if (owner && owner->unk3C8 == 0) {
-        Obj40* lazy = new Obj40(initA, (void*)initB);  // src: GUESS (medium)
+        Obj40* lazy = new Obj40(initA, initB);  // src: GUESS (medium)
         F_(void*, F_(char*, self, 0x10), 0x3c8) = lazy;
     }
 }

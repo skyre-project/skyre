@@ -4,7 +4,7 @@
 #include "types/GASFnCall.h"
 #include "types/GVClass_141a327d8.h"
 #include <string.h>
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -57,11 +57,11 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
     GASValue_DropRefs(resultBytes);
     *resultBytes = 0;
     GVClass_141a327d8* pointObject = 0;
-    char* movieRoot = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)(Struct_140d192f0*)object->Env);
+    char* movieRoot = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)(GASEnvironment*)object->Env);
     unsigned mouseIndex = 0;
-    if (((*(int*)(uint32_t*)&object->NArgs)) > 0) {
+    if (((*(int*)&object->NArgs)) > 0) {
         char* argumentSlot = GASFnCall_Arg(object, 0);
-        mouseIndex = (unsigned)(int)GASValue_ToNumber((Val*)argumentSlot, (char*)(Struct_140d192f0*)object->Env);
+        mouseIndex = (unsigned)(int)GASValue_ToNumber((Val*)argumentSlot, (char*)(GASEnvironment*)object->Env);
     }
     unsigned n = (*(unsigned (**)(void*))(*(char**)movieRoot + 0x1c8))(movieRoot);
     if (mouseIndex < n) {
@@ -69,14 +69,14 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
         Struct_140dc06b0_p* p = (Struct_140dc06b0_p*)&((Struct_140dc06b0_movieRoot_el*)((Struct_140dc06b0_movieRoot_h*)movieRoot)->mouseStates)[(size_t)idx];
         float unk00 = p->x;
         float unk04 = p->y;
-        char* heapOwner = ((Struct_140dc06b0_unkF0*)((Struct_140d192f0*)object->Env)->stringContext)->heap;
+        char* heapOwner = ((Struct_140dc06b0_unkF0*)((GASEnvironment*)object->Env)->StringContext_pContext)->heap;
         char* pointBlock = (char*)(*(void* (**)(void*, int))(*(char**)heapOwner + 0x50))(heapOwner, 0x68);
         if (pointBlock)
-            pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointBlock, (char*)(Struct_140d192f0*)object->Env);
+            pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointBlock, (char*)(GASEnvironment*)object->Env);
         double pointCoords[2];
         pointCoords[0] = crt_floor((double)unk00 + kDouble_0p5) / kDouble_20;
         double t = crt_floor((double)unk04 + kDouble_0p5);
-        char* unk30 = (char*)(Struct_140d192f0*)object->Env;
+        char* unk30 = (char*)(GASEnvironment*)object->Env;
         pointCoords[1] = t / kDouble_20;
         GASPointObject_SetProperties_af960((char*)pointObject, unk30, pointCoords);
         GASValue_SetAsObject((char*)((*(void**)(uint64_t*)&object->Result)), (char*)pointObject);

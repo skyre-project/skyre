@@ -1,12 +1,12 @@
 // BGSProcedureLock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureLock.h
-#include "types/Struct_140469c20.h"
+#include "types/BGSProcedureFleeExecState.h"
 #include "types/IBSTCreator.h"
 #include "types/Struct_1404696e0.h"
 #include "types/Struct_140476b10.h"
 #include "types/Struct_140476a00.h"
 #include "types/IAIWorldLocation.h"
-#include "types/Struct_140476cf0.h"
+#include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/BGSProcedureLock.h"
 #include <stdint.h>
 #include <windows.h>
@@ -108,14 +108,14 @@ unsigned int BGSProcedureLock::InitExecState(void* arContext /* name src: FO4_PD
     SKD_FN(140476a90);
     Struct_140476a90_state* state = (Struct_140476a90_state*)((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped owner -> Struct_1404696e0: GUESS (confidence: low), read off the code]
     this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->location);  // BGSProcedureBase::ReleaseAndRecreate
-    *(char*)&((Struct_140469c20*)state)->unk10 = 1;
+    *(char*)&((BGSProcedureFleeExecState*)state)->travelExecState = 1;
     char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, ((Struct_140476a90_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (medium)
     if (found) {
         unsigned char bit1 = (unsigned char)((unsigned char)found[8] >> 1) & 1;  // src: GUESS (medium)
-        ((char*)&((Struct_140469c20*)state)->unk10)[2] = bit1;
+        ((char*)&((BGSProcedureFleeExecState*)state)->travelExecState)[2] = bit1;
         return (unsigned int)(unsigned char)((char)bit1);
     }
-    ((char*)&((Struct_140469c20*)state)->unk10)[2] = 1;
+    ((char*)&((BGSProcedureFleeExecState*)state)->travelExecState)[2] = 1;
     return 0;
 }
 
@@ -123,12 +123,12 @@ unsigned int BGSProcedureLock::InitExecState(void* arContext /* name src: FO4_PD
 // sub_140476b10: vtable-dispatched guard; conditionally forwards to sub_140476fd0
 long long BGSProcedureLock::Process(Struct_140476b10* arContext /* name src: FO4_PDB */) {
     SKD_FN(140476b10);
-    Struct_140476cf0* holder = (Struct_140476cf0*)arContext->execState;  // src: GUESS (low)
-    IAIWorldLocation* holderChild = holder->location;  // src: GUESS (low)
+    BGSProcedureLockUnlockExecState* holder = (BGSProcedureLockUnlockExecState*)arContext->execState;  // src: GUESS (low)
+    IAIWorldLocation* holderChild = (IAIWorldLocation*)holder->location;  // src: GUESS (low)
     if (holderChild && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)holderChild)->IsValid)(holderChild))
         return BGSProcedureLockUnlockExecState_Process(holder, arContext);
     long long result = ((long long (*)(void*, void*))(*(const BGSProcedureLock_vtbl**)this)->InitExecState)(this, arContext);  // src: GUESS (medium)
-    IAIWorldLocation* holderChildAgain = holder->location;  // src: GUESS (low)
+    IAIWorldLocation* holderChildAgain = (IAIWorldLocation*)holder->location;  // src: GUESS (low)
     if (holderChildAgain) {
         result = ((long long (*)(void*))(*(IAIWorldLocation_vtbl**)holderChildAgain)->IsValid)(holderChildAgain);
         if ((unsigned char)result)

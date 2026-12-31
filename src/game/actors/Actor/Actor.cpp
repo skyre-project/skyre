@@ -1,6 +1,8 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 #include "types/IMovementControllerRegisterInterface.h"
+#include "types/BSRandom.h"
+#include "types/ModelLoader.h"
 #include "placeholder_slots.h"
 #include "types/ControlMap.h"
 #include "module_tls.h"
@@ -38,7 +40,7 @@
 #include "types/BSHandleRefObject.h"
 #include "types/TESTopic.h"
 #include "types/Struct_1406c29a0.h"
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include "types/Struct_14021fd70.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/Struct_140677a60.h"
@@ -1762,15 +1764,6 @@ struct Opaque_140698880_mgr;
 // Opaque_14069bba0_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14069bba0_resolved;
 
-// Opaque_14069d3c0_extraFaction: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14069d3c0_extraFaction;
-
-// Opaque_14069d680_v8: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14069d680_v8;
-
-
-
-
 // Opaque_1406b1290_actorStateObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406b1290_actorStateObj;
 
@@ -1819,14 +1812,8 @@ struct Opaque_1406d50c0_owner2;
 // Opaque_1406d51c0_effectOwner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406d51c0_effectOwner;
 
-// Opaque_1406d5210_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406d5210_rng;
-
 // Opaque_1406d7560_spellData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406d7560_spellData;
-
-// Opaque_1406d9fa0_playerHookArg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406d9fa0_playerHookArg;
 
 // Opaque_1406e1bd0_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e1bd0_payload;
@@ -2494,9 +2481,7 @@ struct Struct_14017be10;
 struct Struct_140195980;
 struct Struct_1403b96d0;
 struct Struct_1406de5c0;
-struct Struct_1406e8240;
 struct Struct_14077be80;
-struct Struct_1408ae960;
 namespace {
 // Struct_1407550d0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407550d0_result {
@@ -2529,8 +2514,6 @@ extern "C" InventoryChanges* TESObjectREFR_MakeInventoryChanges(TESObjectREFR* s
 extern "C" char* BaseExtraList_GetExtraByType_0x8e(void*);  // 1401648b0
 extern "C" char DAT_1431df320;
 struct Node { void* d; Node* next; };
-// Opaque_140675d00_data: an object the code only passes on, never accesses (the object at DAT_14219e5e8 handed to sub_140195c90); src: SHAPE (opaque placeholder, class not known)
-struct Opaque_140675d00_data;
 // Opaque_1406b5780_record: an object the code only passes on, never accesses (what sub_1404d71a0 builds); src: SHAPE (opaque placeholder, class not known)
 struct Opaque_1406b5780_record;
 // Struct_1406bdda0_handleEntry: a record only this function uses (one 0x10-byte entry of the handle table at DAT_1421a4280: flags/key, object); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
@@ -3013,7 +2996,7 @@ struct ActorRefGuard {
     __forceinline ~ActorRefGuard() {
         if (p) {
             char* refObj = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)refObj)->DeleteThis();
             }
         }
@@ -3241,7 +3224,7 @@ struct RefG {
   ~RefG() {
     if (ref) {
       char* refBlock = ref + 0x20;  // src: GUESS (low) ref control block
-      if ((((unsigned)_InterlockedExchangeAdd((long*)&((NiRefObject*)refBlock)->_refCount, -1) - 1) & 0x3ff) == 0)
+      if ((((unsigned)_InterlockedExchangeAdd(&((NiRefObject*)refBlock)->_refCount, -1) - 1) & 0x3ff) == 0)
         ((NiRefObject*)refBlock)->DeleteThis();
     }
   }
@@ -3369,9 +3352,9 @@ public:
         if (old == object)
             return;
         if (object)
-            _InterlockedIncrement((volatile long*)&object->_refCount);
+            _InterlockedIncrement(&object->_refCount);
         body = object;
-        if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) {
+        if (old && _InterlockedExchangeAdd(&old->_refCount, -1) == 1) {
             BipedAnim_dtor((char*)old);
             ((void (*)(void*, size_t))operator_delete_sized)(old, sizeof(BipedAnim));
         }
@@ -3463,7 +3446,7 @@ struct RefGuard_14067bac0 {
     __forceinline ~RefGuard_14067bac0() {
         if (p) {
             char* ref = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)ref)->DeleteThis();
             }
         }
@@ -3577,7 +3560,7 @@ extern "C" unsigned TESPackage_GetInitialTargetCount(long long data);  // 14049c
 extern "C" long long AIProcess_GetTarget(long long, void *);  // 1406e9700
 extern "C" void AIProcess_SetCurrentActionComplete(long long, int);  // 1406e96b0
 extern "C" void AIProcess_SetPackageDoneOnce(long long, int);  // 1406eaad0
-extern "C" float Calendar_GetHour(const Struct_140645ef0* self);  // 140645fe0
+extern "C" float Calendar_GetHour(const Calendar* self);  // 140645fe0
 extern "C" char sub_1407517d0(long long);
 extern "C" char AIProcessUtils_UnLockDoorsatLocation(char* a1, char* a2);  // 1406e6530
 extern "C" long long DAT_1421a05d0;
@@ -3616,7 +3599,7 @@ extern "C" unsigned* Crime_ctor_b6d60(unsigned* self, unsigned id, void* p3, voi
 extern "C" void Crime_AddtoActorKnowList(char* self, unsigned* v);  // 1407b7210
 extern "C" char Actor_InitiateStealWarning(char* a, char* b);  // 140690780
 extern "C" int Calendar_GetYear(char* a);  // 140645ef0
-extern "C" int Calendar_GetMonth(Struct_140645ef0* self);  // 140645fa0
+extern "C" int Calendar_GetMonth(Calendar* self);  // 140645fa0
 extern "C" char Calendar_GetDay(char* a);  // 140645fc0
 extern "C" char DAT_1420a03a0[];
 extern "C" char DAT_1420a03b8[];
@@ -3760,7 +3743,7 @@ struct RefGuard_14068acb0 {
     __forceinline ~RefGuard_14068acb0() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -3853,7 +3836,7 @@ struct RefPtr_14068ba50 {
     __forceinline ~RefPtr_14068ba50() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -3899,7 +3882,7 @@ extern "C" void sub_1406f51e0(char* a, char* b);
 extern "C" void AIProcess_ClearLipAnim(AIProcess* self, Actor* other);  // 1406f6130
 extern "C" void sub_1406fe690(char* a, char* b);
 extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(AIProcess* self, unsigned* out, int idx);  // 1406ff0a0
-extern "C" TESPackage* AIProcess_GetRunOncePackage(Struct_1406e8240* owner);  // 140721f50
+extern "C" TESPackage* AIProcess_GetRunOncePackage(AIProcess* owner);  // 140721f50
 extern "C" char* DialoguePackage_GetActorStartedConversation(char* a, char* b);  // 1407b9430
 extern "C" char* DialoguePackage_GetTargetOfConversation(char* a, char* b);  // 1407b9450
 namespace {
@@ -3923,7 +3906,7 @@ struct SmartPtr_14068f730 {
     __forceinline ~SmartPtr_14068f730() {
         if (p) {
             char* ref = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)ref)->DeleteThis();
             }
         }
@@ -3989,7 +3972,7 @@ struct HandleRef {
         char* b = p;
         if (b) {
             char* rcObj = b + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -4277,7 +4260,7 @@ struct RefObjGuard {
     __forceinline RefObjGuard() : p(nullptr) {}
     __forceinline ~RefObjGuard() {
         if (p) {
-            if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1) {
                 ((PolymorphicObject*)p)->DeletingDtor(1);
             }
         }
@@ -4290,7 +4273,7 @@ struct TESObjectREFRGuard {
     __forceinline ~TESObjectREFRGuard() {
         if (p) {
             char* rc = p + 0x20;
-            long prev = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1);
+            long prev = _InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1);
             if (((prev - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
@@ -4367,7 +4350,7 @@ extern "C" char* Actor_GetBodyPartData(Actor* obj);  // 140671af0
 namespace {
 __forceinline char* get_biped_mgr(char* a1) {
     char* playerBodyPartData = ((char*)BGSBodyPartData_pPlayerBodyPartData);  // src: GUESS (confidence: medium)
-    if (playerBodyPartData && a1 == ((char*)TESObjectREFR_pPlayerRefr) && playerBodyPartData) {
+    if (playerBodyPartData && a1 == TESObjectREFR_pPlayerRefr && playerBodyPartData) {
         return playerBodyPartData;
     }
     char* v4 = *(char**)(a1 + 0x1F8);
@@ -4401,7 +4384,7 @@ extern "C" long long BSScrapArray_dtor_ba450(char* self);  // 1406ba450
 extern "C" void* BSScrapArray_dtor_ba3b0(void* self);  // 1406ba3b0
 namespace {
 inline void releaseCounted(char* o) {
-  if (o && ((_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)o)->_refCount, -1) - 1) & 0x3FF) == 0)
+  if (o && ((_InterlockedExchangeAdd(&((TESObjectREFR*)o)->_refCount, -1) - 1) & 0x3FF) == 0)
     ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)o)))->DeleteThis();
 }
 }
@@ -4596,7 +4579,7 @@ extern "C" void sub_140757ed0(long long player);
 namespace {
 __forceinline void RelRef(long long obj) {
   if (obj) {
-    if (((unsigned)(_InterlockedExchangeAdd((long*)&((TESObjectREFR*)obj)->_refCount, -1) - 1) & 0x3ff) == 0)
+    if (((unsigned)(_InterlockedExchangeAdd(&((TESObjectREFR*)obj)->_refCount, -1) - 1) & 0x3ff) == 0)
       ((NiRefObject*)(obj + 0x20))->DeleteThis();
   }
 }
@@ -4633,7 +4616,7 @@ inline void releaseRec(void* o) {
   }
 }
 inline void releaseRef(char* o) {
-  if (o && (_InterlockedDecrement((volatile long*)&((TESObjectREFR*)o)->_refCount) & 0x3ff) == 0)
+  if (o && (_InterlockedDecrement(&((TESObjectREFR*)o)->_refCount) & 0x3ff) == 0)
     ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)o)))->DeleteThis();
 }
 inline unsigned handleOf(char* a1) {
@@ -4691,7 +4674,7 @@ struct TagScope_1406a6050 {
 };
 typedef void (*Vf)(void*);
 __forceinline void release(long long h) {
-    int old = _InterlockedExchangeAdd((long*)&((TESObjectREFR*)h)->_refCount, -1);
+    int old = _InterlockedExchangeAdd(&((TESObjectREFR*)h)->_refCount, -1);
     if (((unsigned)(old - 1) & 0x3ff) == 0)
         ((Vf)(*(const BSHandleRefObject_vtbl**)((void*)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)h)))->DeleteThis)((void*)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)h));  // class: GUESS (confidence: medium) (read, not recorded)
 }
@@ -4805,9 +4788,9 @@ struct LockGuard_1406b0180 {
         if (*(volatile long*)&((clib::BSSpinLock*)t)->lockCount == 1) {
           *(volatile long*)t = 0;
           _mm_mfence();
-          _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)t)->lockCount, 0, 1);
+          _InterlockedCompareExchange(&((clib::BSSpinLock*)t)->lockCount, 0, 1);
         } else {
-          _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)t)->lockCount);
+          _InterlockedDecrement(&((clib::BSSpinLock*)t)->lockCount);
         }
       }
     }
@@ -4852,7 +4835,7 @@ inline void append(char* channels /* src: GUESS (medium) */, char* ch /* src: GU
   unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&((clib::BSScrapArray<void>*)channels)->size, (IAllocatorFunctor*)&f, (unsigned)((clib::BSScrapArray<void>*)channels)->capacity, 8);  // src: GUESS (medium)
   if (idx != 0xFFFFFFFFu) {
     (*(char***)&((clib::BSScrapArray<void>*)channels)->data)[idx] = ch;
-    if (ch) _InterlockedIncrement((volatile long*)&((BSTAnimationGraphDataChannel*)ch)->_refCount);
+    if (ch) _InterlockedIncrement(&((BSTAnimationGraphDataChannel*)ch)->_refCount);
   }
 }
 }
@@ -4874,9 +4857,9 @@ struct LockRelease_1406b1290 {
                 if (lockWord[1] == 1) {
                     *lockWord = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lockWord + 1), 0, 1);
+                    _InterlockedCompareExchange((lockWord + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lockWord + 1));
+                    _InterlockedDecrement((lockWord + 1));
                 }
             }
         }
@@ -5154,7 +5137,7 @@ struct RefPtr_1406c9b20 {
     __forceinline RefPtr_1406c9b20() : p(nullptr) {}
     __forceinline RefPtr_1406c9b20(const RefPtr_1406c9b20& o) : p(o.p) {
         if (p) {
-            _InterlockedIncrement(reinterpret_cast<volatile long*>((volatile long*)&((TESObjectREFR*)p)->_refCount));
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&((TESObjectREFR*)p)->_refCount));
             p = o.p;
         }
     }
@@ -5251,7 +5234,7 @@ struct RefGuard_1406cef50 {
     __forceinline ~RefGuard_1406cef50() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -5397,14 +5380,14 @@ struct RefPtr_1406d7b90 {
 
     __forceinline RefPtr_1406d7b90(const RefPtr_1406d7b90& o) : p(o.p) {
         if (p) {
-            _InterlockedIncrement((volatile long*)&((TESObjectREFR*)p)->_refCount);
+            _InterlockedIncrement(&((TESObjectREFR*)p)->_refCount);
         }
     }
 
     __forceinline ~RefPtr_1406d7b90() {
         if (p) {
             char* sub = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)sub)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)sub)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)sub)->DeleteThis();
             }
         }
@@ -5539,7 +5522,7 @@ struct RefPtr_14075d540 {
     __forceinline ~RefPtr_14075d540() {
         if (p) {
             char* refObj = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)refObj)->DeleteThis();
             }
         }
@@ -5735,7 +5718,7 @@ extern "C" void AIProcess_ForEachEquippedItem(AIProcess* self, unsigned int* fla
 extern "C" bool CombatUtilities_IsOffensiveItem(char* p);  // 14086b1b0
 extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* obj, int* pi, float* pf, void* extra);  // 14086aca0
 extern "C" void CombatPath_BuildRequest(char* self);  // 1408da190
-extern "C" void CombatPath_SetSpeed_d95e0(Struct_1408ae960* self, int speedIndex);  // 1408d95e0
+extern "C" void CombatPath_SetSpeed_d95e0(CombatPath* self, int speedIndex);  // 1408d95e0
 extern "C" char vtbl_1419549c8[];
 extern "C" void CombatPathingGoalPolicySearchWander_dtor(void* snap);  // 1408ce880
 extern "C" char DAT_141964d68[];
@@ -5786,7 +5769,7 @@ struct RefGuard_1408ed2d0 {
     __forceinline ~RefGuard_1408ed2d0() {
         if (p) {
             char* rcx = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcx)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcx)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcx)->DeleteThis();
             }
         }
@@ -5888,7 +5871,7 @@ bool Actor::IsOnHorse() {
         bool ok;  // src: GUESS (medium) result of sub_1401573e0
         {
             BaseExtraList* sub = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium) sub-object at +0x70
-            LockGuard g((unsigned char*)&((ExtraDataList*)sub)->_lock);  // src: GUESS (medium) RAII guard for lock at +0x88
+            LockGuard g(&((ExtraDataList*)sub)->_lock);  // src: GUESS (medium) RAII guard for lock at +0x88
             ok = BaseExtraList_HasExtra(sub, 0xa9);
         }
         if (ok) return true;
@@ -6152,9 +6135,9 @@ int Actor::GetActorDetectedTarget(Actor* defender /* src: GUESS (low) */, float 
     float defenderOut /* src: GUESS (low) */ = defenderVal;
     float attackerScaled /* src: GUESS (low) */ = attackerVal;
     float baseConst /* src: GUESS (low) */ = FLT(14209eb58);
-    if (this && ((char*)this) == (char*)TESObjectREFR_pPlayerRefr)
+    if (this && (this) == TESObjectREFR_pPlayerRefr)
         attackerScaled = FLT(1420a1180) * attackerVal + FLT(1420a1168);
-    if (defender && ((char*)defender) == (char*)TESObjectREFR_pPlayerRefr)
+    if (defender && (defender) == TESObjectREFR_pPlayerRefr)
         defenderOut = FLT(1420a1180) * defenderVal + FLT(1420a1168);
     BGSEntryPoint_HandleEntryPoint(0x39, (Obj*)defender, (char*)this, &defenderOut);
 
@@ -6281,7 +6264,7 @@ float Actor::GetWarmthRating() {
 // sub_1405d5aa0 -- build a stack visitor {vtbl DispelWornItemEnchantsVisitor, self+0xa0}; obj = sub_14022b2c0(); if (obj) sub_140237300(obj, &visitor).
 void Actor::DispelWornItemEnchantments() {
     SKD_FN(1405d5aa0);
-  Visitor visitor(((void**)((char*)(this) + 0xA0)));  // src: GUESS (high)
+  Visitor visitor((((char*)(this) + 0xA0)));  // src: GUESS (high)
   InventoryChanges* obj = (InventoryChanges*)((long long (*)(char*))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (medium)
   if (obj != nullptr) {
     try { obj->VisitWornItems(&visitor); } catch (...) { throw; }
@@ -6336,10 +6319,10 @@ char Actor::InitCharacterPhysics() {
     SKD_FN(14066ff80);
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
     if (!process)
-        return (char)(uintptr_t)((char*)process);
+        return (char)(uintptr_t)(process);
     uint8_t b = process->processLevel;  // src: GUESS (low)
     if (b > 1)
-        return (char)(uintptr_t)((char*)process);
+        return (char)(uintptr_t)(process);
 
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (low)
     bhkWorld* worldPtr;
@@ -6403,14 +6386,14 @@ char Actor::InitCharacterPhysics() {
         bhkCharacterController* charCtrlAlt = AIProcess_GetCharController(this->currentProcess);
         if (charCtrlAlt) {
             uint32_t filterInfo;
-            charCtrlAlt->GetCollisionFilterInfo((void*)&filterInfo);
+            charCtrlAlt->GetCollisionFilterInfo(&filterInfo);
             filterWord = filterInfo;
         }
     }
     uint32_t v83_lo = filterWord >> 16;
 
     if (!charCtrl) {
-        if ((void*)this == TESObjectREFR_pPlayerRefr || !bUseCharacterRB_HAVOK || (raceRef && (((Struct_14066ff80_v19*)raceRef)->raceFlags & 1) != 0)) {
+        if (this == TESObjectREFR_pPlayerRefr || !bUseCharacterRB_HAVOK || (raceRef && (((Struct_14066ff80_v19*)raceRef)->raceFlags & 1) != 0)) {
             Obj80 proxyInfo;
             this->BuildCharacterControllerInfo(proxyInfo.buf);
             void* mem = MemoryManager::Instance().Allocate(0x5B0, 0x10, true);
@@ -6432,7 +6415,7 @@ char Actor::InitCharacterPhysics() {
 
         volatile long* ctrlRef = (volatile long*)charCtrl;
         if (charCtrl)
-            _InterlockedIncrement((volatile long*)&charCtrl->_refCount);
+            _InterlockedIncrement(&charCtrl->_refCount);
         this->currentProcess->SetCharController(&ctrlRef);
         bhkCharacterController_SetBSReference((char*)charCtrl, 0x3E8, (long long)this);
 
@@ -6450,7 +6433,7 @@ char Actor::InitCharacterPhysics() {
                 Struct_14066ff80_v30* refExtra = (Struct_14066ff80_v30*)(refData ? (char*)&refData->collidable : nullptr);
                 uint32_t refMask = (refData && refExtra) ? refExtra->filterInfo : 0;
                 uint32_t filterWordOut;
-                charCtrl->GetCollisionFilterInfo((void*)&filterWordOut);
+                charCtrl->GetCollisionFilterInfo(&filterWordOut);
                 bhkWorldObject_SetCollisionFilter(refObj, (filterWordOut & 0xFFFF0000u) | (uint16_t)refMask);
             }
         }
@@ -6460,7 +6443,7 @@ char Actor::InitCharacterPhysics() {
             bhkCharacterController* postCtrl = AIProcess_GetCharController(this->currentProcess);
             if (postCtrl) {
                 uint32_t postFilterInfo;
-                postCtrl->GetCollisionFilterInfo((void*)&postFilterInfo);
+                postCtrl->GetCollisionFilterInfo(&postFilterInfo);
                 postFilter = postFilterInfo;
             }
         }
@@ -6520,7 +6503,7 @@ char Actor::InitCharacterPhysics() {
                 bhkCharacterController* ctrlNow = AIProcess_GetCharController(this->currentProcess);
                 if (ctrlNow) {
                     uint32_t filterNow;
-                    ctrlNow->GetCollisionFilterInfo((void*)&filterNow);
+                    ctrlNow->GetCollisionFilterInfo(&filterNow);
                     v66_hi = filterNow >> 16;
                 }
             }
@@ -6541,7 +6524,7 @@ char Actor::InitCharacterPhysics() {
         bhkWorld::SetMotion(rootNode, shouldRagdoll ? 1 : 4, 1, 0, 0);
     }
 
-    if (this->currentProcess && (void*)this != TESObjectREFR_pPlayerRefr) {
+    if (this->currentProcess && this != TESObjectREFR_pPlayerRefr) {
         TESRace* raceAlt = this->race;
         if ((!raceAlt || ((raceAlt->data.flags >> 9) & 1) == 0) && !sub_1407022c0((char*)this->currentProcess)) {
             this->currentProcess->SetupPhantom(this);
@@ -6662,7 +6645,7 @@ void** Actor::Destruct_140670e20() {
 
     // Release the refcounted holder at +0x150; its slot 0 is the destroy-and-free call.
     holder150 = this->movementController;
-    if (holder150 && _InterlockedExchangeAdd((volatile long*)&holder150->_refCount, -1) == 1)
+    if (holder150 && _InterlockedExchangeAdd(&holder150->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const MovementControllerNPC_vtbl**)holder150)->__vecDelDtor)(holder150, 1);
 
     IPostAnimationChannelUpdateFunctor_dtor_c1b00(&(*(void**)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this)));
@@ -6704,8 +6687,8 @@ void Actor::Predestroy() {
 
     MovementControllerNPC* packageObj = this->movementController;  // src: GUESS (low)
     if (packageObj) {
-        *(char**)&((TESPackage*)this->movementController) = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&packageObj->_refCount, -1) == 1) {
+        *(char**)&(this->movementController) = nullptr;
+        if (_InterlockedExchangeAdd(&packageObj->_refCount, -1) == 1) {
             ((void (*)(void*, unsigned int))(*(MovementControllerNPC_vtbl**)packageObj)->__vecDelDtor)(packageObj, 1);
         }
     }
@@ -6824,7 +6807,7 @@ NiAVObject* Actor::Load3D(char backgroundLoading /* src: GUESS (medium) forwarde
         AIProcess* process = this->currentProcess;  // src: GUESS (medium) current process handle
         if (process) {
             BGSBodyPartData* dispatchTarget = 0;  // src: GUESS (low) chosen update target
-            if (BGSBodyPartData_pPlayerBodyPartData && ((char*)this) == (char*)TESObjectREFR_pPlayerRefr)
+            if (BGSBodyPartData_pPlayerBodyPartData && (this) == TESObjectREFR_pPlayerRefr)
                 dispatchTarget = (BGSBodyPartData*)BGSBodyPartData_pPlayerBodyPartData;
             if (!dispatchTarget) {
                 if (this->race) {
@@ -6857,7 +6840,7 @@ NiAVObject* Actor::Load3D(char backgroundLoading /* src: GUESS (medium) forwarde
                 }
             }
             this->CastPermanentMagic(false, true, true, true);
-            if (((char*)this) != (char*)TESObjectREFR_pPlayerRefr) {
+            if ((this) != TESObjectREFR_pPlayerRefr) {
                 if (this->currentProcess)
                     sub_1407284e0((char*)this->currentProcess);
                 this->ApplyPerksFromBase();
@@ -6921,7 +6904,7 @@ void Actor::Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks 
             if (proc && proc->processLevel <= 1u)
                 sub_140728730((char*)proc);
             Actor_EndDeferredKill((char*)this, 0);
-            if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) || (unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler)) {
+            if ((this) != TESObjectREFR_pPlayerRefr || (unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler)) {
                 do {
                     this->SetSelectedSpell(idx++, 0);
                 } while (idx < 4);
@@ -6943,7 +6926,7 @@ void Actor::Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks 
                 }
             }
             this->CastPermanentMagic(false, true, true, true);
-            if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr)) {
+            if ((this) != TESObjectREFR_pPlayerRefr) {
                 AIProcess* proc = this->currentProcess;
                 if (proc)
                     sub_1407284e0((char*)proc);
@@ -6962,7 +6945,7 @@ void Actor::Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks 
             if (this->Get3D2()) {
                 int h = this->cartHandle;  // src: GUESS (low)
                 TESObjectREFRSync_Add_04cf0(this, &h, 0);
-                if (((char*)this) != (char*)g_pPlayer) {
+                if ((this) != g_pPlayer) {
                     NiAVObject* node = this->Get3D2();  // src: GUESS (medium)
                     if (node)
                         *(unsigned int*)&node->local.scale = 0x3F800000;
@@ -7281,10 +7264,10 @@ struct MovementControllerPointer {
     MovementControllerNPC* object;
     __forceinline explicit MovementControllerPointer(MovementControllerNPC* controller) : object(controller) {
         if (object)
-            _InterlockedIncrement((volatile long*)&object->_refCount);
+            _InterlockedIncrement(&object->_refCount);
     }
     __forceinline ~MovementControllerPointer() {
-        if (object && _InterlockedDecrement((volatile long*)&object->_refCount) == 0)
+        if (object && _InterlockedDecrement(&object->_refCount) == 0)
             delete object;
     }
 };
@@ -7553,7 +7536,7 @@ unsigned char Actor::IsAllowedToSwim() {
   unsigned f = this->race->data.flags;
   unsigned shiftedFlags = f >> 6;
   unsigned char r = (unsigned char)shiftedFlags & 1;
-  if (Bit(((Struct_140674540_this*)((long long*)this))->boolBits, 0x12) ||
+  if (Bit(((Struct_140674540_this*)(this))->boolBits, 0x12) ||
       ((!Bit(f, 8) && r != 0) && !Bit(f, 7))) {
     return 1;
   }
@@ -7634,7 +7617,7 @@ void Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */) {
         } else if (this->currentProcess && AIProcess_QTalkingtoPC((char*)this->currentProcess)) {
             BGSScene_EvaluateOutsideActorAction((Actor*)scene, this, 2, false);
         } else if (this->currentProcess) {
-            TESPackage* const package = (TESPackage*)this->currentProcess->GetPackageThatIsRunning();
+            TESPackage* const package = this->currentProcess->GetPackageThatIsRunning();
             if (package && package->packData.packType == 0x18)
                 BGSScene_EvaluateOutsideActorAction((Actor*)scene, this, 3, false);
         }
@@ -7690,14 +7673,14 @@ bool Actor::TryChangeSkyCellActorsProcessLevel() {
   }
   node3D = this->Get3D2();
   if (!node3D && !notInSkyCell && !((bool (*)(char* a, char* b))ModelLoader_IsReferenceQueued)((char*)(*(long long*)&ModelLoader_pInstance), (char*)this) && cell && TES_IsCellLoaded((long long)(g_tes), cell /* src: GUESS (low) */, 1)) {
-    Opaque_140675d00_data* dataHandle = ((Opaque_140675d00_data*)ModelLoader_pInstance);  // src: GUESS (low)
+    ModelLoader* dataHandle = ((ModelLoader*)ModelLoader_pInstance);  // src: GUESS (low)
     int skyResult = g_tes->GetCellPriority(cell, 0);  // src: GUESS (low)
     ModelLoader_QueueReference((Struct_140195980*)dataHandle, this, skyResult, 1);
     goto L15;
   }
   return 0;
 L15:
-  actorArg = (Actor*)((this->formType == FormType::kActorCharacter) ? ((char*)this) : 0);
+  actorArg = ((this->formType == FormType::kActorCharacter) ? (this) : 0);
   ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, actorArg);
   return 1;
 }
@@ -8221,14 +8204,14 @@ bool Actor::DoDamage(float amount /* src: GUESS (medium) */, Actor* src /* src: 
     if (this->CanKillMe(src)) *(unsigned*)&this->actorState1 &= 0xfe1fffff;
   }
   float f = -amount;  // src: GUESS (medium)
-  float k = GetDifficultyMultiplier(g_pPlayer->difficulty, 0x18, (char*)this == ((char*)TESObjectREFR_pPlayerRefr));  // src: GUESS (medium)
+  float k = GetDifficultyMultiplier(g_pPlayer->difficulty, 0x18, this == TESObjectREFR_pPlayerRefr);  // src: GUESS (medium)
   float af = flag;  // src: GUESS (high)
   if (af < 0) af = -af;
   if (af <= 0.0001f || k < 1.0f) f = f * k;
   f = -f;
   if (0.0f < f) {
     if (this->combatController) CombatController_CallState_60f50(this->combatController, src, f);
-    if ((char*)this != ((char*)TESObjectREFR_pPlayerRefr) && this->currentProcess && !((this->boolFlags >> 0x12) & 1)) {
+    if (this != TESObjectREFR_pPlayerRefr && this->currentProcess && !((this->boolFlags >> 0x12) & 1)) {
       if (this->CanKillMe(src)) AIProcess_ModTrackedDamage(this->currentProcess, src, f);
     }
     this->ModActorValue(2, 0x18, -f, (long long)src);
@@ -8253,7 +8236,7 @@ void Actor::Update(float deltaTime /* src: GUESS (medium) */) {
         AIProcess* p = this->currentProcess;  // src: GUESS (medium)
         if (p && !(p->processLevel)) {
             VATS* g = VATS_pInstance;  // src: GUESS (medium)
-            if (g->mode == 4 && ((char*)this) == (char*)g->target) {
+            if (g->mode == 4 && (this) == g->target) {
                 float scale = appTimer_2;  // src: GUESS (low)
                 dt = g->GetTargetUpdateMult() * scale;
             } else {
@@ -8373,7 +8356,7 @@ void Actor::UpdateLowMovement(float deltaTime /* src: GUESS (medium) */) {
 // sub_14067d370 -- set/clear bit 0x100000 of the dword at (a2 + 0x218) according to the global DAT_14323042c.
 void Actor::UpdateCharacterControllerSimulationSettings(bhkCharacterController* controller) {
     SKD_FN(14067d370);
-  (void)((void*)this);
+  (void)(this);
   unsigned flags = controller->flags;  // src: GUESS (high) (CHARACTER_FLAGS dword at +0x218)
   if ((Main_iSceneIsComplex)) flags |= 0x100000; else flags &= 0xFFEFFFFF;
   controller->flags = flags;
@@ -8411,7 +8394,7 @@ long long Actor::PotentiallyFixRagdollState() {
                 this->boolBits &= ~0x800u;
                 // release the refcounted handle; last reference runs its destructor slot
                 if (refHandle) {
-                    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((bhkRagdollPenetrationUtil*)refHandle)->_refCount, -1);
+                    result = (unsigned int)_InterlockedExchangeAdd(&((bhkRagdollPenetrationUtil*)refHandle)->_refCount, -1);
                     if ((unsigned int)result == 1) {
                         void** refVtbl = *(void***)refHandle;  // src: GUESS (low)
                         return (long long)((PolymorphicObject*)refHandle)->DeletingDtor(1);
@@ -8435,7 +8418,7 @@ long long Actor::UpdateNonRenderSafe(float deltaTime /* src: GUESS (medium) */) 
             result = (long long)AIProcess_GetMuzzleFlash(this->currentProcess);
             if (result) {
                 VATS* playerSingleton = VATS_pInstance;  // src: GUESS (low)
-                if (playerSingleton->mode == 4 && (char*)this == (char*)playerSingleton->target)
+                if (playerSingleton->mode == 4 && this == playerSingleton->target)
                     deltaTime *= playerSingleton->GetTargetUpdateMult();
                 char* updateTarget = AIProcess_GetMuzzleFlash(this->currentProcess);  // src: GUESS (low)
                 MuzzleFlash_Update(updateTarget, deltaTime, (char*)this);
@@ -8517,7 +8500,7 @@ void* Actor::CalculateCurrentVendorFaction() {
           if (!condPred || TESCondition_IsTrue_a6e20(condPred, this, this)) {
             PackageLocation* acceptPred = cand->vendorData.vendorLocation;  // src: GUESS (medium)
             if (acceptPred) {
-              if (acceptPred->IsAtLocation(this, *(unsigned*)(*cur ? (char*)&((TESFaction*)(*cur))->vendorData.vendorValues.locationRadius : 0))) *(void**)&this->vendorFaction = *cur;
+              if (acceptPred->IsAtLocation(this, *(unsigned*)(*cur ? &((TESFaction*)(*cur))->vendorData.vendorValues.locationRadius : 0))) *(void**)&this->vendorFaction = *cur;
             }
           }
         }
@@ -8534,11 +8517,11 @@ enum SitSleepState { kNormal = 0, kIsSitting = 3, kIsSleeping = 7 };    // src: 
 const unsigned int kEvaluate = 1u << 16, kReset = 1u << 17;             // of boolBits; src: GUESS (high) (what this function sets them for)
 
 __forceinline PlayerCharacter* ThePlayer() { return g_pPlayer; }
-__forceinline bool IsPlayer(Actor* actor) { return (void*)actor == TESObjectREFR_pPlayerRefr; }
+__forceinline bool IsPlayer(Actor* actor) { return actor == TESObjectREFR_pPlayerRefr; }
 
 // The actor counts as last processed an hour ago.
 __forceinline void ProcessSoon(AIProcess* const& process) {
-    const float hour = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+    const float hour = Calendar_GetHour((const Calendar*)Calendar_pInstance);
     process->hourLastProcessed = hour - 1.0f;
 }
 
@@ -8667,7 +8650,7 @@ void Actor::EvaluatePackage(char immediate /* src: COMMONLIB */, char resetAI /*
 char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESObjectWEAP* weapon /* src: GUESS (medium) */, int itemCount /* src: GUESS (medium) */, int fallbackValue /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, char isWarningAllowed /* src: GUESS (medium) */) {
     SKD_FN(140681de0);
   char result = 0;
-  Actor* stealingActor = (Actor*)this;
+  Actor* stealingActor = this;
   s64 eventData = 0;
   Actor* criminalActor = 0;
   char* ownerActor = 0;
@@ -8709,16 +8692,16 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
   (void)tmp_init;
 
   if (!this->currentProcess) return result;
-  result = (char)(uintptr_t)(char*)g_pPlayer;
+  result = (char)(uintptr_t)g_pPlayer;
   for (;;) {
-    if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr) && ((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 4) == 0) return result;
+    if (stealingActor == TESObjectREFR_pPlayerRefr && ((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 4) == 0) return result;
     if ((stealingActor->boolBits & 0x4000000) == 0) break;
     isWarningAllowed = 1;
-    stealingActor = (Actor*)g_pPlayer;
+    stealingActor = g_pPlayer;
     ((unsigned*)&eventData)[1] = 0;
     if (!g_pPlayer->currentProcess) return result;
   }
-  if ((char*)stealingActor != ((char*)TESObjectREFR_pPlayerRefr)) return result;
+  if (stealingActor != TESObjectREFR_pPlayerRefr) return result;
 
   warnCandidate = 0;
   if (stolenRef && ((char*)stolenRef)[0x1A] == 0x3E) ownerActor = (char*)stolenRef;
@@ -8743,7 +8726,7 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
     victimRef = (char*)newCrime;
     if (weapon == 0) {
       if (newCrime) {
-        unsigned* thiefAltSlot = ((Actor*)((TESObjectREFR*)stealingActor))->GetActorHandle(altThiefHandle);
+        unsigned* thiefAltSlot = ((Actor*)(stealingActor))->GetActorHandle(altThiefHandle);
         unsigned* refSlot = BSPointerHandleManagerInterface_GetHandle(stolenHandleOut, stolenRef);
         crimeRecord = (ActorCrimeRecord*)Crime_ctor_b6d60((unsigned*)newCrime, 0, refSlot, thiefAltSlot, 0, fallbackValue, owner);
         owningFaction = (char*)criminalRef;
@@ -8751,7 +8734,7 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
         crimeRecord = 0;
       }
     } else if (newCrime) {
-      unsigned* thiefSlot = ((Actor*)((TESObjectREFR*)stealingActor))->GetActorHandle(thiefHandle);
+      unsigned* thiefSlot = ((Actor*)(stealingActor))->GetActorHandle(thiefHandle);
       unsigned* targetSlot = BSPointerHandleManagerInterface_GetHandle(targetHandleOut, stolenRef);
       crimeRecord = (ActorCrimeRecord*)Crime_ctor_b6d60((unsigned*)newCrime, 0, targetSlot, thiefSlot, weapon, itemCount, owner);
       owningFaction = (char*)criminalRef;
@@ -8772,7 +8755,7 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
   witnessActor = resolvedOwner;
   resolvedActor = resolvedOwner;
   if (resolvedOwner) {
-    int dec = _InterlockedDecrement((volatile long*)&resolvedOwner->_refCount);
+    int dec = _InterlockedDecrement(&resolvedOwner->_refCount);
     result = dec;
     // last reference released: destroy through the object's vtable slot 1
     if ((dec & 0x3FF) == 0) {
@@ -8807,7 +8790,7 @@ L50:
   isDetected = false;
   if (!((TESObjectREFR*)witnessActor)->IsDead(1)) {
     // detection level from Actor::RequestDetectionLevel; > 0 means the target sees the thief
-    isDetected = (int)witnessActor->RequestDetectionLevel((Actor*)stealingActor, 3) > 0;
+    isDetected = (int)witnessActor->RequestDetectionLevel(stealingActor, 3) > 0;
     isWitnessed = isDetected;
   }
   crimeRecord->crimeFaction = witnessActor->GetCrimeTrackingFaction();
@@ -8819,10 +8802,10 @@ L50:
       !isWarningAllowed ||
       g_pPlayer->numberofStealWarnings >= iStealWarnings)
     goto L64;
-  if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr)) {
+  if (stealingActor == TESObjectREFR_pPlayerRefr) {
     if (!weapon || ((char*)weapon)[0x1A] != 0x2B) warnCandidate = 1;
 L64:
-    if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if (stealingActor == TESObjectREFR_pPlayerRefr) {
       g_pPlayer->crimeCounts[0] += (unsigned)itemCount;
       if (ownerActor) {
         if (Actor_IsHorse((Actor*)ownerActor)) {
@@ -8842,10 +8825,10 @@ L64:
       witnessHandle = (BSUntypedPointerHandle_16_10_hNull);
       witnessHandleOut = witnessHandle;
     }
-    witnessActor->ForceDetectEvent((Actor*)stealingActor);
+    witnessActor->ForceDetectEvent(stealingActor);
     knownHandle = witnessHandle;
     Crime_AddtoActorKnowList((char*)crimeRecord, &knownHandle);
-    ExtraDataList_AddToPlayerCrimeList((char*)&witnessActor->extraList, crimeRecord, Calendar_GetHour((const Struct_140645ef0*)(*(char**)&Calendar_pInstance)));
+    ExtraDataList_AddToPlayerCrimeList((char*)&witnessActor->extraList, crimeRecord, Calendar_GetHour((const Calendar*)(*(char**)&Calendar_pInstance)));
   }
 
   if (stealingActor->boolBits & 0x8000) {
@@ -8861,7 +8844,7 @@ L64:
   } else {
     if (!PlayerCharacter_IsActionInList((char*)g_pPlayer, (char*)4)) {
       stealingActor->boolBits |= 0x8000u;
-      Struct_140645ef0* calendar = (Struct_140645ef0*)(*(char**)&Calendar_pInstance);
+      Calendar* calendar = (Calendar*)(*(char**)&Calendar_pInstance);
       yearBits = 0x10u * (unsigned)Calendar_GetYear((char*)calendar);
       packedDate = (yearBits | Calendar_GetMonth(calendar)) << 9;
       stealingActor->thiefCrimeStamp = packedDate | (unsigned)(int)Calendar_GetDay((char*)calendar);
@@ -8890,7 +8873,7 @@ L64:
     if (((unsigned*)&eventData)[1]) {
       if (criminalActor) {
         BSHandleRefObject* criminalRefObj = &static_cast<BSHandleRefObject&>(*criminalActor);
-        if ((_InterlockedDecrement((volatile long*)&criminalActor->_refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&criminalActor->_refCount) & 0x3FF) == 0)
           criminalRefObj->DeleteThis();
       }
     }
@@ -8911,7 +8894,7 @@ L64:
       BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&victimRefHandle, &victimRef);
       witnessFaction = witnessActor->GetCrimeTrackingFaction();
       activeFaction = witnessFaction;
-      if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr) && witnessFaction) g_pPlayer->AdjustStolenItemValue((unsigned long long)witnessFaction, stolenValue);
+      if (stealingActor == TESObjectREFR_pPlayerRefr && witnessFaction) g_pPlayer->AdjustStolenItemValue((unsigned long long)witnessFaction, stolenValue);
       warnCandidate = 0;
       pendingFaction = 0;
       i = 0;
@@ -8965,7 +8948,7 @@ L64:
     if (isWitnessed) {
       witnessActor->AddCrimeTrackingFactionCrimeGold((Struct_14068fb70*)crimeRecord);
       if (crimeRecord->crimeFaction) AIProcess_CallforHelp((*(char**)&stealingActor->currentProcess), (char*)stealingActor, (char*)crimeRecord);
-    } else if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr)) {
+    } else if (stealingActor == TESObjectREFR_pPlayerRefr) {
       unreportedFaction = (TESFaction*)BGSLocation_GetUnreportedCrimeFactionForRef((char*)g_pPlayer);
       if (unreportedFaction) g_pPlayer->AddStolenItemValue((unsigned long long)unreportedFaction, stolenValue);
     }
@@ -8981,7 +8964,7 @@ L64:
   return result;
 
 L47:
-  if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr)) {
+  if (stealingActor == TESObjectREFR_pPlayerRefr) {
     TESFaction* r = (TESFaction*)BGSLocation_GetUnreportedCrimeFactionForRef((char*)g_pPlayer);
     if (r) g_pPlayer->AddStolenItemValue((unsigned long long)r, stolenValue);
   }
@@ -9029,7 +9012,7 @@ float Actor::GetCurrentSpeed() {
     if (procFlags == 0) {
         unsigned char outFlag = 0;  // src: GUESS (medium) written by the 0x90 vcall
         NiObjectNET* fixedStrings = (NiObjectNET*)FixedStrings_GetSingleton();  // src: GUESS (high) FixedStrings singleton
-        ((IAnimationGraphManagerHolder*)(&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this))))->GetGraphVariableImpl3((char*)&((FixedStrings*)fixedStrings)->isBlocking, &outFlag);
+        ((IAnimationGraphManagerHolder*)(&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this))))->GetGraphVariableImpl3(&((FixedStrings*)fixedStrings)->isBlocking, &outFlag);
         if (outFlag)
             hasFlag = 1;
     } else {
@@ -9055,7 +9038,7 @@ float Actor::GetCurrentSpeed() {
         ((curProcess = (Struct_140685d70_v1*)TESRace_GetBaseMovementType((char*)this->race,
                              (char*)(unsigned long long)(unsigned int)Actor_GetCurrentMovementType(this))) == 0 ||
          !sub_1403e6390(this->race, (char*)curProcess, rec.d))) {
-        if (!static_cast<ActorState&>(*this).DoGetCurrentMaxSpeeds((void*)rec.d))
+        if (!static_cast<ActorState&>(*this).DoGetCurrentMaxSpeeds(rec.d))
             return 0.0f;
     }
 
@@ -9113,7 +9096,7 @@ void Actor::GetEyeVector(float* pos /* src: GUESS (medium) */, float* outDir /* 
     *(unsigned*)pos = *(unsigned*)&this->data.location.x;
     ((Struct_1406874c0_pos*)pos)->y = *(unsigned*)&this->data.location.y;
     ((Struct_1406874c0_pos*)pos)->z = *(unsigned*)&this->data.location.z;
-    if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
+    if ((this) == TESObjectREFR_pPlayerRefr) {
         zOffset = sub_1408f8c70((char*)(*(void**)&PlayerCamera_pInstance));
     } else {
         AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -9210,9 +9193,9 @@ void Actor::SetCommandState(char isActive /* src: GUESS (medium) */) {
           if (!skip && ((long long*)this) == (long long*)(*(long long*)&TESObjectREFR_pPlayerRefr) && sub_1407517d0(((long long)g_pPlayer)) == '\0')
             skip = true;
           if (!skip) {
-            ((Struct_140687cd0_this*)((long long*)this))->boolBits = (((Struct_140687cd0_this*)((long long*)this))->boolBits & 0xfffdffff) | 0x10000;
+            ((Struct_140687cd0_this*)(this))->boolBits = (((Struct_140687cd0_this*)(this))->boolBits & 0xfffdffff) | 0x10000;
             if ((long long)this->currentProcess != 0) {
-              float f = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+              float f = Calendar_GetHour((const Calendar*)Calendar_pInstance);
               this->currentProcess->hourLastProcessed = f - 1.0f;
             }
           }
@@ -9240,7 +9223,7 @@ done:
 void Actor::GetMissedPacks(Struct_1406af9d0* outList__p) {
     SKD_FN(140689050);
     Struct_1406af9d0* outList /* src: GUESS (medium) */ = outList__p;
-    int timeOfDay = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));  // src: GUESS (low)
+    int timeOfDay = Calendar_GetHour((const Calendar*)(*(void**)&Calendar_pInstance));  // src: GUESS (low)
     Struct_140689050_objectRef* objectRef = (Struct_140689050_objectRef*)this->data.objectReference;  // src: GUESS (medium)
     Struct_140689050_packageList* packageList = (Struct_140689050_packageList*)(objectRef ? (char*)&objectRef->packageList : nullptr);  // src: GUESS (low)
     if (!packageList)
@@ -9261,8 +9244,8 @@ void Actor::GetMissedPacks(Struct_1406af9d0* outList__p) {
 
     int filterParams[4];  // src: GUESS (low)
     filterParams[1] = ((char (*)(void* a))Calendar_GetDay)(((void*)Calendar_pInstance));
-    filterParams[0] = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));
-    filterParams[2] = Calendar_GetMonth((Struct_140645ef0*)(*(void**)&Calendar_pInstance));
+    filterParams[0] = Calendar_GetHour((const Calendar*)(*(void**)&Calendar_pInstance));
+    filterParams[2] = Calendar_GetMonth((Calendar*)(*(void**)&Calendar_pInstance));
     filterParams[3] = ((int (*)(void* a))Calendar_GetYear)(((void*)Calendar_pInstance));
 
     AIProcess* proc = this->currentProcess;  // src: GUESS (medium)
@@ -9276,7 +9259,7 @@ void Actor::GetMissedPacks(Struct_1406af9d0* outList__p) {
             aliasRef = (char*)&this->extraList;
         }
         if (package && ExtraDataList_HasExtra(aliasRef, 0x88u)) {
-            AliasVisitor vis(&list, (void*)package);
+            AliasVisitor vis(&list, package);
             ExtraDataList_ForEachAliasInExtraInstanceArray(aliasRef, &vis);
             if (vis.done)
                 goto DONE_VISIT;
@@ -9292,7 +9275,7 @@ DONE_VISIT:
     __declspec(align(16)) __m128i filterVec;  // src: GUESS (low)
     _mm_store_si128(&filterVec, filterCopy);
 
-    Struct_140645ef0* player = (Struct_140645ef0*)(*(void**)&Calendar_pInstance);  // src: GUESS (low)
+    Calendar* player = (Calendar*)(*(void**)&Calendar_pInstance);  // src: GUESS (low)
     TESObjectREFR* ctx = (TESObjectREFR*)TESObjectREFR_GetLinkedRef((char*)this, 0);  // src: GUESS (low)
     int listFlags = Calendar_GetDayOfTheWeek(player);  // src: GUESS (low)
     Actor_FindMissedPackages(this, &list, outList, &filterVec, filterParams, listFlags, ctx);
@@ -9344,7 +9327,7 @@ void Actor::DoTrap2(TrapEntry* trap, TargetEntry* target) {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&playerHandle, &playerRef.p);  // src: GUESS (low)
 
     // Early out: same actor as the global and both references match.
-    if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && trapOwnerRef.p && trapOwnerRef.p == playerRef.p)
+    if ((this) == TESObjectREFR_pPlayerRefr && trapOwnerRef.p && trapOwnerRef.p == playerRef.p)
         return;
     if (target->isHitProcessed & 1)
         return;
@@ -9477,7 +9460,7 @@ after_check:
         (char*)this, &spawnedHandle, (char*)object, dropCount, 3, extraList, 0, a6, a7);
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(newHandle, &droppedRef.p);  // src: GUESS (low)
 
-    if (((char*)object) == (char*)this->GetCurrentAmmo()) {
+    if ((object) == this->GetCurrentAmmo()) {
         InventoryEntryData* ammoProcess = AIProcess_GetBothHands(this->currentProcess);  // src: GUESS (low)
         unsigned int remaining = InventoryEntryData_GetCountDelta((char*)ammoProcess) - dropCount;  // src: GUESS (low)
         InventoryEntryData* ammoProcess2 = AIProcess_GetBothHands(this->currentProcess);  // src: GUESS (low)
@@ -9486,7 +9469,7 @@ after_check:
         Actor_AdjustArrowsInQuiver(this, (char**)biped, nullptr);
     }
 
-    if (((char*)this) != ((char*)(g_pPlayer)) && !this->IsDead(0)) {
+    if ((this) != ((g_pPlayer)) && !this->IsDead(0)) {
         unsigned char objectType = object->formType;  // src: GUESS (medium)
         if (objectType == 0x1A) {
             this->OnArmorActorValueChanged();
@@ -9569,7 +9552,7 @@ void Actor::PickUpObject(TESObjectREFR* pickedRef /* src: GUESS (medium) */, int
                 if (refProcess) {
                     cur = refProcess->currentPackage.target;
                 }
-                Actor* ownerRef = (Actor*)((cur == pickedHandle) ? ((char*)this) : nullptr);  // src: GUESS (low)
+                Actor* ownerRef = ((cur == pickedHandle) ? (this) : nullptr);  // src: GUESS (low)
                 if (refProcess) {
                     unsigned int handleOut;  // src: GUESS (low)
                     if (!ownerRef || (ownerRef->_refCount & 0x3ff) != 0) {
@@ -9592,7 +9575,7 @@ void Actor::PickUpObject(TESObjectREFR* pickedRef /* src: GUESS (medium) */, int
         (process2 = this->currentProcess) == nullptr ||
         process2->processLevel != 0 ||
         (this->StealAlarm(pickedRef, (TESObjectWEAP*)baseForm, pickCount, 0, (char*)pickedRef->GetOwner(), 1),
-         this->IsInCombat() && ((char*)this) != (char*)g_pPlayer)) {
+         this->IsInCombat() && (this) != g_pPlayer)) {
         ExtraDataList_RemoveOwnership((char*)&pickedRef->extraList);
     } else {
         TESForm* ownerForm = ExtraDataList_GetLevCreaOriginalBase(&pickedRef->extraList);  // src: GUESS (low)
@@ -9681,7 +9664,7 @@ after_b60:
 void Actor::AddObjectToContainer(TESBoundObject* object, ExtraDataList* extraList, int itemCount /* src: GUESS (medium) */, TESObjectREFR* fromRefr) {
     SKD_FN(14068ba50);
     // Note items are routed to the ash-pile path before the general handler
-    if (object->formType == FormType::kNote && ((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if (object->formType == FormType::kNote && (this) == TESObjectREFR_pPlayerRefr) {
         (g_pPlayer)->AddItemAddedNotification((char*)object);
         if (extraList) {
             ExtraDataList_dtor_57470((__int64)extraList);
@@ -9692,7 +9675,7 @@ void Actor::AddObjectToContainer(TESBoundObject* object, ExtraDataList* extraLis
 
     Actor* chrRefr = nullptr;  // src: GUESS (medium)
     if (extraList) {
-        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) {
+        if ((this) == TESObjectREFR_pPlayerRefr) {
             TESBoundObject* playerRefHandle = (g_pPlayer)->data.objectReference;  // src: GUESS (medium)
             if (ExtraDataList_GetOwner(extraList) == playerRefHandle) {
                 ExtraDataList_RemoveOwnership((char*)extraList);
@@ -9730,7 +9713,7 @@ void Actor::AddObjectToContainer(TESBoundObject* object, ExtraDataList* extraLis
                         if (process) {
                             processFlags = process->currentPackage.target;
                         }
-                        Actor* subject = (Actor*)(processFlags ? ((char*)this) : nullptr);  // src: GUESS (low)
+                        Actor* subject = (processFlags ? (this) : nullptr);  // src: GUESS (low)
                         Actor_SetCurrentTarget(elemActor, subject);
                     }
                     offset += 4;
@@ -9742,9 +9725,9 @@ void Actor::AddObjectToContainer(TESBoundObject* object, ExtraDataList* extraLis
 
     TESObjectREFR_AddBoundObjectItem(this, object, (long long)extraList, itemCount, (long long)fromRefr);
     char* playerRefPtr = ((char*)TESObjectREFR_pPlayerRefr);  // src: GUESS (low)
-    if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && object->formType == FormType::kAmmo) {
+    if ((this) == TESObjectREFR_pPlayerRefr && object->formType == FormType::kAmmo) {
         TESObjectREFR* player = g_pPlayer;  // src: GUESS (medium)
-        if ((char*)player->GetCurrentAmmo() == (char*)object) {
+        if (player->GetCurrentAmmo() == object) {
             InventoryEntryData* procData = AIProcess_GetBothHands((AIProcess*)(*(void**)&(g_pPlayer)->currentProcess));  // src: GUESS (low)
             Opaque_14068ba50_bipedRoot* bipedRoot = (Opaque_14068ba50_bipedRoot*)(char **)this->GetBiped1(false);  // src: GUESS (low)
             Actor_AdjustArrowsInQuiver(this, (char**)bipedRoot, nullptr);
@@ -9796,8 +9779,8 @@ bool Actor::CanAttackActor(Actor* other /* src: GUESS (high) */) {
     SKD_FN(14068c060);
   if (other == this) return false;
   if (this->IsInCombatantFaction() && other->IsInCombatantFaction()) return true;
-  if (((char*)other) != (char*)g_pPlayer &&
-      ((char*)this == ((char*)TESObjectREFR_pPlayerRefr) || ((this->boolBits >> 0x1a) & 1) ||
+  if ((other) != g_pPlayer &&
+      (this == TESObjectREFR_pPlayerRefr || ((this->boolBits >> 0x1a) & 1) ||
        ((other->boolBits >> 0x1a) & 1)))
     return true;
   float slot1Value = static_cast<ActorValueOwner&>(*this).GetActorValue(0);  // src: COMMONLIB (ActorValueOwner::GetActorValue, slot 1)
@@ -9844,7 +9827,7 @@ void Actor::MoveHavok() {
   char inRagdoll = this->ShouldBeRagdolled();  // src: GUESS (high) (sub_140687c20 = Actor::ShouldBeRagdolled)
   unsigned collisionMask = this->actorState1.lifeState & 0x3c000;  // src: GUESS (medium) (masked collision flags)
   TESObjectCELL* parentCell = this->parentCell;
-  bhkWorld* world = (bhkWorld*)(parentCell ? (char*)parentCell->GetbhkWorld() : 0);  // src: GUESS (medium) (TESObjectCELL::GetbhkWorld)
+  bhkWorld* world = (parentCell ? parentCell->GetbhkWorld() : 0);  // src: GUESS (medium) (TESObjectCELL::GetbhkWorld)
   char* proxyRoot = (char*)proxy->GetWorldImpl();  // src: GUESS (medium) (proxy's cached root)
   bool rootChanged = (((char*)world) != proxyRoot);  // src: GUESS (medium)
   unsigned proxyRecord[2];  // src: GUESS (low)
@@ -9882,7 +9865,7 @@ void Actor::MoveHavok() {
         }
       }
     }
-    if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) && this->data.objectReference) {
+    if ((this) != TESObjectREFR_pPlayerRefr && this->data.objectReference) {
       TESRace* race = this->race;  // src: GUESS (low)
       if (!race || !((race->data.flags >> 9) & 1)) this->currentProcess->SetupPhantom(this);
     }
@@ -9961,14 +9944,14 @@ void Actor::MoveHavok() {
 void Actor::EndDialogue() {
     SKD_FN(14068f730);
     TagScope_14068f730 tag(0x75);
-    AIProcess* process = this->currentProcess;  // src: GUESS (medium) [retyped process -> Struct_1406e8240: GUESS (confidence: low), read off the code]
+    AIProcess* process = this->currentProcess;  // src: GUESS (medium) [retyped process -> AIProcess: GUESS (confidence: low), read off the code]
     if (!process) {
         return;
     }
 
     bool pkgIsDialogue = true;  // src: GUESS (low)
     bool keepSecond = true;     // src: GUESS (low)
-    char* pkg = (char*)AIProcess_GetRunOncePackage((Struct_1406e8240*)process);  // src: GUESS (medium)
+    char* pkg = (char*)AIProcess_GetRunOncePackage((AIProcess*)process);  // src: GUESS (medium)
     if (!pkg || ((Struct_14068f730_pkg*)pkg)->packageType != 0x1C) {
         pkgIsDialogue = false;
         pkg = (char*)this->currentProcess->currentPackage.package;
@@ -9992,8 +9975,8 @@ void Actor::EndDialogue() {
 
         Actor* actorA = (Actor*)(conversationStarter.p);  // src: GUESS (medium)
         Actor* actorB = (Actor*)(conversationTarget.p);  // src: GUESS (medium)
-        if (((char*)actorA) != ((char*)actorB) && pkgIsDialogue && actorB) {
-            Struct_1406e8240* procBCheck = (Struct_1406e8240*)*(char**)&actorB->currentProcess;  // src: GUESS (low) [retyped procBCheck -> Struct_1406e8240: GUESS (confidence: low), read off the code]
+        if ((actorA) != actorB && pkgIsDialogue && actorB) {
+            AIProcess* procBCheck = (AIProcess*)*(char**)&actorB->currentProcess;  // src: GUESS (low) [retyped procBCheck -> AIProcess: GUESS (confidence: low), read off the code]
             if (!procBCheck || (char*)AIProcess_GetRunOncePackage(procBCheck) != pkg) {
                 keepSecond = false;
             }
@@ -10021,7 +10004,7 @@ void Actor::EndDialogue() {
             }
         }
 
-        if (keepSecond && actorB && ((char*)actorA) != ((char*)actorB) && ((char*)actorB) != (char*)(g_pPlayer)) {
+        if (keepSecond && actorB && (actorA) != actorB && (actorB) != g_pPlayer) {
             AIProcess* procB = (AIProcess*)(*(char**)&actorB->currentProcess);  // src: GUESS (medium)
             if (procB) {
                 procB->ClearDialogHeadTrackTarget(1);
@@ -10041,7 +10024,7 @@ void Actor::EndDialogue() {
                         ((AIProcess*)*(char**)&actorB->currentProcess)->ClearRunOncePackage(actorB);
                     }
                 } else {
-                    TESPackage* curPkgB = AIProcess_GetRunOncePackage((Struct_1406e8240*)procBNext);  // src: GUESS (medium)
+                    TESPackage* curPkgB = AIProcess_GetRunOncePackage(procBNext);  // src: GUESS (medium)
                     if (Actor_IsinDialogue(actorB) || (curPkgB && !TESPackage_GetDialogueDoNotControlTarget((char*)curPkgB))) {
                         if (curPkgB && curPkgB->packData.packType == 0x1C) {
                             ((AIProcess*)*(char**)&actorB->currentProcess)->ClearRunOncePackage(actorB);
@@ -10351,7 +10334,7 @@ unsigned long long Actor::UpdateCellPresence() {
     TESObjectCELL* parentCell = this->parentCell;
     bool wasFlagged = (this->boolFlags & 0x1000) != 0;  // src: GUESS (medium) (flag state on entry)
     unsigned long long result;  // src: GUESS (medium) (return value)
-    if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if ((this) == TESObjectREFR_pPlayerRefr) {
         bool clear = (parentCell == 0);  // src: GUESS (medium) (true when no parent cell)
         if (!clear) {
             Actor* condArg = this;  // src: GUESS (low)
@@ -10472,7 +10455,7 @@ float* Actor::GetLookingAtLocation(float* out__p /* src: GUESS (medium) */) {
   out->outX = NiPoint3_ZERO;
   out->outZ = g_HighProcessData_ctor_float_2;
   out->outY = g_HighProcessData_ctor_float;
-  if (!record || (void*)this != TESObjectREFR_pPlayerRefr) {
+  if (!record || this != TESObjectREFR_pPlayerRefr) {
     // Fall back to the race's record when there is no cached one for this actor.
     TESRace* race = this->race;  // src: GUESS (medium)
     if (!race || (record = (BGSBodyPartData*)TESRace_GetBodyPartData((char*)race)) == 0)
@@ -10524,13 +10507,13 @@ void Actor::SetActorStartingPosition() {
     TESObjectCELL* const cell = this->parentCell;
     long long world = 0;
     if (cell && (*(char*)&cell->cellFlags & 1)) {
-        *(long long*)&((BGSLocation*)this->editorLocForm) = (long long)cell;
+        *(long long*)&(this->editorLocForm) = (long long)cell;
     } else {
         world = (long long)this->GetWorldSpace();
-        *(long long*)&((BGSLocation*)this->editorLocForm) = world;
+        *(long long*)&(this->editorLocForm) = world;
     }
     if (cell) {
-        *(long long*)&((ActorMover*)this->editorLocation) = (long long)cell->GetLocation();
+        *(long long*)&(this->editorLocation) = (long long)cell->GetLocation();
     } else if (world) {
         *(long long*)&((ActorMover*)this->editorLocation) = TESWorldSpace_GetLocationForWorldCoord((char*)world, (float*)&this->editorLocCoord);
     }
@@ -10660,7 +10643,7 @@ static_assert(offsetof(Action, events) == 0x28 && offsetof(Action, unk58) == 0x5
 __forceinline void GoDown(Actor* actor, unsigned int state) {
     unsigned int handle;
     Reference held;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(actor->GetHandle(&handle), (long long*)&held.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(actor->GetHandle(&handle), &held.p);
     const long long listeners = (long long)ScriptEventSourceHolder::GetSingleton() + 0x420;
     {
         Reference event(held);          // TESEnterBleedoutEvent
@@ -10669,12 +10652,12 @@ __forceinline void GoDown(Actor* actor, unsigned int state) {
     if (state == kEssentialDown) {
         const float usualRate = fBleedoutRate;
         TESNPC* const base = (TESNPC*)actor->data.objectReference;
-        const float rate = AiFormulas::CalcBleedoutHealth(static_cast<ActorValueOwner*>(actor), (TESActorBase*)base, base->npcClass);
+        const float rate = AiFormulas::CalcBleedoutHealth(static_cast<ActorValueOwner*>(actor), base, base->npcClass);
         sub_1406cf3c0((long long*)actor, rate / usualRate);
     }
     // An enemy of the player stays down for longer.
     const bool isAgainstPlayer = actor->IsInCombat() &&
-        (actor->IsInCombatWithActor((Actor*)g_pPlayer) || Actor_IsHostileToActorWithThreshold(actor, (long long)g_pPlayer, 0xFF));
+        (actor->IsInCombatWithActor(g_pPlayer) || Actor_IsHostileToActorWithThreshold(actor, (long long)g_pPlayer, 0xFF));
     if (isAgainstPlayer && actor->currentProcess)
         AIProcess_SetEssentialDownTimer((char*)actor->currentProcess, fEssentialDeathTime);
 }
@@ -10716,7 +10699,7 @@ void Actor::SetLifeState(unsigned long long wanted) {
     const unsigned int now = StateOf(this);
     if (now == last) return;
     if (now == kDead || (last == kDead && now != kDying)) {
-        if ((void*)this != TESObjectREFR_pPlayerRefr && this->Get3D2() && TaskQueueInterface_ShouldUseTaskQueue())
+        if (this != TESObjectREFR_pPlayerRefr && this->Get3D2() && TaskQueueInterface_ShouldUseTaskQueue())
             TaskQueueInterface_PostAddRefMessage((long long)TaskQueueInterface_pInstance, this);
         return;
     }
@@ -10729,7 +10712,7 @@ void Actor::SetLifeState(unsigned long long wanted) {
     Action action(this, isDown ? kActionBleedoutStart : kActionBleedoutStop);
     TESActionData_Process(&action);
     if (isDown) GoDown(this, now);
-    if ((void*)this == TESObjectREFR_pPlayerRefr) SwitchPlayersView(isDown);
+    if (this == TESObjectREFR_pPlayerRefr) SwitchPlayersView(isDown);
 }
 
 // sub_1406936b0  name: Actor::ClearDeathState  // src: COMMONLIB (CommonLibSSE-po3)
@@ -10767,7 +10750,7 @@ void Actor::ClearDeathState() {
     char flagOut = 0;  // src: GUESS (low) (out-param for sub_1406b7d50)
     IAnimationGraphManagerHolder_UpdateRagdollConstraints(&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)), &flagOut);
     if (layerDirty) {
-        bhkUtilFunctions::SetLayer(((NiAVObject*)root3D), 8);
+        bhkUtilFunctions::SetLayer(root3D, 8);
     }
 
     BSFaceGenAnimationData* faceGenData = this->GetFaceGenAnimationData();  // src: GUESS (high) (type from vtbl slot)
@@ -11359,7 +11342,7 @@ struct CollectedLists {
         tls_pathingStreamScrapMaps = nullptr;
         BSScrapArray_dtor_ba500((char*)&lists[2]);
         BSScrapArray_dtor_ba450((char*)&lists[1]);
-        BSScrapArray_dtor_ba3b0((char*)&lists[0]);
+        BSScrapArray_dtor_ba3b0(&lists[0]);
     }
 };
 
@@ -11665,7 +11648,7 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
     MovementControllerNPC* oldController = this->movementController;
     if (oldController && ((this->race->data.flags >> 7) & 1)) {
       this->movementController = nullptr;
-      if (_InterlockedExchangeAdd((volatile long*)&oldController->_refCount, -1) == 1) ((PolymorphicObject*)oldController)->DeletingDtor(1);
+      if (_InterlockedExchangeAdd(&oldController->_refCount, -1) == 1) ((PolymorphicObject*)oldController)->DeletingDtor(1);
       this->CreateMovementController();
       doTail = true;
     }
@@ -11722,7 +11705,7 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
 void Actor::InitLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(14069a240);
     BGSLoadFormBuffer* buf = buf__p;
-    this->TESObjectREFR::InitLoadGame((char*)buf);
+    this->TESObjectREFR::InitLoadGame(buf);
     if (this->Get3D2()) {
         NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium)
         if (TESHavokUtilities_Should3DRagDoll(this, obj3D))
@@ -11823,7 +11806,7 @@ void Actor::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
         CombatController_dtor(oldCombat);
         ((void (*)(void* p, size_t size))operator_delete_sized)(oldCombat, 0xE0);
     }
-    *(void**)&((TESFaction*)this->combatController) = nullptr;
+    *(void**)&(this->combatController) = nullptr;
 
     this->ClearMagicCasters();
 
@@ -11949,8 +11932,8 @@ void Actor::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
 
     MovementControllerNPC* oldMovement = this->movementController;
     if (oldMovement) {
-        *(char**)&((TESPackage*)this->movementController) = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&oldMovement->_refCount, -1) == 1) {
+        *(char**)&(this->movementController) = nullptr;
+        if (_InterlockedExchangeAdd(&oldMovement->_refCount, -1) == 1) {
             ((PolymorphicObject*)oldMovement)->DeletingDtor(1);
         }
         this->CreateMovementController();
@@ -12035,7 +12018,7 @@ bool Actor::IsAtPoint(float* pos /* src: GUESS (high) */, float radius /* src: G
     SKD_FN(14069c190);
     int cmp = 0;  // src: GUESS (medium) -- -1 / 0 / 1 comparison result
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
-    bhkCharacterController* procData = (bhkCharacterController*)(process ? (char*)AIProcess_GetCharController(process) : nullptr);  // src: GUESS (low)
+    bhkCharacterController* procData = (process ? AIProcess_GetCharController(process) : nullptr);  // src: GUESS (low)
 
     float dx = this->data.location.x - pos[0];  // src: GUESS (high)
     float dy = this->data.location.y - pos[1];  // src: GUESS (high)
@@ -12100,7 +12083,7 @@ int Actor::GetFactionRank(TESFaction* faction /* src: GUESS (medium) */, bool al
     SKD_FN(14069d3c0);
   int rank = -1;  // src: GUESS (high)
   // sub_140171100 is the extra-data lookup for the faction list (name not confirmed)
-  Opaque_14069d3c0_extraFaction* extraFaction = (Opaque_14069d3c0_extraFaction*)((void* (*)(void*))ExtraDataList_GetFactionChangesExtra)(&this->extraList);  // src: GUESS (medium)
+  ExtraFactionChanges* extraFaction = (ExtraFactionChanges*)((void* (*)(void*))ExtraDataList_GetFactionChangesExtra)(&this->extraList);  // src: GUESS (medium)
   // Extra faction rank is checked first; the base-form lookup is the fallback.
   if (extraFaction && ExtraFactionChanges_FindRank((char*)extraFaction, faction, &rank)) return rank;
   // Known as Actor::LookupFactionRank (sub_1401dd650); 0x30 is the faction container inside the base object.
@@ -12126,7 +12109,7 @@ void Actor::SetFactionRank(TESFaction* key /* src: GUESS (low) */, char value /*
         if (listNode) {
             FactionUtil_IntegrateFactionArrays(reinterpret_cast<unsigned*>(&arr.cap),
                           reinterpret_cast<long long*>(refData + 0x70),
-                          reinterpret_cast<long long*>((char*)&listNode->factionRanks));
+                          reinterpret_cast<long long*>(&listNode->factionRanks));
         } else {
             ((ExtraDataList*)&self->extraList)->AddFactionChangesExtra();
             tbl = call_140171100((char*)&self->extraList);
@@ -12180,7 +12163,7 @@ void Actor::ModFactionRank(TESFaction* faction /* src: GUESS (medium) */, char r
     if (faction) {
         unsigned int rankIndex = 0xFFFFFFFF;
         typedef char* (*fn_t)(char*);
-        Opaque_14069d680_v8* factionChanges = (Opaque_14069d680_v8*)((fn_t)ExtraDataList_GetFactionChangesExtra)((char*)&this->extraList);
+        ExtraFactionChanges* factionChanges = (ExtraFactionChanges*)((fn_t)ExtraDataList_GetFactionChangesExtra)((char*)&this->extraList);
         int currentRank;
         if (factionChanges && ExtraFactionChanges_FindRank((char*)factionChanges, faction, (int32_t*)&rankIndex))
             currentRank = rankIndex;
@@ -12320,9 +12303,9 @@ void Actor::DoDeathStuff() {
     SKD_FN(1406a1170);
   if (bEssentialTakeNoDamage_GamePlay != 0 && (this->boolFlags >> 0x12 & 1) != 0) return;
 
-  unsigned flags = ((Struct_1406a1170_this*)((long long*)this))->boolBits;  // src: GUESS (medium) (flags word at +0xe8)
+  unsigned flags = ((Struct_1406a1170_this*)(this))->boolBits;  // src: GUESS (medium) (flags word at +0xe8)
   if ((flags >> 0x17 & 1) != 0) { this->SetLifeState(2); return; }
-  ((Struct_1406a1170_this*)((long long*)this))->boolBits = flags | 0x800000;
+  ((Struct_1406a1170_this*)(this))->boolBits = flags | 0x800000;
 
   long long lightHolder[3];
   if ((flags & 4) != 0) {
@@ -12334,7 +12317,7 @@ void Actor::DoDeathStuff() {
 
   int cellHandles[2];  // src: GUESS (medium) (two cell handles)
   cellHandles[0] = *(long long*)&this->myKiller;
-  if (cellHandles[0] == hPlayer && (((Struct_1406a1170_this*)((long long*)this))->boolBits >> 2 & 1) != 0 &&
+  if (cellHandles[0] == hPlayer && (((Struct_1406a1170_this*)(this))->boolBits >> 2 & 1) != 0 &&
       this->data.objectReference != nullptr) {
     TESActorBaseData_SetPCFactionFlags((long long)this->data.objectReference + 0x30, 0);
     cellHandles[0] = *(long long*)&this->myKiller;
@@ -12376,9 +12359,9 @@ void Actor::DoDeathStuff() {
   }
 
   if (((long long*)this) != (long long*)(*(long long*)&g_pPlayer)) {
-    unsigned flagsCopy = ((Struct_1406a1170_this*)((long long*)this))->boolBits;  // src: GUESS (medium) (re-read flags)
-    if ((flagsCopy >> 0x1a & 1) != 0) { sub_140757ed0(((long long)g_pPlayer)); flagsCopy = ((Struct_1406a1170_this*)((long long*)this))->boolBits; }
-    ((Struct_1406a1170_this*)((long long*)this))->boolBits = flagsCopy & 0xfbffffff;
+    unsigned flagsCopy = ((Struct_1406a1170_this*)(this))->boolBits;  // src: GUESS (medium) (re-read flags)
+    if ((flagsCopy >> 0x1a & 1) != 0) { sub_140757ed0(((long long)g_pPlayer)); flagsCopy = ((Struct_1406a1170_this*)(this))->boolBits; }
+    ((Struct_1406a1170_this*)(this))->boolBits = flagsCopy & 0xfbffffff;
     this->boolFlags = this->boolFlags | 0x80;
   }
 }
@@ -12452,7 +12435,7 @@ struct ReferencePointer {
 // The one the actor looks at no longer looks back.
 __forceinline void LetListenerGo(TESObjectREFR* listener) {
     Actor* const other = listener && listener->formType == FormType::kActorCharacter ? (Actor*)listener : nullptr;
-    if (!other || !other->currentProcess || (char*)other == (char*)g_pPlayer)
+    if (!other || !other->currentProcess || other == g_pPlayer)
         return;
     unsigned int nobody = BSUntypedPointerHandle_16_10_hNull;
     sub_1406f6b80((char*)other->currentProcess, &nobody);
@@ -12687,9 +12670,9 @@ void Actor::CreateMovementController() {
         if (newCtrl != oldCtrl) {
             // Refcounted swap: take a ref on the new object, drop the old one.
             if (newCtrl)
-                _InterlockedIncrement((volatile long*)&newCtrl->_refCount);
-            *(void**)&((TESPackage*)this->movementController) = newCtrl;
-            if (oldCtrl && _InterlockedExchangeAdd((volatile long*)&oldCtrl->_refCount, -1) == 1)
+                _InterlockedIncrement(&newCtrl->_refCount);
+            *(void**)&(this->movementController) = newCtrl;
+            if (oldCtrl && _InterlockedExchangeAdd(&oldCtrl->_refCount, -1) == 1)
                 ((void (*)(void*, int))(*(const MovementControllerNPC_vtbl**)oldCtrl)->__vecDelDtor)(oldCtrl, 1);
         }
         MovementControllerNPC* ctrl = this->movementController;  // src: GUESS (medium)
@@ -12753,7 +12736,7 @@ void Actor::StopMoving(float delta /* src: GUESS (medium) */, Opaque_1406a6050_a
         Struct_1406a6050_effTarget* effTarget = 0;  // src: GUESS (medium)
         unsigned flags = *(unsigned*)&this->actorState1 & 0x1c0000;   // actorState1 is at +0xc8 (src: GUESS (low))
         if ((flags == 0 || flags == 0x140000) &&
-            (((char (*)(Actor*, void*, ...))Actor_GetMount)(this, &effTarget, (void*)arg3, (void*)arg4) == 0 ||
+            (((char (*)(Actor*, void*, ...))Actor_GetMount)(this, &effTarget, arg3, arg4) == 0 ||
              ((flags = effTarget->lifeState & 0x1c0000, (flags == 0 || flags == 0x140000)) &&
               Actor_HasRequestedFlight((long long)effTarget) == 0))) {
             long long ownerRef = 0;  // src: GUESS (medium)
@@ -12814,7 +12797,7 @@ bool Actor::ComputePathLookAtPoint(float minValue /* src: GUESS (medium) */, flo
         } else {
             clamped = scaled > minValue ? scaled : minValue;
         }
-        bool updated = ((IMovementQueryPathFollowing*)ctrlObj)->FindPointOnPath_D(clamped, (void*)outBuf);  // src: GUESS (low)
+        bool updated = ((IMovementQueryPathFollowing*)ctrlObj)->FindPointOnPath_D(clamped, outBuf);  // src: GUESS (low)
         bool done = updated;  // src: GUESS (low)
         if (!done) {
             float speed = 0.0f;  // src: GUESS (low)
@@ -12871,7 +12854,7 @@ int Actor::OnActivateDoor(MovementMessageDoor* door /* src: GUESS (medium) */) {
         AIProcess_SetApproachingAutoTeleportDoor((char*)actorProc, nullptr);
         actorProc = this->currentProcess;
     }
-    TESPackage* info = AIProcess_GetRunOncePackage((Struct_1406e8240*)actorProc);  // src: GUESS (medium)
+    TESPackage* info = AIProcess_GetRunOncePackage(actorProc);  // src: GUESS (medium)
     if (info && info->procedureType == 0x31) {
         return outcome;  // src: GUESS (low)
     }
@@ -13022,25 +13005,25 @@ long long Actor::InitValues() {
 void Actor::SwitchRace(TESRace* newTarget /* src: GUESS (medium) */, unsigned char flag) {
     SKD_FN(1406ad970);
   if (!newTarget) return;
-  if (((char*)newTarget) == (char*)this->race) return;
+  if ((newTarget) == this->race) return;
   if (this->IsDead(0)) return;
   if (this->currentProcess && ((char (*)(void*))AIProcess_GetKillQueued)(this->currentProcess)) return;
   if (this->race) this->DispelPermanentMagic(0, true, 0, 0);
   this->raceSwitchFlags |= 1;
   bool sneak = false;  // src: GUESS (medium) -- set when the player sneak state is started
   TESNPC* ownerRef = (TESNPC*)(this->data.objectReference);  // src: GUESS (medium)
-  if (flag && (char*)this == ((char*)TESObjectREFR_pPlayerRefr) && TESRace_IsBeastRace(newTarget) && g_pPlayer->preTransformationData == nullptr) {
+  if (flag && this == TESObjectREFR_pPlayerRefr && TESRace_IsBeastRace(newTarget) && g_pPlayer->preTransformationData == nullptr) {
     sub_14075d0a0(g_pPlayer);
     sneak = true;
   }
   if (TESNPC_SwitchRace(ownerRef, newTarget)) {
-    if (!sneak && flag && (char*)this == ((char*)TESObjectREFR_pPlayerRefr) && g_pPlayer->preTransformationData != nullptr) {
+    if (!sneak && flag && this == TESObjectREFR_pPlayerRefr && g_pPlayer->preTransformationData != nullptr) {
       if (!TESRace_IsBeastRace((TESRace*)PlayerCharacter_GetChallengeTestInfo(g_pPlayer))) g_pPlayer->TeardownSubObject0xBE0();
     }
     if (this->currentProcess) ((void (*)(void*, int))AIProcess_Set3DUpdateFlag)(this->currentProcess, 0x24);
     ((void (*)(void*, int))sub_1406e1ab0)(&static_cast<ActorState&>(*this), 0);
     TESRace* prevTarget;  // src: GUESS (medium) -- previous race (char-gen race for the player, else the NPC's original race)
-    if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if (this == TESObjectREFR_pPlayerRefr) {
       g_pPlayer->SetSneaking(0);
       PlayerCharacter_ShowStealthMeter(g_pPlayer, 0.0f);
       prevTarget = g_pPlayer->charGenRace;
@@ -13139,7 +13122,7 @@ bool Actor::ConstructAnimationGraph(void** animGraphSlot /* src: GUESS (medium) 
     if (graph != oldGraph) {
         // refcount lives at +8 of the graph object
         if (graph)
-            _InterlockedIncrement((volatile long*)&graph->_refCount);
+            _InterlockedIncrement(&graph->_refCount);
         *animGraphSlot = graph;
         if (oldGraph && _InterlockedExchangeAdd((volatile long*)((Struct_1406b00b0_oldGraph*)oldGraph)->refCount, -1) == 1)
             ((PolymorphicObject*)oldGraph)->DeletingDtor(1);
@@ -13616,7 +13599,7 @@ long long Actor::UpdateActor3DPosition() {
   if (!root3D) return 0;
 
   AIProcess* process = this->currentProcess;  // src: GUESS (medium)
-  bhkCharacterController* procInfo = (bhkCharacterController*)(process ? (char*)AIProcess_GetCharController(process) : 0);  // src: GUESS (low)
+  bhkCharacterController* procInfo = (process ? AIProcess_GetCharController(process) : 0);  // src: GUESS (low)
   float px = this->data.location.x;  // src: GUESS (high)
   float py = this->data.location.y;  // src: GUESS (high)
   float pz = this->data.location.z;  // src: GUESS (high)
@@ -13939,7 +13922,7 @@ bool Actor::AddWornItem(TESBoundObject* item, int count /* src: GUESS (medium) *
             for (int i = 0; i < kNumArmorPlaces; ++i) {
                 TESForm* const worn = body->object->objects[i].item;
                 BGSBipedObjectForm* const wornPlaces = (BGSBipedObjectForm*)RTDynamicCast_a97da(worn, 0, desc_1420db9f8, desc_1420dfb70, 0);
-                if (!wornPlaces || wornPlaces == (const BGSBipedObjectForm*)skin || !wornPlaces->FillsBipedSlot(place) || worn->formType == FormType::kRace) continue;
+                if (!wornPlaces || wornPlaces == skin || !wornPlaces->FillsBipedSlot(place) || worn->formType == FormType::kRace) continue;
 
                 InventoryEntryData* const entry = (InventoryEntryData*)((InventoryChanges*)ExtraDataList_GetInventoryChanges((BaseExtraList*)&this->extraList))->GetWornItem(place, 0, 0, 0);  // what is worn at this place of the body, a copy we have to delete
                 ExtraDataList* wornData = nullptr;
@@ -14221,7 +14204,7 @@ char Actor::DoMakeDefaultMovementParameters(void** slot /* src: GUESS (medium) *
     void* oldParams = *slot;  // src: GUESS (medium) previously held pointer
     if (params != oldParams) {
         if (params)
-            _InterlockedIncrement((volatile long*)&params->_refCount);
+            _InterlockedIncrement(&params->_refCount);
         *slot = params;
         if (oldParams && _InterlockedExchangeAdd((volatile long*)((Struct_1406b00b0_oldGraph*)oldParams)->refCount, -1) == 1)
             ((PolymorphicObject*)oldParams)->DeletingDtor(1);
@@ -14372,7 +14355,7 @@ bool Actor::GetGraphVariableImpl1(void* variableName /* src: GUESS (high) */, vo
 // sub_1406b6300: populates an actor/reference state descriptor struct at rdx from the object at rcx
 void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUESS (low) */) {
     SKD_FN(1406b6300);
-    BSAnimationUpdateData* desc = (BSAnimationUpdateData*)desc__p;
+    BSAnimationUpdateData* desc = desc__p;
     if (Actor_ModifyAnimationUpdateData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Actor_ModifyAnimationUpdateData_guard);
         if (Actor_ModifyAnimationUpdateData_guard == -1) {
@@ -14509,7 +14492,7 @@ Actor* Actor::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     *(void**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this) = Actor_vftable_BSTEventSink_2;
     (*(void**)&static_cast<BSTEventSinkT<bhkCharacterMoveFinishEvent>&>(*this)) = Actor_vftable_BSTEventSink_3;
     (*(void**)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this)) = Actor_vftable_IPostAnimationChannelUpdateFunctor;
-    if (!*((char*)&this->preDestroyed))
+    if (!*(&this->preDestroyed))
         this->Actor::Predestroy();
     DeleteCriticalSection((LPCRITICAL_SECTION)&this->physicsLock);
     volatile long* bipedRefCount = (volatile long*)this->biped;  // src: GUESS (medium) biped refcount
@@ -14525,7 +14508,7 @@ Actor* Actor::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     }
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
     MovementControllerNPC* movementController = this->movementController;
-    if (movementController && _InterlockedExchangeAdd((volatile long*)(&movementController->_refCount), -1) == 1)
+    if (movementController && _InterlockedExchangeAdd((&movementController->_refCount), -1) == 1)
         ((void (*)(void*, int))(*(MovementControllerNPC_vtbl**)(movementController))->__vecDelDtor)(movementController, 1);
     IPostAnimationChannelUpdateFunctor_dtor_c1b00(&(*(void**)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this)));
     (*(void**)&static_cast<BSTEventSinkT<bhkCharacterMoveFinishEvent>&>(*this)) = BSTEventSink_bhkCharacterMoveFinishEvent_vftable;
@@ -14549,7 +14532,7 @@ void* Actor::BuildCharacterControllerInfo(char* outData__p /* src: GUESS (low) *
     volatile long* handle = (volatile long*)refObj;  // src: GUESS (medium)
     volatile long* handleOwned = (volatile long*)refObj;  // src: GUESS (medium)
     if (refObj) {
-        _InterlockedIncrement((volatile long*)&refObj->_refCount);
+        _InterlockedIncrement(&refObj->_refCount);
         handle = handleOwned;
     }
     Struct_1406bdb10_loadedData* loadedData = (Struct_1406bdb10_loadedData*)this->loadedData;
@@ -14566,7 +14549,7 @@ void* Actor::BuildCharacterControllerInfo(char* outData__p /* src: GUESS (low) *
                     _InterlockedIncrement(handle + 2);
                 handleOwned = handle;
                 if (refObj) {
-                    if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
                         ((NiRefObject*)refObj)->DeleteThis();
                     handle = handleOwned;
                     goto done;
@@ -14584,7 +14567,7 @@ done:
     outData->SetPositionImpl(havokPos);
     *(float*)&outData->acrobatics = this->GetAcrobatics();
     BGSKeyword* keyword = 0;  // src: GUESS (medium)
-    ((Struct_1406bdb10_outData*)outData)->isNotPlayer = ((char*)this) != ((char*)TESObjectREFR_pPlayerRefr);
+    ((Struct_1406bdb10_outData*)outData)->isNotPlayer = this != TESObjectREFR_pPlayerRefr;
     Struct_1406acb90_defaultObjMgr* objManager = (Struct_1406acb90_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (high)
     if (objManager->isKeywordSet)
         keyword = (BGSKeyword*)objManager->npcKeyword;
@@ -14680,13 +14663,13 @@ void Actor::HandleStateChange(float delta /* src: GUESS (low) */) {
         if (((this->boolFlags >> 1) & 1) != 0) return;
         char lockedResult;  // src: GUESS (medium) result of the locked check
         {
-          LockG g((char*)&this->extraList._lock);  // src: GUESS (low) scope guard for the locked check
+          LockG g(&this->extraList._lock);  // src: GUESS (low) scope guard for the locked check
           lockedResult = BaseExtraList_HasExtra((BaseExtraList*)&this->extraList, 0xa9);
         }
         if (lockedResult == 0) return;
       }
       // Special global actor with +0x161 set skips the fallback.
-      if (((char*)this) != TESObjectREFR_pPlayerRefr || ((PlayerCamera*)PlayerCamera_pInstance)->bowZoomedIn == 0)
+      if ((this) != TESObjectREFR_pPlayerRefr || ((PlayerCamera*)PlayerCamera_pInstance)->bowZoomedIn == 0)
         this->UpdateActorValueRegen(0x1a, delta);
     }
   }
@@ -14738,7 +14721,7 @@ float Actor::GetPermanentActorValue_1406c4e20(int actorValue /* src: GUESS (high
 // sub_1406c4ef0: compute and cache actor value float
 float Actor::GetBaseActorValue_1406c4ef0(int actorValue /* src: GUESS (high) */) {
     SKD_FN(1406c4ef0);
-    Actor* self /* src: GUESS (high) */ = (Actor*)this;
+    Actor* self /* src: GUESS (high) */ = this;
     intptr_t idx = actorValue;  // src: GUESS (medium) actor value index
     unsigned char** cache = (unsigned char**)&self->movementController;  // src: GUESS (low) cache slot at +0x150
     float val = 0.0f;  // src: GUESS (medium) cached result
@@ -14753,7 +14736,7 @@ float Actor::GetBaseActorValue_1406c4ef0(int actorValue /* src: GUESS (high) */)
     Struct_1406c4ef0_avInfo* avInfo = (Struct_1406c4ef0_avInfo*)((char**)((Struct_1406c4ef0_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->actorValues)[idx];  // src: GUESS (medium) actor value info record
     unsigned int flags = avInfo->flags;  // src: GUESS (medium) info flags
 
-    if (test_bit_1406c4ef0(flags, 11) || ((char*)self - 0xB8) == ((char*)TESObjectREFR_pPlayerRefr) || test_bit_1406c4ef0(flags, 7)) {
+    if (test_bit_1406c4ef0(flags, 11) || ((char*)self - 0xB8) == TESObjectREFR_pPlayerRefr || test_bit_1406c4ef0(flags, 7)) {
         if ((char*)self - 0xB8 == 0)
             self = 0;
         if (ActorValueOwner_GetValueByIndex((long long)self, idx, &val)) {
@@ -14877,7 +14860,7 @@ double Actor::UpdateHeldWardSpells(unsigned int kind /* src: GUESS (medium) */, 
                 if (sp) {
                     unsigned int spellKind = ((unsigned int (*)(char*))(*(const MagicItem_vtbl**)(sp))->GetCastingType)((char*)sp);  // src: GUESS (medium)
                     if (spellKind == 2) {
-                        if (sub_140151630((void*)obj->currentSpell, spellKind + 0x3d))
+                        if (sub_140151630(obj->currentSpell, spellKind + 0x3d))
                             obj->InterruptCast(false);
                     }
                 }
@@ -14949,7 +14932,7 @@ void* Actor::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
         fixedStrings = (NiObjectNET*)FixedStrings_GetSingleton();
         attachedObj = (Struct_1406c84c0_attachedObj*)((void* (*)(void*, void*))(*(NiAVObject_vtbl**)attachNode)->GetObjectByName)(attachNode, ((Struct_1406c84c0_fixedStrings*)fixedStrings)->arrowNodeName);
         if (attachedObj) {
-            if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && !((unsigned int (*)())GetGlobal_4a4d0)()) {
+            if ((this) == TESObjectREFR_pPlayerRefr && !((unsigned int (*)())GetGlobal_4a4d0)()) {
                 resultCode = Actor_GetAmmoCount(this, procData);
                 if (resultCode == 1)
                     goto LABEL_14;
@@ -15007,7 +14990,7 @@ unsigned int Actor::UseAmmo(int shotCount /* src: GUESS (high) */) {
         unsigned int ammoCount = InventoryEntryData_GetCountDelta((char*)equippedObj);  // src: GUESS (medium)
         Struct_1406c8a80_owner* owner = (Struct_1406c8a80_owner*)*(char**)this->currentProcess->GetCurrentWeapon(0);  // src: GUESS (low)
         TESBoundObject* ammoHandle = (TESBoundObject*)(*(unsigned long long*)AIProcess_GetBothHands(this->currentProcess));  // src: GUESS (low)
-        if ((void*)this != ((void*)g_pPlayer) &&
+        if (this != (g_pPlayer) &&
             (!owner ||
              ((owner->flags & 2) == 0 &&
               (owner->unk19E < 0 || ((this->boolBits >> 26) & 1) == 0)))) {
@@ -15082,7 +15065,7 @@ unsigned int Actor::CalculateCachedOwnerIsInCombatantFaction() {
         target = resolved;
         if (resolved) {
             BSHandleRefObject* rc = &static_cast<BSHandleRefObject&>(*resolved);       // src: GUESS (medium) (refcount block of the resolved ref)
-            if (((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&rc->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -15157,7 +15140,7 @@ unsigned long long Actor::GetCombatGroup() {
 // Virtual-gated dispatch: if gate fails or sub-object flag set return true, else forward to sub_140818c50.
 char Actor::CheckValidTarget(TESObjectREFR* target) {
     SKD_FN(1406c9340);
-    if (!this->IsInCombat() || *((char*)&((CombatController*)this->combatController)->ignoringCombat))
+    if (!this->IsInCombat() || *(&((CombatController*)this->combatController)->ignoringCombat))
         return 1;
     Struct_140818870* handler = (Struct_140818870*)(void *)this->GetCombatGroup();  // src: GUESS (low)
     if (handler)
@@ -15220,7 +15203,7 @@ int Actor::UpdateCombat() {
                         sub_1406fe6f0((char*)this->currentProcess, (char*)refPtr);
                         if (refPtr) {
                             BSHandleRefObject* obj = &static_cast<BSHandleRefObject&>(*refPtr);
-                            if ((((unsigned)_InterlockedExchangeAdd((volatile long*)&refPtr->_refCount, -1) - 1) & 0x3FF) == 0)
+                            if ((((unsigned)_InterlockedExchangeAdd(&refPtr->_refCount, -1) - 1) & 0x3FF) == 0)
                                 ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)obj)->DeleteThis)((char*)obj);
                         }
                     }
@@ -15240,7 +15223,7 @@ int Actor::UpdateCombat() {
 
 L27:
     if (combatCtrl)
-        sub_140668f20(((void*)TaskQueueInterface_pInstance), this);
+        sub_140668f20(TaskQueueInterface_pInstance, this);
 
 Ltail:
     return Actor_UpdateCombatData(this);
@@ -15260,7 +15243,7 @@ void Actor::StopCombat() {
         && ((this->boolBits >> 30) & 1) != 0
         && Actor_IsPlayerResistingArrest(self) != 0
         && ((Actor*)self)->IsInCombat()
-        && (char*)this->currentProcess != nullptr
+        && this->currentProcess != nullptr
         && LookupHandle(reinterpret_cast<unsigned*>(((char* (*)(char* a, char* b))AIProcess_GetTarget)((char*)this->currentProcess, tmpHandleBuf))).p == (char*)g_pPlayer;
 
     if (isPlayerTarget) {
@@ -15280,7 +15263,7 @@ void Actor::StopCombat() {
 
     ((Actor*)self)->SetBeenAttacked(nullptr);
 
-    if ((void*)this->combatController != nullptr) {
+    if (this->combatController != nullptr) {
         ((Actor*)self)->ResetAIProcessFlags();
         delete (SubObj160*)this->combatController;
         this->combatController = nullptr;
@@ -15288,7 +15271,7 @@ void Actor::StopCombat() {
 
         if (((this->boolFlags >> 5) & 1) == 0
             && Actor_GetEssential((Actor*)self, true)
-            && (*reinterpret_cast<unsigned*>((char*)&this->actorState1) & 0x1E00000) != 0xE00000) {
+            && (*reinterpret_cast<unsigned*>(&this->actorState1) & 0x1E00000) != 0xE00000) {
             Actor_RestoreFullHealthAndConditions(self);
         }
 
@@ -15310,13 +15293,13 @@ void Actor::StopCombat() {
             BSTEventSource_Event_SendEvent_64b70((char*)&mgr->unk2C0, &ev);
         }
 
-        if ((char*)this->currentProcess != nullptr) {
+        if (this->currentProcess != nullptr) {
             float val = Actor_GetDamagedActorValueRegenDelay(self, 0x18);  // src: GUESS (low)
             AIProcess_SetRegenDelay((AIProcess*)(*reinterpret_cast<char**>((char*)&this->currentProcess)), 0x18, val);
         }
     }
 
-    AIProcess* process = (AIProcess*)*reinterpret_cast<char**>((char*)&this->currentProcess);  // src: GUESS (medium)
+    AIProcess* process = (AIProcess*)*reinterpret_cast<char**>(&this->currentProcess);  // src: GUESS (medium)
     if (process != nullptr) {
         process->SetCombatFlag((char)nullptr);
         sub_1406fe820((char*)this->currentProcess);
@@ -15629,7 +15612,7 @@ TESAmmo* Actor::GetCurrentAmmo() {
 bool Actor::CheckBleedout(Actor* refArg /* src: GUESS (low) */, float budget /* src: GUESS (low) */) {
     SKD_FN(1406cef50);
     bool result = false;  // src: GUESS (high) returned as the outcome
-    if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr))
+    if ((this) == TESObjectREFR_pPlayerRefr)
         return false;
     if (this->IsDead(0))
         return false;
@@ -15733,7 +15716,7 @@ __forceinline void EndInteraction(Actor* actor, unsigned char isInstant) {
     RefrInteraction* interaction = nullptr;
     if (TESObjectREFR_GetInteraction(actor, (void**)&interaction))
         RefrInteraction_EndInteraction((void**)&interaction, isInstant + 1);
-    if (interaction && _InterlockedExchangeAdd((volatile long*)&interaction->_refCount, -1) == 1)
+    if (interaction && _InterlockedExchangeAdd(&interaction->_refCount, -1) == 1)
         ((PolymorphicObject*)interaction)->DeletingDtor(1);
 }
 
@@ -15845,7 +15828,7 @@ void Actor::StopInteractingQuick(unsigned char isInstant /* src: GUESS (medium) 
         SetSitSleepState(this, kNormal);
     } else {
         const bool isSettled = state == kIsSitting || state == kIsSleeping;
-        if ((void*)this == TESObjectREFR_pPlayerRefr && isInstant && isSettled) {
+        if (this == TESObjectREFR_pPlayerRefr && isInstant && isSettled) {
             ControlMap_LoadStoredControls(ControlMap_pInstance);
             PlayerCamera_StopFurnitureMode((long long)PlayerCamera_pInstance, 0);
         }
@@ -15879,7 +15862,7 @@ unsigned int Actor::PutActorOnMountQuick() {
         if (TESObjectREFR_GetInteraction(this, (void**)&lookupRef))
             ((MountInteraction*)lookupRef)->GetTargetAsActor((void**)&mountRef);
         RefrInteraction* refObj = (RefrInteraction*)lookupRef;  // src: GUESS (low)
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(const RefrInteraction_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     }
     if (mountRef) {
@@ -15929,7 +15912,7 @@ bool Actor::GetControllingActor(Actor** out /* src: GUESS (high) */) {
     if (!Bit_(this->boolFlags, 1)) {
       bool found;  // src: GUESS (medium) -- result of the rec 0xa9 lookup
       {
-        Lk lock((char*)&this->extraList._lock);  // src: GUESS (medium) -- lock held only around the lookup
+        Lk lock(&this->extraList._lock);  // src: GUESS (medium) -- lock held only around the lookup
         found = BaseExtraList_HasExtra((BaseExtraList*)&this->extraList, 0xa9);
       }
       if (found) {
@@ -15947,7 +15930,7 @@ bool Actor::GetControllingActor(Actor** out /* src: GUESS (high) */) {
   }
   if (*out == 0) {
     if (this) {
-      _InterlockedIncrement((volatile long*)&this->_refCount);  // add-ref for the out holder
+      _InterlockedIncrement(&this->_refCount);  // add-ref for the out holder
       *out = this;
     }
   }
@@ -15960,7 +15943,7 @@ void Actor::SetRefraction(bool enable /* src: GUESS (low) */, float refraction /
     SKD_FN(1406d3c80);
     bool enableEffective = enable;  // src: GUESS (medium)
     float refractionEffective = refraction;  // src: GUESS (medium)
-    if (enable && !(refraction > 0.0f) && (void*)this->currentProcess)
+    if (enable && !(refraction > 0.0f) && this->currentProcess)
         refractionEffective = sub_1407270f0(this->currentProcess);  // retail passes it in rcx (Hex-Rays dropped the argument, 2026-11-11)
     if (enableEffective && !(refractionEffective > 0.0f))
         enableEffective = false;
@@ -16072,7 +16055,7 @@ long long Actor::SetAlpha(float alpha /* src: GUESS (high) */) {
         AIProcess_SetMaxAlpha((char*)this->currentProcess, alpha);
         // vtable slots 0x6F / 0x70 are Get3D1 / Get3D2
         const Actor_vtbl* vtable = (*(const Actor_vtbl**)this);  // src: GUESS (high)
-        if (((void*)this) == TESObjectREFR_pPlayerRefr) {
+        if ((this) == TESObjectREFR_pPlayerRefr) {
             NiAVObject* obj3D = this->Get3D1(false);  // src: GUESS (medium)
             if (obj3D)
                 obj3D->fadeAmount = alpha;
@@ -16111,7 +16094,7 @@ ActorMagicCaster* Actor::GetMagicCaster(int slotIndex /* src: GUESS (medium) */)
             caster = caster->Construct(this, slotIndex);  // src: GUESS (low)
         slot->caster = caster;
         if (slotIndex == 2)
-            caster->interruptHandler = (void*)sub_1406d93d0;
+            caster->interruptHandler = sub_1406d93d0;
     }
     return caster;  // src: GUESS (low)
 }
@@ -16148,7 +16131,7 @@ float Actor::CheckResistance_1406d4e30(MagicItem* magicItem, Effect* effect, TES
                     if (resist != -1 && resist != (int)actorValueIndex)
                         secondary = values->GetActorValue(resist);
                     // Clamp both values to a cap when self is the player singleton.
-                    if ((char*)this - 0xA0 == (char*)TESObjectREFR_pPlayerRefr) {
+                    if ((char*)this - 0xA0 == TESObjectREFR_pPlayerRefr) {
                         primary = fPlayerMaxResistance < primary ? fPlayerMaxResistance : primary;
                         secondary = fPlayerMaxResistance < secondary ? fPlayerMaxResistance : secondary;
                     }
@@ -16199,7 +16182,7 @@ void Actor::EffectRemoved_1406d51c0(ActiveEffect* effect /* src: GUESS (medium) 
     // `this` is the MagicTarget sub-object at +0xA0 (retail: Actor's vtable for MagicTarget, slot 0x9); the object is `outer`
     Actor* outer = reinterpret_cast<Actor*>(reinterpret_cast<char*>(this) - 0xA0);
     // Only act when the effect is live, has a target set on the actor, and its source is set.
-    if (effect && (char*)outer->currentProcess && effect->effect) {
+    if (effect && outer->currentProcess && effect->effect) {
         Opaque_1406d51c0_effectOwner* effectOwner = (Opaque_1406d51c0_effectOwner*)ActiveEffect_QEffectSetting((char*)effect);  // src: GUESS (low)
         if (ReturnZero_539e0((char*)effectOwner))
             sub_1407271e0((char*)outer->currentProcess);
@@ -16211,7 +16194,7 @@ void Actor::EffectRemoved_1406d51c0(ActiveEffect* effect /* src: GUESS (medium) 
 char Actor::CheckAbsorb_1406d5210(Actor* actor /* src: GUESS (medium) */, MagicItem* magicItem /* src: GUESS (medium) */, Effect* effect /* src: GUESS (medium) */) {
     SKD_FN(1406d5210);
     Struct_1406d5210_self* self /* src: GUESS (low) */ = (Struct_1406d5210_self*)this;
-  Opaque_1406d5210_rng* rng = (Opaque_1406d5210_rng*)GetSharedRandomGenerator();  // src: GUESS (medium) (RNG state from global source)
+  BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium) (RNG state from global source)
   int roll = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu) % 100u;  // src: GUESS (medium) (percent roll)
   if (roll >= (int)((ActorValueOwner*)&self->actorValueOwner)->GetActorValue(0x53))  // src: GUESS (confidence: medium) (read off the code: vcall ActorValueOwner)
     return 0;
@@ -16307,7 +16290,7 @@ void Actor::RefreshEquippedActorValueCharge(TESObjectWEAP* weapon /* src: GUESS 
     SKD_FN(1406d5ea0);
   if (!weapon) return;
   unsigned char equipState = flag ^ 1;  // inverted flag, used as the "equipped" state below
-  if ((long long)this == ((long long)TESObjectREFR_pPlayerRefr)) Actor_ClearWeaponAbilityFlags(((void*)g_pPlayer), equipState + 1u);
+  if ((long long)this == ((long long)TESObjectREFR_pPlayerRefr)) Actor_ClearWeaponAbilityFlags(g_pPlayer, equipState + 1u);
   MagicItem* enchantment = (MagicItem*)TESEnchantableForm_GetFormEnchanting(weapon, extraList);  // src: GUESS (medium)
   if (!enchantment) return;
   if (!((unsigned (*)(void*))(*(const MagicItem_vtbl**)(enchantment))->GetCastingType)(enchantment)) return;
@@ -16321,7 +16304,7 @@ void Actor::RefreshEquippedActorValueCharge(TESObjectWEAP* weapon /* src: GUESS 
       charge = ExtraDataList_GetCurrentCharge(extraList);
       bool hasFlag;  // src: GUESS (low)
       {
-        LockG_1406d5ea0 g((char*)&((ExtraDataList*)extraList)->_lock);
+        LockG_1406d5ea0 g(&((ExtraDataList*)extraList)->_lock);
         hasFlag = BaseExtraList_HasExtra(extraList, 0x28);
       }
       if (!hasFlag) charge = TESEnchantableForm_GetFormBaseCharge(weapon, extraList);
@@ -16426,7 +16409,7 @@ void Actor::DeselectSpell(SpellItem* spell /* src: GUESS (medium) */) {
     TESForm* selected = actor->selectedPower;  // src: GUESS (medium)
     if (!selected || (char)selected->formType != 0x16)  // only accept a selection of the expected type
         selected = 0;
-    if ((char*)selected == (char*)spell) {
+    if (selected == spell) {
         actor->selectedPower = nullptr;
     } else if (!removedAny) {
         return;
@@ -16502,7 +16485,7 @@ long long Actor::VisitSpells(Actor__ForEachSpellVisitor* visitor /* src: GUESS (
   }
   AIProcess* process = this->currentProcess;  // src: GUESS (low)
   if (process) {
-    if ((char*)this != ((char*)TESObjectREFR_pPlayerRefr)) {
+    if (this != TESObjectREFR_pPlayerRefr) {
       result = (Struct_1406d7560_result*)AIProcess_GetLeveledSpells(process, this, true);  // src: GUESS (low)
       while (result) {
         long long* nextPtr = (long long*)&result->next;  // src: GUESS (medium) next link pointer
@@ -16694,8 +16677,8 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
     Struct_1406d9a20_self* self /* src: GUESS (medium) */ = (Struct_1406d9a20_self*)this;
     Actor* actor = (Actor*)((char*)self - 0xC0);  // src: GUESS (high) (self offset back to Actor base)
     bool slot0Active = false;  // src: GUESS (low)
-    if ((void*)actor->selectedSpells[0]) {
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(((void*)TaskQueueInterface_pInstance), actor, 0, flag, 1);
+    if (actor->selectedSpells[0]) {
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, 0, flag, 1);
         if (!flag) {
             MagicCaster* caster0 = (MagicCaster*)(*(char**)&actor->magicCasters[0]);  // src: GUESS (medium)
             if (caster0) {
@@ -16707,8 +16690,8 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
 
     bool slot1Active = false;  // src: GUESS (low)
     unsigned int anyActive = 1;  // src: GUESS (low)
-    if ((void*)actor->selectedSpells[1]) {
-        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(((void*)TaskQueueInterface_pInstance), actor, 1, flag, 1);
+    if (actor->selectedSpells[1]) {
+        TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, 1, flag, 1);
         if (!flag) {
             MagicCaster* caster1 = (MagicCaster*)(*(char**)&actor->magicCasters[1]);  // src: GUESS (medium)
             if (caster1) {
@@ -16747,16 +16730,16 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
     }
     // GMST singleton lookup (FixedStrings::GetSingleton); offsets select the two setting slots
     NiObjectNET* gmstA = (NiObjectNET*)FixedStrings_GetSingleton();  // src: GUESS (low)
-    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, (char*)&((FixedStrings*)gmstA)->iLeftHandEquipped, slot0Value);
+    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, &((FixedStrings*)gmstA)->iLeftHandEquipped, slot0Value);
 
     if (flag) {
         TESBoundObject* spellData1 = (TESBoundObject*)AIProcess_GetEquippedRightHand(self->currentProcess);  // src: GUESS (low)
         slot1Value = (int)(short)BGSEquipType_GetEquipTypeID((char*)spellData1);
     }
     NiObjectNET* gmstB = (NiObjectNET*)FixedStrings_GetSingleton();  // src: GUESS (low)
-    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, (char*)&((FixedStrings*)gmstB)->iRightHandEquipped, slot1Value);
+    IAnimationGraphManagerHolder_SetGraphVariableInt((char*)self - 0x88, &((FixedStrings*)gmstB)->iRightHandEquipped, slot1Value);
 
-    if (((char*)actor) != (char*)TESObjectREFR_pPlayerRefr && flag && Actor_GetCurrentWeapon(actor, 0)) {
+    if ((actor) != TESObjectREFR_pPlayerRefr && flag && Actor_GetCurrentWeapon(actor, 0)) {
         char* vtblPtr = *(char**)actor;  // src: GUESS (medium)
         TESObjectWEAP* reqArg = Actor_GetCurrentWeapon(actor, 0);  // src: GUESS (low)
         // virtual call at vtbl+0x688 (slot 0xD1), not named in the shown header
@@ -16802,7 +16785,7 @@ void Actor::DoSetSelectedSpell(int slot /* src: GUESS (high) */, MagicItem* newI
       if (otherSlot != slotIndex && oldItem == slots[otherSlot]) goto L13;
     }
     {
-      Fn72 stopFunctor((char*)refr, 0);  // src: GUESS (medium)
+      Fn72 stopFunctor(refr, 0);  // src: GUESS (medium)
       ((MagicItem*)oldItem)->Traverse((MagicItemDataCollector*)&stopFunctor);
     }
   L13:
@@ -16810,14 +16793,14 @@ void Actor::DoSetSelectedSpell(int slot /* src: GUESS (high) */, MagicItem* newI
     ((void (*)(void*, bool))MagicItem_Unload)(slots[slotIndex], true);
   }
   if (!newItem) {
-    Opaque_1406d9fa0_playerHookArg* playerHookArg = (Opaque_1406d9fa0_playerHookArg*)sub_1405d5b70(slotIndex);  // src: GUESS (low)
+    BGSEquipSlot* playerHookArg = (BGSEquipSlot*)sub_1405d5b70(slotIndex);  // src: GUESS (low)
     AIProcess* process = self_->currentProcess;  // src: GUESS (medium) current AI process
     if (process && playerHookArg) AIProcess_ClearEquippedItem(process, slots[slotIndex], playerHookArg);
   }
   slots[slotIndex] = (char*)newItem;
   if (newItem) {
     {
-      Fn72 startFunctor((char*)refr, 1);  // src: GUESS (medium)
+      Fn72 startFunctor(refr, 1);  // src: GUESS (medium)
       newItem->Traverse((MagicItemDataCollector*)&startFunctor);
     }
     if (magicCaster) MagicCaster_SelectSpell(magicCaster);
@@ -16833,7 +16816,7 @@ void Actor::DoSetSelectedSpell(int slot /* src: GUESS (high) */, MagicItem* newI
     BSTEventSource_TESEquipEvent_Notify(handleManager + 0x478, &rec);
   }
   // player-only hook: (*(char**)&DAT_1431df300) holds the player ref
-  if (((char*)refr) == ((char*)TESObjectREFR_pPlayerRefr)) PlayerCharacter_ResetMagicCastSound_54980(g_pPlayer);  // player hook
+  if ((refr) == TESObjectREFR_pPlayerRefr) PlayerCharacter_ResetMagicCastSound_54980(g_pPlayer);  // player hook
   if (magicCaster) {
     if (newItem) MagicCaster_PrepareCastingSounds(magicCaster, newItem);
   }
@@ -17636,7 +17619,7 @@ CombatPath* Actor::CreateFindTargetLocationCombatPath(Struct_1408875c0* goalSrc 
         uint32_t goalExtent = goalSrc->unk18;  // src: GUESS (low)
         NiRefObject* ref = (NiRefObject*)goalSrc->unk20;  // src: GUESS (medium)
         if (ref)
-            _InterlockedIncrement((volatile long*)&ref->_refCount);
+            _InterlockedIncrement(&ref->_refCount);
         uint64_t goalTail = goalSrc->unk28;  // src: GUESS (low)
         __m128i dest = _mm_loadu_si128((const __m128i*)posSrc);  // src: GUESS (low)
 
@@ -17649,7 +17632,7 @@ CombatPath* Actor::CreateFindTargetLocationCombatPath(Struct_1408875c0* goalSrc 
         obj->unk58 = goalExtent;
         (*(char**)&obj->unk60) = (char*)ref;
         if (ref)
-            _InterlockedIncrement((volatile long*)&ref->_refCount);
+            _InterlockedIncrement(&ref->_refCount);
         (*(char**)&obj->unk60) = (char*)ref;
         obj->unk68 = goalTail;
         _mm_storeu_si128((__m128i*)&obj->searchPolicy, dest);
@@ -17659,15 +17642,15 @@ CombatPath* Actor::CreateFindTargetLocationCombatPath(Struct_1408875c0* goalSrc 
         obj->unk98 = *(uint32_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk10;
         obj->unkA0 = *(uint64_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk18;
         obj->unkA8 = *(uint32_t*)&((Struct_1408875c0_policySrc*)policySrc)->unk20;
-        memcpy((char*)&obj->unkAC, (char*)((Struct_1408875c0_policySrc*)policySrc)->unk24, 8);  // unaligned tail copy
+        memcpy(&obj->unkAC, ((Struct_1408875c0_policySrc*)policySrc)->unk24, 8);  // unaligned tail copy
         (*(char**)obj) = vtbl_1419549c8;
 
         // the by-value goal temporary dies here
-        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+        if (ref && _InterlockedExchangeAdd(&ref->_refCount, -1) == 1)
             ((NiRefObject*)ref)->DeleteThis();
     }
     CombatPath_BuildRequest((char*)obj);
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)obj, flags);
+    CombatPath_SetSpeed_d95e0((CombatPath*)obj, flags);
     return (CombatPath*)(obj);
 }
 
@@ -17710,14 +17693,14 @@ long long Actor::Create(int* srcSnap /* src: GUESS (medium) */, Opaque_1408cdfe0
             (*(char**)&obj->losMap) = srcRefB;
             if (srcRefB) _InterlockedIncrement((volatile long*)(srcRefB + 0x70));
             (*(char**)&obj->navmeshSearch) = srcRefC;
-            memcpy((char*)&obj->searchPolicy, g.s.h, 16);
-            (*(void**)obj) = (void*)CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand_vftable;
+            memcpy(&obj->searchPolicy, g.s.h, 16);
+            (*(void**)obj) = CombatPathT_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStand_vftable;
         } else {
             obj = 0;
         }
     }
     ((void (*)(long long* param_1, void* param_2, void* param_3, void* param_4))CombatPath_BuildRequest)((long long*)obj, 0, 0, 0);  // ActorCombat::AttachMovementController
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)obj, flags);
+    CombatPath_SetSpeed_d95e0((CombatPath*)obj, flags);
     return (long long)obj;
 }
 
@@ -17765,14 +17748,14 @@ long long Actor::Create_1408ecad0(int* posIn /* src: GUESS (medium) */, float sp
         }
     }
     ((void (*)(void* p))CombatPath_BuildRequest)(result);
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)result, initArg);
+    CombatPath_SetSpeed_d95e0((CombatPath*)result, initArg);
     return (long long)result;
 }
 
 // sub_1408ece50  name: CombatPathUtilities::CreatePath  // src: LE_MAP (?CreatePath@CombatPathUtilities@@SAPAVCombatPath@@PAVActor@@ABV?$BSScrapArray@U?$BSTTuple@VBGSWorldLocation@@M@@@@W4SPEED@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 4.5)
 // sub_1408ece50: build a CombatPathRequestMultiGoal (0x60 bytes) from a2, init it with a1, finish with a3, return it.
 CombatPath* Actor::Create_1408ece50(CombatPathRequestDescriptor* request__p /* src: GUESS (medium) */, int priority /* src: GUESS (low) */) {
-    CombatPathRequestDescriptor* request = (CombatPathRequestDescriptor*)request__p;
+    CombatPathRequestDescriptor* request = request__p;
     SKD_FN(1408ece50);
     char allocated = 0;  // src: GUESS (high)
     Struct_1408ece50_goal* goal;  // src: GUESS (medium)
@@ -17789,7 +17772,7 @@ CombatPath* Actor::Create_1408ece50(CombatPathRequestDescriptor* request__p /* s
         allocated = 1;
         ((CombatPath*)goal)->Construct(this);  // src: GUESS (low)
         goal->unk38 = 0;
-        sub_1408eeb50((char*)&goal->destinations, goalSrc);  // src: GUESS (low)
+        sub_1408eeb50(&goal->destinations, goalSrc);  // src: GUESS (low)
         goal->vtbl = CombatPathT_CombatPathRequestMultiGoal_CombatPathDestinationLocations_vftable;
     } else {
         goal = 0;
@@ -17803,21 +17786,21 @@ CombatPath* Actor::Create_1408ece50(CombatPathRequestDescriptor* request__p /* s
         BSTArrayHeapAllocator_dtor(arrData);
     }
     ((void (*)(void*))CombatPath_BuildRequest)(goal);
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)goal, (unsigned)priority);  // src: GUESS (low)
+    CombatPath_SetSpeed_d95e0((CombatPath*)goal, (unsigned)priority);  // src: GUESS (low)
     return (CombatPath*)(goal);  // src: GUESS (low)
 }
 
 // sub_1408ed2d0  name: CombatPathUtilities::CreatePath  // src: LE_MAP (?CreatePath@CombatPathUtilities@@SAPAVCombatPath@@PAVActor@@ABV?$BSScrapArray@U?$BSTTuple@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@M@@@@AAV?$BSScrapArray@M@@W4SPEED@2@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.9, gap 4.5)
 // sub_1408ed2d0: CombatPath builder for single or weighted multi-goal paths
 CombatPath* Actor::Create_1408ed2d0(CombatPathDesc* goal__p /* src: GUESS (medium) */, Opaque_1408ed2d0_src* src /* src: GUESS (low) */, int arg /* src: GUESS (low) */) {
-    CombatPathDesc* goal = (CombatPathDesc*)goal__p;
+    CombatPathDesc* goal = goal__p;
     SKD_FN(1408ed2d0);
     unsigned int flags = 0;  // src: GUESS (medium) bit 1 = dest cleanup, bit 0 = req cleanup
     if ((int)goal->goals.size == 1) {
         // single-goal path: resolve the goal's smart pointer and build directly
         RefGuard_1408ed2d0 g;
         char* out = nullptr;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)goal->goals.data, &out);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(goal->goals.data, &out);
         float f = ((Struct_1408ed2d0_unk08*)goal->goals.data)->weight;  // src: GUESS (medium)
         g.p = out;
         long long res = CombatPathUtilities_CreatePath_ecc80(this, (long long)out, f, arg);  // src: GUESS (medium)
@@ -17869,7 +17852,7 @@ CombatPath* Actor::Create_1408ed2d0(CombatPathDesc* goal__p /* src: GUESS (mediu
     }
 
     ((void (*)(long long* param_1, void* param_2, void* param_3, void* param_4))CombatPath_BuildRequest)((long long*)path, nullptr, nullptr, nullptr);  // src: GUESS (low)
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)path, arg);  // src: GUESS (low)
+    CombatPath_SetSpeed_d95e0((CombatPath*)path, arg);  // src: GUESS (low)
     return (CombatPath*)(path);  // src: GUESS (low)
 }
 
@@ -17897,12 +17880,12 @@ void* Actor::Create_1408ed770(int* origin /* src: GUESS (medium) */, float radiu
         path->originZ = originZ;
         path->destinationData = destData;
         path->unk68 = kFloat_Neg1_copy2;
-        path->vtbl = (void*)CombatPathT_CombatPathRequestOrbit_CombatPathDestinationLocation_vftable;
+        path->vtbl = CombatPathT_CombatPathRequestOrbit_CombatPathDestinationLocation_vftable;
     } else {
         path = 0;
     }
     ((void (*)(long long* param_1, void* param_2, void* param_3, void* param_4))CombatPath_BuildRequest)((long long*)path, 0, 0, 0);  // src: GUESS (low)
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)path, priority);  // src: GUESS (low)
+    CombatPath_SetSpeed_d95e0((CombatPath*)path, priority);  // src: GUESS (low)
     return path;  // src: GUESS (low)
 }
 
@@ -17934,12 +17917,12 @@ void* Actor::CreateCombatPath(TESObjectREFR* ref /* src: GUESS (medium) */, unsi
         landing->posZ = posZ;
         landing->worldData = extra;
         landing->unk68 = one;
-        landing->vtbl = (void*)CombatPathT_CombatPathRequestLanding_CombatPathDestinationLocation_vftable;
+        landing->vtbl = CombatPathT_CombatPathRequestLanding_CombatPathDestinationLocation_vftable;
     } else {
         landing = 0;
     }
     ((void (*)(void*))CombatPath_BuildRequest)(landing);
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)landing, tag);  // src: GUESS (low)
+    CombatPath_SetSpeed_d95e0((CombatPath*)landing, tag);  // src: GUESS (low)
     return landing;  // src: GUESS (low)
 }
 
@@ -17975,7 +17958,7 @@ void* Actor::CreateLandingPath(float* pos /* src: GUESS (medium) */, float speed
         landing = 0;
     }
     ((void (*)(char*))CombatPath_BuildRequest)(landing);
-    CombatPath_SetSpeed_d95e0((Struct_1408ae960*)landing, flagB);  // src: GUESS (low)
+    CombatPath_SetSpeed_d95e0((CombatPath*)landing, flagB);  // src: GUESS (low)
     Struct_1408eda70_rc* rc = (Struct_1408eda70_rc*)out.rc;  // src: GUESS (medium)
     // Drop the local reference; free via vtable slot 0 when it was the last one.
     if (rc && _InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
@@ -17987,7 +17970,7 @@ void* Actor::CreateLandingPath(float* pos /* src: GUESS (medium) */, float speed
 // sub_1408f2370: fetch self+0x88 via sub_1406c8000, call sub_1408f1b70 with two constants, tail-call sub_1401d6e40.
 float Actor::CalcHoverTime() {
     SKD_FN(1408f2370);
-    TESCombatStyle* obj = (TESCombatStyle*)this->GetCombatStyle();  // src: GUESS (medium) sub_1406c8000 returns the sub-object
+    TESCombatStyle* obj = this->GetCombatStyle();  // src: GUESS (medium) sub_1406c8000 returns the sub-object
     float r = CombatAIFormulas_Interpolate_ByFactor(obj->flightData.hoverTimeMult, fCombatHoverTimeMin, fCombatHoverTimeMax);  // src: GUESS (low)
     return BSRandom_Float(fCombatHoverTimeMin, r);
 }
@@ -18031,7 +18014,7 @@ LABEL_8:
   {
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
     if (process)
-      return (char)process->SetupSpecialIdle(this, 0x40, (TESForm*)idle, 1, 0, extra);  // src: GUESS (low)
+      return (char)process->SetupSpecialIdle(this, 0x40, idle, 1, 0, extra);  // src: GUESS (low)
   }
   SkyrimScript_LogFormError((char*)this, str_HasNoAIProcessSoNoIdleCanBePlayed, (VObj*)reporter, (int)reportArg, 2);
   return 0;

@@ -1,6 +1,6 @@
 // name: ScrapPtrArray_AddUnique  // src: GUESS (confidence: high) (appends `item` to the scrap array *holder unless already present; returns true when added)
 // Retail 0x1404ded60 (162 B). Array: {allocator, T** data (+8), cap (+0x10), size (+0x18)}.
-#include "types/Struct_1404dd150.h"
+#include "types/BSNavmeshInfo.h"
 
 namespace {
 // Struct_1404ded60_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -26,7 +26,7 @@ struct Functor {
 };
 }  // namespace
 
-extern "C" int sub_1404ded60(void** holder /* src: GUESS (high) */, Struct_1404dd150* item /* src: GUESS (high) */) {
+extern "C" int sub_1404ded60(void** holder /* src: GUESS (high) */, BSNavmeshInfo* item /* src: GUESS (high) */) {
     Struct_1404ded60_arr* arr = (Struct_1404ded60_arr*)*holder;  // src: GUESS (high) (array object read from *holder)
     unsigned found = 0xffffffffu;  // src: GUESS (high) (index of existing match, or none)
     unsigned n = arr->count;  // src: GUESS (high) (element count, offset 0x18)

@@ -5,16 +5,15 @@
 // loads (font library, menus) goes through here -- as a missing function it linked to a null-returning stub, so the
 // boot loaded no movie at all (black window).
 #include "types/GFxLoader.h"
+#include "types/GFxLoaderImpl.h"
 // Opaque_140df2c10_arena: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140df2c10_arena;
-// Opaque_140df2c10_impl: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140df2c10_impl;
 extern "C" void* GFxLoaderImpl_CreateMovie(void* impl, const char* file, unsigned flags, void* arena);  // 140df44d0
 
 extern "C" void* sub_140df2c10(GFxLoader* self, const char* file, unsigned flags, Opaque_140df2c10_arena* arena) {
     if (!file || !*file)
         return nullptr;
-    Opaque_140df2c10_impl* impl = (Opaque_140df2c10_impl*)(self->pImpl);
+    GFxLoaderImpl* impl = (self->pImpl);
     if (!impl)
         return nullptr;
     return GFxLoaderImpl_CreateMovie(impl, file, self->DefLoadFlags | flags, arena);

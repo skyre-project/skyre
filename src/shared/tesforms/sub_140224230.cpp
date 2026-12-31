@@ -9,9 +9,6 @@ namespace {
 struct Struct_140224230_cur;
 }
 
-// Opaque_140224230_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140224230_child;
-
 namespace {
 // Struct_140224230_children: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140224230_children {
@@ -74,9 +71,9 @@ LABEL_10:
             if (result)
                 break;
             {
-                Opaque_140224230_child* child = (Opaque_140224230_child*)((void**)childHolder->children)[index];  // src: GUESS (medium)
+                NiAVObject* child = (NiAVObject*)((void**)childHolder->children)[index];  // src: GUESS (medium)
                 if (child)
-                    result = sub_140224230((NiAVObject*)child);
+                    result = sub_140224230(child);
             }
             ++index;
         } while (index < childHolder->childCount);

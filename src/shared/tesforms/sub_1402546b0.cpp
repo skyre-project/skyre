@@ -1,7 +1,7 @@
 // name: BSSimpleList::PushBackUnique  // src: GUESS (confidence: medium) (rejects zero, scans chain for duplicate, appends at tail, bumps count at +0x1c)
 // Linked-list append: walks the chain at a1+8, appends a2 at the tail (allocating a 16-byte node when the tail is occupied), bumps count at +0x1c.
 #include "types/MemoryManager.h"
-#include "types/Struct_1402546b0.h"
+#include "types/TESRegionGrassObjectList.h"
 #include <windows.h>
 #include <stdint.h>
 #include "skd_ints.h"
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1402546b0_cur) == 0x10, "Struct_1402546b0_cur layout
 }
 
 
-extern "C" bool sub_1402546b0(Struct_1402546b0* self, u64 value /* src: GUESS (medium) */) {
+extern "C" bool sub_1402546b0(TESRegionGrassObjectList* self, u64 value /* src: GUESS (medium) */) {
     Struct_1402546b0_cur* tail;  // src: GUESS (medium) last slot in the chain, where value gets stored
     Struct_1402546b0_cur* cur;  // src: GUESS (medium) duplicate-search cursor
     Struct_1402546b0_node* node;  // src: GUESS (medium) walks the chain from self->unk10
@@ -54,7 +54,7 @@ extern "C" bool sub_1402546b0(Struct_1402546b0* self, u64 value /* src: GUESS (m
         return 0;
     }
 LABEL_5:
-    for (node = (Struct_1402546b0_node*)self->unk10; node; node = (Struct_1402546b0_node*)node->next)
+    for (node = (Struct_1402546b0_node*)self->next; node; node = (Struct_1402546b0_node*)node->next)
         tail = (Struct_1402546b0_cur*)node;
     if (tail->item) {
         newNode = (unsigned long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);
@@ -65,11 +65,11 @@ LABEL_5:
         } else {
             tail->next = 0;
         }
-        ++self->unk1C;
+        ++self->count;
         return 1;
     } else {
         tail->item = value;
-        ++self->unk1C;
+        ++self->count;
         return 1;
     }
 }

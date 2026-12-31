@@ -3,7 +3,7 @@
 #include "types/BGSDistantTreeBlock.h"
 #include "types/BGSTerrainNode.h"
 #include "types/BSResource__IEntryDB.h"
-#include "types/Struct_140518930.h"
+#include "types/BGSTerrainNode.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_140517800.h"
 #include "types/TESObjectCELL.h"
@@ -356,9 +356,9 @@ struct MainObj {
 
         NiNode* terrainRoot = (NiNode*)BGSTerrainManager_spLODRoot;  // src: GUESS (medium)
         if (!terrainRoot) {
-            terrainRoot = (NiNode*)((char*)g_tes->lodLandRoot);
+            terrainRoot = (g_tes->lodLandRoot);
             if (terrainRoot) {
-                _InterlockedIncrement((volatile long*)&terrainRoot->_refCount);
+                _InterlockedIncrement(&terrainRoot->_refCount);
                 BGSTerrainManager_spLODRoot = (char*)terrainRoot;
                 terrainRoot->flags |= 0x800u;
                 terrainRoot->worldBound.radius = 1.0f;
@@ -527,7 +527,7 @@ struct TargetObj {
         void* ownedRef = (*(void**)&BGSTerrainManager_spLODRoot);  // src: GUESS (low)
         if (ownedRef) {
             (*(void**)&BGSTerrainManager_spLODRoot) = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ownedRef)->_refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&((NiRefObject*)ownedRef)->_refCount, -1) == 1) {
                 ((NiRefObject*)ownedRef)->DeleteThis();
             }
         }
@@ -576,7 +576,7 @@ __forceinline void ReleaseSlot(void** slot /* src: GUESS (medium) */) {
     void* obj = *slot;  // src: GUESS (medium) refcounted object held by the slot
     if (obj) {
         *slot = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)obj)->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&((NiRefObject*)obj)->_refCount, -1) == 1)
             ((NiRefObject*)obj)->DeleteThis();
     }
 }
@@ -736,9 +736,9 @@ void BGSTerrainManager::Update(float* pos /* src: GUESS (low) */, unsigned int* 
             } else {
                 unsigned int idx = self_->nextUpdateNode;  // src: GUESS (medium) (ring index into list)
                 char** arr60 = (char**)self_->updateNodes.data;  // src: GUESS (low) (ring list of pending nodes)
-                Struct_140518930* item = (Struct_140518930*)arr60[idx];  // src: GUESS (low) (node at ring index)
+                BGSTerrainNode* item = (BGSTerrainNode*)arr60[idx];  // src: GUESS (low) (node at ring index)
                 BGSTerrainNode_CheckIntersectsLoadedRange(item);
-                unsigned char b5 = (item->nodeFlags >> 15) & 1;  // src: GUESS (low) (flag bit 15 of item)
+                unsigned char b5 = (item->nodeState >> 15) & 1;  // src: GUESS (low) (flag bit 15 of item)
                 BGSTerrainManager_RunUpdate(mgr, item, pos, ctx, b5);
                 if (++(self_->nextUpdateNode) >= self_->updateNodes.size) {
                     self_->nextUpdateNode = 0;
@@ -917,7 +917,7 @@ void* BGSTerrainManager::Construct_1405158e0(TESWorldSpace* source /* src: GUESS
     SKD_FN(1405158e0);
     MainObj* self = (MainObj*)this;
     __assume(self != nullptr);
-    return new (self) MainObj((void*)source);
+    return new (self) MainObj(source);
 }
 
 // sub_140515ee0  name: BGSTerrainManager::~BGSTerrainManager  // src: FO4_PDB (BGSTerrainManager::~BGSTerrainManager, tufill sim 0.60)

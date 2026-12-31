@@ -11,9 +11,6 @@
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 
-// Opaque_14034c920_ctxB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14034c920_ctxB;
-
 // Opaque_14034c920_ctxD: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14034c920_ctxD;
 
@@ -28,7 +25,7 @@ struct TypedValue {
 extern "C" bool Script_ParseParameters(void* tv, const char* data, void* offset, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void* outText);  // 140344ca0: evaluate string expression
 extern "C" const char* DAT_1420abc78;
 
-extern "C" bool sub_14034c920(void* /*unused*/, const u8* data /* src: GUESS (medium) */, TESObjectREFR* scriptCtx /* src: GUESS (low) */, Opaque_14034c920_ctxB* ctxB /* src: GUESS (low) */, Script* ctxC /* src: GUESS (low) */, Opaque_14034c920_ctxD* ctxD /* src: GUESS (low) */, void* /*unused*/, u32* offset /* src: GUESS (high) */, BSString* out /* src: GUESS (medium) */) {
+extern "C" bool sub_14034c920(void* /*unused*/, const u8* data /* src: GUESS (medium) */, TESObjectREFR* scriptCtx /* src: GUESS (low) */, TESObjectREFR* ctxB /* src: GUESS (low) */, Script* ctxC /* src: GUESS (low) */, Opaque_14034c920_ctxD* ctxD /* src: GUESS (low) */, void* /*unused*/, u32* offset /* src: GUESS (high) */, BSString* out /* src: GUESS (medium) */) {
     short count = *reinterpret_cast<const short*>(data + *offset);  // src: GUESS (medium)
     *offset += 2;
     char buf[0x200];  // src: GUESS (medium) — 512-byte evaluation buffer

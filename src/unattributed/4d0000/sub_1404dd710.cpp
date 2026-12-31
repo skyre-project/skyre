@@ -2,7 +2,7 @@
 #include "types/BSNavmeshInfoMap.h"
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
-#include "types/Struct_1404dd150.h"
+#include "types/BSNavmeshInfo.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSNavmesh;
@@ -13,8 +13,8 @@ struct Opaque_1404dd710_ctx;
 // Opaque_1404dd710_scratch: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dd710_scratch;
 // sub_1404dd710: recursive walk over a sequence of child entries; each child is resolved, checked, and recursed into while the accumulated result stays true.
-extern "C" bool sub_1404dd710(Struct_1404dd150* node /* src: GUESS (medium) */, Opaque_1404dd710_ctx* ctx /* src: GUESS (low) */, Opaque_1404dd710_scratch* scratch /* src: GUESS (low) */, void** owner /* src: GUESS (low) */);
-extern "C" int ScrapPtrArray_AddUnique(void** a, Struct_1404dd150* b);  // 1404ded60
+extern "C" bool sub_1404dd710(BSNavmeshInfo* node /* src: GUESS (medium) */, Opaque_1404dd710_ctx* ctx /* src: GUESS (low) */, Opaque_1404dd710_scratch* scratch /* src: GUESS (low) */, void** owner /* src: GUESS (low) */);
+extern "C" int ScrapPtrArray_AddUnique(void** a, BSNavmeshInfo* b);  // 1404ded60
 extern "C" void* BSNavmeshBounds_ctor(void* p);  // 1411ebd20
 extern "C" void BSNavmeshBounds_dtor(void* p);  // 1411ebd60
 extern "C" bool BSNavmeshInfo_GetBounds(void* a, void* b);  // 1411eaad0
@@ -24,21 +24,21 @@ extern "C" bool BSPathing_DoAABBsOverlap(void* a, void* b, void* c, void* d, voi
 extern "C" void* DAT_1431ecc58;
 extern "C" void* DAT_1431ec8d8;
 
-extern "C" bool sub_1404dd710(Struct_1404dd150* node /* src: GUESS (low) */, Opaque_1404dd710_ctx* ctx /* src: GUESS (low) */, Opaque_1404dd710_scratch* scratch /* src: GUESS (low) */, void** owner /* src: GUESS (low) */) {
+extern "C" bool sub_1404dd710(BSNavmeshInfo* node /* src: GUESS (low) */, Opaque_1404dd710_ctx* ctx /* src: GUESS (low) */, Opaque_1404dd710_scratch* scratch /* src: GUESS (low) */, void** owner /* src: GUESS (low) */) {
     bool result = node != 0;  // src: GUESS (medium)
     if (node && ScrapPtrArray_AddUnique(owner /* src: GUESS (low) */, node /* src: GUESS (low) */) == 1) {
         unsigned short index = 0;  // src: GUESS (high)
         // walk children until the count stored at +0x22 is reached, or a child fails
         do {
-            if (index >= node->unk22)
+            if (index >= node->adjacentMeshCount)
                 break;
-            char* entries = (char*)node->unk18;  // src: GUESS (medium)
+            char* entries = (char*)node->adjacentMeshes;  // src: GUESS (medium)
             unsigned int childId;  // src: GUESS (medium)
             if (entries)
                 childId = *(unsigned int*)(entries + 4 * (unsigned int)index);
             else
                 childId = 0;
-            Struct_1404dd150* child = (Struct_1404dd150*)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(childId);  // src: GUESS (medium)
+            BSNavmeshInfo* child = (BSNavmeshInfo*)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(childId);  // src: GUESS (medium)
             if (child) {
                 // ONE 0x30 object (retail rsp0-0x60): v23 (+0x0) and v24 (+0xc); sub_1411ebd20 initialises it to +0x28
                 struct {

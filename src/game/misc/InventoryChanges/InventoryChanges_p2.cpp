@@ -210,8 +210,6 @@ struct Opaque_14022da70_dropLoc;
 // Opaque_14022da70_rotate: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14022da70_rotate;
 
-// Opaque_14022da70_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14022da70_mem;
 // Opaque_1402409f0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402409f0_arg;
 // Opaque_140240b70_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -496,7 +494,7 @@ char* OwnerFor(char* ref) {
 
 // Gives a dropped/created reference the owner of `ref`'s base when retail does.
 void SetOwnerIfNeeded(char* created, char* ref, bool allowSpecialRef) {
-    TESObjectCELL* cell = (TESObjectCELL*)(((TESObjectREFR*)ref)->parentCell);
+    TESObjectCELL* cell = (((TESObjectREFR*)ref)->parentCell);
     if (!TESObjectREFR_GetExtraOwnerForm_ExtraList(created) && cell && cell->GetOwner() &&
         ((allowSpecialRef && ref == TESObjectREFR_pPlayerRefr) || !cell->IsActorCellOwner((TESObjectREFR*)ref))) {
         TESObjectREFR_SetOwner(created, BaseObject(ref));
@@ -1611,7 +1609,7 @@ Remainder:
     if (entry) {
         entry->countDelta -= count;
     } else {
-        Opaque_14022da70_mem* mem = (Opaque_14022da70_mem*)MemoryManager_Allocate_0b9f0(0x18);
+        InventoryEntryData* mem = (InventoryEntryData*)MemoryManager_Allocate_0b9f0(0x18);
         entry = mem ? (InvEntry*)InventoryEntryData_ctor((InventoryEntryData*)mem, (TESForm*)item, -count) : nullptr;
         BSSimpleList_Append_40b70((ListNode*)changes->entryList, &entry, nullptr, nullptr);
     }
@@ -2123,7 +2121,7 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
     SKD_FN(1402343b0);
     int weightSum = 0;  // src: GUESS (medium) running sum of entry weights
     TESObjectREFR* owner = this->owner;  // src: GUESS (medium) owner object at this+8
-    TESContainer* entryArray = (TESContainer*)(owner ? (char*)owner->GetContainer() : nullptr);  // src: GUESS (medium) entry array of owner
+    TESContainer* entryArray = (owner ? owner->GetContainer() : nullptr);  // src: GUESS (medium) entry array of owner
     unsigned entryCount = entryArray->numContainerObjects;  // src: GUESS (medium)
     char** entries = (char**)entryArray->containerObjects;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (high)
@@ -2192,7 +2190,7 @@ bool InventoryChanges::ContainerHasObjects(long long* targetItem /* src: GUESS (
     }
 
     TESObjectREFR* extra = (TESObjectREFR*)*(void**)&this->owner;  // src: GUESS (medium)
-    TESContainer* extraArr = (TESContainer*)(extra ? (char*)extra->GetContainer() : nullptr);  // src: GUESS (medium)
+    TESContainer* extraArr = (extra ? extra->GetContainer() : nullptr);  // src: GUESS (medium)
 
     unsigned int itemCount = extraArr->numContainerObjects;  // src: GUESS (medium)
     filterId = itemCount;  // reused as loop bound below
@@ -2481,7 +2479,7 @@ void* InventoryChanges::GetBestFood() {
     InventoryChanges* invChanges = this;
     TagScope tagScope(0x62);
 
-    TESObjectREFR* ownerRef = (TESObjectREFR*)invChanges->owner;
+    TESObjectREFR* ownerRef = invChanges->owner;
     TESContainer* calcContainer = ownerRef ? ownerRef->GetContainer() : nullptr;
 
     unsigned int containerCount = calcContainer->numContainerObjects;
@@ -2555,7 +2553,7 @@ void* InventoryChanges::GetBestFood() {
 
         if (ingredientForm && (*(unsigned char (**)(void*))(*(uintptr_t*)ingredientForm + 0x2e8))(ingredientForm)) {
         check_entry:
-            TESObjectREFR* calcOwner = (TESObjectREFR*)invChanges->owner;
+            TESObjectREFR* calcOwner = invChanges->owner;
             InventoryChanges* calcLevel = (InventoryChanges*)(calcOwner ? calcOwner->GetContainer() : nullptr);
             if (!((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))TESContainer_HasItem)(calcLevel, boundItem)) {
                 Struct_1402398b0_v14* bestEntry = (Struct_1402398b0_v14*)chainHead->entryList;

@@ -1,7 +1,7 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESWorldSpace.cpp.
-#include "types/Struct_1402b7ce0.h"
+#include "types/TESObjectCELL.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESWorldSpace.h"
@@ -21,8 +21,8 @@ void TESWorldSpace::AddPersistentRef(TESObjectREFR* obj /* src: GUESS (medium) *
         {
             TagScope tag(0x6a);
             if (this->persistentCell == 0) {
-                Struct_1402b7ce0* mem = (Struct_1402b7ce0*)MMAlloc21(0x148);  // src: GUESS (medium)
-                TESObjectCELL* cell = mem ? (TESObjectCELL*)TESObjectCELL_ctor((TESObjectCELL*)mem) : 0;  // src: GUESS (low)
+                TESObjectCELL* mem = (TESObjectCELL*)MMAlloc21(0x148);  // src: GUESS (medium)
+                TESObjectCELL* cell = mem ? TESObjectCELL_ctor(mem) : 0;  // src: GUESS (low)
                 TESObjectCELL_SetPersistentCell(cell, true);
                 cell->CreateCellData();
                 this->AddCell(cell);

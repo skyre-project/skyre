@@ -1,6 +1,7 @@
 // name: GASSelectionCtorFunction::MoveFocus  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 4 matched callees agree; declared static void GASSelectionCtorFunction::MoveFocus(GASFnCall const &))
 // sub_140dc57e0: Scaleform AS2 Selection.moveFocus handler
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxASCharacter.h"
 #include "types/Struct_140d0c7f0.h"
 #include "types/GMemoryHeap.h"
@@ -111,17 +112,17 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
     unsigned int controllerIdx = 0;
     if (nargs >= 4) {
         char* controllerArgument = GASFnCall_Arg(call, 3);
-        controllerIdx = GASValue_ToUInt32(controllerArgument, (Struct_140d192f0*)call->Env);
+        controllerIdx = GASValue_ToUInt32(controllerArgument, call->Env);
     }
 
-    char* root = GASEnvironment_GetMovieRoot((char*)(Struct_140d192f0*)call->Env);
+    char* root = GASEnvironment_GetMovieRoot((char*)(GASEnvironment*)call->Env);
     Struct_140dc57e0_focusObj* focusObj;
 
     char* focusArgument;
     char t1;
-    if (((*(int*)(uint32_t*)&call->NArgs)) >= 2 && (focusArgument = GASFnCall_Arg(call, 1), (t1 = *focusArgument) != 0) && t1 != 10 && *GASFnCall_Arg(call, 1) != 1) {
+    if (((*(int*)&call->NArgs)) >= 2 && (focusArgument = GASFnCall_Arg(call, 1), (t1 = *focusArgument) != 0) && t1 != 10 && *GASFnCall_Arg(call, 1) != 1) {
         char* v = GASFnCall_Arg(call, 1);
-        focusObj = (Struct_140dc57e0_focusObj*)GASValue_ToASCharacter(v, (Struct_140d192f0*)call->Env);
+        focusObj = (Struct_140dc57e0_focusObj*)GASValue_ToASCharacter(v, (GASEnvironment*)call->Env);
         if (focusObj)
             (focusObj->refCount)++;
     } else {
@@ -150,14 +151,14 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
     }
 
     bool includeFocusEnabled;
-    if (((*(int*)(uint32_t*)&call->NArgs)) >= 3) {
+    if (((*(int*)&call->NArgs)) >= 3) {
         char* includeArgument = GASFnCall_Arg(call, 2);
-        includeFocusEnabled = GASValue_ToBool(includeArgument, (long long)(Struct_140d192f0*)call->Env);
+        includeFocusEnabled = GASValue_ToBool(includeArgument, (long long)call->Env);
     } else {
         includeFocusEnabled = false;
     }
 
-    long long ctx = (long long)(Struct_140d192f0*)call->Env;
+    long long ctx = (long long)call->Env;
     char* keyArgument = GASFnCall_Arg(call, 0);
     Struct_140dc57e0_strNode* strNode = 0;
     GASValue_ToStringImpl(keyArgument, (long long*)&strNode, ctx, -1, 0);
@@ -214,9 +215,9 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
         if (fi.p8)
             GRefCountNTSImpl_Release(fi.p8);
     } else {
-        if (GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env)) {
+        if (GASEnvironment_GetLog((char*)(GASEnvironment*)call->Env)) {
             const char* keyStr = (const char*)strNode->keyStr;
-            Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env);
+            Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)GASEnvironment_GetLog((char*)(GASEnvironment*)call->Env);
             GFxLogBase_GFxLog_LogWarning((__int64)&log->logBase, "moveFocus: invalid string id for key: '%s'\n", keyStr);
         }
     }

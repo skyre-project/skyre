@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db6d30: compute sqrt of sub_140d0e090 result and store {double,tag=3} into the object at +8.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -23,7 +24,7 @@ extern "C" double crt_sqrt(double x);  // 1415a9a9e
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6d30(GASFnCall* self /* src: GUESS (medium) */) {
     char* argumentSlot = GASFnCall_Arg(self, 0);
-    double argument = GASValue_ToNumber((Val*)argumentSlot, (char*)(Struct_140d192f0*)self->Env);
+    double argument = GASValue_ToNumber((Val*)argumentSlot, (char*)(GASEnvironment*)self->Env);
     double unk08 = crt_sqrt(argument);
     Struct_140db6d30_v5* resultValue = (Struct_140db6d30_v5*)(*(char**)(uint64_t*)&self->Result);
     if ((unsigned char)resultValue->T >= 5)

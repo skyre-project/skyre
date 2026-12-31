@@ -7,7 +7,7 @@
 #include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/AIProcess.h"
 #include "types/Struct_14045c650.h"
-#include "types/Struct_140476cf0.h"
+#include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/MemoryManager.h"
 #include "types/Actor.h"
 #include "types/TESObjectCELL.h"

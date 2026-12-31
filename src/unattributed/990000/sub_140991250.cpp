@@ -1,7 +1,7 @@
 // name: ReleaseIndexedContainerEntry  // src: GUESS (confidence: low) (reverse-indexes a global container by entry key, releases the element, and decrements a counter when)
 // sub_140991250: indexed lookup into global container; release element and decrement counter when flagged
 #include "types/Struct_140990d80.h"
-#include "types/Struct_1406145c0.h"
+#include "types/BGSSaveLoadFileEntry.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -35,7 +35,7 @@ struct Struct_140991250_entry {
 static_assert(sizeof(Struct_140991250_entry) == 0x30, "Struct_140991250_entry layout");
 }
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(void* a);  // 1406239f0
-extern "C" char* BGSSaveLoadFileEntry_DeleteGame(Struct_1406145c0* a);  // 140614690
+extern "C" char* BGSSaveLoadFileEntry_DeleteGame(BGSSaveLoadFileEntry* a);  // 140614690
 extern "C" char* DAT_143223e60;
 extern "C" UISaveLoadManager* DAT_1431e0140;
 
@@ -47,7 +47,7 @@ extern "C" char* sub_140991250(Opaque_140991250_ctx* ctx /* src: GUESS (low) */,
         int count = *(int*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager) + 0x10);  // src: GUESS (medium) element count
         result = (Struct_140991250_result*)*(char**)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
         // elements are stored in reverse order, hence count - index - 1
-        Struct_1406145c0* element = (Struct_1406145c0*)(((char**)result)[(unsigned)(count - (int)index - 1)]);  // src: GUESS (medium) element at reversed index
+        BGSSaveLoadFileEntry* element = (BGSSaveLoadFileEntry*)(((char**)result)[(unsigned)(count - (int)index - 1)]);  // src: GUESS (medium) element at reversed index
         if (element) {
             result = (Struct_140991250_result*)BGSSaveLoadFileEntry_DeleteGame(element);  // TESForm::FreeDataBuffer
             // flag at +0x61 means the release is tracked in the counter at +0x50

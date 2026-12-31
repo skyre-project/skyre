@@ -2,6 +2,7 @@
 // Layout: types/ContainerMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ContainerMenu.cpp.
 #include "types/GFxMovieView.h"
+#include "types/MagicCaster.h"
 #include "types/AlchemyItem.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSUIMessageData.h"
@@ -99,9 +100,6 @@ static_assert(sizeof(Struct_14090ff70_v4) == 0x18, "Struct_14090ff70_v4 layout")
 
 // Opaque_14090ff70_o: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14090ff70_o;
-
-// Opaque_14090ff70_v35: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14090ff70_v35;
 
 // Opaque_14090ff70_v45: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14090ff70_v45;
@@ -996,16 +994,16 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 if (poisonItem && poisonItem->formType == 0x2E && targetRef &&
                     ((unsigned char (*)(char*))(*(const AlchemyItem_vtbl**)((char*)poisonItem))->IsPoison)((char*)poisonItem)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;
-                    Opaque_14090ff70_v35* magicCaster = (Opaque_14090ff70_v35*)((long long* (*)(char*, uint32_t))(*(const PlayerCharacter_vtbl**)(player))->GetMagicCaster)((char*)player, 3);
+                    MagicCaster* magicCaster = (MagicCaster*)((long long* (*)(char*, uint32_t))(*(const PlayerCharacter_vtbl**)(player))->GetMagicCaster)((char*)player, 3);
                     MagicCaster_ProcessQuickRelease((long long*)magicCaster, (long long*)poisonItem, (long long*)targetRef, 0, 0);
                     uint64_t removeResult;
-                    ((void (*)(char*, unsigned long long*, char*, unsigned int, unsigned int, void*, void*, void*, void*))(*(const TESObjectREFR_vtbl**)((char*)savedArrayField))->RemoveItem)(  // class: GUESS (confidence: medium) (read, not recorded)
+                    ((void (*)(char*, unsigned long long*, char*, unsigned int, unsigned int, void*, void*, void*, void*))(*(const TESObjectREFR_vtbl**)(savedArrayField))->RemoveItem)(  // class: GUESS (confidence: medium) (read, not recorded)
                         (char*)savedArrayField, &removeResult, (char*)poisonItem, 1, 0, 0, 0, 0, 0);
                 }
             }
             if (savedArrayField) {
                 NiRefObject* ref = (NiRefObject*)((Struct_14090ff70_v30_2*)savedArrayField)->handleRefObject;
-                if (((_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1) & 0x3FF) == 0) {
+                if (((_InterlockedExchangeAdd(&ref->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ref->DeleteThis();
                 }
             }
@@ -1313,7 +1311,7 @@ long long ContainerMenu::OpenContainerMenu(int forceFlag /* src: GUESS (low) */)
 void* ContainerMenu::Construct_14090fc30() {
     SKD_FN(14090fc30);
     __assume(this != nullptr);
-    return new ((void*)this) ContainerMenuObj();
+    return new (this) ContainerMenuObj();
 }
 
 // sub_140911310  name: ContainerMenu::RequestItemCardInfo  // src: EXE (FxDelegate callback "RequestItemCardInfo" registered by sub_140910e90, vtable slot of that class)
@@ -1447,7 +1445,7 @@ L14:
             ContainerMenuItemEntry* listOwner = (ContainerMenuItemEntry*)((long long (*)(ItemList* a))ItemList_GetSelectedItem)(menu->itemList);  // src: GUESS (low)
             ItemList_FillItemReference(&menu->rememberedSelection, listOwner);
         }
-        menu->itemList->Update_Impl((TESObjectREFR*)(*(PlayerCharacter**)&g_pPlayer));
+        menu->itemList->Update_Impl((*(PlayerCharacter**)&g_pPlayer));
         return;
     }
 L27:
@@ -1609,7 +1607,7 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
                             if (damage > 0.0f) {
                                 unsigned int slot;  // src: GUESS (low) (allocated slot index)
                                 {
-                                    IAllocatorFunctor fn{vtbl_1417e16e8, (char*)&this->plantedPoisons};
+                                    IAllocatorFunctor fn{vtbl_1417e16e8, &this->plantedPoisons};
                                     slot = BSTArrayBase_AddUninitialized(&this->plantedPoisons.size, &fn, this->plantedPoisons.capacity, 8);
                                 }
                                 if (slot != 0xFFFFFFFF)
@@ -1658,7 +1656,7 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
 // sub_1409126e0: builds SetCategoriesList FxResponseArgsList and invokes Scaleform callback
 void ContainerMenu::SetCategoriesList() {
     SKD_FN(1409126e0);
-    IMenu* self = (IMenu*)this;
+    IMenu* self = this;
     Provider_1409126e0 args;
     args.Push(GFxValue_1409126e0());
 
@@ -1720,7 +1718,7 @@ void ContainerMenu::UpdateItem3D() {
 // sub_140912a80: BarterMenu item list refresh, sort, and Scaleform InvalidateListData invoke
 void ContainerMenu::RefreshItemList() {
     SKD_FN(140912a80);
-    ContainerMenu* menu = (ContainerMenu*)this;
+    ContainerMenu* menu = this;
     if (menu->updatedObjects.size != 0) {
         sub_140913150(menu);
     } else {
@@ -1752,7 +1750,7 @@ void ContainerMenu::RefreshItemList() {
         ItemList_ClearItems((char*)menu->itemList);
         ctx.isContainer = 0;
         Opaque_140912a80_pPlayer* pPlayer = (Opaque_140912a80_pPlayer*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)
-        InventoryListUtils_AddAllItems((*(void**)&menu->itemList), (void**)pPlayer, &ctx);
+        InventoryListUtils_AddAllItems((*(void**)&menu->itemList), pPlayer, &ctx);
         ctx.isContainer = 1;
         InventoryChanges* pCont = TESObjectREFR_MakeInventoryChanges((long long)refForm);  // src: GUESS (medium)
         InventoryListUtils_AddAllItems((*(void**)&menu->itemList), pCont, &ctx);
@@ -1951,7 +1949,7 @@ long long ContainerMenu::AttemptPickpocket() {
     }
     ((void (*)(ItemList* a))ItemList_ClearItems)((ItemList*)menu->itemList);
     rec.v12 = 0;
-    unsigned long long handle = ((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)g_pPlayer);  // src: GUESS (low)
+    unsigned long long handle = ((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)(g_pPlayer);  // src: GUESS (low)
     ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->itemList, (void*)handle, &rec);
     rec.v12 = 1;
     InventoryChanges* inventoryChanges = TESObjectREFR_MakeInventoryChanges((long long)form);  // src: GUESS (medium)

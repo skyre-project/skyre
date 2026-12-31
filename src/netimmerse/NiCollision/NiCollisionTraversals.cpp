@@ -26,7 +26,7 @@
 #include "types/Struct_140f22760.h"
 #include "types/CollisionBvhNode.h"
 #include "types/Struct_140f24aa0.h"
-#include "types/Struct_140f228e0.h"
+#include "types/NiCollisionData.h"
 #include "types/NiCollisionContactRecord.h"
 #include "types/NiCollisionData.h"
 #include "global_names.h"  // global names
@@ -1042,9 +1042,9 @@ unsigned char NiCollisionTraversals::Test_OBBvsABV(float fTime /* src: GUESS (me
 
 // sub_140f228e0  name: NiCollisionTraversals::Test_TRIvsTRI  // src: FO4_PDB (order: between 140f206b0 and 140f22f30; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 151, here 145)
 // static
-__int64 NiCollisionTraversals::Test_TRIvsTRI(float scale /* src: GUESS (low) */, Struct_140f228e0* ownerA /* src: GUESS (low) */, NiCollisionTarget* ownerB /* src: GUESS (low) */, Struct_140f20b20* extra /* src: GUESS (low) */) {
+__int64 NiCollisionTraversals::Test_TRIvsTRI(float scale /* src: GUESS (low) */, NiCollisionData* ownerA /* src: GUESS (low) */, NiCollisionTarget* ownerB /* src: GUESS (low) */, Struct_140f20b20* extra /* src: GUESS (low) */) {
     SKD_FN(140f228e0);
-    Struct_140f24aa0* subA = ownerA->unk40;  // src: GUESS (medium)
+    Struct_140f24aa0* subA = (Struct_140f24aa0*)ownerA->worldABV;  // src: GUESS (medium)
     CollisionPairContext* subB = ownerB->listNode;  // src: GUESS (medium)
     if (!subA->unk60)
         NiCollisionData_CreateWorldVertices(subA);

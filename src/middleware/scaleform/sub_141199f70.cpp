@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Serializes/finalizes an object's item table: emits pending entries, fixes up state codes, and calls sub_1411ac330 at the end.
 #include "types/Struct_141199f70.h"
+#include "types/PngReadContext.h"
 #include "global_names.h"
 
 namespace {
@@ -11,16 +12,6 @@ struct Struct_141199f70_a2 {
     unsigned char modTime[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141199f70_a2) == 0x50, "Struct_141199f70_a2 layout");
-}
-
-namespace {
-// Struct_141199f70_Buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141199f70_Buf {
-    unsigned char _pad_0[0x14C];
-    int mode;                         // 14C  src: GUESS (medium)
-    int writeFlags;                         // 150  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141199f70_Buf) == 0x154, "Struct_141199f70_Buf layout");
 }
 
 namespace {
@@ -44,12 +35,12 @@ extern "C" void png_write_IEND(char* obj);  // 1411ac330
 extern "C" char DAT_141ab8858[];
 extern "C" char DAT_141ab8830[];
 
-extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoPtr /* src: GUESS (medium) */) {
+extern "C" void sub_141199f70(PngReadContext* Buf, Struct_141199f70* infoPtr /* src: GUESS (medium) */) {
     if (Buf) {
-        if ((*(unsigned char*)&Buf->mode & 4) == 0)
+        if ((*(unsigned char*)&Buf->pngMode & 4) == 0)
             png_error((char*)Buf, str_NoIDATsWrittenIntoFile);
         if (infoPtr) {
-            if (((int)infoPtr->validChunks & 0x200) != 0 && (Buf->mode & 0x200) == 0)
+            if (((int)infoPtr->validChunks & 0x200) != 0 && (Buf->pngMode & 0x200) == 0)
                 png_write_tIME((char*)Buf, (char*)((Struct_141199f70_a2*)infoPtr)->modTime);
             int index = 0;
             if (infoPtr->textCount > 0) {
@@ -83,7 +74,7 @@ extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoP
                     do {
                         int keepUnknown = png_handle_as_unknown((char*)Buf, cursor - 0x18);
                         if (keepUnknown != 1 && *cursor && (*cursor & 8) != 0 &&
-                            ((cursor[-0x15] & 0x20) != 0 || keepUnknown == 3 || (Buf->writeFlags & 0x10000) != 0)) {
+                            ((cursor[-0x15] & 0x20) != 0 || keepUnknown == 3 || (Buf->flags & 0x10000) != 0)) {
                             png_write_chunk_end_ad240((char*)Buf, cursor - 0x18, *(void**)(cursor - 0x10), *(void**)(cursor - 8));
                         }
                         cursor += 0x20;
@@ -92,7 +83,7 @@ extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoP
                 }
             }
         }
-        Buf->mode |= 8;
+        Buf->pngMode |= 8;
         png_write_IEND((char*)Buf);
     }
 }

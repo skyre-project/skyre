@@ -1,6 +1,7 @@
 // name: StartCombat_Execute  // src: EXE (script command table entry 14207f170 "StartCombat": its execute function)
 // sub_140350e30: script command handler for actor combat/AI target setup
 #include "types/CombatController.h"
+#include "types/MagicCaster.h"
 #include "types/Struct_14071fe20.h"
 #include "types/ProcessLists.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -21,9 +22,6 @@ struct MagicItem;
 struct PlayerCharacter;
 struct TESFaction;
 struct TESObjectREFR;
-
-// Opaque_140350e30_magicCaster: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140350e30_magicCaster;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" unsigned char CombatController_IsTarget(void* combatController, void* actor);  // 1405610d0: retail passes rdx = the target (2026-11-12)
@@ -96,10 +94,10 @@ extern "C" bool sub_140350e30(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
     }
 
     if (actor->combatController && AIProcess_GetCurrentPackageSpell(actor->currentProcess)) {
-        Opaque_140350e30_magicCaster* magicCaster = (Opaque_140350e30_magicCaster*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(actor))->GetMagicCaster)((char*)actor, 4);  // src: GUESS (medium)
+        MagicCaster* magicCaster = (MagicCaster*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(actor))->GetMagicCaster)((char*)actor, 4);  // src: GUESS (medium)
         if (magicCaster) {
             MagicItem* process2 = (MagicItem*)AIProcess_GetCurrentPackageSpell(actor->currentProcess);  // src: GUESS (low)
-            MagicCaster_CastSpell((MagicCaster*)magicCaster, process2, actor, 0);
+            MagicCaster_CastSpell(magicCaster, process2, actor, 0);
         }
     }
 

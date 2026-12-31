@@ -31,17 +31,6 @@ struct Struct_SkyrimScript__Internal__AnimationCallbacks_unk20_entries_el {
 }
 
 namespace {
-// Struct_1409aee80_curRec: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimScript::Internal::CallbackList by the code it comes from or goes to, field names from there)
-struct Struct_1409aee80_curRec {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x14];
-    unsigned char eventName[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409aee80_curRec) == 0x28, "Struct_1409aee80_curRec layout");
-}
-
-namespace {
 // Struct_1409ae710_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ae710_cached {
     unsigned char _pad_0[0x8];
@@ -221,9 +210,9 @@ BSEventNotifyControl SkyrimScript__Internal__AnimationCallbacks::DispatchCallbac
     try {
         heldRef = this;
         if (this)
-            _InterlockedIncrement((volatile long*)(&this->_refCount));
+            _InterlockedIncrement((&this->_refCount));
         SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(*(void**)GameScript_AnimCallbackMgr_pInstance, &heldRef, callbackArg);
-        if (this && _InterlockedExchangeAdd((volatile long*)(&this->_refCount), -1) == 1)
+        if (this && _InterlockedExchangeAdd((&this->_refCount), -1) == 1)
             ((void (*)(void*, int))(*(const SkyrimScript__Internal__AnimationCallbacks_vtbl**)this)->vf0)(this, 1);
     } catch (...) {
         throw;
@@ -285,7 +274,7 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
     SKD_FN(1409aee80);
     bool readOk;  // src: GUESS (medium)
     bool hasRecords;  // src: GUESS (medium)
-    Struct_1409aee80_curRec* curRec;  // src: GUESS (medium)
+    SkyrimScript__Internal__CallbackList* curRec;  // src: GUESS (medium)
     int recIndex;  // src: GUESS (medium)
     SkyrimScript__Internal__CallbackList* newRec;  // src: GUESS (medium)
     char* prevRec;  // src: GUESS (medium)
@@ -341,16 +330,16 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
             } else {
                 newRec = 0;
             }
-            if ((char*)newRec != (char*)curRec) {
+            if (newRec != curRec) {
                 prevRec = (char*)curRec;
                 if (newRec)
-                    _InterlockedIncrement((volatile long*)&newRec->_refCount);
-                curRec = (Struct_1409aee80_curRec*)newRec;
+                    _InterlockedIncrement(&newRec->_refCount);
+                curRec = newRec;
                 slots[0] = (unsigned long long)newRec;
                 if (prevRec) {
                     if (_InterlockedExchangeAdd((volatile long*)(prevRec + 8), -1) == 1)
                         ((PolymorphicObject*)prevRec)->DeletingDtor(1);
-                    curRec = (Struct_1409aee80_curRec*)slots[0];
+                    curRec = (SkyrimScript__Internal__CallbackList*)slots[0];
                 }
             }
             hasRecords = sub_1409ae1c0((char*)curRec, (char*)ctx, (char*)stream);  // src: GUESS (low)
@@ -369,7 +358,7 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
                 *outFailed = 1;
         }
     }
-    if (curRec && _InterlockedExchangeAdd((volatile long*)&curRec->refCount, -1) == 1)
+    if (curRec && _InterlockedExchangeAdd(&curRec->_refCount, -1) == 1)
         ((PolymorphicObject*)slots[0])->DeletingDtor(1);
     return hasRecords;  // src: GUESS (low)
 }
@@ -408,7 +397,7 @@ struct AnimCallbacksDtor1409b10d0 {
             // lookup and unregister both happen inside this scope, before the members are released
             AnimCallbacksSink1409b10d0 sink(obj);
         }
-        sub_1409b0ea0((char*)SCATTER_BODY(&obj->eventCallbacks));
+        sub_1409b0ea0(SCATTER_BODY(&obj->eventCallbacks));
     }
 };
 }
@@ -432,7 +421,7 @@ void** SkyrimScript__Internal__AnimationCallbacks::Destruct_1409ae640() {
         Registry* registry = (Registry*)((BSTEventSource * (*)(unsigned int id)) SkyrimScript_GetEventSource)(this->targetFormID);  // src: GUESS (medium) (GetReferenceByFormID)
         if (registry)
             ((void (*)(void* self, void* x))BSTEventSource_UnregisterSink_c2dd0)(registry, this);  // ActorAnimationRegistry::RemoveActor
-        sub_1409b0ea0((char*)SCATTER_BODY(&this->eventCallbacks));  // ScriptEntryList::Free
+        sub_1409b0ea0(SCATTER_BODY(&this->eventCallbacks));  // ScriptEntryList::Free
         *(void**)this = BSTEventSink_BSAnimationGraphEvent_vftable;
         return (void**)BSTEventSink_BSAnimationGraphEvent_vftable;
     } catch (...) {
@@ -480,7 +469,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
     long long result = SkyrimScript_Internal_CallbackList_AddEvent(found, arg);  // src: GUESS (medium) result of the follow-up call
     if (found) {
         // release our reference; destroy on last release
-        if (_InterlockedExchangeAdd((volatile long*)&found->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&found->_refCount, -1) == 1)
             return (*(long long (**)(void*, int))(*(char**)refSlot[0]))(refSlot[0], 1);
     }
     return result;
@@ -525,7 +514,7 @@ void SkyrimScript__Internal__AnimationCallbacks::ReceivedEvent(BSAnimationGraphE
                 SkyrimScript_Internal_CallbackList_ReceivedGraphDead(ptr.p);
             }
             Iter nextRange;
-            sub_1409b22c0((char*)SCATTER_BODY(&this->eventCallbacks), &nextRange, &range);
+            sub_1409b22c0(SCATTER_BODY(&this->eventCallbacks), &nextRange, &range);
             range = nextRange;
             cur = (Struct_1409aeb20_cur*)range.cur;
         }

@@ -1,6 +1,6 @@
 // name: GFxTextEditorKit::OnChar  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.628, 1 matched callees agree; declared bool GFxTextEditorKit::OnChar(unsigned long))
 // sub_140e522a0: conditional range update on a1 (flags +0x88, range +0x30) via sub_140e49170/sub_140e536d0, then vcall +0x40 on r14->[+0x20].
-#include "types/Struct_140e522a0.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxTextEditorKit.h"
 #include <windows.h>
 #include <stdint.h>
@@ -28,10 +28,10 @@ extern "C" char sub_140e522a0(GFxTextEditorKit* task /* src: GUESS (medium) */, 
     if (bit(flags, 5))  // bit 5 set: range is locked, nothing to do
         return 0;
     unsigned long long range = task->CursorPos;  // src: GUESS (medium)
-    Struct_140e522a0* owner = (Struct_140e522a0*)task->pDocView;  // src: GUESS (low)
+    GFxTextDocView* owner = task->pDocView;  // src: GUESS (low)
     char changed = 0;  // src: GUESS (high)
-    unsigned long long lo = owner->unk38;  // src: GUESS (low)
-    unsigned long long hi = owner->unk40;  // src: GUESS (low)
+    unsigned long long lo = owner->BeginSelection;  // src: GUESS (low)
+    unsigned long long hi = owner->EndSelection;  // src: GUESS (low)
     if (!bit(flags, 0) && (unsigned short)limit >= 0x20) {  // 0x20: minimum limit before adjusting
         unsigned long long delta;
         if (lo != hi)
@@ -61,7 +61,7 @@ extern "C" char sub_140e522a0(GFxTextEditorKit* task /* src: GUESS (medium) */, 
             GFxTextEditorKit_SetCursorPos(task, newRange, 0);
             changed = 1;
         }
-        void* target = owner->unk20;  // src: GUESS (low)
+        void* target = owner->pDocumentListener;  // src: GUESS (low)
         if (target)
             (*(void (**)(void*, void*))(*(char**)target + 0x40))(target, task);
     }

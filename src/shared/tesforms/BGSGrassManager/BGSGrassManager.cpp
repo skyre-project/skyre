@@ -1,6 +1,7 @@
 // BGSGrassManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSGrassManager.h
 #include "types/BGSGrassManager.h"
+#include "types/BSRandom.h"
 #include "types/NiNode.h"
 #include "types/BSInstanceTriShape.h"
 #include "types/NiRefObject.h"
@@ -383,8 +384,6 @@ struct Scan {
     void* owner;                        // +0xb8
 };
 }
-// Opaque_140209020_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140209020_rng;
 namespace {
 // Struct_140209020_X: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140209020_X {
@@ -631,7 +630,7 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL* cellData /* src: GUE
                 node->f0 = outVal;
                 BSFixedString_assign_b11e0((char**)&node->f8, (char**)&fstr.data);
                 {
-                    AllocFunctorScope scope(((char*)arrObj));
+                    AllocFunctorScope scope(arrObj);
                     unsigned idx = BSTArrayBase_AddUninitialized(&arrObj->capacity, &scope, arrObj->count, 8);
                     if (idx != 0xFFFFFFFF)
                         *(HeapNode**)((uint64_t)arrObj->data + 8ULL * idx) = node;
@@ -813,25 +812,25 @@ unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* targetCell /*
 void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB */) {
     SKD_FN(1402085e0);
     TagScopeP tag(0x22);  // src: GUESS (medium) alloc-tag scope, RAII
-    SpinGuard lock((char*)&arCell->grassCreateLock);  // src: GUESS (medium) held for the whole queue walk
+    SpinGuard lock(&arCell->grassCreateLock);  // src: GUESS (medium) held for the whole queue walk
     BaseExtraList* pending = (BaseExtraList*)(&arCell->extraList);  // src: GUESS (high) pending list field of src
     CellGrassArray* list = ((CellGrassArray * (*)(BaseExtraList*, int)) ExtraDataList_GetGrassHandleArray)(pending, 0);  // src: GUESS (medium) taken pending list
     if (!list) return;
     Struct_1402085e0_val* val;  // src: GUESS (medium) mapped value kept for the final free
     for (u32 i = 0; i < (u32)list->capacity; ++i) {  // src: GUESS (high) loop index over records
         GrassCellEntry* rec = (GrassCellEntry*)(((char**)list->data)[i]);  // src: GUESS (medium) current 0x48-byte record
-        Guard g((char*)&((Struct_1402085e0_self*)this)->cellLock);  // src: GUESS (medium) guard over registry lock
+        Guard g(&((Struct_1402085e0_self*)this)->cellLock);  // src: GUESS (medium) guard over registry lock
         if (Entry* e = Bucket((char*)this, rec->vtable)) {  // src: GUESS (medium) hash bucket hit
             while (e->key != (u64)rec->vtable) {
                 e = e->next;
-                if (e == (Entry*)((Struct_1402085e0_self*)this)->sentinel) goto done;
+                if (e == ((Struct_1402085e0_self*)this)->sentinel) goto done;
             }
             BSMultiStreamInstanceTriShape* obj = (BSMultiStreamInstanceTriShape*)*(char**)e->value;  // src: GUESS (medium) live object from map value
             if (!obj) goto done;
             for (u32 j = 0; j < (u32)rec->count; ++j) ((void (*)(char*, unsigned int))(*(const BSInstanceTriShape_vtbl**)((char*)obj))->RemoveGroup)((char*)obj, ((u32*)rec->owner)[j]);  // src: GUESS (medium) replay ids
             if (obj->activeGroupCount != 0) goto done;  // src: GUESS (medium) still referenced
             {
-                SimpleLock sl((volatile long*)&((Struct_1402085e0_self*)this)->shapeLock);  // src: GUESS (medium) registry spin lock
+                SimpleLock sl(&((Struct_1402085e0_self*)this)->shapeLock);  // src: GUESS (medium) registry spin lock
                 char* mgr = (char*)((Struct_1402085e0_self*)this)->grassNode;  // src: GUESS (medium) manager detached from
                 ((void (*)(char*, char*))(*(const NiNode_vtbl**)mgr)->DetachChild2)(mgr, (char*)obj);
                 for (u32 k = 0; k < (u32)((Struct_1402085e0_self*)this)->shapeCount; ++k) {  // src: GUESS (high) scan of NiPointer array
@@ -856,7 +855,7 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                     if (b->key == key) {
                         val = (Struct_1402085e0_val*)b->value;
                         Entry* nx = b->next;  // src: GUESS (low) successor entry
-                        if (nx == (Entry*)((Struct_1402085e0_self*)this)->sentinel) {
+                        if (nx == ((Struct_1402085e0_self*)this)->sentinel) {
                             if (prev) prev->next = nx;
                             b->next = 0;
                             ++((Struct_1402085e0_self*)this)->freeCount;
@@ -878,7 +877,7 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                     }
                     prev = b;
                     b = b->next;
-                } while (b != (Entry*)((Struct_1402085e0_self*)this)->sentinel);
+                } while (b != ((Struct_1402085e0_self*)this)->sentinel);
             }
             if (val) {
                 BSModelDB_ReleaseEntry(val->modelEntry);
@@ -1096,7 +1095,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                 long long threshold = ((blendLow + blendHigh) * kFloat_32768) * settings->densityScale;
                 bool go = false;
                 if ((int)threshold != 0) {
-                    Opaque_140209020_rng* rng = (Opaque_140209020_rng*)GetSharedRandomGenerator();
+                    BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
                     go = (int)BSRandom_UnsignedInt(rng, 0x7fff) < (int)threshold;
                 }
                 if (go) {
@@ -1122,7 +1121,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                         char buf[0x40];
                         char buf_room[0x50];
                     };  // stackobj: retail rsp0-0x138 next 0xf8 room 0xf8; sub_1402aeef0 touches 0x4e through it
-                    memset((char*)&((Struct_140209020_buf*)buf)->coordOut[0], 0, 12);
+                    memset(&((Struct_140209020_buf*)buf)->coordOut[0], 0, 12);
                     bool ok;
                     if ((unsigned char)ctx->GetCoordData((float*)buf, pos, 5)) {
                         ctx->GetLandData(buf, &h, vA, vB, vC);

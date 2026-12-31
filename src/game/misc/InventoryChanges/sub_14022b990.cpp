@@ -67,17 +67,6 @@ static_assert(sizeof(Struct_14022b990_v29) == 0x10, "Struct_14022b990_v29 layout
 }
 
 namespace {
-// Struct_14022b990_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14022b990_entry {
-    unsigned char _pad_0[0x8];
-    void* extraLists;                        // 08  src: GUESS (low) (field of InventoryEntryData)
-    int countDelta;                          // 10  src: GUESS (low) (field of InventoryEntryData)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14022b990_entry) == 0x18, "Struct_14022b990_entry layout");
-}
-
-namespace {
 // Struct_14022b990_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14022b990_tail {
     void* list;                        // 00  src: GUESS (low)
@@ -187,7 +176,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         ((void (*)(void*, int))(*(const TESObjectREFR_vtbl**)(self->owner))->AddChange)(self->owner, 0x20);
 
     // find existing entry for ref->base
-    Struct_14022b990_entry* entry = 0;  // src: GUESS (high) -- entry record for this base form
+    InventoryEntryData* entry = 0;  // src: GUESS (high) -- entry record for this base form
     {
         void** n = (void**)self->entryList;
         TESBoundObject* want = ref->data.objectReference;
@@ -201,7 +190,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                     n = (void**)*(void**)&((InventoryEntryData*)n)->extraLists;
                 if (!n) break;
             }
-            if (n) entry = (Struct_14022b990_entry*)n[0];
+            if (n) entry = (InventoryEntryData*)n[0];
         }
     }
 
@@ -225,7 +214,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                 ExtraDataList_SetScale(extraList, (float)ref->refScale * 0.0099999998f);
         }
         PlayerCharacter* g = g_pPlayer;
-        if (ExtraDataList_GetOwner(extraList) == ((void*)g) && self->owner == g_pPlayer)
+        if (ExtraDataList_GetOwner(extraList) == g && self->owner == g_pPlayer)
             ExtraDataList_RemoveOwnership(extraList);
     }
     if ((ref->formFlags & 0x400000) != 0 ||
@@ -238,7 +227,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
     if (!entry) {
         // ---- no entry yet: create one ----
         void* m = mmAlloc(0x18);
-        entry = (Struct_14022b990_entry*)(m ? (void**)InventoryEntryData_ctor(m, ref->data.objectReference, count) : 0);
+        entry = (m ? InventoryEntryData_ctor(m, ref->data.objectReference, count) : 0);
         if (count > 1)
             ExtraDataList_SetCount(extraList, count);
         void** lst;
@@ -247,7 +236,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
             lst = (void**)entry->extraLists;
             if (!lst) {
                 lst = newHeadPool();
-                entry->extraLists = lst;
+                entry->extraLists = (clib::BSSimpleList<ExtraDataList*>*)lst;
             }
             if (extraList) pushFront(lst, extraList);
         } else if (extraList) {
@@ -255,7 +244,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                 lst = (void**)entry->extraLists;
                 if (!lst) {
                     lst = newHeadGen();
-                    entry->extraLists = lst;
+                    entry->extraLists = (clib::BSSimpleList<ExtraDataList*>*)lst;
                 }
                 pushFront(lst, extraList);
             } else {
@@ -370,7 +359,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                 void** lst = (void**)entry->extraLists;
                 if (!lst) {
                     lst = newHeadGen();
-                    entry->extraLists = lst;
+                    entry->extraLists = (clib::BSSimpleList<ExtraDataList*>*)lst;
                 }
                 if (extraList) pushFront(lst, extraList);
             }
@@ -381,7 +370,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
             void** lst = (void**)entry->extraLists;
             if (!lst) {
                 lst = newHeadPool();
-                entry->extraLists = lst;
+                entry->extraLists = (clib::BSSimpleList<ExtraDataList*>*)lst;
             }
             if (extraList) pushFront(lst, extraList);
         }
@@ -404,7 +393,7 @@ L101: {
             void** cur = head;
             void** prev = head;
             bool found = true;
-            while (cur[0] != (void*)entry) {
+            while (cur[0] != entry) {
                 prev = cur;
                 cur = (void**)*(void**)&((InventoryEntryData*)cur)->extraLists;
                 if (!cur) {

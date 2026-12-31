@@ -2,6 +2,7 @@
 // sub_140631970 -- two-level get-or-create map lookup: outer map (this+0x68) keyed by a2 -> node (0x30 bytes) whose
 // inner map (+0x08) is keyed by sub_14030e860(a4) -> list node (0x18 bytes); append a3 to that list int array.
 #include "types/MemoryManager.h"
+#include "types/TESWorldSpace.h"
 
 namespace {
 // Struct_140631970_OuterNode_raw: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -26,9 +27,6 @@ struct Struct_140631970_innerNode {
 };
 static_assert(sizeof(Struct_140631970_innerNode) == 0x18, "Struct_140631970_innerNode layout");
 }
-
-// Opaque_140631970_keyObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140631970_keyObj;
 
 namespace {
 // Struct_140631970_outerNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -101,13 +99,13 @@ struct InnerNode {
     static void operator delete(void*) {}
     InnerNode() {
         BSTArrayHeapAllocator_ctor(raw);
-        BSTArrayBase_ctor((char*)&((Struct_140631970_OuterNode_raw*)raw)->unk0C[4]);
+        BSTArrayBase_ctor(&((Struct_140631970_OuterNode_raw*)raw)->unk0C[4]);
     }
 };
 }
 
 extern "C" void sub_140631970(Struct_140631970_self* self /* src: GUESS (medium) */, unsigned key /* src: GUESS (medium) */,
-                              int value /* src: GUESS (medium) */, Opaque_140631970_keyObj* keyObj /* src: GUESS (low) */) {
+                              int value /* src: GUESS (medium) */, TESWorldSpace* keyObj /* src: GUESS (low) */) {
     unsigned keyCopy = key;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     long long nodeSlot;  // src: GUESS (medium)
@@ -118,7 +116,7 @@ extern "C" void sub_140631970(Struct_140631970_self* self /* src: GUESS (medium)
     char* buckets = (char*)self->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_140631970_bucket* bucket = &((Struct_140631970_bucket*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium)
-        for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)self->sentinel) {  // src: GUESS (low)
+        for (bool done = bucket->next == nullptr; !done; done = bucket == self->sentinel) {  // src: GUESS (low)
             if (bucket->key == key) {
                 outerNode = (Struct_140631970_outerNode*)bucket->mappedNode;
                 goto LABEL_13;
@@ -137,7 +135,7 @@ LABEL_13:
     if (innerBuckets) {
         Struct_140631970_bucket* innerBucket = &((Struct_140631970_bucket*)innerBuckets)[(hash & (unsigned)(outerNode->capacity - 1))];  // src: GUESS (medium)
         for (bool innerDone = innerBucket->next == nullptr; !innerDone;
-             innerDone = (char*)innerBucket == (char*)outerNode->sentinel) {  // src: GUESS (low)
+             innerDone = innerBucket == outerNode->sentinel) {  // src: GUESS (low)
             if (innerBucket->key == innerKey) {
                 innerNode = (Struct_140631970_innerNode*)innerBucket->mappedNode;
                 goto LABEL_25;

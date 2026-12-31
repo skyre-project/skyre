@@ -1,6 +1,7 @@
 // name: InventoryMenu::RefreshItemList  // src: GUESS (confidence: low) (iterates an entry list, rebinding kept entries and freeing rejected ones 0x18-byte blocks)
 // Iterates a holder's object list, releasing or re-binding each entry via callee helpers.
 #include "types/TESObjectREFR.h"
+#include "types/InventoryEntryData.h"
 #include "types/InventoryChanges.h"
 #include "global_names.h"  // global names
 struct InventoryChanges;
@@ -19,8 +20,6 @@ static_assert(sizeof(Struct_140946110_slot) == 0x20, "Struct_140946110_slot layo
 // Opaque_140946110_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140946110_arg3;
 
-// Opaque_140946110_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140946110_entry;
 struct Owner;
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -74,7 +73,7 @@ extern "C" void sub_140946110(void* ctx /* src: GUESS (low) */, InventoryChanges
                 ItemList_WriteSoulLevel(*it, &slot->movieObject);
                 it++;
             } else {
-                Opaque_140946110_entry* entry = (Opaque_140946110_entry*)*it;  // src: GUESS (medium) current entry
+                InventoryEntryData* entry = (InventoryEntryData*)*it;  // src: GUESS (medium) current entry
                 if (entry) {
                     InventoryEntryData_dtor(entry);
                     operator_delete_sized(entry, 0x18);

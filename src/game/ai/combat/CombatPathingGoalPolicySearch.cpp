@@ -1,6 +1,7 @@
 // CombatPathingGoalPolicySearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingGoalPolicySearch.h
 #include "types/CombatPathingGoalPolicySearch.h"
+#include "types/BSPathingLOSMap.h"
 #include "types/NiRefObject.h"
 #include "types/NavMeshSearchLOSContext.h"
 #include "types/CombatNavmeshSearchT.h"
@@ -75,8 +76,6 @@ struct Struct_1408c98c0_owned {
 };
 static_assert(sizeof(Struct_1408c98c0_owned) == 0x8, "Struct_1408c98c0_owned layout");
 }
-// Opaque_1408c98c0_allocated: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408c98c0_allocated;
 namespace {
 // Struct_1408c98c0_cached: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c98c0_cached {
@@ -175,7 +174,7 @@ long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src:
     void* created = 0;  // src: GUESS (medium) result of sub_141202bd0
     Struct_1408c98c0_cached* cached = 0;  // src: GUESS (medium) resolved object at self+0x8 owner
     Struct_1408c98c0_owned* owned = 0;  // src: GUESS (low) cached sub-object from handle lookup
-    Opaque_1408c98c0_allocated* allocated = 0;  // src: GUESS (medium) raw allocation from MemoryManager
+    BSPathingLOSMap* allocated = 0;  // src: GUESS (medium) raw allocation from MemoryManager
     NavMeshSearchLOSContext* prevCached = 0;  // src: GUESS (medium) previous value of self+0x38
     long long ret = 0;  // src: GUESS (medium) return value
     if (self->LOSGridMap) goto L10;
@@ -200,7 +199,7 @@ long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src:
         }
     }
 L10:
-    allocated = (Opaque_1408c98c0_allocated*)MemoryManager::Instance().Allocate(0x78ULL, 0, false);
+    allocated = (BSPathingLOSMap*)MemoryManager::Instance().Allocate(0x78ULL, 0, false);
     if (allocated) {
         Struct_1408c98c0_data* data = (Struct_1408c98c0_data*)*(char**)&self->LOSGridMap;  // src: GUESS (medium) object at self+0x8
         float pos[3];  // src: GUESS (medium) position copied from data+0x40
@@ -215,7 +214,7 @@ L10:
         *(void**)&self->LOSMap = created;
         if (prevCached) {
             // drop the old sub-object's reference; free it when the count reaches zero
-            if (_InterlockedExchangeAdd((volatile long*)&prevCached->refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&prevCached->refCount, -1) == 1) {
                 BSPathingLOSMap_dtor(prevCached);
                 operator_delete_sized(prevCached, 0x78u);
             }
@@ -327,7 +326,7 @@ void CombatPathingGoalPolicySearch::Destruct_1408ce7d0() {
         // Release the owner object at +0x8 via its vtable slot 0 once the count hits zero.
         BSPathingLOSGridMap* ownerObj = (BSPathingLOSGridMap*)*(char**)&self->losGridMap;  // src: GUESS (low) [retyped ownerObj -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
         if (ownerObj) {
-            if (_InterlockedExchangeAdd((volatile long*)&ownerObj->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&ownerObj->refCount, -1) == 1)
                 ((PolymorphicObject*)ownerObj)->DeletingDtor(1);
         }
     } catch (...) {

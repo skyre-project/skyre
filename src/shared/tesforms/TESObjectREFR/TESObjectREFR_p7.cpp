@@ -14,7 +14,7 @@
 #include "types/bhkRigidBody.h"
 #include "types/bhkSimpleShapePhantom.h"
 #include "types/NiExtraData.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/hkpBvShape.h"
 #include "types/BSXFlags.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
@@ -271,7 +271,7 @@ extern "C" void sub_1401746c0(void* list, void* out);
 extern "C" void TESObjectREFR_GetWaterfallPhantomVector(void* list, void* inout);  // 140174760
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(void* list, unsigned char create, unsigned n);  // 140174330
 extern "C" void ExtraDataList_ClearWaterCurrentActionArray(void* list);  // 140174460
-extern "C" void BSCurrent_ActionArray_Add_cc700(Struct_1402edbb0* block, void* plane, void* dir, void* ext, void* off, int n);  // 140fcc700
+extern "C" void BSCurrent_ActionArray_Add_cc700(BSCurrent__ActionArray* block, void* plane, void* dir, void* ext, void* off, int n);  // 140fcc700
 extern "C" void sub_140525000(void* x, void* block);
 extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, ...);  // 14021fe70
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
@@ -401,7 +401,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
 
                     bhkRigidBodyCinfo cinfo;
                     bhkRigidBodyCinfo_ctor(&cinfo);
-                    cinfo.shape = (hkpShape*)bvShape;
+                    cinfo.shape = bvShape;
                     cinfo.hk.motionType = 5;
                     _mm_store_ps((float*)&cinfo.hk.position, pos);
                     _mm_store_ps((float*)&cinfo.hk.rotation, quat);
@@ -474,12 +474,12 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     dir[2] = vec[2];
                     dir[3] = 1.0f;
 
-                    Struct_1402edbb0* blk = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 0, 0x400);
+                    BSCurrent__ActionArray* blk = (BSCurrent__ActionArray*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 0, 0x400);
                     bool reuse = (blk != 0) && (blk->actionCount == count);
                     if (!reuse) {
                         if (blk)
                             ExtraDataList_ClearWaterCurrentActionArray(&this->extraList);
-                        blk = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 1, 4 * count);
+                        blk = (BSCurrent__ActionArray*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 1, 4 * count);
                         for (unsigned i = 0; i < count; ++i) {
                             Struct_1402edbb0_ref* ref = (Struct_1402edbb0_ref*)(*(char***)planes)[i];
                             ref->flags |= 1;

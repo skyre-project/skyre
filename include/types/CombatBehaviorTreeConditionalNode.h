@@ -18,10 +18,8 @@
 struct CombatBehaviorTreeNode;
 struct CombatBehaviorTreeConditionalNode;
 
-struct Struct_14055f290;  // classhdr: method type
-struct Struct_140878f10;  // classhdr: method type
+struct CombatBehaviorThread;
 struct Struct_14087c7e0;  // classhdr: method type
-struct Struct_14087f230;  // classhdr: method type
 struct Struct_140881570;  // classhdr: method type
 struct Struct_140889130;  // classhdr: method type
 struct Struct_140889180;  // classhdr: method type
@@ -30,7 +28,6 @@ struct Struct_1408a6fe0;  // classhdr: method type
 struct Struct_1408b0100;  // classhdr: method type
 struct Struct_1408b0160;  // classhdr: method type
 struct Struct_1408cf000;  // classhdr: method type
-struct Struct_1408d1df0;  // classhdr: method type
 struct Struct_1408b0090;  // classhdr: method type
 struct CombatBehaviorTreeConditionalNode_vtbl {
     /* 000 */ void* (*__vecDelDtor)(CombatBehaviorTreeConditionalNode* self, unsigned int flags);
@@ -55,16 +52,16 @@ struct CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_bool__cdeclfloat_float__cdeclActor_CombatBehaviorAttacker(unsigned int flags); // sub_14055ed90
-    SKD_METHOD void Enter(Struct_14055f290* thread /* src: GUESS (medium) */);           // sub_14055f290
+    SKD_METHOD void Enter(CombatBehaviorThread* thread /* src: GUESS (medium) */);           // sub_14055f290
     SKD_METHOD void* GetType_bool__cdeclfloat();        // sub_14055f660
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_CombatBehaviorContextAcquireWeapon(unsigned int flags /* src: GUESS (medium) */); // sub_140878940
-    SKD_METHOD void Update_140878f10(Struct_140878f10* thread /* src: GUESS (medium) */); // sub_140878f10
+    SKD_METHOD void Update_140878f10(CombatBehaviorThread* thread /* src: GUESS (medium) */); // sub_140878f10
     SKD_METHOD void* GetType_CombatBehaviorContextAcquireWeapon(); // sub_140879650
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_CombatBehaviorEquipContext(unsigned int flags /* src: GUESS (medium) */); // sub_14087bfb0
     SKD_METHOD void Enter(Struct_14087c7e0* apThread /* name src: FO4_PDB */);    // sub_14087c7e0
     SKD_METHOD void* GetSingleton();                    // sub_14087cd80
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_CombatBehaviorContextDodgeThreat(unsigned int flags); // sub_14087f0c0
-    SKD_METHOD void Evaluate_14087f230(Struct_14087f230* combatData /* src: GUESS (low) */); // sub_14087f230
+    SKD_METHOD void Evaluate_14087f230(CombatBehaviorThread* combatData /* src: GUESS (low) */); // sub_14087f230
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_bool__cdeclfloat_float__cdeclActor_Actor(unsigned int flags); // sub_1408812a0
     SKD_METHOD void Enter(Struct_140881570* apThread /* name src: FO4_PDB */);              // sub_140881570
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_bool__cdeclfloat_float__cdeclvoid(unsigned int flag); // sub_140887e60
@@ -88,7 +85,7 @@ struct CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeNode {
     SKD_METHOD void Enter(Struct_1408cf000* apThread /* name src: FO4_PDB */);              // sub_1408cf000
     SKD_METHOD void* GetType_CombatBehaviorContextSearch(); // sub_1408cfc20
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_bool__cdeclfloat_CombatBehaviorContextShout(unsigned int flags); // sub_1408d1c80
-    SKD_METHOD void Evaluate_1408d1df0(Struct_1408d1df0* thread /* src: GUESS (low) */); // sub_1408d1df0
+    SKD_METHOD void Evaluate_1408d1df0(CombatBehaviorThread* thread /* src: GUESS (low) */); // sub_1408d1df0
     SKD_METHOD CombatBehaviorTreeConditionalNode* DeletingDtor_Actor(unsigned int flag /* src: GUESS (low) */);     // sub_1408af3c0
     SKD_METHOD void Enter(Struct_1408b0090* apThread /* name src: FO4_PDB */);   // sub_1408b0090
 };

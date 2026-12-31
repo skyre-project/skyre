@@ -2,16 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e90ac0: appends masked indices (a2, a3, a4) to two paged uint32 arrays at +0x2f8 and +0x318 based on bit 30
 #include <stdint.h>
-
-namespace {
-// Struct_140e90ac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e90ac0_a1 {
-    unsigned char _pad_0[0x2F8];
-    unsigned char unk2F8[0x20];         // 2F8  src: SHAPE (embedded object: address only)
-    unsigned char unk318[0x8];          // 318  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140e90ac0_a1) == 0x320, "Struct_140e90ac0_a1 layout");
-}
+#include "types/GTessellator.h"
 
 extern "C" void* GArrayPagedBase_allocatePage_8eb40(char* vec, unsigned long long page);  // 140e8eb40
 
@@ -33,15 +24,15 @@ struct PagedU32Array {
 };
 }  // namespace
 
-extern "C" void sub_140e90ac0(Struct_140e90ac0_a1* self, uint32_t firstVertex /* src: GUESS (medium) */, uint32_t secondVertex /* src: GUESS (medium) */, uint32_t thirdVertex /* src: GUESS (medium) */) {
+extern "C" void sub_140e90ac0(GTessellator* self, uint32_t firstVertex /* src: GUESS (medium) */, uint32_t secondVertex /* src: GUESS (medium) */, uint32_t thirdVertex /* src: GUESS (medium) */) {
     bool f2 = ((firstVertex >> 30) & 1) != 0;
     bool f3 = ((secondVertex >> 30) & 1) != 0;
     uint32_t firstIndex = firstVertex & ~(1u << 30);
     uint32_t secondIndex = secondVertex & ~(1u << 30);
     uint32_t thirdIndex = thirdVertex & ~(1u << 30);
 
-    PagedU32Array* arrA = reinterpret_cast<PagedU32Array*>((char*)&self->unk2F8);
-    PagedU32Array* arrB = reinterpret_cast<PagedU32Array*>((char*)&self->unk318);
+    PagedU32Array* arrA = reinterpret_cast<PagedU32Array*>(&self->LeftVertices_Size);
+    PagedU32Array* arrB = reinterpret_cast<PagedU32Array*>(&self->RightVertices_Size);
 
     if (f2 == f3) {
         arrA->Push(secondIndex);

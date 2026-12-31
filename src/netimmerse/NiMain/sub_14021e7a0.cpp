@@ -1,9 +1,7 @@
 // name: BSVisit::TraverseScenegraphObjects  // src: GUESS (confidence: medium) (recursive walk of child array at node+0x118/+0x122, visitor callback, early-out when result equals 1)
 #include "types/BSTriShape.h"
+#include "types/DoAdjustSkinComplexion.h"
 struct BSTriShape;
-
-// Opaque_14021e7a0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14021e7a0_ctx;
 
 namespace {
 // Struct_14021e7a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -18,7 +16,7 @@ static_assert(sizeof(Struct_14021e7a0_node) == 0x128, "Struct_14021e7a0_node lay
 }
 typedef long long (*VFq)(void*);
 extern "C" unsigned int DoAdjustSkinComplexion_call(void*, BSTriShape*);  // 14021edf0
-extern "C" unsigned long long sub_14021e7a0(long long* obj /* src: GUESS (medium) */, Opaque_14021e7a0_ctx* ctx /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_14021e7a0(long long* obj /* src: GUESS (medium) */, DoAdjustSkinComplexion* ctx /* src: GUESS (low) */) {
     unsigned long long ret = 0;  // src: GUESS (medium) (returned value of the recursion)
     if (obj == 0) return 0;
     BSTriShape* leafResult = (BSTriShape*)(((VFq)((long long*)*obj)[7])(obj));  // src: GUESS (low) (vtable slot 7 result)

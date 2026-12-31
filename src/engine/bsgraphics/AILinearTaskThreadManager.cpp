@@ -1,6 +1,7 @@
 // AILinearTaskThreadManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AILinearTaskThreadManager.h
 #include "types/AILinearTaskThreadManager.h"
+#include "types/BSGraphics__Renderer.h"
 #include "types/BGSMoviePlayer.h"
 #include "types/BSMusicManager.h"
 #include "types/BSWin32SystemUtility.h"
@@ -10,8 +11,6 @@
 #include "global_names.h"  // global names
 struct UIMessageQueueNode;
 struct BGSMoviePlayer;
-// Opaque_1406e4c20_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406e4c20_self;
 extern "C" BGSMoviePlayer* DAT_1433508d0;
 extern "C" char DAT_143331f40[];
 extern "C" int DAT_1433363f8;
@@ -55,7 +54,7 @@ char AILinearTaskThreadManager::DisplayLoadingScreen() {
     SKD_FN(1406e4c20);
     char status = 0;  // src: GUESS (medium) returned status byte
     bool dataIsZero = false;  // src: GUESS (low) DAT_1433364c8 == 0 snapshot
-    Opaque_1406e4c20_self* self = (Opaque_1406e4c20_self*)BSGraphics_gRenderer;  // src: GUESS (low) render/UI global base passed to renderer calls
+    BSGraphics__Renderer* self = (BSGraphics__Renderer*)BSGraphics_gRenderer;  // src: GUESS (low) render/UI global base passed to renderer calls
     if (pMoviePlayer)
         ((MoviePlayer*)pMoviePlayer)->WaitForSequenceToEnd();
     for (;;) {

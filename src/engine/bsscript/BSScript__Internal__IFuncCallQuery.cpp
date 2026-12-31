@@ -1,6 +1,7 @@
 // BSScript__Internal__IFuncCallQuery: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__IFuncCallQuery.h
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include "types/Struct_1414aafe0.h"
@@ -62,8 +63,6 @@ struct Struct_1414dd760_refCounted {
 static_assert(sizeof(Struct_1414dd760_refCounted) == 0x10, "Struct_1414dd760_refCounted layout");
 }
 
-// Opaque_1414dd8f0_helper: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414dd8f0_helper;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141b29810[];
 // sub_1414dd760: query a1 vtable for entries, gather into scrap array, iterate/release, drop refcounted result.
@@ -374,7 +373,7 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
     arr.cap = 0;
     BSTArrayBase_ctor(&arr.size);
 
-    Opaque_1414dd8f0_helper* helper = (Opaque_1414dd8f0_helper*)((void* (*)(void*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)ctx)->GetWritableStringTable)(ctx);  // src: GUESS (medium)
+    BSScript__Internal__WritableStringTable* helper = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)ctx)->GetWritableStringTable)(ctx);  // src: GUESS (medium)
     bool ok = false;  // src: GUESS (medium)
     char b;  // src: GUESS (medium)
     char wrote;  // src: GUESS (medium)

@@ -2,7 +2,7 @@
 // sub_141181d70: computes formatted text dimensions via temporary text field and style configuration
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140cfea00.h"
-#include "types/Struct_141181d70.h"
+#include "types/GFxDrawTextManager.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -114,14 +114,14 @@ __forceinline void ReleaseString(unsigned long long str) {
 }  // namespace
 
 extern "C" float* sub_141181d70(
-    Struct_141181d70* self /* src: GUESS (high) */,
+    GFxDrawTextManager* self /* src: GUESS (high) */,
     float* dims /* src: GUESS (medium) */,
     Struct_140cfea00* text /* src: GUESS (medium) */,
     float scale /* src: GUESS (medium) */,
     Struct_141181d70_src* src /* src: GUESS (medium) */) {
     GFxDrawTextManager_CheckFontStatesChange(self);
 
-    unsigned long long packedKey = (unsigned long long)((self->heap));  // src: GUESS (medium)
+    unsigned long long packedKey = (unsigned long long)((self->pHeap));  // src: GUESS (medium)
     BaseConfig base;
     base.f00 = 1;
     GFxValue_ctor_fcc30(&base.f08, (GMemoryHeap*)packedKey);
@@ -141,7 +141,7 @@ extern "C" float* sub_141181d70(
 
     // Fall back to the default style block when no override is given
     if (!src) {
-        src = (Struct_141181d70_src*)(((char*)self->unk18) + 0x330);
+        src = (Struct_141181d70_src*)(((char*)self->pImpl) + 0x330);
     }
 
     StyleConfig cfg;
@@ -166,7 +166,7 @@ extern "C" float* sub_141181d70(
 
     unsigned long long rawStr = text->taggedText;  // src: GUESS (medium)
     ArrayData arr;
-    arr.f18 = (unsigned long long)((self->heap));
+    arr.f18 = (unsigned long long)((self->pHeap));
     arr.f00 = 0;
     arr.f08 = 0;
     arr.f10 = 0;

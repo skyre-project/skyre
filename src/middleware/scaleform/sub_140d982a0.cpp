@@ -4,7 +4,7 @@
 // a2+0x48) into the text-field record a1: rectangle, flag bits (+0x70), optional font id/height, color, max length,
 // layout block and the two trailing strings, with the verbose parse log calls (sub_140d634c0) retail makes.
 #include "types/GFxStream.h"
-#include "types/Struct_140d91b00.h"
+#include "types/GFxLoadProcess.h"
 #include "types/GString__DataDesc.h"
 
 namespace {
@@ -96,8 +96,8 @@ __forceinline void SetBit(unsigned short* w, unsigned short mask, bool on) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* object /* src: GUESS (low) */) {
-    char* unk3E8 = (char*)object->unk3E8;
+extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, GFxLoadProcess* object /* src: GUESS (low) */) {
+    char* unk3E8 = (char*)object->pAltStream;
     if (!unk3E8)
         unk3E8 = (char*)((Struct_140d982a0_a2*)object)->stream;
     unsigned short* flags = &self->Flags;
@@ -134,7 +134,7 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
         v.tag = 0;
         v.ptr = 0;
         unsigned key = self->FontId;
-        GFxMovieDataDef_LoadTaskData_GetResourceHandle((long long)object->unk38, &v, &key);
+        GFxMovieDataDef_LoadTaskData_GetResourceHandle((long long)object->pLoadData, &v, &key);
         if (!v.tag && v.ptr)
             GFxResource_AddRef_077d0(v.ptr);
         if (!self->handleType && self->fontResource)
@@ -167,6 +167,6 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
     GFxStream_ReadString(unk3E8, (long long*)&self->VariableName);
     if (hasFont)
         GFxStream_ReadString(unk3E8, (long long*)&self->DefaultText);
-    GFxLogBase_LogParse_634c0(unk3E8, "EditTextChar, varname = %s, text = %s\n", (char*)&((GString__DataDesc*)(self->VariableName & ~3ull))->Data[0],
-                              (char*)&((GString__DataDesc*)(self->DefaultText & ~3ull))->Data[0]);
+    GFxLogBase_LogParse_634c0(unk3E8, "EditTextChar, varname = %s, text = %s\n", &((GString__DataDesc*)(self->VariableName & ~3ull))->Data[0],
+                              &((GString__DataDesc*)(self->DefaultText & ~3ull))->Data[0]);
 }

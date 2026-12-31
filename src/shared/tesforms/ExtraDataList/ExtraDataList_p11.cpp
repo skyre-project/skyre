@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 11: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/InventoryChanges.h"
+#include "types/TESForm.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraContainerChanges.h"
 #include "field_vcall_array_lock_bit_helpers.h"
@@ -115,8 +116,6 @@ struct LockGuard {
 };
 
 }
-// Opaque_1401718e0_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401718e0_arg;
 namespace {
 struct TagScope_1401718e0 {
     unsigned* slot;
@@ -238,7 +237,7 @@ struct RefrPtr {
 void ExtraDataList::SetOrCreateTyped(InventoryChanges* value /* src: GUESS (medium) */) {
     SKD_FN(140161520);
     TagScope tag(0x61);  // src: GUESS (low) allocation-tag scope, label only
-    LockN lk((char*)&this->_lock);  // lock lives at +0x18 (same address as before)
+    LockN lk(&this->_lock);  // lock lives at +0x18 (same address as before)
     if (value != 0) {
         ExtraContainerChanges* existing = (ExtraContainerChanges*)BaseExtraList_GetExtraByType(this, 0x15);  // src: GUESS (medium) extra of type 0x15, if present
         if (existing != 0) {
@@ -258,7 +257,7 @@ void ExtraDataList::SetOrCreateTyped(InventoryChanges* value /* src: GUESS (medi
 void ExtraDataList::SetDistantData_140162440(unsigned* v) {
     SKD_FN(140162440);
     TagScope tag(0x61);
-    LockN lk((char*)&this->_lock);
+    LockN lk(&this->_lock);
     BSExtraData* extra = (BSExtraData*)((char* (*)(void*, int))BaseExtraList_GetExtraByType)(this, 0x13);  // src: GUESS (medium)
     if (extra == 0) {
         Opaque_140162440_mem* mem = (Opaque_140162440_mem*)MMAlloc(0x20);  // src: GUESS (medium)
@@ -280,7 +279,7 @@ void ExtraDataList::SetOutfitItemExtra(BGSOutfit* src /* src: GUESS (high) */) {
     SKD_FN(1401627a0);
     BaseExtraList* self = (BaseExtraList*)this;
     TagScope tag(0x61);  // src: GUESS (medium)
-    LockN lk((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
+    LockN lk(&((ExtraDataList*)self)->_lock);  // src: GUESS (medium)
     // Reuse the existing outfit-item extra if there is one; otherwise create it.
     ExtraOutfitItem* outfitExtra = (ExtraOutfitItem*)self->GetExtraByType(0x8e);  // src: GUESS (medium)
     if (outfitExtra == 0) {
@@ -325,7 +324,7 @@ void ExtraDataList::SetWaterType(void* waterType__p) {
     BaseExtraList* self = (BaseExtraList*)this;
     Opaque_1401669d0_waterType* waterType /* src: GUESS (medium) */ = (Opaque_1401669d0_waterType*)waterType__p;
     TagScope tag(0x61);
-    LockN lk((char*)&((ExtraDataList*)self)->_lock);
+    LockN lk(&((ExtraDataList*)self)->_lock);
     if (waterType != 0) {
         // Reuse the existing type-3 extra if present; otherwise allocate and attach a new one.
         ExtraCellWaterType* existing = (ExtraCellWaterType*)self->GetExtraByType(0x3);  // src: GUESS (high)
@@ -354,7 +353,7 @@ void ExtraDataList::SetLeveledItemBase(void* base__p) {
     BaseExtraList* self = (BaseExtraList*)this;
     Opaque_140166fc0_base* base /* src: GUESS (medium) */ = (Opaque_140166fc0_base*)base__p;
     TagScope tag(0x61);
-    LockN lk((char*)&((ExtraDataList*)self)->_lock);
+    LockN lk(&((ExtraDataList*)self)->_lock);
     if (base != 0) {
         ExtraLeveledItemBase* leveledExtra = (ExtraLeveledItemBase*)self->GetExtraByType(0x90);  // src: GUESS (medium)
         if (leveledExtra) {
@@ -428,10 +427,10 @@ void ExtraDataList::SetCombatStyle(s64 child /* src: GUESS (medium) */) {
 long long ExtraDataList::RemoveGuard(void* arg__p) {
     SKD_FN(1401718e0);
     ExtraDataList* self /* src: GUESS (medium) */ = this;
-    Opaque_1401718e0_arg* arg /* src: GUESS (low) */ = (Opaque_1401718e0_arg*)arg__p;
+    TESForm* arg /* src: GUESS (low) */ = (TESForm*)arg__p;
     unsigned tlsIndex = (g_tls_index);  // src: GUESS (high) (TLS slot index global)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) (per-thread block from TLS)
-    TagScope_1401718e0 tag((unsigned*)&tlsBlock->memContext, 0x61);  // src: GUESS (medium) (scope tag restored on exit)
+    TagScope_1401718e0 tag(&tlsBlock->memContext, 0x61);  // src: GUESS (medium) (scope tag restored on exit)
     char* lock = (char*)&self->_lock;  // src: GUESS (high) (lock member at +0x18)
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)lock);
     s64 result = 0;  // src: GUESS (low) (return value, stays 0 on the early path)

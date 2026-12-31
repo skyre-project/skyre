@@ -147,9 +147,6 @@ static_assert(sizeof(Struct_1414b40e0_boundObj) == 0x18, "Struct_1414b40e0_bound
 // Opaque_1414b40e0_defVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b40e0_defVal;
 
-// Opaque_1414b40e0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414b40e0_mem;
-
 // Opaque_1414b5160_oldBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b5160_oldBuf;
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -170,9 +167,9 @@ __forceinline void UnlockSpinLock(unsigned* lock) noexcept {
             if (lock[1] == 1) {
                 lock[0] = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                _InterlockedCompareExchange(&lock[1], 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock[1]);
+                _InterlockedDecrement(&lock[1]);
             }
         }
     }
@@ -323,7 +320,7 @@ struct IntrusiveRef {
     void* ptr;
     __forceinline IntrusiveRef() : ptr(nullptr) {}
     __forceinline ~IntrusiveRef() {
-        if (ptr && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ptr)->_refCount, -1) == 1) {
+        if (ptr && _InterlockedExchangeAdd(&((NiRefObject*)ptr)->_refCount, -1) == 1) {
             ((PolymorphicObject*)ptr)->DeletingDtor(1);
         }
     }
@@ -446,9 +443,9 @@ struct AutoLock {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -916,8 +913,8 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
                 {
                     ScrapVariantArray arr;
                     if (((bool (*)(void*, ScrapArray*))(*(const BSScript__IFunctionArguments_vtbl**)argsSrc)->operator_)(argsSrc, &arr)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                        TempVariant receiverCopy(src, (char*)this);
-                        Opaque_1414b40e0_mem* mem = (Opaque_1414b40e0_mem*)MemoryManager_Allocate_0b9f0(0x50);
+                        TempVariant receiverCopy(src, this);
+                        BSScript__Internal__RawFuncCallQuery* mem = (BSScript__Internal__RawFuncCallQuery*)MemoryManager_Allocate_0b9f0(0x50);
                         char* task = mem ? RawFuncCallQuery_ctor((char*)mem, 0, &receiver.p, funcName, (unsigned long long*)&receiverCopy, (char*)&arr) : nullptr;
                         TaskletPtr queuedTask(task);
                         StackPtr callStack;
@@ -983,11 +980,11 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
                 BSTSmallSharedArray_RemoveFast(&listA, i);
                 if (listA.n == 0) {
                     unsigned long long keyRemove = BSScript_Object_GetHandle(*tagged);  // src: GUESS (medium)
-                    BSTHashMap_Erase_ccd70((char*)&this->frozenStacksCount, &keyRemove);
+                    BSTHashMap_Erase_ccd70(&this->frozenStacksCount, &keyRemove);
                     break;
                 }
                 unsigned long long keyB = BSScript_Object_GetHandle(*tagged);  // src: GUESS (medium)
-                BSScatterTable_Insert_c5c50((char*)&this->attachedScriptsLock.owningThread, &keyB, &listA, &flagA);
+                BSScatterTable_Insert_c5c50(&this->attachedScriptsLock.owningThread, &keyB, &listA, &flagA);
                 n = listA.n;
             }
             ++i;
@@ -1048,7 +1045,7 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
     newTagged &= ~1ull;
     BSScript_Object_ReleaseHeld((void**)&newTagged);
     char flagB;  // src: GUESS (low)
-    BSScatterTable_Insert_c5c50((char*)&this->attachedScriptsLock.owningThread, &key, &listB, &flagB);
+    BSScatterTable_Insert_c5c50(&this->attachedScriptsLock.owningThread, &key, &listB, &flagB);
     BSScript_Object_SetHandle(*tagged, key);
     if (listB.n == 1) {
         listB.d &= ~1ull;
@@ -1064,9 +1061,9 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
             if (*(lock + 1) == 1) {
                 *lock = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                _InterlockedCompareExchange((lock + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lock + 1));
+                _InterlockedDecrement((lock + 1));
             }
         }
     }
@@ -1125,9 +1122,9 @@ void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned lo
             if (*(lock + 1) == 1) {
                 *lock = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                _InterlockedCompareExchange((lock + 1), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)(lock + 1));
+                _InterlockedDecrement((lock + 1));
             }
         }
     }
@@ -1254,7 +1251,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                             _InterlockedIncrement(v23_ptr);
 
                         typedef bool(__fastcall * VFuncF8)(void*, unsigned*, volatile long**, void**);
-                        isTypeMatch = vmThis->CastObject((void*)variantPayloadPointer, (void*)&targetType, (void*)&scriptObject);
+                        isTypeMatch = vmThis->CastObject(variantPayloadPointer, &targetType, &scriptObject);
                         if (isTypeMatch) {
                             BSScript_Variable_FromObject_908f0((long long*)&propVal, (long long*)&scriptObject, (long long*)&targetType);
                         }
@@ -1308,7 +1305,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                 }
                 BSScript__Internal__RawFuncCallQuery* stackObj = newObj;  // src: GUESS (low) (holds a ref on the new object)
                 if (newObj)
-                    _InterlockedIncrement((volatile long*)&newObj->_refCount);
+                    _InterlockedIncrement(&newObj->_refCount);
 
                 volatile long* stackRef = nullptr;  // src: GUESS (low) (stack created for the setter call)
                 Struct_1414b5fc0_tmpObj* tmpObj = nullptr;  // src: GUESS (low) (temporary ref-counted object)
@@ -1329,7 +1326,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                     BSScript_Stack_Dtor((char*)stackRef);
                     operator_delete_sized((void*)stackRef, 0xA0);
                 }
-                if (stackObj && _InterlockedExchangeAdd((volatile long*)&stackObj->_refCount, -1) == 1) {
+                if (stackObj && _InterlockedExchangeAdd(&stackObj->_refCount, -1) == 1) {
                     ((PolymorphicObject*)stackObj)->DeletingDtor(1);
                 }
                 Variant_1414b5fc0* data = (Variant_1414b5fc0*)scrapArr.data;

@@ -2,7 +2,7 @@
 // Layout: types/CombatPathBuilderUtilities.h
 #include "types/CombatPathBuilderUtilities.h"
 #include "types/Struct_1408df670.h"
-#include "types/Struct_1411bf0c0.h"
+#include "types/BSPathingNode.h"
 #include "types/BSPathingCellManager.h"
 #include "types/_nested.h"
 #include "types/CombatNavmeshSearch.h"

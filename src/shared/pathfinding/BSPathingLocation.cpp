@@ -24,7 +24,7 @@
 #include "types/Struct_1411b8000.h"
 #include "types/FindTriangleForLocationFilterCheckDeltaZ.h"
 #include <float.h>
-#include "types/Struct_1404dd150.h"
+#include "types/BSNavmeshInfo.h"
 #include <stddef.h>
 #include <string.h>
 #include "types/_nested.h"
@@ -374,10 +374,10 @@ struct LocalScrapArray {
         ((char* (*)(void* a))BSTArrayBase_ctor)(&size);
         {
             void* functor[2];
-            functor[0] = ((void**)vtbl_1417efb40);
+            functor[0] = vtbl_1417efb40;
             functor[1] = &alloc;
             BSTArrayBase_InitialReserve(&size, functor, reserveCount, 8u);
-            functor[0] = ((void**)vtbl_1417e1408);
+            functor[0] = vtbl_1417e1408;
         }
     }
 
@@ -525,7 +525,7 @@ void* BSPathingLocation::SetLocationAndCell(int* arLocation /* name src: FO4_PDB
 // sub_1411b65c0: initializes a 0x2C-byte structure (3 FLT_MAX floats, 3 zero qwords, 0xFFFF dword)
 void* BSPathingLocation::Construct_1411b65c0() {
     SKD_FN(1411b65c0);
-    void* self /* src: GUESS (medium) */ = (void*)this;
+    void* self /* src: GUESS (medium) */ = this;
     Struct_1411b65c0_base* base = (Struct_1411b65c0_base*)self;  // src: GUESS (medium)
     // three FLT_MAX floats stored as raw bit patterns
     base->x = 0x7F7FFFFFu;
@@ -647,7 +647,7 @@ char* BSPathingLocation::Construct_1411b6900(unsigned* src /* src: GUESS (medium
 // finalises via sub_1411b83e0. Returns param_1 (the filled record).
 unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (medium) */, void* context__p, long long worldspace /* src: GUESS (low) */) {
     SKD_FN(1411b6950);
-    BSPathingLocation* record /* src: GUESS (medium) */ = (BSPathingLocation*)this;
+    BSPathingLocation* record /* src: GUESS (medium) */ = this;
     Struct_1411b6950_context* context /* src: GUESS (medium) */ = (Struct_1411b6950_context*)context__p;
     *(unsigned*)record = *point;
     ((unsigned*)record)[1] = point[1];
@@ -685,7 +685,7 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
 
     if ((*(short*)&record->triangle) == -1 && context->pathingCell != nullptr) {
         char found = ((VF)(*(const BSPathingCellManager_vtbl**)BSPathingCellManager_pInstance)->GetPathingCell)(  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-            BSPathingCellManager_pInstance, point, (long long*)&context->pathingCell, (unsigned int*)&(*(long long*)&record->pathingCell));  // src: GUESS (medium) global navmesh info lookup
+            BSPathingCellManager_pInstance, point, &context->pathingCell, &(*(long long*)&record->pathingCell));  // src: GUESS (medium) global navmesh info lookup
         if (found != '\0') {
             long long navInfo = ((VF)(*(const BSPathing_vtbl**)(*(long long*)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation)(  // class: GUESS (confidence: medium) (read, not recorded)
                 (*(long long*)&BSPathing_pInstance), (*(long long*)&record->pathingCell));  // src: GUESS (medium) navmesh info from global map
@@ -861,7 +861,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
         for (unsigned i = 0; i < count;) {
             if (result)
                 return result;
-            Struct_1404dd150* item = (Struct_1404dd150*)itemAt(loc, i);
+            BSNavmeshInfo* item = (BSNavmeshInfo*)itemAt(loc, i);
             char bounds[0x30];  // src: GUESS (medium)
             BSNavmeshBounds_ctor(bounds);
             if (BSNavmeshInfo_GetBounds(item, bounds) && BSNavmeshBounds_IsPointInBounds(bounds, loc)) {
@@ -1071,7 +1071,7 @@ char BSPathingLocation::ResolveNavMeshInfoOnly() {
     unsigned int count = arr.size;  // src: GUESS (high)
     if (count != 0) {
         do {
-            Struct_1404dd150* elem = (Struct_1404dd150*)arr.alloc.data[index];  // src: GUESS (medium)
+            BSNavmeshInfo* elem = (BSNavmeshInfo*)arr.alloc.data[index];  // src: GUESS (medium)
             {
                 Temp19 tmp;  // src: GUESS (medium)
                 if (BSNavmeshInfo_GetBounds(elem, tmp.buf)) {
@@ -1082,10 +1082,10 @@ char BSPathingLocation::ResolveNavMeshInfoOnly() {
                         arr.size = curSize;
 
                         void* functor[2];
-                        functor[0] = ((void**)vtbl_1417efb40);
+                        functor[0] = vtbl_1417efb40;
                         functor[1] = &arr.alloc;
                         unsigned int idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&arr.size, functor, arr.alloc.capacity, 8u);  // src: GUESS (medium)
-                        functor[0] = ((void**)vtbl_1417e1408);
+                        functor[0] = vtbl_1417e1408;
                         if (idx != 0xFFFFFFFFu) {
                             arr.alloc.data[idx] = elem;
                         }

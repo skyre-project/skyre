@@ -49,7 +49,7 @@
 #include "types/ExtraDataListNode.h"
 #include "types/Struct_140676610.h"
 #include "types/Struct_1402f3330.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/Struct_1402ddd00.h"
 #include "types/NiControllerManager.h"
 #include "types/BSAnimationGraphEvent.h"

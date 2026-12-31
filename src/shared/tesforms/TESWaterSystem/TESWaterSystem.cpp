@@ -215,24 +215,12 @@ static_assert(sizeof(Struct_14052afb0_cull) == 0x20, "Struct_14052afb0_cull layo
 }
 
 namespace {
-struct Struct_14052afb0_form;
-}
-namespace {
 // Struct_14052afb0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14052afb0_unk20 {
     unsigned char _pad_0[0x30];
-    Struct_14052afb0_form* unk30;  // 30
+    BSMultiBoundNode* unk30;  // 30
 };
 static_assert(sizeof(Struct_14052afb0_unk20) == 0x38, "Struct_14052afb0_unk20 layout");
-}
-
-namespace {
-// Struct_14052afb0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14052afb0_form {
-    unsigned char _pad_0[0x128];
-    char* multiBound;  // 128  src: GUESS (low) (field of BSMultiBoundNode)
-};
-static_assert(sizeof(Struct_14052afb0_form) == 0x130, "Struct_14052afb0_form layout");
 }
 
 namespace {
@@ -400,12 +388,12 @@ struct AllocFunctor {
     char* arr;
 };
 
-__forceinline void addref(char* p) { _InterlockedIncrement((volatile long*)&((NiRefObject*)p)->_refCount); }
+__forceinline void addref(char* p) { _InterlockedIncrement(&((NiRefObject*)p)->_refCount); }
 __forceinline void addrefN(char* p) {
     if (p) addref(p);
 }
 __forceinline void releaseN(char* p) {
-    if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+    if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
         ((NiRefObject*)p)->DeleteThis();
 }
 // NiPointer assignment
@@ -471,9 +459,9 @@ struct SpinLockGuard {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -981,7 +969,7 @@ enum CullResult : unsigned { kNotTested = 0,
                              kCulled = 2 };  // src: COMMONLIB (BSMultiBoundShape::BSMBCullResult)
 __forceinline CullResult ResultFor(bool isVisible) { return isVisible ? kVisible : kCulled; }
 
-__forceinline BSMultiBoundShape* ShapeOf(BSMultiBoundNode* node) { return (BSMultiBoundShape*)node->multiBound->data; }
+__forceinline BSMultiBoundShape* ShapeOf(BSMultiBoundNode* node) { return node->multiBound->data; }
 __forceinline BSMultiBoundAABB* BoxOf(TESWaterObject* water, unsigned i) { return ((BSMultiBoundAABB**)water->multiBounds.data)[i]; }
 __forceinline bool IsMultiBoundNode(NiNode* node) { return node && ((NiObject*)node)->GetRTTI() == BSMultiBoundNode_ms_RTTI; }
 
@@ -1303,7 +1291,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
             }
             if (ent) {
                 addref((char*)ent);
-                cache = (TESWaterReflections*)ent;
+                cache = ent;
             }
         }
         *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 |= 0x4000u;
@@ -1379,7 +1367,7 @@ L80:
     assign((char**)&wobj->reflections, (char*)cache);
     {
         BSWaterShaderMaterial* other = cache->waterMaterial;
-        if ((char*)other == (char*)mat)
+        if (other == mat)
             goto L133;
         *(unsigned*)&mat->plane.normal.x = *(unsigned*)&wobj->planeNormalX;
         *(unsigned*)&mat->plane.normal.y = *(unsigned*)&wobj->planeNormalY;
@@ -1598,7 +1586,7 @@ L219:
         viewOrigin[0] = *(unsigned*)&cam->world.translate.x;
         viewOrigin[1] = *(unsigned*)&cam->world.translate.y;
         viewOrigin[2] = *(unsigned*)&cam->world.translate.z;
-        Struct_14052afb0_form* form = (wobj->shape)->unk30;
+        BSMultiBoundNode* form = (wobj->shape)->unk30;
         NiObject* rt = (NiObject*)((Struct_14052afb0_unk128*)form->multiBound)->boundShape;
         *(unsigned*)&((Struct_14052afb0_unk18*)rt)->cullResult = 0;
         ShadowSceneNode_UpdateMultiboundVisibility_10c90(g_pMainShadowSceneNode, (BSMultiBoundNode*)form, viewOrigin, (BSCullingProcess*)cull);
@@ -1657,7 +1645,7 @@ bool TESWaterSystem::RemoveWater(BSTriShape* key /* src: GUESS (medium) */) {
     Entry* entry;  // src: GUESS (medium) (matched water object entry)
     while (true) {
         entry = ((Entry**)(*entries))[index];
-        if (entry->key20 == (void*)key) {
+        if (entry->key20 == key) {
             break;
         }
         if (++index >= this->waterObjects.size) {
@@ -1862,7 +1850,7 @@ char* TESWaterSystem::CreateWaterObject(unsigned* position /* src: GUESS (high) 
             if ((char*)oldHelper != (char*)helper) {
                 if (helper) _InterlockedIncrement((volatile long*)&helper->refCount);
                 obj->helper = helper;
-                if (oldHelper && _InterlockedExchangeAdd((volatile long*)&oldHelper->_refCount, -1) == 1)
+                if (oldHelper && _InterlockedExchangeAdd(&oldHelper->_refCount, -1) == 1)
                     oldHelper->DeleteThis();
             }
         }
@@ -1938,9 +1926,9 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
     _mm_lfence();
     float one = kFloat_1_copy10;
     if (this->lock.owningThread == tid) {
-        _InterlockedIncrement((volatile long*)&this->lock.lockCount);
+        _InterlockedIncrement(&this->lock.lockCount);
     } else {
-        if (_InterlockedCompareExchange((volatile long*)&this->lock.lockCount, 1, 0) != 0) {
+        if (_InterlockedCompareExchange(&this->lock.lockCount, 1, 0) != 0) {
             goto update_color_and_exit;
         }
         this->lock.owningThread = tid;
@@ -2425,9 +2413,9 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
             if (this->lock.lockCount == 1) {
                 this->lock.owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&this->lock.lockCount, 0, 1);
+                _InterlockedCompareExchange(&this->lock.lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&this->lock.lockCount);
+                _InterlockedDecrement(&this->lock.lockCount);
             }
         }
     }
@@ -2582,7 +2570,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* water /* src: GUESS 
         return water->multiBounds.size ? IsAnyBoxVisible(water, node, camera, process) : IsNodeVisible(water, node, camera, process);
     }
 
-    NiObject* const room = (NiObject*)fadeNode->parent;
+    NiObject* const room = fadeNode->parent;
     BSCompoundFrustum* const view = room ? ViewInto(room, process->portalGraphEntry) : nullptr;
     const bool isVisible = !room ? IsVisibleWithoutPortals(water, process) : view && IsVisibleThroughPortals(water, shape, view, process);
     if (node) ShapeOf(node)->cullResult = ResultFor(isVisible);

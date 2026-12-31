@@ -3,13 +3,11 @@
 #include <stdint.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "types/GASEnvironment.h"
 struct GASEnvironment;
 struct GASObject;
 struct GASPropFlags;
 struct GASValue;
-
-// Opaque_140da5ab0_a2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140da5ab0_a2;
 
 // Opaque_140da5ab0_a5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140da5ab0_a5;
@@ -23,40 +21,40 @@ extern "C" char GASObject_SetMember(GASObject* owner, GASEnvironment* environmen
 
 #pragma intrinsic(strcmp)
 
-extern "C" char sub_140da5ab0(float* colorTransform /* src: GUESS (medium) */, Opaque_140da5ab0_a2* environment /* src: GUESS (medium) */, s64* propertyName /* src: GUESS (medium) */, Val* source /* src: GUESS (medium) */, Opaque_140da5ab0_a5* flags /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: colorTransform -> float*)
+extern "C" char sub_140da5ab0(float* colorTransform /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, s64* propertyName /* src: GUESS (medium) */, Val* source /* src: GUESS (medium) */, Opaque_140da5ab0_a5* flags /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: colorTransform -> float*)
     const char* name = *(const char**)(*propertyName);
     float* self = colorTransform;
 
     if (strcmp(name, "redMultiplier") == 0) {
-        self[0x12] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x12] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "greenMultiplier") == 0) {
-        self[0x14] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x14] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "blueMultiplier") == 0) {
-        self[0x16] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x16] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "alphaMultiplier") == 0) {
-        self[0x18] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x18] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "redOffset") == 0) {
-        self[0x13] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x13] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "greenOffset") == 0) {
-        self[0x15] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x15] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "blueOffset") == 0) {
-        self[0x17] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x17] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "alphaOffset") == 0) {
-        self[0x19] = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        self[0x19] = GASValue_ToNumber(source, environment);
         return 1;
     }
     if (strcmp(name, "rgb") == 0) {
@@ -68,10 +66,10 @@ extern "C" char sub_140da5ab0(float* colorTransform /* src: GUESS (medium) */, O
         unsigned int g = 0;
         unsigned int b = 0;
 
-        double d = GASValue_ToNumber(source, (GASEnvironment*)environment);
+        double d = GASValue_ToNumber(source, environment);
         uint64_t bits = *(uint64_t*)&d;
         if ((bits & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL || (bits & 0x000FFFFFFFFFFFFFULL) == 0) {
-            uint32_t c = (uint32_t)(int64_t)GASValue_ToNumber(source, (GASEnvironment*)environment);
+            uint32_t c = (uint32_t)(int64_t)GASValue_ToNumber(source, environment);
             b = (uint8_t)c;
             r = (uint8_t)(c >> 16);
             g = (uint8_t)(c >> 8);

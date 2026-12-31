@@ -1,8 +1,8 @@
 // name: ListInsertAt  // src: GUESS (confidence: medium) (walks singly-linked nodes to index, allocates a Node via allocFn or new, splices it in)
 // sub_1401d0c40: inserts an item into a singly-linked list at a given index
 #include "types/MemoryManager.h"
+#include "types/TESFile.h"
 #include <stddef.h>
-struct Opaque_1401d0c40_item;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -29,7 +29,7 @@ typedef Node* (*AllocFn)(void* item, void* userData);
 
 }  // namespace
 
-extern "C" void sub_1401d0c40(Node* head, Opaque_1401d0c40_item* item, unsigned int index, AllocFn allocFn, Opaque_1401d0c40_userData* userData) {
+extern "C" void sub_1401d0c40(Node* head, TESFile* item, unsigned int index, AllocFn allocFn, Opaque_1401d0c40_userData* userData) {
     if (!item) {
         return;
     }

@@ -378,22 +378,14 @@ struct Opaque_1414b9b10_resC;
 // Opaque_1414ba380_noneVar: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ba380_noneVar;
 
-// Opaque_1414bae50_taskObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414bae50_taskObj;
-
 // Opaque_1414bb8b0_res: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414bb8b0_res;
-
-// Opaque_1414bcd00_newObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414bcd00_newObj;
 
 // Opaque_1414bda90_keyPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414bda90_keyPtr;
 
-// Opaque_1414be790_fObj: an object the code only passes on; src: SHAPE (class not known)
 struct BSScript__ErrorLogger;
 struct BSScript__ObjectTypeInfo;
-struct Opaque_1414be790_fObj;
 extern "C" __int64 BSScript_ObjectTypeInfo_GetStateFunction(char* self, __int64* a2, __int64* a3, __int64* a4, char a5);  // 1414928d0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* DAT_1433d3aa8;
@@ -473,9 +465,9 @@ struct SpinLockGuard {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -512,9 +504,9 @@ struct SpinLockGuard_1414b9ee0 {
                 if (lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -841,9 +833,9 @@ __forceinline void unlock(unsigned* lock) {
         if (lock[1] == 1) {
             *lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+            _InterlockedCompareExchange(&lock[1], 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock[1]);
+            _InterlockedDecrement(&lock[1]);
         }
     }
 }
@@ -933,9 +925,9 @@ struct LockGuard {
                 if (*(volatile long*)&lock[1] == 1) {
                     lock[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                    _InterlockedCompareExchange(&lock[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock[1]);
+                    _InterlockedDecrement(&lock[1]);
                 }
             }
         }
@@ -1110,9 +1102,9 @@ __forceinline void release_lock(unsigned* L /* src: GUESS (medium) */) {
             if (L[1] == 1) {
                 L[0] = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&L[1], 0, 1);
+                _InterlockedCompareExchange(&L[1], 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&L[1]);
+                _InterlockedDecrement(&L[1]);
             }
         }
     }
@@ -1349,9 +1341,9 @@ __forceinline void UnlockSpin_1414be790(unsigned* lock) {
             if (lock[1] == 1) {
                 lock[0] = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+                _InterlockedCompareExchange(&lock[1], 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock[1]);
+                _InterlockedDecrement(&lock[1]);
             }
         }
     }
@@ -1442,9 +1434,9 @@ struct SpinLockGuard_1414c0eb0 {
                 if (b[1] == 1) {
                     *b = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(b + 1), 0, 1);
+                    _InterlockedCompareExchange((b + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(b + 1));
+                    _InterlockedDecrement((b + 1));
                 }
             }
         }
@@ -1496,9 +1488,9 @@ struct LockGuard_1414caf90 {
                 if (p[1] == 1) {
                     p[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(p + 1), 0, 1);
+                    _InterlockedCompareExchange((p + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(p + 1));
+                    _InterlockedDecrement((p + 1));
                 }
             }
         }
@@ -1699,14 +1691,14 @@ char BSScript__Internal__VirtualMachine::GetOrCreateTasklet(char* holder /* src:
         if (created)
             created = created->CodeTasklet(holder, this, this->errorLogger);
         if (created) {
-            _InterlockedIncrement((volatile long*)&created->_refCount);
+            _InterlockedIncrement(&created->_refCount);
             result = created;
             owned = (volatile long*)created;
         }
         result->resumeReason = 2;
     }
     ::BSScript_Internal_VirtualMachine_PushTask(this, (void*)result);
-    if (_InterlockedExchangeAdd((volatile long*)&result->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&result->_refCount, -1) == 1)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     return 1;
 }
@@ -1746,7 +1738,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
     char outBuf10[1024];
     char outBuf11[1024];
 
-    if (!stack || !*callInfo || !((BSScript__Internal__IFuncCallQuery*)(*callInfo))->GetFunctionCallInfo((void*)&callType, (void*)&typeInfo, (void*)&funcName, (void*)&selfVar, (void*)&args)) {
+    if (!stack || !*callInfo || !((BSScript__Internal__IFuncCallQuery*)(*callInfo))->GetFunctionCallInfo(&callType, &typeInfo, &funcName, &selfVar, &args)) {
         BSScript_FormatError_9ab10((Struct_14149e920*)stack, "Unable to obtain function call information - returning None", 2, outBuf11, 0x400);
         ((BSScript__ErrorLogger*)this->errorLogger)->RecordError(outBuf11, 2);
         goto return_none;
@@ -1793,7 +1785,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
         bool bProceed = false;
         bool bLocked = false;
         {
-            BSScript__StackFrame* frame = (BSScript__StackFrame*)stack->topFrame;
+            BSScript__StackFrame* frame = stack->topFrame;
             Variant_1414ba380 frameVar;
             if (frame)
                 BSScript_Variable_Assign((unsigned long long*)&frameVar, (unsigned long long*)((void**)&frame->self.unk00));
@@ -1992,7 +1984,7 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
         }
         return result;
     }
-    Opaque_1414bae50_taskObj* taskObj = (Opaque_1414bae50_taskObj*)(*taskSlot);  // src: GUESS (medium)
+    BSScript__Object* taskObj = (BSScript__Object*)(*taskSlot);  // src: GUESS (medium)
     if (resumeObj != (int*)taskObj) {
         if (taskObj) {
             BSScript_Object_UnlockForRunning((long long)taskObj, (volatile long*)frame);
@@ -2295,9 +2287,9 @@ void BSScript__Internal__VirtualMachine::ProcessArrayCleanup_bbf00(float timeSca
         if (lock[1] == 1) {
             *lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+            _InterlockedCompareExchange(&lock[1], 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock[1]);
+            _InterlockedDecrement(&lock[1]);
         }
     }
 }
@@ -2350,9 +2342,9 @@ void BSScript__Internal__VirtualMachine::ProcessObjectCleanup_bc120(float budget
         if (lock[1] == 1) {
             *lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock[1], 0, 1);
+            _InterlockedCompareExchange(&lock[1], 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock[1]);
+            _InterlockedDecrement(&lock[1]);
         }
     }
 }
@@ -2512,7 +2504,7 @@ void BSScript__Internal__VirtualMachine::CreateStack(int stackType /* src: GUESS
             break;
         while (e->stackId != this->nextStackID) {
             e = (Struct_1414bcb20_e*)e->next;
-            if ((char*)e == (char*)this->allRunningStacks.sentinel)
+            if (e == this->allRunningStacks.sentinel)
                 return;
         }
         ref.assign((volatile long*)e->stack);
@@ -2544,7 +2536,7 @@ int BSScript__Internal__VirtualMachine::GetOrCreateStack(int keyIndex /* src: GU
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
         unsigned* tag = &tls->memContext;  // src: GUESS (medium)
         TagScope_1414bcd00 scope(tag, 0x14);  // src: GUESS (medium) tag scope held for the create path only
-        Opaque_1414bcd00_newObj* newObj = (Opaque_1414bcd00_newObj*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
+        BSScript__Stack* newObj = (BSScript__Stack*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
         volatile long* created = nullptr;  // src: GUESS (medium)
         if (newObj)
             created = BSScript_Stack_ctor(newObj, this->memoryPagePolicy, this->profilePolicy, keyIndex, flags, userData);
@@ -2908,7 +2900,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
     *tlsSlot = 0x16;
 
     unsigned int tmpCount = 0;
-    int readRes = stream->Read(4, (void*)&tmpCount);
+    int readRes = stream->Read(4, &tmpCount);
     bool ok = (readRes == 0);
     if (!readRes) {
         *count = tmpCount;
@@ -2983,9 +2975,9 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
             if (!(*(bool(__fastcall**)(void*, unsigned char*, unsigned long long*))(*(char**)sub18 + 0x70))(sub18, (unsigned char*)stream, &handle) ||
                 !BSScript_Internal_ReadableStringTable_ReadString((char*)&this->readableStringTable, stream, &typeName) ||
                 !resolver->ReadHandle(stream, &curHandle) ||
-                stream->Read(1, (void*)&flagByte) != 0) {
+                stream->Read(1, &flagByte) != 0) {
                 status = 0;
-                this->PostErrorToLogger_3((const char*)("Unable to load object table entry from save game"), 2);
+                this->PostErrorToLogger_3(("Unable to load object table entry from save game"), 2);
                 goto NEXT_ATTACHED;
             }
             status = 1;
@@ -3019,7 +3011,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                     if (entry[2]) {
                         while (entry[0] != handle) {
                             entry = (unsigned long long*)entry[2];
-                            if (entry == (unsigned long long*)this->objectTable.sentinel)
+                            if (entry == this->objectTable.sentinel)
                                 goto INSERT_ATTACHED;
                         }
                         BSScript__Object* existing = (BSScript__Object*)entry[1];
@@ -3037,7 +3029,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                                 0x400u,
                                 "Duplicate object handle 0x%X loaded from object handle table - second object ignored",
                                 handle);
-                            this->PostErrorToLogger_3((const char*)buf1, 2);
+                            this->PostErrorToLogger_3(buf1, 2);
                             *okFlag = 0;
                             goto UNLOCK_ATTACHED;
                         }
@@ -3045,7 +3037,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                 }
             INSERT_ATTACHED: {
                 char dummyOut;
-                BSScript_Internal_VirtualMachine_FindBoundObjectImpl((char*)SCATTER_BODY(&this->objectTable), &handle, &obj, &dummyOut);
+                BSScript_Internal_VirtualMachine_FindBoundObjectImpl(SCATTER_BODY(&this->objectTable), &handle, &obj, &dummyOut);
             }
             UNLOCK_ATTACHED:
                 UnlockSpin_1414be790(tableLock);
@@ -3058,7 +3050,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
             (*(void(__fastcall**)(void*, void*, char**))(*(char**)pol + 0x58))(pol, curHandle, &handleStr);
             char buf2[1024];
             crt_sprintf_s_18990(buf2, 0x400u, "Unable to re-create a %s object attached to", typeName, handleStr);
-            this->PostErrorToLogger_3((const char*)buf2, 2);
+            this->PostErrorToLogger_3(buf2, 2);
             *okFlag = 0;
             BSFixedString_Release((clib::BSFixedString*)&handleStr);
         }
@@ -3073,7 +3065,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
     if (status) {
         unsigned int detachedCount = 0;
         unsigned int rawDetached = 0;
-        int res2 = stream->Read(4, (void*)&rawDetached);
+        int res2 = stream->Read(4, &rawDetached);
         bool detachedReadOk = (res2 == 0);
         if (!res2) {
             detachedCount = rawDetached;
@@ -3090,7 +3082,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                 if (!(*(bool(__fastcall**)(void*, unsigned char*, unsigned long long*))(*(char**)sub18 + 0x70))(sub18, (unsigned char*)stream, &handle) ||
                     !BSScript_Internal_ReadableStringTable_ReadString((char*)&this->readableStringTable, stream, &typeName)) {
                     status = 0;
-                    this->PostErrorToLogger_3((const char*)("Unable to load object table entry from save game"), 2);
+                    this->PostErrorToLogger_3(("Unable to load object table entry from save game"), 2);
                     goto NEXT_DETACHED;
                 }
                 status = 1;
@@ -3104,7 +3096,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                 }
 
                 volatile long* typeInfo = nullptr;
-                bool gotType = this->GetScriptObjectType1((void*)&typeName, (void*)&typeInfo);
+                bool gotType = this->GetScriptObjectType1(&typeName, &typeInfo);
                 if (gotType) {
                     unsigned int numVars = BSScript_ObjectTypeInfo_GetVariableCount((const Node*)typeInfo);
                     ScriptObjectHandleEntry* rawMem = (ScriptObjectHandleEntry*)MemoryManager::Instance().Allocate(0x10ULL * (numVars + 3), 0, false);
@@ -3153,7 +3145,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                         if (entry[2]) {
                             while (entry[0] != handle) {
                                 entry = (unsigned long long*)entry[2];
-                                if (entry == (unsigned long long*)this->objectTable.sentinel)
+                                if (entry == this->objectTable.sentinel)
                                     goto INSERT_DETACHED;
                             }
                             BSScript__Object* existing = (BSScript__Object*)entry[1];
@@ -3200,10 +3192,10 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                                                 } else {
                                                     unsigned long long updH = (unsigned long long)foundObj->GetHandle();
                                                     char dummyC;
-                                                    BSScatterTable_Insert_c5c50((char*)SCATTER_BODY(&this->attachedScripts), &updH, &arr, &dummyC);
+                                                    BSScatterTable_Insert_c5c50(SCATTER_BODY(&this->attachedScripts), &updH, &arr, &dummyC);
                                                 }
                                                 char dummyD;
-                                                BSScript_Internal_VirtualMachine_FindBoundObjectImpl((char*)SCATTER_BODY(&this->objectTable), &handle, &obj, &dummyD);
+                                                BSScript_Internal_VirtualMachine_FindBoundObjectImpl(SCATTER_BODY(&this->objectTable), &handle, &obj, &dummyD);
                                                 forciblyDetached = true;
                                             }
                                         }
@@ -3221,7 +3213,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                                         0x400u,
                                         "Object handle 0x%X is in the detached array but is already attached to a C object. Object has been forcibly detached.",
                                         handle);
-                                    this->PostErrorToLogger_3((const char*)buf3, 1);
+                                    this->PostErrorToLogger_3(buf3, 1);
                                 } else {
                                     char buf4[1024];
                                     crt_sprintf_s_18990(
@@ -3229,7 +3221,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                                         0x400u,
                                         "Duplicate object handle 0x%X loaded from object handle table (detached section) - second object ignored",
                                         handle);
-                                    this->PostErrorToLogger_3((const char*)buf4, 2);
+                                    this->PostErrorToLogger_3(buf4, 2);
                                     *okFlag = 0;
                                 }
                                 goto UNLOCK_DETACHED;
@@ -3238,14 +3230,14 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
                     }
                 INSERT_DETACHED: {
                     char dummyE;
-                    BSScript_Internal_VirtualMachine_FindBoundObjectImpl((char*)SCATTER_BODY(&this->objectTable), &handle, &obj, &dummyE);
+                    BSScript_Internal_VirtualMachine_FindBoundObjectImpl(SCATTER_BODY(&this->objectTable), &handle, &obj, &dummyE);
                 }
                 UNLOCK_DETACHED:
                     UnlockSpin_1414be790(tableLock);
                 } else {
                     char buf5[1024];
                     crt_sprintf_s_18990(buf5, 0x400u, "Unable to re-create a %s object which is detached", typeName);
-                    this->PostErrorToLogger_3((const char*)buf5, 2);
+                    this->PostErrorToLogger_3(buf5, 2);
                     *okFlag = 0;
                 }
 
@@ -3345,7 +3337,7 @@ AFTER_LOOPS:
             if (req.stack) {
                 Struct_1414be790_frame* frame = (Struct_1414be790_frame*)*((char**)req.stack + 0xC);
                 while (frame) {
-                    Opaque_1414be790_fObj* fObj = (Opaque_1414be790_fObj*)*(char**)BSScript_Variable_AsObjectReference((unsigned*)&frame->selfVariable);
+                    BSScript__Object* fObj = (BSScript__Object*)*(char**)BSScript_Variable_AsObjectReference((unsigned*)&frame->selfVariable);
                     if (fObj)
                         BSScript_Object_UnlockForRunning((long long)fObj, req.stack);
                     frame = frame->next;
@@ -3362,7 +3354,7 @@ AFTER_LOOPS:
                         while (sentry->stackId != stackId) {
                             prevEntry = (Struct_1414be790_prevEntry*)sentry;
                             sentry = (Struct_1414be790_sentry*)sentry->next;
-                            if ((char*)sentry == (char*)this->allRunningStacks.sentinel)
+                            if (sentry == this->allRunningStacks.sentinel)
                                 goto CLEANUP_ITER;
                         }
                         char* sentinel = (char*)this->allRunningStacks.sentinel;
@@ -3427,7 +3419,7 @@ AFTER_LOOPS:
     for (unsigned int k = 0; k < reqArr.size; ++k) {
         CallReq* cur = (CallReq*)(reqArr.data + 0x18ULL * k);
         if (!BSScript_Internal_VirtualMachine_QueueFunctionCall(this, (char*)cur->stack, (char**)&cur->functor)) {
-            this->PostErrorToLogger_3((const char*)("Unable to restore a function call request - an object may fail to be initialized"), 2);
+            this->PostErrorToLogger_3(("Unable to restore a function call request - an object may fail to be initialized"), 2);
             *okFlag = 0;
         }
     }
@@ -3580,14 +3572,14 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
     int nextStackId = 0;
     unsigned int stackCount = 0;
     unsigned char ok;
-    if (saveFile->Read(4, (void*)&nextStackId) != 0) {
+    if (saveFile->Read(4, &nextStackId) != 0) {
         ok = 0;
-        this->PostErrorToLogger_3((const char*)("Unable to load basic stack information from save game"), 2);
+        this->PostErrorToLogger_3(("Unable to load basic stack information from save game"), 2);
     } else {
         this->nextStackID = nextStackId;
         if (saveFile->swapBytes)
             this->nextStackID = _byteswap_ulong(this->nextStackID);
-        if (saveFile->Read(4, (void*)&stackCount) != 0) {
+        if (saveFile->Read(4, &stackCount) != 0) {
             ok = 0;
             ((void (*)(void*, const char*, unsigned long long))(*(const BSScript__Internal__VirtualMachine_vtbl**)this)->PostErrorToLogger_3)(this, "Unable to load basic stack information from save game", 2);  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
@@ -3609,16 +3601,16 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
         if (!ok)
             break;
         unsigned int rawId = 0;
-        if (saveFile->Read(4, (void*)&rawId) != 0) {
+        if (saveFile->Read(4, &rawId) != 0) {
             ok = 0;
-            this->PostErrorToLogger_3((const char*)("Unable to load stack table entry from save game"), 2);
+            this->PostErrorToLogger_3(("Unable to load stack table entry from save game"), 2);
         } else {
             stackId = rawId;
             if (saveFile->swapBytes)
                 stackId = _byteswap_ulong((unsigned int)stackId);
-            if (saveFile->Read(1, (void*)&activeFlag) != 0) {
+            if (saveFile->Read(1, &activeFlag) != 0) {
                 ok = 0;
-                this->PostErrorToLogger_3((const char*)("Unable to load stack table entry from save game"), 2);
+                this->PostErrorToLogger_3(("Unable to load stack table entry from save game"), 2);
             } else {
                 ok = 1;
                 self_->GetOrCreateStack(stackId, 0, (void**)&unkObj, &loadedStack);
@@ -3629,7 +3621,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
                     }
                 } else {
                     crt_sprintf_s_18990(msgBuf1, 0x400u, "Unable to recreate stack %u from save game", (unsigned int)stackId);
-                    this->PostErrorToLogger_3((const char*)msgBuf1, 2);
+                    this->PostErrorToLogger_3(msgBuf1, 2);
                     *outFailed = 0;
                 }
             }

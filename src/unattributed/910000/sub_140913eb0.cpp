@@ -1,6 +1,6 @@
 // name: InventoryListUtils::AddAllItems  // src: GUESS (confidence: high) (refreshes equipped enchanted weapons, then adds every inventory item passing ContainerValidFunc to the menu's item list)
 #include "types/NiRefObject.h"
-#include "types/Struct_140913eb0.h"
+#include "types/InventoryChanges.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct InventoryChanges;
@@ -46,7 +46,7 @@ struct Guard {
 };
 }
 
-extern "C" void sub_140913eb0(void* ctx /* src: GUESS (low) */, Struct_140913eb0* changes /* src: GUESS (high) */, Opaque_140913eb0_filter* filter /* src: GUESS (low) */) {
+extern "C" void sub_140913eb0(void* ctx /* src: GUESS (low) */, InventoryChanges* changes /* src: GUESS (high) */, Opaque_140913eb0_filter* filter /* src: GUESS (low) */) {
     if (changes) {
         void* handleBuf[2];  // src: GUESS (medium) out-param array for sub_14017ebe0
         handleBuf[1] = (void*)(long long)-2;
@@ -60,7 +60,7 @@ extern "C" void sub_140913eb0(void* ctx /* src: GUESS (low) */, Struct_140913eb0
         unsigned i;  // src: GUESS (high) index passed to sub_140238940
 
         if (changes->owner) {
-            idSource = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)changes->owner, &countOut);
+            idSource = *TESObjectREFR_GetHandle_f60c0(changes->owner, &countOut);
         } else {
             idSource = BSUntypedPointerHandle_16_10_hNull;
         }

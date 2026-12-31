@@ -15,7 +15,7 @@
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
 #include "field_vcall_dyn_cast.h"
-#include "types/Struct_14086d870.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 namespace {
@@ -356,7 +356,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rcObj = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -418,7 +418,7 @@ void CombatBehaviorThread::Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /
 void CombatBehaviorThread::Destruct_140872c20() {
     SKD_FN(140872c20);
     CombatBehaviorThread* self /* src: GUESS (medium) */ = this;
-    CombatBehaviorThread* parent = (CombatBehaviorThread*)self->parent;  // src: GUESS (medium) parent node at +0x160
+    CombatBehaviorThread* parent = self->parent;  // src: GUESS (medium) parent node at +0x160
     if (parent != 0) {
         unsigned childCount = parent->children.size;  // src: GUESS (medium) child count
         if (childCount != 0) {
@@ -432,7 +432,7 @@ void CombatBehaviorThread::Destruct_140872c20() {
                 void** slots = childSlots;  // src: GUESS (low)
                 if ((*(int32_t*)&parent->children.capacity) >= 0) slots = (void**)*childSlots;
                 int curIndex = found;  // src: GUESS (low)
-                if ((void*)slots[found] != (void*)self) found = 0xffffffff;
+                if (slots[found] != self) found = 0xffffffff;
                 unsigned nextIndex = curIndex + 1;  // src: GUESS (low) scan step
                 slotIndex = found;
                 scanIndex = nextIndex;
@@ -456,7 +456,7 @@ void CombatBehaviorThread::Destruct_140872c20() {
     void** ownedA = &self->children.data;  // src: GUESS (medium) owned BSTArray at +0x170
     if ((*(int32_t*)&self->children.capacity) >= 0) ownedA = (void**)self->children.data;
     if (ownedA != 0) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate((int32_t*)&self->children.capacity);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->children.capacity);
         self->children.size = 0;
     }
     BSTArrayBase_dtor_e0ca0(&self->children.size);
@@ -464,7 +464,7 @@ void CombatBehaviorThread::Destruct_140872c20() {
     void** ownedB = &self->stackFrames.data;  // src: GUESS (medium) owned BSTArray at +0x18
     if ((*(int32_t*)&self->stackFrames.capacity) >= 0) ownedB = (void**)self->stackFrames.data;
     if (ownedB != 0) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate((int32_t*)&self->stackFrames.capacity);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->stackFrames.capacity);
         self->stackFrames.size = 0;
     }
     BSTArrayBase_dtor_e0ca0(&self->stackFrames.size);
@@ -478,7 +478,7 @@ void CombatBehaviorThread::Destruct_140872c20() {
 // Checks if either node is in the +0x160 parent chain of the other.
 bool CombatBehaviorThread::CheckRelated(const void* other /* src: GUESS (high) */) {
     SKD_FN(1408730d0);
-    const void* self = (const void*)this;
+    const void* self = this;
     if (other == self)
         return true;
 
@@ -503,14 +503,14 @@ bool CombatBehaviorThread::CheckRelated(const void* other /* src: GUESS (high) *
 // sub_140873160 -- if (this->+0x148 != 2) sub_140873530(this); clears bit0 of flags (+0x150); if bit1 was clear, sub_14086e1c0(this->+0x158, this).
 void CombatBehaviorThread::Abort() {
     SKD_FN(140873160);
-    Struct_14086d870* self = (Struct_14086d870*)this;
+    CombatBehaviorThread* self = this;
     // sub_140873530 is SetNodeStateRecursive.
-    if ((self->status) != 2) CombatBehaviorThread_SetAborted((CombatBehaviorThread*)self);
+    if ((self->status) != 2) CombatBehaviorThread_SetAborted(self);
     // Clear bit0 of the flags word; bit1 gates the follow-up call below.
-    unsigned flags = self->unk150 & 0xfffffffe;  // src: GUESS (medium)
-    self->unk150 = flags;
+    unsigned flags = self->flags & 0xfffffffe;  // src: GUESS (medium)
+    self->flags = flags;
     // sub_14086e1c0 is CombatController::MoveItemToEnd.
-    if (!((flags >> 1) & 1)) CombatBehaviorController_QueueThread(((void*)self->controller), self);
+    if (!((flags >> 1) & 1)) CombatBehaviorController_QueueThread((self->controller), self);
 }
 
 // sub_140873220  name: CombatBehaviorThread::Unsuspend  // src: FO4_PDB (CombatBehaviorThread::Unsuspend, Diaphora partial match (Local affinity, ratio 0.788), agrees with candidate rank 1)

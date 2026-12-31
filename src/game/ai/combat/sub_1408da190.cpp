@@ -8,6 +8,7 @@
 //   (vf[0x38]/vf[0x40]) and register (sub_140563690). Interlocked refcounts
 //   throughout. -2 EH frame.
 #include "polymorphic_object.h"
+#include "types/BSPathingRequest.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/CombatPath.h"
@@ -44,15 +45,6 @@ struct Struct_1408da190_actorRef {
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408da190_actorRef) == 0x30, "Struct_1408da190_actorRef layout");
-}
-
-namespace {
-// Struct_1408da190_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408da190_controller {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408da190_controller) == 0xC, "Struct_1408da190_controller layout");
 }
 
 namespace {
@@ -128,9 +120,9 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
     if (actorRef == 0)
         return;
 
-    Struct_1408da190_controller* controller = (Struct_1408da190_controller*)((long long (*)(long long*))(*(const CombatPath_vtbl**)self)->CreateRequest)((long long*)self);  // src: GUESS (medium)
+    BSPathingRequest* controller = (BSPathingRequest*)((long long (*)(long long*))(*(const CombatPath_vtbl**)self)->CreateRequest)((long long*)self);  // src: GUESS (medium)
     if (controller != 0) {
-        _InterlockedIncrement((long*)&controller->refCount);
+        _InterlockedIncrement((long*)&controller->_refCount);
         actor = (Struct_1408da190_actor*)actorRef;
     }
     char targetBuf[64];  // src: GUESS (low)
@@ -210,7 +202,7 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
         CombatController_SetupPathingRequest(actor->combatController, controller) == '\0')
         self->state = 5;
     {
-        int old = _InterlockedExchangeAdd((long*)&controller->refCount, -1);  // src: GUESS (high) -- refcount result
+        int old = _InterlockedExchangeAdd((long*)&controller->_refCount, -1);  // src: GUESS (high) -- refcount result
         if (old == 1)
             ((PolymorphicObject*)controller)->DeletingDtor(1);
     }

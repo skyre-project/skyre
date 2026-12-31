@@ -1,6 +1,6 @@
 // name: BuildTextUnderlineGeometry  // src: GUESS (confidence: low) (builds rect outline, stepped and grid path segments into self+0x100 by mode; class owner unclear)
 // sub_140e325f0: builds underline/composition geometry into the object's path data (+0x100)
-#include "types/Struct_140e06d70.h"
+#include "types/GFxDrawingContext.h"
 #include "types/GFxDrawingContext.h"
 #include "types/Struct_140e325f0.h"
 #include <math.h>
@@ -79,14 +79,14 @@ extern "C" void sub_140e325f0(
     float maxX = floorf(rectX0 + 0.5f);  // src: GUESS (low)
     float maxY = floorf(rectY0 + 0.5f);  // src: GUESS (low)
 
-    Struct_140e06d70* path = (Struct_140e06d70*)self->drawingContext;  // src: GUESS (medium)
+    GFxDrawingContext* path = (GFxDrawingContext*)self->drawingContext;  // src: GUESS (medium)
     int row = 0;  // src: GUESS (low)
     if (!path) {
         modeIn = 0x142;
         GFxDrawingContext* allocated = (GFxDrawingContext*)((char* (*)(void*, char*, intptr_t, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(  // src: GUESS (low)
             GMemory_pGlobalHeap, (char*)self, 0xC0, &modeIn);
         if (allocated)
-            path = (Struct_140e06d70*)GFxDrawingContext_ctor(allocated);  // src: GUESS (low)
+            path = (GFxDrawingContext*)GFxDrawingContext_ctor(allocated);  // src: GUESS (low)
         else
             path = nullptr;
         char* oldPath = (char*)self->drawingContext;  // src: GUESS (medium)

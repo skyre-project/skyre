@@ -1,6 +1,7 @@
 // name: ProcessFilteredOwnerEntries  // src: GUESS (confidence: medium) (gathers owner entries, keeps those passing filter via sub_140914af0, releases and nulls the rest)
 // Iterates the filtered owner list (entries) for owner, dispatching each entry via sub_140914af0; keeps or releases entries.
 #include "types/ItemList.h"
+#include "types/InventoryEntryData.h"
 #include "types/TESObjectREFR.h"
 #include "types/InventoryChanges.h"
 #include "global_names.h"  // global names
@@ -18,9 +19,6 @@ static_assert(sizeof(Struct_140913fe0_ref) == 0x20, "Struct_140913fe0_ref layout
 
 // Opaque_140913fe0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140913fe0_ctx;
-
-// Opaque_140913fe0_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140913fe0_entry;
 
 // Opaque_140913fe0_filter: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140913fe0_filter;
@@ -86,7 +84,7 @@ extern "C" void sub_140913fe0(ItemList* target /* src: GUESS (low) */, Inventory
                 base = (void**)entries[0];
             } else {
                 // Entry rejected: release it and clear the slot.
-                Opaque_140913fe0_entry* entry = (Opaque_140913fe0_entry*)*it;  // src: GUESS (medium)
+                InventoryEntryData* entry = (InventoryEntryData*)*it;  // src: GUESS (medium)
                 if (entry) {
                     InventoryEntryData_dtor(entry);
                     operator_delete_sized(entry, 0x18);

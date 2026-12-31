@@ -1,6 +1,7 @@
 // BSPlatform__BSUserContentSearcherAgent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPlatform__BSUserContentSearcherAgent.h
 #include "types/_nested.h"
+#include "types/BSAsyncRequest.h"
 #include "public_slots.h"
 #include "types/MemoryManager.h"
 #include "types/BSPlatform__BSUserContentSearcherAgent.h"
@@ -86,17 +87,8 @@ struct Struct_14132b310_ctxHolder {
 static_assert(sizeof(Struct_14132b310_ctxHolder) == 0x8, "Struct_14132b310_ctxHolder layout");
 }
 
-// Opaque_14132be60_taskMem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14132be60_taskMem;
-
 // Opaque_14132be60_taskObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14132be60_taskObj;
-
-// Opaque_14132d640_reqObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14132d640_reqObj;
-
-// Opaque_14132d840_pending: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14132d840_pending;
 
 // Opaque_14132da40_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14132da40_result;
@@ -932,7 +924,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
 
             result = holder.handle;
             if (result != -1) {
-                Opaque_14132be60_taskMem* taskMem = (Opaque_14132be60_taskMem*)MemoryManager::Instance().Allocate(0x88, 0, false);
+                BSAsyncRequest* taskMem = (BSAsyncRequest*)MemoryManager::Instance().Allocate(0x88, 0, false);
                 Opaque_14132be60_taskObj* taskObj = nullptr;
                 if (taskMem)
                     taskObj = (Opaque_14132be60_taskObj*)BSPlatform_BSAsyncRequest_ctor_34960((void**)taskMem, &holder, owner);
@@ -996,7 +988,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
             Struct_14132d640_cbBase* cbBase = (Struct_14132d640_cbBase*)callbacks;  // src: GUESS (low)
             cbBase->callableStorage = bnet_CopyableCallable_lambda_ba75da216330e677d7d9aaf12f4e48d7_vftable;
             cbBase->callable = &cbBase->callableStorage;
-            cbBase->destroyCallable = (void*)DestroyObject_3b800;
+            cbBase->destroyCallable = DestroyObject_3b800;
             cbBase->unk78 = -1;
             cbBase->unk80 = 0;
             cbBase->unk88 = 0;
@@ -1016,7 +1008,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
         ResGuard resGuard(&result[2]);  // src: GUESS (low)
         pending = (long long)result[1];
         if (pending != -1) {
-            Opaque_14132d640_reqObj* reqObj = (Opaque_14132d640_reqObj*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (0x88-byte request object)
+            BSAsyncRequest* reqObj = (BSAsyncRequest*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (0x88-byte request object)
             long long reqResult;  // src: GUESS (medium)
             if (reqObj)
                 reqResult = BSAsyncRequest_std_function_ctor(reqObj, &result[0], ctx);  // src: GUESS (low)
@@ -1059,7 +1051,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
             Struct_14132d640_cbBase* cbBase = (Struct_14132d640_cbBase*)cbBlob;  // src: GUESS (medium) (byte view of cbBlob)
             cbBase->callableStorage = bnet_CopyableCallable_lambda_d8d7aa5ad5983741e244fe5362712ecd_vftable;
             cbBase->callable = &cbBase->callableStorage;
-            cbBase->destroyCallable = (void*)DestroyObject_3b820;
+            cbBase->destroyCallable = DestroyObject_3b820;
             cbBase->unk78 = -1;
             cbBase->unk80 = 0;
             cbBase->unk88 = 0;
@@ -1079,7 +1071,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
         ResGuard rg(&resp[2]);  // src: GUESS (low)
         ret = (long long)resp[1];
         if (ret != -1) {
-            Opaque_14132d840_pending* pending = (Opaque_14132d840_pending*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (pending-request object, 0x88 bytes)
+            BSAsyncRequest* pending = (BSAsyncRequest*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium) (pending-request object, 0x88 bytes)
             long long handle;  // src: GUESS (low)
             if (pending)
                 handle = BSAsyncRequest_std_function_ctor(pending, &resp[0], owner);  // src: GUESS (low)
@@ -1121,7 +1113,7 @@ void* BSPlatform__BSUserContentSearcherAgent::sub_14132da40(void* src /* src: GU
         Opaque_14132da40_result* result /* src: GUESS (medium) */ = (Opaque_14132da40_result*)sub_14132eea0(this, src, local);
         void* obj2 = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (low) (re-read of held object before release)
         if (obj2) {
-            bool nz /* src: GUESS (medium) */ = obj2 != (void*)owner;
+            bool nz /* src: GUESS (medium) */ = obj2 != owner;
             // release the held object via vfunc +0x20
             (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, nz);
             ((Struct_14132be60_owner*)owner)->callback = 0;
@@ -1278,14 +1270,14 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
                 fnStorage->impl = 0;
                 void* impl = ((Struct_14132be60_owner*)owner)->callback;
                 if (impl) {
-                    if (impl != (void*)owner) {
+                    if (impl != owner) {
                         fnStorage->impl = impl;
                         ((Struct_14132be60_owner*)owner)->callback = 0;
                     } else {
                         fnStorage->impl = (*(void* (**)(void*, void**))(*(unsigned long long*)impl + 8))(impl, (void**)fnStorage);
                         void* impl2 = ((Struct_14132be60_owner*)owner)->callback;
                         if (impl2) {
-                            (*(void (**)(void*, bool))(*(unsigned long long*)impl2 + 0x20))(impl2, impl2 != (void*)owner);
+                            (*(void (**)(void*, bool))(*(unsigned long long*)impl2 + 0x20))(impl2, impl2 != owner);
                             ((Struct_14132be60_owner*)owner)->callback = 0;
                         }
                     }
@@ -1303,7 +1295,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
 
     void* impl = ((Struct_14132be60_owner*)owner)->callback;
     if (impl) {
-        (*(void (**)(void*, bool))(*(unsigned long long*)impl + 0x20))(impl, impl != (void*)owner);
+        (*(void (**)(void*, bool))(*(unsigned long long*)impl + 0x20))(impl, impl != owner);
         ((Struct_14132be60_owner*)owner)->callback = 0;
     }
 
@@ -1438,7 +1430,7 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 done
         ((Struct_14132e070_cb*)blk.cb)->owner = (uint64_t)owner;
         ((Struct_14132e070_cb*)blk.cb)->callableStorage = vtbl_141af01e0;
         ((Struct_14132e070_cb*)blk.cb)->callable = blk.cb + 0x18;
-        ((Struct_14132e070_cb*)blk.cb)->destroyCallable = (void*)&DestroyObject_3b810;
+        ((Struct_14132e070_cb*)blk.cb)->destroyCallable = &DestroyObject_3b810;
         ((Struct_14132e070_cb*)blk.cb)->unk78 = 0xFFFFFFFFFFFFFFFFULL;
         _mm_storeu_si128((__m128i*)(blk.cb + 0x80), _mm_setzero_si128());
         ((Struct_14132e070_cb*)blk.cb)->unk90 = 0;

@@ -2,6 +2,7 @@
 // sub_1408b0010: TLS-slot lookup, calls sub_14086fda0 on this+4 and dispatches on result (-1 vs other).
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/CombatBehaviorThread.h"
 struct CombatBehaviorTreeNode;
 
 namespace {
@@ -31,9 +32,6 @@ struct Struct_1408b0010_ownerSlot {
 static_assert(sizeof(Struct_1408b0010_ownerSlot) == 0x8, "Struct_1408b0010_ownerSlot layout");
 }
 
-// Opaque_1408b0010_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408b0010_owner;
-
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" unsigned int WeightedRandomChildSelector_SelectChild(void* a, CombatBehaviorTreeNode* b);  // 14086fda0: CombatBehaviorTreeNode::SelectWeightedRandomChild
@@ -46,7 +44,7 @@ extern "C" void sub_1408b0010(Struct_1408b0010_self* self /* src: GUESS (medium)
     Struct_1408b0010_ownerSlot* ownerSlot = (Struct_1408b0010_ownerSlot*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) slot holding owner pointer
     unsigned int slotResult = WeightedRandomChildSelector_SelectChild(&self->childSelector, (CombatBehaviorTreeNode*)ownerSlot->behaviorThread->unk138);  // src: GUESS (medium) lookup result
     self->slotResult = slotResult;
-    Opaque_1408b0010_owner* owner = (Opaque_1408b0010_owner*)ownerSlot->behaviorThread;  // src: GUESS (medium) object the slot points to
+    CombatBehaviorThread* owner = (CombatBehaviorThread*)ownerSlot->behaviorThread;  // src: GUESS (medium) object the slot points to
     if (slotResult != 0xFFFFFFFFu) {
         CombatBehaviorThread_Descend(owner, (char*)(unsigned long long)slotResult);
         return;

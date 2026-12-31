@@ -47,16 +47,6 @@ struct Struct_140d77680_140d77680 {
 }
 
 namespace {
-// Struct_140d77680_env: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d77680_env {
-    unsigned char _pad_0[0xE8];
-    char* targetCharacter;                        // E8  src: GUESS (medium)
-    char* globalContext;                        // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d77680_env) == 0xF8, "Struct_140d77680_env layout");
-}
-
-namespace {
 // Struct_140d77680_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d77680_v46 {
     unsigned char _pad_0[0x10];
@@ -171,7 +161,7 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
         intervalTimer = (Struct_140d41ae0*)(char*)heap->vtbl->Alloc_A(heap, 0x70, 0);
         RefPair funcRef;
         if (intervalTimer) {
-            Struct_140d77680_env* env = (Struct_140d77680_env*)fnCall->Env;
+            GASEnvironment* env = fnCall->Env;
             long long* r = GASValue_ToFunction(GASFnCall_Arg((char*)fnCall, 0), &funcRef.first, (long long)env);
             intervalTimer->ownershipFlags = 0;
             Struct_140d77680_first* first = (Struct_140d77680_first*)r[0];
@@ -183,7 +173,7 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
             intervalTimer->targetObject = 0;
             ownership = 1;
             intervalTimer->targetCharacterProxy = 0;
-            Struct_140d77680_str* str = (Struct_140d77680_str*)*(char**)&((GASGlobalContext*)env->globalContext)->Builtins;
+            Struct_140d77680_str* str = (Struct_140d77680_str*)*(char**)&((GASGlobalContext*)env->StringContext_pContext)->Builtins;
             intervalTimer->methodName = str;
             ++str->refCount;
             InitTail((char*)intervalTimer);
@@ -244,8 +234,8 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
     }
 
     if (fnCall->NArgs > argStart) {
-        Struct_140d77680_env* env = (Struct_140d77680_env*)fnCall->Env;
-        GFxASCharacter* owner = (GFxASCharacter*)env->targetCharacter;
+        GASEnvironment* env = fnCall->Env;
+        GFxASCharacter* owner = env->Target;
         if (owner) {
             char* r = ((char* (*)(GFxASCharacter*, int))(*(const GFxASCharacter_vtbl**)owner)->vf1A)(owner, 0);
             int* cnt = ((Struct_140d77680_140d77680*)r)->characterHandle;

@@ -4,6 +4,7 @@
 // record in the owner's list at a4+0x68, sizes a scratch byte buffer (this+0x150) to the definition's
 // frame count and caches the object returned by sub_140d27540.
 #include "types/GMemoryHeap.h"
+#include "types/GFxSpriteDef.h"
 #include "types/GFxTimelineDef.h"
 #include "types/GFxMovieDefRootNode.h"
 #include "types/GASObject.h"
@@ -33,14 +34,6 @@ struct Struct_140d5a340_sentinel {
 static_assert(sizeof(Struct_140d5a340_sentinel) == 0x10, "Struct_140d5a340_sentinel layout");
 }
 
-namespace {
-// Struct_140d5a340_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5a340_a2 {
-    unsigned char _pad_0[0x50];
-    void* scaleGrid;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5a340_a2) == 0x58, "Struct_140d5a340_a2 layout");
-}
 extern "C" void GFxASCharacter_ctor(char* self, long long pbindingDefImpl, void* pparent, int* id);  // 140d302f0
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GASEnvironment_ctor(void* p);  // 140d59c80
@@ -58,7 +51,7 @@ extern "C" char DAT_141a2be78[];
 extern "C" char DAT_141a2be88[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* spriteDef /* src: GUESS (medium) */, long long pbindingDefImpl /* src: GUESS (medium) */, GFxMovieRoot* movieRoot /* src: GUESS (medium) */, char* pparent /* src: GUESS (medium) */, int* characterId /* src: GUESS (medium) */, bool isRootSprite /* src: GUESS (medium) */) {
+extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, GFxSpriteDef* spriteDef /* src: GUESS (medium) */, long long pbindingDefImpl /* src: GUESS (medium) */, GFxMovieRoot* movieRoot /* src: GUESS (medium) */, char* pparent /* src: GUESS (medium) */, int* characterId /* src: GUESS (medium) */, bool isRootSprite /* src: GUESS (medium) */) {
     int idCopy = *characterId;
     GFxASCharacter_ctor((char*)self, pbindingDefImpl, pparent, &idCopy);
     *(void**)self = DAT_141a2bb80;
@@ -77,7 +70,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     buf->items = 0;
     buf->unk08 = 0;
     buf->capacity = 0;
-    GASEnvironment_ctor(((unsigned char*)&self->ASEnvironment));
+    GASEnvironment_ctor((&self->ASEnvironment));
     self->Level = -1;
     self->pRootNode = 0;
     self->ASMovieClipObj = 0;
@@ -90,7 +83,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     self->MouseStatePriv = 0;
     self->pMaskCharacter = 0;
     if (((*(unsigned (**)(char*))(*(char**)spriteDef + 0x10))((char*)spriteDef) & 0xFF00) == 0x8400) {
-        GFxSprite_SetScale9Grid(self, spriteDef->scaleGrid);
+        GFxSprite_SetScale9Grid(self, spriteDef->pScale9Grid);
         self->frameFlags |= 0x40;
     }
     GASEnvironment_SetTargetOnConstruct(((unsigned char*)&self->ASEnvironment), (char*)self);
@@ -115,7 +108,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
             it = (Struct_140d5a340*)it->prev;
         }
         if (!self->pRootNode) {
-            GMemoryHeap* alloc = (GMemoryHeap*)movieRoot->pHeap;
+            GMemoryHeap* alloc = movieRoot->pHeap;
             Struct_140d5a340* node = (Struct_140d5a340*)alloc->vtbl->Alloc_A(alloc, 0x38, 0);
             if (node) {
                 node->unk18 = (long long)self->pDefImpl;
@@ -135,7 +128,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
             void* fontManager = 0;
             if (mem) fontManager = GFxFontManager_ctor(mem, self->pDefImpl, movieRoot->pFontManagerStates);
             GFxMovieDefRootNode* n2 = self->pRootNode;
-            void* old = (void*)n2->pFontManager;
+            void* old = n2->pFontManager;
             if (old) GRefCountNTSImpl_Release(old);
             *(void**)&n2->pFontManager = fontManager;
             Struct_140d5a340* head = (Struct_140d5a340*)&self->pRoot->RootMovieDefNodes;

@@ -1,6 +1,7 @@
 // BoundItemEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BoundItemEffect.h
 #include "types/NiRefObject.h"
+#include "types/MagicTarget__DispelFromBoundObject.h"
 #include "types/BGSEquipSlot.h"
 #include "types/AIProcess.h"
 #include "types/ActorInventoryEvent.h"
@@ -55,12 +56,6 @@ struct Struct_1405c39e0_candidate2 {
 };
 static_assert(sizeof(Struct_1405c39e0_candidate2) == 0x1B, "Struct_1405c39e0_candidate2 layout");
 }
-
-// Opaque_1405c35d0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405c35d0_owner;
-
-// Opaque_1405c35d0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405c35d0_target;
 
 // Opaque_1405c39e0_itemType: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c39e0_itemType;
@@ -175,7 +170,7 @@ struct RefGuard {
         char* v = p;
         if (v) {
             char* rcObj = v + 0x20;
-            int prev = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1);
+            int prev = _InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1);
             if (((prev - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
@@ -222,7 +217,7 @@ struct Opaque_1405c3d30_self;
 void* BoundItemEffect::Construct(long long arg2 /* src: GUESS (low) */, char* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
     SKD_FN(1405c33c0);
     __assume(this != nullptr);
-    return new ((void*)this) BoundItemEffect_1405c33c0(arg2, arg3, arg4);
+    return new (this) BoundItemEffect_1405c33c0(arg2, arg3, arg4);
 }
 
 // sub_1405c35d0  name: BoundItemEffect::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: virtual BSEventNotifyControl ProcessEvent(const ActorInventoryEvent* a_event, BSTEventSource<ActorInventoryEvent>* a_eventSource) override)
@@ -246,8 +241,8 @@ BSEventNotifyControl BoundItemEffect::ProcessEvent(const ActorInventoryEvent* ev
 L6:
     if ((event->event & 0xFFFFFFFDu) == 0) {
         int recordId /* src: GUESS (low) */ = ((Struct_1405c35d0_self*)self)[-1].boundObjectId;
-        Opaque_1405c35d0_target* target /* src: GUESS (low) */ = (Opaque_1405c35d0_target*)((Struct_1405c35d0_self*)self)[-1].unk10;
-        Opaque_1405c35d0_owner* owner /* src: GUESS (low) */ = (Opaque_1405c35d0_owner*)((Struct_1405c35d0_self*)self)[-1].magicTarget;
+        SpellItem* target /* src: GUESS (low) */ = (SpellItem*)((Struct_1405c35d0_self*)self)[-1].unk10;
+        MagicTarget__DispelFromBoundObject* owner /* src: GUESS (low) */ = (MagicTarget__DispelFromBoundObject*)((Struct_1405c35d0_self*)self)[-1].magicTarget;
         int idArg /* src: GUESS (low) */ = recordId;
         MagicTarget_DispelFromBoundObject_ctor(owner, target, &idArg, 0, 0, stateCopy);
     }
@@ -398,7 +393,7 @@ bool BoundItemEffect::CanFinish() {
 void BoundItemEffect::Update() {
     SKD_FN(1405c39e0);
     MagicTarget* effectTarget = this->target;
-    Actor* targetActor = (Actor*)(effectTarget ? (char*)MagicTarget_GetTargetAsActor(effectTarget) : nullptr);  // src: GUESS (medium) (result of target lookup)
+    Actor* targetActor = (effectTarget ? MagicTarget_GetTargetAsActor(effectTarget) : nullptr);  // src: GUESS (medium) (result of target lookup)
 
     if (!*(unsigned char*)&this->hasBoundItem) {
         EffectSetting* owner = (EffectSetting*)ActiveEffect_QEffectSetting((char*)this);  // src: GUESS (low) (helper returns owning record)
@@ -433,7 +428,7 @@ void BoundItemEffect::Update() {
     } else {
         if (*(unsigned char*)&this->needsEventSinkRegistration) {
             *(unsigned char*)&this->needsEventSinkRegistration = 0;
-            AIProcess* procOther = (AIProcess*)(targetActor ? (char*)targetActor->currentProcess : nullptr);  // src: GUESS (low)
+            AIProcess* procOther = (targetActor ? targetActor->currentProcess : nullptr);  // src: GUESS (low)
             if (procOther) {
                 sub_140728520((char*)procOther, &static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
             }

@@ -1,10 +1,9 @@
 // name: GASArrayObject::GASArrayObject  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.838, 2 matched callees agree; declared GASArrayObject::GASArrayObject(GASEnvironment *))
 // Constructor: initializes object at a1 from context a2 and returns a1.
 #include "types/GASEnvironment.h"
+#include "types/GASObject.h"
 #include "types/GVClass_141a2c670.h"
 #include "global_names.h"
-// Opaque_140d6aaf0_v4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d6aaf0_v4;
 extern "C" void GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" void GASEnvironment_GetLog(char* a);  // 140d27ac0
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
@@ -24,7 +23,7 @@ extern "C" GVClass_141a2c670* sub_140d6aaf0(GVClass_141a2c670* self, GASEnvironm
     GStringLH_ctor_fd1b0((char*)&self->unk88);
     self->unk90 = 0;
     self->unk94 = 0;
-    Opaque_140d6aaf0_v4* protoObj = (Opaque_140d6aaf0_v4*)(GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 2));
+    GASObject* protoObj = (GASObject*)(GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 2));
     GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)protoObj);
     return self;
 }

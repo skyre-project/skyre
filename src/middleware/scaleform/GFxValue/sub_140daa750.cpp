@@ -2,7 +2,7 @@
 // sub_140daa750: ctor-style init of object (3 vtables), tear-down via helpers, optional free/virtual release by flag bits.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
-#include "types/GVClass_141a31ea0.h"
+#include "types/GASTransformObject.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -21,7 +21,7 @@ extern "C" char DAT_141a31ee8[];
 extern "C" char DAT_141a31f90[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GVClass_141a31ea0* sub_140daa750(GVClass_141a31ea0* self, unsigned flags) {
+extern "C" GASTransformObject* sub_140daa750(GASTransformObject* self, unsigned flags) {
     *(void**)self = DAT_141a31ea0;
     self->unk20 = DAT_141a31ee8;
     void** sub = (void**)((Struct_140daa750_self*)self)->prototypeBase;

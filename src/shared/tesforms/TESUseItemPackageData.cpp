@@ -7,7 +7,6 @@
 #include <windows.h>
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
-struct Opaque_1404a15a0_object;
 
 // Opaque_1404a13e0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a13e0_block;
@@ -103,10 +102,10 @@ void TESUseItemPackageData::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (mediu
         char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: flag (GUESS high)
         buf->LoadDataEndian(&bhasLocation, 1);
         if (bhasLocation) {
-            Opaque_1404a15a0_object* object = (Opaque_1404a15a0_object*)(MemoryManager::Instance().Allocate(0x18, 0, 0));  // src: GUESS (medium)
+            PackageLocation* object = (PackageLocation*)(MemoryManager::Instance().Allocate(0x18, 0, 0));  // src: GUESS (medium)
             void* volatile keepAlive = object;  // src: GUESS (low)
             if (object)
-                object = (Opaque_1404a15a0_object*)(PackageLocation_ctor_a3370((char*)object));
+                object = (PackageLocation*)(PackageLocation_ctor_a3370((char*)object));
             *(void**)&this->searchLocation = object;
             // Second stage of loading: sub_1404a5460 is PackageTarget::LoadGame.
             PackageLocation_LoadGame(object, buf);

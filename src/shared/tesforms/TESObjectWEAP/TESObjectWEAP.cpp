@@ -1,6 +1,7 @@
 // TESObjectWEAP: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectWEAP.h
 #include "types/PlayerCharacter.h"
+#include "types/AIProcess.h"
 #include "polymorphic_object.h"
 #include "types/BGSEquipType.h"
 #include "types/BGSPreloadable.h"
@@ -544,8 +545,6 @@ struct Struct_14028c330_outTriple {
 };
 static_assert(sizeof(Struct_14028c330_outTriple) == 0xC, "Struct_14028c330_outTriple layout");
 }
-// Opaque_14028c330_linkedRec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14028c330_linkedRec;
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(void*, void*);  // 140721400
 extern "C" long long** DAT_143230778;
 extern "C" float DAT_141b5be28;
@@ -674,7 +673,7 @@ void TESObjectWEAP::InitializeData() {
     TESForm* allocated = BGSDefaultObjectManager_GetDefaultObject(0x14);  // src: GUESS (medium) (result stored into equipSlot)
     *(void**)&this->equipSlot = allocated;
     tls_memContext = savedTlsTagEnd;
-    return (void)(((void*)allocated));  // src: GUESS (low)
+    return (void)((allocated));  // src: GUESS (low)
 }
 
 // sub_140289750  name: TESObjectWEAP::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
@@ -1057,7 +1056,7 @@ __forceinline void FindForm(TESForm* self, Form*& pointer, char* typeDescriptor)
 template <class Sound>
 __forceinline void FindSound(TESForm* self, Sound*& pointer) {
     const unsigned id = (unsigned)(size_t)pointer;
-    if (id) pointer = (Sound*)BGSAudio_GetSoundDescriptor_59a10(RealID(self, id));
+    if (id) pointer = BGSAudio_GetSoundDescriptor_59a10(RealID(self, id));
 }
 
 __forceinline bool IsInitialized(const TESForm* form) {
@@ -1102,7 +1101,7 @@ void TESObjectWEAP::InitItemImpl() {
         this->CopyHelper(from);
     } else {
         BGSDestructibleObjectForm_ResolveDestructionStages((char*)static_cast<BGSDestructibleObjectForm*>(this), (char*)this);
-        TESModelTextureSwap_InitItem((char*)static_cast<TESModelTextureSwap*>(this), (char*)this);
+        TESModelTextureSwap_InitItem((char*)static_cast<TESModelTextureSwap*>(this), this);
         BGSPickupPutdownSounds_InitComponent((char*)static_cast<BGSPickupPutdownSounds*>(this), (char*)this);
         BGSEquipType_InitComponent((char*)static_cast<BGSEquipType*>(this), (char*)this);
         ::BGSBlockBashData_InitComponent((char*)static_cast<BGSBlockBashData*>(this), (char*)this);
@@ -1340,7 +1339,7 @@ void* TESObjectWEAP::SetWeaponDataValue(float value /* src: GUESS (medium) */) {
         Struct_14028be50* allocated;  // src: GUESS (medium)
         {
             ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-            TagScope_14028be50 slotGuard((unsigned*)&tls->memContext, 0x65);  // src: GUESS (low)
+            TagScope_14028be50 slotGuard(&tls->memContext, 0x65);  // src: GUESS (low)
             allocated = (Struct_14028be50*)MemoryManager::Instance().Allocate(0x1c, 0, 0);
         }
         this->weaponData.rangedData = allocated;
@@ -1404,12 +1403,12 @@ float TESObjectWEAP::GetTemperedFormSkillAdvanceAmount_21960(float valueHi /* sr
 void TESObjectWEAP::GetLinkedRefPosition(void* outTriple__p, TESObjectREFR* refObj /* src: GUESS (medium) */) {
     SKD_FN(14028c330);
     Struct_14028c330_outTriple* outTriple /* src: GUESS (medium) */ = (Struct_14028c330_outTriple*)outTriple__p;
-    Opaque_14028c330_linkedRec* linkedRec = 0;  // src: GUESS (medium)
+    AIProcess* linkedRec = 0;  // src: GUESS (medium)
     long long* refForm = 0;  // src: GUESS (medium)
     if (refObj != 0) {
         // form type 0x3E marks a reference; only then is the linked record read
         if ((char)refObj->formType == 0x3e) refForm = (long long*)refObj;
-        if (refForm != 0) linkedRec = (Opaque_14028c330_linkedRec*)((Struct_14028c330_refForm*)refForm)->currentProcess;
+        if (refForm != 0) linkedRec = (AIProcess*)((Struct_14028c330_refForm*)refForm)->currentProcess;
     }
     NiNode* lookupRec;  // src: GUESS (medium)
     TESObjectREFR* key;  // src: GUESS (low)

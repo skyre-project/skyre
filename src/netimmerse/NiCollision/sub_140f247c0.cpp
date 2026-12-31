@@ -2,6 +2,7 @@
 // sub_140f247c0: selects and calls one of the sub-solvers (25b90 / efee60 / 25ea0) based on +0x38 links of two objects.
 // 25b90 = NiCollision::DispatchCollision, efee60 = SweptSphereProximityTest (comment use only).
 #include "types/CollisionPairContext.h"
+#include "types/NiBoundingVolume.h"
 struct NiBound;
 struct NiBoundingVolume;
 struct NiPoint3;
@@ -24,17 +25,8 @@ struct Struct_140f247c0_ownerB {
 static_assert(sizeof(Struct_140f247c0_ownerB) == 0x28, "Struct_140f247c0_ownerB layout");
 }
 
-// Opaque_140f247c0_innerA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f247c0_innerA;
-
 // Opaque_140f247c0_linkB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f247c0_linkB;
-
-// Opaque_140f247c0_solverA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f247c0_solverA;
-
-// Opaque_140f247c0_solverB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f247c0_solverB;
 
 namespace {
 // Struct_140f247c0_ownerA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -64,13 +56,13 @@ extern "C" char sub_140f247c0(float weight /* src: GUESS (low) */, char* objA /*
         if (linkB != 0)
             return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)ownerA->worldBound, (const NiPoint3*)dataA,
                                                   (const NiBoundingVolume*)ownerB->worldBoundingVolume, (const NiPoint3*)dataB);
-        Opaque_140f247c0_innerA* innerA = (Opaque_140f247c0_innerA*)ownerA->worldBound;  // src: GUESS (low)
-        Opaque_140f247c0_solverB* solverB = (Opaque_140f247c0_solverB*)(CALL_25EA0(objB + 0xe4));  // src: GUESS (low)
+        NiBoundingVolume* innerA = (NiBoundingVolume*)ownerA->worldBound;  // src: GUESS (low)
+        NiBoundingVolume* solverB = (NiBoundingVolume*)(CALL_25EA0(objB + 0xe4));  // src: GUESS (low)
         return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)innerA, (const NiPoint3*)dataA, (const NiBoundingVolume*)solverB, (const NiPoint3*)dataB);
     }
     if (linkB == 0)
         return NiBound_TestIntersect(weight, objA + 0xe4, (const NiPoint3*)dataA, (const NiBound*)(objB + 0xe4), (const NiPoint3*)dataB);
     char* innerB = (char*)ownerB->worldBoundingVolume;  // src: GUESS (low)
-    Opaque_140f247c0_solverA* solverA = (Opaque_140f247c0_solverA*)(CALL_25EA0(objA + 0xe4));  // src: GUESS (low)
+    NiBoundingVolume* solverA = (NiBoundingVolume*)(CALL_25EA0(objA + 0xe4));  // src: GUESS (low)
     return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)solverA, (const NiPoint3*)dataA, (const NiBoundingVolume*)innerB, (const NiPoint3*)dataB);
 }

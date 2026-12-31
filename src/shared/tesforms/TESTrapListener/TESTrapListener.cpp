@@ -1,6 +1,7 @@
 // TESTrapListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESTrapListener.h
 #include "polymorphic_object.h"
+#include "types/ZoneTargetListEntry.h"
 #include "types/NiRefObject.h"
 #include "types/hkpWorldObject.h"
 #include "types/hkpPhantom.h"
@@ -107,22 +108,6 @@ static_assert(sizeof(Struct_140407fc0_entry) == 0x60, "Struct_140407fc0_entry la
 struct Opaque_140408120_ctx;
 
 namespace {
-struct Struct_140407e40_listHead;
-}
-
-namespace {
-// Struct_140407e40_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140407e40_listHead {
-    unsigned char _pad_0[0x10];
-    Struct_140407e40_listHead* next;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned int targetHandle;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140407e40_listHead) == 0x28, "Struct_140407e40_listHead layout");
-}
-
-namespace {
 // Struct_140408940_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140408940_node {
     void* unk00;  // 00
@@ -214,7 +199,7 @@ struct RefPtr {
     __forceinline ~RefPtr() {
         if (p) {
             char* rcx = (char*)&((Struct_p_a0_32*)p)->unk20[0];
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcx)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcx)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcx)->DeleteThis();
             }
         }
@@ -400,12 +385,12 @@ void TESTrapListener::entityRemovedCallback(char* record /* src: GUESS (medium) 
                 BGSZoneTargetListener_RemoveTarget((char*)self - 0x10, targetKey);
             } else {
                 unsigned* key = TESObjectREFR_GetHandle_f60c0(collidableRef, &keyScratch);  // src: GUESS (low)
-                Struct_140407e40_listHead* listHead = (Struct_140407e40_listHead*)((Struct_140407e40_self*)self)[-1].zoneEntryHead;  // src: GUESS (low)
+                ZoneTargetListEntry* listHead = (ZoneTargetListEntry*)((Struct_140407e40_self*)self)[-1].zoneEntryHead;  // src: GUESS (low)
                 BGSZoneTargetListener* node = (BGSZoneTargetListener*)((char*)self - 0x10);  // src: GUESS (low)
                 unsigned int keyValue = *key;  // src: GUESS (low)
                 if (listHead) {
                     // walk the list until an entry with the same key is found
-                    while (listHead->targetHandle != keyValue) {
+                    while (listHead->key != keyValue) {
                         listHead = listHead->next;
                         if (!listHead) {
                             BGSZoneTargetListener_RemoveZoneEntry(node, 0);
@@ -576,7 +561,7 @@ TESTrapListener* TESTrapListener::DeletingDtor(unsigned int freeSelf /* src: GUE
 // sub_140408eb0: allocate 0x30-byte TrapEntry, init from *a2 / a3, set vtable; null on alloc failure
 TrapEntry* TESTrapListener::CreateTrapEntry(int* src /* src: GUESS (medium) */, Struct_14068a450* initArg /* src: GUESS (low) */) {
     SKD_FN(140408eb0);
-    (void)((void*)this);
+    (void)(this);
     try {
         ZoneEntry* trapEntry = (ZoneEntry*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
         if (!trapEntry)

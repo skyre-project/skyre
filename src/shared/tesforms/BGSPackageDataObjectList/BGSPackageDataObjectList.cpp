@@ -78,9 +78,6 @@ struct Opaque_140451b00_context;
 // Opaque_140451cf0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140451cf0_context;
 
-// Opaque_140451ba0_dest: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140451ba0_dest;
-
 namespace {
 // Struct_140451710_matchA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140451710_matchA {
@@ -147,7 +144,7 @@ struct RefGuard {
     __forceinline RefGuard() : p(nullptr) {}
     __forceinline explicit RefGuard(char* obj /* src: GUESS (medium) */) : p(obj) {
         if (obj)
-            _InterlockedIncrement(reinterpret_cast<volatile long*>((volatile long*)&((Struct_p_a0_23*)obj)->unk28[0]));
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&((Struct_p_a0_23*)obj)->unk28[0]));
     }
     __forceinline ~RefGuard() {
         if (p) {
@@ -171,7 +168,7 @@ struct RefGuard_140451e30 {
     __forceinline ~RefGuard_140451e30() {
         if (p) {
             char* refObj = p + 0x20;  // src: GUESS (medium) refcounted object inside the holder
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)refObj)->DeleteThis();
             }
         }
@@ -216,7 +213,7 @@ __int64 BGSPackageDataObjectList::Copy(void* apSource /* name src: FO4_PDB */) {
     BGSPackageDataObjectList* cast = (BGSPackageDataObjectList*)RTDynamicCast_a97da(apSource, 0, IPackageData_TypeDescriptor, BGSPackageDataObjectList_TypeDescriptor, 0);  // src: GUESS (medium)
     __int64 result = (__int64)cast;  // src: GUESS (medium)
     if (cast) {
-        BSTArray_CopyTo_52b80(&cast->array, (char*)&this->iterInterface);
+        BSTArray_CopyTo_52b80(&cast->array, &this->iterInterface);
         result = *(unsigned int*)&cast->radius;
         (*(unsigned int*)&outer->radius) = result;
     }
@@ -358,9 +355,9 @@ void* BGSPackageDataObjectList::AllocateLocation(void** handleSlot /* src: GUESS
     BGSAIWorldLocationRefRadius* result = nullptr;  // src: GUESS (medium)
     if (this->unk30 != 0) {
         RefGuard keepAlive(((char*)*handleSlot));  // src: GUESS (medium)
-        ObjectListItem* item = (ObjectListItem*)*reinterpret_cast<char**>((char*)&this->array);  // src: GUESS (low)
+        ObjectListItem* item = (ObjectListItem*)*reinterpret_cast<char**>(&this->array);  // src: GUESS (low)
         RefGuard found;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(reinterpret_cast<unsigned*>((char*)&item->ref), &found.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(reinterpret_cast<unsigned*>(&item->ref), &found.p);
         float scale = this->radius;  // src: GUESS (low)
         TESObjectREFR* cur = (TESObjectREFR*)found.p;  // src: GUESS (low)
         if (scale <= 0.0f) {
@@ -375,7 +372,7 @@ void* BGSPackageDataObjectList::AllocateLocation(void** handleSlot /* src: GUESS
                 }
             }
         }
-        Opaque_140451ba0_dest* dest = (Opaque_140451ba0_dest*)(cur ? &found.p : &keepAlive.p);  // src: GUESS (low)
+        BGSAIWorldLocationRefRadius* dest = (BGSAIWorldLocationRefRadius*)(cur ? &found.p : &keepAlive.p);  // src: GUESS (low)
         result = (BGSAIWorldLocationRefRadius*)BGSAIWorldLocationRefRadius_Allocate((char**)dest, scale);
     }
     return result;
@@ -409,7 +406,7 @@ long long BGSPackageDataObjectList::GetAcquireType() {
                 if (smartPtr) {
                     cached = (long long)smartPtr->data.objectReference;
                     char* refHolder = (char*)&static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (medium) (refcount block, vtable at +0x20)
-                    long refCountAfter = _InterlockedExchangeAdd((volatile long*)&smartPtr->_refCount, -1) - 1;  // src: GUESS (medium) (refcount after release)
+                    long refCountAfter = _InterlockedExchangeAdd(&smartPtr->_refCount, -1) - 1;  // src: GUESS (medium) (refcount after release)
                     if ((refCountAfter & 0x3ff) == 0)
                         ((NiRefObject*)refHolder)->DeleteThis();
                 }

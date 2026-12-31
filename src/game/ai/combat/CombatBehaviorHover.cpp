@@ -1,6 +1,7 @@
 // CombatBehaviorHover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorHover.h
 #include "types/CombatBehaviorHover.h"
+#include "types/BSRandom.h"
 #include "types/Character.h"
 #include "types/Struct_14088d9d0.h"
 #include "types/Struct_140882580.h"
@@ -53,8 +54,6 @@ struct Struct_1408a9a40_data {
 static_assert(sizeof(Struct_1408a9a40_data) == 0x18, "Struct_1408a9a40_data layout");
 }
 struct Pathing;
-// Opaque_1408a9a40_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408a9a40_rng;
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" unsigned DAT_14325533c;
 extern "C" char DAT_1420a15b8[];
@@ -329,7 +328,7 @@ long long CombatBehaviorHover::Enter() {
                 }
                 float hi = Flt(fCombatHoverAngleMax);
                 float lo = Flt(fCombatHoverAngleMin);
-                Opaque_1408a9a40_rng* rng = (Opaque_1408a9a40_rng*)GetSharedRandomGenerator();
+                BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();
                 unsigned r = BSRandom_UnsignedInt(rng, 0xffffffffu);
                 float ang = ((hi - lo) * (float)(unsigned long long)r * 2.32830644e-10f + lo) * 0.0174532924f;
                 float h = crt_tanf(ang) * dist;
@@ -476,7 +475,7 @@ void CombatBehaviorHover::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     CombatBehaviorHover* self = holder;  // src: GUESS (high)
     CombatProjectileAimController* newFirst = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldFirst = (NiRefObject*)self->path;  // src: GUESS (medium)
-    if (((char*)oldFirst) != (char*)newFirst) {
+    if ((oldFirst) != newFirst) {
         if (newFirst)
             _InterlockedIncrement((volatile long*)&newFirst->_refCount);
         self->path = newFirst;
@@ -486,7 +485,7 @@ void CombatBehaviorHover::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     }
     CombatProjectileAimController* newSecond = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldSecond = (NiRefObject*)self->disableActionController;  // src: GUESS (medium)
-    if (((char*)oldSecond) != (char*)newSecond) {
+    if ((oldSecond) != newSecond) {
         if (newSecond)
             _InterlockedIncrement((volatile long*)&newSecond->_refCount);
         self->disableActionController = newSecond;

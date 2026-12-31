@@ -39,26 +39,13 @@ static_assert(sizeof(Struct_1415c8860_unk68) == 0x108, "Struct_1415c8860_unk68 l
 }
 
 namespace {
-struct Struct_1415c8860_val;
-}
-namespace {
 // Struct_1415c8860_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_node {
     unsigned char _pad_0[0x28];
-    Struct_1415c8860_val* picture;        // 28  src: GUESS (medium)
+    UIImageTextureSlot* picture;        // 28  src: GUESS (medium)
     Struct_1415c8860_node* next;       // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_node) == 0x38, "Struct_1415c8860_node layout");
-}
-
-namespace {
-// Struct_1415c8860_val: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415c8860_val {
-    unsigned char _pad_0[0x8];
-    float pictureWidth;                        // 08  src: GUESS (low)
-    float pictureHeight;                        // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415c8860_val) == 0x10, "Struct_1415c8860_val layout");
 }
 
 namespace {
@@ -438,7 +425,7 @@ struct ScrapArrayGuard {
 };
 
 __forceinline void UIImage_SetVisible(void* obj, bool vis) {
-    if (*(void**)obj == (void*)vtbl_141b59880) {
+    if (*(void**)obj == vtbl_141b59880) {
         *((uint8_t*)obj + 8) = vis;
     } else {
         (*(void(__fastcall**)(void*, bool))(*(uint64_t*)obj + 0x28))(obj, vis);
@@ -446,7 +433,7 @@ __forceinline void UIImage_SetVisible(void* obj, bool vis) {
 }
 
 __forceinline void UIImage_SetRect(void* obj, __m128* rect, float x0, float y0, float x1, float y1) {
-    if (*(void**)obj == (void*)vtbl_141b59880) {
+    if (*(void**)obj == vtbl_141b59880) {
         float* f = (float*)((char*)obj + 0xC);
         f[0] = x0;
         f[1] = y0;
@@ -1263,7 +1250,7 @@ LABEL_30:
 // Reconstructs sub_1415c78b0: formats Creations request failure string and displays error notification.
 void UI_detailsPage::ShowCreationsRequestError(int errorCode /* src: GUESS (medium) */) {
     SKD_FN(1415c78b0);
-    (void)((void*)this);
+    (void)(this);
     StdString str;  // src: GUESS (low)
     const char* message;  // src: GUESS (medium)
     u64 length;  // src: GUESS (medium)
@@ -1426,7 +1413,7 @@ char UI_detailsPage::HitTest(float* pos /* src: GUESS (high) */, Opaque_1415c7c1
     child = this->imageScroller;
     childFn = ((Struct_1415c7c10_vtable*)child->vtable)->unk20;
     // Generic child: delegate the hit-test and stop on success.
-    if ((char*)child->vtable != ImageScroller_vftable) {
+    if (child->vtable != ImageScroller_vftable) {
         if (((VFn2)childFn)(child, pos, result)) return 1;
         goto LABEL_28;
     }
@@ -1596,7 +1583,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     Struct_1415c8860_v45* itemInfo = (Struct_1415c8860_v45*)this->shownItem;
     if (itemInfo->unkD5 || itemInfo->unkE5) {
         Struct_1415c8860_node* node = (Struct_1415c8860_node*)g_pPictureRecord;
-        Struct_1415c8860_val* val = nullptr;
+        UIImageTextureSlot* val = nullptr;
         while (node) {
             if (*(int*)node == 1) {
                 val = node->picture;
@@ -1609,8 +1596,8 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         float pictureWidth = 50.0f;
         float pictureHeight = 50.0f;
         if (val) {
-            pictureHeight = val->pictureHeight;
-            pictureWidth = val->pictureWidth;
+            pictureHeight = val->height;
+            pictureWidth = val->width;
         }
         rect142[0] = 0.0f;
         rect142[1] = 0.0f;
@@ -1638,7 +1625,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         void* target = this->authorIcon;
         uint64_t* sizer = (uint64_t*)this->authorSizer;
         Struct_1415c8860_found* found = nullptr;
-        if ((void*)*sizer == (void*)vtbl_141b5a398) {
+        if ((void*)*sizer == vtbl_141b5a398) {
             void*** cur = (void***)sizer[0xB];
             size_t count = (sizer[0xC] - (uint64_t)cur) >> 3;
             for (size_t idx = 0; idx < count; ++idx, ++cur) {
@@ -1655,7 +1642,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         void* target = this->authorIcon;
         uint64_t* sizer = (uint64_t*)this->authorSizer;
         Struct_1415c8860_found* found = nullptr;
-        if ((void*)*sizer == (void*)vtbl_141b5a398) {
+        if ((void*)*sizer == vtbl_141b5a398) {
             void*** cur = (void***)sizer[0xB];
             size_t count = (sizer[0xC] - (uint64_t)cur) >> 3;
             for (size_t idx = 0; idx < count; ++idx, ++cur) {
@@ -1756,13 +1743,13 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     for (int i = 0; i < (int)this->buttons.size; ++i) {
         char* btn = ((char**)this->buttons.data)[i];
         bool bvis = i < this->buttonCount;
-        if (*(void**)btn == (void*)vtbl_141b59cc8) {
+        if (*(void**)btn == vtbl_141b59cc8) {
             btn[8] = bvis;
         } else {
             (*(void(__fastcall**)(void*, bool))(*(uint64_t*)btn + 0x28))(btn, bvis);
         }
         uint64_t* btn2 = ((uint64_t**)this->buttons.data)[i];
-        if ((void*)*btn2 == (void*)vtbl_141b59cc8) {
+        if ((void*)*btn2 == vtbl_141b59cc8) {
             for (size_t j = 0; j < ((btn2[8] - btn2[7]) >> 3); ++j) {
                 void* child = ((void**)btn2[7])[j];
                 (*(void(__fastcall**)(void*, float))(*(uint64_t*)child + 0x18))(child, alpha);
@@ -1775,7 +1762,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     void* sizer138 = this->buttonListSizer;
     (*(void(__fastcall**)(void*))(*(uint64_t*)sizer138 + 0xB0))(sizer138);
     uint64_t* sizer138_2 = (uint64_t*)this->buttonListSizer;
-    if ((void*)*sizer138_2 == (void*)vtbl_141b5a398) {
+    if ((void*)*sizer138_2 == vtbl_141b5a398) {
         for (size_t k = 0; k < ((sizer138_2[8] - sizer138_2[7]) >> 3); ++k) {
             void* child = ((void**)sizer138_2[7])[k];
             (*(void(__fastcall**)(void*, float))(*(uint64_t*)child + 0x18))(child, alpha);
@@ -1787,7 +1774,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     void* sizer160 = this->headerSizer;
     (*(void(__fastcall**)(void*))(*(uint64_t*)sizer160 + 0xB0))(sizer160);
     uint64_t* sizer160_2 = (uint64_t*)this->headerSizer;
-    if ((void*)*sizer160_2 == (void*)vtbl_141b5a398) {
+    if ((void*)*sizer160_2 == vtbl_141b5a398) {
         for (size_t m = 0; m < ((sizer160_2[8] - sizer160_2[7]) >> 3); ++m) {
             void* child = ((void**)sizer160_2[7])[m];
             (*(void(__fastcall**)(void*, float))(*(uint64_t*)child + 0x18))(child, alpha);
@@ -1921,7 +1908,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         layoutRecord[12] |= 4u;
 
         UI_Text3* textNode = this->titleText;
-        if ((void*)*(uint64_t*)textNode == (void*)vtbl_141b599b8) {
+        if ((void*)*(uint64_t*)textNode == vtbl_141b599b8) {
             textNode->viewport = (uint64_t)layoutRecord;
             for (int idx = 0; (size_t)idx < ((textNode->childrenEnd - (uint64_t)textNode->childrenBegin) >> 3); ++idx) {
                 void* ch = ((void**)textNode->childrenBegin)[idx];
@@ -1932,7 +1919,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         }
     } else {
         UI_Text3* plainTextNode = this->titleText;
-        if ((void*)*(uint64_t*)plainTextNode == (void*)vtbl_141b599b8) {
+        if ((void*)*(uint64_t*)plainTextNode == vtbl_141b599b8) {
             plainTextNode->viewport = (uint64_t)g_MenuManager_UpdateViewportLayout_vector_4;
             for (int idx = 0; (size_t)idx < ((plainTextNode->childrenEnd - (uint64_t)plainTextNode->childrenBegin) >> 3); ++idx) {
                 void* ch = ((void**)plainTextNode->childrenBegin)[idx];
@@ -1999,7 +1986,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         *(uint64_t*)rTmp = 0;
         rTmp[2] = measuredWidth;
         rTmp[3] = 20.0f;
-        if (saleRect->unk00 == (void*)vtbl_141b59880) {
+        if (saleRect->unk00 == vtbl_141b59880) {
             (*(uint64_t*)&saleRect->topLeft) = 0;
             saleRect->measuredWidth = measuredWidth;
             saleRect->bottomEdge = 20.0f;
@@ -2010,7 +1997,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         float cy = priceHeight * 0.5f + py;
         float cx = measuredWidth * 0.5f + px;
         float* saleRectFloats = (float*)saleBox->unk58;
-        if (*(void**)saleRectFloats == (void*)vtbl_141b59880) {
+        if (*(void**)saleRectFloats == vtbl_141b59880) {
             float highlightBottom = saleRectFloats[6];
             float highlightTop = saleRectFloats[4];
             float highlightRight = saleRectFloats[5];
@@ -2315,7 +2302,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         void* self;
     } fnBind;
     fnBind.vt = vtbl_141b58418;
-    fnBind.fn = (void*)&sub_1415c5cf0;
+    fnBind.fn = &sub_1415c5cf0;
     fnBind.obj = (char*)this;
     fnBind.self = &fnBind;
     UI_Button3_AddCallback(this->authorButton, (Fn*)&fnBind);
@@ -2554,7 +2541,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     Elem16 evOut;
 
     evFn.vt = vtbl_141b58368;
-    evFn.fn = (void*)&sub_1415c9cc0;
+    evFn.fn = &sub_1415c9cc0;
     evFn.p1 = (uint8_t)(uintptr_t)this;
     evFn.p2 = (uint8_t)(uintptr_t)this;
     evFn.p3 = (uint8_t)(uintptr_t)this;
@@ -2566,7 +2553,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         SharedPtrControlBlock_Decref(evOut.b);
 
     evFn.vt = vtbl_141b58368;
-    evFn.fn = (void*)&IDetailsPage_HandleCreationsRequest;
+    evFn.fn = &IDetailsPage_HandleCreationsRequest;
     evFn.p1 = (uint8_t)(uintptr_t)this;
     evFn.p2 = (uint8_t)(uintptr_t)this;
     evFn.p3 = (uint8_t)(uintptr_t)this;
@@ -2578,7 +2565,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         SharedPtrControlBlock_Decref(evOut.b);
 
     evFn.vt = vtbl_141b58368;
-    evFn.fn = (void*)&sub_1415c9a40;
+    evFn.fn = &sub_1415c9a40;
     evFn.p1 = (uint8_t)(uintptr_t)this;
     evFn.p2 = (uint8_t)(uintptr_t)this;
     evFn.p3 = (uint8_t)(uintptr_t)this;

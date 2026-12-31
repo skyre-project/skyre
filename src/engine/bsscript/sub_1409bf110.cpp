@@ -2,11 +2,9 @@
 // sub_1409bf110: stream read of 1 byte + two sub_1409c13a0 calls under TLS tag 0x18
 #include "types/BSMemStorage.h"
 
-// Opaque_1409bf110_dataA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409bf110_dataA;
 extern "C" __declspec(thread) unsigned tls_memContext;
 
-extern "C" unsigned char sub_1409c13a0(BSMemStorage* a1, Opaque_1409bf110_dataA* a2);
+extern "C" unsigned char sub_1409c13a0(BSMemStorage* a1, BSMemStorage* a2);
 
 namespace {
 struct TagScope {
@@ -24,7 +22,7 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1409bf110(BSMemStorage* stream /* src: GUESS (medium) */, Opaque_1409bf110_dataA* dataA /* src: GUESS (low) */, Opaque_1409bf110_dataA* dataB /* src: GUESS (low) */) {
+extern "C" void sub_1409bf110(BSMemStorage* stream /* src: GUESS (medium) */, BSMemStorage* dataA /* src: GUESS (low) */, BSMemStorage* dataB /* src: GUESS (low) */) {
     TagScope ts(0x18);
     char readByte;  // src: GUESS (medium) receives the 1-byte stream read
     stream->Read(1, &readByte);

@@ -1,6 +1,7 @@
 // NiBezRotKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBezRotKey.h
 #include "types/NiBezRotKey.h"
+#include "types/NiQuaternion.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -65,8 +66,6 @@ struct Struct_140f8f8c0_pairB {
 };
 static_assert(sizeof(Struct_140f8f8c0_pairB) == 0x18, "Struct_140f8f8c0_pairB layout");
 }
-// Opaque_140f8f8c0_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f8f8c0_out;
 extern "C" void NiQuaternion_Squad(void* out, float t, float* aLo /* src: GUESS (low) */, float* aHi /* src: GUESS (low) */, float* bHi /* src: GUESS (low) */, float* bLo /* src: GUESS (low) */);  // 140ef8f90
 extern "C" char NiRotKey_Equal(void* a, void* b);  // 140f6f600
 extern "C" void* NiQuaternion_Intermediate(void* result, void* a2, void* quat, void* a4);  // 140ef8e30
@@ -239,7 +238,7 @@ void NiBezRotKey::Interpolate(float t /* src: GUESS (medium) */, void* pairA__p,
     SKD_FN(140f8f8c0);
     Struct_140f8f8c0_pairA* pairA /* src: GUESS (low) */ = (Struct_140f8f8c0_pairA*)pairA__p;
     Struct_140f8f8c0_pairB* pairB /* src: GUESS (low) */ = (Struct_140f8f8c0_pairB*)pairB__p;
-    Opaque_140f8f8c0_out* out /* src: GUESS (medium) */ = (Opaque_140f8f8c0_out*)out__p;
+    NiQuaternion* out /* src: GUESS (medium) */ = (NiQuaternion*)out__p;
     NiQuaternion_Squad(out, t, &pairA->rotation, &pairA->controlPoint, &pairB->controlPoint, &pairB->rotation);
 }
 

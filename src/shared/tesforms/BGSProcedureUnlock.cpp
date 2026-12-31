@@ -3,7 +3,7 @@
 #include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BSTDerivedCreator.h"
-#include "types/Struct_140476cf0.h"
+#include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/Struct_140461c00.h"
 #include "types/BGSProcedureUnlock.h"
 #include "types/Struct_14045c9f0.h"
@@ -17,9 +17,6 @@ struct Struct_140476db0_tls {
     unsigned char _pad_0[0x2A08];
     int unk2A08;  // 2A08
 };
-}
-
-namespace {
 }
 
 // Opaque_140476d70_manager: an object the code only passes on; src: SHAPE (class not known)
@@ -70,14 +67,14 @@ void* BGSProcedureUnlock::InitExecState(void* arContext /* name src: FO4_PDB */)
 // sub_140476cf0  name: BGSProcedureUnlock::Process  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of IProcedure; 31 of 31 other functions with a known name in this slot have it; the LE vtable of the class too)
 long long BGSProcedureUnlock::EvaluateUnlockConditions(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140476cf0);
-    Struct_140476cf0* ctx = (Struct_140476cf0*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low)
-    IAIWorldLocation* predObj = ctx->location;  // src: GUESS (low)
+    BGSProcedureLockUnlockExecState* ctx = (BGSProcedureLockUnlockExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low)
+    IAIWorldLocation* predObj = (IAIWorldLocation*)ctx->location;  // src: GUESS (low)
     long long ret;  // src: GUESS (medium)
     if (predObj && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)predObj)->IsValid)(predObj))
         return BGSProcedureLockUnlockExecState_Process(ctx, arContext);
     // vf9 (+0x48) is the virtual step run between the two predicate checks
     ret = ((long long (*)(void*, void*))(*(const BGSProcedureUnlock_vtbl**)(this))->InitExecState)(this, arContext);
-    IAIWorldLocation* nextObj = ctx->location;  // src: GUESS (low)
+    IAIWorldLocation* nextObj = (IAIWorldLocation*)ctx->location;  // src: GUESS (low)
     if (nextObj) {
         ret = ((long long (*)(void*))(*(IAIWorldLocation_vtbl**)nextObj)->IsValid)(nextObj);
         if ((unsigned char)ret)
@@ -116,7 +113,7 @@ namespace {
 // a temporary BSFixedString; the constructor and the move assignment take it as a whole object
 struct ProcName140476db0 {
     char* data;
-    ~ProcName140476db0() { BSFixedString_Release((void*)&data); }
+    ~ProcName140476db0() { BSFixedString_Release(&data); }
 };
 extern "C" ProcName140476db0 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
 extern "C" void BSFixedString_MoveAssign(char* target, const ProcName140476db0& source) throw(...);  // 140eb1250

@@ -1,6 +1,7 @@
 // name: ScriptEventSource::DispatchAndUnregister  // src: GUESS (confidence: low) (looks up key in self+0x20 map, dispatches to target, erases key via BSTHashMap::erase, then releases)
 // sub_1409aea20: TLS-tagged lookup via sub_1409b16c0, dispatch via sub_1409b2430/sub_1409b2150, refcount release of out-object.
 #include "types/SkyrimScript__Internal__CallbackList.h"
+#include "types/BSAnimationGraphEvent.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSAnimationGraphEvent;
@@ -13,9 +14,6 @@ struct Struct_1409aea20_self {
 };
 static_assert(sizeof(Struct_1409aea20_self) == 0x28, "Struct_1409aea20_self layout");
 }
-
-// Opaque_1409aea20_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409aea20_key;
 
 namespace {
 // Struct_1409aea20_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,7 +49,7 @@ struct TagScope {
 };
 }
 
-extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low) */, Opaque_1409aea20_key* key /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */) {
+extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low) */, BSAnimationGraphEvent* key /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */) {
     long long out = 0;  // src: GUESS (medium) out-param of sub_1409b16c0
     SkyrimScript__Internal__CallbackList* target = 0;  // src: GUESS (medium) resolved object from out
     __int64 result;  // src: GUESS (medium) return value, last status written
@@ -64,7 +62,7 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
         if (!target->pendingLatentReturns.size) {
             result = target->registeredHandles.capacity;
             if ((unsigned int)result == target->registeredHandles.free)
-                result = BSTHashMap_erase(&self->callbackMap, (BSAnimationGraphEvent*)key);
+                result = BSTHashMap_erase(&self->callbackMap, key);
         }
     }
     if (target) {

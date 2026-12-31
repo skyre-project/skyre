@@ -1,6 +1,7 @@
 // name: GASExecutionContext::ImplementsOpCode  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.752, 7 matched callees agree; declared void GASExecutionContext::ImplementsOpCode(void))
 // Reconstruct sub_140d28a60: Scaleform VM opcode handler popping count and target, constructing and populating element slots.
 #include <stdint.h>
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_ReleaseSlotRef_c0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -33,21 +34,6 @@ struct Struct_140d28a60_c {
     unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d28a60_c) == 0xF8, "Struct_140d28a60_c layout");
-}
-
-namespace {
-// Struct_140d28a60_vm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d28a60_vm {
-    unsigned char _pad_0[0x10];
-    void* stackTop;                        // 10  src: GUESS (medium)
-    unsigned long long pageStart;           // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* countVal;                        // 28  src: GUESS (low)
-    void* pages;                        // 30  src: GUESS (low)
-    int pageCount;                          // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d28a60_vm) == 0x40, "Struct_140d28a60_vm layout");
 }
 
 struct Val;
@@ -107,28 +93,28 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
 
     GASValue_ctor_0b700(topVal, ((Struct_140d28a60_a1*)(*ctxRef))->stackTop);
 
-    Struct_140d28a60_vm* ctx = (Struct_140d28a60_vm*)(*ctxRef);
-    uintptr_t sp = (uintptr_t)ctx->stackTop;
+    GASEnvironment* ctx = (GASEnvironment*)(*ctxRef);
+    uintptr_t sp = (uintptr_t)ctx->Stack;
     Val* countVal = (Val*)(sp - 0x20);
-    if (sp <= (uintptr_t)ctx->pageStart) {
-        countVal = (Val*)ctx->countVal;
+    if (sp <= (uintptr_t)ctx->Stack_pPageStart) {
+        countVal = (Val*)ctx->Stack_pPrevPageTop;
     }
     unsigned int count = GASValue_ToInt32(countVal, (char*)ctx);
 
-    Struct_140d28a60_vm* vm = (Struct_140d28a60_vm*)(*ctxRef);
-    uintptr_t curSp = (uintptr_t)vm->stackTop;
-    if (curSp - 0x40 >= (uintptr_t)vm->pageStart) {
+    GASEnvironment* vm = (GASEnvironment*)(*ctxRef);
+    uintptr_t curSp = (uintptr_t)vm->Stack;
+    if (curSp - 0x40 >= (uintptr_t)vm->Stack_pPageStart) {
         GASValue_dtor((char*)curSp);
-        *(uintptr_t*)&vm->stackTop -= 0x20;
-        GASValue_dtor((char*)vm->stackTop);
-        *(uintptr_t*)&vm->stackTop -= 0x20;
+        *(uintptr_t*)&vm->Stack -= 0x20;
+        GASValue_dtor((char*)vm->Stack);
+        *(uintptr_t*)&vm->Stack -= 0x20;
     } else {
         int n = 2;
         do {
-            GASValue_dtor((char*)vm->stackTop);
-            *(uintptr_t*)&vm->stackTop -= 0x20;
-            if ((uintptr_t)vm->stackTop < (uintptr_t)vm->pageStart) {
-                GASPagedStack_GASValue_32_PopPage((long long*)&vm->stackTop);
+            GASValue_dtor((char*)vm->Stack);
+            *(uintptr_t*)&vm->Stack -= 0x20;
+            if ((uintptr_t)vm->Stack < (uintptr_t)vm->Stack_pPageStart) {
+                GASPagedStack_GASValue_32_PopPage((long long*)&vm->Stack);
             }
             --n;
         } while (n != 0);
@@ -151,14 +137,14 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
                     typedef void(__fastcall * VCall88)(char*, char*, unsigned int, char*);
                     (*(VCall88*)(*(char**)arrObj + 0x88))(arrObj, (char*)*ctxRef + 0xF0, count, nullptr);
                     for (unsigned int i = 0; (int)i < (int)count; ++i) {
-                        Struct_140d28a60_vm* curVm = (Struct_140d28a60_vm*)(*ctxRef);
+                        GASEnvironment* curVm = (GASEnvironment*)(*ctxRef);
                         char* itemVal = nullptr;
                         unsigned int depth =
-                            (((intptr_t)curVm->stackTop - (intptr_t)curVm->pageStart) >> 5) +
-                            (curVm->pageCount << 5) - 0x20;
+                            (((intptr_t)curVm->Stack - (intptr_t)curVm->Stack_pPageStart) >> 5) +
+                            (curVm->Stack_Pages_Size << 5) - 0x20;
                         if (i <= depth) {
                             unsigned int idx = depth - i;
-                            char** pages = (char**)curVm->pages;
+                            char** pages = (char**)curVm->Stack_Pages_Data;
                             itemVal = pages[idx >> 5] + ((uintptr_t)(idx & 0x1F) << 5);
                         }
                         if (IsObjectOrFunc(itemVal)) {
@@ -176,12 +162,12 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
         ReleaseSlotRef(targetRef);
     }
 
-    Struct_140d28a60_vm* vmEnd = (Struct_140d28a60_vm*)(*ctxRef);
+    GASEnvironment* vmEnd = (GASEnvironment*)(*ctxRef);
     for (; count != 0; --count) {
-        GASValue_dtor((char*)vmEnd->stackTop);
-        *(uintptr_t*)&vmEnd->stackTop -= 0x20;
-        if ((uintptr_t)vmEnd->stackTop < (uintptr_t)vmEnd->pageStart) {
-            GASPagedStack_GASValue_32_PopPage((long long*)&vmEnd->stackTop);
+        GASValue_dtor((char*)vmEnd->Stack);
+        *(uintptr_t*)&vmEnd->Stack -= 0x20;
+        if ((uintptr_t)vmEnd->Stack < (uintptr_t)vmEnd->Stack_pPageStart) {
+            GASPagedStack_GASValue_32_PopPage((long long*)&vmEnd->Stack);
         }
     }
     GASValue_dtor(topVal);

@@ -3,7 +3,7 @@
 // sub_140dae1e0: builds/updates a blended-position record for actor a1 (vtable-driven setup, interpolation, release).
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140dad2b0.h"
 #include "types/GVClass_141a327d8.h"
 #include "global_names.h"  // global names
@@ -73,21 +73,21 @@ extern "C" void sub_140dae1e0(GASFnCall* fnCall) {
         GASValue_dtor(buffer);
     }
     if (!isDone) {
-        Struct_140d192f0* environment = (Struct_140d192f0*)fnCall->Env;
+        GASEnvironment* environment = fnCall->Env;
         Struct_140dad2b0* unk20 = (Struct_140dad2b0*)pointObject->objectInterface;
         char propertyFlags = 0;
         (((void (*)(char*, char*, long long, char*, char*))unk20->unk50))(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->stringContext,
-            (long long)environment->stringContext + 0x418,
+            (char*)&environment->StringContext_pContext,
+            (long long)environment->StringContext_pContext + 0x418,
             g_StaticInit_CachedDoublePair_byte,
             &propertyFlags);
-        Struct_140dae1e0_v15* unkF0 = (Struct_140dae1e0_v15*)environment->stringContext;
+        Struct_140dae1e0_v15* unkF0 = (Struct_140dae1e0_v15*)environment->StringContext_pContext;
         Struct_140dad2b0* pointVtable = (Struct_140dad2b0*)pointObject->objectInterface;
         propertyFlags = 0;
         (((void (*)(char*, char*, char*, char*, char*))pointVtable->unk50))(
             (char*)&pointObject->objectInterface,
-            (char*)&environment->stringContext,
+            (char*)&environment->StringContext_pContext,
             (char*)&unkF0->yName,
             g_StaticInit_CachedDoublePair_byte_2,
             &propertyFlags);

@@ -1,6 +1,7 @@
 // BGSProcedureEscort: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEscort.h
 #include "types/IAIWorldLocation.h"
+#include "types/ObjectListIterInterface.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_1404655e0.h"
 #include "types/Struct_140466c20.h"
@@ -65,9 +66,6 @@ struct Opaque_1404654d0_arg3;
 
 // Opaque_1404654d0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404654d0_arg4;
-
-// Opaque_140466c20_list: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140466c20_list;
 
 namespace {
 // Struct_140466c20_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -325,7 +323,7 @@ __forceinline void ReleaseRef8(char* p) {
 __forceinline void ReleaseHandleRef(char* p) {
     if (p) {
         char* sub = (char*)&((Struct_ReleaseRef8_a0*)p)->unk20[0];
-        if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)sub)->_refCount, -1) - 1) & 0x3FF) == 0) {
+        if (((_InterlockedExchangeAdd(&((NiRefObject*)sub)->_refCount, -1) - 1) & 0x3FF) == 0) {
             ((NiRefObject*)sub)->DeleteThis();
         }
     }
@@ -430,7 +428,7 @@ struct RefrPtr {
     __forceinline ~RefrPtr() {
         if (p) {
             char* refObj = (char*)&((Struct_NiRefPtr_p*)p)->unk20[0];
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)refObj)->DeleteThis();
             }
         }
@@ -629,7 +627,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
     pairBuf.a = actor;
     pairBuf.b = (*pkgData)[1];
 
-    Opaque_140466c20_list* list /* src: GUESS (medium) */ = (Opaque_140466c20_list*)(*(void*(__fastcall**)(char*))(*(void***)targetLocation + 0xB))(targetLocation);
+    ObjectListIterInterface* list /* src: GUESS (medium) */ = (ObjectListIterInterface*)(*(void*(__fastcall**)(char*))(*(void***)targetLocation + 0xB))(targetLocation);
     if (list) {
         char* begin /* src: GUESS (medium) */;
         char* end /* src: GUESS (medium) */;
@@ -646,7 +644,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
                 char* refr /* src: GUESS (medium) */ = g.p;
                 if (refr) {
                     TESForm* target /* src: GUESS (medium) */ = (TESForm*)((refr[0x1A] == 0x3E) ? refr : nullptr);
-                    if (target && (target->formFlags & 0x820) == 0 && ((char*)target) != (char*)actor) {
+                    if (target && (target->formFlags & 0x820) == 0 && (target) != actor) {
                         unsigned int idx = 0xFFFFFFFF;
                         unsigned int n = listData->followerCount;
                         unsigned int j = 0;
@@ -779,7 +777,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
 
     char* prevTarget = nullptr;  // src: GUESS (medium)
     Actor_GetCurrentPathingRequest(actor, &prevTarget);
-    bool targetChanged = (prevTarget != (char*)aiData->pathingRequest);  // src: GUESS (medium)
+    bool targetChanged = (prevTarget != aiData->pathingRequest);  // src: GUESS (medium)
 
     if (!aiData->isInitialized) {
         ((void (*)(void*, void*))(*(BGSProcedureEscort_vtbl**)this)->InitExecState)(this, targets);
@@ -789,7 +787,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
     if (!controller || !((bool (*)(void*))(*(IAIWorldLocation_vtbl**)controller)->IsValid)(controller) || !aiData->isInitialized || !aiData->targetCount) {
         ((void (*)(char* a))BGSProcessContext_SetNodeFailed)((char*)targets);
         if (!((bool (*)(Actor* a1))Actor_IsPathingComplete)(actor)) {
-            if (prevTarget == (char*)aiData->pathingRequest) {
+            if (prevTarget == aiData->pathingRequest) {
                 actor->StopMoving(kFloat_1_copy10, nullptr, nullptr);
             }
         }
@@ -809,7 +807,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
     NiPoint3* point = unk08->GetLocationCoord();
 
     {
-        ScopedBuf93 scopedBuf((void*)mgr, (void*)point, (void*)targetCell, (void*)targetWorldSpace);
+        ScopedBuf93 scopedBuf(mgr, point, targetCell, targetWorldSpace);
 
         char*** targetCtx = targets;
         char* inputs = (char*)&this->parameters;
@@ -984,13 +982,13 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                             *tls_slot = 0x4E;
 
                             PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
-                            PathingRequest* pathingRequest = (PathingRequest*)(mem ? (char*)mem->Construct_1404e3260() : nullptr);
+                            PathingRequest* pathingRequest = (mem ? mem->Construct_1404e3260() : nullptr);
                             if (pathingRequest) {
-                                _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
+                                _InterlockedIncrement(&pathingRequest->_refCount);
                             }
                             BSPathingRequest* builtRequest = pathingRequest;
                             if (pathingRequest) {
-                                _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
+                                _InterlockedIncrement(&pathingRequest->_refCount);
                             }
 
                             IAIWorldLocation* iaiWorldLocation = (IAIWorldLocation*)aiData->location;
@@ -1015,7 +1013,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                             }
 
                             BSPathingRequest* goalRequest = pathingRequest;
-                            _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
+                            _InterlockedIncrement(&pathingRequest->_refCount);
                             Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalRequest);
                             ReleaseRef8((char*)goalRequest);
 
@@ -1026,7 +1024,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
                             if ((char*)pathingRequest == currentReq) {
                                 char* unk28 = (char*)aiData->pathingRequest;
                                 if ((char*)pathingRequest != unk28) {
-                                    _InterlockedIncrement((volatile long*)&pathingRequest->_refCount);
+                                    _InterlockedIncrement(&pathingRequest->_refCount);
                                     aiData->pathingRequest = pathingRequest;
                                     ReleaseRef8(unk28);
                                 }
@@ -1095,7 +1093,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
             float secondLength = 0.0f;
             NiRefPtr refPtr;
             Actor_GetCurrentPathingRequest(actor, &refPtr.p);
-            bool targetChanged = (refPtr.p != (char*)state->request);
+            bool targetChanged = (refPtr.p != state->request);
 
             IAIWorldLocation* iaiWorldLocation = (IAIWorldLocation*)state->iaiWorldLocation;
             NiPoint3* point = iaiWorldLocation->GetLocationCoord();
@@ -1108,7 +1106,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
             TESForm* form = (TESForm*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)iaiWorldLocation)->GetWorldSpace)((char*)iaiWorldLocation);
 
             BoundObj104 boundObj(Pathing_pInstance, (char*)actor);
-            BoundObj48 boundPath(Pathing_pInstance, targetPoint, (void*)cell, (void*)form);
+            BoundObj48 boundPath(Pathing_pInstance, targetPoint, cell, form);
 
             bool pathFound = false;
             int copy = 0;

@@ -911,7 +911,7 @@ __forceinline void ClearBSTArray(char* arrArg) {
 }
 
 __forceinline void ReleaseRefObj(char* p) {
-    if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1) {
+    if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1) {
         ((NiRefObject*)p)->DeleteThis();
     }
 }
@@ -1071,7 +1071,7 @@ struct RefGuard_140748650 {
     __forceinline ~RefGuard_140748650() {
         if (p) {
             char* ctrl = p + 0x20;  // refcount block at +0x20 (src: GUESS (low))
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)ctrl)->DeleteThis();
             }
         }
@@ -1118,14 +1118,6 @@ struct Struct_14074e600_a1_el {
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_14074e600_a1_el) == 0xC, "Struct_14074e600_a1_el layout");
-}
-namespace {
-// Struct_14074e600_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14074e600_r {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14074e600_r) == 0x2C, "Struct_14074e600_r layout");
 }
 namespace {
 struct Struct_14074e600_next;
@@ -1571,7 +1563,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     Struct_1407508a0_v35* identityObject = (Struct_1407508a0_v35*)loadedRef;
     if (identityObject) {
         NiRefObject* identityRef = (NiRefObject*)&identityObject->refObject;
-        if (((_InterlockedExchangeAdd((volatile long*)&identityRef->_refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&identityRef->_refCount, -1) - 1) & 0x3ff) == 0) {
             identityRef->DeleteThis();
         }
         identityObject = (Struct_1407508a0_v35*)loadedRef;
@@ -1904,7 +1896,7 @@ void PlayerCharacter::ClearCurrentSlotFlag() {
 void PlayerCharacter::StartDialogueRotation() {
     SKD_FN(140749ed0);
     TESObjectREFR* target = MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance);  // src: GUESS (medium) (player-relative target lookup)
-    if (!target || (char*)target == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if (!target || target == TESObjectREFR_pPlayerRefr) {
         return;
     }
 
@@ -1915,7 +1907,7 @@ void PlayerCharacter::StartDialogueRotation() {
     }
 
     PlayerCamera* cam = ((PlayerCamera*)PlayerCamera_pInstance);  // src: GUESS (low) (camera-like global)
-    if ((void*)cam->currentState != *reinterpret_cast<void**>((char*)cam->cameraStates)) {
+    if (cam->currentState != *reinterpret_cast<void**>(cam->cameraStates)) {
         return;
     }
 
@@ -2045,18 +2037,18 @@ void PlayerCharacter::CheckForQuestTargetUpdate(void* target /* src: GUESS (high
     rec.t = target;
     ConditionCheckParams_ctor(rec.obj);
     rec.flag = rec.t != 0;
-    sub_140765720((char*)SCATTER_BODY(&this->questTargets), &rec);
+    sub_140765720(SCATTER_BODY(&this->questTargets), &rec);
 }
 
 // sub_1407544e0  name: PlayerCharacter::CheckBorderRegion  // src: LE_MAP (?CheckBorderRegion@PlayerCharacter@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 3.9)
 // sub_1407544e0: conditional dispatch on global flags, optional ref-counted object release.
 void PlayerCharacter::CheckBorderRegion() {
     SKD_FN(1407544e0);
-    if (!bBorderRegionsEnabled_General || *((char*)&g_tes->runningCellTests) || *((char*)&g_tes->runningCellTests2))
+    if (!bBorderRegionsEnabled_General || *(&g_tes->runningCellTests) || *(&g_tes->runningCellTests2))
         return;
     bool skipUpdate = false;  // src: GUESS (medium)
     if (!this->IsOnMount()) {
-        if (*((char*)&PlayerRegionState_pInstance->isCellWithinBorder) || !this->GetWorldSpace() ||
+        if (*(&PlayerRegionState_pInstance->isCellWithinBorder) || !this->GetWorldSpace() ||
             !TESWorldSpace_TestFlagsBit2((char*)this->GetWorldSpace()))
             skipUpdate = true;
     }
@@ -2111,7 +2103,7 @@ void PlayerCharacter::SetStolenItemValueCrime(unsigned long long lookupKey /* sr
         if (entry->next) {
             while (entry->key != lookupKey) {
                 entry = (Struct_1407598e0_v7*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)((Struct_1407598e0_a1*)this)->sentinel)
+                if (entry == ((Struct_1407598e0_a1*)this)->sentinel)
                     goto LABEL_8;
             }
             storedValue = entry->amounts;
@@ -2168,7 +2160,7 @@ long long PlayerCharacter::UpdateControllerSprint() {
     if (controllingActor) {
         BSHandleRefObject* refHolder = &static_cast<BSHandleRefObject&>(*controllingActor);  // src: GUESS (low)
         // Drop the temp reference; the last release goes through vtable slot 1 of the holder.
-        retval = (unsigned)(_InterlockedExchangeAdd((volatile long*)&controllingActor->_refCount, -1) - 1);
+        retval = (unsigned)(_InterlockedExchangeAdd(&controllingActor->_refCount, -1) - 1);
         if ((retval & 0x3FF) == 0)
             return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)refHolder)->DeleteThis)(refHolder);
     }
@@ -2205,7 +2197,7 @@ long long PlayerCharacter::ResetFlyingMountState() {
 // sub_140742b90  name: PlayerCharacter::GetWaterCell  // src: FO4_PDB (PlayerCharacter::GetWaterCell, grow rv6 G1)
 TESObjectCELL* PlayerCharacter::GetWaterCell(float radius /* src: GUESS (high) */) {
     SKD_FN(140742b90);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     bool clamped = false;  // src: GUESS (medium)
     float r = radius;  // src: GUESS (medium)
     if (radius > 2048.0f) {
@@ -2318,7 +2310,7 @@ void** PlayerCharacter::Destruct_140740690() {
         NiRefObject* refObject = (NiRefObject*)*(char**)&this->cellAttachedModel;
         if (refObject) {
             this->cellAttachedModel = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd(&refObject->_refCount, -1) == 1) {
                 refObject->DeleteThis();
             }
         }
@@ -2376,10 +2368,10 @@ void** PlayerCharacter::Destruct_140740690() {
     _mm_lfence();
     bool locked = false;
     if (this->referenceLock.owningThread == tid) {
-        _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);
+        _InterlockedIncrement(&this->referenceLock.lockCount);
         locked = true;
     } else {
-        if (_InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 1, 0) == 0) {
+        if (_InterlockedCompareExchange(&this->referenceLock.lockCount, 1, 0) == 0) {
             this->referenceLock.owningThread = tid;
             _mm_sfence();
             locked = true;
@@ -2392,9 +2384,9 @@ void** PlayerCharacter::Destruct_140740690() {
             if (this->referenceLock.lockCount == 1) {
                 this->referenceLock.owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 0, 1);
+                _InterlockedCompareExchange(&this->referenceLock.lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
+                _InterlockedDecrement(&this->referenceLock.lockCount);
             }
         }
     }
@@ -2724,7 +2716,7 @@ void PlayerCharacter::SetLastKnownGoodPosition() {
             guard.p = (char*)self;
             if (prevRef) {
                 char* ctrl = (char*)&prevRef->handleRefObject;  // refcount block (src: GUESS (low))
-                if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                if (((_InterlockedExchangeAdd(&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ((NiRefObject*)ctrl)->DeleteThis();
                 }
             }
@@ -2737,12 +2729,12 @@ void PlayerCharacter::SetLastKnownGoodPosition() {
     Struct_140748650_parent* parent = (Struct_140748650_parent*)resolved->parentCell;  // src: GUESS (medium)
     if (parent && (parent->cellFlags & 1) == 0 && parent->worldSpace) {
         uint8_t flag = parent->cellFlags & 1;  // src: GUESS (low)
-        self->lastKnownGoodLocation = flag == 0 ? (char*)parent->worldSpace : nullptr;
+        self->lastKnownGoodLocation = flag == 0 ? parent->worldSpace : nullptr;
     } else {
         self->lastKnownGoodLocation = parent;
     }
     char* ctrl = (char*)&resolved->handleRefObject;  // refcount block (src: GUESS (low))
-    if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
+    if (((_InterlockedExchangeAdd(&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3FF) == 0) {
         ((NiRefObject*)ctrl)->DeleteThis();
     }
     guard.p = nullptr;
@@ -2942,7 +2934,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
             Actor* ref = (Actor*)guard.p;
             if (!ref) {
                 void* mem = MMAlloc(0xA0);
-                TESObjectREFR* created = (TESObjectREFR*)(mem ? (char*)TESObjectREFR_ctor(mem, nullptr, nullptr, nullptr) : nullptr);
+                TESObjectREFR* created = (mem ? TESObjectREFR_ctor(mem, nullptr, nullptr, nullptr) : nullptr);
                 if (created) {
                     _InterlockedIncrement((volatile long*)&*(int*)&created->_refCount);
                     ref = (Actor*)created;
@@ -2951,7 +2943,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
                 unsigned hTmp;
                 self_->playerMapMarker = *CreateRefHandle(&hTmp, ref);
                 ref->SetObjectReference((TESBoundObject*)pXMarkerHeading);
-                ((TESForm*)((TESObjectREFR*)ref))->SetTemporary();
+                ((TESForm*)(ref))->SetTemporary();
             }
             ref->data.location.x = pos.x;
             ref->data.location.y = pos.y;
@@ -2976,13 +2968,13 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         int id = 0;
         loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
-        Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
+        TESObjectREFR* r = (TESObjectREFR*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
         uint32_t h;
-        if (r && (r->refCount & 0x3FF) == 0) {
+        if (r && (r->_refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             unsigned tmp;
-            CreateRefHandle(&tmp, (TESObjectREFR*)r);
+            CreateRefHandle(&tmp, r);
             h = tmp;
         }
         this->grabbedObject = h;
@@ -2992,13 +2984,13 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         int id = 0;
         loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
-        Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
+        TESObjectREFR* r = (TESObjectREFR*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->refCount & 0x3FF) == 0) {
+        if (r && (r->_refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;
-            BSPointerHandleManager_GetHandle(&tmp, (TESObjectREFR*)r);
+            BSPointerHandleManager_GetHandle(&tmp, r);
             h = tmp;
         }
         this->autoAimActor = h;
@@ -3015,12 +3007,12 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
                 int id = 0;
                 loadBuffer->ReadTag3(&id);
                 void* f = TESForm_GetFormByNumericID(id);
-                Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
+                TESObjectREFR* r = (TESObjectREFR*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
                 unsigned h;
-                if (r && (r->refCount & 0x3FF) == 0) {
+                if (r && (r->_refCount & 0x3FF) == 0) {
                     h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
                 } else {
-                    CreateRefHandle(&h, (TESObjectREFR*)r);
+                    CreateRefHandle(&h, r);
                 }
                 slot[1] = h;
                 if (prevIdx == 0xF) {
@@ -3181,13 +3173,13 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         int id = 0;
         loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
-        Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
+        TESObjectREFR* r = (TESObjectREFR*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->refCount & 0x3FF) == 0) {
+        if (r && (r->_refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;
-            BSPointerHandleManager_GetHandle(&tmp, (TESObjectREFR*)r);
+            BSPointerHandleManager_GetHandle(&tmp, r);
             h = tmp;
         }
         this->actorDoingPlayerCommand = h;
@@ -3328,13 +3320,13 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         int id = 0;
         loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
-        Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
+        TESObjectREFR* r = (TESObjectREFR*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->refCount & 0x3FF) == 0) {
+        if (r && (r->_refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;
-            BSPointerHandleManager_GetHandle(&tmp, (TESObjectREFR*)r);
+            BSPointerHandleManager_GetHandle(&tmp, r);
             h = tmp;
         }
         self_->lastRiddenMount = h;
@@ -3344,13 +3336,13 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         int id = 0;
         loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
-        Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
+        TESObjectREFR* r = (TESObjectREFR*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
         uint32_t h;
-        if (r && (r->refCount & 0x3FF) == 0) {
+        if (r && (r->_refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             unsigned tmp;
-            CreateRefHandle(&tmp, (TESObjectREFR*)r);
+            CreateRefHandle(&tmp, r);
             h = tmp;
         }
         this->commandWaitMarker = h;
@@ -3360,13 +3352,13 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
         int id = 0;
         loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
-        Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
+        TESObjectREFR* r = (TESObjectREFR*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
-        if (r && (r->refCount & 0x3FF) == 0) {
+        if (r && (r->_refCount & 0x3FF) == 0) {
             h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
         } else {
             uint32_t tmp;
-            BSPointerHandleManager_GetHandle(&tmp, (TESObjectREFR*)r);
+            BSPointerHandleManager_GetHandle(&tmp, r);
             h = tmp;
         }
         this->lightTarget = h;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cf4c80: vtable-fetched object + refcounted 0x5-tagged record, call sub_140cf3700, release ref at zero.
 #include "types/GFxValue.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
 
@@ -12,15 +13,6 @@ struct Struct_140cf4c80_r9 {
     void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf4c80_r9) == 0x500, "Struct_140cf4c80_r9 layout");
-}
-
-namespace {
-// Struct_140cf4c80_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf4c80_v6 {
-    unsigned char _pad_0[0xF0];
-    void* context;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf4c80_v6) == 0xF8, "Struct_140cf4c80_v6 layout");
 }
 
 namespace {
@@ -48,8 +40,8 @@ struct Ctx {
 
 extern "C" void sub_140cf4c80(GFxMovieRoot* self, GFxValue* pvalue, void* pstring) {
     GFxSprite* obj = self->pLevel0Movie;
-    Struct_140cf4c80_v6* environment = (Struct_140cf4c80_v6*)((void* (*)(void*))obj->vtbl->vf1C)(obj);
-    Struct_140cf4c80_r9* r9 = (Struct_140cf4c80_r9*)environment->context;
+    GASEnvironment* environment = (GASEnvironment*)((void* (*)(void*))obj->vtbl->vf1C)(obj);
+    Struct_140cf4c80_r9* r9 = (Struct_140cf4c80_r9*)environment->StringContext_pContext;
     void* rcx = r9->stringManager;
     Struct_140cf4c80_v7* stringNode = (Struct_140cf4c80_v7*)GASStringManager_CreateStringNode_09c80(rcx, pstring);
     Ctx c;

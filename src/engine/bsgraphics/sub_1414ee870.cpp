@@ -1,13 +1,11 @@
 // name: BSGraphics_BindPairAndDispatch  // src: GUESS (confidence: low) (binds pointer and int entries at slots 0/1, calls target vtable+8 with owner context, then unbinds)
 // Binds two temporary entries (pointer and int) on a target object and invokes its virtual method +0x8.
 #include "types/ImageSpaceEffect.h"
+#include "types/NiSourceTexture.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct NiSourceTexture;
-
-// Opaque_1414ee870_srcRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ee870_srcRef;
 
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __m128i DAT_141b3d490;
@@ -40,12 +38,12 @@ struct Entry {
 }  // namespace
 
 extern "C" void sub_1414ee870(char* owner /* src: GUESS (low) */, ImageSpaceEffect* target /* src: GUESS (medium) */,
-                              Opaque_1414ee870_srcRef* srcRef /* src: GUESS (low) */, int value /* src: GUESS (low) */,
+                              NiSourceTexture* srcRef /* src: GUESS (low) */, int value /* src: GUESS (low) */,
                               __int64 extra /* src: GUESS (low) */) {
     TagScope tag(0x21);
     Entry ptrEntry;  // src: GUESS (medium) bound to srcRef
     Entry intEntry;  // src: GUESS (medium) bound to value
-    BSTSmartPointer_Assign_54fe0(&ptrEntry, (NiSourceTexture*)srcRef);
+    BSTSmartPointer_Assign_54fe0(&ptrEntry, srcRef);
     ImageSpaceTexture_SetTextureRenderTarget(&intEntry, value);
     if (target) {
         target->SetEffectTexture(0, reinterpret_cast<char*>(&intEntry), 0);

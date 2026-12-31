@@ -26,7 +26,7 @@
 #include "types/Struct_1402c31f0.h"
 #include "types/TESWorldSpace.h"
 #include <windows.h>
-#include "types/Struct_1404dcf90.h"
+#include "types/BSNavmeshInfo.h"
 #include <string.h>
 #include "types/MemoryManager.h"
 #include "field_vcall_dyn_cast.h"
@@ -670,7 +670,7 @@ namespace {
 struct ScrapFn {
     void* vt;
     char* owner;
-    ScrapFn(char* o) : vt((void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), owner(o) {}
+    ScrapFn(char* o) : vt(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), owner(o) {}
     ~ScrapFn() {}
 };
 }
@@ -709,12 +709,12 @@ extern "C" void* PathingCell_ctor(void*, int*);  // 1404dff90
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
 namespace {
 __forceinline void IncR(void** o) {
-    if (o) _InterlockedIncrement((long*)&((NiRefObject*)o)->_refCount);
+    if (o) _InterlockedIncrement(&((NiRefObject*)o)->_refCount);
 }
 __forceinline void RelNiRef(void** o) {
     if (o) {
         int old = ((NiRefObject*)o)->_refCount;
-        _InterlockedExchangeAdd((long*)&((NiRefObject*)o)->_refCount, -1);
+        _InterlockedExchangeAdd(&((NiRefObject*)o)->_refCount, -1);
         if (old == 1) ((PolymorphicObject*)o)->DeletingDtor(1);
     }
 }
@@ -800,7 +800,7 @@ struct Self {
             Ref ref;
             ((unsigned char (*)(Pathing*, const TESObjectREFR*, void*))Pathing_GetPathingCell)((Pathing*)this, (TESObjectREFR*)key, &ref);
             void* res;
-            TmpBuf tmp((char*)&((Actor*)key)->data.location.x, &ref, res);
+            TmpBuf tmp(&((Actor*)key)->data.location.x, &ref, res);
             ((void* (*)(void*, const void*))BSPathingLocation_assign)(&out, res);
         }
         return out;
@@ -1376,7 +1376,7 @@ bool Pathing::GetNavMeshZForLocation(void* key /* src: GUESS (medium) */, TESObj
 
 // sub_1404daaa0  name: Pathing::FindConnectedNavmeshes  // src: LE_MAP (?FindConnectedNavmeshes@Pathing@@QBEXPBVBSNavmeshInfo@@AAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404daaa0: forwards (a2, &local_copy_of_a3) to sub_1404dcf90 and returns its result.
-bool Pathing::FindConnectedNavmeshes(Struct_1404dcf90* ctx /* src: GUESS (low) */, long long value /* src: GUESS (low) */) {
+bool Pathing::FindConnectedNavmeshes(BSNavmeshInfo* ctx /* src: GUESS (low) */, long long value /* src: GUESS (low) */) {
     SKD_FN(1404daaa0);
     s64 valueCopy = value;  // src: GUESS (medium) local copy whose address is passed on
     return sub_1404dcf90(ctx, &valueCopy);
@@ -1488,7 +1488,7 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
                 void* vt;
                 long long* arr;
             } functor = {vtbl_1417e16e8, recentArray};
-            oldestTime = BSTArrayBase_AddUninitialized((void*)&this->recentCells.size, &functor, this->recentCells.capacity, 0x10);
+            oldestTime = BSTArrayBase_AddUninitialized(&this->recentCells.size, &functor, this->recentCells.capacity, 0x10);
             replacedRef = (void**)newRecentRef;
             if (oldestTime != 0xffffffff) {
                 IncR((void**)newRecentRef);
@@ -1534,9 +1534,9 @@ done:
     if (lockOwner != 0 && *lockOwner == GetCurrentThreadId()) {
         if (lockOwner[1] == 1) {
             *lockOwner = 0;
-            _InterlockedCompareExchange((long*)&lockOwner[1], 0, 1);
+            _InterlockedCompareExchange(&lockOwner[1], 0, 1);
         } else {
-            _InterlockedExchangeAdd((long*)&lockOwner[1], -1);
+            _InterlockedExchangeAdd(&lockOwner[1], -1);
         }
     }
     tls_memContext = saved;
@@ -1600,10 +1600,10 @@ BSPathing* Pathing::Construct() {
     void** slot;  // src: GUESS (medium) (walks the table, 0x18-byte stride)
     char* subobj;  // src: GUESS (medium) (self + 0x18 base)
 
-    qword_1431DF208 = ((char*)((Struct_1404d6b80_self*)self)->__vftable_BSTSingletonSDM_) ? (void*)self : 0;
+    qword_1431DF208 = (((Struct_1404d6b80_self*)self)->__vftable_BSTSingletonSDM_) ? self : 0;
     BSPathing_ctor(self);
     subobj = (char*)((Struct_1404d6b80_self*)self)->__vftable_BSPathingCellManager_;
-    qword_1431ECCB8 = (&((Struct_1404d6b80_self*)self)->__vftable_BSTEventSink_) ? (void*)subobj : 0;
+    qword_1431ECCB8 = (&((Struct_1404d6b80_self*)self)->__vftable_BSTEventSink_) ? subobj : 0;
     *(void**)subobj = BSPathingCellManager_vftable;
     MovementManager_ctor_fd4f0(&self->vectorAdd);
     *(void**)self = Pathing_vftable;
@@ -1669,7 +1669,7 @@ char* Pathing::Construct_1404d6d20() {
     this->__vftable_BSTEventSink_ = Pathing_vftable_BSTSingletonExplicit;
     BSPathingRequest_KillSDM();
     BSTArray_dtor_de820(&this->recentCells);
-    Pathing_ClearEntries((char*)SCATTER_BODY(&this->loadedCells));
+    Pathing_ClearEntries(SCATTER_BODY(&this->loadedCells));
     this->__vftable_BSTEventSink_ = BSTEventSink_CellAttachDetachEvent_vftable;
     MovementManager_dtor(&this->vectorAdd);
     this->__vftable_BSPathingCellManager_ = BSPathingCellManager_vftable;

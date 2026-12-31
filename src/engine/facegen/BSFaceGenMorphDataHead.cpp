@@ -9,7 +9,7 @@
 #include <windows.h>
 #include "types/Struct_140ef51b0.h"
 #include "types/BSDynamicTriShape.h"
-#include "types/Struct_140437020.h"
+#include "types/FaceGenMorphEntry.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -281,7 +281,7 @@ struct SmallArrayStorage_140438fc0 {
     int capacity;        // 00  negative: the data is stored inline
     unsigned int unk04;  // 04
     void* dataOrLocal;   // 08
-    void* Data() { return capacity < 0 ? (void*)&dataOrLocal : dataOrLocal; }
+    void* Data() { return capacity < 0 ? &dataOrLocal : dataOrLocal; }
 };
 struct SmallArrayCount_140438fc0 {
     unsigned int count;  // 00
@@ -338,7 +338,7 @@ bool BSFaceGenMorphDataHead::ApplyDynamicMorph(Struct_140ef51b0* key /* src: GUE
     SKD_FN(1404384a0);
     bool found = false;  // src: GUESS (high)
     Tmp tmpKey;  // src: GUESS (medium) -- temp key object passed to the lookup
-    Struct_140437020* entry = (Struct_140437020*)BSFaceGenMorphDataHead_GetDynamicMorph(this, &tmpKey, key);  // src: GUESS (medium)
+    FaceGenMorphEntry* entry = (FaceGenMorphEntry*)BSFaceGenMorphDataHead_GetDynamicMorph(this, &tmpKey, key);  // src: GUESS (medium)
     if (entry != 0) {
         // useAlt selects which applier runs on the found entry
         if (useAlt == 0)

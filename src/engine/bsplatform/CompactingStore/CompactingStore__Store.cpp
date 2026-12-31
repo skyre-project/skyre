@@ -1,6 +1,7 @@
 // CompactingStore__Store: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CompactingStore__Store.h
 #include "types/CompactingStore__Store.h"
+#include "types/CompactingStore__Accessor.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -73,15 +74,6 @@ struct Struct_140ce5280_self {
     unsigned char lock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CompactingStore__Store)
 };
 static_assert(sizeof(Struct_140ce5280_self) == 0x10, "Struct_140ce5280_self layout");
-}
-namespace {
-// Struct_140ce5280_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce5280_block {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int accessCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ce5280_block) == 0xC, "Struct_140ce5280_block layout");
 }
 namespace {
 // Struct_140ce5280_curBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -497,7 +489,7 @@ void CompactingStore__Store::FlushBatchDeallocates() {
                 if ((unsigned long long)linkPtr <= (unsigned long long)pool->headCursor) {
                     char* nextBlock = *linkPtr;  // src: GUESS (medium) next block in chain
                     char* newCursor = nextBlock;  // src: GUESS (low) cursor value after release
-                    if ((char*)block == (char*)pool->tailBlock) {
+                    if (block == pool->tailBlock) {
                         pool->tailCursor = 0;
                         *(char***)&pool->tailLink = (char**)chainHead;
                         pool->tailBlock = nullptr;
@@ -515,7 +507,7 @@ void CompactingStore__Store::FlushBatchDeallocates() {
         while (block != 0) {
             char* nextBlock = block->nextBlock;  // src: GUESS (medium) next block in chain
             char* newCursor = nextBlock;  // src: GUESS (low) cursor value after release
-            if ((char*)block == (char*)pool->tailBlock) {
+            if (block == pool->tailBlock) {
                 pool->tailCursor = 0;
                 *(char***)&pool->tailLink = (char**)chainHead;
                 pool->tailBlock = nullptr;
@@ -599,7 +591,7 @@ __int64* CompactingStore__Store::Deallocate(const char* context /* src: GUESS (l
     CompactingStore__Store* self /* src: GUESS (medium) */ = this;
     __int64* result = (__int64*)TlsGetValue(self->batchDeallocateTlsSlot);  // src: GUESS (medium) TLS state lookup result
     Struct_140ce5280_tls* tls = (Struct_140ce5280_tls*)result;  // src: GUESS (medium) thread-local state
-    volatile Struct_140ce5280_block* block = (Struct_140ce5280_block*)*blockSlot;  // src: GUESS (medium) block being appended
+    volatile CompactingStore__Accessor* block = (CompactingStore__Accessor*)*blockSlot;  // src: GUESS (medium) block being appended
     if (result) {
         if (block) {
             char* blockData = CompactingStore_Accessor_BeginStoreBlockAccess((void*)block);  // src: GUESS (medium) payload pointer
@@ -628,7 +620,7 @@ __int64* CompactingStore__Store::Deallocate(const char* context /* src: GUESS (l
             result = (__int64*)*blockSlot;
             entry->blocks = (__int64)*blockSlot;
             *blockSlot = nullptr;
-            _InterlockedDecrement((volatile long*)&block->accessCount);
+            _InterlockedDecrement((volatile long*)&block->address);
         }
     } else {
         _InterlockedIncrement(&CompactingStore_uiWantFree);
@@ -667,7 +659,7 @@ void CompactingStore__Store::RequestCompactForSize(size_t size /* src: GUESS (lo
     Struct_140ce4c40* self = (Struct_140ce4c40*)this;
     u64 want = size + 0x10;  // src: GUESS (medium) required size incl. 0x10 header
     if (self->freeSize >= want) {
-        if (_InterlockedCompareExchange((volatile long*)&self->lock, 1, 0) == 0) {
+        if (_InterlockedCompareExchange(&self->lock, 1, 0) == 0) {
             _mm_mfence();
             self->currentThread = GetCurrentThreadId();
             CompactingStore_Store_RequestCompact(self, want);
@@ -684,7 +676,7 @@ u64 CompactingStore__Store::RequestStepMerge() {
     SKD_FN(140ce58b0);
     Struct_140ce4c40* self /* src: GUESS (high) */ = (Struct_140ce4c40*)this;
     // CAS on the lock byte at +8: 0 -> 1 means acquired; returns the previous value
-    unsigned int prevLockValue = _InterlockedCompareExchange((volatile long*)&self->lock, 1, 0);  // src: GUESS (high)
+    unsigned int prevLockValue = _InterlockedCompareExchange(&self->lock, 1, 0);  // src: GUESS (high)
     if (prevLockValue == 0) {
         _mm_mfence();
         DWORD ownerThreadId = GetCurrentThreadId();  // src: GUESS (high)
@@ -970,7 +962,7 @@ void CompactingStore__Store::ProcessBatchDeallocate(Struct_140ce61d0* arBatch /*
     Struct_140ce61d0_chunkBase* chunkBase = (Struct_140ce61d0_chunkBase*)*(long long*)&arBatch->tailBlock;  // src: GUESS (medium)
     unsigned long long* cursor;  // src: GUESS (medium)
     Struct_140ce61d0_chunk* chunk;  // src: GUESS (medium)
-    if ((unsigned long long*)arBatch->headCursor == tail) {
+    if (arBatch->headCursor == tail) {
         cursor = tail;
         if (chunkBase != 0 && (unsigned long long*)&chunkBase->nextChunk <= tail) {
             unsigned long long* nextChunk = (unsigned long long*)chunkBase->nextChunk;  // src: GUESS (medium)
@@ -1144,7 +1136,7 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
                 } else if (sum) {
                     goto L10;
                 }
-                if (savedLockBits != (u32)_InterlockedCompareExchange((volatile long*)&unk08->lockBits, savedLockBits | 0x80000000u, savedLockBits))
+                if (savedLockBits != (u32)_InterlockedCompareExchange(&unk08->lockBits, savedLockBits | 0x80000000u, savedLockBits))
                     goto L10;
                 curFreeBlk = 0;
                 destination = cursor + 0x10;
@@ -1207,7 +1199,7 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
                 ++self->numFreeBlocks;
                 _mm_mfence();
                 unk08->lockBits = lockBits;
-                if ((char*)nextBlk == (char*)self->lastBlock) self->lastBlock = freeBlk;
+                if (nextBlk == self->lastBlock) self->lastBlock = freeBlk;
                 if (sum > freeSize) {
                     freeBlk = curFreeBlk;
                     nextBlk = (Struct_140ce6670_nextBlk*)cursor;
@@ -1426,7 +1418,7 @@ unsigned long long* CompactingStore__Store::MergeBlockList(void* head__p, unsign
             *bin = (unsigned long long)chunk;
             self->numFreeBlocks = self->numFreeBlocks + 1;
         }
-        if ((unsigned long long*)merged == (unsigned long long*)self->lastBlock) self->lastBlock = chunk;
+        if (merged == self->lastBlock) self->lastBlock = chunk;
         cursor = resume;
         if (chunkSize < mergedSize) {
             listHead = (unsigned long long*)head->listHead;
@@ -1481,9 +1473,9 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
         Struct_140ce6fd0_v9* unk08 = (Struct_140ce6fd0_v9*)block->prevFree;
         if ((uint64_t)unk08 < unk10 || (uint64_t)unk08 > unk20)
             return false;
-        if ((uint64_t*)nextFree->prev != (uint64_t*)block)
+        if (nextFree->prev != block)
             return false;
-        if ((uint64_t*)unk08->next != (uint64_t*)block)
+        if (unk08->next != block)
             return false;
         if ((*(uint8_t*)unk08 & 1) != 0)
             return false;
@@ -1502,7 +1494,7 @@ bool CompactingStore__Store::QNextBlockIsValid(unsigned int* apBlock /* name src
     Struct_140ce70a0* store /* src: GUESS (medium) */ = (Struct_140ce70a0*)this;
     u64 off = *apBlock & 0xFFFFFFFCu;  // src: GUESS (high) low bits of the header word are flags
     unsigned int* next = (unsigned int*)((char*)apBlock + off);  // src: GUESS (medium) next entry in the chain
-    if (next == (unsigned int*)store->storeEnd)  // end-of-store sentinel at +0x20
+    if (next == store->storeEnd)  // end-of-store sentinel at +0x20
         return true;
     bool result = CompactingStore_Store_QBlockIsValid(store, next);  // src: GUESS (medium) result of the callee check
     if (result)

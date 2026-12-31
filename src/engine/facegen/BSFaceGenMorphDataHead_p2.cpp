@@ -1,7 +1,7 @@
 // BSFaceGenMorphDataHead: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenMorphDataHead.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenMorphDataHead.cpp.
-#include "types/Struct_140437020.h"
+#include "types/FaceGenMorphEntry.h"
 #include "types/BSFaceGenMorphDataHead.h"
 #include "types/BSDynamicTriShape.h"
 #include "skd_ints.h"
@@ -46,15 +46,15 @@ void BSFaceGenMorphDataHead::ApplyMorph(int kind /* src: GUESS (high) */, unsign
     SKD_FN(140438370);
     G g;
     s64 i = (long long)(int)idx;  // src: GUESS (medium)
-    Struct_140437020* r = nullptr;  // src: GUESS (medium)
+    FaceGenMorphEntry* r = nullptr;  // src: GUESS (medium)
     if (kind == 0) {
-        if (idx < 0x10) r = (Struct_140437020*)Classify((BSFaceGenMorphDataHead*)this, g, ((Struct_140438370_this*)((char*)this + i))->unk3A);
+        if (idx < 0x10) r = (FaceGenMorphEntry*)Classify((BSFaceGenMorphDataHead*)this, g, ((Struct_140438370_this*)((char*)this + i))->unk3A);
     } else if (kind == 1) {
-        if (idx < 0x11) r = (Struct_140437020*)Classify((BSFaceGenMorphDataHead*)this, g, ((Struct_140438370_this*)((char*)this + i))->unk18);
+        if (idx < 0x11) r = (FaceGenMorphEntry*)Classify((BSFaceGenMorphDataHead*)this, g, ((Struct_140438370_this*)((char*)this + i))->unk18);
     } else if (kind == 2) {
-        if (idx < 0x11) r = (Struct_140437020*)Classify((BSFaceGenMorphDataHead*)this, g, ((Struct_140438370_this*)((char*)this + i))->unk29);
+        if (idx < 0x11) r = (FaceGenMorphEntry*)Classify((BSFaceGenMorphDataHead*)this, g, ((Struct_140438370_this*)((char*)this + i))->unk29);
     } else if (kind == 3) {
-        if (idx == 0) r = (Struct_140437020*)Classify((BSFaceGenMorphDataHead*)this, g, this->unk4A);
+        if (idx == 0) r = (FaceGenMorphEntry*)Classify((BSFaceGenMorphDataHead*)this, g, this->unk4A);
     } else {
         return;
     }

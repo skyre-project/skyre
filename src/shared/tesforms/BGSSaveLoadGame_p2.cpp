@@ -263,8 +263,6 @@ static_assert(sizeof(Struct_140616c40_tls) == 0x678, "Struct_140616c40_tls layou
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);  // 1401c3680
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* a);  // 1402e4ac0
 extern "C" unsigned int DAT_14369a278;
-// Opaque_140616de0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140616de0_obj;
 // FORMS map insert: look up formId in hashed bucket chain (warn if already present), then insert via sub_140293160.
 namespace {
 // Struct_140618000_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -616,7 +614,7 @@ void BGSSaveLoadGame::RemoveChanges(TESObjectREFR* form /* src: GUESS (medium) *
         }
         prev = e;
         e = e->next;
-    } while (e != (Entry*)m->changes.sentinel);
+    } while (e != m->changes.sentinel);
 }
 
 // sub_140617070  name: BGSSaveLoadGame::RevertAllChanges  // src: FO4_PDB (order: between 140617030 and 1406170c0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 81, here 69)
@@ -713,10 +711,10 @@ BGSSaveLoadGame* BGSSaveLoadGame::Construct_140615280() {
     SKD_FN(140615280);
     BGSSaveLoadGame* self = this;
     BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->savedFiles.files.size));
-    BSTArrayHeapAllocator_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->savedFiles.smallFiles.data));
-    BSTArrayBase_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->savedFiles.smallFiles.size));
-    BGSSaveLoadFormIDMap_ctor(((unsigned char*)&((BGSSaveLoadGame*)self)->worldspaceFormIDMap));
+    BSTArrayBase_ctor((&((BGSSaveLoadGame*)self)->savedFiles.files.size));
+    BSTArrayHeapAllocator_ctor((&((BGSSaveLoadGame*)self)->savedFiles.smallFiles.data));
+    BSTArrayBase_ctor((&((BGSSaveLoadGame*)self)->savedFiles.smallFiles.size));
+    BGSSaveLoadFormIDMap_ctor((&((BGSSaveLoadGame*)self)->worldspaceFormIDMap));
     *(unsigned long long*)&((BGSSaveLoadGame*)self)->queuedInitPackageLocations.capacity = 0;
     self->queuedInitPackageLocations.good = 0;
     self->queuedInitPackageLocations.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_10;
@@ -776,7 +774,7 @@ void BGSSaveLoadGame::Destruct_140615400() {
 // Virtual-dispatch predicate on a2: flag-gated, then vfunc 0x160/0x478/0x5a0/0x470 checks and byte+0x18 bit0.
 bool BGSSaveLoadGame::ShouldUnloadForm(clib::BSTArray<void>* obj /* src: GUESS (low) */) {
     SKD_FN(140616740);
-    void* unused /* src: GUESS (high) */ = (void*)this;
+    void* unused /* src: GUESS (high) */ = this;
     bool result = false;  // src: GUESS (high) (default return when the flag gate fails)
     (void)unused;
     if ((obj->size & 0x4000) == 0) {
@@ -821,7 +819,7 @@ char BGSSaveLoadGame::ClearChanges(int key) {
     SKD_FN(140617030);
     BGSSaveLoadGame* self = this;
     char first_result = BGSSaveLoadChangesMap_RemoveChanges(self->changesMap, key);  // src: GUESS (medium)
-    Opaque_140616de0_obj* second = (Opaque_140616de0_obj*)self->oldChangesMap;  // src: GUESS (medium) optional second target
+    BGSSaveLoadChangesMap* second = self->oldChangesMap;  // src: GUESS (medium) optional second target
     if (second)
         return BGSSaveLoadChangesMap_RemoveChanges(second, key);
     return first_result;  // src: GUESS (low)
@@ -845,7 +843,7 @@ bool BGSSaveLoadGame::AddChangedFormID(unsigned int oldFormId /* src: GUESS (med
             while (entry->oldFormID != oldIdSigned) {
                 entry = (Struct_140618000_entry*)entry->next;
                 // Reached chain end without a match: insert as a new entry.
-                if ((char*)entry == (char*)self->sentinel)
+                if (entry == self->sentinel)
                     return ((bool (*)(long long param_1, int* param_2, unsigned* param_3, unsigned* param_4))BSTScatterTable_int_int_InsertOrAssign)(formMap + 0x160, &oldFormIdCopy, &newFormIdCopy, &bucketHash);
             }
             // Old ID already maps to a value: warn before inserting.
@@ -930,7 +928,7 @@ void BGSSaveLoadGame::CancelInitPackageLocations(TESForm* form /* src: GUESS (hi
             while (node->formId != formId) {
                 prev = (Struct_14061a4a0_prev*)node;
                 node = (Struct_14061a4a0_node*)node->next;
-                if ((char*)node == (char*)this->queuedInitPackageLocations.sentinel)
+                if (node == this->queuedInitPackageLocations.sentinel)
                     return;
             }
             Struct_14061a4a0_after* after = (Struct_14061a4a0_after*)node->next;  // src: GUESS (medium)
@@ -984,7 +982,7 @@ bool BGSSaveLoadGame::ShutdownCellItemVisitor(TESForm* item, void* passthru__p) 
     SKD_FN(140616de0);
     BGSSaveLoadGame* self = this;
     Opaque_140616de0_passthru* passthru /* src: GUESS (low) */ = (Opaque_140616de0_passthru*)passthru__p;
-    Opaque_140616de0_obj* obj = (Opaque_140616de0_obj*)self->oldChangesMap;  // src: GUESS (medium) owner object at +0x338, may be null
+    BGSSaveLoadChangesMap* obj = self->oldChangesMap;  // src: GUESS (medium) owner object at +0x338, may be null
     if (obj)
         return BGSSaveLoadChangesMap_CheckChangeFlags(obj, item->formID, passthru);
     return false;
@@ -1006,7 +1004,7 @@ void* BGSSaveLoadGame::GetChangeFlags(void* out__p, void* src__p) {
 // sub_140616e30: returns true when TLS+0x670 bit 0, a1+0x340 bit 0, and a2+0x10 bit 14 are all clear.
 bool BGSSaveLoadGame::ShouldRemoveChanges(const uint32_t* form /* src: GUESS (medium) */) {
     SKD_FN(140616e30);
-    const BGSSaveLoadGame* saveLoadManagerState = (const BGSSaveLoadGame*)this;
+    const BGSSaveLoadGame* saveLoadManagerState = this;
     if (not_bit0(tls_threadSpecificFlags) && not_bit0(*(const uint8_t*)&saveLoadManagerState->globalFlags) && !bit14(form[4])) {
         return true;
     }
@@ -1129,7 +1127,7 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
                 curHead = curPage;
             } else {
                 curHead = *pageNextSlot;
-                if (curPage == (char*)self->tailPage) {
+                if (curPage == self->tailPage) {
                     // Last page: reset the cursor state.
                     self->writeCursor = 0;
                     *(uint64_t*)&self->worldspaceFormIDMap = 0;
@@ -1150,7 +1148,7 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
         char* next;  // src: GUESS (medium) next page in the chain
         do {
             next = ((Struct_14061aef0_curHead*)curHead)->next;
-            if (curHead == (char*)self->tailPage) {
+            if (curHead == self->tailPage) {
                 // Last page: reset the cursor state.
                 self->writeCursor = 0;
                 *(uint64_t*)&self->worldspaceFormIDMap = 0;

@@ -7,12 +7,11 @@
 #include "skd.h"
 
 struct BSScript__UnlinkedTypes__Property;  // classhdr: method type
-struct Struct_1414db3c0;  // classhdr: method type
 struct BSScript__UnlinkedTypes__Property {
     SKD_METHOD BSScript__UnlinkedTypes__Property* Property();        // sub_1414a8050
     SKD_METHOD void Destruct_1414a8510();               // sub_1414a8510
     SKD_METHOD void Clear();                            // sub_1414db3c0
-    SKD_METHOD unsigned Swap(Struct_1414db3c0* rhs /* src: GUESS (medium) */); // sub_1414db4f0
+    SKD_METHOD unsigned Swap(BSScript__UnlinkedTypes__Property* rhs /* src: GUESS (medium) */); // sub_1414db4f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t permissions;                    // 00  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::Property::ePermissions)

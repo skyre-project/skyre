@@ -2,7 +2,7 @@
 // Layout: types/BGSBtoDB.h
 #include "types/BGSBtoDB.h"
 #include "types/BGSTerrainManager.h"
-#include "types/Struct_140504da0.h"
+#include "types/BGSTerrainNode.h"
 #include "types/TESForm.h"
 #include "types/Struct_140510210.h"
 #include "types/Struct_140ec9c20.h"
@@ -80,7 +80,7 @@ struct Obj32 {
 // sub_140504da0  name: BGSBtoDB::Request  // src: LE_MAP (?Request@BGSBtoDB@@YA?AW4ErrorCode@BSResource@@AAV?$BSTSmartPointer@V?$Entry@PAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@2@@@PAVBGSTerrainNode@@HFF@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Lookup/dispatch helper: builds two name buffers via vtable +0x190, resolves a handle, releases temporaries, clears *a1 on terminal failure.
 // static
-unsigned BGSBtoDB::Request(Struct_140504da0* refOut /* src: GUESS (medium) */, Struct_140510210* owner /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, short cellX /* src: GUESS (low) */, short cellY /* src: GUESS (low) */) {
+unsigned BGSBtoDB::Request(BGSTerrainNode* refOut /* src: GUESS (medium) */, Struct_140510210* owner /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, short cellX /* src: GUESS (low) */, short cellY /* src: GUESS (low) */) {
     SKD_FN(140504da0);
     char resolveBuf[24];  // src: GUESS (low) scratch for sub_140ed3e80
     char nameBuf[272];  // src: GUESS (medium) name buffer
@@ -118,9 +118,9 @@ unsigned BGSBtoDB::Request(Struct_140504da0* refOut /* src: GUESS (medium) */, S
         }
     }
 
-    if (status && status != 6 && refOut->resourceEntry) {
-        long long oldRef = (long long)refOut->resourceEntry;  // src: GUESS (medium) previous reference being released
-        refOut->resourceEntry = 0;
+    if (status && status != 6 && refOut->manager) {
+        long long oldRef = (long long)refOut->manager;  // src: GUESS (medium) previous reference being released
+        refOut->manager = 0;
         BSResource_ReleaseEntry_09980((void*)oldRef);  // retail 0x140504f55: rcx = old *a1 (ref released)
     }
     return status;  // src: GUESS (low)
@@ -129,7 +129,7 @@ unsigned BGSBtoDB::Request(Struct_140504da0* refOut /* src: GUESS (medium) */, S
 // sub_140504f90  name: BGSBtoDB::Demand  // src: LE_MAP (?Demand@BGSBtoDB@@YA?AW4ErrorCode@BSResource@@AAV?$BSTSmartPointer@V?$Entry@PAVBGSDistantObjectBlock@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BGSBtoDB@@V?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@@2@@@PAVBGSTerrainNode@@HFF@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140504f90: resource request dispatch and completion wait / fallback handler
 // static
-unsigned BGSBtoDB::Demand(Struct_140504da0* handle /* src: GUESS (medium) */, BGSTerrainNode* ref /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, short kind /* src: GUESS (low) */, short priority /* src: GUESS (low) */) {
+unsigned BGSBtoDB::Demand(BGSTerrainNode* handle /* src: GUESS (medium) */, BGSTerrainNode* ref /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, short kind /* src: GUESS (low) */, short priority /* src: GUESS (low) */) {
     SKD_FN(140504f90);
     if (ReturnFalse_cdbb0()) {
         unsigned res = BGSBtoDB_Request(handle, ref, flags, kind, priority);  // src: GUESS (medium) first-pass result
@@ -138,8 +138,8 @@ unsigned BGSBtoDB::Demand(Struct_140504da0* handle /* src: GUESS (medium) */, BG
 
         char* mgr = (*(char**)&BSResource_EntryDB_BGSBtoDB_DB_pInstance);  // src: GUESS (medium) resource manager global
         unsigned status = 1;  // src: GUESS (medium) default completion status
-        if (handle->resourceEntry) {
-            volatile int state = *(int*)((long long)handle->resourceEntry + 0xC) & 0x70000000;  // src: GUESS (medium) masked node state bits
+        if (handle->manager) {
+            volatile int state = *(int*)((long long)handle->manager + 0xC) & 0x70000000;  // src: GUESS (medium) masked node state bits
             unsigned int spin = 0;  // src: GUESS (low) spin counter
             int retries = 8;  // src: GUESS (low) retry budget
             char** tls = (char**)__readgsqword(0x58) + _tls_index;  // src: GUESS (low) TLS slot for per-thread data
@@ -154,8 +154,8 @@ unsigned BGSBtoDB::Demand(Struct_140504da0* handle /* src: GUESS (medium) */, BG
                     return status;
 
                 if (!retries) {
-                    BSResource_IOManager_FinishTaskTransition(mgr + 0xD0, handle->resourceEntry);
-                    state = *(int*)((long long)handle->resourceEntry + 0xC) & 0x70000000;
+                    BSResource_IOManager_FinishTaskTransition(mgr + 0xD0, handle->manager);
+                    state = *(int*)((long long)handle->manager + 0xC) & 0x70000000;
                     continue;
                 }
 
@@ -165,18 +165,18 @@ unsigned BGSBtoDB::Demand(Struct_140504da0* handle /* src: GUESS (medium) */, BG
                         if (spin < 0x2710) {
                             ++spin;
                             Sleep(0);
-                            state = *(int*)((long long)handle->resourceEntry + 0xC) & 0x70000000;
+                            state = *(int*)((long long)handle->manager + 0xC) & 0x70000000;
                             continue;
                         }
                         Sleep(status);
-                        state = *(int*)((long long)handle->resourceEntry + 0xC) & 0x70000000;
+                        state = *(int*)((long long)handle->manager + 0xC) & 0x70000000;
                         continue;
                     }
                 } else {
                     BSQueuedResourceCollection_ProcessDeferredJobs(mgr, 0, 0, 0);
                     --retries;
                 }
-                state = *(int*)((long long)handle->resourceEntry + 0xC) & 0x70000000;
+                state = *(int*)((long long)handle->manager + 0xC) & 0x70000000;
             }
         }
         return status;
@@ -201,9 +201,9 @@ unsigned BGSBtoDB::Demand(Struct_140504da0* handle /* src: GUESS (medium) */, BG
         }
 
         if (status != 0 && status != 6) {
-            Struct_14051b2f0* p = (Struct_14051b2f0*)(handle->resourceEntry);  // src: GUESS (medium) previously held handle
+            Struct_14051b2f0* p = (Struct_14051b2f0*)(handle->manager);  // src: GUESS (medium) previously held handle
             if (p) {
-                handle->resourceEntry = 0;
+                handle->manager = 0;
                 BSResource_ReleaseEntry_09980(p);
             }
         }

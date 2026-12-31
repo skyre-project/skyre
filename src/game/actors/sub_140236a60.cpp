@@ -10,15 +10,6 @@ struct InventoryChanges;
 struct TESBoundObject;
 
 namespace {
-// Struct_140236a60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140236a60_self {
-    unsigned char _pad_0[0x8];
-    char* ownerRef;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140236a60_self) == 0x10, "Struct_140236a60_self layout");
-}
-
-namespace {
 // Struct_140236a60_entry_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140236a60_entry::unk08; class not known)
 struct Struct_140236a60_entry_unk08 {
     unsigned char _pad_0[0x1A];
@@ -79,7 +70,7 @@ struct TagScope {
 }
 
 // Per-thread tag is set to 0x62 for the duration of the lookup and restored on exit.
-extern "C" void* sub_140236a60(Struct_140236a60_self* self /* src: GUESS (medium) */) {
+extern "C" void* sub_140236a60(InventoryChanges* self /* src: GUESS (medium) */) {
     TESBoundObject* found = 0;  // src: GUESS (medium) [retyped found -> TESBoundObject: GUESS (confidence: medium), read off the code]
     TESObjectREFR* ownerRef;  // src: GUESS (low)
     TESContainer* container;  // src: GUESS (low)
@@ -100,7 +91,7 @@ extern "C" void* sub_140236a60(Struct_140236a60_self* self /* src: GUESS (medium
     unsigned* tagSlot = (unsigned*)(((char**)tls)[(unsigned long long)tlsIndex] + 0x768);  // src: GUESS (medium)
     TagScope scope(tagSlot, 0x62);  // src: GUESS (medium)
 
-    ownerRef = (TESObjectREFR*)self->ownerRef;
+    ownerRef = self->owner;
     container = ownerRef ? ownerRef->GetContainer() : 0;
     count = container->numContainerObjects;
     entries = (char**)container->containerObjects;
@@ -145,7 +136,7 @@ L24:
                 if (listItem) {
                     found = (TESBoundObject*)listItem->boundObject;
                     if (found->formType == 0x1f && found && listItem->countDelta) {
-                        ownerRef = (TESObjectREFR*)self->ownerRef;
+                        ownerRef = self->owner;
                         ownerContainer = ownerRef ? (InventoryChanges*)ownerRef->GetContainer() : 0;
                         if (!TESContainer_HasItem(ownerContainer, found))  // src: GUESS (low)
                             break;

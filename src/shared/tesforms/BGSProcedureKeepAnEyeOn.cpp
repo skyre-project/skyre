@@ -1,6 +1,7 @@
 // BGSProcedureKeepAnEyeOn: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureKeepAnEyeOn.h
 #include "types/Struct_14045c6b0.h"
+#include "types/ObjectListIterInterface.h"
 #include "types/BGSProcedureKeepAnEyeOnExecState.h"
 #include "types/Struct_140475d80.h"
 #include "types/Struct_14045c070.h"
@@ -83,8 +84,6 @@ static_assert(sizeof(Struct_140475f10_refBase) == 0x14, "Struct_140475f10_refBas
 }
 // Opaque_140475f10_iter_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140475f10_iter_tmp;
-// Opaque_140475f10_provider: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140475f10_provider;
 extern "C" char** ObjectListIterInterface_Begin(char* self, char** out);  // 140451650
 extern "C" bool ObjectListIterInterface_End(char* self, char** out);  // 140451680
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -96,7 +95,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -138,7 +137,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
         Actor* candidate = (Actor*)(cachedRef->processingActor);  // src: GUESS (medium)
         // reject if the candidate is the target itself or the target is disabled/invalid
         if (((char*)candidate) != ((char*)apTarget) && !apTarget->IsDead(false) && (apTarget->actorState1.lifeState & 0x1E00000) != 0x200000 && !Actor_IsKnockedDown((char*)apTarget) && (int)apTarget->boolBits >= 0 && (apTarget->actorState1.lifeState & 0x1E00000) != 0x600000) {
-            if (holder->location->IsRefAt((void*)apTarget)) {
+            if (holder->location->IsRefAt(apTarget)) {
                 IAIWorldLocation* secondary = holder->unk10;  // src: GUESS (low)
                 if (!secondary || !secondary->IsRefAt(apTarget)) {
                     DetectionState* state = candidate->RequestDetectionState(apTarget, 3);  // src: GUESS (medium)
@@ -228,7 +227,7 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(Struct_14045c070* ctx /* src: GUESS (m
     if (!node) {
         return;
     }
-    Opaque_140475f10_provider* provider = (Opaque_140475f10_provider*)((char* (*)(char*))(*(IAITarget_vtbl**)node)->vfB)((char*)node);  // src: GUESS (medium) (vtbl call returns provider)
+    ObjectListIterInterface* provider = (ObjectListIterInterface*)((char* (*)(char*))(*(IAITarget_vtbl**)node)->vfB)((char*)node);  // src: GUESS (medium) (vtbl call returns provider)
     if (provider) {
         Opaque_140475f10_iter_tmp* iter_tmp;  // src: GUESS (low) (scratch out-param for the begin iterator)
         char* cur = *ObjectListIterInterface_Begin((char*)provider, (char**)&iter_tmp);  // src: GUESS (medium) (current handle entry, stride 0x30)

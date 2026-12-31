@@ -1,6 +1,7 @@
 // PathingTaskData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingTaskData.h
 #include "types/_nested.h"
+#include "types/BSPathingSolution.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411f30e0.h"
@@ -75,8 +76,6 @@ struct Struct_1411f44d0_holder {
 static_assert(sizeof(Struct_1411f44d0_holder) == 0x3C, "Struct_1411f44d0_holder layout");
 }
 
-// Opaque_1411f44d0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411f44d0_mem;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -422,9 +421,9 @@ inline void UnlockRecursive(char* lock /* src: GUESS (high) */) {
             if (((clib::BSSpinLock*)lock)->lockCount == 1) {
                 ((clib::BSSpinLock*)lock)->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)lock)->lockCount, 0, 1);
+                _InterlockedCompareExchange(&((clib::BSSpinLock*)lock)->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)lock)->lockCount);
+                _InterlockedDecrement(&((clib::BSSpinLock*)lock)->lockCount);
             }
         }
     }
@@ -453,11 +452,11 @@ inline void SendToWorker(char* a1 /* src: GUESS (medium) */, unsigned kind /* sr
     BSActorPathingMessageQueue_Push((char*)((PathingTaskData*)a1)->messageQueue, &m1);
     ReleaseObj(m1.obj);
 
-    _InterlockedIncrement((volatile long*)&((PathingTaskData*)a1)->_refCount);
-    _InterlockedIncrement((volatile long*)&((PathingTaskData*)a1)->_refCount);
+    _InterlockedIncrement(&((PathingTaskData*)a1)->_refCount);
+    _InterlockedIncrement(&((PathingTaskData*)a1)->_refCount);
     Msg m2;
     m2.kind = kind;
-    _InterlockedIncrement((volatile long*)&((PathingTaskData*)a1)->_refCount);
+    _InterlockedIncrement(&((PathingTaskData*)a1)->_refCount);
     m2.obj = a1;
     ReleaseJob(a1);
     PathingTaskData_AddTaskEntry(*BSPathManager_GetSingleton(), &m2);
@@ -494,9 +493,9 @@ struct LockGuard {
                 if (p[1] == 1) {
                     *p = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(p + 1), 0, 1);
+                    _InterlockedCompareExchange((p + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(p + 1));
+                    _InterlockedDecrement((p + 1));
                 }
             }
         }
@@ -613,9 +612,9 @@ __forceinline void Unlock(char* lock) {
         if (((volatile clib::BSSpinLock*)lock)->lockCount == 1) {
             ((clib::BSSpinLock*)lock)->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)lock)->lockCount, 0, 1);
+            _InterlockedCompareExchange(&((clib::BSSpinLock*)lock)->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)lock)->lockCount);
+            _InterlockedDecrement(&((clib::BSSpinLock*)lock)->lockCount);
         }
     }
 }
@@ -722,7 +721,7 @@ namespace {
 struct TaskletGuard {
     void* vt;
     char* owner;
-    explicit TaskletGuard(char* a) : vt((void*)BSTasklet_vftable), owner(a) {}
+    explicit TaskletGuard(char* a) : vt(BSTasklet_vftable), owner(a) {}
     ~TaskletGuard() { BSTasklet_dtor(this); }
 };
 }
@@ -733,7 +732,7 @@ void* PathingTaskData::Construct_1411f3fc0() {
     SKD_FN(1411f3fc0);
     // Caller guarantees non-null storage for in-place construction.
     __assume(this != nullptr);
-    return new ((void*)this) PathingTaskData_1411f3fc0();
+    return new (this) PathingTaskData_1411f3fc0();
 }
 
 // sub_1411f4070  name: PathingTaskData::PathingTaskData  // src: LE_MAP (??0PathingTaskData@@QAE@ABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSActorPathingMessageQueue@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.0 above the next one)
@@ -772,10 +771,10 @@ unsigned PathingTaskData::Process_1411f44d0() {
             SendToWorker((char*)this, 1);
             ReleaseJob((char*)this);
         } else {
-            *((char*)&this->yielding) = 1;
+            *(&this->yielding) = 1;
         }
     } else {
-        Opaque_1411f44d0_mem* mem /* src: GUESS (medium) */ = (Opaque_1411f44d0_mem*)MemoryManager::Instance().Allocate(0xB0, 0, 0);
+        BSPathingSolution* mem /* src: GUESS (medium) */ = (BSPathingSolution*)MemoryManager::Instance().Allocate(0xB0, 0, 0);
         char* st /* src: GUESS (medium) */ = mem ? BSPathingSolution_ctor((char*)mem) : 0;
         char* old /* src: GUESS (medium) */ = (char*)this->solution;
         if (st != old) {
@@ -787,8 +786,8 @@ unsigned PathingTaskData::Process_1411f44d0() {
         bool ok /* src: GUESS (medium) */ = BSPathing_BuildPath(BSPathing_pInstance, (char**)&this->request, (long**)&this->solution);
         if (!this->waitingForRayCasts && !this->waitingForHavokPath) {
             if (ok) {
-                if (*((char*)&this->yielding))
-                    *((char*)&this->yielding) = 0;
+                if (*(&this->yielding))
+                    *(&this->yielding) = 0;
                 SendToWorker((char*)this, 0);
             } else {
                 SendToWorker((char*)this, 1);

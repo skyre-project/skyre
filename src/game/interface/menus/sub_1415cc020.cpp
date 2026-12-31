@@ -1,6 +1,7 @@
 // name: UI_detailsPage::Init  // src: GUESS (confidence: medium) (seeds menu fields, allocates and constructs a UI_bottomBar child at +0x58, then tail-dispatches a vi)
 // UI_detailsPage init: seeds fields, allocates+constructs child at +0x58, tail-dispatches via vtable
 #include "types/MenuPageHost.h"
+#include "types/UI_bottomBar.h"
 #include "types/MemoryManager.h"
 
 namespace {
@@ -11,9 +12,6 @@ struct Struct_1415cc020_unk00 {
 };
 static_assert(sizeof(Struct_1415cc020_unk00) == 0x90, "Struct_1415cc020_unk00 layout");
 }
-
-// Opaque_1415cc020_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415cc020_mem;
 
 namespace {
 // Struct_1415cc020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -61,7 +59,7 @@ extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) *
     self->unk50 = 0xA;
     self->unk92 = 0;
     // allocate the 0x90-byte child object from the memory manager
-    Opaque_1415cc020_mem* mem /* src: GUESS (medium) */ = (Opaque_1415cc020_mem*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // MemoryManager::GetThreadScrapHeap
+    UI_bottomBar* mem /* src: GUESS (medium) */ = (UI_bottomBar*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // MemoryManager::GetThreadScrapHeap
     if (mem)
         child = UI_bottomBar_ctor(mem, self);
     self->bottomBar = child;

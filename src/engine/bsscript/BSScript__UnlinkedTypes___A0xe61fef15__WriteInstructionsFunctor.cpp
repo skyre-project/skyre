@@ -1,6 +1,6 @@
 // BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor.h
-#include "types/Struct_1414a2300.h"
+#include "types/BSScript__ByteCode__Argument.h"
 #include "types/SaveBufferedWriter.h"
 #include "types/SaveStorageWrapper.h"
 #include "types/BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor.h"
@@ -28,7 +28,6 @@ struct Struct_1414dbb70_stream {
 static_assert(sizeof(Struct_1414dbb70_stream) == 0x20, "Struct_1414dbb70_stream layout");
 }
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-struct Struct_1414a2300;
 extern "C" bool BSScript_ByteCode_Argument_WriteToStorage(void* obj, void* p1, void* p2);  // 1414a2b60
 extern "C" void* BSScript_ByteCode_Argument_CreateIntLiteral(void* self, int val);
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -81,16 +80,16 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
         } record;  // src: GUESS (medium)
         int& recType = record.type;  // src: GUESS (medium)
         int kind = self_->opcode;  // src: GUESS (low)
-        Struct_1414a2300* payload;  // src: GUESS (low)
+        BSScript__ByteCode__Argument* payload;  // src: GUESS (low)
         if (kind == 0x18) {
             if (self_->argumentIndex != 1)
                 goto LABEL_14;
-            payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 2);
+            payload = (BSScript__ByteCode__Argument*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 2);
             *(char*)&self->valid = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
         } else {
             if (((kind - 0x17) & 0xFFFFFFFD) != 0 || self_->argumentIndex != 2)
                 goto LABEL_14;
-            payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 3);
+            payload = (BSScript__ByteCode__Argument*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 3);
             *(char*)&self->valid = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
         }
         if ((unsigned)(recType - 1) <= 1)

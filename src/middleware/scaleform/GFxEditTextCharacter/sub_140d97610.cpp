@@ -3,6 +3,7 @@
 // "img://" / "imgps://" image resource, bind a freshly created image shape to the record's target object (+0)
 // and rescale the target's size/transform fields.
 #include "types/GASEnvironment.h"
+#include "types/GFxImageResource.h"
 #include "types/GString__DataDesc.h"
 #include "types/GString.h"
 #include "types/GASBitmapData.h"
@@ -59,15 +60,12 @@ static_assert(sizeof(Struct_140d97610_unk118) == 0x1C9, "Struct_140d97610_unk118
 }
 
 namespace {
-struct Struct_140d97610_r15;
-}
-namespace {
 // Struct_140d97610_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d97610_img {
     unsigned char _pad_0[0x10];
     unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x54];
-    Struct_140d97610_r15* image;  // 68  src: GUESS (medium)
+    GFxImageResource* image;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d97610_img) == 0x70, "Struct_140d97610_img layout");
 }
@@ -79,15 +77,6 @@ struct Struct_140d97610_menuRoot {
     unsigned int Flags;  // 25E0  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140d97610_menuRoot) == 0x25E4, "Struct_140d97610_menuRoot layout");
-}
-
-namespace {
-// Struct_140d97610_r15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d97610_r15 {
-    unsigned char _pad_0[0x18];
-    char* bitmap;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d97610_r15) == 0x20, "Struct_140d97610_r15 layout");
 }
 
 namespace {
@@ -195,7 +184,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                 needResource = !isImg;
             }
             if (needResource) {
-                void* f = (void*)loader->Target;
+                void* f = loader->Target;
                 void* res = (*(void* (**)(void*))(*(char**)f + 0xA8))(f);
                 if (!GFxMovieRoot_FindExportedResource(res, obj, resourceRef, name)) {
                     GASEnvironment_LogScriptWarning((char*)loader, "ProcessImageTags: can't find a resource for export name '%s'\n",
@@ -219,10 +208,10 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                     GFxResource_Release_07fb0((void**)obj);
                     goto next;
                 }
-                Struct_140d97610_r15* r15 = img->image;
+                GFxImageResource* r15 = img->image;
                 char* shapeMem;
                 {
-                    char* heap = ((Struct_140d97610_unkF0*)(void*)loader->StringContext_pContext)->heap;
+                    char* heap = ((Struct_140d97610_unkF0*)loader->StringContext_pContext)->heap;
                     shapeMem = (*(char* (**)(char*, unsigned int, unsigned long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
                 }
                 char* shape = 0;
@@ -237,7 +226,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                 dst->shape = shape;
                 int rect[4];
                 {
-                    char* rs = r15->bitmap;
+                    char* rs = (char*)r15->pImageInfo;
                     (*(void (**)(char*, int*))(*(char**)rs + 0x28))(rs, rect);
                 }
                 float fw = (rect[2] - rect[0]) * 20;

@@ -4,7 +4,7 @@
 #include "types/Struct_140f24aa0.h"
 #include "types/CollisionPairContext.h"
 #include "types/NiCollisionTarget.h"
-#include "types/Struct_140f228e0.h"
+#include "types/NiCollisionData.h"
 
 namespace {
 // Struct_140f24aa0_entriesB: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -36,8 +36,8 @@ extern "C" bool NiCollisionData_GetWorldTriangle();  // 140f241c0
 extern "C" void* TriTriContext_ctor(void* out, const void* p1, const void* p2, const void* p3, const void* p4);  // 140f262f0
 extern "C" bool TestTriangleCollision(void* obj, float f);  // 140f26950
 
-extern "C" __int64 sub_140f24aa0(float f, Struct_140f228e0* listA /* src: GUESS (medium) */, NiCollisionTarget* listB /* src: GUESS (medium) */, Struct_140f20b20* outFound /* src: GUESS (medium) */) {
-    Struct_140f24aa0* entriesA = listA->unk40;  // src: GUESS (medium)
+extern "C" __int64 sub_140f24aa0(float f, NiCollisionData* listA /* src: GUESS (medium) */, NiCollisionTarget* listB /* src: GUESS (medium) */, Struct_140f20b20* outFound /* src: GUESS (medium) */) {
+    Struct_140f24aa0* entriesA = (Struct_140f24aa0*)listA->worldABV;  // src: GUESS (medium)
     if (!entriesA) goto done;
     CollisionPairContext* entriesB = listB->listNode;  // src: GUESS (medium)
     if (!entriesB) goto done;

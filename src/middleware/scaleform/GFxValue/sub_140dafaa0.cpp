@@ -3,7 +3,7 @@
 // sub_140dafaa0: conditional scene-node update; builds float vector via vtable helpers, releases refcount.
 #include "types/GASFnCall.h"
 #include "types/GASObject.h"
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140cf42d0.h"
 #include <string.h>
 #include "global_names.h"  // global names
@@ -50,8 +50,8 @@ extern "C" char DAT_1420cce50[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
-    Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
-    if ((*(int*)(uint32_t*)&object->NArgs) >= 0) {
+    GASEnvironment* unk30 = object->Env;
+    if ((*(int*)&object->NArgs) >= 0) {
         alignas(8) unsigned char v18_ff[0x20];  // frame_fix: retail frame object xValue (xValue,v19), class 20
         typedef char v18_ff_t[8];
         v18_ff_t& xValue = *reinterpret_cast<v18_ff_t*>(v18_ff + 0x0);
@@ -76,23 +76,23 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
         if (sourcePoint) {
             char* unk20 = (char*)&sourcePoint->objectInterface;
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
-                unk20, unk30, (long long)unk30->stringContext + 0x418, xValue);
+                unk20, unk30, (long long)unk30->StringContext_pContext + 0x418, xValue);
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
-                unk20, unk30, (long long)unk30->stringContext + 0x420, memberY);
+                unk20, unk30, (long long)unk30->StringContext_pContext + 0x420, memberY);
             float pointY = GASValue_ToNumber((Val*)memberY, (char*)unk30);
             double pointX = GASValue_ToNumber((Val*)xValue, (char*)unk30);
             fl[1] = pointY;
             fl[0] = pointX;
-            void* movieRoot = GASEnvironment_GetMovieRoot((char*)(Struct_140d192f0*)object->Env);
+            void* movieRoot = GASEnvironment_GetMovieRoot((char*)(GASEnvironment*)object->Env);
             memcpy(destination, g_MapMenu_GetVisibleRect_vector, 16);
             destination[4] = ((Struct_140dafaa0_DAT_1420cce50*)g_MapMenu_GetVisibleRect_vector)->unk10;
             destination[5] = ((Struct_140dafaa0_DAT_1420cce50*)g_MapMenu_GetVisibleRect_vector)->unk14;
             (*(void (**)(void*, float*, float*, void*))(*(char**)movieRoot + 0x200))(
                 movieRoot, &fl[2], &fl[0], destination);
             GASObject* pointObjectNode = GASEnvironment_OperatorNew_2c5e0(
-                (Struct_140d192f0*)object->Env,
-                ((Struct_140dafaa0_unkF0*)unk30->stringContext)->pointClassName,
-                (char*)((Struct_140d192f0*)object->Env)->stringContext + 0x80,
+                object->Env,
+                ((Struct_140dafaa0_unkF0*)unk30->StringContext_pContext)->pointClassName,
+                (char*)((GASEnvironment*)object->Env)->StringContext_pContext + 0x80,
                 0, 0xFFFFFFFF);
             *(double*)screenCoordinates = fl[2];
             screenCoordinates[1] = fl[3];

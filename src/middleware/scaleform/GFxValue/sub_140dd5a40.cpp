@@ -1,6 +1,7 @@
 // name: GASIme::OnSwitchLanguage_FnCall  // src: GUESS (confidence: low) (takes the first argument's text and calls the broadcast function; BroadcastSwitchLanguage queues it)
 // sub_140dd5a40: if obj->+0x30 is set, resolve a handle via sub_140d0c7f0/0ead0, release it through sub_140dd2c90, and free the object when its refcount hits zero.
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/Struct_140d0c7f0.h"
 
 namespace {
@@ -20,12 +21,12 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd5a40(GASFnCall* self /* src: GUESS (medium) */) {
-    long long unk30 = (long long)(Struct_140d192f0*)self->Env;
+    long long unk30 = (long long)self->Env;
     if (unk30) {
         char* argValue = GASFnCall_Arg(self, 0);
         long long compString;
         GASValue_ToStringImpl(argValue, &compString, unk30, -1, 0);
-        GASIme_BroadcastOnSwitchLanguage((Struct_140d192f0*)self->Env, &compString);
+        GASIme_BroadcastOnSwitchLanguage(self->Env, &compString);
         Struct_140dd5a40_v4* stringNode = (Struct_140dd5a40_v4*)compString;
         if (--stringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringNode);

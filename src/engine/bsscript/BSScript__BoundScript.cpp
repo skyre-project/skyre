@@ -105,8 +105,6 @@ static_assert(sizeof(Struct_1414982c0_input) == 0x14, "Struct_1414982c0_input la
 }
 // Opaque_1414982c0_aux: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414982c0_aux;
-// Opaque_1414982c0_dst: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414982c0_dst;
 #pragma pack(push, 4)
 struct Obj {
     int a;
@@ -297,7 +295,7 @@ void BSScript__BoundScript::Create(volatile long** slot /* src: GUESS (medium) *
     Struct_141498a40* mem = (Struct_141498a40*)MemoryManager::Instance().Allocate(0x20ULL * count + 0x18, 0, false);  // src: GUESS (high)  header + 32-byte entries
     volatile long* obj = nullptr;  // src: GUESS (high)  refcounted result
     if (mem) {
-        void* items = count ? (void*)&packed->items : nullptr;  // src: GUESS (medium)  entries follow header
+        void* items = count ? &packed->items : nullptr;  // src: GUESS (medium)  entries follow header
         obj = (volatile long*)BSScript_BoundScript_ctor(mem, name, type, count, items);
     }
     volatile long* prev = *slot;  // src: GUESS (high)  previous value held by slot
@@ -350,7 +348,7 @@ int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUES
         char** dstNext = dst + 1;  // src: GUESS (medium)
         if (cur) {
             BSFixedString_assign_b11e0(dst, cur);
-            if ((char**)&((Struct_141498000_cur_2*)cur)->propertyValue != dstNext) {
+            if (&((Struct_141498000_cur_2*)cur)->propertyValue != dstNext) {
                 BSScript_BoundScript_SimpleValue_DestructValue(dstNext);
                 BSScript_BoundScript_SimpleValue_ctor(dstNext, (VariantBufferDescriptor*)&((Struct_141498000_cur_2*)cur)->propertyValue);
             }
@@ -377,7 +375,7 @@ void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium)
     Struct_141498a40* mem = (Struct_141498a40*)MemoryManager::Instance().Allocate(0x20ULL * count + 0x18, 0, false);  // src: GUESS (medium)
     volatile long* obj = nullptr;  // src: GUESS (medium)
     if (mem) {
-        void* items = count ? (void*)&table->properties : nullptr;  // src: GUESS (low)
+        void* items = count ? &table->properties : nullptr;  // src: GUESS (low)
         // low 3 bits of the +0x10 field are the type tag
         int type = (int)(table->propertyCount << 29) >> 29;  // src: GUESS (low)
         obj = (volatile long*)BSScript_BoundScript_ctor(mem, &table->type, type, count, items);
@@ -397,7 +395,7 @@ void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium)
 // static
 long long BSScript__BoundScript::MergeWithParent(void* dst__p, void* input__p, void* aux__p) {
     SKD_FN(1414982c0);
-    Opaque_1414982c0_dst* dst /* src: GUESS (low) */ = (Opaque_1414982c0_dst*)dst__p;
+    BSScript__BoundScript* dst /* src: GUESS (low) */ = (BSScript__BoundScript*)dst__p;
     Struct_1414982c0_input* input /* src: GUESS (low) */ = (Struct_1414982c0_input*)input__p;
     Opaque_1414982c0_aux* aux /* src: GUESS (low) */ = (Opaque_1414982c0_aux*)aux__p;
     // TLS slot holding the per-thread tag value for this scope
@@ -691,7 +689,7 @@ void BSScript__BoundScript::Create_141499be0(Struct_141499b10* arrayBase /* src:
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             } else {
-                crt_memmove((void*)&((Struct_141499be0_startPtr*)startPtr)->unk40[0], (const void*)&((Struct_141499be0_startPtr*)startPtr)->unk38[0], byteCount);
+                crt_memmove(&((Struct_141499be0_startPtr*)startPtr)->unk40[0], &((Struct_141499be0_startPtr*)startPtr)->unk38[0], byteCount);
             }
         }
     }

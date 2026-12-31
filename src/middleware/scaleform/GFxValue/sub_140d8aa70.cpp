@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "types/Struct_140d192f0.h"
+#include "types/GASEnvironment.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -50,7 +50,7 @@ extern "C" long long GFxTextDocView_GetLineText(char* a1, unsigned int index, un
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
-    void* unk10 = (void*)self->ThisPtr;
+    void* unk10 = self->ThisPtr;
     if (!unk10) {
         return;
     }
@@ -59,12 +59,12 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
     }
 
     Struct_140d8aa70_v3* textField = (Struct_140d8aa70_v3*)(void*)self->ThisPtr;
-    if ((*(int*)(uint32_t*)&self->NArgs) < 1) {
+    if ((*(int*)&self->NArgs) < 1) {
         return;
     }
 
     Val* indexArgument = GASFnCall_Arg(self, 0);
-    int lineIndex = GASValue_ToInt32(indexArgument, (char*)(Struct_140d192f0*)self->Env);
+    int lineIndex = GASValue_ToInt32(indexArgument, (char*)(GASEnvironment*)self->Env);
     if (lineIndex < 0) {
         unsigned char* resultValue = ((unsigned char*)(uint64_t)self->Result);
         GASValue_DropRefs((GASValue*)resultValue);
@@ -81,7 +81,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
         GString_AppendString_fde30(&tempString, (void*)lineText, plen);
 
         unsigned long long node = tempString & ~3ULL;
-        long long pool = ((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->stringManager;
+        long long pool = ((Struct_140d8aa70_unkF0*)((GASEnvironment*)self->Env)->StringContext_pContext)->stringManager;
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(pool, (char*)&((GString__DataDesc*)node)->Data[0], *(unsigned long long*)node & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;
 
@@ -99,11 +99,11 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
         }
 
         GString__DataDesc* stringData = (GString__DataDesc*)(tempString & ~3ULL);
-        if (_InterlockedExchangeAdd((volatile long*)(int*)&stringData->RefCount, -1) == 1) {
+        if (_InterlockedExchangeAdd(&stringData->RefCount, -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, stringData);
         }
     } else {
-        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->stringManager;
+        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((GASEnvironment*)self->Env)->StringContext_pContext)->stringManager;
         Struct_140d0cbf0* constStringNode = (Struct_140d0cbf0*)GASStringManager_CreateConstStringNode(pool, &str_Empty_19, 0, 0);
         ++constStringNode->refCount;
 

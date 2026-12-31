@@ -2,7 +2,7 @@
 // Layout: types/CombatBehaviorTreeConditionalNode.h
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "stored_function.h"
-#include "types/Struct_1408d1df0.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Struct_1408cf000.h"
 #include "types/Struct_1408b0160.h"
 #include "types/Struct_1408b0100.h"
@@ -11,10 +11,10 @@
 #include "types/Struct_140889180.h"
 #include "types/Struct_140889130.h"
 #include "types/Struct_140881570.h"
-#include "types/Struct_14087f230.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Struct_14087c7e0.h"
-#include "types/Struct_140878f10.h"
-#include "types/Struct_14055f290.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTree.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeConditionalNode.h"
@@ -311,14 +311,14 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 }
 
 // sub_14055f290  name: CombatController::RemoveAimController  // src: LE_MAP (?RemoveAimController@CombatController@@QAEXPAVCombatAimController@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 2.3 above the next one)
-void CombatBehaviorTreeConditionalNode::Enter(Struct_14055f290* thread /* src: GUESS (medium) */) {
+void CombatBehaviorTreeConditionalNode::Enter(CombatBehaviorThread* thread /* src: GUESS (medium) */) {
     SKD_FN(14055f290);
     Opaque_14055f290_object* object = (Opaque_14055f290_object*)CombatBehaviorTree_GetAttacker((char*)&((CombatController*)this)->combatStyle);  // src: GUESS (medium)
     float value = (*(FunctionPointer<float(char*)>*)((unsigned char*)&((CombatController*)this)->previousTargetHandle))((char*)object);  // the inner function's result is the argument of the outer one (xmm0)
-    if ((*(FunctionPointer<bool(float)>*)((unsigned char*)&((CombatController*)this)->attackerHandle))(value))
+    if ((*(FunctionPointer<bool(float)>*)(&((CombatController*)this)->attackerHandle))(value))
         return CombatBehaviorThread_Descend((char*)thread, 0);
     if ((*(char*)&((CombatController*)this)->stoppedCombat))
-        thread->unk148 = 1;
+        thread->status = 1;
     return CombatBehaviorThread_Ascend((char*)thread);
 }
 
@@ -376,7 +376,7 @@ extern "C" __declspec(thread) BehaviorThreadData* tls_currentThread;
 
 // sub_140878f10  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireWeapon,bool (__cdecl CombatBehaviorContextAcquireWeapon::*)(void)const __ptr64> > >::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 120 of 120 other sourced functions in this slot have the name)
 // body: MUDCRAB (unmapped/support/Function_878f10.cpp)
-void CombatBehaviorTreeConditionalNode::Update_140878f10(Struct_140878f10* thread /* src: GUESS (medium) */) {
+void CombatBehaviorTreeConditionalNode::Update_140878f10(CombatBehaviorThread* thread /* src: GUESS (medium) */) {
     SKD_FN(140878f10);
     BehaviorContextRef ref = tls_currentThread->context;
     unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
@@ -386,7 +386,7 @@ void CombatBehaviorTreeConditionalNode::Update_140878f10(Struct_140878f10* threa
         return;
     }
     if (node->markOnFail) {
-        thread->unk148 = 1;
+        thread->status = 1;
     }
     CombatBehaviorThread_Ascend((char*)thread);
 }
@@ -478,7 +478,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 // sub_14087f230  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextDodgeThreat,bool (__cdecl CombatBehaviorContextDodgeThreat::*)(void) __ptr64> > >::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 120 of 120 other sourced functions in this slot have the name)
 // sub_14087f230: TLS-record-driven dispatch; calls vfunc predicate at a1+0x28, then tail-calls sub_140872ff0 or sub_140872fa0.
 // body: MUDCRAB (unmapped/support/Function_87f230.cpp)
-void CombatBehaviorTreeConditionalNode::Evaluate_14087f230(Struct_14087f230* combatData /* src: GUESS (low) */) {
+void CombatBehaviorTreeConditionalNode::Evaluate_14087f230(CombatBehaviorThread* combatData /* src: GUESS (low) */) {
     SKD_FN(14087f230);
     BehaviorContextRef ref = tls_currentThread->context;
     unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
@@ -488,7 +488,7 @@ void CombatBehaviorTreeConditionalNode::Evaluate_14087f230(Struct_14087f230* com
         return;
     }
     if (node->markOnFail) {
-        combatData->unk148 = 1;
+        combatData->status = 1;
     }
     CombatBehaviorThread_Ascend((char*)combatData);
 }
@@ -720,7 +720,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408b0100* apThread /* name
         CombatBehaviorThread_Descend((char*)apThread, 0);
         return;
     }
-    if (*((char*)((Struct_1408b0100_this*)this)->isFailOnFalse))
+    if (*(((Struct_1408b0100_this*)this)->isFailOnFalse))
         apThread->status = 1;
     CombatBehaviorThread_Ascend((char*)apThread);
 }
@@ -857,7 +857,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 // sub_1408d1df0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextShout,float (__cdecl CombatBehaviorContextShout::*)(void)const __ptr64> > > > >::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 117 of 117 other functions with a known name in this slot have it)
 // sub_1408d1df0: TLS-block lookup, two indirect hook calls on a1, then tail-dispatch to sub_140872ff0/sub_140872fa0.
 // sub_140872fa0 = CombatBehaviorThread::Ascend (known name, comment only)
-void CombatBehaviorTreeConditionalNode::Evaluate_1408d1df0(Struct_1408d1df0* thread /* src: GUESS (low) */) {
+void CombatBehaviorTreeConditionalNode::Evaluate_1408d1df0(CombatBehaviorThread* thread /* src: GUESS (low) */) {
     SKD_FN(1408d1df0);
     // Thread-local block lookup; the result is passed to the first hook.
     Struct_140878f10_threadBlock* threadLocal = (Struct_140878f10_threadBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
@@ -876,6 +876,6 @@ void CombatBehaviorTreeConditionalNode::Evaluate_1408d1df0(Struct_1408d1df0* thr
     if (((unsigned char (*)(void))(((Struct_1408d1df0_this*)this)->predicate))())
         return CombatBehaviorThread_Descend((char*)thread, 0);
     if (((Struct_1408d1df0_this*)this)->isFailOnFalse)
-        thread->unk148 = 1;
+        thread->status = 1;
     return CombatBehaviorThread_Ascend((char*)thread);
 }

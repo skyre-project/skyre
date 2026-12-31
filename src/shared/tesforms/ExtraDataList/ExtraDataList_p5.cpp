@@ -2,6 +2,7 @@
 // retail proves their `this` is a ExtraDataList (it reaches members ExtraDataList has beyond its BaseExtraList part, or passes
 // `this` to such a method). Methods of BaseExtraList's class files keep their address tags and SKD_FN markers.
 #include "types/_nested.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraPresenceBits.h"
 #include "types/BaseExtraList.h"
@@ -87,8 +88,6 @@ struct Struct_14017ee40_p {
 static_assert(sizeof(Struct_14017ee40_p) == 0x10, "Struct_14017ee40_p layout");
 }
 
-// Opaque_140174330_subBlockMem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140174330_subBlockMem;
 namespace {
 // Struct_1401746c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401746c0_record {
@@ -313,7 +312,7 @@ long long ExtraDataList::GetWaterCurrentActionArray(char createIfMissing /* src:
     subBlock = ((Struct_ExtraWaterData_vftable*)waterData)->unk20;
     // Sub-block at +0x20 is only allocated on demand, and only when the caller allows creation.
     if (!subBlock && createIfMissing) {
-        Opaque_140174330_subBlockMem* subBlockMem = (Opaque_140174330_subBlockMem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte sub-block allocation)
+        BSCurrent__ActionArray* subBlockMem = (BSCurrent__ActionArray*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte sub-block allocation)
         if (subBlockMem)
             subBlock = (unsigned long long)BSCurrent_ActionArray_ctor_cc280(subBlockMem, initValue);
         else
@@ -387,7 +386,7 @@ void ExtraDataList::RevertUnsavedExtra(long long settings /* src: GUESS (low) */
 // sub_14017ee40 -- under scoped (shared) lock at self+0x18 (sub_140ce3250 / sub_140ce3510): count the nodes of the singly linked list at self->+8 (next@+8).
 int ExtraDataList::GetCount_14017ee40() {
     SKD_FN(14017ee40);
-    RLock lk((char*)&this->_lock);  // src: GUESS (medium) scoped read lock guard
+    RLock lk(&this->_lock);  // src: GUESS (medium) scoped read lock guard
     int n = 0;  // src: GUESS (high) node count returned to caller
     for (Struct_14017ee40_p* p = (Struct_14017ee40_p*)this->_extraData.data; p != nullptr; p = (Struct_14017ee40_p*)p->next) {  // src: GUESS (medium) list cursor, next at +8
         n = n + 1;
@@ -398,7 +397,7 @@ int ExtraDataList::GetCount_14017ee40() {
 // sub_1402410c0 -- locked query: under the lock at +0x18 (sub_140ce3250/sub_140ce3510) return sub_1401573e0((BaseExtraList*)this, a).
 char ExtraDataList::HasExtra(unsigned query /* src: GUESS (low) */) {
     SKD_FN(1402410c0);
-    LockGuard_1402410c0 g((char*)&this->_lock);
+    LockGuard_1402410c0 g(&this->_lock);
     char result = BaseExtraList_HasExtra(((BaseExtraList*)this), query);  // src: GUESS (medium)
     return result;
 }
@@ -432,8 +431,8 @@ void ExtraDataList::MoveExtraTypes(BaseExtraList* src /* src: GUESS (high) */, b
     SKD_FN(14015a2f0);
     BaseExtraList* self /* src: GUESS (high) */ = (BaseExtraList*)this;
     TagScope tag(0x61);  // src: GUESS (medium) tag id 0x61 per header comment
-    WriteGuard srcGuard((char*)&((ExtraDataList*)src)->_lock);  // src: GUESS (medium) lock on src list
-    WriteGuard dstGuard((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) lock on dst list
+    WriteGuard srcGuard(&((ExtraDataList*)src)->_lock);  // src: GUESS (medium) lock on src list
+    WriteGuard dstGuard(&((ExtraDataList*)self)->_lock);  // src: GUESS (medium) lock on dst list
     BSExtraData* x = ListHead((char*)src);  // src: GUESS (medium) current extra being visited
     while (x) {
         bool advance = true;  // src: GUESS (medium) false when x was already removed
@@ -458,7 +457,7 @@ void ExtraDataList::MoveExtraTypes(BaseExtraList* src /* src: GUESS (high) */, b
             ExtraDataList_AddExtraCopy(self, x);
             if (removeFromSrc) {
                 {
-                    WriteGuard g((char*)&((ExtraDataList*)src)->_lock);  // src: GUESS (low) scoped lock around removal
+                    WriteGuard g(&((ExtraDataList*)src)->_lock);  // src: GUESS (low) scoped lock around removal
                     src->Remove(x, true);
                 }
                 x = ListHead((char*)src);  // restart from head after removal, since the list changed

@@ -1,12 +1,13 @@
 // BGSProcedureFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFlee.h
 #include "types/AutoRegisterCreator.h"
+#include "types/ObjectListIterInterface.h"
 #include "placeholder_slots.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BGSAIWorldLocation.h"
 #include "types/Actor.h"
 #include "types/BGSProcedureTravelExecState.h"
-#include "types/Struct_140469c20.h"
+#include "types/BGSProcedureFleeExecState.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/BGSProcedureFlee.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -130,8 +131,6 @@ struct Struct_140469970_list_begin {
 };
 static_assert(sizeof(Struct_140469970_list_begin) == 0x38, "Struct_140469970_list_begin layout");
 }
-// Opaque_140469970_container: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140469970_container;
 // Opaque_140469970_item_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140469970_item_result;
 // Opaque_140469970_key_out: an object the code only passes on; src: SHAPE (class not known)
@@ -215,13 +214,13 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
             if ((unsigned int)(result - 1) <= 2) {
                 Actor* state2 = (Actor*)*(char**)*arContext;  // src: GUESS (low)
                 if (state2->currentProcess) {
-                    Struct_140469c20* slots = (Struct_140469c20*)arContext[1];  // src: GUESS (low)
+                    BGSProcedureFleeExecState* slots = (BGSProcedureFleeExecState*)arContext[1];  // src: GUESS (low)
                     BGSProcedureFlee_UpdateExecState(this, arContext);
                     BGSAIWorldLocation* target = (BGSAIWorldLocation*)slots->location;  // src: GUESS (medium)
                     if (target &&
                         target->IsValid() &&
-                        !((IAIWorldLocation*)slots->location)->IsRefAt((void*)state2)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                        if (slots->unk10) {
+                        !((IAIWorldLocation*)slots->location)->IsRefAt(state2)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                        if (slots->travelExecState) {
                             goto LABEL_15;
                         }
                         BGSProcedureTravelExecState* newChild = 0;  // src: GUESS (low)
@@ -231,9 +230,9 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
                             newChild = (BGSProcedureTravelExecState*)((unsigned long long (*)(char*))(*(const AutoRegisterCreator_vtbl**)created)->Create)((char*)created);
                         }
                         BGSAIWorldLocationRefRadius* targetRef = (BGSAIWorldLocationRefRadius*)(slots->location);  // src: GUESS (low)
-                        slots->unk10 = newChild;
+                        slots->travelExecState = newChild;
                         newChild->Init(targetRef);
-                        if (slots->unk10) {
+                        if (slots->travelExecState) {
                         LABEL_15:
                             Struct_1404696e0_rec* rec2 = (Struct_1404696e0_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6, ((Struct_1404696e0_arContext*)(*arContext))->package);  // src: GUESS (low)
                             unsigned char flag2;  // src: GUESS (low)
@@ -243,7 +242,7 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
                             } else {
                                 flag2 = 0;
                             }
-                            BGSProcedureTravelExecState_Process((char*)slots->unk10, arContext, flag2);
+                            BGSProcedureTravelExecState_Process((char*)slots->travelExecState, arContext, flag2);
                             Actor_GetCurrentPathingRequest(state2, (char**)slots + 3);
                         }
                     } else {
@@ -313,7 +312,7 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
     void* ret = ctx->params;  // src: GUESS (low)
     Actor* obj = (Actor*)(*(char**)ctx->params);  // src: GUESS (medium)
     if (obj->currentProcess) {  // AIProcess pointer at +0xF8
-        Struct_140469c20* holder = ctx->execState;  // src: GUESS (medium)
+        BGSProcedureFleeExecState* holder = ctx->execState;  // src: GUESS (medium)
         ((void (*)(BGSProcedureFlee* self, void** a2))BGSProcedureFlee_UpdateExecState)(this, (void**)ctx);
         unsigned int flags = obj->actorState1.lifeState;  // src: GUESS (medium)
         if (Actor_IsInSittingSleepingState(obj, 0)) {
@@ -322,7 +321,7 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
         IAIWorldLocation* child = (IAIWorldLocation*)holder->location;  // src: GUESS (medium)
         if (child && ((bool (*)(char*))(*(const IAIWorldLocation_vtbl**)child)->IsValid)((char*)child) &&  // class: GUESS (confidence: medium) (read, not recorded)
             !((bool (*)(char*, char*))(*(const IAIWorldLocation_vtbl**)((char*)holder->location))->IsInSameSpaceAs)((char*)holder->location, (char*)obj)) {
-            if (holder->unk10 == 0) {
+            if (holder->travelExecState == 0) {
                 BGSProcedureTravelExecState* created = 0;  // src: GUESS (medium)
                 Opaque_140469c20_mgr* mgr = (Opaque_140469c20_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                 u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
@@ -330,17 +329,17 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
                     created = (BGSProcedureTravelExecState*)((void* (*)(char*))(*(const AutoRegisterCreator_vtbl**)found)->Create)((char*)found);
                 }
                 BGSAIWorldLocationRefRadius* other = (BGSAIWorldLocationRefRadius*)(holder->location);  // src: GUESS (low)
-                holder->unk10 = created;
+                holder->travelExecState = created;
                 created->Init(other);
-                ret = holder->unk10;
+                ret = holder->travelExecState;
                 if (!ret) return ret;
             }
             Struct_140469c20_rec* rec = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
             if (rec) {
                 bool flag = (rec->flags >> 1) & 1;  // src: GUESS (low)
-                return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->unk10, ctx, flag);
+                return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, flag);
             }
-            return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->unk10, ctx, false);
+            return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, false);
         } else if ((flags & 0x3C000) == 0) {
             Struct_140469c20_rec* rec2 = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
             bool flag = false;  // src: GUESS (low)
@@ -358,7 +357,7 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
 void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (medium) */) {
     SKD_FN(140469970);
     Struct_14045c650* node_params = (Struct_14045c650*)params->params;  // src: GUESS (medium) first element of params
-    Struct_140469c20* inst = params->execState;  // src: GUESS (medium) instance state block
+    BGSProcedureFleeExecState* inst = params->execState;  // src: GUESS (medium) instance state block
     long long key_a = (long long)node_params->actor;  // src: GUESS (low) lookup key
     long long key_b = (long long)node_params->packageData;  // src: GUESS (low) lookup key
 
@@ -374,7 +373,7 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
             if (obj) {
                 query.b = ((Struct_140469970_unk00*)params->params)->package;
                 query.a = key_a;
-                Opaque_140469970_container* container = (Opaque_140469970_container*)((void*(__fastcall*)(void*))(*(const PackageObjectList_vtbl**)obj)->GetContainer)(obj);  // src: GUESS (low) container; class: GUESS (confidence: low) (placeholder: class not known)
+                ObjectListIterInterface* container = (ObjectListIterInterface*)((void*(__fastcall*)(void*))(*(const PackageObjectList_vtbl**)obj)->GetContainer)(obj);  // src: GUESS (low) container; class: GUESS (confidence: low) (placeholder: class not known)
                 if (container) {
                     ObjectListIterInterface_Begin(container, &list_begin);
                     ObjectListIterInterface_End(container, &list_end);
@@ -453,12 +452,12 @@ void* BGSProcedureFlee::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
     Actor* root = (Actor*)(*(char**)ctx->params);  // src: GUESS (medium)
     // Only proceed when the actor already has a process attached.
     if (root->currentProcess) {
-        Struct_140469c20* slots = ctx->execState;  // src: GUESS (medium)
+        BGSProcedureFleeExecState* slots = ctx->execState;  // src: GUESS (medium)
         ((void (*)(BGSProcedureFlee* a, void* b))BGSProcedureFlee_UpdateExecState)(this, ctx);
         IAIWorldLocation* child = (IAIWorldLocation*)slots->location;  // src: GUESS (medium)
         if (child && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)child)->IsValid)(child) &&
             !((IAIWorldLocation*)slots->location)->IsRefAt(root)) {
-            if (slots->unk10)
+            if (slots->travelExecState)
                 goto LABEL_9;
             BGSProcedureTravelExecState* newObj = 0;  // src: GUESS (medium)
             Opaque_140469db0_factory* factory = (Opaque_140469db0_factory*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium)
@@ -466,9 +465,9 @@ void* BGSProcedureFlee::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
             if (created)
                 newObj = (BGSProcedureTravelExecState*)(*(void* (**)(void*))(*(char**)created + 8))(created);
             BGSAIWorldLocationRefRadius* parentRef = (BGSAIWorldLocationRefRadius*)(slots->location);  // src: GUESS (medium)
-            slots->unk10 = newObj;
+            slots->travelExecState = newObj;
             newObj->Init(parentRef);
-            retVal = (IAIWorldLocation*)slots->unk10;
+            retVal = (IAIWorldLocation*)slots->travelExecState;
             if (retVal) {
             LABEL_9:
                 // Look up the flag byte for the child's entry, defaulting to 0 when absent.
@@ -478,7 +477,7 @@ void* BGSProcedureFlee::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
                     unsigned char flagsByte = found->flagsByte;  // src: GUESS (medium)
                     flag = (flagsByte >> 1) & 1;
                 }
-                ((long long (*)(BGSProcedureTravelExecState* a, void* b, unsigned char c))BGSProcedureTravelExecState_Process)((BGSProcedureTravelExecState*)slots->unk10, ctx, flag);
+                ((long long (*)(BGSProcedureTravelExecState* a, void* b, unsigned char c))BGSProcedureTravelExecState_Process)((BGSProcedureTravelExecState*)slots->travelExecState, ctx, flag);
                 Actor_GetCurrentPathingRequest(root, (char**)slots + 3);
                 return 0;
             }

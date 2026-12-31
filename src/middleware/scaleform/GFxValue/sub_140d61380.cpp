@@ -40,15 +40,6 @@ static_assert(sizeof(Struct_140d61380_unkF0_2) == 0x528, "Struct_140d61380_unkF0
 }
 
 namespace {
-// Struct_140d61380_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d61380_r0 {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d61380_r0) == 0xF8, "Struct_140d61380_r0 layout");
-}
-
-namespace {
 // Struct_140d61380_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d61380_unkF0 {
     unsigned char _pad_0[0x280];
@@ -207,8 +198,8 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
 
         switch (prop) {
         case 0x23: {
-            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
-            char* heap = ((Struct_140d61380_unkF0_2*)r0->globalContext)->heap;
+            GASEnvironment* r0 = (GASEnvironment*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
+            char* heap = ((Struct_140d61380_unkF0_2*)r0->StringContext_pContext)->heap;
             void** mem = (*(void** (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x90, 0);
             char* obj;
             if (mem) {
@@ -224,8 +215,8 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         case 0x72: {
             if (pcharacter->Level < 0)
                 break;
-            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
-            char* pool = ((Struct_140d61380_unkF0_2*)r0->globalContext)->stringManager;
+            GASEnvironment* r0 = (GASEnvironment*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
+            char* pool = ((Struct_140d61380_unkF0_2*)r0->StringContext_pContext)->stringManager;
             Struct_140d61380_s* s = (Struct_140d61380_s*)GASStringManager_CreateConstStringNode(pool, "WIN 8,0,0,0", 0xb, 0);
             ++s->refCount;
             if (resultSlot->T >= 5u)

@@ -11,9 +11,6 @@ struct EnchantmentItem;
 struct TESForm;
 struct Opaque_14022a980_secondRef;
 
-// Opaque_14022a980_ref4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14022a980_ref4;
-
 namespace {
 // Struct_14022a980_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022a980_link {
@@ -66,7 +63,7 @@ extern "C" unsigned int sub_14022a980(Struct_14022a980_pair* pair /* src: GUESS 
         mask |= 2u;
     Struct_14022a980_link* link4 = (Struct_14022a980_link*)pair->link;  // src: GUESS (medium)
     if (link4) {
-        Opaque_14022a980_ref4* ref4 = (Opaque_14022a980_ref4*)link4->ref;  // src: GUESS (medium)
+        BaseExtraList* ref4 = (BaseExtraList*)link4->ref;  // src: GUESS (medium)
         if (ref4) {
             if (ExtraDataList_GetPoison(ref4))
                 secondRef = (Opaque_14022a980_secondRef*)(ExtraDataList_GetPoison(ref4));

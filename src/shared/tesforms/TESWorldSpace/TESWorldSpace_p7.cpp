@@ -1,7 +1,7 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with TESWorldSpace.cpp.
-#include "types/Struct_140310ea0.h"
+#include "types/TESWorldSpace.h"
 #include "types/TESDataHandler.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/TESObjectCELL.h"
@@ -133,7 +133,7 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer* self) {
         unsigned long long cnt = (unsigned int)listObj->formArrays[71].size;  // src: GUESS (medium) entry count
         void** endPtr = cnt ? (void**)(listObj->formArrays[71].data) + cnt : 0;  // src: GUESS (high) end of entry array
         if (cursor == endPtr) break;
-        Struct_140310ea0* entry = (Struct_140310ea0*)*cursor;  // src: GUESS (medium) entry object from list
+        TESWorldSpace* entry = (TESWorldSpace*)*cursor;  // src: GUESS (medium) entry object from list
         TESObjectCELL* skyCell = TESWorldSpace_GetSkyCell((char*)entry);  // src: GUESS (medium) cell returned for entry
         if (skyCell && (entry->parentUseFlags & 0x40) == 0) {
             Rec rec;  // src: GUESS (medium) (obj, formID) record being emitted
@@ -170,7 +170,7 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer* self) {
 // sub_140312f10  name: TESWorldSpace::IsPointInBorderRegion  // src: FO4_PDB (?IsPointInBorderRegion@TESWorldSpace@@QEAA_NAEBVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 14.6)
 unsigned char TESWorldSpace::IsPointInBorderRegion(float* point /* src: GUESS (medium) */) {
     SKD_FN(140312f10);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     if (!(static_cast<TESWorldSpace*>(self)->flags & 4)) return 1;
     char localPt[16];  // src: GUESS (low) scratch buffer filled from the point
     TESRegionPoint_ctor(localPt, point[0], point[1]);
@@ -182,7 +182,7 @@ unsigned char TESWorldSpace::IsPointInBorderRegion(float* point /* src: GUESS (m
             if (!entry) return result;
             unsigned flags = entry->flags;  // src: GUESS (medium) entry flag word
             // bit6 set, bit5 clear, and owned by self
-            if (((flags >> 6) & 1) && !((flags >> 5) & 1) && (char*)entry->worldSpace == (char*)self) {
+            if (((flags >> 6) & 1) && !((flags >> 5) & 1) && entry->worldSpace == self) {
                 Struct_140312f10_subEntry* subEntry = (Struct_140312f10_subEntry*)entry->subEntry;  // src: GUESS (medium) sub-entry list
                 while (subEntry && subEntry->pointList) {
                     // sub_14025ad80 is BSPolygon2D::ContainsPoint

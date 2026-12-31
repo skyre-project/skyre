@@ -8,6 +8,7 @@
 //   -0x30 parser (0x50), +0x20 ParagraphFormat (0x20), +0x40 TextFormat (0x48), +0xd0 TextFormat (0x48),
 //   rsp+0x60 tag stack {data,size,cap,heap}.
 #include "types/GFxStyledText.h"
+#include "types/GFxTextStyleManager.h"
 #include "types/GMemoryHeap.h"
 #include "slot_call.h"
 #include "types/GFxTextParagraphFormat.h"
@@ -36,9 +37,6 @@ struct Struct_140e38050_self {
 };
 static_assert(sizeof(Struct_140e38050_self) == 0x20, "Struct_140e38050_self layout");
 }
-
-// Opaque_140e38050_a7: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e38050_a7;
 
 // Opaque_140e38050_a8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e38050_a8;
@@ -273,7 +271,7 @@ inline bool isSpaceW(u16 c) {
 // copy a TextFormat (0x48) the way retail does it inline
 void copyTextFormat(char* dst, char* src, void* heapOfFirst) {
     ((GFxTextFormat*)dst)->RefCount = 1;
-    GStringDH_CopyConstructHelper((u64*)&((GFxTextFormat*)dst)->FontList_pData, (u64*)&((GFxTextFormat*)src)->FontList_pData, heapOfFirst);
+    GStringDH_CopyConstructHelper(&((GFxTextFormat*)dst)->FontList_pData, &((GFxTextFormat*)src)->FontList_pData, heapOfFirst);
     GStringDH_CopyConstructHelper((u64*)&((GFxTextFormat*)dst)->Url_pData, (u64*)&((GFxTextFormat*)src)->Url_pData, heapOfFirst);
     char* p = *(char**)&((GFxTextFormat*)src)->pImageDesc;
     if (p) {
@@ -326,7 +324,7 @@ inline void applyClassTf(char* tf, long long cls) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUESS (medium) */, u64 textLength /* src: GUESS (medium) */, Struct_140e44c20* imageList /* src: GUESS (medium) */, char insertNewlines /* src: GUESS (medium) */,
-                              char collapseSpaces /* src: GUESS (medium) */, Opaque_140e38050_a7* styleSheet /* src: GUESS (medium) */, char* defaultFormat /* src: GUESS (medium) */, char* defaultParagraph /* src: GUESS (medium) */) {
+                              char collapseSpaces /* src: GUESS (medium) */, GFxTextStyleManager* styleSheet /* src: GUESS (medium) */, char* defaultFormat /* src: GUESS (medium) */, char* defaultParagraph /* src: GUESS (medium) */) {
     if (!textLength) {
         GFxStyledText_EnsureTermNull(self);
         return 0;
@@ -401,7 +399,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                     if (stk[1]) {
                         char* last = (char*)((OpenTag*)stk[0] + stk[1]);
                         Scaleform_Render_Text_StyledText_AppendString(self, txt, n, 1, (char*)&((OpenTag*)last)[-1].format, (char*)&((OpenTag*)last)[-1].paragraph);
-                        GFxTextFormat_assign(tfr, (char*)&((OpenTag*)last)[-1].format);
+                        GFxTextFormat_assign(tfr, &((OpenTag*)last)[-1].format);
                     } else {
                         Scaleform_Render_Text_StyledText_AppendString(self, txt, n, 1, baseFormat, baseParagraph);
                         GFxTextFormat_assign(tfr, baseFormat);
@@ -421,7 +419,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                         ((HtmlParser*)ps)->tokenStart = nx;
                         ((HtmlParser*)ps)->state = 0x8004;
                         if (((HtmlParser*)ps)->decodesReferences && *nx == 0x26) {
-                            ParseXMLCharacterReference((char*)&((HtmlParser*)ps)->tokenStart);
+                            ParseXMLCharacterReference(&((HtmlParser*)ps)->tokenStart);
                         } else if (nx < ((HtmlParser*)ps)->end) {
                             ((HtmlParser*)ps)->current = *nx;
                             ((HtmlParser*)ps)->next = nx + 1;
@@ -512,7 +510,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                     ((HtmlParser*)ps)->tokenStart = nx;
                     ((HtmlParser*)ps)->state = 0x8002;
                     if (((HtmlParser*)ps)->decodesReferences && *nx == 0x26) {
-                        ParseXMLCharacterReference((char*)&((HtmlParser*)ps)->tokenStart);
+                        ParseXMLCharacterReference(&((HtmlParser*)ps)->tokenStart);
                     } else if (nx < ((HtmlParser*)ps)->end) {
                         ((HtmlParser*)ps)->current = *nx;
                         ((HtmlParser*)ps)->next = nx + 1;
@@ -638,7 +636,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                             img->unk18 = 0;
                             img->unk20 = 0;
                             *(u64*)&img->width = 0;
-                            GFxMatrix2D_SetIdentity((u64*)img->matrix);
+                            GFxMatrix2D_SetIdentity(img->matrix);
                             img->vtable = vtbl_141a3ed10;
                             GStringLH_ctor_fd1b0(&img->url);
                             GStringLH_ctor_fd1b0(&img->id);
@@ -696,7 +694,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                 ((OpenTag*)te)->startPosition = 0;
                 ((OpenTag*)te)->tag = curTag;
                 ((OpenTag*)te)->format.RefCount = 1;
-                GFxValue_ctor_fcc30((u64*)&((OpenTag*)te)->format.FontList_pData, heap);
+                GFxValue_ctor_fcc30(&((OpenTag*)te)->format.FontList_pData, heap);
                 GFxValue_ctor_fcc30((u64*)&((OpenTag*)te)->format.Url_pData, heap);
                 ((OpenTag*)te)->format.Color = 0xFF000000u;
                 *(u32*)&((OpenTag*)te)->format.LetterSpacing = 0;
@@ -1082,7 +1080,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
             heapFree(old);
         }
         *(u64*)&((GFxStyledText*)self)->pDefaultParagraphFormat = np;
-        if (last) GFxTextFormat_assign(tfr, (char*)&((OpenTag*)last)[-1].format);
+        if (last) GFxTextFormat_assign(tfr, &((OpenTag*)last)[-1].format);
     }
     GFxStyledText_EnsureTermNull(self);
     {
@@ -1130,7 +1128,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                                 fmt->unk28 = 1;
                                 fmt->heap = allocHeap;
                                 *(u32*)&fmt->format.RefCount = 1;
-                                GFxValue_ctor_fcc30((u64*)&fmt->format.FontList_pData, (u64)allocHeap);
+                                GFxValue_ctor_fcc30(&fmt->format.FontList_pData, (u64)allocHeap);
                                 GFxValue_ctor_fcc30((u64*)&fmt->format.Url_pData, (u64)allocHeap);
                                 *(u64*)&fmt->format.pImageDesc = 0;
                                 *(u64*)&fmt->format.pFontHandle = 0;

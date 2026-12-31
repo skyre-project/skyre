@@ -2,7 +2,7 @@
 // sub_140dcce30: ctor/scalar-deleting-dtor shape; sets vtables, dtor chain, optional free by flags bit0/bit2.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
-#include "types/GVClass_141a37858.h"
+#include "types/GASSharedObject.h"
 #include "global_names.h"  // global names
 struct Rec;
 extern "C" char DAT_141a37858[];
@@ -12,9 +12,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void GASSharedObject_dtor(void* p);  // 140dccc40
 
-extern "C" GVClass_141a37858* sub_140dcce30(GVClass_141a37858* self, unsigned flags) {
+extern "C" GASSharedObject* sub_140dcce30(GASSharedObject* self, unsigned flags) {
     *(void**)self = GASPrototype_GASSharedObject_GASEnvironment_vftable;
-    self->unk20 = GASPrototype_GASSharedObject_GASEnvironment_vftable_20;
+    self->objectInterface = GASPrototype_GASSharedObject_GASEnvironment_vftable_20;
     void** v = (void**)self + 0xF;
     *v = GASPrototype_GASSharedObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)v);

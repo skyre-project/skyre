@@ -2,6 +2,7 @@
 // Layout: types/BipedAnim.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BipedAnim.cpp.
 #include "types/NiRefObject.h"
+#include "types/TESObjectLIGH.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/TESModel.h"
@@ -419,13 +420,6 @@ namespace {
 struct Struct_14021ca40_manager {
     unsigned char _pad_0[0x18];
     unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
-};
-}
-namespace {
-// Struct_14021ca40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021ca40_entry {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
 };
 }
 typedef long long* (*VFq)(void*);
@@ -879,7 +873,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     clone = (NiAVObject*)NiObject_Clone_dc920(modelNode, &cp);
                 }
 
-                NiNode* node = (NiNode*)(clone ? (char*)clone->AsNode() : 0);  // rbp+0xc0
+                NiNode* node = (clone ? clone->AsNode() : 0);  // rbp+0xc0
                 if (node)
                     niAddRef((char*)node);
                 NiNode* attached = (NiNode*)0;  // rbp-0x80
@@ -919,7 +913,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         attached = (NiNode*)r;
                     } else {
                         niAddRef((char*)node);
-                        attached = (NiNode*)(char*)node;
+                        attached = node;
                         if (fp) {
                             Opaque_140218e50_skin* skin = 0;  // rbp-0x20
                             BipedAnim_LoadPartFaceGenModel((char*)this, idx, (char**)&skin);
@@ -951,8 +945,8 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     BipedAnim* bipedHandle = this;  // rbp+0x10
                     _InterlockedIncrement((volatile long*)this);
                     BipedAnim_AddAddonNodes(modelNode, (char*)node, idx, ref, (char**)&bipedHandle);
-                    if (!*(unsigned char*)&((Struct_140218e50_slot*)slot)->isSkinned && (char*)attached->AsNode() && !attached->parent)
-                        this->root->AttachChild((NiAVObject*)attached, true);
+                    if (!*(unsigned char*)&((Struct_140218e50_slot*)slot)->isSkinned && attached->AsNode() && !attached->parent)
+                        this->root->AttachChild(attached, true);
                     TESForm* special = (TESForm*)BGSDefaultObjectManager_GetDefaultObject(0x161);
                     char* oldPart = *(char**)&((Struct_140218e50_slot*)slot)->partNode;
                     if (oldPart != (char*)attached) {
@@ -1014,9 +1008,9 @@ void BipedAnim::AddAddonNodes(NiObjectNET* self_14021ca40, TESObjectREFR* refr /
     if (manager == 0) return;
     if (src == 0) return;
     if (index != -1) {
-        Struct_14021ca40_entry* entry = (Struct_14021ca40_entry*)*dst;  // src: GUESS (medium)
+        TESObjectLIGH* entry = (TESObjectLIGH*)*dst;  // src: GUESS (medium)
         if (entry == 0) {
-            s64* objRef = (long long*)((TESObjectREFR*)src)->GetBiped2();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+            s64* objRef = ((TESObjectREFR*)src)->GetBiped2();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
             int* newObj = (int*)(*objRef);  // src: GUESS (medium)
             int* oldObj = (int*)*dst;  // src: GUESS (medium)
             if (newObj != oldObj) {
@@ -1024,10 +1018,10 @@ void BipedAnim::AddAddonNodes(NiObjectNET* self_14021ca40, TESObjectREFR* refr /
                 *dst = (long long)newObj;
                 ((void (*)(int* old))BipedAnim_Release)(oldObj);  // retail 0x14021caa2: rcx = old [rbx], released after the store
             }
-            entry = (Struct_14021ca40_entry*)*dst;
+            entry = (TESObjectLIGH*)*dst;
             if (entry == 0) goto L;
         }
-        entry = (Struct_14021ca40_entry*)((Struct_14021ca40_entry_el*)entry)[(long long)index].item;
+        entry = (TESObjectLIGH*)((Struct_14021ca40_entry_el*)entry)[(long long)index].item;
         if (entry != 0 && entry->formType == 0x1f) TESObjectLIGH_GenDynamic(entry, src, refr, true, true, false);
     }
 L:

@@ -1,7 +1,5 @@
 // name: CompactingStore::Accessor::Accessor  // src: COMMUNITY (CrashLogger; the code agrees: stores block and calls Accessor BeginStoreBlockAccess)
-
-// Opaque_140ce4820_value: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ce4820_value;
+#include "types/CompactingStore__Accessor.h"
 
 namespace {
 // Struct_140ce4820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -14,7 +12,7 @@ static_assert(sizeof(Struct_140ce4820_self) == 0x10, "Struct_140ce4820_self layo
 }
 extern "C" void* CompactingStore_Accessor_BeginStoreBlockAccess(void* p);  // 140ce49c0
 
-extern "C" void** sub_140ce4820(Struct_140ce4820_self* self, Opaque_140ce4820_value* apStoreBlock /* name src: FO4_PDB */) {
+extern "C" void** sub_140ce4820(Struct_140ce4820_self* self, CompactingStore__Accessor* apStoreBlock /* name src: FO4_PDB */) {
     self->storeBlock = apStoreBlock;
     self->address = CompactingStore_Accessor_BeginStoreBlockAccess(apStoreBlock);
     return (void**)self;

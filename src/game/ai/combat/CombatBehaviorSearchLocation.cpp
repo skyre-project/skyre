@@ -1,6 +1,7 @@
 // CombatBehaviorSearchLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearchLocation.h
 #include "types/CombatBehaviorSearchLocation.h"
+#include "types/CombatGroup.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatPathState.h"
 #include "types/NiRefObject.h"
@@ -59,8 +60,6 @@ struct Struct_1408c7be0_tlsBlock {
 }
 // Opaque_1408c7be0_combatThread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c7be0_combatThread;
-// Opaque_1408c7be0_inner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408c7be0_inner;
 namespace {
 // Struct_1408c7be0_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7be0_threadState {
@@ -134,8 +133,6 @@ struct Struct_1408c78c0_tlsCtx {
 };
 static_assert(sizeof(Struct_1408c78c0_tlsCtx) == 0x130, "Struct_1408c78c0_tlsCtx layout");
 }
-// Opaque_1408c78c0_ctxObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408c78c0_ctxObj;
 namespace {
 // Struct_1408c78c0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c78c0_c {
@@ -244,8 +241,6 @@ __forceinline void AssignRef(long long* slot, long long newVal) {
 struct BGSSaveGameBuffer;
 struct BSPathingStreamWrite;
 struct PathingStreamSaveGame;
-namespace {
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 extern "C" void BGSWorldLocation_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 1402a1070
@@ -317,7 +312,7 @@ void CombatBehaviorSearchLocation::Update() {
     }
     Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     Struct_1408c7be0_threadState* threadState = (Struct_1408c7be0_threadState*)*(uintptr_t*)&tlsBlock->currentThread;  // src: GUESS (low)
-    Opaque_1408c7be0_inner* inner = (Opaque_1408c7be0_inner*)*((Struct_1408c7be0_unk158*)threadState->controller)->context;  // src: GUESS (low)
+    CombatGroup* inner = (CombatGroup*)*((Struct_1408c7be0_unk158*)threadState->controller)->context;  // src: GUESS (low)
     CombatGroup_InvestigatedSearchLocation((char*)inner, &self->searchLocation);
     CombatBehaviorThread_Ascend(tlsBlock->currentThread);  // src: GUESS (low)
 }
@@ -365,7 +360,7 @@ void CombatBehaviorSearchLocation::Enter() {
     guard.p2 = (char*)target;
 
     // object used as first argument to sub_14081ea50
-    Opaque_1408c78c0_ctxObj* ctxObj = (Opaque_1408c78c0_ctxObj*)*(char**)tlsCtx->behaviorController->unk20;  // src: GUESS (low)
+    CombatGroup* ctxObj = (CombatGroup*)*(char**)tlsCtx->behaviorController->unk20;  // src: GUESS (low)
     ArrSlice slice = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tlsCtx)->currentContext;
     Struct_1408c78c0_elem* elem = (Struct_1408c78c0_elem*)(slice.base ? (*slice.base + slice.off) : 0);  // src: GUESS (low)
 

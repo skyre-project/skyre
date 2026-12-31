@@ -8,7 +8,7 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/TESForm.h"
 #include "types/BGSLocation.h"
-#include "types/Struct_1402b7ce0.h"
+#include "types/TESObjectCELL.h"
 #include "types/TESFile.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESWorldSpace.h"
@@ -422,7 +422,7 @@ struct WorldSpace : Base0, Base20, Base30 {
                         while ((char*)*slot != key) {
                             prev = slot;
                             slot = (uint64_t*)((Struct_WorldSpace_slot*)slot)->unk10;
-                            if (slot == (uint64_t*)tbl->sentinel)
+                            if (slot == tbl->sentinel)
                                 goto done_remove;
                         }
                         uint64_t* next = (uint64_t*)((Struct_WorldSpace_slot*)slot)->unk10;  // src: GUESS (medium) (successor node)
@@ -487,7 +487,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(short gridX /* src: GUESS (medium) */, sh
                 TESFile* child = fileRef->GetThreadSafeFile(0x4000);  // src: GUESS (low) matching child record
                 if (child && this->FindCellInFile(child, x, y)) {
                     if (!area) {
-                        Struct_1402b7ce0* mem = (Struct_1402b7ce0*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium) new cell allocation
+                        TESObjectCELL* mem = (TESObjectCELL*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (medium) new cell allocation
                         area = (TESObjectCELL*)(mem ? TESObjectCELL_ctor((TESObjectCELL*)mem) : nullptr);
                         TESObjectCELL_SetInterior(area, 0);
                         area->CreateCellData();
@@ -555,10 +555,10 @@ bool TESWorldSpace::AddCell(TESObjectCELL* cell /* src: GUESS (medium) */) {
                 do {
                     if (e->key == key) return false;
                     e = e->next;
-                } while (e != ((Entry*)this->cellMap.sentinel));
+                } while (e != (this->cellMap.sentinel));
             }
         }
-        BSTScatterTable_Insert_13bb0((char*)SCATTER_BODY(&this->cellMap), &k, &cellValue, &hash);
+        BSTScatterTable_Insert_13bb0(SCATTER_BODY(&this->cellMap), &k, &cellValue, &hash);
     }
     TESObjectCELL_SetWorldSpace(cell, this);
     return true;
@@ -580,26 +580,26 @@ void TESWorldSpace::AddToSky(void** ref /* src: GUESS (medium) */) {
     TESObjectCELL* destCell = (TESObjectCELL*)((char* (*)(TESWorldSpace*, void*))TESWorldSpace_GetSkyCell)(this, ref);  // src: GUESS (medium)
     if (!destCell) return;
     TESObjectREFR* actorRef = (TESObjectREFR*)(((TESObjectREFR*)ref)->formType == '>' ? (char*)ref : 0);  // src: GUESS (medium)
-    BGSLocation* oldCell = (BGSLocation*)(actorRef ? (char*)actorRef->GetCurrentLocation() : 0);  // src: GUESS (medium)
+    BGSLocation* oldCell = (actorRef ? actorRef->GetCurrentLocation() : 0);  // src: GUESS (medium)
     TESObjectREFR_EnsureStartingPosition(ref);
     if (!ExtraDataList_GetStartingWorldOrCell(((Struct_140311270_ref*)ref)->extraList)) ExtraDataList_SetStartingWorldOrCellForRef(((Struct_140311270_ref*)ref)->extraList, ref);
     char isPersistent = TESObjectREFR_GetRefPersists(ref);  // src: GUESS (medium)
     TESWorldSpace* ownerCell;  // src: GUESS (medium)
     TESObjectCELL* ownerCandidate;  // src: GUESS (low)
-    if (!isPersistent || !(ownerCandidate = (TESObjectCELL*)(char*)((TESObjectREFR*)ref)->GetSaveParentCell()) || (*(unsigned char*)&ownerCandidate->cellFlags & 1) ||  // class: RECORDED (receiver seen in the original game)
-        !(ownerCell = (TESWorldSpace*)(char*)ownerCandidate->worldSpace))
+    if (!isPersistent || !(ownerCandidate = ((TESObjectREFR*)ref)->GetSaveParentCell()) || (*(unsigned char*)&ownerCandidate->cellFlags & 1) ||  // class: RECORDED (receiver seen in the original game)
+        !(ownerCell = ownerCandidate->worldSpace))
         ownerCell = (TESWorldSpace*)TESObjectREFR_GetWorldSpace(ref);
-    if (isPersistent && (char*)ownerCell != ((char*)this) && (char*)ownerCell && ownerCell->persistentCell) TESObjectCELL_RemoveReference_bfe20(ownerCell->persistentCell, ref);
+    if (isPersistent && ownerCell != this && ownerCell && ownerCell->persistentCell) TESObjectCELL_RemoveReference_bfe20(ownerCell->persistentCell, ref);
     destCell->AddReference((TESObjectREFR*)ref, 0);
     if (!BGSLargeRefData_IsLargeRef(ref)) ((TESObjectREFR*)ref)->AddChange(8);  // class: RECORDED (receiver seen in the original game)
-    if (isPersistent && (char*)ownerCell != ((char*)this) && !((unsigned char)(((TESObjectREFR*)ref)->formFlags >> 14) & 1)) {
+    if (isPersistent && ownerCell != this && !((unsigned char)(((TESObjectREFR*)ref)->formFlags >> 14) & 1)) {
         TESObjectCELL* ownerPersistentCell;  // src: GUESS (medium)
         {
             TagScope tag(0x6a);  // src: GUESS (medium) (alloc-tag scope)
             if (!this->persistentCell) {
                 // create the persistent cell on demand
                 TESObjectCELL* cell = 0;  // src: GUESS (medium)
-                Struct_1402b7ce0* mem = (Struct_1402b7ce0*)MMAlloc(0x148);  // src: GUESS (medium)
+                TESObjectCELL* mem = (TESObjectCELL*)MMAlloc(0x148);  // src: GUESS (medium)
                 if (mem) cell = (TESObjectCELL*)TESObjectCELL_ctor((TESObjectCELL*)mem);
                 TESObjectCELL_SetPersistentCell(cell, true);
                 cell->CreateCellData();

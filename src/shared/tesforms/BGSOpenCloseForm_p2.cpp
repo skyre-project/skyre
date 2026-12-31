@@ -48,7 +48,7 @@
 #include "types/ExtraDataListNode.h"
 #include "types/Struct_140676610.h"
 #include "types/Struct_1402f3330.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/Struct_1402ddd00.h"
 #include "types/NiControllerManager.h"
 #include "types/BSAnimationGraphEvent.h"
@@ -186,8 +186,8 @@ struct OpenClose {
         while (type && (const char*)type != NiControllerManager_ms_RTTI) type = type->base;
         if (!type) return;
         manager = (NiControllerManager*)controller;
-        open = manager->GetSequenceByName((char*)&FixedStrings_GetSingleton()->open);
-        close = manager->GetSequenceByName((char*)&FixedStrings_GetSingleton()->close);
+        open = manager->GetSequenceByName(&FixedStrings_GetSingleton()->open);
+        close = manager->GetSequenceByName(&FixedStrings_GetSingleton()->close);
     }
     __forceinline bool AreThere() const { return open && close; }
 };
@@ -256,7 +256,7 @@ struct SP {  // intrusive smart pointer: count at p+0x28 (low 10 bits), releaser
     __forceinline ~SP() {
         if (p) {
             char* o = p + 0x20;
-            unsigned old = _InterlockedExchangeAdd((volatile long*)&((BSHandleRefObject*)o)->_refCount, -1);
+            unsigned old = _InterlockedExchangeAdd(&((BSHandleRefObject*)o)->_refCount, -1);
             if (((old - 1U) & 0x3ff) == 0)
                 ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)o)->DeleteThis)(o);  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -312,10 +312,10 @@ void BGSOpenCloseForm::HandleActivate(TESObjectREFR* self, TESObjectREFR* activa
         const bool isAttached = self->parentCell && self->parentCell->cellState == kAttached;
         char* const toPlay = (char*)(opens ? animations.open : animations.close);
         char* const other = (char*)(opens ? animations.close : animations.open);
-        self->PlayAnimation_Impl((NiTimeController*)animations.manager, toPlay, other, !isAttached);
+        self->PlayAnimation_Impl(animations.manager, toPlay, other, !isAttached);
         if (activator && isAttached) {
             unsigned handle;
-            ExtraDataList_SetOpenCloseActivateRef((char*)&self->extraList, activator->GetHandle(&handle));
+            ExtraDataList_SetOpenCloseActivateRef(&self->extraList, activator->GetHandle(&handle));
         }
         const unsigned kOpenStateChanged = 0x80000000;  // src: GUESS (medium)
         self->AddChange(kOpenStateChanged);

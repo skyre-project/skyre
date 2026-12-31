@@ -19,7 +19,7 @@
 #include "skd_ints.h"
 #include "types/TESObjectWEAP.h"
 #include "types/TESBoundObject.h"
-#include "types/Struct_14088ce20.h"
+#include "types/CombatBehaviorEquipContext.h"
 #include "types/BGSEquipSlot.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/MagicCaster.h"

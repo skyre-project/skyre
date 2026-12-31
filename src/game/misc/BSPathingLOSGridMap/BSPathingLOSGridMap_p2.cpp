@@ -2,6 +2,7 @@
 // Layout: types/BSPathingLOSGridMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingLOSGridMap.cpp.
 #include "array_element.h"
+#include "types/BSNavmeshInfo.h"
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
 #include "types/BSPathingLOSGridMap.h"
@@ -95,8 +96,6 @@ struct Struct_141200650_ref {
 static_assert(sizeof(Struct_141200650_ref) == 0xC, "Struct_141200650_ref layout");
 }
 
-// Opaque_141200650_inner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141200650_inner;
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char *lock);  // 140ce3520
 extern "C" void EmptyFunction_02840();  // 141202840
@@ -156,11 +155,11 @@ struct RefPtr {
     char* p;
     __forceinline RefPtr() : p(nullptr) {}
     __forceinline explicit RefPtr(char* v) : p(v) {
-        if (v) _InterlockedIncrement(reinterpret_cast<volatile long*>((volatile long*)&((Struct_p_a0_15*)v)->unk08[0]));
+        if (v) _InterlockedIncrement(reinterpret_cast<volatile long*>(&((Struct_p_a0_15*)v)->unk08[0]));
     }
     __forceinline ~RefPtr() {
         if (p) {
-            if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>((volatile long*)&((Struct_RefPtr_p*)p)->unk08[0]), -1) == 1) {
+            if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&((Struct_RefPtr_p*)p)->unk08[0]), -1) == 1) {
                 ((PolymorphicObject*)p)->DeletingDtor(1);
             }
         }
@@ -304,7 +303,7 @@ void BSPathingLOSGridMap::Clear() {
 // scrap array, hands the array to sub_141202cb0, then calls sub_1412014f0 for each entry with a live ref; releases refs.
 char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GUESS (medium) */) {
     SKD_FN(141200650);
-    EH(BSReadWriteLock_LockForRead((char*)&this->lock));
+    EH(BSReadWriteLock_LockForRead(&this->lock));
     unsigned want = this->navMeshToLOSGridMap.capacity - (unsigned)(*(int32_t*)&this->navMeshToLOSGridMap.free);  // src: GUESS (medium) live entries to collect
     // one BSScrapArray (retail rsp+0x48): {p0, data, cap} with the size at +0x18
     struct { Blk b; unsigned n[4]; } arrObj = {};  // src: GUESS (medium) scrap array storage
@@ -387,7 +386,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         if (it)
             obj = (Struct_141200650_obj*)it->grid;
         Struct_141200650_got* got = 0;  // src: GUESS (medium) acquired ref
-        Opaque_141200650_inner* inner = (Opaque_141200650_inner*)obj->navMeshInfo;  // src: GUESS (medium) inner ref of the entry
+        BSNavmeshInfo* inner = (BSNavmeshInfo*)obj->navMeshInfo;  // src: GUESS (medium) inner ref of the entry
         if (inner && BSNavmeshInfo_GetNavMesh((char*)inner, (void**)&got))
             EH(BSPathingLOSGrid_SetLOSMapFromSeenTriangles(obj, out));
         do
@@ -396,7 +395,7 @@ char BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(void** losMapOut /* src: GU
         if (got && _InterlockedExchangeAdd((volatile long*)got->refCount, -1) == 1)
             EH(((void (*)(void*, int))(*(const PolymorphicObject_vtbl**)got)->DeletingDtor)(got, 1));
     }
-    EH(BSReadWriteLock_UnlockForRead((char*)&this->lock));
+    EH(BSReadWriteLock_UnlockForRead(&this->lock));
     void** q = (void**)blk.p1;  // src: GUESS (medium) cursor over the scrap array
     if (q) {
         if (arr[0]) {
@@ -499,7 +498,7 @@ char BSPathingLOSGridMap::IsLocationSeen(Struct_141200bc0* keyRef /* src: GUESS 
         return 0;
     while (entry->navMeshID != key) {
         entry = (Struct_141200bc0_entry*)entry->next;
-        if ((char*)entry == (char*)this->navMeshToLOSGridMap.sentinel)
+        if (entry == this->navMeshToLOSGridMap.sentinel)
             return 0;
     }
     return BSPathingLOSGrid_IsLocationSeen((char*)entry->losGrid, (char*)keyRef);

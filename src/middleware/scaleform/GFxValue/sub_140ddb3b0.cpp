@@ -1,6 +1,7 @@
 // name: GFxButtonCharacter::SetStandardMember  // src: SCALEFORM_SDK (slot of a matched vtable 0.500, 3 matched callees agree; declared bool GFxButtonCharacter::SetStandardMember(GFxASCharacter::StandardMember,GASValue const &,bool))
 // sub_140ddb3b0: GFx display object member setter (watch trigger, tabEnabled, scale9Grid)
 #include "types/GASValue.h"
+#include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxButtonCharacter.h"
 #include <stdint.h>
@@ -26,15 +27,6 @@ struct Struct_140ddb3b0_xf0 {
 }
 
 namespace {
-// Struct_140ddb3b0_env2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ddb3b0_env2 {
-    unsigned char _pad_0[0xF8];
-    unsigned char swfVersion;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ddb3b0_env2) == 0xF9, "Struct_140ddb3b0_env2 layout");
-}
-
-namespace {
 // Struct_140ddb3b0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddb3b0_r {
     unsigned char _pad_0[0x25E0];
@@ -50,15 +42,6 @@ struct Struct_140ddb3b0_strNode {
     unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddb3b0_strNode) == 0x14, "Struct_140ddb3b0_strNode layout");
-}
-
-namespace {
-// Struct_140ddb3b0_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddb3b0_env {
-    unsigned char _pad_0[0xF0];
-    char* movieRoot;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ddb3b0_env) == 0xF8, "Struct_140ddb3b0_env layout");
 }
 
 namespace {
@@ -135,7 +118,7 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
     GFxVal val;
     GASValue_ctor_0b700(val.data, (char*)src);
 
-    Struct_140ddb3b0_env* env = (Struct_140ddb3b0_env*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
+    GASEnvironment* env = (GASEnvironment*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
     if ((int)idx > 0x15 && env && GASButtonObject_ctor(buttonCharacter)) {
         long long* stateObject = (long long*)buttonCharacter->scriptObject;
         if (stateObject[0xb]) {
@@ -143,7 +126,7 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
             newVal.data[0] = 0;
             const char* name = GFxASCharacter_MemberTable[idx * 2];
             size_t len = strlen(name);
-            Struct_140ddb3b0_movieRoot* movieRoot = (Struct_140ddb3b0_movieRoot*)env->movieRoot;
+            Struct_140ddb3b0_movieRoot* movieRoot = (Struct_140ddb3b0_movieRoot*)env->StringContext_pContext;
             char* pool = movieRoot->pool;
             Struct_140ddb3b0_strNode* strNode = (Struct_140ddb3b0_strNode*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
             ++strNode->refCount;
@@ -163,8 +146,8 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
     if (GFxASCharacter_SetStandardMember(buttonCharacter, idx, val.data, allowSet)) {
         result = true;
     } else if ((int)idx == 0x24) {
-        Struct_140ddb3b0_env2* env2 = (Struct_140ddb3b0_env2*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
-        if (env2->swfVersion < 8u) {
+        GASEnvironment* env2 = (GASEnvironment*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
+        if (env2->StringContext_SWFVersion < 8u) {
             result = false;
         } else {
             long long* env3 = ((long long* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);

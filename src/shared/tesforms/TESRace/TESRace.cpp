@@ -1,6 +1,7 @@
 // TESRace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRace.h
 #include "types/_nested.h"
+#include "types/TESRace__FaceRelatedData.h"
 #include "types/BGSKeywordForm.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1403e6390.h"
@@ -155,12 +156,6 @@ static_assert(sizeof(Struct_1403e6280_entry) == 0x34, "Struct_1403e6280_entry la
 
 // Opaque_1403e6fc0_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e6fc0_value;
-
-// Opaque_1403e3b30_p4a8: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403e3b30_p4a8;
-
-// Opaque_1403e3b30_p4b0: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403e3b30_p4b0;
 
 namespace {
 // Struct_1403e6390_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -667,7 +662,7 @@ struct BSFixedStringWrap {
     void* data;
     __forceinline BSFixedStringWrap() : data(nullptr) {}
     __forceinline ~BSFixedStringWrap() {
-        ((FnVoidPtr)(void*)&BSFixedString_Release)(this);
+        ((FnVoidPtr)&BSFixedString_Release)(this);
     }
 };
 
@@ -683,14 +678,14 @@ struct LocalizedStringWrap {
     void* data;
     __forceinline LocalizedStringWrap() { BGSLocalizedString_ctor(this); }
     __forceinline ~LocalizedStringWrap() {
-        ((FnVoidPtr)(void*)&BSFixedString_Release)(this);
+        ((FnVoidPtr)&BSFixedString_Release)(this);
     }
 };
 
 struct Base20 : Base20_Sub {
     LocalizedStringWrap name;
     __forceinline ~Base20() {
-        vtbl = ((char*)vtbl_1417e1430);
+        vtbl = vtbl_1417e1430;
     }
 };
 
@@ -761,7 +756,7 @@ struct BodyTextureModel {
     char b[0x28];
     BodyTextureModel() { BGSTextureModel_ctor(this); }
     ~BodyTextureModel() {
-        ((FnVoidPtr)(void*)&TESModel_dtor_eb6a0)(this);
+        ((FnVoidPtr)&TESModel_dtor_eb6a0)(this);
     }
 };
 
@@ -769,7 +764,7 @@ struct BehaviorGraphModel {
     char b[0x28];
     BehaviorGraphModel() { BGSBehaviorGraphModel_ctor(this); }
     ~BehaviorGraphModel() {
-        ((FnVoidPtr)(void*)&TESModel_dtor_eb690)(this);
+        ((FnVoidPtr)&TESModel_dtor_eb690)(this);
     }
 };
 
@@ -777,7 +772,7 @@ struct FixedString {
     void* p;
     FixedString() { BSFixedString_ctor_9a7d0(this); }
     ~FixedString() {
-        ((FnVoidPtr)(void*)&BSFixedString_Release)(this);
+        ((FnVoidPtr)&BSFixedString_Release)(this);
     }
 };
 
@@ -853,14 +848,14 @@ struct RaceBases : Base0, Base20, Base30, Base40, Base50, Base60, Base70, Base88
     __forceinline RaceBases() { SetVtables(); }  // before the members, as the compiler does it
     __forceinline ~RaceBases() {}
     __forceinline void SetVtables() {
-        Base0::vtbl = ((char*)vtbl_141861d68);
-        Base20::vtbl = ((char*)vtbl_141861f48);
-        Base30::vtbl = ((char*)vtbl_141861f80);
-        Base40::vtbl = ((char*)vtbl_141861fa8);
-        Base50::vtbl = ((char*)vtbl_141861fd0);
-        Base60::vtbl = ((char*)vtbl_141861ff8);
-        Base70::vtbl = ((char*)vtbl_141862020);
-        Base88::vtbl = ((char*)vtbl_141862058);
+        Base0::vtbl = vtbl_141861d68;
+        Base20::vtbl = vtbl_141861f48;
+        Base30::vtbl = vtbl_141861f80;
+        Base40::vtbl = vtbl_141861fa8;
+        Base50::vtbl = vtbl_141861fd0;
+        Base60::vtbl = vtbl_141861ff8;
+        Base70::vtbl = vtbl_141862020;
+        Base88::vtbl = vtbl_141862058;
     }
 };
 
@@ -1409,12 +1404,12 @@ void TESRace::ClearData() {
         this->phonemeTargets.size = 0;
     }
 
-    Opaque_1403e3b30_p4a8* p4a8 = (Opaque_1403e3b30_p4a8*)this->faceRelatedData[0];
+    TESRace__FaceRelatedData* p4a8 = (TESRace__FaceRelatedData*)this->faceRelatedData[0];
     if (p4a8) {
         TESRace_FaceRelatedData_dtor(p4a8);
         operator_delete_sized(p4a8, 0xC8);
     }
-    Opaque_1403e3b30_p4b0* p4b0 = (Opaque_1403e3b30_p4b0*)this->faceRelatedData[1];
+    TESRace__FaceRelatedData* p4b0 = (TESRace__FaceRelatedData*)this->faceRelatedData[1];
     this->faceRelatedData[0] = nullptr;
     if (p4b0) {
         TESRace_FaceRelatedData_dtor(p4b0);
@@ -1776,7 +1771,7 @@ bool TESRace::AddDefaultHeadPart(BGSMovementType* key /* src: GUESS (medium) */,
     for (unsigned idx = 0; idx < count;) {  // src: GUESS (medium) table index
         if (found) return hasKey;
         Struct_1403e6390_entry* entry = &((Struct_1403e6390_entry*)this->speedOverrides.unkHashes)[(unsigned long long)idx];  // src: GUESS (medium) table entry
-        if ((char*)entry->movementType == (char*)key) {
+        if (entry->movementType == key) {
             copy40((char*)out, (char*)&entry->speeds);
             out->unk28 = entry->turnSpeed;
             found = true;
@@ -1902,7 +1897,7 @@ void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
         // vfunc+0x38 is called twice in the original; both calls are kept as-is
         Struct_1403e7bd0_target* target = (Struct_1403e7bd0_target*)*(char**)((char*)(*(void* (**)(void*))(*(char**)node + 0x38))(node) + 0x128);  // src: GUESS (low)
         if (target) {
-            if ((*(void* (**)(void*))(target->vtbl)->unk10)(target) == (void*)BSLightingShaderProperty_ms_RTTI) {
+            if ((*(void* (**)(void*))(target->vtbl)->unk10)(target) == BSLightingShaderProperty_ms_RTTI) {
                 unsigned long long flags = target->flags;  // src: GUESS (medium)
                 if ((flags & 0x200000) != 0 || (flags & 0x400) != 0) {
                     char* owner = (char*)target->material;  // src: GUESS (low)
@@ -1958,7 +1953,7 @@ long long TESRace::LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsig
                     if (entry->key == key)
                         return entry->attackAnimations;
                     entry = (Struct_1403e8b50_entry*)entry->next;
-                } while ((char*)entry != (char*)table->sentinel);
+                } while (entry != table->sentinel);
                 return 0;
             }
         }
@@ -2072,10 +2067,10 @@ bool TESRace::IsBeastRace() {
     TESForm* handleAF0 = handleAE8;  // src: GUESS (low) optional default-object race at +0xae8, gated by +0xd19
     // first gate: +0xd19 enables the +0xae8 handle
     if (defaultObjMgr->unkD19 != 0) handleAF0 = defaultObjMgr->unkAE8;
-    if ((TESForm*)this != handleAF0) {
+    if (this != handleAF0) {
         defaultObjMgr = (Struct_1403e8a20_defaultObjMgr*)BGSDefaultObjectManager_func();
         if (defaultObjMgr->unkD1A != 0) handleAE8 = defaultObjMgr->unkAF0;
-        if ((TESForm*)this != handleAE8) return false;
+        if (this != handleAE8) return false;
     }
     return true;
 }
@@ -2166,15 +2161,15 @@ unsigned int TESRace::CreateHead(void* nodeOut__p, TESNPC* npc /* src: GUESS (lo
     Struct_1403e7d10_animData* animData = (Struct_1403e7d10_animData*)(animDataMem ? animDataMem->Construct() : nullptr);  // src: GUESS (medium)
 
     BSFaceGenNiNode* nodeMem = (BSFaceGenNiNode*)MMAlloc(0x168);  // src: GUESS (low)
-    BSFaceGenNiNode* node = (BSFaceGenNiNode*)(nodeMem ? (char*)nodeMem->Construct() : nullptr);  // src: GUESS (medium)
+    BSFaceGenNiNode* node = (nodeMem ? nodeMem->Construct() : nullptr);  // src: GUESS (medium)
 
     NiRefObject* oldNode = (NiRefObject*)nodeOut->faceNode;  // src: GUESS (medium)
-    if ((char*)oldNode != (char*)node) {
+    if (oldNode != node) {
         if (node) {
-            _InterlockedIncrement((volatile long*)(int*)&node->_refCount);
+            _InterlockedIncrement(&node->_refCount);
         }
         nodeOut->faceNode = node;
-        if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1) {
+        if (oldNode && _InterlockedExchangeAdd(&oldNode->_refCount, -1) == 1) {
             oldNode->DeleteThis();
         }
     }
@@ -2191,7 +2186,7 @@ unsigned int TESRace::CreateHead(void* nodeOut__p, TESNPC* npc /* src: GUESS (lo
             _InterlockedIncrement((volatile long*)&animData->_refCount);
         }
         *(char**)&curNode->animationData = (char*)animData;
-        if (oldAnim && _InterlockedExchangeAdd((volatile long*)&oldAnim->_refCount, -1) == 1) {
+        if (oldAnim && _InterlockedExchangeAdd(&oldAnim->_refCount, -1) == 1) {
             ((NiRefObject*)oldAnim)->DeleteThis();
         }
     }
@@ -2380,7 +2375,7 @@ long long TESRace::GetModelLength(int modelIndex /* src: GUESS (medium) */) {
 // the first element whose dword at +0x6c equals `id` (nullptr if none).
 char* TESRace::FindEntryByIdInSlot(int slotIndex /* src: GUESS (medium) */, int id /* src: GUESS (medium) */) {
     SKD_FN(1403e6620);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     char* result = nullptr;  // src: GUESS (high) (returned match, nullptr if none)
     Struct_1403e6620_slot* slot = (Struct_1403e6620_slot*)*(char**)(((char*)self) + (long long)slotIndex * 8 + 0x4a8);  // src: GUESS (medium) (per-slot object)
     if (!slot) return result;

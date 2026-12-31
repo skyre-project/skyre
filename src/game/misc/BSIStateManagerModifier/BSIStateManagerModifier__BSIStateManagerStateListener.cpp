@@ -3,7 +3,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/BGSGamebryoSequenceGenerator.h"
-#include "types/Struct_140bb2d60.h"
+#include "types/BSIStateManagerModifier.h"
 #include "types/BSIStateManagerModifier__BSIStateManagerStateListener.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -59,13 +59,13 @@ BSIStateManagerModifier__BSIStateManagerStateListener* BSIStateManagerModifier__
 // sub_140bb2d00: null-checked dispatch via sub_140ace3b0, then sub_140bb2d60 when obj->+0x42 == 2
 long long BSIStateManagerModifier__BSIStateManagerStateListener::onEnterImplementation_b2d00(long long* arContext /* name src: FO4_PDB */, long long arStateMachine /* name src: FO4_PDB */) {
     SKD_FN(140bb2d00);
-    Struct_140bb2d60* obj = (Struct_140bb2d60*)*arContext;  // src: GUESS (medium) -- object reached through the context pointer
+    BSIStateManagerModifier* obj = (BSIStateManagerModifier*)*arContext;  // src: GUESS (medium) -- object reached through the context pointer
     BGSGamebryoSequenceGenerator* target = (BGSGamebryoSequenceGenerator*)*(int64_t*)&this->stateManager;  // src: GUESS (low) -- second operand passed to sub_140ace3b0 [retyped target -> BGSGamebryoSequenceGenerator: GUESS (confidence: low), read off the code]
     if (target) {
-        if (obj->unk58) {
-            obj = (Struct_140bb2d60*)hkbBehaviorGraph_getNodeClone_ce3b0((char*)obj->unk58, (char*)target);  // src: GUESS (low)
+        if (obj->stateDataData) {
+            obj = (BSIStateManagerModifier*)hkbBehaviorGraph_getNodeClone_ce3b0((char*)obj->stateDataData, (char*)target);  // src: GUESS (low)
             if (obj) {
-                if (obj->unk42 == 2)
+                if (obj->cloneState == 2)
                     return BSIStateManagerModifier_OnStateEntry((char*)obj, arContext, arStateMachine);  // src: GUESS (low)
             }
         }

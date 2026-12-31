@@ -2,6 +2,7 @@
 // Layout: types/AnimationFileManagerSingleton.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with AnimationFileManagerSingleton.cpp.
 #include "types/Struct_140be7410.h"
+#include "types/BSAnimationSetRequest.h"
 #include "types/AnimationFileManagerSingleton.h"
 #include <intrin.h>
 #include "mem_tag_list_push_front.h"
@@ -20,8 +21,6 @@ static_assert(sizeof(Struct_140be7410_Entry_s) == 0x1C, "Struct_140be7410_Entry_
 
 // Opaque_140be7410_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140be7410_c;
-// Opaque_140be7410_rawMem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140be7410_rawMem;
 extern "C" void* BSAnimationSetRequest_ctor(void*, int, void*, void*, bool, void*);  // 140be99d0
 extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void*);  // 140bebc80: smart-pointer release (null-safe)
 extern "C" void BSAnimationSetRequest_IsCompleted(void*);  // 140be9b10
@@ -182,7 +181,7 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int ctorFlags /* src: G
     TagScope tag(0x3a);  // src: GUESS (medium)
     SP sp;  // src: GUESS (medium)
     if (src->count > 0) {
-        Opaque_140be7410_rawMem* rawMem = (Opaque_140be7410_rawMem*)mmAlloc(0x68);  // src: GUESS (high)
+        BSAnimationSetRequest* rawMem = (BSAnimationSetRequest*)mmAlloc(0x68);  // src: GUESS (high)
         Obj* entry = rawMem ? (Obj*)BSAnimationSetRequest_ctor(rawMem, ctorFlags, src, b,  // src: GUESS (medium)
                                                                limited && src->count <= uiMaxPermanentSetSize_Animation, c)
                             : nullptr;  // src: GUESS (high)

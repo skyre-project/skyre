@@ -1,6 +1,7 @@
 // BGSSaveLoadManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadManager.h
 #include "polymorphic_object.h"
+#include "types/BSRandom.h"
 #include "types/_nested.h"
 #include "types/BSTEventSink.h"
 #include "types/BSSaveDataSystemUtilityFile.h"
@@ -118,9 +119,6 @@ namespace {
 struct Struct_1406227f0_entry;
 struct Struct_140624840_entry;
 }
-
-// Opaque_140624840_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140624840_rng;
 
 namespace {
 // Struct_1406227f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -777,7 +775,7 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     sub_140967650(&((Struct_140621be0_a0*)vtables)->unk08);
     BSThread_Initialize(thread, 0x8000);
     BSThread_SetPriority(thread, -1);
-    _InterlockedExchange((volatile long*)&this->unk34C, 0);
+    _InterlockedExchange(&this->unk34C, 0);
     LoadTexts(this);
     return this;
 }
@@ -874,7 +872,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                                     if (entry->next) {
                                         while (entry->key != *pIdx) {
                                             entry = entry->next;
-                                            if ((char*)entry == (char*)entryMap->saveFileHandle) {
+                                            if (entry == entryMap->saveFileHandle) {
                                                 goto check_diff;
                                             }
                                         }
@@ -945,7 +943,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                                 }
                                 BGSSaveLoadManager_Thread_RequestTask(&this->saveLoadThread, &reqRef);
                                 if (reqRef) {
-                                    if (_InterlockedExchangeAdd((volatile long*)&reqRef->_refCount, -1) == 1) {
+                                    if (_InterlockedExchangeAdd(&reqRef->_refCount, -1) == 1) {
                                         ((PolymorphicObject*)reqRef)->DeletingDtor(1);
                                     }
                                 }
@@ -1218,7 +1216,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* name, int kind) {
 // sub_140624840: allocates a unique key from RNG, checks scatter table, updates handle fields, and inserts
 char* BGSSaveLoadManager::GenerateCharacterID() {
     SKD_FN(140624840);
-    Opaque_140624840_rng* rng = (Opaque_140624840_rng*)GetSharedRandomGenerator();  // src: GUESS (medium) RNG engine handle
+    BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (medium) RNG engine handle
     unsigned characterID = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu);  // src: GUESS (medium) candidate ID
     char modFlag = TESDataHandler_CheckModsLoaded(g_pTESDataHandler, 1);  // src: GUESS (low) mod-enabled flag
 
@@ -1357,12 +1355,12 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventK
         } else {
             Struct_140624b40_lastEntry* keyStr = (Struct_140624b40_lastEntry*)BSFixedString_ctor_b0f90(&keyNameTmp, (const char*)*eventKey);  // src: GUESS (low)
             cleanupMask = 1;
-            if (nameGuard.v == (char*)keyStr->saveFileName) {
+            if (nameGuard.v == keyStr->saveFileName) {
                 needGenerate = false;
             } else {
                 Struct_140624b40_lastEntry* defaultStr = (Struct_140624b40_lastEntry*)BSFixedString_ctor_b0f90(&defaultNameTmp, sDefaultPlayerName);  // src: GUESS (low)
                 cleanupMask = 3;
-                if (nameGuard.v == (char*)defaultStr->saveFileName) needGenerate = false;
+                if (nameGuard.v == defaultStr->saveFileName) needGenerate = false;
             }
         }
     }
@@ -1745,7 +1743,7 @@ void BGSSaveLoadManager::PartitionStringList(void* src__p, void* outBase__p) {
     SKD_FN(140629000);
     ArrayHeader* src /* src: GUESS (medium) */ = (ArrayHeader*)src__p;
     Struct_140629000_outBase* outBase /* src: GUESS (medium) */ = (Struct_140629000_outBase*)outBase__p;
-    (void)((void*)this);
+    (void)(this);
     for (unsigned i = 0; i < src->size; ++i) {  // src: GUESS (high)
         char* s = ((char**)src->data)[i];  // src: GUESS (medium)
         BSFixedString resolvedName(s);  // src: GUESS (medium)
@@ -1803,7 +1801,7 @@ int BGSSaveLoadManager::FlushPendingSinks(void* context__p) {
                         if (foundIdx != 0xFFFFFFFFu) needAdd = false;
                     }
                     if (needAdd) {
-                        AllocFn allocFn = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, ((char*)this)};  // src: GUESS (medium) allocator for array grow
+                        AllocFn allocFn = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (this)};  // src: GUESS (medium) allocator for array grow
                         u32 newIdx = ((u32(*)(void* arr, void* alloc, u32 cap, u32 elem))BSTArrayBase_AddUninitialized)(&((Struct_14062f290_self*)this)->sinkCount, &allocFn, ((Struct_14062f290_self*)this)->sinkCapacity, 8);  // src: GUESS (medium) slot index
                         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (newIdx != 0xFFFFFFFFu) ((u64*)*(char**)this)[newIdx] = *addIt;
@@ -1880,9 +1878,9 @@ int BGSSaveLoadManager::FlushPendingSinks(void* context__p) {
             if (lockWords[1] == 1) {
                 lockWords[0] = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&lockWords[1], 0, 1);
+                result = _InterlockedCompareExchange(&lockWords[1], 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockWords[1]);
+                _InterlockedDecrement(&lockWords[1]);
             }
         }
     }

@@ -1,6 +1,7 @@
 // TESObjectCELL: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectCELL.h
 #include "polymorphic_object.h"
+#include "types/BSMultiBoundNode.h"
 #include "types/hkMemoryAllocator.h"
 #include "ref_release.h"
 #include "types/MemoryManager.h"
@@ -144,9 +145,6 @@ struct Opaque_1402b7bc0_pending;
 
 // Opaque_1402da3d0_baseObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402da3d0_baseObj;
-
-// Opaque_1402da3d0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402da3d0_mem;
 
 namespace {
 // Struct_1402b79e0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -569,7 +567,7 @@ void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUE
     ScrapBST listB(count);  // src: GUESS (medium)
     ScrapArr30 nodes;  // src: GUESS (medium)
 
-    VisitCtx ctx = {&nodes, &listA, &listB, ((char*)owner)};  // src: GUESS (medium)
+    VisitCtx ctx = {&nodes, &listA, &listB, (owner)};  // src: GUESS (medium)
     if (visitRoot != 0) {
         visitRoot->ForEachReference((long long*)&ctx);
     } else if (cellGrid != 0) {
@@ -842,10 +840,10 @@ void* TESObjectCELL::ReleaseMembers() {
 
     this->FreeLoadedData();
     void* cur = pLastCheckedPointCell;  // src: GUESS (medium)
-    if (((char*)this) == cur)
+    if ((this) == cur)
         cur = 0;
     pLastCheckedPointCell = cur;
-    if (((char*)TESWaterSystem_pInstance->lastWaterCell) == (char*)this)
+    if ((TESWaterSystem_pInstance->lastWaterCell) == this)
         TESWaterSystem_pInstance->lastWaterCell = nullptr;
 
     *tlsSlot = 0x6a;
@@ -872,7 +870,7 @@ void* TESObjectCELL::ReleaseMembers() {
         if ((newCount & 0x3ff) == 0)
             refObj->DeleteThis();
     }
-    BSScatterTable_Clear_d1270((char*)SCATTER_BODY(&this->references));
+    BSScatterTable_Clear_d1270(SCATTER_BODY(&this->references));
     ExtraDataList_dtor_57470(&this->extraList);
     *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
     BSFixedString_Release(&this->fullName);
@@ -1013,7 +1011,7 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
             }
             roomNode = portal->unk128;
         } else {
-            Opaque_1402da3d0_mem* mem = (Opaque_1402da3d0_mem*)MemoryManager_Allocate_0b9f0(0x138);
+            BSMultiBoundNode* mem = (BSMultiBoundNode*)MemoryManager_Allocate_0b9f0(0x138);
             if (mem)
                 portal = (RefObj*)BSMultiBoundNode_ctor_f2c90((long long*)mem);
             else
@@ -1183,7 +1181,7 @@ void TESObjectCELL::SetBoundMarkersHidden(char setFlag /* src: GUESS (medium) */
         if (entry != 0) {
             // vtbl slot 0x380/8: get 3D root of the object
             Struct_1401b5740_root* root = (Struct_1401b5740_root*)((char* (*)(char*))((void**)entry->unk00)[0x380 / 8])((char*)entry);  // src: GUESS (low) (3D root node)
-            if (root != 0 && entry->baseObject == (void*)typeFilter) {
+            if (root != 0 && entry->baseObject == typeFilter) {
                 // re-query the root after the type check, as the original does
                 root = (Struct_1401b5740_root*)((char* (*)(char*))((void**)entry->unk00)[0x380 / 8])((char*)entry);
                 if (setFlag == 0)
@@ -1220,7 +1218,7 @@ void TESObjectCELL::CreateGroupData(unsigned int* out /* src: GUESS (medium) */,
                 return;
             *out = *(unsigned int*)g_TESObjectCELL_CreateGroupData_int;
             out[3] = 1;
-            TESWorldSpace* src = (TESWorldSpace*)((*(unsigned char*)&this->cellFlags & 1) ? nullptr : (char*)this->worldSpace);  // src: GUESS (medium) -- loaded cell data block
+            TESWorldSpace* src = ((*(unsigned char*)&this->cellFlags & 1) ? nullptr : this->worldSpace);  // src: GUESS (medium) -- loaded cell data block
             out[2] = src ? src->formID : 0;
             out[1] = 0;
             out[4] = 0;

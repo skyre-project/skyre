@@ -6,7 +6,7 @@
 #include "types/Actor.h"
 #include "types/BGSProjectile.h"
 #include "types/CombatInventoryItemMagicT.h"
-#include "types/Struct_1408b3f80.h"
+#include "types/CombatInventoryItemMagicT.h"
 #include "types/Struct_1408742a0.h"
 #include "types/MemoryManager.h"
 #include "types/CombatProjectileAimController.h"
@@ -237,7 +237,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (ref) {
             char* base = ref + 0x20;  // src: GUESS (low)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)base)->DeleteThis();
             }
         }
@@ -305,7 +305,7 @@ struct RefGuard_1408b4d00 {
     __forceinline ~RefGuard_1408b4d00() {
         if (ref) {
             char* rc = ref + 0x20;  // src: GUESS (medium) refcount block of the ref
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -572,7 +572,7 @@ struct RelGuard {
     ~RelGuard() {
         if (p) {
             char* refBlock = p + 0x20;  // src: GUESS (medium) refcounted control block at p+0x20
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refBlock)->_refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)refBlock)->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)refBlock)->DeleteThis();
         }
     }
@@ -897,7 +897,7 @@ bool CombatBehaviorContextMagic::CheckDualCastSpells() {
         guard.ptr = (char*)directPtr;
     }
 
-    return directPtr->unk1D0 == (void*)other->name.data;
+    return directPtr->unk1D0 == other->name.data;
 }
 
 // sub_1408b4fc0  name: CombatBehaviorContextMagic::LoadGame  // src: LE_MAP (?LoadGame@CombatBehaviorContextMagic@@QAEXPAVBGSLoadFormBuffer@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
@@ -936,11 +936,11 @@ long long CombatBehaviorContextMagic::LoadGame(BGSLoadGameBuffer* stream /* src:
     *(int64_t*)&outSlots->unk08 = (long long)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dba60, 0);
     CombatProjectileAimController* ptrNew = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* ptrOld = (NiRefObject*)outSlots->unk10;  // src: GUESS (medium)
-    if ((volatile long*)ptrOld != (volatile long*)ptrNew) {
+    if (ptrOld != ptrNew) {
         if (ptrNew)
-            _InterlockedIncrement((volatile long*)(&ptrNew->_refCount));
+            _InterlockedIncrement((&ptrNew->_refCount));
         outSlots->unk10 = (long long)ptrNew;
-        if (ptrOld && _InterlockedExchangeAdd((volatile long*)&ptrOld->_refCount, -1) == 1)
+        if (ptrOld && _InterlockedExchangeAdd(&ptrOld->_refCount, -1) == 1)
             ptrOld->DeleteThis();
     }
     long long ret = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)

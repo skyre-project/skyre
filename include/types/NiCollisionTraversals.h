@@ -17,7 +17,7 @@ struct Struct_140f22630;  // classhdr: method type
 struct Struct_140f229a0;  // classhdr: method type
 struct NiCollisionRecord;  // classhdr: method type
 struct NiCollisionRecordPair;  // classhdr: method type
-struct Struct_140f228e0;  // classhdr: method type
+struct NiCollisionData;
 struct NiCollisionTarget;  // classhdr: method type
 struct NiCollisionContactRecord;  // classhdr: method type
 struct NiCollisionTraversals {
@@ -38,7 +38,7 @@ struct NiCollisionTraversals {
     static SKD_METHOD char FindIntersectionsTriBasedGeom(float* origin /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */, NiPick* ctx /* src: GUESS (low) */, BSGeometry* obj /* src: GUESS (medium) */); // sub_140f22000
     static SKD_METHOD long long Test_NIBOUNDvsNIBOUND(float fTime /* src: GUESS (high) */, Struct_140f22630* refA /* src: GUESS (low) */, Struct_140f229a0* refB /* src: GUESS (low) */, bool* outFlag /* src: GUESS (high) */); // sub_140f22630
     static SKD_METHOD unsigned char Test_OBBvsABV(float fTime /* src: GUESS (medium) */, NiCollisionRecord* refA /* src: GUESS (low) */, NiCollisionRecordPair* refB /* src: GUESS (low) */, void* paramsA__p, void* paramsB__p, Struct_140f20b20* fallbackArg /* src: GUESS (low) */); // sub_140f22820
-    static SKD_METHOD __int64 Test_TRIvsTRI(float scale /* src: GUESS (low) */, Struct_140f228e0* ownerA /* src: GUESS (low) */, NiCollisionTarget* ownerB /* src: GUESS (low) */, Struct_140f20b20* extra /* src: GUESS (low) */); // sub_140f228e0
+    static SKD_METHOD __int64 Test_TRIvsTRI(float scale /* src: GUESS (low) */, NiCollisionData* ownerA /* src: GUESS (low) */, NiCollisionTarget* ownerB /* src: GUESS (low) */, Struct_140f20b20* extra /* src: GUESS (low) */); // sub_140f228e0
     static SKD_METHOD long long Test_TRIvsABV(float fTime /* src: GUESS (medium) */, NiCollisionRecord* collisionRecord /* src: GUESS (low) */, long long queryHandle /* src: GUESS (low) */, Struct_140f20b20* volumeRecord /* src: GUESS (low) */); // sub_140f22980
     static SKD_METHOD long long Test_ABVvsABV(float fTime /* src: GUESS (high) */, Struct_140f22630* objA /* src: GUESS (low) */, Struct_140f229a0* objB /* src: GUESS (low) */, char* hitFlag /* src: GUESS (medium) */); // sub_140f229a0
     static SKD_METHOD __int64 HandleCollisions(float value /* src: GUESS (low) */, Struct_140f213a0* pairA /* src: GUESS (medium) */, Struct_140f213a0* pairB /* src: GUESS (medium) */, NiCollisionContactRecord* collisionContactRecord, void* out__p); // sub_140f22a20

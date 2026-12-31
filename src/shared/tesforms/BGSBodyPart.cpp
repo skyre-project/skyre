@@ -14,7 +14,7 @@
 #include "types/MemoryManager.h"
 #include "types/QueuedFile.h"
 #include <intrin.h>
-#include "types/Struct_140261450.h"
+#include "types/BGSExplosion.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSDebris.h"
 namespace {
@@ -112,7 +112,7 @@ __forceinline void ResolveRef(
         TESFile* ctx = TESForm_GetFile((TESForm*)form, -1);  // src: GUESS (low) (lookup context for key)
         TESForm_AddCompileIndex((TESForm*)&key, ctx);
         TESForm* lookedUp = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) (returned by key lookup)
-        *(void**)(self + dstOff) = RTDynamicCast_a97da(lookedUp, 0, (void*)TESForm_TypeDescriptor, tgt, 0);
+        *(void**)(self + dstOff) = RTDynamicCast_a97da(lookedUp, 0, TESForm_TypeDescriptor, tgt, 0);
     }
 }
 }
@@ -412,13 +412,13 @@ void BGSBodyPart::TestHavokLayer() {
     BGSDebris* member88 = (BGSDebris*)self->explosionGenericDebris;  // src: GUESS (low) member at +0x88
     if (member88)
         BGSDebris_TestHavokLayer_5f180(member88);
-    Struct_140261450* member90 = (Struct_140261450*)self->explosion;  // src: GUESS (low) member at +0x90
+    BGSExplosion* member90 = (BGSExplosion*)self->explosion;  // src: GUESS (low) member at +0x90
     if (member90)
         BGSExplosion_TestHavokLayer(member90);
     BGSDebris* memberA8 = (BGSDebris*)self->dismemberGenericDebris;  // src: GUESS (low) member at +0xA8
     if (memberA8)
         BGSDebris_TestHavokLayer_5f180(memberA8);
-    Struct_140261450* memberB0 = (Struct_140261450*)self->dismemberExplosion;  // src: GUESS (low) member at +0xB0
+    BGSExplosion* memberB0 = (BGSExplosion*)self->dismemberExplosion;  // src: GUESS (low) member at +0xB0
     if (memberB0)
         BGSExplosion_TestHavokLayer(memberB0);
     BGSImpactDataSet* memberD8 = (BGSImpactDataSet*)self->dismemberImpactDataSet;  // src: GUESS (low) member at +0xD8

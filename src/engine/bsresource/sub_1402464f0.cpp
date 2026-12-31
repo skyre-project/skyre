@@ -6,6 +6,7 @@
 // (sub_140ec8700/sub_140ec87d0 under a sub_140ec7ef0 guard) after inserting it (sub_140245760). Returns whether an entry
 // was produced and stores it through a3.
 #include "types/Struct_140245760_1.h"
+#include "types/BPlusTreeCursorState.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BPlusTreeCursorState;
@@ -57,9 +58,6 @@ struct Struct_1402464f0_out {
 };
 static_assert(sizeof(Struct_1402464f0_out) == 0x8, "Struct_1402464f0_out layout");
 }
-
-// Opaque_1402464f0_v: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402464f0_v;
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" void* BSResource_EntryDB_FindOrCreateEntry_45760(void* table, void* key);  // 140245760
@@ -114,7 +112,7 @@ extern "C" bool sub_1402464f0(Struct_1402464f0_self* self /* src: GUESS (high) *
         _InterlockedDecrement((volatile long*)&table->lock);
         if (!res) {
             LoadGuard g;  // src: GUESS (medium)
-            Opaque_1402464f0_v* v = nullptr;  // src: GUESS (low)
+            BPlusTreeCursorState* v = nullptr;  // src: GUESS (low)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(g.b + 8), key, &v)) {
                 res = (Struct_1402464f0_res*)BSResource_EntryDB_FindOrCreateEntry_45760(table, key);
                 if (!res->stream) {

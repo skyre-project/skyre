@@ -2,6 +2,7 @@
 // Layout: types/BSShaderUtil.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShaderUtil.cpp.
 #include "types/BSShaderUtil.h"
+#include "types/NiAVObject.h"
 #include <stdint.h>
 #include <windows.h>
 #include "types/NiObject.h"
@@ -112,14 +113,6 @@ struct Struct_141514c80_resultBytes {
 };
 static_assert(sizeof(Struct_141514c80_resultBytes) == 0x8, "Struct_141514c80_resultBytes layout");
 }
-namespace {
-// Struct_141514c80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141514c80_self {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141514c80_self) == 0xF8, "Struct_141514c80_self layout");
-}
 extern "C" int BSShaderUtil_FindShadowGeometry(NiAVObject* self, void* out);  // 141518110
 // sub_141515460: init u16 to 0xFFFF, call sub_141517ce0(a1, &v), return v
 struct Opaque_141515460_self;
@@ -132,7 +125,7 @@ extern "C" void sub_141517c10();
 void BSShaderUtil::SetWeaponBloodAmount(NiObject* self, float normalized /* src: GUESS (medium) */) {
     SKD_FN(1415153e0);
     Tmp t;  // src: GUESS (medium)
-    t.vt = (void*)&sub_141517550;
+    t.vt = &sub_141517550;
     t.v = (int)(long long)((1.0f - normalized) * 255.0f);
     BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(self, (void**)&t);
 }
@@ -147,7 +140,7 @@ unsigned long long BSShaderUtil::SetEditorAlphaTestRef(NiObject* self_141515430,
         void* fn;
         int v;
     } visitor;  // src: GUESS (low) (callback + value pair)
-    visitor.fn = (void*)sub_141517520;
+    visitor.fn = sub_141517520;
     visitor.v = value;
     return BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(self, (void**)&visitor);
 }
@@ -381,9 +374,9 @@ void BSShaderUtil::SetCameraFOV(BSSceneGraph* self, float fov /* src: GUESS (med
 // static
 int BSShaderUtil::SetShadowFlags(void* self__p) {
     SKD_FN(141514c80);
-    Struct_141514c80_self* self /* src: GUESS (medium) */ = (Struct_141514c80_self*)self__p;
+    NiAVObject* self /* src: GUESS (medium) */ = (NiAVObject*)self__p;
     unsigned short queryResult = 0;  // src: GUESS (medium) 16-bit result filled by sub_141518110
-    BSShaderUtil_FindShadowGeometry((NiAVObject*)self, &queryResult);
+    BSShaderUtil_FindShadowGeometry(self, &queryResult);
     Struct_141514c80_resultBytes* resultBytes = (Struct_141514c80_resultBytes*)&queryResult;  // src: GUESS (high) byte view of the result
     unsigned int oldFlags = self->flags;  // src: GUESS (medium) flag word at +0xF4
     unsigned int flagsAfterBit23 = oldFlags & 0xFF7FFFFF;  // src: GUESS (medium) bit 23 cleared
@@ -413,5 +406,5 @@ unsigned short BSShaderUtil::GetEditorAlphaTestRef(void* self__p) {
 void BSShaderUtil::InvalidateRenderPasses() {
     SKD_FN(141516f50);
     char* a = (char*)this;
-    ((void (*)(char*, void*))sub_141517c10)(a, (char*)sub_1415175f0);
+    ((void (*)(char*, void*))sub_141517c10)(a, sub_1415175f0);
 }

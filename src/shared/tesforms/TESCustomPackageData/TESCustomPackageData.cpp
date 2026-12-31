@@ -1,6 +1,7 @@
 // TESCustomPackageData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESCustomPackageData.h
 #include "types/Character.h"
+#include "types/PackageTarget.h"
 #include "types/Struct_14049ed10.h"
 #include "types/Struct_14044bcd0.h"
 #include "types/IAIWorldLocationHandle.h"
@@ -178,17 +179,12 @@ struct Opaque_14049ef00_treeBase;
 // Opaque_14049f360_lookupResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049f360_lookupResult;
 
-// Opaque_14049f440_ptrA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14049f440_ptrA;
-
 // Opaque_14049f440_vtblResultA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049f440_vtblResultA;
 
 // Opaque_14049f440_vtblResultB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049f440_vtblResultB;
 
-// Opaque_14049f9a0_head: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14049f9a0_head;
 extern "C" char vtbl_1418d5930[];
 extern "C" void BGSPackageDataList_ctor(void*);  // 14044b560
 extern "C" char DAT_1418d5930[];
@@ -292,8 +288,6 @@ struct NodeWrapper {
 extern "C" char DAT_1418d5730[];
 extern "C" void BGSPackageDataList_dtor(void* p);  // 14044b580
 struct Opaque_14049f2b0_arg;
-// Opaque_14044cfe0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14044cfe0_owner;
 extern "C" unsigned char BGSPackageDataList_GetUIDForData(void* self, void* arg);  // 14044c140
 extern "C" const char* BGSPackageDataNameMap_GetName(void* table, unsigned char idx);  // 14044ce20
 extern "C" char DAT_1418c44e8[];
@@ -547,7 +541,7 @@ long long TESCustomPackageData::InitKeepAnEyeOnPackageData(TESObjectREFR* srcArg
         slotPtr = (char*)0x18;
         objA = (char*)8;
     }
-    Opaque_14049f440_ptrA* ptrA = (Opaque_14049f440_ptrA*)*(char**)slotPtr;  // src: GUESS (low)
+    PackageTarget* ptrA = (PackageTarget*)*(char**)slotPtr;  // src: GUESS (low)
     PackageTarget_SetTargType((unsigned char*)ptrA, 0);
     unsigned* outHandle = srcArg->GetHandle(&outVal);  // src: GUESS (low)
     PackageTarget_SetTargReferenceHandle((char*)ptrA, (char*)outHandle);
@@ -617,7 +611,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(char* sourceRef /* src: G
         headSlot = (char**)0x18;
         nodeBase = (char*)8;
     }
-    Opaque_14049f9a0_head* head = (Opaque_14049f9a0_head*)*headSlot;  // src: GUESS (low)
+    PackageTarget* head = (PackageTarget*)*headSlot;  // src: GUESS (low)
     PackageTarget_SetTargType((unsigned char*)head, (unsigned int)nullptr);
     unsigned outVal;  // src: GUESS (low)
     unsigned* sourceBuf = ((TESObjectREFR*)sourceRef)->GetHandle(&outVal);  // src: GUESS (low)
@@ -670,7 +664,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(char* sourceRef /* src: G
     flagsC->flags &= ~2ULL;
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, flagsC, 0xFF);
 
-    *((char*)((Struct_14049f9a0_followPackage*)followPackage)->unk38) = flagByte;
+    *(((Struct_14049f9a0_followPackage*)followPackage)->unk38) = flagByte;
     BGSProcedureBase_ParameterArray_SetPointerMode((char*)&followPackage->parameters, (char*)procList);
     int pathCount = followPackage->GetNumParamsExpected();  // src: GUESS (medium)
     BGSProcedureBase_ParameterArray_SetParam((long long*)&followPackage->parameters, pathCount - 1, 0);
@@ -715,7 +709,7 @@ const char* TESCustomPackageData::GetName(void* apPackData__p) {
     unsigned char idx = BGSPackageDataList_GetUIDForData(&this->data, apPackData);  // src: GUESS (medium) lookup index at this+8
     if (idx == 0xFF)
         return str_Unknown_copy2;
-    Opaque_14044cfe0_owner* table = (Opaque_14044cfe0_owner*)this->nameMap;  // src: GUESS (medium) table pointer at +0x28
+    BGSPackageDataNameMap* table = this->nameMap;  // src: GUESS (medium) table pointer at +0x28
     if (!table)
         return str_Unknown_copy2;
     return BGSPackageDataNameMap_GetName(table, idx);

@@ -2,7 +2,7 @@
 // Layout: types/InventoryMenu.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with InventoryMenu.cpp.
 #include "types/NiRefObject.h"
-#include "types/Struct_1406eb9f0.h"
+#include "types/InventoryEntryData.h"
 #include "types/ItemList.h"
 #include "types/TESObjectREFR.h"
 #include "types/InventoryChanges.h"
@@ -134,7 +134,7 @@ long long InventoryMenu::PerformPartialUpdate() {
                 if (matchedRef)
                     InventoryChanges_RefreshEnchantedWeapons(matchedRef, invChanges);
             }
-            Struct_1406eb9f0* entry = (Struct_1406eb9f0*)invChanges->GetInventoryItemAt(0);  // src: GUESS (medium)
+            InventoryEntryData* entry = (InventoryEntryData*)invChanges->GetInventoryItemAt(0);  // src: GUESS (medium)
             for (unsigned index = 1; entry; ++index) {  // src: GUESS (medium)
                 if (InventoryEntryData_IsPlayable(entry)) {
                     Struct_1409457b0_listEntry* listEntry = (Struct_1409457b0_listEntry*)Menu_AddListEntry(itemList, entry, &handle);  // src: GUESS (low)
@@ -143,7 +143,7 @@ long long InventoryMenu::PerformPartialUpdate() {
                     InventoryEntryData_dtor((Owner*)entry);
                     operator_delete_sized(entry, 0x18);
                 }
-                entry = (Struct_1406eb9f0*)invChanges->GetInventoryItemAt(index);
+                entry = (InventoryEntryData*)invChanges->GetInventoryItemAt(index);
             }
             if (heldRef) {
                 unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1409457b0_heldRef_2*)heldRef)->refCount, -1) - 1;  // src: GUESS (high)

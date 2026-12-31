@@ -1,6 +1,7 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteObjectTableEntryFunctor::operator()  // src: LE_MAP (??RWriteObjectTableEntryFunctor@?A0x961a2929@Internal@BSScript@@QAE?AW4ForEachResult@BSContainer@@ABVAttachedScript@23@@Z, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1414c8470: writes a Papyrus script object table entry to the save game stream
 #include "types/BSScript__IHandleReaderWriter.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include "types/SaveStorageWrapper.h"
 #include "types/BSMemStorage.h"
@@ -16,9 +17,6 @@ struct Struct_1414c8470_obj {
 };
 static_assert(sizeof(Struct_1414c8470_obj) == 0x10, "Struct_1414c8470_obj layout");
 }
-
-// Opaque_1414c8470_mgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414c8470_mgr;
 
 namespace {
 // Struct_1414c8470_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -128,7 +126,7 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
     bool registerOk = false;  // src: GUESS (low)
     if (stateOk) {
         BSScript__IVMSaveLoadInterface* vm = (BSScript__IVMSaveLoadInterface*)ctx->virtualMachine;  // src: GUESS (low)
-        Opaque_1414c8470_mgr* mgr = (Opaque_1414c8470_mgr*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)vm)->GetWritableStringTable)(vm);
+        BSScript__Internal__WritableStringTable* mgr = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)vm)->GetWritableStringTable)(vm);
         if (BSScript_Internal_WritableStringTable_WriteStringCI(mgr, (void*)ctx->stream, &scriptName.data)) {
             registerOk = true;
         }
@@ -169,8 +167,8 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
             buffer,
             0x400,
             "Failed to write object table entry for script %s attached to %s to save game",
-            (const char*)scriptName.data,
-            (const char*)targetName.data);
+            scriptName.data,
+            targetName.data);
         void* log = (void*)ctx->log;  // src: GUESS (low)
         (*(void (**)(void*, char*, uint64_t))(*(uintptr_t*)log + 0x18))(log, buffer, 2);
     }

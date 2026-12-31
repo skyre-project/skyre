@@ -253,12 +253,6 @@ struct Opaque_1403c39c0_scrapArray__p;
 // Opaque_1403ca2e0_visit__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403ca2e0_visit__p;
 
-// Opaque_1403be960_handler: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403be960_handler;
-
-// Opaque_1403bea80_lookup: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403bea80_lookup;
-
 // Opaque_1403c14a0_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c14a0_outPtr;
 
@@ -409,7 +403,7 @@ extern "C" char DAT_14209c960[];
 extern "C" void* DAT_14209c980;
 namespace {
 __forceinline void RelB(NiRefObject* o) {
-    if (_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&o->_refCount, -1) == 1)
         ((NiRefObject*)o)->DeleteThis();
 }
 struct RefB {
@@ -719,8 +713,6 @@ struct StrTmp {
     ~StrTmp() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }
-// Opaque_140187db0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140187db0_self;
 extern "C" long long ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage(char* self, Actor* arg);  // 140187db0
 extern "C" void BGSRelationship_FindBestAndWorst(void* obj, void* out);  // 1403c9eb0
 namespace {
@@ -974,7 +966,7 @@ long long TESNPC::ComputeSpectatorOverrideInteruptPackage(Actor* ctx /* src: GUE
     SKD_FN(1403be960);
     typedef char* (*fn_1401728d0_t)(char*);
     // ctx+0x70 is the lookup key for the handler table
-    Opaque_1403be960_handler* handler /* src: GUESS (low) */ = (Opaque_1403be960_handler*)((fn_1401728d0_t)(void*)ExtraDataList_GetExtraAliasInstanceArray)((char*)&ctx->extraList);
+    ExtraAliasInstanceArray* handler /* src: GUESS (low) */ = (ExtraAliasInstanceArray*)((fn_1401728d0_t)(void*)ExtraDataList_GetExtraAliasInstanceArray)((char*)&ctx->extraList);
     long long result /* src: GUESS (medium) */;
     if (!handler)
         return ((long long)this->ComputePackage(ctx, this->spectatorOverRidePackList));
@@ -1002,7 +994,7 @@ long long TESNPC::ComputeCorpseOverrideInteruptPackage(Actor* target /* src: GUE
 // sub_1403bea80 -- try handler from obj+0x70 lookup; if absent or it declines, fall back to sub_1403c85f0(this, obj, (BGSListForm*)(this->+0x180)).
 TESPackage* TESNPC::ComputeEnterCombatOverrideInteruptPackage(Actor* obj /* src: GUESS (low) */) {
     SKD_FN(1403bea80);
-    Opaque_1403bea80_lookup* lookup /* src: GUESS (low) */ = (Opaque_1403bea80_lookup*)((void* (*)(void*))ExtraDataList_GetExtraAliasInstanceArray)(&obj->extraList);
+    ExtraAliasInstanceArray* lookup /* src: GUESS (low) */ = (ExtraAliasInstanceArray*)((void* (*)(void*))ExtraDataList_GetExtraAliasInstanceArray)(&obj->extraList);
     if (lookup) {
         TESForm* pack /* src: GUESS (medium) */ = (TESForm*)ExtraAliasInstanceArray_FindEnterCombatOverrideInteruptPackage(lookup, obj);
         if (pack) return (TESPackage*)pack;
@@ -1040,7 +1032,7 @@ void TESNPC::AddRelationship(BGSRelationship* item /* src: GUESS (medium) */) {
         do {
             if (found != 0xFFFFFFFF) break;
             found = i;
-            if (((void**)*(void***)arr)[i] != (void*)item) found = 0xFFFFFFFF;
+            if (((void**)*(void***)arr)[i] != item) found = 0xFFFFFFFF;
             ++i;
         } while (i < count);
         if (found != 0xFFFFFFFF) return;
@@ -1426,7 +1418,7 @@ void TESNPC::FixDisplayedHeadParts(TESObjectREFR* obj, char* own) {
     SKD_FN(1403c2940);
     if (own != 0 || (own = (char*)TESObjectREFR_Get3D2(obj)) != 0) {
         NiNode* ent = BSUtilities_GetObjectByName((NiAVObject*)own, &FixedStrings_GetSingleton()->bsFaceGenNiNodeSkinned, true);  // src: GUESS (medium) extra-data entry for the owner
-        TESRace* limb = (TESRace*)((TESNPC*)obj->data.objectReference)->race;  // src: GUESS (medium) limb record
+        TESRace* limb = ((TESNPC*)obj->data.objectReference)->race;  // src: GUESS (medium) limb record
         InventoryChanges* ref;  // src: GUESS (low) worn-mask query target
         if (ent != 0 && (ref = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(obj)) != 0) {
             unsigned mask = ref->GetWornMask();  // src: GUESS (medium) worn mask
@@ -1482,7 +1474,7 @@ char TESNPC::PrepareHeadPart(void** holder /* src: GUESS (low) */, int* actor /*
             BSTriShape* targetData = target->AsTriShape();  // src: GUESS (low)
             BSShaderProperty* extra = targetData->shaderProperty;  // src: GUESS (low)
             if (extra &&
-                ((NiObject*)extra)->GetRTTI() == (void*)BSLightingShaderProperty_ms_RTTI &&
+                ((NiObject*)extra)->GetRTTI() == BSLightingShaderProperty_ms_RTTI &&
                 actor[0x1B] == 1) {
                 char pathBuf[312];  // src: GUESS (medium)
                 volatile long* refHeld = nullptr;  // src: GUESS (low)
@@ -1498,7 +1490,7 @@ char TESNPC::PrepareHeadPart(void** holder /* src: GUESS (low) */, int* actor /*
                         tmpRef = (NiRefObject*)newRef;
                     }
                     if (tmpRef) {
-                        if (_InterlockedExchangeAdd((volatile long*)&tmpRef->_refCount, -1) == 1)
+                        if (_InterlockedExchangeAdd(&tmpRef->_refCount, -1) == 1)
                             tmpRef->DeleteThis();
                         refHeld = (volatile long*)refCopy;
                     }
@@ -1513,7 +1505,7 @@ char TESNPC::PrepareHeadPart(void** holder /* src: GUESS (low) */, int* actor /*
                         }
                         *(volatile long**)&proc->tintTexture = refHeld;
                         if (oldRef) {
-                            if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+                            if (_InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
                                 oldRef->DeleteThis();
                             refHeld = (volatile long*)refCopy;
                         }
@@ -1639,7 +1631,7 @@ void TESNPC::sub_1403c3ec0(void** refOut /* src: GUESS (medium) */) {
     if (prevRef) {
         *refOut = 0;
         // last reference dropped: call the object's virtual release (slot 1)
-        if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)prevRef)->_refCount, -1) == 1) ((NiRefObject*)prevRef)->DeleteThis();
+        if (_InterlockedExchangeAdd(&((NiRefObject*)prevRef)->_refCount, -1) == 1) ((NiRefObject*)prevRef)->DeleteThis();
     }
     unsigned hash;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_8Bytes(&hash, (long long)this);
@@ -1659,7 +1651,7 @@ void TESNPC::sub_1403c3ec0(void** refOut /* src: GUESS (medium) */) {
                 if (newRef) _InterlockedIncrement((volatile long*)(newRef + 1));
                 *refOut = newRef;
                 if (curRef) {
-                    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)curRef)->_refCount, -1) == 1) ((NiRefObject*)curRef)->DeleteThis();
+                    if (_InterlockedExchangeAdd(&((NiRefObject*)curRef)->_refCount, -1) == 1) ((NiRefObject*)curRef)->DeleteThis();
                 }
             }
         }
@@ -1672,7 +1664,7 @@ bool TESNPC::InitWornObject(Actor* refCandidateIn /* src: GUESS (low) */, void**
     SKD_FN(1403c4080);
     bool handled = false;  // src: GUESS (low)
     TESObjectARMO* form = (TESObjectARMO*)args->unk00;  // src: GUESS (medium)
-    Actor* refCandidate = (Actor*)((refCandidateIn->formType == 0x3E) ? ((char*)refCandidateIn) : nullptr);  // src: GUESS (medium)
+    Actor* refCandidate = ((refCandidateIn->formType == 0x3E) ? (refCandidateIn) : nullptr);  // src: GUESS (medium)
     char* targetRef = refCandidate ? (char*)refCandidate->currentProcess : nullptr;  // src: GUESS (medium)
 
     if (!form)
@@ -1872,7 +1864,7 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
 // blitted in and the count (*param_5) is updated as a byte-wrapped sum.
 void TESNPC::CopyHeadPartsFrom(long long srcEntries /* src: GUESS (medium) source of 8-byte entries */, size_t count /* src: GUESS (medium) number of entries to append */, long long* arrayData /* src: GUESS (medium) pointer slot to array data */, unsigned* arrayCount /* src: GUESS (medium) current entry count */) {
     SKD_FN(1403c5960);
-    (void)((void*)this);
+    (void)(this);
     int addCount = count;  // src: GUESS (medium) low 32 bits of count
     if (addCount == 0) return;
 
@@ -2213,7 +2205,7 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
                             if (ref) {
                                 long long fieldAddr = (long long)part + 0xE0;  // src: GUESS (low)
                                 if (fieldAddr) {
-                                    ret = ((long long (*)(char* const* self))BSFixedString_length)((char**)&((TESModelTri*)fieldAddr)->model.data);  // src: GUESS (low)
+                                    ret = ((long long (*)(char* const* self))BSFixedString_length)(&((TESModelTri*)fieldAddr)->model.data);  // src: GUESS (low)
                                     if ((unsigned)ret)
                                         ret = BSFaceGenModel_ApplyMorphToExistingMesh((char*)ref, ctxArg2, (void**)fieldAddr, (void**)&addRefObj, scale, 1);  // src: GUESS (low)
                                 }
@@ -2226,7 +2218,7 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
                             }
                             NiRefObject* refCounted = (NiRefObject*)addRefObj;  // src: GUESS (medium)
                             if (refCounted) {
-                                ret = (unsigned)_InterlockedExchangeAdd((volatile long*)(int*)&refCounted->_refCount, -1);
+                                ret = (unsigned)_InterlockedExchangeAdd(&refCounted->_refCount, -1);
                                 if ((unsigned)ret == 1)
                                     ret = ((long long (*)(void*))(*(const NiRefObject_vtbl**)refCounted)->DeleteThis)(refCounted);
                             }
@@ -2250,7 +2242,7 @@ void TESNPC::CopyTemplateArray(const char* rhs /* src: GUESS (medium) */) {
         arr->unk10 = 0;
     }
     tls_memContext = 0x65;
-    BSTArray_CopyTo((char*)&((TESActorBaseData*)rhs)->factions.data, arr);
+    BSTArray_CopyTo(&((TESActorBaseData*)rhs)->factions.data, arr);
 }
 
 // sub_1403be2a0  name: TESNPC::GetModel  // src: FO4_PDB (TESNPC::GetModel, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.75; callees same 2, other 0)
@@ -2283,7 +2275,7 @@ void TESNPC::GetRaceEditorID(char* out /* src: GUESS (medium) */) {
 // sub_1403bea20: look up via sub_1401728d0(a2+0x70) and sub_140187db0; fall back to sub_1403c85f0(a1, a2, a1->[0x178]) when either yields null.
 long long TESNPC::ComputeGuardWarnOverrideInteruptPackage(Actor* form /* src: GUESS (low) */) {
     SKD_FN(1403bea20);
-    Opaque_140187db0_self* lookup = (Opaque_140187db0_self*)((char* (*)(char*))ExtraDataList_GetExtraAliasInstanceArray)((char*)(&form->extraList));  // src: GUESS (medium)
+    ExtraAliasInstanceArray* lookup = (ExtraAliasInstanceArray*)((char* (*)(char*))ExtraDataList_GetExtraAliasInstanceArray)((char*)(&form->extraList));  // src: GUESS (medium)
     long long result;  // src: GUESS (medium)
     // Fall back to the slow path when the first lookup yields nothing.
     if (!lookup)
@@ -2361,7 +2353,7 @@ void* TESNPC::FindEntryByKey(unsigned int key /* src: GUESS (medium) */) {
     } while (!found);
 
     if (this->originalRace != nullptr) {
-        if ((void*)this != (void*)g_pPlayer->data.objectReference) {
+        if (this != g_pPlayer->data.objectReference) {
             TESRace* manager = this->race;  // src: GUESS (low)
             unsigned int handle = ((unsigned int (*)(void* self))::TESActorBase_GetSex)(this);  // src: GUESS (low)
             return ((void* (*)(TESForm* mgr, unsigned int handle, unsigned int key))sub_1403e6620)(manager, handle, key);

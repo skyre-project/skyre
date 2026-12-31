@@ -1,6 +1,7 @@
 // TESFurniture: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFurniture.h
 #include "types/NiRefObject.h"
+#include "types/AIProcess.h"
 #include "types/Struct_140303cc0.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/BGSKeywordForm.h"
@@ -126,9 +127,6 @@ struct Struct_140303cc0_owner {
 };
 static_assert(sizeof(Struct_140303cc0_owner) == 0x90, "Struct_140303cc0_owner layout");
 }
-
-// Opaque_14026f340_activatorData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14026f340_activatorData;
 
 // Opaque_14026f340_queryResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14026f340_queryResult;
@@ -584,7 +582,7 @@ char* TESFurniture::Clone3D() {
 // activator's handler (vcall slot 1 on a2+0x38). Returns 1 when handled, 0 otherwise.
 char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef) {
     SKD_FN(14026f340);
-    if (!activatorRef || (char*)activatorRef != (char*)TESObjectREFR_pPlayerRefr)
+    if (!activatorRef || activatorRef != TESObjectREFR_pPlayerRefr)
         return 0;
 
     if (((Struct_14026f340_activatorRef*)activatorRef)->actorStateBits & 0x3C000) {
@@ -606,7 +604,7 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
             }
             if (!Actor_IsMidAction(activatorRef)) {
                 char buf[8];  // src: GUESS (low)
-                Opaque_14026f340_activatorData* activatorData = (Opaque_14026f340_activatorData*)((Struct_14026f340_activatorRef*)activatorRef)->currentProcess;  // src: GUESS (low)
+                AIProcess* activatorData = (AIProcess*)((Struct_14026f340_activatorRef*)activatorRef)->currentProcess;  // src: GUESS (low)
                 Opaque_14026f340_queryResult* queryResult = (Opaque_14026f340_queryResult*)targetRef->GetHandle((unsigned*)buf);  // src: GUESS (low)
                 AIProcess_SetFurniture(activatorData, activatorRef, queryResult);
                 UIUtils_ShowCraftingMenu(targetRef);
@@ -620,7 +618,7 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
     if (TESFurniture_IsWorkbench(0, targetNode)) {
         PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (medium)
         if (mgr->jailSentence && !(*(unsigned char*)&mgr->playerFlags.escaping & 0x40)) {
-            MessageBoxMenu_Create_625f0(sServeSentenceQuestion, (void*)sub_14026f7a0, 1, 0x19, 4, sYes, sNo, 0);
+            MessageBoxMenu_Create_625f0(sServeSentenceQuestion, sub_14026f7a0, 1, 0x19, 4, sYes, sNo, 0);
             return 1;
         }
         if (mgr->CanPassTime(targetRef))
@@ -797,7 +795,7 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);
             bool setSlot = false;  // src: GUESS (medium)
             if (obj) {
-                if (obj == (char*)ctx->occupant) {
+                if (obj == ctx->occupant) {
                     keepScanning = 0;
                     setSlot = true;
                 }
@@ -810,7 +808,7 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(sub_1401824d0(sourceObj, &tmp, slot), &sourceRef);
                     if (sourceRef) {
                         got = true;
-                        if (sourceRef == (char*)ctx->occupant) {
+                        if (sourceRef == ctx->occupant) {
                             ctx->markerIndex = slot;
                             keepScanning = 0;
                         }

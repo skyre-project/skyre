@@ -87,16 +87,6 @@ static_assert(sizeof(Struct_140d0ead0_obj) == 0x14, "Struct_140d0ead0_obj layout
 }
 
 namespace {
-// Struct_140d0ead0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0ead0_ctx {
-    unsigned char _pad_0[0xF0];
-    unsigned char globalContext[0x94];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned short recursionDepth;              // 184  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0ead0_ctx) == 0x186, "Struct_140d0ead0_ctx layout");
-}
-
-namespace {
 // Struct_140d0ead0_r2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0ead0_r2 {
     unsigned char _pad_0[0x10];
@@ -127,9 +117,9 @@ extern "C" void GASStringNode_ReleaseNode(void*);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(void*);  // 140d0cd70
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void*);  // 140cf6c80
 extern "C" char vtbl_141a23588[];
-extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140d0ead0_ctx* ctx, int base, char noMeta);
-extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140d0ead0_ctx* ctx, int base, char noMeta) {
-    long long* pool = (long long*)&ctx->globalContext;
+extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, GASEnvironment* ctx, int base, char noMeta);
+extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, GASEnvironment* ctx, int base, char noMeta) {
+    long long* pool = (long long*)&ctx->StringContext_pContext;
     Struct_140d0ead0_first* first = (Struct_140d0ead0_first*)((Struct_140d0ead0_pool*)(*pool))->emptyString;
     out->__vftable = first;
     first->refCount += 1;
@@ -175,7 +165,7 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
         break;
     case 2: {
         long long off = 0x1c0;
-        if (*(char*)(long long*)&v->payload != 0) off = 0x1b8;
+        if (*(char*)&v->payload != 0) off = 0x1b8;
         obj = (Struct_140d0ead0_obj*)*(long long*)(off + *pool);
         break;
     }
@@ -213,8 +203,8 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
                 out->__vftable = o;
             }
         } else {
-            unsigned short d = ctx->recursionDepth;
-            ctx->recursionDepth = d + 1;
+            unsigned short d = ctx->FuncCallNestingLevel;
+            ctx->FuncCallNestingLevel = d + 1;
             if (d < 0xff) {
                 unsigned char sub[0x20];
                 sub[0] = 0;
@@ -284,7 +274,7 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
                 }
                 if (sub[0] >= 5) {
                     GASValue_DropRefs(sub);
-                    *(short*)&ctx->recursionDepth -= 1;
+                    *(short*)&ctx->FuncCallNestingLevel -= 1;
                     goto done;
                 }
             } else {
@@ -295,7 +285,7 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
                 if (*rc == 0) GASStringNode_ReleaseNode(out->__vftable);
                 out->__vftable = o;
             }
-            *(short*)&ctx->recursionDepth -= 1;
+            *(short*)&ctx->FuncCallNestingLevel -= 1;
         }
     done:
         if (meta[0] >= 5) GASValue_DropRefs(meta);

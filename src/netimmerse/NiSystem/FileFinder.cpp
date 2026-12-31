@@ -1,7 +1,7 @@
 // FileFinder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FileFinder.h
 #include "types/FileFinder.h"
-#include "types/Struct_140eb3e80.h"
+#include "types/FileFinder.h"
 #include "types/MemoryManager.h"
 #include "types/_nested.h"
 #include <windows.h>
@@ -115,7 +115,7 @@ void FileFinder::Destruct_140eb2f00() {
                 --arr->size;
             } while (remaining);
         }
-        Struct_140eb3e80* head = (Struct_140eb3e80*)FileFinder_pFinder;  // src: GUESS (medium) global holding self-reference
+        FileFinder* head = (FileFinder*)FileFinder_pFinder;  // src: GUESS (medium) global holding self-reference
         if (head == (void*)arr)
             head = 0;
         FileFinder_pFinder = head;
@@ -289,7 +289,7 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
 //   (in-place rewritten) path is copied back (or the buffer is emptied when resolution failed).
 unsigned FileFinder::Exist(const char* path /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */, int depth /* src: GUESS (medium) */) {
     SKD_FN(140eb3a20);
-    Struct_140eb3e80* ctx /* src: GUESS (low) */ = (Struct_140eb3e80*)this;
+    FileFinder* ctx /* src: GUESS (low) */ = this;
     char buf[272];  // src: GUESS (low) -- resolved path scratch; copy limit below is 0x104
     if (path == 0) return 0;
     char firstChar = *path;  // src: GUESS (high)
@@ -514,7 +514,7 @@ char FileFinder::PlatformFindSingleFile(const char* apSearchName /* name src: FO
 // sub_140ec3f70 -- returns true when bit 1 (value 2) of the flags argument is clear.
 unsigned FileFinder::SearchCWD(unsigned flags) {
     SKD_FN(140ec3f70);
-    Struct_140eb3e80* self = (Struct_140eb3e80*)this;
+    FileFinder* self = this;
     unsigned char t = flags >> 1;
     unsigned char u = ~t;
     u &= 1;
@@ -525,6 +525,6 @@ unsigned FileFinder::SearchCWD(unsigned flags) {
 // sub_140ec3f90 -- returns true when bit 2 of the flags argument is clear.
 bool FileFinder::SearchAlternateSubdirectories(unsigned flags) {
     SKD_FN(140ec3f90);
-    Struct_140eb3e80* self = (Struct_140eb3e80*)this;
+    FileFinder* self = this;
     return ((unsigned char)(flags >> 2) & 1) == 0;
 }

@@ -21,7 +21,7 @@
 #include "types/BSNavmesh.h"
 #include "types/PathingCoverLocation.h"
 #include <stddef.h>
-#include "types/Struct_1404dd070.h"
+#include "types/BSNavmeshInfo.h"
 #include "skd_ints.h"
 #include "types/Struct_1404dab30.h"
 #include "types/MemoryManager.h"
@@ -311,7 +311,7 @@ struct Struct_1404da860_location {
 static_assert(sizeof(Struct_1404da860_location) == 0x18, "Struct_1404da860_location layout");
 }
 extern "C" bool ForEachConnectedNavmeshWithinRadiusRecursive_dd910(void* node, void* a2, void* a3, void* a4);  // 1404dd910
-extern "C" bool sub_1404dd070(Struct_1404dd070* target /* src: GUESS (low) */, long long* keyPtr /* src: GUESS (medium) */);
+extern "C" bool sub_1404dd070(BSNavmeshInfo* target /* src: GUESS (low) */, long long* keyPtr /* src: GUESS (medium) */);
 namespace {
 // Struct_1404dac70_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404dac70_rhs {
@@ -573,7 +573,7 @@ long long Pathing::GetPotentialNavMeshInfoForActorLocation(TESObjectREFR* pActor
 // sub_1404d8a20: resolves two node handles, runs a path/solver step (sub_1404f0530), and combines the result into out-transform a2.
 Struct_1411b6600* Pathing::FindClosestReachableLocation(Struct_1411b6600* outVec /* src: GUESS (high) */, char* ref1 /* src: GUESS (medium) */, Struct_1411b6f20* ref2 /* src: GUESS (medium) */, float radius /* src: GUESS (low) */) {
     SKD_FN(1404d8a20);
-    (void)((void*)this);
+    (void)(this);
     NodeRef node1;  // src: GUESS (medium)
     node1.zero0 = 0;
     node1.zero1 = 0;
@@ -723,8 +723,8 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
     Pt coverPt = {0.0f, 0.0f, 0.0f};
     BSNavmesh* curMesh = nullptr;
     p = *requestSlot;
-    unsigned char flag11C = *((unsigned char*)((Struct_1404d8cc0_p*)p)->unk11C);
-    unsigned char flag121 = *((unsigned char*)((Struct_1404d8cc0_p*)p)->unk121);
+    unsigned char flag11C = *(((Struct_1404d8cc0_p*)p)->unk11C);
+    unsigned char flag121 = *(((Struct_1404d8cc0_p*)p)->unk121);
 
     unsigned int meshIdx = 0;
     if (meshArr.size > 0) {
@@ -732,14 +732,14 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
         float third = kFloat_0p333333;
         while (true) {
             BSNavmesh* nextMesh = (BSNavmesh*)((char**)meshArr.data)[meshIdx];
-            if ((char*)nextMesh != (char*)curMesh) {
+            if (nextMesh != curMesh) {
                 BSNavmesh* oldMesh = curMesh;
-                curMesh = (BSNavmesh*)nextMesh;
+                curMesh = nextMesh;
                 if (nextMesh) {
-                    _InterlockedIncrement((volatile long*)&nextMesh->_refCount);
+                    _InterlockedIncrement(&nextMesh->_refCount);
                 }
                 if (oldMesh) {
-                    if (_InterlockedExchangeAdd((volatile long*)&oldMesh->_refCount, -1) == 1) {
+                    if (_InterlockedExchangeAdd(&oldMesh->_refCount, -1) == 1) {
                         ((void (*)(char*, unsigned int))(*(BSNavmesh_vtbl**)oldMesh)->__vecDelDtor)((char*)oldMesh, 1);
                     }
                     third = kFloat_0p333333;
@@ -785,7 +785,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                             float dirY = ((float*)reqPtr)[0x4A];
                             float dirZ = ((float*)reqPtr)[0x4B];
 
-                            if (*((unsigned char*)reqPtr->useThreatDistance)) {
+                            if (*(reqPtr->useThreatDistance)) {
                                 float tdz = threatZ - cz;
                                 float tdy = threatY - cy;
                                 float tdx = threatX - cx;
@@ -810,10 +810,10 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                                 float cdy = cy - threatXY[1];
                                 float cdx = cx - threatXY[0];
                                 float sideDot = (diffX * cdx) + (cdy * diffY);
-                                if (*((unsigned char*)reqPtr->useReferenceSide)) {
+                                if (*(reqPtr->useReferenceSide)) {
                                     sideDot = ((threatX - savedRefX) * cdx) + ((threatY - savedRefY) * cdy);
                                 }
-                                if (*((unsigned char*)reqPtr->ignoreSideCheck) || sideDot > 0.0f) {
+                                if (*(reqPtr->ignoreSideCheck) || sideDot > 0.0f) {
                                     Pt normBuf[16];
                                     Pt* norm = (Pt*)curMesh->GetNormal(normBuf, tri);
                                     float nx = norm->x;
@@ -995,7 +995,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
 
 DONE:
     if (curMesh) {
-        if (_InterlockedExchangeAdd((volatile long*)&curMesh->_refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd(&curMesh->_refCount, -1) == 1) {
             ((void (*)(char*, unsigned int))(*(BSNavmesh_vtbl**)curMesh)->__vecDelDtor)((char*)curMesh, 1);
         }
     }
@@ -1088,7 +1088,7 @@ void Pathing::FindConnectedNavmeshesForLocation_1404da860(void* location__p, flo
 
 // sub_1404daa70  name: Pathing::FindConnectedNavmeshes  // src: FO4_PDB (?FindConnectedNavmeshes@Pathing@@QEBAXPEBVBSNavmeshInfo@@AEAV?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 6.6 above the next one)
 // sub_1404daa70: copies a3 to a stack slot and forwards (a2, &slot) to sub_1404dd070 (WalkChildRecordsRecursive).
-bool Pathing::FindConnectedNavmeshes_1404daa70(Struct_1404dd070* target /* src: GUESS (low) */, s64 key /* src: GUESS (low) */) {
+bool Pathing::FindConnectedNavmeshes_1404daa70(BSNavmeshInfo* target /* src: GUESS (low) */, s64 key /* src: GUESS (low) */) {
     SKD_FN(1404daa70);
     s64 copy = key;  // src: GUESS (medium) stack copy whose address is passed on
     return sub_1404dd070(target, &copy);
@@ -1197,10 +1197,10 @@ char Pathing::GetPathingDoorFromCollision_1404db7e0(NiAVObject* object /* src: G
     PathingDoor* oldDoor = (PathingDoor*)(*retDoor);  // src: GUESS (medium) previous value of the smart pointer
     if (door != oldDoor) {
         if (door)
-            _InterlockedIncrement((volatile long*)&door->BSPathingDoor::_refCount);
+            _InterlockedIncrement(&door->BSPathingDoor::_refCount);
         *retDoor = (long long)door;
         if (oldDoor) {
-            if (_InterlockedExchangeAdd((volatile long*)&oldDoor->BSPathingDoor::_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&oldDoor->BSPathingDoor::_refCount, -1) == 1)
                 ((void (*)(PathingDoor*, int))(*(PathingDoor_vtbl**)(oldDoor))->vf0)(oldDoor, 1);  // refcount hit zero: destroy old door
         }
     }

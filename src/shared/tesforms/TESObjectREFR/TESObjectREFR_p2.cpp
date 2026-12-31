@@ -401,9 +401,6 @@ struct Opaque_1402e02d0_a4;
 
 // Opaque_140468a20_condition: an object the code only passes on; src: SHAPE (class not known)
 
-// Opaque_14068be20_lookup: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14068be20_lookup;
-
 // Opaque_1408ed500_initA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ed500_initA;
 
@@ -418,9 +415,6 @@ struct Opaque_140a56710_eventArg;
 
 // Opaque_140a56910_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a56910_arg;
-
-// Opaque_140a5d370_v15: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a5d370_v15;
 
 namespace {
 // Struct_1402e6af0_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -865,11 +859,11 @@ namespace {
 struct Rc72 {
     char* p;
     __forceinline Rc72(char* v) : p(v) {
-        if (p) _InterlockedIncrement((long*)&((NiRefObject*)p)->_refCount);
+        if (p) _InterlockedIncrement(&((NiRefObject*)p)->_refCount);
     }
     ~Rc72() {
         if (p) {
-            if (_InterlockedExchangeAdd((long*)&((NiRefObject*)p)->_refCount, -1) == 1) ((NiRefObject*)p)->DeleteThis();  // retail slot 1 (DeleteThis)
+            if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1) ((NiRefObject*)p)->DeleteThis();  // retail slot 1 (DeleteThis)
         }
     }
 };
@@ -1213,7 +1207,7 @@ struct RefGuard_140a5d370 {
     __forceinline ~RefGuard_140a5d370() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -1281,7 +1275,7 @@ void TESObjectREFR::CreateGroupData(FORM* outRecord__p /* src: GUESS (medium) */
         return;
 
     // vtbl slot 0x4b8 (151); returns the object being matched against the request
-    TESForm* matched = (TESForm*)(this->GetSaveParentCell());  // src: GUESS (medium)
+    TESForm* matched = (this->GetSaveParentCell());  // src: GUESS (medium)
     unsigned int formId = matched->formID;  // src: GUESS (low)
     unsigned int requestKind = request->groupData.formID;  // src: GUESS (medium)
     bool altMatch = false;  // src: GUESS (low)
@@ -1323,7 +1317,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
     if (!speechState) {
         if (!MenuTopicManager_pInstance[0xbb] && MenuTopicManager_pInstance[0xb3])
             MenuTopicManager_SpeakerShutMenu(MenuTopicManager_pInstance, this, 1);
-        BGSScene* o = (BGSScene*)this->GetCurrentScene();
+        BGSScene* o = this->GetCurrentScene();
         if (!o)
             return;
         BGSScene_SetCurrentActionComplete(o, this, 0);
@@ -1372,7 +1366,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             }
             DialogueItem_RunResult(r, 1, 0);
         }
-        BGSScene* o = (BGSScene*)this->GetCurrentScene();
+        BGSScene* o = this->GetCurrentScene();
         if (o)
             BGSScene_SetCurrentActionComplete(o, this, 0);
         this->SetSayToTopic(0);
@@ -1424,7 +1418,7 @@ char TESObjectREFR::RestoreRagDollData(Struct_14024b340* ragDollData /* src: GUE
     unsigned tlsSlot = *(unsigned*)g_tls_index;  // TLS index for this module (src: GUESS (low))
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
     LOADED_REF_DATA* owner;  // src: GUESS (low)
-    if (((char*)this) == (char*)tlsBlock->backgroundLoadingRef) {
+    if ((this) == tlsBlock->backgroundLoadingRef) {
         owner = (LOADED_REF_DATA*)tlsBlock->backgroundLoading3D;
     } else {
         owner = this->loadedData;
@@ -1487,7 +1481,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
                 ownerTls = (NiAVObject*)tls_backgroundLoading3D;
             else {
                 LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (low) loaded data block
-                ownerTls = (NiAVObject*)(loaded ? (char*)loaded->data3D : nullptr);
+                ownerTls = (loaded ? loaded->data3D : nullptr);
                 if (!loaded)
                     goto LABEL_18;
             }
@@ -1520,7 +1514,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             BSResource_ID_ctor(&handle1, path);
             BSAudioManager_GetSoundHandleByFile(BSAudioManager_GetSingleton_ca610(), &handle2, &handle1, 0x91, 0x80, fileName);
             BSSoundHandle_CloneState(&handle2, 0x40);
-            BSSoundHandle_SetOutputModel(&handle2, node ? (char*)&node->outputModel : nullptr);
+            BSSoundHandle_SetOutputModel(&handle2, node ? &node->outputModel : nullptr);
             NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium) 3D object of the reference
             BSSoundHandle_SetObjectToFollow(&handle2, obj3D);
             BSSoundHandle_Play(&handle2);
@@ -1622,7 +1616,7 @@ void TESObjectREFR::AttachWeapon(TESObjectWEAP* weapon /* src: GUESS (medium) */
         b = *(Biped**)this->GetBiped2();
     }
     if (b.p) BipedAnim_AttachBipedWeapon(b.p, weapon, flag);
-    TESObjectREFR* actor = (TESObjectREFR*)(this->formType == 0x3e ? ((char*)this) : 0);  // src: GUESS (medium)
+    TESObjectREFR* actor = (this->formType == 0x3e ? (this) : 0);  // src: GUESS (medium)
     if (actor) ((Actor*)actor)->UpdateAlpha();
 }
 
@@ -1682,7 +1676,7 @@ bool TESObjectREFR::PlayObjectInteraction(TESForm* actor /* src: GUESS (medium) 
 
     TESForm* act = BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (medium)
 
-    TESActionData data1(0, actorChar, (void*)act, (char*)this);  // src: GUESS (medium)
+    TESActionData data1(0, actorChar, act, this);  // src: GUESS (medium)
     if (TESActionData_Process(&data1)) {
         float angle = ((float)marker->heading * kFloat_0p001) + this->data.angle.z;  // src: GUESS (medium)
         if (TaskQueueInterface_ShouldUseTaskQueue()) {
@@ -1692,7 +1686,7 @@ bool TESObjectREFR::PlayObjectInteraction(TESForm* actor /* src: GUESS (medium) 
             Actor_SetHeading_740b0(actorChar, angle);
         }
 
-        TESActionData data2(0, (char*)this, (void*)act, actorChar);  // src: GUESS (medium)
+        TESActionData data2(0, this, act, actorChar);  // src: GUESS (medium)
         res = TESActionData_Process(&data2);
     }
 
@@ -1905,7 +1899,7 @@ TESForm* TESObjectREFR::GetOwner() {
         if (type == 0x18) return owner;
     }
     BGSEncounterZone* zone = this->GetEncounterZone();  // src: GUESS (high)
-    if (zone && (void*)zone != BGSEncounterZone_pNoZone) {
+    if (zone && zone != BGSEncounterZone_pNoZone) {
         owner = (TESForm*)zone->data.zoneOwner;
         if (owner) return owner;
     }
@@ -1921,7 +1915,7 @@ unsigned short TESObjectREFR::GetCalcLevel(bool jitter /* src: GUESS (medium) */
     SKD_FN(140300b90);
     unsigned short level;  // src: GUESS (medium)
     BGSEncounterZone* baseRef = this->GetEncounterZone();  // src: GUESS (low)
-    if (!baseRef || (char*)baseRef == ((char*)BGSEncounterZone_pNoZone)) {
+    if (!baseRef || baseRef == BGSEncounterZone_pNoZone) {
         level = Actor_GetLevel(g_pPlayer);
     } else {
         level = baseRef->gameData.zoneLevel;
@@ -1944,7 +1938,7 @@ void* TESObjectREFR::GetLock() {
     SKD_FN(140301360);
     REFR_LOCK* result = (REFR_LOCK*)ExtraDataList_GetLock(&this->extraList);  // src: GUESS (medium)
     if (result) return result;
-    void* handle = ((ExtraDataList*)((BaseExtraList*)&this->extraList))->GetTeleport();  // src: GUESS (medium)
+    void* handle = ((ExtraDataList*)(&this->extraList))->GetTeleport();  // src: GUESS (medium)
     unsigned formId = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (low)
     RefGuard guard;  // src: GUESS (medium)
     guard.p = result;
@@ -2129,7 +2123,7 @@ char TESObjectREFR::CollectEffectTargets(Struct_140468a20* searchData /* src: GU
 void TESObjectREFR::CastWornEnchantments() {
     SKD_FN(1405d59b0);
     // vtable slot 0x2e0 returns the item-source pointer passed to the visitor
-    Visitor visitor((void**)this, ((void* (*)(void*, int))(*(void***)this)[0x2e0 / 8])(this, 3));  // src: GUESS (low)
+    Visitor visitor(this, ((void* (*)(void*, int))(*(void***)this)[0x2e0 / 8])(this, 3));  // src: GUESS (low)
     InventoryChanges* inventory = (InventoryChanges*)((void* (*)(void*))TESObjectREFR_GetInventoryChanges)(this);  // src: GUESS (low)
     if (inventory) inventory->VisitWornItems(&visitor);
 }
@@ -2138,7 +2132,7 @@ void TESObjectREFR::CastWornEnchantments() {
 // sub_14068be20: sub_1402398b0 on the object returned by sub_140164c20(self+0x70), if non-null.
 void* TESObjectREFR::GetBestFood() {
     SKD_FN(14068be20);
-    Opaque_14068be20_lookup* lookup = (Opaque_14068be20_lookup*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium)
+    InventoryChanges* lookup = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium)
     if (lookup != 0) {
         return InventoryChanges_GetBestFood(lookup);
     }
@@ -2212,11 +2206,11 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
                                 if (helper) _InterlockedIncrement((long*)&helper->_refCount);
                                 *(char**)&sceneObj->collisionObject = (char*)helper;
                                 if (oldHelper) {
-                                    if (_InterlockedExchangeAdd((long*)&oldHelper->_refCount, -1) == 1) ((void (*)(void*))(*(NiCollisionObject_vtbl**)oldHelper)->DeleteThis)(oldHelper);
+                                    if (_InterlockedExchangeAdd(&oldHelper->_refCount, -1) == 1) ((void (*)(void*))(*(NiCollisionObject_vtbl**)oldHelper)->DeleteThis)(oldHelper);
                                 }
                             }
                             NiCollisionObject* curHelper = sceneObj->collisionObject;  // src: GUESS (medium) helper after swap
-                            if (curHelper && (char*)curHelper->sceneObject != (char*)sceneObj) ((void (*)(void*, void*))(*(NiCollisionObject_vtbl**)curHelper)->SetSceneGraphObject)(curHelper, sceneObj);
+                            if (curHelper && curHelper->sceneObject != sceneObj) ((void (*)(void*, void*))(*(NiCollisionObject_vtbl**)curHelper)->SetSceneGraphObject)(curHelper, sceneObj);
                             ((bhkNiCollisionObject*)helper)->SetBody((bhkSimpleShapePhantom*)bodyRef.p);
                             helper->heirGain = 0x3f800000;
                         }
@@ -2738,7 +2732,7 @@ LABEL_17:
     SendUIMessage_SendInventoryUpdateMessage(((char*)this), 0);
 LABEL_18:
     if (believedContainer) {
-        int oldRefCount = _InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)believedContainer)->_refCount, -1);  // src: GUESS (medium)
+        int oldRefCount = _InterlockedExchangeAdd(&((TESObjectREFR*)believedContainer)->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3ff) == 0)
             ((NiRefObject*)&believedContainer->handleRef)->DeleteThis();
     }
@@ -2852,7 +2846,7 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
     else
         origSelf->formFlags |= 0x8000000u;
     {
-        NiObject* owner = (NiObject*)origSelf->Get3D2();  // src: GUESS (low)
+        NiObject* owner = origSelf->Get3D2();  // src: GUESS (low)
         if (owner) {
             BSFadeNode* data = owner->AsFadeNode();  // src: GUESS (low)
             if (data) {
@@ -2877,7 +2871,7 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
             functor->enableFlags = 0;
             functor->virtualMachine = extra;
             if (extra)
-                _InterlockedIncrement((volatile long*)&((BSScript__IVirtualMachine*)extra)->_refCount);
+                _InterlockedIncrement(&((BSScript__IVirtualMachine*)extra)->_refCount);
             if (enable)
                 functor->enableFlags |= 1u;
             if (notify)
@@ -2942,7 +2936,7 @@ void TESObjectREFR::MoveTo_Impl(unsigned int* destHandle /* src: GUESS (medium) 
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &containerRef);
     refGuard.p = containerRef;
     if (containerRef) {
-        Opaque_140a5d370_v15* changes = (Opaque_140a5d370_v15*)((long long** (*)(char* a))TESObjectREFR_GetInventoryChanges)(containerRef);
+        InventoryChanges* changes = (InventoryChanges*)((long long** (*)(char* a))TESObjectREFR_GetInventoryChanges)(containerRef);
         if (changes) {
             InventoryChanges_RemoveReference((long long**)changes, this, 0, 1);
         }

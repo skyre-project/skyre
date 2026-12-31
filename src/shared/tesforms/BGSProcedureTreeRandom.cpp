@@ -47,15 +47,6 @@ struct Struct_14048c4d0_arContext_b {
 }
 
 namespace {
-// Struct_14048c740_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14048c740_entry {
-    unsigned char _pad_0[0x18];
-    unsigned char permutationA[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSProcedureTreeRandomExecState)
-};
-static_assert(sizeof(Struct_14048c740_entry) == 0x20, "Struct_14048c740_entry layout");
-}
-
-namespace {
 // Struct_14048c4d0_ownerBits: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048c4d0_ownerBits {
     unsigned char _pad_0[0xF8];
@@ -142,7 +133,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
             while (true) {
                 uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeRandomExecState_vtbl**)((char*)stepList))->vf9)((char*)stepList);
                 BGSProcedureTreeProcedure* candidate = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];  // src: GUESS (medium) candidate step
-                if (candidate->Validate((void*)arContext)) {
+                if (candidate->Validate(arContext)) {
                     if (TESCondition_IsTrue_a6e70((char*)&candidate->conditions[0], (char*)&evalParams)) {
                         chosen = candidate;
                         if (!advanced)
@@ -219,11 +210,11 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
 char* BGSProcedureTreeRandom::GetTreeEntry() {
     SKD_FN(14048c740);
     char* keyPtr = (char*)((u64(*)(char*))(*(const BGSProcedureTreeRandom_vtbl**)(this))->vf6)((char*)this);  // src: GUESS (medium) key from vf6 result
-    Struct_14048c740_entry* entry = 0;  // src: GUESS (medium) returned sub-object
+    BGSProcedureTreeRandomExecState* entry = 0;  // src: GUESS (medium) returned sub-object
     Opaque_14048c740_mgr* mgr = (Opaque_14048c740_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low) global manager handle
     u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)keyPtr);  // src: GUESS (medium) lookup result
     if (found)
-        entry = (Struct_14048c740_entry*)((IBSTCreator*)found)->CreateImpl();
+        entry = (BGSProcedureTreeRandomExecState*)((IBSTCreator*)found)->CreateImpl();
     BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize((char*)&entry->permutationA, this->children.size);  // src: GUESS (low)
     BGSProcedureTreeRandomExecState_CreateNewPermutation((char*)entry);  // src: GUESS (low)
     return (char*)entry;  // src: GUESS (low)

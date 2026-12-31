@@ -292,7 +292,7 @@ __forceinline void AimFromNode(Actor* actor, NiAVObject* node, float* angleX, fl
 }
 
 __forceinline bool IsPlayerInFirstPerson(Actor* actor) {
-    return actor == ((Actor*)TESObjectREFR_pPlayerRefr) && PlayerCamera_pInstance->currentState == PlayerCamera_pInstance->cameraStates[0];
+    return actor == TESObjectREFR_pPlayerRefr && PlayerCamera_pInstance->currentState == PlayerCamera_pInstance->cameraStates[0];
 }
 
 __forceinline bool IsBowOrCrossbow(TESObjectWEAP* weapon) {
@@ -353,7 +353,7 @@ __forceinline void AimArrow(LaunchData& data, Actor* attacker, TESObjectWEAP* we
     } else {
         if (!weapon || !IsBowOrCrossbow(weapon))
             return;
-        NiAVObject* const root = attacker == ((Actor*)TESObjectREFR_pPlayerRefr) ? g_pPlayer->GetCurrent3D() : attacker->Get3D2();  // src: GUESS (confidence: high)
+        NiAVObject* const root = attacker == (TESObjectREFR_pPlayerRefr) ? g_pPlayer->GetCurrent3D() : attacker->Get3D2();  // src: GUESS (confidence: high)
         node = (NiAVObject*)weapon->GetFireNode((TESObjectREFR*)root);
         if (IsPlayerInFirstPerson(attacker))
             firstPersonNode = (NiAVObject*)weapon->GetFireNode((TESObjectREFR*)g_pPlayer->Get3D1(false));
@@ -411,7 +411,7 @@ __forceinline void Release(Projectile* projectile) {
 
 __forceinline Projectile* Hold(Projectile* made) {
     if (made)
-        _InterlockedIncrement((volatile long*)&made->_refCount);
+        _InterlockedIncrement(&made->_refCount);
     return made;
 }
 
@@ -450,7 +450,7 @@ __forceinline void MakePhantom(Projectile* projectile, PhantomInfo& info) {
     if (old == made)
         return;
     if (made)
-        _InterlockedIncrement((volatile long*)&made->_refCount);
+        _InterlockedIncrement(&made->_refCount);
     projectile->collisionObject = made;
     if (old)
         refs::Release(old);
@@ -578,8 +578,6 @@ struct Struct_1406d4260_objectReference {
 };
 static_assert(sizeof(Struct_1406d4260_objectReference) == 0xA8, "Struct_1406d4260_objectReference layout");
 }
-// Opaque_1406d4260_scriptHolder: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406d4260_scriptHolder;
 extern "C" void TESSpellList_RemoveSpell_f1d10(char* self, void* x, int z);  // 1401f1d10
 extern "C" bool BGSKeywordForm_HasKeyword_f20e0(char* self, void* x);  // 1401f20e0
 extern "C" void MagicItem_Unload(char* self);  // 140150df0
@@ -864,7 +862,7 @@ struct RefPtr {
     __forceinline ~RefPtr() {
         if (p) {
             char* h = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)h)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)h)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)h)->DeleteThis();
         }
     }
@@ -1217,7 +1215,7 @@ TESObjectREFR* Actor::PredictProjectileHit(TESObjectREFR* target /* src: GUESS (
                 projectile->flags |= kAutoAim;
             else
                 projectile->flags &= ~kAutoAim;
-            if (data.shooter == ((Actor*)TESObjectREFR_pPlayerRefr) && (projectile->flags & kAutoAim)) {
+            if (data.shooter == TESObjectREFR_pPlayerRefr && (projectile->flags & kAutoAim)) {
                 projectile->aimTargetHandle = &targetHandle;
                 Projectile_AimProjectile(projectile);
             }
@@ -1404,14 +1402,14 @@ char Actor::RemoveShout(void* form /* src: GUESS (low) */) {
     char* match = 0;  // src: GUESS (low)
     if (equipped && (char)equipped->formType == 0x77)
         match = (char*)equipped;
-    if (match == (char*)form) {
+    if (match == form) {
         if (equipped) {
             unsigned handle;  // src: GUESS (low)
             unsigned* handleOut = this->GetHandle(&handle);  // src: GUESS (low)
             Struct_1406d4260_smartPtr* smartPtr = 0;  // src: GUESS (low)
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(handleOut, (char**)&smartPtr);
             int formId = this->selectedPower->formID;  // src: GUESS (medium)
-            Opaque_1406d4260_scriptHolder* scriptHolder = (Opaque_1406d4260_scriptHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
+            ScriptEventSourceHolder* scriptHolder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             ScriptEventSourceHolder_SendEquipEvent((char*)scriptHolder, (char**)&smartPtr, formId, 0, 0, 0);
             if (smartPtr) {
                 // release one reference; the vtable slot at +8 runs when the count hits zero
@@ -1459,7 +1457,7 @@ void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extr
     if (extraData && ExtraDataList_HasQuestObjectAlias(extraData)) return;
     float pendingLearnScale = 0.0f;  // src: GUESS (low) -- set to -1.0 only when new effects are learned
     unsigned short knownEffectMask;  // src: GUESS (high) -- bitmask tested against effectBit
-    if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && alchemyItem[0x1a] == 0x1e) {
+    if ((this) == TESObjectREFR_pPlayerRefr && alchemyItem[0x1a] == 0x1e) {
         float learnCount = 1.0f;  // src: GUESS (medium) -- skill-derived float out-param
         BGSEntryPoint_HandleEntryPoint(0x48, this, alchemyItem, &learnCount);
         knownEffectMask = (*(unsigned short*)&((IngredientItem*)alchemyItem)->gamedata);
@@ -1509,7 +1507,7 @@ void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extr
         MagicCaster* magicCaster = (MagicCaster*)(((void* (*)(void*, int))(*(const TESObjectREFR_vtbl**)this)->GetMagicCaster)(this, 3));  // src: GUESS (medium)
         magicCaster->ProcessQuickRelease((long long*)alchemyItem, 0, 0, 0);
         ((TESObjectREFR*)this)->RemoveItem((unsigned int*)&knownEffectMask, (TESForm*)alchemyItem, 1, 0, (long long)extraData, 0, 0, 0);
-        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((Struct_1406d5550_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0)
+        if ((this) == TESObjectREFR_pPlayerRefr && ((Struct_1406d5550_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0)
             MagicTarget_StartSpell(((Struct_1406d5550_self*)this)->magicTarget, alchemyItem);
         IngredientItem_fSkillUseModifier = savedScale;
     }
@@ -1714,7 +1712,7 @@ bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicIt
         scale = kFloat_1_copy10;
     } else {
         float f = cont->CalculateTotalGoldValue(tgt);  // MagicItem::CalculateTotalGoldValue
-        scale = MagicFormulas_CalcDualCastingEffectivenessMult(tgt != 0 ? (char*)((Struct_1406d7160_tgt*)tgt)->actorValueOwner : 0, f);
+        scale = MagicFormulas_CalcDualCastingEffectivenessMult(tgt != 0 ? ((Struct_1406d7160_tgt*)tgt)->actorValueOwner : 0, f);
     }
     unsigned count = cont->effects.size;  // src: GUESS (high) -- loop bound from effects.size
     if (count != 0) {
@@ -1983,7 +1981,7 @@ long long Actor::RunDebugInterfaceAction() {
     debugIface = GameVM_pInstance->impl;
     if (debugIface) {
         refObj = debugIface;
-        _InterlockedIncrement((volatile long*)&debugIface->_refCount);
+        _InterlockedIncrement(&debugIface->_refCount);
         retained = debugIface;
     }
     cachedRef = JobListManager_GetJobList(0);
@@ -1994,7 +1992,7 @@ long long Actor::RunDebugInterfaceAction() {
     ((void (*)(char* a, Struct_140ebb1b0* b, Opaque_140ebb1b0_c* c))BSJobs_JobList_Submit)(cachedRef, 0, 0);
     TaskGroupHandle_Wait(cachedRef);
     sub_140ebb260(cachedRef);
-    refCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
+    refCount = _InterlockedExchangeAdd(&refObj->_refCount, -1);
     if (refCount == 1)
         return ((long long (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)retained)->__vecDelDtor)(retained, 1);
     return (unsigned int)refCount;
@@ -2109,7 +2107,7 @@ bool Actor::IsOutmatchedBy(Actor* other /* src: GUESS (medium) */) {
 bool Actor::IsValidCombatTarget_14071d8c0(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(14071d8c0);
     // vtbl slot 0x4c8 / 8 = 0x99 -> IsDead(target, notEssential = false)
-    if (((char*)target != ((void*)g_pPlayer) || ((this->boolBits >> 0x1a) & 1) == 0) &&
+    if ((target != g_pPlayer || ((this->boolBits >> 0x1a) & 1) == 0) &&
         ((target->boolFlags >> 0xc) & 1) != 0) {
         if (target->IsDead(false) == 0 && this->IsProcessingTresPassAlarm() == 0)
             return true;
@@ -2170,7 +2168,7 @@ char Actor::CanTargetActor(Actor* B /* src: GUESS (low) */) {
     // the run-once package of the process (only its presence matters), else the parent cell
     TESObjectCELL* cell = this->currentProcess != nullptr ? (TESObjectCELL*)AIProcess_GetRunOncePackage((long long)this->currentProcess) : nullptr;
     if (this->IsInCombat() == 0 && cell == nullptr) {
-        cell = (TESObjectCELL*)((char*)this->parentCell);
+        cell = (this->parentCell);
         unsigned char interior = cell != nullptr ? static_cast<unsigned char>(cell->cellFlags & 1) : 0;
         if (interior != 0) {
             if ((static_cast<unsigned char>(cell->cellFlags >> 9) & 1) != 0) {

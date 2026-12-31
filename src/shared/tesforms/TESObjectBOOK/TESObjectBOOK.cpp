@@ -1,6 +1,7 @@
 // TESObjectBOOK: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectBOOK.h
 #include "types/Actor.h"
+#include "types/BSTEventSource.h"
 #include "types/TESFullName.h"
 #include "types/MagicItem.h"
 #include "types/Struct_1401bb0c0.h"
@@ -82,8 +83,6 @@ static_assert(sizeof(Struct_14027ffd0_targetBound) == 0xA0, "Struct_14027ffd0_ta
 // Opaque_14027f870_chunkData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14027f870_chunkData;
 
-// Opaque_140280290_handler: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140280290_handler;
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
 extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
 extern "C" BGSMessageIcon* BGSMessageIcon_ctor(char* a);  // 1401d9150
@@ -596,7 +595,7 @@ unsigned char TESObjectBOOK::Read(char* playerRef /* src: GUESS (high) */, bool 
     const char* textB;  // src: GUESS (low)
     long long lblB;  // src: GUESS (low)
     bool notify;  // src: GUESS (low)
-    Opaque_140280290_handler* handler;  // src: GUESS (low)
+    BSTEventSource* handler;  // src: GUESS (low)
     struct {
         char* p;
         bool b;
@@ -652,7 +651,7 @@ LABEL_18:
         notify = learned && (learnIndex - 6 <= 0x11);
         evt.p = (char*)this;
         evt.b = notify;
-        handler = (Opaque_140280290_handler*)BooksRead_GetEventSource();
+        handler = (BSTEventSource*)BooksRead_GetEventSource();
         BSTEventSource_SendEvent_80990(handler, &evt);
         this->data_110.flags |= 8;
         this->AddChange(0x40);

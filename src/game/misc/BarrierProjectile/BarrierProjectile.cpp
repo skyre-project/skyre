@@ -1,6 +1,7 @@
 // BarrierProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BarrierProjectile.h
 #include "types/hkMemoryAllocator.h"
+#include "types/MagicTarget.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407f2c00.h"
 #include "types/BGSSaveFormBuffer.h"
@@ -375,8 +376,6 @@ static_assert(sizeof(Struct_1407df980_refList) == 0x200, "Struct_1407df980_refLi
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(void* a);  // 140404740
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
-// Opaque_1407dfa20_v6: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407dfa20_v6;
 namespace {
 // Struct_1407dfa20_v8_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1407dfa20_v8::unk10; class not known)
 struct Struct_1407dfa20_v8_unk10 {
@@ -740,7 +739,7 @@ void BarrierProjectile::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) 
     SKD_FN(1407df760);
     BGSLoadFormBuffer* buf = buf__p;
     // Base Revert runs first; this class's own field at +0x1E0 is reset afterwards.
-    this->Projectile::Revert((char*)buf);  // src: GUESS (high)
+    this->Projectile::Revert(buf);  // src: GUESS (high)
     *(unsigned int*)(&this->width) = 0;
     return;
 }
@@ -777,7 +776,7 @@ BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GU
 #pragma float_control(precise, on, push)  // /fp:fast swaps the compare, the original does not
 void BarrierProjectile::UpdateImpl_1407df690() {
     SKD_FN(1407df690);
-    Projectile* self = (Projectile*)this;
+    Projectile* self = this;
     Struct_1407df690_p* p = (Struct_1407df690_p*)self->data.objectReference;
     if (!(p->lifetime > self->livingTime))
         self->Kill();
@@ -827,7 +826,7 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int index /* src: GUESS (medium)
     unsigned int innerIndex = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&((unsigned long long*)this->collisionData.data)[(unsigned __int64)index], &g.p);
     if (g.p) {
-        Opaque_1407dfa20_v6* magicTarget = (Opaque_1407dfa20_v6*)(*(void* (**)(void*))(*(char**)g.p + 0x2e8))(g.p);
+        MagicTarget* magicTarget = (MagicTarget*)(*(void* (**)(void*))(*(char**)g.p + 0x2e8))(g.p);
         if (magicTarget) {
             MagicItem* spell = this->spell;
             if (spell) {

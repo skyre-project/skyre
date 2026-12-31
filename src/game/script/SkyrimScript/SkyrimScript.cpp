@@ -30,7 +30,7 @@
 #include "types/TESLevSpell.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/Struct_140ec2310.h"
-#include "types/Struct_140a5e330.h"
+#include "types/NativeFunction2.h"
 #include "types/TESAmmo.h"
 #include "types/SkyrimScript__QuestCallbackMgr.h"
 #include "types/Struct_140a65420.h"
@@ -1298,7 +1298,7 @@ struct NF {
     {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(this, "GetOwningQuest", "TopicInfo", 0, 0);
         *(const void**)d = vtbl_1419b1a70;
-        ((NativeFunction0*)d)->stub = (void*)Papyrus_TopicInfo_GetOwningQuest;
+        ((NativeFunction0*)d)->stub = Papyrus_TopicInfo_GetOwningQuest;
         TagScope_140a63790 innerTag;  // src: GUESS (low) saved tag, restored on scope exit
         innerTag.old = tls_memContext;
         tls_memContext = 0x14;
@@ -1476,7 +1476,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryKillActor, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryKillActor, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSAssualtActorEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_2 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_2);
@@ -1495,7 +1495,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryAssaultActor, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryAssaultActor, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSChangeLocationEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_3 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_3);
@@ -1513,7 +1513,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryChangeLocation, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryChangeLocation, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSScriptEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_4 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_4);
@@ -1534,7 +1534,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 6;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryScript, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryScript, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSDialogueEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_5 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_5);
@@ -1552,7 +1552,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryDialogue, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryDialogue, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSHelloEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_6 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_6);
@@ -1570,7 +1570,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryHello, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryHello, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSFavorEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_7 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_7);
@@ -1587,7 +1587,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryActivateActor, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryActivateActor, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSAddToPlayerInventoryEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_8 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_8);
@@ -1607,7 +1607,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryAddToPlayer, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryAddToPlayer, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSRemoveFromPlayerEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_9 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_9);
@@ -1627,7 +1627,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryRemoveFromPlayer, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryRemoveFromPlayer, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCraftItemEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_10 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_10);
@@ -1645,7 +1645,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryCraftItem, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCraftItem, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSPickLockEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_11 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_11);
@@ -1662,7 +1662,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryPickLock, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryPickLock, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSInfectionEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_12 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_12);
@@ -1679,7 +1679,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryInfection, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryInfection, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCureEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_13 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_13);
@@ -1695,7 +1695,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryCure, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCure, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSNewVoicePowerEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_14 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_14);
@@ -1712,7 +1712,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryNewVoicePower, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryNewVoicePower, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSDiscoverDeadBodyEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_15 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_15);
@@ -1730,7 +1730,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 3;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryDiscoverDeadBody, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryDiscoverDeadBody, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSIncreaseSkillEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_16 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_16);
@@ -1746,7 +1746,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryIncreaseSkill, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryIncreaseSkill, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSIncreaseLevelEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_17 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_17);
@@ -1762,7 +1762,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryIncreaseLevel, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryIncreaseLevel, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSRelationshipChangeRankEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_18 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_18);
@@ -1781,7 +1781,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryRelationshipChange, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryRelationshipChange, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSIntimidateNPCEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_19 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_19);
@@ -1797,7 +1797,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryIntimidateNPC, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryIntimidateNPC, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSBribeNPCEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_20 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_20);
@@ -1814,7 +1814,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryBribeNPC, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryBribeNPC, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSFlatterNPCEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_21 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_21);
@@ -1830,7 +1830,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryFlatterNPC, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryFlatterNPC, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSPlayerGetsFavorEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_22 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_22);
@@ -1846,7 +1846,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 1;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryPlayerGetsFavor, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryPlayerGetsFavor, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSPayFine_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_23 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_23);
@@ -1865,7 +1865,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryPayFine, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryPayFine, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSJailEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_24 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_24);
@@ -1884,7 +1884,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryJail, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryJail, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSServedTime_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_25 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_25);
@@ -1903,7 +1903,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryServedTime, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryServedTime, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSEscapeJailEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_26 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_26);
@@ -1920,7 +1920,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryEscapeJail, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryEscapeJail, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSTrespassEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_27 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_27);
@@ -1939,7 +1939,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryTrespass, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryTrespass, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCrimeGoldEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_28 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_28);
@@ -1959,7 +1959,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryCrimeGold, (void*)&args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCrimeGold, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSArrestEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_29 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_29);
@@ -1971,7 +1971,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         }
         StoryArgsMid args;    // 0x38: sub_1409d2800 writes 4 convs, ev +0x20, vm +0x28, count +0x30
         void* r = ((Fn2800)BGSStoryEventArgs_ctor_d2800)(&args, (char*)storyEvent, vm, str_R1, str_R2, str_L1, str_V1, 0, 0);
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryArrest, r);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryArrest, r);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSCastMagicEvent_uiIndex) {
         if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_30 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_30);
@@ -1983,7 +1983,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         }
         StoryArgsMid args;    // 0x38: sub_1409d26f0 writes up to +0x34
         void* r = ((Fn26f0)StoryEventArguments_ctor)(&args, storyEvent, vm, str_R1, str_R2, str_L1, str_F1, 0, 0);
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, (void*)&g_strOnStoryCastMagic, r);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryCastMagic, r);  // class: RECORDED (receiver seen in the original game)
     }
 }
 
@@ -2104,7 +2104,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   if (showFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showFunc, "Show", "Message", false, 9);
     *(void**)showFunc = vtbl_14199b7b8;
-    ((Struct_140a1a0f0_showFunc*)showFunc)->callback = (void*)Papyrus_Message_Show;
+    ((Struct_140a1a0f0_showFunc*)showFunc)->callback = Papyrus_Message_Show;
     unsigned savedTag = tls_memContext;  // src: GUESS (medium)
     tls_memContext = 0x14;
     PUT(((Struct_140a1a0f0_showFunc*)showFunc)->returnType, 5);
@@ -2130,7 +2130,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   if (showHelpFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(showHelpFunc, "ShowAsHelpMessage", "Message", false, 4);
     *(void**)showHelpFunc = vtbl_14199b938;
-    ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->callback = (void*)Papyrus_Message_ShowAsHelpMessage;
+    ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->callback = Papyrus_Message_ShowAsHelpMessage;
     unsigned savedTag2 = tls_memContext;  // src: GUESS (medium)
     tls_memContext = 0x14;
     ((Struct_140a1a0f0_showHelpFunc*)showHelpFunc)->returnType = 0;
@@ -2148,7 +2148,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
   if (resetFunc) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(resetFunc, "ResetHelpMessage", "Message", true, 1);
     *(void**)resetFunc = vtbl_14199b9f8;
-    ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->callback = (void*)sub_140a1b010;
+    ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->callback = sub_140a1b010;
     unsigned savedTag3 = tls_memContext;  // src: GUESS (medium)
     tls_memContext = 0x14;
     ((Struct_140a1a0f0_showHelpFunc*)resetFunc)->returnType = 0;
@@ -2166,7 +2166,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
 long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (low) */) {
     SKD_FN(140a1b080);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (medium)
-    TagScope_140a1b080 tag((unsigned*)&tlsBase->memContext);  // src: GUESS (medium)
+    TagScope_140a1b080 tag(&tlsBase->memContext);  // src: GUESS (medium)
     unsigned* tagSlot = tag.p;  // src: GUESS (medium)
 
     Struct_140a1b080_addFn* addFn = (Struct_140a1b080_addFn*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
@@ -2174,7 +2174,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
         // NativeFunctionBase init for the Add function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addFn, str_Add, str_MusicType, 0, 0);
         addFn->vtbl = BSScript_NativeFunction0_BGSMusicType_void_vftable;
-        addFn->callback = (void*)sub_140a1b020;
+        addFn->callback = sub_140a1b020;
         unsigned savedTag = *tagSlot;  // src: GUESS (low)
         addFn->unk28 = 0;
         *tagSlot = savedTag;
@@ -2191,7 +2191,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
         // NativeFunctionBase init for the Remove function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(removeFn, str_Remove, str_MusicType, 0, 0);
         removeFn->vtbl = BSScript_NativeFunction0_BGSMusicType_void_vftable;
-        removeFn->callback = (void*)sub_140a1b040;
+        removeFn->callback = sub_140a1b040;
         unsigned savedTag2 = *tagSlot;  // src: GUESS (low)
         removeFn->unk28 = 0;
         *tagSlot = savedTag2;
@@ -2218,7 +2218,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     if (forceStartFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(forceStartFn, str_ForceStart, str_Scene, 0, 0);
         forceStartFn->vtbl = vtbl_14199c9c0;
-        forceStartFn->callback = (void*)Papyrus_Scene_ForceStart;
+        forceStartFn->callback = Papyrus_Scene_ForceStart;
         unsigned savedTag1 = *tlsTag;  // src: GUESS (medium)
         forceStartFn->handleRef = 0;
         *tlsTag = savedTag1;
@@ -2231,7 +2231,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     if (getOwningQuestFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(getOwningQuestFn, str_GetOwningQuest, str_Scene, 0, 0);
         getOwningQuestFn->vtbl = vtbl_14199ca80;
-        getOwningQuestFn->callback = (void*)sub_140a1df50;
+        getOwningQuestFn->callback = sub_140a1df50;
         unsigned savedTag2 = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x14;
         volatile long* typeInfo = 0;
@@ -2261,7 +2261,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     if (isActionCompleteFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isActionCompleteFn, str_IsActionComplete, str_Scene, 0, 1);
         isActionCompleteFn->vtbl = vtbl_14199cb40;
-        isActionCompleteFn->callback = (void*)sub_140a1df60;
+        isActionCompleteFn->callback = sub_140a1df60;
         unsigned savedTag3 = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x14;
         isActionCompleteFn->returnType = (void*)5;
@@ -2276,7 +2276,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     if (isPlayingFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isPlayingFn, str_IsPlaying, str_Scene, 0, 0);
         isPlayingFn->vtbl = vtbl_14199cc00;
-        isPlayingFn->callback = (void*)sub_140a1df70;
+        isPlayingFn->callback = sub_140a1df70;
         unsigned savedTag4 = *tlsTag;  // src: GUESS (medium)
         isPlayingFn->handleRef = (void*)5;
         *tlsTag = savedTag4;
@@ -2289,7 +2289,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     if (startFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(startFn, str_Start, str_Scene, 0, 0);
         startFn->vtbl = vtbl_14199c9c0;
-        startFn->callback = (void*)Papyrus_Scene_Start;
+        startFn->callback = Papyrus_Scene_Start;
         unsigned savedTag5 = *tlsTag;  // src: GUESS (medium)
         startFn->handleRef = 0;
         *tlsTag = savedTag5;
@@ -2302,7 +2302,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     if (stopFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(stopFn, str_Stop, str_Scene, 0, 0);
         stopFn->vtbl = vtbl_14199c9c0;
-        stopFn->callback = (void*)sub_140a1d210;
+        stopFn->callback = sub_140a1d210;
         unsigned savedTag6 = *tlsTag;  // src: GUESS (medium)
         stopFn->handleRef = 0;
         *tlsTag = savedTag6;
@@ -2326,7 +2326,7 @@ long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (m
     if (skillFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(skillFunc, str_GetAssociatedSkill, str_MagicEffect, 0, 0);
         skillFunc->vtbl = vtbl_14199e4d8;
-        skillFunc->callback = (void*)Papyrus_MagicEffect_GetAssociatedSkill;
+        skillFunc->callback = Papyrus_MagicEffect_GetAssociatedSkill;
         int savedSlot = *tlsSlot; // src: GUESS (low)
         u64 flags = 0; // src: GUESS (low)
         *(unsigned*)&flags = 5;
@@ -2354,7 +2354,7 @@ long long SkyrimScript::BindEnchantmentItemToScript(BSScript__IVirtualMachine** 
     if (factoryObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(factoryObj, str_141999858, str_Enchantment, 0, 0);
         factoryObj->vtbl = vtbl_14199e738;
-        factoryObj->callback = (void*)sub_140a22f00;
+        factoryObj->callback = sub_140a22f00;
         int savedTag = *tagSlot; // src: GUESS (medium) (value to restore after init)
         factoryObj->returnType = 5;
         *tagSlot = savedTag;
@@ -2377,7 +2377,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   if (isHostileNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isHostileNative, "IsHostile", "Ingredient", false, 0);
     isHostileNative->vtbl = vtbl_1419a1b60;
-    isHostileNative->callback = (void*)sub_140a2f0f0;
+    isHostileNative->callback = sub_140a2f0f0;
     unsigned savedTagHostile = tls_memContext;  // src: GUESS (high) (restored after slot init)
     isHostileNative->returnType = 5;
     tls_memContext = savedTagHostile;
@@ -2390,7 +2390,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   if (learnEffectNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnEffectNative, "LearnEffect", "Ingredient", false, 1);
     learnEffectNative->vtbl = vtbl_1419a1c20;
-    learnEffectNative->callback = (void*)sub_140a2f110;
+    learnEffectNative->callback = sub_140a2f110;
     unsigned savedTagLearn = tls_memContext;  // src: GUESS (high) (restored after slot init)
     tls_memContext = 0x14;
     learnEffectNative->returnType = 0;
@@ -2405,7 +2405,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   if (learnNextNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnNextNative, "LearnNextEffect", "Ingredient", false, 0);
     learnNextNative->vtbl = vtbl_1419a1ce0;
-    learnNextNative->callback = (void*)sub_140a2f120;
+    learnNextNative->callback = sub_140a2f120;
     unsigned savedTagNext = tls_memContext;  // src: GUESS (high) (restored after slot init)
     learnNextNative->returnType = 3;
     tls_memContext = savedTagNext;
@@ -2418,7 +2418,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   if (learnAllNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnAllNative, "LearnAllEffects", "Ingredient", false, 0);
     learnAllNative->vtbl = vtbl_1419a1da0;
-    learnAllNative->callback = (void*)sub_140a2f100;
+    learnAllNative->callback = sub_140a2f100;
     unsigned savedTagAll = tls_memContext;  // src: GUESS (high) (restored after slot init)
     learnAllNative->returnType = 0;
     tls_memContext = savedTagAll;
@@ -2566,7 +2566,7 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     if (getValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(getValueFn, str_GetValue, str_GlobalVariable, 0, 0);
         getValueFn->vtbl = BSScript_NativeFunction0_TESGlobal_float_vftable;
-        getValueFn->callback = (void*)sub_140a3a270;
+        getValueFn->callback = sub_140a3a270;
         int savedTag = *tlsFlags;  // src: GUESS (medium)
         getValueFn->returnType = 4;
         *tlsFlags = savedTag;
@@ -2583,7 +2583,7 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     if (setValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(setValueFn, str_SetValue, str_GlobalVariable, 0, 1);
         setValueFn->vtbl = BSScript_NativeFunction1_TESGlobal_void_float_vftable;
-        setValueFn->callback = (void*)Papyrus_GlobalVariable_SetValue;
+        setValueFn->callback = Papyrus_GlobalVariable_SetValue;
         int savedTag2 = *tlsFlags;  // src: GUESS (low)
         *tlsFlags = 0x14;
         setValueFn->returnType = 0;
@@ -2612,7 +2612,7 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
     if (formObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_AddForm, str_LeveledActor, 0, 2);
         *(void**)formObj = vtbl_1419a5f78;
-        formObj->callback = (void*)Papyrus_LeveledActor_AddForm;
+        formObj->callback = Papyrus_LeveledActor_AddForm;
         unsigned prevTag = *allocTag;  // src: GUESS (medium)
         *allocTag = 0x14;
         formObj->unk28 = 0;
@@ -2640,7 +2640,7 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
     if (formObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_Revert, str_LeveledActor, 0, 0);
         *(void**)formObj = vtbl_1419a6038;
-        formObj->callback = (void*)sub_140a3b560;
+        formObj->callback = sub_140a3b560;
         unsigned prevTag = *allocTag;  // src: GUESS (medium)
         formObj->unk28 = 0;
         *allocTag = prevTag;
@@ -2667,7 +2667,7 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
     if (obj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(obj, str_AddForm, str_LeveledItem, 0, 3);
         *(void**)obj = vtbl_1419a6238;
-        obj->callback = (void*)Papyrus_LeveledItem_AddForm;
+        obj->callback = Papyrus_LeveledItem_AddForm;
         unsigned prevTag = *allocTag;  // src: GUESS (medium)
         *allocTag = 0x14;
         obj->returnType = 0;
@@ -2694,7 +2694,7 @@ long long SkyrimScript::BindTESLevItemToScript(void** owner /* src: GUESS (low) 
     if (obj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(obj, str_Revert, str_LeveledItem, 0, 0);
         *(void**)obj = vtbl_1419a62f8;
-        obj->callback = (void*)sub_140a3be00;
+        obj->callback = sub_140a3be00;
         unsigned prevTag = *allocTag;  // src: GUESS (medium)
         obj->returnType = 0;
         *allocTag = prevTag;
@@ -2720,7 +2720,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
   if (addForm) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addForm, "AddForm", "LeveledSpell", false, 2);
     addForm->vtbl = vtbl_1419a6500;
-    addForm->callback = (void*)Papyrus_LeveledSpell_AddForm;
+    addForm->callback = Papyrus_LeveledSpell_AddForm;
     unsigned savedTag = tls_memContext; // src: GUESS (medium) tag to restore after slot init
     tls_memContext = 0x14;
     addForm->returnType = 0;
@@ -2756,7 +2756,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
   if (revert) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(revert, "Revert", "LeveledSpell", false, 0);
     revert->vtbl = vtbl_1419a65c0;
-    revert->callback = (void*)sub_140a3c6f0;
+    revert->callback = sub_140a3c6f0;
     unsigned savedTag = tls_memContext; // src: GUESS (medium) tag to restore after registration
     revert->returnType = 0;
     tls_memContext = savedTag;
@@ -2781,7 +2781,7 @@ long long SkyrimScript::BindTESObjectACTIToScript(void** objPtr /* src: GUESS (m
     if (rawMem) {
         rawMem->NativeFunctionBase_1414aa0f0("GetWarmthRating", "Armor", 0, 0);
         nativeFunc->vtbl = BSScript_NativeFunction0_TESObjectARMO_float_vftable;
-        nativeFunc->callback = (void*)sub_140a3ea20;
+        nativeFunc->callback = sub_140a3ea20;
         int savedTag = *tagSlot;  // src: GUESS (low) tag value saved around the field writes
         nativeFunc->returnType = (void*)4;
         *tagSlot = savedTag;
@@ -2885,7 +2885,7 @@ long long SkyrimScript::BindTESObjectWEAPToScript(void** owner /* src: GUESS (lo
     // TLS slot for the current thread's block; the tag at +0x768 is set for the scope
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope_140a5e260 tag((volatile int*)&tlsBlock->memContext, 0x19);
-    Struct_140a5e330* obj = (Struct_140a5e330*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
+    NativeFunction2* obj = (NativeFunction2*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
     if (obj)
         result = BSScript_NativeFunction2_ctor_5e330(obj, str_Fire, str_Weapon, (void*)Papyrus_Weapon_Fire, (long long*)owner);
@@ -2923,7 +2923,7 @@ unsigned long long SkyrimScript::BindTESTopicToScript(void** args /* src: GUESS 
     if (nativeFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFn, str_Add, str_Topic, 0, 0);
         nativeFn->vtbl = BSScript_NativeFunction0_TESTopic_void_vftable;  // vtable pointer
-        nativeFn->callback = (void*)sub_140a633c0;  // native callback slot
+        nativeFn->callback = sub_140a633c0;  // native callback slot
         unsigned prevTag = *threadTag;  // src: GUESS (low)
         nativeFn->returnType = 0;
         *threadTag = prevTag;
@@ -2945,7 +2945,7 @@ unsigned SkyrimScript::BindTESTopicInfoToScript(void** vm /* src: GUESS (medium)
     outerTag.old = tls_memContext;
     tls_memContext = 0x19;
     NF* funcObj = new NF(((unsigned long long*)vm));  // src: GUESS (medium) function object, registered with the VM below
-    ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod((void*)funcObj);
+    ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod(funcObj);
     return outerTag.old;
 }
 
@@ -2964,7 +2964,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GameTimeToString", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->callback = (void*)Papyrus_Utility_GameTimeToString;
+      native->callback = Papyrus_Utility_GameTimeToString;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 5;
@@ -2983,7 +2983,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentGameTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
-      native->callback = (void*)Calendar_GetDaysPassedExact_On;
+      native->callback = Calendar_GetDaysPassedExact_On;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       native->returnType = 4;
       tls_memContext = savedTag;
@@ -2997,7 +2997,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "GetCurrentRealTime", "Utility", true, 0);
       *(void**)native = vtbl_1419a0818;
-      native->callback = (void*)Papyrus_Utility_GetCurrentRealTime;
+      native->callback = Papyrus_Utility_GetCurrentRealTime;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       native->returnType = 4;
       tls_memContext = savedTag;
@@ -3011,7 +3011,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "IsInMenuMode", "Utility", true, 0);
       *(void**)native = vtbl_14199dce0;
-      native->callback = (void*)sub_140a66830;
+      native->callback = sub_140a66830;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       native->returnType = 5;
       tls_memContext = savedTag;
@@ -3025,7 +3025,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomInt", "Utility", true, 2);
       *(void**)native = vtbl_1419b26c8;
-      native->callback = (void*)Papyrus_Utility_RandomInt;
+      native->callback = Papyrus_Utility_RandomInt;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 3;
@@ -3042,7 +3042,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "RandomFloat", "Utility", true, 2);
       *(void**)native = vtbl_1419a28a0;
-      native->callback = (void*)Papyrus_Utility_RandomFloat;
+      native->callback = Papyrus_Utility_RandomFloat;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 4;
@@ -3059,7 +3059,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIBool", "Utility", true, 2);
       *(void**)native = vtbl_1419b2788;
-      native->callback = (void*)Papyrus_Utility_SetINIBool;
+      native->callback = Papyrus_Utility_SetINIBool;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 0;
@@ -3076,7 +3076,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIFloat", "Utility", true, 2);
       *(void**)native = vtbl_14199f9d8;
-      native->callback = (void*)Papyrus_Utility_SetINIFloat;
+      native->callback = Papyrus_Utility_SetINIFloat;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 0;
@@ -3093,7 +3093,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIInt", "Utility", true, 2);
       *(void**)native = vtbl_1419a08d8;
-      native->callback = (void*)Papyrus_Utility_SetINIInt;
+      native->callback = Papyrus_Utility_SetINIInt;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 0;
@@ -3110,7 +3110,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "SetINIString", "Utility", true, 2);
       *(void**)native = vtbl_14199db60;
-      native->callback = (void*)Papyrus_Utility_SetINIString;
+      native->callback = Papyrus_Utility_SetINIString;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 0;
@@ -3127,7 +3127,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "Wait", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->callback = (void*)Papyrus_Utility_Wait;
+      native->callback = Papyrus_Utility_Wait;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 5;
@@ -3146,7 +3146,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitGameTime", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->callback = (void*)Papyrus_Utility_WaitGameTime;
+      native->callback = Papyrus_Utility_WaitGameTime;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 5;
@@ -3165,7 +3165,7 @@ long long SkyrimScript::BindUtilityToScript(void** owner /* src: GUESS (medium) 
     if (native) {
       ((void* (*)(void* self, const char* name, const char* cls, bool isStatic, int np))BSScript_NF_util_NativeFunctionBase_ctor)(native, "WaitMenuMode", "Utility", true, 1);
       *(void**)native = vtbl_1419b2548;
-      native->callback = (void*)Papyrus_Utility_WaitMenuMode;
+      native->callback = Papyrus_Utility_WaitMenuMode;
       unsigned savedTag = tls_memContext;  // src: GUESS (high)
       tls_memContext = 0x14;
       native->returnType = 5;

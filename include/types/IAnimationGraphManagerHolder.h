@@ -13,7 +13,7 @@ struct IAnimationGraphManagerHolder;
 
 struct Opaque_140553430_arg3;  // classhdr: method type
 struct AnimationUpdateData;  // classhdr: method type
-struct Struct_1405561a0;  // classhdr: method type
+struct RagdollSystemUtils__SetRagdollGraphSyncFunctor;
 struct Struct_140556020;  // classhdr: method type
 struct IAnimationGraphManagerHolder_vtbl {
     /* 000 */ void* (*__vecDelDtor)(IAnimationGraphManagerHolder* self, unsigned int flags);
@@ -81,7 +81,7 @@ struct IAnimationGraphManagerHolder {
     SKD_METHOD __int64 ChangeRagdollMotion(unsigned int* target /* src: GUESS (low) */); // sub_1406b7b30
     SKD_METHOD void HasRagdoll(void* arg);   // sub_1406b7c40
     SKD_METHOD __int64 VisitChildRefs(void* ctx /* src: GUESS (low) */); // sub_1406b7f70
-    SKD_METHOD void ForEachContainerElement(Struct_1405561a0* callbackArg /* src: GUESS (low) */); // sub_1406b8080
+    SKD_METHOD void ForEachContainerElement(RagdollSystemUtils__SetRagdollGraphSyncFunctor* callbackArg /* src: GUESS (low) */); // sub_1406b8080
     SKD_METHOD void InitRagdoll(void* context /* src: GUESS (low) */); // sub_1406b8190
     SKD_METHOD void SetRagdollPhysicsWorld(Struct_140556020* visitor /* src: GUESS (low) */); // sub_1406b7e60
     SKD_METHOD bool SetGraphVariableFloat_140555650(void* const* src /* src: GUESS (medium) */, const float* scale /* src: GUESS (low) */); // sub_140555650

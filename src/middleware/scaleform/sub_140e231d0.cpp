@@ -1,6 +1,7 @@
 // name: GFxShapeBase::PreTessellateImpl<GFxSwfPathData>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.429, 3 matched callees agree; declared void GFxShapeBase::PreTessellateImpl<GFxSwfPathData>(float,GFxRenderConfig const &,float))
 // sub_140e231d0: builds and caches the tessellated mesh for a GFx shape data object
 #include "types/GFxShapeBase.h"
+#include "types/GFxRenderConfig.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include "types/GFxMeshSet.h"
@@ -23,18 +24,6 @@ struct Struct_140e231d0_v9 {
     unsigned char unk78;                // 78
 };
 static_assert(sizeof(Struct_140e231d0_v9) == 0x79, "Struct_140e231d0_v9 layout");
-}
-
-namespace {
-// Struct_140e231d0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e231d0_a3 {
-    unsigned char _pad_0[0x20];
-    float curveError;                        // 20  src: GUESS (low)
-    unsigned char stateFlags;                // 24  src: GUESS (low)
-    unsigned char _pad_25[0x7];
-    unsigned int configFlags;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e231d0_a3) == 0x30, "Struct_140e231d0_a3 layout");
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -73,14 +62,14 @@ struct PathIter {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */, float masterScale /* src: GUESS (medium) */, Struct_140e231d0_a3* config /* src: GUESS (medium) */, float maxStrokeExtent /* src: GUESS (medium) */) {
+extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */, float masterScale /* src: GUESS (medium) */, GFxRenderConfig* config /* src: GUESS (medium) */, float maxStrokeExtent /* src: GUESS (medium) */) {
     if (shapeBase->pPreTessMesh != 0)
         return;
 
     bool edgeAADisabled;
-    if ((config->stateFlags & 0x10) != 0 &&
-        ((config->configFlags & 0x100) != 0) &&
-        (((config->configFlags >> 9) & 1) != 0 || (shapeBase->Flags & 1) == 0)) {
+    if ((config->RenderFlags & 0x10) != 0 &&
+        ((config->RendererCapBits & 0x100) != 0) &&
+        (((config->RendererCapBits >> 9) & 1) != 0 || (shapeBase->Flags & 1) == 0)) {
         edgeAADisabled = false;
     } else {
         edgeAADisabled = true;
@@ -93,7 +82,7 @@ extern "C" void sub_140e231d0(GFxShapeBase* shapeBase /* src: GUESS (medium) */,
     float scale = kFloat_20 / masterScale;
     int tag = 0x83;
     GMemoryHeap* heap2 = GMemory_pGlobalHeap;
-    float tol = scale * kFloat_0p75 * config->curveError;
+    float tol = scale * kFloat_0p75 * config->MaxCurvePixelError;
     char* mem2 = (char*)heap2->vtbl->AllocAutoHeap_E(heap2, (char*)shapeBase, 0xC8, &tag);
     GFxMeshSet* meshSet = mem2 ? GFxMeshSet_ctor(mem2, scale, tol, edgeAADisabled, 0) : 0;
 

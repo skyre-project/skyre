@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d8b430: conditional object fetch via a1->+0x10, notify/release of out-ref object
 #include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxEditTextCharacter.h"
 #include "types/Struct_140d0c7f0.h"
 #include "types/GMemoryHeap.h"
@@ -42,8 +43,8 @@ extern "C" void sub_140d8b430(GASFnCall* self /* src: GUESS (medium) */) {
         char* thisObject = (char*)(void*)self->ThisPtr;
         GFxEditTextCharacter* editTextCharacter = (GFxEditTextCharacter*)(thisObject ? thisObject - 0x98 : 0);
         char* unk170 = (char*)editTextCharacter->styleSheetHolder;
-        if ((!unk170 || !*(long long*)unk170) && (*(int*)(uint32_t*)&self->NArgs) >= 1) {
-            long long unk30 = (long long)(Struct_140d192f0*)self->Env;
+        if ((!unk170 || !*(long long*)unk170) && (*(int*)&self->NArgs) >= 1) {
+            long long unk30 = (long long)self->Env;
             char* argValue = GASFnCall_Arg(self, 0);
             Struct_140d8b430_v17* object;
             GASValue_ToStringImpl(argValue, (long long*)&object, unk30, -1, 0);

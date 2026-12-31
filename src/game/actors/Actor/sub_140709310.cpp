@@ -6,6 +6,7 @@
 //   or ends the package (sub_1406e9b70) / falls back to a travel procedure (sub_1406f5b00).
 // Reached by a tail jump from sub_1406e9d20 (self = AI process, actor = the actor).
 #include "types/TESRace.h"
+#include "types/PackageLocation.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "slot_call.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -90,9 +91,6 @@ struct Opaque_140709310_Q;
 
 // Opaque_140709310_T: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140709310_T;
-
-// Opaque_140709310_ai: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140709310_ai;
 
 // Opaque_140709310_f2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140709310_f2;
@@ -432,7 +430,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                 goto tail;
             }
             if (!repath) {
-                Opaque_140709310_ai* ai = (Opaque_140709310_ai*)pk->packLoc;  // src: GUESS (medium) -- AI state
+                PackageLocation* ai = pk->packLoc;  // src: GUESS (medium) -- AI state
                 if (PackageLocation_GetLocType((char*)ai) == 1) {
                     PackageLocation_GetCell((char*)ai);
                 } else if (PackageLocation_GetLocType((char*)ai) == 0 || PackageLocation_GetLocType((char*)ai) == 6) {
@@ -538,7 +536,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&followRefHandle, (char**)&followRefFinal);
         if (tgt) {
             PathingRequestFlee* m = (PathingRequestFlee*)MemoryManager_Allocate_0b9f0(0x108);
-            PathingRequestFlee* R = (PathingRequestFlee*)(m ? (char*)m->Construct_1404f4e80() : 0);  // held at rbp+0x40  src: GUESS (medium) -- new request
+            PathingRequestFlee* R = (m ? m->Construct_1404f4e80() : 0);  // held at rbp+0x40  src: GUESS (medium) -- new request
             if (R)
                 niAddRef((char*)R);
             {

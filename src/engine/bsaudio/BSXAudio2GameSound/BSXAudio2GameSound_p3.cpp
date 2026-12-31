@@ -1,6 +1,7 @@
 // BSXAudio2GameSound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2GameSound.h
 #include "types/BSISoundDescriptor__BSIPlaybackCharacteristics.h"
+#include "types/BSRandom.h"
 #include "types/BSGameSound.h"
 #include "types/BSXAudio2GameSound.h"
 #include "skd_ints.h"
@@ -33,8 +34,6 @@ struct Struct_140cd32d0_cur {
 static_assert(sizeof(Struct_140cd32d0_cur) == 0x40, "Struct_140cd32d0_cur layout");
 }
 
-// Opaque_140cd2ee0_helper: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cd2ee0_helper;
 extern "C" unsigned int BSRandom_UnsignedInt(void*, unsigned int);  // 140ce44e0
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" long long BSGameSound_SetVolume(BSXAudio2GameSound*, float);  // 140cd5ab0
@@ -88,7 +87,7 @@ void BSXAudio2GameSound::SetDescriptor(clib::BSTScatterTable* desc /* src: GUESS
             unsigned char rangeUnits = ((BSISoundDescriptor__BSIPlaybackCharacteristics*)desc->sentinel)->GetDBVariance();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
             unsigned short attenuation = ((BSISoundDescriptor__BSIPlaybackCharacteristics*)desc->sentinel)->GetStaticAttenuation();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (rangeUnits != 0) {
-                Opaque_140cd2ee0_helper* helper = (Opaque_140cd2ee0_helper*)GetSharedRandomGenerator();  // src: GUESS (low)
+                BSRandom* helper = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (low)
                 int helperResult = BSRandom_UnsignedInt(helper, (unsigned)(long long)((float)rangeUnits * 100.0f));  // src: GUESS (low)
                 unsigned sum = (unsigned)helperResult + attenuation;  // src: GUESS (low)
                 attenuation = 0xffff;

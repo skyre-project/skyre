@@ -2,6 +2,7 @@
 // Layout: types/TESPackage.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESPackage.cpp.
 #include "types/Struct_1407ba090.h"
+#include "types/PackageTarget.h"
 #include "types/BSHandleRefObject.h"
 #include "types/PackageLocation.h"
 #include "mem_tag_scope_field64.h"
@@ -160,7 +161,6 @@ struct Struct_14049cc70_resolved {
 static_assert(sizeof(Struct_14049cc70_resolved) == 0x1C, "Struct_14049cc70_resolved layout");
 }
 struct Opaque_140499c30_resource;
-struct Opaque_14049d1f0_packTargetRec;
 
 // Opaque_140497dd0_m: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140497dd0_m;
@@ -209,7 +209,7 @@ struct RefG {
     ~RefG() {
         if (p) {
             char* ctrl = p + 0x20;  // src: GUESS (medium) (control block holding the refcount at +8)
-            if ((((unsigned)_InterlockedExchangeAdd((long*)&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if ((((unsigned)_InterlockedExchangeAdd(&((NiRefObject*)ctrl)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)ctrl)->DeleteThis();
         }
     }
@@ -237,7 +237,7 @@ struct Ref {
     long long p;
     __forceinline ~Ref() {
         if (p) {
-            int o = _InterlockedExchangeAdd((long*)&((TESObjectREFR*)p)->_refCount, -1);
+            int o = _InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1);
             if (((unsigned)(o - 1) & 0x3ff) == 0)
                 ((VF)(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p))->DeleteThis)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p));  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -252,7 +252,7 @@ struct Ref_140499f50 {
     long long p;
     __forceinline ~Ref_140499f50() {
         if (p) {
-            int o = _InterlockedExchangeAdd((long*)&((TESObjectREFR*)p)->_refCount, -1);
+            int o = _InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1);
             if (((unsigned)(o - 1) & 0x3ff) == 0)
                 ((VF)(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p))->DeleteThis)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p));  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -747,7 +747,7 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
     outPos[2] = g_HighProcessData_ctor_float_2;
     unsigned outZ;  // src: GUESS (medium) z component carried to the common tail
     TESObjectREFR* resolved;  // src: GUESS (medium) resolved location descriptor
-    if (locPtr == 0 || ((int (*)(long long, ...))PackageLocation_GetLocType)((long long)locPtr, g_HighProcessData_ctor_float, target, (void*)extra) == 2) {
+    if (locPtr == 0 || ((int (*)(long long, ...))PackageLocation_GetLocType)((long long)locPtr, g_HighProcessData_ctor_float, target, extra) == 2) {
         if (target == 0)
             return outPos;  // src: GUESS (low)
         unsigned* p = (unsigned*)TESObjectREFR_GetPackageStartLocationCoord(target);
@@ -1155,7 +1155,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS 
             }
             ctxPtr = &ctxB;
         }
-        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (long long)actor->parentCell, &actor->data.location, fTargetSearchRadius, &actor->data.location, fTargetSearchRadius, (void*)TESPackage_EvaluateEscortReference, ctxPtr);
+        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (long long)actor->parentCell, &actor->data.location, fTargetSearchRadius, &actor->data.location, fTargetSearchRadius, TESPackage_EvaluateEscortReference, ctxPtr);
         long long cachedRef = pTempTarget;  // src: GUESS (low) registry result
         if (cachedRef) {
             _InterlockedIncrement((volatile long*)(cachedRef + 0x28));
@@ -1255,7 +1255,7 @@ int TESPackage::ComparePackageSchedules(TESPackage* rhs /* src: GUESS (medium) *
 bool TESPackage::IsTargetAnActor(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(14049d1f0);
     bool result = false;  // src: GUESS (high)
-    Opaque_14049d1f0_packTargetRec* packTargetRec = (Opaque_14049d1f0_packTargetRec*)this->packTarg;  // src: GUESS (medium)
+    PackageTarget* packTargetRec = this->packTarg;  // src: GUESS (medium)
     if (!packTargetRec) return false;
     switch (PackageTarget_GetTargType(packTargetRec)) {
     case 0: {
@@ -1444,7 +1444,7 @@ TESDialoguePackageData* TESPackage::GetOrCreatePackDataBlock(char flag /* src: G
                     block = (__int64)TESDialoguePackageData_ctor_9fff0((char*)block);  // src: GUESS (low)
                 *(__int64*)&this->data = block;
             }
-            *((char*)((Struct_140498750_block*)block)->sayTo) = flag;
+            *(((Struct_140498750_block*)block)->sayTo) = flag;
         }
         return (TESDialoguePackageData*)block;  // src: GUESS (low)
     } catch (...) {

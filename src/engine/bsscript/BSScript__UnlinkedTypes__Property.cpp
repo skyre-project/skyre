@@ -1,7 +1,7 @@
 // BSScript__UnlinkedTypes__Property: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes__Property.h
 #include "types/BSScript__UnlinkedTypes__Property.h"
-#include "types/Struct_1414db3c0.h"
+#include "types/BSScript__UnlinkedTypes__Property.h"
 #include <windows.h>
 #include "pex7_common.h"
 
@@ -10,8 +10,6 @@ namespace {
 struct Struct_FreeFn_f {
     void* unk00;  // 00
 };
-}
-namespace {
 }
 // 140eb1100
 namespace {
@@ -86,14 +84,14 @@ BSScript__UnlinkedTypes__Property* BSScript__UnlinkedTypes__Property::Property()
     g.p = 0;
     BSFixedString_ctor_b1040(&self->docString, InputEvent_QUserEvent_7eed0());
     self->userFlags = 0;
-    return (BSScript__UnlinkedTypes__Property*)self;
+    return self;
 }
 
 // sub_1414a8510  name: BSScript::UnlinkedTypes::Property::~Property  // src: FO4_PDB (??1Property@UnlinkedTypes@BSScript@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 7.5)
 // Destructor thunk: base teardown, then member teardown calls on +0x28, +0x20, +0x8.
 void BSScript__UnlinkedTypes__Property::Destruct_1414a8510() {
     SKD_FN(1414a8510);
-    Struct_1414db3c0* self = (Struct_1414db3c0*)this;
+    BSScript__UnlinkedTypes__Property* self = this;
     BSScript_UnlinkedTypes_Property_Clear(self);
     MemDtor d8{(char*)&self->type[0]};
     MemDtor d20{(char*)&self->autoVar[0]};
@@ -105,7 +103,7 @@ void BSScript__UnlinkedTypes__Property::Destruct_1414a8510() {
 // the getter and setter Function objects (each 0xF0-byte arena allocation with an 8-byte header).
 void BSScript__UnlinkedTypes__Property::Clear() {
     SKD_FN(1414db3c0);
-    Struct_1414db3c0* self = (Struct_1414db3c0*)this;
+    BSScript__UnlinkedTypes__Property* self = this;
     BSFixedString_assign_b11e0(&self->autoVar[0], GetEmptyUserEvent());
     BSFixedString_assign_b11e0(&self->type[0], &self->autoVar[0]);
     BSFixedString_assign_b11e0(&self->docString[0], InputEvent_QUserEvent_7eed0());
@@ -121,12 +119,12 @@ void BSScript__UnlinkedTypes__Property::Clear() {
 // sub_1414db4f0  name: BSScript::UnlinkedTypes::Property::Swap  // src: LE_MAP (?Swap@Property@UnlinkedTypes@BSScript@@QAEXAAU123@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // UnlinkedTypes::Property swap: +0 mode, +8 typeName, +0x10 getter, +0x18 setter, +0x20 autoVar,
 // +0x28 docstring, +0x30 userFlags (BSFixedStrings swapped through a temporary).
-unsigned BSScript__UnlinkedTypes__Property::Swap(Struct_1414db3c0* rhs /* src: GUESS (medium) */) {
+unsigned BSScript__UnlinkedTypes__Property::Swap(BSScript__UnlinkedTypes__Property* rhs /* src: GUESS (medium) */) {
     SKD_FN(1414db4f0);
     BSScript__UnlinkedTypes__Property* lhs /* src: GUESS (medium) */ = this;
     // mode field at +0 is swapped first
-    unsigned mode = rhs->unk00;  // src: GUESS (medium) mode field at +0
-    rhs->unk00 = lhs->permissions;
+    unsigned mode = rhs->permissions;  // src: GUESS (medium) mode field at +0
+    rhs->permissions = lhs->permissions;
     lhs->permissions = mode;
 
     // typeName is a BSFixedString; swap via a temporary copy

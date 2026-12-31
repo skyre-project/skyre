@@ -385,7 +385,6 @@ static_assert(sizeof(Struct_1415e34c0_obj) == 0x18, "Struct_1415e34c0_obj layout
 extern "C" char DAT_1432750e0[];
 extern "C" void MemoryManager_dtor_deaa0(void*);  // 140cdeaa0
 // sub_140cdd9e0: if this->+0x438 is non-null, forward (ptr, a3, a2) to sub_140ce5a50; return non-null flag.
-struct Opaque_140cdd9e0_child;
 namespace {
 // Struct_140cdd9e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd9e0_self {
@@ -607,7 +606,7 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
                 bool swapped;  // src: GUESS (low)
                 do {
                     bucket = queueBase->activeQueueIndex;
-                    swapped = (uint)_InterlockedCompareExchange((long*)&queueBase->activeQueueIndex, (bucket - 1) & 1, bucket) == bucket;
+                    swapped = (uint)_InterlockedCompareExchange(&queueBase->activeQueueIndex, (bucket - 1) & 1, bucket) == bucket;
                 } while (!swapped);
                 Struct_14063b4b0_lockWord* lockWord = (Struct_14063b4b0_lockWord*)((longlong)queueBase + 0x1f8 + (ulonglong)bucket * 0x18);  // src: GUESS (medium)
                 longlong* headPtr = (longlong*)((int*)lockWord + 2);  // src: GUESS (medium)
@@ -850,7 +849,7 @@ void* MemoryManager::Allocate(size_t size /* src: GUESS (medium) */, unsigned al
     void* zeroSizeSentinel = (*(void**)&IsZeroAlloc_pZeroAddress);  // src: GUESS (medium)
     IMemoryHeap_140cde250* defaultHeap = (IMemoryHeap_140cde250*)((MemoryManager*)this)->heapsByContext[2];  // src: GUESS (medium)
     int threadSlot = tls_memContext;  // src: GUESS (medium)
-    IMemoryHeap_140cde250* threadHeap = ((IMemoryHeap_140cde250**)(((unsigned char*)&((MemoryManager*)this)->heapsByContext)))[(long long)threadSlot];  // src: GUESS (medium)
+    IMemoryHeap_140cde250* threadHeap = ((IMemoryHeap_140cde250**)((&((MemoryManager*)this)->heapsByContext)))[(long long)threadSlot];  // src: GUESS (medium)
     if (g_MemoryManager_Allocate_size_align_aligned_flag != 0 || defaultHeap == 0) {
         if (aligned)
             return _aligned_malloc(size, align);
@@ -1162,7 +1161,7 @@ __int64 MemoryManager::Shutdown_1415c21e0() {
 // static
 void MemoryManager::ShutdownGlobalObjects() {
     SKD_FN(1415e34c0);
-    void** slots = (void**)((char*)g_MemoryManager_Shutdown_bb9b0_pSlot18);  // src: GUESS (medium)
+    void** slots = g_MemoryManager_Shutdown_bb9b0_pSlot18;  // src: GUESS (medium)
     unsigned int n = (*(unsigned int*)&g_MemoryManager_Shutdown_bb9b0_count);  // src: GUESS (medium)
     for (unsigned int i = 0; i < n; ++i) {  // src: GUESS (high)
         Struct_1415e34c0_slot* slot = (Struct_1415e34c0_slot*)&slots[i];  // src: GUESS (medium)
@@ -1193,7 +1192,7 @@ bool MemoryManager::GetCompactingStoreHeapStats(unsigned char flag /* src: GUESS
     SKD_FN(140cdd9e0);
     Struct_140cdd9e0_self* self = (Struct_140cdd9e0_self*)this;
     Struct_140cdd9e0_arg* arg /* src: GUESS (low) */ = (Struct_140cdd9e0_arg*)arg__p;
-    Opaque_140cdd9e0_child* child = (Opaque_140cdd9e0_child*)(self->compactingStore);  // src: GUESS (medium)
+    CompactingStore__Store* child = (CompactingStore__Store*)(self->compactingStore);  // src: GUESS (medium)
     bool hasChild = child != 0;  // src: GUESS (medium)
     if (child)
         CompactingStore_Store_GetHeapStats(child, arg, flag);

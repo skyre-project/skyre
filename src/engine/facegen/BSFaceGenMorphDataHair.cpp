@@ -3,7 +3,7 @@
 #include "types/BSFaceGenMorphDataHair.h"
 #include <intrin.h>
 #include "types/BSFaceGenMorphDataHead.h"
-#include "types/Struct_140437020.h"
+#include "types/FaceGenMorphEntry.h"
 #include "types/BSDynamicTriShape.h"
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -80,13 +80,13 @@ void* BSFaceGenMorphDataHair::ApplyMorph(BSDynamicTriShape* target /* src: GUESS
         return 0;
     CompactingStore_Accessor_ctor_e4800(buf);
     unsigned idx = *(unsigned int*)&owner->morphMapping;  // src: GUESS (medium)
-    Struct_140437020* result;  // src: GUESS (medium)
+    FaceGenMorphEntry* result;  // src: GUESS (medium)
     if (idx >= 0xb0) {
         if (idx >= 0xff)
             return CompactingStore_Accessor_dtor(buf);
-        result = (Struct_140437020*)FffTriFileDataS_GetStatMorph(owner->tri, buf, idx - 0xb0);
+        result = (FaceGenMorphEntry*)FffTriFileDataS_GetStatMorph(owner->tri, buf, idx - 0xb0);
     } else {
-        result = (Struct_140437020*)FffTriFileDataS_GetDiffMorph(owner->tri, buf, idx);
+        result = (FaceGenMorphEntry*)FffTriFileDataS_GetDiffMorph(owner->tri, buf, idx);
     }
     if (result)
         BSFaceGenMorph_Apply(result, target, scale);

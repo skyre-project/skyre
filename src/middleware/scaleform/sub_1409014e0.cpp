@@ -1,6 +1,7 @@
 // name: BarterMenu::ItemSelect  // src: EXE (FxDelegate callback "ItemSelect" registered by sub_140901060, vtable slot of that class)
 // sub_1409014e0: BarterMenu buy/sell transaction callback
 #include "types/GFxValue.h"
+#include "types/ContainerMenuItemEntry.h"
 #include "types/InventoryEntryData.h"
 #include "types/Struct_1409014e0.h"
 #include "types/NiRefObject.h"
@@ -11,15 +12,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409014e0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409014e0_item {
-    unsigned char _pad_0[0x8];
-    void* entryData;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409014e0_item) == 0x10, "Struct_1409014e0_item layout");
-}
 
 namespace {
 // Struct_1409014e0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -121,7 +113,7 @@ struct HandleGuard {
     __forceinline ~HandleGuard() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -155,9 +147,9 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     Struct_1409014e0_menu* menu = (Struct_1409014e0_menu*)self->_handler;
     InventoryEntryData* entry = nullptr;
     if (menu) {
-        Struct_1409014e0_item* item = (Struct_1409014e0_item*)ItemList_GetSelectedItem((char*)menu->listObj);
+        ContainerMenuItemEntry* item = (ContainerMenuItemEntry*)ItemList_GetSelectedItem((char*)menu->listObj);
         if (item) {
-            entry = (InventoryEntryData*)*(char***)&item->entryData;
+            entry = (InventoryEntryData*)*(char***)&item->inventoryEntry;
         }
     }
     if (!entry) {

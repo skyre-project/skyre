@@ -8,11 +8,11 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_140469c20;
+struct BGSProcedureFleeExecState;
 
 struct Struct_1404696e0 {
     void* params;                             // 00  // src: FO4_PDB (confidence: high) BGSProcessContext::rParams (old: unk00)
-    Struct_140469c20* execState;              // 08  // src: FO4_PDB (confidence: high) BGSProcessContext::rExecState (old: unk08)
+    BGSProcedureFleeExecState* execState;              // 08  // src: FO4_PDB (confidence: high) BGSProcessContext::rExecState (old: unk08)
 };
 
 static_assert(sizeof(Struct_1404696e0) == 0x10, "Struct_1404696e0 layout");

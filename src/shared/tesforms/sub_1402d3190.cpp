@@ -6,6 +6,7 @@
 // objects other than DAT_1431df298 either record a candidate (sub_1402cdac0) when no best exists,
 // or update the nearest-so-far result (distance/position) and return 1.
 #include "types/TESObjectCELL.h"
+#include "types/DoorTeleportData.h"
 #include "types/TESWorldSpace.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -22,9 +23,6 @@ static_assert(sizeof(Struct_1402d3190_ref) == 0x2C, "Struct_1402d3190_ref layout
 namespace {
 struct Struct_1402d3190_heldRef;
 }
-
-// Opaque_1402d3190_handle: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402d3190_handle;
 
 namespace {
 // Struct_1402d3190_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -111,7 +109,7 @@ extern "C" int sub_1402d3190(QFull* query /* src: GUESS (medium) */, Struct_1402
         }
         char* owner = refPtr->ref->baseObject;  // src: GUESS (low)
         if (owner[0x1a] == 0x1d && owner != pJailMarker) {
-            Opaque_1402d3190_handle* handle = (Opaque_1402d3190_handle*)TESObjectREFR_GetTeleport(refPtr->ref);  // src: GUESS (medium)
+            DoorTeleportData* handle = (DoorTeleportData*)TESObjectREFR_GetTeleport(refPtr->ref);  // src: GUESS (medium)
             if (handle != 0) {
                 TESWorldSpace* bestRef = (TESWorldSpace*)DoorTeleportData_GetTeleportWorldSpace(handle);  // src: GUESS (medium)
                 TESObjectCELL* candidate = (TESObjectCELL*)DoorTeleportData_GetTeleportCell(handle);  // src: GUESS (medium) [retyped candidate -> TESObjectCELL: GUESS (confidence: medium), read off the code]

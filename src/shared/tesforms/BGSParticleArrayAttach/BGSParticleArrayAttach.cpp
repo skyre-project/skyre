@@ -1,6 +1,7 @@
 // BGSParticleArrayAttach: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSParticleArrayAttach.h
 #include "types/Struct_1401f6930.h"
+#include "types/BSStringPool__Entry.h"
 #include "types/Struct_1401f6840.h"
 #include "types/BGSParticleArrayAttach.h"
 #include <stdint.h>
@@ -23,8 +24,6 @@ struct Opaque_1401f6840_policyAlt;
 // Opaque_1401f6980_arr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f6980_arr;
 
-// Opaque_1401f6980_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401f6980_entry;
 extern "C" char vtbl_1417fc9a0[];
 extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects(void** form, void** owner);  // 1401f7600
 extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_f7720(void** apAVObject, void** p2);  // 1401f7720
@@ -119,7 +118,7 @@ static_assert(sizeof(Struct_1401f6af0_self) == 0x18, "Struct_1401f6af0_self layo
 // sub_1401f6840: BGSParticleArrayAttach::CollectEmitterPolicy execution and cleanup
 char BGSParticleArrayAttach::Attach(Struct_1401f6840* ctx /* src: GUESS (low) */) {
     SKD_FN(1401f6840);
-    (void)((void*)this);
+    (void)(this);
     CollectEmitterPolicy policy;  // src: GUESS (medium)
     void* policyPtr = &policy;  // src: GUESS (medium) -- address of policy, passed as a void** key
     // sub_1401f7720 = BGSParticleArrayAttach_VisitTree
@@ -186,7 +185,7 @@ long long BGSParticleArrayAttach::ParseDelimitedNameList() {
     void* allocArgs[6];  // src: GUESS (medium) allocator functor argument block
     for (char* token = strtok_s(tokBuf, str_Comma, &Context); token; token = strtok_s(nullptr, str_Comma, &Context)) {  // src: GUESS (high) token loop
         unsigned long long fixedStr;  // BSFixedString (qword): sub_140eb0f90 / sub_140eb1100  // src: GUESS (medium) interned token string
-        Opaque_1401f6980_entry* entry = (Opaque_1401f6980_entry*)BSFixedString_ctor_b0f90((char**)&fixedStr, token);  // src: GUESS (low) converted token entry
+        BSStringPool__Entry* entry = (BSStringPool__Entry*)BSFixedString_ctor_b0f90((char**)&fixedStr, token);  // src: GUESS (low) converted token entry
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = &BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA;
         unsigned index = BSTArrayBase_AddUninitialized(&g_BGSParticleArrayAttach_Init_BSTArrayBase, (IAllocatorFunctor*)allocArgs, g_BGSParticleArrayAttach_Init_int, 8);  // src: GUESS (medium) slot index in array

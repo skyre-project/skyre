@@ -11,17 +11,6 @@ struct NiPoint3;
 struct PlayerCharacter;
 
 namespace {
-// Struct_14065e440_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065e440_ref {
-    unsigned char _pad_0[0x40];
-    unsigned char flags;  // 40  src: GUESS (low)
-    unsigned char _pad_41[0xE7];
-    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_14065e440_ref) == 0x130, "Struct_14065e440_ref layout");
-}
-
-namespace {
 // Struct_14065e440_cellPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e440_cellPtr {
     void* ref;  // 00  src: GUESS (low)
@@ -70,7 +59,7 @@ struct MoveData {
 }
 
 extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
-    Struct_14065e440_ref* ref = (Struct_14065e440_ref*)target;  // src: GUESS (medium) resolved object pointer, null means exterior fallback
+    TESObjectCELL* ref = (TESObjectCELL*)target;  // src: GUESS (medium) resolved object pointer, null means exterior fallback
     Vec3 pos;  // src: GUESS (medium) destination position
     Vec3 rot;  // src: GUESS (medium) destination rotation
     MoveData data;  // src: GUESS (medium) move request block
@@ -88,14 +77,14 @@ extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
 
     if (!target) {
         TES* tes = g_tes;  // src: GUESS (medium) world singleton
-        ref = (Struct_14065e440_ref*)tes->interiorCell;
+        ref = (TESObjectCELL*)tes->interiorCell;
         if (!ref) {
             unsigned int halfGrid = uGridsToLoad_General >> 1;  // src: GUESS (low) half of grid size
             Struct_14065e440_cellPtr* cellPtr = (Struct_14065e440_cellPtr*)GridCellArray_Get(  // src: GUESS (low) grid cell lookup result
                 tes->gridCells,
                 (char*)(uintptr_t)halfGrid,
                 (char*)(uintptr_t)halfGrid);
-            ref = (Struct_14065e440_ref*)cellPtr->ref;
+            ref = (TESObjectCELL*)cellPtr->ref;
             if (!ref)
                 goto fallback;
         }
@@ -104,12 +93,12 @@ extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
     TESObjectCELL_GetCOCPlacementInfo((TESObjectCELL*)ref, (NiPoint3*)&pos.x, (NiPoint3*)&rot.x, true);
     if (!ref) {
     fallback:
-        ref = (Struct_14065e440_ref*)BGSDefaultObjectManager_GetDefaultObject(0xac);
+        ref = (TESObjectCELL*)BGSDefaultObjectManager_GetDefaultObject(0xac);
         if (!ref)
             goto done;
-    } else if ((char*)ref != (char*)BGSDefaultObjectManager_GetDefaultObject(0xac)) {
+    } else if (ref != BGSDefaultObjectManager_GetDefaultObject(0xac)) {
         unsigned int h = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) default form id
-        unsigned char flags = ref->flags;
+        unsigned char flags = ref->cellFlags;
         data.rot.x = rot.x;
         data.rot.y = rot.y;
         data.rot.z = rot.z;
@@ -124,13 +113,13 @@ extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
         data.f42 = 1;
         bool isInterior = (flags & 1) != 0;  // src: GUESS (medium) flag bit 0 = interior cell
         data.f00 = isInterior ? 0 : ref->worldSpace;
-        data.f08 = isInterior ? (char*)ref : 0;
+        data.f08 = isInterior ? ref : 0;
         PlayerCharacter_RequestPositionPlayer(g_pPlayer, &data);
         PlayerCharacter_HandlePositionPlayerRequest((PlayerCharacter*)g_pPlayer);
         goto done;
     }
 
-    if ((ref->flags & 1) != 0) {
+    if ((ref->cellFlags & 1) != 0) {
         g_tes->LoadInterior((TESObjectCELL*)ref, (float*)&pos);
         ((TESObjectCELL*)ref)->AddReference((TESObjectREFR*)g_pPlayer, 0);
         pIOManager->LoadQueuedPriority(5);

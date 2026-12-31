@@ -421,17 +421,11 @@ struct Opaque_1414b54d0_keyCopy;
 // Opaque_1414b5820_heapPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b5820_heapPtr;
 
-// Opaque_1414b5e10_prev: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414b5e10_prev;
-
 // Opaque_1414b7160_t0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b7160_t0;
 
 // Opaque_1414b7160_t1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b7160_t1;
-
-// Opaque_1414b8b80_prev: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414b8b80_prev;
 
 // Opaque_1414b8eb0_tlsBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b8eb0_tlsBase;
@@ -3898,7 +3892,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
     void* built = nullptr;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)
 
-    Opaque_1414b5e10_prev* prev = (Opaque_1414b5e10_prev*)*outObj;  // src: GUESS (medium)
+    BSScript__Object* prev = (BSScript__Object*)*outObj;  // src: GUESS (medium)
     if (prev) {
         *outObj = nullptr;
         BSScript_Object_ReleaseAndFree((BSScript__Object*)prev);
@@ -3911,7 +3905,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
         handles[2] = mem;
         if (mem)
             built = BSScript_Object_ctor(mem, handles, self->handlePolicy, flags);
-        Opaque_1414b5e10_prev* prevOut = (Opaque_1414b5e10_prev*)*outObj;  // src: GUESS (medium)
+        BSScript__Object* prevOut = (BSScript__Object*)*outObj;  // src: GUESS (medium)
         if (built != prevOut) {
             if (built)
                 BSScript_Object_IncRef((BSScript__Object*)built);
@@ -4242,7 +4236,7 @@ __int64 BSScript__Internal__VirtualMachine::FindObjectByHandle(__int64 key /* sr
     s64 keyCopy = key;  // passed by address to sub_1414ca460 (src: GUESS (low))
     Struct_1414b8b80_recursiveLock* recursiveLock = (Struct_1414b8b80_recursiveLock*)&whole->objectLock;  // owner thread id at +0, recursion count at +4 (src: GUESS (medium))
     BSRecursiveLock_Lock((unsigned*)recursiveLock, 0);
-    Opaque_1414b8b80_prev* prev = (Opaque_1414b8b80_prev*)*out;  // src: GUESS (medium)
+    BSScript__Object* prev = (BSScript__Object*)*out;  // src: GUESS (medium)
     if (prev) {
         *out = 0;
         BSScript_Object_ReleaseAndFree((BSScript__Object*)prev);

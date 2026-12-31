@@ -353,9 +353,9 @@ struct LockGuard {
                 if (lockWord[1] == 1) {
                     lockWord[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lockWord + 1), 0, 1);
+                    _InterlockedCompareExchange((lockWord + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(lockWord + 1));
+                    _InterlockedDecrement((lockWord + 1));
                 }
             }
         }
@@ -625,9 +625,9 @@ struct LockRel {
                 if (((volatile clib::BSSpinLock*)lockState)->lockCount == 1) {
                     ((volatile clib::BSSpinLock*)lockState)->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)lockState)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)lockState)->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)lockState)->lockCount);
+                    _InterlockedDecrement(&((clib::BSSpinLock*)lockState)->lockCount);
                 }
             }
         }
@@ -748,8 +748,6 @@ struct Struct_1406ccbd0_self {
 };
 static_assert(sizeof(Struct_1406ccbd0_self) == 0x40, "Struct_1406ccbd0_self layout");
 }
-// Opaque_1406cf450_subObject: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406cf450_subObject;
 extern "C" unsigned int* AIProcess_GetBleedoutAttacker(void* rcx, void* rdx);  // 140727eb0
 extern "C" unsigned int DAT_14219e55c;
 namespace {
@@ -1187,7 +1185,7 @@ bool Actor::TestField27B() {
 // sub_1406bcea0: adds a ref-counted target to self's small-array and registers self on the target's controller
 void Actor::AddTrackedRef(void* ref__p) {
     SKD_FN(1406bcea0);
-    Actor* self /* src: GUESS (high) */ = (Actor*)this;
+    Actor* self /* src: GUESS (high) */ = this;
     RefObj* ref /* src: GUESS (medium) */ = (RefObj*)ref__p;
     RefArg arg;
     arg.p = ref;
@@ -1441,7 +1439,7 @@ float Actor::GetMiddleHighProcessFloat_1406cf3e0() {
 // sub_1406cf450: if self->+0xF8 is non-null, forward to sub_140727eb0; else store global dword to *out. Returns out.
 unsigned int* Actor::GetBleedoutAttacker(unsigned int* out /* src: GUESS (medium) */) {
     SKD_FN(1406cf450);
-    Opaque_1406cf450_subObject* subObject = (Opaque_1406cf450_subObject*)this->currentProcess;  // src: GUESS (medium)
+    AIProcess* subObject = this->currentProcess;  // src: GUESS (medium)
     if (subObject) {
         AIProcess_GetBleedoutAttacker(subObject, out);  // src: GUESS (low)
         return out;  // src: GUESS (low)
@@ -1527,7 +1525,7 @@ void Actor::SetFlag6AndReset3D(bool enable) {
 // sub_140756c10: updates bit 2 at +0xBEA, clears +0xE8 bit 16 if set, tail-calls vfunc +0x528
 void Actor::SetMountedFlag(bool flag) {
     SKD_FN(140756c10);
-    void* self = (void*)this;
+    void* self = this;
     PlayerCharacter* p = (PlayerCharacter*)self;
     uint8_t v = (*(uint8_t*)&p->playerFlags.aiControlledFromPos & 0xFB) | (static_cast<uint8_t>(flag) << 2);
     *(uint8_t*)&p->playerFlags.aiControlledFromPos = v;

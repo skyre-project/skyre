@@ -1,6 +1,7 @@
 // Scaleform__Render__Text__DocView: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Scaleform__Render__Text__DocView.h
 #include "types/Scaleform__Render__Text__DocView.h"
+#include "types/GFxFontManager.h"
 #include <stdint.h>
 #include <windows.h>
 #include <stddef.h>
@@ -161,8 +162,6 @@ struct GFxTextFormatRecord;
 struct GMemoryHeap;
 struct GString;
 struct GStringBuffer;
-// Opaque_140e49d30_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e49d30_ctx;
 namespace {
 // Struct_140e49d30_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e49d30_req {
@@ -1260,7 +1259,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
     Struct_140e49d30_req* req /* src: GUESS (medium) */ = (Struct_140e49d30_req*)req__p;
     unsigned long long* cached = (unsigned long long*)((long long*)req + 3);  // src: GUESS (medium) cached result slot
     if (!(*cached != 0 && req->lastFormat != 0 && GFxTextFormat_IsFontSame((GFxTextFormatRecord*)req->textFormat, (GFxTextFormatRecord*)req->lastFormat))) {
-        if ((long long*)req->fontCache != 0) {
+        if (req->fontCache != 0) {
             long long tbl = *(long long*)req->fontCache;
             unsigned long long* ent = 0;
             if (tbl != 0) ent = findEntry(tbl, req->textFormat);
@@ -1278,7 +1277,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
             long long* keyPtr = &req->textFormat;  // src: GUESS (medium) pointer to key field
             unsigned short fl = rec->presentMask;
             if (((fl >> 11) & 1) == 0) {
-                Opaque_140e49d30_ctx* ctx = (Opaque_140e49d30_ctx*)((Struct_140e49d30*)this)->unk18;
+                GFxFontManager* ctx = (GFxFontManager*)((Struct_140e49d30*)this)->unk18;
                 unsigned long long v;
                 if (((unsigned char)fl >> 2 & 1) == 0) {
                     v = *cached;
@@ -1321,7 +1320,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         const char* msg = *(char**)sink.buf ? *(char**)sink.buf : str_Empty_19;
                         u64* fontListRef = (u64*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
                         GFxLogBase_LogError_FromSubobject((void*)((long long)((Struct_140e49d30*)this)->unk1B8 + 0x18), "Missing font \"%s\" in \"%s\". Search log:\n%s",
-                                                          (char*)((*fontListRef & ~3ull) + 0xc), (char*)((res & ~3ull) + 0xc), msg);
+                                                          ((*fontListRef & ~3ull) + 0xc), ((res & ~3ull) + 0xc), msg);
                         ((Struct_140e49d30*)this)->viewFlags |= 0x10;
                         relStr(res);
                         if (lv != nullptr) GFxFontHandle_Release(lv);

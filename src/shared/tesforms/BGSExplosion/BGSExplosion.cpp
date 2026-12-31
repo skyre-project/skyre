@@ -75,14 +75,6 @@ struct Struct_140261490_p1 {
 static_assert(sizeof(Struct_140261490_p1) == 0x38, "Struct_140261490_p1 layout");
 }
 
-namespace {
-// Struct_140261490_lVar4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140261490_lVar4 {
-    unsigned char _pad_0[0x20];
-    void* modelHolder;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140261490_lVar4) == 0x28, "Struct_140261490_lVar4 layout");
-}
 struct Opaque_140260f30_uVar1;
 
 // Opaque_140261490_p4: an object the code only passes on; src: SHAPE (class not known)
@@ -530,10 +522,10 @@ void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */
         }
         TESModelDB_TESQueuedHandles_AddRequest(*collectionHandle, subObjectRef, local);
     }
-    Struct_140261490_lVar4* subObjectRef = (Struct_140261490_lVar4*)explosionView->subObjectRef;
+    TESModel* subObjectRef = (TESModel*)explosionView->subObjectRef;
     if (subObjectRef != nullptr) {
-        Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&subObjectRef->modelHolder;
-        ((void (*)(void*, void*, unsigned int, void*))obj->queueModels)(&subObjectRef->modelHolder, queuedCollection, ioPriority, queuedFileRef);
+        Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&subObjectRef->numTextures;
+        ((void (*)(void*, void*, unsigned int, void*))obj->queueModels)(&subObjectRef->numTextures, queuedCollection, ioPriority, queuedFileRef);
     }
     Struct_140261490_lVar4b* lVar4b = (Struct_140261490_lVar4b*)pWaterExplosion;
     if (lVar4b != nullptr) {

@@ -9,7 +9,6 @@
 struct Struct_1414ab550;  // classhdr: method type
 struct CompiledScriptStringTable;  // classhdr: method type
 struct SkyrimScript__Store;  // classhdr: method type
-struct Struct_1414a2300;  // classhdr: method type
 struct BSScript__ByteCode__Argument {
     SKD_METHOD void* GetVarName(void* out__p);          // sub_1414a2140
     SKD_METHOD void* GetStringLiteral(void* out__p);    // sub_1414a2180
@@ -24,7 +23,7 @@ struct BSScript__ByteCode__Argument {
     SKD_METHOD bool ReadFromStorage(CompiledScriptStringTable* strings, SkyrimScript__Store* store); // sub_1414a2e40
     SKD_METHOD void GetLocalVarIndex(unsigned* out);    // sub_1414a2220
     SKD_METHOD void GetMemberVarIndex(unsigned* out /* src: GUESS (low) */); // sub_1414a2240
-    static SKD_METHOD Struct_1414a2300* CreateIntLiteral(Struct_1414a2300* self, int val); // sub_1414a2300
+    static SKD_METHOD BSScript__ByteCode__Argument* CreateIntLiteral(BSScript__ByteCode__Argument* self, int val); // sub_1414a2300
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t type;                            // 00  // src: FO4_PDB (confidence: medium) (BSScript::ByteCode::Argument::kType)

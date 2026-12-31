@@ -154,8 +154,6 @@ struct Struct_141594ad0_cursor {
 static_assert(sizeof(Struct_141594ad0_cursor) == 0x8, "Struct_141594ad0_cursor layout");
 }
 // sub_141594ad0: loop over (u32 size at +4) records while remaining >= 12, calling sub_141594b50; returns bytes consumed
-// Opaque_141594ad0_context: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141594ad0_context;
 extern "C" void BSSystemMonitor_ProcessClientMessage(void* self, char* a2);  // 141594b50
 extern "C" __declspec(dllimport) int strcpy_s(char* destination, size_t size, const char* source);
 extern "C" __declspec(dllimport) int strncpy_s(char* destination, size_t size, const char* source, size_t count);
@@ -713,7 +711,7 @@ extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
 // sub_141594350  name: BSSystemMonitor::Destroy  // src: FO4_PDB (BSSystemMonitor::Destroy, exact hash of the masked bytes, unique on both sides)
 long long BSSystemMonitor::Destroy() {
     SKD_FN(141594350);
-    BSSystemMonitor* self /* src: GUESS (low) */ = (BSSystemMonitor*)this;
+    BSSystemMonitor* self /* src: GUESS (low) */ = this;
     // Signal the event handle at +0x8 before tearing down the sub-objects at +0x98, +0x18 and +0x70.
     SetEvent(*(HANDLE*)&self->clientMemOpMessageEvent);
     BSThread_Close(&self->threadMemOps);
@@ -791,9 +789,9 @@ unsigned long BSSystemMonitor::SendClientMessage(void* request__p) {
                 // last recursion level: clear owner and release the lock
                 lockOwner->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
+                return _InterlockedCompareExchange(&lockOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
+                _InterlockedDecrement(&lockOwner->lockCount);
             }
         }
     }
@@ -833,7 +831,7 @@ LABEL_7:
         entry->code = code;
         entry->memContext = data2;
         entry->frameCount = RtlCaptureStackBackTrace(4, g_BSSystemMonitor_SendClientMemOpMessage_int, (PVOID*)&entry->stackFrames, nullptr);
-        BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->unk880F0), entry);
+        BSTLocklessQueue_PtrMultiProdCons_Add((&((BSSystemMonitor*)queue)->unk880F0), entry);
         // ring indices are 11 bits wide (0x800 slots); compute occupancy with wraparound
         headIdx = ((BSSystemMonitor*)queue)->unk8C0F0 & 0x7FF;
         used = (((BSSystemMonitor*)queue)->unk8C0F8 & 0x7FF) - headIdx;
@@ -843,7 +841,7 @@ LABEL_7:
             return;
         eventHandle = queue->clientMemOpMessageEvent;
     } else {
-        BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->memOpMessageQueue), entry);
+        BSTLocklessQueue_PtrMultiProdCons_Add((&((BSSystemMonitor*)queue)->memOpMessageQueue), entry);
         eventHandle = queue->messageAvailEvent;
     }
     SetEvent(eventHandle);
@@ -977,7 +975,7 @@ void BSSystemMonitor::TerminateThreads() {
 // sub_141594ad0  name: BSSystemMonitor::ProcessSocketBuffer  // src: FO4_PDB (order: between 141594a90 and 141595840; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 130, here 117)
 unsigned long long BSSystemMonitor::ProcessSocketBuffer(void* cursor__p, size_t totalBytes /* src: GUESS (medium) total byte count */) {
     SKD_FN(141594ad0);
-    Opaque_141594ad0_context* context /* src: GUESS (low) */ = (Opaque_141594ad0_context*)this;
+    BSSystemMonitor* context /* src: GUESS (low) */ = this;
     Struct_141594ad0_cursor* cursor /* src: GUESS (medium) record cursor */ = (Struct_141594ad0_cursor*)cursor__p;
     u64 remaining = totalBytes;  // src: GUESS (medium) bytes left to parse
     if (totalBytes >= 0xC) {
@@ -1116,7 +1114,7 @@ unsigned char BSSystemMonitor::DoSocketThreadProc() {
 // sub_1415954f0: drain queued 0x220-byte items into a 256-entry scrap batch buffer and flush via vfunc
 void BSSystemMonitor::DoMemOpsThreadProc() {
     SKD_FN(1415954f0);
-    BSSystemMonitor* self /* src: GUESS (medium) */ = (BSSystemMonitor*)this;
+    BSSystemMonitor* self /* src: GUESS (medium) */ = this;
     ScrapBuf buf(0x22010, 8);  // src: GUESS (medium) scrap batch storage
     Batch* batch = (Batch*)buf.ptr;  // src: GUESS (medium) 256-item batch view
     InitBatch(batch);
@@ -1158,7 +1156,7 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
 // sub_1415940b0: BSSystemMonitor constructor
 void* BSSystemMonitor::Construct_1415940b0() {
     SKD_FN(1415940b0);
-    BSSystemMonitor* self /* src: GUESS (medium) */ = (BSSystemMonitor*)this;
+    BSSystemMonitor* self /* src: GUESS (medium) */ = this;
     __assume(self != nullptr);
     g_BSSystemMonitor_ctor_940b0_ptr = self;
     Undo undo0 = {sub_141596560, (char*)self};  // src: GUESS (medium) rollback guard

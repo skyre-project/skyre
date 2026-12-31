@@ -16,9 +16,6 @@ struct TESForm;
 struct TESObjectREFR;
 struct TESWaterSystem;
 
-// Opaque_14065d250_r1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14065d250_r1;
-
 extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" TESWaterSystem* DAT_1421a05e8;
@@ -131,11 +128,11 @@ extern "C" void sub_14065d250() {
     }
 
     PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (low)
-    Opaque_14065d250_r1* musicController = (Opaque_14065d250_r1*)BGSPlayerMusicChanger::GetSingleton();  // src: GUESS (low)
+    BGSPlayerMusicChanger* musicController = (BGSPlayerMusicChanger*)BGSPlayerMusicChanger::GetSingleton();  // src: GUESS (low)
     BGSPlayerMusicChanger_SetPlayer(musicController, playerRef);
 
     PlayerCharacter* audioPlayer = g_pPlayer;  // src: GUESS (low)
-    TESAudio_InitSDM(audioPlayer ? ((char*)&audioPlayer->sinks) : nullptr);
+    TESAudio_InitSDM(audioPlayer ? (&audioPlayer->sinks) : nullptr);
 
     PlayerCharacter* sinkPlayer = g_pPlayer;  // src: GUESS (low)
     (void)TESWaterSystem_pInstance;

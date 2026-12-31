@@ -2,6 +2,7 @@
 // Layout: types/PlayerCharacter.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "types/NiCamera.h"
+#include "types/DoorTeleportData.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESFurniture.h"
 #include "types/PerkRankVisitor.h"
@@ -534,9 +535,6 @@ struct Opaque_1407549e0_head;
 
 // Opaque_140756f90_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140756f90_obj;
-
-// Opaque_14075aa50_refData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14075aa50_refData;
 
 // Opaque_14075e770_modeArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14075e770_modeArg;
@@ -4121,7 +4119,7 @@ void PlayerCharacter::GoToOutsidePrisonMarker(char flag /* src: GUESS (low) */) 
             Struct_14075aa50_smartPtr* smartPtr = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleKey, &smartPtr);
             Struct_14075aa50_smartPtr* smartRef = smartPtr;  // src: GUESS (low)
-            Opaque_14075aa50_refData* refData = (Opaque_14075aa50_refData*)TESObjectREFR_GetTeleport((char*)smartPtr);  // src: GUESS (low)
+            DoorTeleportData* refData = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)smartPtr);  // src: GUESS (low)
             if (refData) {
                 sub_140772a10((char*)&this->queuedTargetLoc);
                 int* posData = (int*)DoorTeleportData_GetTeleportPosition((char*)refData);  // src: GUESS (low)

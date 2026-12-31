@@ -11,7 +11,7 @@
 #include "types/BSStorage.h"
 #include "types/CompiledScriptStringTable.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1414a2300.h"
+#include "types/BSScript__ByteCode__Argument.h"
 
 namespace {
 // Struct_1414a23a0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 11 accesses, class not known)
@@ -69,8 +69,6 @@ struct Struct_1414a2730_stream {
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_1414a2730_stream) == 0x10, "Struct_1414a2730_stream layout");
-}
-namespace {
 }
 struct Stream {
     void** vtbl;
@@ -630,7 +628,7 @@ bool BSScript__ByteCode__Argument::WriteToStorage(Struct_1414ab550* ctx /* src: 
 bool BSScript__ByteCode__Argument::ReadFromStorage(CompiledScriptStringTable* strings, SkyrimScript__Store* store) {
     SKD_FN(1414a2e40);
     unsigned dwordVal = 0;  // src: GUESS (medium) decoded 32-bit payload for tag 3
-    UnlinkedTypes_Value_assign(((unsigned*)this), BSScript_ByteCode_Argument_NoneArgument);
+    UnlinkedTypes_Value_assign(this, BSScript_ByteCode_Argument_NoneArgument);
     unsigned char tag;  // src: GUESS (high) value-type tag read from the stream
     int readRes;  // src: GUESS (high) nonzero on read failure
     if (((int (*)(char*, unsigned int, void*))(*(const BSStorage_vtbl**)((char*)store))->Read)((char*)store, 1, &tag) || tag >= 8) return false;
@@ -643,7 +641,7 @@ bool BSScript__ByteCode__Argument::ReadFromStorage(CompiledScriptStringTable* st
         ok = BSScript_Internal_ReadableStringTable_ReadString(strings, store, &fs);
         Val v(1, Val::Wide());
         BSFixedString_assign_b11e0(&v.p, &fs);
-        UnlinkedTypes_Value_assign(((unsigned*)this), &v.tag);
+        UnlinkedTypes_Value_assign(this, &v.tag);
         break;
     }
     case 2: {
@@ -651,7 +649,7 @@ bool BSScript__ByteCode__Argument::ReadFromStorage(CompiledScriptStringTable* st
         ok = BSScript_Internal_ReadableStringTable_ReadString(strings, store, &fs);
         Val v(2, Val::Wide());
         BSFixedString_assign_b11e0(&v.p, &fs);
-        UnlinkedTypes_Value_assign(((unsigned*)this), &v.tag);
+        UnlinkedTypes_Value_assign(this, &v.tag);
         break;
     }
     case 3: {
@@ -665,7 +663,7 @@ bool BSScript__ByteCode__Argument::ReadFromStorage(CompiledScriptStringTable* st
         ok = readRes == 0;
         Val v(3);
         *(unsigned*)&v.p = dwordVal;
-        UnlinkedTypes_Value_assign(((unsigned*)this), &v.tag);
+        UnlinkedTypes_Value_assign(this, &v.tag);
         break;
     }
     case 4: {
@@ -680,7 +678,7 @@ bool BSScript__ByteCode__Argument::ReadFromStorage(CompiledScriptStringTable* st
         ok = readRes == 0;
         Val v(4);
         *(float*)&v.p = f;
-        UnlinkedTypes_Value_assign(((unsigned*)this), &v.tag);
+        UnlinkedTypes_Value_assign(this, &v.tag);
         break;
     }
     case 5: {
@@ -692,7 +690,7 @@ bool BSScript__ByteCode__Argument::ReadFromStorage(CompiledScriptStringTable* st
         ok = readRes == 0;
         Val v(5);
         *(unsigned*)&v.p = boolByte != 0;
-        UnlinkedTypes_Value_assign(((unsigned*)this), &v.tag);
+        UnlinkedTypes_Value_assign(this, &v.tag);
         break;
     }
     default:
@@ -727,11 +725,11 @@ void BSScript__ByteCode__Argument::GetMemberVarIndex(unsigned* out /* src: GUESS
 // sub_1414a2300  name: BSScript::ByteCode::Argument::CreateIntLiteral  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSScript::ByteCode::Argument::CreateIntLiteral: makes an argument of the type 3, integer, with the given value; the code reader makes jump distances with it)
 // sub_1414a2300: initializes a 12-byte tagged value (type 3) with a 32-bit int payload
 // static
-Struct_1414a2300* BSScript__ByteCode__Argument::CreateIntLiteral(Struct_1414a2300* self, int val) {
+BSScript__ByteCode__Argument* BSScript__ByteCode__Argument::CreateIntLiteral(BSScript__ByteCode__Argument* self, int val) {
     SKD_FN(1414a2300);
-    *(uint64_t*)&self->unk04 = 0;
-    self->unk00 = 3;
+    *(uint64_t*)&self->valBuffer = 0;
+    self->type = 3;
     _ReadWriteBarrier();
-    *(unsigned int*)&self->unk04 = val;
+    *(unsigned int*)&self->valBuffer = val;
     return self;
 }

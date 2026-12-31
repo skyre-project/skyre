@@ -2,6 +2,7 @@
 // Layout: types/Inventory3DManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Inventory3DManager.cpp.
 #include "polymorphic_object.h"
+#include "types/NiNode.h"
 #include "ref_release.h"
 #include "types/BSFadeNode.h"
 #include "types/NiObject.h"
@@ -58,9 +59,6 @@ struct Struct_14093ed30_target {
 };
 static_assert(sizeof(Struct_14093ed30_target) == 0xF0, "Struct_14093ed30_target layout");
 }
-
-// Opaque_14093e720_keyNode: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14093e720_keyNode;
 
 namespace {
 // Struct_14093f1c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -234,7 +232,7 @@ void Inventory3DManager::AddLoadedModel(TESForm* src /* src: GUESS (low) */, TES
 
     if (src->formType == 0x29) {
         NiAVObject* keyOwner = (NiAVObject*)*nodeSlot;  // src: GUESS (medium)
-        Opaque_14093e720_keyNode* keyNode = (Opaque_14093e720_keyNode*)((long long* (*)(char*))(*(const NiAVObject_vtbl**)keyOwner)->AsNode)((char*)keyOwner);  // src: GUESS (low)
+        NiNode* keyNode = (NiNode*)((long long* (*)(char*))(*(const NiAVObject_vtbl**)keyOwner)->AsNode)((char*)keyOwner);  // src: GUESS (low)
         RemoveScabbard_237f0((long long*)keyNode);
     }
 

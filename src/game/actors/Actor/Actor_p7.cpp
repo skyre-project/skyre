@@ -2,6 +2,8 @@
 // Layout: types/Actor.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/DECAL_CREATION_DATA.h"
+#include "types/BSRandom.h"
+#include "types/DoorTeleportData.h"
 #include "types/ActiveEffect.h"
 #include "slot_call.h"
 #include "types/BSHandleRefObject.h"
@@ -84,7 +86,7 @@
 #include "types/Struct_14068c5e0.h"
 #include "types/BSFaceGenAnimationData.h"
 #include "types/Struct_14067f1d0.h"
-#include "types/Struct_14105df40.h"
+#include "types/DecalCaster.h"
 #include "types/Struct_1407f1040.h"
 #include "types/bhkWorld.h"
 #include "types/TES.h"
@@ -1001,9 +1003,6 @@ struct Opaque_1406918b0_outRef;
 // Opaque_1406990f0_modelObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406990f0_modelObj;
 
-// Opaque_1406990f0_refData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406990f0_refData;
-
 // Opaque_1406a46b0_playerRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a46b0_playerRef;
 
@@ -1016,14 +1015,8 @@ struct Opaque_1406ad3f0_vres;
 // Opaque_1406b2570_leftSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406b2570_leftSlot;
 
-// Opaque_1406b2570_m: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406b2570_m;
-
 // Opaque_1406c5c40_p2_b: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406c5c40_p2_b;
-
-// Opaque_1406c8160_rng: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406c8160_rng;
 
 // Opaque_1406d5480_spell: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406d5480_spell;
@@ -1767,13 +1760,13 @@ struct alignas(16) RayCast {
 __forceinline void ReleaseRef(char* p) {  // TESObjectREFR handle refcount at +0x28 (low 10 bits)
     if (p) {
         char* rc = p + 0x20;
-        if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0)
             ((NiRefObject*)rc)->DeleteThis();
     }
 }
 
 __forceinline void ReleaseNi(char* p) {
-    if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+    if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
         ((NiRefObject*)p)->DeleteThis();
 }
 
@@ -1781,7 +1774,7 @@ __forceinline void SetNode(DECAL_CREATION_DATA& decal, char* node) {  // NiPoint
     char* old = (char*)decal.avObject;
     if (old != node) {
         if (node)
-            _InterlockedIncrement((volatile long*)&((NiRefObject*)node)->_refCount);
+            _InterlockedIncrement(&((NiRefObject*)node)->_refCount);
         decal.avObject = (NiAVObject*)node;
         ReleaseNi(old);
     }
@@ -1850,7 +1843,7 @@ struct RefHolder {
     __forceinline ~RefHolder() {
         if (p) {
             char* rc = p + 0x20;
-            if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1 & 0x3FF) == 0) {
+            if ((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1 & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -1906,9 +1899,9 @@ struct SpinLockGuard_1406a33b0 {
                 if (l[1] == 1) {
                     l[0] = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                    _InterlockedCompareExchange(&l[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&l[1]);
+                    _InterlockedDecrement(&l[1]);
                 }
             }
         }
@@ -2256,7 +2249,7 @@ struct RefPtr_1406a8620 {
     __forceinline ~RefPtr_1406a8620() {
         if (p) {
             char* ref = p + 0x20;  // src: GUESS (medium)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)ref)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)ref)->DeleteThis();
             }
         }
@@ -2443,7 +2436,7 @@ struct RefPtr_1406ac260 {
     __forceinline ~RefPtr_1406ac260() {
         if (p) {
             char* h = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)h)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)h)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)h)->DeleteThis();
         }
     }
@@ -2739,7 +2732,7 @@ struct RefPtr_1406b2570 {
         char* v = p;
         if (v) {
             char* rc = v + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -2804,7 +2797,7 @@ namespace {
 __forceinline void ReleaseObj(char* p) {
     if (p) {
         char* base = (char*)&((Struct_Assign_a0*)p)->unk20[0];  // src: GUESS (medium)
-        if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1 & 0x3FF) == 0) {
+        if ((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1 & 0x3FF) == 0) {
             ((NiRefObject*)base)->DeleteThis();
         }
     }
@@ -2917,7 +2910,7 @@ __forceinline void update_av_state(Actor* self, int av, float* modPtr, unsigned 
                 }
             }
 
-            if ((char*)self == ((char*)TESObjectREFR_pPlayerRefr) && maxVal > 0.0f) {
+            if (self == TESObjectREFR_pPlayerRefr && maxVal > 0.0f) {
                 PlayerCharacter_HandleAttributeDamaged(((char*)g_pPlayer), av, val / maxVal);
             }
         } else if (isFull) {
@@ -3042,7 +3035,7 @@ struct RefGuard_1406d39c0 {
     __forceinline ~RefGuard_1406d39c0() {
         NiRefObject* o = (NiRefObject*)p;
         if (o) {
-            if (_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&o->_refCount, -1) == 1)
                 ((PolymorphicObject*)o)->DeletingDtor(1);
         }
     }
@@ -3104,7 +3097,7 @@ extern "C" void TESShout_Unload(void*);  // 140388080
 // releases one reference on a refcounted handle; the object is freed when the count hits zero
 static void releaseRef(long long refHandle /* src: GUESS (medium) */) {
     if (refHandle != 0) {
-        int oldCount = _InterlockedExchangeAdd((long*)&((TESObjectREFR*)refHandle)->_refCount, -1);  // src: GUESS (medium)
+        int oldCount = _InterlockedExchangeAdd(&((TESObjectREFR*)refHandle)->_refCount, -1);  // src: GUESS (medium)
         if (((oldCount - 1) & 0x3ff) == 0)
             ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)refHandle)))->DeleteThis();
     }
@@ -3160,7 +3153,7 @@ uint32_t Actor::FindNthEnabledIndex(int slotIdx /* src: GUESS (medium) */, int g
 long long Actor::GetNodeFromBodyPart(unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(140671b40);
     BGSBodyPartData* table = (BGSBodyPartData*)BGSBodyPartData_pPlayerBodyPartData;  // src: GUESS (medium)
-    if (!table || this != (Actor*)TESObjectREFR_pPlayerRefr || !table) {
+    if (!table || this != TESObjectREFR_pPlayerRefr || !table) {
         // Fallback: owner at +0x1f8 supplies the table, else use the global default.
         TESRace* owner = this->race;  // src: GUESS (low)
         if (!owner || (table = (BGSBodyPartData*)TESRace_GetBodyPartData((char*)owner)) == 0) {
@@ -3219,7 +3212,7 @@ bool Actor::CanKillMe(Actor* who /* src: GUESS (high) */) {
     if ((this->actorState1.lifeState & 0x1e00000) != 0x800000) {
         if (((this->boolFlags >> 0x12) & 1) == 0) {
             if (this->IsChild() == 0) {  // virtual slot 0x5E (+0x2F0)
-                if (((this->boolFlags >> 0x13) & 1) == 0 || (who != 0 && ((void*)who) == TESObjectREFR_pPlayerRefr)) return true;
+                if (((this->boolFlags >> 0x13) & 1) == 0 || (who != 0 && (who) == TESObjectREFR_pPlayerRefr)) return true;
             }
         }
         return false;
@@ -3241,7 +3234,7 @@ void Actor::ModHeading(float headingOffset /* src: GUESS (medium) */) {
 int Actor::CanRun() {
     SKD_FN(140674390);
     if (this->currentProcess != nullptr && AIProcess_GetAnimAction(this->currentProcess) == 7) return 0;
-    if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if ((this) == TESObjectREFR_pPlayerRefr) {
         if (GetGlobal_4a4d0() == 0 && Actor_IsOnHorse(this) == 0) {
             PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;  // src: GUESS (high) player singleton
             // attribute 0x20 is read, then passed to the handler sub_14038cff0 by address
@@ -3251,7 +3244,7 @@ int Actor::CanRun() {
             float attr1FValue = static_cast<ActorValueOwner&>(*player).GetActorValue(0x1f);  // src: GUESS (medium) (read of attribute 0x1f)
             if (attr20Copy < attr1FValue) return 0;
         }
-        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((PlayerCharacter*)g_pPlayer)->grabSpringsSize != 0 && fZKeyHeavyWeight < ((PlayerCharacter*)g_pPlayer)->grabObjectWeight) return 0;
+        if ((this) == TESObjectREFR_pPlayerRefr && ((PlayerCharacter*)g_pPlayer)->grabSpringsSize != 0 && fZKeyHeavyWeight < ((PlayerCharacter*)g_pPlayer)->grabObjectWeight) return 0;
     }
     return 1;
 }
@@ -3399,7 +3392,7 @@ void Actor::HideDroppedItems() {
                 node->itemHandle = 0;
             }
             if (ref) {
-                long oldCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium) (refcount decrement)
+                long oldCount = _InterlockedExchangeAdd(&ref->_refCount, -1);  // src: GUESS (medium) (refcount decrement)
                 if (((unsigned)(oldCount - 1) & 0x3ff) == 0)
                     (*(BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis(&static_cast<BSHandleRefObject&>(*ref));
             }
@@ -3802,7 +3795,7 @@ void* Actor::UpdateTrackingAndEmotions() {
         }
     }
     float delta = appTimer_2;  // src: GUESS (medium) (time scale passed to tracking/emotion updates)
-    if ((int)((VATS*)VATS_pInstance)->mode == 4 && (char*)this == (char*)((VATS*)VATS_pInstance)->target) {
+    if ((int)((VATS*)VATS_pInstance)->mode == 4 && this == ((VATS*)VATS_pInstance)->target) {
         delta *= VATS_GetTargetUpdateMult(VATS_pInstance);
     }
     if (shouldUpdate) {
@@ -4009,18 +4002,18 @@ void Actor::WarpFollowers(float* pos, float ang /* src: GUESS (medium) */, float
         char solWrap[0xc0];  // src: GUESS (medium)
         BSPathingSolution_ctor((char*)&((BSPathfindingTemporary*)solWrap)->refCount);
         *(void**)solWrap = vtbl_1418dcf38;
-        _InterlockedIncrement((volatile long*)&((BSPathfindingTemporary*)solWrap)->refCount);
+        _InterlockedIncrement(&((BSPathfindingTemporary*)solWrap)->refCount);
         volatile long* pathRef = 0;  // [rsp+0x48]  // src: GUESS (medium)
         float pathT = 0.0f;  // [rsp+0x50]  // src: GUESS (medium)
         unsigned char pathFwd = 0;  // [rsp+0x40]  // src: GUESS (low)
         MovementControllerNPC* moveCtrl = this->movementController;  // src: GUESS (medium)
-        if (moveCtrl) _InterlockedIncrement((volatile long*)&moveCtrl->_refCount);
+        if (moveCtrl) _InterlockedIncrement(&moveCtrl->_refCount);
         Loc homePos;  // src: GUESS (medium)
         Pathing_pInstance->MakePathingLocation(&homePos, &this->data.location, destCell, destWorldspace);
         if (moveCtrl) {
             IMovementQueryPathingState* iface = (IMovementQueryPathingState*)((char* (*)(char*, void*))(*(const MovementControllerNPC_vtbl**)moveCtrl)->GetInterface_3)((char*)moveCtrl, IMovementQueryPathingState_TypeString);  // src: GUESS (low)
             if (iface) {
-                if (((IMovementQueryPathingState*)iface)->GetCurrentPath((void*)&pathRef)) {
+                if (((IMovementQueryPathingState*)iface)->GetCurrentPath(&pathRef)) {
                     Loc posLoc;  // src: GUESS (low)
                     Pathing_pInstance->MakePathingLocation(&posLoc, pos, destCell, destWorldspace);
                     Loc pathPt;  // src: GUESS (low)
@@ -4047,7 +4040,7 @@ void Actor::WarpFollowers(float* pos, float ang /* src: GUESS (medium) */, float
             PathingRequest_ctor_e3260((void**)pathReq);
             *(void**)pathReq = vtbl_1418dcef8;
             _InterlockedIncrement((volatile long*)&((Struct_140684740_pathReq*)pathReq)->refCount[0]);
-            BSPathingLocation_assign((char*)&((Struct_140684740_pathReq*)pathReq)->refCount[8], &homePos);
+            BSPathingLocation_assign(&((Struct_140684740_pathReq*)pathReq)->refCount[8], &homePos);
             ((Struct_140684740_pathReq*)pathReq)->requestFlags = (((Struct_140684740_pathReq*)pathReq)->requestFlags & 0xfffffffbu) | 8u;
             Loc tmpLoc;  // src: GUESS (low)
             void* tgtLoc = Pathing_pInstance->MakePathingLocation(&tmpLoc, target, destCell, destWorldspace);  // src: GUESS (low)
@@ -4060,7 +4053,7 @@ void Actor::WarpFollowers(float* pos, float ang /* src: GUESS (medium) */, float
             (void)slot8;
             _InterlockedIncrement((volatile long*)&((Struct_140684740_pathReq*)pathReq)->refCount[0]);
             Opaque_140684740_spSol* spSol = (Opaque_140684740_spSol*)&((BSPathfindingTemporary*)solWrap)->refCount;  // src: GUESS (medium)
-            _InterlockedIncrement((volatile long*)&((BSPathfindingTemporary*)solWrap)->refCount);
+            _InterlockedIncrement(&((BSPathfindingTemporary*)solWrap)->refCount);
             Struct_140684740_spReq* spReq = (Struct_140684740_spReq*)pathReq;  // src: GUESS (medium)
             _InterlockedIncrement((volatile long*)&((Struct_140684740_pathReq*)pathReq)->refCount[0]);
             unsigned char ok = BSPathing_BuildPath(Pathing_pInstance, &spReq, &spSol);  // src: GUESS (medium)
@@ -4104,7 +4097,7 @@ void Actor::WarpFollowers(float* pos, float ang /* src: GUESS (medium) */, float
             }
             PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);  // src: GUESS (medium)
             if (*(unsigned char*)&player->playerFlags.escaping & 1) continue;
-            if (!playerGate && ((char*)actor) != (char*)player) {
+            if (!playerGate && (actor) != player) {
                 if (actor->Get3D2() != nullptr && (actor->visibilityFlags & 7) == 7) continue;
             }
             AIProcess* activeProcess = actor->currentProcess;  // src: GUESS (medium)
@@ -4132,19 +4125,19 @@ void Actor::WarpFollowers(float* pos, float ang /* src: GUESS (medium) */, float
                 }
                 BSPathingLocation_dtor_b6ab0(&outLoc);
             }
-            Actor_WarpTo(actor, (ptrdiff_t)curPos, ang, pitch, (long long)destCell, destWorldspace, ((char*)actor) != (char*)this);
+            Actor_WarpTo(actor, (ptrdiff_t)curPos, ang, pitch, (long long)destCell, destWorldspace, actor != this);
             runOffset = runOffset + actorRadius;
         }
 
         BSPathingLocation_dtor_b6ab0(&homePos);
         if (moveCtrl) {
-            if (_InterlockedExchangeAdd((volatile long*)&moveCtrl->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&moveCtrl->_refCount, -1) == 1)
                 ((PolymorphicObject*)moveCtrl)->DeletingDtor(1);
         }
         if (pathRef) releaseSol(pathRef);
         *(void**)solWrap = vtbl_1418dcf38;
-        _InterlockedDecrement((volatile long*)&((BSPathfindingTemporary*)solWrap)->refCount);
-        BSPathingSolution_dtor((char*)&((BSPathfindingTemporary*)solWrap)->refCount);
+        _InterlockedDecrement(&((BSPathfindingTemporary*)solWrap)->refCount);
+        BSPathingSolution_dtor(&((BSPathfindingTemporary*)solWrap)->refCount);
     }
     if (group.blk) {
         BSScrapArrayAllocator_Deallocate(&group);
@@ -4189,14 +4182,14 @@ bool Actor::AdjustTeleportLocationForFollowers(TESObjectCELL* navCtxA /* src: GU
 
     // movement controller, ref-counted for the duration of the call
     MovementControllerNPC* controller = this->movementController;  // src: GUESS (medium)
-    if (controller) _InterlockedIncrement((volatile long*)&controller->_refCount);
+    if (controller) _InterlockedIncrement(&controller->_refCount);
     bool ok = controller != 0;
     if (controller) {
         IMovementQueryPathingState* pathIface = (IMovementQueryPathingState*)((char* (*)(char*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)((char*)controller, IMovementQueryPathingState_TypeString);  // src: GUESS (medium)
         ok = pathIface != 0;
         if (pathIface) {
             volatile long* path = 0;
-            ok = ((IMovementQueryPathingState*)pathIface)->GetCurrentPath((void*)&path) != 0;
+            ok = ((IMovementQueryPathingState*)pathIface)->GetCurrentPath(&path) != 0;
             if (ok) {
                 Loc_140685360 locPos;  // src: GUESS (medium)
                 Pathing_pInstance->MakePathingLocation(&locPos, pos, navCtxA, navCtxB);
@@ -4287,7 +4280,7 @@ bool Actor::AdjustTeleportLocationForFollowers(TESObjectCELL* navCtxA /* src: GU
         BSPathingLocation_dtor_b6ab0(&startLoc);
     }
     if (controller) {
-        if (_InterlockedExchangeAdd((volatile long*)&controller->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&controller->_refCount, -1) == 1)
             ((void (*)(char*, int))(*(MovementControllerNPC_vtbl**)(controller))->__vecDelDtor)((char*)controller, 1);
     }
     return ok;
@@ -4577,7 +4570,7 @@ bool Actor::IsEscorterBehind() {
         RefGuard_140691d60 ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &ref.p);
         TESObjectREFR* target = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
-        if (pkg && pkg->packData.packType == 2 && target == (TESObjectREFR*)(*(PlayerCharacter**)&g_pPlayer) && target) {
+        if (pkg && pkg->packData.packType == 2 && target == (*(PlayerCharacter**)&g_pPlayer) && target) {
             unsigned buf1[3];
             float* firstPackagePos = (float*)pkg->GetLocationCoord(buf1, (long long*)this, nullptr);
             float firstDeltaZ = this->data.location.z - firstPackagePos[2];
@@ -4595,7 +4588,7 @@ bool Actor::IsEscorterBehind() {
             if (!cell || (*(unsigned char*)&cell->cellFlags & 1) == 0 ||
                 !pkg->GetLocationCell(this, 0, 0) ||
                 (*(unsigned char*)(((char*)pkg->GetLocationCell(this, 0, 0)) + 0x40) & 1) == 0 ||
-                (char*)((PlayerCharacter*)g_pPlayer)->parentCell == (char*)pkg->GetLocationCell(this, 0, 0)) {
+                ((PlayerCharacter*)g_pPlayer)->parentCell == pkg->GetLocationCell(this, 0, 0)) {
                 float d1Sq = firstDeltaX * firstDeltaX + firstDeltaY * firstDeltaY + firstDeltaZ * firstDeltaZ;
                 float firstDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d1Sq)));
                 float d2Sq = secondDeltaX * secondDeltaX + secondDeltaY * secondDeltaY + secondDeltaZ * secondDeltaZ;
@@ -4670,7 +4663,7 @@ unsigned Actor::ModifyMoveModeForFollow(Actor* refBase /* src: GUESS (low) */, u
     if (nearDist * nearDist <= threshold) {
         // near: set bit7 (0x80), clear bit6, when the this can act and a near/far/special condition holds
         if ((char)this->Actor::CanRun() != 0 &&
-            ((flags2 & 0x240) == 0x200 || farDist * farDist < threshold || ((void*)refBase == TESObjectREFR_pPlayerRefr && ((flags >> 10) & 1) != 0))) {
+            ((flags2 & 0x240) == 0x200 || farDist * farDist < threshold || (refBase == TESObjectREFR_pPlayerRefr && ((flags >> 10) & 1) != 0))) {
             flags = (flags & 0xffffffbfu) | 0x80;
         }
     } else {
@@ -4717,8 +4710,8 @@ void Actor::AdjustLookPitch(float delta /* src: GUESS (medium) */) {
     else
         clamped = target;
     this->SetAngleOnReferenceX(clamped);
-    if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) ||
-        (mount != 0 && (char*)mount == ((char*)g_pPlayer) &&
+    if ((this) == (TESObjectREFR_pPlayerRefr) ||
+        (mount != 0 && mount == (g_pPlayer) &&
          ((flagBits = this->actorState1.lifeState & 0x1c0000) == 0 || flagBits == 0x140000))) {
         AIProcess_SetPitch((char*)this->currentProcess, -this->data.angle.x);
     }
@@ -4762,7 +4755,7 @@ int* Actor::GetHeadingTarget(int* result /* src: GUESS (medium) */) {
         if (!handle) {
             AIProcess* curProc = this->currentProcess;  // src: GUESS (medium)
             if (curProc) {
-                if (curProc->GetPackageThatIsRunning() && (void*)this != g_pPlayer) {
+                if (curProc->GetPackageThatIsRunning() && this != g_pPlayer) {
                     int lookupHandle = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (low)
                     AIProcess* proc2 = this->currentProcess;  // src: GUESS (low)
                     if (proc2)
@@ -4783,7 +4776,7 @@ int* Actor::GetHeadingTarget(int* result /* src: GUESS (medium) */) {
                         }
                     }
                     // release the reference once its refcount drops to zero
-                    if (ref && (_InterlockedDecrement((volatile long*)&ref->_refCount) & 0x3FF) == 0)
+                    if (ref && (_InterlockedDecrement(&ref->_refCount) & 0x3FF) == 0)
                         (*(BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis(&static_cast<BSHandleRefObject&>(*ref));
                 }
             }
@@ -4817,7 +4810,7 @@ void Actor::WaitforPlayerAtJailMarker(char* refHolder /* src: GUESS (medium) */,
         char* refPtr /* src: GUESS (medium) */ = smartPtr;
         g.p = refPtr;
         if (refPtr) {
-            Opaque_1406990f0_refData* refData /* src: GUESS (low) */ = (Opaque_1406990f0_refData*)TESObjectREFR_GetTeleport(refPtr);
+            DoorTeleportData* refData /* src: GUESS (low) */ = (DoorTeleportData*)TESObjectREFR_GetTeleport(refPtr);
             if (refData) {
                 long long param5 /* src: GUESS (low) */ = (long long)DoorTeleportData_GetTeleportCell((int*)refData);
                 TESWorldSpace* param6 /* src: GUESS (low) */ = DoorTeleportData_GetTeleportWorldSpace((unsigned*)refData);
@@ -4856,7 +4849,7 @@ bool Actor::ClearProcessItems() {
 int Actor::CalculateFactionFightReaction(char* target /* src: GUESS (medium) (reaction target) */, bool flag /* src: GUESS (low) (exclude crime faction) */) {
     SKD_FN(14069cad0);
     if (!target) return 0;
-    if (target == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if (target == TESObjectREFR_pPlayerRefr) {
         char* x = (char*)((PlayerCharacter*)g_pPlayer)->GetAssumedIdentity();  // src: GUESS (medium) (resolved player target)
         if (x) {
             if (x == (char*)this) return 2;
@@ -4932,7 +4925,7 @@ done:
 // the pathing worker (sub_1406f6f80). Lock-guarded iteration.
 void Actor::ClearCachedFactionFightReaction(char updateActors /* src: GUESS (medium) */, long long ctx3 /* src: GUESS (low) */, long long ctx4 /* src: GUESS (low) */) {
     SKD_FN(14069cf00);
-    AIProcess* procAddr = (AIProcess*)this->currentProcess;  // src: GUESS (medium)
+    AIProcess* procAddr = this->currentProcess;  // src: GUESS (medium)
     // bail if no process, or the process is flagged at +0x137
     if (procAddr == 0 || (*(char*)&procAddr->processLevel) != '\0')
         return;
@@ -5075,7 +5068,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
         return;
     }
 
-    if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr)) {
+    if (this == TESObjectREFR_pPlayerRefr) {
         int val = CombatFormulas_GetScreenSplatterCount(hitData->unk50);
         if (val > 0)
             ScreenSplatter_Activate(g_ScreenSplatter_Init_pScreenSplatter, val, 0.0f);
@@ -5113,8 +5106,8 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     }
 
     if (Main_iSceneIsComplex != 0) {
-        if (((Struct_14069e1e0_DAT_143254a78*)pCombatManager)->combatCount <= iMaxHiPerfCombatCount_Combat || (char*)this == ((char*)TESObjectREFR_pPlayerRefr) || !ref1 ||
-            ref1 == ((char*)TESObjectREFR_pPlayerRefr)) {
+        if (((Struct_14069e1e0_DAT_143254a78*)pCombatManager)->combatCount <= iMaxHiPerfCombatCount_Combat || this == TESObjectREFR_pPlayerRefr || !ref1 ||
+            ref1 == TESObjectREFR_pPlayerRefr) {
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
             if (dist > maxDist) {
                 float pt[3] = {hitX, hitY, hitZ};
@@ -5155,7 +5148,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
             set = src->impactDataSet;
         } else {
             TESRace* base = ref2->race;
-            set = (BGSImpactDataSet*)(base ? (char*)base->impactDataSet : nullptr);
+            set = (base ? base->impactDataSet : nullptr);
         }
         if (set) {
             impact = set->GetImpactData(matKey);
@@ -5225,10 +5218,10 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     if (root && texSet) {
         didDecal = true;
         float sz = BSRandom_Float(impact->dData.data.decalMinWidth, impact->dData.data.decalMaxWidth);
-        Struct_14105df40* shape = (Struct_14105df40*)DecalCaster_GetInstance(sz, 1);
+        DecalCaster* shape = (DecalCaster*)DecalCaster_GetInstance(sz, 1);
         SetDecalSprayCollisionMask(shape, 1);
         TESObjectCELL* cell = this->parentCell;
-        bhkWorld* world = (bhkWorld*)(cell ? (char*)cell->GetbhkWorld() : nullptr);
+        bhkWorld* world = (cell ? cell->GetbhkWorld() : nullptr);
         if (world) {
             BodyCollector col;
             col.vtbl = vtbl_141867f78;
@@ -5305,13 +5298,13 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                 }
 
                 decal.bodyParts &= ~1u;
-                TESObjectCELL_AddDecal(this->parentCell, &decal, ref1 && ref1 == ((char*)TESObjectREFR_pPlayerRefr));
+                TESObjectCELL_AddDecal(this->parentCell, &decal, ref1 && ref1 == TESObjectREFR_pPlayerRefr);
                 ReleaseNi((char*)decal.avObject);
             }
             col.vtbl = vtbl_141867f78;
             col.size = 0;
             if (col.capFlags >= 0)
-                ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree((void*)col.data, (unsigned)(col.capFlags & 0x3FFFFFFF) << 5);
+                ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(col.data, (unsigned)(col.capFlags & 0x3FFFFFFF) << 5);
         }
     }
 
@@ -5354,7 +5347,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     }
 
     BGSBodyPartData* race = nullptr;
-    if (BGSBodyPartData_pPlayerBodyPartData && (char*)this == ((char*)TESObjectREFR_pPlayerRefr))
+    if (BGSBodyPartData_pPlayerBodyPartData && this == TESObjectREFR_pPlayerRefr)
         race = (BGSBodyPartData*)(*(char**)&BGSBodyPartData_pPlayerBodyPartData);
     if (!race) {
         TESRace* npc = this->race;
@@ -5408,7 +5401,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->hitCollector = &hc;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unkB0 = nullptr;
                     ((Struct_14069e1e0_rcd_b*)rcd.b)->unkA8 = nullptr;
-                    ((bhkWorld*)world)->PickObject((void*)rcd.b);
+                    ((bhkWorld*)world)->PickObject(rcd.b);
 
                     bool placed = false;
                     s64 nh = hc.size;
@@ -5436,7 +5429,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                             }
                             TESObjectREFR* href = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(node);
                             if (href)
-                                _InterlockedIncrement((volatile long*)&href->_refCount);
+                                _InterlockedIncrement(&href->_refCount);
 
                             if (layer == 1 || (href && BGSDecalManager::IsValidDecalImpact(href))) {
                                 float pc[3] = {sp[0], sp[1], sp[2]};
@@ -5485,7 +5478,7 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
                     hc.vtbl = vtbl_1417fde48;
                     hc.size = 0;
                     if (hc.capFlags >= 0)
-                        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree((void*)hc.data, ((unsigned)(hc.capFlags & 0x3FFFFFFF) * 3) << 5);
+                        ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(hc.data, ((unsigned)(hc.capFlags & 0x3FFFFFFF) * 3) << 5);
                 }
             }
         }
@@ -5514,7 +5507,7 @@ void Actor::CreateBloodOnWeapon(float scale /* src: GUESS (low) */, Struct_14069
     if (!weaponForm) return;
     if ((unsigned char)(weaponForm->weaponType - 7) <= 2) return;
     volatile long** bipedHandle;  // src: GUESS (low)
-    if (((char*)this) == TESObjectREFR_pPlayerRefr)
+    if ((this) == TESObjectREFR_pPlayerRefr)
         bipedHandle = (volatile long**)((PlayerCharacter*)g_pPlayer)->GetBiped1(false);
     else
         bipedHandle = (volatile long**)this->GetBiped2();
@@ -5534,7 +5527,7 @@ void Actor::CreateBloodOnWeapon(float scale /* src: GUESS (low) */, Struct_14069
             BSTempEffectWeaponBlood* scaleTarget = BSTempEffectWeaponBlood_GetEffectForWeapon(bodyNode);  // src: GUESS (low)
             float randScale = BSRandom_Float(0.1f, 0.4f);  // src: GUESS (medium)
             BSTempEffectWeaponBlood_AddBlood(scaleTarget, randScale);
-            if (((char*)this) == TESObjectREFR_pPlayerRefr) {
+            if ((this) == TESObjectREFR_pPlayerRefr) {
                 volatile long** handle2 = (volatile long**)((void* (*)(char*, int))(*(const PlayerCharacter_vtbl**)g_pPlayer)->GetBiped1)(((char*)g_pPlayer), 1);  // src: GUESS (low)
                 volatile long* newRef = *handle2;  // src: GUESS (low)
                 volatile long* oldRef = bipedRef.p;  // src: GUESS (low)
@@ -5766,7 +5759,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
     float distSq = this->GetDistanceSqFromReference(target, false, false);
     float maxDist = sub_14041cd30(this, target, isInterior);
 
-    if (((char*)target) != ((char*)TESObjectREFR_pPlayerRefr)) {
+    if ((target) != TESObjectREFR_pPlayerRefr) {
         if (this->IsInCombat()) {
             if (((this->boolBits >> 14) & 1) == 0) {
                 unsigned int h = this->currentCombatTarget;
@@ -5845,7 +5838,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
             clampedLight = iLightLevelMax;
 
         float fLight = clampedLight;
-        BGSEntryPoint_HandleEntryPoint(0x2F, target, (char*)this, &fLight);
+        BGSEntryPoint_HandleEntryPoint(0x2F, target, this, &fLight);
         int iLight = fLight;
         int finalLight = (int)(float)(iLight + ((fLight - (float)iLight) >= half));
 
@@ -5888,14 +5881,14 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         goto done;
 
     if (!this->combatController && !target->combatController) {
-        if (((char*)target) != ((char*)TESObjectREFR_pPlayerRefr) || !this->GetHostileToActor(target))
+        if ((target) != TESObjectREFR_pPlayerRefr || !this->GetHostileToActor(target))
             goto done;
     }
 
     {
         DetectionSoundEvent* soundEvt = (DetectionSoundEvent*)sub_1406f2540((char*)target->currentProcess);
         if (soundEvt) {
-            float maxSoundDist = (((char*)target) == ((char*)TESObjectREFR_pPlayerRefr)) ? fDetectEventDistancePlayer : fDetectEventDistanceNPC;
+            float maxSoundDist = ((target) == TESObjectREFR_pPlayerRefr) ? fDetectEventDistancePlayer : fDetectEventDistanceNPC;
             if (soundEvt->soundId >= iSoundLevelVeryLoud)
                 maxSoundDist *= fDetectEventDistanceVeryLoudMult;
 
@@ -5940,7 +5933,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
 
     {
         float searchRad;
-        if (((char*)target) == ((char*)TESObjectREFR_pPlayerRefr)) {
+        if ((target) == TESObjectREFR_pPlayerRefr) {
             searchRad = fDetectProjectileDistancePlayer;
         } else {
             if (!target->combatController)
@@ -5980,7 +5973,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
                 do {
                     if (*cur) {
                         NiRefObject* rc = (NiRefObject*)(*cur + 0x20);
-                        if ((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1 & 0x3FF) == 0) {
+                        if ((_InterlockedExchangeAdd(&rc->_refCount, -1) - 1 & 0x3FF) == 0) {
                             rc->DeleteThis();
                         }
                     }
@@ -6001,7 +5994,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
             do {
                 TESObjectREFR* item = (TESObjectREFR*)(q.arr_data[idx]);
                 if (item)
-                    _InterlockedIncrement((volatile long*)&item->_refCount);
+                    _InterlockedIncrement(&item->_refCount);
                 RefHolder itemRef;
                 itemRef.p = (char*)item;
 
@@ -6029,7 +6022,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
 
                         float rayOut[46];
                         TESObjectREFR* hit = (TESObjectREFR*)this->CalculateLOS(testPos, rayOut, twoPi);
-                        if (hit && (char*)TESObjectREFR_FindReferenceFor3D(hit) != (char*)item)
+                        if (hit && TESObjectREFR_FindReferenceFor3D(hit) != item)
                             goto after_cone;
                         itemLOS = true;
                     }
@@ -6102,7 +6095,7 @@ void Actor::StopFlight(bool setFlag /* src: GUESS (low) */) {
     Actor_SetFlyState(this, (setFlag ^ 1) << 2);
     Struct_1406a46b0_player* player = (Struct_1406a46b0_player*)BGSDefaultObjectManager_func();  // src: GUESS (high) -- BGSDefaultObjectManager, player flag +0xC17
     Opaque_1406a46b0_playerRef* playerRef = (Opaque_1406a46b0_playerRef*)(player->hasLandingAction ? player->landingAction : nullptr);  // src: GUESS (medium)
-    AD ad(this, (void*)playerRef);  // src: GUESS (medium) -- stack action data
+    AD ad(this, playerRef);  // src: GUESS (medium) -- stack action data
     {
         Ref_1406a46b0 ref;  // src: GUESS (medium) -- ref-counted handle holder
         ActorMover_GetCurrentRequest(this->GetCurrentActorMover(), (void**)&ref.p);
@@ -6142,7 +6135,7 @@ void Actor::ConfigureFlightActionCollision(bool refreshCache /* src: GUESS (medi
                 bhkCharacterController* ownerRef;  // src: GUESS (low)
                 if (owner && (ownerRef = AIProcess_GetCharController(owner)) != nullptr) {
                     unsigned idWord;  // src: GUESS (low)
-                    ownerRef->GetCollisionFilterInfo((void*)&idWord);
+                    ownerRef->GetCollisionFilterInfo(&idWord);
                     highIndex = idWord >> 16;
                 } else {
                     highIndex = 0;
@@ -6163,7 +6156,7 @@ void Actor::ConfigureFlightActionCollision(bool refreshCache /* src: GUESS (medi
                         bhkCharacterController* linkedOwnerRef;  // src: GUESS (low)
                         if (linkedOwner && (linkedOwnerRef = AIProcess_GetCharController(linkedOwner)) != nullptr) {
                             unsigned idWord;  // src: GUESS (low)
-                            linkedOwnerRef->GetCollisionFilterInfo((void*)&idWord);
+                            linkedOwnerRef->GetCollisionFilterInfo(&idWord);
                             newIndex = idWord >> 16;
                         } else {
                             newIndex = 0;
@@ -6240,7 +6233,7 @@ long long Actor::DestroyMovementController() {
     MovementControllerNPC* movementController = this->movementController;  // src: GUESS (medium)
     if (movementController) {
         this->movementController = nullptr;  // clear the slot before dropping our reference
-        int oldRefCount = _InterlockedExchangeAdd((volatile long*)&movementController->_refCount, -1);  // src: GUESS (medium)
+        int oldRefCount = _InterlockedExchangeAdd(&movementController->_refCount, -1);  // src: GUESS (medium)
         ret = (void*)(long long)oldRefCount;
         if (oldRefCount == 1) return (long long)((PolymorphicObject*)movementController)->DeletingDtor(1);  // last ref: destroy
     }
@@ -6269,7 +6262,7 @@ void Actor::BuildRequest(void* requestSlot /* src: GUESS (medium) */, Struct_141
 void Actor::BuildRequest(void* requestSlot /* src: GUESS (medium) */, void* recordSource /* src: GUESS (medium) */, TESObjectCELL* cell /* src: GUESS (medium) */, TESForm* anchorForm /* src: GUESS (medium) */, float moveSpeed /* src: GUESS (medium) */, Opaque_1406a6330_a7* travelFunctor /* src: GUESS (medium) */) {
     SKD_FN(1406a6330);
     TagScope_1406a6330 tagA(0x4e);
-    Rec_1406a6330 rec(recordSource, (void*)cell, (void*)anchorForm);
+    Rec_1406a6330 rec(recordSource, cell, anchorForm);
     RefGuard A;
     this->GetControllingActor((Actor**)&A.p);
     TagScope_1406a6330 tagB(0x4e);
@@ -6313,7 +6306,7 @@ MovementParameters* Actor::MakeMovementParametersWalk(void** paramsSlot /* src: 
     if ((void*)movementParams == (void*)oldParams)
         return movementParams;
     if (movementParams)
-        _InterlockedIncrement((volatile long*)&movementParams->_refCount);
+        _InterlockedIncrement(&movementParams->_refCount);
     *paramsSlot = movementParams;
     if (!oldParams)
         return movementParams;
@@ -6406,7 +6399,7 @@ void Actor::ActivatedReference(TESObjectREFR* other /* src: GUESS (medium) */, i
         long long handle = 0;  // src: GUESS (medium)
         if (Actor_IsOnHorse(this) && TESObjectREFR_GetInteraction(this, (void**)&handle) && RefrInteraction_IsInteractionTarget_8c670((char*)handle, target)) {
             // Actor::IsOnFlyingMount gates the mounted-player branch
-            if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr) && ((bool (*)(void*))Actor_IsOnFlyingMount)(this) &&
+            if (this == TESObjectREFR_pPlayerRefr && ((bool (*)(void*))Actor_IsOnFlyingMount)(this) &&
                 (target->actorState1.lifeState & 0x1C0000)) {
                 ((void (*)(void*))Actor_TryDismount)(g_pPlayer);
             } else if (target->boolFlags & 4) {
@@ -6420,7 +6413,7 @@ void Actor::ActivatedReference(TESObjectREFR* other /* src: GUESS (medium) */, i
         RefrInteraction* handleObj = (RefrInteraction*)handle;  // src: GUESS (medium)
         // Drop the handle reference; the last release runs the object's vtable dtor (slot 1).
         if (handle) {
-            if (_InterlockedExchangeAdd((volatile long*)&handleObj->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&handleObj->_refCount, -1) == 1)
                 ((void (*)(void*, int))(*(const RefrInteraction_vtbl**)handleObj)->__vecDelDtor)(handleObj, 1);
         }
     }
@@ -6484,7 +6477,7 @@ __int64 Actor::OnPlayIdle(MovementMessagePlayIdle* msg /* src: GUESS (medium) */
         playIdleAction = 0;
     if (actionOk) {
         if (playIdleAction) {
-            playIdleAction->SetupTweenerForNextAnim((void*)&msg->correction[0]);
+            playIdleAction->SetupTweenerForNextAnim(&msg->correction[0]);
             __int64 t = (long long)this->movementController + 0x128;
             if (!((IMovementMotionDrivenControl*)t)->GetMotionDriven())
                 playIdleAction->InitTweeningCorrection();
@@ -6563,10 +6556,10 @@ struct RequestPointer {  // BSTSmartPointer<PathingRequest>
     PathingRequest* p;
     __forceinline RequestPointer(PathingRequest* request) : p(request) {
         if (p)
-            _InterlockedIncrement((volatile long*)&p->_refCount);
+            _InterlockedIncrement(&p->_refCount);
     }
     __forceinline ~RequestPointer() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+        if (p && _InterlockedExchangeAdd(&p->_refCount, -1) == 1)
             (*(PathingRequest_vtbl**)p)->__vecDelDtor(p, 1);
     }
 };
@@ -6702,7 +6695,7 @@ long long Actor::OnPathFailed(MovementMessagePathEvent* evt /* src: GUESS (mediu
     IMovementSetWarp* queryResult = (IMovementSetWarp*)((IMovementControllerRegisterInterface*)controller)->GetInterface_3(IMovementSetWarp_TypeString);  // src: GUESS (medium)
     if (queryResult)
         // out-call takes the event's two address fields (0x10 and 0x18) by pointer
-        ((IMovementSetWarp*)queryResult)->OnPathFailed((void*)&evt->request, (void*)((Struct_1406a9240_evt*)evt)->unk18);
+        ((IMovementSetWarp*)queryResult)->OnPathFailed(&evt->request, ((Struct_1406a9240_evt*)evt)->unk18);
     BSPathEventManager_TriggerEvents(BSPathEventManager_pInstance, evt->request, 0);
     return 1;
 }
@@ -6801,13 +6794,13 @@ bool Actor::InitiateDismountPackage() {
                 jumpFree = jumpState == 0;
         }
         if (jumpFree) {
-            if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) {
+            if ((this) == TESObjectREFR_pPlayerRefr) {
                 Struct_1406ac260_mountData* mountData = ((Struct_1406ac260_p*)mountRef.p)->race;  // src: GUESS (medium) (mount's dismount offset block)
                 this->currentProcess->CalculateMountPosition((Actor*)mountRef.p, mountData->offsetX, mountData->offsetY, mountData->offsetZ);
                 Actor* controller = (Actor*)AIProcess_GetCharController(this->currentProcess);  // src: GUESS (medium) (movement controller)
                 if (controller) {
                     SweepFlags fl;  // src: GUESS (low) (sweep flags)
-                    fl.a = ((char*)this) != ((char*)TESObjectREFR_pPlayerRefr);
+                    fl.a = this != TESObjectREFR_pPlayerRefr;
                     fl.rest = 0x1010100;
                     bhkRefObject* coll = 0;  // src: GUESS (low) (collision object)
                     if (this->currentProcess) {
@@ -6834,13 +6827,13 @@ bool Actor::InitiateDismountPackage() {
                         bhkWorldObject_SetCollisionFilter(coll, (fi & 0x7f) == 0x1e ? fi | 0x8000 : fi);
                     }
                     if (!ok) {
-                        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr)) UIUtils_PlayMenuSound_92170(TESAudio_GetNoActivationSound());
+                        if ((this) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_92170(TESAudio_GetNoActivationSound());
                         return dismounted;  // src: GUESS (low)
                     }
                 }
             }
             TagScope_1406ac260 ts(0x70);  // src: GUESS (medium) (TLS alloc tag guard)
-            if (((char*)this) == ((char*)g_pPlayer)) {
+            if ((this) == g_pPlayer) {
                 ActorMover_IsPathingComplete(((Actor*)*(char**)&g_pPlayer)->GetCurrentActorMover());
                 Actor_SetMountedFlag(g_pPlayer, true);
             }
@@ -6950,7 +6943,7 @@ void Actor::PreloadRaceData(char* refr /* src: GUESS (medium) */) {
     ExtraRaceDataObj* raceData = new ExtraRaceDataObj();  // src: GUESS (high)
 
     QueuedFile* rawTg = (QueuedFile*)MMAlloc(0x38);  // src: GUESS (medium)
-    QueuedFile* tg = (QueuedFile*)(rawTg ? (RefObj_1406ad3f0*)QueuedFile_ctor(rawTg, 0, nullptr) : nullptr);  // src: GUESS (medium)
+    QueuedFile* tg = (rawTg ? QueuedFile_ctor(rawTg, 0, nullptr) : nullptr);  // src: GUESS (medium)
 
     RefObj_1406ad3f0* oldTg = raceData->unk10;  // src: GUESS (medium)
     if (oldTg != (RefObj_1406ad3f0*)tg) {
@@ -7119,7 +7112,7 @@ char Actor::SetSneaking(char on /* src: GUESS (high) */) {
     IAnimationGraphManagerHolder_SetGraphVariableInt(&(((Struct_1406aee40_this*)this)->animGraphHolder), g_striIsInSneak, on);
     if (on) {
         TESForm* pspell /* name src: FO4_PDB */ = 0;  // name was: ev (GUESS medium) (event out-param filled by sub_14038cff0)
-        BGSEntryPoint_HandleEntryPoint(0x45, this, (void**)&pspell);
+        BGSEntryPoint_HandleEntryPoint(0x45, this, &pspell);
         if (pspell) Actor_ApplySpell(this, pspell, this, 0);
     }
     if (on) {
@@ -7175,7 +7168,7 @@ void Actor::EquipObject(TESForm* item /* src: GUESS (medium) */, Struct_1406de92
 
     if (params->extraDataList) {
         if (ExtraDataList_GetCanNotWear((char*)params->extraDataList) && !(((Struct_1406b2570_params*)params)->forceEquip)) {
-            if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
+            if ((this) == TESObjectREFR_pPlayerRefr) {
                 SendHUDMessage_ShowHUDMessage(sCantEquipGeneric, nullptr, true);
             }
             return;
@@ -7252,7 +7245,7 @@ check_count:
                 ActorItemEquipped_NotifyOfEquip(item, this);
             }
         }
-        if (((char*)this) != (char*)TESObjectREFR_pPlayerRefr)
+        if ((this) != TESObjectREFR_pPlayerRefr)
             goto send_quest_event;
         sub_14075d390(((char*)g_pPlayer));
         if (ok)
@@ -7262,7 +7255,7 @@ check_count:
     }
 
     case 0x1F: {
-        if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
+        if ((this) == TESObjectREFR_pPlayerRefr) {
             unsigned int soundFlags = ((unsigned int)((UI*)UI_pInstance)->numPausesGame > 0) ? 0x12u : 0x10u;  // src: GUESS (low)
             unsigned int soundHandle[12];  // src: GUESS (low)
             Actor_PlaySoundByEditorName(this, soundHandle, "ITMTorchHeldEquip", nullptr, soundFlags);
@@ -7281,7 +7274,7 @@ check_count:
 
     case 0x17: {
         if (params->extraDataList && ExtraDataList_HasQuestObjectAlias(params->extraDataList)) {
-            if (((char*)this) != (char*)TESObjectREFR_pPlayerRefr)
+            if ((this) != TESObjectREFR_pPlayerRefr)
                 goto send_quest_event;
             SendHUDMessage_ShowHUDMessage(sNoEatQuestItem, nullptr, true);
             goto post_equip_check;
@@ -7302,7 +7295,7 @@ check_count:
             ScriptEventSourceHolder_SendEquipEvent(mgr, &ref.p, itemFormID, uniqueID, origRefFormID, 1);
         }
         if (params->extraDataList && ExtraDataList_HasQuestObjectAlias(params->extraDataList)) {
-            if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
+            if ((this) == TESObjectREFR_pPlayerRefr) {
                 SendHUDMessage_ShowHUDMessage(sNoEatQuestItem, nullptr, true);
             }
             return;
@@ -7340,7 +7333,7 @@ check_count:
 
     case 0x2E: {
         if (params->extraDataList && ExtraDataList_HasQuestObjectAlias(params->extraDataList)) {
-            if (((char*)this) != (char*)TESObjectREFR_pPlayerRefr)
+            if ((this) != TESObjectREFR_pPlayerRefr)
                 goto send_quest_event;
             SendHUDMessage_ShowHUDMessage(sNoEatQuestItem, nullptr, true);
             goto post_equip_check;
@@ -7371,7 +7364,7 @@ check_count:
         ev.uniqueID = alchUniqueID;
         BSTEventSource_SendEvent_413e0(mgr + 0x318, &ev);
         if (((MagicItem*)item)->IsPoison()) {
-            if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr) {
+            if ((this) == TESObjectREFR_pPlayerRefr) {
                 ((PlayerCharacter*)(*(char**)&g_pPlayer))->CheckPoisonWeapon((long long)item);
                 return;
             }
@@ -7383,7 +7376,7 @@ check_count:
             RefPtr_1406b2570 ref;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, &ref.p);
             int fID = item->formID;  // src: GUESS (low)
-            Opaque_1406b2570_m* m = (Opaque_1406b2570_m*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low)
+            ScriptEventSourceHolder* m = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low)
             ScriptEventSourceHolder_SendEquipEvent((char*)m, &ref.p, fID, uniqueID, origRefFormID, 1);
         }
         if (this->DrinkPotion((AlchemyItem*)item, (ExtraDataList*)params->extraDataList)) {
@@ -7397,14 +7390,14 @@ check_count:
         goto post_equip_check;
 
     default:
-        if (((char*)this) != (char*)TESObjectREFR_pPlayerRefr)
+        if ((this) != TESObjectREFR_pPlayerRefr)
             goto send_quest_event;
         SendHUDMessage_ShowHUDMessage(sCantEquipGeneric, nullptr, true);
         goto post_equip_check;
     }
 
 post_equip_check:
-    if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr && (((Struct_1406b2570_params*)params)->playSound)) {
+    if ((this) == TESObjectREFR_pPlayerRefr && (((Struct_1406b2570_params*)params)->playSound)) {
         ((void (*)(void*, void*, bool, void*))(*(const Actor_vtbl**)(this))->PlayPickUpSound)(this, item, true, nullptr);
     }
 
@@ -7463,7 +7456,7 @@ __forceinline void PutAway(Actor* player, TESObjectWEAP* weapon, BaseExtraList* 
         return;
     ExtraDataList_RemoveWorn(extra, 0);
     BGSEquipType* const type = (BGSEquipType*)BGSEquipType_GetFormAsEquipType(weapon);
-    BGSEquipSlot* const slot = type ? (BGSEquipSlot*)type->GetEquipSlot() : nullptr;
+    BGSEquipSlot* const slot = type ? type->GetEquipSlot() : nullptr;
     if (!slot)
         return;
     if (slot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot()))
@@ -7662,7 +7655,7 @@ void Actor::GetBestDefaultHeadTrackTarget(char** outRef /* src: GUESS (medium) *
                         bestScore = s;
                         char* old = best.p;  // src: GUESS (medium)
                         if (old != (char*)candidate) {
-                            _InterlockedIncrement((volatile long*)&candidate->_refCount);
+                            _InterlockedIncrement(&candidate->_refCount);
                             best.p = cur.p;
                             ReleaseObj(old);
                         }
@@ -7712,11 +7705,11 @@ unsigned int Actor::ForceMovementControllerActive(bool enable /* src: GUESS (low
         else
             newCtrl = 0;
         MovementControllerNPC* prevCtrl = this->movementController;  // src: GUESS (medium)
-        if ((char*)newCtrl != (char*)prevCtrl) {
+        if (newCtrl != prevCtrl) {
             if (newCtrl)
-                _InterlockedIncrement((volatile long*)(int*)&newCtrl->_refCount);
+                _InterlockedIncrement(&newCtrl->_refCount);
             this->movementController = newCtrl;
-            if (prevCtrl && _InterlockedExchangeAdd((volatile long*)&prevCtrl->_refCount, -1) == 1)
+            if (prevCtrl && _InterlockedExchangeAdd(&prevCtrl->_refCount, -1) == 1)
                 ((void (*)(void*, int))(*(MovementControllerNPC_vtbl**)(prevCtrl))->__vecDelDtor)(prevCtrl, 1);
         }
         ((MovementControllerAI*)this->movementController)->Init();
@@ -7801,12 +7794,12 @@ float Actor::GetRestoreActorValueRate(int actorValue /* src: GUESS (high) */) {
     int multAVCandidate;  // src: GUESS (low)
     float avScale;  // src: GUESS (medium) (scale from rate av, percent)
     if (actorValue == 0x18) {
-        baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetActorValue(0x86);
+        baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)(this))->actorValueOwner[0])->GetActorValue(0x86);
         if (Actor_GetEssential(this, 1) != 0) {
             bool inCombat = this->IsInCombat();  // src: GUESS (medium) (combat flag)
-            if (inCombat == 0 && ((long long*)this) != ((long long*)TESObjectREFR_pPlayerRefr)) bonus = fEssentialNonCombatHealRateBonus;
+            if (inCombat == 0 && (this) != TESObjectREFR_pPlayerRefr) bonus = fEssentialNonCombatHealRateBonus;
         }
-        if (((((Struct_1406c4960_this*)((long long*)this))->lifeState & 0x1e00000) - 0xe00000 & 0xffdfffff) == 0) {
+        if (((((Struct_1406c4960_this*)(this))->lifeState & 0x1e00000) - 0xe00000 & 0xffdfffff) == 0) {
             if (baseRate == 0.0f) baseRate = fEssentialDownCombatHealthRegenMult;
             if (((this->boolFlags >> 5) & 1) == 0) {
                 regenRate = sub_1406cf3e0(this);
@@ -7839,9 +7832,9 @@ float Actor::GetRestoreActorValueRate(int actorValue /* src: GUESS (high) */) {
         multAVCandidate = 0x9d;
     }
     multAV = multAVCandidate;
-    avScale = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetActorValue(rateAV);
+    avScale = ((ActorValueOwner*)&((Struct_1406c4960_this*)(this))->actorValueOwner[0])->GetActorValue(rateAV);
     if (0.0f < avScale * 0.01f) {
-        regenRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetPermanentActorValue(actorValue);
+        regenRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)(this))->actorValueOwner[0])->GetPermanentActorValue(actorValue);
         regenRate = regenRate * avScale * 0.01f;
     }
 L_b22:
@@ -7850,7 +7843,7 @@ L_b22:
         if (inCombat != 0 && (actorValue != 0x18 || ((this->race->data.flags >> 0x13) & 1) == 0)) regenRate = regenRate * baseRate;
         if (channelAV != 0x5c) BGSEntryPoint_HandleEntryPoint(channelAV, this, &regenRate);  // BGSEntryPoint::HandleEntryPoint
         if (multAV != -1) {
-            baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)((long long*)this))->actorValueOwner[0])->GetActorValue(multAV);
+            baseRate = ((ActorValueOwner*)&((Struct_1406c4960_this*)(this))->actorValueOwner[0])->GetActorValue(multAV);
             regenRate = regenRate * baseRate * 0.01f;
         }
     }
@@ -8088,7 +8081,7 @@ void Actor::CheckActorValueDamaged(unsigned int kind /* src: GUESS (medium) */, 
                 }
             }
             // notify the player's threshold latch only when this actor is the tracked reference
-            if ((char*)TESObjectREFR_pPlayerRefr == (char*)this && maxValue > 0.0f) {
+            if (TESObjectREFR_pPlayerRefr == this && maxValue > 0.0f) {
                 float ratio = sum / maxValue;  // src: GUESS (medium)
                 PlayerCharacter_HandleAttributeDamaged((char*)g_pPlayer, kind, ratio);
             }
@@ -8220,7 +8213,7 @@ LABEL_24:
         if (targetRef) {
             if (targetRef == ret) {
                 ret = (long long)g_pPlayer;
-                if ((*((unsigned char*)((Struct_1406c68a0_ret*)ret)->playerFlags) & 4) == 0) {
+                if ((*(((Struct_1406c68a0_ret*)ret)->playerFlags) & 4) == 0) {
                     if ((this->_refCount & 0x3FF) != 0) {
                         BSPointerHandleManager_GetHandle(&tmpId, this);
                         formId = tmpId;
@@ -8371,7 +8364,7 @@ unsigned Actor::SelectWeightedAttackHand() {
             --entriesLeft;
         } while (entriesLeft);
         if (countCat1 + countCat0) {
-            Opaque_1406c8160_rng* rng = (Opaque_1406c8160_rng*)GetSharedRandomGenerator();  // src: GUESS (low)
+            BSRandom* rng = (BSRandom*)GetSharedRandomGenerator();  // src: GUESS (low)
             unsigned roll = BSRandom_UnsignedInt((unsigned*)rng, 0xFFFFFFFFu) % 6;  // src: GUESS (low)
             if (roll < countCat1)
                 return 0xC;
@@ -8747,16 +8740,16 @@ unsigned char Actor::DualCastSpell(Actor* castContext /* src: GUESS (low) */) {
             ++slotPtr;
             keepScanning = (unsigned char)slotMask == 0;
         } while (slotIndex < 4);
-        if (!(unsigned char)slotMask && ((void*)spell) == (void*)this->selectedSpells[1] &&
+        if (!(unsigned char)slotMask && (spell) == this->selectedSpells[1] &&
             !spell->GetSpellType()) {
-            if ((void*)this != TESObjectREFR_pPlayerRefr) {
+            if (this != TESObjectREFR_pPlayerRefr) {
                 goto body;
             }
             {
                 int zeroBits = 0;  // src: GUESS (low)
                 float outValue;  // src: GUESS (low)
                 *(int*)&outValue = zeroBits;
-                BGSEntryPoint_HandleEntryPoint(0x4b, g_pPlayer, (void*)spell, &outValue);
+                BGSEntryPoint_HandleEntryPoint(0x4b, g_pPlayer, spell, &outValue);
                 if (outValue != 0.0f)
                     goto body;
             }
@@ -8803,7 +8796,7 @@ void Actor::SetDualCasting(unsigned char flag /* src: GUESS (low) */) {
 // sub_1406d6b50: scans 4 slot objects at +0x1a8 into a bitmask, validates +0x1c8/+0x1d0 and a vcall at +0x298, returns bool.
 char Actor::GetCanDualCast() {
     SKD_FN(1406d6b50);
-    MagicItem* ref = (MagicItem*)this->selectedSpells[0];  // src: GUESS (medium) // +0x1c8 reference, compared against +0x1d0
+    MagicItem* ref = this->selectedSpells[0];  // src: GUESS (medium) // +0x1c8 reference, compared against +0x1d0
     if (!ref)
         return 0;
     bool keepScanning = true;  // src: GUESS (medium)
@@ -8829,9 +8822,9 @@ char Actor::GetCanDualCast() {
         return 0;
     if (ref->GetSpellType())
         return 0;
-    if (((void**)this) == (void**)TESObjectREFR_pPlayerRefr) {
+    if ((this) == TESObjectREFR_pPlayerRefr) {
         float outValue = 0.0f;  // src: GUESS (low)
-        BGSEntryPoint_HandleEntryPoint(0x4B, g_pPlayer, (Obj*)ref, &outValue);
+        BGSEntryPoint_HandleEntryPoint(0x4B, g_pPlayer, ref, &outValue);
         if (outValue == 0.0f)
             return 0;
     }
@@ -8974,7 +8967,7 @@ bool Actor::IsValidCombatTarget(Actor* B) {
     SKD_FN(14071d470);
     if (TESAIForm_TestAiDataBit20(((char*)this->data.objectReference) + 0xb0) != 0) {
         if (B->IsDead(false) == 0 &&
-            (((char*)B) != g_pPlayer || ((this->boolFlags >> 0xb) & 1) == 0)) {
+            ((B) != g_pPlayer || ((this->boolFlags >> 0xb) & 1) == 0)) {
             char c = this->IsInCombat();
             if (Actor_IsTargetInAggroRadius(this, B, 3 - (c != 0)) != 0) {
                 if (this->IsInCombatWithActor(B) == 0) {

@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/IAnimationSetCallbackFunctor.h"
+#include "types/InventoryChanges.h"
 #include "polymorphic_object.h"
 #include "types/WeaponAnimationLoadedCallback.h"
 #include "types/Struct_1406f9370.h"
@@ -115,9 +116,6 @@ struct HeldSpinLock {  // BSSpinLock
     unsigned int lockCount;     // 04  src: COMMONLIB (BSSpinLock::_lockCount)
 };
 }
-
-// Opaque_1406f9370_mgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406f9370_mgr;
 
 // Opaque_1406f9370_refObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f9370_refObj;
@@ -474,7 +472,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     *((char*)&this->middleHigh->update3DModel) |= 1;
 
     if ((formBuffer->changeFlags & 0x8000020) != 0) {
-        Opaque_1406f9370_mgr* mgr = (Opaque_1406f9370_mgr*)ExtraDataList_GetInventoryChanges(&loadedActor->extraList);
+        InventoryChanges* mgr = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&loadedActor->extraList);
         if (mgr) {
             long long* item1 = InventoryChanges_GetWornItem((long long*)mgr, 0x20, 0, 0, 0);
             NiAVObject* actorRoot = loadedActor->Get3D2();

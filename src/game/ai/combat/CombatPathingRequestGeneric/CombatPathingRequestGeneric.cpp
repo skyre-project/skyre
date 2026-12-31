@@ -1,6 +1,9 @@
 // CombatPathingRequestGeneric: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingRequestGeneric.h
 #include "types/CombatNavmeshSearch.h"
+#include "types/CombatPathingGoalPolicySearch.h"
+#include "types/CombatPathingGoalPolicySearchWander.h"
+#include "types/CombatPathingGoalPolicyFlank.h"
 #include "types/NiRefObject.h"
 #include "types/BSTArrayAllocatorFunctor.h"
 #include "types/CombatPathingRequestGeneric.h"
@@ -436,9 +439,6 @@ struct Opaque_140890cb0_block;
 // Opaque_140890cb0_goal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140890cb0_goal;
 
-// Opaque_140895120_handleA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140895120_handleA;
-
 // Opaque_140895120_handleB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140895120_handleB;
 
@@ -454,14 +454,8 @@ struct Opaque_1408c0970_first;
 // Opaque_1408c0970_second: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c0970_second;
 
-// Opaque_1408ccc60_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408ccc60_result;
-
 // Opaque_1408ccc60_result2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408ccc60_result2;
-
-// Opaque_1408cd470_result30: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408cd470_result30;
 
 // Opaque_1408cd470_result38: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408cd470_result38;
@@ -617,7 +611,7 @@ long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindTargetL
 // sub_14085eeb0: calls sub_1408e50d0(this), sub_140854fa0(a2, this->+0x138), then tail-jumps sub_1408e44b0(this+0x148, a2).
 void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindTargetLocation(void* stream /* src: GUESS (medium) */) {
     SKD_FN(14085eeb0);
-    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
+    this->CombatPathingRequest::SaveGame(stream);
     CombatObject_Save(stream, (VObj*)((Struct_14085eeb0_this*)this)->unk138);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_14085eeb0_this*)this)->searchPolicy, (BGSSaveGameBuffer*)stream);
 }
@@ -629,11 +623,11 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindTarge
     this->CombatPathingRequest::LoadGame(stream);
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)*(volatile long**)&((Struct_14085eeb0_this*)this)->unk138;  // src: GUESS (medium)
-    if ((void*)oldObj != (void*)newObj) {
+    if (oldObj != newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)(&newObj->_refCount));  // take a reference on the new object
+            _InterlockedIncrement((&newObj->_refCount));  // take a reference on the new object
         ((Struct_14085eeb0_this*)this)->unk138 = newObj;
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)  // drop the old reference, release on last
+        if (oldObj && _InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)  // drop the old reference, release on last
             oldObj->DeleteThis();
     }
     return CombatPathingSearchPolicyStandard_LoadGame(((Struct_14085eeb0_this*)this)->searchPolicy, stream);
@@ -643,7 +637,7 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindTarge
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFindTargetLocation(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14085ef60);
     NiRefObject* refObj = (NiRefObject*)*(volatile long**)&((Struct_14085ef60_this*)this)->unk138;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
     this->CombatPathingRequest::Destruct();
     if ((freeFlag & 1) != 0)
@@ -776,7 +770,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindAttackLoc
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->refCount);
         *(volatile signed __int32**)&((Struct_140890d50_dst*)dst)->unk118 = &newPtr->unk00;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd(&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
     ((Struct_140890d50_dst*)dst)->unk120 = this->unk120;
@@ -793,7 +787,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindAttackLoc
 // sub_140890e00: serializes this object's fields to the stream via helper calls, then tail-calls sub_1408e44b0.
 long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindAttackLocation(void* stream /* src: GUESS (medium) */) {
     SKD_FN(140890e00);
-    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
+    this->CombatPathingRequest::SaveGame(stream);
     CombatObject_Save(stream, (VObj*)((Struct_140890e00_this*)this)->unk118);
     // write a 12-byte block, then a 4-byte block
     ((Put5)BGSSaveGameBuffer_SaveDataEndian)(stream, &this->unk120, 12, 4, 0);
@@ -816,7 +810,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPat
     try {
         CombatPathingGoalPolicyFindAttackLocation_dtor(((Struct_140890ec0_this*)this)->unk138);  // src: GUESS (low)
         NiRefObject* refcounted = (NiRefObject*)*(volatile long**)&((Struct_140890ec0_this*)this)->unk118;  // src: GUESS (medium) refcounted member at +0x118
-        if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->_refCount, -1) == 1)
+        if (refcounted && _InterlockedExchangeAdd(&refcounted->_refCount, -1) == 1)
             refcounted->DeleteThis();
         this->CombatPathingRequest::Destruct();  // src: GUESS (low)
         if ((flags & 1) != 0)  // bit 0 requests freeing this
@@ -924,7 +918,7 @@ unsigned int CombatPathingRequestGeneric::RegisterSearchPolicies(char* self /* s
     if (gateOk) {
         Struct_14088c5d0_vt* selfVtbl = (Struct_14088c5d0_vt*)*(char**)self;  // src: GUESS (high)
         unsigned int flankIdA = CombatPathingGoalPolicyFlank_GetClassType();  // src: GUESS (low)
-        Opaque_140895120_handleA* handleA = (Opaque_140895120_handleA*)((void* (*)(void*, unsigned int))((const CombatPathingRequestGeneric_vtbl*)selfVtbl)->PrintDebugText)(self, flankIdA);  // src: GUESS (low)
+        CombatPathingGoalPolicyFlank* handleA = (CombatPathingGoalPolicyFlank*)((void* (*)(void*, unsigned int))((const CombatPathingRequestGeneric_vtbl*)selfVtbl)->PrintDebugText)(self, flankIdA);  // src: GUESS (low)
         if (handleA)
             CombatPathingGoalPolicyFlank_assign(handleA, ((Struct_140895120_this*)this)->goalPolicy);
         Struct_14088c5d0_vt* vtblReload = (Struct_14088c5d0_vt*)*(char**)self;  // src: GUESS (medium)
@@ -952,7 +946,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFlank(CombatP
         if (newPtr)
             _InterlockedIncrement(newPtr + 2);
         *(volatile long**)&dst->unk148 = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd(&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
     return CombatPathingSearchPolicyFlank_assign(&dst->searchPolicy, &self->searchPolicy);
@@ -967,12 +961,12 @@ void* CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFlank(BGSLoad
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)*(volatile long**)&((Struct_1408952f0_this*)this)->unk148;  // src: GUESS (medium)
     // Swap in the new refcounted object; take a reference on it before publishing.
-    if ((volatile long*)oldObj != (volatile long*)newObj) {
+    if (oldObj != newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)(&newObj->_refCount));
+            _InterlockedIncrement((&newObj->_refCount));
         ((Struct_1408952f0_this*)this)->unk148 = newObj;
         // release the previous refcounted object
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
     return CombatPathingSearchPolicyFlank_LoadGame(((Struct_1408952f0_this*)this)->searchData, stream);
@@ -984,10 +978,10 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPat
     CombatPathingSearchPolicyFlank_dtor(((Struct_140895380_this*)this)->searchPolicy);
     NiRefObject* refA = (NiRefObject*)*(volatile long**)&((Struct_140895380_this*)this)->policyObject;  // src: GUESS (low)
     // refcount drop; on last release call vtable slot 1 (destroy)
-    if (refA && _InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
+    if (refA && _InterlockedExchangeAdd(&refA->_refCount, -1) == 1)
         refA->DeleteThis();
     NiRefObject* refB = (NiRefObject*)*(volatile long**)&((Struct_140895380_this*)this)->goalObject;  // src: GUESS (low)
-    if (refB && _InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
+    if (refB && _InterlockedExchangeAdd(&refB->_refCount, -1) == 1)
         refB->DeleteThis();
     this->CombatPathingRequest::Destruct();  // base class destructor: CombatPathingRequest::~CombatPathingRequest
     if ((flags & 1) != 0)
@@ -1080,7 +1074,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFin
                 if (newRef)
                     _InterlockedIncrement(newRef + 2);
                 *slot = newRef;
-                if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+                if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
         }
@@ -1121,7 +1115,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindHideCover
 // sub_1408a5260: calls sub_1408e50d0, forwards this->+0x118 via sub_140854fa0, then tail-calls sub_1408e44b0(this+0x120, a2).
 void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindHideCover(void* stream /* src: GUESS (low) */) {
     SKD_FN(1408a5260);
-    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
+    this->CombatPathingRequest::SaveGame(stream);
     // Forward the object stored at this+0x118 to the stream.
     CombatObject_Save(stream, (VObj*)((Struct_1408a5120_this*)this)->unk118);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->unk120, (BGSSaveGameBuffer*)stream);
@@ -1135,12 +1129,12 @@ void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindHideCover(
     this->CombatPathingRequest::LoadGame(stream);
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)*(volatile long**)&((Struct_1408a5120_this*)this)->unk118;  // src: GUESS (medium)
-    if ((volatile long*)oldRef != (volatile long*)newRef) {
+    if (oldRef != newRef) {
         // Take a reference on the new object before dropping the old one.
         if (newRef)
-            _InterlockedIncrement((volatile long*)(&newRef->_refCount));
+            _InterlockedIncrement((&newRef->_refCount));
         ((Struct_1408a5120_this*)this)->unk118 = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
     // Forwards to the sub-object's load (VCombatPathDestination::LoadBase).
@@ -1324,7 +1318,7 @@ struct RefPtr_1408c0b10 {
     NiRefObject* ptr;
     explicit RefPtr_1408c0b10(void* p) : ptr((NiRefObject*)p) {}
     ~RefPtr_1408c0b10() {
-        if (ptr && _InterlockedExchangeAdd((volatile long*)&ptr->_refCount, -1) == 1)
+        if (ptr && _InterlockedExchangeAdd(&ptr->_refCount, -1) == 1)
             ptr->DeleteThis();
     }
 };
@@ -1367,7 +1361,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySea
     if (gateOpen) {
         Struct_14088c5d0_vt* vtbl = (Struct_14088c5d0_vt*)*obj;  // src: GUESS (medium)
         unsigned arg = CombatPathingGoalPolicySearchWander_GetClassType();  // src: GUESS (low)
-        Opaque_1408ccc60_result* result = (Opaque_1408ccc60_result*)(((void* (*)(void*, unsigned int))vtbl->unk30))(obj, arg);  // src: GUESS (low)
+        CombatPathingGoalPolicySearchWander* result = (CombatPathingGoalPolicySearchWander*)(((void* (*)(void*, unsigned int))vtbl->unk30))(obj, arg);  // src: GUESS (low)
         if (result)
             CombatPathingGoalPolicySearchWander_assign(result, ((Struct_14085edb0_this*)this)->goalPolicy);  // 0x118 is past the shared prefix struct; offset kept as-is
         Struct_14088c5d0_vt* vtbl2 = (Struct_14088c5d0_vt*)*obj;  // src: GUESS (medium)
@@ -1427,7 +1421,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicySea
         Struct_14088c5d0_vt* vtbl = (Struct_14088c5d0_vt*)*dispatch;  // src: GUESS (high)
         // sub_1408cfa70 is GetCachedCombatValue
         unsigned slot30Arg = CombatPathingGoalPolicySearch_GetClassType();  // src: GUESS (low)
-        Opaque_1408cd470_result30* result30 = (Opaque_1408cd470_result30*)((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vtbl)->GetGoalPolicy)(dispatch, slot30Arg);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+        CombatPathingGoalPolicySearch* result30 = (CombatPathingGoalPolicySearch*)((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vtbl)->GetGoalPolicy)(dispatch, slot30Arg);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
         if (result30)
             CombatPathingGoalPolicySearch_assign(result30, ((Struct_1408cd470_this*)this)->goalData);  // CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindAttackLocation
         Struct_14088c5d0_vt* vtbl2 = (Struct_14088c5d0_vt*)*dispatch;  // src: GUESS (high)
@@ -1497,10 +1491,10 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFin
             NiRefObject* newPtr = (NiRefObject*)((Struct_1408d5b90_this*)this)->goalPolicy;  // src: GUESS (medium) (refcounted pointer from self+0x118)
             if (oldPtr != newPtr) {
                 if (newPtr)
-                    _InterlockedIncrement((volatile long*)&newPtr->_refCount);
+                    _InterlockedIncrement(&newPtr->_refCount);
                 slot->unk00 = newPtr;
                 // release the old reference; free it when this was the last one
-                if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
+                if (oldPtr && _InterlockedExchangeAdd(&oldPtr->_refCount, -1) == 1)
                     oldPtr->DeleteThis();
             }
         }
@@ -1538,7 +1532,7 @@ long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindCover(c
 // sub_1408d5cd0: forwards to sub_1408e50d0, calls sub_140854fa0 on a1->0x118, tail-jumps sub_1408e44b0(a1+0x120, a2).
 long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFindCover(void* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d5cd0);
-    this->CombatPathingRequest::SaveGame((BGSSaveGameBuffer*)stream);
+    this->CombatPathingRequest::SaveGame(stream);
     CombatObject_Save(stream, (VObj*)((Struct_1408a5120_this*)this)->unk118);
     return ((long long (*)(void* a, void* b))CombatPathingSearchPolicyStandard_SaveGame)(&this->unk120, stream);
 }
@@ -1551,13 +1545,13 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindCover
     this->CombatPathingRequest::LoadGame(stream);
     CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldPtr = (NiRefObject*)*(volatile long**)&((Struct_1408a5120_this*)this)->unk118;  // src: GUESS (medium)
-    if ((volatile long*)oldPtr != (volatile long*)newPtr) {
+    if (oldPtr != newPtr) {
         // Take a reference on the new object before publishing it.
         if (newPtr)
-            _InterlockedIncrement((volatile long*)(&newPtr->_refCount));
+            _InterlockedIncrement((&newPtr->_refCount));
         ((Struct_1408a5120_this*)this)->unk118 = newPtr;
         // Drop the old reference; destroy it if this was the last one.
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd(&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
     // Tail-call the nested sub-object (+0x120) read.

@@ -26,7 +26,7 @@
 #include "types/Struct_1402c31f0.h"
 #include "types/TESWorldSpace.h"
 #include <windows.h>
-#include "types/Struct_1404dcf90.h"
+#include "types/BSNavmeshInfo.h"
 #include <string.h>
 #include "types/MemoryManager.h"
 #include "field_vcall_dyn_cast.h"
@@ -408,7 +408,7 @@ unsigned BSPathing::FindClosestEdges(Struct_141207fd0* self /* src: GUESS (mediu
         BSScrapArrayAllocator_Deallocate(scrap);
     }
     ((Struct_1411b94c0_scrap*)scrap)->count = 0;
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&((Struct_1411b94c0_scrap*)scrap)->count);
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&((Struct_1411b94c0_scrap*)scrap)->count);
     return result;
 }
 
@@ -439,7 +439,7 @@ bool BSPathing::GetNavMeshZForLocation(float* position /* src: GUESS (medium) */
             ok = !(fabsf(*outHeight - posCopy[2]) >= 180.0f);
         BSNavmesh* navObj = (BSNavmesh*)navHandle[0];  // src: GUESS (medium)
         // release the reference taken by GetNavMeshAndTriangle
-        if (navObj && _InterlockedExchangeAdd((volatile long*)&navObj->_refCount, -1) == 1)
+        if (navObj && _InterlockedExchangeAdd(&navObj->_refCount, -1) == 1)
             ((PolymorphicObject*)navObj)->DeletingDtor(1);
     }
     if (!ok)
@@ -674,7 +674,7 @@ unsigned int BSPathing::UpdateSolution(void* aspRequest /* name src: FO4_PDB */,
     *tagWord = 0x4E;
     unsigned int result;  // src: GUESS (medium) return value of guarded op
     {
-        Obj guard(aspRequest, (void*)aspSolution);  // src: GUESS (medium) RAII guard around the call
+        Obj guard(aspRequest, aspSolution);  // src: GUESS (medium) RAII guard around the call
         result = BSPathBuilder_UpdatePathStartingAtVirtualNode(&guard, aiCurrentVirtualNodeIndex, aCurrentActorLocation);
     }
     *tagWord = saved.v;

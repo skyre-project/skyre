@@ -2,6 +2,7 @@
 // Layout: types/TESTopicInfo.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESTopicInfo.cpp.
 #include "types/Struct_1403f4700.h"
+#include "types/TESResponse.h"
 #include "types/Struct_1403f3300.h"
 #include "types/TopicInfoListNode.h"
 #include "types/TopicResponseListNode.h"
@@ -15,16 +16,6 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1403f3300_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f3300_curNode {
-    unsigned char _pad_0[0x30];
-    char* idleResult;                        // 30  src: GUESS (low)
-    char* otherIdle;                        // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f3300_curNode) == 0x40, "Struct_1403f3300_curNode layout");
-}
 
 namespace {
 struct Struct_1403f3300_newNode;
@@ -204,14 +195,14 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
         TESFile* respFile = file->GetThreadSafeFile(0x4000u);  // src: GUESS (medium) response file
         if (respFile->Seek(rootInfo->fileOffset)) {
             if ((unsigned char)respFile->GetTESForm() == 0x4C) {
-                Struct_1403f3300_curNode* curNode = nullptr;  // src: GUESS (medium) current response node
+                TESResponse* curNode = nullptr;  // src: GUESS (medium) current response node
                 unsigned subType = respFile->GetCurrentSubRecordType();  // src: GUESS (medium) subrecord type
                 if (subType) {
                     do {
                         switch (subType) {
                         case 0x54445254: {
                             TagScope scope(0x5A);
-                            curNode = (Struct_1403f3300_curNode*)(new ResponseNodeOutline());
+                            curNode = (TESResponse*)(new ResponseNodeOutline());
                             TESResponse_Load((char*)curNode, respFile);
                             TESResponse_InitItem((int*)curNode, (long long)rootInfo);
                             if (apList) {
@@ -243,7 +234,7 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
                                 TESForm* idleForm = TESForm_GetFormByNumericID(idleFormId);  // src: GUESS (medium)
                                 if (idleForm && idleForm->formType == FormType::kIdle)
                                     idleResult = (char*)idleForm;
-                                curNode->idleResult = idleResult;
+                                curNode->speakerIdle = (int64_t)idleResult;
                             }
                             break;
                         case 0x4D414E4C:
@@ -257,7 +248,7 @@ char** TESTopicInfo::GetResponseList(char** apList /* name src: FO4_PDB */) {
                                 TESForm* idleForm2 = TESForm_GetFormByNumericID(idleFormId2);  // src: GUESS (medium)
                                 if (idleForm2 && idleForm2->formType == FormType::kIdle)
                                     idleResult2 = (char*)idleForm2;
-                                curNode->otherIdle = idleResult2;
+                                curNode->listenerIdle = (int64_t)idleResult2;
                             }
                             break;
                         default:

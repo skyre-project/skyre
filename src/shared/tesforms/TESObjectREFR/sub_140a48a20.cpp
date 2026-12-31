@@ -1,13 +1,11 @@
 // name: Papyrus_ObjectReference_SetActorCause  // src: EXE (Papyrus native registration "ObjectReference"."SetActorCause")
 // sub_140a48a20: once-guarded 0x18 alloc + sub_140441cb0 on a4, then tail-dispatch vfunc +0x280 of a3
 #include "types/MemoryManager.h"
+#include "types/ActorCause.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include "types/Actor.h"
-
-// Opaque_140a48a20_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a48a20_alloc;
 
 struct Ctx;
 
@@ -22,7 +20,7 @@ extern "C" long long sub_140a48a20(BSScript__Internal__VirtualMachine* self /* s
         Ctx* wrapper;  // src: GUESS (medium) (result of the ref wrapper build, or null)
         if (ref) {
             // one-time init guard for the allocator before first use
-            Opaque_140a48a20_alloc* alloc /* src: GUESS (medium) */ = (Opaque_140a48a20_alloc*)MemoryManager::Instance().Allocate(0x18, 0, false);
+            ActorCause* alloc /* src: GUESS (medium) */ = (ActorCause*)MemoryManager::Instance().Allocate(0x18, 0, false);
             if (alloc)
                 wrapper = (Ctx*)ActorCause_ctor(alloc, ref);
             else

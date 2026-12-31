@@ -1,6 +1,7 @@
 // TESObjectDOOR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectDOOR.h
 #include "module_tls.h"
+#include "types/DoorTeleportData.h"
 #include "ref_handle.h"
 #include "types/AIProcess.h"
 #include "types/ActorValueOwner.h"
@@ -524,8 +525,6 @@ static_assert(sizeof(Struct_1402846b0_payload) == 0x18, "Struct_1402846b0_payloa
 }
 struct ControlMap;
 struct PlayerControls;
-// Opaque_1402846b0_biped: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402846b0_biped;
 // Opaque_1402846b0_listA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402846b0_listA;
 typedef char* P;
@@ -757,7 +756,7 @@ bool TESObjectDOOR::Load(TESFile* mod) {
                 }
                 case 0x44545344:  // DSTD
                 case 0x54534544:  // DEST
-                    BGSDestructibleObjectForm_LoadChunk(this ? (char*)&(*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) : 0, mod);
+                    BGSDestructibleObjectForm_LoadChunk(this ? &(*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) : 0, mod);
                     break;
                 case 0x4d414e41: {  // ANAM
                     unsigned v = 0;  // src: GUESS (medium) 4-byte field read from the subrecord
@@ -813,7 +812,7 @@ bool TESObjectDOOR::Load(TESFile* mod) {
 long long TESObjectDOOR::InitItemImpl_140282ea0() {
     SKD_FN(140282ea0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->memContext, 0x65);  // TLS tag held for the whole teardown; src: GUESS (medium)
+    TagScope tag(&tls->memContext, 0x65);  // TLS tag held for the whole teardown; src: GUESS (medium)
     long long result = this->formFlags >> 3;  // src: GUESS (medium)
     if (!((unsigned char)(this->formFlags >> 3) & 1)) {
         BGSDestructibleObjectForm_ResolveDestructionStages((char*)&(*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)), (char*)this);
@@ -933,7 +932,7 @@ __forceinline LockResult TryLock(TESObjectREFR* door, Actor* actor, const REFR_L
 
 __forceinline void PlayOpenSound(TESObjectDOOR* base, TESObjectREFR* door, Actor* actor) {
     if (!base->openSound) return;
-    if ((char*)actor == (char*)g_pPlayer) return UIUtils_PlayMenuSound_92170(base->openSound);
+    if (actor == g_pPlayer) return UIUtils_PlayMenuSound_92170(base->openSound);
     if (!door->Get3D2()) return;
     SoundHandle sound = {-1, 0, 0};
     ExtraDataList_GetActivateLoopSound((long long)&door->extraList, (char*)&sound);  // the one that plays already, if any
@@ -1002,7 +1001,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* door /* src: GUESS (high) */, TESObj
     BGSOpenCloseForm_HandleActivate(door, who);  // the animation
 
     if (!teleport || !actor) {
-        if ((char*)actor == (char*)g_pPlayer) {
+        if (actor == g_pPlayer) {
             const unsigned char kUnk1 = 1 << 1;
             *(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued |= kUnk1;
             if (g_pPlayer->jailSentence != 0) g_pPlayer->SetEscaping(1, 0);
@@ -1022,7 +1021,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* door /* src: GUESS (high) */, TESObj
     }
     PlayOpenSound(this, door, actor);
     if (isNear() && process->GetFadeState() == kNoFade) AIProcess_FadeOut((char*)process, actor, door, true);
-    if ((char*)actor != (char*)g_pPlayer) return false;
+    if (actor != g_pPlayer) return false;
     if (!(this->flags & kAutomatic) && !BGSOpenCloseForm_GetOpenState(door)) MistMenu_Show(0);
     if (g_pPlayer->jailSentence != 0) g_pPlayer->SetEscaping(0, 1);
     return true;
@@ -1100,7 +1099,7 @@ void* TESObjectDOOR::Clone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     // TLS tag 0x67 is held for the duration of this call and restored on exit
-    TagScope ts((unsigned*)&tlsBlock->memContext, 0x67);
+    TagScope ts(&tlsBlock->memContext, 0x67);
 
     BSFadeNode* entry = (BSFadeNode*)TESBoundObject_Clone3D_77e00((char*)this, (char*)ref);  // src: GUESS (medium)
     if (entry) {
@@ -1112,7 +1111,7 @@ void* TESObjectDOOR::Clone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
         } else {
             if (!ctlr) {
                 BSPlayerDistanceCheckController* allocBlock = (BSPlayerDistanceCheckController*)MemoryManager_Allocate_0b9f0(0x60);  // src: GUESS (medium)
-                BSPlayerDistanceCheckController* ctlrObj = (BSPlayerDistanceCheckController*)(allocBlock ? (char*)allocBlock->Construct() : 0);  // src: GUESS (medium)
+                BSPlayerDistanceCheckController* ctlrObj = (allocBlock ? allocBlock->Construct() : 0);  // src: GUESS (medium)
                 sub_1407380e0((char*)ctlrObj, fAutoDoorDisplayDistance, 0);
                 sub_1407380e0((char*)ctlrObj, fAutoDoorActivateDistance, (char*)1);
                 BSPlayerDistanceCheckController_SetCallback((char*)ctlrObj, (unsigned long long)(void*)TESObjectDOOR_AutoDoorCallback);
@@ -1135,7 +1134,7 @@ void* TESObjectDOOR::Clone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
 void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR* otherRef /* src: GUESS (medium) */) {
     SKD_FN(140285080);
     TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
-    if (!self || !otherRef || ((char*)self) == (char*)otherRef)
+    if (!self || !otherRef || (self) == otherRef)
         return;
 
     Struct_140285080_otherObjRef* selfObjRef = (Struct_140285080_otherObjRef*)self->data.objectReference;  // src: GUESS (medium)
@@ -1330,7 +1329,7 @@ unsigned int TESObjectDOOR::HandlePlayerTeleport(unsigned* ahActivatedDoor /* na
             ev.b1 = ids[1];
             ev.b2 = ids[2];
             ev.f0 = 0;
-            ev.fn = (void*)&TESObjectDOOR_DoorTeleportPlayerArrivalCallback;
+            ev.fn = &TESObjectDOOR_DoorTeleportPlayerArrivalCallback;
             ev.ctx = (char*)entry;
             if (form && (*(unsigned char*)&form->cellFlags & 1)) {
                 ev.hi = (unsigned long long)form;
@@ -1566,7 +1565,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
     dispatchSlots[2] = (char*)node;
     if (node) {
         // take a reference on the node for the duration of the call
-        _InterlockedIncrement((volatile long*)&node->_refCount);
+        _InterlockedIncrement(&node->_refCount);
         if (((TESBoundObject*)node->data.objectReference)->formType == 0x1d) {
             if (((node->formFlags) >> 0x17 & 1) == 0) {
                 if (!(char)node->TESObjectREFR::GetInaccessible()) {
@@ -1601,7 +1600,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                                         } else {
                                             useDefault = forceFlag;
                                         }
-                                        Opaque_1402846b0_biped* biped = (Opaque_1402846b0_biped*)TESObjectREFR_GetTeleport((char*)node);  // src: GUESS (medium)
+                                        DoorTeleportData* biped = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)node);  // src: GUESS (medium)
                                         BGSLocalizedString_ctor(dispatchSlots);
                                         if (useDefault) {
                                             if (biped) {
@@ -1627,7 +1626,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
     }
     if (refBase) {
         // drop the reference taken above; free the object when the count hits a multiple of 0x400
-        retVal = (unsigned)(_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) - 1);
+        retVal = (unsigned)(_InterlockedExchangeAdd(&refBase->_refCount, -1) - 1);
         if (((unsigned)retVal & 0x3FF) == 0)
             return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refBase))->DeleteThis)(&static_cast<BSHandleRefObject&>(*refBase));
     }
@@ -1732,7 +1731,7 @@ bool TESObjectDOOR::TestFlagsBit4() {
 // sub_140283190: sets or clears bit 3 (0x08) at +0xB0
 void TESObjectDOOR::fk03_SetFlag0x08(bool enable) {
     SKD_FN(140283190);
-    TESBoundObject* obj = (TESBoundObject*)this;
+    TESBoundObject* obj = this;
     uint8_t* flags = (uint8_t*)obj + 0xB0;
     if (enable)
         *flags |= 0x08;

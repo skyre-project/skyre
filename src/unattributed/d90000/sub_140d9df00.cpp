@@ -1,5 +1,5 @@
 // name: GFxEditTextCharacter::SetWideCursor  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.977, 1 matched callees agree; declared void GFxEditTextCharacter::SetWideCursor(bool))
-#include "types/Struct_140d9df00.h"
+#include "types/GFxTextEditorKit.h"
 
 namespace {
 // Struct_140d9df00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -35,10 +35,10 @@ extern "C" void GFxTextEditorKit_ClearWideCursor(char* obj);  // 140e513a0
 
 extern "C" long long sub_140d9df00(Struct_140d9df00_self* self, bool flag /* src: GUESS (medium) */) {
     Struct_140d9df00_subobj* subobj = self->docView;  // src: GUESS (low)
-    Struct_140d9df00* inner = (Struct_140d9df00*)subobj->editorKit;  // src: GUESS (low)
+    GFxTextEditorKit* inner = (GFxTextEditorKit*)subobj->editorKit;  // src: GUESS (low)
     if (inner) {
         if (flag)
-            inner->unk88 |= 0x100;
+            inner->Flags |= 0x100;
         else
             GFxTextEditorKit_ClearWideCursor((char*)inner);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
         subobj = (Struct_140d9df00_subobj*)(*(char* (**)(void*))(self->vtbl)->unkA8)(self);  // reused: virtual call result

@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureUseWeapon.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseWeapon.cpp.
 #include "types/BGSLoadedReferenceCollection.h"
+#include "types/PackageTarget.h"
 #include "types/TESActorBase.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
@@ -24,7 +25,7 @@
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/Struct_1404740b0.h"
-#include "types/Struct_140469c20.h"
+#include "types/BGSProcedureFleeExecState.h"
 #include "types/Struct_1404696e0.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/BGSActionData.h"
@@ -179,9 +180,6 @@ struct Struct_140491990_item {
 };
 static_assert(sizeof(Struct_140491990_item) == 0x2C, "Struct_140491990_item layout");
 }
-
-// Opaque_140491990_pk: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140491990_pk;
 
 // Opaque_140491990_q14: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140491990_q14;
@@ -384,8 +382,8 @@ inline void actionInit(ActionData* ad, char* actor, void* action, char* target) 
 inline void actionDestroy(ActionData* ad) {
     char* a = (char*)ad;
     ad->vt = vtbl_1418058c0;
-    BSFixedString_Release((char**)&((BGSActionData*)a)->targetAnimEvent.data);
-    BSFixedString_Release((char**)&((BGSActionData*)a)->animEvent.data);
+    BSFixedString_Release(&((BGSActionData*)a)->targetAnimEvent.data);
+    BSFixedString_Release(&((BGSActionData*)a)->animEvent.data);
     ActionInput_dtor_f3900(ad);
 }
 
@@ -501,7 +499,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
 
     // ---- resolve the weapon (0x1a6)
     if (data->wantedObject == nullptr && data->wantedObjectType == 0) {
-        Opaque_140491990_pk* pk = (Opaque_140491990_pk*)((Struct_140477f30_unk08*)(BGSProcedureBase_ParameterArray_GetParam((char*)&self->parameters, 1, pkgData)))->unk10;
+        PackageTarget* pk = (PackageTarget*)((Struct_140477f30_unk08*)(BGSProcedureBase_ParameterArray_GetParam((char*)&self->parameters, 1, pkgData)))->unk10;
         TESBoundObject* found = 0;
         bool haveKind = false;
         unsigned kind = 0;
@@ -625,7 +623,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     }
     {
         char* c = (char*)data->location;
-        if (!((IAIWorldLocation*)c)->IsRefAt((void*)actor)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        if (!((IAIWorldLocation*)c)->IsRefAt(actor)) {  // class: GUESS (confidence: medium) (read, not recorded)
             BGSProcedureTravelExecState* sp = (BGSProcedureTravelExecState*)data->travelState;
             if (!sp) {
                 BGSProcedureTreeExecStateFactory_DestroySafe(0);
@@ -723,7 +721,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             actor->GetCurrentAmmo() == nullptr) {
             InventoryEntryData* ammo = (InventoryEntryData*)actor->GetBestUsableAmmo(weap);
             if (ammo) {
-                TESBoundObject* form = (TESBoundObject*)(ammo->object);
+                TESBoundObject* form = (ammo->object);
                 Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;
                 int count = PlayerCharacter_GetItemCount(actor, form);
                 ActorEquipManager_EquipObject_dc310(mgr, actor, (long long)form, 0, count, 0, 1, 0, 1, 0);
@@ -897,7 +895,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         {
             char* fc = (char*)data->unk10;
             if (fc && target) {
-                flag340 = ((IAIWorldLocation*)fc)->IsRefAt((void*)target);  // class: GUESS (confidence: medium) (read, not recorded)
+                flag340 = ((IAIWorldLocation*)fc)->IsRefAt(target);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (!flag340) {
                     data->state = 6;
                     hit = 0;
@@ -936,7 +934,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                     if (ref->formType == 0x3e)  // retail: no null check
                         cand = ref;
                     bool blocked = false;
-                    if (cand && (char*)cand != ((char*)actor) && (char*)cand != (char*)target && ((cand->formFlags >> 11) & 1) == 0 &&
+                    if (cand && cand != actor && cand != target && ((cand->formFlags >> 11) & 1) == 0 &&
                         !cand->IsDead(0)) {
                         float d[3];
                         d[0] = cand->data.location.x - actor->data.location.x;
@@ -1319,7 +1317,7 @@ void* BGSProcedureUseWeapon::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low
     uint64_t result = (uint64_t)ctx->params;
     Struct_1404740b0* form = (Struct_1404740b0*)*(char**)ctx->params;  // src: GUESS (medium) object pointed to by *ctx
     if (form->unkF8) {
-        Struct_140469c20* state = ctx->execState;  // src: GUESS (medium) second slot of ctx
+        BGSProcedureFleeExecState* state = ctx->execState;  // src: GUESS (medium) second slot of ctx
         char* childA = (char*)state->location;  // src: GUESS (medium)
         // Child not ready: let the owner (vtbl+0x48) handle this context first.
         if (!childA || !(*(unsigned char (**)(void*))(*(char**)childA + 0x90))(childA))

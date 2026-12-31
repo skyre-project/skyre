@@ -2,8 +2,7 @@
 // Guarded RefreshEnchantedWeaponsVisitor build + dispatch to sub_140237300.
 #include <windows.h>
 #include "global_names.h"
-// Opaque_140941130_a2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140941130_a2;
+#include "types/InventoryChanges.h"
 // Opaque_140941130_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140941130_a1;
 extern "C" void InventoryChanges_VisitWornItems(char** self, void* visitor);  // 140237300
@@ -14,7 +13,7 @@ struct RefreshVisitor {
     void* a1;
 };
 }
-extern "C" void sub_140941130(Opaque_140941130_a1* actor /* src: GUESS (low) */, Opaque_140941130_a2** object /* src: GUESS (low) */) {
+extern "C" void sub_140941130(Opaque_140941130_a1* actor /* src: GUESS (low) */, InventoryChanges** object /* src: GUESS (low) */) {
     if (object) {
         RefreshVisitor v;
         v.vt = RefreshEnchantedWeaponsVisitor_vftable;

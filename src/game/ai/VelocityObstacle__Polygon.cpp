@@ -67,8 +67,6 @@ struct PolylineObj {
 static_assert(offsetof(PolylineObj, count) == 0x98, "PolylineObj layout");
 }
 // sub_1412472e0: forwards (a1,a2,a3) to sub_141247310 with flag=1 and a 40-byte scratch buffer.
-// Opaque_1412472e0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412472e0_target;
 extern "C" long long VelocityObstacle_Polygon_CheckRay_47310(void*, const float*, const float*, bool, void*);  // 141247310
 struct Vtx {
     float x, y, z;
@@ -97,8 +95,6 @@ static inline const Vtx* verts(const Poly* p /* src: GUESS (high) */) {
 // Opaque_1412476d0_sink: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412476d0_sink;
 namespace {
-}
-namespace {
 typedef long long (*VF8)(void*, float);
 typedef long long (*VF20)(void*, unsigned int);
 __forceinline long long vf8(void* o, float x) { return ((VF8)(*(const ObstacleShape_vtbl**)o)->Slot_01)(o, x); }  // class: GUESS (confidence: low) (placeholder: class not known)
@@ -113,8 +109,6 @@ struct Struct_1412477d0_elem {
     unsigned char z[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412477d0_elem) == 0x10, "Struct_1412477d0_elem layout");
-}
-namespace {
 }
 extern "C" long long BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize(void* a, unsigned int n);  // 14124ada0
 
@@ -180,7 +174,7 @@ bool VelocityObstacle__Polygon::GetSide(float* point /* src: GUESS (high) */) {
 // sub_1412472e0: forwards (a1,a2,a3) to sub_141247310 with flag=1 and a 40-byte scratch buffer.
 long long VelocityObstacle__Polygon::CheckRay(const float* src /* src: GUESS (low) */, const float* dst /* src: GUESS (low) */) {
     SKD_FN(1412472e0);
-    Opaque_1412472e0_target* target /* src: GUESS (low) */ = (Opaque_1412472e0_target*)this;  // forwarded untouched; the third arg is passed as a float pointer
+    VelocityObstacle__Polygon* target /* src: GUESS (low) */ = this;  // forwarded untouched; the third arg is passed as a float pointer
     char scratch[40];  // scratch buffer for the callee (src: GUESS (low))
     return VelocityObstacle_Polygon_CheckRay_47310(target, src, dst, true, scratch);  // src: GUESS (low)
 }

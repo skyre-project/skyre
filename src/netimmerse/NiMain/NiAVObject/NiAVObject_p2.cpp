@@ -2,6 +2,7 @@
 // Layout: types/NiAVObject.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiAVObject.cpp.
 #include "types/NiObject.h"
+#include "types/BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection.h"
 #include "types/hkpWorldObject.h"
 #include "types/HavokCollidableRecord.h"
 #include "types/BSShaderProperty.h"
@@ -35,9 +36,6 @@ namespace {
 struct Struct_140405d70_entry;
 struct Struct_1410547e0_entry;
 }
-
-// Opaque_14150f0c0_selectedChild: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14150f0c0_selectedChild;
 
 namespace {
 // Struct_140405d70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -144,7 +142,6 @@ struct FilterParams {
 }
 extern "C" uint32_t NiAVObject_UpdateGeometryCulling(NiObject* obj, const FilterParams* params);  // 141517730
 struct BSMultiIndexTriShape;
-struct Opaque_141534830_a2;
 extern "C" long long BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call(void* self, BSMultiIndexTriShape* triShape);  // 141534b80
 // 141534b80
 namespace {
@@ -158,7 +155,7 @@ struct NiNodeChildren {
 };
 static_assert(__builtin_offsetof(NiNodeChildren, freeIdx) == 0x122, "NiNodeChildren layout");
 }
-extern "C" int NiAVObject_TraverseGeometry(BSFadeNode* self, Opaque_141534830_a2* a2);
+extern "C" int NiAVObject_TraverseGeometry(BSFadeNode* self, BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection* a2);
 namespace {
 // Struct_1404058f0_rigidBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404058f0_rigidBody {
@@ -397,7 +394,7 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
     SKD_FN(14150f0c0);
     if (this == nullptr) return 1;
     Struct_14150f0c0_root* root = (Struct_14150f0c0_root*)this->AsNode();  // src: GUESS (medium) (vslot 3 result)
-    if (root != 0 && ((Struct_14150f0c0_this*)((long long*)this))->unkF0 != 0 && (*(unsigned char*)&this->flags & 1) == 0) {
+    if (root != 0 && ((Struct_14150f0c0_this*)(this))->unkF0 != 0 && (*(unsigned char*)&this->flags & 1) == 0) {
         unsigned long long childIdx = 0;  // src: GUESS (medium)
         unsigned char ok = 1;  // src: GUESS (medium)
         Struct_14150ed00_altTree* selected = (Struct_14150ed00_altTree*)((NiObject*)root)->AsSwitchNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
@@ -430,7 +427,7 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
         } else {
             unsigned selIdx = selected->index;  // src: GUESS (medium) (selected child index)
             if (-1 < (int)selIdx && (int)selIdx < (int)(unsigned)selected->childCount) {
-                Opaque_14150f0c0_selectedChild* selectedChild = (Opaque_14150f0c0_selectedChild*)((long long**)selected->children)[(unsigned long long)selIdx];  // src: GUESS (medium)
+                NiAVObject* selectedChild = (NiAVObject*)((long long**)selected->children)[(unsigned long long)selIdx];  // src: GUESS (medium)
                 if (selectedChild != 0) {
                     unsigned char childResult = ShadowSceneNode_UpdateQueuedObjectLightingList((long long*)selectedChild, data, handlers, flag);  // src: GUESS (low)
                     return childResult & 1;
@@ -447,7 +444,7 @@ unsigned char NiAVObject::DispatchHandlersToChildren(void* data /* src: GUESS (l
 // sub_1407e08a0: recursive NiAVObject traversal calling sub_1407e0c90 on geometry or recursing over NiNode children
 int NiAVObject::VisitGeometry(void* arg2__p) {
     SKD_FN(1407e08a0);
-    NiObject* self = (NiObject*)this;
+    NiObject* self = this;
     Opaque_1407e08a0_arg2* visitContext = (Opaque_1407e08a0_arg2*)arg2__p;
     int res = 0;
     if (self) {
@@ -474,7 +471,7 @@ int NiAVObject::VisitGeometry(void* arg2__p) {
 // sub_141517730: recursively update geometry culled/shader flags across a NiAVObject tree
 uint32_t NiAVObject::UpdateGeometryCulling(void* params__p) {
     SKD_FN(141517730);
-    NiObject* obj = (NiObject*)this;
+    NiObject* obj = this;
     const FilterParams* params = (const FilterParams*)params__p;
     uint32_t res = 0;
     if (!obj)
@@ -527,7 +524,7 @@ uint32_t NiAVObject::UpdateGeometryCulling(void* params__p) {
 int NiAVObject::TraverseGeometry(void* a2__p) {
     SKD_FN(141534830);
     BSFadeNode* self = (BSFadeNode*)this;
-    Opaque_141534830_a2* traverseContext = (Opaque_141534830_a2*)a2__p;
+    BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection* traverseContext = (BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection*)a2__p;
     int res = 0;
     if (!self)
         return 0;

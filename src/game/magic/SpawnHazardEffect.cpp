@@ -42,8 +42,6 @@ struct Struct_140666d30_cause {
 };
 static_assert(sizeof(Struct_140666d30_cause) == 0x18, "Struct_140666d30_cause layout");
 }
-// Opaque_140666d30_newCtx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140666d30_newCtx;
 struct Ctx;
 extern "C" void* ActorCause_ctor(void* self, TESObjectREFR* ref);  // 140441cb0
 struct MemoryManager;
@@ -81,12 +79,12 @@ long long SpawnHazardEffect::Finish_140666c00() {
     if (this->elapsedSeconds < this->duration) {
         Hazard* lookup = 0;  // src: GUESS (medium) (out-param of sub_1405c8c10)
         ret = BSPointerHandleManagerInterface_GetSmartPointer_c8c10(&this->hazard, &lookup);  // src: GUESS (low) (hazard handle is the lookup key)
-        TESObjectREFR* lookupRef = (TESObjectREFR*)lookup;  // src: GUESS (medium) (same value as lookup, kept as byte pointer)
+        TESObjectREFR* lookupRef = lookup;  // src: GUESS (medium) (same value as lookup, kept as byte pointer)
         if (lookup) {
             unsigned lookupFlags = lookup->formFlags;  // src: GUESS (medium) (flags word at +0x10)
             ret = lookupFlags >> 5;
             if ((lookupFlags & 0x20) == 0)
-                Hazard_Kill((TESObjectREFR*)lookup);
+                Hazard_Kill(lookup);
         }
         if (lookupRef) {
             BSHandleRefObject* refBlk = &static_cast<BSHandleRefObject&>(*lookupRef);  // src: GUESS (medium) (refcount block at +0x20)
@@ -139,7 +137,7 @@ SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* spell /* sr
         if (ref) {
             Struct_140666d30_cause* cause = (Struct_140666d30_cause*)ref->GetActorCause();  // src: GUESS (medium)
             if (!cause) {
-                Opaque_140666d30_newCtx* newCtx = (Opaque_140666d30_newCtx*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+                ActorCause* newCtx = (ActorCause*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                 if (newCtx)
                     cause = (Struct_140666d30_cause*)ActorCause_ctor(newCtx, ref);
                 else

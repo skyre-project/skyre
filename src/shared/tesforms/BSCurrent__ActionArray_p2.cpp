@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include "task_msg_handle_lock_ref_helpers.h"
 #include "skd_ints.h"
-#include "types/Struct_1402edbb0.h"
+#include "types/BSCurrent__ActionArray.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -158,25 +158,25 @@ unsigned long long* BSCurrent__ActionArray::ActionArray_140fcc2f0(void* src__p, 
 // array header: +0 data, +8 capacity (units), +0xc used (units), +0x10 version
 char* BSCurrent__ActionArray::Add(void* vecA__p, void* vecB__p) {
     SKD_FN(140fcc5a0);
-    Struct_1402edbb0* self /* src: GUESS (medium) */ = (Struct_1402edbb0*)this;
+    BSCurrent__ActionArray* self /* src: GUESS (medium) */ = this;
     Opaque_140fcc5a0_vecA* vecA /* src: GUESS (medium) */ = (Opaque_140fcc5a0_vecA*)vecA__p;
     Opaque_140fcc5a0_vecB* vecB /* src: GUESS (medium) */ = (Opaque_140fcc5a0_vecB*)vecB__p;
     unsigned base = BSCurrent_Action_Size[0];  // src: GUESS (low)
-    unsigned usedUnits = self->usedSize;  // src: GUESS (medium)
+    unsigned usedUnits = self->effectiveSize;  // src: GUESS (medium)
     unsigned newUsed = base + usedUnits;  // src: GUESS (medium)
-    if (newUsed > base + self->unk08)  // capacity check
+    if (newUsed > base + self->bufferSize)  // capacity check
         return 0;
     ++self->actionCount;  // bump version on successful append
-    char* rec = (char*)&((Struct_140fcc5a0_unk00_el*)self->unk00)[(unsigned long long)usedUnits];  // src: GUESS (medium)
-    self->usedSize = newUsed;
+    char* rec = (char*)&((Struct_140fcc5a0_unk00_el*)self->buffer)[(unsigned long long)usedUnits];  // src: GUESS (medium)
+    self->effectiveSize = newUsed;
     if (!rec)
         return 0;
     memcpy(rec, vecA, 16);
-    memcpy((char*)&((Struct_140fcc5a0_a0_el*)rec)->endPoint[0], vecB, 16);
+    memcpy(&((Struct_140fcc5a0_a0_el*)rec)->endPoint[0], vecB, 16);
     float tailVec[4];  // src: GUESS (medium)
     memcpy(tailVec, kVec4_Zero_copy3, 16);
     tailVec[3] = 0.0f;  // w component forced to zero
-    memcpy((char*)&((Struct_140fcc5a0_a0_el*)rec)->velocity[0], tailVec, 16);
+    memcpy(&((Struct_140fcc5a0_a0_el*)rec)->velocity[0], tailVec, 16);
     return rec;  // src: GUESS (low)
 }
 
@@ -185,16 +185,16 @@ char* BSCurrent__ActionArray::Add(void* vecA__p, void* vecB__p) {
 // array header: +0 data, +8 capacity (units), +0xc used (units), +0x10 version
 char* BSCurrent__ActionArray::Add_140fcc700(void* head__p, void* tail__p, char* extra0 /* src: GUESS (low) */, char* extra1 /* src: GUESS (low) */, int type /* src: GUESS (medium) */) {
     SKD_FN(140fcc700);
-    Struct_1402edbb0* self = (Struct_1402edbb0*)this;
+    BSCurrent__ActionArray* self = this;
     Opaque_140fcc700_head* head /* src: GUESS (medium) */ = (Opaque_140fcc700_head*)head__p;
     Opaque_140fcc700_tail* tail /* src: GUESS (medium) */ = (Opaque_140fcc700_tail*)tail__p;
-    unsigned cur = self->usedSize;  // src: GUESS (medium) used units before this append
+    unsigned cur = self->effectiveSize;  // src: GUESS (medium) used units before this append
     unsigned nw = BSCurrent_Action_Size[(long long)type] + cur;  // src: GUESS (medium) new used count
-    if (nw > BSCurrent_Action_Size[0] + self->unk08)  // would exceed capacity
+    if (nw > BSCurrent_Action_Size[0] + self->bufferSize)  // would exceed capacity
         return 0;
     ++self->actionCount;
-    Struct_140fcc700_v* v = (Struct_140fcc700_v*)&((Struct_140fcc700_unk00_el*)self->unk00)[(unsigned long long)cur];  // src: GUESS (medium) 16-byte units
-    self->usedSize = nw;
+    Struct_140fcc700_v* v = (Struct_140fcc700_v*)&((Struct_140fcc700_unk00_el*)self->buffer)[(unsigned long long)cur];  // src: GUESS (medium) 16-byte units
+    self->effectiveSize = nw;
     if (!v)
         return 0;
     memcpy(v, head, 16);
