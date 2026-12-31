@@ -1,8 +1,9 @@
 // name: BSPlatform::BSUserContent::FillMarketplaceContent  // src: GUESS (confidence: medium) (copies description, title, author, tags, images, prices and install state from the user content into the MarketplaceContent)
 // Fills an entry of the marketplace menu with what the catalogue says about a creation and with its state in the installed game.
-#include <string>
+#include <memory>
 #include <string.h>
 #include "bs_user_content.h"
+#include "msvc_std.h"
 #include "types/MarketplaceContentEntry.h"
 
 using BSPlatform::AllocatorFunctor;
@@ -18,6 +19,17 @@ struct Image {
     virtual bool IsLoaded();  // src: GUESS (low)
 };
 
+// A std::string of the game: its text comes from the game's heap (14010d1b0), so it must go back there. The destructor of the
+// compiler's own std::string would free it on the heap of the C runtime.
+struct GameString : msvc::String {
+    __forceinline GameString() {
+        size = 0;
+        capacity = 15;
+        inlineChars[0] = 0;
+    }
+    __forceinline ~GameString() { Tidy(); }
+};
+
 struct NamePair {
     StringData source;     // 00
     StringData formatted;  // 10
@@ -27,8 +39,8 @@ struct NamePair {
 
 extern "C" void* DAT_143210eb0;  // the installed content
 extern "C" void* DAT_1421a36f8;
-extern "C" std::string* std_string_assign_0d1b0(std::string* self, const char* text, size_t length) throw(...);  // 14010d1b0: std::string::assign
-extern "C" void MakeContentImageName(ContentId contentId, unsigned char kind, std::string* result) throw(...);  // 14058a840
+extern "C" msvc::String* std_string_assign_0d1b0(msvc::String* self, const char* text, size_t length) throw(...);  // 14010d1b0: std::string::assign
+extern "C" void MakeContentImageName(ContentId contentId, unsigned char kind, msvc::String* result) throw(...);  // 14058a840
 extern "C" bool sub_140604670(ContentId* contentId, const void* unk0F8) throw(...);
 extern "C" bool InstalledContent_HasEntry(void* installedContent, ContentId contentId) throw(...);  // 1406081b0
 extern "C" DownloadVersion* GetInstalledContentVersion(void* contentManager, DownloadVersion* result, ContentId contentId) throw(...);  // 140a68d70
@@ -72,8 +84,8 @@ extern "C" void sub_1415bd9f0(MarketplaceContentEntry* self, bool isAuthorVerifi
 extern "C" void AssignCString(MarketplaceContentEntry* self, const char* authorName) throw(...);  // 1415bda00
 extern "C" void sub_1415bda30(MarketplaceContentEntry* self, const char* description) throw(...);
 extern "C" void BSStringT_Assign(MarketplaceContentEntry* self, const char* title) throw(...);  // 1415bda60
-extern "C" void DecodeXMLEntities(const std::string* text, std::string* result) throw(...);  // 1415c0520
-extern "C" void BSStringUtil_ReplaceBrTagsWithNewlines(const std::string* text, std::string* result) throw(...);  // 1415c0870
+extern "C" void DecodeXMLEntities(const msvc::String* text, msvc::String* result) throw(...);  // 1415c0520
+extern "C" void BSStringUtil_ReplaceBrTagsWithNewlines(const msvc::String* text, msvc::String* result) throw(...);  // 1415c0870
 
 namespace {
 
@@ -106,16 +118,16 @@ enum : unsigned char { kPreview = 'P', kCover = 'B' };
 
 extern "C" void sub_14058b1d0(const BSUserContent* self, MarketplaceContentEntry* out) throw(...) {
     {
-        std::string text;
-        std::string title;
+        GameString text;
+        GameString title;
         {
-            std::string source;
+            GameString source;
             const char* const sourceText = self->title.Text();
             std_string_assign_0d1b0(&source, sourceText, strlen(sourceText));
             BSStringUtil_ReplaceBrTagsWithNewlines(&source, &text);
         }
         DecodeXMLEntities(&text, &title);
-        BSStringT_Assign(out, title.c_str());
+        BSStringT_Assign(out, title.Data());
         sub_1415bda30(out, self->description.Text());
         AssignCString(out, self->authorName.Text());
         sub_1415bd940(out, *(const float*)&self->unk154);
@@ -146,21 +158,21 @@ extern "C" void sub_14058b1d0(const BSUserContent* self, MarketplaceContentEntry
         }
 
         const ContentId contentId(self->contentId, ContentId::kInPlace);
-        std::string imageName;
+        GameString imageName;
         const unsigned int numImages = self->detailedImages.size;
         for (unsigned int i = 0; i < numImages; ++i) {
             MakeContentImageName(ContentId(contentId, ContentId::kInPlace), i, &imageName);
-            sub_1415bd4e0(out, imageName.c_str());
+            sub_1415bd4e0(out, imageName.Data());
         }
         const std::shared_ptr<void> previewImage = self->previewImage;
         if ((previewImage && ((Image*)previewImage.get())->IsLoaded()) || numImages) {
             MakeContentImageName(ContentId(contentId, ContentId::kInPlace), kPreview, &imageName);
-            sub_1415bd590(out, imageName.c_str());
+            sub_1415bd590(out, imageName.Data());
         }
         const std::shared_ptr<void> coverImage = self->coverImage;
         if (coverImage && ((Image*)coverImage.get())->IsLoaded()) {
             MakeContentImageName(ContentId(contentId, ContentId::kInPlace), kCover, &imageName);
-            sub_1415bd560(out, imageName.c_str());
+            sub_1415bd560(out, imageName.Data());
         }
 
         if (!self->price.isBundle) {
