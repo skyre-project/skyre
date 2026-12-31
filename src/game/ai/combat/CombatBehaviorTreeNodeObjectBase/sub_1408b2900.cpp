@@ -35,9 +35,6 @@ struct Struct_1408b2900_unk6A0 {
 static_assert(sizeof(Struct_1408b2900_unk6A0) == 0x160, "Struct_1408b2900_unk6A0 layout");
 }
 
-// Opaque_1408b2900_prevObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408b2900_prevObj;
-
 namespace {
 // Struct_1408b2900_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2900_target {
@@ -122,7 +119,7 @@ extern "C" int sub_1408b2900(CombatBehaviorTreeNodeObjectBase* ctx /* src: GUESS
             handleObj = 0;
         }
         unsigned int handleIdRef = handleId;  // src: GUESS (low)
-        Opaque_1408b2900_prevObj* prevObj = (Opaque_1408b2900_prevObj*)handleObj;  // src: GUESS (low)
+        Actor* prevObj = handleObj;  // src: GUESS (low)
         char* resolved = 0;  // src: GUESS (low)
         RelGuard guard;  // src: GUESS (medium)
         guard.p = 0;

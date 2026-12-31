@@ -249,8 +249,6 @@ extern "C" void NiStream_UpdateObjectGroups(NiStreamData* s);  // 140ee8110
 // Recursive walker: updates flags at +0xf4 of node, calls vtbl+0x18, then recurses over child array at +0x118 (count word at +0x122).
 // Opaque_140ee70c0_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee70c0_child;
-// Opaque_140ee70c0_context: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ee70c0_context;
 namespace {
 // Struct_140ee70c0_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee70c0_parent {
@@ -262,7 +260,7 @@ struct Struct_140ee70c0_parent {
 };
 static_assert(sizeof(Struct_140ee70c0_parent) == 0x128, "Struct_140ee70c0_parent layout");
 }
-extern "C" long long NiStream_SetSelectiveUpdateFlagsTTTFRecursive(Opaque_140ee70c0_context* context /* src: GUESS (medium) */, void* node /* src: GUESS (medium) */);
+extern "C" long long NiStream_SetSelectiveUpdateFlagsTTTFRecursive(NiStream* context /* src: GUESS (medium) */, void* node /* src: GUESS (medium) */);
 // sub_140ee7140: two indirect stream-style calls on a1->0x298 accumulating byte counts into obj+8, then NUL-terminates a2 at the returned offset.
 namespace {
 // Struct_140ee7140_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
@@ -402,7 +400,7 @@ void NiStream::RemoveChild(void* target__p) {
 // sub_140ee43b0: dispatch virtual (+0x78 or +0x18) storing byte at +0x2DC, vcall +0x38, interlocked-increment counter, ReleaseSemaphore, return counter.
 unsigned int NiStream::ExecuteAndSignalCompletion() {
     SKD_FN(140ee43b0);
-    NiStream* self /* src: GUESS (high) */ = (NiStream*)this;
+    NiStream* self /* src: GUESS (high) */ = this;
     char dispatchResult;  // src: GUESS (medium)
     // Object has a non-null field at +0x298: use the +0x78 virtual; otherwise the +0x18 virtual with the sub-object at +0x108.
     if ((*(void**)&self->iStr))
@@ -606,7 +604,7 @@ unsigned NiStream::GetNumberOfLinkIDs() {
 // sub_140ee5430: TLS scrap-array append of a2 via BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.
 __int64 NiStream::SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */) {
     SKD_FN(140ee5430);
-    void* reserved /* src: GUESS (low) */ = (void*)this;
+    void* reserved /* src: GUESS (low) */ = this;
     (void)reserved;
     try {
         unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
@@ -661,7 +659,7 @@ void* NiStream::_SDMInit() {
     SKD_FN(140ee5810);
     NiStream_ms_pkLoaders = (char*)new Registry();
     PostArray* postArray = new PostArray();  // src: GUESS (medium) (post-process array stored at qword_14331c508)
-    NiStream_ms_pkPostProcessFunctions = (char*)postArray;
+    NiStream_ms_pkPostProcessFunctions = postArray;
     NiStream_bUseDefaultPath = 1;
     return postArray;  // src: GUESS (low)
 }
@@ -896,7 +894,7 @@ bool NiStream::SaveStream_140ee6670() {
     for (unsigned short j = 0; j < self->strCount; ++j) {  // src: GUESS (medium)
         clib::BSFixedString* strEntry = &((clib::BSFixedString*)self->strData)[(unsigned)j];  // src: GUESS (medium)
         wrSize = BSFixedString_length(strEntry);
-        char* strChars = (char*)strEntry->data;  // src: GUESS (medium)
+        char* strChars = strEntry->data;  // src: GUESS (medium)
         out = self->out;
         wrValue = 4;
         Wr(out, &wrSize, 4, (unsigned*)&wrValue);
@@ -1034,7 +1032,7 @@ bool NiStream::LoadObjectSizeTable_140ee6f60() {
 // Recursive walker: updates flags at +0xf4 of node, calls vtbl+0x18, then recurses over child array at +0x118 (count word at +0x122).
 long long NiStream::SetSelectiveUpdateFlagsTTTFRecursive(void* node /* src: GUESS (medium) */) {
     SKD_FN(140ee70c0);
-    Opaque_140ee70c0_context* context /* src: GUESS (medium) */ = (Opaque_140ee70c0_context*)this;
+    NiStream* context /* src: GUESS (medium) */ = this;
     unsigned* nodeFlags = (unsigned*)node;  // src: GUESS (high)
     nodeFlags[0x3D] = (nodeFlags[0x3D] & 0xFFFFFFEFu) | 0xEu;
     long long retval = (*(long long (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium)

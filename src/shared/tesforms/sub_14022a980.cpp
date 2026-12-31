@@ -1,6 +1,7 @@
 // name: EvaluateReferenceCheckMask  // src: GUESS (confidence: low) (returns bitmask from player-ref comparison, form lookup hit, and second ref check)
 // Chain of guarded checks over a1[1] chain; returns bitmask (1: DAT mismatch, 2: sub_1401e1fd0 hit, 4: second chain hit).
 #include "types/BaseExtraList.h"
+#include "types/AlchemyItem.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include "types/PlayerCharacter.h"
@@ -9,7 +10,6 @@
 struct AlchemyItem;
 struct EnchantmentItem;
 struct TESForm;
-struct Opaque_14022a980_secondRef;
 
 namespace {
 // Struct_14022a980_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,7 +33,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" unsigned int sub_14022a980(Struct_14022a980_pair* pair /* src: GUESS (low) */) {
     Struct_14022a980_link* link = (Struct_14022a980_link*)pair->link;  // src: GUESS (medium)
-    Opaque_14022a980_secondRef* secondRef = 0;  // src: GUESS (medium)
+    AlchemyItem* secondRef = 0;  // src: GUESS (medium)
     unsigned int mask = 0;  // src: GUESS (medium)
     if (link) {
         TESObjectREFR* ref = (TESObjectREFR*)(link->ref);  // src: GUESS (medium)
@@ -47,7 +47,7 @@ extern "C" unsigned int sub_14022a980(Struct_14022a980_pair* pair /* src: GUESS 
                 else
                     base2 = 0;
                 // bit 1: owner base differs from the player reference
-                if (base2 != (void*)g_pPlayer->data.objectReference)
+                if (base2 != g_pPlayer->data.objectReference)
                     mask = 1;
             }
         }
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_14022a980(Struct_14022a980_pair* pair /* src: GUESS 
         BaseExtraList* ref4 = (BaseExtraList*)link4->ref;  // src: GUESS (medium)
         if (ref4) {
             if (ExtraDataList_GetPoison(ref4))
-                secondRef = (Opaque_14022a980_secondRef*)(ExtraDataList_GetPoison(ref4));
+                secondRef = (ExtraDataList_GetPoison(ref4));
         }
     }
     unsigned int maskWithSecond = mask | 4u;  // src: GUESS (medium)

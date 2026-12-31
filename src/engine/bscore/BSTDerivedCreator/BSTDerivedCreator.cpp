@@ -142,7 +142,7 @@
 #include "types/BGSProcedurePatrolExecState.h"
 #include "types/BGSProcedureShoutExecState.h"
 #include "types/Struct_1404867e0.h"
-#include "types/Struct_140488390.h"
+#include "types/BGSProcedureTravelExecState.h"
 #include "types/BGSProcedureTreeProcedure.h"
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
 #include "types/BGSProcedureUseMagicExecState.h"
@@ -994,7 +994,7 @@ extern "C" void* BGSProcedureLockUnlockExecState_ctor(Struct_140476e90* p);
 extern "C" char* BGSProcedureOrbitExecState_ctor(char* a);  // 140478a90
 extern "C" char DAT_1418c7790[];
 extern "C" void* BGSProcedureSitSleepExecState_ctor(void* p);  // 1404867e0
-extern "C" void* BGSProcedureTravelExecState_ctor(Struct_140488390* p);
+extern "C" void* BGSProcedureTravelExecState_ctor(BGSProcedureTravelExecState* p);
 struct BGSProcedureTreeBranch;
 struct MovementHandlerAgent;
 extern "C" char DAT_1418c7238[];
@@ -3206,7 +3206,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTravelExecState()
     SKD_FN(140459f50);
     try {
         // Run the one-time init unless the guard has already reached 2.
-        Struct_140488390* block = (Struct_140488390*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+        BGSProcedureTravelExecState* block = (BGSProcedureTravelExecState*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
         if (block)
             return (IProcedureTreeExecState*)(BGSProcedureTravelExecState_ctor(block));
         return 0;

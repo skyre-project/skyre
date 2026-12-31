@@ -11,7 +11,6 @@
 
 struct TESGlobal;
 
-struct Struct_140645ef0;  // classhdr: method type
 struct Calendar {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -30,7 +29,7 @@ struct Calendar {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD errno_t GetTimeDateString(char* buffer /* src: GUESS (high) */, unsigned bufSize /* src: GUESS (high) */, char withEraTail /* src: GUESS (medium) */); // sub_140646170
-    SKD_METHOD Struct_140645ef0* Construct();           // sub_140645c80
+    SKD_METHOD Calendar* Construct();                    // sub_140645c80
     SKD_METHOD TESGlobal* Update(float timeDelta /* src: GUESS (medium) time delta */); // sub_140645d60
     SKD_METHOD long long GetYear();                     // sub_140645ef0
     SKD_METHOD float GetHour();                         // sub_140645fe0

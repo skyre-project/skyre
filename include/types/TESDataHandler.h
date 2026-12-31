@@ -84,8 +84,8 @@ struct TESDataHandler {
     SKD_METHOD char UpdateReferenceTile(TESObjectCELL* form /* src: GUESS (medium) (vtbl object, flags at 0x40/0x10) */, TESObjectREFR* ref /* src: GUESS (medium) (position at 0x54/0x58, form at 0x40) */); // sub_1401bcdd0
     SKD_METHOD void* SetMasterFileLargeBuffer(unsigned int updateFlags /* src: GUESS (low) */); // sub_1401c21e0
     static SKD_METHOD void DispatchSortedMatchingForms(); // sub_1403d9f50
-    static SKD_METHOD long long FindAddRefedByHashedKey(); // sub_14045e9d0
-    static SKD_METHOD long long GetCachedFormByKey();   // sub_140490db0
+    static SKD_METHOD void FindAddRefedByHashedKey(); // sub_14045e9d0
+    static SKD_METHOD void GetCachedFormByKey();   // sub_140490db0
     SKD_METHOD long long* NewCell(Opaque_1401bab60_form* form /* src: GUESS (medium) */, unsigned x /* src: GUESS (low) */, unsigned y /* src: GUESS (low) */, TESWorldSpace* owner /* src: GUESS (medium) */);    // sub_1401bab60
     SKD_METHOD long long* NewCell(Opaque_1401baca0_form* form /* src: GUESS (medium) */);              // sub_1401baca0
     SKD_METHOD void* GetInteriorCellByIndex(unsigned int idx); // sub_1401badf0

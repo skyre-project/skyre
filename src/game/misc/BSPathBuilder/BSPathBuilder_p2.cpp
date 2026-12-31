@@ -10,7 +10,7 @@
 #include "types/BSPathBuilder.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "global_names.h"  // global names
 #include "types/IPathBuilderTracker.h"
 #include "types/Struct_141204a20_unk90_el.h"
@@ -456,7 +456,7 @@ int BSPathBuilder::AddNodesFromNavMesh(float* start, float* goal, unsigned int a
                         f.vtbl = vtbl_1417e1408;
                         if (idx != 0xffffffffu) {
                             Loc tmp2;  // src: GUESS (low) (scratch location)
-                            Struct_1411b6ab0* q = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp2, p);  // src: GUESS (low) (copied location)
+                            BSPathingLocation* q = (BSPathingLocation*)BSPathingLocation_ctor_b6600(&tmp2, p);  // src: GUESS (low) (copied location)
                             float pt[3];  // src: GUESS (medium) (zero point)
                             pt[0] = zx;
                             pt[1] = zy;

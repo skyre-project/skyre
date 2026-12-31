@@ -2,6 +2,7 @@
 // Layout: types/NativeFunction2.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NativeFunction2.cpp.
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__Object.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/NativeFunction2.h"
@@ -28,9 +29,8 @@ struct Variant;
 extern "C" long long BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(int* variant);  // 140a3c5f0
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-struct Struct_14149c7d0;
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -88,7 +88,7 @@ struct Guard {
 // sub_140a3c830: invokes virtual method callback with parsed Scaleform/script arguments and copies empty result variant
 unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src: GUESS (low) */, void* callbackCtx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* resultOut /* src: GUESS (medium) */, void** stackArgs /* src: GUESS (medium) */) {
     SKD_FN(140a3c830);
-    unsigned int argIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stackArgs, (unsigned long long)stackArgs);  // src: GUESS (medium)
+    unsigned int argIndex = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*stackArgs, (unsigned long long)stackArgs);  // src: GUESS (medium)
     unsigned int argCount = ((Struct_140a3c830_frame*)stackArgs)->argCount;  // src: GUESS (medium)
     Opaque_140a3c830_arg0Obj* arg0Obj = nullptr;  // src: GUESS (medium)
 
@@ -165,7 +165,7 @@ long long NativeFunction2::CallNativeFunction(unsigned* handle /* src: GUESS (lo
     BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)stackFrame__p;
     SKD_FN(140a59fe0);
     // slot index is taken from the frame's stack table
-    unsigned slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)(stackFrame));  // src: GUESS (medium)
+    unsigned slot = BSScript_Stack_GetPageForFrame((BSScript__Stack*)stackFrame->parent, (unsigned long long)(stackFrame));  // src: GUESS (medium)
     long long resolvedArg = BSScript_TypeTraits_Actor_GetFromStackFrame(stackFrame, 0, slot, param);  // src: GUESS (medium)
     int resultInt;  // src: GUESS (medium)
     if (stackFrame->size <= 1u) {

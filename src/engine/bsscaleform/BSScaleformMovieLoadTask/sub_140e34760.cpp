@@ -1,6 +1,6 @@
 // name: GFxTextStyleManager::~GFxTextStyleManager  // src: GUESS (confidence: medium) (frees every style in the hash, the hash and a string; embedded at +0x68 of the style sheet objects)
 // sub_140e34760: walk slot table at *a1 tearing down live entries, release refcount at a1[2], tail-call sub_140e346b0.
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "types/Struct_140e346b0.h"
 #include "types/Struct_140e34760.h"
 #include <intrin.h>
@@ -50,7 +50,7 @@ extern "C" long long sub_140e34760(Struct_140e34760* table /* src: GUESS (medium
         Struct_140e34760_head* head = (Struct_140e34760_head*)*cursor;  // src: GUESS (medium)
         if (!*cursor || (long long)index > head->sizeMask)
             break;
-        Struct_140d403b0* item = (Struct_140d403b0*)*(char**)((long long)head + 0x28 * index + 0x30);  // src: GUESS (medium)
+        GFxTextFormat* item = (GFxTextFormat*)*(char**)((long long)head + 0x28 * index + 0x30);  // src: GUESS (medium)
         if (item) {
             // ReleaseMovieHandle, then per-item teardown and virtual release via the global manager
             GFxTextParagraphFormat_FreeTabStops(((Struct_140e34760_item*)item)->paragraphFormat);

@@ -1,6 +1,7 @@
 // BGSProcedureUseMagic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseMagic.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseMagic.cpp.
+#include "types/ProcedureFactory.h"
 #include "types/SpellItem.h"
 #include "slot_call.h"
 #include "types/TESForm.h"
@@ -122,7 +123,7 @@ extern "C" void MagicCaster_InterruptCast(char* self, bool depleteEnergy);  // 1
 extern "C" void* ActionInput_ctor(void* self, int a2, Actor* refA, void* a4, char* refB);  // 1401f3a20
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" unsigned char TESActionData_Process(char* a);  // 14078db80
-extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
 extern "C" void Actor_ClearLookAtTarget(Actor*);  // 1406a6c90
 extern "C" void AIProcess_SetScriptHeadtrackTarget(char* self, char* ref);  // 1406fe730
@@ -728,7 +729,7 @@ void BGSProcedureUseMagic::InitSDM() {
         crt_Init_thread_header(&BGSProcedureUseMagic_InitSDM_guard);
         if (BGSProcedureUseMagic_InitSDM_guard == -1) {
             Opaque_14048f0f0_creatorSlot* creatorSlot = (Opaque_14048f0f0_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_30;  // src: GUESS (low)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName, &creatorSlot);
+            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName, &creatorSlot);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_30 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_29;
             crt_atexit(dtor_14178bb60);
             crt_Init_thread_footer(&BGSProcedureUseMagic_InitSDM_guard);

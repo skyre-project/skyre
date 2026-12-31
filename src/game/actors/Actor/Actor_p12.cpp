@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+#include "types/ActorState.h"
 #include "mem_context.h"
 #include "types/CachedValues.h"
 #include "types/IMovementQueryPathingState.h"
@@ -34,7 +35,7 @@
 #include "types/bhkCharacterController.h"
 #include "types/NiRefObject.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/NiExtraData.h"
 #include "types/NiAVObject.h"
 #include "global_names.h"  // global names
@@ -292,7 +293,7 @@ struct RefGuard {  // src: GUESS (medium) (scope guard that releases the held li
         if (p) {
             // Subobject at +0x20 owns the refcount at +0x28; drop it and dispose on zero.
             char* c = p + 0x20;  // src: GUESS (medium) (ref-counted subobject)
-            if ((((unsigned)_InterlockedExchangeAdd((long*)&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
+            if ((((unsigned)_InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
                 ((NiRefObject*)c)->DeleteThis();
         }
     }
@@ -427,12 +428,10 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70d0(void* a, void* b);  /
 struct Opaque_1406a6b20_p;
 extern "C" void ActorMover_SetLookAtTarget(ActorMover* r, void* p, float a, float b, float e);  // 140790830
 extern "C" void ActorMover_ClearLookAtTarget(ActorMover*);  // 140790b40
-// Opaque_1406a6dd0_actorState: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406a6dd0_actorState;
 extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
 // Opaque_1406a6ea0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6ea0_context;
-extern "C" __int64 ActorMover_ComputeDistanceFromPathAndGoal(char* self, Struct_1411b6f20* a2, Opaque_1406a6ea0_context* a3);  // 140792160
+extern "C" __int64 ActorMover_ComputeDistanceFromPathAndGoal(char* self, BSPathingLocation* a2, Opaque_1406a6ea0_context* a3);  // 140792160
 // Opaque_1406a6f20_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6f20_arg3;
 // Opaque_1406a6f20_arg4: an object the code only passes on; src: SHAPE (class not known)
@@ -765,7 +764,7 @@ void Actor::StartFlight(int mode /* src: GUESS (low) */) {
     target = (long long)this->GetCurrentActorMover();
     ((void (*)(long long, long long**))ActorMover_GetCurrentRequest)(target, (long long**)&furnitureRef);
     if (furnitureRef != 0) {
-        int refTypeId = (*(VF*)(furnitureRef->unk00)->unk08)((long long*)furnitureRef);  // src: GUESS (medium)
+        int refTypeId = (*(VF*)(furnitureRef->unk00)->unk08)(furnitureRef);  // src: GUESS (medium)
         int expectedTypeId = PathingRequestFlyTakeOff_GetClassType();  // src: GUESS (medium)
         if (refTypeId == expectedTypeId && furnitureRef != 0 && furnitureRef->goal != 0)
             BSFixedString_assign_b11e0(reqBuf40, furnitureRef->goal + 0x50);
@@ -1258,7 +1257,7 @@ void Actor::ClearLookAtTarget() {
 // sub_1406a6dd0  name: Actor::GetCurrentMovementType  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetCurrentMovementType: gives the movement type by the actor state: 0 walk, 1 run, 2 swim, 3 fly, 4 sneak, 5 sprint; the maximum speeds are looked up with it)
 int Actor::GetCurrentMovementType() {
     SKD_FN(1406a6dd0);
-    Opaque_1406a6dd0_actorState* actorState = (Opaque_1406a6dd0_actorState*)&static_cast<ActorState&>(*this);  // ActorState sub-object, passed to the callee (src: GUESS (low))
+    ActorState* actorState = (ActorState*)&static_cast<ActorState&>(*this);  // ActorState sub-object, passed to the callee (src: GUESS (low))
     unsigned int result = 0;  // src: GUESS (low)
     unsigned int stateFlags = *(uint32_t*)&this->actorState1 & 0x1C0000u;  // masked state bits (src: GUESS (low))
     if (stateFlags != 0 && stateFlags != 0x140000u)
@@ -1275,7 +1274,7 @@ int Actor::GetCurrentMovementType() {
 
 // sub_1406a6ea0  name: Actor::ComputeDistanceFromPathAndGoal  // src: FO4_PDB (order: between 1406a6a00 and 1406a92a0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 104, here 119)
 // sub_1406a6ea0: call sub_1406a5540 and sub_140792160 under TLS alloc tag 0x4E
-__int64 Actor::ComputeDistanceFromPathAndGoal(Struct_1411b6f20* data /* src: GUESS (low) */, void* context__p) {
+__int64 Actor::ComputeDistanceFromPathAndGoal(BSPathingLocation* data /* src: GUESS (low) */, void* context__p) {
     SKD_FN(1406a6ea0);
     Opaque_1406a6ea0_context* context /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)context__p;
     AutoMemContext tag(MC_NM_PATH);
@@ -1293,7 +1292,7 @@ uint8_t Actor::ComputeDistanceFromPathAndGoal(void* arg2 /* src: GUESS (low) */,
     Opaque_1406a6f20_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1406a6f20_arg4*)arg4__p;
     Opaque_1406a6ea0_context* pathContext /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)arg5__p;
     AutoMemContext outerTag(MC_NM_PATH);
-    TempObj tmp(arg2, (void*)arg3, (void*)arg4);
+    TempObj tmp(arg2, arg3, arg4);
     uint8_t result;  // src: GUESS (medium)
     {
         // Mount root is resolved under the same tag before the pathing call.
@@ -1445,7 +1444,7 @@ void Actor::SetPlayerResistingArrest(char on /* src: GUESS (medium) */, TESFacti
 // sub_140687400  name: Actor::GetActorHandle  // src: FO4_PDB (Actor::GetActorHandle, Diaphora partial match (Local affinity, ratio 0.915), agrees with candidate rank 1)
 unsigned* Actor::GetActorHandle(unsigned* out) {
     SKD_FN(140687400);
-    TESObjectREFR* self = (TESObjectREFR*)this;
+    TESObjectREFR* self = this;
     if (self != nullptr && (self->_refCount & 0x3ff) == 0) {
         *out = BSUntypedPointerHandle_16_10_hNull;
         return out;

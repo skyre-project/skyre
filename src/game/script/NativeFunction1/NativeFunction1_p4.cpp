@@ -17,7 +17,6 @@ static_assert(sizeof(Struct_140a0f570_frame) == 0x3C, "Struct_140a0f570_frame la
 
 // Opaque_140a0f570_objPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a0f570_objPtr;
-struct Struct_14149c7d0;
 namespace {
 struct Variant {
     unsigned long long type;  // low dword = type id
@@ -27,7 +26,7 @@ struct Variant {
 extern "C" void BSScript_Variable_Cleanup(Variant* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 struct BSScript__Stack;
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* var, char* vm);  // 140a0d920
 extern "C" unsigned long long* FormToScriptObjectVariable(unsigned long long* dst, void* obj, char* vm);  // 140a0a020
 namespace {
@@ -159,7 +158,7 @@ struct TempVar_140a61b10 {
 // returned object pointer (sub_140a0a020) into the result Variable. Returns false when the base does not resolve.
 bool NativeFunction1::MarshallAndDispatch_Actor_UInt_ToTESObjectARMO(unsigned* base /* src: GUESS (medium) */, char* vm /* src: GUESS (high) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a0f570);
-    unsigned firstIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (low) (index passed to GetStackFrameVariable)
+    unsigned firstIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (low) (index passed to GetStackFrameVariable)
     unsigned arg0;  // src: GUESS (medium) (argument 0, unpacked as UInt32)
     if (((Struct_140a0f570_frame*)frame)->size > 0)
         arg0 = VarUInt((Variant*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, firstIdx));
@@ -184,7 +183,7 @@ bool NativeFunction1::MarshallAndDispatch_Actor_UInt_ToTESObjectARMO(unsigned* b
 bool NativeFunction1::Invoke_140a2b830(void* unusedArg /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a2b830);
     (void)unusedArg;
-    unsigned int idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned int idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned int argValue = 0;  // src: GUESS (medium)
     // frame element 14 (dword index) appears to hold the argument count
     if (*((unsigned int*)frame + 14) > 0) {
@@ -214,7 +213,7 @@ char NativeFunction1::MarshallAndDispatch_Global_UInt_ToTESForm(void* unusedArg 
     SKD_FN(140a2bd20);
     (void)unusedArg;
     Var ret;  // src: GUESS (medium) (boxed Variant result)
-    unsigned stackId = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) (stack frame variable id)
+    unsigned stackId = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (medium) (stack frame variable id)
     unsigned clampedIdx = 0;  // src: GUESS (medium) (arg0 clamped to >= 0)
     if (((Struct_140a0f570_frame*)frame)->size) {
         int* var = (int*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, 0, stackId);  // src: GUESS (medium)
@@ -236,7 +235,7 @@ char NativeFunction1::MarshallAndDispatch_Global_UInt_ToTESForm(void* unusedArg 
 // if found call the bound native (a1+0x50)(vm, stackId, obj, int), box the result via sub_140a2fba0 into a5.
 char NativeFunction1::MarshallAndDispatch_BGSListForm_UInt_ToTESForm(void* handle /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, void** stack /* src: GUESS (low) */) {
     SKD_FN(140a30420);
-    unsigned argSlot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stack, (unsigned long long)stack);  // src: GUESS (low)
+    unsigned argSlot = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*stack, (unsigned long long)stack);  // src: GUESS (low)
     unsigned argValue = 0;  // src: GUESS (medium)
     if (((Struct_140a0f570_frame*)stack)->size) {
         int* argVar = (int*)((BSScript__Stack*)*stack)->GetStackFrameVariable(stack, 0, argSlot);  // src: GUESS (medium)
@@ -261,7 +260,7 @@ char NativeFunction1::MarshallAndDispatch_BGSListForm_UInt_ToTESForm(void* handl
 // returned object pointer (sub_140a611a0) into the result Variable. Returns false when the base does not resolve.
 bool NativeFunction1::MarshallAndDispatch_TESQuest_UInt_ToBGSBaseAlias(unsigned* base /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (high) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a61b10);
-    unsigned first = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned first = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned arg0;  // src: GUESS (medium) (argument 0 as UInt32)
     if (((Struct_140a0f570_frame*)frame)->size > 0)
         arg0 = VarUInt_140a61b10((Variant*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, first));

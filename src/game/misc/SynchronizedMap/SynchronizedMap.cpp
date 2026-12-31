@@ -212,9 +212,9 @@ struct LockGuard_140fc5bb0 {
                 if (((clib::BSSpinLock*)q)->lockCount == 1) {
                     ((clib::BSSpinLock*)q)->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)q)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)q)->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)q)->lockCount);
+                    _InterlockedDecrement(&((clib::BSSpinLock*)q)->lockCount);
                 }
             }
         }
@@ -233,9 +233,9 @@ struct LockRelease {
                 if (lockWords[1] == 1) {
                     *lockWords = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockWords[1], 0, 1);
+                    _InterlockedCompareExchange(&lockWords[1], 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockWords[1]);
+                    _InterlockedDecrement(&lockWords[1]);
                 }
             }
         }
@@ -318,7 +318,7 @@ void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (
 void SynchronizedMap::DecrementCount() {
     SKD_FN(140fc49a0);
     IOManager* self /* src: GUESS (medium) */ = (IOManager*)this;
-    _InterlockedDecrement(reinterpret_cast<volatile long*>((char*)&self->mapEntryCount));
+    _InterlockedDecrement(reinterpret_cast<volatile long*>(&self->mapEntryCount));
 }
 
 // sub_140fc4e70  name: LockFreeMap<__int64,NiPointer<BSTask> >::GetAt  // src: LE_MAP (?GetAt@?$LockFreeMap@_JV?$NiPointer@VBSTask@@@@@@UAE_N_JAAV?$NiPointer@VBSTask@@@@@Z, grow rv6 G2)
@@ -405,8 +405,6 @@ unsigned int SynchronizedMap::Remove(unsigned long long key /* src: GUESS (low) 
     return (unsigned int)(unsigned char)(released);
 }
 
-// Opaque_140fc5f40_ctx: an object the code only passes on, never accesses (what sub_140fc4fb0 returns for the map); src: SHAPE (opaque placeholder, class not known)
-struct Opaque_140fc5f40_ctx;
 // sub_140fc5f40  name: LockFreeMap<__int64,NiPointer<BSTask> >::SetAt  // src: LE_MAP (?SetAt@?$LockFreeMap@_JV?$NiPointer@VBSTask@@@@@@UAE_NI_JABV?$NiPointer@VBSTask@@@@_N@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 keyBits /* src: GUESS (low) */, __int64 payload /* src: GUESS (low) */, unsigned char insertFlag /* src: GUESS (low) */) {
     SKD_FN(140fc5f40);
@@ -430,7 +428,7 @@ unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 k
         }
     } g;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&g.slot, (volatile unsigned long*)&this->lock);
-    Opaque_140fc5f40_ctx* ctx = (Opaque_140fc5f40_ctx*)SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (low)
+    SynchronizedMapEntry* ctx = SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (low)
     unsigned char result = LockFreeBucketInsert((unsigned long long)ctx, mode, keyBits, payload, insertFlag);  // src: GUESS (low)
     return result;
 }

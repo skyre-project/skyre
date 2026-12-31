@@ -2,7 +2,7 @@
 // Layout: types/BGSTerrainVisibilityDataDB.h
 #include "types/BGSTerrainVisibilityDataDB.h"
 #include "types/Struct_14051e690.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 namespace {
@@ -33,7 +33,7 @@ int BGSTerrainVisibilityDataDB::Request(char* basePath /* src: GUESS (medium) */
     char visPathBuf[264];  // src: GUESS (medium) receives "<base>vis\"
     char* visPath = BSResource_PrepareName(visPathBuf, 0x104, basePath, "vis\\");  // src: GUESS (medium) "<base>vis\" string
     Struct_14051d750_root* root = (Struct_14051d750_root*)g_pBSResource_EntryDB;  // src: GUESS (low) global manager object
-    Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, visPath);  // src: GUESS (low) BSResource::ID built from path
+    BSResource__ID* key = (BSResource__ID*)BSResource_ID_ctor(keyBuf, visPath);  // src: GUESS (low) BSResource::ID built from path
     Struct_14051e690* record = (Struct_14051e690*)BSResource_GetOrCreateEntry(&root->entryMap, key);  // src: GUESS (low) entry lookup by key
     if (!record)
         return 1;

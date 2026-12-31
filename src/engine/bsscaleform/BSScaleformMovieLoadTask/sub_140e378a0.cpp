@@ -1,7 +1,7 @@
 // name: InitFromSource  // src: GUESS (confidence: low) (reads a handle from self+0x10 and rebuilds fields +0x00..+0x42 with default state and opaque tint; a)
 // Copies two ref-counted handles and assorted fields into *a1 (+0x00..+0x42), then releases temporaries and runs sub_140dfd750/sub_140dfeaf0 on a local record.
 #include <intrin.h>
-#include "types/Struct_140dfd750.h"
+#include "types/GFxTextParagraphFormat.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 struct GMemoryHeap;

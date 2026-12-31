@@ -2,7 +2,7 @@
 #include "array_element.h"
 #include "types/Struct_140818d90.h"
 #include "types/_nested.h"
-#include "types/Struct_1406c6e80.h"
+#include "types/CombatState.h"
 #include "types/CombatController.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESObjectREFR.h"
@@ -84,7 +84,7 @@ extern "C" void sub_140779090(clib::NiTArray<void>* table /* src: GUESS (medium)
                 refr->IsInCombat() &&
                 refr->currentCombatTarget == hPlayer) {
                 CombatController* combatCtrl = refr->combatController;  // src: GUESS (low)
-                Struct_1406c6e80* q = (Struct_1406c6e80*)combatCtrl->state;  // src: GUESS (low)
+                CombatState* q = combatCtrl->state;  // src: GUESS (low)
                 if ((AITimer_fTimer - q->unk1C) < *(float*)fCombatActiveCombatantLastSeenTime &&
                     CombatUtilities_IsInAttackRange(refr, g_pPlayer, ((Struct_140779090_DAT_1420a4530*)Setting_fCombatActiveCombatantAttackRangeDistance)->attackRange)) {  // retail 0x1407791a4: xmm2 = [0x1420a4538]
                     ++*counter;
@@ -102,7 +102,7 @@ extern "C" void sub_140779090(clib::NiTArray<void>* table /* src: GUESS (medium)
                 }
             }
             if (refr) {
-                if ((_InterlockedDecrement((volatile long*)&refr->_refCount) & 0x3FF) == 0)
+                if ((_InterlockedDecrement(&refr->_refCount) & 0x3FF) == 0)
                     static_cast<BSHandleRefObject&>(*refr).DeleteThis();
             }
         }

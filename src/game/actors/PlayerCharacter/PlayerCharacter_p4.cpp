@@ -42,7 +42,7 @@
 #include <math.h>
 #include "types/TESQuest.h"
 #include "types/BGSQuestObjective.h"
-#include "types/Struct_1403e1f60.h"
+#include "types/TESQuestStageItem.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/TESWorldSpace.h"

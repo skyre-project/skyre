@@ -13,7 +13,7 @@
 #include "types/GHeapAllocLite.h"
 #include "skd_ints.h"
 #include "types/Struct_1411b1340.h"
-#include "types/Struct_1411b16a0.h"
+#include "types/GHeapAllocLite.h"
 #include <string.h>
 #include "types/Struct_1411b0950.h"
 extern "C" void InsertFreeBlockIntoRadixTree(void* a, PatriciaTreeNode* b);  // 1411b1100
@@ -85,7 +85,7 @@ extern "C" uint64_t* GHeapAllocLite_Free(GHeapAllocLite* block /* src: GUESS (lo
 extern "C" void GHeapAllocLite_splitNode(void* self, Struct_1411b1340* first /* src: GUESS (low) */, char* last /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */);  // 1411b18a0
 // Opaque_1411b16a0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b16a0_target;
-extern "C" long long GHeapAllocLite_TraverseSceneGraph(Struct_1411b16a0* ctx /* src: GUESS (low) */, void* node /* src: GUESS (medium) */, void* state /* src: GUESS (medium) */, long long visitor, int flags /* src: GUESS (low) */);  // 1411b1a00
+extern "C" long long GHeapAllocLite_TraverseSceneGraph(GHeapAllocLite* ctx /* src: GUESS (low) */, void* node /* src: GUESS (medium) */, void* state /* src: GUESS (medium) */, long long visitor, int flags /* src: GUESS (low) */);  // 1411b1a00
 namespace {
 // Struct_1411b16f0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b16f0_found {
@@ -529,10 +529,10 @@ int GHeapAllocLite::ReallocInPlace(Struct_1411b0af0* region /* src: GUESS (low) 
 // sub_1411b16a0: builds a local 9-qword record (fields [2],[3],[4..7] set), then forwards to sub_1411b1a00 with a3 as 5th stack arg.
 long long GHeapAllocLite::VisitMem(long long memVisitor /* src: GUESS (low) */, int category /* src: GUESS (low) */) {
     SKD_FN(1411b16a0);
-    Struct_1411b16a0* self /* src: GUESS (medium) */ = (Struct_1411b16a0*)this;
+    GHeapAllocLite* self /* src: GUESS (medium) */ = this;
     long long record[9];  // src: GUESS (medium) local record passed to sub_1411b1a00
     record[2] = 0;
-    Opaque_1411b16a0_target* target = (Opaque_1411b16a0_target*)self->unk18;  // src: GUESS (low) pointer read from self+0x18
+    Opaque_1411b16a0_target* target = (Opaque_1411b16a0_target*)self->SizeTree;  // src: GUESS (low) pointer read from self+0x18
     memset(&record[4], 0, 0x20);  // zero record[4..7]
     record[3] = 0x10;
     return GHeapAllocLite_TraverseSceneGraph(self, target, record, memVisitor, category);
@@ -636,7 +636,7 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
 // sub_1411b1a00: recursive walk over child/sibling graph, dispatching vfunc[1] of a4 per node with shifted mask.
 long long GHeapAllocLite::TraverseSceneGraph(void* node__p, void* state__p, void* visitor /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(1411b1a00);
-    Struct_1411b16a0* ctx /* src: GUESS (low) */ = (Struct_1411b16a0*)this;
+    GHeapAllocLite* ctx /* src: GUESS (low) */ = this;
     Struct_1411b1a00_node* node /* src: GUESS (low) */ = (Struct_1411b1a00_node*)node__p;
     Struct_1411b1a00_state* state /* src: GUESS (low) */ = (Struct_1411b1a00_state*)state__p;
     long long result;  // src: GUESS (low)
@@ -652,7 +652,7 @@ long long GHeapAllocLite::TraverseSceneGraph(void* node__p, void* state__p, void
                 // Dispatch visitor vfunc slot 1 with the node's mask shifted by the value at ctx.
                 result = (*(long long (**)(void*, void*, void*, unsigned long long, int))(*(char**)visitor + 8))(
                     visitor, state, cur,
-                    cur->mask << ctx->unk00,
+                    cur->mask << ctx->MinShift,
                     flags);
                 cur = (Struct_1411b1a00_cur*)cur->next;
             } while (cur != head);

@@ -1,8 +1,8 @@
 // name: png_write_end  // src: LIBPNG (between matched neighbours of the same object 0.665; declared png_write_end)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Serializes/finalizes an object's item table: emits pending entries, fixes up state codes, and calls sub_1411ac330 at the end.
-#include "types/Struct_141199f70.h"
-#include "types/PngReadContext.h"
+#include "types/png_info.h"
+#include "types/png_struct.h"
 #include "global_names.h"
 
 namespace {
@@ -35,40 +35,40 @@ extern "C" void png_write_IEND(char* obj);  // 1411ac330
 extern "C" char DAT_141ab8858[];
 extern "C" char DAT_141ab8830[];
 
-extern "C" void sub_141199f70(PngReadContext* Buf, Struct_141199f70* infoPtr /* src: GUESS (medium) */) {
+extern "C" void sub_141199f70(png_struct* Buf, png_info* infoPtr /* src: GUESS (medium) */) {
     if (Buf) {
-        if ((*(unsigned char*)&Buf->pngMode & 4) == 0)
+        if ((*(unsigned char*)&Buf->mode & 4) == 0)
             png_error((char*)Buf, str_NoIDATsWrittenIntoFile);
         if (infoPtr) {
-            if (((int)infoPtr->validChunks & 0x200) != 0 && (Buf->pngMode & 0x200) == 0)
+            if (((int)infoPtr->valid & 0x200) != 0 && (Buf->mode & 0x200) == 0)
                 png_write_tIME((char*)Buf, (char*)((Struct_141199f70_a2*)infoPtr)->modTime);
             int index = 0;
-            if (infoPtr->textCount > 0) {
+            if (infoPtr->num_text > 0) {
                 long long offset = 0;
                 while (1) {
-                    Struct_141199f70_e* e = (Struct_141199f70_e*)((char*)infoPtr->texts + offset);
+                    Struct_141199f70_e* e = (Struct_141199f70_e*)((char*)infoPtr->text + offset);
                     int unk00 = e->compression;
                     if (unk00 > 0) {
                         png_warning_a16f0((char*)Buf, str_UnableToWriteInternationalText);
-                        *(int*)((char*)infoPtr->texts + offset) = -3;
+                        *(int*)((char*)infoPtr->text + offset) = -3;
                     } else if (unk00 < 0) {
                         if (unk00 == -1) {
                             png_write_tEXt((char*)Buf, e->key, e->text, 0);
-                            *(int*)((char*)infoPtr->texts + offset) = -3;
+                            *(int*)((char*)infoPtr->text + offset) = -3;
                         }
                     } else {
                         png_write_zTXt((char*)Buf, e->key, e->text, 0, unk00);
-                        *(int*)((char*)infoPtr->texts + offset) = -2;
+                        *(int*)((char*)infoPtr->text + offset) = -2;
                     }
                     ++index;
                     offset += 0x20;
-                    if (index >= infoPtr->textCount)
+                    if (index >= infoPtr->num_text)
                         break;
                 }
             }
-            long long unkE8 = infoPtr->unknownChunkCount;
+            long long unkE8 = infoPtr->unknown_chunks_num;
             if (unkE8) {
-                unsigned long long unkE0 = (unsigned long long)infoPtr->unknownChunks;
+                unsigned long long unkE0 = (unsigned long long)infoPtr->unknown_chunks;
                 if (unkE0 < unkE0 + 0x20 * (unsigned long long)unkE8) {
                     char* cursor = (char*)(unkE0 + 0x18);
                     do {
@@ -79,11 +79,11 @@ extern "C" void sub_141199f70(PngReadContext* Buf, Struct_141199f70* infoPtr /* 
                         }
                         cursor += 0x20;
                     } while ((unsigned long long)(cursor - 0x18) <
-                             (unsigned long long)infoPtr->unknownChunks + 0x20 * infoPtr->unknownChunkCount);
+                             (unsigned long long)infoPtr->unknown_chunks + 0x20 * infoPtr->unknown_chunks_num);
                 }
             }
         }
-        Buf->pngMode |= 8;
+        Buf->mode |= 8;
         png_write_IEND((char*)Buf);
     }
 }

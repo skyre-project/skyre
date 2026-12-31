@@ -32,7 +32,6 @@ extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void sub_14174c560(void);
-struct Opaque_1403cdeb0_questStatus;
 extern "C" long long sub_1403e0040(BSTEventSource* self, void* a2);
 extern "C" long long ListenerSet_Remove_e0cc0(long long, long long);
 
@@ -81,7 +80,7 @@ char* QuestStatus::GetEventSource() {
 // sub_1403cdeb0: forwards a1 through sub_1403dfec0, then tail-calls sub_1403e0040(result, a1).
 long long QuestStatus::RegisterEventSource() {
     SKD_FN(1403cdeb0);
-    Opaque_1403cdeb0_questStatus* questStatus /* src: GUESS (medium) */ = (Opaque_1403cdeb0_questStatus*)this;
+    QuestStatus* questStatus /* src: GUESS (medium) */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)((void* (*)(void* a1))QuestStatus_GetEventSource)(questStatus);  // QuestStatus::GetEventSource (src: GUESS (low))
     return sub_1403e0040(eventSource, questStatus);  // src: GUESS (low)
 }

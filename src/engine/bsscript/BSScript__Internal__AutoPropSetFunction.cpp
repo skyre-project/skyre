@@ -6,7 +6,7 @@
 #include "types/SkyrimScript__Logger.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-#include "types/Struct_14149e920.h"
+#include "types/BSScript__Stack.h"
 #include "array_element.h"
 
 namespace {
@@ -100,7 +100,7 @@ char** BSScript__Internal__AutoPropSetFunction::GetPropertyValue(int useGlobal /
 unsigned BSScript__Internal__AutoPropSetFunction::Call(long long* stack /* src: GUESS (low) */, SkyrimScript__Logger* outResult /* src: GUESS (low) */, char* vm) {
     SKD_FN(1414d6f00);
     bool ok = false;  // src: GUESS (medium) set when the object variable was found and written
-    Struct_1414d6f00_varBase* varBase = (Struct_1414d6f00_varBase*)*(char**)&((Struct_14149e920*)(*stack))->topFrame;  // src: GUESS (medium)
+    Struct_1414d6f00_varBase* varBase = (Struct_1414d6f00_varBase*)*(char**)&((BSScript__Stack*)(*stack))->top;  // src: GUESS (medium)
     Var* var = (Var*)&varBase->selfVariable;  // src: GUESS (medium) variable slot inside the frame
 
     if (var->IsObject() && var->IsNotNull()) {
@@ -114,7 +114,7 @@ unsigned BSScript__Internal__AutoPropSetFunction::Call(long long* stack /* src: 
 
     long long frame = *stack;  // src: GUESS (medium) current VM frame
     Opaque_1414d6f00_noneVar* noneVar = (Opaque_1414d6f00_noneVar*)BSScript_GetNoneVariable();  // src: GUESS (medium) the None variant
-    BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)frame)->returnValue[0], noneVar);
+    BSScript_Variable_Assign((unsigned long long*)&((BSScript__Stack*)frame)->returnValue[0], noneVar);
 
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low) RAII tag for the error path
     if (!ok) {

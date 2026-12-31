@@ -2,7 +2,7 @@
 // Refcount release and destruction of a 0xA0-byte object.
 #include "mem_context.h"
 #include "polymorphic_object.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -24,7 +24,7 @@ extern "C" char BSScript_Stack_PopFrame(void* self);  // 14149e420
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Stack_ClearEntries(void* rec);  // 1414a1290
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1414a1f00(Struct_14149c7d0* self);
+extern "C" void sub_1414a1f00(BSScript__Stack* self);
 
 
 namespace {
@@ -40,7 +40,7 @@ struct RefObj {
 };
 }  // namespace
 
-extern "C" void sub_1414a1f00(Struct_14149c7d0* self /* src: GUESS (high) */) {
+extern "C" void sub_1414a1f00(BSScript__Stack* self /* src: GUESS (high) */) {
     if (!self)
         return;
     if (_InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
@@ -52,14 +52,14 @@ extern "C" void sub_1414a1f00(Struct_14149c7d0* self /* src: GUESS (high) */) {
                 }
             }
 
-            sub_1414a1f00((Struct_14149c7d0*)(((Struct_1414a1f00_self*)self)->parentStack));
+            sub_1414a1f00((BSScript__Stack*)(((Struct_1414a1f00_self*)self)->parentStack));
 
             RefObj* ownerA = (RefObj*)self->callback;  // src: GUESS (low) refcounted member at 0x90
             if (ownerA && _InterlockedExchangeAdd(&ownerA->refCount, -1) == 1) {
                 ((PolymorphicObject*)ownerA)->DeletingDtor(1);
             }
 
-            RefObj* ownerB = (RefObj*)self->tasklet;  // src: GUESS (low) refcounted member at 0x88
+            RefObj* ownerB = (RefObj*)self->owningTasklet;  // src: GUESS (low) refcounted member at 0x88
             if (ownerB && _InterlockedExchangeAdd(&ownerB->refCount, -1) == 1) {
                 ((PolymorphicObject*)ownerB)->DeletingDtor(1);
             }

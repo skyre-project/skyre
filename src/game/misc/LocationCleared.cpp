@@ -22,10 +22,8 @@ extern "C" void crt_Init_thread_header(void* guard /* src: GUESS (medium) */);
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 // sub_1402980c0 -- tail forwarder: sub_14029e1f0(sub_14029d2a0(p), p).
 struct Opaque_1402980c0_eventSource;
-// Opaque_1402980c0_locationCleared: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402980c0_locationCleared;
 extern "C" char* LocationCleared_GetEventSource(void* p);
-extern "C" void BSTEventSource_UnregisterSink_9e1f0(void* r, Opaque_1402980c0_locationCleared* p);
+extern "C" void BSTEventSource_UnregisterSink_9e1f0(void* r, LocationCleared* p);
 
 // sub_14029d2a0  name: LocationCleared::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // Thread-safe lazy init of the static record table at DAT_1431a5740 (three pointer/value pairs); returns its address.
@@ -62,7 +60,7 @@ char* LocationCleared::GetEventSource() {
 // sub_1402980c0 -- tail forwarder: sub_14029e1f0(sub_14029d2a0(p), p).
 void LocationCleared::SendEvent() {
     SKD_FN(1402980c0);
-    Opaque_1402980c0_locationCleared* locationCleared /* src: GUESS (medium) */ = (Opaque_1402980c0_locationCleared*)this;
+    LocationCleared* locationCleared /* src: GUESS (medium) */ = this;
     Opaque_1402980c0_eventSource* eventSource = (Opaque_1402980c0_eventSource*)(LocationCleared_GetEventSource(locationCleared));  // src: GUESS (medium)
     BSTEventSource_UnregisterSink_9e1f0(eventSource, locationCleared);
 }

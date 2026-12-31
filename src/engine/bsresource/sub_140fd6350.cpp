@@ -1,6 +1,6 @@
 // name: BSResource_ResolveNodeEntry  // src: GUESS (confidence: low) (refcount guard on node, global subobject+0xd0 call, result passed to sub_14024dc20)
 // Refcounted wrapper: takes a ref on node, calls sub_140fd8830 on a global subobject, releases the ref, then tail-calls sub_14024dc20.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -62,7 +62,7 @@ extern "C" void sub_140fd6350(Struct_140fd6350_node* node /* src: GUESS (low) */
         // Hold a reference on node for the duration of the call.
         RefGuard g(((char*)node));
         Struct_140fd6350_sysBase* sysBase = (Struct_140fd6350_sysBase*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (low) global subobject owner
-        Struct_140ec9c20* result = (Struct_140ec9c20*)BSResource_ID_ctor(resultBuf, node->path);  // src: GUESS (low)
+        BSResource__ID* result = (BSResource__ID*)BSResource_ID_ctor(resultBuf, node->path);  // src: GUESS (low)
         sub_140fd8830(&sysBase->unkD0, result, &argNode, &outNode, false);
     }
     return ReleasePooledNodeRef((NiRefObject*)outNode);

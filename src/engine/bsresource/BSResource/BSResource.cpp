@@ -16,7 +16,7 @@
 #include "types/Struct_140546d20.h"
 #include "types/BSResource__Stream.h"
 #include <stdint.h>
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "pex1_common.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSResourceRecord.h"
@@ -502,7 +502,7 @@ __int64 BSResource::RegisterDBForExtension(int key /* src: GUESS (low) */, Struc
 // sub_140ece9b0  name: BSResource::GetStream  // src: LE_MAP (?GetStream@BSResource@@YA?AW4ErrorCode@1@ABUID@1@AAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 6.0 above the next one)
 // sub_140ece9b0: executes a handler lookup and invokes virtual callback +0x28 under a 0x1000-step refcount guard.
 // static
-unsigned int BSResource::GetStream(Struct_140ec9c20* key /* src: GUESS (low) */, volatile long** owner /* src: GUESS (low) */) {
+unsigned int BSResource::GetStream(BSResource__ID* key /* src: GUESS (low) */, volatile long** owner /* src: GUESS (low) */) {
     SKD_FN(140ece9b0);
     unsigned int status = 1;  // src: GUESS (medium) 1 = failure default, 0 = success
     int found = 0;  // src: GUESS (medium) out-flag set by the lookup
@@ -589,7 +589,7 @@ bool BSResource::Exists(void* path /* src: GUESS (medium) */, void* treeRoot /* 
     Cache cache;  // src: GUESS (medium) cached lookup object
     bool r;
     Tmp3 key;  // src: GUESS (low) scratch key buffer
-    Struct_140ec9c20* resolved = (Struct_140ec9c20*)BSResource_ID_ctor(&key, path);  // src: GUESS (medium)
+    BSResource__ID* resolved = (BSResource__ID*)BSResource_ID_ctor(&key, path);  // src: GUESS (medium)
     if (BSResource_ArchiveIndex_FindEntry(cache.b + 8, resolved)) {
         r = true;
     } else {

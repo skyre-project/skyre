@@ -1,6 +1,6 @@
 // name: Actor::PickpocketAlarm  // src: FO4_PDB (order: between 140681de0 and 140682e70; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1759, here 1674)
 // sub_1406827e0: processes item theft / pickpocket crime detection and witness notification
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include "types/ActorCrimeRecord.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -212,7 +212,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
         }
     } else {
         victimActor->boolBits = flags | 0x8000u;
-        Struct_140645ef0* timeSource = (Struct_140645ef0*)Calendar_pInstance;  // src: GUESS (low)
+        Calendar* timeSource = (Calendar*)Calendar_pInstance;  // src: GUESS (low)
         int timeHi = Calendar_GetYear((char*)timeSource) << 4;  // src: GUESS (low)
         int packedTime = (timeHi | Calendar_GetMonth((char*)timeSource)) << 9;  // src: GUESS (low)
         victimActor->thiefCrimeStamp = packedTime | (int)Calendar_GetDay((char*)timeSource);

@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1418f5270[];
@@ -128,7 +128,7 @@ AbsorbEffect* AbsorbEffect::DeletingDtor(unsigned flags /* src: GUESS (medium) *
 // sub_1405b9d90  name: AbsorbEffect::Instantiate  // src: FO4_PDB (AbsorbEffect::Instantiate, grow rv6 G3)
 // AbsorbEffect factory: TLS-tagged MM alloc of 0x98 bytes, in-place ctor, sets vptr; returns object or null.
 // static
-AbsorbEffect* AbsorbEffect::Instantiate_1405b9d90(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */) {
+AbsorbEffect* AbsorbEffect::Instantiate_1405b9d90(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Effect* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(1405b9d90);
     unsigned* slot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(slot);

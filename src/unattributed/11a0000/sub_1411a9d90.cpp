@@ -1,17 +1,17 @@
 // name: png_handle_pHYs  // src: LIBPNG (same string literals 0.794; declared png_handle_pHYs)
 // sub_1411a9d90 -- PNG pHYs chunk handler (png, info, length); stack-cookie protected (9-byte chunk buffer).
-#include "types/PngInfoStruct.h"
-#include "types/Struct_141196a30.h"
+#include "types/png_info.h"
+#include "types/png_struct.h"
 extern "C" void png_error(void* png, const char* msg);  // 1411a14b0
 extern "C" void png_warning_a16f0(void* png, const char* msg);  // 1411a16f0
 extern "C" int png_crc_finish(void* png, unsigned len);  // 1411a7c10
 extern "C" void png_read_data_a18c0(void* png, void* buf, unsigned len);  // 1411a18c0
-extern "C" void png_calculate_crc(Struct_141196a30* png, void* buf, unsigned len);
+extern "C" void png_calculate_crc(png_struct* png, void* buf, unsigned len);
 extern "C" void sub_1411a3490(void* png, void* info, unsigned x, unsigned y, int unit);
 
-extern "C" void sub_1411a9d90(Struct_141196a30* png /* src: GUESS (high) */, PngInfoStruct* info /* src: GUESS (medium) */, unsigned length /* src: GUESS (high) */) {
+extern "C" void sub_1411a9d90(png_struct* png /* src: GUESS (high) */, png_info* info /* src: GUESS (medium) */, unsigned length /* src: GUESS (high) */) {
     // flags at +0x14c: bit 0 = IHDR seen, bit 2 = IDAT seen
-    unsigned flags = png->flags;  // src: GUESS (medium)
+    unsigned flags = png->mode;  // src: GUESS (medium)
     if (!(flags & 1)) {
         png_error(png, "Missing IHDR before pHYs");
     } else {
@@ -21,7 +21,7 @@ extern "C" void sub_1411a9d90(Struct_141196a30* png /* src: GUESS (high) */, Png
             return;
         }
         // info+8 bit 7 marks an already-present pHYs chunk
-        if (info && (info->bitDepth & 0x80)) {
+        if (info && ((*(uint8_t*)&info->valid) & 0x80)) {
             png_warning_a16f0(png, "Duplicate pHYs chunk");
             png_crc_finish(png, length);
             return;

@@ -279,8 +279,6 @@ struct Struct_140b31ef0_DAT_1420bce08 {
 };
 static_assert(sizeof(Struct_140b31ef0_DAT_1420bce08) == 0x28, "Struct_140b31ef0_DAT_1420bce08 layout");
 }
-// Opaque_140b31ef0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140b31ef0_a1;
 namespace {
 struct Lifo {
     uint64_t pad0[2];
@@ -392,7 +390,7 @@ void hkbBehaviorGraph::Deactivate(hkbContext* evalContext /* src: FO4_PDB */) {
     ctxData->unk18 = savedSlot;
     ctxData->unk20 = savedFlag;
     evalContext->behavior = 0;
-    *((char*)&this->isActive) = 0;
+    *(&this->isActive) = 0;
 }
 
 // sub_140acc490  name: hkbBehaviorGraph::getChildren  // src: LE_MAP (?getChildren@hkbBehaviorGraph@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbBehaviorGraph)
@@ -436,7 +434,7 @@ void hkbBehaviorGraph::calcContentStatistics(char* ar /* src: GUESS (high) */) {
         int nodeArrayCapacity = nodeArray->capacityAndFlags;  // src: GUESS (medium)
         if (nodeArrayCapacity >= 0 || ar[0x20]) {
             unsigned nodeArrayId = hkStatisticsCollector_getAllocatedSize(nodeArray->nodes, 0x90 * ((unsigned)nodeArrayCapacity & 0x3fffffffu));  // src: GUESS (low)
-            ((hkStatisticsCollector*)ar)->addChunk(3, (const char*)("activeNodes"), nodeArray->nodes, 0x90 * nodeArray->count, nodeArrayId);
+            ((hkStatisticsCollector*)ar)->addChunk(3, ("activeNodes"), nodeArray->nodes, 0x90 * nodeArray->count, nodeArrayId);
         }
         for (int i = 0; i < this->activeNodes->count; ++i) {  // src: GUESS (high)
             hkStatisticsCollector_addNormalChunk(ar, "activeNodes", ((Struct_140acc5e0_activeNodes_el*)this->activeNodes)[(long long)i].nodeInfo, 0x90, 0);
@@ -444,12 +442,12 @@ void hkbBehaviorGraph::calcContentStatistics(char* ar /* src: GUESS (high) */) {
         Struct_140acbb50* templateMap = (Struct_140acbb50*)this->activeNodeTemplateToIndexMap.unk00;  // src: GUESS (medium)
         unsigned templateMapSize = sub_140aa68c0((char*)templateMap);  // src: GUESS (medium)
         unsigned templateMapId = hkStatisticsCollector_getAllocatedSize(templateMap->nodes, templateMapSize);  // src: GUESS (low)
-        ((hkStatisticsCollector*)ar)->addChunk(1, (const char*)("activeNodeTemplateToIndexMap"), templateMap->nodes, templateMapSize, templateMapId);
+        ((hkStatisticsCollector*)ar)->addChunk(1, ("activeNodeTemplateToIndexMap"), templateMap->nodes, templateMapSize, templateMapId);
         Struct_140acbb50* childIndices = (Struct_140acbb50*)this->activeNodesChildrenIndices.unk00;  // src: GUESS (medium)
         int childIndicesCapacity = childIndices->capacityAndFlags;  // src: GUESS (medium)
         if (childIndicesCapacity >= 0 || ar[0x20]) {
             unsigned childIndicesId = hkStatisticsCollector_getAllocatedSize(childIndices->nodes, 4 * ((unsigned)childIndicesCapacity & 0x3fffffffu));  // src: GUESS (low)
-            ((hkStatisticsCollector*)ar)->addChunk(3, (const char*)("activeNodesChildrenIndices"), childIndices->nodes, 4 * childIndices->count, childIndicesId);
+            ((hkStatisticsCollector*)ar)->addChunk(3, ("activeNodesChildrenIndices"), childIndices->nodes, 4 * childIndices->count, childIndicesId);
         }
     }
     ((hkStatisticsCollector*)ar)->addReferencedObject((const char*)("eventIdMap"), (hkReferencedObject*)this->eventIDMap.unk00, 0);
@@ -743,7 +741,7 @@ void* hkbBehaviorGraph::getGlobalTransitionData() {
 // Reconstruct sub_140b31ef0: allocates a temporary zeroed buffer from the TLS LIFO arena and calls sub_140ab7e30.
 __int64 hkbBehaviorGraph::startEchoOnSubgraph(int byteCount /* src: GUESS (medium) */) {
     SKD_FN(140b31ef0);
-    Opaque_140b31ef0_a1* archive = (Opaque_140b31ef0_a1*)this;
+    hkbBehaviorGraph* archive = this;
     ArrData_140b31ef0 arr;
     arr.data = nullptr;
     arr.size = 0;
@@ -800,7 +798,7 @@ __int64 hkbBehaviorGraph::startEchoOnSubgraph(int byteCount /* src: GUESS (mediu
     int freeAligned = (arr.initialCap + 0x7F) & ~0x7F;
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int step = (freeAligned + 0xF) & ~0xF;
-    if (freeAligned > tls2->stack.slabSize || local + step != (char*)tls2->stack.cur || (char*)tls2->stack.firstNonLifoEnd == local) {
+    if (freeAligned > tls2->stack.slabSize || local + step != tls2->stack.cur || tls2->stack.firstNonLifoEnd == local) {
         hkLifoAllocator_slowBlockFree(tls2, local, step);
     } else {
         tls2->stack.cur = local;

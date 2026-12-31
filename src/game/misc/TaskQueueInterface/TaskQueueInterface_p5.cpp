@@ -39,7 +39,6 @@ struct Rec {
 };
 }
 struct Opaque_140667d80_payload;
-struct Opaque_140667d80_queue;
 extern "C" void* HitData_ctor(void*, const void*);  // 1407ef890
 namespace {
 struct Obj90 {
@@ -49,7 +48,6 @@ struct Obj90 {
     __declspec(noinline) Obj90(void* a) { HitData_ctor(this, a); }
 };
 }
-struct Opaque_140667f10_q;
 // 14066bfc0
 namespace {
 struct Rec140667f50 {
@@ -67,7 +65,6 @@ struct Rec_1406681b0 {
     void* p;
 };
 }
-struct Opaque_140668350_queue;
 // 14066bfc0
 namespace {
 struct Msg19 {
@@ -118,9 +115,6 @@ struct Struct_140668640_obj {
 };
 static_assert(sizeof(Struct_140668640_obj) == 0xC, "Struct_140668640_obj layout");
 }
-// Opaque_140668640_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140668640_self;
-struct Opaque_140668680_queue;
 namespace {
 // Struct_140668730_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140668730_refObj {
@@ -160,7 +154,6 @@ struct Struct_1406688f0_obj {
 };
 static_assert(sizeof(Struct_1406688f0_obj) == 0xC, "Struct_1406688f0_obj layout");
 }
-struct Opaque_140668930_q;
 namespace {
 // Struct_140668a90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668a90_refObj {
@@ -212,7 +205,6 @@ struct DispatchArgs {
     long long q;
 };
 }
-struct Opaque_140668f20_queue;
 // 14066bfc0
 namespace {
 struct Rec_140669010 {
@@ -225,7 +217,6 @@ struct Rec_140669010 {
 }
 extern "C" unsigned* BSPointerHandleManager_TESObjectREFR_CreateHandle(unsigned* out, TESObjectREFR* ref);  // 1405c8a80
 extern "C" int DAT_14219e55c;
-struct Opaque_140669220_self;
 // 14066bfc0
 namespace {
 struct Rec_140669220 {
@@ -290,7 +281,6 @@ static_assert(sizeof(Struct_1406693a0_refCounted) == 0xC, "Struct_1406693a0_refC
 // sub_140669450 -- queue task 0x57: record {+0 tag 0x57, +8 b} (retail [rsp+0x20] tag, [rsp+0x28] b, 0x88-byte frame);
 // sub_14066bfc0(a, rec).
 // sub_14066bfc0 is TaskQueueInterface::TryQueueTask (known name, comment only).
-struct Opaque_140669450_queue;
 // Opaque_140669770_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140669770_extra;
 // 14066bfc0
@@ -320,14 +310,14 @@ void TaskQueueInterface::QueueReferenceUpdate(void* obj__p) {
 // sub_140667d80  name: TaskQueueInterface::QueueRefcountedTask  // src: GUESS (confidence: medium) (builds a type-0x10 message, bumps obj refcount at +0x28, wraps payload in new Obj90, posts to queue)
 void TaskQueueInterface::QueueRefcountedTask(Actor* obj /* src: GUESS (low) */, void* payload__p) {
     SKD_FN(140667d80);
-    Opaque_140667d80_queue* queue /* src: GUESS (low) */ = (Opaque_140667d80_queue*)this;
+    TaskQueueInterface* queue /* src: GUESS (low) */ = this;
     Opaque_140667d80_payload* payload /* src: GUESS (low) */ = (Opaque_140667d80_payload*)payload__p;
     AutoMemContext tag(MC_AI_COMBAT);
     MSG_UNION(char* o; void* n;)
     u.m.type = 0x10;
     u.m.o = (char*)obj;
     // obj gets a refcount bump at +0x28 (Actor::_refCount) before the message is sent
-    if (obj) _InterlockedIncrement((long*)&obj->_refCount);
+    if (obj) _InterlockedIncrement(&obj->_refCount);
     u.m.n = new Obj90(payload);
     TaskQueueInterface_TryQueueTask(queue, &u);
 }
@@ -336,7 +326,7 @@ void TaskQueueInterface::QueueRefcountedTask(Actor* obj /* src: GUESS (low) */, 
 // post message 0x11 {a}.
 void TaskQueueInterface::PostPointerMessage(ValueModifierEffect* a) {
     SKD_FN(140667f10);
-    Opaque_140667f10_q* q = (Opaque_140667f10_q*)this;
+    TaskQueueInterface* q = this;
     if (a != 0) {
         MSG_UNION(void* a;)
         u.m.a = a;
@@ -380,7 +370,7 @@ void TaskQueueInterface::QueueTask(Actor* obj /* src: GUESS (low) */) {
         } msg;  // src: GUESS (medium)
         msg.tag = 0x52;
         msg.p = obj;
-        _InterlockedIncrement((volatile long*)&obj->_refCount);
+        _InterlockedIncrement(&obj->_refCount);
         TaskQueueInterface_TryQueueTask(self, &msg);
     }
 }
@@ -398,7 +388,7 @@ void TaskQueueInterface::QueueTaskEntry(Actor* obj /* src: GUESS (medium) */, IA
             taskRecord.val = static_cast<ActorState&>(*obj).DoGetNumericID();
             taskRecord.p = arg->Clone();
             // refcount bump on obj before handing the record off
-            _InterlockedIncrement((volatile long*)&obj->_refCount);
+            _InterlockedIncrement(&obj->_refCount);
             TaskQueueInterface_TryQueueTask(owner, &taskRecord);
         }
     }
@@ -408,21 +398,21 @@ void TaskQueueInterface::QueueTaskEntry(Actor* obj /* src: GUESS (medium) */, IA
 // Posts message 0x55 carrying a refcounted object; the object's refcount (+0x28) is bumped before posting.
 void TaskQueueInterface::PostRefMessage0x55(Actor* refObj /* src: GUESS (medium) */) {
     SKD_FN(140668350);
-    Opaque_140668350_queue* queue /* src: GUESS (low) */ = (Opaque_140668350_queue*)this;
+    TaskQueueInterface* queue /* src: GUESS (low) */ = this;
     MSG_UNION(char* o;)
     u.m.type = 0x55;
     u.m.o = (char*)refObj;
-    _InterlockedIncrement((long*)&refObj->_refCount);
+    _InterlockedIncrement(&refObj->_refCount);
     TaskQueueInterface_TryQueueTask(queue, &u);
 }
 
 // sub_1406683b0  name: TaskQueueInterface::QueueInitHavok  // src: GUESS (confidence: high) (queues the reference; all callers run InitHavok directly when the task queue is not needed)
 void TaskQueueInterface::QueueInitHavok(long long obj) {
     SKD_FN(1406683b0);
-    void* queue /* src: GUESS (low) */ = (void*)this;
+    void* queue /* src: GUESS (low) */ = this;
     Msg19 msg;  // src: GUESS (medium) -- message passed to sub_14066bfc0
     msg.type = 0x36;
-    if (obj != 0) _InterlockedIncrement((long*)&((TESObjectREFR*)obj)->_refCount);  // addref before the message takes ownership
+    if (obj != 0) _InterlockedIncrement(&((TESObjectREFR*)obj)->_refCount);  // addref before the message takes ownership
     msg.obj = obj;
     TaskQueueInterface_TryQueueTask(queue, &msg);
 }
@@ -433,7 +423,7 @@ void TaskQueueInterface::QueueTask_140668440(BSFadeNode* obj /* src: GUESS (medi
     char* self /* src: GUESS (low) */ = (char*)this;
     if (obj) {
         // take a reference on obj (refcount at +8) before handing it off
-        _InterlockedIncrement((volatile long*)&obj->_refCount);
+        _InterlockedIncrement(&obj->_refCount);
         Arg140668440 arg;  // src: GUESS (medium)
         arg.p = obj;
         arg.v = 0x14;
@@ -477,7 +467,7 @@ void TaskQueueInterface::QueueRefCountedTask_140668600(char* arg /* src: GUESS (
 // sub_140668640  name: TaskQueueInterface::QueueObjectFloatTask  // src: GUESS (confidence: low) (AddRefs obj at +8, packs {type 0x28, obj, float} into a message, posts it via sub_14066bfc0)
 void TaskQueueInterface::QueueObjectFloatTask(void* obj__p, float value /* src: GUESS (medium) */) {
     SKD_FN(140668640);
-    Opaque_140668640_self* self /* src: GUESS (medium) */ = (Opaque_140668640_self*)this;
+    TaskQueueInterface* self /* src: GUESS (medium) */ = this;
     Struct_140668640_obj* obj /* src: GUESS (medium) */ = (Struct_140668640_obj*)obj__p;
     struct Msg {
         int type;
@@ -499,18 +489,18 @@ void TaskQueueInterface::QueueObjectFloatTask(void* obj__p, float value /* src: 
 // post message 0x31 {obj (nullable, rc +0x28 when non-null)}.
 void TaskQueueInterface::PostMessage31(Actor* obj /* src: GUESS (medium) */) {
     SKD_FN(140668680);
-    Opaque_140668680_queue* queue /* src: GUESS (low) */ = (Opaque_140668680_queue*)this;
+    TaskQueueInterface* queue /* src: GUESS (low) */ = this;
     MSG_UNION(char* o;)
     u.m.type = 0x31;
     u.m.o = (char*)obj;
-    if (obj) _InterlockedIncrement((long*)&obj->_refCount);  // refcount at +0x28
+    if (obj) _InterlockedIncrement(&obj->_refCount);  // refcount at +0x28
     TaskQueueInterface_TryQueueTask(queue, &u);
 }
 
 // sub_140668730  name: TaskQueueInterface::QueueReferenceTask  // src: GUESS (confidence: medium) (builds a record with fixed type 0x3C and refObj, addrefs refObj at +8, then forwards to the queue-in)
 void TaskQueueInterface::QueueReferenceTask(void* refObj__p, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */, char flagD /* src: GUESS (low) */) {
     SKD_FN(140668730);
-    void* self /* src: GUESS (medium) */ = (void*)this;
+    void* self /* src: GUESS (medium) */ = this;
     Opaque_140668730_refObj* refObj /* src: GUESS (medium) */ = (Opaque_140668730_refObj*)refObj__p;
     ArgRec r;  // src: GUESS (medium) (task record passed to the queue-in)
     r.d = flagD;
@@ -538,7 +528,7 @@ void TaskQueueInterface::QueueTask_140668780(Actor* arg /* src: GUESS (medium) *
         rec.data = arg;
         rec.flag = flag;
         // take a reference on the object before handing the record off
-        _InterlockedIncrement((volatile long*)&arg->_refCount);
+        _InterlockedIncrement(&arg->_refCount);
         TaskQueueInterface_TryQueueTask(self, &rec);
     }
 }
@@ -553,7 +543,7 @@ void TaskQueueInterface::QueueTask_1406688b0(Actor* owner /* src: GUESS (medium)
     rec.owner = owner;
     rec.flag = flag;
     // Actor::_refCount (+0x28) is bumped atomically before the call
-    _InterlockedIncrement((volatile long*)&owner->_refCount);
+    _InterlockedIncrement(&owner->_refCount);
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -579,11 +569,11 @@ void TaskQueueInterface::QueueTask_1406688f0(void* obj__p) {
 // post message 0x46 {obj (nullable, rc +0x28 when non-null)}.
 void TaskQueueInterface::PostObjectMessage(TESObjectREFR* obj) {
     SKD_FN(140668930);
-    Opaque_140668930_q* q = (Opaque_140668930_q*)this;
+    TaskQueueInterface* q = this;
     MSG_UNION(char* o;)
     u.m.type = 0x46;
     u.m.o = (char*)obj;
-    if (obj) _InterlockedIncrement((long*)&obj->_refCount);  // +0x28 is the refcount
+    if (obj) _InterlockedIncrement(&obj->_refCount);  // +0x28 is the refcount
     TaskQueueInterface_TryQueueTask(q, &u);
 }
 
@@ -613,7 +603,7 @@ void TaskQueueInterface::QueueAddRef(Actor* arg /* src: GUESS (high) */) {
     r.p = arg;
     // take a reference on arg (refcount at +0x28) before passing the record on
     if (arg)
-        _InterlockedIncrement((volatile long*)&arg->_refCount);
+        _InterlockedIncrement(&arg->_refCount);
     TaskQueueInterface_TryQueueTask(self, &r);
 }
 
@@ -641,7 +631,7 @@ void TaskQueueInterface::QueueRefTask_140668d60(Actor* refObj /* src: GUESS (med
     rec.b2 = flagB;
     // take a reference on refObj (_refCount, Actor offset 0x28) before handing the record over
     if (refObj)
-        _InterlockedIncrement((volatile long*)&refObj->_refCount);
+        _InterlockedIncrement(&refObj->_refCount);
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -657,7 +647,7 @@ void TaskQueueInterface::EnqueueRefTask(Actor* arg /* src: GUESS (medium) */) {
     rec.ptr = arg;
     // refcount at +0x28 of arg (Actor::_refCount)
     if (arg)
-        _InterlockedIncrement((volatile long*)&arg->_refCount);
+        _InterlockedIncrement(&arg->_refCount);
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -684,9 +674,9 @@ void TaskQueueInterface::QueueTask_140668e60(Actor* request /* src: GUESS (low) 
     char* self /* src: GUESS (low) */ = (char*)this;
     if (request) {
         // Each record holds a reference on request (+0x28, _refCount) and payload (+8) while it is queued.
-        _InterlockedIncrement((volatile long*)&request->_refCount);
+        _InterlockedIncrement(&request->_refCount);
         if (payload)
-            _InterlockedIncrement((volatile long*)&payload->_refCount);
+            _InterlockedIncrement(&payload->_refCount);
         DispatchArgs args;  // src: GUESS (medium)
         args.p = (long long)request;
         args.tag = 0x35;
@@ -699,7 +689,7 @@ void TaskQueueInterface::QueueTask_140668e60(Actor* request /* src: GUESS (low) 
 // sub_140668f20 -- post event {type 0x2b, value from sub_1402f60c0(obj,&tmp)} via sub_14066bfc0
 void TaskQueueInterface::PostObjectEvent(Actor* obj /* src: GUESS (low) */) {
     SKD_FN(140668f20);
-    Opaque_140668f20_queue* queue /* src: GUESS (low) */ = (Opaque_140668f20_queue*)this;
+    TaskQueueInterface* queue /* src: GUESS (low) */ = this;
     char valueBuf[16];  // src: GUESS (medium) scratch buffer passed to sub_1402f60c0
     struct {
         int type;
@@ -749,7 +739,7 @@ void TaskQueueInterface::QueueRefFlagEvent(TESObjectREFR* ref /* src: GUESS (med
 // builds a small record {code=0x45, flag=flag} on the stack and forwards it to TryQueueTask
 void TaskQueueInterface::PostFlagTask(char flag /* src: GUESS (medium) */) {
     SKD_FN(140669220);
-    Opaque_140669220_self* self = (Opaque_140669220_self*)this;
+    TaskQueueInterface* self = this;
     Rec_140669220 rec;  // src: GUESS (medium) (task record passed to TryQueueTask)
     rec.flag = flag;
     rec.code = 0x45;
@@ -802,7 +792,7 @@ void TaskQueueInterface::DispatchTaggedRefcountedObj(BSTempEffect* obj /* src: G
     tagArg.tag = 0x4E;
     tagArg.obj = obj;
     // _refCount (+8) is bumped atomically before forwarding
-    _InterlockedIncrement((volatile long*)&obj->_refCount);
+    _InterlockedIncrement(&obj->_refCount);
     TaskQueueInterface_TryQueueTask(self, &tagArg);
 }
 
@@ -814,7 +804,7 @@ void TaskQueueInterface::QueueRefCountedEvent(BSTempEffectWeaponBlood* object /*
     frame.tag = 0x4F;
     frame.payload = object;
     // Take a reference on the object at +8 before handing it to the callee.
-    _InterlockedIncrement((volatile long*)&object->_refCount);
+    _InterlockedIncrement(&object->_refCount);
     ((void (*)(void* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */))TaskQueueInterface_TryQueueTask)(self, &frame.tag);
 }
 
@@ -845,7 +835,7 @@ void TaskQueueInterface::PostRefCountedMessage_1406693d0(Character* obj /* src: 
     rec.tag = 0x50;
     rec.obj = (char*)obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)&obj->_refCount);  // refcount at +0x28
+        _InterlockedIncrement(&obj->_refCount);  // refcount at +0x28
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -855,7 +845,7 @@ void TaskQueueInterface::PostRefCountedMessage_1406693d0(Character* obj /* src: 
 // sub_14066bfc0 is TaskQueueInterface::TryQueueTask (known name, comment only).
 void TaskQueueInterface::QueueTask_Tag57(unsigned int payload /* src: GUESS (medium) */) {
     SKD_FN(140669450);
-    Opaque_140669450_queue* queue /* src: GUESS (medium) */ = (Opaque_140669450_queue*)this;
+    TaskQueueInterface* queue /* src: GUESS (medium) */ = this;
     unsigned int record[34];  // src: GUESS (high) task record, 0x88 bytes
     record[0] = 0x57u;
     record[2] = payload;
@@ -890,7 +880,7 @@ void TaskQueueInterface::QueueRefTask_140669730(BSGeometry* refObj /* src: GUESS
     rec.tag = 0x61;
     rec.p = refObj;
     rec.q = extra;
-    _InterlockedIncrement((volatile long*)&refObj->_refCount);  // refcount at +8
+    _InterlockedIncrement(&refObj->_refCount);  // refcount at +8
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -907,7 +897,7 @@ void TaskQueueInterface::SubmitTask(Actor* ownerA /* src: GUESS (low) */, Actor*
     r.p2 = ownerB;
     r.p3 = extra;
     // Take a reference on both owners (Actor::_refCount at +0x28) before handing the record off.
-    _InterlockedIncrement((volatile long*)&ownerA->_refCount);
-    _InterlockedIncrement((volatile long*)&ownerB->_refCount);
+    _InterlockedIncrement(&ownerA->_refCount);
+    _InterlockedIncrement(&ownerB->_refCount);
     TaskQueueInterface_TryQueueTask(self, &r);
 }

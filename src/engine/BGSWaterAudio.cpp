@@ -10,7 +10,6 @@
 #include "types/TESDataHandler.h"
 #include "types/BSAudioManager.h"
 #include "types/TESForm.h"
-struct Opaque_140523200_handle;
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cur /* src: GUESS (low) */, unsigned int req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);  // 140ce0c10
 extern "C" char vtbl_1418e4030[];
 extern "C" unsigned DAT_1420b35f8;
@@ -173,7 +172,7 @@ struct TagScope_140524080 {
 // sub_140523200: Reserves capacity in global small-array and sets status byte under TLS tag 0x2C.
 void* BGSWaterAudio::Construct_140523200() {
     SKD_FN(140523200);
-    Opaque_140523200_handle* handle /* src: GUESS (low) */ = (Opaque_140523200_handle*)this;
+    BGSWaterAudio* handle /* src: GUESS (low) */ = this;
     BGSWaterAudio_pInstance = handle;
     AutoMemContext tag(MC_AUDIO_SOUND);
     {
@@ -190,7 +189,7 @@ void* BGSWaterAudio::Construct_140523200() {
 // sub_140523d60: removes an entry by 64-bit key from the global scatter table at 0x1420b36f8 and cleans up its handle array
 void BGSWaterAudio::UnRegisterWaterAudioEmitter(unsigned long long key /* src: GUESS (high) */) {
     SKD_FN(140523d60);
-    (void)((void*)this);
+    (void)(this);
     AutoMemContext tagScope(MC_AUDIO_SOUND);
     SpinLockGuard lockGuard(&g_BGSWaterAudio_data_2);
 

@@ -45,14 +45,11 @@ struct T {
     }
 };
 }
-struct Opaque_1406c7bf0_criticalHit;
 extern "C" void* CriticalHit_GetEventSource(void);
 extern "C" long long sub_1406d1b40(BSTEventSource* a, void* b);
 extern "C" long long BSTEventSource_RemoveEventSink_d22a0(void*, long long);
 // Opaque_1406d02a0_param2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406d02a0_param2;
-// Opaque_1406d02a0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406d02a0_self;
 extern "C" void sub_1406d10f0(void* obj, void* args);
 
 // sub_1406d1750  name: CriticalHit::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
@@ -82,7 +79,7 @@ void* CriticalHit::GetEventSource() {
 // Calls sub_1406d1750() (CriticalHit::GetEventSource per known names) and tail-calls sub_1406d1b40(eventSource, criticalHit).
 long long CriticalHit::SendEvent() {
     SKD_FN(1406c7bf0);
-    Opaque_1406c7bf0_criticalHit* criticalHit /* src: GUESS (low) */ = (Opaque_1406c7bf0_criticalHit*)this;
+    CriticalHit* criticalHit /* src: GUESS (low) */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)CriticalHit_GetEventSource();  // src: GUESS (medium) (return of GetEventSource)
     return sub_1406d1b40(eventSource, criticalHit);
 }
@@ -100,7 +97,7 @@ long long CriticalHit::ProcessEvent() {
 // sub_1406d02a0  name: CriticalHit::SendEvent  // src: GUESS (confidence: medium) (packs self, param2, flag into args, fetches CriticalHit::GetEventSource, dispatches args to the even)
 void CriticalHit::SendEvent_1406d02a0(void* param2__p, char flag /* src: GUESS (low) */) {
     SKD_FN(1406d02a0);
-    Opaque_1406d02a0_self* self /* src: GUESS (low) */ = (Opaque_1406d02a0_self*)this;
+    CriticalHit* self /* src: GUESS (low) */ = this;
     Opaque_1406d02a0_param2* param2 /* src: GUESS (low) */ = (Opaque_1406d02a0_param2*)param2__p;
     struct Args {
         void* target;  // src: GUESS (low)

@@ -20,7 +20,7 @@
 #include "types/Struct_140502030.h"
 #include "types/Struct_1404f9830.h"
 #include "field_vcall_ref_extra_handle.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSVirtualPathingNode.h"
 #include "types/MovementControllerAI.h"
 #include "types/PathingStreamSaveGame.h"
 #include "types/Struct_1408ded50.h"
@@ -539,12 +539,12 @@ void BSPathingSolution::Destruct_1411d7300() {
   {
     AutoMemContext scope(MC_NM_PATH);  // src: GUESS (medium) (RAII restore of the TLS alloc tag)
     int storageFlag = self->_refCount;  // src: GUESS (high) (sign of +8 selects inline vs heap storage)
-    Struct_1411b6ab0* elemCursor = (Struct_1411b6ab0*)&self->arbiterCapacity;  // src: GUESS (medium) (element cursor for array A) [retyped elemCursor -> Struct_1411b6ab0: GUESS (confidence: low), read off the code]
+    BSVirtualPathingNode* elemCursor = (BSVirtualPathingNode*)&self->arbiterCapacity;  // src: GUESS (medium) (element cursor for array A)
     long long* elemData = (long long*)elemCursor;  // src: GUESS (medium) (array A data pointer, null means empty)
     if (storageFlag >= 0) elemData = (long long*)*(long long*)elemCursor;
     if (elemData != 0) {
       unsigned long long remainingA = *(unsigned int*)&self->unk080;  // src: GUESS (medium) (element count of array A)
-      if (storageFlag >= 0) elemCursor = (Struct_1411b6ab0*)*(long long*)elemCursor;
+      if (storageFlag >= 0) elemCursor = (BSVirtualPathingNode*)*(long long*)elemCursor;
       if (*(unsigned int*)&self->unk080 != 0) {
         do {
           BSVirtualPathingNode_dtor(elemCursor);

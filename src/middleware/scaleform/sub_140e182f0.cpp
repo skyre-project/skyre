@@ -1,11 +1,10 @@
 // name: GFxFontDataCompactedSwf::~GFxFontDataCompactedSwf  // src: SCALEFORM_SDK (identical code 1.000, 1 matched callees agree; declared GFxFontDataCompactedSwf::~GFxFontDataCompactedSwf(void))
 // Destructor-style teardown: vptr reset, virtual notify on global, member teardowns, base tail-call.
 #include "types/GFxFontDataCompactedSwf.h"
+#include "types/GFxTextureGlyphData.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-// Opaque_140e182f0_v: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e182f0_v;
 
 namespace {
 // Struct_140e182f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -31,7 +30,7 @@ extern "C" void** sub_140e182f0(GFxFontDataCompactedSwf* self /* src: GUESS (hig
     obj->vtbl->Free(obj, self->unk70);
     GRefCountImplCore_dtor_f3100((void**)self + 9);
     GArrayPagedBase_ClearAndRelease_18070((void**)self + 5);
-    Opaque_140e182f0_v* v = (Opaque_140e182f0_v*)(self->pTextureGlyphData);
+    GFxTextureGlyphData* v = (self->pTextureGlyphData);
     if (v)
         GRefCountNTSImpl_Release(v);
     (*(void**)self) = GFxFont_vftable;

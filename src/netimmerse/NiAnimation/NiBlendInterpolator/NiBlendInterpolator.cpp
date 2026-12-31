@@ -97,9 +97,6 @@ struct Struct_140f5b7e0_newObj {
 static_assert(sizeof(Struct_140f5b7e0_newObj) == 0x10, "Struct_140f5b7e0_newObj layout");
 }
 
-// Opaque_140f5b7e0_newObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f5b7e0_newObj;
-
 // Opaque_140f5c190_otherObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f5c190_otherObj;
 
@@ -264,14 +261,14 @@ long long NiBlendInterpolator::CopyMembers(char* dst__p /* src: GUESS (medium) *
             char* dstArray = (char*)dst->interpArray;  // src: GUESS (medium)
             NiObject* srcObj = (NiObject*)*(void**)(srcArray + offset);  // src: GUESS (medium)
             if (srcObj) {
-                Opaque_140f5b7e0_newObj* newObj = (Opaque_140f5b7e0_newObj*)srcObj->CreateClone(ctx);  // src: GUESS (medium)
+                NiObject* newObj = srcObj->CreateClone(ctx);  // src: GUESS (medium)
                 NiRefObject* oldObj = (NiRefObject*)*(volatile int**)(dstArray + offset);  // src: GUESS (medium)
-                if ((volatile int*)oldObj != (volatile int*)newObj) {
+                if (oldObj != newObj) {
                     if (newObj)
                         _InterlockedIncrement((volatile long*)((Struct_140f5b7e0_newObj*)newObj)->refCount);
                     *(void**)(dstArray + offset) = newObj;
                     if (oldObj) {
-                        if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
+                        if (_InterlockedExchangeAdd(&oldObj->_refCount, -1) == 1)
                             oldObj->DeleteThis();
                     }
                 }
@@ -436,9 +433,9 @@ char NiBlendInterpolator::AddInterpInfo(void* object__p /* src: GUESS (medium) *
     if (oldObject != object) {
         // Take a reference on the new object and release the old one.
         if (object)
-            _InterlockedIncrement((volatile long*)&object->_refCount);
+            _InterlockedIncrement(&object->_refCount);
         slot->interpolator = object;
-        if (oldObject && _InterlockedExchangeAdd((volatile long*)&oldObject->_refCount, -1) == 1)
+        if (oldObject && _InterlockedExchangeAdd(&oldObject->_refCount, -1) == 1)
             oldObject->DeleteThis();
     }
     slot->easeSpinner = value;
@@ -486,7 +483,7 @@ char* NiBlendInterpolator::RemoveInterpInfo(unsigned char slotIndex /* src: GUES
     if (entry->slotObj) {
         entry->slotObj = 0;
         // Drop the slot's reference; destroy the object when it was the last one.
-        if (_InterlockedExchangeAdd((volatile long*)&slotObj->_refCount, 0xFFFFFFFF) == 1)
+        if (_InterlockedExchangeAdd(&slotObj->_refCount, 0xFFFFFFFF) == 1)
             slotObj->DeleteThis();
     }
     Struct_140f5c550_stateByte* stateByte = (Struct_140f5c550_stateByte*)&this->nextHighPriority;  // src: GUESS (medium)
@@ -720,7 +717,7 @@ long long NiBlendInterpolator::PostProcessCloning(long long hashMap__p /* src: G
         if (entry->next) {
             while (entry->key != (long long)this) {
                 entry = entry->next;
-                if (entry == (HEnt*)hashMap->sentinel)
+                if (entry == hashMap->sentinel)
                     goto LABEL_7;
             }
             found = (Struct_140f5c9f0_found*)entry->val;
@@ -743,7 +740,7 @@ LABEL_7:
         if (buckets2 && (entry2 = &((HEnt*)buckets2)[(hash & (unsigned)(hashMap->capacity - 1))], entry2->next)) {
             while (entry2->key != subInterp) {
                 entry2 = entry2->next;
-                if (entry2 == (HEnt*)hashMap->sentinel)
+                if (entry2 == hashMap->sentinel)
                     goto LABEL_16;
             }
             result = entry2->val;

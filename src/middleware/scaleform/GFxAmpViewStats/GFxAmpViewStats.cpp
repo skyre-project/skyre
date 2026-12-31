@@ -74,8 +74,6 @@ struct Struct_140de86b0_self {
 };
 static_assert(sizeof(Struct_140de86b0_self) == 0x100, "Struct_140de86b0_self layout");
 }
-// Opaque_140de86b0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140de86b0_self;
 extern "C" long long GHashSetBase_Clear_e83d0(void* stateBlock /* src: GUESS (low) */);  // 140de83d0
 namespace {
 // Struct_140de9a10_self: the part of an object this function uses; src: SHAPE (a view, used as GFxAmpViewStats by the code it comes from or goes to, field names from there)
@@ -191,7 +189,7 @@ void GFxAmpViewStats::ClearAmpSourceLineStats() {
 // sub_140de86b0: EnterCriticalSection(self+0x70); sub_140de83d0(self+0xF8); LeaveCriticalSection(self+0x70)
 void GFxAmpViewStats::ClearMarkers() {
     SKD_FN(140de86b0);
-    Opaque_140de86b0_self* self = (Opaque_140de86b0_self*)this;
+    GFxAmpViewStats* self = this;
     // Lock at +0x70 guards the state at +0xF8 passed to sub_140de83d0.
     EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140de86b0_self*)self)->ViewLock_cs);
     GHashSetBase_Clear_e83d0(((Struct_140de86b0_self*)self)->markers);

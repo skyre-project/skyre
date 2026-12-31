@@ -1,7 +1,7 @@
 // name: png_write_bKGD  // src: FO4_PDB (png_write_bKGD, obj ?, string sim 0.76)
 // sub_1411ac980: png_write_bKGD (writes the PNG bKGD background color chunk)
 #include <stdint.h>
-struct PngReadContext;
+#include "types/png_struct.h"
 
 namespace {
 // Struct_1411ac980_png_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1411ac980_png_ptr) == 0x414, "Struct_1411ac980_png_p
 
 extern "C" void png_calculate_crc(void* png_ptr, const void* buf, uint64_t length);  // 141196a30
 extern "C" void png_reset_crc(void* png_ptr);  // 141197330
-extern "C" int png_warning_a16f0(PngReadContext* png_ptr, const char* msg);  // 1411a16f0
+extern "C" int png_warning_a16f0(png_struct* png_ptr, const char* msg);  // 1411a16f0
 extern "C" void png_write_data_a1850(void* png_ptr, const void* data, uint64_t length);  // 1411a1850
 
 namespace {
@@ -70,7 +70,7 @@ extern "C" void sub_1411ac980(uint8_t* png_ptr /* src: GUESS (high) */, const pn
         uint16_t num_palette = ((Struct_1411ac980_png_ptr*)png_ptr)->numPalette;  // src: GUESS (medium) (palette entry count)
         if ((num_palette != 0 || (((Struct_1411ac980_png_ptr*)png_ptr)->mngFeatures & 1) == 0) &&
             back->index > num_palette) {
-            png_warning_a16f0((PngReadContext*)png_ptr, "Invalid background palette index");
+            png_warning_a16f0((png_struct*)png_ptr, "Invalid background palette index");
             return;
         }
 
@@ -82,7 +82,7 @@ extern "C" void sub_1411ac980(uint8_t* png_ptr /* src: GUESS (high) */, const pn
         png_save_uint_16(buf + 2, back->green);
         png_save_uint_16(buf + 4, back->blue);
         if (png_ptr[0x257] == 8 && (buf[0] | buf[2] | buf[4]) != 0) {
-            png_warning_a16f0((PngReadContext*)png_ptr, "Ignoring attempt to write 16-bit bKGD chunk when bit_depth is 8");
+            png_warning_a16f0((png_struct*)png_ptr, "Ignoring attempt to write 16-bit bKGD chunk when bit_depth is 8");
             return;
         }
 
@@ -90,7 +90,7 @@ extern "C" void sub_1411ac980(uint8_t* png_ptr /* src: GUESS (high) */, const pn
         png_write_chunk_data(png_ptr, buf, 6);
     } else {
         if (back->gray >= (1 << png_ptr[0x257])) {
-            png_warning_a16f0((PngReadContext*)png_ptr, "Ignoring attempt to write bKGD chunk out-of-range for bit_depth");
+            png_warning_a16f0((png_struct*)png_ptr, "Ignoring attempt to write bKGD chunk out-of-range for bit_depth");
             return;
         }
 

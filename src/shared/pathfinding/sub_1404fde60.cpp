@@ -4,7 +4,7 @@
 // from the target's forward) and horizontal distance from the builder start. The entry is the sample with the
 // smallest heading change (start near the orbit) or the nearest sample beyond 3 steps (start far away); the
 // orbit runs in the turn's direction. Always returns true.
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140502030.h"
@@ -174,8 +174,8 @@ extern "C" void* BSPathingLocation_ctor_b6810(void* out, void* pos, void* space)
 extern "C" void BSPathingLocation_ctor_b6600(void* dst, void* src);  // 1411b6600
 extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
+extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(float* a, void* b);  // 14120e4f0
 extern "C" float MovementUtils_ComputeHeadingFromVector(float* v);  // 14120e4a0
 extern "C" float MovementUtils_ComputePitchFromVector(float* v);  // 14120e4c0

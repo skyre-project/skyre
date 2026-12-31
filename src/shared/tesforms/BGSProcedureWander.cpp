@@ -1,5 +1,6 @@
 // BGSProcedureWander: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWander.h
+#include "types/ProcedureFactory.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/Struct_1404696e0.h"
 #include "types/Struct_140494b80.h"
@@ -9,7 +10,6 @@
 #include "types/BGSProcedureWanderExecState.h"
 #include "types/BGSProcedureWander.h"
 #include "types/BGSVisitProceduresInitActorLocation.h"
-#include "types/Struct_14045c9f0.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -125,7 +125,7 @@ static_assert(sizeof(Struct_140494cd0_tlsBlock) == 0x2A10, "Struct_140494cd0_tls
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -240,7 +240,7 @@ void BGSProcedureWander::InitSDM() {
     try {
         char* fixedStr[1];  // src: GUESS (medium) BSFixedString out-param for "Wander"
         Opaque_140494cd0_factoryEntry* factoryEntry;  // src: GUESS (medium) pointer to the static factory slot
-        Struct_14045c9f0* entry;  // src: GUESS (medium) factory object + 8 passed to registration
+        ProcedureFactory::CreatorMap* entry;  // src: GUESS (medium) factory object + 8 passed to registration
         char** nameStr;  // src: GUESS (medium) fixed string returned by ctor
         unsigned int tlsIndex;  // src: GUESS (medium) TLS slot index for this thread
         Struct_140494cd0_tlsBlock* tlsBlock;  // src: GUESS (medium) per-thread data block
@@ -260,7 +260,7 @@ void BGSProcedureWander::InitSDM() {
             if (BGSProcedureWander_InitSDM_guard == -1) {
                 factoryEntry = (Opaque_140494cd0_factoryEntry*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_33;
                 // ProcedureFactory::GetSingleton, then BSTScatterTable::InsertOrAssign
-                entry = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);
+                entry = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;
                 BSTScatterTable_InsertOrAssign_5c9f0((long long)entry, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, (long long*)&factoryEntry);
                 g_AutoRegisterFactory_BSFixedString_IProcedure_256_33 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_32;
                 crt_atexit(AtExit_AutoRegisterFactory_8bbf0);  // register atexit dtor

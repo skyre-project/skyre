@@ -5,7 +5,7 @@
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/TESObjectREFR.h"
 #include "types/Pathing.h"
 #include "field_vcall_fixed_strings_ref.h"
@@ -212,9 +212,8 @@ struct Struct_1404d9fd0_stepNode {
 };
 static_assert(sizeof(Struct_1404d9fd0_stepNode) == 0x60, "Struct_1404d9fd0_stepNode layout");
 }
-struct Struct_1411b6ab0;
 extern "C" unsigned char Pathing_GetPathingCell(Pathing* self, TESObjectREFR* obj, void* callbackData);  // 1404dae30
-extern "C" unsigned* BSPathingLocation_ctor_b6810(Struct_1411b6f20* self, unsigned* key, char** ref);  // 1411b6810
+extern "C" unsigned* BSPathingLocation_ctor_b6810(BSPathingLocation* self, unsigned* key, char** ref);  // 1411b6810
 namespace {
 struct H {
     void* p;
@@ -389,7 +388,7 @@ extern "C" NavMeshSearchSLPoint* NavMeshSearchSLPoint_ctor(void* self, float* ar
 extern "C" void NavMeshSearchSLPoint_dtor(void** a);  // 1404f1230
 extern "C" unsigned char NavMeshSearchSLPoint_FindStraightLinePath(void* self, long long a2, long long a3);  // 1404f1250
 extern "C" PathingRequestClosePoint* PathingRequestClosePoint_ctor_f2240(char* self);  // 1404f2240
-extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" bool BSPathing_Pathfind(Pathing* self, void* a2, void* a3);  // 1411b9480
 extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
@@ -435,10 +434,10 @@ struct RefPtr {
 struct TempLoc {
     unsigned data[12];
     __forceinline TempLoc(unsigned* key, char** ref) {
-        BSPathingLocation_ctor_b6810((Struct_1411b6f20*)data, key, ref);
+        BSPathingLocation_ctor_b6810((BSPathingLocation*)data, key, ref);
     }
     __forceinline ~TempLoc() {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)data);
+        BSPathingLocation_dtor_b6ab0((BSPathingLocation*)data);
     }
 };
 
@@ -456,7 +455,7 @@ struct PathingReqTemp {
     __forceinline ~PathingReqTemp() {
         vtbl = vtbl_1418dceb8;
         _InterlockedDecrement((volatile long*)(raw + 0x08));
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)(raw + 0x100));
+        BSPathingLocation_dtor_b6ab0((BSPathingLocation*)(raw + 0x100));
         PathingRequest_dtor(&vtbl);
     }
 };
@@ -585,10 +584,10 @@ struct PathPoint {
     char tail[0x10];  // 0x30 navmesh location: ctor sub_1411b6810 writes to +0x2c
 
     __forceinline PathPoint(unsigned* key, char** ref) {
-        BSPathingLocation_ctor_b6810((Struct_1411b6f20*)data, key, ref);
+        BSPathingLocation_ctor_b6810((BSPathingLocation*)data, key, ref);
     }
     __forceinline ~PathPoint() {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)data);
+        BSPathingLocation_dtor_b6ab0((BSPathingLocation*)data);
     }
 };
 
@@ -678,7 +677,7 @@ struct Obj56 {
 };
 struct ObjGuard {
     Obj56 o;
-    ~ObjGuard() { BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&o); }
+    ~ObjGuard() { BSPathingLocation_dtor_b6ab0((BSPathingLocation*)&o); }
 };
 }
 extern "C" bool sub_1404dcf90(void*, void*);
@@ -798,7 +797,7 @@ extern "C" Pathing* DAT_1431df208;
 
 // sub_1404d7280  name: Pathing::MakePathingLocation  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Pathing::MakePathingLocation: makes a BSPathingLocation from a reference's position, cell and world; called on the pathing singleton)
 // sub_1404d7280 -- build a temporary ref-counted object via sub_1404dae30(a, c, &h), hand it to sub_1411b6810(b, c+0x54, &h), release it; returns b.
-void* Pathing::MakePathingLocation(Struct_1411b6f20* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */) {
+void* Pathing::MakePathingLocation(BSPathingLocation* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */) {
     SKD_FN(1404d7280);
     H h;
     ::Pathing_GetPathingCell(this, owner, &h.p);
@@ -821,7 +820,7 @@ void* Pathing::MakePathingLocation(void* out /* src: GUESS (medium) */, void* lo
         key[1] = TESWorldSpace_GetKeyForWorldCoord(locationData);
         this->GetPathingCell((int*)key, (long long*)&ref);
     }
-    BSPathingLocation_ctor_b6810((Struct_1411b6f20*)out, (unsigned*)locationData, (char**)&ref);
+    BSPathingLocation_ctor_b6810((BSPathingLocation*)out, (unsigned*)locationData, (char**)&ref);
     return out;
 }
 
@@ -1061,7 +1060,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
 
                             closeReq.vtbl = vtbl_1418dcf48;
                             _InterlockedDecrement(&closeReq.refCount);
-                            BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)((char*)&closeReq + 0x100));
+                            BSPathingLocation_dtor_b6ab0((BSPathingLocation*)((char*)&closeReq + 0x100));
                             PathingRequest_dtor(&closeReq.vtbl);
 
                             result = closeHit ? 1 : 0;
@@ -1345,7 +1344,7 @@ bool Pathing::GetNavMeshZForLocation(void* key /* src: GUESS (medium) */, TESObj
     tempRef[1] = (void*)(intptr_t)-2;
     tempRef[0] = 0;
     this->GetPathingCell(key, lookupA, lookupB, tempRef);
-    BSPathingLocation_ctor_b6810((Struct_1411b6f20*)&keyGuard.o, (unsigned*)key, (char**)tempRef);
+    BSPathingLocation_ctor_b6810((BSPathingLocation*)&keyGuard.o, (unsigned*)key, (char**)tempRef);
     Struct_1404da580_heldRef* heldRef = (Struct_1404da580_heldRef*)tempRef[0];  // src: GUESS (medium) -- refcount lives at +8
     if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
         ((PolymorphicObject*)heldRef)->DeletingDtor(1);

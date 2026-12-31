@@ -1,6 +1,6 @@
 // name: WerewolfEffect::Create  // src: GUESS (confidence: medium) (allocates 0x90 bytes via MemoryManager, runs a ctor, stores vtable, returns the object or null)
 // sub_1405e7e10: TLS-tagged once-guarded alloc of 0x90 bytes + WerewolfEffect ctor + vtable store; returns obj or null.
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/TESObjectREFR.h"
 #include "types/MemoryManager.h"
 #include "types/ActiveEffect.h"
@@ -27,7 +27,7 @@ struct TagScope {
 };
 }
 
-extern "C" ActiveEffect* sub_1405e7e10(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */) {
+extern "C" ActiveEffect* sub_1405e7e10(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Effect* ctorArg3 /* src: GUESS (low) */) {
     TagScope tag(0x5F);  // src: GUESS (medium) — TLS alloc tag scope for this allocation
     WerewolfEffect* mem = (WerewolfEffect*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (medium) — 0x90-byte effect object
     ActiveEffect* obj = nullptr;  // src: GUESS (medium) — result: constructed object or null

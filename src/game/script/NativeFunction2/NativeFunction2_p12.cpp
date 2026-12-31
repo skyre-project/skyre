@@ -2,6 +2,7 @@
 // Layout: types/NativeFunction2.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NativeFunction2.cpp.
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/NativeFunction2.h"
 #include <windows.h>
 #include <stdint.h>
@@ -28,9 +29,8 @@ struct Struct_140a37300_varA {
 };
 static_assert(sizeof(Struct_140a37300_varA) == 0x10, "Struct_140a37300_varA layout");
 }
-struct Struct_14149c7d0;
 struct Variant;
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 extern "C" long long BSScript_TypeTraits_TESFaction_ExtractFromVariable(void* a, void* b);  // 140a365d0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -56,7 +56,7 @@ struct VariantRelease {
 unsigned int NativeFunction2::MarshallAndDispatch_TESFaction(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, void* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */) {
     BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a37160);
-    unsigned firstIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)arStackFrame->parent, (unsigned long long)(arStackFrame));  // src: GUESS (medium)
+    unsigned firstIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)arStackFrame->parent, (unsigned long long)(arStackFrame));  // src: GUESS (medium)
     unsigned secondIdx = firstIdx;  // src: GUESS (medium)
     unsigned argCount = arStackFrame->size;  // src: GUESS (medium)
     bool hasFirstObj;  // src: GUESS (medium)
@@ -111,7 +111,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESFaction(int* arSelf /* name
 char NativeFunction2::MarshallAndDispatch_140a37300(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, void* arRetVal /* name src: FO4_PDB */, long long* arStackFrame__p /* name src: FO4_PDB */) {
     BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a37300);
-    unsigned int varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)arStackFrame->parent, (unsigned long long)arStackFrame);  // src: GUESS (medium)
+    unsigned int varIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)arStackFrame->parent, (unsigned long long)arStackFrame);  // src: GUESS (medium)
     unsigned int count = arStackFrame->size;  // src: GUESS (medium)
     bool boolA = false;  // src: GUESS (medium)
     if (count) {
@@ -169,7 +169,7 @@ char NativeFunction2::CallDispatchWithIntArgs(void* arSelf /* name src: FO4_PDB 
     unsigned secondValue;  // src: GUESS (medium) (payload when type == 3)
     unsigned dispatchResult;  // src: GUESS (medium) (return of fn at this+0x50)
 
-    baseIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)arStackFrame->parent, (unsigned long long)arStackFrame);
+    baseIndex = BSScript_Stack_GetPageForFrame((BSScript__Stack*)arStackFrame->parent, (unsigned long long)arStackFrame);
     baseIndexSaved = baseIndex;
     entryCount = arStackFrame->size;
     if (entryCount) {

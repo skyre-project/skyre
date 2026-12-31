@@ -1,8 +1,8 @@
 // DescriptionBox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DescriptionBox.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with DescriptionBox.cpp.
-#include "types/Struct_1415eaa20.h"
-#include "types/Struct_14160b470.h"
+#include "types/UI_tag.h"
+#include "types/UI_Text3.h"
 #include "types/TagField.h"
 #include "types/UI_element.h"
 #include "types/UI_tag.h"
@@ -303,22 +303,22 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             const char* txt = copy.c_str();
             UI_tag* m = (UI_tag*)MMAlloc(0x68);
             UI_tag* tag = m ? (UI_tag*)UI_tag_ctor(m, parent) : 0;  // src: GUESS (confidence: medium) (read off the code: tag -> UI_tag)
-            Struct_1415eaa20* held = (Struct_1415eaa20*)tag;
+            UI_tag* held = tag;
             Rect margins;
             margins.l = 0.0f;
             margins.t = 0.0f;
             margins.r = 1200.0f;
             margins.b = 80.0f;
             UI_tag_SetRect(tag, &margins);
-            Struct_14160b470* font = (Struct_14160b470*)(tag->label);
+            UI_Text3* font = (tag->label);
             if (font->fontSize != 60.0f) {
-                if (font->cachedLayout) GRefCountNTSImpl_Release(font->cachedLayout);
-                font->cachedLayout = 0;
+                if (font->debugText) GRefCountNTSImpl_Release(font->debugText);
+                font->debugText = 0;
                 font->fontSize = 60.0f;
             }
             tag->SetText(txt);
             Struct_1415eaa20_vec* vec = (Struct_1415eaa20_vec*)((Struct_1415eaa20_parent*)parent)->tags;
-            if ((char*)vec->capacityEnd != (char*)vec->itemsEnd) {
+            if (vec->capacityEnd != vec->itemsEnd) {
                 *(char**)vec->itemsEnd = (char*)tag;
                 *(char**)&vec->itemsEnd += 8;
             } else {

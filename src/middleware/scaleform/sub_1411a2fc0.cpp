@@ -1,12 +1,12 @@
 // name: png_set_iCCP  // src: LIBPNG (between matched neighbours of the same object 0.623, 3 matched callees agree; declared png_set_iCCP)
 // sub_1411a2fc0 -- libpng png_set_iCCP(png, info, name, compression_type, profile, proflen)
-#include "types/Struct_1411a2fc0.h"
+#include "types/png_info.h"
 #include <string.h>
 extern "C" void png_warning_a16f0(void*, const char*);  // 1411a16f0
 extern "C" void png_free_data(void*, void*, int, unsigned);  // 141196d20
 extern "C" void* png_malloc_warn(void*, unsigned);  // 1411a6fd0
 extern "C" void png_free(void*, void*);  // 1411a6ee0
-extern "C" void sub_1411a2fc0(char* png, Struct_1411a2fc0* info, char* name, unsigned ctype, void* prof, unsigned len) {
+extern "C" void sub_1411a2fc0(char* png, png_info* info, char* name, unsigned ctype, void* prof, unsigned len) {
     if (png != 0 && info != 0 && name != 0 && prof != 0) {
         long long l = -1;
         long long t;
@@ -32,12 +32,12 @@ extern "C" void sub_1411a2fc0(char* png, Struct_1411a2fc0* info, char* name, uns
             } else {
                 memcpy(dst, prof, len);
                 png_free_data(png, info, 0x10, 0);
-                info->unkDC = info->unkDC | 0x10;
-                info->validChunks = info->validChunks | 0x1000;
-                info->unk100 = len;
-                info->unkF0 = nm;
-                info->unkF8 = dst;
-                info->unk104 = ctype;
+                info->free_me = info->free_me | 0x10;
+                info->valid = info->valid | 0x1000;
+                info->iccp_proflen = len;
+                info->iccp_name = nm;
+                info->iccp_profile = (char*)dst;
+                info->iccp_compression = ctype;
             }
         }
     }

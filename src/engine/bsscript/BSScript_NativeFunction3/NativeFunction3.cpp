@@ -1,6 +1,7 @@
 // NativeFunction3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction3.h
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction3.h"
 #include <stdint.h>
@@ -39,13 +40,12 @@ struct Variant;
 }
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
-struct Struct_14149c7d0;
 namespace {
 struct Variant_140a124f0;
 }
 extern "C" void BSScript_Variable_Cleanup(Variant_140a124f0* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 namespace {
 struct Variant_140a124f0 {
@@ -202,7 +202,7 @@ NativeFunction3* NativeFunction3::DeletingDtor_Actor_BoolBoolBool(unsigned int f
 // Papyrus native function binder thunk (3 bool args, void return)
 unsigned int NativeFunction3::CallFunction(unsigned* vm /* src: GUESS (low) */, void* baseValue /* src: GUESS (low) */, unsigned int stackID /* src: GUESS (low) */, unsigned long long* resultValue /* src: GUESS (medium) */, void** stackFrame /* src: GUESS (medium) */) {
     SKD_FN(140a124f0);
-    unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stackFrame, (unsigned long long)stackFrame);  // src: GUESS (low)
+    unsigned int tag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*stackFrame, (unsigned long long)stackFrame);  // src: GUESS (low)
     unsigned int count = ((Struct_140a124f0_stackFrame*)stackFrame)->argCount;  // src: GUESS (medium) (arg count)
 
     bool isFirst;
@@ -277,7 +277,7 @@ NativeFunction3* NativeFunction3::DeletingDtor_Global_BoolBoolBool(unsigned int 
 bool NativeFunction3::MarshallAndDispatch_Global_FloatFloatFloat(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a2cea0);
     (void)arSelf;
-    unsigned int argBase = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium) (base index of the call's args)
+    unsigned int argBase = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium) (base index of the call's args)
     unsigned int argCount = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;  // src: GUESS (medium) (arg count at frame+0x38)
 
     float first;  // src: GUESS (medium) (first float param)
@@ -333,7 +333,7 @@ bool NativeFunction3::MarshallAndDispatch_Global_FloatFloatFloat(void* arSelf /*
 bool NativeFunction3::MarshallAndDispatch_Global_BoolBoolBool(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a2d300);
     (void)arSelf;
-    unsigned int base /* src: GUESS (medium) */ = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);
+    unsigned int base /* src: GUESS (medium) */ = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*arStackFrame, (unsigned long long)arStackFrame);
     unsigned int count /* src: GUESS (medium) */ = ((Struct_140a124f0_stackFrame*)arStackFrame)->argCount;
 
     bool isFirst /* src: GUESS (medium) */;
@@ -395,7 +395,7 @@ long long NativeFunction3::DeletingDtor_TESObjectREFR_FloatFloatFloat_ToBool(uns
 char NativeFunction3::MarshallAndDispatch(unsigned* target /* src: GUESS (low) */, void* arg /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, char* frame__p /* src: GUESS (low) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a5b460);
-    unsigned slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // slot: GUESS (low) (src: GUESS (low))
+    unsigned slot = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)(frame));  // slot: GUESS (low) (src: GUESS (low))
     float first = 0.0f, f1 = 0.0f, f2 = 0.0f;  // first/f1/f2: GUESS (low) (predicate float args, src: GUESS (low))
     unsigned count = frame->size;  // count: GUESS (medium) (src: GUESS (low))
     if (count) {

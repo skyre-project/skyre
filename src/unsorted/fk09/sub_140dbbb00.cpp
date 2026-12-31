@@ -1,6 +1,6 @@
 // name: GASDate::DateSetMonth  // src: GUESS (confidence: high) (Takes month arg, uses leap-year month table to shift day-of-year and ms timestamp; file comment name)
 // sub_140dbbb00: Scaleform GFx GASDate::DateSetMonth
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 #include "types/Struct_140dbb650.h"
 #include <stdint.h>
 #include "skd_ints.h"
@@ -41,18 +41,18 @@ __forceinline const int* GetMonthTable(int year) {
 }
 }
 
-extern "C" void sub_140dbbb00(Struct_140d0c7f0* call /* src: GUESS (medium) */) {
+extern "C" void sub_140dbbb00(GASFnCall* call /* src: GUESS (medium) */) {
     if (!GASFnCall_CheckThisPtr((GASFnCall*)call, 0x23)) {
         GASFnCall_ThisPtrError(call, "Date", 0, 0);
         return;
     }
 
-    char* obj = (char*)call->thisInterface;
+    char* obj = (char*)call->ThisPtr;
     Struct_140dbb650* date = (Struct_140dbb650*)(obj ? (obj - 0x20) : nullptr);
 
-    if (((*(int*)&call->argumentCount)) >= 1) {
+    if (((*(int*)&call->NArgs)) >= 1) {
         Val* arg = (Val*)GASFnCall_Arg(call, 0);
-        int newMonth = GASValue_ToNumber(arg, (GASEnvironment*)call->environment);
+        int newMonth = GASValue_ToNumber(arg, (GASEnvironment*)call->Env);
         int year = date->gmtYear;
         int curMonth = 0;
         int dayOfYear = date->gmtDayOfYear;

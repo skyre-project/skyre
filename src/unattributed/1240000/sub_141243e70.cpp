@@ -2,8 +2,8 @@
 // sub_141243e70: scan pass over 40-byte records, emit 72-byte record into scrap array; returns bool.
 #include "types/_nested.h"
 #include "skd_ints.h"
-#include "types/Struct_1411b6ab0.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -86,7 +86,7 @@ extern "C" bool sub_141243e70(clib::BSScrapArray<void>* recordSet /* src: GUESS 
         }
         if (found) {
             i = limit - 1;
-            Struct_1411b6ab0* pathTmp = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(f.pathBuf, ((Struct_141243e70_data_el*)recordSet->data)[i].location);  // src: GUESS (medium) (path built from record)
+            BSPathingLocation* pathTmp = (BSPathingLocation*)BSPathingLocation_ctor_b6760(f.pathBuf, ((Struct_141243e70_data_el*)recordSet->data)[i].location);  // src: GUESS (medium) (path built from record)
             f.vec[2] = scale * scaleVec[2];
             f.vec[1] = scale * scaleVec[1];
             f.vec[0] = scale * scaleVec[0];
@@ -97,7 +97,7 @@ extern "C" bool sub_141243e70(clib::BSScrapArray<void>* recordSet /* src: GUESS 
             u64 slotIndex = slot;  // src: GUESS (medium) (index widened for addressing)
             f.handles[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
             if (slot != 0xFFFFFFFFu) {
-                Struct_1411b6ab0* built = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(f.pathBuf2, pathTmp);  // src: GUESS (medium) (second path built from first)
+                BSPathingLocation* built = (BSPathingLocation*)BSPathingLocation_ctor_b6600(f.pathBuf2, pathTmp);  // src: GUESS (medium) (second path built from first)
                 f.pathObj = (unsigned long long)built;
                 BSPathBuilder_ctor_03cd0((scrapArray->entries)[slotIndex].unk00, built, (const NiPoint3*)f.vec);
                 BSPathingLocation_dtor_b6ab0(built);

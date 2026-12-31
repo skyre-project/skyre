@@ -25,9 +25,7 @@ extern "C" long long ItemsPickpocketed_GetEventSource(long long self);
 extern "C" long long sub_140915980(BSTEventSource* self, long long item);
 // sub_14090fc00: forwards a1 through sub_140915710, then tail-calls sub_140915db0(result, a1).
 struct Opaque_14090fc00_eventSource;
-// Opaque_14090fc00_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14090fc00_self;
-extern "C" long long BSTEventSource_RemoveSink_15db0(void* self, Opaque_14090fc00_self* entry);
+extern "C" long long BSTEventSource_RemoveSink_15db0(void* self, ItemsPickpocketed* entry);
 
 // sub_140915710  name: ItemsPickpocketed::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140915710: thread-safe (magic static) lazy init getter; returns &DAT_143256230
@@ -69,7 +67,7 @@ long long ItemsPickpocketed::RegisterEventSink() {
 // sub_14090fc00: forwards a1 through sub_140915710, then tail-calls sub_140915db0(result, a1).
 long long ItemsPickpocketed::RegisterEventSink_14090fc00() {
     SKD_FN(14090fc00);
-    Opaque_14090fc00_self* self /* src: GUESS (low) (passed to both callees unchanged) */ = (Opaque_14090fc00_self*)this;
+    ItemsPickpocketed* self /* src: GUESS (low) (passed to both callees unchanged) */ = this;
     Opaque_14090fc00_eventSource* eventSource = (Opaque_14090fc00_eventSource*)(((void* (*)(void* a1))ItemsPickpocketed_GetEventSource)(self));  // src: GUESS (medium) (result of ItemsPickpocketed::GetEventSource)
     return BSTEventSource_RemoveSink_15db0(eventSource, self);
 }

@@ -13,8 +13,8 @@
 #include "types/TESObjectREFR.h"
 #include "types/NavMeshInfoMap.h"
 #include "types/BSPathingCellManager.h"
-#include "types/Struct_1411b6f20.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include "types/PathingRequestOptimalLocation.h"
 #include "types/NavMeshSearchMaxCost.h"
 #include <stdint.h>
@@ -547,7 +547,7 @@ long long Pathing::GetPotentialNavMeshInfoForActorLocation(TESObjectREFR* pActor
 
 // sub_1404d8a20  name: Pathing::FindClosestReachableLocation  // src: FO4_PDB (order: between 1404d7d70 and 1404da620; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 620, here 666)
 // sub_1404d8a20: resolves two node handles, runs a path/solver step (sub_1404f0530), and combines the result into out-transform a2.
-Struct_1411b6600* Pathing::FindClosestReachableLocation(Struct_1411b6600* outVec /* src: GUESS (high) */, char* ref1 /* src: GUESS (medium) */, Struct_1411b6f20* ref2 /* src: GUESS (medium) */, float radius /* src: GUESS (low) */) {
+BSPathingLocation* Pathing::FindClosestReachableLocation(BSPathingLocation* outVec /* src: GUESS (high) */, char* ref1 /* src: GUESS (medium) */, BSPathingLocation* ref2 /* src: GUESS (medium) */, float radius /* src: GUESS (low) */) {
     SKD_FN(1404d8a20);
     (void)(this);
     NodeRef node1;  // src: GUESS (medium)

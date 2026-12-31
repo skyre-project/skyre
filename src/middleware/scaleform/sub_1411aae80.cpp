@@ -2,7 +2,7 @@
 // sub_1411aae80 -- PNG zTXt chunk handler (libpng png_handle_zTXt shape): require IHDR, read the chunk, split the
 // keyword at the first NUL, check the compression-type byte, inflate with sub_1411a7d60, build the 32-byte text
 // record {compression, key, text, length} and store it via sub_1411a3940, freeing temporaries.
-#include "types/PngInfoStruct.h"
+#include "types/png_info.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 
 namespace {
@@ -35,7 +35,7 @@ extern "C" int png_crc_finish(void*, int);  // 1411a7c10
 extern "C" char* png_decompress_chunk(void*, int, void*, unsigned long long, unsigned long long, void*);  // 1411a7d60
 extern "C" int png_set_text_2(void*, void*, void*, int);  // 1411a3940
 
-extern "C" void sub_1411aae80(char* png, PngInfoStruct* info, unsigned len) {
+extern "C" void sub_1411aae80(char* png, png_info* info, unsigned len) {
     unsigned long long len64 = len;
     if ((*(unsigned char*)&((Struct_1411aae80_png*)png)->mode & 1) == 0)
         png_error(png, "Missing IHDR before zTXt");

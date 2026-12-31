@@ -9,7 +9,7 @@
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-#include "types/Struct_14149e920.h"
+#include "types/BSScript__Stack.h"
 #include "array_element.h"
 
 namespace {
@@ -229,19 +229,19 @@ unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src:
     }
     unsigned long long resultVar[2] = {0, 0};  // src: GUESS (high)  result Variant
     unsigned long long argVar[2] = {0, 0};  // src: GUESS (high)  argument Variant
-    Struct_1414a9c10_frame* frame = (Struct_1414a9c10_frame*)*(char**)&((Struct_14149e920*)(*stackRef))->topFrame;  // src: GUESS (medium)  frame object from the stack
+    Struct_1414a9c10_frame* frame = (Struct_1414a9c10_frame*)*(char**)&((BSScript__Stack*)(*stackRef))->top;  // src: GUESS (medium)  frame object from the stack
     BSScript_Variable_Assign(argVar, &frame->selfVariable);
     if (!this->HasStub()) {
         crt_sprintf_s_18990(serrorStr, 0x400, "Cannot call native function %s because the binding is NULL", (const char*)this->_name.data);
         BSScript_FormatError_9ab10(*stackRef, serrorStr, 2, out, 0x400);
         BSScript_ErrorLogger_PostError_99d90(errOut, out, 2);
     } else {
-        unsigned stackID = ((Struct_14149e920*)(*stackRef))->unk80;  // src: GUESS (medium)  matches MarshallAndDispatch stackID
+        unsigned stackID = ((BSScript__Stack*)(*stackRef))->stackID;  // src: GUESS (medium)  matches MarshallAndDispatch stackID
         CallFn call = ((CallFn)(*(const BSScript__NF_util__NativeFunctionBase_vtbl**)this)->MarshallAndDispatch);  // src: GUESS (medium)  dispatch slot; class: RECORDED (receiver seen in the original game)
         if (!this->_isLatent) {
             if (call((char*)this, argVar, vm, stackID, resultVar, (char*)frame)) {
                 rc = 0;
-                BSScript_Variable_Assign((unsigned long long*)&((Struct_14149e920*)(*stackRef))->returnValue[0], resultVar);
+                BSScript_Variable_Assign((unsigned long long*)&((BSScript__Stack*)(*stackRef))->returnValue[0], resultVar);
             } else {
                 crt_sprintf_s_18990(serrorStr, 0x400,
                                     "Unable to call %s - no native object bound to the script object, or object is of incorrect type",

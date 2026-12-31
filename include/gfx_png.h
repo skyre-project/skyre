@@ -1,7 +1,8 @@
 // gfx_png.h -- the parts of libpng 1.2 that Scaleform GFx brings along: the state of a file that is read or written.
-// Names: src: LIBPNG (png_struct of version 1.2), the offsets as the functions use them
+// The records themselves are in types/png_struct.h and types/png_info.h.
 #pragma once
 #include <stddef.h>
+#include "types/png_info.h"
 
 namespace png {
 
@@ -21,59 +22,10 @@ enum Transformation : unsigned {
     kUserTransform = 0x100000,
 };
 
-struct RowInfo {                // png_row_info
-    unsigned width;             // 00
-    size_t rowBytes;            // 08
-    unsigned char colorType;    // 10
-    unsigned char bitDepth;     // 11
-    unsigned char numChannels;  // 12
-    unsigned char pixelDepth;   // 13
-};
-static_assert(sizeof(RowInfo) == 0x18, "png_row_info layout");
-
-struct Struct;
+using Struct = png_struct;
+using Info = png_info;
+using RowInfo = png_row_info;
 using WriteUserTransform = void(Struct* png, RowInfo* row, unsigned char* pixels);
-
-struct Struct {                     // png_struct
-    char unk000[0x138];             // 000
-    WriteUserTransform* writeUserTransform;  // 138
-    char unk140[0xC];               // 140
-    unsigned mode;                  // 14C
-    unsigned flags;                 // 150
-    unsigned transformations;       // 154
-    char unk158[0x7C];              // 158
-    unsigned width;                 // 1D4
-    unsigned height;                // 1D8
-    char unk1DC[8];                 // 1DC
-    unsigned rowBytes;              // 1E4
-    char unk1E8[0x18];              // 1E8
-    unsigned char* rowBuffer;       // 200  a byte for the filter, then the pixels
-    char unk208[0x20];              // 208
-    RowInfo rowInfo;                // 228
-    char unk240[0x13];              // 240
-    unsigned char interlaced;       // 253
-    char unk254[2];                 // 254
-    unsigned char colorType;        // 256
-    unsigned char bitDepth;         // 257
-    unsigned char userBitDepth;     // 258
-    unsigned char pixelDepth;       // 259
-    unsigned char numChannels;      // 25A
-    char unk25B[0x7A];              // 25B
-    unsigned char shift[5];         // 2D5  png_color_8
-    char unk2DA[0x13E];             // 2DA
-    unsigned char filterType;       // 418
-    char unk419[0x3F];              // 419
-    unsigned char compressionType;  // 458
-    char unk459[7];                 // 459
-};
-static_assert(offsetof(Struct, writeUserTransform) == 0x138 && offsetof(Struct, transformations) == 0x154 &&
-                  offsetof(Struct, rowBuffer) == 0x200 && offsetof(Struct, shift) == 0x2D5,
-              "png_struct layout");
-static_assert(offsetof(Struct, width) == 0x1D4 && offsetof(Struct, rowBytes) == 0x1E4 && offsetof(Struct, interlaced) == 0x253 &&
-                  offsetof(Struct, numChannels) == 0x25A && offsetof(Struct, filterType) == 0x418 && offsetof(Struct, compressionType) == 0x458,
-              "png_struct layout");
-
-struct Info;
 
 __forceinline unsigned RowBytes(unsigned pixelDepth, unsigned width) {
     return pixelDepth >= 8 ? width * (pixelDepth >> 3) : (width * pixelDepth + 7) >> 3;

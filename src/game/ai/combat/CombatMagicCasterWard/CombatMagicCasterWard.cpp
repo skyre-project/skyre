@@ -1,6 +1,6 @@
 // CombatMagicCasterWard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterWard.h
-#include "types/Struct_140834660.h"
+#include "types/CombatInventory.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatInventoryItemMagicT.h"
 #include "types/EffectSetting.h"
@@ -85,7 +85,7 @@ struct Key {
 struct RcGuard {
     void* p;
     ~RcGuard() {
-        if (p && (_InterlockedDecrement((volatile long*)&((TESObjectREFR*)p)->_refCount) & 0x3FF) == 0) {
+        if (p && (_InterlockedDecrement(&((TESObjectREFR*)p)->_refCount) & 0x3FF) == 0) {
             char* obj = (char*)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p);
             ((NiRefObject*)obj)->DeleteThis();
         }
@@ -120,7 +120,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -252,7 +252,7 @@ void CombatMagicCasterWard::LoadGame(BGSLoadGameBuffer* buf) {
 bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (medium) */, bool relaxed /* src: GUESS (low) */) {
     CombatController* owner = (CombatController*)owner__p;
     SKD_FN(140834660);
-    (void)((void*)this);
+    (void)(this);
     unsigned ownerHandle /* src: GUESS (medium) */ = owner->attackerHandle;
     char* targetRef /* src: GUESS (medium) */;
     unsigned targetHandle /* src: GUESS (medium) */;
@@ -275,7 +275,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (
     }
 
     char* savedTargetRef /* src: GUESS (medium) */ = targetRef;
-    float* targetPos /* src: GUESS (medium) */ = (float*)&((TESObjectREFR*)targetRef)->data.location.x;
+    float* targetPos /* src: GUESS (medium) */ = &((TESObjectREFR*)targetRef)->data.location.x;
     float* savedTargetPos /* src: GUESS (medium) */ = targetPos;
     bool result = false;
 
@@ -306,8 +306,8 @@ bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (
                                 float mult = fCombatMagicWardAttackReachMult;
                                 char* candidateBase /* src: GUESS (low) */ = (char*)candidate->GetCurrentWeapon(false);
                                 float r = CombatUtilities_GetWeaponReach((char*)candidate, candidateBase);
-                                Struct_140834660* ownerData /* src: GUESS (low) */ = (Struct_140834660*)owner->inventory;
-                                float thresh = ownerData->unk1A8 + r * mult;
+                                CombatInventory* ownerData /* src: GUESS (low) */ = owner->inventory;
+                                float thresh = ownerData->actorExtents + r * mult;
                                 if (distSq < thresh * thresh) {
                                     result = true;
                                     break;
@@ -413,7 +413,7 @@ CombatMagicCasterWard* CombatMagicCasterWard::DeletingDtor(unsigned int freeMemo
     SKD_FN(14083e300);
     (*(void**)this) = CombatMagicCaster_vftable;
     CombatInventoryItemMagic* refCount = this->inventoryItem;  // src: GUESS (medium) (+0x10 refcounted ptr per comment)
-    if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
+    if (refCount && _InterlockedExchangeAdd(&refCount->_refCount, -1) == 1)
         ((NiRefObject*)refCount)->DeleteThis();
     NiRefObject_dtor_54f30(this);  // src: GUESS (low)
     if ((freeMemory & 1) != 0)
@@ -435,7 +435,7 @@ CombatMagicCasterWard* CombatMagicCasterWard::Construct(CombatInventoryItemMagic
         *(void**)this = CombatMagicCaster_vftable;
         self_->inventoryItem = wrapped;
         if (wrapped)
-            _InterlockedIncrement((volatile long*)&wrapped->_refCount);
+            _InterlockedIncrement(&wrapped->_refCount);
         // the caster reads the item back from its own field, as the base constructor does
         CombatInventoryItemMagicT* stored = (CombatInventoryItemMagicT*)self_->inventoryItem;
         self_->magicItem = ((void* (*)(void*))(*(const CombatInventoryItemMagicT_vtbl**)stored)->GetMagic)(stored);
@@ -445,7 +445,7 @@ CombatMagicCasterWard* CombatMagicCasterWard::Construct(CombatInventoryItemMagic
     } catch (...) {
         // the lookup failed: the caster drops the reference it took on the wrapped item
         CombatInventoryItemMagicT* held = (CombatInventoryItemMagicT*)self_->inventoryItem;
-        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+        if (held && _InterlockedExchangeAdd(&held->_refCount, -1) == 1)
             ((NiRefObject*)held)->DeleteThis();
         throw;
     }

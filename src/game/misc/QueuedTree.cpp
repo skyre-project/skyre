@@ -69,8 +69,6 @@ struct RelRef {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSLeafAnimNode;
-// Opaque_1401985c0_context: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401985c0_context;
 
 // sub_140198280  name: QueuedTree::QueuedTree  // src: GUESS (confidence: high) (calls base init, writes primary vtable at offset 0 and secondary at +0x38, returns this)
 // sub_140198280: QueuedTree ctor - base init via sub_140193040, set two vtables (primary and +0x38), return this.
@@ -132,7 +130,7 @@ long long QueuedTree::UpdateLeafAnimNode() {
     unsigned char ok = ((unsigned long long (*)(long long))QueuedReference_BackgroundClone)((long long)this);  // src: GUESS (low)
     // leaf: node hanging off this->unk2C8, checked for type and a flag before the update call
     BSLeafAnimNode* leaf = (BSLeafAnimNode*)this->cloned3D;  // src: GUESS (medium)
-    if (ok && leaf && (char*)leaf->GetRTTI() == BSTreeNode_ms_RTTI && leaf->children.size) {
+    if (ok && leaf && leaf->GetRTTI() == BSTreeNode_ms_RTTI && leaf->children.size) {
         QueuedTree_InitializeSkinnedTree(BSTSingletonSDMBase_QInstancePtr_pinstanceS, leaf);
     }
     return ok;
@@ -152,9 +150,9 @@ int QueuedTree::ProcessLeafAndFinish() {
         // Dispatch on the leaf node's RTTI; the two targets are chosen by its class.
         BSLeafAnimNode* leafNode = (BSLeafAnimNode*)(this->cloned3D);  // src: GUESS (medium)
         if (leafNode) {
-            if ((char*)leafNode->GetRTTI() == BSTreeNode_ms_RTTI) {
+            if (leafNode->GetRTTI() == BSTreeNode_ms_RTTI) {
                 BSTreeManager_AddSkinnedTree((char*)BSTSingletonSDMBase_QInstancePtr_pinstanceS, (char*)leafNode);
-            } else if ((char*)leafNode->GetRTTI() == BSLeafAnimNode_ms_RTTI) {
+            } else if (leafNode->GetRTTI() == BSLeafAnimNode_ms_RTTI) {
                 sub_14043eb50((char*)BSTSingletonSDMBase_QInstancePtr_pinstanceS, (char*)leafNode);
             }
         }
@@ -177,12 +175,12 @@ QueuedTree* QueuedTree::DeletingDtor(unsigned int flags /* src: GUESS (high) */)
 // sub_1401985c0: null-checked vtable-slot dispatch on a2 (tail-call to sub_14043e630 or call sub_14043eb50).
 void QueuedTree::AddTreeToManager(NiObject* ap3D /* name src: FO4_PDB */) {
     SKD_FN(1401985c0);
-    Opaque_1401985c0_context* context /* src: GUESS (low) */ = (Opaque_1401985c0_context*)this;
+    QueuedTree* context /* src: GUESS (low) */ = this;
     if (ap3D) {
         // vtable slot 2 returns a type tag; the tag selects which handler runs
-        if ((char*)ap3D->GetRTTI() == BSTreeNode_ms_RTTI) {
+        if (ap3D->GetRTTI() == BSTreeNode_ms_RTTI) {
             ((void (*)(void* a, void* b))BSTreeManager_AddSkinnedTree)(BSTSingletonSDMBase_QInstancePtr_pinstanceS, ap3D);
-        } else if ((char*)ap3D->GetRTTI() == BSLeafAnimNode_ms_RTTI) {
+        } else if (ap3D->GetRTTI() == BSLeafAnimNode_ms_RTTI) {
             ((void (*)(void* a, BSLeafAnimNode* b))sub_14043eb50)(BSTSingletonSDMBase_QInstancePtr_pinstanceS, (BSLeafAnimNode*)ap3D);
         }
     }

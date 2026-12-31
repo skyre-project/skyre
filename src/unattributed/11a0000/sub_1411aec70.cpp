@@ -1,21 +1,20 @@
 // name: png_write_pCAL  // src: GUESS (confidence: high) (writes the "pCAL" chunk with purpose, X0/X1 range, equation type, units, and parameter strings)
 // sub_1411aec70: libpng png_write_pCAL
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
-struct PngReadContext;
 
 // Opaque_1411aec70_new_purpose: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411aec70_new_purpose;
 
 extern "C" void png_calculate_crc(void* png_ptr, const void* data, size_t length);  // 141196a30
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
-extern "C" int png_warning_a16f0(PngReadContext* png_ptr, const char* msg);  // 1411a16f0
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
+extern "C" int png_warning_a16f0(png_struct* png_ptr, const char* msg);  // 1411a16f0
 extern "C" void png_write_data_a1850(void* png_ptr, const void* data, size_t length);  // 1411a1850
 extern "C" void png_free(void* png_ptr, void* ptr);  // 1411a6ee0
-extern "C" void* png_malloc(PngReadContext* ctx, unsigned int size);  // 1411a6f40
-extern "C" unsigned long long png_check_keyword(Struct_141196a30* self, char* keyword, char** outKeyword);  // 1411aba10
+extern "C" void* png_malloc(png_struct* ctx, unsigned int size);  // 1411a6f40
+extern "C" unsigned long long png_check_keyword(png_struct* self, char* keyword, char** outKeyword);  // 1411aba10
 
 namespace {
 __forceinline void png_save_uint_32_be(unsigned char* buf /* src: GUESS (high) */, unsigned int i /* src: GUESS (high) */) {
@@ -41,7 +40,7 @@ __forceinline void png_write_chunk_data(char* png_ptr /* src: GUESS (high) */, c
 }  // namespace
 
 extern "C" void sub_1411aec70(
-    Struct_141196a30* png_ptr /* src: GUESS (high) */,
+    png_struct* png_ptr /* src: GUESS (high) */,
     char* purpose /* src: GUESS (high) */,
     int x0_min /* src: GUESS (low) */,
     int x1_max /* src: GUESS (low) */,
@@ -53,14 +52,14 @@ extern "C" void sub_1411aec70(
     unsigned char fixed_hdr[10];  // src: GUESS (medium) (pCAL fixed part: X0, X1, type, nparams)
 
     if (type >= 4) {
-        png_warning_a16f0((PngReadContext*)png_ptr, "Unrecognized equation type for pCAL chunk");
+        png_warning_a16f0((png_struct*)png_ptr, "Unrecognized equation type for pCAL chunk");
     }
 
     size_t purpose_len = (size_t)png_check_keyword(png_ptr, purpose, (char**)&new_purpose) + 1;  // src: GUESS (medium) (includes the terminating NUL)
     size_t units_len = strlen(units) + (nparams == 0 ? 0 : 1);  // src: GUESS (medium) (units plus NUL separator when params follow)
     size_t total_len = purpose_len + units_len + 10;  // src: GUESS (medium) (chunk data length)
 
-    unsigned int* params_len = (unsigned int*)png_malloc((PngReadContext*)png_ptr, nparams * 4);  // src: GUESS (medium) (per-parameter lengths)
+    unsigned int* params_len = (unsigned int*)png_malloc((png_struct*)png_ptr, nparams * 4);  // src: GUESS (medium) (per-parameter lengths)
 
     for (int i = 0; i < nparams; ++i) {  // src: GUESS (high) (loop index over params)
         unsigned int len = (unsigned int)strlen(params[i]) + (i == nparams - 1 ? 0 : 1);  // src: GUESS (medium) (NUL kept except for last)

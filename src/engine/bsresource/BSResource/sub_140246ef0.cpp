@@ -1,6 +1,6 @@
 // name: BSResourceCache::RemoveEntry  // src: GUESS (confidence: low) (spin-locks owner+0x110, finds key's slot, overwrites it with a sentinel, adjusts live/dead counts, m)
 // sub_140246ef0: init scratch, spin-lock table at +0x110 (backoff Sleep), set slot to DAT_142079f40, maybe rehash, unlock.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -91,7 +91,7 @@ struct LockedEntryTable_140246ef0 {
 };
 
 // body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
-extern "C" __int64 sub_140246ef0(Struct_140246ef0_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) throw(...) {
+extern "C" __int64 sub_140246ef0(Struct_140246ef0_owner* owner /* src: GUESS (low) */, BSResource__ID* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) throw(...) {
     RecordPath_140246ef0 path;
     path.Refresh(key, value);
     ((LockedEntryTable_140246ef0*)((char*)owner + 0x110))->Remove(key, (void*)g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);

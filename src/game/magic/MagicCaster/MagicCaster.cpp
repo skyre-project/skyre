@@ -612,8 +612,6 @@ struct Struct_1405cbd40_sourceObj {
 };
 static_assert(sizeof(Struct_1405cbd40_sourceObj) == 0xB8, "Struct_1405cbd40_sourceObj layout");
 }
-// Opaque_1405cbd40_passthrough: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405cbd40_passthrough;
 extern "C" void* MagicCaster_FindTargets_cbd90(long long, void*, Projectile*, long long, float, float, bool, bool);  // 1405cbd90
 namespace {
 // Struct_1405ccbf0_avStats: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -686,8 +684,6 @@ struct alignas(16) RayCastPickData {
 };
 }
 struct ProcessLists;
-// Opaque_1405cf7d0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405cf7d0_owner;
 namespace {
 // Struct_1405cf7d0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cf7d0_buffer {
@@ -716,15 +712,8 @@ struct ActorTargetCheck {
 };
 }
 struct TESForm;
-struct Opaque_1405ca480_owner;
-// Opaque_1405ca480_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405ca480_owner;
 extern "C" long long PermanentMagicFunctor_func(void*, TESForm*);  // 1405cfde0
-struct Opaque_1405ca4c0_owner;
 struct Opaque_1405ca4c0_zero;
-// Opaque_1405ca4c0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405ca4c0_owner;
-struct Opaque_1405cd0d0_a1;
 struct Opaque_1405cd0d0_a3;
 namespace {
 // Struct_1405cee30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -787,7 +776,7 @@ MagicCaster* MagicCaster::Construct() {
     __assume(this != nullptr);
     MagicCaster* caster = this;  // src: GUESS (high) (raw view of the object being constructed)
     *(void***)caster = vtbl_1418f8780;
-    ArrayData* sounds = new ((char*)&caster->sounds) ArrayData();  // src: GUESS (medium) (placed at +0x08, matches sounds member)
+    ArrayData* sounds = new (&caster->sounds) ArrayData();  // src: GUESS (medium) (placed at +0x08, matches sounds member)
     this->desiredTarget = 0;
     *(uint64_t*)&caster->magnitudeOverride = 0;
     *(uint32_t*)&caster->projectileTimer = 0;
@@ -828,7 +817,7 @@ void MagicCaster::Destruct() {
     SKD_FN(1405ca050);
     (*(void**)this) = MagicCaster_vftable;
     Struct_1405ca050_arr* arr = (Struct_1405ca050_arr*)&this->sounds;  // src: GUESS (medium) (array at +8)
-    Tail t(((char**)arr));  // src: GUESS (low) (scope guard for the array teardown)
+    Tail t(arr);  // src: GUESS (low) (scope guard for the array teardown)
     long long soundIndex = 0;  // src: GUESS (medium) (loop index over 5 records)
     do {
         if (BSSoundHandle_IsValid((int*)&((Struct_1405ca050_arr_el*)(*(char**)arr))[soundIndex]))
@@ -952,13 +941,13 @@ long long MagicCaster::FindTouchTarget() {
                 candidateSlots[0] = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned*)entries)[i], &candidateSlots[0]);
                 Actor* candidate = (Actor*)candidateSlots[0];  // src: GUESS (medium)
-                if (candidate && (char*)candidate != ((char*)casterActor) &&
+                if (candidate && candidate != (casterActor) &&
                     !((TESObjectREFR*)candidate)->IsDead(0) &&
                     ((TESObjectREFR*)candidate)->Get3D2()) {
                     this->CheckPotentialTouchTarget(candidate, (char**)&touchResult, &limit);
                 }
                 // release the reference taken by sub_1402676c0
-                if (candidate && (_InterlockedExchangeAdd((volatile long*)&candidate->_refCount, -1) - 1 & 0x3FF) == 0)
+                if (candidate && (_InterlockedExchangeAdd(&candidate->_refCount, -1) - 1 & 0x3FF) == 0)
                     static_cast<BSHandleRefObject&>(*candidate).DeleteThis();
                 ++i;
                 list = ProcessLists_pInstance;
@@ -1126,7 +1115,7 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
                         hitArr[slot] = (char*)hitRef;
                         if (hitRef) {
                             NiRefObject* guardRc = (NiRefObject*)&hitRef->handleRefObject;  // src: GUESS (low)
-                            if (((_InterlockedExchangeAdd((volatile long*)&guardRc->_refCount, -1) - 1) & 0x3FF) == 0) {
+                            if (((_InterlockedExchangeAdd(&guardRc->_refCount, -1) - 1) & 0x3FF) == 0) {
                                 guardRc->DeleteThis();
                             }
                         }
@@ -1496,7 +1485,7 @@ void MagicCaster::SendCastingDetectionEvent(SpellItem* target /* src: GUESS (med
     Actor* actor = this->GetCasterAsActor();  // src: GUESS (medium)
     if (target && actor && actor->currentProcess) {
         float queryValue = kFloat_1_copy10;  // src: GUESS (high)
-        BGSEntryPoint_HandleEntryPoint(0x37, actor, (void*)target, &queryValue);
+        BGSEntryPoint_HandleEntryPoint(0x37, actor, target, &queryValue);
         if (queryValue != 0.0f) {
             EffectSetting* record = (EffectSetting*)target->GetAVEffect();  // src: GUESS (medium)
             if (record) {
@@ -1530,7 +1519,7 @@ long long MagicCaster::FindPickTarget(long long outPos /* src: GUESS (medium) */
         Actor* caster = this->GetCasterAsActor();  // src: GUESS (medium)
         // Notify the caster's actor of the spell range before the pick query.
         if (caster)
-            BGSEntryPoint_HandleEntryPoint(0x58, caster, (Obj*)spell, &range);
+            BGSEntryPoint_HandleEntryPoint(0x58, caster, spell, &range);
         int delivery = ((int (*)(void*))(*(const MagicItem_vtbl**)(spell))->GetDelivery)(spell);  // src: GUESS (medium)
         rangeOut = range;
         useFlag = delivery == 3;
@@ -1719,7 +1708,7 @@ long long MagicCaster::StartReadyImpl() {
 // sub_1405cbd40: null-guarded tail call into sub_1405cbd90 (ApplyProjectileImpact) with two float fields and two bool flags.
 void* MagicCaster::FindTargets(TESObjectREFR* sourceObj /* src: GUESS (low) */, Projectile* projectile /* src: GUESS (medium) */) {
     SKD_FN(1405cbd40);
-    Opaque_1405cbd40_passthrough* passthrough = (Opaque_1405cbd40_passthrough*)sourceObj;  // src: GUESS (medium) returned unchanged when a guard fails
+    TESObjectREFR* passthrough = sourceObj;  // src: GUESS (medium) returned unchanged when a guard fails
     if (sourceObj) {
         if (projectile)
             return MagicCaster_FindTargets_cbd90((long long)this, (char*)projectile + 0x54, projectile, 0, projectile->power, ((Struct_1405cbd40_sourceObj*)sourceObj)->unkB4, true, true);
@@ -1816,7 +1805,7 @@ bool MagicCaster::CheckWillKill(Actor* node, SpellItem* other) {
             float totalMagnitude = 0.0f;  // src: GUESS (high) -- accumulates matching effect magnitudes
             for (; iter && (iter->next != 0 || iter->effect != 0); iter = (Struct_1405ccf00_iter*)iter->next) {
                 ActiveEffect* effect = (ActiveEffect*)iter->effect;  // src: GUESS (medium) -- list entry
-                if (effect && (char*)effect->spell == (char*)other &&
+                if (effect && effect->spell == other &&
                     *(int*)(ActiveEffect_QEffectSetting(effect) + 0xc4) == 0x18 &&
                     ((*(unsigned*)(ActiveEffect_QEffectSetting(effect) + 0x68) >> 2) & 1) != 0 &&
                     ((*(unsigned*)(ActiveEffect_QEffectSetting(effect) + 0x68) >> 1) & 1) == 0) {
@@ -1947,10 +1936,10 @@ void MagicCaster::FindExplosionTargets(void* buffer__p, void* target /* src: GUE
         if (scaleRadius) {
             radius *= (fMagicUnitsPerFoot);
         }
-        Opaque_1405cf7d0_owner* owner = (Opaque_1405cf7d0_owner*)this->GetCasterAsActor();  // src: GUESS (low)
+        Actor* owner = this->GetCasterAsActor();  // src: GUESS (low)
         try {
             // filter lives on the stack for the duration of the query call
-            ActorTargetCheck check(target, (void*)owner, flag);  // src: GUESS (medium)
+            ActorTargetCheck check(target, owner, flag);  // src: GUESS (medium)
             ProcessLists_GetActorsWithinRangeOfPointFilter_87d30(ProcessLists_pInstance, target, radius, (char*)buffer, &check, 0);
         } catch (...) {
             throw;
@@ -1962,9 +1951,9 @@ void MagicCaster::FindExplosionTargets(void* buffer__p, void* target /* src: GUE
 // sub_1405ca480 -- build a request record {owner, 0, 0xff04, flags(low 3 bits = c)} and submit it
 void MagicCaster::CastAbility(TESForm* handle /* src: GUESS (low) */, unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1405ca480);
-    Opaque_1405ca480_owner* owner /* src: GUESS (low) */ = (Opaque_1405ca480_owner*)this;
+    MagicCaster* owner /* src: GUESS (low) */ = this;
     struct PermanentMagicRequest {  // src: GUESS (low)
-        Opaque_1405ca480_owner* owner;  // src: GUESS (low)
+        MagicCaster* owner;  // src: GUESS (low)
         u64 reserved;  // src: GUESS (low)
         unsigned short kind;  // src: GUESS (low)
         unsigned char flags;  // src: GUESS (medium)
@@ -1981,9 +1970,9 @@ void MagicCaster::CastAbility(TESForm* handle /* src: GUESS (low) */, unsigned c
 // sub_1405ca4c0 -- build a small request record {owner, 0, 0xff0a, flags-low3 = flags} and dispatch it via 1405cfde0.
 void MagicCaster::CastAddiction(TESForm* unused /* src: GUESS (low) */, unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1405ca4c0);
-    Opaque_1405ca4c0_owner* owner /* src: GUESS (low) */ = (Opaque_1405ca4c0_owner*)this;
+    MagicCaster* owner /* src: GUESS (low) */ = this;
     struct Rec {  // src: GUESS (medium) request record layout
-        Opaque_1405ca4c0_owner* owner;  // src: GUESS (low)
+        MagicCaster* owner;  // src: GUESS (low)
         Opaque_1405ca4c0_zero* zero;  // src: GUESS (medium)
         unsigned short type;  // src: GUESS (low) constant 0xff0a
         unsigned char flags;  // src: GUESS (medium)
@@ -2000,10 +1989,10 @@ void MagicCaster::CastAddiction(TESForm* unused /* src: GUESS (low) */, unsigned
 // Default float/dword out-param stub returning true.
 unsigned int MagicCaster::CheckCast_1405cd0d0(MagicItem* spell, void* target__p, uint32_t* out /* src: GUESS (medium) */, uint32_t* reason /* src: GUESS (medium) */) {
     SKD_FN(1405cd0d0);
-    Opaque_1405cd0d0_a1* unusedArg /* src: GUESS (low) */ = (Opaque_1405cd0d0_a1*)this;
+    MagicCaster* unusedArg /* src: GUESS (low) */ = this;
     Opaque_1405cd0d0_a3* target /* src: GUESS (medium) */ = (Opaque_1405cd0d0_a3*)target__p;
     (void)unusedArg;
-    (void)((void*)spell);
+    (void)(spell);
     (void)target;
     if (out)
         *out = 0x3F800000u;

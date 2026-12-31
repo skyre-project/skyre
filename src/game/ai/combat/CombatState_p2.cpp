@@ -130,7 +130,6 @@ static_assert(sizeof(Struct_140855990_S2_d) == 0x28, "Struct_140855990_S2_d layo
 }
 
 struct Opaque_140855990_parent;
-struct Opaque_140855990_self;
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -342,7 +341,7 @@ struct ScrapPtrArray : ScrapArray {
                 do {
                     char* item = *d;
                     if (item) {
-                        if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)item)->_refCount, -1) == 1) {
+                        if (_InterlockedExchangeAdd(&((NiRefObject*)item)->_refCount, -1) == 1) {
                             ((NiRefObject*)item)->DeleteThis();
                         }
                     }
@@ -408,7 +407,7 @@ struct RefGuard_1408564d0 {
     __forceinline ~RefGuard_1408564d0() {
         if (ref) {
             char* base = ref + 0x20;  // src: GUESS (medium)
-            long prev = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1);  // src: GUESS (medium)
+            long prev = _InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1);  // src: GUESS (medium)
             if (((prev - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)base)->DeleteThis();
             }
@@ -452,7 +451,7 @@ struct RefRel {
     char* p;
     ~RefRel() {
         if (p) {
-            if (((_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF) == 0)
+            if (((_InterlockedExchangeAdd(&((TESObjectREFR*)p)->_refCount, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p)))->DeleteThis();
         }
     }
@@ -810,7 +809,7 @@ struct HandlePair_140856ac0 {
 // two float values computed via sub_1401d6e40.
 void* CombatState::Construct_140855990(void* parent__p) {
     SKD_FN(140855990);
-    Opaque_140855990_self* self = (Opaque_140855990_self*)this;
+    CombatState* self = this;
     Opaque_140855990_parent* parent /* src: GUESS (low) */ = (Opaque_140855990_parent*)parent__p;
     __assume(self);
     new (self) Obj(parent);
@@ -1056,7 +1055,7 @@ void CombatState::TargetChanged() {
     self->lastSeenTime = kFloat_NegMax;
     self->losValue = 0;
 
-    CombatController* ownerState = (CombatController*)self->combatController;  // src: GUESS (medium)
+    CombatController* ownerState = self->combatController;  // src: GUESS (medium)
     HandleEntry ownerEntry;  // src: GUESS (medium)
     if (ownerState->cacheCount) {
         ownerEntry.ptr = (char*)ownerState->cachedTarget;
@@ -1069,7 +1068,7 @@ void CombatState::TargetChanged() {
     RefGuard_1408564d0 targetGuard(ownerEntry);  // src: GUESS (medium)
     Actor* targetRef = (Actor*)(targetGuard.ptr);  // src: GUESS (medium)
     if (targetRef) {
-        CombatController* ownerState2 = (CombatController*)self->combatController;  // src: GUESS (medium)
+        CombatController* ownerState2 = self->combatController;  // src: GUESS (medium)
         HandleEntry targetEntry;  // src: GUESS (medium)
         if (ownerState2->cacheCount) {
             targetEntry.ptr = (char*)ownerState2->cachedAttacker;
@@ -1104,7 +1103,7 @@ void CombatState::TargetChanged() {
                         self->lastSeenY = stateEntry->lastSeenLocation.y;
                         self->targetLastSeenLocationZ = stateEntry->lastSeenLocation.z;
                     }
-                    CombatController* actorOwner = (CombatController*)self->combatController;  // src: GUESS (medium)
+                    CombatController* actorOwner = self->combatController;  // src: GUESS (medium)
                     if (actorOwner->inactive) {
                         CombatController_SetInactive((char*)actorOwner, 0);
                     }
@@ -1202,7 +1201,7 @@ void CombatState::UpdateThreatRatio() {
 unsigned int CombatState::CheckShouldFlee() {
     SKD_FN(140856ce0);
     CombatState* self /* src: GUESS (medium) */ = this;
-    CombatController* subObj = (CombatController*)self->combatController;  // src: GUESS (low) sub-object at +0x98
+    CombatController* subObj = self->combatController;  // src: GUESS (low) sub-object at +0x98
     if (!subObj->targetHandle)
         return (unsigned int)(bool)(false);
     char* ref = nullptr;  // src: GUESS (medium) ref released on exit
@@ -1566,9 +1565,9 @@ long long CombatState::InitializeCachedFloatSlots() {
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)&g_CombatBlackboardKey_AITimeStamp[0]);
     bucketHead = (char*)table->bucketHead;
     if (bucketHead && (entry = (Struct_1408562e0_entry*)(bucketHead + 0x18ULL * (hash & (unsigned)(table->mapCapacity - 1))), *(char**)&entry->next)) {
-        while (entry->key != (void*)&g_CombatBlackboardKey_AITimeStamp[0]) {
+        while (entry->key != &g_CombatBlackboardKey_AITimeStamp[0]) {
             entry = (Struct_1408562e0_entry*)entry->next;
-            if ((char*)entry == (char*)table->sentinel)
+            if (entry == table->sentinel)
                 goto L5;
         }
         offsetA = entry->storageOffset;
@@ -1589,9 +1588,9 @@ long long CombatState::InitializeCachedFloatSlots() {
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)&g_CombatBlackboardKey_AITimer[0]);
     bucketHead2 = (char*)table2->bucketHead;
     if (bucketHead2 && (entry2 = (Struct_1408562e0_entry*)(bucketHead2 + 0x18ULL * (hash & (unsigned)(table2->mapCapacity - 1))), *(char**)&entry2->next)) {
-        while (entry2->key != (void*)&g_CombatBlackboardKey_AITimer[0]) {
+        while (entry2->key != &g_CombatBlackboardKey_AITimer[0]) {
             entry2 = (Struct_1408562e0_entry*)entry2->next;
-            if ((char*)entry2 == (char*)table2->sentinel)
+            if (entry2 == table2->sentinel)
                 goto L10;
         }
         offsetB = entry2->storageOffset;

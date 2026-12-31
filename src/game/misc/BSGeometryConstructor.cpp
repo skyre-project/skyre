@@ -48,8 +48,6 @@ struct Opaque_1415724c0_extra1;
 struct Opaque_1415724c0_extra2;
 // Opaque_1415724c0_extra3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415724c0_extra3;
-// Opaque_1415724c0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415724c0_target;
 extern "C" char DAT_141b4c338[];
 // 14158fb70
 namespace {
@@ -68,8 +66,6 @@ struct Opaque_141572530_a4;
 struct Opaque_141572530_a5;
 // Opaque_141572530_a6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141572530_a6;
-// Opaque_141572530_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141572530_ctx;
 extern "C" char DAT_141b4c358[];
 // 14158fb70
 namespace {
@@ -82,8 +78,6 @@ struct CapsuleCtorRec {
 };
 }
 struct BSShapeConstructor_141572990;
-// Opaque_141572990_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141572990_ctx;
 extern "C" char DAT_141b4c2d8[];
 // 141572e80
 namespace {
@@ -105,8 +99,6 @@ struct BoxTemp {
 };
 }
 struct BSShapeConstructor_141572a70;
-// Opaque_141572a70_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141572a70_out;
 extern "C" char DAT_141b4c2f8[];
 extern "C" char DAT_14331c458[];
 // 14158fb70
@@ -149,8 +141,6 @@ struct Opaque_141572d40_a4;
 struct Opaque_141572d40_a5;
 // Opaque_141572d40_a6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141572d40_a6;
-// Opaque_141572d40_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141572d40_owner;
 extern "C" char DAT_141b4c3b8[];
 // 141572e80
 namespace {
@@ -166,8 +156,6 @@ struct RingCtorObj {
 };
 }
 struct BSShapeConstructor_141572db0;
-// Opaque_141572db0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141572db0_target;
 extern "C" char DAT_141b4c3d8[];
 // 14158fb70
 namespace {
@@ -297,8 +285,6 @@ struct BSShapeConstructor_141572bd0;
 struct Opaque_141572bd0_a5;
 // Opaque_141572bd0_a6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141572bd0_a6;
-// Opaque_141572bd0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141572bd0_owner;
 extern "C" char DAT_141b4c378[];
 namespace {
 struct ArrowTmp {
@@ -408,7 +394,7 @@ void BSGeometryConstructor::AddWireSphere(float radius /* src: GUESS (medium) */
 // Builds a stack BSCylinderConstructor record (vtbl, 3 floats, count=10), calls sub_141572e80, then releases via sub_14158fb70.
 void BSGeometryConstructor::AddCone(float radius /* src: GUESS (low) */, float height /* src: GUESS (low) */, float offset /* src: GUESS (low) */, void* extra1__p, void* extra2__p, void* extra3__p) {
     SKD_FN(1415724c0);
-    Opaque_1415724c0_target* target /* src: GUESS (low) */ = (Opaque_1415724c0_target*)this;
+    BSGeometryConstructor* target /* src: GUESS (low) */ = this;
     Opaque_1415724c0_extra1* extra1 /* src: GUESS (low) */ = (Opaque_1415724c0_extra1*)extra1__p;
     Opaque_1415724c0_extra2* extra2 /* src: GUESS (low) */ = (Opaque_1415724c0_extra2*)extra2__p;
     Opaque_1415724c0_extra3* extra3 /* src: GUESS (low) */ = (Opaque_1415724c0_extra3*)extra3__p;
@@ -426,7 +412,7 @@ void BSGeometryConstructor::AddCone(float radius /* src: GUESS (low) */, float h
 // sub_141572530: build BSCapsuleConstructor record on stack, call sub_141572e80, then release via sub_14158fb70.
 void BSGeometryConstructor::AddCapsule(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, void* a4__p, void* a5__p, void* a6__p) {
     SKD_FN(141572530);
-    Opaque_141572530_ctx* ctx /* src: GUESS (low) */ = (Opaque_141572530_ctx*)this;
+    BSGeometryConstructor* ctx /* src: GUESS (low) */ = this;
     Opaque_141572530_a4* center = (Opaque_141572530_a4*)a4__p;
     Opaque_141572530_a5* color = (Opaque_141572530_a5*)a5__p;
     Opaque_141572530_a6* rotation = (Opaque_141572530_a6*)a6__p;
@@ -442,7 +428,7 @@ void BSGeometryConstructor::AddCapsule(float x /* src: GUESS (medium) */, float 
 // sub_141572990: build a BSBoxConstructor temp from 3 ints, forward to sub_141572e80, dtor via sub_14158fb70.
 void BSGeometryConstructor::AddBox(int* extents /* src: GUESS (medium) */, void* center /* src: GUESS (low) */, void* color /* src: GUESS (low) */, long long extra /* src: GUESS (low) */) {
     SKD_FN(141572990);
-    Opaque_141572990_ctx* ctx /* src: GUESS (low) */ = (Opaque_141572990_ctx*)this;
+    BSGeometryConstructor* ctx /* src: GUESS (low) */ = this;
     BoxTmp box;  // src: GUESS (medium) - temp copied from extents
     box.vt = (void**)&BSBoxConstructor_vftable;
     box.v[0] = extents[0];
@@ -464,7 +450,7 @@ void BSGeometryConstructor::AddWireBox(int* rec /* src: GUESS (medium) */, long 
 // sub_141572a70: builds a local oriented-box record from two vec3 inputs + float + int, calls sub_141572e80, then sub_14158fb70 via RAII dtor.
 void BSGeometryConstructor::AddOrientedBox(int* vecA /* src: GUESS (low) */, int* vecB /* src: GUESS (low) */, float scale /* src: GUESS (low) */, int flags /* src: GUESS (low) */, long long ctxA /* src: GUESS (low) */, long long ctxB /* src: GUESS (low) */) {
     SKD_FN(141572a70);
-    Opaque_141572a70_out* out /* src: GUESS (low) */ = (Opaque_141572a70_out*)this;
+    BSGeometryConstructor* out /* src: GUESS (low) */ = this;
     BoxCtorGuard box;  // src: GUESS (medium)
     box.vt = (void**)&BSOrientedBoxConstructor_vftable;
     box.p[0] = vecA[0];
@@ -510,7 +496,7 @@ void BSGeometryConstructor::AddCircle(float radius /* src: GUESS (medium) */, lo
 // sub_141572d40: builds a BSRingConstructor on the stack (vtbl, a3, a2, 10), calls sub_141572e80, then runs its dtor.
 void BSGeometryConstructor::AddRing(float ringA /* src: GUESS (low) */, float ringB /* src: GUESS (low) */, void* a4__p, void* a5__p, void* a6__p) {
     SKD_FN(141572d40);
-    Opaque_141572d40_owner* owner /* src: GUESS (low) */ = (Opaque_141572d40_owner*)this;
+    BSGeometryConstructor* owner /* src: GUESS (low) */ = this;
     Opaque_141572d40_a4* center = (Opaque_141572d40_a4*)a4__p;
     Opaque_141572d40_a5* color = (Opaque_141572d40_a5*)a5__p;
     Opaque_141572d40_a6* rotation = (Opaque_141572d40_a6*)a6__p;
@@ -522,7 +508,7 @@ void BSGeometryConstructor::AddRing(float ringA /* src: GUESS (low) */, float ri
 // BSFlatQuadConstructor-style init: build quad object (vtable + 2 floats), call sub_141572e80 then sub_14158fb70.
 void BSGeometryConstructor::AddQuad(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, long long center /* src: GUESS (low) */, __int64 color /* src: GUESS (low) */, __int64 rotation /* src: GUESS (low) */) {
     SKD_FN(141572db0);
-    Opaque_141572db0_target* target /* src: GUESS (low) */ = (Opaque_141572db0_target*)this;
+    BSGeometryConstructor* target /* src: GUESS (low) */ = this;
     Quad q;
     try {
         q.vt = (void**)BSFlatQuadConstructor_vftable;
@@ -780,7 +766,7 @@ void BSGeometryConstructor::SetCylinderShape(float radius /* src: GUESS (medium)
 // sub_141572bd0: builds a BSArrowConstructor temp from two points + a4, calls sub_141572e80, then destroys the temp.
 void BSGeometryConstructor::CastBSArrowSweep(float* start /* src: GUESS (medium) */, float* end /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, void* a5__p, void* a6__p) {
     SKD_FN(141572bd0);
-    Opaque_141572bd0_owner* owner /* src: GUESS (low) */ = (Opaque_141572bd0_owner*)this;
+    BSGeometryConstructor* owner /* src: GUESS (low) */ = this;
     Opaque_141572bd0_a5* color = (Opaque_141572bd0_a5*)a5__p;
     Opaque_141572bd0_a6* rotation = (Opaque_141572bd0_a6*)a6__p;
     ArrowTmp arrow;  // src: GUESS (medium) temp arrow passed to sub_141572e80

@@ -16,7 +16,7 @@
 #include <new>
 #include "types/CollidableRefRecord.h"
 #include "types/Struct_1403f7720.h"
-#include "types/Struct_1403f7620.h"
+#include "types/BGSZoneTargetListener.h"
 #include "types/ZoneTargetListEntry.h"
 #include "skd_ints.h"
 
@@ -350,7 +350,7 @@ ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(int* priority /* src: GUESS (m
     (*(unsigned long long*)&entry->targets) = 0;
     entry->collidable = owner;
     (*(void**)entry) = ZoneEntry_vftable;
-    return (ZoneEntry*)(entry);  // src: GUESS (low)
+    return entry;  // src: GUESS (low)
 }
 
 // sub_1403f7290  name: BGSZoneTargetListener::AddZoneTargetPair  // src: LE_MAP (?AddZoneTargetPair@BGSZoneTargetListener@@QAEPAVZoneEntry@@ABUhkpRootCdPoint@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@1I_N@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 3)
@@ -362,8 +362,8 @@ void* BGSZoneTargetListener::AddZoneTargetPair(Struct_1403f7290* collisionPoint 
     NiAVObject* firstObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->collidableA);
     NiAVObject* secondObject = TESHavokUtilities_FindCollidableObject((char*)collisionPoint->collidableB);
 
-    RefGuard firstGuard((void*)firstObject);
-    RefGuard secondGuard((void*)secondObject);
+    RefGuard firstGuard(firstObject);
+    RefGuard secondGuard(secondObject);
 
     unsigned int h1_out;
     unsigned int h2_out;
@@ -545,11 +545,11 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneTargetListEntry* node /* src: GU
     if (!node) return;
     ZoneTargetListEntry* head = this->zones;
     ZoneTargetListEntry* next;  // src: GUESS (medium) -- unlinked list head after removal
-    if ((char*)node == (char*)head) {
+    if (node == head) {
         next = node->next;
     } else {
         next = head;
-        ZoneTargetListEntry* p = (ZoneTargetListEntry*)head;  // src: GUESS (medium) -- walks the list looking for predecessor
+        ZoneTargetListEntry* p = head;  // src: GUESS (medium) -- walks the list looking for predecessor
         if (p) {
             for (;;) {
                 char* n = (char*)p->next;  // src: GUESS (medium) -- next node in the chain
@@ -562,7 +562,7 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneTargetListEntry* node /* src: GU
     }
 done:
     this->zones = next;  // new list head
-    ((PolymorphicObject*)((char*)node))->DeletingDtor(1);
+    ((PolymorphicObject*)(node))->DeletingDtor(1);
 }
 
 // sub_1403f7670  name: BGSZoneTargetListener::AddZone  // src: FO4_PDB (order: between 1403f7290 and 1403f7890; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 73, here 73)
@@ -592,7 +592,7 @@ void* BGSZoneTargetListener::AddZone(int* key /* src: GUESS (medium) */, s64 id 
 // sub_1403f7720: remove child node from owner's child list by key, release it via vtable, then unlink and release the owner-list node if empty.
 long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, unsigned int* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1403f7720);
-    Struct_1403f7620* owner /* src: GUESS (low) */ = (Struct_1403f7620*)this;
+    BGSZoneTargetListener* owner /* src: GUESS (low) */ = this;
     Struct_1403f7720_child* node /* src: GUESS (medium) */ = (Struct_1403f7720_child*)node__p;
     Struct_1403f7720_child* child = node;  // src: GUESS (low)
     long long result = *keyPtr;  // src: GUESS (medium)
@@ -629,11 +629,11 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
         }
     LABEL_15:
         if (!child->targetList) {
-            char* ownerListHead = (char*)owner->zoneListHead;  // src: GUESS (medium)
+            char* ownerListHead = (char*)owner->zones;  // src: GUESS (medium)
             if ((char*)child == ownerListHead) {
                 ownerListHead = (char*)child->ownerListHead;
             } else {
-                Struct_1403f7720* ownerPrevNode = owner->zoneListHead;  // src: GUESS (medium)
+                Struct_1403f7720* ownerPrevNode = (Struct_1403f7720*)owner->zones;  // src: GUESS (medium)
                 if (ownerListHead) {
                     Struct_1403f7720_ownerNextNode* ownerNextNode;  // src: GUESS (medium)
                     for (;;) {
@@ -649,7 +649,7 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
                 }
             }
         LABEL_23:
-            *(char**)&owner->zoneListHead = ownerListHead;
+            *(char**)&owner->zones = ownerListHead;
             // release the owner-list node via its vtable
             return (*(long long (**)(void*, int))(child->vtbl))(child, 1);
         }

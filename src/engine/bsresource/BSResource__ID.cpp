@@ -1,7 +1,7 @@
 // BSResource__ID: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__ID.h
 #include "types/BSResource__ID.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 namespace {
 // Struct_140ed3e80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed3e80_self {
@@ -30,14 +30,14 @@ extern "C" int BSResource_ComputeMappedCRC32(void*, const char*, int, const char
 
 // sub_140ed3e80  name: BSResource::ID::ID  // src: FO4_PDB (BSResource::ID::ID, exact hash of the masked bytes, unique on both sides)
 // sub_140ed3e80 -- ctor: {ptr=0, int=0}; if (arg) sub_140ed4140(self, arg); return self.
-Struct_140ec9c20* BSResource__ID::ID(const void* apPath /* name src: FO4_PDB */) {
+BSResource__ID* BSResource__ID::ID(const void* apPath /* name src: FO4_PDB */) {
     SKD_FN(140ed3e80);
     Struct_140ed3e80_self* self = (Struct_140ed3e80_self*)this;
     self->unk00 = 0;
     self->unk08 = 0;
     if (apPath)
         BSResource_ID_GenerateFromPath(self, (const char*)apPath);
-    return (Struct_140ec9c20*)self;
+    return (BSResource__ID*)self;
 }
 
 // sub_140ed4140  name: BSResource::ID::GenerateFromPath  // src: COMMONLIB (CommonLibSSE-po3)

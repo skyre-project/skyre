@@ -1,6 +1,7 @@
 // NativeFunction8: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction8.h
 #include "types/BSScript__IObjectHandlePolicy.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction8.h"
@@ -59,11 +60,10 @@ struct Variant {
 };
 }
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-struct Struct_14149c7d0;
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 __forceinline void Variant::destroy() {
     BSScript_Variable_Cleanup(this);
@@ -157,7 +157,7 @@ NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_BGSImpactDataSetStr
 unsigned int NativeFunction8::MarshallAndDispatch(unsigned int* arSelf /* name src: FO4_PDB */, uintptr_t arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* frame__p) {
     SKD_FN(140a5c5e0);
     StackFrame* frame /* src: GUESS (high) */ = (StackFrame*)frame__p;
-    unsigned int offset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->vtable, (unsigned long long)frame);
+    unsigned int offset = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->vtable, (unsigned long long)frame);
     unsigned int count = frame->numArgs;
 
     float firstFloat;
@@ -251,7 +251,7 @@ unsigned int NativeFunction8::MarshallAndDispatch(unsigned int* arSelf /* name s
 // variable. Returns false when self is unresolved (the Papyrus PlayImpactEffect shape).
 bool NativeFunction8::MarshallAndDispatch(void* base, void* vm, unsigned stackID, unsigned long long* retVal, char** frame) {
     SKD_FN(140a5ca40);
-    unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);
+    unsigned baseOffset = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);
     unsigned count = ((Struct_140a5ca40_frame*)frame)->argumentCount;
 
     // impactSet: BGSImpactDataSet* (form type 0x65), resolved only when the variable is an object of that type

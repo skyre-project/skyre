@@ -1,6 +1,7 @@
 // MagicCaster__PostCreationCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicCaster__PostCreationCallback.h
 #include "types/NiNode.h"
+#include "types/Actor.h"
 #include "types/ActorMagicCaster.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -39,9 +40,6 @@ struct Struct_1405cfc30_self {
 static_assert(sizeof(Struct_1405cfc30_self) == 0x43, "Struct_1405cfc30_self layout");
 }
 
-// Opaque_1405cfc30_desired: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405cfc30_desired;
-
 namespace {
 // Struct_1405cfcc0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cfcc0_v3 {
@@ -72,7 +70,7 @@ MagicCaster* MagicCaster__PostCreationCallback::Construct(void* owner /* src: GU
         *(char*)&self->nextTargetUpdate = flags40;
         ((Struct_1405cfc30_self*)self)->adjustHostileOnly = flags41;
         ((Struct_1405cfc30_self*)self)->targetsCasterLocation = flags42;
-        Opaque_1405cfc30_desired* desired = (Opaque_1405cfc30_desired*)((MagicCaster*)owner)->GetCasterAsActor();  // src: GUESS (low)
+        Actor* desired = ((MagicCaster*)owner)->GetCasterAsActor();  // src: GUESS (low)
         *(void**)&self->desiredTarget = desired;
         return self;  // src: GUESS (low)
     } catch (...) {
@@ -122,7 +120,7 @@ void MagicCaster__PostCreationCallback::Invoke(ActiveEffect* activeEffect, char*
         if ((this->targetLocationEffectAppliedToCaster)) {
             Character* actorCaster = this->actorCaster;
             if (actorCaster) {
-                if ((char*)actorCaster == (char*)TESObjectREFR_pPlayerRefr)
+                if (actorCaster == TESObjectREFR_pPlayerRefr)
                     activeEffect->SetLocation(this->location);
             }
         }

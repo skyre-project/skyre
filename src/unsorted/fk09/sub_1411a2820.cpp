@@ -1,6 +1,6 @@
 // name: SetExtendedPrecisionValue  // src: GUESS (confidence: low) (copies 10-byte x87 80-bit value into a2+0x6A and sets flag 0x20 at a2+8)
 // sub_1411a2820: copies 10-byte record from a3 into a2+0x6A and sets flag 0x20 at a2+8
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include <stdint.h>
 
 namespace {
@@ -23,7 +23,7 @@ struct TenBytes {
 #pragma pack(pop)
 }  // namespace
 
-extern "C" void sub_1411a2820(Struct_141196a30* png /* src: GUESS (medium) */, Struct_1411a2820_a2* object /* src: GUESS (low) */, const TenBytes* bytes /* src: GUESS (medium) */) {
+extern "C" void sub_1411a2820(png_struct* png /* src: GUESS (medium) */, Struct_1411a2820_a2* object /* src: GUESS (low) */, const TenBytes* bytes /* src: GUESS (medium) */) {
     if (png && object) {
         *(TenBytes*)object->unk6A = *bytes;
         object->validFlags |= 0x20u;

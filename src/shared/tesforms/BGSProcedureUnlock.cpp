@@ -1,12 +1,12 @@
 // BGSProcedureUnlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUnlock.h
+#include "types/ProcedureFactory.h"
 #include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BSTDerivedCreator.h"
 #include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/Struct_140461c00.h"
 #include "types/BGSProcedureUnlock.h"
-#include "types/Struct_14045c9f0.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/BGSProcessContext.h"
@@ -126,7 +126,7 @@ struct ProcCreatorBase140476db0 : ProcCreatorRoot140476db0 {
     ProcCreatorBase140476db0() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator140476db0 : ProcCreatorBase140476db0 {

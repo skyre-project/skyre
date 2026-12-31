@@ -6,9 +6,8 @@
 #include <stdint.h>
 #include "skd.h"
 
-struct Struct_141179e80;  // classhdr: method type
 struct DebugTextData {
-    SKD_METHOD Struct_141179e80* Construct_141179e80(); // sub_141179e80
+    SKD_METHOD DebugTextData* Construct_141179e80(); // sub_141179e80
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00

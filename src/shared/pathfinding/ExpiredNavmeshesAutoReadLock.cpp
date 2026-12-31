@@ -3,8 +3,6 @@
 #include "types/ExpiredNavmeshesAutoReadLock.h"
 #include "global_names.h"  // global names
 // sub_1411c1260: take a read lock on a global object, then pass the input through.
-// Opaque_1411c1260_input: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411c1260_input;
 extern "C" void BSReadWriteLock_LockForRead(void*);
 extern "C" char DAT_1433508f0[];
 
@@ -12,7 +10,7 @@ extern "C" char DAT_1433508f0[];
 // sub_1411c1260: take a read lock on a global object, then pass the input through.
 void* ExpiredNavmeshesAutoReadLock::Construct_1411c1260() {
     SKD_FN(1411c1260);
-    Opaque_1411c1260_input* input /* src: GUESS (low) */ = (Opaque_1411c1260_input*)this;
+    ExpiredNavmeshesAutoReadLock* input /* src: GUESS (low) */ = this;
     BSReadWriteLock_LockForRead(g_BSPathing_ComputeApproximatePathingDistance_lock);
     return input;  // src: GUESS (low)
 }

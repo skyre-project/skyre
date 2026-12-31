@@ -56,7 +56,6 @@ struct SummonCreatureEffect_vtbl {
 };
 static_assert(sizeof(SummonCreatureEffect_vtbl) == 0xC8, "SummonCreatureEffect vtable");
 
-struct Struct_1405baa30;  // classhdr: method type
 struct SummonCreatureEffect : public ActiveEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SummonCreatureEffect();             // slot 000
@@ -95,7 +94,7 @@ struct SummonCreatureEffect : public ActiveEffect {
     SKD_METHOD SummonCreatureEffect* DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */);       // sub_1405e5280
     SKD_METHOD void Update();                           // sub_1405e3740
     SKD_METHOD unsigned char GetBestSummonLocation(Actor* caster, float* out); // sub_1405e3c70
-    static SKD_METHOD SummonCreatureEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Struct_1405baa30* apEffect /* name src: FO4_PDB */); // sub_1405e3050
+    static SKD_METHOD SummonCreatureEffect* Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */); // sub_1405e3050
     static SKD_METHOD float computeDesirability(void* self__p, void* place__p); // sub_1405e3f80
 };
 

@@ -3,22 +3,21 @@
 #include "types/GImage.h"
 #include "types/DecodedImageSurface.h"
 #include <string.h>
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 #include "global_names.h"  // global names
 struct GImage;
-struct PngReadContext;
 extern "C" int strcpy_s(char*, unsigned long long, const char*);
 extern "C" int IsPngSignaturePrefix(void* p, int n);
 extern "C" long long png_create_read_struct(const char*, void*, void*, long long);
 extern "C" long long png_create_info_struct(long long);
-extern "C" void png_set_read_fn(PngReadContext*, void*, void*);
+extern "C" void png_set_read_fn(png_struct*, void*, void*);
 extern "C" long long GFxPngReadInfo(void*);
 extern "C" GImage* GImage_CreateImage(unsigned int, int, int, void*);
 extern "C" int GFxPngReadData(void*, long long);
 extern "C" void png_destroy_read_struct(void*, void*, int);
 extern "C" void GRefCountNTSImpl_Release(void*);
 extern "C" void PngErrorCallback(void* Buf, const char* message);
-extern "C" long long png_read_data_869b0(PngReadContext* rcx, long long readBuffer, long long readLength);
+extern "C" long long png_read_data_869b0(png_struct* rcx, long long readBuffer, long long readLength);
 extern "C" char str_141a9ce40[];
 extern "C" long long* qword_143275AE0;
 namespace {
@@ -70,7 +69,7 @@ DecodedImageSurface* GImage::ReadPng(long long* stream /* src: GUESS (high) */, 
         png_destroy_read_struct(&ctx, 0, 0);
         return nullptr;
     }
-    png_set_read_fn((PngReadContext*)ctx.h, stream, (void*)png_read_data_869b0);
+    png_set_read_fn((png_struct*)ctx.h, stream, (void*)png_read_data_869b0);
     if (!GFxPngReadInfo(&ctx))
         goto fail;
     unsigned pixelKind;  // src: GUESS (medium) 0 unknown, 1 = 4bpp, 2 = 3bpp

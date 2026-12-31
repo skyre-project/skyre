@@ -11,8 +11,6 @@ struct Struct_14124af90_self {
 };
 static_assert(sizeof(Struct_14124af90_self) == 0x10, "Struct_14124af90_self layout");
 }
-// Opaque_14124af90_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14124af90_self;
 
 // sub_14124af40  name: BSNavmeshVertex::Write  // src: FO4_PDB (?Write@BSNavmeshVertex@@QEBAXAEAVBSPathingStreamWrite@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 8.3)
 // Calls vfunc+8 on obj with each of the three floats of a1 in turn; returns the last result (tail call).
@@ -28,7 +26,7 @@ long long BSNavmeshVertex::Write(void* obj /* src: GUESS (medium) */) {
 // Serializes three 32-bit fields at self+0/+4/+8 via archive vtable slot 1; returns last call's result.
 __int64 BSNavmeshVertex::Read(PathingStreamMasterFileRead* arStream /* name src: FO4_PDB */) {
     SKD_FN(14124af90);
-    Opaque_14124af90_self* self = (Opaque_14124af90_self*)this;
+    BSNavmeshVertex* self = this;
     // vtable +8 is slot 1, the archive's per-field write callback
     ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_1)(arStream, self);
     ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_1)(arStream, ((Struct_14124af90_self*)self)->y);

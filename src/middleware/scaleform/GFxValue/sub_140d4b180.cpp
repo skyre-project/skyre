@@ -9,7 +9,7 @@
 #include "types/GFxMovieRoot__InvokeAliasInfo.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASValue.h"
-#include "types/Struct_140d4b180.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140d4b180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -88,14 +88,14 @@ struct Tmp {
 }
 
 extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS (medium) */, GFxMovieRoot__InvokeAliasInfo* value, GASValue* outValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */) {
-    if ((void*)self->pLevel0Movie) {
-        Struct_140d4b180* obj = (Struct_140d4b180*)value->ThisObject;
+    if (self->pLevel0Movie) {
+        GASObject* obj = value->ThisObject;
         if (obj) {
-            obj->refCount = (obj->refCount + 1) & 0x8fffffff;
-            obj = (Struct_140d4b180*)value->ThisObject;
+            obj->RefCount = (obj->RefCount + 1) & 0x8fffffff;
+            obj = value->ThisObject;
         }
         Struct_140d4b180_ch* ch = 0;
-        if ((void*)value->ThisChar) {
+        if (value->ThisChar) {
             ch = (Struct_140d4b180_ch*)GFxCharacterHandle_ResolveCharacter((void*)value->ThisChar, self);
             if (ch) ++ch->refCount;
         }
@@ -112,9 +112,9 @@ extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS
         GASValue_dtor(&tmp);
         if (ch) GRefCountNTSImpl_Release((char*)ch);
         if (obj) {
-            unsigned rc = obj->refCount;
+            unsigned rc = obj->RefCount;
             if (rc & 0x3ffffff) {
-                obj->refCount = rc - 1;
+                obj->RefCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)obj);
             }
         }

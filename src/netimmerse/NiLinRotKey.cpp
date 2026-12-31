@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include <stdint.h>
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -84,7 +84,7 @@ unsigned long long* NiLinRotKey::CreateFromStream(BSStream* self /* src: GUESS (
 
 // sub_140f916b0  name: NiLinRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
-__int64 NiLinRotKey::SaveToStream(Struct_140f60230* context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
+__int64 NiLinRotKey::SaveToStream(NiStream* context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f916b0);
     ptrdiff_t remaining;  // src: GUESS (high)
     __int64 callResult;  // src: GUESS (medium)

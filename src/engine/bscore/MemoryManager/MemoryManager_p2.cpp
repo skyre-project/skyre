@@ -412,8 +412,6 @@ struct Struct_140cdd9e0_arg {
 static_assert(sizeof(Struct_140cdd9e0_arg) == 0x60, "Struct_140cdd9e0_arg layout");
 }
 extern "C" void CompactingStore_Store_GetHeapStats(void*, void*, unsigned char);  // 140ce5a50
-// Opaque_140cdda80_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cdda80_entry;
 extern "C" unsigned int BSSmallBlockAllocator_QTotalPools();  // 140cea510
 extern "C" void BSSmallBlockAllocator_RequestDecommit();  // 140cea540
 
@@ -1201,7 +1199,7 @@ bool MemoryManager::GetCompactingStoreHeapStats(unsigned char flag /* src: GUESS
 // sub_140cdda80  name: MemoryManager::QPoolExists  // src: FO4_PDB (MemoryManager::QPoolExists, exact hash of the masked bytes, unique on both sides)
 bool MemoryManager::QPoolExists(unsigned int limit /* src: GUESS (low) */) {
     SKD_FN(140cdda80);
-    Opaque_140cdda80_entry* entry = (Opaque_140cdda80_entry*)this->smallBlockAllocator;  // src: GUESS (low)
+    BSSmallBlockAllocator* entry = this->smallBlockAllocator;  // src: GUESS (low)
     _ReadWriteBarrier();
     if (entry) {
         if (limit < BSSmallBlockAllocator_QTotalPools())

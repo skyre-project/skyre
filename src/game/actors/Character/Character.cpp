@@ -1,6 +1,7 @@
 // Character: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Character.h
 #include "types/BipedAnim.h"
+#include "types/bhkNiCollisionObject.h"
 #include "types/NiRefObject.h"
 #include "types/ExtraDataList.h"
 #include "types/GarbageCollector.h"
@@ -211,7 +212,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rc = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }
         }
@@ -269,8 +270,6 @@ extern "C" float DAT_141b5bf14;
 namespace {
 struct GCVVisitor { void* vt; float value; float a; float b; };  // src: GUESS (medium) value = accumulated clothing value
 }
-// Opaque_14073a8f0_checkResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14073a8f0_checkResult;
 extern "C" int DAT_1432448b0;
 extern "C" char Character_FindRagDoll(Actor* self, NiAVObject* node);  // 14073a8f0
 extern "C" float CombatAIFormulas_CalcDefensiveMult(Actor* self);  // 1408f1b50
@@ -298,7 +297,7 @@ Character* Character::Construct() {
   this->formType = 0x3e;
   ((Struct_140739180_self*)self)->armorRating = 0xbf800000;  // float -1.0f
   ((Struct_140739180_self*)self)->armorBaseFactorSum = 0xbf800000;  // float -1.0f
-  EH(ActorValueStorage_RemoveValue((char*)&((Character*)self)->avStorage, 0x27));  // src: GUESS (low)
+  EH(ActorValueStorage_RemoveValue(&((Character*)self)->avStorage, 0x27));  // src: GUESS (low)
   *(unsigned short*)((Struct_140739180_self*)self)->unk279 = 0;
   this->boolBits &= 0xbfff7fff;  // clear flag bits 30 and 15
   this->thiefCrimeStamp = 0;
@@ -321,9 +320,9 @@ long Character::Predestroy_140739380() {
     _mm_lfence();
     // Re-entrant lock: owner thread bumps the count, otherwise try to take ownership.
     if (*(volatile unsigned*)&this->referenceLock.owningThread == threadId) {
-      _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);
+      _InterlockedIncrement(&this->referenceLock.lockCount);
     } else {
-      status = _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, oneVal, 0);
+      status = _InterlockedCompareExchange(&this->referenceLock.lockCount, oneVal, 0);
       if (status)
         goto LABEL_10;
       this->referenceLock.owningThread = threadId;
@@ -336,9 +335,9 @@ long Character::Predestroy_140739380() {
       if (*(volatile long*)&this->referenceLock.lockCount == (long)oneVal) {
         this->referenceLock.owningThread = zeroVal;
         _mm_mfence();
-        status = _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, zeroVal, oneVal);
+        status = _InterlockedCompareExchange(&this->referenceLock.lockCount, zeroVal, oneVal);
       } else {
-        _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
+        _InterlockedDecrement(&this->referenceLock.lockCount);
       }
     }
   }
@@ -773,11 +772,11 @@ char Character::FindRagDoll(NiAVObject* node /* src: GUESS (medium) */) {
     char found = 0;  // src: GUESS (medium)
     if (!node)
         return 0;
-    NiObject* attached = (NiObject*)node->collisionObject;  // src: GUESS (low)
+    NiObject* attached = node->collisionObject;  // src: GUESS (low)
     NiAVObject* childNode = 0;  // src: GUESS (medium)
-    Opaque_14073a8f0_checkResult* checkResult;  // src: GUESS (low)
+    bhkNiCollisionObject* checkResult;  // src: GUESS (low)
     if (attached)
-        checkResult = (Opaque_14073a8f0_checkResult*)attached->AsBhkNiCollisionObject();
+        checkResult = attached->AsBhkNiCollisionObject();
     else
         checkResult = 0;
     int depth = ++g_Character_FindRagDoll_count;  // src: GUESS (medium)
@@ -824,13 +823,13 @@ unsigned int Character::IsChild_14073a9d0() {
 // sub_14073acf0  name: Character::HasRagDoll  // src: LE_MAP (by vtable slot, confidence: medium: slot 0xc5 of Actor; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 unsigned int Character::HasRagDoll_14073acf0() {
     SKD_FN(14073acf0);
-    Actor* self = (Actor*)this;
+    Actor* self = this;
     return self->hasRagDoll;
 }
 
 // sub_14073ad70  name: Character::SetRagDoll  // src: LE_MAP (by vtable slot, confidence: medium: slot 0xc4 of Actor; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 void Character::SetRagDoll_14073ad70(unsigned char b) {
     SKD_FN(14073ad70);
-    Actor* self = (Actor*)this;
+    Actor* self = this;
     self->hasRagDoll = b;
 }

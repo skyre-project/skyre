@@ -50,7 +50,6 @@ extern "C" char DAT_1418276f8[];
 extern "C" char DAT_141827768[];
 extern "C" char DAT_141820b98[];
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(BGSWaterCollisionManager__BGSWaterUpdateI* baseSubobject /* src: GUESS (low) */);  // 140524ee0
-struct Opaque_1402f8c18_a1;
 extern "C" BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager_bhkWaterfall_delete(void* self, char flags);
 
 // sub_1402f96a0  name: BGSWaterCollisionManager::bhkWaterfall::`scalar deleting destructor'  // src: LE_MAP (??_GbhkWaterfall@BGSWaterCollisionManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSWaterCollisionManager::bhkWaterfall)
@@ -128,6 +127,6 @@ void** BGSWaterCollisionManager__bhkWaterfall::bhkWaterfall() {
 // sub_1402f8c18: this-adjusting thunk (-0x20) to sub_1402f96a0
 BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager__bhkWaterfall::Destruct_1402f8c18(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f8c18);
-    Opaque_1402f8c18_a1* subobject = (Opaque_1402f8c18_a1*)this;
+    BGSWaterCollisionManager__bhkWaterfall* subobject = this;
     return BGSWaterCollisionManager_bhkWaterfall_delete((char*)subobject - 0x20, deleteFlags);
 }

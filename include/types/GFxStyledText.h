@@ -15,7 +15,6 @@ struct GFxTextFormat;
 struct GFxTextParagraphFormat;
 struct GFxStyledText;
 
-struct Struct_140dfd750;  // classhdr: method type
 struct GFxStyledText_vtbl {
     /* 000 */ void* vf0;
     /* 001 */ void* vf1;
@@ -52,7 +51,7 @@ struct GFxStyledText {
     unsigned char _pad_41[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* GFxStyledText_InsertNewParagraph(void* iter__p, Struct_140dfd750* fmt /* src: GUESS (medium) */); // sub_140e42840
+    SKD_METHOD char* GFxStyledText_InsertNewParagraph(void* iter__p, GFxTextParagraphFormat* fmt /* src: GUESS (medium) */); // sub_140e42840
     SKD_METHOD uint64_t* Remove(size_t start, size_t length); // sub_140e44000
     SKD_METHOD void** GetHtml(void** outStr /* src: GUESS (medium) */); // sub_140e3ea10
     SKD_METHOD void SetText(void* ctxA__p, void* ctxB__p); // sub_140e45dd0

@@ -19,15 +19,11 @@ extern "C" void sub_14179aa90();
 extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(int* guard);
 extern "C" void crt_Init_thread_header(int* guard);
-// Opaque_14073af80_eventSink: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14073af80_eventSink;
 extern "C" void* LevelIncrease_GetEventSource();
-extern "C" void* sub_14073b9e0(BSTEventSource* a, Opaque_14073af80_eventSink* b);
+extern "C" void* sub_14073b9e0(BSTEventSource* a, LevelIncrease* b);
 // sub_14073afb0: calls sub_14073b800(a1), then tail-calls sub_14073bda0(result, a1).
 struct Opaque_14073afb0_eventSource;
-// Opaque_14073afb0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14073afb0_self;
-extern "C" long long BSTEventSource_RemoveEventSink_3bda0(void* self, Opaque_14073afb0_self* listener);
+extern "C" long long BSTEventSource_RemoveEventSink_3bda0(void* self, LevelIncrease* listener);
 
 // sub_14073b800  name: LevelIncrease::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14073b800: thread-safe function-local static accessor. First call builds the static at DAT_143244920:
@@ -62,7 +58,7 @@ char* LevelIncrease::GetEventSource() {
 // sub_14073af80: call sub_14073b800(), then tail-call sub_14073b9e0(result, a1).
 void* LevelIncrease::RegisterEventSink() {
     SKD_FN(14073af80);
-    Opaque_14073af80_eventSink* eventSink /* src: GUESS (low) */ = (Opaque_14073af80_eventSink*)this;
+    LevelIncrease* eventSink /* src: GUESS (low) */ = this;
     BSTEventSource* eventSource = (BSTEventSource*)LevelIncrease_GetEventSource();  // src: GUESS (medium) (LevelIncrease::GetEventSource per known names)
     return sub_14073b9e0(eventSource, eventSink);
 }
@@ -71,7 +67,7 @@ void* LevelIncrease::RegisterEventSink() {
 // sub_14073afb0: calls sub_14073b800(a1), then tail-calls sub_14073bda0(result, a1).
 long long LevelIncrease::ProcessEvent() {
     SKD_FN(14073afb0);
-    Opaque_14073afb0_self* self /* src: GUESS (medium) */ = (Opaque_14073afb0_self*)this;
+    LevelIncrease* self /* src: GUESS (medium) */ = this;
     Opaque_14073afb0_eventSource* eventSource = (Opaque_14073afb0_eventSource*)(((void* (*)(void* a1))LevelIncrease_GetEventSource)(self));  // src: GUESS (medium) (LevelIncrease::GetEventSource)
     return BSTEventSource_RemoveEventSink_3bda0(eventSource, self);
 }

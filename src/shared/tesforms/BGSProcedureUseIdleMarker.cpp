@@ -1,5 +1,6 @@
 // BGSProcedureUseIdleMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseIdleMarker.h
+#include "types/ProcedureFactory.h"
 #include "types/Struct_14048d500.h"
 #include "types/IAITarget.h"
 #include "types/BGSProcedureUseIdleMarker.h"
@@ -227,7 +228,7 @@ void BGSProcedureUseIdleMarker::InitSDM() {
         crt_Init_thread_header(&BGSProcedureUseIdleMarker_InitSDM_guard);
         if (BGSProcedureUseIdleMarker_InitSDM_guard == -1) {
             Opaque_14048d760_creatorSlot* creatorSlot = (Opaque_14048d760_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_29;  // src: GUESS (medium) (creator slot out-param)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, &creatorSlot);
+            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName, &creatorSlot);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_29 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_28;
             crt_atexit(dtor_14178bb20);  // register cleanup to run at process exit
             crt_Init_thread_footer(&BGSProcedureUseIdleMarker_InitSDM_guard);

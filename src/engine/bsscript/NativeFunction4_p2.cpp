@@ -2,11 +2,11 @@
 // Layout: types/NativeFunction4.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NativeFunction4.cpp.
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/NativeFunction4.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-struct Struct_14149c7d0;
 namespace {
 // Struct_140a2d790_variant2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a2d790_variant2 {
@@ -17,7 +17,7 @@ struct Struct_140a2d790_variant2 {
 };
 static_assert(sizeof(Struct_140a2d790_variant2) == 0x10, "Struct_140a2d790_variant2 layout");
 }
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" char* BSScript_Stack_GetStackFrameVariable(char* self, void* a, unsigned idx, unsigned n);  // 14149e860
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(unsigned long long* variant);  // 141491a00
@@ -80,7 +80,7 @@ struct VarGuard {
 char NativeFunction4::MarshallAndDispatch_StaticFunctionTag(void* unusedArg2 /* src: GUESS (low) */, void* context /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* frame__p /* src: GUESS (high) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a2d790);
-    unsigned argCount = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
+    unsigned argCount = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     bool isFirst = ArgBool((char*)frame, 0, argCount);  // src: GUESS (medium)
     bool isSecond = ArgBool((char*)frame, 1, argCount);  // src: GUESS (medium)
     float firstFloat = 0, secondFloat = 0;  // src: GUESS (medium)
@@ -104,7 +104,7 @@ char NativeFunction4::CallBoolFunctionWithArgs(void* ctx /* src: GUESS (low) */,
     BSScript__StackFrame* container = (BSScript__StackFrame*)container__p;
     SKD_FN(140a2da50);
     VarGuard guard;  // src: GUESS (medium)
-    unsigned tableKind = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)container->parent, (unsigned long long)(container));  // src: GUESS (medium)
+    unsigned tableKind = BSScript_Stack_GetPageForFrame((BSScript__Stack*)container->parent, (unsigned long long)(container));  // src: GUESS (medium)
     unsigned long long firstKey = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)container, 0, tableKind, target);  // src: GUESS (medium)
     void* firstValue;  // src: GUESS (medium)
     if (container->size <= 1u) {

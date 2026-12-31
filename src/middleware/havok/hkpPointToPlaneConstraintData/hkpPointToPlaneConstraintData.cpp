@@ -42,7 +42,6 @@ struct PointToPlane {  // hkpPointToPlaneConstraintData
 };
 static_assert(offsetof(PointToPlane, axisIndex) == 0xB2, "PointToPlane layout");
 }
-struct Opaque_140b74450_a1;
 
 // sub_140b73f00  name: hkpPointToPlaneConstraintData::hkpPointToPlaneConstraintData  // src: EXE (RTTI hkpPointToPlaneConstraintData; constructor stores vtbl_1419f30f0)
 // hkpPointToPlaneConstraintData::hkpPointToPlaneConstraintData
@@ -103,7 +102,7 @@ void hkpPointToPlaneConstraintData::setInBodySpace(void* pivotA__p, void* pivotB
 // sub_140b74450: initializes an 8-byte output pair to {8, 1} or clears it to 0
 void hkpPointToPlaneConstraintData::getRuntimeInfo_140b74450(bool wantRuntime, uint32_t* infoOut) {
     SKD_FN(140b74450);
-    Opaque_140b74450_a1* self = (Opaque_140b74450_a1*)this;
+    hkpPointToPlaneConstraintData* self = this;
     (void)self;
     if (wantRuntime) {
         infoOut[1] = 1;

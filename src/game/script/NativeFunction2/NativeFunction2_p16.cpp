@@ -40,9 +40,8 @@ extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* sel
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-struct Struct_14149c7d0;
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" void* DAT_1433d3750;
 namespace {
 struct Guard {
@@ -124,7 +123,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_BGSAssociationTypeActor_ToB
 char NativeFunction2::MarshallAndDispatch_Actor_BGSAssociationTypeActor_ToBool(int* srcVar /* src: GUESS (medium) */, void* target /* src: GUESS (low) */, unsigned cbArg /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a11db0);
-    unsigned argIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (low)
+    unsigned argIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)frame);  // src: GUESS (low)
     unsigned argCount = frame->size;  // src: GUESS (medium)
     unsigned long long flagOut = 0;  // src: GUESS (low)
     long long argA = 0;  // src: GUESS (low)
@@ -197,7 +196,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_BGSLocation_BGSLocationBGSKeyword
 char NativeFunction2::MarshallAndDispatch_BGSLocation_BGSLocationBGSKeyword_ToBool(int* formArg /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (low) */, unsigned long long* src__p /* src: GUESS (low) */) {
     BSScript__StackFrame* src = (BSScript__StackFrame*)src__p;
     SKD_FN(140a19300);
-    unsigned slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)src->parent, (unsigned long long)(src));  // src: GUESS (low)
+    unsigned slot = BSScript_Stack_GetPageForFrame((BSScript__Stack*)src->parent, (unsigned long long)(src));  // src: GUESS (low)
     long long extraA = 0;  // src: GUESS (low)
     if (src->size) {
         int* frameVar = (int*)BSScript_Stack_GetStackFrameVariable((char*)src->parent, src, 0, slot);  // src: GUESS (medium)
@@ -234,7 +233,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Global_StringString(unsigned int 
 char NativeFunction2::GetStackVariantPair(void* ctx /* src: GUESS (low) */, void* outBuf /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* dst /* src: GUESS (medium) */, void* argPair__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* argPair = (BSScript__StackFrame*)argPair__p;
     SKD_FN(140a21ee0);
-    unsigned int idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)argPair->parent, (unsigned long long)(argPair));  // src: GUESS (medium)
+    unsigned int idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)argPair->parent, (unsigned long long)(argPair));  // src: GUESS (medium)
     void* val0;  // src: GUESS (medium)
     void* val1;  // src: GUESS (medium)
     if (argPair->size) {
@@ -287,7 +286,7 @@ char NativeFunction2::InvokeIntObjectArgs(void* reserved /* src: GUESS (low) */,
     SKD_FN(140a2ca20);
     unsigned long long wrapped[6];  // src: GUESS (medium) temporary Variant
     BSScript__Stack* owner = callArgs->parent;  // src: GUESS (medium) owner object of the call
-    unsigned argIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)owner, (unsigned long long)callArgs);  // src: GUESS (medium) stack-variable index
+    unsigned argIndex = BSScript_Stack_GetPageForFrame((BSScript__Stack*)owner, (unsigned long long)callArgs);  // src: GUESS (medium) stack-variable index
     unsigned argCount = callArgs->size;  // src: GUESS (medium) number of arguments
     unsigned intArg = 0;  // src: GUESS (medium) clamped Int argument
     if (argCount) {
@@ -332,7 +331,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_ScrollItem(unsigned int flags /* 
 char NativeFunction2::MarshallAndDispatch_ScrollItem(int* slotRef /* src: GUESS (medium) */, void* ctx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* store__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* store = (BSScript__StackFrame*)store__p;
     SKD_FN(140a323e0);
-    unsigned slotTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)store->parent, (unsigned long long)(store));  // src: GUESS (medium)
+    unsigned slotTag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)store->parent, (unsigned long long)(store));  // src: GUESS (medium)
     unsigned long long argA = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)store, 0, slotTag, ctx);  // src: GUESS (medium)
     unsigned long long argB = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)store, 1, slotTag, ctx);  // src: GUESS (medium)
     FnV13 callback = (FnV13)this->stub;  // src: GUESS (medium)
@@ -382,7 +381,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_SpellItem(unsigned int flags /* s
 char NativeFunction2::TryEvaluateBinaryOp(int* obj /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* values__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* values = (BSScript__StackFrame*)values__p;
     SKD_FN(140a33c30);
-    unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)values->parent, (unsigned long long)(values));  // src: GUESS (medium)
+    unsigned int tag = BSScript_Stack_GetPageForFrame((BSScript__Stack*)values->parent, (unsigned long long)(values));  // src: GUESS (medium)
     fn_get4 get4 = (fn_get4)BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame;  // src: GUESS (medium) (cast adds the 4th argument the extern omits)
     unsigned long long first = get4((unsigned long long*)values, 0, tag, key);  // src: GUESS (low)
     unsigned long long second = get4((unsigned long long*)values, 1, tag, key);  // src: GUESS (low)
@@ -424,7 +423,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_StringString_ToBool
 long long NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringString(int* target /* src: GUESS (low) */, void* context /* src: GUESS (low) */, unsigned index /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (low) */, unsigned long long* refs__p /* src: GUESS (low) */) {
     BSScript__StackFrame* refs = (BSScript__StackFrame*)refs__p;
     SKD_FN(140a598f0);
-    unsigned idx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)refs->parent, (unsigned long long)(refs));  // src: GUESS (low)
+    unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)refs->parent, (unsigned long long)(refs));  // src: GUESS (low)
     unsigned idx2 = idx;  // src: GUESS (low)
     void* lhs;  // src: GUESS (low)
     void* rhs;  // src: GUESS (low)
@@ -464,7 +463,7 @@ long long NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringString(int* t
 char NativeFunction2::ExecuteNativeBinaryOp(int* target /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, long long out /* src: GUESS (medium) */, unsigned long long* list__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* list = (BSScript__StackFrame*)list__p;
     SKD_FN(140a5a430);
-    unsigned lookupIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)list->parent, (unsigned long long)(list));  // src: GUESS (low)
+    unsigned lookupIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)list->parent, (unsigned long long)(list));  // src: GUESS (low)
     unsigned lookupIdxCopy = lookupIdx;  // src: GUESS (low)
     void* varA;  // src: GUESS (low)
     // slot at +0x38 is a count; only index 0 is looked up when it is non-zero
@@ -511,7 +510,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectWEAP(unsigned int flags)
 long long NativeFunction2::ResolveTaggedHandleArgs(int* dest /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, long long* entryRef__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* entryRef = (BSScript__StackFrame*)entryRef__p;
     SKD_FN(140a5e6f0);
-    unsigned baseIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)entryRef->parent, (unsigned long long)(entryRef));  // src: GUESS (low)
+    unsigned baseIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)entryRef->parent, (unsigned long long)(entryRef));  // src: GUESS (low)
     unsigned entryCount = entryRef->size;  // src: GUESS (medium)
     unsigned savedIdx = baseIdx;  // src: GUESS (low)
     Opaque_140a5e6f0_outB* outB = 0;  // src: GUESS (low)

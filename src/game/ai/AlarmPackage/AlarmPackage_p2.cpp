@@ -3,7 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AlarmPackage.cpp.
 #include "types/MemoryManager.h"
 #include "types/AlarmPackage.h"
-#include "types/Struct_14017f600.h"
+#include "types/AlarmEntryNode.h"
 #include "types/AlarmEntryNode.h"
 #include "types/Actor.h"
 #include "skd_ints.h"
@@ -34,7 +34,7 @@ struct Struct_1407b81c0_listHead {
 };
 static_assert(sizeof(Struct_1407b81c0_listHead) == 0x10, "Struct_1407b81c0_listHead layout");
 }
-extern "C" void BSSimpleList_RemoveAll_7f600(Struct_14017f600* self, void (*fn)(void*, void*), Opaque_14017f600_arg* arg);
+extern "C" void BSSimpleList_RemoveAll_7f600(AlarmEntryNode* self, void (*fn)(void*, void*), Opaque_14017f600_arg* arg);
 extern "C" long long operator_delete_sized(void* p, unsigned int size);  // 1415a743c
 
 // sub_1407b8100  name: AlarmPackage::AddCrime  // src: FO4_PDB (AlarmPackage::AddCrime, Diaphora partial match (Same rare KOKA hash, ratio 0.858), agrees with candidate rank 1)
@@ -61,7 +61,7 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
     SKD_FN(1407b81c0);
     Struct_1407b81c0_listHead* listHead = (Struct_1407b81c0_listHead*)&this->crimes;  // list head lives at +0xE0 (src: GUESS (low))
     AlarmEntryNode* firstNode;  // src: GUESS (medium)
-    Struct_14017f600* cur;  // src: GUESS (medium)
+    AlarmEntryNode* cur;  // src: GUESS (medium)
     Struct_1407b81c0_listHead* prev;  // src: GUESS (medium)
     s64 result;  // src: GUESS (low)
     if (!key)
@@ -69,11 +69,11 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
     firstNode = this->crimesNext;
     if (!firstNode && !listHead->crime)
         goto L14;
-    cur = (Struct_14017f600*)listHead;
+    cur = (AlarmEntryNode*)listHead;
     prev = listHead;
     if (!listHead)
         goto L14;
-    while (cur->item != key) {
+    while (cur->crime != key) {
         prev = (Struct_1407b81c0_listHead*)cur;
         cur = cur->next;
         if (!cur)
@@ -87,7 +87,7 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
         this->crimesNext = firstNode->next;
         listHead->crime = firstNode->crime;
         firstNode->next = 0;
-        BSSimpleList_RemoveAll_7f600((Struct_14017f600*)firstNode, 0, 0);
+        BSSimpleList_RemoveAll_7f600(firstNode, 0, 0);
         result = operator_delete_sized(firstNode, 0x10);
     } else {
         prev->next = cur->next;

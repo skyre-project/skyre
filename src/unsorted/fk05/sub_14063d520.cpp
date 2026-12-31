@@ -1,6 +1,6 @@
 // name: AppResourceCaching::Manager::ProcessEvent  // src: COMMONLIB (BSTEventSink<BSResource::ArchiveRegisteredEvent>::ProcessEvent, slot 1 of vtable 14190c910 by the exe's RTTI)
 // sub_14063d520: BSResource entry visitor that resolves an ID in two scatter tables and registers the stream
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <string.h>

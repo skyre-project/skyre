@@ -1,6 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction2.h"
 
@@ -20,9 +21,8 @@ struct Opaque_140a11980_src;
 struct Opaque_140a59a20_tmp;
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-struct Struct_14149c7d0;
 struct Variant;
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetFrameVariableObjectHandle(char* self, unsigned zero, unsigned idx, long long a3);  // 140a0dde0
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
@@ -68,7 +68,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_TESFactionInt(unsigned int 
 long long NativeFunction2::Invoke(unsigned* argList /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned slotIndex /* src: GUESS (low) */, long long result /* src: GUESS (low) */, char* self__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* self = (BSScript__StackFrame*)self__p;
     SKD_FN(140a11980);
-    unsigned varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)self->parent, (unsigned long long)self);  // src: GUESS (medium)
+    unsigned varIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)self->parent, (unsigned long long)self);  // src: GUESS (medium)
     long long payload = BSScript_Stack_GetFrameVariableObjectHandle((char*)self, 0u, varIdx, context);  // src: GUESS (medium)
     int extra = 0;  // src: GUESS (low)
     if (self->size > 1u) {
@@ -137,7 +137,7 @@ long long NativeFunction2::DeletingDtor_TESObjectREFR_StringInt(unsigned int del
 // Calls self's vtable slot +0x50 with resolved sub-item data, then forwards a variant result to dst; returns success flag.
 unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_StringInt(int* dataRef /* src: GUESS (low) */, void* out /* src: GUESS (low) */, unsigned outKey /* src: GUESS (low) */, void* dst /* src: GUESS (low) */, void** frame /* src: GUESS (medium) */) {
     SKD_FN(140a59a20);
-    unsigned slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (low)
+    unsigned slot = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (low)
     void* resultObj;  // src: GUESS (low)
     int extra = 0;  // src: GUESS (low)
     unsigned char success = 1;  // src: GUESS (low)

@@ -96,7 +96,6 @@ struct Struct_140399950_curForm {
     unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
-struct Opaque_140398d80_self;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void dtor_140398dc0(void* p);
@@ -387,7 +386,7 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForRef(TESObjectREFR* self) 
 // sub_140398d80: default constructor for two-pair container record
 void* BGSQuestInstanceText::Construct_140398d80() {
     SKD_FN(140398d80);
-    Opaque_140398d80_self* self = (Opaque_140398d80_self*)this;
+    BGSQuestInstanceText* self = this;
     __assume(self != nullptr);
     return new (self) Obj();
 }

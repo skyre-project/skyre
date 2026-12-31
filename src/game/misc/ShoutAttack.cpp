@@ -34,8 +34,6 @@ extern "C" int DAT_1432450c8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" BSTEventSource* ShoutAttack_GetEventSource(void* self);
 extern "C" void* BSTEventSource_RemoveEventSink_741f0(void* self, void* listener);
-// Opaque_140762490_object: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140762490_object;
 extern "C" long long BSTEventSource_Event_SendEvent_6cd50(void* a, void** b);
 
 // sub_14076f240  name: ShoutAttack::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
@@ -82,8 +80,8 @@ void* ShoutAttack::NotifyEventSource() {
 // sub_140762490  name: ShoutAttack::SendEvent  // src: GUESS (confidence: low) (forwards self to GetEventSource, then passes event source and object address onward)
 long long ShoutAttack::SendEvent() {
     SKD_FN(140762490);
-    Opaque_140762490_object* self /* src: GUESS (medium) */ = (Opaque_140762490_object*)this;
-    Opaque_140762490_object* object = self;  // src: GUESS (low) copy whose address is passed on
+    ShoutAttack* self /* src: GUESS (medium) */ = this;
+    ShoutAttack* object = self;  // src: GUESS (low) copy whose address is passed on
     BSTEventSource* eventSource = (BSTEventSource*)((long long* (*)(void* a))ShoutAttack_GetEventSource)(self);  // src: GUESS (medium) ShoutAttack::GetEventSource result
     return BSTEventSource_Event_SendEvent_6cd50(eventSource, (void**)&object);
 }

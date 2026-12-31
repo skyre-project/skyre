@@ -3,7 +3,7 @@
 // sub_140d8a300: if a1->[0x10] vcall(4) and a1->[0x38]>=2, accumulate two scaled values and forward to sub_140d2e430.
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 

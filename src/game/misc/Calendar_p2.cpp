@@ -2,7 +2,7 @@
 // Layout: types/Calendar.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Calendar.cpp.
 #include "types/Calendar.h"
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include <math.h>
 #include "types/_nested.h"
 #include "global_names.h"  // global names
@@ -163,7 +163,7 @@ static_assert(sizeof(Struct_1406460b0_owner) == 0x38, "Struct_1406460b0_owner la
 // sub_140646020  name: Calendar::GetDaysPassedExact  // src: FO4_PDB (order: between 140646000 and 140646040; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 24, here 24)
 float Calendar::GetDaysPassedExact() {
     SKD_FN(140646020);
-    Struct_140645ef0* self /* src: GUESS (medium) */ = (Struct_140645ef0*)this;
+    Calendar* self /* src: GUESS (medium) */ = (Calendar*)this;
     Struct_140646020_inner* inner = (Struct_140646020_inner*)self->gameDaysPassed;  // src: GUESS (low) (pointer at +0x28, float read at +0x34)
     if (inner) return inner->value;
     return *(float*)kFloat_1_copy10;
@@ -202,7 +202,7 @@ void Calendar::GetTimeDateStringForValue(const clib::BSFixedString* part /* src:
 // sub_140645fc0  name: Calendar::GetDay  // src: FO4_PDB (order: between 140645d30 and 140646170; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 24, here 24)
 int Calendar::GetDay() {
     SKD_FN(140645fc0);
-    Struct_140645ef0* owner /* src: GUESS (low) */ = (Struct_140645ef0*)this;
+    Calendar* owner /* src: GUESS (low) */ = (Calendar*)this;
     Struct_140645fc0_node* node = (Struct_140645fc0_node*)owner->gameDay;  // src: GUESS (low)
     // Fall back to the global float when the sub-object is absent.
     if (node) return node->value;
@@ -212,7 +212,7 @@ int Calendar::GetDay() {
 // sub_140646000  name: Calendar::GetDaysPassed  // src: FO4_PDB (order: between 140645d30 and 140646170; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 26, here 26)
 long long Calendar::GetDaysPassed() {
     SKD_FN(140646000);
-    Struct_140645ef0* self /* src: GUESS (low) */ = (Struct_140645ef0*)this;
+    Calendar* self /* src: GUESS (low) */ = (Calendar*)this;
     Struct_140646000_ext* ext = (Struct_140646000_ext*)self->gameDaysPassed;  // src: GUESS (low)
     if (ext) return ext->value;
     return *(float*)kFloat_1_copy10;
@@ -221,7 +221,7 @@ long long Calendar::GetDaysPassed() {
 // sub_1406460b0  name: Calendar::GetDayOfTheWeek  // src: FO4_PDB (order: between 140645d30 and 140646170; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 59, here 59)
 int Calendar::GetDayOfTheWeek() {
     SKD_FN(1406460b0);
-    Struct_140645ef0* self /* src: GUESS (high) */ = (Struct_140645ef0*)this;
+    Calendar* self /* src: GUESS (high) */ = (Calendar*)this;
     Struct_1406460b0_owner* owner = (Struct_1406460b0_owner*)self->gameDaysPassed;  // src: GUESS (medium)
     // Falls back to the global float when there is no owner.
     float value = owner ? owner->value : *(float*)kFloat_1_copy10;  // src: GUESS (medium)

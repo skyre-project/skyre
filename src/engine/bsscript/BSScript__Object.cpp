@@ -19,7 +19,7 @@
 #include "types/BSStorage.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/CompiledScriptStringTable.h"
-#include "types/Struct_14148f010.h"
+#include "types/BSScript__Object.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/ScriptObjectHandleEntry.h"
 #include "skd_ints.h"
@@ -1072,7 +1072,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
 // Spin-waits while *(int*)(self+0x28) < 0 (Sleep(0) up to 10000 times, then Sleep(1)); returns (unsigned)value > 1.
 bool BSScript__Object::GetInUse() {
     SKD_FN(14148f010);
-    Struct_14148f010* self = (Struct_14148f010*)this;
+    BSScript__Object* self = this;
     unsigned int spins = 0;  // src: GUESS (high) (retry counter capped at 0x2710)
     int value;  // src: GUESS (high) (field read each iteration, tested for sign)
     for (;;) {

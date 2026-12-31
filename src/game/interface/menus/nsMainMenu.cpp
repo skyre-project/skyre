@@ -2,7 +2,7 @@
 // Layout: types/nsMainMenu.h
 #include "types/nsMainMenu.h"
 #include "types/Struct_140be0b90.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/BSAudioManager.h"
 #include <stddef.h>
 #include "global_names.h"  // global names

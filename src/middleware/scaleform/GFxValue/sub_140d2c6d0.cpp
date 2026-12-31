@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Splits a path string at ':' / '.' / '/' and updates two refcounted out-objects (a3, a4); returns success.
 #include "types/GASStringNode.h"
+#include "types/GMemoryHeap.h"
 #include "types/Struct_140cf4d20.h"
 #include <windows.h>
 #include <string.h>
@@ -114,7 +115,7 @@ label12:
             GASStringNode_ReleaseNode((Obj*)oldPathNode);
         *path = fullPathNode;
     } else {
-        pathPrefix = (Struct_140d2c6d0_v18*)GASStringManager_CreateStringNode_0a130(((Struct_140d2c6d0_stringContext*)(*stringContext))->stringManager, (char*)(Struct_140d09ef0*)fullPathNode->pData, (unsigned long long)(long long)count);
+        pathPrefix = (Struct_140d2c6d0_v18*)GASStringManager_CreateStringNode_0a130(((Struct_140d2c6d0_stringContext*)(*stringContext))->stringManager, (char*)(GMemoryHeap*)fullPathNode->pData, (unsigned long long)(long long)count);
         pathPrefix->refCount += 2;
         reloadedPathNode = *path;
         if (dec_rc(reloadedPathNode))

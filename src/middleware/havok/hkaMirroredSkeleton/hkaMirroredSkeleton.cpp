@@ -38,8 +38,6 @@ struct Frame {
 };
 
 }
-// Opaque_140bfbf60_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bfbf60_a1;
 extern "C" __m128* hkaMirroredSkeleton_mirrorPairedBone(char* self, __m128* transform, unsigned int bone, bool isAdditive);
 namespace {
 // Struct_140bfc670_boneInvariants_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -127,7 +125,7 @@ long long hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(void* world
 // sub_140bfbf60: tail-call wrapper for sub_140bfbf80 with a3=0, a4=true
 void* hkaMirroredSkeleton::mirrorExtractedMotion(void* a2__p) {
     SKD_FN(140bfbf60);
-    Opaque_140bfbf60_a1* self = (Opaque_140bfbf60_a1*)this;
+    hkaMirroredSkeleton* self = this;
     __m128* transform = (__m128*)a2__p;
     return hkaMirroredSkeleton_mirrorPairedBone((char*)self, transform, 0, true);
 }

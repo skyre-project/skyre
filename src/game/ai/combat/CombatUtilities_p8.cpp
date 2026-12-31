@@ -34,8 +34,6 @@ static __forceinline float AngDiff(float angle /* src: GUESS (medium) */, float 
     }
     return diff;  // src: GUESS (low)
 }
-// Opaque_140868130_ahkWorld: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140868130_ahkWorld;
 extern "C" void* TESObjectCELL_Pick(void*, void*);  // 1402beb40
 extern "C" void hkpSphereShape_ctor(void*, float);  // 140b3a8f0
 extern "C" void hkRotation_set(void*, const void*);  // 140aa3f40
@@ -190,8 +188,8 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         }
         castInput.pos = endPos;
         bhkSerializable* bhkObj = (bhkSerializable*)self->parentCell->GetbhkWorld();  // src: GUESS (medium)
-        Opaque_140868130_ahkWorld* ahkWorld = 0;  // src: GUESS (medium)
-        if (bhkObj) ahkWorld = (Opaque_140868130_ahkWorld*)bhkObj->GetWorld2();
+        ahkpWorld* ahkWorld = 0;  // src: GUESS (medium)
+        if (bhkObj) ahkWorld = bhkObj->GetWorld2();
         hkGuard.Init((char*)ahkWorld);
         hkpWorld* hkWorld = bhkObj->GetWorld1();  // src: GUESS (medium)
         hkpWorld_LinearCast(hkWorld, rayCast, &castInput, closestCollector, closestCollector);

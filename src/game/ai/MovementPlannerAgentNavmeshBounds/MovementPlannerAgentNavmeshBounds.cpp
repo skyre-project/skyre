@@ -1,6 +1,7 @@
 // MovementPlannerAgentNavmeshBounds: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerAgentNavmeshBounds.h
 #include "types/IMovementQueryPathFollowing.h"
+#include "types/BSPathingLocation.h"
 #include "types/IMovementState.h"
 #include "types/Struct_14122d340.h"
 #include "types/MovementParameters.h"
@@ -174,7 +175,6 @@ struct Struct_14122d770_dst {
 static_assert(sizeof(Struct_14122d770_dst) == 0xA8, "Struct_14122d770_dst layout");
 }
 
-struct Struct_1411b6ab0;
 namespace {
 // Struct_14122d770_scrap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14122d770_scrap {
@@ -188,7 +188,7 @@ struct Struct_14122d770_scrap {
 static_assert(sizeof(Struct_14122d770_scrap) == 0x20, "Struct_14122d770_scrap layout");
 }
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
-extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
 extern "C" void BSTArray_dtor_12bf0(int* self);  // 141212bf0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
@@ -248,7 +248,7 @@ struct PosObj {
     float z;
     char pad[0x34];
     __forceinline PosObj() { BSPathingLocation_ctor_b65c0(this); }
-    __forceinline ~PosObj() { BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)this); }
+    __forceinline ~PosObj() { BSPathingLocation_dtor_b6ab0((BSPathingLocation*)this); }
 };
 
 struct Vec3 {
@@ -343,7 +343,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
       _InterlockedIncrement((volatile long*)newChild);
     *(char**)&this->pendingObstacles = newChild;
     if (oldChild && _InterlockedExchangeAdd((volatile long*)oldChild, -1) == 1) {
-      BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)oldChild)->location));
+      BSPathingLocation_dtor_b6ab0((BSPathingLocation*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)oldChild)->location));
       BSTArray_dtor_12bf0(&oldChild->obstacleCapacity);
       CALL(operator_delete_sized(oldChild, 0x2F8));
     }
@@ -370,7 +370,7 @@ void MovementPlannerAgentNavmeshBounds::Destruct() {
     // refcount release at 0x50: last reference destroys the shared object (size 0x2F8)
     Struct_14122d340* sharedB = this->pendingObstacles;  // src: GUESS (low)
     if (sharedB && _InterlockedExchangeAdd((volatile long*)sharedB, -1) == 1) {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)sharedB)->location));
+        BSPathingLocation_dtor_b6ab0((BSPathingLocation*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)sharedB)->location));
         BSTArray_dtor_12bf0(&sharedB->obstacleCapacity);
         operator_delete_sized(sharedB, 0x2f8);
     }
@@ -648,7 +648,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_1
     // refcounted object at 0x50; last release tears down its subobjects and frees it
     Struct_14122d340* refObjB /* src: GUESS (low) */ = this->pendingObstacles;
     if (refObjB && _InterlockedExchangeAdd((volatile long*)refObjB, -1) == 1) {
-        BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)refObjB)->location));
+        BSPathingLocation_dtor_b6ab0((BSPathingLocation*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)refObjB)->location));
         BSTArray_dtor_12bf0(&refObjB->obstacleCapacity);
         operator_delete_sized(refObjB, 0x2f8);
     }

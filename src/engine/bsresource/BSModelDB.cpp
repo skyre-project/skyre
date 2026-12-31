@@ -9,7 +9,7 @@
 #include "types/Struct_140152970.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "mem_tag_field_vcall.h"
 #include "types/NiRefObject.h"
 #include "types/BSResourceEntry.h"
@@ -441,7 +441,7 @@ int BSModelDB::Request(const char* name /* src: GUESS (high) */, void** loadCtx 
         if (!BSResource_EntryDB_GetOrCreateEntry_0bd20(manager->entryDatabase, key1, &found, 0)) goto skip;
         status = MeshRequestQueue_QueueRequest(manager->entryDatabase, 0, found, loadCtx, loadFlags, loadOwner);  // src: GUESS (low)
     } else {
-        Struct_140ec9c20* key2Val = (Struct_140ec9c20*)BSResource_ID_ctor(key2, path);  // src: GUESS (low) (second key value)
+        BSResource__ID* key2Val = (BSResource__ID*)BSResource_ID_ctor(key2, path);  // src: GUESS (low) (second key value)
         status = sub_140fcb6b0(manager->entryDatabase, (void*)path, key2Val, loadCtx, useNewPath, loadFlags, loadOwner);  // src: GUESS (low)
     }
     if (status == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -498,7 +498,7 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
     char pathBuf[0x104];  // src: GUESS (medium) (scratch for the built path)
     char keyBuf[16];  // src: GUESS (medium) (scratch for the key wrapper)
     long long path = ((long long (*)(void*, unsigned long long, const char*, const char*))BSResource_PrepareName)(pathBuf, 0x104, apNameText, str_Meshes);
-    Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, (const void*)path);  // src: GUESS (medium) (12-byte lookup key)
+    BSResource__ID* key = (BSResource__ID*)BSResource_ID_ctor(keyBuf, (const void*)path);  // src: GUESS (medium) (12-byte lookup key)
     Struct_140fc93d0_tbl* tbl = (Struct_140fc93d0_tbl*)((*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance) + 0x110);  // src: GUESS (medium) (resource table)
     volatile long* lock = (volatile long*)&tbl->lock;  // src: GUESS (high) (reader/writer lock word)
     unsigned spins = 0;  // src: GUESS (high) (back-off counter)
@@ -520,8 +520,8 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
     Struct_140fc93d0_slot* slotEntry = (Struct_140fc93d0_slot*)BSScatterTable_FindKeyOrFreeSlot(tbl, key, g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry);  // src: GUESS (medium) (table probe result)
     if (slotEntry) {
         unsigned* entry = (unsigned*)slotEntry->entry;  // src: GUESS (medium) (candidate resource entry)
-        if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry && entry[2] == key->directoryHash &&
-            (((unsigned long long)entry[1] << 32) | entry[0]) == (((unsigned long long)key->extension << 32) | key->fileHash) &&
+        if (entry && (char*)entry != g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry && entry[2] == key->dir &&
+            (((unsigned long long)entry[1] << 32) | entry[0]) == (((unsigned long long)key->ext << 32) | key->file) &&
             ((((entry[3] & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)) {
             _InterlockedIncrement((volatile long*)&entry[3]);  // take a reference on the accepted entry
             (tbl->hitCount)++;  // table hit counter
@@ -630,7 +630,7 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         char pathBuf[264];
         char* normPath = ((char* (*)(char* dst, unsigned long long size, char* a, char* b))BSResource_PrepareName)(pathBuf, 0x104, source, "meshes\\");  // src: GUESS (medium) (path with "meshes\\" prefix)
         Struct_140152970* mgr = (Struct_140152970*)(*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance);  // src: GUESS (medium) (global resource manager)
-        Struct_140ec9c20* key = ((Struct_140ec9c20 * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf, normPath);  // src: GUESS (medium) (hashed key, 3 dwords)
+        BSResource__ID* key = ((BSResource__ID * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf, normPath);  // src: GUESS (medium) (hashed key, 3 dwords)
         Struct_140fc9560_table* table = (Struct_140fc9560_table*)&mgr->entries;  // src: GUESS (medium) (resource table sub-object)
         char* found = nullptr;  // src: GUESS (high) (matched entry or null)
 
@@ -653,9 +653,9 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
         if (slot) {
             Struct_140fc9560_entry* entry = (Struct_140fc9560_entry*)slot->entry;  // src: GUESS (medium) (entry in bucket)
             if (entry && (char*)entry != (char*)&(*(long long*)&g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry)) {
-                if (entry->directoryHash == key->directoryHash) {
+                if (entry->directoryHash == key->dir) {
                     unsigned long long eKey = ((unsigned long long)entry->extension << 32) | entry->fileHash;  // src: GUESS (medium) (entry key)
-                    unsigned long long kKey = ((unsigned long long)key->extension << 32) | key->fileHash;  // src: GUESS (medium) (lookup key)
+                    unsigned long long kKey = ((unsigned long long)key->ext << 32) | key->file;  // src: GUESS (medium) (lookup key)
                     if (eKey == kKey) {
                         unsigned int state = entry->state;  // src: GUESS (medium) (entry state word)
                         if ((((state & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {

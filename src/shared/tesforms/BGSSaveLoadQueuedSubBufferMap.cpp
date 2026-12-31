@@ -20,7 +20,6 @@ struct Struct_140638900_slotRecord_b {
 };
 }
 // sub_1406388c0: constructs a 3-element array of 0x30-byte objects at a1 via the EH vector ctor iterator; returns a1.
-struct Opaque_1406388c0_array;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_140638ef0(void* p);
 extern "C" void __cdecl sub_140638f10(void* p);
@@ -58,8 +57,6 @@ extern "C" TESForm* BGSLoadFormData_GetForm(void* self);
 extern "C" bool BSTScatterTable_Insert_38d50(void* m, const void* key, const void* val);
 // 140638d50
 // sub_140638b20 -- run sub_140638cb0 for slots 0, 1, 2
-// Opaque_140638b20_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140638b20_self;
 extern "C" void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(void*, int);
 namespace {
 // Struct_140638b60_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -119,7 +116,7 @@ extern "C" void TESForm_ProcessQueuedLoad(void*, void*, void*);
 // sub_1406388c0: constructs a 3-element array of 0x30-byte objects at a1 via the EH vector ctor iterator; returns a1.
 void* BGSSaveLoadQueuedSubBufferMap::Construct_1406388c0() {
     SKD_FN(1406388c0);
-    Opaque_1406388c0_array* array /* src: GUESS (medium) */ = (Opaque_1406388c0_array*)this;
+    BGSSaveLoadQueuedSubBufferMap* array /* src: GUESS (medium) */ = this;
     EHVectorConstructorIterator(array, 0x30, 3, sub_140638ef0, sub_140638f10);  // EHVectorConstructorIterator over 3 elements (src: GUESS (low))
     return array;  // src: GUESS (low)
 }
@@ -192,7 +189,7 @@ void BGSSaveLoadQueuedSubBufferMap::QueueSubBuffer(int idx /* src: GUESS (medium
 // sub_140638b20 -- run sub_140638cb0 for slots 0, 1, 2
 void BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers() {
     SKD_FN(140638b20);
-    Opaque_140638b20_self* self = (Opaque_140638b20_self*)this;
+    BGSSaveLoadQueuedSubBufferMap* self = this;
     BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(self, 0);
     BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(self, 1);
     BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(self, 2);
@@ -216,7 +213,7 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(unsigned long long key 
                 while (node->key != key) {
                     prev = node;
                     node = node->next;
-                    if (node == (Node*)bucket->sentinel)
+                    if (node == bucket->sentinel)
                         goto LABEL_19;
                 }
                 unsigned long long val = node->val;  // src: GUESS (medium) value to free after unlinking

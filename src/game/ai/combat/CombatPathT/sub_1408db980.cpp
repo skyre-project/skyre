@@ -1,7 +1,7 @@
 // name: CombatPathT::PopulatePathNodes  // src: GUESS (confidence: low) (appends 0x40-byte records into a BSTArray at obj+0x118 from 0x20-byte items, then sets a dirty flag )
 // sub_1408db980: iterate 0x20-byte items, append 0x40-byte records into BSTArray at obj+0x118, set obj+0x82 |= 2.
-#include "types/Struct_1411b6ab0.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include "types/CombatPathT.h"
 #include "global_names.h"  // global names
 struct Pathing;
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1408db980_owner) == 0x119, "Struct_1408db980_owner l
 }
 extern "C" void* Pathing_MakePathingLocation_d7630(void* a, void* b, void* c);  // 1404d7630
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);
-extern "C" void* BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* p);
+extern "C" void* BSPathingLocation_dtor_b6ab0(BSPathingLocation* p);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" Pathing* DAT_1431df208;
 extern "C" char DAT_1417e16e8[];
@@ -79,14 +79,14 @@ extern "C" void* sub_1408db980(Struct_1408db980_input* self /* src: GUESS (low) 
                 size_t byteOff = (size_t)index << 5;  // src: GUESS (high) item stride 0x20
                 void* keyPtr = Pathing_MakePathingLocation_d7630(Pathing_pInstance, tmpBuf, (char*)input->destinations + byteOff);  // src: GUESS (low)
                 float weight = *(float*)((char*)input->destinations + byteOff + 0x18);  // src: GUESS (medium) item weight
-                Struct_1411b6ab0* keyRef = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(keyBuf, keyPtr);  // src: GUESS (low)
+                BSPathingLocation* keyRef = (BSPathingLocation*)BSPathingLocation_ctor_b6600(keyBuf, keyPtr);  // src: GUESS (low)
                 allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocCtx[1] = list;
                 unsigned newIdx = BSTArrayBase_AddUninitialized(&list->goalCount, allocCtx, list->goalCapacity, 0x40);  // src: GUESS (medium) append index
                 size_t slot = newIdx;  // src: GUESS (medium) record slot index
                 allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (newIdx != 0xFFFFFFFFu) {
-                    Struct_1411b6ab0* tmpRef = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(refBuf, keyRef);  // src: GUESS (low)
+                    BSPathingLocation* tmpRef = (BSPathingLocation*)BSPathingLocation_ctor_b6600(refBuf, keyRef);  // src: GUESS (low)
                     Struct_1408db980_rec* rec = (Struct_1408db980_rec*)((char*)list->goals + (slot << 6));  // src: GUESS (medium) new 0x40-byte record
                     BSPathingLocation_ctor_b6600(rec, tmpRef);
                     rec->weight = weight;
@@ -94,7 +94,7 @@ extern "C" void* sub_1408db980(Struct_1408db980_input* self /* src: GUESS (low) 
                     BSPathingLocation_dtor_b6ab0(tmpRef);
                 }
                 BSPathingLocation_dtor_b6ab0(keyRef);
-                result = BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)tmpBuf);
+                result = BSPathingLocation_dtor_b6ab0((BSPathingLocation*)tmpBuf);
                 ++index;
             } while (index < input->destinationCount);
         }

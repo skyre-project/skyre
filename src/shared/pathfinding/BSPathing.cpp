@@ -24,11 +24,11 @@
 #include "types/Struct_1411c7090.h"
 #include "types/IPathSmootherRayCast.h"
 #include "types/PathSmootherRayCastUsePreferredTris.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_14036d610.h"
 #include "types/PathingLockData.h"
 #include <math.h>
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
 #include "ref28_spin_guards.h"
 #include "types/_nested.h"
@@ -605,7 +605,7 @@ extern "C" char DAT_1417efb40[];
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned BSTScrapArray_Push_e9760(char* self, char* e);  // 1404e9760
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
-extern "C" Struct_1411b6600* BSPathingNode_ctor_03c80(void* dst, void* arNode);  // 141203c80
+extern "C" BSPathingLocation* BSPathingNode_ctor_03c80(void* dst, void* arNode);  // 141203c80
 extern "C" void BSPathingNode_SetActionAtNode(void* self, void* srcRef);  // 141204030
 extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2, unsigned long long a3, unsigned long long a4,
                                               unsigned long long a5, unsigned long long a6, unsigned long long a7,
@@ -2342,7 +2342,7 @@ float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* start
 
 // sub_1411bae00  name: BSPathing::CheckLineOfSight  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 75, here 90)
 // sub_1411bae00: sets TLS tag (+0x768) to 0x4B across a call to sub_1411bae60, restores it, returns result.
-__int64 BSPathing::CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx__p, Struct_1411b6f20* out /* src: GUESS (low) */, __int64 flags /* src: GUESS (low) */) {
+__int64 BSPathing::CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx__p, BSPathingLocation* out /* src: GUESS (low) */, __int64 flags /* src: GUESS (low) */) {
     SKD_FN(1411bae00);
     Pathing* self /* src: GUESS (low) */ = (Pathing*)this;
     Opaque_1411bae00_ctx* ctx /* src: GUESS (low) */ = (Opaque_1411bae00_ctx*)ctx__p;
@@ -2355,7 +2355,7 @@ __int64 BSPathing::CheckLineOfSight(float* vec /* src: GUESS (low) */, void* ctx
 // (handle from sub_1411b6f20, 0xFFFFFFFF, the three floats), a scrap-allocator backed pointer array, runs
 // sub_1411c2030 and returns its bool result; optionally (a4) publishes the resolved item into a4 before and
 // after. All refcounted entries collected in the scrap array are released on the way out.
-unsigned int BSPathing::CheckLineOfSight_1411bae60(float* key /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, Struct_1411b6f20* outItem /* src: GUESS (medium) */, void* queryCtx__p) {
+unsigned int BSPathing::CheckLineOfSight_1411bae60(float* key /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, BSPathingLocation* outItem /* src: GUESS (medium) */, void* queryCtx__p) {
     SKD_FN(1411bae60);
     Opaque_1411bae60_ctxRef* queryCtx /* src: GUESS (medium) */ = (Opaque_1411bae60_ctxRef*)queryCtx__p;
     AutoMemContext tagScope(MC_NM_SYSTEM);  // src: GUESS (high)
@@ -2439,19 +2439,19 @@ unsigned int BSPathing::CheckLineOfSight_1411bae60(float* key /* src: GUESS (med
 
 // sub_1411bb0d0  name: BSPathing::CheckLineOfSight  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; position, no other candidate close, 1 direct neighbour paired; FO4 size 299, here 318)
 // sub_1411bb0d0: TLS-tagged call into sub_1411bae60 with a scratch buffer; validates a returned ref and word, then releases it.
-unsigned char BSPathing::CheckLineOfSight_1411bb0d0(void* queryData__p, void* queryRef__p, void* expectedObj /* src: GUESS (medium) */, unsigned short expectedWord /* src: GUESS (medium) */, Struct_1411b6f20* outBuf /* src: GUESS (medium) */, void* extraArg__p) {
+unsigned char BSPathing::CheckLineOfSight_1411bb0d0(void* queryData__p, void* queryRef__p, void* expectedObj /* src: GUESS (medium) */, unsigned short expectedWord /* src: GUESS (medium) */, BSPathingLocation* outBuf /* src: GUESS (medium) */, void* extraArg__p) {
     SKD_FN(1411bb0d0);
     Pathing* pathCtx /* src: GUESS (low) */ = (Pathing*)this;
     Opaque_1411bb0d0_queryData* queryData /* src: GUESS (low) */ = (Opaque_1411bb0d0_queryData*)queryData__p;
     Opaque_1411bae00_ctx* queryRef /* src: GUESS (low) */ = (Opaque_1411bae00_ctx*)queryRef__p;
-    Opaque_1411bb0d0_extraArg* extraArg /* src: GUESS (low) */ = (Opaque_1411bb0d0_extraArg*)extraArg__p;  // src: GUESS (confidence: low) (read off the code: outBuf -> Struct_1411b6f20)
+    Opaque_1411bb0d0_extraArg* extraArg /* src: GUESS (low) */ = (Opaque_1411bb0d0_extraArg*)extraArg__p;  // src: GUESS (confidence: low) (read off the code: outBuf -> BSPathingLocation)
     void** handleSlots[2];  // src: GUESS (medium) (slot 0 receives object, slot 1 holds -2 sentinel)
     handleSlots[1] = (void**)(long long)-2;
     AutoMemContext tag(MC_NM_SYSTEM);
     unsigned char result;  // src: GUESS (medium) (return value)
     {
         Scratch scratch;  // src: GUESS (low)
-        Struct_1411b6f20* buf = (Struct_1411b6f20*)&scratch;  // src: GUESS (medium) (scratch fallback when outBuf is null)
+        BSPathingLocation* buf = (BSPathingLocation*)&scratch;  // src: GUESS (medium) (scratch fallback when outBuf is null)
         if (outBuf)
             buf = outBuf;
         result = ((unsigned char (*)(Pathing* pathCtx, void* queryData /* src: GUESS (low) */, void* queryRef /* src: GUESS (low) */, void* outBuffer /* src: GUESS (low) */, void* extraArg /* src: GUESS (low) */))BSPathing_CheckLineOfSight_bae60)(pathCtx, queryData, queryRef, buf, extraArg);
@@ -2485,7 +2485,7 @@ unsigned char BSPathing::CheckLineOfSightRadius_1411bb5b0(void* target__p, void*
 // sub_1411bc210  name: BSPathing::GetNavmeshNormalForLocation  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 154, here 168)
 // sub_1411bc210 -- resolve a 12-byte value from object b: if sub_1411b70b0(b) accepts it, fetch a refcounted
 // holder + index (sub_1411b6f20), read the entry (sub_1411e2320) into out[0..2]; release the holder.
-bool BSPathing::GetNavmeshNormalForLocation(Struct_1411b6f20* b /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) */) {
+bool BSPathing::GetNavmeshNormalForLocation(BSPathingLocation* b /* src: GUESS (medium) */, unsigned* out /* src: GUESS (medium) */) {
     SKD_FN(1411bc210);
     bool found = false;  // src: GUESS (medium)
     if (((char (*)(void*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(b) != 0) {

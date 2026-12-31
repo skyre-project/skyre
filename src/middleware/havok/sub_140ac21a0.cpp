@@ -3,7 +3,7 @@
 #include "types/hkMemoryTracker.h"
 #include "types/hkSubString.h"
 #include "types/hkMemoryTracker__TypeDefinition.h"
-#include "types/Struct_140ac21a0.h"
+#include "types/hkMemoryTracker__TypeDefinition.h"
 extern "C" hkMemoryTracker__TypeDefinition* hkMemoryTracker_findTypeDefinition(hkMemoryTracker* self, void* name);  // 140ac20b0
 
 extern "C" bool* sub_140ac21a0(hkMemoryTracker* self, bool* out /* src: GUESS (medium) */, hkSubString* name) {

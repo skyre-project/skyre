@@ -43,7 +43,8 @@ struct GHeapAllocEngine {
     void* unk6D0;                             // 6D0
     void* unk6D8;                             // 6D8
     void* unk6E0;                             // 6E0
-    uint16_t AllowTinyBlocks;                 // 6E8  // src: SCALEFORM_SDK +0x6E8 (old: unk6E8)
+    uint8_t AllowTinyBlocks;                  // 6E8  // src: SCALEFORM_SDK +0x6E8 (old: unk6E8)
+    char unk6E9;                              // 6E9
     char Valid;                               // 6EA  // src: SCALEFORM_SDK +0x6EA (old: unk6EA)
     uint8_t HasRealloc;                       // 6EB  // src: SCALEFORM_SDK +0x6EB (old: unk6EB)
     unsigned char _pad_6EC[0x4];

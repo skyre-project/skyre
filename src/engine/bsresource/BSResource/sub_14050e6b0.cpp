@@ -1,6 +1,6 @@
 // name: BSResource::GlobalTree::FindEntry  // src: GUESS (confidence: medium) (lock-guarded bucket lookup by key, ref-count bump on hit, falls back to OpenRecordStream on miss)
 // sub_14050e6b0: locked (or unlocked when R9B set) lookup of a keyed entry; stores result to *out and returns non-null flag.
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/BPlusTreeCursorState.h"
 #include <windows.h>
 #include <intrin.h>
@@ -73,9 +73,9 @@ struct Guard16 {
 };
 }
 
-extern "C" bool sub_14050e6b0(Struct_14050e6b0_self* self /* src: GUESS (high) (object the lookup table lives in) */, Struct_140ec9c20* key /* src: GUESS (high) (16-byte key compared word by word) */, Struct_14050e6b0_out* out /* src: GUESS (high) (receives the found entry) */, bool useLock /* src: GUESS (high) (skip the reader lock when set) */) {
+extern "C" bool sub_14050e6b0(Struct_14050e6b0_self* self /* src: GUESS (high) (object the lookup table lives in) */, BSResource__ID* key /* src: GUESS (high) (16-byte key compared word by word) */, Struct_14050e6b0_out* out /* src: GUESS (high) (receives the found entry) */, bool useLock /* src: GUESS (high) (skip the reader lock when set) */) {
     Struct_14050e6b0_result* result;  // src: GUESS (high) (returned via *out and used as non-null flag)
-    Struct_140ec9c20* keyWords = key;  // src: GUESS (medium) (key viewed as 32-bit words)
+    BSResource__ID* keyWords = key;  // src: GUESS (medium) (key viewed as 32-bit words)
     if (useLock) {
         result = (Struct_14050e6b0_result*)BSResource_EntryDB_FindOrInsertEntry(&self->entryTable, key);
     } else {
@@ -100,9 +100,9 @@ extern "C" bool sub_14050e6b0(Struct_14050e6b0_self* self /* src: GUESS (high) (
         void** slot = (void**)BSResource_EntryDB_BGSBttDB_DBTraits_FindEntrySlot(lock, key, g_BSResource_EntryDB_FindOrInsertEntry_pEntry);  // src: GUESS (medium) (bucket slot for key)
         if (slot) {
             Struct_14050e6b0_entry* entry = (Struct_14050e6b0_entry*)*slot;  // src: GUESS (medium) (entry pointer stored in slot)
-            if (entry && (char*)entry != g_BSResource_EntryDB_FindOrInsertEntry_pEntry && entry->directoryHash == keyWords->directoryHash &&
+            if (entry && (char*)entry != g_BSResource_EntryDB_FindOrInsertEntry_pEntry && entry->directoryHash == keyWords->dir &&
                 (((unsigned long long)entry->extension << 32) | entry->fileHash) ==
-                    (((unsigned long long)keyWords->extension << 32) | keyWords->fileHash)) {
+                    (((unsigned long long)keyWords->ext << 32) | keyWords->file)) {
                 _InterlockedIncrement(&entry->refCount);
                 result = (Struct_14050e6b0_result*)entry;
                 ++*(long*)&lock->hitCount;

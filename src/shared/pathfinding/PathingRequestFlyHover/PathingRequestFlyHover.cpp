@@ -30,8 +30,6 @@ extern "C" long long BSPathingGoal_Read(void* elem, void* arStream);  // 1411cb4
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* a);  // 1404f6700
-// Opaque_1404f62e0_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f62e0_item;
 extern "C" char DAT_1418df7b8[];
 
 // sub_1404f60c0  name: PathingRequestFlyHover::PathingRequestFlyHover  // src: LE_MAP (??0PathingRequestFlyHover@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -85,7 +83,7 @@ long long PathingRequestFlyHover::Write(PathingStreamSaveGame* arStream /* name 
     unsigned recordCount;  // src: GUESS (medium)
     s64 recordOffset;  // src: GUESS (medium)
     // base-class visitor runs first
-    this->PathingRequestFly::Write((char*)arStream);
+    this->PathingRequestFly::Write(arStream);
     // three float setters through vtable slot 1 (+8); floats are read from the 0x128-0x130 fields
     ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->hoverLocation.x);
     ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->hoverLocation.y);
@@ -113,10 +111,10 @@ long long PathingRequestFlyHover::Read(void** arStream /* name src: FO4_PDB */) 
     unsigned i;  // src: GUESS (high) loop index
     this->PathingRequestFly::Read((long long*)arStream);
     // source vtable slot 1 reads the three fields that follow the base data
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->hoverLocation);
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->hoverLocation.y);
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->hoverLocation.z);
-    ((BSPathingStreamRead*)arStream)->DoRead_4((void*)&count);
+    ((BSPathingStreamRead*)arStream)->DoRead_1(&this->hoverLocation);
+    ((BSPathingStreamRead*)arStream)->DoRead_1(&this->hoverLocation.y);
+    ((BSPathingStreamRead*)arStream)->DoRead_1(&this->hoverLocation.z);
+    ((BSPathingStreamRead*)arStream)->DoRead_4(&count);
     result = BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(&this->prospectiveGoalsA, count);
     for (i = 0; i < count; i++)
         result = BSPathingGoal_Read((char*)(*(void**)&this->prospectiveGoalsA) + 0x50 * i, arStream);
@@ -138,8 +136,8 @@ PathingRequestFlyHover* PathingRequestFlyHover::DeletingDtor(unsigned int flag /
 // sub_1404f62e0: invokes vtable slot +0x10 of arg2 with (arg2, arg1); returns arg1.
 void* PathingRequestFlyHover::sub_1404f62e0(PathingRequestFlyHover* owner /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f62e0);
-    Opaque_1404f62e0_item* item /* src: GUESS (low) */ = (Opaque_1404f62e0_item*)this;
-    owner->CopyTo((BSPathingRequest*)item);
+    PathingRequestFlyHover* item /* src: GUESS (low) */ = this;
+    owner->CopyTo(item);
     return item;  // src: GUESS (low)
 }
 

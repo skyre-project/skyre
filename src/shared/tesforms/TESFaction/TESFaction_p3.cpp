@@ -272,8 +272,6 @@ struct Struct_1403b5830_after {
 static_assert(sizeof(Struct_1403b5830_after) == 0x10, "Struct_1403b5830_after layout");
 }
 extern "C" const float DAT_1417f4248;
-// Opaque_1403b48f0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403b48f0_ctx;
 extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" unsigned int BGSLocalizedString_QLength(void* p);  // 14020d280
 extern "C" char DAT_14185c0c8[];
@@ -339,7 +337,7 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
                     cur = (Struct_1403b51a0_cur*)node;
                     if (*(long long*)cur == key) {
                         Struct_1403b51a0_nextNode* nextNode = (Struct_1403b51a0_nextNode*)((long long*)cur)[2];  // src: GUESS (low)
-                        if ((unsigned int*)nextNode == (unsigned int*)table->chainSentinel) {
+                        if (nextNode == table->chainSentinel) {
                             if (prev != nullptr) prev[2] = (long long)table->chainSentinel;
                             ((long long*)cur)[2] = 0;
                         } else {
@@ -430,7 +428,7 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
                     break;
                 }
                 node = node->next;
-            } while ((char*)node != (char*)crimeMap->chainSentinel);
+            } while (node != crimeMap->chainSentinel);
         }
     }
     int newGold = 0;  // src: GUESS (medium) gold after applying delta, clamped at 0
@@ -456,7 +454,7 @@ unsigned TESFaction::GetCrimeGoldValue(unsigned long long hashKey /* src: GUESS 
             if (node->next) {
                 while (node->npc != hashKey) {
                     node = (Struct_1403b5480_node*)node->next;
-                    if ((char*)node == (char*)rdi->chainSentinel)
+                    if (node == rdi->chainSentinel)
                         return 0;
                 }
                 return node->crimeGold;
@@ -776,7 +774,7 @@ __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
                     if (!node)
                         return link;  // src: GUESS (low)
                 }
-                if ((__int64*)node == (__int64*)prev) {
+                if (node == prev) {
                     if (after) {
                         prev->next = after->next;
                         prev->rankData = after->rankData;
@@ -835,7 +833,7 @@ void TESFaction::InitializeData() {
 // sub_14020d100 = SkipIDTagPrefix (string accessor), sub_14020d280 = GetDisplayNameLength (used as a non-zero test)
 char* TESFaction::GetRankName(int index /* src: GUESS (medium) */, Struct_14020d100* candidates /* src: GUESS (medium) */) {
     SKD_FN(1403b48f0);
-    Opaque_1403b48f0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1403b48f0_ctx*)this;
+    TESFaction* ctx /* src: GUESS (low) */ = this;
     // index 0 tries the first slot, index 1 tries the second slot, anything else gives the fallback
     if (candidates) {
         if (index) {
@@ -948,7 +946,7 @@ bool TESFaction::GetIgnoringCrimeType(int index) {
 // Sets or clears flag mask at +0x58 and notifies via vfunc +0x50(this, 2).
 void TESFaction::SetFlag(unsigned int mask, bool set) {
     SKD_FN(1403b5710);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     unsigned int* flags = (unsigned int*)((char*)self + 0x58);
     unsigned int cur = *flags;
     if (set) {

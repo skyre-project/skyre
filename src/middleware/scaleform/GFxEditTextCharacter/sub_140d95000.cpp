@@ -2,7 +2,7 @@
 // sub_140d95000: resolves a 16-bit action code for the object at a1 via callee lookups and a vtable slot +0x310 fallback.
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140d95000_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)

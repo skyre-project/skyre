@@ -5,7 +5,7 @@
 #include "types/BGSTerrainNode.h"
 #include "types/TESForm.h"
 #include "types/Struct_140510210.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include <string.h>
 #include <stdint.h>
 #include "types/BGSTerrainNode.h"
@@ -109,7 +109,7 @@ unsigned BGSBtoDB::Request(BGSTerrainNode* refOut /* src: GUESS (medium) */, Str
         BSTextureDB_Request(nameBuf, &f.name2, true, 0, 3, 0, 0);
 
         Struct_140504da0_global* global = (Struct_140504da0_global*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) global object base
-        Struct_140ec9c20* handle = (Struct_140ec9c20*)BSResource_ID_ctor(resolveBuf, buf1Data);  // src: GUESS (low) resolved handle
+        BSResource__ID* handle = (BSResource__ID*)BSResource_ID_ctor(resolveBuf, buf1Data);  // src: GUESS (low) resolved handle
         long long h = 0;  // src: GUESS (medium) out-handle for sub_140508b40
         if (BSResource_EntryDB_FindOrCreateEntry_08b40(&global->unkD0, handle, &h, false)) {
             status = sub_140509e90(&global->unkD0, buf1Data, (void*)h, refOut, 0, &f);  // src: GUESS (low)

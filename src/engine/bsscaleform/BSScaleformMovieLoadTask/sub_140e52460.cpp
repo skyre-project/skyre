@@ -5,6 +5,7 @@
 // Moves the cursor via sub_140e536d0, notifies (vfunc +0x40) when the text changed; returns 1 when it moved.
 // Written from the asm.
 #include "public_slots.h"
+#include "types/GFxTextKeyMap.h"
 #include "types/GFxTextDocView.h"
 #include "types/GFxTextEditorKit.h"
 #include <stdint.h>
@@ -12,9 +13,6 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 // GFxTextDocView in sub_140e52460: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-// Opaque_140e52460_keyMap: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e52460_keyMap;
 
 namespace {
 // Struct_140e52460_text: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,7 +63,7 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
 
     unsigned char wasSel = (self->Flags >> 6) & 1;  // src: GUESS (medium) selection-was-active flag
     bool modified = false;  // src: GUESS (medium) text changed
-    Opaque_140e52460_keyMap* keyMap = (Opaque_140e52460_keyMap*)self->pKeyMap;  // src: GUESS (medium)
+    GFxTextKeyMap* keyMap = self->pKeyMap;  // src: GUESS (medium)
     float hx = -1.0f;  // src: GUESS (medium) preferred x
     unsigned short& fl = *(unsigned short*)&self->Flags;  // src: GUESS (medium) flags word
     unsigned long long selA = self->pDocView->BeginSelection;  // src: GUESS (medium) selection start
@@ -176,7 +174,7 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
             if (0.0f > hx)
                 hx = *(float*)&buf.a;
             unsigned int bottom = GFxTextDocView_GetBottomVScroll((char*)self->pDocView);  // src: GUESS (medium)
-            GFxTextDocView* d = (GFxTextDocView*)self->pDocView;  // src: GUESS (medium)
+            GFxTextDocView* d = self->pDocView;  // src: GUESS (medium)
             ln = line + 1 + (bottom - d->LineBuffer_Geom_FirstVisibleLinePos);
             if (ln < GFxTextDocView_GetLinesCount((char*)d)) {
                 r = GFxTextDocView_GetCursorPosInLine((char*)self->pDocView, ln, hx);
@@ -204,7 +202,7 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
             goto move;
         }
         case 12: {  // first visible line
-            GFxTextDocView* d = (GFxTextDocView*)self->pDocView;  // src: GUESS (medium)
+            GFxTextDocView* d = self->pDocView;  // src: GUESS (medium)
             r = GFxTextDocView_GetLineOffset((char*)d, d->LineBuffer_Geom_FirstVisibleLinePos);
             goto moveTo;
         }
@@ -249,7 +247,7 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
         case 18: {  // enter
             if (self->Flags & 1)
                 goto move;
-            GFxTextDocView* d = (GFxTextDocView*)self->pDocView;  // src: GUESS (medium)
+            GFxTextDocView* d = self->pDocView;  // src: GUESS (medium)
             if (!(d->Flags & 4))
                 goto move;
             fl &= 0xffbf;
@@ -257,7 +255,7 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
             if (selA == selB) {
                 *(uint16_t*)&buf.b = (text->flags & 2) ? 0xd : 0xa;  // {pos, ch}
                 buf.a = self->CursorPos;
-                Scaleform_Render_Text_DocView_EditCommand((GFxTextDocView*)d, 0, &buf);
+                Scaleform_Render_Text_DocView_EditCommand(d, 0, &buf);
                 ++pos;
                 modified = true;
                 goto move;
@@ -265,7 +263,7 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
             buf.a = selA;
             buf.b = selB;
             buf.ch = (text->flags & 2) ? 0xd : 0xa;
-            Scaleform_Render_Text_DocView_EditCommand((GFxTextDocView*)d, 5, &buf);
+            Scaleform_Render_Text_DocView_EditCommand(d, 5, &buf);
             pos = selA < selB ? selA : selB;
             ++pos;
             modified = true;

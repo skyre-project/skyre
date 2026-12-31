@@ -3,8 +3,6 @@
 #include "types/Array1A0.h"
 #include <stdint.h>
 struct BSSaveDataSystemUtility__Entry;
-// Opaque_14062bc50_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062bc50_self;
 extern "C" void BSSaveDataSystemUtility_Entry_dtor(BSSaveDataSystemUtility__Entry* self);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
@@ -46,6 +44,6 @@ struct Array1A0_14062bc50 : BaseAlloc, BaseSize {
 // sub_14062bc50  name: Array1A0::~Array1A0  // src: GUESS (confidence: medium) (out-of-line call to the inline destructor)
 void Array1A0::Destruct_14062bc50() {
     SKD_FN(14062bc50);
-    Opaque_14062bc50_self* self = (Opaque_14062bc50_self*)this;
+    Array1A0* self = this;
     ((Array1A0_14062bc50*)self)->Array1A0_14062bc50::~Array1A0_14062bc50();
 }

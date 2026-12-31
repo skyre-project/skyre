@@ -2,6 +2,7 @@
 // Layout: types/Projectile.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
 #include "mem_context.h"
+#include "types/hkpWorld.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/TESObjectLIGH.h"
 #include "types/BSHandleRefObject.h"
@@ -116,8 +117,6 @@ struct TESDataHandler;
 // Opaque_1407fc9e0_state__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407fc9e0_state__p;
 
-// Opaque_1407fc140_target3D: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407fc140_target3D;
 extern "C" void Projectile_ImpactData_dtor(void*);  // 1407f6c40
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
@@ -502,8 +501,6 @@ struct M3 {
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
 extern "C" bool TESObjectREFR_HasAddonFlags(NiObjectNET* a);  // 1402e63b0
 extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
-// Opaque_1407fa440_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407fa440_result;
 namespace {
 // Struct_1407fadf0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407fadf0_DAT_143254a78 {
@@ -839,7 +836,7 @@ __int64 Projectile::AttachLight() {
         if (sourceNode) {
             ret = this->formFlags >> 5;
             if (((this->formFlags >> 5) & 1) == 0) {
-                Opaque_1407fc140_target3D* target3D = (Opaque_1407fc140_target3D*)this->Get3D2();  // src: GUESS (low) (second Get3D2 result)
+                NiAVObject* target3D = this->Get3D2();  // src: GUESS (low) (second Get3D2 result)
                 ret = (__int64)TESObjectLIGH_GenDynamic((long long*)sourceNode, (long long*)this, (long long*)target3D, 1, 0, 0);  // src: GUESS (low)
                 BSLight* oldLight = this->light;  // src: GUESS (medium) (previous light at +0x110, released below)
                 if (((char*)oldLight) != (char*)ret) {
@@ -1416,7 +1413,7 @@ bool Projectile::IsPhantomClear() {
     bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium) bhkSimpleShapePhantom* per header comment
     if (!phantom)
         return false;
-    Opaque_1407fa440_result* result = (Opaque_1407fa440_result*)((bhkSerializable*)phantom)->GetWorld1();  // src: GUESS (low) vfunc returns a pointer-sized value
+    hkpWorld* result = ((bhkSerializable*)phantom)->GetWorld1();  // src: GUESS (low) vfunc returns a pointer-sized value
     return result == 0;
 }
 

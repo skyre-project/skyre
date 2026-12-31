@@ -8,10 +8,10 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_140d4b180;
+struct GASObject;
 
 struct Struct_140d4adb0 {
-    Struct_140d4b180* unk00;                  // 00
+    GASObject* unk00;                  // 00
     void* unk08;                              // 08
 };
 

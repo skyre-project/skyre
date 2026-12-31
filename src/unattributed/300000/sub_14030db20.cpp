@@ -3,7 +3,7 @@
 // then return the +0x90 field of the object reached.  The step goes through an inlined
 // "inherited parent" getter (parent if flagged, else null) that re-tests both conditions.
 #include "types/TESWorldSpace.h"
-#include "types/Struct_14030db20.h"
+#include "types/TESWorldSpace.h"
 #include "types/BGSTerrainManager.h"
 namespace {
 __forceinline char* inheritParent(char* node /* src: GUESS (medium) */) {

@@ -2,12 +2,12 @@
 // Layout: types/Scaleform__Render__Text__StyledText.h
 #include "types/Scaleform__Render__Text__StyledText.h"
 #include "types/StyledTextBuffer.h"
-#include "types/Struct_140dfd750.h"
+#include "types/GFxTextParagraphFormat.h"
 #include "types/GFxStyledText.h"
 #include "types/StyledTextContextRecord.h"
 #include "types/ScaleformStyledTextRecord.h"
 #include "types/GFxTextDocView__DocumentText.h"
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include <string.h>
 #include "skd_ints.h"
 #include "types/BSTask.h"
@@ -46,8 +46,6 @@ static_assert(sizeof(Struct_140e3c730_unk00) == 0x18, "Struct_140e3c730_unk00 la
 }
 // Opaque_140e3c730_dst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e3c730_dst;
-namespace {
-}
 namespace {
 // Struct_140e3c730_para: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3c730_para {
@@ -130,7 +128,7 @@ __forceinline bool IsValidIndex(const ParaArray* arr, int64_t idx) {
 // sub_140e3c150 -- push a new record onto the array at self+0x18 (count +0x20): remember the end pointer of the previous top record
 // (rec->+0x38 + length, trimming a trailing zero u16), create via sub_140e3bf70(sub_140e3e8f0(self)), grow with sub_140e44f80, store,
 // init with sub_140e45450(rec, self->+0x10, p ? p : self->+0x30), rec->+0x38 = remembered end. Returns rec.
-ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagraph(Struct_140dfd750* initData /* src: GUESS (low) */) {
+ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagraph(GFxTextParagraphFormat* initData /* src: GUESS (low) */) {
     SKD_FN(140e3c150);
     GFxStyledText* self /* src: GUESS (high) */ = (GFxStyledText*)this;
     short* prevEnd = nullptr;  // src: GUESS (medium)
@@ -148,7 +146,7 @@ ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagra
     GArrayDataBase_ResizeNoConstruct(&*(long long*)&self->Paragraphs, &*(long long*)&self->Paragraphs, (long long)self->Paragraphs_Size + 1);
     ((void**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1] = createdRec;
     StyledTextBuffer* newRec = (StyledTextBuffer*)((char**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1];  // src: GUESS (high)
-    if (initData == nullptr) initData = (Struct_140dfd750*)self->pDefaultParagraphFormat;
+    if (initData == nullptr) initData = self->pDefaultParagraphFormat;
     GFxTextParagraph_SetFormat_45450(newRec, self->pTextAllocator, initData);  // src: GUESS (low)
     newRec->startIndex = prevEnd;
     return (ScaleformStyledTextRecord*)newRec;  // src: GUESS (low)
@@ -159,7 +157,7 @@ ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagra
 // into paragraphs of the document doc (continuing the last paragraph on the first pass), copies each
 // piece in, applies the formats (format/paraFormat) and terminates paragraphs with the document's newline
 // convention (flag bit 1 of doc+0x40 selects CR over LF). Returns the number of characters consumed.
-long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text /* src: GUESS (high) */, u64 textLen /* src: GUESS (high) */, int noCrLfPairing /* src: GUESS (low) */, Struct_140d403b0* format /* src: GUESS (medium) */, s64 paraFormat /* src: GUESS (medium) */) {
+long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text /* src: GUESS (high) */, u64 textLen /* src: GUESS (high) */, int noCrLfPairing /* src: GUESS (low) */, GFxTextFormat* format /* src: GUESS (medium) */, s64 paraFormat /* src: GUESS (medium) */) {
     SKD_FN(140e3c730);
     Scaleform__Render__Text__StyledText* doc /* src: GUESS (high) */ = this;
     int lastChar = 0;  // src: GUESS (medium)
@@ -310,10 +308,10 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
         expectedNewline = 0xD;
     if (lastChar == expectedNewline)
         para = (Struct_140e3c730_para*)Scaleform_Render_Text_StyledText_AppendNewParagraph(curDoc, (void*)paraFmt);
-    GFxTextParagraph_AppendTermNull(para, curDoc->pTextAllocator, (GFxTextFormat*)format);
-    if (!(format->presentMask & 0x100))
+    GFxTextParagraph_AppendTermNull(para, curDoc->pTextAllocator, format);
+    if (!(format->PresentMask & 0x100))
         return consumed;  // src: GUESS (low)
-    bool runEmpty = GString_GetLength(&format->unk18) == 0;  // src: GUESS (low)
+    bool runEmpty = GString_GetLength(&format->Url_pData) == 0;  // src: GUESS (low)
     s64 consumedResult = consumed;  // src: GUESS (medium)
     if (!runEmpty)
         *(char*)&curDoc->RTFlags |= 1;

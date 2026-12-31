@@ -83,9 +83,6 @@ static_assert(sizeof(Struct_1408fdd20_self) == 0x70, "Struct_1408fdd20_self layo
 }
 struct Opaque_1408fdca0_device;
 
-// Opaque_1408fdd20_o: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408fdd20_o;
-
 namespace {
 // Struct_1408fdd20_obj1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fdd20_obj1 {
@@ -242,11 +239,11 @@ void* ThirdPersonState::Begin_1408fd390() {
             if (animGraph) {
                 NiAVObject* resolvedRef = animGraph->GetObjectByName(&this->animatedBoneName);  // src: GUESS (low)
                 NiRefObject* oldRef = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium)
-                if (oldRef != (void*)resolvedRef) {
+                if (oldRef != resolvedRef) {
                     if (resolvedRef)
-                        _InterlockedIncrement((volatile long*)&resolvedRef->_refCount);
+                        _InterlockedIncrement(&resolvedRef->_refCount);
                     this->animatedBoneNode = resolvedRef;
-                    if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+                    if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
                         oldRef->DeleteThis();
                 }
             }
@@ -255,7 +252,7 @@ void* ThirdPersonState::Begin_1408fd390() {
     Actor* outObj = (Actor*)cameraHandle;  // src: GUESS (low)
     if (cameraHandle) {
         BSHandleRefObject* refCountBase = (BSHandleRefObject*)&cameraHandle->handleRefObject;  // src: GUESS (low) embedded refcounted sub-object
-        if (((_InterlockedExchangeAdd((volatile long*)&refCountBase->_refCount, -1) - 1) & 0x3FF) == 0)
+        if (((_InterlockedExchangeAdd(&refCountBase->_refCount, -1) - 1) & 0x3FF) == 0)
             return ((void* (*)(void*))(*(const BSHandleRefObject_vtbl**)refCountBase)->DeleteThis)(refCountBase);
     }
     return outObj;  // src: GUESS (low)
@@ -276,7 +273,7 @@ void ThirdPersonState::End() {
     NiRefObject* held = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium) refcounted object released below
     if (held) {
         this->animatedBoneNode = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&held->_refCount, -1) == 1)
             held->DeleteThis();
     }
     *(int*)&this->animationBlend = 0;  // no typed member at 0xCC in the header
@@ -419,7 +416,7 @@ LABEL_20:
     if (held) {
         BSHandleRefObject* refSub = &static_cast<BSHandleRefObject&>(*held);  // src: GUESS (low)
         // Drop the ref at +0x28; when the low bits hit zero, call the object's vtable slot 1.
-        newRefCount = (long)_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) - 1;
+        newRefCount = (long)_InterlockedExchangeAdd(&held->_refCount, -1) - 1;
         if (((unsigned long)newRefCount & 0x3FF) == 0)
             return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)refSub)->DeleteThis)(refSub);
         return newRefCount;
@@ -433,13 +430,13 @@ bool ThirdPersonState::CanProcess(InputEvent* a_event /* src: COMMONLIB */) {
     // Global singleton; compares the event's device pointer against three stored handles.
     UserEvents* singleton = g_pUserEvents;  // src: GUESS (low)
     Opaque_1408fdca0_device* device = (Opaque_1408fdca0_device*)(a_event->QUserEvent());  // src: GUESS (low)
-    if (*(void**)device == (void*)singleton->togglePOV.data) return true;
+    if (*(void**)device == singleton->togglePOV.data) return true;
     singleton = g_pUserEvents;
     device = (Opaque_1408fdca0_device*)(a_event->QUserEvent());
-    if (*(void**)device == (void*)singleton->zoomIn.data) return true;
+    if (*(void**)device == singleton->zoomIn.data) return true;
     singleton = g_pUserEvents;
     device = (Opaque_1408fdca0_device*)(a_event->QUserEvent());
-    if (*(void**)device == (void*)singleton->zoomOut.data) return true;
+    if (*(void**)device == singleton->zoomOut.data) return true;
     return false;
 }
 
@@ -454,7 +451,7 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
     UserEvents* playerCam = g_pUserEvents;  // src: GUESS (medium) global camera singleton
     PlayerControls* lastObj = (PlayerControls*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) [retyped ctx -> ButtonEvent: GUESS (confidence: medium), read off the code]
     float timerA = ((ButtonEvent*)ctx)->value;  // src: GUESS (medium) first timer on ctx
-    if (*(void**)lastObj == (void*)playerCam->togglePOV.data) {
+    if (*(void**)lastObj == playerCam->togglePOV.data) {
         if (timerA == 0.0f || ((ButtonEvent*)ctx)->heldDownSecs != 0.0f) {
             if (((char*)&self->animationTranslationX)[2] && timerA == 0.0f && fTogglePOVDelay_Controls <= ((ButtonEvent*)ctx)->heldDownSecs) {
                 if (!*(char*)&self->animationRotation.z) {
@@ -483,11 +480,11 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
     } else if (timerA != 0.0f && ((ButtonEvent*)ctx)->heldDownSecs == 0.0f) {
         UserEvents* gPlayer = g_pUserEvents;  // src: GUESS (medium) reloaded global camera
         Struct_1408fdd20_obj1* obj1 = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object from ctx vtable
-        bool isMatch = obj1->eventName == (void*)gPlayer->zoomIn.data;  // src: GUESS (low) vtable match flag
+        bool isMatch = obj1->eventName == gPlayer->zoomIn.data;  // src: GUESS (low) vtable match flag
         if (!isMatch) {
             gPlayer = g_pUserEvents;
             Struct_1408fdd20_obj1* obj2 = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) second object
-            isMatch = obj2->eventName == (void*)gPlayer->zoomOut.data;
+            isMatch = obj2->eventName == gPlayer->zoomOut.data;
         }
         if (isMatch) {
             PlayerControls* actorRef = PlayerControls_pInstance;  // src: GUESS (low) actor-like global
@@ -495,7 +492,7 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
             if (!actorRef->data.fovSlideMode && !*(char*)&self->animationTranslationX && !((char*)&self->animationRotation.z)[1]) {
                 UserEvents* zoomEvents = g_pUserEvents;  // src: GUESS (low) global camera for check
                 Struct_1408fdd20_obj1* zoomEventRef = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for check
-                bool bad = zoomEventRef->eventName != (void*)zoomEvents->zoomIn.data;  // src: GUESS (low) early-out flag
+                bool bad = zoomEventRef->eventName != zoomEvents->zoomIn.data;  // src: GUESS (low) early-out flag
                 if (!bad)
                     bad = fMinCurrentZoom_Camera < outer->currentZoomOffset;
                 if (!bad)
@@ -508,7 +505,7 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
                     UserEvents* eventSet = g_pUserEvents;  // src: GUESS (low) global camera for step
                     PlayerControls* zoomCtrl = (PlayerControls*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for step
                     lastObj = zoomCtrl;
-                    float sgn = (*(void**)zoomCtrl == (void*)eventSet->zoomIn.data) ? kFloat_Neg1 : kFloat_1_copy10;  // src: GUESS (medium) step direction
+                    float sgn = (*(void**)zoomCtrl == eventSet->zoomIn.data) ? kFloat_Neg1 : kFloat_1_copy10;  // src: GUESS (medium) step direction
                     float stepped = sgn * fMouseWheelZoomIncrement_Camera + outer->targetZoomOffset;  // src: GUESS (medium) stepped value
                     outer->targetZoomOffset = stepped;
                     if (stepped <= kFloat_1_copy10) {
@@ -518,7 +515,7 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
                         *(unsigned int*)&self->rotation.y = 0x3F800000;
                     }
                 } else {
-                    Opaque_1408fdd20_o* o = (Opaque_1408fdd20_o*)((Struct_1408fdd20_self_b*)self)[-1].camera;  // src: GUESS (medium) owner pointer
+                    TESCamera* o = (TESCamera*)((Struct_1408fdd20_self_b*)self)[-1].camera;  // src: GUESS (medium) owner pointer
                     outer->savedZoomOffset = fMinCurrentZoom_Camera;
                     return ((char (*)(char*))PlayerCamera_ForceFirstPerson)((char*)o);
                 }
@@ -586,7 +583,7 @@ void ThirdPersonState::Revert(BGSLoadGameBuffer* buf) {
     NiRefObject* oldRef = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium) (refcounted object released below)
     if (oldRef) {
         this->animatedBoneNode = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
 
@@ -646,7 +643,7 @@ void* ThirdPersonState::Destruct_14055d3d0() {
     BSFixedString_Release(&self->animatedBoneName);
     NiRefObject* obj = (NiRefObject*)*(char**)&self->animatedBoneNode;  // src: GUESS (low) refcounted object released below
     if (obj) {
-        long r = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (low) refcount value
+        long r = _InterlockedExchangeAdd(&obj->_refCount, -1);  // src: GUESS (low) refcount value
         if (r == 1)
             obj->DeleteThis();
     }
@@ -696,7 +693,7 @@ void ThirdPersonState::GetShoulderOffset(float* out /* src: GUESS (medium) */, b
 // Copies 3 dwords at +0x5C..+0x64 to +0x68..+0x70 and updates float fields at +0x74, +0x78, +0x84.
 void ThirdPersonState::InitTransition(bool save /* src: GUESS (medium) */, bool enable /* src: GUESS (medium) */) {
     SKD_FN(1408fd920);
-    ThirdPersonState* p = (ThirdPersonState*)this;
+    ThirdPersonState* p = this;
     (*(unsigned int*)&p->posOffsetActual.x) = (*(unsigned int*)&p->posOffsetExpected.x);
     (*(unsigned int*)&p->posOffsetActual.y) = (*(unsigned int*)&p->posOffsetExpected.y);
     (*(unsigned int*)&p->posOffsetActual.z) = (*(unsigned int*)&p->posOffsetExpected.z);

@@ -1,7 +1,7 @@
 // name: BSResource::ResourceEntry::Bind  // src: GUESS (confidence: low) (looks up key in global tree, validates slot, caches entry at +0xa8, then calls helper)
 // sub_140ec8a60 -- look up a node in the global tree, validate its slot, cache the entry pointer at +0xa8 and apply sub_140ec87d0
 #include "types/BPlusTreeCursorState.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "global_names.h"  // global names
 struct BPlusTreeCursorState;
 
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140ec8a60_leaf) == 0x400, "Struct_140ec8a60_leaf lay
 extern "C" char* DAT_14331b4c0;
 extern "C" unsigned char BSResource_BPlusTree_FindWithCursor(void*, BPlusTreeCursorState*, void*);  // 140ecb020
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState*, void*, void*, void*);  // 140ec87d0
-extern "C" bool sub_140ec8a60(BPlusTreeCursorState* self, Struct_140ec9c20* key /* src: GUESS (medium) */, void** argB /* src: GUESS (low) */, long long argC /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: self -> BPlusTreeCursorState)
+extern "C" bool sub_140ec8a60(BPlusTreeCursorState* self, BSResource__ID* key /* src: GUESS (medium) */, void** argB /* src: GUESS (low) */, long long argC /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: self -> BPlusTreeCursorState)
     // FindWithCursor (sub_140ecb020) on the global tree locates this node
     if (BSResource_BPlusTree_FindWithCursor((char*)&((Struct_140ec8a60_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->entryTree[0], self, key)) {
         if (self->entryIndex == ((Struct_140ec8a60_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth) {

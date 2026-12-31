@@ -1,6 +1,8 @@
 // BGSProcedureFollow: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFollow.h
+#include "types/ProcedureFactory.h"
 #include "types/IAITarget.h"
+#include "types/AIProcess.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_14046ef90.h"
@@ -14,7 +16,6 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -71,9 +72,6 @@ static_assert(sizeof(Struct_14046ef90_entry) == 0x10, "Struct_14046ef90_entry la
 
 // Opaque_14046ea10_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14046ea10_owner;
-
-// Opaque_14046ead0_subscriber: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14046ead0_subscriber;
 
 namespace {
 // Struct_14046ead0_flagSrc3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -151,7 +149,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* base = p + 0x20;
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)base)->DeleteThis();
             }
         }
@@ -165,7 +163,7 @@ struct RefGuard {
             p = np;
             if (old) {
                 char* base = old + 0x20;
-                if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ((NiRefObject*)base)->DeleteThis();
                 }
             }
@@ -177,7 +175,7 @@ struct RefGuard {
             p = nullptr;
             if (old) {
                 char* base = old + 0x20;
-                if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                if (((_InterlockedExchangeAdd(&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
                     ((NiRefObject*)base)->DeleteThis();
                 }
             }
@@ -196,7 +194,7 @@ struct RefGuard_14046ee20 {
     __forceinline ~RefGuard_14046ee20() {
         if (p) {
             char* rcObj = p + 0x20;
-            int prev = _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1);
+            int prev = _InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1);
             if (((prev - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
@@ -212,7 +210,7 @@ struct Opaque_14046f040_factoryCtx;
 struct Opaque_14046f040_followTmpAddr;
 extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -285,7 +283,7 @@ void BGSProcedureFollow::InitExecState(void*** req /* src: GUESS (low) */) {
     ctx[1] = req[0][1];
 
     unsigned int handle;  // src: GUESS (medium) out handle from iterator
-    (unsigned int*)((IAITarget*)iter)->GetObjectA((void*)&handle, (void*)ctx);
+    (unsigned int*)((IAITarget*)iter)->GetObjectA(&handle, ctx);
 
     RefGuard ref;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
@@ -295,7 +293,7 @@ void BGSProcedureFollow::InitExecState(void*** req /* src: GUESS (low) */) {
         while ((bool)((IAITarget*)iter)->GetHasFurtherTargets()) {  // class: GUESS (confidence: medium) (read, not recorded)
             ((IAITarget*)iter)->GetCount();  // class: GUESS (confidence: medium) (read, not recorded)
             unsigned int tmpHandle;
-            unsigned int curHandle = *(unsigned int*)((IAITarget*)iter)->GetObjectA((void*)&tmpHandle, (void*)ctx);  // src: GUESS (low)
+            unsigned int curHandle = *(unsigned int*)((IAITarget*)iter)->GetObjectA(&tmpHandle, ctx);  // src: GUESS (low)
             if (curHandle) {
                 unsigned int idx = curHandle & 0xFFFFF;  // src: GUESS (high) table index
                 unsigned int seq = curHandle & 0x3F00000;  // src: GUESS (high) sequence bits
@@ -322,7 +320,7 @@ void BGSProcedureFollow::InitExecState(void*** req /* src: GUESS (low) */) {
 found:
     unsigned int finalHandle = handle;
     stateBlock->targetHandle = finalHandle;
-    Opaque_14046ead0_subscriber* subscriber = (Opaque_14046ead0_subscriber*)srcRef->currentProcess;  // src: GUESS (low) optional subscriber
+    AIProcess* subscriber = srcRef->currentProcess;  // src: GUESS (low) optional subscriber
     if (subscriber) {
         unsigned int handleCopy = finalHandle;  // src: GUESS (low) by-address copy for callee
         AIProcess_SetFollowTarget((char*)subscriber, (char*)&handleCopy);
@@ -449,7 +447,7 @@ struct ProcCreatorBase14046f040 : ProcCreatorRoot14046f040 {
     ProcCreatorBase14046f040() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureFollowParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureFollowParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator14046f040 : ProcCreatorBase14046f040 {

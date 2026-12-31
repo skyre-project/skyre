@@ -3,8 +3,6 @@
 #include "types/ClaimSessionRequest.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-// Opaque_141435180_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141435180_a1;
 // Opaque_141435180_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141435180_a3;
 extern "C" char* bnet_Url_ctor(void* self, const void* text);
@@ -67,7 +65,7 @@ struct ClaimSessionRequest_141435180 : BaseRequest {
 // sub_141435180: constructs claim-session request object via stack URL builder and base sub_14145a330
 void* ClaimSessionRequest::Construct_141435180(const char* url /* src: GUESS (low) */, void* a3__p) {
     SKD_FN(141435180);
-    Opaque_141435180_a1* self = (Opaque_141435180_a1*)this;
+    ClaimSessionRequest* self = this;
     Opaque_141435180_a3* initData = (Opaque_141435180_a3*)a3__p;
     __assume(self != nullptr);
     ClaimSessionRequest_141435180* req = (ClaimSessionRequest_141435180*)self;

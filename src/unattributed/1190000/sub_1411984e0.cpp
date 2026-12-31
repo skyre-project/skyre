@@ -1,12 +1,11 @@
 // name: png_read_init_3  // src: GUESS (confidence: medium) (version string compare, 0x490-byte struct memset with 256-byte save/restore, zlib inflateInit dispat)
 // png_read_init_3-style init: version check, struct reset with 256-byte save/restore, field setup, zlib init dispatch.
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-struct PngReadContext;
 
 namespace {
 // Struct_1411984e0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,12 +27,12 @@ extern "C" char DAT_141ab8638[];
 extern "C" void* png_zalloc(char* ctx, unsigned count, unsigned elemSize);  // 141197450
 extern "C" void png_free_Thunk(void*, void*);  // 1411974c0
 extern "C" int zlib_inflateInit(void* strm, const char* version, int stream_size);  // 140a971a0
-extern "C" int png_warning_a16f0(PngReadContext* obj, const char* s);  // 1411a16f0
-extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
-extern "C" void png_set_read_fn(PngReadContext* png, void* io_ptr, void* read_fn);  // 1411a18e0
+extern "C" int png_warning_a16f0(png_struct* obj, const char* s);  // 1411a16f0
+extern "C" void png_error(png_struct* obj, const char* s);  // 1411a14b0
+extern "C" void png_set_read_fn(png_struct* png, void* io_ptr, void* read_fn);  // 1411a18e0
 extern "C" void* sub_1411a6db0(char* a);
 extern "C" void sub_1411a6e60(void* a);
-extern "C" void* png_malloc(PngReadContext* ctx, unsigned int size);  // 1411a6f40
+extern "C" void* png_malloc(png_struct* ctx, unsigned int size);  // 1411a6f40
 
 extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
                               const char* version /* src: GUESS (high) */,
@@ -53,8 +52,8 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
                 goto LABEL_7;
         }
         // version mismatch: flag the struct and emit the version error
-        ((PngReadContext*)png)->warningHandler = 0;  // src: GUESS (confidence: medium) (read off the code: member PngReadContext)
-        png_warning_a16f0((PngReadContext*)png, str_ApplicationUsesDeprecatedPngReadInitAnd);
+        ((png_struct*)png)->warning_fn = 0;  // src: GUESS (confidence: medium) (read off the code: member png_struct)
+        png_warning_a16f0((png_struct*)png, str_ApplicationUsesDeprecatedPngReadInitAnd);
     LABEL_7:
         // save the first 256 bytes of the struct
         {
@@ -87,15 +86,15 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
                 dst_blk += 8;
             } while (--n);
         }
-        PngReadContext* state = (PngReadContext*)png;  // src: GUESS (medium)
-        *(unsigned long long*)&state->zbufSize = 0x2000;
-        unsigned buf_size = state->zbufSize;  // src: GUESS (medium)
-        state->unk45C = 0xf4240;
-        state->unk460 = 0xf4240;
-        state->zbuf = png_malloc(state, buf_size);
-        state->zstreamOpaque = state;
-        state->unk188 = (void*)png_zalloc;
-        state->unk190 = (void*)png_free_Thunk;
+        png_struct* state = (png_struct*)png;  // src: GUESS (medium)
+        *(unsigned long long*)&(*(uint32_t*)&state->zbuf_size) = 0x2000;
+        unsigned buf_size = (*(uint32_t*)&state->zbuf_size);  // src: GUESS (medium)
+        state->user_width_max = 0xf4240;
+        state->user_height_max = 0xf4240;
+        state->zbuf = (uint8_t*)png_malloc(state, buf_size);
+        state->zstream.opaque = state;
+        state->zstream.zalloc = (void*)png_zalloc;
+        state->zstream.zfree = (void*)png_free_Thunk;
         // zlib-style stream init; dispatch on its return code
         int zret = zlib_inflateInit(((Struct_1411984e0_state*)state)->zstream, str_1_2_3, 0x58);  // src: GUESS (medium)
         if (zret == -6) {
@@ -105,8 +104,8 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
         } else if (zret) {
             png_error(state, str_UnknownZlibError);
         }
-        state->zstreamNextOut = state->zbuf;
-        state->zstreamAvailOut = state->zbufSize;
+        state->zstream.next_out = state->zbuf;
+        state->zstream.avail_out = (*(uint32_t*)&state->zbuf_size);
         png_set_read_fn(state, 0, 0);
     }
 }

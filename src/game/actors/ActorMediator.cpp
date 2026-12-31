@@ -42,8 +42,6 @@ extern "C" long long DAT_143230a30;
 extern "C" long long DAT_143230a40;
 extern "C" long long DAT_1431df410;
 extern "C" long long DAT_143243eb8;
-// Opaque_1406dff00_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406dff00_ctx;
 extern "C" bool BGSAnimationSequencer_EvaluateSequence(char* self);
 extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(int* guard);
@@ -180,7 +178,7 @@ unsigned long long ActorMediator::DoAction(TESActionData* ref /* src: GUESS (med
 // sub_1406dff00: if (!(obj->flags58 & 2)) { gate checks + cleanup call; } return result.
 bool ActorMediator::DoActionGetEvent(BGSActionData* actionData /* src: GUESS (medium) */) {
     SKD_FN(1406dff00);
-    Opaque_1406dff00_ctx* ctx /* src: GUESS (low) */ = (Opaque_1406dff00_ctx*)this;
+    ActorMediator* ctx /* src: GUESS (low) */ = this;
     bool ok = true;  // result of the gate checks; stays true if the flag bit is set (src: GUESS (low))
     if ((actionData->flags & 2) == 0) {
         ok = ((unsigned long long (*)(void* p1, TESActionData* p2))ActorStateManager_TestAction)((*(void**)&g_ActorMediator_ptr), (TESActionData*)actionData) != 0;  // src: GUESS (low)
@@ -245,5 +243,5 @@ long long ActorMediator::DoActionRunEvent(BGSActionData* self /* src: GUESS (hig
 void* ActorMediator::Construct_1406dfb70() {
     SKD_FN(1406dfb70);
     __assume(this != 0);
-    return new (Tag(), (void*)this) Obj();
+    return new (Tag(), this) Obj();
 }

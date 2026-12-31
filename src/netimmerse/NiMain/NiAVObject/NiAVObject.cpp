@@ -264,9 +264,6 @@ struct Opaque_1401900a0_runtimeType;
 // Opaque_1402f7090_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402f7090_p;
 
-// Opaque_140404ff0_children: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140404ff0_children;
-
 // Opaque_140ee0f70_baseResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee0f70_baseResult;
 
@@ -529,7 +526,7 @@ struct BaseDtor {
 };
 // Drops one reference on a refcounted object; destroys it when the count reaches zero.
 __forceinline void Release(char* refObj /* src: GUESS (medium) */) {
-  if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refObj)->_refCount, -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
+  if (_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
 }
 }
 extern "C" void NiTransform_MakeIdentity(void* p);  // 140ef5b60
@@ -891,7 +888,7 @@ int NiAVObject::QueueParticleUpdate() {
     unsigned result = 0;  // src: GUESS (low) (return value, becomes thread id / result)
     if (count < 0xC8) {
         if (this) {
-            _InterlockedIncrement((volatile long*)&this->_refCount);
+            _InterlockedIncrement(&this->_refCount);
             savedTls = tlsBlock->memContext;
             count = g_ClearFormCaches_BSTArrayBase;
         }
@@ -902,7 +899,7 @@ int NiAVObject::QueueParticleUpdate() {
             void** arr = (void**)g_QueueParticleUpdate_data;  // src: GUESS (medium) (array of tracked pointers)
             while (foundIdx == 0xFFFFFFFF) {
                 foundIdx = idx;
-                if (arr[idx] != (void*)this) foundIdx = 0xFFFFFFFF;
+                if (arr[idx] != this) foundIdx = 0xFFFFFFFF;
                 idx++;
                 if (idx >= count) {
                     if (foundIdx != 0xFFFFFFFF) break;
@@ -919,11 +916,11 @@ L11:
             if (newIdx != 0xFFFFFFFF) {
                 void** arr = (void**)g_QueueParticleUpdate_data;
                 arr[newIdx] = this;
-                if (this) _InterlockedIncrement((volatile long*)&this->_refCount);
+                if (this) _InterlockedIncrement(&this->_refCount);
                 arr[newIdx] = this;
             }
         }
-        if (this && _InterlockedExchangeAdd((volatile long*)&this->_refCount, -1) == 1)
+        if (this && _InterlockedExchangeAdd(&this->_refCount, -1) == 1)
             this->DeleteThis();
     }
     _mm_lfence();
@@ -945,14 +942,14 @@ L11:
             P v = TESObjectREFR_FindReferenceFor3D(this);
             TESObjectREFR* node = (TESObjectREFR*)v;  // src: GUESS (medium) (node returned by FindReferenceFor3D)
             if (node) {
-                _InterlockedIncrement((volatile long*)&node->_refCount);
+                _InterlockedIncrement(&node->_refCount);
                 TESObjectCELL* c = node->parentCell;  // src: GUESS (low) (pending release handle)
                 if (c) {
                     c->TestObjectAgainstMultibounds(node, 1, 0);
                     this->flags &= ~0x400000u;
                 }
             }
-            if (node && (_InterlockedDecrement((volatile long*)&node->_refCount) & 0x3FF) == 0)
+            if (node && (_InterlockedDecrement(&node->_refCount) & 0x3FF) == 0)
                 ((BSHandleRefObject*)&(*(void**)&static_cast<BSHandleRefObject&>(*node)))->DeleteThis();
         }
     }
@@ -1106,20 +1103,20 @@ unsigned long long NiAVObject::FindCollisionObjectByLayer(unsigned int* query /*
 void NiAVObject::RemoveHavokFromSceneGraph() {
     SKD_FN(140404ff0);
   if (this != nullptr) {
-    NiCollisionObject* refObj = (NiCollisionObject*)this->collisionObject;  // src: GUESS (medium) refcounted object held in self+0x40
+    NiCollisionObject* refObj = this->collisionObject;  // src: GUESS (medium) refcounted object held in self+0x40
     if (refObj != 0) {
       this->collisionObject = 0;
       // drop our reference; the last holder releases the object via vslot 1
-      long prevRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium) refcount at +8
+      long prevRefCount = _InterlockedExchangeAdd(&refObj->_refCount, -1);  // src: GUESS (medium) refcount at +8
       if (prevRefCount == 1) {
         refObj->DeleteThis();
       }
-      refObj = (NiCollisionObject*)this->collisionObject;
-      if (refObj != 0 && (void*)refObj->sceneObject != (void*)this) {
+      refObj = this->collisionObject;
+      if (refObj != 0 && refObj->sceneObject != this) {
         refObj->SetSceneGraphObject(this);
       }
     }
-    Opaque_140404ff0_children* children = (Opaque_140404ff0_children*)this->AsNode();  // src: GUESS (low) list returned by vslot 0x18
+    NiNode* children = this->AsNode();  // src: GUESS (low) list returned by vslot 0x18
     if (children != 0 && ((NiNode*)this)->children.freeIdx != 0) {
       unsigned int index = 0;  // src: GUESS (medium) loop index
       do {
@@ -1319,8 +1316,8 @@ void NiAVObject::CopyMembers(NiAVObject* dst /* src: GUESS (high) */, void* ctx 
         RefObj* dstChild = (RefObj*)dst->collisionObject;  // src: GUESS (medium)
         if (dstChild) {
             // re-parent the child only when its owner at +0x10 is not already the clone
-            if (dstChild->unk10 != (char*)dst)
-                ((NiCollisionObject*)dstChild)->SetSceneGraphObject((NiAVObject*)dst);  // class: RECORDED (receiver seen in the original game)
+            if (dstChild->unk10 != dst)
+                ((NiCollisionObject*)dstChild)->SetSceneGraphObject(dst);  // class: RECORDED (receiver seen in the original game)
         }
     }
 }
@@ -1361,7 +1358,7 @@ void NiAVObject::LinkObject(NiStream* stream) {
     if (nw) _InterlockedIncrement((volatile long*)&nw->_refCount);
     *(char**)&this->collisionObject = (char*)nw;
     if (old) {
-      if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+      if (_InterlockedExchangeAdd(&old->_refCount, -1) == 1)
         old->DeleteThis();
     }
   }
@@ -1497,7 +1494,7 @@ void* NiAVObject::UpdateSelectedDownwardPass(void* ctx__p /* src: GUESS (low) */
         NiTimeController* child = this->controllers;  // src: GUESS (medium)
         if (child) {
             do {
-                child->Update((void*)ctx);
+                child->Update(ctx);
                 child = child->next;
             } while (child);
             flagsAfterDown = *ctxFlags;
@@ -1531,7 +1528,7 @@ void* NiAVObject::UpdateRigidDownwardPass(NiUpdateData* ctx) {
         NiTimeController* ctrl = this->controllers; // src: GUESS (medium) walk the controller list
         if (ctrl) {
             do {
-                ctrl->Update((void*)ctx);
+                ctrl->Update(ctx);
                 ctrl = ctrl->next;
             } while (ctrl);
             ctxFlagsSet = *ctxFlags;
@@ -1625,7 +1622,7 @@ NiAVObject* NiAVObject::Construct_140ee10b0() {
 NiAVObject* NiAVObject::DeletingDtor(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(140ee1250);
     {
-        BaseGuard bg((void**)this);  // src: GUESS (medium) scope guard running base dtor
+        BaseGuard bg(this);  // src: GUESS (medium) scope guard running base dtor
         *((void**)this) = vtbl_141a45ff8;
         NiCollisionObject* collision = (NiCollisionObject*)((void**)this)[8];  // src: GUESS (medium) collisionObject at +0x40
         if (collision) collision->SetSceneGraphObject(nullptr);
@@ -1633,7 +1630,7 @@ NiAVObject* NiAVObject::DeletingDtor(unsigned flags /* src: GUESS (high) */) {
         NiCollisionObject* obj = (NiCollisionObject*)((void**)this)[8];  // src: GUESS (medium) same pointer, read for release
         if (obj) {
             ((void**)this)[8] = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&obj->_refCount, -1) == 1)
                 obj->DeleteThis();
         }
     }
@@ -2151,7 +2148,7 @@ void* NiAVObject::UpdateDownwardPass_140ee0b30(NiUpdateData* ctx /* src: GUESS (
     if (*(unsigned char*)&ctx->flags & 1) {
         // walk the child list (+0x18 head, +0x40 next); each child gets vfunc 0x138
         for (NiTimeController* c /* src: GUESS (medium) */ = this->controllers; c; c = c->next)
-            c->Update((void*)ctx);
+            c->Update(ctx);
     }
     this->UpdateWorldData(ctx);
     // tail call: vfunc 0x178 returns a value, so it stays a cast
@@ -2189,13 +2186,13 @@ void NiAVObject::Cull(BSCullingProcess* visitor /* src: GUESS (medium) */, unsig
 // sub_140ee1080: walk the parent chain from +0x18 (next at +0x40) until a node has bit0 of byte +0x11 set.
 char NiAVObject::ShouldMandatoryUpdate() {
     SKD_FN(140ee1080);
-    NiObjectNET* self = (NiObjectNET*)this;
+    NiObjectNET* self = this;
     NiTimeController* node = self->controllers;  // src: GUESS (low)
     unsigned char flagged = 0; // src: GUESS (medium) (accumulates bit0 of byte +0x11 across the walk)
     while (node) {
         if (flagged)
             break;
-        flagged = *((unsigned char*)((Struct_140ee1080_node*)node)->flags) & 1;
+        flagged = *(((Struct_140ee1080_node*)node)->flags) & 1;
         node = node->next;
     }
     return flagged;
@@ -2206,7 +2203,7 @@ char NiAVObject::ShouldMandatoryUpdate() {
 // node's vtable slot 0x148 predicate answers true.
 bool NiAVObject::HasTransformController() {
     SKD_FN(140ee11e0);
-    NiObjectNET* self = (NiObjectNET*)this;
+    NiObjectNET* self = this;
     NiTimeController* controller = self->controllers;  // src: GUESS (medium) chain node at +0x18
     while (controller) {
         if (((bool (*)(NiTimeController *))(*(const NiTimeController_vtbl**)controller)->IsTransformController)(controller))  // class: GUESS (confidence: medium) (read, not recorded)
@@ -2232,7 +2229,7 @@ bool NiAVObject::IsEqual(NiAVObject* self, NiObject* object) {
   if (ownCollision && otherCollision) {
     // vtbl slot 0x1c (IsEqual) is called through a char-typed cast to match the bool-as-char return used here
     if (!ownCollision->IsEqual(otherCollision)) return false;
-  } else if (((char*)ownCollision) != (char*)otherCollision) {
+  } else if ((ownCollision) != otherCollision) {
     return false;
   }
   return true;

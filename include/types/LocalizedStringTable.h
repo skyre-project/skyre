@@ -13,7 +13,6 @@
 #include "skd.h"
 
 
-struct Struct_14020e730;  // classhdr: method type
 struct LocalizedStringTable {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -29,7 +28,7 @@ struct LocalizedStringTable {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ResolveID(int key /* src: GUESS (low) */, char** outStr /* src: GUESS (medium) */); // sub_140211cf0
-    SKD_METHOD Struct_14020e730* Construct_14020e730(const char* name /* src: GUESS (high) */, const char* ext /* src: GUESS (high) */, unsigned char cache /* src: GUESS (high) */, int index /* src: GUESS (high) */); // sub_14020e730
+    SKD_METHOD LocalizedStringTable* Construct_14020e730(const char* name /* src: GUESS (high) */, const char* ext /* src: GUESS (high) */, unsigned char cache /* src: GUESS (high) */, int index /* src: GUESS (high) */); // sub_14020e730
 };
 
 static_assert(sizeof(LocalizedStringTable) == 0x38, "LocalizedStringTable layout");

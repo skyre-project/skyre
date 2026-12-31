@@ -2,7 +2,7 @@
 // sub_140dd5960: if a1->+0x30 is set, resolve a sub-object, fill an out-ref, then drop one ref and release at zero.
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140dd5960_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)

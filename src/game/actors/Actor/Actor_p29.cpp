@@ -3,7 +3,7 @@
 #include "types/BGSSoundOutput.h"
 #include "types/Struct_14068ddc0.h"
 #include "types/TESTopicInfo.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/DialogueItem.h"
 #include "types/TESTopic.h"
 #include "types/AIProcess.h"
@@ -58,7 +58,7 @@ extern "C" void BSSoundHandle_SetObjectToFollow(int* p, NiNode* q);  // 140cc9bb
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_GetSoundHandleByFile(BSAudioManager* self, int* out, void* a, int b, int c, void* d);  // 140ccb170
 extern "C" char* BSResource_PrepareName(char* dst, unsigned long long size, char* a, const char* b);  // 140ecdeb0
-extern "C" Struct_140ec9c20* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
+extern "C" BSResource__ID* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 extern "C" char DAT_141b58020[];
 extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_1420a9f80;

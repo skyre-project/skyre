@@ -1,12 +1,12 @@
 // BGSProcedureActivate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureActivate.h
+#include "types/ProcedureFactory.h"
 #include "types/Struct_14045f000.h"
 #include "types/IAITarget.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/BGSProcedureActivateExecState.h"
 #include "types/BGSProcedureActivate.h"
 #include "types/BGSVisitProceduresInitActorLocation.h"
-#include "types/Struct_14045c9f0.h"
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -68,7 +68,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct Opaque_14045f160_factoryPtr;
 extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
-extern "C" void BSFixedString_Release(char** p);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -192,7 +192,7 @@ struct ProcCreatorBase14045f160 : ProcCreatorRoot14045f160 {
     ProcCreatorBase14045f160() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureActivateParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureActivateParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator14045f160 : ProcCreatorBase14045f160 {

@@ -132,7 +132,7 @@ struct RegTarget {
 };
 
 __forceinline void Reg(RegTarget* r /* src: GUESS (medium) */, const GFxstr& s /* src: GUESS (medium) */, void* fn /* src: GUESS (medium) */) {
-    ((void (*)(RegTarget*, const GFxstr*, void*))((const FxDelegateHandler__CallbackProcessor_vtbl*)((char*)r->vtbl))->Process)(r, &s, fn);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(RegTarget*, const GFxstr*, void*))((const FxDelegateHandler__CallbackProcessor_vtbl*)(r->vtbl))->Process)(r, &s, fn);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 }
@@ -200,7 +200,6 @@ struct Opaque_1409a7a90_ref;
 extern "C" unsigned short sub_140cfac60(void* a);
 extern "C" unsigned short sub_140cfac70(void* a);
 struct Journal_SystemTab;
-struct Opaque_1409a7f38_a1;
 extern "C" Journal_SystemTab* Journal_SystemTab_dtor_a7f90(Journal_SystemTab* self, char flags);  // 1409a7f90
 extern "C" void Journal_SystemTab_RequestInputMappings();  // 1409a8580
 extern "C" long long Journal_InputMapping_StartRemap(char* self);  // 1409a8620
@@ -213,7 +212,7 @@ extern "C" char DAT_141988ee0[];
 namespace {
 // Releases a tagged handle; frees via the global manager when the last reference drops.
 __forceinline void drop_handle(void* h /* src: GUESS (medium) */) {
-    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((unsigned long long)h & ~3ULL))->refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((TaggedRef*)((unsigned long long)h & ~3ULL))->refCount, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((unsigned long long)h & ~3ULL));
 }
 }
@@ -267,7 +266,7 @@ void Journal_SystemTab::Destruct() noexcept {
         (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_3;
         (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_4;
         ::BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(((char*)g_Main_ctor_ptr) + 0x98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));
-        ::BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks.data, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));
+        ::BSTEventSource_UnregisterSink_b9a40(&pSaveLoadManager->sinks.data, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));
         BSGamerProfile* sinkOwner = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
         ::BSTEventSource_BSGamerProfileEvent_UnregisterSink(&sinkOwner->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
         BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
@@ -291,22 +290,22 @@ void Journal_SystemTab::Accept(FxDelegateHandler__CallbackProcessor* cbReg__p /*
     FxDelegateHandler__CallbackProcessor* cbReg = cbReg__p;
     RegTarget* r = (RegTarget*)cbReg;  // src: GUESS (medium) (callback processor viewed as register target)
     UISaveLoadManager_RegisterCallbacks(UISaveLoadManager_pInstance, cbReg);
-    Reg(r, GFxstr(str_RequestIsOnPC), (void*)Journal_SystemTab_RespondTrue);
-    Reg(r, GFxstr(str_QuitToMainMenu), (void*)FadeThenMainMenuCallback_Create);
-    Reg(r, GFxstr(str_QuitToDesktop), (void*)sub_1409a64f0);
-    Reg(r, GFxstr(str_SetSaveDisabled), (void*)Journal_SystemTab_UpdateDisabledOptions);
-    Reg(r, GFxstr(str_SetVersionText), (void*)Journal_SystemTab_SetVersionText);
-    Reg(r, GFxstr(str_PopulateHelpTopics), (void*)sub_1409a6ac0);
-    Reg(r, GFxstr(str_PopulateCreationClubTopics), (void*)Journal_SystemTab_SetHelpTopicList);
-    Reg(r, GFxstr(str_RequestHelpText), (void*)Journal_SystemTab_SetHelpText);
-    Reg(r, GFxstr(str_RequestCreationClubText), (void*)Journal_SystemTab_SetHelpTopicText);
-    Reg(r, GFxstr(str_GetButtonFromUserEvent), (void*)Menu_TranslateTextCallback);
-    Reg(r, GFxstr(str_SaveControls), (void*)Journal_SystemTab_SaveControls);
-    Reg(r, GFxstr(str_SaveSettings), (void*)SavePreferences);
-    Reg(r, GFxstr(str_ShouldShowKinectTunerOption), (void*)Journal_SystemTab_RespondFalse);
-    Reg(r, GFxstr(str_OpenKinectTuner), (void*)EmptyFunction_a75c0);
-    Reg(r, GFxstr(str_QuickSave), (void*)Journal_SystemTab_QuickSave);
-    Reg(r, GFxstr(str_ModManager), (void*)Journal_SystemTab_OpenModManager);
+    Reg(r, GFxstr(str_RequestIsOnPC), Journal_SystemTab_RespondTrue);
+    Reg(r, GFxstr(str_QuitToMainMenu), FadeThenMainMenuCallback_Create);
+    Reg(r, GFxstr(str_QuitToDesktop), sub_1409a64f0);
+    Reg(r, GFxstr(str_SetSaveDisabled), Journal_SystemTab_UpdateDisabledOptions);
+    Reg(r, GFxstr(str_SetVersionText), Journal_SystemTab_SetVersionText);
+    Reg(r, GFxstr(str_PopulateHelpTopics), sub_1409a6ac0);
+    Reg(r, GFxstr(str_PopulateCreationClubTopics), Journal_SystemTab_SetHelpTopicList);
+    Reg(r, GFxstr(str_RequestHelpText), Journal_SystemTab_SetHelpText);
+    Reg(r, GFxstr(str_RequestCreationClubText), Journal_SystemTab_SetHelpTopicText);
+    Reg(r, GFxstr(str_GetButtonFromUserEvent), Menu_TranslateTextCallback);
+    Reg(r, GFxstr(str_SaveControls), Journal_SystemTab_SaveControls);
+    Reg(r, GFxstr(str_SaveSettings), SavePreferences);
+    Reg(r, GFxstr(str_ShouldShowKinectTunerOption), Journal_SystemTab_RespondFalse);
+    Reg(r, GFxstr(str_OpenKinectTuner), EmptyFunction_a75c0);
+    Reg(r, GFxstr(str_QuickSave), Journal_SystemTab_QuickSave);
+    Reg(r, GFxstr(str_ModManager), Journal_SystemTab_OpenModManager);
     Journal_SystemTab_Accept_Settings(this, cbReg);
     return (void)(Journal_SystemTab_RegisterFxCallbacks(this, cbReg));
 }
@@ -461,7 +460,7 @@ L5:
 // Adjustor thunk subtracting 0x20 from `this` and tail-calling sub_1409a7f90.
 Journal_SystemTab* Journal_SystemTab::Destruct_1409a7f38(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409a7f38);
-    Opaque_1409a7f38_a1* adjustedThis = (Opaque_1409a7f38_a1*)this;
+    Journal_SystemTab* adjustedThis = this;
     return Journal_SystemTab_dtor_a7f90((Journal_SystemTab*)((char*)adjustedThis - 0x20), deleteFlags);
 }
 
@@ -475,17 +474,17 @@ __int64 Journal_SystemTab::RegisterFxCallbacks(FxDelegateHandler__CallbackProces
     void* strD;  // src: GUESS (low)
     // Each key string is built, handed to the processor with its callback, then released.
     ((void* (*)(void* out, const char* str))GString_ctor_fc860)(&strA, str_RequestInputMappings);
-    processor->Process(&strA, (void*)Journal_SystemTab_RequestInputMappings);
+    processor->Process(&strA, Journal_SystemTab_RequestInputMappings);
     drop_handle(strA);
     ((void* (*)(void* out, const char* str))GString_ctor_fc860)(&strB, str_StartRemapMode);
-    processor->Process(&strB, (void*)Journal_InputMapping_StartRemap);
+    processor->Process(&strB, Journal_InputMapping_StartRemap);
     drop_handle(strB);
     ((void* (*)(void* out, const char* str))GString_ctor_fc860)(&strC, str_ResetControlsToDefaults);
-    processor->Process(&strC, (void*)Journal_InputMapping_ResetToDefaults);
+    processor->Process(&strC, Journal_InputMapping_ResetToDefaults);
     drop_handle(strC);
     ((void* (*)(void* out, const char* str))GString_ctor_fc860)(&strD, str_ResetControlsToDefaultsOunce);
-    __int64 result = ((__int64 (*)(void*, void**, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &strD, (void*)sub_1409a8790);
-    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((unsigned long long)strD & ~3ULL))->refCount, -1) == 1)
+    __int64 result = ((__int64 (*)(void*, void**, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &strD, sub_1409a8790);
+    if (_InterlockedExchangeAdd(&((TaggedRef*)((unsigned long long)strD & ~3ULL))->refCount, -1) == 1)
         return ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((unsigned long long)strD & ~3ULL));
     return result;
 }

@@ -1,5 +1,6 @@
 // BGSProcedureSandbox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSandbox.h
+#include "types/ProcedureFactory.h"
 #include "types/NiRefObject.h"
 #include "types/IAIWorldLocation.h"
 #include "types/Actor.h"
@@ -10,7 +11,6 @@
 #include <windows.h>
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "types/BGSProcedureSandboxExecState.h"
-#include "types/Struct_14045c9f0.h"
 #include "global_names.h"  // global names
 #include "types/BGSProcessContext.h"
 
@@ -237,7 +237,7 @@ extern "C" char DAT_1418cf7c0[];
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out /* src: GUESS (medium) output slot for the string */, const char* str /* src: GUESS (medium) literal "Sandbox" */);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a /* src: GUESS (low) first operand */, char* b /* src: GUESS (low) second operand */);  // 140eb1250
 extern "C" int crt_atexit(void (*func /* src: GUESS (medium) callback registered at exit */)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (medium) once-guard flag */);  // 1415a7cac
@@ -485,7 +485,7 @@ unsigned long long BGSProcedureSandbox::InitSDM() {
         // guard reads -1 only on first registration; the body runs once
         if (BGSProcedureSandbox_InitSDM_guard == -1) {
             void** vtblPtr = &g_AutoRegisterFactory_BSFixedString_IProcedure_256_23;  // src: GUESS (low) address of vtable pointer global, passed by ref
-            Struct_14045c9f0* registry = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low) object returned by sub_14045d250 plus 8
+            ProcedureFactory::CreatorMap* registry = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low) object returned by sub_14045d250 plus 8
             BSTScatterTable_InsertOrAssign_5c9f0((long long)registry, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName, (long long*)&vtblPtr);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_23 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_22;
             crt_atexit(AtExit_AutoRegisterFactory_8b970);

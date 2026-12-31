@@ -8,7 +8,7 @@
 // A miss allocates a new 0x28-byte record (tag 8), constructs it and inserts it via sub_140ecb200.
 #include "types/MemoryManager.h"
 #include "types/BPlusTreeCursorState.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_140ec8080.h"
 #include "archive_index_key12.h"
 #include "global_names.h"  // global names
@@ -77,7 +77,7 @@ struct Holder {
 };
 }
 
-extern "C" void sub_140ec83d0(Struct_140ec8080* self /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (medium) */, void** stream /* src: GUESS (medium) */) {
+extern "C" void sub_140ec83d0(Struct_140ec8080* self /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (medium) */, void** stream /* src: GUESS (medium) */) {
     BPlusTreeCursorState* keyPtr = (BPlusTreeCursorState*)&self->unk08[0];  // src: GUESS (medium) key hash slot inside cursor
     if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->entryTree, keyPtr, key)) {
         int depth = ((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth;  // src: GUESS (medium) tree depth

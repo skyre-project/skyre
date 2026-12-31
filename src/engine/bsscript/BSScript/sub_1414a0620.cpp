@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSScript__StackFrame.h"
 #include "types/ScriptStackFrameData.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include "global_names.h"  // global names
 struct BSScript__Stack;
 struct BSScript__StackFrame;
@@ -153,7 +153,7 @@ __forceinline void Restore(Stack* stack, unsigned pageCount, unsigned available)
 
 }  // namespace
 
-extern "C" unsigned sub_1414a0620(Struct_14149c7d0* scriptStack /* src: GUESS (high) */, unsigned variableCount /* src: GUESS (high) */,
+extern "C" unsigned sub_1414a0620(BSScript__Stack* scriptStack /* src: GUESS (high) */, unsigned variableCount /* src: GUESS (high) */,
                                   unsigned char ignoresLimit /* src: GUESS (medium) */) {
     Stack* const stack = (Stack*)scriptStack;
     const unsigned oldPageCount = stack->pages.size;

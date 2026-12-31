@@ -1,6 +1,7 @@
 // ActorMover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorMover.h
 #include "types/MovementControllerAI.h"
+#include "types/BSPathingLocation.h"
 #include "types/MovementMessage.h"
 #include "types/IMovementSetState.h"
 #include "types/IMovementQueryPathingState.h"
@@ -428,7 +429,7 @@ char ActorMover::SetGoal(long long recordA /* src: GUESS (low) */, TESObjectCELL
     Actor* actorBits = (Actor*)(*(long long*)&this->actor);  // src: GUESS (medium) actor pointer as integer
     char paramRecord[56];  // src: GUESS (medium) parameter record built by sub_1404d75a0
     Pathing_MakePathingLocation_d75a0(qword_1431DF208, paramRecord, recordA, recordB, (long long)recordC);
-    ActorMover::BuildRequest(actorBits, (char**)&slot.p, (Struct_1411b6f20*)paramRecord, scale, (Opaque_140792650_trav__p*)applyCtx);
+    ActorMover::BuildRequest(actorBits, (char**)&slot.p, (BSPathingLocation*)paramRecord, scale, (Opaque_140792650_trav__p*)applyCtx);
     BSPathingLocation_dtor_b6ab0(paramRecord);
     return ActorMover_SetGoal_8fca0(this, &slot.p);
 }

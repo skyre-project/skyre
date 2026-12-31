@@ -9,14 +9,14 @@
 #include "types/CombatPathBuilderOpen.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "global_names.h"  // global names
 #include "types/CombatPathBuilder.h"
 
 namespace {
 struct Rec;
 }
-extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, Struct_1411b6f20* src);  // 1404f3a10
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, BSPathingLocation* src);  // 1404f3a10
 extern "C" bool CombatPathBuilder_ConstructPath(char* self, char* search);  // 1408df780
 extern "C" void CombatPathingRequest_FinishedSearch(...);  // 1408e4e70
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -190,8 +190,8 @@ __forceinline bool LeadsFarEnough(CombatPathBuilderOpen* builder, const clib::Ni
 }
 
 __forceinline void FinishSolution(CombatPathBuilderOpen* builder) {
-    PathBuilderFlight_AppendWaypoint((char*)builder->solution, (Struct_1411b6f20*)NodesOf(builder).First());
-    PathBuilderFlight_AppendWaypoint((char*)builder->solution, (Struct_1411b6f20*)NodesOf(builder).Last());
+    PathBuilderFlight_AppendWaypoint((char*)builder->solution, (BSPathingLocation*)NodesOf(builder).First());
+    PathBuilderFlight_AppendWaypoint((char*)builder->solution, (BSPathingLocation*)NodesOf(builder).Last());
     BSPathingSolution_SetLoadedVirtualNodeIndices((char*)builder->solution, 0, (char*)1);
     CombatPathingRequest* const request = builder->request;
     if (request->goal.location.flags & kUpdatesGoal) {  // the goal is where the way ends

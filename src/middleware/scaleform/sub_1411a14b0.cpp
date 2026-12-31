@@ -6,11 +6,11 @@
 //   is advanced past the token.  With bit 0x80000 and no '#', the literal "0" is used.  The optional
 //   callback at +0x100 is then invoked (obj, str) and the generic handler sub_1411a1190(obj, str) runs.
 #include "skd_ints.h"
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 #include <string.h>
 extern "C" void png_default_error(void* obj, const char* s);  // 1411a1190
 
-extern "C" void sub_1411a14b0(PngReadContext* obj, const char* s) {
+extern "C" void sub_1411a14b0(png_struct* obj, const char* s) {
     char buf[16];
     if (obj) {
         unsigned flags = obj->flags;
@@ -45,7 +45,7 @@ extern "C" void sub_1411a14b0(PngReadContext* obj, const char* s) {
                 s = buf;
             }
         }
-        void (*cb)(void*, const char*) = (void (*)(void*, const char*))obj->errorHandler;
+        void (*cb)(void*, const char*) = (void (*)(void*, const char*))obj->error_fn;
         if (cb) cb(obj, s);
     }
     png_default_error(obj, s);

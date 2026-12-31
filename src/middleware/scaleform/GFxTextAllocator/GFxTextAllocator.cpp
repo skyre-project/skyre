@@ -2,7 +2,7 @@
 // Layout: types/GFxTextAllocator.h
 #include "types/GFxTextAllocator.h"
 #include "types/GFxTextParagraphFormat.h"
-#include "types/Struct_140dfe0d0.h"
+#include "types/GFxTextAllocator.h"
 #include <stdint.h>
 #include "skd_ints.h"
 #include "types/BSScaleformResourceTable.h"
@@ -32,7 +32,7 @@ static __forceinline bool KeyEq(char* aArg /* src: GUESS (medium) */, char* bArg
     return a->PresentMask == b->PresentMask && a->BlockIndent == b->BlockIndent &&
            a->Indent == b->Indent && a->Leading == b->Leading &&
            a->LeftMargin == b->LeftMargin && a->RightMargin == b->RightMargin &&
-           GFxTextParagraphFormat_TabStopsEqual((GFxTextParagraphFormat*)a, (unsigned*)b->pTabStops);
+           GFxTextParagraphFormat_TabStopsEqual(a, b->pTabStops);
 }
 }
 struct Format;
@@ -58,8 +58,8 @@ struct Table_140dfe870 {
 // sub_140dfe5b0 -- Scaleform resource-cache purge of unreferenced entries
 bool GFxTextAllocator::GFxTextAllocator_PurgeUnreferenced(bool noShrink /* src: GUESS (medium) */) {
     SKD_FN(140dfe5b0);
-    Struct_140dfe0d0* self /* src: GUESS (medium) */ = (Struct_140dfe0d0*)this;
-    Table** set = (Table**)&(self->paragraphFormats);  // src: GUESS (medium)
+    GFxTextAllocator* self /* src: GUESS (medium) */ = this;
+    Table** set = (Table**)&(self->ParagraphFormatStorage);  // src: GUESS (medium)
     Table** it;  // src: GUESS (low)
     u64 before;  // src: GUESS (medium)
     s64 idx;  // src: GUESS (low)
@@ -144,10 +144,10 @@ bool GFxTextAllocator::GFxTextAllocator_PurgeUnreferenced(bool noShrink /* src: 
     Table* s = *set;  // src: GUESS (low)
     u64 c = s ? s->count : 0;  // src: GUESS (low)
     // grow the reserve target when the count reaches it, otherwise reset to 100
-    if (c >= (u32)self->paragraphFormatLimit) {
-        self->paragraphFormatLimit = (u32)(s ? s->count : 0) + 10;
+    if (c >= (u32)self->ParagraphFormatStorageCap) {
+        self->ParagraphFormatStorageCap = (u32)(s ? s->count : 0) + 10;
     } else if (!s || s->count <= 100) {
-        self->paragraphFormatLimit = 100;
+        self->ParagraphFormatStorageCap = 100;
     }
     s = *set;
     return before != (s ? s->count : 0);

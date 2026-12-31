@@ -8,7 +8,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include <stdint.h>
 #include "skd_ints.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
@@ -146,13 +146,13 @@ void PathingRequestClosestGoal::Destruct_1404f3660() {
     clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     unsigned* count = &arr->size;  // src: GUESS (medium) element count at +0x10
     try {
-        Struct_1411b6ab0* elem = (Struct_1411b6ab0*)arr->data;  // src: GUESS (medium) first element of the array
+        BSPathingLocation* elem = (BSPathingLocation*)arr->data;  // src: GUESS (medium) first element of the array
         if (elem) {
             if (*count) {
                 unsigned remaining = *count;  // src: GUESS (high) loop counter copy
                 do {
                     BSPathingLocation_dtor_b6ab0(elem);  // destroys one element
-                    elem = (Struct_1411b6ab0*)(&elem->unk30);  // 0x30-byte element stride
+                    ++elem;
                     --remaining;
                 } while (remaining);
             }

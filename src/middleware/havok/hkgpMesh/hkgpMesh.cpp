@@ -9,7 +9,7 @@
 #include "skd_ints.h"
 #include "types/Struct_141140bb0.h"
 #include <stdint.h>
-#include "types/Struct_141140b80.h"
+#include "types/hkgpMesh.h"
 
 namespace {
 // Struct_141151920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -77,7 +77,7 @@ char* hkgpMesh::Destruct_141151920(char flags /* src: GUESS (high) */) {
     unsigned v = (w == 0xFFFF) ? 0x120u : (unsigned)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((char*)self, v);
+    obj->blockFree(self, v);
     return (char*)self;
 }
 
@@ -133,8 +133,8 @@ bool hkgpMesh::isClosedManifold() {
 // sub_141140b80: returns 1 + max(node->field_50) across singly-linked list at this+0x30
 int hkgpMesh::countParts() {
     SKD_FN(141140b80);
-    Struct_141140b80* self = (Struct_141140b80*)this;
-    Node* cur = (Node*)self->unk30;
+    hkgpMesh* self = this;
+    Node* cur = (Node*)self->firstFace;
     int max_val = -1;
     for (; cur; cur = cur->next) {
         if (cur->val > max_val)

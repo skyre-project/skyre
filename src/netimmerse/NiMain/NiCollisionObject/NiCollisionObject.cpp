@@ -1,6 +1,7 @@
 // NiCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCollisionObject.h
 #include "array_element.h"
+#include "types/hkpWorld.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkCollisionFilter.h"
 #include "types/NiRefObject.h"
@@ -37,9 +38,6 @@ struct Struct_14104d800_request {
 static_assert(sizeof(Struct_14104d800_request) == 0x2C, "Struct_14104d800_request layout");
 }
 struct bhkCollisionFilter;
-
-// Opaque_14104d800_rttiA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14104d800_rttiA;
 
 namespace {
 // Struct_14104d800_blend: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -80,7 +78,7 @@ struct RefRel {
     char* held;  // src: GUESS (medium) (ref pointer released on scope exit)
     ~RefRel() {
         if (held) {
-            if (((_InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)held)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd(&((TESObjectREFR*)held)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)(&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)held)))->DeleteThis();
         }
     }
@@ -119,7 +117,7 @@ void NiCollisionObject::ProcessUpdateRequest(char* request /* src: GUESS (medium
     int tableId;  // src: GUESS (medium) table id
     bhkCollisionFilter* table;  // src: GUESS (medium) id table
     char allocated;  // src: GUESS (medium) new id was allocated
-    Opaque_14104d800_rttiA* rttiA;  // src: GUESS (low)
+    hkpWorld* rttiA;  // src: GUESS (low)
     NiAVObject* sceneObj;  // src: GUESS (medium)
     struct {
         int i;
@@ -179,8 +177,8 @@ void NiCollisionObject::ProcessUpdateRequest(char* request /* src: GUESS (medium
         bhkWorldObject_SetCollisionGroup(body, tableId);
     }
 label25:
-    rttiA = (Opaque_14104d800_rttiA*)((bhkSerializable*)(*(void**)request))->GetWorld1();  // class: RECORDED (receiver seen in the original game)
-    if ((void*)body->GetWorld1() != rttiA) {
+    rttiA = ((bhkSerializable*)(*(void**)request))->GetWorld1();  // class: RECORDED (receiver seen in the original game)
+    if (body->GetWorld1() != rttiA) {
         curFlags = (*(unsigned short*)&static_cast<bhkNiCollisionObject*>(this)->flags);
         setFlags = curFlags | 0x40;
         clearFlags = curFlags & 0xFFBF;
@@ -213,7 +211,7 @@ void NiCollisionObject::LinkObject(NiStream* kStream /* name src: FO4_PDB */) {
     NiObject_LinkObject();
     NiAVObject* sceneObj = (NiAVObject*)NiStream_GetObjectFromLinkID(kStream);  // src: GUESS (medium) (stored into sceneObject)
     this->sceneObject = sceneObj;
-    return (void)((NiAVObject*)sceneObj);  // src: GUESS (low)
+    return (void)(sceneObj);  // src: GUESS (low)
 }
 
 // sub_14156ade0  name: NiCollisionObject::RegisterStreamables  // src: COMMONLIB (vtable slot 0x1a: bool RegisterStreamables(NiStream& a_stream) override)
@@ -265,12 +263,12 @@ NiCollisionObject* NiCollisionObject::Construct_14156aec0(NiNode* pkSceneObject 
     if (owner) {
         NiCollisionObject* prevBackRef = owner->collisionObject;  // src: GUESS (medium) — previous back-reference, released below
         if (prevBackRef != this) {
-            _InterlockedIncrement((volatile long*)&this->_refCount);
+            _InterlockedIncrement(&this->_refCount);
             owner->collisionObject = this;
-            if (prevBackRef && _InterlockedExchangeAdd((volatile long*)&prevBackRef->_refCount, -1) == 1)
+            if (prevBackRef && _InterlockedExchangeAdd(&prevBackRef->_refCount, -1) == 1)
                 prevBackRef->DeleteThis();
             NiCollisionObject* newBackRef = owner->collisionObject;  // src: GUESS (medium) — re-read after the swap
-            if (newBackRef && (char*)newBackRef->sceneObject != (char*)owner)
+            if (newBackRef && newBackRef->sceneObject != owner)
                 newBackRef->SetSceneGraphObject(owner);
         }
     }
@@ -285,10 +283,10 @@ __int64 NiCollisionObject::SetSceneGraphObject(NiAVObject* avObject /* src: GUES
     if (avObject) {
         NiCollisionObject* oldLink = avObject->collisionObject;  // src: GUESS (medium)
         if (oldLink != (NiCollisionObject*)result) {
-            _InterlockedIncrement((volatile long*)&this->_refCount);
+            _InterlockedIncrement(&this->_refCount);
             avObject->collisionObject = this;
             if (oldLink) {
-                result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldLink->_refCount, -1);
+                result = (unsigned int)_InterlockedExchangeAdd(&oldLink->_refCount, -1);
                 if ((int)result == 1)
                     result = ((__int64 (*)(NiCollisionObject*))(*(const NiCollisionObject_vtbl**)(oldLink))->DeleteThis)(oldLink);
             }
@@ -325,6 +323,6 @@ void NiCollisionObject::Destruct_14156af60() {
 // sub_14156ad60  name: NiCollisionObject::CopyMembers  // src: FO4_PDB (NiCollisionObject::CopyMembers; confidence: high; stands at the same place in 2 paired functions; size 1.0)
 long long NiCollisionObject::CopyMembers(void* b, void* c) {
     SKD_FN(14156ad60);
-    void* a = (void*)this;
+    void* a = this;
     return NiCloningProcess_AddCloneMapping(a, b, c);
 }

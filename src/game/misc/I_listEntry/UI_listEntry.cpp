@@ -1,6 +1,7 @@
 // UI_listEntry: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_listEntry.h
 #include "types/UI_Text.h"
+#include "types/DebugText.h"
 #include "types/Struct_141623c40.h"
 #include "types/Struct_141626380.h"
 #include "types/Struct_141624510.h"
@@ -44,8 +45,6 @@ struct Struct_141624510_bar {
 static_assert(sizeof(Struct_141624510_bar) == 0x78, "Struct_141624510_bar layout");
 }
 
-// Opaque_141623c40_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141623c40_obj;
 extern "C" long long GFxDrawTextManager_EndDisplay(char* a1);  // 141181bb0
 extern "C" char vtbl_141b5bb10[];
 extern "C" float DAT_1420db8b0[];
@@ -366,7 +365,7 @@ void UI_listEntry::Render() {
     if ((char)this->isOnSale != 0) {
         Struct_141624050_onSale* onSale = (Struct_141624050_onSale*)this->saleBadge;  // src: GUESS (medium)
         // Sub-object with the known vtable is a composite; dispatch its parts directly.
-        if (onSale->unk00 == (void*)vtbl_141b5bb10) {
+        if (onSale->unk00 == vtbl_141b5bb10) {
             CallVFunc10(onSale->unk58);
             CallVFunc10(onSale->unk68);
             CallVFunc10(onSale->unk60);
@@ -493,7 +492,7 @@ void UI_listEntry::UpdateEntryText() {
             this->isOnSale = 1;
             Struct_141623c40* textA = this->priceText;  // src: GUESS (medium) text sub-object
             if (textA->textColor != 0xFF8C979Au) {
-                Opaque_141623c40_obj* oldA = (Opaque_141623c40_obj*)textA->cachedLayout;  // src: GUESS (low) cached handle
+                DebugText* oldA = (DebugText*)textA->cachedLayout;  // src: GUESS (low) cached handle
                 if (oldA)
                     GRefCountNTSImpl_Release(oldA);
                 textA->cachedLayout = nullptr;
@@ -501,7 +500,7 @@ void UI_listEntry::UpdateEntryText() {
             }
             UI_Text* textB = this->salePriceText;  // src: GUESS (medium) text sub-object
             if ((textB->textColor) != 0xFF14CD71u) {
-                Opaque_141623c40_obj* oldB = (Opaque_141623c40_obj*)textB->debugText;  // src: GUESS (low) cached handle
+                DebugText* oldB = textB->debugText;  // src: GUESS (low) cached handle
                 if (oldB)
                     GRefCountNTSImpl_Release(oldB);
                 textB->debugText = nullptr;
@@ -515,7 +514,7 @@ void UI_listEntry::UpdateEntryText() {
             bar->secondaryVal = secondaryVal;
             CreationsMenuItem_SetupSaleBadge(this->saleBadge);
             char* barVt = (char*)this->saleBadge;  // src: GUESS (medium) bar/gauge object
-            if (*(void**)barVt == (void*)vtbl_141b5bb10) {
+            if (*(void**)barVt == vtbl_141b5bb10) {
                 barVt[8] = 1;
             } else {
                 (*(void(__fastcall**)(char*, bool))(*(u64*)barVt + 0x28))(barVt, true);
@@ -692,7 +691,7 @@ void UI_listEntry::Deactivate() {
 
     Struct_141623c40* sub = this->priceText;  // src: GUESS (medium)
     if (sub->textColor != -1) {
-        Opaque_141623c40_obj* obj = (Opaque_141623c40_obj*)sub->cachedLayout;  // src: GUESS (medium)
+        DebugText* obj = (DebugText*)sub->cachedLayout;  // src: GUESS (medium)
         if (obj)
             GRefCountNTSImpl_Release(obj);
         sub->cachedLayout = 0;

@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SandBoxActorPackageData.cpp.
 #include <stdint.h>
 #include "types/SandBoxActorPackageData.h"
+#include "types/Calendar.h"
 #include "types/AIProcess.h"
 #include "types/NiRefObject.h"
 #include "types/PackageLocation.h"
@@ -67,9 +68,8 @@ extern "C" float DAT_14185c194;
 extern "C" float DAT_1418cf9d8;
 extern "C" float DAT_1417ed6a8;
 struct Struct_14017be10;
-struct Struct_140645ef0;
 extern "C" unsigned int Calendar_GetMidnightsPassed(char* a);  // 1406460a0
-extern "C" float Calendar_GetHour(const Struct_140645ef0* self);  // 140645fe0
+extern "C" float Calendar_GetHour(const Calendar* self);  // 140645fe0
 extern "C" void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int idx, float* out1, float* out2);  // 14041da40
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
 extern "C" void* AIProcess_GetGenericLocation(void*, void*);  // 1406ea950
@@ -575,7 +575,7 @@ void SandBoxActorPackageData::UpdateTimeSlot() {
     SKD_FN(1407bd6a0);
     bool sameDayPassed = false;  // src: GUESS (medium)
     unsigned int curDay = Calendar_GetMidnightsPassed(Calendar_pInstance);  // src: GUESS (medium)
-    float curHour = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);  // src: GUESS (medium)
+    float curHour = Calendar_GetHour((const Calendar*)Calendar_pInstance);  // src: GUESS (medium)
     float dayLength = kFloat_24;  // src: GUESS (medium)
     bool flag = false;  // src: GUESS (low)
 
@@ -600,7 +600,7 @@ void SandBoxActorPackageData::UpdateTimeSlot() {
     }
 
     unsigned int day = Calendar_GetMidnightsPassed(Calendar_pInstance);  // src: GUESS (medium)
-    float hour = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);  // src: GUESS (medium)
+    float hour = Calendar_GetHour((const Calendar*)Calendar_pInstance);  // src: GUESS (medium)
     float bestDiff = kFloat_Max;  // src: GUESS (low)
     unsigned int bestDay = 0;  // src: GUESS (medium)
 
@@ -873,7 +873,7 @@ void SandBoxActorPackageData::ForgetTargetAndPickProcedure(Actor* ctxA /* src: G
 int SandBoxActorPackageData::IsActivityActive() {
     SKD_FN(1407bebc0);
     unsigned day = Calendar_GetMidnightsPassed(Calendar_pInstance);
-    float hour = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));
+    float hour = Calendar_GetHour((const Calendar*)(*(void**)&Calendar_pInstance));
     if ((this->scheduledActivity) != -1) {
         unsigned startDay = this->scheduledActivityDay;
         unsigned endDay = startDay;

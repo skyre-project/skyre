@@ -3,7 +3,7 @@
 #include "types/GString__DataDesc.h"
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0cd70.h"
+#include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140d0f0b0.h"
 #include "types/GMemoryHeap.h"
@@ -71,8 +71,8 @@ extern "C" void sub_140dadbe0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GASEnvironment* env = fnCall->Env;
     char* obj = (char*)&pointBase->objectInterface;
     typedef void(__fastcall * GetPropFn)(void*, void*, long long, void*);
-    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (unsigned long long)&((Struct_140d67a50*)((Struct_140d67a50*)env->StringContext_pContext))->unk418, &vals[0]);
-    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (long long)(Struct_140d67a50*)env->StringContext_pContext + 0x420LL, &vals[1]);
+    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, &env->StringContext_pContext, (unsigned long long)&((Struct_140d67a50*)(env->StringContext_pContext))->unk418, &vals[0]);
+    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, &env->StringContext_pContext, (long long)(Struct_140d67a50*)env->StringContext_pContext + 0x420LL, &vals[1]);
 
     Obj* strs[2];
     GASValue_ToStringImpl(vals[0].data, (long long*)&strs[0], (long long)fnCall->Env, 6, 0);

@@ -2,7 +2,7 @@
 // Layout: types/NavMeshSearchMaxCost.h
 #include "types/NavMeshSearchMaxCost.h"
 #include <windows.h>
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1404f01e0.h"
 #include "types/NavmeshPathResult.h"
 #include "types/BSWin32TaskletManager.h"
@@ -278,7 +278,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost::DeletingDtor(unsigned int flags /* s
 // sub_1404f01e0  name: NavMeshSearchMaxCost::BuildNodePath  // src: FO4_PDB (order: between 1404f0050 and 1404f08d0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 853, here 827)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404f01e0 — navmesh pathing search setup and execution
-uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struct_1411b6f20* refr /* src: GUESS (medium) */, NavmeshPathResult* pathOutput /* src: GUESS (low) */, Struct_1404f01e0* triOut /* src: GUESS (low) */) {
+uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPathingLocation* refr /* src: GUESS (medium) */, NavmeshPathResult* pathOutput /* src: GUESS (low) */, Struct_1404f01e0* triOut /* src: GUESS (low) */) {
     SKD_FN(1404f01e0);
     Struct_1404f01e0_self* self /* src: GUESS (high) */ = (Struct_1404f01e0_self*)this;
     Struct_1404f01e0_startPoint* startPoint /* src: GUESS (low) */ = (Struct_1404f01e0_startPoint*)startPoint__p;
@@ -326,7 +326,7 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
     self->startAStarNode = 0;
 
     // Resolve the navmesh triangle under the reference when it is eligible.
-    if ((refr->locationFlags & 2) == 0 && ((uint8_t (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)refr)) {
+    if ((refr->flags & 2) == 0 && ((uint8_t (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)refr)) {
         SmartPtr sp;
         char found = BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)refr, &sp.p, (unsigned short*)&triOut);  // src: GUESS (medium)
         RefObj* navRef = sp.p;  // src: GUESS (medium)

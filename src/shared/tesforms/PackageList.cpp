@@ -9,8 +9,6 @@
 #include "global_names.h"  // global names
 extern "C" void PackageList_FreePackageList(Struct_1404a2c50* self /* src: GUESS (low) */);
 extern "C" long long sub_1404a3040(Struct_1404a2c50* self /* src: GUESS (low) */);
-// Opaque_1404a2670_head: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404a2670_head;
 struct MemoryManager;
 struct Opaque_1404a2670_value;
 namespace {
@@ -54,7 +52,7 @@ long long PackageList::Destruct_1404a2620() {
 // sub_1404a2670: append a value to a singly linked list tail (node = {value, next}), allocating a new node via MM when the tail slot is occupied.
 void PackageList::AddPackage(void* value__p) {
     SKD_FN(1404a2670);
-    Opaque_1404a2670_head* head /* src: GUESS (medium) */ = (Opaque_1404a2670_head*)this;
+    PackageList* head /* src: GUESS (medium) */ = this;
     Opaque_1404a2670_value* value /* src: GUESS (medium) */ = (Opaque_1404a2670_value*)value__p;
     if (value) {
         Node* self = (Node*)head;  // src: GUESS (medium) list head node

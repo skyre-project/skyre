@@ -676,8 +676,6 @@ __forceinline void LoadTexts(void* manager) {
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned __int64 n, const char* src);
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" char DAT_141b51d70[];
-// Opaque_1406225b0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406225b0_ctx;
 namespace {
 // Struct_1406225b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406225b0_self {
@@ -695,11 +693,7 @@ extern "C" char DAT_14190b058[];
 extern "C" int DAT_1420b5548;
 extern "C" const char* DAT_142077cd8;
 struct BSWin32SaveDataSystemUtility;
-// Opaque_140623870_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140623870_arg;
 // Sanitizes a string in place: replaces high-bit and reserved punctuation chars (quote becomes ').
-// Opaque_1406247b0_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406247b0_unused;
 extern "C" char DAT_14190b340[];
 extern "C" const char sub_14190b328_fmt[];
 
@@ -1941,7 +1935,7 @@ void BGSSaveLoadManager::Destroy() {
 // Copies a configured path, calls a virtual helper to build the source name, then rotates backups (.bak chain) and renames the file.
 int BGSSaveLoadManager::CloseSaveFile(void* self__p, bool createBackup /* src: GUESS (medium) */) {
     SKD_FN(1406225b0);
-    Opaque_1406225b0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1406225b0_ctx*)this;
+    BGSSaveLoadManager* ctx /* src: GUESS (low) */ = this;
     Struct_1406225b0_self* self /* src: GUESS (low) */ = (Struct_1406225b0_self*)self__p;
     const char* path /* src: GUESS (medium) */ = str_Empty_19;
     char sourceStem[272];  // src: GUESS (medium)
@@ -1992,7 +1986,7 @@ int BGSSaveLoadManager::CloseSaveFile(void* self__p, bool createBackup /* src: G
 // sub_140623870: builds "<name>*.ess" in a 0x118 buffer, queries an object via vtable slot 0x60; returns true if it matches.
 bool BGSSaveLoadManager::HasSaveGames() {
     SKD_FN(140623870);
-    Opaque_140623870_arg* arg /* src: GUESS (low) */ = (Opaque_140623870_arg*)this;
+    BGSSaveLoadManager* arg /* src: GUESS (low) */ = this;
     char searchPattern[0x118];  // src: GUESS (medium) save-file search pattern buffer
     BSWin32SaveDataSystemUtility* saveUtil = ((BSWin32SaveDataSystemUtility * (*)(void*)) BSWin32SaveDataSystemUtility_GetSingleton)(arg);  // src: GUESS (medium)
     saveUtil->CreateSaveDirectory(searchPattern, false);
@@ -2012,7 +2006,7 @@ bool BGSSaveLoadManager::HasSaveGames() {
 // sub_1406247b0  name: BGSSaveLoadManager::ScrubFileName  // src: LE_MAP (?ScrubFileName@BGSSaveLoadManager@@QAEXPAD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BGSSaveLoadManager::ScrubFileName(char* str /* src: GUESS (high) */) {
     SKD_FN(1406247b0);
-    Opaque_1406247b0_unused* unused /* src: GUESS (low) */ = (Opaque_1406247b0_unused*)this;
+    BGSSaveLoadManager* unused /* src: GUESS (low) */ = this;
     u64 length = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (high) string length, found by scanning for NUL
     do {
         ++length;

@@ -2,6 +2,7 @@
 // Layout: types/NiControllerManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiControllerManager.cpp.
 #include "types/NiAVObjectPalette.h"
+#include "types/BSAnimNoteListener.h"
 #include "types/NiControllerManager.h"
 #include <intrin.h>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
@@ -16,8 +17,6 @@ struct Struct_140f53380_this {
 static_assert(sizeof(Struct_140f53380_this) == 0xC0, "Struct_140f53380_this layout");
 }
 
-// Opaque_140f53380_listener: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f53380_listener;
 extern "C" char DAT_141a51d70[];
 extern "C" char DAT_141a51d50[];
 extern "C" long long NiPointer_Release_20e30(void*);  // 140220e30
@@ -35,7 +34,7 @@ NiControllerManager* NiControllerManager::DeletingDtor(unsigned int deleteFlags 
     *(void**)this = NiControllerManager_vftable;
     NiControllerManager_ClearSequences(&this->sequenceArray);
     ((Struct_140f53380_this*)this)->unkBC = 0;
-    Opaque_140f53380_listener* listener = (Opaque_140f53380_listener*)this->listener;  // src: GUESS (medium) BSAnimNoteListener*
+    BSAnimNoteListener* listener = this->listener;  // src: GUESS (medium) BSAnimNoteListener*
     if (listener) {
         BSAnimNoteListener_dtor(listener);
         operator_delete_sized(listener, 0x18);
@@ -49,7 +48,7 @@ NiControllerManager* NiControllerManager::DeletingDtor(unsigned int deleteFlags 
         CRT_EHVectorDestructorIterator(blendData, 8, *blendHdr, (void (*)(void*))NiPointer_Release_20e30);
         operator_delete_array_sized(blendHdr, 8 * *blendHdr + 8);
     }
-    sub_140f52fc0((char*)SCATTER_BODY(&this->stringMap));
+    sub_140f52fc0(SCATTER_BODY(&this->stringMap));
     crt_NiFree((char*)this->activeSequences.unk00);
     this->sequenceArray.__vftable = NiTArray_NiTNewInterface_NiPointer_NiControllerSequence_vftable;
     char* seqData = (char*)this->sequenceArray.data;  // src: GUESS (medium) sequenceArray data, size header at -8

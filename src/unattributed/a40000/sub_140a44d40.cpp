@@ -1,6 +1,7 @@
 // name: Papyrus_ObjectReference_AddToMap  // src: EXE (Papyrus native registration "ObjectReference"."AddToMap")
 // Map-marker helper: formats a marker name into a 272-byte buffer and applies flag-based updates, or reports "is not a map marker".
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/TESFullName.h"
 #include "types/TESFile.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
@@ -10,8 +11,6 @@ struct TESForm;
 struct TESFullName;
 struct TESObjectREFR;
 
-// Opaque_140a44d40_markerData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a44d40_markerData;
 struct VObj;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* MapMarkerData_GetLocationName(void* a);  // 140190a90
@@ -26,7 +25,7 @@ extern "C" void sub_140a44d40(BSScript__Internal__VirtualMachine* self /* src: G
     // Marker check: sub_140301120 returns non-null when markerRef is a map marker.
     if (TESObjectREFR_GetMapMarkerData(markerRef)) {
         const char* fmt = sMapMarkerAdded;  // src: GUESS (medium)
-        Opaque_140a44d40_markerData* markerData = (Opaque_140a44d40_markerData*)TESObjectREFR_GetMapMarkerData(markerRef);  // src: GUESS (medium)
+        TESFullName* markerData = TESObjectREFR_GetMapMarkerData(markerRef);  // src: GUESS (medium)
         void* markerName = MapMarkerData_GetLocationName(markerData);  // src: GUESS (medium)
         char markerText[272];  // src: GUESS (medium)
         crt_sprintf_s_18990(markerText, 0x104, fmt, markerName);
@@ -39,6 +38,6 @@ extern "C" void sub_140a44d40(BSScript__Internal__VirtualMachine* self /* src: G
             MapMarkerData_SetTravelLoc(markerObj2, true);
         }
     } else {
-        SkyrimScript_LogFormError((const TESForm*)markerRef, "is not a map marker", self, msgArg, 2);
+        SkyrimScript_LogFormError(markerRef, "is not a map marker", self, msgArg, 2);
     }
 }

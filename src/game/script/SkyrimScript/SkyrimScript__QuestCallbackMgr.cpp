@@ -203,9 +203,9 @@ struct RecGuard {
                 if (*((int*)owner + 1) == 1) {
                     ((clib::BSSpinLock*)owner)->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)owner)->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&((clib::BSSpinLock*)owner)->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)owner)->lockCount);
+                    _InterlockedDecrement(&((clib::BSSpinLock*)owner)->lockCount);
                 }
             }
         }
@@ -227,7 +227,7 @@ struct RefObjGuard {
     void* p;
     __forceinline RefObjGuard() : p(nullptr) {}
     __forceinline ~RefObjGuard() {
-        if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1) {
+        if (p && _InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1) {
             ((PolymorphicObject*)p)->DeletingDtor(1);
         }
     }
@@ -330,9 +330,9 @@ struct LockGuard {
                 if (v[1] == 1) {
                     *v = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(v + 1), 0, 1);
+                    _InterlockedCompareExchange((v + 1), 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)(v + 1));
+                    _InterlockedDecrement((v + 1));
                 }
             }
         }
@@ -374,7 +374,6 @@ extern "C" char DAT_14191f8d0[];
 extern "C" char DAT_1418e8928[];
 extern "C" SkyrimScript__QuestCallbackMgr* SkyrimScript_QuestCallbackMgr_delete_cb120(void** self, char a2);  // 1409cb120
 struct SkyrimScript__QuestCallbackMgr;
-struct Opaque_1409cb0e0_a1;
 namespace {
 // Struct_1409c7060_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c7060_a1_2 {
@@ -836,7 +835,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveCallbackRecord(void* 
     if (found && entryOut) {
         // TLS state slot is set to tag 0x14 for the duration and restored on exit
         AutoMemContext tag(MC_VM_SYSTEM);
-        unsigned int flags = *((unsigned char*)((Struct_1409c6800_record*)record)->stageItem);  // src: GUESS (low)
+        unsigned int flags = *(((Struct_1409c6800_record*)record)->stageItem);  // src: GUESS (low)
         int key = ((Struct_1409c6800_record*)record)->stage;  // src: GUESS (low)
         Struct_1409c6800_subEntry* subEntryOut = 0;  // src: GUESS (low)
         bool foundSub = BSTScrapHashMap_Find_cb430(&entry->stageTable, &key, (void**)&subEntryOut);  // src: GUESS (low)
@@ -883,7 +882,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQues
             BSScript__IVirtualMachine* ifaceRef = nullptr;  // src: GUESS (medium)
             if (iface) {
                 ifaceRef = iface;
-                _InterlockedIncrement((volatile long*)&iface->_refCount);
+                _InterlockedIncrement(&iface->_refCount);
                 guard.p = iface;
             }
             BSScript__IObjectHandlePolicy* logger = (BSScript__IObjectHandlePolicy*)ifaceRef->GetObjectHandlePolicy1();  // src: GUESS (low)
@@ -1061,16 +1060,16 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::Construct(char f
     Opaque_1409cb120_holderC* holderC = (Opaque_1409cb120_holderC*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (third singleton fetch)
     BSTEventSource_RemoveListener_cc910(holderC, (void**)this + 2);  // src: GUESS (low)
     // register sub-listeners embedded in the object
-    SkyrimScript_QuestCallbackMgr_ClearEventProcessedCallbacks(this->eventProcessedCallbacks, (void*)EmptyFunction_cb8f0, true);  // src: GUESS (low)
-    SkyrimScript_QuestCallbackMgr_ClearQuestStageCallbacks(&this->questStageCallbacks.pad08, (void*)EmptyFunction_cb910, true);  // src: GUESS (low)
-    ReleaseRefCountedEntries_ca390(this->questStartCallbacks, (void*)EmptyFunction_cb920, true);  // src: GUESS (low)
+    SkyrimScript_QuestCallbackMgr_ClearEventProcessedCallbacks(this->eventProcessedCallbacks, EmptyFunction_cb8f0, true);  // src: GUESS (low)
+    SkyrimScript_QuestCallbackMgr_ClearQuestStageCallbacks(&this->questStageCallbacks.pad08, EmptyFunction_cb910, true);  // src: GUESS (low)
+    ReleaseRefCountedEntries_ca390(this->questStartCallbacks, EmptyFunction_cb920, true);  // src: GUESS (low)
     // final vtable values
     this->__vftable_BSTEventSink_10 = BSTEventSink_BGSEventProcessedEvent_vftable;
     this->__vftable_BSTEventSink = BSTEventSink_TESQuestStartStopEvent_vftable;
     (*(void**)this) = BSTEventSink_TESQuestStageItemDoneEvent_vftable;
     GameScript_QuestCallbackMgr_pInstance = 0;
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0xc8);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xc8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1088,7 +1087,7 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::sub_1409cb0d4(ch
 // Adjustor thunk (-0x10) to sub_1409cb120
 SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::sub_1409cb0e0(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409cb0e0);
-    Opaque_1409cb0e0_a1* subobject = (Opaque_1409cb0e0_a1*)this;
+    SkyrimScript__QuestCallbackMgr* subobject = this;
     return ((SkyrimScript__QuestCallbackMgr * (*)(void* subobject, char deleteFlags)) SkyrimScript_QuestCallbackMgr_delete_cb120)((char*)subobject - 0x10, deleteFlags);
 }
 

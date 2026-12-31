@@ -2,6 +2,7 @@
 // Layout: types/UI3DSceneManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with UI3DSceneManager.cpp.
 #include "mem_context.h"
+#include "types/ImageSpaceBaseData.h"
 #include "types/NiNode.h"
 #include "types/UI3DSceneManager.h"
 #include <windows.h>
@@ -132,7 +133,7 @@ inline void* allocMM(unsigned long long size) {
 
 inline void assignRef(void** slot, void* nv) {
     RefObj* old = (RefObj*)*slot;
-    if (old != (RefObj*)nv) {
+    if (old != nv) {
         if (nv)
             _InterlockedIncrement(&((RefObj*)nv)->rc);
         *slot = nv;
@@ -165,8 +166,6 @@ struct Struct_1409899c0_stateBlock_2 {
 };
 static_assert(sizeof(Struct_1409899c0_stateBlock_2) == 0x18, "Struct_1409899c0_stateBlock_2 layout");
 }
-// Opaque_1409899c0_pendingJob: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409899c0_pendingJob;
 namespace {
 // Struct_1409899c0_stateBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409899c0_stateBlock {
@@ -786,7 +785,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
         }
     }
 
-    Opaque_1409899c0_pendingJob* pendingJob = (Opaque_1409899c0_pendingJob*)((ImageSpaceManager*)ImageSpaceManager_pInstance)->overrideBaseData;  // src: GUESS (low)
+    ImageSpaceBaseData* pendingJob = ((ImageSpaceManager*)ImageSpaceManager_pInstance)->overrideBaseData;  // src: GUESS (low)
     char savedFlag148 = ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->isBlurEnabled;  // src: GUESS (low)
     ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->isBlurEnabled = 0;
     if (pendingJob) {

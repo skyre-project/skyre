@@ -88,7 +88,7 @@ namespace {
 struct AllocFn {
     void* vt;
     void* self;
-    AllocFn(void* s) : vt((void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), self(s) {}
+    AllocFn(void* s) : vt(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), self(s) {}
     ~AllocFn() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
@@ -120,8 +120,6 @@ struct Hold {
   __forceinline ~Hold() {}
 };
 }
-// Opaque_140a74470_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a74470_self;
 extern "C" void BSTArray_BSFixedString_dtor(void* self) throw(...);
 extern "C" void FreeBlockAndNull_Member08(void* a) throw(...);
 extern "C" void BSPlatform_ContentId_dtor(void* self) throw(...);
@@ -258,7 +256,7 @@ long long BSTArray::Destruct_1402038f0() {
             do {
                 NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium)
                 // Drop one reference; the last owner destroys the entry via vtable slot 1.
-                if (*entries && _InterlockedExchangeAdd((volatile long *)&entry->_refCount, -1) == 1)
+                if (*entries && _InterlockedExchangeAdd(&entry->_refCount, -1) == 1)
                     entry->DeleteThis();
                 ++entries;
                 --remaining;
@@ -303,7 +301,7 @@ void* BSTArray::Destruct_1402f7e70() {
             do {
                 NiRefObject* obj = (NiRefObject*)*entry;  // src: GUESS (medium) refcounted entry
                 // refcount lives at +0x8; last reference destroys the object via vtable slot 1
-                if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+                if (obj && _InterlockedExchangeAdd(&obj->_refCount, -1) == 1)
                     obj->DeleteThis();
                 ++entry;
                 --remaining;
@@ -413,7 +411,7 @@ void BSTArray::Destruct_140540f60() {
         remaining -= 1;
       } while (remaining != 0);
     }
-    EHCALL(BSTArrayHeapAllocator_Deallocate((char*)self));
+    EHCALL(BSTArrayHeapAllocator_Deallocate(self));
     *countPtr = 0;
   }
   EHCALL(BSTArrayBase_dtor_e0ca0(countPtr));
@@ -487,7 +485,7 @@ char* BSTArray::Construct_14062b820(unsigned int capacity /* src: GUESS (medium)
         reserveCount = capacity;
     char ok;  // src: GUESS (medium) allocation success flag
     {
-        AllocFn allocator(((char*)self));  // src: GUESS (medium) RAII wrapper, dtor resets vtable
+        AllocFn allocator(self);  // src: GUESS (medium) RAII wrapper, dtor resets vtable
         ok = BSTArrayBase_InitialReserve(&self->size, &allocator, reserveCount, 0x1A0);
     }
     if (ok && count) {
@@ -646,7 +644,7 @@ void BSTArray::Destruct_1409cac50() noexcept {
 // body: MUDCRAB (bscore/Paira74470.cpp)
 void BSTArray::Destruct_140a74470() noexcept {
     SKD_FN(140a74470);
-    Opaque_140a74470_self* self = (Opaque_140a74470_self*)this;
+    BSTArray* self = this;
     ((Array*)self)->Array::~Array();
 }
 

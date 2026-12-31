@@ -1,8 +1,8 @@
 // CombatPathDestinationRefs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathDestinationRefs.h
 #include "types/CombatPathDestinationRefs.h"
-#include "types/Struct_1411b6ab0.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include "types/CombatPathT.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -79,8 +79,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void* Pathing_MakePathingLocation(void* a, void* b, TESObjectREFR* c);  // 1404d7280
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
-extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
-extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
 namespace {
 struct RefGuard {
     char* p;
@@ -153,7 +153,7 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
                     void* fromRef = Pathing_MakePathingLocation(Pathing_pInstance, tmpRefA, refObj);  // src: GUESS (low)
                     float weight = self->destinationRefs[entryIdx].unk04;  // src: GUESS (medium)
                     char tmpRefB[48];  // src: GUESS (low)
-                    Struct_1411b6ab0* handleCopy = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmpRefB, fromRef);  // src: GUESS (low)
+                    BSPathingLocation* handleCopy = (BSPathingLocation*)BSPathingLocation_ctor_b6600(tmpRefB, fromRef);  // src: GUESS (low)
 
                     IAllocatorFunctor allocFn;  // src: GUESS (medium)
                     allocFn.vtbl = vtbl_1417e16e8;
@@ -163,7 +163,7 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
 
                     if (slot != 0xFFFFFFFF) {
                         char tmpRefC[48];  // src: GUESS (low)
-                        Struct_1411b6ab0* copyTmp = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmpRefC, handleCopy);  // src: GUESS (low)
+                        BSPathingLocation* copyTmp = (BSPathingLocation*)BSPathingLocation_ctor_b6600(tmpRefC, handleCopy);  // src: GUESS (low)
                         Struct_1408dc250_entry* entry = (Struct_1408dc250_entry*)((char*)entries->goals + ((uintptr_t)slot << 6));  // src: GUESS (medium)
                         BSPathingLocation_ctor_b6600(entry, copyTmp);
                         entry->weight = weight;
@@ -171,12 +171,12 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
                         BSPathingLocation_dtor_b6ab0(copyTmp);
                     }
                     BSPathingLocation_dtor_b6ab0(handleCopy);
-                    BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)tmpRefA);  // src: GUESS (low)
+                    BSPathingLocation_dtor_b6ab0((BSPathingLocation*)tmpRefA);  // src: GUESS (low)
                 } else {
                     char tmpNone[48];  // src: GUESS (low)
                     Opaque_1408dc250_nullRef* nullRef = (Opaque_1408dc250_nullRef*)BSPathingLocation_ctor_b65c0(tmpNone);  // src: GUESS (low)
                     char tmpNoneA[48];  // src: GUESS (low)
-                    Struct_1411b6ab0* nullHandle = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmpNoneA, nullRef);  // src: GUESS (low)
+                    BSPathingLocation* nullHandle = (BSPathingLocation*)BSPathingLocation_ctor_b6600(tmpNoneA, nullRef);  // src: GUESS (low)
 
                     IAllocatorFunctor allocFnNull;  // src: GUESS (medium)
                     allocFnNull.vtbl = vtbl_1417e16e8;
@@ -186,7 +186,7 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
 
                     if (slot != 0xFFFFFFFF) {
                         char tmpNoneB[48];  // src: GUESS (low)
-                        Struct_1411b6ab0* nullCopy = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(tmpNoneB, nullHandle);  // src: GUESS (low)
+                        BSPathingLocation* nullCopy = (BSPathingLocation*)BSPathingLocation_ctor_b6600(tmpNoneB, nullHandle);  // src: GUESS (low)
                         Struct_1408dc250_entry* entry = (Struct_1408dc250_entry*)((char*)entries->goals + ((uintptr_t)slot << 6));  // src: GUESS (medium)
                         BSPathingLocation_ctor_b6600(entry, nullCopy);
                         *(unsigned*)&entry->weight = 0xBF800000;  // -1.0f default weight
@@ -194,7 +194,7 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
                         BSPathingLocation_dtor_b6ab0(nullCopy);
                     }
                     BSPathingLocation_dtor_b6ab0(nullHandle);
-                    BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)tmpNone);  // src: GUESS (low)
+                    BSPathingLocation_dtor_b6ab0((BSPathingLocation*)tmpNone);  // src: GUESS (low)
                 }
                 ++entryIdx;
             } while (entryIdx < self->destinationCount);

@@ -1,5 +1,6 @@
 // BGSProcedureSay: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSay.h
+#include "types/ProcedureFactory.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/NiRefObject.h"
@@ -258,7 +259,7 @@ void BGSProcedureSay::InitSDM() {
         crt_Init_thread_header(&BGSProcedureSay_InitSDM_guard);
         if (BGSProcedureSay_InitSDM_guard == -1) {
             Opaque_140483380_creator* creator = (Opaque_140483380_creator*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_24;  // src: GUESS (medium) (creator object passed to the factory manager)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, &creator);
+            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, &creator);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_24 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_23;
             crt_atexit(dtor_14178b9a0);  // register atexit cleanup
             crt_Init_thread_footer(&BGSProcedureSay_InitSDM_guard);

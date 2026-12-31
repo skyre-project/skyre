@@ -1,11 +1,15 @@
-// ProcedureFactory -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// ProcedureFactory -- makes the procedures of the AI packages (eat, sleep, travel, ...) from the names of their types.
 // Declares the methods of src/shared/tesforms/ProcedureFactory.cpp;
 // keep it in step with the class file.
 #pragma once
-#include <stddef.h>
-#include <stdint.h>
+#include "create_factory_manager.h"
 #include "skd.h"
 
-struct ProcedureFactory {
+struct AnyProcedure {                   // IProcedure, as far as the factory needs it
+    virtual ~AnyProcedure();            // 00
+};
+
+struct ProcedureFactory : public BSTCreateFactoryManager<AnyProcedure, 256> {
     static SKD_METHOD void* GetSingleton();             // sub_14045d250
 };
+static_assert(sizeof(ProcedureFactory) == 0x1828 && offsetof(ProcedureFactory, creators.entries) == 0x1820, "ProcedureFactory layout");

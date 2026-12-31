@@ -1,5 +1,6 @@
 // BGSProcedureEscort: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureEscort.h
+#include "types/ProcedureFactory.h"
 #include "mem_context.h"
 #include "types/IAIWorldLocation.h"
 #include "types/ObjectListIterInterface.h"
@@ -15,7 +16,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/BGSPackageDataLocation.h"
-#include "types/Struct_14045c9f0.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/IProcedureTreeExecState.h"
 #include "polymorphic_object.h"
@@ -164,7 +164,7 @@ struct Opaque_140465730_factoryArg;
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -737,7 +737,7 @@ void BGSProcedureEscort::InitSDM() {
         crt_Init_thread_header(&BGSProcedureEscort_InitSDM_guard);
         if (BGSProcedureEscort_InitSDM_guard == -1) {
             Opaque_140465730_factoryArg* factoryArg = (Opaque_140465730_factoryArg*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_7;  // src: GUESS (low)
-            Struct_14045c9f0* factory = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (medium)
+            ProcedureFactory::CreatorMap* factory = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium)
             BSTScatterTable_InsertOrAssign_5c9f0((long long)factory, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName, (long long*)&factoryArg);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_7 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_7;
             crt_atexit(StaticObject_AtExitDtor_8b5b0);

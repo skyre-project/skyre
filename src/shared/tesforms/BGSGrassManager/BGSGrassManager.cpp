@@ -447,8 +447,6 @@ __forceinline void put(char* a1, unsigned& idx, float v) {
     ++idx;
 }
 }
-// Opaque_140209b90_manager: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140209b90_manager;
 extern "C" float DAT_142079390;
 // Opaque_140208f60_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140208f60_ctx;
@@ -1291,7 +1289,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
 // Bilinearly interpolates a 3x3 float grid and tests against a random threshold.
 bool BGSGrassManager::CheckCreateFromDensity(float scale /* src: GUESS (medium) */, float* grid /* src: GUESS (medium) */, float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, float weight /* src: GUESS (low) */) {
     SKD_FN(140209b90);
-    Opaque_140209b90_manager* manager /* src: GUESS (low) */ = (Opaque_140209b90_manager*)this;
+    BGSGrassManager* manager /* src: GUESS (low) */ = this;
     float scaledX = (x + x) * scale;  // src: GUESS (medium)
     float scaledY = (y + y) * scale;  // src: GUESS (medium)
     int cellX = scaledX;  // src: GUESS (medium)

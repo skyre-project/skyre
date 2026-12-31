@@ -31,8 +31,6 @@ struct Struct_1402374c0_isFlagged_obj {
 static_assert(sizeof(Struct_1402374c0_isFlagged_obj) == 0x20, "Struct_1402374c0_isFlagged_obj layout");
 }
 
-// Opaque_1402374c0_form: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402374c0_form;
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockForRead(void*);
@@ -68,7 +66,7 @@ struct Lock {
     }
 };
 __forceinline bool isFlagged(void* obj /* src: GUESS (medium) -- object being tested */, int f /* src: GUESS (low) -- flag id */) {
-    Lock g((char*)((Struct_1402374c0_isFlagged_obj*)obj)->unk18);  // src: GUESS (medium) -- scoped read lock
+    Lock g(((Struct_1402374c0_isFlagged_obj*)obj)->unk18);  // src: GUESS (medium) -- scoped read lock
     return BaseExtraList_HasExtra(obj, f);
 }
 __forceinline void pushFrontRaw(Node* list /* src: GUESS (medium) -- list being extended */, void* obj /* src: GUESS (medium) -- item to push */) {
@@ -193,7 +191,7 @@ void InventoryChanges::SetFavorite(InventoryEntryData* src__p, void* obj /* src:
     InventoryEntryData* src /* src: GUESS (medium) -- request describing the form */ = src__p;
     AutoMemContext tag(MC_GAME_INVENTORY);  // src: GUESS (low) -- scope tag for this operation
     if (obj && isFlagged(obj, 0x49)) return;
-    Opaque_1402374c0_form* form = (Opaque_1402374c0_form*)src->object;
+    TESBoundObject* form = src->object;
     Node* node = (Node*)self->entryList;  // src: GUESS (medium) -- walker over the records list
     bool searching = true;  // src: GUESS (high) -- loop stop flag
     while (node) {

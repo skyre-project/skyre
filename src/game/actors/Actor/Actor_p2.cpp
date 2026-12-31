@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+#include "types/Calendar.h"
 #include "types/MemoryManager.h"
 #include "types/InventoryChanges.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -1025,7 +1026,6 @@ static_assert(sizeof(Struct_1406b1ab0_node) == 0xB8, "Struct_1406b1ab0_node layo
 }
 struct BSStringPool__Entry;
 struct InventoryChanges;
-struct Struct_140645ef0;
 struct Struct_1406e8240;
 extern "C" char ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned idx);  // 1401573e0
@@ -1162,7 +1162,7 @@ extern "C" float GetRandomFloat01();  // 1406c1190
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" char* BSTempEffectParticle_Spawn_aeaf0(TESObjectCELL* cell, float life, void* model, float* rot, float* pos, float scale, unsigned flags, char* parent);  // 1404aeaf0
 extern "C" void BGSWaterCollisionManager_PlaySplashEffects_249c0(float size, float* pos);  // 1405249c0
-extern "C" float Calendar_GetHour(const Struct_140645ef0* self);  // 140645fe0
+extern "C" float Calendar_GetHour(const Calendar* self);  // 140645fe0
 extern "C" float Calendar_GetTimeScale(char* a);  // 140646160
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" int* AIProcess_GetSoundHandle(AIProcess* self, int idx);  // 1406f6ba0
@@ -2727,7 +2727,7 @@ L10da:
     if ((this->actorState1.lifeState & 0x1e00000) != 0x200000) goto L11c0;
     {
         float volumeScale = this->currentProcess->hourLastProcessed;
-        float cur = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+        float cur = Calendar_GetHour((const Calendar*)Calendar_pInstance);
         if (cur >= volumeScale) {
             cur = cur - volumeScale;
             volumeScale = cur;
@@ -4505,7 +4505,7 @@ __forceinline bool CatchesUp(Actor* actor) {
 // The next step moves them as far as they would have come in an hour.
 __forceinline void LetAnHourPass(Actor* actor) {
     const float kHour = kFloat_1_copy10;
-    const float now = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
+    const float now = Calendar_GetHour((const Calendar*)Calendar_pInstance);
     actor->currentProcess->hourLastProcessed = now - kHour;
     char* const lists = (char*)ProcessLists_pInstance;
     unsigned int handle;
@@ -4795,7 +4795,7 @@ unsigned int Actor::MoveToMiddleHigh() {
         if (!this->IsInCombat() &&
             (PlayerCharacter_IsActorFollowingEscortingPlayer(g_pPlayer, this) ||
              (((bool (*)(char* a))TESObjectREFR_GetQuestObject)((char*)this) && ((this->boolBits >> 13) & 1) != 0))) {
-            this->currentProcess->hourLastProcessed = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance)) - kFloat_1_copy10;
+            this->currentProcess->hourLastProcessed = Calendar_GetHour((const Calendar*)(*(void**)&Calendar_pInstance)) - kFloat_1_copy10;
             ProcessLists* mgr = ProcessLists_pInstance;
             unsigned int tmpKey;
             unsigned int* keyPtr = this->GetActorHandle(&tmpKey);
@@ -4883,7 +4883,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                             } else {
                                 ((Actor*)actorRef)->MovetoLow();
                             }
-                            float t = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance) - kFloat_0p5_copy3;
+                            float t = Calendar_GetHour((const Calendar*)Calendar_pInstance) - kFloat_0p5_copy3;
                             self_->currentProcess->hourLastProcessed = t;
                             ProcessLists_pInstance->RemoveActorFromTempChangeList(self_);
                         } else {

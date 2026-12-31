@@ -310,8 +310,6 @@ struct RefGuard {
 }
 // Opaque_141492a40_bucket: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141492a40_bucket;
-// Opaque_141492a40_hostRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141492a40_hostRef;
 namespace {
 struct RefHold {
     char* obj;
@@ -1109,13 +1107,13 @@ done:
 // sub_141492a40: resolve a refcounted object via lookup, test a bit mask, release the ref on exit.
 bool BSScript__ObjectTypeInfo::CheckPropertyAccess(s64* namePtr /* src: GUESS (medium) */, s64* idPtr /* src: GUESS (medium) */, s64* maskKey /* src: GUESS (medium) */, bool allowSecondary /* src: GUESS (medium) */) {
     SKD_FN(141492a40);
-    Opaque_141492a40_hostRef* hostRef /* src: GUESS (medium) */ = (Opaque_141492a40_hostRef*)this;
+    BSScript__ObjectTypeInfo* hostRef /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     Struct_141492010* const self_ = (Struct_141492010*)hostRef;
     RefHold g;  // src: GUESS (low)
     bool result = false;  // src: GUESS (medium)
     int bitMask = 0;  // src: GUESS (medium)
     g.obj = nullptr;
-    Opaque_141492a40_hostRef* self = hostRef;  // src: GUESS (medium)
+    BSScript__ObjectTypeInfo* self = hostRef;  // src: GUESS (medium)
     if ((self_->packedLinkState & 3) == 3) {
         void** slot;  // src: GUESS (low)
         if (sEmptyStateNameC == *namePtr) {

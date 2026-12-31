@@ -5,7 +5,7 @@
 #include <setjmp.h>
 #include <stdlib.h>
 #include "global_names.h"  // global names
-struct PngReadContext;
+#include "types/png_struct.h"
 
 namespace {
 // Struct_141198fc0_png_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -51,14 +51,14 @@ struct PngFilterCtx;
 
 extern "C" int crt_sprintf(char* dst, const char* fmt, ...);  // 140226ba0
 extern "C" void png_set_filter_heuristics(void* png_ptr, int heuristic_method, int num_weights, const void* filter_weights, const void* filter_costs);  // 1411995c0
-extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
+extern "C" void png_error(png_struct* obj, const char* s);  // 1411a14b0
 extern "C" void sub_1411a16b0(void* a, void* b, void* c, void* d);
-extern "C" int png_warning_a16f0(PngReadContext* obj, const char* s);  // 1411a16f0
+extern "C" int png_warning_a16f0(png_struct* obj, const char* s);  // 1411a16f0
 extern "C" void png_set_write_fn(void* readContext, void* ioState, void* writeDataFn, void* outputFlushFn);  // 1411a17d0
 extern "C" void* png_create_struct_2(int type, void* (*malloc_fn)(void*, size_t), void* mem_ptr);  // 1411a6dc0
 extern "C" void sub_1411a6e60(void* a);
 extern "C" void png_free(void* ctx, void* ptr);  // 1411a6ee0
-extern "C" void* png_malloc(PngReadContext* ctx, unsigned int size);  // 1411a6f40
+extern "C" void* png_malloc(png_struct* ctx, unsigned int size);  // 1411a6f40
 extern "C" void sub_1411a70c0(void* a, void* b, void* c, void* d);
 
 extern "C" const char str_141ab8100[];
@@ -107,17 +107,17 @@ extern "C" void* sub_141198fc0(
             char msg[80];
             if (user_png_ver) {
                 crt_sprintf(msg, "Application was compiled with png.h from libpng-%.20s", user_png_ver);
-                png_warning_a16f0((PngReadContext*)p, msg);
+                png_warning_a16f0((png_struct*)p, msg);
             }
             crt_sprintf(msg, "Application  is  running with png.c from libpng-%.20s", str_1_2_18_copy2);
-            png_warning_a16f0((PngReadContext*)p, msg);
+            png_warning_a16f0((png_struct*)p, msg);
             p->flags = 0;
-            png_error((PngReadContext*)p, "Incompatible libpng version in application and library");
+            png_error((png_struct*)p, "Incompatible libpng version in application and library");
         }
     }
 
     *(size_t*)p->bufferSize = 0x2000;
-    p->buffer = png_malloc((PngReadContext*)p, *(size_t*)p->bufferSize);
+    p->buffer = png_malloc((png_struct*)p, *(size_t*)p->bufferSize);
     png_set_write_fn(p, nullptr, nullptr, nullptr);
     png_set_filter_heuristics(p, 0, 1, nullptr, nullptr);
 

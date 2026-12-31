@@ -1,7 +1,7 @@
 // name: png_handle_sPLT  // src: LIBPNG (the callees / constants / strings it shares with a function of a neighbour's object 0.737, 2 matched callees agree; declared png_handle_sPLT)
 // sub_1411aa240 -- libpng png_handle_sPLT(png_ptr, info_ptr, length)
-#include "types/PngInfoStruct.h"
-#include "types/Struct_141196a30.h"
+#include "types/png_info.h"
+#include "types/png_struct.h"
 
 namespace {
 // Struct_1411aa240_entries: the fields this code uses; src: SHAPE (7 accesses, class not known)
@@ -29,14 +29,14 @@ extern "C" int png_crc_finish(void*, unsigned long long);  // 1411a7c10
 extern "C" char* png_malloc(void*, unsigned);  // 1411a6f40
 extern "C" char* png_malloc_warn(void*, unsigned);  // 1411a6fd0
 extern "C" void png_read_data_a18c0(void*, char*, unsigned long long);  // 1411a18c0
-extern "C" void png_calculate_crc(Struct_141196a30*, char*, unsigned long long);
+extern "C" void png_calculate_crc(png_struct*, char*, unsigned long long);
 extern "C" void png_free(void*, void*);  // 1411a6ee0
 extern "C" void png_set_sPLT(void*, void*, void*, int);  // 1411a3590
-extern "C" void sub_1411aa240(Struct_141196a30* png, PngInfoStruct* info, unsigned len) {
+extern "C" void sub_1411aa240(png_struct* png, png_info* info, unsigned len) {
     unsigned long long ulen = len;
-    if ((png->flags & 1) == 0) {
+    if ((png->mode & 1) == 0) {
         png_error(png, "Missing IHDR before sPLT");
-    } else if ((png->flags & 4) != 0) {
+    } else if ((png->mode & 4) != 0) {
         png_warning_a16f0(png, "Invalid sPLT after IDAT");
         png_crc_finish(png, ulen);
         return;

@@ -428,8 +428,6 @@ struct Struct_1402d93a0_self {
 };
 static_assert(sizeof(Struct_1402d93a0_self) == 0x138, "Struct_1402d93a0_self layout");
 }
-// Opaque_1402d93a0_firstResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402d93a0_firstResult;
 extern "C" unsigned DAT_14369a278;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
@@ -1218,13 +1216,13 @@ float TESObjectREFR::FindDestructionStage(unsigned char lvl /* src: GUESS (mediu
 // sub_1402d93a0  name: TESObjectREFR::RemoveHandleReference  // src: GUESS (confidence: low) (resolves handle via GetAndInvalidate, conditionally removes key from self+0x130 list, releases refco)
 unsigned TESObjectREFR::RemoveHandleReference(int* key /* src: GUESS (low) */) {
     SKD_FN(1402d93a0);
-    TagScope_1402d93a0 tag((unsigned*)&tls_memContext);
+    TagScope_1402d93a0 tag(&tls_memContext);
     TESObjectREFR* resolved = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)key, (char**)&resolved);
     TESObjectREFR* target = resolved;  // src: GUESS (low)
     if (((Struct_1402d93a0_self*)this)->loadedData) {
         if (target) {
-            Opaque_1402d93a0_firstResult* firstResult = (Opaque_1402d93a0_firstResult*)target->Get3D2();  // src: GUESS (low)
+            NiAVObject* firstResult = target->Get3D2();  // src: GUESS (low)
             if (firstResult) {
                 NiAVObject* secondResult = target->Get3D2();  // src: GUESS (low)
                 if ((long long)secondResult->AsNode())  // class: GUESS (confidence: medium) (read, not recorded)

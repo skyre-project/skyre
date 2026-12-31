@@ -12,8 +12,6 @@ extern "C" float cosf(float x);
 struct Opaque_140256160_grid;
 extern "C" float TESRegionNoiseFunction_CosineInterpolate(float a, float b, float t);  // 140255f80
 extern "C" float TESRegionNoiseFunction_SmoothedNoise(int x, int y, void* f);  // 140256010
-// Opaque_140256450_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140256450_target;
 extern "C" __int64 TESRegionNoiseFunction_GetValue(void* params, float x, float y, unsigned char b, char c);  // 140256520
 extern "C" float DAT_141b5be28;
 
@@ -125,7 +123,7 @@ float TESRegionNoiseFunction::GetBasicNoise4(int x, int y) {
 // Perspective-normalise a float3 (x*C/z, y*C/z when z!=0) and forward to sub_140256520.
 __int64 TESRegionNoiseFunction::GetValue(const float* pos /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */, char mode /* src: GUESS (low) */) {
     SKD_FN(140256450);
-    Opaque_140256450_target* target /* src: GUESS (low) */ = (Opaque_140256450_target*)this;
+    TESRegionNoiseFunction* target /* src: GUESS (low) */ = this;
     float x = pos[0];  // src: GUESS (medium)
     float y = pos[1];  // src: GUESS (medium)
     float z = pos[2];  // src: GUESS (medium)

@@ -286,8 +286,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431e0b40;
 extern "C" void* DAT_1431e0b38;
 extern "C" void* bhkCharacterPointCollector_Derived_delete(void*, int);
-// Opaque_140401b10_worldLock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140401b10_worldLock;
 namespace {
 // Struct_140401b10_lockedWorld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140401b10_lockedWorld {
@@ -344,7 +342,7 @@ LoadedAreaBound* LoadedAreaBound::Construct(float extra0 /* src: GUESS (low) */,
         if (*refPtrs) {
             *refPtrs = 0;
             // release the ref; destroy the object when the count hits zero
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
                 refObj->DeleteThis();
         }
         ++refPtrs;
@@ -468,7 +466,7 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
                 if (nb)
                     _InterlockedIncrement((volatile long*)&nb->_refCount);
                 *faceSlot = (volatile long*)nb;
-                if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+                if (old && _InterlockedExchangeAdd(&old->_refCount, -1) == 1)
                     old->DeleteThis();
             }
             if (*faceSlot)
@@ -513,7 +511,7 @@ long long LoadedAreaBound::Clear() {
         bhkAabbPhantom* slotObj = (bhkAabbPhantom*)*slot;  // src: GUESS (low) refcounted object in slot [retyped slotObj -> bhkAabbPhantom: GUESS (confidence: medium), read off the code]
         if (slotObj) {
             *slot = 0;
-            lastResult = (unsigned)_InterlockedExchangeAdd((volatile long*)&slotObj->_refCount, -1);
+            lastResult = (unsigned)_InterlockedExchangeAdd(&slotObj->_refCount, -1);
             if ((int)lastResult == 1)
                 lastResult = ((long long (*)(void*))(*(bhkAabbPhantom_vtbl**)slotObj)->DeleteThis)(slotObj);
         }
@@ -602,7 +600,7 @@ void LoadedAreaBound::FindWarpLocation(TESForm* ref, const float* in, float* out
 
     float x, y, z;  // src: GUESS (medium)
     if (ref) {
-        TESWorldSpace* ws = (TESWorldSpace*)((*(unsigned char*)&cell->cellFlags & 1) ? 0 : (void*)cell->worldSpace);  // src: GUESS (medium)
+        TESWorldSpace* ws = ((*(unsigned char*)&cell->cellFlags & 1) ? 0 : cell->worldSpace);  // src: GUESS (medium)
         if (Pathing_GetNavMeshZForLocation(Pathing_pInstance, &pos.x, cell, ws, &groundZ)) {
             pos.z = groundZ;
             z = groundZ;
@@ -699,7 +697,7 @@ long long LoadedAreaBound::ResetCharControllersInBounds(void* box__p, void* refL
                     lockedWorld = serializable->GetWorld2();
                     lockedWorldVal = (Struct_140401b10_lockedWorld*)lockedWorld;
                     if (lockedWorld) {
-                        Opaque_140401b10_worldLock* worldLock = (Opaque_140401b10_worldLock*)lockedWorld->userData;  // src: GUESS (low)
+                        bhkWorld* worldLock = lockedWorld->userData;  // src: GUESS (low)
                         if (worldLock)
                             bhkWorld_LockForRead((char*)worldLock);
                     }
@@ -710,7 +708,7 @@ long long LoadedAreaBound::ResetCharControllersInBounds(void* box__p, void* refL
                 __m128 objBounds[2];  // src: GUESS (medium)
                 ((hkpBroadPhase*)(*(char**)&world->broadPhase))->getAabb(&obj->collidable.broadPhaseHandle.id, objBounds);
                 if (lockedWorld) {
-                    Opaque_140401b10_worldLock* worldUnlock = (Opaque_140401b10_worldLock*)lockedWorld->userData;  // src: GUESS (low)
+                    bhkWorld* worldUnlock = lockedWorld->userData;  // src: GUESS (low)
                     if (worldUnlock)
                         bhkWorld_UnlockForRead((char*)worldUnlock);
                     lockedWorldVal = 0;

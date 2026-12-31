@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "types/TESObjectWEAP.h"
 #include "types/ProcessLists.h"
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "types/AIProcess.h"
@@ -46,9 +46,9 @@ extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" char* DAT_1421a05d0;
 extern "C" unsigned DAT_14324430c;
-extern "C" int Calendar_GetYear(Struct_140645ef0*);
-extern "C" unsigned Calendar_GetMonth(Struct_140645ef0*);  // 140645fa0
-extern "C" char Calendar_GetDay(Struct_140645ef0*);  // 140645fc0
+extern "C" int Calendar_GetYear(Calendar*);
+extern "C" unsigned Calendar_GetMonth(Calendar*);  // 140645fa0
+extern "C" char Calendar_GetDay(Calendar*);  // 140645fc0
 BSA33_DEFINE_LOCKG(LockG, BSReadWriteLock_LockForRead, BSReadWriteLock_UnlockForRead)
 namespace {
 // Struct_1407b7210_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -333,7 +333,7 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
     self->unk4C = 0;
     ((unsigned*)self)[0x16] = 0;
     self->crimeFaction = 0;
-    Struct_140645ef0* queryObj = (Struct_140645ef0*)Calendar_pInstance;  // src: GUESS (medium) query target for the flag packing below
+    Calendar* queryObj = (Calendar*)Calendar_pInstance;  // src: GUESS (medium) query target for the flag packing below
     int stateA = Calendar_GetYear(queryObj);  // src: GUESS (low) first query result
     unsigned stateB = Calendar_GetMonth(queryObj);  // src: GUESS (low) second query result
     char stateC = Calendar_GetDay(queryObj);  // src: GUESS (low) third query result

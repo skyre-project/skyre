@@ -24,7 +24,7 @@
 #include "types/MemoryManager.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
-#include "types/Struct_1404a5b20.h"
+#include "types/PackageTarget.h"
 #include <math.h>
 #include "types/InventoryEntryData.h"
 #include "types/MiddleHighProcessData.h"
@@ -439,7 +439,7 @@ struct Ref28 {
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int PackageTarget_GetTargType(void* a);  // 1404a5b10
-extern "C" long long PackageTarget_GetTargObject(Struct_1404a5b20* a);
+extern "C" long long PackageTarget_GetTargObject(PackageTarget* a);
 extern "C" unsigned int PackageTarget_GetTargValue(void* a);  // 1404a5ba0
 extern "C" float Calendar_GetHour(void* a);  // 140645fe0
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
@@ -1330,7 +1330,7 @@ void AIProcess::ProcessCreateFollow_High(Actor* actor) {
     TESPackage* package = this->GetPackageThatIsRunning();
     if (!package)
         return;
-    auto* packageTarget = (Struct_1404a5b20*)package->packTarg;
+    auto* packageTarget = (PackageTarget*)package->packTarg;
     if (!packageTarget)
         return;
     const unsigned kind = PackageTarget_GetTargType(packageTarget);

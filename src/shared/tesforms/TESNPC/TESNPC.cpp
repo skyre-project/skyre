@@ -339,9 +339,6 @@ namespace {
 struct Struct_1403c4dc0_e;
 }
 
-// Opaque_1403bdd00_combatStyle: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403bdd00_combatStyle;
-
 // Opaque_1403be3c0_v16: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403be3c0_v16;
 
@@ -1200,7 +1197,7 @@ void TESNPC::ClearData() {
     }
     this->tintLayers = 0;
     void* faceDataPtr = this->faceData;  // src: GUESS (medium) FaceData block, sentinel-compared to DAT_14209c9d0
-    if (faceDataPtr != (void*)g_TESNPC_data_2) {
+    if (faceDataPtr != g_TESNPC_data_2) {
         operator_delete_sized(faceDataPtr, 0x5c);
         this->faceData = g_TESNPC_data_2;
     }
@@ -1247,7 +1244,7 @@ void TESNPC::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
     this->sleepOutfit = ((TESNPC*)apCopy)->sleepOutfit;
     this->defaultPackList = ((TESNPC*)apCopy)->defaultPackList;
 
-    Opaque_1403bdd00_combatStyle* combatStyle = (Opaque_1403bdd00_combatStyle*)((TESActorBase*)apCopy)->GetCombatStyle();  // src: GUESS (medium)
+    TESCombatStyle* combatStyle = ((TESActorBase*)apCopy)->GetCombatStyle();  // src: GUESS (medium)
     ((void (*)(char*, void*))((const TESNPC_vtbl*)vtbl)->SetCombatStyle)((char*)this, combatStyle);
 
     this->crimeFaction = ((TESNPC*)apCopy)->crimeFaction;
@@ -1544,7 +1541,7 @@ void TESNPC::UpdateNeck(void* p__p) {
         if (e->next == 0) return;
         Ent* sent = g_TESNPC_UpdateNeck_pEntry;
         for (;;) {
-            if (e->key == (char*)this) {
+            if (e->key == this) {
                 RC* v = e->val;
                 if (v != 0) {
                     _InterlockedIncrement(&v->rc);
@@ -1612,7 +1609,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
     TESPackage* targetPkg = aiProc->GetPackageThatIsRunning();  // src: GUESS (medium)
 
     PlayerCharacter* player = g_pPlayer;
-    if ((char*)target == ((char*)player) && (*(unsigned char*)&player->playerFlags.escaping & 2) != 0) {
+    if (target == player && (*(unsigned char*)&player->playerFlags.escaping & 2) != 0) {
         if (((target->boolBits >> 30) & 1) != 0) {
             if (Actor_IsAlarmed((char*)target)) {
                 aiProc->hourLastProcessed = Calendar_GetHour(Calendar_pInstance) - (*(float*)&kFloat_1_copy10);
@@ -1636,7 +1633,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
     }
 
     TESPackage* activatorItem = (TESPackage*)ExtraDataList_GetPackageExtra(&activator->extraList);  // src: GUESS (medium)
-    if ((char*)activator != (char*)g_pPlayer) {
+    if (activator != g_pPlayer) {
         if (activatorItem && activatorItem->packData.packType == 0xF) {
             const RefHandle* itemHandle = (const RefHandle*)ExtraDataList_GetPackageExtraTarget(&target->extraList, &handleIdx);  // src: GUESS (low)
             ExtraDataList_SetPackageExtra((char*)&activator->extraList, activatorItem, 4, itemHandle, true, true, false);
@@ -1647,7 +1644,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
             target->currentProcess->PackageDone((Actor*)activator, activatorItem);
             target->AddChange(0x80000000u);
         }
-        if ((char*)activator != (char*)g_pPlayer) {
+        if (activator != g_pPlayer) {
             Actor* activatorAIProc = (Actor*)(((Struct_1403c05c0_activator_2*)activator)->currentProcess);  // src: GUESS (medium)
             if (activatorAIProc)
                 AIProcess_SetTargetActivated(activatorAIProc, true);
@@ -1655,7 +1652,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
     }
 
     if (target->IsInCombat() &&
-        (char*)activator == (char*)g_pPlayer &&
+        activator == g_pPlayer &&
         ((target->boolBits >> 26) & 1) != 0) {
         VATS_QuitVATSPlayback(VATS_pInstance, false, false, false);
         return true;
@@ -1672,7 +1669,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
     if (actorFlagsType == 0xE00000 && ((target->boolFlags >> 9) & 1) == 0)
         return true;
 
-    if ((char*)activator == (char*)g_pPlayer &&
+    if (activator == g_pPlayer &&
         (actorFlags & 0x3C000) != 0 &&
         (actorFlags & 0x3C000) != 0x1C000 &&
         (actorFlags & 0x3C000) != 0xC000) {
@@ -1684,7 +1681,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
 
     if (target->IsDead(false) &&
         ((target->actorState1.lifeState & 0x1E00000) != 0xE00000 || ((target->boolFlags >> 9) & 1) == 0)) {
-        if ((char*)activator == (char*)g_pPlayer) {
+        if (activator == g_pPlayer) {
             TESRace* npcRace = this->race;  // src: GUESS (medium)
             if (npcRace) {
                 BGSSoundDescriptorForm* raceTemplate = (BGSSoundDescriptorForm*)(*(char**)&npcRace->corpseOpenSound);  // src: GUESS (low)
@@ -1692,7 +1689,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
                     BGSAudio_PlayOneShot_598c0(raceTemplate, 0, (float*)&targetRef->data.location, nullptr);
             }
             ContainerMenu_OpenContainerMenu((char*)target, 0);
-            ::BSTEventSource_MenuOpenCloseEvent_RegisterSink((char*)&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSink&>(*this)));
+            ::BSTEventSource_MenuOpenCloseEvent_RegisterSink(&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSink&>(*this)));
             return true;
         }
         if (object && !RTDynamicCast_a97da(object, 0, desc_1420dba80, desc_1420df758, 0)) {
@@ -1721,8 +1718,8 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
     }
 
     PlayerCharacter* horse_type = (PlayerCharacter*)TESObjectREFR_pPlayerRefr;
-    if ((char*)activator != ((char*)horse_type) &&
-        ((char*)target != ((char*)horse_type) || !activatorPkgCur ||
+    if (activator != (horse_type) &&
+        (target != horse_type || !activatorPkgCur ||
          (!activatorPkgCur->IsInterruptPackage() && activatorPkgCur->packData.packType != 0 && activatorPkgCur->packData.packType != 9))) {
         if (object && !RTDynamicCast_a97da(object, 0, desc_1420dba80, desc_1420df758, 0)) {
             ((void (*)(char*, char*, void*, unsigned int, int, void*, char*, void*, void*))(*(const Actor_vtbl**)target)->RemoveItem)((char*)target, dispatchOut, object, itemCount, 1, nullptr, (char*)activator, nullptr, nullptr);
@@ -1736,7 +1733,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         return true;
     }
 
-    if ((char*)activator == (char*)g_pPlayer &&
+    if (activator == g_pPlayer &&
         g_pPlayer->IsTargetable() &&
         ((target->boolBits >> 26) & 1) == 0 &&
         !target->IsGhost() &&
@@ -1762,7 +1759,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         return true;
 
     TESTopicInfo* sceneObj = nullptr;  // src: GUESS (low)
-    if ((char*)activator != (char*)g_pPlayer || !target->CanTalk())
+    if (activator != g_pPlayer || !target->CanTalk())
         return true;
 
     AIProcess_SetHigh_TalkingToPC((char*)target->currentProcess, true);
@@ -1770,7 +1767,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         sceneObj = target->GetTopicInfoForPlayerGreeting();
 
     DialogueItem* packageRef = nullptr;  // src: GUESS (low)
-    if (sceneObj && (char*)activator == (char*)g_pPlayer)
+    if (sceneObj && activator == g_pPlayer)
         packageRef = sceneObj->parentTopic->CreateDialogueItem(target, g_pPlayer, sceneObj, nullptr, nullptr);
 
     AIProcess_SetHigh_TalkingToPC((char*)target->currentProcess, false);
@@ -1779,7 +1776,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         (*(unsigned char*)&packageRef->info->data.flags & 1) != 0 &&
         DialogueItem_FirstResponse(packageRef) &&
         !DialogueItem_NextResponse(packageRef)) {
-        if ((char*)target == (char*)g_pPlayer) {
+        if (target == g_pPlayer) {
             Actor_StartGreetingPlayer((char*)activator, (char*)packageRef->info);
         } else {
             target->ForceDetectEvent(g_pPlayer);  // retail rdx = the player (still loaded from the compare)
@@ -1788,7 +1785,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         return true;
     }
 
-    if ((char*)activator == (char*)g_pPlayer) {
+    if (activator == g_pPlayer) {
         if (Actor_IsPointSubmergedMoreThan(target, (char*)&target->data.location, (unsigned long long)target->parentCell, kFloat_0p875))
             return true;
 
@@ -1805,7 +1802,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         if (resolvedRef == (char*)g_pPlayer && targetPkg && targetPkg->packData.packType == 0) {
             int pkgProcType;  // src: GUESS (low)
             Actor* pkgProcTarget;  // src: GUESS (low)
-            if ((char*)&targetPkg->packSched == nullptr || targetPkg->packSched.psData.duration != 0) {
+            if (&targetPkg->packSched == nullptr || targetPkg->packSched.psData.duration != 0) {
                 pkgProcType = 1;
                 pkgProcTarget = target;
             } else {
@@ -1822,14 +1819,14 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         if (lastSpeakerHandle == *target->GetHandle(&ownerHandle)) {
             if (*AIProcess_GetLastExtDoorActivated(*(void**)&target->currentProcess, &((long long)targetPkg)) == BSUntypedPointerHandle_16_10_hNull) {
                 sub_140702600((char*)target->currentProcess, nullptr, nullptr);
-                Actor_ClearPath((char*)target);
+                Actor_ClearPath(target);
                 *(unsigned char*)&MenuTopicManager_pInstance->menuOpen = 1;
                 long long hudMsgCtx = target->GetDisplayFullName();  // src: GUESS (low)
                 QueueUIStringMessage(hudMsgCtx);
                 DialogueSoundQueueNode* hudText = (DialogueSoundQueueNode*)AIProcess_GetSubtitleItem(target->currentProcess);  // src: GUESS (low)
                 DialogueMenuUtils_ShowDialogueText(hudText);
             }
-        } else if ((char*)MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance) != (char*)target) {
+        } else if (MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance) != target) {
             target->SetDialogueWithPlayer(true, nullptr, nullptr);
         }
         return true;
@@ -1837,7 +1834,7 @@ bool TESNPC::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, Opa
         Actor_StopAttack((void**)activator);
         target->StopAttack();
         int procType = 2;  // src: GUESS (low)
-        if ((char*)&activatorPkg->packSched == nullptr || activatorPkg->packSched.psData.duration != 0)
+        if (&activatorPkg->packSched == nullptr || activatorPkg->packSched.psData.duration != 0)
             procType = 1;
         ((AIProcess*)*(char**)&(((Struct_1403c05c0_activator_2*)activator)->currentProcess))->AddToProcedureIndexRunning((Actor*)activator, procType);
         ((void (*)(char*, int, bool, void*))(*(const TESObjectREFR_vtbl**)activator)->SetDialogueWithPlayer)((char*)activator, 1, true, nullptr);
@@ -2399,20 +2396,20 @@ namespace {
 __forceinline PlayerCharacter* Player() { return g_pPlayer; }
 
 __forceinline void ReleaseBiped(BipedAnim* biped) {
-    if (!biped || _InterlockedDecrement((volatile long*)&biped->_refCount) != 0) return;
+    if (!biped || _InterlockedDecrement(&biped->_refCount) != 0) return;
     biped->Destruct();
     operator_delete_sized(biped, sizeof(BipedAnim));
 }
 struct BipedPointer {  // BSTSmartPointer<BipedAnim>
     BipedAnim* biped;
     __forceinline explicit BipedPointer(BipedAnim* other) : biped(other) {
-        if (biped) _InterlockedIncrement((volatile long*)&biped->_refCount);
+        if (biped) _InterlockedIncrement(&biped->_refCount);
     }
     __forceinline ~BipedPointer() { ReleaseBiped(biped); }
     __forceinline void Set(BipedAnim* other) {
         if (biped == other) return;
         BipedAnim* const old = biped;
-        if (other) _InterlockedIncrement((volatile long*)&other->_refCount);
+        if (other) _InterlockedIncrement(&other->_refCount);
         biped = other;
         ReleaseBiped(old);
     }
@@ -2465,9 +2462,9 @@ __forceinline void GetHead(TESNPC* self, BSFaceGenNiNode** head, char** model) {
     TESNPC* const source = self->faceNPC ? self->faceNPC : self;
     if (bUseFaceGenPreprocessedHeads_General && !hasOverlays) {
         if (TESNPC_QueueHead((char*)source, (char**)head, model)) return;
-        if (bUseFaceGenPreprocessedHeads_General && self != (TESNPC*)Player()->data.objectReference) {
+        if (bUseFaceGenPreprocessedHeads_General && self != Player()->data.objectReference) {
             BSFaceGenNiNode* old = *head;
-            if (old) _InterlockedIncrement((volatile long*)&old->_refCount);
+            if (old) _InterlockedIncrement(&old->_refCount);
             QueueNiRefObjectForDeferredRelease((char**)&old);
             if (old) refs::Release(old);
             refs::Assign<NiRefObject>(*(NiRefObject**)head, nullptr);
@@ -2709,7 +2706,7 @@ void TESNPC::PruneUnmatchedFlaggedNodes(void* target__p) {
             Struct_1403c6330_entry* entry = (Struct_1403c6330_entry*)((char**)this->containerObjects)[(unsigned long long)i];  // src: GUESS (medium)
             if (entry) {
                 Struct_1403c6330_node* node = entry->boundObject;  // src: GUESS (medium)
-                if (*((char*)((Struct_1403c6330_node_2*)node)->formType) == 0x29 && (node->flags & 0x20) != 0) {
+                if (*(((Struct_1403c6330_node_2*)node)->formType) == 0x29 && (node->flags & 0x20) != 0) {
                     if (!BSUtilities_GetObjectByName((NiAVObject*)target, ((Struct_1403c6330_node_2*)node)->nodeName, true)) {
                         unsigned count = this->numContainerObjects;  // src: GUESS (medium)
                         unsigned j = i;  // src: GUESS (medium)
@@ -2925,7 +2922,7 @@ long long TESNPC::Revert(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) */) {
             }
             void* oldFaceData = this->faceData;  // src: GUESS (medium) (face data block to release)
             resetMask |= 8u;
-            if (oldFaceData != (void*)g_TESNPC_data_2) {
+            if (oldFaceData != g_TESNPC_data_2) {
                 operator_delete_sized(oldFaceData, 0x5c);
                 this->faceData = g_TESNPC_data_2;
             }
@@ -2970,7 +2967,7 @@ bool TESNPC::HasOverlays() {
             if (entry->next != 0) {
                 while (entry->actorBase != key) {
                     entry = entry->next;
-                    if ((void*)entry == g_TESNPC_ptr)
+                    if (entry == g_TESNPC_ptr)
                         goto done;
                 }
                 val = entry->unk08;
@@ -2978,7 +2975,7 @@ bool TESNPC::HasOverlays() {
         }
     done:
         TESRace* candRace = g_pPlayer->charGenRace;  // src: GUESS (low) (owner field, compared against race)
-        return candRace != 0 && candRace != (void*)this->race && val != 0;
+        return candRace != 0 && candRace != this->race && val != 0;
     } else {
         TESRace* originalRace = this->originalRace;
         return originalRace != 0 && originalRace != this->race;

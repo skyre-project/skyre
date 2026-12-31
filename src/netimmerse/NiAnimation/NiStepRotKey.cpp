@@ -6,7 +6,7 @@
 #include "types/BSStream.h"
 #include "skd_ints.h"
 #include <stdint.h>
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <stddef.h>
 #include <windows.h>
 #include <string.h>
@@ -90,7 +90,7 @@ unsigned long long* NiStepRotKey::CreateFromStream(BSStream* initCtx /* src: GUE
 
 // sub_140f93870  name: NiStepRotKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepRotKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 10.1)
 // static
-long long NiStepRotKey::SaveToStream(Struct_140f60230* ctx /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
+long long NiStepRotKey::SaveToStream(NiStream* ctx /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f93870);
     long long lastResult;  // src: GUESS (medium)
     if (count) {

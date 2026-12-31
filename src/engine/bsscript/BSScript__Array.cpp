@@ -2,7 +2,7 @@
 // Layout: types/BSScript__Array.h
 #include "mem_context.h"
 #include "types/BSScript__Array.h"
-#include "types/Struct_14149bce0.h"
+#include "types/BSScript__Array.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -153,11 +153,11 @@ static_assert(sizeof(Struct_14149bce0_self_el) == 0x10, "Struct_14149bce0_self_e
 // Iterates the 16-byte Variant slots at +0x20 (count at +0x10) and calls sub_141491a00 on each.
 void BSScript__Array::Destruct_14149bce0() {
     SKD_FN(14149bce0);
-    Struct_14149bce0* self /* src: GUESS (medium) */ = (Struct_14149bce0*)this;
+    BSScript__Array* self /* src: GUESS (medium) */ = this;
     try {
         unsigned int index = 0;  // src: GUESS (medium)
         // Slots start at +0x20; the loop bound is the count stored at +0x10.
-        for (; index < self->unk10; ++index)
+        for (; index < self->elementCount; ++index)
             BSScript_Variable_Cleanup(ARRAY_ELEMENT(Struct_14149bce0_self_el, self, (index + 2)));
     } catch (...) {
         throw;
@@ -289,7 +289,7 @@ long long BSScript__Array::LoadArray(void* array__p, BSMemStorage* reader /* src
             unsigned long long element[2];  // src: GUESS (medium)
             element[0] = 0;
             element[1] = 0;
-            ok = BSScript_Variable_ReadVariable(element, (const BSStorage*)reader, source, log, flag);  // src: GUESS (low)
+            ok = BSScript_Variable_ReadVariable(element, reader, source, log, flag);  // src: GUESS (low)
             if (ok) {
                 BSScript_Variable_Assign(((Struct_14149c130_array_el*)array)[((unsigned long long)index + 2)].element, element);
             } else {

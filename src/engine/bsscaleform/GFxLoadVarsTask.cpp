@@ -16,8 +16,6 @@ struct Struct_140d46f90_self {
 };
 static_assert(sizeof(Struct_140d46f90_self) == 0x38, "Struct_140d46f90_self layout");
 }
-// Opaque_140d46f90_allocated: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d46f90_allocated;
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);
 extern "C" void* GString_ctor_fc9d0(void* self);
 extern "C" void Scaleform_GFx_LoadStates_BuildURL(void* mgr, unsigned long long* h, int* v);
@@ -42,15 +40,15 @@ unsigned long long GFxLoadVarsTask::Execute() {
     static_assert(sizeof(slf_v6_t2) <= 0x8, "splitlocal_fix: handle_b overruns its retail slot");
     unsigned long long handle;  // src: GUESS (medium) ref-counted handle passed to sub_140df8700
     unsigned long long ret;  // src: GUESS (low) return value carried through the release path
-    Opaque_140d46f90_allocated* allocated;  // src: GUESS (medium) result of sub_140df96a0
-    Opaque_140d46f90_allocated* obj;  // src: GUESS (medium) copy of allocated, released at the end
+    GFile* allocated;  // src: GUESS (medium) result of sub_140df96a0
+    GFile* obj;  // src: GUESS (medium) copy of allocated, released at the end
     char ok_flag;  // src: GUESS (medium) success flag stored at this+0x40
     request_mode = 4;
     GString_ctor_fc640((GString*)&handle_a, &this->Url);
     GString_ctor_fc640((GString*)&handle_b, &this->Level0Path);
     GString_ctor_fc9d0(&handle);
     Scaleform_GFx_LoadStates_BuildURL(this->pLoadStates, &handle, &request_mode);
-    allocated = (Opaque_140d46f90_allocated*)GFxLoadStates_OpenFile(this->pLoadStates, (handle & 0xFFFFFFFFFFFFFFFCULL) + 0xC, 0);
+    allocated = GFxLoadStates_OpenFile(this->pLoadStates, (handle & 0xFFFFFFFFFFFFFFFCULL) + 0xC, 0);
     obj = allocated;
     if (allocated)
         ok_flag = GFx_ReadLoadVariables(allocated, ((Struct_140d46f90_self*)this)->Data, &this->FileLen);

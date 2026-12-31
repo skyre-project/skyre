@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include <stdint.h>
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <stddef.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -100,7 +100,7 @@ void* NiLinPosKey::CreateFromStream(BSStream* self /* src: GUESS (low) */, unsig
 // sub_140f90f50  name: NiLinPosKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiLinPosKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140f90f50: call sub_140f6fd10(a1, a2) a3 times, stepping a2 by 0x10; returns last call's result.
 // static
-long long NiLinPosKey::SaveToStream(Struct_140f60230* target /* src: GUESS (low) */, long long elementPtr /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
+long long NiLinPosKey::SaveToStream(NiStream* target /* src: GUESS (low) */, long long elementPtr /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f90f50);
     s64 returnValue = 0;  // never assigned in this body, so it stays 0  // src: GUESS (high)
     if (count) {

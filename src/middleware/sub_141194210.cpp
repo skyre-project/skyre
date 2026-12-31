@@ -1,7 +1,7 @@
 // name: GHeapAllocEngine::Realloc_141194210  // src: GUESS (confidence: medium) (Table-driven block lookup/allocate: resolves a record, reuses or reallocates a buffer, copies old data)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Table-driven block lookup/allocate: resolves a record, reuses or reallocates a buffer, copies old data.
-#include "types/Struct_141193720.h"
+#include "types/GHeapAllocEngine.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -32,12 +32,12 @@ extern "C" char DAT_141ab79e0[];
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 extern "C" long long GHeapAllocBitSet2_ReallocInPlace(void*, void*, unsigned long long, unsigned long long, unsigned long long*);  // 1411a6a60
 extern "C" char GHeapAllocBitSet2_GetAlignShift(void*, void*, unsigned long long, unsigned long long);  // 1411a63d0
-extern "C" void* GHeapAllocEngine_Alloc_93770(Struct_141193720*, unsigned long long, unsigned long long);  // 141193770
-extern "C" void GHeapAllocEngine_Free(Struct_141193720*, void*, const void*);  // 141193bd0
-extern "C" long long GHeapAllocEngine_reallocSysDirect(Struct_141193720*, void*, unsigned long long, unsigned long long);  // 1411955e0
+extern "C" void* GHeapAllocEngine_Alloc_93770(GHeapAllocEngine*, unsigned long long, unsigned long long);  // 141193770
+extern "C" void GHeapAllocEngine_Free(GHeapAllocEngine*, void*, const void*);  // 141193bd0
+extern "C" long long GHeapAllocEngine_reallocSysDirect(GHeapAllocEngine*, void*, unsigned long long, unsigned long long);  // 1411955e0
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned long long sub_141194210(Struct_141193720* self, unsigned long long oldPtr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_141194210(GHeapAllocEngine* self, unsigned long long oldPtr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     unsigned long long Size = 0;
     unsigned long long curNewSize = 0x20;
     if (newSize >= 0x20) curNewSize = newSize;
@@ -49,14 +49,14 @@ extern "C" unsigned long long sub_141194210(Struct_141193720* self, unsigned lon
     unsigned long long Q1 = *(unsigned long long*)(P2 + 8 * rootIndex);
     unsigned long long Q2 = *(unsigned long long*)(Q1 + 8 * middleIndex);
     Struct_141194210_v11* segment = (Struct_141194210_v11*)*(unsigned long long*)(Q2 + 8 * (unsigned char)pageNumber);
-    unsigned long long alignedNewSize = ~self->minAlignMask & (self->minAlignMask + curNewSize);
+    unsigned long long alignedNewSize = ~self->MinAlignMask & (self->MinAlignMask + curNewSize);
     unsigned int unk18 = segment->segmentType;
     long long result = 0;
     if (unk18 > 7) {
         if (unk18 == 0xA) {
-            result = GHeapAllocBitSet2_ReallocInPlace(&self->bitSetShift, segment, oldPtr, alignedNewSize, &Size);
+            result = GHeapAllocBitSet2_ReallocInPlace(&self->Allocator_MinAlignShift, segment, oldPtr, alignedNewSize, &Size);
             if (!result) {
-                char alignShift = GHeapAllocBitSet2_GetAlignShift(&self->bitSetShift, segment, oldPtr, Size);
+                char alignShift = GHeapAllocBitSet2_GetAlignShift(&self->Allocator_MinAlignShift, segment, oldPtr, Size);
                 unsigned long long savedSize = Size;
                 void* memory = GHeapAllocEngine_Alloc_93770(self, alignedNewSize, 1ULL << (unsigned char)alignShift);
                 void* newMemory = memory;
@@ -71,7 +71,7 @@ extern "C" unsigned long long sub_141194210(Struct_141193720* self, unsigned lon
             return GHeapAllocEngine_reallocSysDirect(self, segment, oldPtr, alignedNewSize);
         }
     } else {
-        unsigned long long minAlignShift = self->minAlignShift;
+        unsigned long long minAlignShift = self->MinAlignShift;
         unsigned int blockSize = (unk18 + 1) << (unsigned char)minAlignShift;
         Size = blockSize;
         if (alignedNewSize > blockSize) {

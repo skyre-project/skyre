@@ -1,9 +1,9 @@
 // ExtraTeleport: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraTeleport.h
 #include "types/ExtraTeleport.h"
+#include "types/DoorTeleportData.h"
 #include "types/BSExtraData.h"
 #include "global_names.h"  // global names
-struct Opaque_140181060_heapBlock;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e9a58[];
 extern "C" char DAT_1417e5f20[];
@@ -25,7 +25,7 @@ long long ExtraTeleport::DeletingDtor(unsigned int deleteFlags /* src: GUESS (me
 void** ExtraTeleport::Destruct() {
     SKD_FN(140181060);
     ExtraTeleport* self /* src: GUESS (medium) */ = this;
-    Opaque_140181060_heapBlock* heapBlock = (Opaque_140181060_heapBlock*)(self->teleportData);  // src: GUESS (low) (owned allocation in slot 2)
+    DoorTeleportData* heapBlock = (self->teleportData);  // src: GUESS (low) (owned allocation in slot 2)
     (*(void**)self) = ExtraTeleport_vftable;
     if (heapBlock) {
         // release the owned block, then install the final vtable

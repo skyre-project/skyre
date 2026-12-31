@@ -4,7 +4,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d0f6e0.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 extern "C" char* GASFnCall_Arg(GASFnCall* self, int flag);

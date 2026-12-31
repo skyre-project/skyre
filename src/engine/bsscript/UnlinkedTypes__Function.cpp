@@ -2,7 +2,6 @@
 // Layout: types/UnlinkedTypes__Function.h
 #include "types/UnlinkedTypes__Function.h"
 #include <new>
-struct Opaque_1414a1170_self;
 extern "C" void* InputEvent_QUserEvent_7eed0();
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);
 extern "C" void BSFixedString_Release(void*);
@@ -66,7 +65,7 @@ struct Fn {  // src: GUESS (medium) (object body of size 0xE8)
 // types, +0x60 local names, +0x80 local types; each {data, size, cap, allocator@+0x18}) and the InstructionStream at +0xA0.
 void* UnlinkedTypes__Function::Function() {
     SKD_FN(1414a1170);
-    Opaque_1414a1170_self* self /* src: GUESS (high) (constructor target object) */ = (Opaque_1414a1170_self*)this;
+    UnlinkedTypes__Function* self /* src: GUESS (high) (constructor target object) */ = this;
     __assume(self != 0);
     new (self) Fn();
     return self;

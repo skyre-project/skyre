@@ -6,7 +6,6 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-struct Opaque_1407cd8c0_a1;
 struct Opaque_1407cd8c0_a3;
 extern "C" uint64_t FlightActionHelper_ConfigureConstraint(void* self, void* boneName, bool attach);
 
@@ -27,7 +26,7 @@ FlightActionGrabHandler* FlightActionGrabHandler::DeletingDtor(unsigned int dele
 // sub_1407cd8c0: tail-call wrapper forwarding (a2, constraint, true) to sub_1407cf6d0.
 uint64_t FlightActionGrabHandler::executeHandler_1407cd8c0(TESObjectREFR* reference, void* a3__p) {
     SKD_FN(1407cd8c0);
-    Opaque_1407cd8c0_a1* unusedArg /* src: GUESS (low) */ = (Opaque_1407cd8c0_a1*)this;
+    FlightActionGrabHandler* unusedArg /* src: GUESS (low) */ = this;
     Opaque_1407cd8c0_a3* constraint = (Opaque_1407cd8c0_a3*)a3__p;
     (void)unusedArg;
     return FlightActionHelper_ConfigureConstraint(reference, constraint, true);

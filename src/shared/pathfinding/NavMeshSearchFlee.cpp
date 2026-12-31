@@ -3,7 +3,7 @@
 #include "types/Struct_14021fd70.h"
 #include "types/AStarSearch.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/NavSearchNodePage.h"
 #include "types/BSNavmesh.h"
 #include <stdint.h>
@@ -803,7 +803,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
 // sub_1404edbb0: validate candidate node against ref handle, distance bounds, and plane test
 bool NavMeshSearchFlee::IsGoalNode(char* node /* src: GUESS (medium) */) {
     SKD_FN(1404edbb0);
-    Struct_1411b6f20* location = (Struct_1411b6f20*)&this->currentRequest->goal.location.location.x;  // src: GUESS (medium) (passed to BSPathingLocation::GetNavMeshAndTriangle)
+    BSPathingLocation* location = (BSPathingLocation*)&this->currentRequest->goal.location.location.x;  // src: GUESS (medium) (passed to BSPathingLocation::GetNavMeshAndTriangle)
     if (this->favorGoingTowardsGoal != 0) {
         RefGuard guard;  // src: GUESS (medium) (holds ref handle, released in destructor)
         unsigned short outIdx;  // src: GUESS (medium) (out param of GetNavMeshAndTriangle)

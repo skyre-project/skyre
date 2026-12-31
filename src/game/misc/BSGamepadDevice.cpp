@@ -115,7 +115,6 @@ float NormalizeAxis(int raw) {
 }
 }
 // sub_140cfbd40: normalize int in [a3*255, 255] to [0, 1]
-struct Opaque_140cfbd40_a1;
 
 // sub_140cfba80  name: BSGamepadDevice::BSGamepadDevice  // src: GUESS (confidence: high) (placement-new constructor sets BSGamepadDevice vtable, userIndex -1, device type 2, loads key map)
 // flags: -EHs
@@ -129,7 +128,7 @@ struct Opaque_140cfbd40_a1;
 BSGamepadDevice* BSGamepadDevice::Construct() {
     SKD_FN(140cfba80);
     __assume(this != 0);
-    new ((char*)this) GamepadDevice();
+    new (this) GamepadDevice();
     return this;
 }
 
@@ -181,8 +180,8 @@ void** BSGamepadDevice::Destruct_140e12230() {
         // Reset vtable to this class's table, then destroy base sub-objects.
         *(void**)self = BSInputDevice_vftable;
         self->ClearButtonMaps();  // BSInputDevice::ClearButtonMaps
-        BSInputDevice_FreeEntryTable((char*)SCATTER_BODY(&self->buttonNameIDMap));  // BSInputDevice::FreeEntryTable
-        BSTHashMap_dtor_fbf10((char*)SCATTER_BODY(&self->deviceButtons));  // BSInputPoolArray::Clear
+        BSInputDevice_FreeEntryTable(SCATTER_BODY(&self->buttonNameIDMap));  // BSInputDevice::FreeEntryTable
+        BSTHashMap_dtor_fbf10(SCATTER_BODY(&self->deviceButtons));  // BSInputPoolArray::Clear
         *(void**)self = BSIInputDevice_vftable;
         return (void**)BSIInputDevice_vftable;
     } catch (...) {
@@ -204,7 +203,7 @@ void BSGamepadDevice::NormalizeThumbstickValue_140cfbb90(int thumbX, int thumbY,
 // sub_140cfbd40: normalize int in [a3*255, 255] to [0, 1]
 float BSGamepadDevice::NormalizeTriggerValue(int rawValue /* src: GUESS (medium) */, float deadzone /* src: GUESS (medium) */) {
     SKD_FN(140cfbd40);
-    Opaque_140cfbd40_a1* device /* src: GUESS (medium) */ = (Opaque_140cfbd40_a1*)this;
+    BSGamepadDevice* device /* src: GUESS (medium) */ = this;
     (void)device;
     float v = (float)rawValue;
     float t = deadzone * 255.0f;

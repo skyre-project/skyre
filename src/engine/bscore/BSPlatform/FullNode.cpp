@@ -2,7 +2,6 @@
 // Layout: types/FullNode.h
 #include "types/FullNode.h"
 #include <new>
-struct Opaque_140583fd0_node;
 struct BSStr {
     char* data;
     unsigned int len;
@@ -63,7 +62,7 @@ struct FullNode_140583fd0 {
 // sub_140583fd0: construct 0x48-byte node with BSString and sub-objects
 void* FullNode::Construct_140583fd0(const char* src /* src: GUESS (medium) */) {
     SKD_FN(140583fd0);
-    Opaque_140583fd0_node* node /* src: GUESS (medium) */ = (Opaque_140583fd0_node*)this;
+    FullNode* node /* src: GUESS (medium) */ = this;
     __assume(node != nullptr);
     return ::new (node) FullNode_140583fd0(src);
 }

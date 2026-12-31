@@ -1,10 +1,10 @@
 // name: GFxTextParagraph::SetFormat  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.906, 4 matched callees agree; declared void GFxTextParagraph::SetFormat(GFxTextAllocator *,GFxTextParagraphFormat const &))
 // sub_140e45450 -- rebuild the refcounted object at +0x18 from (a,b) (via a temp when one already exists), bump +0x44
 #include "types/StyledTextBuffer.h"
-#include "types/Struct_140dfe0d0.h"
+#include "types/GFxTextAllocator.h"
 #include "types/GFxTextParagraphFormat.h"
 #include "mem_tag_ref_rwlock_guards.h"
-extern "C" unsigned* GFxTextAllocator_AllocateParagraphFormat(Struct_140dfe0d0* a, void* b);  // FindOrInternCacheEntry
+extern "C" unsigned* GFxTextAllocator_AllocateParagraphFormat(GFxTextAllocator* a, void* b);  // FindOrInternCacheEntry
 extern "C" void* GFxTextParagraphFormat_Merge(void* cur, void* tmp, void*);  // 140e00070: TextFormat::Merge
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* p);  // 140dfeaf0: ReleaseMovieHandle
 
@@ -15,7 +15,7 @@ struct Tmp32 {
 };
 }
 
-extern "C" void sub_140e45450(StyledTextBuffer* self, Struct_140dfe0d0* objA /* src: GUESS (low) */, GFxTextParagraphFormat* objB /* src: GUESS (low) */) {
+extern "C" void sub_140e45450(StyledTextBuffer* self, GFxTextAllocator* objA /* src: GUESS (low) */, GFxTextParagraphFormat* objB /* src: GUESS (low) */) {
     unsigned* newRef;  // src: GUESS (medium)
     if ((self->textData) == 0) {
         newRef = GFxTextAllocator_AllocateParagraphFormat(objA, objB);

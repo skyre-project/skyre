@@ -2,7 +2,7 @@
 // Gives the characters from `start` to `end` a format. Every paragraph the range touches gets its part of it; one whose
 // text is covered to the last character is formatted with the 0 that ends it.
 // locals: src: GUESS (confidence: high) (named from their use)
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "skd_ints.h"
@@ -56,7 +56,7 @@ __forceinline bool EndsWithNull(const Paragraph* paragraph) {
 extern "C" void TextContainer_SetFormatForRange(void* span, void* owner, const void* obj, unsigned long long from, unsigned long long to);  // 140e46150
 extern "C" unsigned long long GString_GetLength(void* p);  // 140cfeb40
 
-extern "C" void sub_140e45f60(styled_text::StyledText* self, Struct_140d403b0* format, size_t start, size_t end) {
+extern "C" void sub_140e45f60(styled_text::StyledText* self, GFxTextFormat* format, size_t start, size_t end) {
     using namespace styled_text;
     const size_t kToTheEnd = (size_t)-1;
     const size_t first = LowerBound(self, start);
@@ -81,5 +81,5 @@ extern "C" void sub_140e45f60(styled_text::StyledText* self, Struct_140d403b0* f
         }
     }
     const unsigned kHasUrl = 1 << 8;
-    if ((format->presentMask & kHasUrl) != 0 && GString_GetLength(&format->unk18) != 0) self->flags |= 1;
+    if ((format->PresentMask & kHasUrl) != 0 && GString_GetLength(&format->Url_pData) != 0) self->flags |= 1;
 }

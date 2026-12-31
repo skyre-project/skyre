@@ -1,6 +1,7 @@
 // name: CombatNavmeshSearchT::RaycastNavmesh  // src: GUESS (confidence: medium) (walks triangle edges toward endPos, appends visited NavLocs to scrap array, writes final outLoc)
 // sub_141242250: steps across navmesh triangles toward a target position and appends visited locations
 #include "types/BSNavmesh.h"
+#include "types/BSNavmeshEdgeExtraInfo.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -30,9 +31,6 @@ struct Struct_141242250_data_el {
 };
 static_assert(sizeof(Struct_141242250_data_el) == 0x10, "Struct_141242250_data_el layout");
 }
-
-// Opaque_141242250_portalInfo: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141242250_portalInfo;
 
 namespace {
 // Struct_141242250_nextMesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -200,14 +198,14 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
             goto LABEL_27;
         }
 
-        Opaque_141242250_portalInfo* portalInfo = nullptr;
+        BSNavmeshEdgeExtraInfo* portalInfo = nullptr;
         if (edge <= 2u) {
             char* tris = (char*)((BSNavmesh*)curRef.mesh)->triangles.data;
             int flags = ((Struct_BSNavmesh_triangles_data_el_2*)tris)[curRef.tri].unk0C;
             if (_bittest((const long*)&flags, edge)) {
                 uint32_t adjIdx = ((uint16_t*)((Struct_141242250_tris_h*)tris)->neighbors)[((int)edge + 8LL * curRef.tri)];
                 if (adjIdx < ((BSNavmesh*)curRef.mesh)->extraEdgeInfo.size) {
-                    portalInfo = (Opaque_141242250_portalInfo*)&((clib::BSNavmeshEdgeExtraInfo*)(((BSNavmesh*)curRef.mesh)->extraEdgeInfo.data))[(uint16_t)adjIdx];
+                    portalInfo = (BSNavmeshEdgeExtraInfo*)&((clib::BSNavmeshEdgeExtraInfo*)(((BSNavmesh*)curRef.mesh)->extraEdgeInfo.data))[(uint16_t)adjIdx];
                 }
             }
         }

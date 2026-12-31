@@ -2,6 +2,7 @@
 // Layout: types/TESDataHandler.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
 #include "mem_context.h"
+#include "types/TESRegionDataManager.h"
 #include "types/TESDataHandler.h"
 #include "types/TESRegionList.h"
 #include "types/NiFormArray.h"
@@ -66,8 +67,6 @@ struct Struct_1401b6290_self {
 };
 static_assert(sizeof(Struct_1401b6290_self) == 0xDD8, "Struct_1401b6290_self layout");
 }
-// Opaque_1401b6290_helperB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401b6290_helperB;
 using namespace h11;
 extern "C" char* DAT_14219ded8;
 extern "C" void* DAT_1431df558;
@@ -189,8 +188,6 @@ namespace {
 struct Struct_1401b6850_entry;
 struct Struct_1401b6850_item;
 }
-// Opaque_1401b6850_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401b6850_self;
 namespace {
 // Struct_1401b6850_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6850_entry {
@@ -653,8 +650,8 @@ char* TESDataHandler::Construct_1401b6290() {
     ((Struct_g_TESDataHandler*)self)->unkD1E = 100;
 
     mem = MMAlloc(0x10);
-    Opaque_1401b6290_helperB* helperB = 0;  // src: GUESS (low) -- second helper, built from the buffer
-    if (mem != 0) helperB = (Opaque_1401b6290_helperB*)TESRegionDataManager_ctor(mem);
+    TESRegionDataManager* helperB = 0;  // src: GUESS (low) -- second helper, built from the buffer
+    if (mem != 0) helperB = TESRegionDataManager_ctor(mem);
     *(void**)&((TESDataHandler*)self)->regionDataManager = helperB;
 
     mem = MMAlloc(0x38);
@@ -756,7 +753,7 @@ void TESDataHandler::Destruct_1401b6530() {
 // allocation tag 0x65 with the "flushing" byte raised.  Otherwise just flags a retry.
 void TESDataHandler::CleanUpBadForms() {
     SKD_FN(1401b6850);
-    Opaque_1401b6850_self* self = (Opaque_1401b6850_self*)this;
+    TESDataHandler* self = this;
     if (((Struct_g_TESDataHandler_1401b6850*)self)->unkD48 != 0 && TESForm_bFormIDsBashed != 0) {
         g_TESDataHandler_CleanUpBadForms_flag = 1;
         return;

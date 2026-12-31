@@ -2,6 +2,7 @@
 // Layout: types/NativeFunction1.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NativeFunction1.cpp.
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/TESForm.h"
 #include "types/NativeFunction1.h"
 #include <windows.h>
@@ -13,9 +14,8 @@ struct Opaque_140a58bc0_defaultValue;
 struct Opaque_140a58bc0_slotRef;
 
 // Opaque_140a58f50_src: an object the code only passes on; src: SHAPE (class not known)
-struct Struct_14149c7d0;
 struct Opaque_140a58f50_src;
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" void* BSScript_TypeTraits_TESForm_GetFromStackFrame(void* a, unsigned b, unsigned c, void* d);  // 140a0dee0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
 extern "C" void BSScript_Variable_Cleanup(struct Variant* v) throw(...);  // 141491a00
@@ -49,7 +49,7 @@ typedef void (*DispatchFn)(unsigned long long, unsigned int, long long, long lon
 // sub_140a58610: resolve a dispatch via a1+0x50 and store a 2-slot Variant {3, result} through sub_141491b00, returns 1 on success.
 char NativeFunction1::MarshallAndDispatch_140a58610(unsigned* handle /* src: GUESS (low) */, char* target /* src: GUESS (low) */, unsigned argCount /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, void** owner /* src: GUESS (low) */) {
     SKD_FN(140a58610);
-    unsigned hashed = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*owner, (unsigned long long)owner);  // src: GUESS (low)
+    unsigned hashed = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*owner, (unsigned long long)owner);  // src: GUESS (low)
     TESForm* resolved = (TESForm*)BSScript_TypeTraits_TESForm_GetFromStackFrame(owner, 0, hashed, target);  // src: GUESS (low)
     // slot at +0x50 is past the header's last member (_docString ends at 0x50), so it stays a raw cast
     unsigned (*handler)(char*, unsigned, long long, void*) =  // src: GUESS (medium)
@@ -71,7 +71,7 @@ long long NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR(int* 
     BSScript__StackFrame* handlePair = (BSScript__StackFrame*)handlePair__p;
     SKD_FN(140a58bc0);
     Guard guard;  // src: GUESS (medium) (RAII cleanup of local Variant)
-    unsigned handleIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)handlePair->parent, (unsigned long long)(handlePair));  // src: GUESS (medium)
+    unsigned handleIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)handlePair->parent, (unsigned long long)(handlePair));  // src: GUESS (medium)
     long long optionalResult;  // src: GUESS (medium)
     if (handlePair->size) {
         Opaque_140a58bc0_slotRef* slotRef = (Opaque_140a58bc0_slotRef*)BSScript_Stack_GetStackFrameVariable((char*)handlePair->parent, handlePair, 0, handleIdx);  // src: GUESS (low)
@@ -130,7 +130,7 @@ struct ScriptValue {
 bool NativeFunction1::CallWithResult(unsigned* owner /* src: GUESS (low) */, unsigned long long ctx /* src: GUESS (low) */, unsigned int kind /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* slot__p /* src: GUESS (low) */) {
     SKD_FN(140a58f50);
     BSScript__StackFrame* slot = (BSScript__StackFrame*)slot__p;
-    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)slot->parent, (unsigned long long)slot);
+    unsigned page = BSScript_Stack_GetPageForFrame((BSScript__Stack*)slot->parent, (unsigned long long)slot);
     long long form = ((long long (*)(void*, int, unsigned, unsigned long long))BSScript_TypeTraits_TESForm_GetFromStackFrame)(slot, 0, page, ctx);
     typedef void (*Stub)(void*, unsigned, void*, long long);
     Stub callback = (Stub)this->stub;

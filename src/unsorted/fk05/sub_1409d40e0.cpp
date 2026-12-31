@@ -1,6 +1,7 @@
 // name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::RefStoryEventArgConverter,SkyrimScript::A0x946ba6a1::LocationStoryEventArgConverter,SkyrimScript::A0x946ba6a1::UIntStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 // Populates up to 6 Variant elements in a script argument array from packed call data.
 #include "mem_context.h"
+#include "types/BGSLocation.h"
 #include "types/StoryEventArguments.h"
 #include <stdint.h>
 struct BGSLocation;
@@ -15,10 +16,6 @@ struct Struct_1409d40e0_self {
 };
 static_assert(sizeof(Struct_1409d40e0_self) == 0x20, "Struct_1409d40e0_self layout");
 }
-
-// Opaque_1409d40e0_s: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409d40e0_s;
-
 
 namespace {
 struct Arr {
@@ -70,7 +67,7 @@ extern "C" bool sub_1409d40e0(StoryEventArguments* self, Arr* output /* src: GUE
     if (self->argumentCount > 2) {
         unsigned long long* dst = output->data;
         void* ctx = *(void**)&self->unk28;
-        Opaque_1409d40e0_s* s = (Opaque_1409d40e0_s*)BGSStoryEvent_QLocation(self->unk20, (char*)(uintptr_t)self->thirdArgMemberId);
+        BGSLocation* s = BGSStoryEvent_QLocation(self->unk20, (char*)(uintptr_t)self->thirdArgMemberId);
         Variant tmp((long long)s, ctx);
         BSScript_Variable_Assign(dst + 4, tmp.d);
     }

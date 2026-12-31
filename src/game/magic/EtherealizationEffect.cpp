@@ -6,7 +6,7 @@
 #include "types/MagicItem.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -74,7 +74,7 @@ EtherealizationEffect* EtherealizationEffect::DeletingDtor(unsigned int flags) {
 
 // sub_1405c6d10  name: EtherealizationEffect::Instantiate  // src: FO4_PDB (EtherealizationEffect::Instantiate, grow rv6 G3)
 // static
-EtherealizationEffect* EtherealizationEffect::Instantiate(TESObjectREFR* param1 /* src: GUESS (low) */, MagicItem* param2 /* src: GUESS (low) */, Struct_1405baa30* param3 /* src: GUESS (low) */) {
+EtherealizationEffect* EtherealizationEffect::Instantiate(TESObjectREFR* param1 /* src: GUESS (low) */, MagicItem* param2 /* src: GUESS (low) */, Effect* param3 /* src: GUESS (low) */) {
     SKD_FN(1405c6d10);
     // Scoped tag written to the thread-local slot for the duration of the call.
     TagScope tag((int*)&tls_memContext);

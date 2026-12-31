@@ -3,7 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NavMesh.cpp.
 #include "types/NavMesh.h"
 #include "types/TES.h"
-#include "types/Struct_1404c5d80.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/NavMeshInfoMap.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -33,7 +33,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSNavmesh_DeleteExtraEdgeInfo(char* self, unsigned short removeIdx);
-extern "C" void BSNavmeshInfo_RemoveAdjacentMeshByIndex(Struct_1404c5d80* self, unsigned short index);
+extern "C" void BSNavmeshInfo_RemoveAdjacentMeshByIndex(BSNavmeshInfo* self, unsigned short index);
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isRef);
 extern "C" TES* DAT_1432303b8;
 extern "C" void* DAT_1431ecc58;
@@ -126,13 +126,13 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
     uint32_t infoCount = infos.sz.size;  // src: GUESS (medium) number of collected entries
     if (infoCount) {
         for (; infoIdx < infoCount; ++infoIdx) {
-            Struct_1404c5d80* info = (Struct_1404c5d80*)((char**)infos.data)[infoIdx];  // src: GUESS (medium) BSNavmeshInfo-like entry
+            BSNavmeshInfo* info = (BSNavmeshInfo*)((char**)infos.data)[infoIdx];  // src: GUESS (medium) BSNavmeshInfo-like entry
             uint16_t pathIdx = 0;  // src: GUESS (medium) index into the entry's id list
             uint16_t pathCount = info->adjacentMeshCount;  // src: GUESS (medium) count of ids in the entry
             if (pathCount != 0) {
                 do {
                     void* idGlobal = BSNavmeshInfoMap_pInstance;  // src: GUESS (low) global used to resolve ids
-                    uint32_t* idList = (uint32_t*)info->adjacentMeshesA;  // src: GUESS (medium) id list pointer
+                    uint32_t* idList = (uint32_t*)info->adjacentMeshes;  // src: GUESS (medium) id list pointer
                     uint32_t val = (idList && pathIdx < pathCount) ? idList[pathIdx] : 0;
                     void* res = (*(void*(__fastcall**)(void*, uint32_t))(*(void***)idGlobal + 2))(idGlobal, val);
                     if (res == targetFormId) {

@@ -2,7 +2,7 @@
 // Layout: types/BSResource__IEntryDB.h
 #include "types/BSResource__IEntryDB.h"
 #include <intrin.h>
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 
 namespace {
 // Struct_140ecd7c0_this_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -188,7 +188,7 @@ BSResource__IEntryDB* BSResource__IEntryDB::Destruct_140ecddb0(unsigned flags /*
 // sub_140ecd760 -- construct a stack helper object (ctor sub_140ec7ef0 / dtor sub_140ec7f60), run its
 // member operation sub_140ec8eb0(helper+8, b) and return the result.
 // body: MUDCRAB (unmapped/support/EntryDBecd760.cpp)
-char BSResource__IEntryDB::ExistsIn(Struct_140ec9c20* b) {
+char BSResource__IEntryDB::ExistsIn(BSResource__ID* b) {
     SKD_FN(140ecd760);
     void* a = (void*)this;
     Helper h;

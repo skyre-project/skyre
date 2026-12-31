@@ -3,7 +3,7 @@
 // sub_140d8b350: guarded lookup via sub_140d0c7f0/sub_140d0ead0, then flag update and refcount release.
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140d8b350_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)

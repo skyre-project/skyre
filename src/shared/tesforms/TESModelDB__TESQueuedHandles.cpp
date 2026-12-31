@@ -18,7 +18,6 @@ struct Opaque_140192ff0_x;
 extern "C" void sub_1401d1510(TESModel*, void*);
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void*, const char*, void*);  // 140fc98c0
 struct TESModelDB__TESQueuedHandles;
-struct Opaque_140152460_a1;
 extern "C" TESModelDB__TESQueuedHandles* TESModelDB_TESQueuedHandles_dtor_528e0(void* self, char flags);
 
 // sub_1401528e0  name: TESModelDB::TESQueuedHandles::~TESQueuedHandles  // src: EXE (RTTI TESModelDB::TESQueuedHandles; scalar deleting destructor slot 0 of vtbl_1417e2dc8)
@@ -50,7 +49,7 @@ void TESModelDB__TESQueuedHandles::AddRequest(TESModel* apTESModel /* name src: 
 // sub_140152460: adjustor thunk (-0x38) to sub_1401528e0
 TESModelDB__TESQueuedHandles* TESModelDB__TESQueuedHandles::Destruct_140152460(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140152460);
-    Opaque_140152460_a1* queuedHandles = (Opaque_140152460_a1*)this;
+    TESModelDB__TESQueuedHandles* queuedHandles = this;
     return TESModelDB_TESQueuedHandles_dtor_528e0((char*)queuedHandles - 0x38, deleteFlags);
 }
 

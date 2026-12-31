@@ -1,6 +1,7 @@
 // name: SexChange_Execute  // src: EXE (script command table entry 142088270 "SexChange": its execute function)
 // Script command handler: updates actor state and refreshes player scrap array and flags when applicable.
 #include "types/NiAVObject.h"
+#include "types/AIProcess.h"
 #include "types/Actor.h"
 #include "types/TESRace.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -17,9 +18,6 @@ struct Actor;
 struct TESActorBaseData;
 struct TESNPC;
 struct TESRace;
-
-// Opaque_140353820_node: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140353820_node;
 
 struct ScrapArray {
     void* unk0;
@@ -79,7 +77,7 @@ extern "C" bool sub_140353820(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
 
     Actor* actor = (Actor*)g_pPlayer;  // src: GUESS (low) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     if (form) {
-        TESObjectREFR* formCheck = (TESObjectREFR*)((form->formType == 0x3E) ? ((char*)form) : nullptr);  // src: GUESS (low)
+        TESObjectREFR* formCheck = ((form->formType == 0x3E) ? (form) : nullptr);  // src: GUESS (low)
         if (formCheck)
             actor = (Actor*)form;
     }
@@ -108,9 +106,9 @@ extern "C" bool sub_140353820(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             process->CopyHeadData((TESNPC*)*scrap.arr.data);
         }
 
-        Opaque_140353820_node* node = (Opaque_140353820_node*)actor->currentProcess;  // src: GUESS (low)
+        AIProcess* node = actor->currentProcess;  // src: GUESS (low)
         if (node)
-            AIProcess_Set3DUpdateFlag((AIProcess*)node, (char*)0x20);
+            AIProcess_Set3DUpdateFlag(node, (char*)0x20);
         actor->DoReset3D(false);
     }
     return true;

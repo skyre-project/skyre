@@ -214,9 +214,6 @@ struct Struct_1410ca760_collidable {
 static_assert(sizeof(Struct_1410ca760_collidable) == 0x21, "Struct_1410ca760_collidable layout");
 }
 
-// Opaque_1410c9ca0_lockSub: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410c9ca0_lockSub;
-
 // Opaque_1410ca760_shape: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410ca760_shape;
 
@@ -305,9 +302,9 @@ void bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharRigidB
     bool useHalf = true;  // src: GUESS (medium)
     if (pivot) {
         ahkpWorld* pivotObj = (ahkpWorld*)*(char**)&pivot->world;  // src: GUESS (medium)
-        Opaque_1410c9ca0_lockSub* lockSub = 0;  // src: GUESS (medium)
+        bhkWorld* lockSub = 0;  // src: GUESS (medium)
         if (pivotObj) {
-            lockSub = (Opaque_1410c9ca0_lockSub*)pivotObj->userData;
+            lockSub = pivotObj->userData;
             if (lockSub)
                 bhkWorld_LockForRead((char*)lockSub);
         }
@@ -316,7 +313,7 @@ void bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharRigidB
             shape = (Struct_1410c9ca0_shape*)shape->childShape;
         int shapeType = shape->shapeType;  // src: GUESS (medium)
         if (pivotObj) {
-            lockSub = (Opaque_1410c9ca0_lockSub*)pivotObj->userData;
+            lockSub = pivotObj->userData;
             if (lockSub)
                 bhkWorld_UnlockForRead((char*)lockSub);
         }
@@ -594,7 +591,7 @@ char bhkQuadOrientationController::FindSupportPoint(bhkCharacterController* cont
 
     if (out[0x90] || skipPick) {
         hkpWorldObject* body = controller->GetBodyImpl();  // src: GUESS (medium)
-        hkpLinkedCollidable* collidable = (hkpLinkedCollidable*)(body ? (char*)&body->collidable : nullptr);  // src: GUESS (medium)
+        hkpLinkedCollidable* collidable = (body ? &body->collidable : nullptr);  // src: GUESS (medium)
         char shapeType = collidable->broadPhaseHandle.type;  // src: GUESS (low)
         Opaque_1410ca760_shape* shape = nullptr;  // src: GUESS (low)
         bool done = false;  // src: GUESS (medium)

@@ -21,7 +21,7 @@
 #include "types/Struct_1404048e0.h"
 #include "types/hkpMotion.h"
 #include "types/bhkCollisionObject.h"
-#include "types/Struct_1404059c0.h"
+#include "types/BSXFlags.h"
 #include "types/bhkRigidBody.h"
 #include <string.h>
 
@@ -457,9 +457,9 @@ bool TESHavokUtilities::Should3DRagDoll(TESObjectREFR* apRef /* name src: FO4_PD
             return true;
         return false;
     }
-    Struct_1404059c0* found = (Struct_1404059c0*)NiObjectNET_GetTypedExtraData(ap3D);  // src: GUESS (medium)
+    BSXFlags* found = NiObjectNET_GetTypedExtraData(ap3D);  // src: GUESS (medium)
     if (found)
-        return ((char)found->havokFlags & 0x48) == 0x48;
+        return ((char)found->value & 0x48) == 0x48;
     return false;
 }
 

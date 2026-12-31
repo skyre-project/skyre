@@ -47,8 +47,6 @@ struct Struct_1406649c0_poolC_el {
     unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
-namespace {
-}
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369ac74;
@@ -129,8 +127,6 @@ struct Struct_140664d10_DAT_14219e5e8 {
 static_assert(sizeof(Struct_140664d10_DAT_14219e5e8) == 0xC0, "Struct_140664d10_DAT_14219e5e8 layout");
 }
 struct TES;
-// Opaque_140664d10_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140664d10_ctx;
 extern "C" bool sub_140eec870();
 extern "C" unsigned short GetGlobal_ec890();  // 140eec890
 extern "C" bool sub_14064f140(void* p);
@@ -194,7 +190,7 @@ char MemoryLevelManager::FreeReleasedObjects() {
         unsigned long long slotIndex;  // src: GUESS (medium) claimed slot index
         for (;;) {
             slotIndex = *(volatile unsigned int*)&poolA->queueIndex;
-            if (_InterlockedCompareExchange((volatile long*)&poolA->queueIndex, (slotIndex - 1) & 1, slotIndex) == (long)slotIndex) break;
+            if (_InterlockedCompareExchange(&poolA->queueIndex, (slotIndex - 1) & 1, slotIndex) == (long)slotIndex) break;
         }
         long long entry = 0;  // src: GUESS (low) popped entry
         long long queue = (unsigned long long)&((Struct_1406649c0_poolA_el*)poolA)[(slotIndex + 2 * slotIndex + 0x25)];  // src: GUESS (low) queue record
@@ -212,7 +208,7 @@ char MemoryLevelManager::FreeReleasedObjects() {
         unsigned long long slotIndexB;  // src: GUESS (medium) claimed slot index
         for (;;) {
             slotIndexB = *(volatile unsigned int*)&poolB->queueIndex;
-            if (_InterlockedCompareExchange((volatile long*)&poolB->queueIndex, (slotIndexB - 1) & 1, slotIndexB) == (long)slotIndexB) break;
+            if (_InterlockedCompareExchange(&poolB->queueIndex, (slotIndexB - 1) & 1, slotIndexB) == (long)slotIndexB) break;
         }
         long long entryB = 0;  // src: GUESS (low) popped entry
         long long queueB = (unsigned long long)&((Struct_1406649c0_poolB_el*)poolB)[(slotIndexB + 2 * slotIndexB + 0x25)];  // src: GUESS (low) queue record
@@ -249,7 +245,7 @@ char MemoryLevelManager::FreeReleasedObjects() {
 // sub_140664d10: gated check; returns true early on probe success, else tests a flag byte at g_14219E5E8+0xB8.
 bool MemoryLevelManager::HasMemoryToFree(char abInIdle /* name src: FO4_PDB */) {
     SKD_FN(140664d10);
-    Opaque_140664d10_ctx* ctx /* src: GUESS (low) */ = (Opaque_140664d10_ctx*)this;
+    MemoryLevelManager* ctx /* src: GUESS (low) */ = this;
     if (abInIdle) {
         if (GetGlobal_ec890() > 10)
             return true;
@@ -258,7 +254,7 @@ bool MemoryLevelManager::HasMemoryToFree(char abInIdle /* name src: FO4_PDB */) 
     }
     if (sub_14064f140((*(GarbageCollector**)&g_pGarbageCollector)) || TES_HasCellToFree(g_tes))
         return true;
-    return *((char*)((Struct_140664d10_DAT_14219e5e8*)(*(void**)&ModelLoader_pInstance))->unkB8) != 0;
+    return *(((Struct_140664d10_DAT_14219e5e8*)(*(void**)&ModelLoader_pInstance))->unkB8) != 0;
 }
 
 // sub_140664d80  name: MemoryLevelManager::BeginMemoryFree  // src: FO4_PDB (MemoryLevelManager::BeginMemoryFree, Diaphora partial match (Same rare KOKA hash, ratio 0.785), agrees with candidate rank 1)

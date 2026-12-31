@@ -2,7 +2,7 @@
 // Releases handle at index and removes element from array
 #include "mem_context.h"
 #include "types/HazardHandleArray.h"
-#include "types/Struct_1407ed150.h"
+#include "types/HazardHandleArray.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -69,9 +69,9 @@ struct SpinLockGuard {
                 if (lock->lockCount == 1) {
                     lock->threadId = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&lock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock->lockCount);
+                    _InterlockedDecrement(&lock->lockCount);
                 }
             }
         }
@@ -90,13 +90,13 @@ struct TableLockGuard {
 }  // namespace
 
 extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
-    Struct_1407ed150* const self_ = (Struct_1407ed150*)container;
+    HazardHandleArray* const self_ = container;
     Struct_1407ed620_self* self = (Struct_1407ed620_self*)container;  // src: GUESS (medium)
     AutoMemContext tag(MC_GAME_HAZARD);  // src: GUESS (low)
     SpinLockGuard guard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
 
     // handle table entry for this index; zeroed once its slot is released
-    uint32_t* handleElem = (uint32_t*)((char*)self_->unk10 + 4ULL * index);  // src: GUESS (medium)
+    uint32_t* handleElem = (uint32_t*)((char*)self_->data + 4ULL * index);  // src: GUESS (medium)
     if (*handleElem != 0) {
         TableLockGuard tableLock(&BSPointerHandleManager_5_HandleManagerLock);  // src: GUESS (low)
         uint32_t handle = *handleElem;  // src: GUESS (medium)
@@ -110,7 +110,7 @@ extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium
             if (obj2) {
                 slot->ptr = nullptr;
                 // drop one reference; destroy the object when the count reaches zero
-                if (((_InterlockedExchangeAdd((volatile long*)&obj2->_refCount, -1) - 1) & 0x3FF) == 0) {
+                if (((_InterlockedExchangeAdd(&obj2->_refCount, -1) - 1) & 0x3FF) == 0) {
                     obj2->DeleteThis();
                 }
             }
@@ -130,13 +130,13 @@ extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium
         *handleElem = 0;
     }
 
-    uint32_t count = self_->unk20;  // src: GUESS (medium)
+    uint32_t count = self_->size;  // src: GUESS (medium)
     uint32_t remaining = count - index - 1;  // src: GUESS (medium)
     uint32_t moveCount = 1;  // src: GUESS (medium)
     if (remaining < 1) {
         moveCount = remaining;
     }
     // shift the elements after index down by one
-    BSTArrayBase_MoveItems(&self->size, (char*)self_->unk10, index, count - moveCount, moveCount, 4);
-    --self_->unk20;
+    BSTArrayBase_MoveItems(&self->size, self_->data, index, count - moveCount, moveCount, 4);
+    --self_->size;
 }

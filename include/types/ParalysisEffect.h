@@ -61,7 +61,6 @@ struct ParalysisEffect_vtbl {
 };
 static_assert(sizeof(ParalysisEffect_vtbl) == 0x108, "ParalysisEffect vtable");
 
-struct Struct_1405baa30;  // classhdr: method type
 struct ParalysisEffect : public ValueModifierEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~ParalysisEffect();                  // slot 000
@@ -76,7 +75,7 @@ struct ParalysisEffect : public ValueModifierEffect {
     SKD_METHOD ParalysisEffect* Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405d9b50
     SKD_METHOD long long Update_1405d9cf0(float delta); // sub_1405d9cf0
     SKD_METHOD ParalysisEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405d9e00
-    static SKD_METHOD ParalysisEffect* Instantiate_1405d9b80(Actor* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, Struct_1405baa30* initArg3 /* src: GUESS (low) */); // sub_1405d9b80
+    static SKD_METHOD ParalysisEffect* Instantiate_1405d9b80(Actor* initArg1 /* src: GUESS (low) */, MagicItem* initArg2 /* src: GUESS (low) */, Effect* initArg3 /* src: GUESS (low) */); // sub_1405d9b80
 };
 
 static_assert(sizeof(ParalysisEffect) == 0x98, "ParalysisEffect layout");

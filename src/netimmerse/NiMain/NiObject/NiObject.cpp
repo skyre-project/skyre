@@ -222,14 +222,8 @@ struct Struct_141517920_extra;
 // Opaque_1402d04f0_propRtti: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402d04f0_propRtti;
 
-// Opaque_14052e640_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14052e640_obj;
-
 // Opaque_14052e640_q: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14052e640_q;
-
-// Opaque_14052e790_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14052e790_obj;
 
 // Opaque_14101a9e0_sub: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14101a9e0_sub;
@@ -878,7 +872,7 @@ bool NiObject::FindEmittanceProperty() {
                 if ((flags & 0x20000000ull) > 0) return true;
             }
         } else {
-            NiNode* parent = (NiNode*)(char*)this->AsNode();  // src: GUESS (medium) (vcall 0x18 result, holds children)
+            NiNode* parent = this->AsNode();  // src: GUESS (medium) (vcall 0x18 result, holds children)
             if (!parent) return false;
             unsigned idx = 0;  // src: GUESS (high) (loop counter)
             unsigned short childCount = parent->children.freeIdx;  // src: GUESS (medium) (u16 child count)
@@ -909,7 +903,7 @@ unsigned int NiObject::sub_1403cb040(void* ctx /* src: GUESS (low) */) {
     Struct_1403cb040_resolved* resolved = (Struct_1403cb040_resolved*)self->AsGeometry();  // src: GUESS (medium)
     unsigned int result = 0;  // src: GUESS (high) last recursion result, returned on exit
     if (resolved == 0) {
-        NiNode* childHost = (NiNode*)self->AsNode();  // src: GUESS (medium)
+        NiNode* childHost = self->AsNode();  // src: GUESS (medium)
         if (!childHost) return result;
         unsigned short childCount = childHost->children.freeIdx;  // src: GUESS (medium)
         if (childCount == 0) return result;
@@ -924,7 +918,7 @@ unsigned int NiObject::sub_1403cb040(void* ctx /* src: GUESS (low) */) {
         } while (i < childCount);
         return result;
     }
-    NiObjectNET* subObj = (NiObjectNET*)((NiObject*)resolved)->AsTriShape();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+    NiObjectNET* subObj = ((NiObject*)resolved)->AsTriShape();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
     if (subObj == 0) return 0;
     NiExtraData* registrar = subObj->GetExtraData((long long*)BSTScatterTableKernel_QTerminatorAddr_deadbeef_23);  // src: GUESS (low)
     if (registrar == 0) return 0;
@@ -1112,18 +1106,18 @@ unsigned long long NiObject::VisitWaterNodes(void** ctx /* src: GUESS (medium) *
     BSFadeNode* self = (BSFadeNode*)this;
     unsigned long long ret = 0;  // src: GUESS (high) (visitor return value, early-out on 1)
     if (self == 0) return 0;
-    BSGeometry* geom = (BSGeometry*)(self->AsTriShape());  // src: GUESS (medium) (vt[9] leaf test)
+    BSGeometry* geom = (self->AsTriShape());  // src: GUESS (medium) (vt[9] leaf test)
     if (geom == 0) {
         Struct_14052e640_rec* rec = (Struct_14052e640_rec*)*ctx;  // src: GUESS (medium) (record pointer from ctx[0])
         if (rec->unkC8 != 0) {
-            Opaque_14052e640_obj* obj = (Opaque_14052e640_obj*)self->AsNode();  // src: GUESS (medium) (vt[3] object)
+            NiNode* obj = self->AsNode();  // src: GUESS (medium) (vt[3] object)
             if (BGSWaterAudio_IsSoundNode(BGSWaterAudio_pInstance, obj) != 0) BGSWaterAudio_RegisterWaterAudioEmitter(BGSWaterAudio_pInstance, obj, rec->unkC8);
         }
     } else if (geom->shaderProperty != 0) {
         BSShaderProperty* shader = geom->shaderProperty;  // src: GUESS (medium) (shader property of geometry)
         Opaque_14052e640_q* q = (Opaque_14052e640_q*)shader->GetRTTI();  // src: GUESS (low) (vt[2] result)
         if (q == (void*)g_SetShaderPropertyValueRecursive_data) {
-            TESWaterSystem_AddWater(TESWaterSystem_pInstance, geom, *ctx, (int)(unsigned long long)((Struct_14052e640_a1*)ctx)->unk08, ((Struct_14052e640_a1*)ctx)->unk10, (unsigned char)(unsigned long long)((Struct_14052e640_a1*)ctx)->unk18, *((unsigned char*)((Struct_14052e640_ctx*)ctx)->unk19));
+            TESWaterSystem_AddWater(TESWaterSystem_pInstance, geom, *ctx, (int)(unsigned long long)((Struct_14052e640_a1*)ctx)->unk08, ((Struct_14052e640_a1*)ctx)->unk10, (unsigned char)(unsigned long long)((Struct_14052e640_a1*)ctx)->unk18, *(((Struct_14052e640_ctx*)ctx)->unk19));
         }
     }
     Struct_140fdf350_node* node = (Struct_140fdf350_node*)self->AsNode();  // src: GUESS (medium) (child container node)
@@ -1153,9 +1147,9 @@ unsigned int NiObject::UnregisterRecursive(void* visitContext /* src: GUESS (med
     SKD_FN(14052e790);
     BSFadeNode* self = (BSFadeNode*)this;
     if (self == 0) return 0;
-    BSTriShape* lk = (BSTriShape*)(self->AsTriShape());
+    BSTriShape* lk = (self->AsTriShape());
     if (lk == 0) {
-        Opaque_14052e790_obj* obj = (Opaque_14052e790_obj*)self->AsNode();
+        NiNode* obj = self->AsNode();
         if (BGSWaterAudio_IsSoundNode(BGSWaterAudio_pInstance, obj) != 0) BGSWaterAudio_UnRegisterWaterAudioEmitter(BGSWaterAudio_pInstance, obj);
     } else {
         TESWaterSystem_pInstance->RemoveWater(lk);
@@ -1636,7 +1630,7 @@ unsigned long long NiObject::ApplyByteToMatchingChildren(void** ctx /* src: GUES
             extra->alphaThreshold = ((Struct_141517920_ctx*)ctx)->alphaThreshold;
         }
     }
-    NiNode* children = (NiNode*)self->AsNode();  // src: GUESS (medium) (vslot 3 child list)
+    NiNode* children = self->AsNode();  // src: GUESS (medium) (vslot 3 child list)
     if (children != 0) {
         unsigned int childCount = children->children.freeIdx;  // src: GUESS (medium) (u16 child count)
         if (childCount != 0) {
@@ -1695,8 +1689,8 @@ unsigned int NiObject::sub_141517ec0(void* state /* src: GUESS (medium) */) {
         // Leaf path: geometry has a shader property matching one of two known types.
         BSLightingShaderProperty* shaderProp = (BSLightingShaderProperty*)geometry->shaderProperty;  // src: GUESS (medium) [retyped vcall BSLightingShaderProperty: GUESS (confidence: medium), read off the code]
         if (shaderProp &&
-            (shaderProp->GetRTTI() == (void*)BSLightingShaderProperty_ms_RTTI ||
-             shaderProp->GetRTTI() == (void*)BSGrassShaderProperty_ms_RTTI)) {
+            (shaderProp->GetRTTI() == BSLightingShaderProperty_ms_RTTI ||
+             shaderProp->GetRTTI() == BSGrassShaderProperty_ms_RTTI)) {
             ((void (*)(void* p, int id, bool b))BSShaderProperty_SetFlags)(shaderProp, 0x17, true);
             if (*((Struct_141517ec0_state*)state)->unk10)
                 ((void (*)(void* p, int id, bool b))BSShaderProperty_SetFlags)(shaderProp, 0x3c, true);
@@ -1739,16 +1733,16 @@ unsigned long long NiObject::UpdateFadeRecursive(float* limit /* src: GUESS (med
     NiAVObject* self /* src: GUESS (medium) */ = (NiAVObject*)this;
     unsigned long long result = 0;  // src: GUESS (high)
     if (self != nullptr) {
-        BSGeometry* host = (BSGeometry*)(self->AsGeometry());  // src: GUESS (medium)
+        BSGeometry* host = (self->AsGeometry());  // src: GUESS (medium)
         if (host != 0) {
             BSShaderProperty* payload = host->shaderProperty;  // src: GUESS (medium)
-            if (payload != 0 && (*((char*)((Struct_141518220_limit*)limit)->checkAlpha) == 0 || *limit < payload->QMaterialAlpha())) {
+            if (payload != 0 && (*(((Struct_141518220_limit*)limit)->checkAlpha) == 0 || *limit < payload->QMaterialAlpha())) {
                 // wake the payload only when its state word at +0x30 is idle
                 if (payload->material->uniqueCode == 0) payload->SetMaterial(payload->material, true);
                 payload->SetMaterialAlpha(*limit);
             }
         } else {
-            NiNode* children = (NiNode*)(self->AsNode());  // src: GUESS (low)
+            NiNode* children = (self->AsNode());  // src: GUESS (low)
             if (children == 0) return 0;
             unsigned short childCount = children->children.freeIdx;  // src: GUESS (medium)
             for (unsigned idx = 0; idx < childCount; ++idx) {  // src: GUESS (medium)
@@ -1807,7 +1801,7 @@ unsigned int NiObject::ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS 
             if (target) {
                 Struct_141534900_uvData* uvData = (Struct_141534900_uvData*)ctx[0];  // src: GUESS (medium)
                 char* extra = ctx[1];  // src: GUESS (low)
-                unsigned char alphaFlag = *((unsigned char*)((Struct_14101a9e0_unk00*)ctx)->unk10);  // src: GUESS (low)
+                unsigned char alphaFlag = *(((Struct_14101a9e0_unk00*)ctx)->unk10);  // src: GUESS (low)
                 ((BSMaterialObject*)uvData)->EnsureLoaded();
                 unsigned int count = uvData->count;  // src: GUESS (medium)
                 if (count) {
@@ -1815,7 +1809,7 @@ unsigned int NiObject::ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS 
                     char** end = it + count;  // src: GUESS (medium)
                     for (; it != end; ++it) {
                         if (*it) {
-                            if ((char*)((NiObject*)(*it))->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
+                            if (((NiObject*)(*it))->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
                                 target->CloneAdditionalShaderProperty((NiObject*)*it);
                                 *(char**)((char*)target->additionalShaderProperty + 0x60) = extra;
                                 ((void (*)(char* shaderProp /* src: GUESS (medium) */, unsigned int flagIndex /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */))BSShaderProperty_SetFlags)((char*)target->additionalShaderProperty, 0x1a, 1);

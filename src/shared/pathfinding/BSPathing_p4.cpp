@@ -3,7 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BSPathing.cpp.
 #include "mem_context.h"
 #include "types/BSPathing.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1404f9830.h"
 #include <intrin.h>
@@ -65,9 +65,9 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" Struct_1404f9830* BSPathingSolution_ctor(char* self);
 extern "C" void BSPathingSolution_dtor(char* self);
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);
+extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;
-extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 // 1411b6ab0
 namespace {

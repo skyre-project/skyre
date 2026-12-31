@@ -2,7 +2,7 @@
 // sub_1411a2d90 -- set a float gamma on a record: clamp to the table maximum (logging a diagnostic
 // through sub_1411a16f0 when clamped), set the dirty bit (+8), store the float at +0x2c and the
 // fixed-point integer (x100000 + 0.5, truncated) at +0x140; a zero gamma logs a notice.
-#include "types/Struct_1411a3740.h"
+#include "types/png_info.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,15 +20,15 @@ extern "C" char DAT_141ab8fb0[];  // clamp message
 extern "C" char DAT_141ab8fd0[];  // zero message
 extern "C" void png_warning_a16f0(void* log, const char* msg);  // 1411a16f0
 
-extern "C" void sub_1411a2d90(void* readContext /* src: GUESS (medium) */, Struct_1411a3740* info /* src: GUESS (medium) */, double gamma) {
+extern "C" void sub_1411a2d90(void* readContext /* src: GUESS (medium) */, png_info* info /* src: GUESS (medium) */, double gamma) {
     if (readContext == 0 || info == 0) return;
     double v = gamma;
     if (gamma > DAT_141ab93f8) {
         png_warning_a16f0(readContext, str_LimitingGammaTo2147483);
         v = DAT_141ab93f8;
     }
-    info->validChunks |= 1;
+    info->valid |= 1;
     ((Struct_1411a2d90_p2*)info)->gamma = v;
-    info->scaledGamma = (int)(v * kDouble_100000 + kDouble_0p5);
+    info->int_gamma = (int)(v * kDouble_100000 + kDouble_0p5);
     if (v == 0.0) png_warning_a16f0(readContext, str_SettingGamma0);
 }

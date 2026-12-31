@@ -5,8 +5,6 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include <windows.h>
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
-// Opaque_140870110_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140870110_ctx;
 struct Opaque_140870170_resolved;
 extern "C" long long* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(void* a);  // 1408712e0
 extern "C" bool ChildSelectorBase_ValidateChildren(CombatBehaviorTreeNodeObjectBase* a, void* b);  // 14086fa60
@@ -14,7 +12,7 @@ extern "C" bool ChildSelectorBase_ValidateChildren(CombatBehaviorTreeNodeObjectB
 // sub_140870110  name: ConditionalChildSelector::SelectChild  // src: FO4_PDB (ConditionalChildSelector::SelectChild, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.900), agrees with candidate rank 1)
 int ConditionalChildSelector::SelectChild(CombatBehaviorTreeNode* list /* src: GUESS (medium) */, int startIndex /* src: GUESS (medium) */) {
     SKD_FN(140870110);
-    Opaque_140870110_ctx* ctx /* src: GUESS (low) */ = (Opaque_140870110_ctx*)this;
+    ConditionalChildSelector* ctx /* src: GUESS (low) */ = this;
     unsigned index = startIndex + 1;  // src: GUESS (medium)
     if (index >= list->childCount)
         return -1;

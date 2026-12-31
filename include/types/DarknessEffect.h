@@ -61,7 +61,6 @@ struct DarknessEffect_vtbl {
 };
 static_assert(sizeof(DarknessEffect_vtbl) == 0x108, "DarknessEffect vtable");
 
-struct Struct_1405baa30;  // classhdr: method type
 struct DarknessEffect : public ValueModifierEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~DarknessEffect();                   // slot 000
@@ -75,7 +74,7 @@ struct DarknessEffect : public ValueModifierEffect {
     SKD_METHOD DarknessEffect* Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405c55f0
     SKD_METHOD void* Finish_1405c57b0();                // sub_1405c57b0
     SKD_METHOD DarknessEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405c5850
-    static SKD_METHOD DarknessEffect* Instantiate_1405c5620(Actor* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, Struct_1405baa30* initC /* src: GUESS (low) */); // sub_1405c5620
+    static SKD_METHOD DarknessEffect* Instantiate_1405c5620(Actor* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, Effect* initC /* src: GUESS (low) */); // sub_1405c5620
 };
 
 static_assert(sizeof(DarknessEffect) == 0x98, "DarknessEffect layout");

@@ -41,7 +41,6 @@ struct hkReferencedObject;
 struct hkpWorld;
 struct bhkTriangleShape;
 
-struct Struct_1410b2530;  // classhdr: method type
 struct bhkShape;  // classhdr: method type
 struct BSStream;  // classhdr: method type
 struct bhkTriangleShape_vtbl {
@@ -119,7 +118,7 @@ struct bhkTriangleShape : public bhkConvexShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct(__int64 flags /* src: GUESS (medium) */);           // sub_1410b1c40
-    SKD_METHOD Struct_1410b2530* Clone(void* cloning /* src: GUESS (low) */); // sub_1410b1d20
+    SKD_METHOD bhkTriangleShape* Clone(void* cloning /* src: GUESS (low) */); // sub_1410b1d20
     SKD_METHOD __int64 GetScaledTransform(bhkShape* unusedArg /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */); // sub_1410b1df0
     __declspec(noinline) void KillCinfo(bool teardown /* src: GUESS (low) */);           // sub_1410b1f80
     SKD_METHOD __int64 Init(uint32_t* srcData /* src: GUESS (low) */);           // sub_1410b2030
@@ -129,8 +128,8 @@ struct bhkTriangleShape : public bhkConvexShape {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNew /* src: GUESS (medium) */); // sub_1410b1e80
     SKD_METHOD void CopyCinfo(void* record__p);         // sub_1410b23c0
     static SKD_METHOD bhkTriangleShape* Create_1410b1c80(); // sub_1410b1c80
-    static SKD_METHOD Struct_1410b2530* Create_1410b24a0(); // sub_1410b24a0
-    SKD_METHOD Struct_1410b2530* Construct_1410b2530(); // sub_1410b2530
+    static SKD_METHOD bhkTriangleShape* Create_1410b24a0(); // sub_1410b24a0
+    SKD_METHOD bhkTriangleShape* Construct_1410b2530(); // sub_1410b2530
 };
 
 static_assert(sizeof(bhkTriangleShape) == 0x28, "bhkTriangleShape layout");

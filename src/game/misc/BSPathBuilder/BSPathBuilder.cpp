@@ -34,7 +34,7 @@
 #include <new>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_140650a90.h"
 #include "types/BSWin32TaskletManager.h"
 #include "types/BSPathingSearchRayCast.h"
@@ -164,9 +164,6 @@ static_assert(sizeof(Struct_141208400_outPoints) == 0x20, "Struct_141208400_outP
 
 // Opaque_141207fd0_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141207fd0_extra;
-
-// Opaque_141204690_reqDestLog: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141204690_reqDestLog;
 
 namespace {
 // Struct_141204d70_arr2Data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1062,7 +1059,7 @@ unsigned int BSPathBuilder::BuildPath_141204690() {
 
         PathingRequest* reqOriginLog = this->request;  // src: GUESS (low)
         IPathBuilderTracker_MessageWithPathingLocation(this->GetNullPathTracker(), (long long)&reqOriginLog->start, (long long)"Request Origin: ");
-        Opaque_141204690_reqDestLog* reqDestLog = (Opaque_141204690_reqDestLog*)&this->request->goal.location;  // src: GUESS (low)
+        BSPathingLocation* reqDestLog = (BSPathingLocation*)&this->request->goal.location;  // src: GUESS (low)
         IPathBuilderTracker_MessageWithPathingLocation(this->GetNullPathTracker(), (long long)reqDestLog, (long long)"Request Destination: ");
 
         if (originNavmesh && destNavmesh) {
@@ -2162,7 +2159,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
     {
         Rec found;
         ByValue copy;
-        Struct_1411b6600* arg = ((Struct_1411b6600 * (*)(void* dst, const void* src)) BSPathingLocation_ctor_b6600)(copy.d, req);  // src: GUESS (medium)
+        BSPathingLocation* arg = ((BSPathingLocation * (*)(void* dst, const void* src)) BSPathingLocation_ctor_b6600)(copy.d, req);  // src: GUESS (medium)
         if (BSPathingSearchRayCast_FindClosestOpenEdge(this, arg, found.d, flagIn)) {
             ((void (*)(char* out, char* req))BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add)(out, req);
             Functor f;
@@ -2171,7 +2168,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
             unsigned idx = ((unsigned (*)(void* size, void* functor, unsigned cap, unsigned elemSize))BSTArrayBase_AddUninitialized)(&((Struct_141207b30_out*)out)->count[0], &f, ((Struct_141207b30_out*)out)->capacity, 0x30);  // src: GUESS (medium)
             f.vtbl = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu)
-                ((Struct_1411b6600 * (*)(void* dst, const void* src)) BSPathingLocation_ctor_b6600)(((Struct_141207b30_out*)out)->locations + (unsigned long long)idx * 0x30, found.d);
+                ((BSPathingLocation * (*)(void* dst, const void* src)) BSPathingLocation_ctor_b6600)(((Struct_141207b30_out*)out)->locations + (unsigned long long)idx * 0x30, found.d);
             result = 1;
         } else {
             result = 2;

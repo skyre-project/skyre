@@ -2,7 +2,7 @@
 // Layout: types/Scaleform__HeapPT__AllocEngine.h
 #include "types/Scaleform__HeapPT__AllocEngine.h"
 #include "types/Struct_141193fc0.h"
-#include "types/Struct_141193720.h"
+#include "types/GHeapAllocEngine.h"
 #include <stdint.h>
 // Opaque_141193fc0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141193fc0_block;
@@ -40,6 +40,6 @@ unsigned long long Scaleform__HeapPT__AllocEngine::GetUsableSize(const Struct_14
 // sub_141194080: computes qword[+0x718] - (qword[+0x650] << qword[+0x28]) - qword[+0x720]
 uint64_t Scaleform__HeapPT__AllocEngine::GetUsedSpace() {
     SKD_FN(141194080);
-    const Struct_141193720* object = (const Struct_141193720*)this;
-    return (const uint64_t)object->footprint - ((const uint64_t)object->unk650 << (const uint64_t)object->bitSetShift) - (const uint64_t)object->unk720;
+    const GHeapAllocEngine* object = (const GHeapAllocEngine*)this;
+    return (const uint64_t)object->Footprint - ((const uint64_t)object->Allocator_Bin_FreeBlocks << (const uint64_t)object->Allocator_MinAlignShift) - (const uint64_t)object->TinyFreeSpace;
 }

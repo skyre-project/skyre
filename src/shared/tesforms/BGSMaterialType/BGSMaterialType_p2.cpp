@@ -76,8 +76,6 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void BSTHashMap_u32_u64_Insert(void* a, void* b, void* c, void* d);  // 1403228d0
 extern "C" char DAT_14207e298[];
 extern "C" long long DAT_1420cee50;
-// Opaque_1403227e0_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403227e0_key;
 extern "C" extern __declspec(thread) int _Init_thread_epoch;
 extern "C" void __cdecl _Init_thread_header(int* guard);
 extern "C" void __cdecl _Init_thread_footer(int* guard);
@@ -270,7 +268,7 @@ unsigned int BGSMaterialType::GetIsStairs(s64 key /* src: GUESS (medium) */) {
     BGSMaterialType* material = BGSMaterialType::GetMaterialType(key);  // src: GUESS (medium)
     if (material)
         // byte read at +0x44: the low byte of material->flags, kept as a byte access to match the code
-        return (unsigned int)(unsigned char)((char)(*((unsigned char*)&material->flags) & 1));
+        return (unsigned int)(unsigned char)((char)(*(&material->flags) & 1));
     return 0;
 }
 
@@ -280,7 +278,7 @@ unsigned int BGSMaterialType::GetIsStairs(s64 key /* src: GUESS (medium) */) {
 // destroyed at exit by dtor_14173dc40). Returns whether the lookup hit.
 bool BGSMaterialType::GetMaterialName(void* outName /* src: GUESS (medium) */) {
     SKD_FN(1403227e0);
-    Opaque_1403227e0_key* key /* src: GUESS (low) */ = (Opaque_1403227e0_key*)this;
+    BGSMaterialType* key /* src: GUESS (low) */ = this;
     BGSMaterialType* entry = BGSMaterialType::GetMaterialType((int)key);  // material lookup result; materialName sits at +0x28 (src: GUESS (low))
     void* name;  // name source for the copy: material name or shared empty string (src: GUESS (medium))
     if (entry) {

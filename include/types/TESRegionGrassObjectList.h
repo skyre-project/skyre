@@ -17,7 +17,6 @@ struct TESRegionGrassObjectList_vtbl {
 static_assert(sizeof(TESRegionGrassObjectList_vtbl) == 0x8, "TESRegionGrassObjectList vtable");
 
 struct TESRegionGrassObject;  // classhdr: method type
-struct Struct_1402545b0;  // classhdr: method type
 struct TESRegionGrassObjectList {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~TESRegionGrassObjectList();         // slot 000
@@ -39,7 +38,7 @@ struct TESRegionGrassObjectList {
     SKD_METHOD void* Find(int typeId /* src: GUESS (medium) */, int subTypeId /* src: GUESS (medium) */); // sub_140254c30
     SKD_METHOD TESRegionGrassObjectList* Copy(TESRegionGrassObjectList* existing /* src: GUESS (medium) */); // sub_140254ce0
     SKD_METHOD void MergeLists(float percentA /* src: GUESS (low) */, void* listHead__p, float percentB /* src: GUESS (low) */); // sub_140254de0
-    SKD_METHOD Struct_1402545b0* Construct_1402545b0(char ownsFlag /* src: GUESS (medium) */); // sub_1402545b0
+    SKD_METHOD TESRegionGrassObjectList* Construct_1402545b0(char ownsFlag /* src: GUESS (medium) */); // sub_1402545b0
     SKD_METHOD char RemoveFormEntry(unsigned key0 /* src: GUESS (low) */, unsigned key1 /* src: GUESS (low) */); // sub_1402549f0
 };
 

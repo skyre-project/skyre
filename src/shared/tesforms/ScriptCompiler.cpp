@@ -139,8 +139,6 @@ struct Struct_14034b6d0_rec {
 };
 static_assert(sizeof(Struct_14034b6d0_rec) == 0x414, "Struct_14034b6d0_rec layout");
 }
-// Opaque_14034b6d0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14034b6d0_ctx;
 namespace {
 // Struct_14034b6d0_cmd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034b6d0_cmd {
@@ -160,8 +158,6 @@ struct Struct_14034b7f0_apCompileData {
 };
 static_assert(sizeof(Struct_14034b7f0_apCompileData) == 0x80, "Struct_14034b7f0_apCompileData layout");
 }
-// Opaque_14034b7f0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14034b7f0_ctx;
 namespace {
 // Struct_14034b7f0_node_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14034b7f0_node::unk00; class not known)
 struct Struct_14034b7f0_node_unk00 {
@@ -270,7 +266,7 @@ ScriptCommandDefinition* ScriptCompiler::GetFunctionDef(int id) {
 int ScriptCompiler::GetNextExpression(void* st__p) {
     SKD_FN(14034b150);
     CompileState* st = (CompileState*)st__p;
-    (void)((void*)this);
+    (void)(this);
     const char* text = st->text;
     u64 textLength = 0;  // src: GUESS (high) strlen of st->text
     while (text[textLength]) ++textLength;
@@ -496,7 +492,7 @@ unsigned int ScriptCompiler::CountIfLines(void* apCompileData__p, unsigned int* 
 // Walks script command list at a2+0x78 validating Begin/End block nesting; returns 1 if valid, 0 after reporting an error.
 char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* name src: FO4_PDB */) {
     SKD_FN(14034b6d0);
-    Opaque_14034b6d0_ctx* ctx /* src: GUESS (low) */ = (Opaque_14034b6d0_ctx*)this;
+    ScriptCompiler* ctx /* src: GUESS (low) */ = this;
     char inBlock = 0;  // src: GUESS (medium) (Begin/End nesting flag)
     Struct_14034b6d0_cmd* cmd = (Struct_14034b6d0_cmd*)((Struct_14034b6d0_apCompileData*)apCompileData)->lineList;  // src: GUESS (medium) (list head at +0x78)
     if (!cmd) return 1;
@@ -543,7 +539,7 @@ char ScriptCompiler::Compile_14034b6d0(ScriptCompileContext* apCompileData /* na
 // Scans a begin/end block stack at a2+0x78 for matching markers; returns the nesting count or -1 on error.
 int ScriptCompiler::CountBlockLines(void* apCompileData__p, int* apStartingLine /* name src: FO4_PDB */) {
     SKD_FN(14034b7f0);
-    Opaque_14034b7f0_ctx* ctx /* src: GUESS (low) */ = (Opaque_14034b7f0_ctx*)this;
+    ScriptCompiler* ctx /* src: GUESS (low) */ = this;
     Struct_14034b7f0_apCompileData* apCompileData /* name src: FO4_PDB */ = (Struct_14034b7f0_apCompileData*)apCompileData__p;
     unsigned nestDepth = 0;  // src: GUESS (medium)
     int foundEnd = 0;  // src: GUESS (medium)

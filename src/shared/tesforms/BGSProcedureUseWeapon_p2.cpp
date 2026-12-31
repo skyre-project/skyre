@@ -1,6 +1,7 @@
 // BGSProcedureUseWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseWeapon.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseWeapon.cpp.
+#include "types/ProcedureFactory.h"
 #include "types/BGSLoadedReferenceCollection.h"
 #include "types/PackageTarget.h"
 #include "types/TESActorBase.h"
@@ -306,8 +307,8 @@ extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154
 extern "C" void* ActionInput_ctor(void* self, int a2, Actor* refA, void* a4, void* refB);  // 1401f3a20
 extern "C" void* BSFixedString_ctor_f3330(void* out);  // 1401f3330
 extern "C" unsigned char TESActionData_Process(char* a);  // 14078db80
-extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" void* BSFixedString_assign_b11e0(void* self, const void* other);  // 140eb11e0
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
 extern "C" bool ReturnFalse_9fa40(char* self, char flag);  // 14069fa40
 extern "C" float CombatFormulas_CalcAttackActionPointsDrain(char* self, char* rec);  // 14041f760
@@ -1301,7 +1302,7 @@ void BGSProcedureUseWeapon::InitSDM() {
         crt_Init_thread_header(&BGSProcedureUseWeapon_InitSDM_guard);
         if (BGSProcedureUseWeapon_InitSDM_guard == -1) {
             Opaque_1404918b0_creatorSlot* creatorSlot = (Opaque_1404918b0_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_31;  // src: GUESS (medium) (address of creator slot passed to registration)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, &creatorSlot);
+            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, &creatorSlot);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_31 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_30;
             crt_atexit(dtor_14178bb90);  // register atexit cleanup
             crt_Init_thread_footer(&BGSProcedureUseWeapon_InitSDM_guard);

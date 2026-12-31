@@ -23,7 +23,6 @@ struct Pathing;
 struct FindTriangleForLocationFilterCheckDeltaZ;  // classhdr: method type
 struct TESObjectCELL;  // classhdr: method type
 struct TESWorldSpace;  // classhdr: method type
-struct Struct_1411b6f20;  // classhdr: method type
 struct TESObjectREFR;  // classhdr: method type
 struct TESForm;  // classhdr: method type
 struct PathingQueryObject;  // classhdr: method type
@@ -58,7 +57,7 @@ static_assert(sizeof(Pathing_vtbl) == 0x48, "Pathing vtable");
 
 struct BSPathing;  // classhdr: method type
 struct Actor;  // classhdr: method type
-struct Struct_1411b6600;  // classhdr: method type
+struct BSPathingLocation;
 struct Struct_1404dab30;  // classhdr: method type
 struct Pathing {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -100,7 +99,7 @@ struct Pathing {
     SKD_METHOD BSEventNotifyControl ProcessEvent(void* evt__p);          // sub_1404dbad0
     SKD_METHOD Pathing* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1404df070
     SKD_METHOD bool GetPathingCell(void* b, TESObjectCELL* cell /* src: GUESS (high) */, TESWorldSpace* worldSpace /* src: GUESS (high) */, void* e); // sub_1404db070
-    SKD_METHOD void* MakePathingLocation(Struct_1411b6f20* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */); // sub_1404d7280
+    SKD_METHOD void* MakePathingLocation(BSPathingLocation* result /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */); // sub_1404d7280
     SKD_METHOD void* MakePathingLocation(void* out /* src: GUESS (medium) */, void* locationData /* src: GUESS (low) */, TESForm* form /* src: GUESS (medium) */); // sub_1404d74c0
     SKD_METHOD void FindClosePoint(PathingQueryObject** queryPoint /* src: GUESS (low) */, float* outPoint /* src: GUESS (medium) */);   // sub_1404d7d70
     SKD_METHOD unsigned char FindClosePointViaNavMesh(PathingQueryObject** managerHandle /* src: GUESS (medium) (deref gives manager) */, unsigned* queryPoint /* src: GUESS (medium) (3 floats written) */); // sub_1404d7ec0
@@ -126,7 +125,7 @@ struct Pathing {
     SKD_METHOD void* MakePathingLocation_1404d71a0(void* out__p, Actor* key); // sub_1404d71a0
     SKD_METHOD long long MakePathingLocation_1404d7630(long long outHandle /* src: GUESS (medium) */, float* pos /* src: GUESS (high) */); // sub_1404d7630
     SKD_METHOD long long GetPotentialNavMeshInfoForActorLocation(TESObjectREFR* pActor /* name src: FO4_PDB */); // sub_1404d7880
-    SKD_METHOD Struct_1411b6600* FindClosestReachableLocation(Struct_1411b6600* outVec /* src: GUESS (high) */, char* ref1 /* src: GUESS (medium) */, Struct_1411b6f20* ref2 /* src: GUESS (medium) */, float radius /* src: GUESS (low) */); // sub_1404d8a20
+    SKD_METHOD BSPathingLocation* FindClosestReachableLocation(BSPathingLocation* outVec /* src: GUESS (high) */, char* ref1 /* src: GUESS (medium) */, BSPathingLocation* ref2 /* src: GUESS (medium) */, float radius /* src: GUESS (low) */); // sub_1404d8a20
     SKD_METHOD unsigned int GetCoverPoints(float** requestHolder /* src: GUESS (low) */, clib::BSScrapArray<void>* coverOutput /* src: GUESS (low) */); // sub_1404d8cc0
     SKD_METHOD void FindConnectedNavmeshesForLocation(void* location__p, float radius /* src: GUESS (high) */, void* navMeshesOut /* src: GUESS (medium) */); // sub_1404da740
     SKD_METHOD void FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long navMeshOutput /* src: GUESS (low) */); // sub_1404da860

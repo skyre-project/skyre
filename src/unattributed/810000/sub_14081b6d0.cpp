@@ -8,9 +8,6 @@ struct Actor;
 // Opaque_14081b6d0_center: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14081b6d0_center;
 
-// Opaque_14081b6d0_heldRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14081b6d0_heldRef;
-
 namespace {
 // Struct_14081b6d0_recordList: a record only this function uses, as far as it is known; src: SHAPE (the class is CombatGroup, field names from there)
 struct Struct_14081b6d0_recordList {
@@ -50,7 +47,7 @@ extern "C" long long sub_14081b6d0(Struct_14081b6d0_recordList* recordList /* sr
         unsigned handle = *(unsigned*)(offset + (char*)recordList->memberArray);  // src: GUESS (medium)
         refObj = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);
-        Opaque_14081b6d0_heldRef* heldRef = (Opaque_14081b6d0_heldRef*)refObj;  // src: GUESS (medium) // keeps a reference alive until the end of this iteration
+        TESObjectREFR* heldRef = refObj;  // src: GUESS (medium) // keeps a reference alive until the end of this iteration
         if (refObj) {
             if ((char*)refObj != excluded) {
                 if (Actor_IsInActiveCombat((Actor*)refObj)) {

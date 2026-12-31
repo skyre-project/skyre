@@ -3,7 +3,7 @@
 #include "mem_context.h"
 #include "types/Struct_140a0b670.h"
 #include "types/NativeFunction1.h"
-#include "types/Struct_140a29b60.h"
+#include "types/NativeFunction1.h"
 struct BSScript__IVirtualMachine;
 extern "C" char vtbl_1419a0f98[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
@@ -11,7 +11,7 @@ extern "C" long long* BSScript_TypeTraits_TESWordOfPower_QTypeInfo(void* out, BS
 
 // sub_140a29b60  name: NativeFunction1::NativeFunction1  // src: GUESS (confidence: high) (calls NativeFunctionBase ctor first, then sets the vtable and stores the arg at +0x50)
 // sub_140a29b60: NativeFunction1<StaticFunctionTag,void,TESWordOfPower*> ctor
-Struct_140a29b60* NativeFunction1::Construct_140a29b60(long long name /* src: GUESS (low) */, long long cls /* src: GUESS (low) */, long long stubPtr /* src: GUESS (low) */, void** vmHandle /* src: GUESS (low) */) {
+NativeFunction1* NativeFunction1::Construct_140a29b60(long long name /* src: GUESS (low) */, long long cls /* src: GUESS (low) */, long long stubPtr /* src: GUESS (low) */, void** vmHandle /* src: GUESS (low) */) {
     SKD_FN(140a29b60);
     try {
         BSScript_NF_util_NativeFunctionBase_ctor(this /* src: GUESS (low) */, (const char*)name, (const char*)cls, 1, 1);
@@ -22,5 +22,5 @@ Struct_140a29b60* NativeFunction1::Construct_140a29b60(long long name /* src: GU
     ((*(int64_t*)&this->_retType)) = 0;
     Struct_140a0b670* inner = (Struct_140a0b670*)(*(void**)&this->_descTable);  // src: GUESS (low)
     *(long long*)&inner->second = *BSScript_TypeTraits_TESWordOfPower_QTypeInfo(&vmHandle, (BSScript__IVirtualMachine*)*vmHandle);  // src: GUESS (low)
-    return (Struct_140a29b60*)this;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }

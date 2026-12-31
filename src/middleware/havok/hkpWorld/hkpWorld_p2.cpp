@@ -25,8 +25,6 @@ struct Struct_140b55940_a1 {
     long long world;  // 10  src: GUESS (medium)
 };
 }
-// Opaque_140b55940_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140b55940_r;
 namespace {
 // Struct_140b55940_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b55940_item {
@@ -212,7 +210,7 @@ void* hkpWorld::addConstraint(void* item__p) {
     hkpConstraintInstance_pointNullsToFixedRigidBody(item);
     this->lastConstraintUID++;
     item->lastConstraintUID = this->lastConstraintUID;
-    Opaque_140b55940_r* r = (Opaque_140b55940_r*)hkpWorldOperationUtil_addConstraintImmediately(this, item, 1);  // src: GUESS (low) result of the run step
+    hkpConstraintInstance* r = hkpWorldOperationUtil_addConstraintImmediately(this, item, 1);  // src: GUESS (low) result of the run step
     if (((hkpConstraintInstance*)item)->getType() == 1) {
         if (((Struct_140b55940_a1*)item->action)->world == 0) hkpWorld_addAction(this, item->action);
         Struct_140b55940_s* p = (Struct_140b55940_s*)(item->constraintData);  // src: GUESS (medium) owner, notified after run
@@ -284,7 +282,7 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
                         intptr_t typeB = otherShape->typeB;
                         char* disp = (char*)cdInput->dispatcher;
                         uint8_t agentIdx = ((uint8_t(*)[32])((Struct_agentTable*)disp)->unk2B0)[row][typeB];
-                        (*(void(__fastcall**)(void**, void**, char*, char*))((char*)&((Struct_140b5a960_disp_el*)((Struct_140b5a960_disp_h*)disp)->agentFuncs)[(size_t)agentIdx]))(
+                        (*(void(__fastcall**)(void**, void**, char*, char*))(&((Struct_140b5a960_disp_el*)((Struct_140b5a960_disp_h*)disp)->agentFuncs)[(size_t)agentIdx]))(
                             (void**)collidable, other, (char*)cdInput, (char*)collector);
                         if ((uint8_t)collector->earlyOut != 0)
                             break;

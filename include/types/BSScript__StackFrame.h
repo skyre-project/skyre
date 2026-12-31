@@ -7,7 +7,6 @@
 #include "skd.h"
 #include "types/BSScript__Variable.h"
 
-struct Struct_14149c7d0;  // classhdr: method type
 struct Struct_14149ca70;  // classhdr: method type
 struct BSScript__IVMSaveLoadInterface;  // classhdr: method type
 struct BSScript__IVirtualMachine;  // classhdr: method type
@@ -15,7 +14,7 @@ struct BSMemStorage;  // classhdr: method type
 struct BSScript__Internal__VirtualMachine;  // classhdr: method type
 struct BSScript__Stack;
 struct BSScript__StackFrame {
-    SKD_METHOD BSScript__StackFrame* StackFrame(Struct_14149c7d0* owner /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_14149c7d0
+    SKD_METHOD BSScript__StackFrame* StackFrame(BSScript__Stack* owner /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_14149c7d0
     SKD_METHOD bool InitFrame(Struct_14149ca70* apFunc /* name src: FO4_PDB */, volatile long** apObjType /* name src: FO4_PDB */, unsigned long long* akSelf /* name src: FO4_PDB */, void* akArguments__p); // sub_14149ca70
     SKD_METHOD void PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */, BSScript__IVirtualMachine* akVM /* name src: FO4_PDB */); // sub_14149cc60
     SKD_METHOD bool SaveFrame(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* ctx /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* logSink /* src: GUESS (medium) */, unsigned int stackIndex /* src: GUESS (medium) */, unsigned int frameIndex /* src: GUESS (medium) */); // sub_14149cf60

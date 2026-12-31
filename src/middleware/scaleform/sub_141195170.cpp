@@ -3,17 +3,17 @@
 // (+0x6f8). Otherwise take the used space in 16-byte units ((+0x718 - (+0x650 << +0x28) - +0x720 + 0x10) >> 4),
 // round it up to the granularity, take the highest power of two not above it, and clamp it to
 // [granularity, 4 * granularity].
-#include "types/Struct_141193720.h"
+#include "types/GHeapAllocEngine.h"
 #include "global_names.h"  // global names
 extern "C" unsigned char DAT_141ab7ad0[];
 
-extern "C" unsigned long long sub_141195170(Struct_141193720* self) {
+extern "C" unsigned long long sub_141195170(GHeapAllocEngine* self) {
     if (!self->unk6E9)
-        return self->granularity;
-    unsigned long long g = self->granularity;
-    unsigned long long used = (self->footprint -
-                               (self->unk650 << (unsigned char)self->bitSetShift) -
-                               self->unk720 + 0x10) >>
+        return self->Granularity;
+    unsigned long long g = self->Granularity;
+    unsigned long long used = (self->Footprint -
+                               (self->Allocator_Bin_FreeBlocks << (unsigned char)self->Allocator_MinAlignShift) -
+                               self->TinyFreeSpace + 0x10) >>
                               4;
     unsigned long long v = used + g - 1;
     v -= v % g;

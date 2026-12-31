@@ -13,8 +13,6 @@
 #include "global_names.h"  // global names
 #include "types/IProcedureTreeExecState.h"
 #include "types/TESForm.h"
-namespace {
-}
 extern "C" char DAT_142096120[];
 extern "C" char DAT_1417f74c0[];
 extern "C" char DAT_14207e470[];
@@ -39,8 +37,6 @@ static_assert(sizeof(Struct_14032e580_cursor) == 0x8, "Struct_14032e580_cursor l
 }
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);
 extern "C" char DAT_142096125[];
-// Opaque_14032e8e0_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14032e8e0_unused;
 // Opaque_14032e960_pExpr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14032e960_pExpr;
 extern "C" bool Script_GetValue(double* out, char* data, unsigned* off, TESObjectREFR* a4, TESObjectREFR* a5, Script* script, ScriptLocals* ctx, char flag);
@@ -375,7 +371,7 @@ done:
 // sub_14032e8e0: len = strlen(a2); return first i in [0,16) with strncmp(table[i], a2, len)==0, else 16
 int CExpression::GetOperator(const char* query /* src: GUESS (medium) */) {
     SKD_FN(14032e8e0);
-    Opaque_14032e8e0_unused* unused /* src: GUESS (low) */ = (Opaque_14032e8e0_unused*)this;
+    CExpression* unused /* src: GUESS (low) */ = this;
     const char* s = query;  // src: GUESS (medium)
     size_t n = (size_t)-1;  // src: GUESS (high) strlen length
     do

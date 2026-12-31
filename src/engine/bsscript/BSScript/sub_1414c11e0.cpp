@@ -2,7 +2,7 @@
 // sub_1414c11e0: loads VM stacks from save game stream and cleans up failed/unloaded stacks
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BSScript__Object.h"
-#include "types/Struct_14149c7d0.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSMemStorage.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -78,7 +78,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void BSScript_Object_UnlockForRunning(void* self, void* node);  // 14148f380
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350: BSScript::Stack::Dtor
-extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* self);  // 14149e420
+extern "C" char BSScript_Stack_PopFrame(BSScript__Stack* self);  // 14149e420
 extern "C" bool BSScript_Stack_LoadStack(void* stack, BSMemStorage* stream, char* a3, char* log, void* a5, bool* outOk);  // 14149f7c0
 extern "C" unsigned long long* sub_1414cd090(char* map, unsigned long long* outIter, unsigned long long* iter);
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
@@ -280,12 +280,12 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                         }
                     }
                 }
-                Struct_14149c7d0* stackData = (Struct_14149c7d0*)(sp.p);  // src: GUESS (medium)
-                if (stackData->tasklet || !stackData->frameCount)
+                BSScript__Stack* stackData = (BSScript__Stack*)(sp.p);  // src: GUESS (medium)
+                if (stackData->owningTasklet || !stackData->frames)
                     break;
 
             remove_stack:
-                Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->topFrame;  // src: GUESS (medium)
+                Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->top;  // src: GUESS (medium)
                 while (entryNode) {
                     BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->variable);  // src: GUESS (low)
                     if (obj)

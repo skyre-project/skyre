@@ -8,10 +8,7 @@
 // Opaque_1410a1330_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410a1330_block;
 struct MemoryManager;
-struct Opaque_1410a1330_ctx;
 extern "C" unsigned long long MemoryManager_Size(MemoryManager* mm, void* p, int z);
-// Opaque_1410a13c0_reserved: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410a13c0_reserved;
 // Opaque_1410a1440_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410a1440_block;
 // Opaque_1410a14a0_p: an object the code only passes on; src: SHAPE (class not known)
@@ -31,7 +28,7 @@ void* bhkMemoryAllocator::blockAlloc(int ainBytes /* name src: FO4_PDB */) {
 // sub_1410a1330: MM lazy-init guard, allocate *a2 bytes (align 0x10), store sub_140cddb50 result into *a2, return block.
 void* bhkMemoryAllocator::bufAlloc(int* aiReqNumInOut /* name src: FO4_PDB */) {
     SKD_FN(1410a1330);
-    Opaque_1410a1330_ctx* ctx /* src: GUESS (low) */ = (Opaque_1410a1330_ctx*)this;
+    bhkMemoryAllocator* ctx /* src: GUESS (low) */ = this;
     Opaque_1410a1330_block* block;  // src: GUESS (medium)
     // Lazy-init the memory manager once before the first allocation.
     block = (Opaque_1410a1330_block*)MemoryManager::Instance().Allocate(*aiReqNumInOut, 0x10, true);  // src: GUESS (low)
@@ -43,7 +40,7 @@ void* bhkMemoryAllocator::bufAlloc(int* aiReqNumInOut /* name src: FO4_PDB */) {
 // sub_1410a13c0: fill a2[0..a3) with allocations of size a4 (align 0x10) from the MM singleton, lazy-initialising it.
 void bhkMemoryAllocator::blockAllocBatch(void** apPtrsOut /* name src: FO4_PDB */, int aiNumPtrs /* name src: FO4_PDB */, int aiBlockSize /* name src: FO4_PDB */) {
     SKD_FN(1410a13c0);
-    Opaque_1410a13c0_reserved* reserved /* src: GUESS (low) */ = (Opaque_1410a13c0_reserved*)this;
+    bhkMemoryAllocator* reserved /* src: GUESS (low) */ = this;
     if (aiNumPtrs) {
         int remaining = aiNumPtrs;  // src: GUESS (high)
         unsigned long long size = (unsigned long long)(long long)aiBlockSize;  // src: GUESS (medium)

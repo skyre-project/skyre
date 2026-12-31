@@ -61,8 +61,6 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" int DAT_14219e55c;
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-// Opaque_1404f6e00_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f6e00_item;
 extern "C" char str_1418df908[];
 
 // sub_1404f6d00  name: PathingRequestFlyLand::PathingRequestFlyLand  // src: LE_MAP (??0PathingRequestFlyLand@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -115,7 +113,7 @@ unsigned int PathingRequestFlyLand::GetRuntimeTypeID() {
 // sub_1404f6f10  name: PathingRequestFlyLand::Write  // src: LE_MAP (?Write@PathingRequestFlyLand@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0x3 of PathingRequestFlyLand)
 __int64 PathingRequestFlyLand::Visit(BSPathingStreamWrite* visitor /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(1404f6f10);
-    this->PathingRequestFly::Write((char*)visitor);
+    this->PathingRequestFly::Write(visitor);
     void** visObj = (void**)visitor;  // src: GUESS (medium) visitor object, dispatched through its vtable
     (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocation.x);
     (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocation.y);
@@ -147,7 +145,7 @@ int PathingRequestFlyLand::Load(BSPathingStreamRead* visitor /* src: FO4_PDB */ 
     unsigned int fieldValue;  // src: GUESS (low)
     unsigned int refHandle;  // src: GUESS (low)
     // Base load first, then the Land-specific fields are read through the visitor.
-    this->PathingRequestFly::Read((long long*)visitor);
+    this->PathingRequestFly::Read(visitor);
     visitor->DoRead_1(&this->groundLocation.x);
     visitor->DoRead_1(&this->groundLocation.y);
     visitor->DoRead_1(&this->groundLocation.z);
@@ -189,8 +187,8 @@ PathingRequestFlyLand* PathingRequestFlyLand::DeletingDtor(unsigned int flags /*
 // sub_1404f6e00: invokes virtual slot +0x10 of a2 with (a2, a1); returns a1.
 void* PathingRequestFlyLand::sub_1404f6e00(PathingRequestFlyLand* handler /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1404f6e00);
-    Opaque_1404f6e00_item* item /* src: GUESS (low) */ = (Opaque_1404f6e00_item*)this;
-    handler->CopyTo((BSPathingRequest*)item);
+    PathingRequestFlyLand* item /* src: GUESS (low) */ = this;
+    handler->CopyTo(item);
     return item;  // src: GUESS (low)
 }
 

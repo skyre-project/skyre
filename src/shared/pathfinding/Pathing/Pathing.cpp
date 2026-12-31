@@ -1,6 +1,7 @@
 // Pathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Pathing.h
 #include "mem_context.h"
+#include "types/BSPathingLocation.h"
 #include "module_tls.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
@@ -155,13 +156,12 @@ struct Ref {
 }
 #include "types/_nested.h"
 #include "global_names.h"  // global names
-struct Struct_1411b6f20;
 extern "C" char* PathingCell_GetInteriorCell(char* s);  // 1404e02b0
 extern "C" TESForm* PathingCell_GetWorldSpace(PathingCell* self);  // 1404e0270
 extern "C" long long NavMeshInfoMap_FindNavMeshInfoForCell(NavMeshInfoMap* a, TESObjectCELL* b);  // 1404c6ac0
 extern "C" void BSPathingLocation_ctor_b6810(void*, void*, void*);  // 1411b6810
 extern "C" char BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b75a0(void*, FindTriangleForLocationFilterCheckDeltaZ*);  // 1411b75a0
-extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(Struct_1411b6f20* self, void* ctx, unsigned short* outId);
+extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(BSPathingLocation* self, void* ctx, unsigned short* outId);
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
 namespace {
 struct Key {
@@ -496,7 +496,7 @@ bool Pathing::FindClosestPointOnNavmesh(void* aspCell /* name src: FO4_PDB */, v
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b75a0(&location, arFilter)) {
         RefP0 ref;
         char triangleBuf[8];  // src: GUESS (low)
-        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((Struct_1411b6f20*)&location, &ref.p, (unsigned short*)triangleBuf)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((BSPathingLocation*)&location, &ref.p, (unsigned short*)triangleBuf)) {
             arRetPt[0] = location.v[0];
             arRetPt[1] = location.v[1];
             arRetPt[2] = location.v[2];

@@ -3,8 +3,8 @@
 // chunk, find the profile-name terminator, check the compression-type byte, inflate the profile with
 // sub_1411a7d60, validate the 4-byte big-endian profile length against what was actually decompressed and hand
 // the profile to the setter sub_1411a2fc0; every failure is a warning, never fatal.
-#include "types/Struct_1411a2fc0.h"
-#include "types/Struct_141196a30.h"
+#include "types/png_info.h"
+#include "types/png_struct.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 
 namespace {
@@ -22,15 +22,15 @@ static_assert(sizeof(Struct_1411a96f0_q) == 0x8, "Struct_1411a96f0_q layout");
 extern "C" void png_error(void*, const char*);  // 1411a14b0
 extern "C" void png_warning_a16f0(void*, const char*);  // 1411a16f0
 extern "C" void png_read_data_a18c0(void*, void*, unsigned long long);  // 1411a18c0
-extern "C" void png_calculate_crc(Struct_141196a30*, void*, unsigned long long);
+extern "C" void png_calculate_crc(png_struct*, void*, unsigned long long);
 extern "C" int png_crc_finish(void*, unsigned long long);  // 1411a7c10
 extern "C" void* png_malloc(void*, unsigned);  // 1411a6f40
 extern "C" void png_free(void*, void*);  // 1411a6ee0
 extern "C" char* png_decompress_chunk(void*, int, void*, unsigned long long, unsigned long long, void*);  // 1411a7d60
-extern "C" void png_set_iCCP(void*, Struct_1411a2fc0*, void*, int, void*, unsigned);
+extern "C" void png_set_iCCP(void*, png_info*, void*, int, void*, unsigned);
 
-extern "C" void sub_1411a96f0(Struct_141196a30* png, Struct_1411a2fc0* info, unsigned len) {
-    unsigned flags = png->flags;
+extern "C" void sub_1411a96f0(png_struct* png, png_info* info, unsigned len) {
+    unsigned flags = png->mode;
     unsigned long long len64 = len;
     if ((flags & 1) == 0) {
         png_error(png, "Missing IHDR before iCCP");
@@ -43,7 +43,7 @@ extern "C" void sub_1411a96f0(Struct_141196a30* png, Struct_1411a2fc0* info, uns
         if ((flags & 2) != 0)
             png_warning_a16f0(png, "Out of place iCCP chunk");
     }
-    if (info != 0 && (info->validChunks & 0x1000) != 0) {
+    if (info != 0 && (info->valid & 0x1000) != 0) {
         png_warning_a16f0(png, "Duplicate iCCP chunk");
         png_crc_finish(png, len64);
         return;

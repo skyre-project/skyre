@@ -1,6 +1,6 @@
 // name: BSTSmallArray<PathFollowerRecord>::Assign  // src: GUESS (confidence: medium) (copies 0x38-byte records with a counted pointer at +0x30; MovementAgentPathFollowerStandard::CopyState uses it)
 // sub_1411da590: copy small-array of 0x38-byte records with refcount at +0x30
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "polymorphic_object.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -153,7 +153,7 @@ extern "C" char sub_1411da590(Struct_1411da590_src* src, Struct_1411da590_dst* d
                     newElemIdx = BSTArrayBase_AddUninitialized(&dst->oldCount, &fn, dst->capacity & 0x7FFFFFFFu, 0x38);
                 }
                 if (newElemIdx != 0xFFFFFFFFu) {
-                    Struct_1411b6600* dstElem = (Struct_1411b6600*)&((Struct_1411da590_srcElem_el*)(getData(dst)))[newElemIdx];  // src: GUESS (medium) destination record
+                    BSPathingLocation* dstElem = (BSPathingLocation*)&((Struct_1411da590_srcElem_el*)(getData(dst)))[newElemIdx];  // src: GUESS (medium) destination record
                     BSVirtualPathingNode_ctor_036d0(dstElem, srcElem);
                 }
             }

@@ -1,4 +1,5 @@
 // name: AutoRegisterCreator<BGSProcedureShout, BSTCreateFactoryManager<BSFixedString,IProcedure,256>>::AutoRegisterCreator  // src: GUESS (confidence: medium) (static init builds "Shout" key, registers creator once)
+#include "types/ProcedureFactory.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
@@ -43,7 +44,7 @@ extern "C" void sub_140483a90() {
         if (AutoRegisterCreator_ctor_guard == -1) {
             // one-time init: register creator with the factory manager
             Opaque_140483a90_creatorSlot* creatorSlot = (Opaque_140483a90_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_25;  // src: GUESS (medium) creator storage pointer passed by address
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureShoutParamTypes_ProcedureTypeName, &creatorSlot);
+            BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_BGSProcedureBase_kProcedureShoutParamTypes_ProcedureTypeName, &creatorSlot);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_25 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_24;
             crt_atexit(dtor_14178b9e0);  // register atexit cleanup
             crt_Init_thread_footer(&AutoRegisterCreator_ctor_guard);

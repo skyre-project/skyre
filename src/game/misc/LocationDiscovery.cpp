@@ -27,8 +27,6 @@ extern "C" BSTEventSource* LocationDiscovery_GetEventSource(void);
 extern "C" long long sub_140770160(BSTEventSource* a, BSTEventSink* b);
 // Opaque_140762340_argB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140762340_argB;
-// Opaque_140762340_locationDiscovery: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140762340_locationDiscovery;
 extern "C" long long BSTEventSource_Event_SendEvent_6c450(void*, void*);
 
 // sub_14076ee80  name: LocationDiscovery::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
@@ -75,7 +73,7 @@ long long LocationDiscovery::RegisterForEvents() {
 // sub_140762340: spill two args to a local array, call sub_14076ee80, then sub_14076c450(result, &array).
 long long LocationDiscovery::SendDiscoveryEvent(void* argB__p) {
     SKD_FN(140762340);
-    Opaque_140762340_locationDiscovery* locationDiscovery /* src: GUESS (low) */ = (Opaque_140762340_locationDiscovery*)this;
+    LocationDiscovery* locationDiscovery /* src: GUESS (low) */ = this;
     Opaque_140762340_argB* argB /* src: GUESS (low) */ = (Opaque_140762340_argB*)argB__p;
     void* argPair[3];  // src: GUESS (medium) holds the two incoming args
     argPair[0] = locationDiscovery;

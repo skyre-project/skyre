@@ -34,7 +34,7 @@
 #include "types/TESActorBase.h"
 #include "types/BGSAddonNode.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_14045c7c0.h"
+#include "types/ProcedureFactory.h"
 #include "global_names.h"  // global names
 #include "types/Struct_g_TESDataHandler_el.h"
 #include "types/BarterMenu.h"
@@ -44,7 +44,7 @@
 #include "types/Struct_14060a920.h"
 #include "types/BSGameDataSystemUtility.h"
 #include "types/TESActorBaseData.h"
-#include "types/Struct_140645ef0.h"
+#include "types/Calendar.h"
 #include "types/ActorValueInfo.h"
 #include "types/NavMeshInfoMap.h"
 #include "types/BGSMaterialType.h"
@@ -286,7 +286,7 @@ struct IAllocatorFunctor_1401c3a00;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 struct ScrapArray_1401c3a00;
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_1401c3a00* arr);  // 140ce11f0
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* hash, unsigned value);  // 140ce2570
 extern "C" void ShadowSceneNode_UpdateLight(void* a, void* b);  // 14150e300
 struct ScrapArray_1401c3a00 {
     void* allocator;
@@ -528,8 +528,7 @@ struct Struct_14045e9d0_node {
 static_assert(sizeof(Struct_14045e9d0_node) == 0x18, "Struct_14045e9d0_node layout");
 }
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" unsigned long long DAT_1431ec680;
+extern "C" FactoryKey DAT_1431ec680;
 namespace {
 // Struct_140490db0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140490db0_entry {
@@ -539,15 +538,13 @@ struct Struct_140490db0_entry {
 };
 static_assert(sizeof(Struct_140490db0_entry) == 0x18, "Struct_140490db0_entry layout");
 }
-extern "C" unsigned long long DAT_1431ec9e8;
+extern "C" FactoryKey DAT_1431ec9e8;
 extern "C" bool TESFile_GetActive(void*);  // 1401ce5b0
 extern "C" void TESForm_SetMaster(void*, bool);  // 1401e6050
 struct TESObjectCELL;
 struct TESObjectREFR;
 // Opaque_1401ba610_cb: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ba610_cb;
-// Opaque_1401ba610_unusedArg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401ba610_unusedArg;
 struct QNode;
 struct TESFile;
 namespace {
@@ -616,7 +613,7 @@ __forceinline void ClearState(Stream* stream) {
 typedef scatter::Entry<clib::BSFixedString, Stream*> StreamEntry;
 }
 extern "C" void BSTSmartPointer_assign_c6ab0(Stream** to, Stream* const* from);  // 1401c6ab0
-extern "C" void BSFixedString_Release(clib::BSFixedString* string);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" clib::BSTScatterTableBody DAT_142077e40;
 extern "C" volatile long DAT_1421a36b8;
 // 1 while a thread uses the map
@@ -641,7 +638,7 @@ struct Struct_1401c3030_curVal {
 };
 static_assert(sizeof(Struct_1401c3030_curVal) == 0x11, "Struct_1401c3030_curVal layout");
 }
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" void* BSFixedString_assign_b11e0(void* self, const void* other);  // 140eb11e0
 extern "C" unsigned int DAT_142077e44;
 extern "C" unsigned int DAT_142077e48;
 extern "C" void* DAT_142077e50;
@@ -765,7 +762,7 @@ namespace {
 // Struct_1401c3690_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c3690_b {
     unsigned char _pad_0[0x8];
-    unsigned long long scrapBuffer;           // 08  src: GUESS (medium)
+    void* scrapBuffer;           // 08  src: GUESS (medium)
     void* scrapHeap;                        // 10  src: GUESS (medium)
     unsigned int bufferSize;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -808,7 +805,7 @@ extern "C" void* DAT_1421a05f0;
 extern "C" long long DAT_1421a3670;
 extern "C" char vtbl_1417f63c0[];
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
-extern "C" Struct_140645ef0* Calendar_ctor(void* self);  // 140645c80
+extern "C" Calendar* Calendar_ctor(void* self);  // 140645c80
 extern "C" unsigned long long GetGlobal_b2630();  // 1402b2630
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned idx);  // 1404432f0
 extern "C" void TESNPC_ClearTintLayers(void* self);  // 1403c8ac0
@@ -817,7 +814,7 @@ extern "C" long long TESWorldSpace_PutAllFullLODRefsInSky();  // 140311750
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
 extern "C" void TESObjectCELL_InitItem(char* self, char* buffer);  // 1402b8ed0
-extern "C" void ScrapHeap_Deallocate(void* heap, unsigned long long p);  // 140cdfc60
+extern "C" void ScrapHeap_Deallocate(void* heap, void* block);  // 140cdfc60
 extern "C" void TESIdleManager_InitLoadedIdles(void* self);  // 1403b8620
 extern "C" long long BGSCameraPathManager_InitLoadedPaths(void* self);  // 140318050
 extern "C" long long EffectSettingCollection_InitItems();  // 14014d510
@@ -886,7 +883,7 @@ __forceinline bool loaded(const FixedString& s /* src: GUESS (medium) */) {
     do {
         if (e->key == s.data) return true;
         e = e->next;
-    } while (e != (MapEntry*)g_TESDataHandler_pEntry);
+    } while (e != g_TESDataHandler_pEntry);
     return false;
 }
 }
@@ -1072,7 +1069,7 @@ struct ContextData {
             if (old) {
                 // Release the previous reference holder.
                 char* rcBase = old + 0x20;  // src: GUESS (medium)
-                if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcBase)->_refCount, -1) - 1 & 0x3FF) == 0)
+                if ((_InterlockedExchangeAdd(&((NiRefObject*)rcBase)->_refCount, -1) - 1 & 0x3FF) == 0)
                     ((NiRefObject*)rcBase)->DeleteThis();
                 cur = refObj;
             }
@@ -1086,7 +1083,7 @@ struct ContextData {
         char* old = refObj;  // src: GUESS (medium)
         if (old) {
             char* rcBase = old + 0x20;  // src: GUESS (medium)
-            if ((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcBase)->_refCount, -1) - 1 & 0x3FF) == 0)
+            if ((_InterlockedExchangeAdd(&((NiRefObject*)rcBase)->_refCount, -1) - 1 & 0x3FF) == 0)
                 ((NiRefObject*)rcBase)->DeleteThis();
         }
     }
@@ -1381,7 +1378,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
             void* cur;
             if (((formIdx < this->addonNodes.freeIdx &&
                   (cur = ((void**)this->addonNodes.data)[(unsigned long long)formIdx]) != 0) &&
-                 cur != (char*)form) ||
+                 cur != form) ||
                 formIdx == 0xffffffff) {
                 u64 it = (u64)form;
                 *(unsigned*)&static_cast<TESEnchantableForm&>(*form) = NiTPrimitiveArray_T_AddFirstEmpty_c7590((char*)&this->addonNodes, &it);
@@ -1394,7 +1391,7 @@ char TESDataHandler::AddFormToDataHandler(BGSExplosion* form /* src: GUESS (high
     }
     default: {
         Struct_1401b6a70_bucket* bucket = (Struct_1401b6a70_bucket*)&((Struct_g_TESDataHandler_el*)this)[(unsigned long long)type];  // src: GUESS (medium)
-        HeapFunctor f = {vtbl_1417e16e8, (char*)&bucket->formArray};
+        HeapFunctor f = {vtbl_1417e16e8, &bucket->formArray};
         unsigned i = BSTArrayBase_AddUninitialized((unsigned*)&bucket->formCount, (IAllocatorFunctor*)&f, bucket->formCapacity, 8);
         if (i != 0xffffffff)
             ((char**)bucket->formArray)[(unsigned long long)i] = (char*)form;
@@ -1996,9 +1993,9 @@ found_file:
                     _mm_lfence();
                     bool locked = false;
                     if (form->tid == tid) {
-                        _InterlockedIncrement((volatile long*)&form->lockCount);
+                        _InterlockedIncrement(&form->lockCount);
                         locked = true;
-                    } else if (_InterlockedCompareExchange((volatile long*)&form->lockCount, 1, 0) == 0) {
+                    } else if (_InterlockedCompareExchange(&form->lockCount, 1, 0) == 0) {
                         form->tid = tid;
                         _mm_sfence();
                         locked = true;
@@ -2010,9 +2007,9 @@ found_file:
                             if (form->lockCount == 1) {
                                 form->tid = 0;
                                 _mm_mfence();
-                                _InterlockedCompareExchange((volatile long*)&form->lockCount, 0, 1);
+                                _InterlockedCompareExchange(&form->lockCount, 0, 1);
                             } else {
-                                _InterlockedDecrement((volatile long*)&form->lockCount);
+                                _InterlockedDecrement(&form->lockCount);
                             }
                         }
                     }
@@ -2075,9 +2072,9 @@ found_file:
                             _mm_lfence();
                             bool locked = false;
                             if (form->tid == tid) {
-                                _InterlockedIncrement((volatile long*)&form->lockCount);
+                                _InterlockedIncrement(&form->lockCount);
                                 locked = true;
-                            } else if (_InterlockedCompareExchange((volatile long*)&form->lockCount, 1, 0) == 0) {
+                            } else if (_InterlockedCompareExchange(&form->lockCount, 1, 0) == 0) {
                                 form->tid = tid;
                                 _mm_sfence();
                                 locked = true;
@@ -2089,9 +2086,9 @@ found_file:
                                     if (form->lockCount == 1) {
                                         form->tid = 0;
                                         _mm_mfence();
-                                        _InterlockedCompareExchange((volatile long*)&form->lockCount, 0, 1);
+                                        _InterlockedCompareExchange(&form->lockCount, 0, 1);
                                     } else {
-                                        _InterlockedDecrement((volatile long*)&form->lockCount);
+                                        _InterlockedDecrement(&form->lockCount);
                                     }
                                 }
                             }
@@ -2473,66 +2470,16 @@ void TESDataHandler::DispatchSortedMatchingForms() {
 
 // sub_14045e9d0  name: UnitTestBGSProcedureAcquire  // src: FO4_PDB (order: between 14045e970 and 14045eb50; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 156, here 141)
 // static
-long long TESDataHandler::FindAddRefedByHashedKey() {
+void TESDataHandler::FindAddRefedByHashedKey() {
     SKD_FN(14045e9d0);
-    Struct_14045c7c0* singleton = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (medium) singleton returned by ProcedureFactory::GetSingleton
-    unsigned hash;  // src: GUESS (medium) CRC32 of the global key
-    long long found;  // src: GUESS (medium) return value, also the probed key
-    BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName);
-    char* buckets = (char*)singleton->buckets;  // src: GUESS (medium) bucket table base
-    if (buckets) {
-        unsigned long long index = (unsigned long long)hash & (unsigned long long)(singleton->bucketCount - 1);  // src: GUESS (medium) bucket index from hash mask
-        found = 3 * index;
-        Struct_14045e9d0_node* node = (Struct_14045e9d0_node*)(buckets + 0x18 * index);  // src: GUESS (medium) bucket entry, 0x18 bytes each
-        if (node->next) {
-            found = BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName;
-            while (node->procedureName != (unsigned long long)found) {
-                node = (Struct_14045e9d0_node*)node->next;
-                if ((char*)node == (char*)singleton->endMarker)  // end-of-chain sentinel
-                    return found;  // src: GUESS (low)
-            }
-            char* entry = (char*)node->procedure;  // src: GUESS (medium) value stored in matching node
-            if (entry) {
-                char* addRefed = (*(char* (**)(void*))(*(char**)entry + 8))(entry);  // src: GUESS (low) AddRef'd result via vtable slot 1
-                found = (long long)addRefed;
-                if (addRefed)
-                    return (long long)((PolymorphicObject*)addRefed)->DeletingDtor(1);
-            }
-        }
-    }
-    return found;  // src: GUESS (low)
+    delete ((ProcedureFactory*)ProcedureFactory_GetSingleton())->Create(BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName);
 }
 
 // sub_140490db0  name: TESDataHandler::GetCachedFormByKey  // src: GUESS (confidence: low) (hashes a fixed global key with CRC32, probes a bucketed table at singleton+0x1820, then calls virtua)
 // static
-long long TESDataHandler::GetCachedFormByKey() {
+void TESDataHandler::GetCachedFormByKey() {
     SKD_FN(140490db0);
-    Struct_14045c7c0* self = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();
-    unsigned keyHash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName);
-    unsigned long long* bucketTable = (unsigned long long*)self->buckets;  // src: GUESS (medium)
-    long long found = 0;  // src: GUESS (medium)
-    if (bucketTable) {
-        unsigned long long bucket = (unsigned long long)(self->bucketCount - 1) & keyHash;  // src: GUESS (low)
-        unsigned long long slot = bucket * 3;  // src: GUESS (low)
-        if (bucketTable[slot + 2]) {
-            Struct_140490db0_entry* entry = (Struct_140490db0_entry*)(bucketTable + slot);  // src: GUESS (low)
-            u64 key = BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName;  // src: GUESS (medium)
-            found = key;
-            for (;;) {
-                if (entry->procedureName == key) break;
-                entry = (Struct_140490db0_entry*)entry->next;
-                if ((char*)entry == (char*)self->endMarker) return found;
-            }
-            char* entryObj = (char*)entry->entryObj;  // src: GUESS (low)
-            if (entryObj) {
-                found = (*(long long (**)(void*))(*(char**)entryObj + 8))(entryObj);
-                if (found)
-                    return (long long)((PolymorphicObject*)found)->DeletingDtor(1);
-            }
-        }
-    }
-    return found;  // src: GUESS (low)
+    delete ((ProcedureFactory*)ProcedureFactory_GetSingleton())->Create(BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName);
 }
 
 // sub_1401b67a0  name: TESDataHandler::LoadForm  // src: FO4_PDB (TESDataHandler::LoadForm, tufill sim 0.91)
@@ -2556,7 +2503,7 @@ bool TESDataHandler::LoadForm(TESForm* self, TESFile* file /* src: GUESS (medium
 // sub_1401ba610: if global->+0xC0 node is set, tail-call sub_1402c28f0; else if sub_1401a2610 succeeds, call sub_140312810 with its handle.
 unsigned long long TESDataHandler::VisitRefsAroundPoint(float* from /* src: GUESS (medium) */, float maxDist /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */, float maxDist2 /* src: GUESS (medium) */, void* cb__p, TESObjectREFR* ctx /* src: GUESS (low) */) {
     SKD_FN(1401ba610);
-    Opaque_1401ba610_unusedArg* unusedArg /* src: GUESS (low) */ = (Opaque_1401ba610_unusedArg*)this;
+    TESDataHandler* unusedArg /* src: GUESS (low) */ = this;
     Opaque_1401ba610_cb* cb /* src: GUESS (low) */ = (Opaque_1401ba610_cb*)cb__p;
     // Global's cached node at +0xC0 (interiorCell slot) short-circuits to the node query.
     QNode* node = (QNode*)g_tes->interiorCell;  // src: GUESS (medium)
@@ -2696,7 +2643,7 @@ void TESDataHandler::CloseAllRegisteredArchives() {
         if (cursor) {
             Entry_1401c3030* next = cursor->next;  // src: GUESS (medium) chained entry being relocated
             if (next) {
-                if (next == (Entry_1401c3030*)g_TESDataHandler_pEntry) {
+                if (next == g_TESDataHandler_pEntry) {
                     unsigned int hash;
                     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, cursor->key);
                     Entry_1401c3030* chain = (Entry_1401c3030*)g_TESDataHandler_pEntry_2 + (hash & (g_TESDataHandler_index - 1));
@@ -3011,7 +2958,7 @@ LABEL_4:
             if (bucketArr && (bucketWalk = &((Struct_14031edf0_bucketWalk*)bucketArr)[(hashA & (unsigned long long)(ctxHead->capacity - 1))], bucketWalk->next)) {
                 while (bucketWalk->key != node) {
                     bucketWalk = (Struct_14031edf0_bucketWalk*)bucketWalk->next;
-                    if ((long long*)bucketWalk == (long long*)ctxHead->sentinel)
+                    if (bucketWalk == ctxHead->sentinel)
                         goto LABEL_13;
                 }
             } else {
@@ -3034,7 +2981,7 @@ LABEL_4:
                 }
                 while (matchEntry->key != chainNode) {
                     matchEntry = (Struct_14031edf0_matchEntry*)matchEntry->next;
-                    if ((long long*)matchEntry == (long long*)((Struct_14031edf0_bucketEntry*)bucketEntry)->sentinel)
+                    if (matchEntry == ((Struct_14031edf0_bucketEntry*)bucketEntry)->sentinel)
                         goto LABEL_17;
                 }
                 matchValue = matchEntry->matchValue;

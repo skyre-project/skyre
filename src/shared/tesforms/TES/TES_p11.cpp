@@ -28,8 +28,6 @@ struct Struct_TES_unk290___vftable {
 struct GridArray;
 // Opaque_1401a1340_curGrid: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a1340_curGrid;
-// Opaque_1401a1340_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401a1340_self;
 namespace {
 // Struct_1401a1340_oldGrid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a1340_oldGrid {
@@ -121,7 +119,7 @@ static __forceinline void assignRef(RefObj** slot, RefObj* v) {
 // still-overlapping cell slots into a freshly built grid object and dropping the old one.
 void TES::ResizeGrid(unsigned newSize /* src: GUESS (high) */) {
     SKD_FN(1401a1340);
-    Opaque_1401a1340_self* self = (Opaque_1401a1340_self*)this;
+    TES* self = this;
     AutoMemContext tag(MC_GAME_SYSTEM);
     unsigned oldSize = uGridsToLoad_General;  // src: GUESS (medium) (previous edge length global)
     if (oldSize != newSize) {
@@ -293,7 +291,7 @@ void TES::AddTemporaryParticleObjectToCache(void* src__p) {
     if (blk) {
         *blk = 3;
         tbl = (RefObj**)(blk + 1);
-        EHVectorConstructorIterator(tbl, 8, 3, (void*)NiPointer_ctor_7b040, (void*)NiSmartPointerRelease);
+        EHVectorConstructorIterator(tbl, 8, 3, NiPointer_ctor_7b040, NiSmartPointerRelease);
     }
     node->tbl = (u64)tbl;
     assignRef(&tbl[0], src);

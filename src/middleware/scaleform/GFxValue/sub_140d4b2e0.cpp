@@ -5,7 +5,7 @@
 #include "types/GASValue.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
-#include "types/Struct_140d4b180.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140d4b2e0_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,13 +37,13 @@ extern "C" void GRefCountNTSImpl_Release(long long a);  // 140cf3270
 extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovieRoot__InvokeAliasInfo* alias, GASValue* presult, const char* methodArgFmt, long long invokeFlags /* src: GUESS (medium) */) {
     if (!self->pLevel0Movie)
         return 0;
-    Struct_140d4b180* unk00 = (Struct_140d4b180*)alias->ThisObject;
+    GASObject* unk00 = alias->ThisObject;
     if (unk00) {
-        unsigned int* rc = &unk00->refCount;
+        unsigned int* rc = &unk00->RefCount;
         *rc = (*rc + 1) & 0x8fffffff;
-        unk00 = (Struct_140d4b180*)alias->ThisObject;
+        unk00 = alias->ThisObject;
     }
-    long long unk08 = (long long)(void*)alias->ThisChar;
+    long long unk08 = (long long)alias->ThisChar;
     Struct_140d4b2e0_v12* character = 0;
     if (unk08) {
         character = (Struct_140d4b2e0_v12*)GFxCharacterHandle_ResolveCharacter(unk08, (long long)self);
@@ -67,9 +67,9 @@ extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovi
     if (character)
         GRefCountNTSImpl_Release((long long)character);
     if (unk00) {
-        unsigned int unk10 = unk00->refCount;
+        unsigned int unk10 = unk00->RefCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            unk00->refCount = unk10 - 1;
+            unk00->RefCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk00);
         }
     }

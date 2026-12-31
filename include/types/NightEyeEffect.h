@@ -62,7 +62,6 @@ struct NightEyeEffect_vtbl {
 static_assert(sizeof(NightEyeEffect_vtbl) == 0x108, "NightEyeEffect vtable");
 
 struct ValueModifierEffect;  // classhdr: method type
-struct Struct_1405baa30;  // classhdr: method type
 struct NightEyeEffect : public ValueModifierEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NightEyeEffect();                   // slot 000
@@ -78,7 +77,7 @@ struct NightEyeEffect : public ValueModifierEffect {
     SKD_METHOD long long Start_1405d8c60();             // sub_1405d8c60
     SKD_METHOD __int64 Finish_1405d8ca0();              // sub_1405d8ca0
     SKD_METHOD NightEyeEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405d8ce0
-    static SKD_METHOD ValueModifierEffect* Instantiate_1405d8b60(Actor* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, Struct_1405baa30* initArg2 /* src: GUESS (low) */); // sub_1405d8b60
+    static SKD_METHOD ValueModifierEffect* Instantiate_1405d8b60(Actor* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, Effect* initArg2 /* src: GUESS (low) */); // sub_1405d8b60
 };
 
 static_assert(sizeof(NightEyeEffect) == 0x98, "NightEyeEffect layout");

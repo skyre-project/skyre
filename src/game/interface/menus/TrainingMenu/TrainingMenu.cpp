@@ -1,6 +1,7 @@
 // TrainingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TrainingMenu.h
 #include "mem_context.h"
+#include "types/TESClass.h"
 #include "types/ActorValueOwner.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "types/UIMessage.h"
@@ -194,8 +195,6 @@ struct GFxValue {
 }
 extern "C" void crt_global_delete();  // 141177a80
 struct TESClass;
-// Opaque_1409858e0_skillInfo: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409858e0_skillInfo;
 struct VObj;
 extern "C" unsigned int sub_1403b2ae0(char* a);
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
@@ -472,7 +471,7 @@ __int64 TrainingMenu::UpdateTrainer(s64* newRef /* src: GUESS (medium) */) {
     }
     Actor* currentTrainer = this->trainer;  // src: GUESS (medium)
     if (currentTrainer) {
-        Opaque_1409858e0_skillInfo* skillInfo = (Opaque_1409858e0_skillInfo*)((TESClass * (*)(void* a)) Actor_GetClass)(currentTrainer);  // src: GUESS (medium)
+        TESClass* skillInfo = (TESClass*)((TESClass * (*)(void* a)) Actor_GetClass)(currentTrainer);  // src: GUESS (medium)
         if (skillInfo)
             this->skill = sub_1403b2ae0((char*)skillInfo);
         ret = ((long long (*)(void*, char*, const char*))(*(const GFxMovieView_vtbl**)this->uiMovie)->GetVariable)(this->uiMovie, (char*)&this->trainingMenuObj, "TrainingMenuObj");

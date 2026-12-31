@@ -16,7 +16,6 @@ struct Struct_14044e370_nameRef {
 };
 static_assert(sizeof(Struct_14044e370_nameRef) == 0x8, "Struct_14044e370_nameRef layout");
 }
-struct Opaque_14044e330_result;
 
 // Opaque_14044e330_input: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044e330_input;
@@ -72,7 +71,7 @@ void** BGSPackageDataLocationWrapper::Copy(void** apSource /* name src: FO4_PDB 
 // sub_14044e330: call sub_140447bb0(a2), store result at a1+8, return it.
 void* BGSPackageDataLocationWrapper::LoadGame(Opaque_14044e330_input* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(14044e330);
-    Opaque_14044e330_result* result = (Opaque_14044e330_result*)(BGSAIWorldLocation_LoadLocation(apLoadGameBuffer));  // src: GUESS (high)
+    IAIWorldLocation* result = (BGSAIWorldLocation_LoadLocation(apLoadGameBuffer));  // src: GUESS (high)
     *(void**)(((char*)this) + 8) = result;
     return result;
 }

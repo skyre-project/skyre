@@ -1,6 +1,6 @@
 // name: BSSimpleList::RemoveAll  // src: GUESS (confidence: medium) (empties a list and calls a function for each item if one is given; the nodes of 0x10 bytes are freed)
 // sub_14017f600 -- like sub_14017b8e0 but with an optional per-node callback fn(self->head, arg): if fn is null, recursively clear + sized-delete the head.
-#include "types/Struct_14017f600.h"
+#include "types/AlarmEntryNode.h"
 
 namespace {
 // Struct_14017f600_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -17,7 +17,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a
 
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
-extern "C" void sub_14017f600(Struct_14017f600* self, void (*fn)(void*, void*) /* src: GUESS (medium) callback slot */, Opaque_14017f600_arg* arg /* src: GUESS (medium) callback argument */) {
+extern "C" void sub_14017f600(AlarmEntryNode* self, void (*fn)(void*, void*) /* src: GUESS (medium) callback slot */, Opaque_14017f600_arg* arg /* src: GUESS (medium) callback argument */) {
   Struct_14017f600_node* node = (Struct_14017f600_node*)self->next;  // src: GUESS (medium) list cursor
   if (node != nullptr) {
     do {
@@ -25,9 +25,9 @@ extern "C" void sub_14017f600(Struct_14017f600* self, void (*fn)(void*, void*) /
       node = (Struct_14017f600_node*)*link;
       *link = nullptr;
       if (fn == nullptr) {
-        Struct_14017f600* head = self->next;  // src: GUESS (medium) current head
+        AlarmEntryNode* head = self->next;  // src: GUESS (medium) current head
         if (head != nullptr) {
-          EHCALL(sub_14017f600((Struct_14017f600*)head, nullptr, nullptr));
+          EHCALL(sub_14017f600(head, nullptr, nullptr));
           EHCALL(operator_delete_sized(head, 0x10));
         }
       } else {
@@ -35,8 +35,8 @@ extern "C" void sub_14017f600(Struct_14017f600* self, void (*fn)(void*, void*) /
       }
       *(char**)&self->next = (char*)node;
     } while (node != nullptr);
-    self->item = 0;
+    self->crime = 0;
   } else {
-    self->item = 0;
+    self->crime = 0;
   }
 }

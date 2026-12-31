@@ -6,7 +6,7 @@
 #include "types/MemoryManager.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESContainer.h"
-#include "types/Struct_14023d080.h"
+#include "types/InventoryChanges.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
@@ -212,14 +212,14 @@ struct ListHead {
 // barter menu showed the vendor with no items and 0 gold (bart1).
 void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /* src: GUESS (medium) */, char skipQuestItems /* src: GUESS (medium) */) {
     SKD_FN(14023d080);
-    Struct_14023d080* srcChanges = (Struct_14023d080*)this;
+    InventoryChanges* srcChanges = this;
     Changes* destChanges = (Changes*)a2__p;
     AutoMemContext tagGuard(MC_GAME_INVENTORY);
 
     unsigned int ownerHandle = 0;
     targetRef->GetHandle(&ownerHandle);
 
-    TESObjectREFR* ref = (TESObjectREFR*)srcChanges->owner;
+    TESObjectREFR* ref = srcChanges->owner;
     TESContainer* cont = ref ? ref->GetContainer() : nullptr;
 
     unsigned int count = cont->numContainerObjects;
@@ -232,7 +232,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
 
         InvEntry* newEntry = new InvEntry();
 
-        TESObjectREFR* ref2 = (TESObjectREFR*)srcChanges->owner;
+        TESObjectREFR* ref2 = srcChanges->owner;
         char* cont2 = ref2 ? (char*)ref2->GetContainer() : nullptr;
         int baseCount = TESContainer_GetObjectCount((const Container*)cont2, cEntry->boundObject);
 
@@ -246,7 +246,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         }
 
         Opaque_14023d080_boundObj* targetForm = (Opaque_14023d080_boundObj*)cEntry->boundObject;
-        Struct_14023d080_curNode* node = (Struct_14023d080_curNode*)srcChanges->unk00;
+        Struct_14023d080_curNode* node = (Struct_14023d080_curNode*)srcChanges->entryList;
         bool searching = true;
         InvEntry* foundEntry = nullptr;
 
@@ -427,7 +427,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
         }
     }
 
-    for (Struct_14023d080_curNode* curNode = (Struct_14023d080_curNode*)srcChanges->unk00; curNode; curNode = (Struct_14023d080_curNode*)curNode->next) {
+    for (Struct_14023d080_curNode* curNode = (Struct_14023d080_curNode*)srcChanges->entryList; curNode; curNode = (Struct_14023d080_curNode*)curNode->next) {
         if (!curNode->foundEntry)
             break;
 
@@ -454,9 +454,9 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             continue;
         }
 
-        TESObjectREFR* refA = (TESObjectREFR*)srcChanges->owner;
+        TESObjectREFR* refA = srcChanges->owner;
         if (refA && refA->GetContainer()) {
-            TESObjectREFR* refB = (TESObjectREFR*)srcChanges->owner;
+            TESObjectREFR* refB = srcChanges->owner;
             char* contB = refB ? (char*)refB->GetContainer() : nullptr;
             if (TESContainer_HasItem(contB, (long long)srcEntry->obj)) {
                 destroy_entry(newEntry);

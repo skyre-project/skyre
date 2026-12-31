@@ -133,7 +133,7 @@ struct Struct_14069e1e0;  // classhdr: method type
 struct Struct_14069f4e0;  // classhdr: method type
 struct DetectionState;  // classhdr: method type
 struct NiRefObject;  // classhdr: method type
-struct Struct_1411b6f20;  // classhdr: method type
+struct BSPathingLocation;
 struct Opaque_1406a6250_p5;  // classhdr: method type
 struct Opaque_1406a6330_a7;  // classhdr: method type
 struct MovementParameters;  // classhdr: method type
@@ -164,7 +164,6 @@ struct CustomActorPackageData;  // classhdr: method type
 struct TESNPC;  // classhdr: method type
 struct BGSHeadPart;  // classhdr: method type
 struct MovementWeightedPoseTrack;  // classhdr: method type
-struct Struct_1405baa30;  // classhdr: method type
 struct BGSBodyPartData;  // classhdr: method type
 struct BGSSoundDescriptorForm;  // classhdr: method type
 struct Character;  // classhdr: method type
@@ -1049,7 +1048,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void ConfigureFlightActionCollision(bool refreshCache /* src: GUESS (medium) */); // sub_1406a4a10
     SKD_METHOD void StopHover();                        // sub_1406a4e30
     SKD_METHOD long long DestroyMovementController();   // sub_1406a5310
-    __declspec(noinline) void BuildRequest(void* requestSlot /* src: GUESS (medium) */, Struct_1411b6f20* pathLocation /* src: GUESS (medium) */, float maxSpeed /* src: GUESS (medium) */, Opaque_1406a6250_p5* travelFunctor /* src: GUESS (medium) */);                       // sub_1406a6250
+    __declspec(noinline) void BuildRequest(void* requestSlot /* src: GUESS (medium) */, BSPathingLocation* pathLocation /* src: GUESS (medium) */, float maxSpeed /* src: GUESS (medium) */, Opaque_1406a6250_p5* travelFunctor /* src: GUESS (medium) */);                       // sub_1406a6250
     SKD_METHOD void BuildRequest(void* requestSlot /* src: GUESS (medium) */, void* recordSource /* src: GUESS (medium) */, TESObjectCELL* cell /* src: GUESS (medium) */, TESForm* anchorForm /* src: GUESS (medium) */, float moveSpeed /* src: GUESS (medium) */, Opaque_1406a6330_a7* travelFunctor /* src: GUESS (medium) */);                  // sub_1406a6330
     SKD_METHOD MovementParameters* MakeMovementParametersWalk(void** paramsSlot /* src: GUESS (medium) */); // sub_1406a65b0
     SKD_METHOD void MakeMovementParametersRun(Opaque_1406a6750_outParams__p* outParams__p); // sub_1406a6750
@@ -1163,7 +1162,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD unsigned int BuildCombatBoundsRecord(float* pos /* src: GUESS (medium) */, void* outRecord__p); // sub_140566b20
     SKD_METHOD void BuildCollisionCapsule(const float* point /* src: GUESS (medium) */, void* desc__p); // sub_140566ce0
     SKD_METHOD NiNode* GetNamedNodeOr3D();              // sub_1405d58e0
-    SKD_METHOD void* CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Struct_1405baa30* sourceData /* src: GUESS (low) */); // sub_1405e5380
+    SKD_METHOD void* CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Effect* sourceData /* src: GUESS (low) */); // sub_1405e5380
     SKD_METHOD unsigned long long SetLastSpeaker(TESObjectREFR* src /* src: GUESS (medium) */); // sub_1405f0a10
     SKD_METHOD char ResetStateAfterTeleport();          // sub_14066fe00
     SKD_METHOD BGSBodyPartData* GetBodyPartData();        // sub_140671af0
@@ -1325,7 +1324,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void SetLookAtTarget(void* p__p, float a, float b, float e);     // sub_1406a6b20
     SKD_METHOD void ClearLookAtTarget();                // sub_1406a6c90
     SKD_METHOD int GetCurrentMovementType();            // sub_1406a6dd0
-    SKD_METHOD __int64 ComputeDistanceFromPathAndGoal(Struct_1411b6f20* data /* src: GUESS (low) */, void* context__p); // sub_1406a6ea0
+    SKD_METHOD __int64 ComputeDistanceFromPathAndGoal(BSPathingLocation* data /* src: GUESS (low) */, void* context__p); // sub_1406a6ea0
     SKD_METHOD uint8_t ComputeDistanceFromPathAndGoal(void* arg2 /* src: GUESS (low) */, void* arg3__p, void* arg4__p, void* arg5__p); // sub_1406a6f20
     SKD_METHOD unsigned char GetCurrentPathfindingGoal(void* arg__p);  // sub_1406a6ff0
     SKD_METHOD bool GetCurrentPathfindingGoal(long long data /* src: GUESS (low) */);    // sub_1406a7020

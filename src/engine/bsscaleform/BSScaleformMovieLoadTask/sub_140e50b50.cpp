@@ -1,6 +1,6 @@
 // name: Destruct_140e50b50  // src: GUESS (confidence: high) (resets vtable, releases refcounted members, calls base dtor sub_140cf3100, frees self when a2&1 scal)
 #include "types/BSScaleformLoadedMovieRecord.h"
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "types/GFxTextParagraphFormat.h"
 #include "types/GVClass_141a3f438.h"
 #include "types/GMemoryHeap.h"
@@ -74,9 +74,9 @@ extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUES
     Opaque_140e50940_owned* helper = (Opaque_140e50940_owned*)(self->allocator);  // src: GUESS (low)
     if (helper)
         GRefCountNTSImpl_Release(helper);
-    Struct_140d403b0* refObj = (Struct_140d403b0*)self->unk10;  // src: GUESS (medium)
+    GFxTextFormat* refObj = (GFxTextFormat*)self->unk10;  // src: GUESS (medium)
     if (refObj) {
-        if (--refObj->refCount == 0) {
+        if (--refObj->RefCount == 0) {
             GFxTextFormat_dtor(refObj);
             void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
             ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, refObj);

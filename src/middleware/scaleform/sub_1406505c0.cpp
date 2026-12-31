@@ -1,9 +1,8 @@
 // name: GarbageCollector::~GarbageCollector  // src: COMMONLIB (vtable slot 0x0: ~GarbageCollector() override)
 // BSTEventSink<PositionPlayerEvent> dtor: reset vtable, release held object, optional sized delete.
 #include "types/GarbageCollector.h"
+#include "types/GarbageCollection.h"
 #include "global_names.h"  // global names
-// Opaque_1406505c0_v2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406505c0_v2;
 extern "C" void GarbageCollector_Shutdown(void*);  // 1406503d0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_14190efa0[];
@@ -12,7 +11,7 @@ extern "C" long long DAT_14219e5d0;
 
 extern "C" GarbageCollector* sub_1406505c0(GarbageCollector* garbageCollector, char flags) {
     GarbageCollector* self = garbageCollector;
-    Opaque_1406505c0_v2* garbageCollection = (Opaque_1406505c0_v2*)self->garbageCollection;
+    GarbageCollection* garbageCollection = self->garbageCollection;
     *(void**)self = GarbageCollector_vftable;
     if (garbageCollection) {
         GarbageCollector_Shutdown(garbageCollection);

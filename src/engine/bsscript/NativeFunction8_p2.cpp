@@ -4,7 +4,7 @@
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction8.h"
-#include "types/Struct_140a544e0.h"
+#include "types/NativeFunction8.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -30,7 +30,7 @@ static __forceinline void SetTmp(NativeFunction8* bytes /* src: GUESS (medium) *
 
 // sub_140a544e0  name: NativeFunction8::NativeFunction8  // src: GUESS (confidence: high) (calls NativeFunctionBase ctor, sets vtable, stores userData at +0x50, sets type tags)
 // sub_140a544e0: NativeFunction8<TESObjectREFR,bool,BGSImpactDataSet*,BSFixedString const&,float,float,float,float,bool,bool> ctor
-Struct_140a544e0* NativeFunction8::Construct_140a544e0(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long userData /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */) {
+NativeFunction8* NativeFunction8::Construct_140a544e0(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long userData /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */) {
     SKD_FN(140a544e0);
     NativeFunction8* bytes = this;  // src: GUESS (low) raw view for the vtable slot at +0
     try {
@@ -67,5 +67,5 @@ Struct_140a544e0* NativeFunction8::Construct_140a544e0(long long name /* src: GU
     SetTmp(bytes, 5, 4);
     SetTmp(bytes, 6, 5);
     SetTmp(bytes, 7, 5);
-    return (Struct_140a544e0*)this;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }

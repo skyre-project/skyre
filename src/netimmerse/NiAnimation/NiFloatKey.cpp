@@ -4,11 +4,9 @@
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "types/Struct_140f6ebf0.h"
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include "global_names.h"  // global names
 struct NiStream;
-namespace {
-}
 extern "C" int NiAnimationKey_LoadBinary(void* self, NiStream* a2);
 extern "C" int NiAnimationKey_SaveBinary(void* a1, void* a2);
 extern "C" bool FloatEqualsByPtr(void* left, void* right);
@@ -53,10 +51,10 @@ int NiFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 // sub_140f6ebf0  name: NiFloatKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiFloatKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f6ebf0: calls sub_140f60230, then indirect-calls obj+0x18 with (a2+4,4,&k,1) and accumulates result into obj+8.
 // static
-int NiFloatKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, char* input /* src: GUESS (low) */) {
+int NiFloatKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* input /* src: GUESS (low) */) {
     SKD_FN(140f6ebf0);
     NiAnimationKey_SaveBinary(self, input);
-    Struct_140f6ebf0* subObj = self->outputStream;  // src: GUESS (medium) (sub-object pointer at +0x2A0)
+    Struct_140f6ebf0* subObj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) (sub-object pointer at +0x2A0)
     int len = 4;  // src: GUESS (medium) (length passed by address to the callee)
     int written = (((int (*)(void*, void*, int, int*, int))subObj->writeFunction))(subObj, input + 4, 4, &len, 1);  // src: GUESS (low) (return value of indirect call)
     subObj->position += written;  // accumulate the returned count into the sub-object

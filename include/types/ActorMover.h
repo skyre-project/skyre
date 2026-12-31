@@ -25,7 +25,7 @@ struct ActorMover_vtbl {
 };
 static_assert(sizeof(ActorMover_vtbl) == 0x20, "ActorMover vtable");
 
-struct Struct_1411b6f20;  // classhdr: method type
+struct BSPathingLocation;
 struct ActorMover {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~ActorMover();                       // slot 000
@@ -65,10 +65,10 @@ struct ActorMover {
     SKD_METHOD char IsPathValid();                      // sub_140791db0
     SKD_METHOD bool RequestRotateActor(float targetHeading /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */);   // sub_140790c30
     static SKD_METHOD void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, void* position /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (low) */, void* worldSpace /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p); // sub_1407925d0
-    static __declspec(noinline) void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, Struct_1411b6f20* dest /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p);           // sub_140792650
+    static __declspec(noinline) void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, BSPathingLocation* dest /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p);           // sub_140792650
     SKD_METHOD unsigned long long SetGoalAndAngle(void* goalPos /* src: GUESS (low) */, int goalCellId /* src: GUESS (low) */, TESWorldSpace* goalWorld /* src: GUESS (low) */, float goalRange /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) passed as tolerance to sub_140792650 */, float goalSlack /* src: GUESS (low) */, void* trav__p); // sub_140790020
     SKD_METHOD unsigned char SetGoalAndAngle_140790180(TESObjectREFR* request /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, float valueAt54 /* src: GUESS (low) */, void* trav__p); // sub_140790180
-    SKD_METHOD __int64 ComputeDistanceFromPathAndGoal(Struct_1411b6f20* targetLocation /* src: GUESS (low) */, void* arg3__p); // sub_140792160
+    SKD_METHOD __int64 ComputeDistanceFromPathAndGoal(BSPathingLocation* targetLocation /* src: GUESS (low) */, void* arg3__p); // sub_140792160
     SKD_METHOD bool HasLookAtTarget();                  // sub_140790a90
     SKD_METHOD bool IsRequestComplete(long long* queryKey /* src: GUESS (medium) */, bool* outFlag /* src: GUESS (medium) */); // sub_1407918b0
     SKD_METHOD bool IsRequestCompleteResend(long long* expectedId /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */); // sub_1407919f0

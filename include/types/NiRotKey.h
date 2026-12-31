@@ -7,10 +7,10 @@
 #include "skd.h"
 
 struct BSStream;  // classhdr: method type
-struct Struct_140f60230;  // classhdr: method type
+struct NiStream;
 struct NiRotKey {
     SKD_METHOD long long LoadBinary(BSStream* stream /* src: GUESS (medium) */); // sub_140f6f530
-    static SKD_METHOD void SaveBinary(Struct_140f60230* ctx /* src: GUESS (low) */, long long base /* src: GUESS (low) */); // sub_140f6f580
+    static SKD_METHOD void SaveBinary(NiStream* ctx /* src: GUESS (low) */, long long base /* src: GUESS (low) */); // sub_140f6f580
     static SKD_METHOD void* Interpolate(void* arg0__p, void* arg1__p, void* arg2__p, void* out /* src: GUESS (medium) */); // sub_140f6f5c0
     static SKD_METHOD void FillDerivedVals(char* records /* src: GUESS (high) */, unsigned count /* src: GUESS (high) */, unsigned char stride /* src: GUESS (high) */); // sub_140f6f670
     static SKD_METHOD void* GenInterp(void* out__p, float t /* src: GUESS (medium) sample time */, const char* keys /* src: GUESS (low) stride-addressed key array */, int type /* src: GUESS (medium) interpolation type index */, unsigned count /* src: GUESS (medium) number of keys */, int* lastIdx /* src: GUESS (medium) cached last key index */, unsigned char stride /* src: GUESS (medium) bytes per key */); // sub_140f6f860

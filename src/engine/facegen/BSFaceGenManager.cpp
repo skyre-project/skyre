@@ -17,7 +17,7 @@
 #include "types/NiObject.h"
 #include "types/NiAVObject.h"
 #include "types/BSFaceGenManager.h"
-#include "types/Struct_140435020.h"
+#include "types/BSFaceGenModel.h"
 #include <intrin.h>
 #include "types/NiSourceTexture.h"
 #include "types/BSShaderProperty.h"
@@ -169,8 +169,6 @@ struct Struct_140432820_self {
 };
 static_assert(sizeof(Struct_140432820_self) == 0x20, "Struct_140432820_self layout");
 }
-// Opaque_140432820_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140432820_self;
 extern "C" void BSFaceGenDB_FlushReleases(unsigned char b);  // 1404290e0
 extern "C" void BSFaceGenModelMap_UnloadAllMeshData(void* p);  // 140436400
 struct BSDynamicTriShape;
@@ -339,7 +337,7 @@ extern "C" long long sub_140434d90(BSShaderProperty* self, void* p);
 extern "C" NiSourceTexture* DAT_143336448;
 namespace {
 __forceinline void rel_ref(void* o) {
-    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)o)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((NiRefObject*)o)->_refCount, -1) == 1)
         ((NiRefObject*)o)->DeleteThis();
 }
 
@@ -565,8 +563,8 @@ void BSFaceGenManager::GetFaceGenModel(void* key /* src: GUESS (medium) */, void
     if (!load) return;
     Entry loaded;  // src: GUESS (medium)
     if (BSFaceGenModel_Load_Thunk(&loaded, key, src, flag)) {
-        Struct_140435020* mem = (Struct_140435020*)MemoryManager_Allocate_0b9f0(0x20);  // src: GUESS (medium)
-        Struct_140435020* copy = (Struct_140435020*)(mem ? BSFaceGenModel_ctor_35020(mem, &loaded) : 0);  // src: GUESS (medium)
+        BSFaceGenModel* mem = (BSFaceGenModel*)MemoryManager_Allocate_0b9f0(0x20);  // src: GUESS (medium)
+        BSFaceGenModel* copy = (BSFaceGenModel*)(mem ? BSFaceGenModel_ctor_35020(mem, &loaded) : 0);  // src: GUESS (medium)
         NiPointer_BSFaceGenModel_assign(out, copy);
         BSFaceGenModelMap_SetAt_35ea0(&this->modelMap, key, *out);
     } else {
@@ -722,10 +720,10 @@ struct TintMaterial {  // BSLightingShaderMaterialFacegenTint
 
 // The property of the part's model, if it is lit in the usual way.
 __forceinline BSShaderProperty* FindProperty(NiAVObject* head, BGSHeadPart* part) {
-    NiObject* const object = (NiObject*)head->GetObjectByName((void*)&part->formEditorID);
+    NiObject* const object = head->GetObjectByName(&part->formEditorID);
     BSTriShape* const shape = object ? object->AsTriShape() : nullptr;
-    BSShaderProperty* const property = shape ? (BSShaderProperty*)shape->shaderProperty : nullptr;
-    return property && (const char*)property->GetRTTI() == BSLightingShaderProperty_ms_RTTI ? property : nullptr;  // BSLightingShaderProperty
+    BSShaderProperty* const property = shape ? shape->shaderProperty : nullptr;
+    return property && property->GetRTTI() == BSLightingShaderProperty_ms_RTTI ? property : nullptr;  // BSLightingShaderProperty
 }
 
 }  // namespace
@@ -791,7 +789,7 @@ void BSFaceGenManager::PrepareHeadPartForShaders(char* head /* src: COMMONLIB */
 // sub_1404327b0  name: BSFaceGenManager::ClearModelCache  // src: LE_MAP (?ClearModelCache@BSFaceGenManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BSFaceGenManager::ClearModelCache() {
     SKD_FN(1404327b0);
-    BSFaceGenManager* self /* src: GUESS (medium) (object reset via FaceGenCache::Purge on +0x18) */ = (BSFaceGenManager*)this;
+    BSFaceGenManager* self /* src: GUESS (medium) (object reset via FaceGenCache::Purge on +0x18) */ = this;
     BSFaceGenModelMap_RemoveAllUnusedModels(&self->modelMap);
     s64 remaining = 2;  // src: GUESS (high) (loop runs exactly twice)
     long long slot = (long long)(g_BSResource_EntryDB_BSFaceGenDB_pInstance + 0xd0);  // src: GUESS (medium) (manager slot queued on each pass)
@@ -805,7 +803,7 @@ void BSFaceGenManager::ClearModelCache() {
 // sub_140432820  name: BSFaceGenManager::UnloadAllCachedModelMeshData  // src: FO4_PDB (?UnloadAllCachedModelMeshData@BSFaceGenManager@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 7.8)
 void BSFaceGenManager::UnloadAllCachedModelMeshData() {
     SKD_FN(140432820);
-    Opaque_140432820_self* self = (Opaque_140432820_self*)this;
+    BSFaceGenManager* self = this;
     BSFaceGenModelMap_UnloadAllMeshData(((Struct_140432820_self*)self)->modelMap);
     BSFaceGenDB_FlushReleases(1);
 }
@@ -891,7 +889,7 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
                             NiObjectNET_SetName((char*)node.p, &headPart->formEditorID);
                             Struct_140432ca0_attachedCtrl* attachedCtrl = ((Struct_140432ca0_p*)node.p)->shaderProperty;  // src: GUESS (low)
                             if (attachedCtrl) {
-                                if ((char*)((NiObject*)attachedCtrl)->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
+                                if (((NiObject*)attachedCtrl)->GetRTTI() == BSLightingShaderProperty_ms_RTTI) {
                                     BGSTextureSet* texSetRef = (BGSTextureSet*)(*(void**)&headPart->textureSet);  // src: GUESS (low)
                                     if (texSetRef) {
                                         char* texEntry = texSetRef->GetTESTexture(0);  // src: GUESS (low)
@@ -932,7 +930,7 @@ void BSFaceGenManager::PrepareHeadPart(NiNode* parent /* src: GUESS (medium) */,
                                     extraCtrl->SetFlags(0x11, 0);
                                 }
                             } else if (extraRef) {
-                                if ((char*)((NiObject*)extraRef)->GetRTTI() == BSDismemberSkinInstance_ms_RTTI) {
+                                if (((NiObject*)extraRef)->GetRTTI() == BSDismemberSkinInstance_ms_RTTI) {
                                     *((unsigned char*)&extraRef->unk98) = 0;
                                     unsigned int i = 0;
                                     if (extraRef->unk88 > 0) {
@@ -965,7 +963,7 @@ long long BSFaceGenManager::SetHeadPartNormalMap(BGSTextureSet* key /* src: GUES
     long long result = (long long)key->GetTESTexture(1);
     if (result) {
         void** slot = (void**)&((BSShaderMaterial*)result)->_refCount;  // src: GUESS (medium) handle slot at +8
-        if ((unsigned int)((long long (*)(void* self))BSFixedString_length)((void*)&((BSShaderMaterial*)result)->_refCount)) {
+        if ((unsigned int)((long long (*)(void* self))BSFixedString_length)(&((BSShaderMaterial*)result)->_refCount)) {
             ((void (*)(TES* a, void* b, void* pp, void* c, unsigned char flag))TES_CreateTextureImage)(g_tes, *slot, &h.p, (void*)1, 1);  // ResolveAndReplaceRefSlot
             if (h.p) {
                 BSShaderMaterial* material = self->material;  // src: GUESS (medium) material owning the cached handle
@@ -1013,7 +1011,7 @@ void BSFaceGenManager::QueueHeadParts(TESNPC* npc, unsigned int priority, Queued
     const bool needsModels = !bUseFaceGenPreprocessedHeads_General || npc->formID == kPlayerBaseID;
 
     const HeadRelatedData* const headData = (const HeadRelatedData*)npc->headRelatedData;
-    if (headData && headData->faceDetails) BGSTextureSet_QueueTextureSet(headData->faceDetails, priority, (QueuedFile*)parent, true);
+    if (headData && headData->faceDetails) BGSTextureSet_QueueTextureSet(headData->faceDetails, priority, parent, true);
 
     HeadParts parts(npc);
     for (unsigned int i = 0; i < parts.size; ++i) {

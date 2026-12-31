@@ -13,7 +13,6 @@
 
 struct NativeFunction1;
 
-struct Struct_140a29b60;  // classhdr: method type
 struct NativeFunction1_vtbl {
     /* 000 */ void* (*__vecDelDtor)(NativeFunction1* self, unsigned int flags);
     /* 001 */ void* (*GetName)(NativeFunction1* self);
@@ -324,7 +323,7 @@ struct NativeFunction1 {
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_Int_ToTESObjectREFR(unsigned int flags); // sub_140a552d0
     SKD_METHOD NativeFunction1* DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObjectREFR(unsigned int flags); // sub_140a55310
     __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToTESObjectREFR(int* calleeKey /* src: GUESS (low) */, void* vmContext /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (medium) */); // sub_140a589c0
-    SKD_METHOD Struct_140a29b60* Construct_140a29b60(long long name /* src: GUESS (low) */, long long cls /* src: GUESS (low) */, long long stubPtr /* src: GUESS (low) */, void** vmHandle /* src: GUESS (low) */); // sub_140a29b60
+    SKD_METHOD NativeFunction1* Construct_140a29b60(long long name /* src: GUESS (low) */, long long cls /* src: GUESS (low) */, long long stubPtr /* src: GUESS (low) */, void** vmHandle /* src: GUESS (low) */); // sub_140a29b60
 };
 
 static_assert(sizeof(NativeFunction1) == 0x58, "NativeFunction1 layout");

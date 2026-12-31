@@ -200,7 +200,6 @@ struct ScrapArrayGuard {
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_CheckCollidablePenetrations(void* self, void* pairList /* src: GUESS (medium) */);  // 1405254b0
 extern "C" void BGSWaterCollisionManager_ProcessWaterCollisions(void* self, float timeStep /* src: GUESS (medium) */);  // 140525280
 struct BGSWaterCollisionManager__bhkPlaceableWater;
-struct Opaque_1402f8c0c_a1;
 extern "C" BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager_bhkPlaceableWater_delete_f9440(void* self, unsigned int flags);
 
 // sub_1402f9440  name: BGSWaterCollisionManager::bhkPlaceableWater::`scalar deleting destructor'  // src: LE_MAP (??_GbhkPlaceableWater@BGSWaterCollisionManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSWaterCollisionManager::bhkPlaceableWater)
@@ -208,7 +207,7 @@ extern "C" BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager
 BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlaceableWater::Destruct_1402f9440(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f9440);
     {
-        BaseGuard g{((char*)this)};  // src: GUESS (low)
+        BaseGuard g{(this)};  // src: GUESS (low)
         BGSWaterCollisionManager_BGSWaterUpdateI_dtor((char*)((Struct_1402f9440_this*)this)->unk20);
     }
     if ((flags & 1) != 0) {
@@ -356,6 +355,6 @@ void BGSWaterCollisionManager__bhkPlaceableWater::Update(float timeStep /* src: 
 // sub_1402f8c0c: adjustor thunk (-0x20) to sub_1402f9440
 BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager__bhkPlaceableWater::sub_1402f8c0c(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f8c0c);
-    Opaque_1402f8c0c_a1* subobject = (Opaque_1402f8c0c_a1*)this;
+    BGSWaterCollisionManager__bhkPlaceableWater* subobject = this;
     return BGSWaterCollisionManager_bhkPlaceableWater_delete_f9440((char*)subobject - 0x20, deleteFlags);
 }

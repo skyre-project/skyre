@@ -619,8 +619,6 @@ struct Struct_1405172e0_self {
 static_assert(sizeof(Struct_1405172e0_self) == 0xC8, "Struct_1405172e0_self layout");
 }
 struct TES;
-// Opaque_140517490_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140517490_a1;
 // Opaque_140517490_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140517490_data;
 
@@ -1047,7 +1045,7 @@ void* BGSTerrainManager::InitChildNodeBuffer() {
 // sub_140517490: forwards (a2,a3,a4,0x22) to sub_140517aa0, then tail-calls sub_1401aa1a0(DAT_1432303b8).
 void BGSTerrainManager::RunUpdate_CellGridShift(Struct_140517800* ctx /* src: GUESS (low) */, void* data__p, TESObjectCELL* extra /* src: GUESS (low) */) {
     SKD_FN(140517490);
-    Opaque_140517490_a1* a1 /* src: GUESS (low) */ = (Opaque_140517490_a1*)this;
+    BGSTerrainManager* a1 /* src: GUESS (low) */ = this;
     Opaque_140517490_data* data /* src: GUESS (low) */ = (Opaque_140517490_data*)data__p;
     ((void (*)(Struct_140517800* p1, Opaque_140517490_data* p2, TESObjectCELL* p3, int p4))BGSTerrainNode_Update)(ctx, data, extra, 0x22);
     g_tes->InitDistantTextureBlending();

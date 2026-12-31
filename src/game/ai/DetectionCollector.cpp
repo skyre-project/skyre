@@ -24,7 +24,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_1419377c0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-struct Opaque_1407c4d10_a1;
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419377c0[];
 extern "C" char* BSTArrayBase_ctor(void* a);
@@ -100,7 +99,7 @@ __int64 DetectionCollector::AddDetectionEntry(ActorKnowledge* apKnowledge /* nam
         if (slot != 0xFFFFFFFFu) {
             *(void**)((char*)(*(void**)&this->knowledgeArray) + 8 * (__int64)slot) = entry;
             if (entry)
-                _InterlockedIncrement((volatile long*)&entry->_refCount);  // refcount on stored entry
+                _InterlockedIncrement(&entry->_refCount);  // refcount on stored entry
         }
         unsigned flags;  // src: GUESS (medium) (status flags checked below)
         if (entry->detectionState->level <= 0) {
@@ -149,7 +148,7 @@ void** DetectionCollector::Destruct() {
 // sub_1407c4d10: DetectionCollector constructor
 void* DetectionCollector::Construct_1407c4d10(int a2) {
     SKD_FN(1407c4d10);
-    Opaque_1407c4d10_a1* collector = (Opaque_1407c4d10_a1*)this;
+    DetectionCollector* collector = this;
     __assume(collector != nullptr);
     return new (collector) DetectionCollector_1407c4d10(a2);
 }

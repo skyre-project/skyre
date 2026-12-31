@@ -281,8 +281,6 @@ struct Struct_1403020c0_linkLineKey {
 static_assert(sizeof(Struct_1403020c0_linkLineKey) == 0x8, "Struct_1403020c0_linkLineKey layout");
 }
 extern "C" void BSTSmartPointerArray_Shrink(char* self);  // 14021fa20
-// Opaque_140302240_hitObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140302240_hitObj;
 struct BSStringPool__Entry;
 extern "C" char DAT_14182a4f0[];
 namespace {
@@ -1311,7 +1309,7 @@ __int64 TESObjectREFR::ForwardPlaneLinkLines() {
     SKD_FN(140302240);
     TESObjectREFR* obj = this;
     char* fixedStr;  // src: GUESS (medium) BSFixedString scratch buffer
-    Opaque_140302240_hitObj* hitObj = (Opaque_140302240_hitObj*)obj->Get3D2();  // src: GUESS (low)
+    NiAVObject* hitObj = obj->Get3D2();  // src: GUESS (low)
     __int64 result = (__int64)hitObj;  // src: GUESS (low)
     if (result) {
         char* lineTarget = (char*)(*(__int64 (**)(char*))(*(char**)result + 0x18))((char*)result);  // src: GUESS (medium)

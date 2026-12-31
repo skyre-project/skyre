@@ -163,8 +163,6 @@ static_assert(sizeof(Struct_1401a5fd0_childVtbl_2) == 0x1C8, "Struct_1401a5fd0_c
 namespace {
 struct Struct_1401a5fd0_childVtbl;
 }
-// Opaque_1401a5fd0_dispatchResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401a5fd0_dispatchResult;
 namespace {
 // Struct_1401a5fd0_childVtbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a5fd0_childVtbl {
@@ -495,7 +493,7 @@ bool TES::TestSegmentAboveTerrain(float* a /* src: GUESS (medium) */, float* b /
 // type byte +0x1a is '>') has a non-null +0x68 and +0xf8, return whether sub_140724660(+0xf8, 0x20) reports zero.
 bool TES::CanAttach3D(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(1401a5c50);
-    (void)((void*)this);
+    (void)(this);
     if ((form->formFlags & 0x820) != 0) {
         return false;
     }
@@ -561,7 +559,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
     unsigned char baseType = ref->data.objectReference->formType;  // src: GUESS (medium)
     if (ref->formFlags & 0x820)
         return;
-    TESObjectREFR* typed = (TESObjectREFR*)((ref->formType == 0x3E) ? (char*)ref : 0);  // src: GUESS (medium)
+    TESObjectREFR* typed = ((ref->formType == 0x3E) ? ref : 0);  // src: GUESS (medium)
     if (typed && typed->loadedData != nullptr) {
         Opaque_1401a5d30_attached* attached = (Opaque_1401a5d30_attached*)(((Struct_1401a5d30_typed*)typed)->currentProcess);  // src: GUESS (medium)
         if (attached && ((unsigned char (*)(void* a, unsigned b))AIProcess_Test3DUpdateFlags)(attached, 0x20))
@@ -591,7 +589,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
         if (baseType == 0x2C) {
             char* childNode = (char*)node3d->parent;  // src: GUESS (medium)
             if (childNode)
-                ((NiNode*)childNode)->DetachChild2((NiAVObject*)node3d);  // class: GUESS (confidence: medium) (read, not recorded)
+                ((NiNode*)childNode)->DetachChild2(node3d);  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
             ctx->Load3D();
             g_pMainShadowSceneNode->AddObject(node3d);
@@ -628,7 +626,7 @@ long long TES::CleanTemp3D(TESObjectREFR* apRef /* name src: FO4_PDB */) {
     long long status;  // src: GUESS (medium)
     Struct_1401a5fd0_optionalChild* optionalChild;  // src: GUESS (low)
     Struct_1401a5fd0_childVtbl_2* childVtbl;  // src: GUESS (low)
-    Opaque_1401a5fd0_dispatchResult* dispatchResult;  // src: GUESS (low)
+    NiAVObject* dispatchResult;  // src: GUESS (low)
     (void)unused;
     status = TESObjectREFR_GetVisibleDistant((char*)apRef);  // src: GUESS (low)
     if ((unsigned char)status) {
@@ -640,7 +638,7 @@ long long TES::CleanTemp3D(TESObjectREFR* apRef /* name src: FO4_PDB */) {
                 optionalChild = (Struct_1401a5fd0_optionalChild*)*(char**)((char*)apRef->Get3D2() + 0x30);
                 if (optionalChild) {
                     childVtbl = (Struct_1401a5fd0_childVtbl_2*)*(void**)optionalChild;
-                    dispatchResult = (Opaque_1401a5fd0_dispatchResult*)apRef->Get3D2();
+                    dispatchResult = apRef->Get3D2();
                     (*(void (**)(void*, void*))childVtbl->unk1C0)(optionalChild, dispatchResult);
                 }
                 TESObjectREFR_Set3DSimple((char*)apRef, 0);

@@ -10,7 +10,7 @@
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -70,7 +70,7 @@ NightEyeEffect* NightEyeEffect::DeletingDtor(unsigned int deleteFlags /* src: GU
 // sub_1405d8b60  name: NightEyeEffect::Instantiate  // src: FO4_PDB (order: between 1405d8b30 and 1405d8c60; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 185, here 208)
 // sub_1405d8b60: TLS-tag-guarded MM allocate (0x98) + init + NightEyeEffect vtable store; returns object or null.
 // static
-ValueModifierEffect* NightEyeEffect::Instantiate_1405d8b60(Actor* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, Struct_1405baa30* initArg2 /* src: GUESS (low) */) {
+ValueModifierEffect* NightEyeEffect::Instantiate_1405d8b60(Actor* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, Effect* initArg2 /* src: GUESS (low) */) {
     SKD_FN(1405d8b60);
     AutoMemContext tg(MC_GAME_EFFECTS);  // src: GUESS (low)
     NightEyeEffect* result;  // src: GUESS (high)

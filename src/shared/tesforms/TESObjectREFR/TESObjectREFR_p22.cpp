@@ -41,7 +41,7 @@
 #include "types/Projectile.h"
 #include "types/Struct_140226510.h"
 #include "types/BSISoundOutputModel.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/ExtraUsedMarkers.h"
 #include "types/BSExtraData.h"
 #include "types/MemoryManager.h"
@@ -335,7 +335,7 @@ __forceinline void AfterLoading(TESObjectREFR* reference) {
         return;
     }
     BSHandleRefObject* const held = static_cast<BSHandleRefObject*>(actor);
-    _InterlockedIncrement((volatile long*)&held->_refCount);
+    _InterlockedIncrement(&held->_refCount);
     Actor_CreateDismemberedLimbs((char*)actor);
     reference->InitHavok();
     ((ExtraDataList*)ExtraOf(reference))->RestoreSavedHavokData(reference);
@@ -418,7 +418,6 @@ struct Vec4 {
 };
 }
 extern "C" void TESObjectREFR_EnsureStartingPosition(TESObjectREFR*);  // 1402e7310
-struct Opaque_1402f54f0_obj;
 extern "C" void NiNode_SetMarkerNodeFlag(Struct_140226510* r, unsigned char v);  // 140224bc0
 struct BSAudioManager;
 struct BSISoundOutputModel;
@@ -467,7 +466,7 @@ namespace {
 __forceinline void RelRef(void** obj) {
     if (obj) {
         int old = ((TESObjectREFR*)obj)->_refCount;
-        _InterlockedExchangeAdd((long*)&((TESObjectREFR*)obj)->_refCount, -1);
+        _InterlockedExchangeAdd(&((TESObjectREFR*)obj)->_refCount, -1);
         if (((unsigned)(old - 1) & 0x3ff) == 0)
             ((NiRefObject*)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)obj))->DeleteThis();
     }
@@ -677,7 +676,7 @@ void TESObjectREFR::SetOnLocalMap_1402e47d0(void* show__p) {
 bool TESObjectREFR::MustBeVisibleDistant() {
     SKD_FN(1402e4990);
     bool hasFlag = false;  // src: GUESS (medium) (returned flag: base form has 0x8000 set)
-    TESForm* base = (TESForm*)this->data.objectReference;  // src: GUESS (high) (base object of the reference)
+    TESForm* base = this->data.objectReference;  // src: GUESS (high) (base object of the reference)
     if (base) {
         if ((unsigned char)(base->formFlags >> 15) & 1)
             hasFlag = true;
@@ -698,14 +697,14 @@ unsigned char TESObjectREFR::IsCellLoaded() {
 // sub_1402e4ac0  name: TESObjectREFR::GetRefPersists  // src: FO4_PDB (order: between 1402e48c0 and 1402e5060; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 9, here 9)
 bool TESObjectREFR::GetRefPersists() {
     SKD_FN(1402e4ac0);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     return ((self->formFlags >> 10) & 1) != 0;
 }
 
 // sub_1402e4ad0  name: TESObjectREFR::GetPersistFlagValue  // src: FO4_PDB (order: between 1402e48c0 and 1402e5060; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 9, here 9)
 bool TESObjectREFR::GetPersistFlagValue() {
     SKD_FN(1402e4ad0);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     return ((self->formFlags >> 10) & 1) != 0;
 }
 
@@ -713,7 +712,7 @@ bool TESObjectREFR::GetPersistFlagValue() {
 // Checks bit 10 of dword at +0x10 is set and bit 6 of byte at +0x18 is clear.
 bool TESObjectREFR::GetTemporarilyPersistent() {
     SKD_FN(1402e4ae0);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     if (test_bit32(self->formFlags, 10) &&
         !test_bit8(*(const uint8_t*)((const char*)self + 0x18), 6)) {
         return true;
@@ -724,7 +723,7 @@ bool TESObjectREFR::GetTemporarilyPersistent() {
 // sub_1402e4b10  name: TESObjectREFR::GetPermanentlyPersistent  // src: FO4_PDB (order: between 1402e48c0 and 1402e5060; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 10, here 10)
 bool TESObjectREFR::GetPermanentlyPersistent() {
     SKD_FN(1402e4b10);
-    TESForm* self = (TESForm*)this;
+    TESForm* self = this;
     return (self->inGameFormFlags & 0x40) != 0;
 }
 
@@ -818,7 +817,7 @@ unsigned char TESObjectREFR::AddMasterParticleAddonNodes(NiNode* self /* src: GU
             void** childArray = (void**)self->children.data;  // src: GUESS (medium)
             Struct_1402e5e10_child* child = (Struct_1402e5e10_child*)childArray[idx];  // src: GUESS (medium)
             if (child != 0) {
-                NiNode* entry = (NiNode*)((NiObject*)child)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+                NiNode* entry = ((NiObject*)child)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                 if (entry != 0) found |= TESObjectREFR_AddMasterParticleAddonNodes(entry);  // src: GUESS (low)
             }
             next = (unsigned int)idx + 1;
@@ -1011,7 +1010,7 @@ float* TESObjectREFR::GetBoundMax_1402ef0c0(float* out /* src: GUESS (high) */, 
 // sub_1402f0380: refresh cached sub-object at +0x70 from a1 fields, copy float/int state into it, and return the tail record's dword.
 unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
     SKD_FN(1402f0380);
-    TESObjectREFR* self /* src: GUESS (high) */ = (TESObjectREFR*)this;
+    TESObjectREFR* self /* src: GUESS (high) */ = this;
     Struct_1402f0380_primBox* primBox = (Struct_1402f0380_primBox*)ExtraDataList_GetPrimitive(((Struct_1402f0380_self_2*)self)->extraList);  // src: GUESS (medium)
     if (primBox && ExtraDataList_GetMultiBoundData(((Struct_1402f0380_self_2*)self)->extraList) && primBox->primitiveType != 2) {
         ExtraDataList_SetMultiBound(((Struct_1402f0380_self_2*)self)->extraList, nullptr);
@@ -1042,7 +1041,7 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
         BSMultiBound* boundObj = cachedBound;  // src: GUESS (medium)
         BSMultiBound* boundRef = cachedBound;  // src: GUESS (medium)
         if (cachedBound) {
-            _InterlockedIncrement((volatile long*)&cachedBound->_refCount);
+            _InterlockedIncrement(&cachedBound->_refCount);
             boundObj = cachedBound;
         } else {
             BSMultiBound* boundMem = (BSMultiBound*)MemoryManager_Allocate_0b9f0(0x20);  // src: GUESS (medium)
@@ -1052,7 +1051,7 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
             else
                 newBound = 0;
             if (newBound) {
-                _InterlockedIncrement((volatile long*)&newBound->_refCount);
+                _InterlockedIncrement(&newBound->_refCount);
                 boundObj = newBound;
                 boundRef = newBound;
             }
@@ -1062,11 +1061,11 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
         if (((char*)oldXform) != (char*)xform) {
             _InterlockedIncrement((volatile long*)&xform->refCount);
             *(char**)&boundObj->data = (char*)xform;
-            if (oldXform && _InterlockedExchangeAdd((volatile long*)&oldXform->_refCount, -1) == 1)
+            if (oldXform && _InterlockedExchangeAdd(&oldXform->_refCount, -1) == 1)
                 ((NiRefObject*)oldXform)->DeleteThis();
             boundObj = boundRef;
         }
-        if (boundObj && _InterlockedExchangeAdd((volatile long*)&boundObj->_refCount, -1) == 1)
+        if (boundObj && _InterlockedExchangeAdd(&boundObj->_refCount, -1) == 1)
             boundRef->DeleteThis();
     }
     // cached tail record fetched from +0x70; kept raw for the null check
@@ -1112,7 +1111,7 @@ void TESObjectREFR::SetAngleOnReferenceY(float afy /* name src: FO4_PDB */) {
     if (afy != self->data.angle.y) {
         TESObjectREFR_EnsureStartingPosition(self);
         self->data.angle.y = afy;
-        LOADED_REF_DATA* loadedData = (LOADED_REF_DATA*)self->loadedData;  // src: GUESS (medium) (offset 0x68 = loadedData)
+        LOADED_REF_DATA* loadedData = self->loadedData;  // src: GUESS (medium) (offset 0x68 = loadedData)
         if (!loadedData) {
             // vcall slot 0x50/8 = AddChange(2); with no loaded data, just request the update
             self->AddChange(2);
@@ -1129,7 +1128,7 @@ void TESObjectREFR::SetAngleOnReferenceY(float afy /* name src: FO4_PDB */) {
 // sub_1402f54f0 -- r = vtbl slot 0x380 on obj; tail-call sub_140224bc0(r, v8).
 void TESObjectREFR::CullChildMarkers(unsigned char abCull /* name src: FO4_PDB */) {
     SKD_FN(1402f54f0);
-    Opaque_1402f54f0_obj* obj = (Opaque_1402f54f0_obj*)this;
+    TESObjectREFR* obj = this;
     Struct_140226510* target = (Struct_140226510*)((void* (*)(void*))(*(void***)obj)[0x380 / 8])(obj);  // src: GUESS (low)
     NiNode_SetMarkerNodeFlag(target, abCull);
 }
@@ -1293,7 +1292,7 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
             inRange = (ownerValue - value) < kFloat_0p001;
         if (!inRange)
             stateValue = diff;
-    } else if (ownerType == 0x22 && (void*)owner == pMapMarker) {
+    } else if (ownerType == 0x22 && owner == pMapMarker) {
         stateValue = value;
         float refValue = (float)iMapMarkerRevealDistance;  // src: GUESS (medium)
         bool inRange;  // src: GUESS (low)
@@ -1406,7 +1405,7 @@ int TESObjectREFR::SetSpawnContainer(int* containerHandle /* src: GUESS (medium)
     }
     ExtraDataList_SetSpawnContainer((ExtraDataList*)&self->extraList, p);
     if (sourceRef) {
-        long old = _InterlockedExchangeAdd((volatile long*)&sourceRef->_refCount, -1);
+        long old = _InterlockedExchangeAdd(&sourceRef->_refCount, -1);
         if (((old - 1) & 0x3FF) == 0)
             static_cast<BSHandleRefObject&>(*sourceRef).DeleteThis();
     }
@@ -1422,7 +1421,7 @@ TESWorldSpace* TESObjectREFR::GetPackageStartLocationWorld() {
     TESForm* referenced = (TESForm*)0;  // src: GUESS (medium)
     // The form type byte at 0x1a selects 'G' (0x47) objects only.
     if (componentField != 0) referenced = (TESForm*)(char*)*componentField;
-    if (componentField == 0 || (void*)referenced == 0 || referenced->formType != 0x47) referenced = 0;
+    if (componentField == 0 || referenced == 0 || referenced->formType != 0x47) referenced = 0;
     return (TESWorldSpace*)referenced;  // src: GUESS (low)
 }
 
@@ -1434,7 +1433,7 @@ TESObjectCELL* TESObjectREFR::GetPackageStartLocationInteriorCell() {
     void** slot = (void**)ExtraDataList_GetPackageStartLocation(&self->extraList);  // src: GUESS (medium)
     TESForm* obj = (TESForm*)0;  // src: GUESS (medium)
     if (slot != 0) obj = (TESForm*)(char*)*slot;
-    if (slot == 0 || (void*)obj == 0 || obj->formType != 0x3c) obj = 0;
+    if (slot == 0 || obj == 0 || obj->formType != 0x3c) obj = 0;
     return (TESObjectCELL*)obj;  // src: GUESS (low)
 }
 

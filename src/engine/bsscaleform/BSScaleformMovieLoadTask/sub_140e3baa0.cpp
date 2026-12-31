@@ -1,4 +1,4 @@
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "types/GMemoryHeap.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -84,9 +84,9 @@ extern "C" long long sub_140e3baa0(Struct_140e3baa0_self* self /* src: GUESS (me
                     s64 rangeHi = 0;  // src: GUESS (low)
                     ret = entry->startIndex;
                     self->startIndex = ret;
-                    Struct_140d403b0* oldHolder = (Struct_140d403b0*)(holder->textFormat);  // src: GUESS (medium) previous ref-counted item
+                    GFxTextFormat* oldHolder = (GFxTextFormat*)(holder->textFormat);  // src: GUESS (medium) previous ref-counted item
                     if (oldHolder) {
-                        if (--oldHolder->refCount == 0) {
+                        if (--oldHolder->RefCount == 0) {
                             GFxTextFormat_dtor(oldHolder);
                             ret = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, oldHolder);
                         }

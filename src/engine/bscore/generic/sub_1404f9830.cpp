@@ -1,8 +1,8 @@
 // name: BSTArray<BSPathingNode,BSTArrayHeapAllocator>::Add<BSPathingLocation,NiPoint3>  // src: FO4_PDB (BSTArray<BSPathingNode,BSTArrayHeapAllocator>::Add<BSPathingLocation,NiPoint3>, confidence: high; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 1.25; callees same 4, other 0)
 // sub_1404f9830: stage a float3 into a BSTArray slot (alloc index via sub_140ce0a20), write element via sub_141203cd0, return index.
-#include "types/Struct_1411b6f20.h"
-#include "types/Struct_1411b6ab0.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_140502030.h"
 #include <windows.h>
 #include <stdint.h>
@@ -37,11 +37,11 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 extern "C" void* BSPathBuilder_ctor_03cd0(void* dst, void* src, const NiPoint3* v);  // 141203cd0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" unsigned sub_1404f9830(Struct_140502030* self /* src: GUESS (medium) */, Struct_1411b6f20* arg /* src: GUESS (low) */, float* vec3 /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404f9830(Struct_140502030* self /* src: GUESS (medium) */, BSPathingLocation* arg /* src: GUESS (low) */, float* vec3 /* src: GUESS (medium) */) {
     char bufA[48];  // src: GUESS (low) scratch for the first ref wrapper
     char bufB[104];  // src: GUESS (low) scratch for the second ref wrapper
     void* allocFunctor[3];  // src: GUESS (medium) allocator functor passed to the array grow call
-    Struct_1411b6ab0* srcRef = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(bufA, arg);  // src: GUESS (low)
+    BSPathingLocation* srcRef = (BSPathingLocation*)BSPathingLocation_ctor_b6600(bufA, arg);  // src: GUESS (low)
     float fx = vec3[0];  // src: GUESS (high) x component of vec3
     float fy = vec3[1];  // src: GUESS (high) y component of vec3
     float fz = vec3[2];  // src: GUESS (high) z component of vec3
@@ -51,7 +51,7 @@ extern "C" unsigned sub_1404f9830(Struct_140502030* self /* src: GUESS (medium) 
     unsigned index = BSTArrayBase_AddUninitialized(&arr->count, allocFunctor, arr->capacity, 0x48);  // src: GUESS (medium) index of the newly reserved slot
     allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFu) {
-        Struct_1411b6ab0* dstRef = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(bufB, srcRef);  // src: GUESS (low)
+        BSPathingLocation* dstRef = (BSPathingLocation*)BSPathingLocation_ctor_b6600(bufB, srcRef);  // src: GUESS (low)
         float tmp[3];  // src: GUESS (medium) staged copy of the float3 value
         tmp[0] = fx;
         tmp[1] = fy;

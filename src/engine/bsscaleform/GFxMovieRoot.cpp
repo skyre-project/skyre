@@ -1,6 +1,7 @@
 // GFxMovieRoot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxMovieRoot.h
 #include "types/GASObject.h"
+#include "types/GFxAmpViewStats.h"
 #include "types/GFxLoadQueueEntry.h"
 #include "types/GFxMovieRoot.h"
 #include <intrin.h>
@@ -10,7 +11,7 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "polymorphic_object.h"
-#include "types/Struct_140d48da0.h"
+#include "types/GFxMovieRoot__MemoryContextImpl.h"
 #include <string.h>
 #include "global_names.h"  // global names
 #include "public_slots.h"
@@ -118,10 +119,6 @@ extern "C" void GLongFormatter_Convert(void* a1);  // 140d71240
 extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
 extern "C" unsigned long long crt_strtoui64(const char* str, char** endptr, int base);  // 1415a9ac8
 extern "C" char vtbl_141a279a8[];
-// Opaque_140d48d40_firstSub: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d48d40_firstSub;
-// Opaque_140d48d40_secondSub: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d48d40_secondSub;
 // Opaque_140d48d40_subArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d48d40_subArg;
 extern "C" long long GFxAmpViewStats_GetStats(void* obj, void* a, unsigned char b);  // 140dea400
@@ -300,7 +297,7 @@ void GFxMovieRoot::AddVarLoadQueueEntry(GASObject* targetObject /* src: GUESS (m
         } else {
             int id = ++*(int*)&this->LastLoadQueueEntryCnt;
             node->EntryTime = id;
-            GFxLoadQueueEntry* cur = (GFxLoadQueueEntry*)this->pLoadQueueHead;
+            GFxLoadQueueEntry* cur = this->pLoadQueueHead;
             if (cur) {
                 char** next = (char**)cur->pNext;
                 while (next) {
@@ -416,10 +413,10 @@ long long GFxMovieRoot::GetStats(void* subArg__p, unsigned char subFlag /* src: 
     SKD_FN(140d48d40);
     Opaque_140d48d40_subArg* subArg /* src: GUESS (low) */ = (Opaque_140d48d40_subArg*)subArg__p;
     s64 firstResult;  // src: GUESS (medium) result of the first sub-object call
-    Opaque_140d48d40_firstSub* firstSub = (Opaque_140d48d40_firstSub*)this->AdvanceStats;  // src: GUESS (medium) sub-object at +0x2be0
+    GFxAmpViewStats* firstSub = this->AdvanceStats;  // src: GUESS (medium) sub-object at +0x2be0
     if (firstSub)
         firstResult = ((long long (*)(void*))&GFxAmpViewStats_GetStats)(firstSub);
-    Opaque_140d48d40_secondSub* secondSub = (Opaque_140d48d40_secondSub*)this->DisplayStats;  // src: GUESS (medium) sub-object at +0x2be8
+    GFxAmpViewStats* secondSub = this->DisplayStats;  // src: GUESS (medium) sub-object at +0x2be8
     if (secondSub)
         return GFxAmpViewStats_GetStats(secondSub, subArg, subFlag);
     return firstResult;  // src: GUESS (low)
@@ -464,12 +461,12 @@ void GFxMovieRoot::OnMovieFocus(bool enable) {
 // sub_140d4fc20  name: GFxMovieRoot::Release  // src: SCALEFORM_SDK (slot of a matched vtable 0.566; declared void GFxMovieRoot::Release(void))
 long long GFxMovieRoot::Release() {
     SKD_FN(140d4fc20);
-    unsigned long long ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&this->RefCount, -1);  // ret: src: GUESS (low)
+    unsigned long long ret = (unsigned)_InterlockedExchangeAdd(&this->RefCount, -1);  // ret: src: GUESS (low)
     if ((unsigned)ret == 1) {
-        Struct_140d48da0* owner = (Struct_140d48da0*)this->MemContext;  // src: GUESS (medium) -- owner pointer at +0x28
+        GFxMovieRoot__MemoryContextImpl* owner = this->MemContext;  // src: GUESS (medium) -- owner pointer at +0x28
         if (owner)
             ret = RefCountImpl_AddRef(owner);
-        owner = (Struct_140d48da0*)this->MemContext;
+        owner = this->MemContext;
         if (this)
             ret = (unsigned long long)((PolymorphicObject*)this)->DeletingDtor(1);  // vtbl[0] = deleting dtor
         if (owner)

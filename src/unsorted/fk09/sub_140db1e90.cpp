@@ -1,6 +1,6 @@
 // name: GASStringProto::LastIndexOf  // src: GUESS (confidence: high) (header comment names it; searches backward-style for last match, returns index or -1, takes optional)
 // sub_140db1e90: Scaleform GASStringProto::LastIndexOf (ActionScript String.lastIndexOf)
-#include "types/Struct_140d0cd70.h"
+#include "types/GASValue.h"
 #include <stdint.h>
 struct GASEnvironment;
 struct GASFnCall;
@@ -72,11 +72,11 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
 
     Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)call->thisObject;
     if (call->argCount < 1) {
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
-        if (res->valueType >= 5) {
+        GASValue* res = (GASValue*)call->result;  // src: GUESS (confidence: low) (read off the code: res -> GASValue)
+        if (res->T >= 5) {
             GASValue_DropRefs(res);
         }
-        res->valueType = 3;
+        res->T = 3;
         *(uint64_t*)&res->payload = 0xBFF0000000000000ULL;
         return;
     }
@@ -127,11 +127,11 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
             ++i;
         }
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;
-        if (res->valueType >= 5) {
+        GASValue* res = (GASValue*)call->result;
+        if (res->T >= 5) {
             GASValue_DropRefs(res);
         }
-        res->valueType = 4;
+        res->T = 4;
         *(int*)&res->payload = lastIndex;
     }
 

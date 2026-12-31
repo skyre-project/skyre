@@ -621,8 +621,6 @@ struct Struct_1404bc0f0_self {
 };
 static_assert(sizeof(Struct_1404bc0f0_self) == 0x30, "Struct_1404bc0f0_self layout");
 }
-// Opaque_1404bc0f0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404bc0f0_self;
 extern "C" bool BSNavmesh_GetMatchingEdge_dfcf0(BSNavmesh_1404bc0f0*, unsigned short, unsigned int, void*, void*, void*);  // 1411dfcf0
 extern "C" __declspec(dllimport) int _finite(double);
 namespace {
@@ -884,8 +882,8 @@ extern "C" void NavMesh_FloodFillVisit(Struct_1404bfb90_self* self, unsigned sho
 // final NavMesh vptrs (+0, +0x20, +0x28) and the form type byte.
 NavMesh* NavMesh::Construct_1404b8f60() {
     SKD_FN(1404b8f60);
-    __assume((void*)this);
-    new ((void*)this) NavMesh_1404b8f60;
+    __assume(this);
+    new (this) NavMesh_1404b8f60;
     return this;
 }
 
@@ -1007,7 +1005,7 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
     __int64 ret = 0;  // src: GUESS (low)
     if ((char*)newCell != (char*)oldCell) {
         if (newCell)
-            _InterlockedIncrement((volatile long*)&newCell->_refCount);
+            _InterlockedIncrement(&newCell->_refCount);
         src->cell = newCell;
         if (oldCell && _InterlockedExchangeAdd((volatile long*)&oldCell->refCount, -1) == 1)
             ((PolymorphicObject*)oldCell)->DeletingDtor(1);
@@ -1036,7 +1034,7 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
     entriesLimit = 0;
     if (entries) {
         ret = obstacleMap->capacity;
-        entriesLimit = (unsigned __int64)((char*)&((Struct_1404bc2b0_entries_el*)entries)[ret]);
+        entriesLimit = (unsigned __int64)(&((Struct_1404bc2b0_entries_el*)entries)[ret]);
         char found = 0;  // src: GUESS (low)
         it = (Struct_1404bc2b0_it*)entries;
         do {
@@ -1413,7 +1411,7 @@ int NavMesh::GetFormDetailedString(char* buf /* src: COMMONLIB (vtable slot 0x16
     size_t cap = bufLen;  // src: GUESS (medium) (output capacity, zero-extended)
     void* cellObj = ((void* (*)(char*))NavMesh_GetParentCell)((char*)this);  // src: GUESS (medium) (cell lookup result)
     if (cellObj) {
-        ((TESObjectCELL*)cellObj)->GetFormDetailedString((char*)cellString, 0x200);
+        ((TESObjectCELL*)cellObj)->GetFormDetailedString(cellString, 0x200);
     } else {
         cellString[0] = 0;
     }
@@ -1448,7 +1446,7 @@ char NavMesh::TouchAdjacentCellRefs() {
         TESObjectCELL_GetDataXandY((char*)slot0, (char*)&gridX, (char*)&gridY);  // src: GUESS (low)
 
         TESObjectCELL* cell1 = (TESObjectCELL*)Pathing_GetCell(Pathing_pInstance, lightingSlot);  // src: GUESS (medium)
-        TESWorldSpace* mgr1 = (TESWorldSpace*)((*(unsigned char*)&cell1->cellFlags & 1) ? nullptr : (char*)cell1->worldSpace);
+        TESWorldSpace* mgr1 = ((*(unsigned char*)&cell1->cellFlags & 1) ? nullptr : cell1->worldSpace);
         char* westCell = mgr1->LookupFormByID((short)(gridX - 1), gridY);  // src: GUESS (medium)
         if (westCell && TESObjectCELL_GetNavMeshArray(westCell)) {
             for (unsigned int i = 0; i < *(unsigned int*)(TESObjectCELL_GetNavMeshArray(westCell) + 0x10); ++i) {
@@ -1458,7 +1456,7 @@ char NavMesh::TouchAdjacentCellRefs() {
         }
 
         TESObjectCELL* cell2 = (TESObjectCELL*)Pathing_GetCell(Pathing_pInstance, lightingSlot);  // src: GUESS (medium)
-        TESWorldSpace* mgr2 = (TESWorldSpace*)((*(unsigned char*)&cell2->cellFlags & 1) ? nullptr : (char*)cell2->worldSpace);
+        TESWorldSpace* mgr2 = ((*(unsigned char*)&cell2->cellFlags & 1) ? nullptr : cell2->worldSpace);
         char* eastCell = mgr2->LookupFormByID((short)(gridX + 1), gridY);  // src: GUESS (medium)
         if (eastCell && TESObjectCELL_GetNavMeshArray(eastCell)) {
             for (unsigned int j = 0; j < *(unsigned int*)(TESObjectCELL_GetNavMeshArray(eastCell) + 0x10); ++j) {
@@ -1468,7 +1466,7 @@ char NavMesh::TouchAdjacentCellRefs() {
         }
 
         TESObjectCELL* cell3 = (TESObjectCELL*)Pathing_GetCell(Pathing_pInstance, lightingSlot);  // src: GUESS (medium)
-        TESWorldSpace* mgr3 = (TESWorldSpace*)((*(unsigned char*)&cell3->cellFlags & 1) ? nullptr : (char*)cell3->worldSpace);
+        TESWorldSpace* mgr3 = ((*(unsigned char*)&cell3->cellFlags & 1) ? nullptr : cell3->worldSpace);
         char* southCell = mgr3->LookupFormByID(gridX, gridY - 1);  // src: GUESS (medium)
         if (southCell && TESObjectCELL_GetNavMeshArray(southCell)) {
             for (unsigned int k = 0; k < *(unsigned int*)(TESObjectCELL_GetNavMeshArray(southCell) + 0x10); ++k) {
@@ -1478,7 +1476,7 @@ char NavMesh::TouchAdjacentCellRefs() {
         }
 
         TESObjectCELL* cell4 = (TESObjectCELL*)Pathing_GetCell(Pathing_pInstance, lightingSlot);  // src: GUESS (medium)
-        TESWorldSpace* mgr4 = (TESWorldSpace*)((*(unsigned char*)&cell4->cellFlags & 1) ? nullptr : (char*)cell4->worldSpace);
+        TESWorldSpace* mgr4 = ((*(unsigned char*)&cell4->cellFlags & 1) ? nullptr : cell4->worldSpace);
         char* northCell = mgr4->LookupFormByID(gridX, gridY + 1);  // src: GUESS (medium)
         if (northCell && TESObjectCELL_GetNavMeshArray(northCell)) {
             for (unsigned int m = 0; m < *(unsigned int*)(TESObjectCELL_GetNavMeshArray(northCell) + 0x10); ++m) {
@@ -1639,9 +1637,9 @@ long long NavMesh::DeleteTriangle(unsigned short t) {
         } while (cnt);
     }
     NavMesh* ref = this;
-    _InterlockedIncrement((volatile long*)&this->_refCount);
+    _InterlockedIncrement(&this->_refCount);
     long long result = NavMesh_FixPortalsFromTriangleRemoval((long long*)&ref, t);
-    if (_InterlockedExchangeAdd((volatile long*)&this->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&this->_refCount, -1) == 1)
         return (**(long long (***)(char*, int))this)((char*)this, 1);
     return result;
 }
@@ -1739,7 +1737,7 @@ unsigned long long NavMesh::FixPortalsFromTriangleRemoval(void* owner__p, unsign
     if (handle) {
         void* entries /* src: GUESS (medium) */[2];
         unsigned int container /* src: GUESS (low) */[18];
-        TailGuard guard /* src: GUESS (low) */ = { (void*)entries };
+        TailGuard guard /* src: GUESS (low) */ = { entries };
         BSTArrayHeapAllocator_ctor((char*)entries);
         BSTArrayBase_ctor((char*)container);
         char* mapObj /* src: GUESS (low) */ = (char*)g_tes->GetNavMeshInfoMap() + 0x20;
@@ -1819,7 +1817,7 @@ unsigned long long NavMesh::FixPortalsFromNavMeshDeletion(void* holder__p) {
 // sub_1404bc0f0: calls sub_1411dfcf0 (CombatNavmeshSearchT::ResolveAndSetRef) for a ref-counted out-pointer, swaps *slot with it (refcount inc/dec), releases the temp, returns the bool result.
 __int64 NavMesh::GetMatchingEdge(int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */, s64* slot /* src: GUESS (medium) */, long long argC /* src: GUESS (low) */, long long argD /* src: GUESS (low) */) {
     SKD_FN(1404bc0f0);
-    Opaque_1404bc0f0_self* self = (Opaque_1404bc0f0_self*)this;
+    NavMesh* self = this;
     long long outRef = 0;  // src: GUESS (medium) ref-counted temp filled by callee
     unsigned char found = BSNavmesh_GetMatchingEdge_dfcf0((BSNavmesh_1404bc0f0*)((Struct_1404bc0f0_self*)self)->unk28, argA, argB, &outRef, (void*)argC, (void*)argD);  // src: GUESS (medium) bool result
     Struct_1404bc0f0_newObj* newObj = (Struct_1404bc0f0_newObj*)(outRef - 0x28);  // src: GUESS (medium) object base behind the +0x28 subobject
@@ -1900,7 +1898,7 @@ TESForm* NavMesh::GetParentSpace() {
   char* key = (char*)&self->parentCell;  // src: GUESS (medium) lookup key stored inside self
   if (((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key)) {
     Struct_1404b9090_entry* entry = (Struct_1404b9090_entry*)((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);  // src: GUESS (medium) resolved table entry
-    if ((entry->cellFlags & 1) || entry->parentSpace == 0) return (TESForm*)((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);
+    if ((entry->cellFlags & 1) || entry->parentSpace == 0) return ((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);
     entry = (Struct_1404b9090_entry*)((TESObjectCELL* (*)(void*, void*))Pathing_GetCell)(Pathing_pInstance, key);
     if (!(entry->cellFlags & 1)) return (TESForm*)entry->parentSpace;
   }

@@ -2,7 +2,7 @@
 // Layout: types/NiBoolKey.h
 #include "types/NiBoolKey.h"
 #include "types/Struct_140f6ebf0.h"
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <windows.h>
 #include "types/FloatKeyTableEntry.h"
 #include "global_names.h"  // global names
@@ -32,13 +32,13 @@ extern "C" bool FloatEqualsByPtr(const void*, const void*);
 // sub_140f8fd60  name: NiBoolKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiBoolKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 5.1 above the next one)
 // sub_140f8fd60: calls sub_140f60230(a1,a2), then vtable slot +0x18 on a1->[+0x2A0] with {bool flag=(a2->[4]!=0), count 1, int 1}; accumulates result into obj->[+8].
 // static
-int NiBoolKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, void* other__p) {
+int NiBoolKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, void* other__p) {
     SKD_FN(140f8fd60);
     Struct_140f8fd60_other* other /* src: GUESS (medium) */ = (Struct_140f8fd60_other*)other__p;
     NiAnimationKey_SaveBinary(self, other);
     bool flag = *((char*)other->boolValue) != 0;  // src: GUESS (medium)
     int count = 1;  // src: GUESS (medium)
-    Struct_140f6ebf0* obj = self->outputStream;  // src: GUESS (medium)
+    Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
     int result = (((int (*)(void*, bool*, int, int*, int))obj->writeFunction))(obj, &flag, 1, &count, 1);  // src: GUESS (low)
     obj->position += result;  // accumulate into obj's counter
     return result;

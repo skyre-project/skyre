@@ -126,7 +126,6 @@ struct Struct_140f65800_p {
 };
 static_assert(sizeof(Struct_140f65800_p) == 0x24, "Struct_140f65800_p layout");
 }
-struct Opaque_140f65830_a1;
 namespace {
 // Struct_140f65880_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f65880_p {
@@ -215,20 +214,20 @@ void NiPathInterpolator::LinkObject(NiStream* source /* src: GUESS (low) */) {
     NiPosData* oldPos = this->pathData;  // src: GUESS (medium) -- previous position data
     if (oldPos != newPos) {
         if (newPos)
-            _InterlockedIncrement((volatile long*)&newPos->_refCount);
+            _InterlockedIncrement(&newPos->_refCount);
         this->pathData = newPos;
         // release the old reference; destroy when the count drops to zero
-        if (oldPos && _InterlockedExchangeAdd((volatile long*)&oldPos->_refCount, -1) == 1)
+        if (oldPos && _InterlockedExchangeAdd(&oldPos->_refCount, -1) == 1)
             oldPos->DeleteThis();
     }
     NiFloatData* newFloat = (NiFloatData*)NiStream_GetObjectFromLinkID(source);  // src: GUESS (medium) -- refcounted NiFloatData from source
     NiFloatData* oldFloat = this->pctData;  // src: GUESS (medium) -- previous float data
     if (oldFloat != newFloat) {
         if (newFloat)
-            _InterlockedIncrement((volatile long*)&newFloat->_refCount);
+            _InterlockedIncrement(&newFloat->_refCount);
         this->pctData = newFloat;
         // release the old reference; destroy when the count drops to zero
-        if (oldFloat && _InterlockedExchangeAdd((volatile long*)&oldFloat->_refCount, -1) == 1)
+        if (oldFloat && _InterlockedExchangeAdd(&oldFloat->_refCount, -1) == 1)
             oldFloat->DeleteThis();
     }
     uint16_t flags = this->flags | 1;  // src: GUESS (medium) -- bit 0 set on the flag word
@@ -303,10 +302,10 @@ NiPathInterpolator* NiPathInterpolator::Construct(NiPosData* posData /* src: GUE
         this->pathData = posData;
         // take a reference on each non-null data object
         if (posData)
-            _InterlockedIncrement((volatile long*)&posData->_refCount);
+            _InterlockedIncrement(&posData->_refCount);
         this->pctData = floatData;
         if (floatData)
-            _InterlockedIncrement((volatile long*)&floatData->_refCount);
+            _InterlockedIncrement(&floatData->_refCount);
         _mm_storeu_ps((float*)&this->rotation[0], _mm_loadu_ps((const float*)g_NiQuaternion_2));
         this->position.x = (*(float*)&NiInterpolator_INVALID_POINT3);
         this->position.y = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
@@ -343,7 +342,7 @@ void NiPathInterpolator::Destruct() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* unusedArg /* src: GUESS (low) */, char* outBuf /* src: GUESS (medium) */) {
     SKD_FN(140f650e0);
-    (void)((void*)unusedArg);
+    (void)(unusedArg);
     if (time == this->lastTime) {
         float x = this->position.x;
         if (x == (*(float*)&NiInterpolator_INVALID_POINT3) &&
@@ -534,13 +533,13 @@ BSGeometry* NiPathInterpolator::GetSequenceInterpolator(float startTime /* src: 
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->refCount);
         *(volatile long**)&interpBytes->parent = newRefCopy;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd(&oldRef->_refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
     *(int*)&interpBytes->extra = 0;
     NiRefObject* tmpRef = (NiRefObject*)newRef;  // src: GUESS (medium)
     if (tmpRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&tmpRef->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&tmpRef->_refCount, -1) == 1)
             tmpRef->DeleteThis();
     }
     return interp;  // src: GUESS (low)
@@ -568,21 +567,21 @@ NiPathInterpolator* NiPathInterpolator::DeletingDtor(unsigned int deleteFlags /*
     NiObject* refObj = this->pathData;  // src: GUESS (medium) refcounted object at +0x28
     if (refObj) {
         this->pathData = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
             ((NiRefObject*)refObj)->DeleteThis();
     }
     refObj = this->pctData;
     if (refObj) {
         this->pctData = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        if (_InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
             ((NiRefObject*)refObj)->DeleteThis();
     }
     crt_NiFree((char*)this->pfPartialLength);
     refObj = this->pctData;
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
         ((NiRefObject*)refObj)->DeleteThis();
     refObj = this->pathData;
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd(&refObj->_refCount, -1) == 1)
         ((NiRefObject*)refObj)->DeleteThis();
     NiKeyBasedInterpolator_dtor_6e600((void**)this);
     if (deleteFlags & 1)
@@ -638,7 +637,7 @@ void NiPathInterpolator::ReplacePathKeys(float* values /* src: GUESS (low) */, u
             *((unsigned*)newData + 4) = 0;
             *((char**)newData + 3) = nullptr;
             *((unsigned*)newData + 8) = 0;
-            *((unsigned char*)newData->unk24) = 0;
+            *(newData->unk24) = 0;
         } else {
             newData = nullptr;
         }
@@ -705,7 +704,7 @@ uint32_t NiPathInterpolator::GetKeyType_140f65800(uint16_t index) {
 // sub_140f65830: maps 16-bit index/type (0 -> 1, 1 -> 0, else 6)
 uint32_t NiPathInterpolator::GetKeyContent_140f65830(uint16_t typeIndex /* src: GUESS (high) */) {
     SKD_FN(140f65830);
-    Opaque_140f65830_a1* selfObject = (Opaque_140f65830_a1*)this;
+    NiPathInterpolator* selfObject = this;
     (void)selfObject;
     if (!typeIndex)
         return 1;

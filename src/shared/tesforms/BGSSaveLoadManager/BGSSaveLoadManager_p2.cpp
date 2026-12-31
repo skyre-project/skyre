@@ -225,7 +225,6 @@ struct ReleaseGuard {
     }
 };
 }
-struct Opaque_1406232f0_unusedArg;
 extern "C" bool BSSaveDataSystemUtility_GetCanSave(void*** a);  // 14159ab20
 namespace {
 // Struct_140624650_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -428,7 +427,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
                     bgs__saveload__LoadRequest* cmdPtr = 0;  // src: GUESS (medium)
                     if (cmdBlock) cmdPtr = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(cmdBlock, (void**)&cmdOut, sub_14159b410((char*)payload), flagBool, false);
                     bgs__saveload__LoadRequest* cmdHold = cmdPtr;  // src: GUESS (medium)
-                    if (cmdHold) _InterlockedIncrement((volatile long*)&cmdHold->_refCount);
+                    if (cmdHold) _InterlockedIncrement(&cmdHold->_refCount);
                     if ((int)cmdHold->requestFlags >= 0)
                         BGSSaveLoadManager_Thread_RequestTask(&this->saveLoadThread, &cmdHold);
                     else
@@ -507,7 +506,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
                 cmd->saveEntry = 0;
             }
             bgs__saveload__SaveOperationRequest* cmdRef = (bgs__saveload__SaveOperationRequest*)cmd;  // src: GUESS (medium)
-            if (cmdRef) _InterlockedIncrement((volatile long*)&cmdRef->_refCount);
+            if (cmdRef) _InterlockedIncrement(&cmdRef->_refCount);
             BGSSaveLoadManager_Thread_RequestTask(&this->saveLoadThread, &cmdRef);
             releaseObj(cmdRef);
         }
@@ -649,7 +648,7 @@ char BGSSaveLoadManager::ResolveAndRelease(const char* name /* src: GUESS (mediu
 // sub_1406232f0: calls sub_14159a8d0() and tail-jumps to sub_14159ab20 with its result (a1 unused).
 bool BGSSaveLoadManager::IsWin32SaveDataSystemReady() {
     SKD_FN(1406232f0);
-    Opaque_1406232f0_unusedArg* unusedArg /* src: GUESS (high) */ = (Opaque_1406232f0_unusedArg*)this;
+    BGSSaveLoadManager* unusedArg /* src: GUESS (high) */ = this;
     (void)unusedArg;
     return BSSaveDataSystemUtility_GetCanSave((void***)BSWin32SaveDataSystemUtility::GetSingleton());
 }
@@ -671,7 +670,7 @@ void BGSSaveLoadManager::RemoveEntry(u64* key /* src: GUESS (medium) */) {
     while (!((unsigned char (*)(void* a, void* b))SaveCharacterID_Equal)(bucket, key)) {
         prev = bucket;
         bucket = (Struct_140624650_bucket*)bucket->next;
-        if ((char*)bucket == (char*)self->sentinel)
+        if (bucket == self->sentinel)
             return;
     }
     Struct_140624650_bucket* sentinel = (Struct_140624650_bucket*)self->sentinel;  // src: GUESS (medium) end-of-chain marker

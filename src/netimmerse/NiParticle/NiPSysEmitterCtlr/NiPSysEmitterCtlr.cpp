@@ -271,7 +271,6 @@ struct MemoryManager;
 struct NiPSysModifierCtlr;
 // 140fa0cf0
 // sub_140f9b770: returns DAT_1420cf3f8 for index 0, DAT_1420cf400 for index 1, or nullptr.
-struct Opaque_140f9b770_a1;
 namespace {
 // Struct_140f9b820_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9b820_vtbl {
@@ -964,7 +963,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateObject() {
 // sub_140f9b770: returns DAT_1420cf3f8 for index 0, DAT_1420cf400 for index 1, or nullptr.
 void* NiPSysEmitterCtlr::GetInterpolatorID_140f9b770(short index /* src: GUESS (high) */) {
     SKD_FN(140f9b770);
-    Opaque_140f9b770_a1* controller = (Opaque_140f9b770_a1*)this;
+    NiPSysEmitterCtlr* controller = this;
     (void)controller;
     if (!index)
         return (*(void**)&NiPSysEmitterCtlr_ms_pcBirthRate);

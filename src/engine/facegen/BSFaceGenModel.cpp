@@ -16,7 +16,7 @@
 #include <stddef.h>
 #include "mem_tag_ref8_release_rwlock.h"
 #include <windows.h>
-#include "types/Struct_140435020.h"
+#include "types/BSFaceGenModel.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/BSDynamicTriShape.h"
@@ -141,7 +141,7 @@ struct Obj60 : MMObj {
         NiExtraData_ctor_f9aa0(this, BSTScatterTableKernel_QTerminatorAddr_deadbeef_23);
         *(void**)this = vtbl_14185f170;
         ((Struct_140434fc0_Obj60_b*)b)->unk18 = owner;
-        _InterlockedIncrement((volatile long*)&((NiRefObject*)owner)->_refCount);
+        _InterlockedIncrement(&((NiRefObject*)owner)->_refCount);
         EHVectorConstructorIterator(((Struct_140434fc0_Obj60_b*)b)->unk20, 8, 8, BSFixedString_ctor_9a7d0, BSFixedString_Release);
     }
 };
@@ -169,8 +169,6 @@ struct H {
 }
 extern "C" char DAT_1418bfa80[];
 extern "C" char DAT_1417fffb8[];
-// Opaque_140435070_newPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140435070_newPtr;
 namespace {
 struct TryLockGuard {
     volatile long* lock;
@@ -217,7 +215,7 @@ bool BSFaceGenModel::TryResolveTintedRef(long long** out /* src: GUESS (medium) 
     long long* prev = *out;  // src: GUESS (medium) previously held reference
     if (prev) {
         *out = 0;
-        if (_InterlockedDecrement((long*)&((NiRefObject*)prev)->_refCount) == 0)  // release old reference
+        if (_InterlockedDecrement(&((NiRefObject*)prev)->_refCount) == 0)  // release old reference
             ((NiRefObject*)prev)->DeleteThis();
     }
     if (lk.got) {
@@ -236,7 +234,7 @@ bool BSFaceGenModel::TryResolveTintedRef(long long** out /* src: GUESS (medium) 
                 if (resolved) _InterlockedIncrement((long*)(resolved + 1));
                 *out = resolved;
                 if (current) {
-                    if (_InterlockedExchangeAdd((long*)&((NiRefObject*)current)->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&((NiRefObject*)current)->_refCount, -1) == 1)
                         ((NiRefObject*)current)->DeleteThis();
                 }
             }
@@ -260,7 +258,7 @@ char BSFaceGenModel::CreateNewMesh(char** smartRef /* src: GUESS (medium) */) {
     NiObject* clone = srcObj->Clone();  // src: GUESS (medium)
     char* oldRef = *smartRef;  // src: GUESS (medium)
     if (oldRef != (char*)clone) {
-        if (clone) _InterlockedIncrement((volatile long*)&clone->_refCount);
+        if (clone) _InterlockedIncrement(&clone->_refCount);
         *smartRef = (char*)clone;
         if (oldRef) RelObj(oldRef);
     }
@@ -330,21 +328,21 @@ BSFaceGenModel* BSFaceGenModel::Construct_140434f80() {
     SKD_FN(140434f80);
     // base-class vtable is installed first, then overwritten by the derived one
     ((void**)this)[0] = vtbl_1417fffb8;
-    ((BSFaceGenModel*)((void**)this))->_refCount = 0;
+    ((BSFaceGenModel*)(this))->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // global instance counter
     ((void**)this)[0] = vtbl_1418bfa80;
     this->modelMeshData = nullptr;
-    ((BSFaceGenModel*)((void**)this))->meshProtect = 0;
+    ((BSFaceGenModel*)(this))->meshProtect = 0;
     return this;
 }
 
 // sub_140435020  name: BSFaceGenModel::BSFaceGenModel  // src: EXE (stores the vtables NiRefObject -> BSFaceGenModel into its object in this order (RTTI))
-Struct_140435020* BSFaceGenModel::Construct_140435020(BSFaceGenModel* source /* src: GUESS (low) */) {
+BSFaceGenModel* BSFaceGenModel::Construct_140435020(BSFaceGenModel* source /* src: GUESS (low) */) {
     SKD_FN(140435020);
-    Struct_140435020* self = (Struct_140435020*)this;
+    BSFaceGenModel* self = this;
     // first vtable, then clear the flag word at +8
     ((void**)self)[0] = vtbl_1417fffb8;
-    ((Struct_140435020_self*)((void**)self))->unk08 = 0;
+    ((Struct_140435020_self*)(self))->unk08 = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     // final vtable, then store the pointer from source[2] and bump its refcount
     ((void**)self)[0] = vtbl_1418bfa80;
@@ -352,7 +350,7 @@ Struct_140435020* BSFaceGenModel::Construct_140435020(BSFaceGenModel* source /* 
     volatile long* refCount = (volatile long*)source->modelMeshData;  // src: GUESS (medium)
     if (refCount)
         _InterlockedIncrement(refCount);
-    ((Struct_140435020_self*)((void**)self))->unk18 = 0;
+    ((Struct_140435020_self*)(self))->unk18 = 0;
     return self;
 }
 
@@ -363,7 +361,7 @@ void BSFaceGenModel::UnloadMeshData() {
     BSFaceGenModel* self /* src: GUESS (medium) */ = this;
     TryLockGuard guard((volatile long*)&self->meshProtect);
     if (guard.acquired) {
-        Opaque_140435070_newPtr* payload = (Opaque_140435070_newPtr*)self->modelMeshData;  // src: GUESS (low)
+        BSFaceGenModelMeshData* payload = self->modelMeshData;  // src: GUESS (low)
         if (payload) {
             self->modelMeshData = nullptr;
             ((void (*)(void* p))BSFaceGenModelMeshData_Release)(payload);

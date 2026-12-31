@@ -333,8 +333,6 @@ struct IntRect {
 };
 }
 struct NiCamera;
-// Opaque_14052c6f0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14052c6f0_ctx;
 extern "C" char* Main_WorldRootCamera();
 extern "C" char NodeInFrustum(NiAVObject* self, NiCamera* p);
 extern "C" char DAT_14332e3c0[];
@@ -424,7 +422,7 @@ void TESWaterSystem::ClearWaterRoot() {
                 NiRefObject* ref = (NiRefObject*)*slot;  // src: GUESS (low)
                 if (ref) {
                     *slot = 0;
-                    if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&ref->_refCount, -1) == 1)
                         ref->DeleteThis();
                 }
                 ++refIndex;
@@ -561,7 +559,7 @@ void TESWaterSystem::SetUnderwaterVariables(unsigned char abUnderwater /* name s
 // sub_1405293a0: TESWaterSystem constructor
 void* TESWaterSystem::Construct_1405293a0() {
     SKD_FN(1405293a0);
-    void* mem /* src: GUESS (medium) */ = (void*)this;
+    void* mem /* src: GUESS (medium) */ = this;
     __assume(mem != nullptr);
     WaterSystem* self = new (mem) WaterSystem();
 
@@ -725,11 +723,11 @@ void TESWaterSystem::UpdateWaterDisplacementGeometry() {
 // sub_14052c6f0: null-guarded type check on a2+0x30 chain, else tail-dispatch to sub_140224640.
 char TESWaterSystem::IsWaterObjectVisible(NiAVObject* owner /* src: GUESS (low) */) {
     SKD_FN(14052c6f0);
-    Opaque_14052c6f0_ctx* ctx /* src: GUESS (low) */ = (Opaque_14052c6f0_ctx*)this;
+    TESWaterSystem* ctx /* src: GUESS (low) */ = this;
     if (!owner)
         return 0;
     NiNode* holder = owner->parent;  // src: GUESS (low)
-    if (holder && (char*)holder->GetRTTI() == BSMultiBoundNode_ms_RTTI) {
+    if (holder && holder->GetRTTI() == BSMultiBoundNode_ms_RTTI) {
         // +0x128 on the TESWaterSystem object is defaultDisplacementWaterObject
         TESWaterSystem* waterSys = (TESWaterSystem*)owner->parent;  // src: GUESS (low)
         NiAVObject* waterObj = waterSys->defaultDisplacementWaterObject;  // src: GUESS (low)

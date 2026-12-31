@@ -1,6 +1,7 @@
 // name: InitMotionDrivenStatics  // src: GUESS (confidence: medium) (registers "StartMotionDriven"/"StartAnimationDriven"/"StartAllowRotation" event records behind init )
 // sub_1405498e0: initializes movement/animation factories and static BSFixedString event records
 #include "mem_context.h"
+#include "types/BGSGamebryoSequenceGeneratorHolderSingleton.h"
 #include "types/BSILimbIKModifierSingleton.h"
 #include "types/BSISpeedSamplerDB.h"
 #include "types/BSSpeedSamplerDBManager.h"
@@ -10,7 +11,6 @@ struct AnimationClipDataSingleton;
 struct BGSGamebryoSequenceGeneratorHolderSingleton;
 struct BSLimbIKModifierUtility;
 struct BSSpeedSamplerDBManager;
-struct Opaque_1405498e0_cachedObjA;
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
@@ -119,9 +119,9 @@ extern "C" void sub_1405498e0() {
     if (!g_AnimationSetDataSingleton_ctor_ptr)
         g_AnimationSetDataSingleton_ctor_ptr = AnimationSetDataSingleton_ctor(g_AnimationSetDataSingleton);
 
-    Opaque_1405498e0_cachedObjA* cachedObjA = (Opaque_1405498e0_cachedObjA*)(g_pBGSGamebryoSequenceGeneratorHolderSingleton);  // src: GUESS (low) cached factory object
+    BGSGamebryoSequenceGeneratorHolderSingleton* cachedObjA = (BGSGamebryoSequenceGeneratorHolderSingleton*)(g_pBGSGamebryoSequenceGeneratorHolderSingleton);  // src: GUESS (low) cached factory object
     if (!cachedObjA) {
-        cachedObjA = (Opaque_1405498e0_cachedObjA*)(BGSGamebryoSequenceGeneratorHolderSingleton_ctor(g_BGSGamebryoSequenceGeneratorHolderSingleton));
+        cachedObjA = (BGSGamebryoSequenceGeneratorHolderSingleton_ctor(g_BGSGamebryoSequenceGeneratorHolderSingleton));
         g_pBGSGamebryoSequenceGeneratorHolderSingleton = cachedObjA;
     }
     IGamebryoSequenceGeneratorHolderSingleton_pInstance = cachedObjA;
@@ -137,7 +137,7 @@ extern "C" void sub_1405498e0() {
 
     BSISpeedSamplerDB* cachedObjC = (BSISpeedSamplerDB*)g_pBSSpeedSamplerDBManager;  // src: GUESS (low) cached factory object
     if (!cachedObjC) {
-        cachedObjC = ((BSSpeedSamplerDBManager*)((BSISpeedSamplerDB*)&g_BSSpeedSamplerDBManager))->Construct();
+        cachedObjC = ((BSSpeedSamplerDBManager*)(&g_BSSpeedSamplerDBManager))->Construct();
         g_pBSSpeedSamplerDBManager = cachedObjC;
     }
     BSISpeedSamplerDB_pInstanceS = cachedObjC;

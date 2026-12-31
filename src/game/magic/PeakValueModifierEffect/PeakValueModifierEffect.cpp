@@ -12,7 +12,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 
 
@@ -263,7 +263,7 @@ PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(unsigned int flag
 // sub_1405d9f60  name: PeakValueModifierEffect::Instantiate  // src: FO4_PDB (PeakValueModifierEffect::Instantiate, obj order: same position between paired neighbours, sim 0.71)
 // sub_1405d9f60: TLS-tagged allocate-and-construct of a 0xA0-byte object (vtable 0x1418fa098), returns it or null.
 // static
-PeakValueModifierEffect* PeakValueModifierEffect::Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Struct_1405baa30* apEffect /* name src: FO4_PDB */) {
+PeakValueModifierEffect* PeakValueModifierEffect::Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9f60);
     AutoMemContext tag(MC_GAME_EFFECTS);
     PeakValueModifierEffect* effect = (PeakValueModifierEffect*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)

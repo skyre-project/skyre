@@ -178,8 +178,6 @@ __forceinline void makeController(char* self /* src: GUESS (high) */) {
 struct Actor;
 struct ActorState;
 struct BGSDefaultObjectManager;
-// Opaque_1408063a0_unusedCtx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408063a0_unusedCtx;
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
 extern "C" bool Actor_IsAttacking_cb920(Actor*);  // 1406cb920
 extern "C" bool ActorState_DoGetMoveModeBits(ActorState*, void*);  // 1406e1530
@@ -263,7 +261,7 @@ struct RefGuard {
     __forceinline ~RefGuard() {
         if (p) {
             char* rcObj = p + 0x20;  // src: GUESS (medium)
-            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
                 ((NiRefObject*)rcObj)->DeleteThis();
             }
         }
@@ -352,8 +350,6 @@ struct Struct_140809290_request {
     unsigned char targetHandle[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140809290_request) == 0x10, "Struct_140809290_request layout");
-}
-namespace {
 }
 struct Obj;
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
@@ -453,7 +449,7 @@ void VATS::Destruct_140805bb0() {
     if (node98b)
         release_sub(node98b + 0x20);
     NiRefObject* sharedObj = (NiRefObject*)self->unk70;  // src: GUESS (low)
-    if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)
+    if (sharedObj && _InterlockedExchangeAdd(&sharedObj->_refCount, -1) == 1)
         sharedObj->DeleteThis();
     if (self->commands) {
         BSTArrayHeapAllocator_Deallocate(&self->commands);
@@ -592,7 +588,7 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
 // relation checks between a3 and a2.
 bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */, TESObjectWEAP* options /* src: GUESS (low) */) {
     SKD_FN(1408063a0);
-    Opaque_1408063a0_unusedCtx* unusedCtx /* src: GUESS (low) */ = (Opaque_1408063a0_unusedCtx*)this;
+    VATS* unusedCtx /* src: GUESS (low) */ = this;
     if (!target || !actor) return false;
     float dx /* src: GUESS (high) */ = target->data.location.x - actor->data.location.x;
     float dy /* src: GUESS (high) */ = target->data.location.y - actor->data.location.y;
@@ -629,7 +625,7 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
         if (!((unsigned char)(target->boolFlags >> 1) & 1)) {
             char bailFlag /* src: GUESS (low) */;
             {
-                Lk lk /* src: GUESS (medium) */ ((char*)&target->extraList._lock);
+                Lk lk /* src: GUESS (medium) */ (&target->extraList._lock);
                 bailFlag = BaseExtraList_HasExtra((BaseExtraList*)&target->extraList, 0xa9);
             }
             if (bailFlag) bail = true;
@@ -660,7 +656,7 @@ void VATS::QueueAction(long long item /* src: GUESS (medium) item pushed into th
     Struct_14067d590* self = (Struct_14067d590*)this;
     if (item != 0) {
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
-        BSTArrayAllocatorFunctorImage allocFn = {vtbl_1417e16e8, (char*)&self->commands};  // src: GUESS (medium) allocator functor pair
+        BSTArrayAllocatorFunctorImage allocFn = {vtbl_1417e16e8, &self->commands};  // src: GUESS (medium) allocator functor pair
         unsigned int slot = BSTArrayBase_AddUninitialized(&self->commandCount, &allocFn, self->unk10, 8);  // src: GUESS (medium) index of the new slot
         if (slot != 0xffffffffu) (((long long*)self->commands))[slot] = item;
     }
@@ -738,7 +734,7 @@ void VATS::FreeHeadAction() {
                 self->attacker = newPtr;
                 if (oldPtr) {
                     NiRefObject* rcObj = (NiRefObject*)&oldPtr->handleRefObject;  // src: GUESS (medium)
-                    if (((_InterlockedExchangeAdd((volatile long*)&rcObj->_refCount, -1) - 1) & 0x3FF) == 0) {
+                    if (((_InterlockedExchangeAdd(&rcObj->_refCount, -1) - 1) & 0x3FF) == 0) {
                         rcObj->DeleteThis();
                     }
                 }
@@ -897,15 +893,15 @@ void VATS::UpdateMeleeAttack(void* request__p) {
         BSPointerHandleManagerInterface_GetSmartPointer(&request->targetHandle, &handleObj);
         HandleRef handleGuard;  // src: GUESS (high) RAII release of handleObj
         handleGuard.p = handleObj;
-        Actor* objA = (Actor*)self->attacker;  // src: GUESS (medium)
+        Actor* objA = self->attacker;  // src: GUESS (medium)
         char* objB = (char*)self->stranger;  // src: GUESS (medium)
         char* handle = handleObj;  // src: GUESS (medium)
         if ((((char*)objA) == objB || request->commandType <= 2u) && handle) {
             if (request->unk05) {
                 float value = Actor_GetAlphaMult((Actor*)objB);  // src: GUESS (low)
                 if (value != 1.0f) {
-                    sub_1406d4600((Actor*)self->stranger, 1.0f);
-                    Actor* obj = (Actor*)self->stranger;  // src: GUESS (medium)
+                    sub_1406d4600(self->stranger, 1.0f);
+                    Actor* obj = self->stranger;  // src: GUESS (medium)
                     obj->UpdateAlpha();
                 }
             } else {
@@ -914,8 +910,8 @@ void VATS::UpdateMeleeAttack(void* request__p) {
                 if (((Actor*)self->attacker)->GetCurrentWeapon(0))
                     ((Actor*)self->attacker)->GetCurrentWeapon(0);
             }
-            TESObjectREFR* sameObj = (TESObjectREFR*)self->attacker;  // src: GUESS (medium)
-            if (((char*)sameObj) == (char*)self->stranger) {
+            TESObjectREFR* sameObj = self->attacker;  // src: GUESS (medium)
+            if ((sameObj) == self->stranger) {
                 TESObjectREFR_SetLocationOnReference(sameObj, &g_pPlayer->data.location);
                 Actor_SetHeading_741b0((Actor*)self->attacker, (TESObjectREFR*)handle);
             }
@@ -944,7 +940,7 @@ unsigned long long VATS::ResetRuntimeData() {
 // sub_140808760: clear self+0x58; release each non-null element of the array at self+8 (count u32 at +0x18) via sub_1407ef9e0 + sized free, then reset the count.
 void VATS::ClearCommandList() {
     SKD_FN(140808760);
-    if ((void*)this->meleeAttack != 0) {
+    if (this->meleeAttack != 0) {
         *(void**)&this->meleeAttack = 0;
     }
     if (this->commandList.size != 0) {

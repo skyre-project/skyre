@@ -1,16 +1,16 @@
 // name: Serializer_WriteDoublePairText  // src: GUESS (confidence: low) (formats two doubles with %12.12e, then writes a BE length-prefixed record via serializer self)
 // Formats two %12.12e doubles into a buffer and emits them via the serializer at a1.
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include "global_names.h"  // global names
 extern "C" int crt_sprintf(char* dst, const char* fmt, ...);  // 140226ba0
-extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
+extern "C" void png_calculate_crc(png_struct* self, const unsigned char*, unsigned);
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" __int64 png_write_data_a1850(char* self, const void* data, unsigned long long n);  // 1411a1850
 extern "C" char DAT_141abb108[];
 extern "C" char DAT_141ab823c[];
 
-extern "C" __int64 sub_1411af250(Struct_141196a30* self /* src: GUESS (medium) */, char value /* src: GUESS (low) */, double x /* src: GUESS (medium) */, double y /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1411af250(png_struct* self /* src: GUESS (medium) */, char value /* src: GUESS (low) */, double x /* src: GUESS (medium) */, double y /* src: GUESS (medium) */) {
     char fillByte;  // src: GUESS (low) (copy of value, sent as payload)
     char Buffer[63];  // src: GUESS (medium) (scratch buffer for both formatted doubles)
     unsigned char bytes[4];  // src: GUESS (medium) (big-endian length bytes)

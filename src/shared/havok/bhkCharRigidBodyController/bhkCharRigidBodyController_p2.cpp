@@ -69,9 +69,6 @@ struct Opaque_14109ab10_v33;
 // Opaque_14109ab10_v38: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14109ab10_v38;
 
-// Opaque_14109c100_ownerData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109c100_ownerData;
-
 namespace {
 // Struct_14109ab10_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109ab10_v10 {
@@ -455,7 +452,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::DeletingDtor(int flags /
                 bhkSerializable* hkRbNode = (bhkSerializable*)charRbNode->hkRbNode;  // src: GUESS (low)
                 ownerBody = hkRbNode->GetWorld2();
                 if (ownerBody) {
-                    Opaque_14109c100_ownerData* ownerData = (Opaque_14109c100_ownerData*)ownerBody->userData;  // src: GUESS (low)
+                    bhkWorld* ownerData = ownerBody->userData;  // src: GUESS (low)
                     if (ownerData)
                         bhkWorld_LockForWrite((char*)ownerData);
                 }
@@ -465,7 +462,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::DeletingDtor(int flags /
             if (ahkBody->listener)
                 hkpCharacterRigidBody_dtor_988c0((char*)ahkBody);
             if (ownerBody) {
-                Opaque_14109c100_ownerData* savedOwnerData = (Opaque_14109c100_ownerData*)ownerBody->userData;  // src: GUESS (low)
+                bhkWorld* savedOwnerData = ownerBody->userData;  // src: GUESS (low)
                 if (savedOwnerData)
                     bhkWorld_UnlockForWrite((char*)savedOwnerData);
             }
@@ -473,7 +470,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::DeletingDtor(int flags /
     }
     bhkCharacterPointCollector_dtor_dd460((char*)&this->pointCollector);  // src: GUESS (low)
     bhkRigidBody* refBody = this->rigidBody;  // src: GUESS (medium)
-    if (refBody && _InterlockedExchangeAdd((volatile long*)&refBody->_refCount, -1) == 1)
+    if (refBody && _InterlockedExchangeAdd(&refBody->_refCount, -1) == 1)
         refBody->DeleteThis();
     bhkCharacterRigidBody_dtor_df090((char*)&this->charRigidBody);  // src: GUESS (low)
     this->__vftable_hkpCharacterRigidBodyListener = hkBaseObject_vftable;

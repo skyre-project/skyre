@@ -2,14 +2,14 @@
 // sub_1411a6f40 -- logger-context allocator: alloc(ctx, size).  Returns null for a null ctx or zero
 // size.  Uses the ctx allocation hook at +0x428 when set, else the CRT malloc thunk.  On failure,
 // unless ctx flag 0x100000 (+0x150) suppresses it, logs "Out of Memory!" via sub_1411a14b0.
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 extern "C" void* crt_malloc(unsigned size);  // 1415a9a08: malloc thunk
-extern "C" void png_error(PngReadContext* ctx, const char* msg);  // 1411a14b0
+extern "C" void png_error(png_struct* ctx, const char* msg);  // 1411a14b0
 
-extern "C" void* sub_1411a6f40(PngReadContext* ctx, unsigned size) {
+extern "C" void* sub_1411a6f40(png_struct* ctx, unsigned size) {
     if (ctx && size) {
         void* p;
-        void* (*hook)(void*, unsigned long long) = (void* (*)(void*, unsigned long long))ctx->unk428;
+        void* (*hook)(void*, unsigned long long) = (void* (*)(void*, unsigned long long))ctx->malloc_fn;
         if (hook)
             p = hook(ctx, size);
         else

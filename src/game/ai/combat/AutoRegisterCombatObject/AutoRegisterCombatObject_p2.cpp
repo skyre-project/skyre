@@ -4,7 +4,6 @@
 #include "types/AutoRegisterCombatObject.h"
 #include "global_names.h"  // global names
 struct CombatMagicCasterRestore;
-struct Opaque_14084bac0_slot;
 struct Map;
 typedef unsigned long long u64;
 extern "C" char DAT_141949800[];
@@ -42,37 +41,37 @@ extern "C" bool BSScatterTable_Insert_0d6f0(void* m, void* pkey, void* pval, voi
 AutoRegisterCombatObject* AutoRegisterCombatObject::AutoRegisterCombatMagicCaster_14084bac0() {
     SKD_FN(14084bac0);
     unsigned int factoryId;  // src: GUESS (medium)
-    Opaque_14084bac0_slot* slot;              // src: GUESS (medium)
+    AutoRegisterCombatObject* slot;              // src: GUESS (medium)
     char hidden[8];          // src: GUESS (low)
     try {
     factoryId = CombatMagicCasterRestore_GetObjectType_50c70((CombatMagicCasterRestore*)this);  // src: GUESS (low)
     ((void**)this)[0] = AutoRegisterFactory_int_CombatObject_256_vftable_34;
-    slot = (Opaque_14084bac0_slot*)this;
+    slot = this;
     REG(0);
     ((void**)this)[0] = AutoRegisterCombatObject_CombatMagicCasterRestore_vftable;
     factoryId = CombatInventoryItemMagicT_GetObjectType_4e050();
     ((void**)this)[1] = AutoRegisterFactory_int_CombatObject_256_vftable_35;
-    slot = (Opaque_14084bac0_slot*)((void**)this + 1);
+    slot = (AutoRegisterCombatObject*)((void**)this + 1);
     REG(1);
     ((void**)this)[1] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_6;
     factoryId = CombatInventoryItemMagicT_GetObjectType_4f9a0();
     ((void**)this)[2] = AutoRegisterFactory_int_CombatObject_256_vftable_36;
-    slot = (Opaque_14084bac0_slot*)((void**)this + 2);
+    slot = (AutoRegisterCombatObject*)((void**)this + 2);
     REG(2);
     ((void**)this)[2] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_7;
     factoryId = CombatInventoryItemMagicT_GetObjectType_50210();
     ((void**)this)[3] = AutoRegisterFactory_int_CombatObject_256_vftable_37;
-    slot = (Opaque_14084bac0_slot*)((void**)this + 3);
+    slot = (AutoRegisterCombatObject*)((void**)this + 3);
     REG(3);
     ((void**)this)[3] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_7;
     factoryId = CombatInventoryItemMagicT_GetObjectType_4e8c0();
     ((void**)this)[4] = AutoRegisterFactory_int_CombatObject_256_vftable_38;
-    slot = (Opaque_14084bac0_slot*)((void**)this + 4);
+    slot = (AutoRegisterCombatObject*)((void**)this + 4);
     REG(4);
     ((void**)this)[4] = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_7;
     factoryId = CombatInventoryItemMagicT_GetObjectType_4f130();
     ((void**)this)[5] = AutoRegisterFactory_int_CombatObject_256_vftable_39;
-    slot = (Opaque_14084bac0_slot*)((void**)this + 5);
+    slot = (AutoRegisterCombatObject*)((void**)this + 5);
     REG(5);
 
     ((void**)this)[0] = AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable;

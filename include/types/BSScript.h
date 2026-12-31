@@ -14,7 +14,7 @@ struct SkyrimScript__HandlePolicy;  // classhdr: method type
 struct SkyrimScript__ObjectBindPolicy;  // classhdr: method type
 struct SkyrimScript__Profiler;  // classhdr: method type
 struct BSScript__ISavePatcherInterface;  // classhdr: method type
-struct Struct_14149e920;  // classhdr: method type
+struct BSScript__Stack;
 struct BSScript__IVirtualMachine;  // classhdr: method type
 struct Struct_1409bfad0;  // classhdr: method type
 struct BGSKeyword;  // classhdr: method type
@@ -23,7 +23,7 @@ struct SkyrimScript__Store;  // classhdr: method type
 struct CompiledScriptObjectTemplate;  // classhdr: method type
 struct BSScript {
     static SKD_METHOD unsigned char CreateVirtualMachine(void* refHolder__p, long long* outA /* src: GUESS (medium) */, long long* outB /* src: GUESS (medium) */, SkyrimScript__Logger* logger /* src: GUESS (low) */, BSScript__SimpleAllocMemoryPagePolicy* pagePolicy /* src: GUESS (high) */, SkyrimScript__HandlePolicy* handlePolicy /* src: GUESS (high) */, SkyrimScript__ObjectBindPolicy* bindPolicy /* src: GUESS (high) */, __int64 freezeQuery /* src: GUESS (high) */, __int64 stackCallbacks /* src: GUESS (high) */, SkyrimScript__Profiler* profiler /* src: GUESS (high) */, BSScript__ISavePatcherInterface* savePatcher /* src: GUESS (high) */); // sub_141496e70
-    static SKD_METHOD void FormatError(Struct_14149e920* apStack /* name src: FO4_PDB */, const char* asText /* name src: FO4_PDB */, int aeSeverity /* name src: FO4_PDB */, char* apOut /* name src: FO4_PDB */, unsigned auiStringSize /* name src: FO4_PDB */); // sub_14149ab10
+    static SKD_METHOD void FormatError(BSScript__Stack* apStack /* name src: FO4_PDB */, const char* asText /* name src: FO4_PDB */, int aeSeverity /* name src: FO4_PDB */, char* apOut /* name src: FO4_PDB */, unsigned auiStringSize /* name src: FO4_PDB */); // sub_14149ab10
     static SKD_METHOD void FormatError_14149aef0(const char* part1 /* src: GUESS (low) */, const char* part2 /* src: GUESS (low) */, const char* part3 /* src: GUESS (low) */, const char* message /* src: GUESS (medium) */, int severity /* src: GUESS (medium) */, char* Buffer /* src: GUESS (high) */, unsigned int BufferCount /* src: GUESS (high) */); // sub_14149aef0
     static SKD_METHOD bool TypeAsString(unsigned int* typeTag /* src: GUESS (high) */, unsigned long long* outName /* src: GUESS (high) */); // sub_1414acfb0
     static SKD_METHOD unsigned char StringAsType(long long* nameKey /* src: GUESS (medium) */, BSScript__IVirtualMachine* resolver /* src: GUESS (low) */, long long* outResult /* src: GUESS (medium) */); // sub_1414ad1e0

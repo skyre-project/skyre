@@ -1,6 +1,7 @@
 // NativeFunction4: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction4.h
 #include "types/BSScript__StackFrame.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction4.h"
@@ -52,11 +53,10 @@ static_assert(sizeof(Struct_140a5b840_bool_var2) == 0x10, "Struct_140a5b840_bool
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* BSScript_TypeTraits_Actor_ExtractFromVariable(void* base, void* vm);  // 140a0d920
-struct Struct_14149c7d0;
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 extern "C" void* DAT_1433d3750;
 namespace {
@@ -234,7 +234,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_Actor(unsigned int flags /* src: 
 // call's bool result is stored into the result variable as a Bool variant. Returns false when self is unresolved.
 bool NativeFunction4::MarshallAndDispatch(void* base /* src: GUESS (medium) */, void* vm /* src: GUESS (high) */, unsigned stackID /* src: COMMONLIB (VMStackID) */, unsigned long long* retVal /* src: GUESS (high) */, char** frame /* src: GUESS (high) */) {
     SKD_FN(140a126f0);
-    unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) (first argument slot index)
+    unsigned baseOffset = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (medium) (first argument slot index)
     unsigned count = ((Struct_140a126f0_frame*)frame)->argumentCount;  // src: GUESS (medium) (argument count)
 
     bool isFirst;  // src: GUESS (medium) (latent arg 0, bool)
@@ -326,7 +326,7 @@ NativeFunction4* NativeFunction4::Destruct_140a1a540(unsigned int flags) {
 // sub_140a1a8a0: BSScript native callback unpacker and invoker (4 arguments: BSFixedString, float, float, int)
 unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) handle passed to sub_140a1a660 */, void* boundObj /* src: GUESS (medium) first argument of the callback */, unsigned int callId /* src: GUESS (low) forwarded to the callback */, unsigned long long* outResult /* src: GUESS (medium) destination of the copied result */, char** frame /* src: GUESS (medium) stack frame; *frame is the self object */) {
     SKD_FN(140a1a8a0);
-    unsigned int page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) frame variable page index
+    unsigned int page = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (medium) frame variable page index
     unsigned int count = ((Struct_140a126f0_frame*)frame)->argumentCount;  // src: GUESS (medium) number of frame arguments
     void* text;  // src: GUESS (medium) first callback argument
     if (count > 0) {
@@ -440,7 +440,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_Global_TESObjectREFRStringTESObje
 bool NativeFunction4::InvokeFloat4(void* unusedArg /* src: GUESS (low) */, void* vm /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a2d540);
     (void)unusedArg;
-    unsigned int base = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (low)
+    unsigned int base = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*frame, (unsigned long long)frame);  // src: GUESS (low)
     unsigned int count = ((Struct_140a126f0_frame*)frame)->argumentCount;  // src: GUESS (low)
 
     float firstFloat;  // src: GUESS (low)
@@ -522,7 +522,7 @@ char NativeFunction4::MarshallAndDispatch_TESObjectREFR(void* baseVar /* src: GU
     BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a5b840);
     unsigned long long variant_buf[3];  // src: GUESS (medium) scratch Variant_140a5b840
-    unsigned frame_index = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)args);  // src: GUESS (low) index passed to the arg reader
+    unsigned frame_index = BSScript_Stack_GetPageForFrame((BSScript__Stack*)args->parent, (unsigned long long)args);  // src: GUESS (low) index passed to the arg reader
     long long frame_value = BSScript_TypeTraits_TESForm_GetFromStackFrame((char*)args, 0, frame_index, vm);  // src: GUESS (low) default-value result
     unsigned arg_count = args->size;  // src: GUESS (medium) number of call args
     int int_arg = 0;  // src: GUESS (medium) clamped Int arg 1
@@ -562,7 +562,7 @@ char NativeFunction4::MarshallAndDispatch_TESObjectREFR(void* baseVar /* src: GU
 // sub_140a5ba40: BSScript native function wrapper (4 floats -> bool)
 bool NativeFunction4::MarshallAndDispatch_140a5ba40(unsigned* arSelf /* name src: FO4_PDB */, long long arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a5ba40);
-    unsigned frameOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
+    unsigned frameOffset = BSScript_Stack_GetPageForFrame((BSScript__Stack*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
     unsigned count = ((Struct_140a126f0_frame*)arStackFrame)->argumentCount;  // src: GUESS (medium)
 
     float x = 0.0f;  // src: GUESS (low)
@@ -608,7 +608,7 @@ char NativeFunction4::DispatchNativeCall(int* primary /* src: GUESS (low) */, lo
     BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a5bcd0);
     // table lookup keyed by args' first node
-    unsigned tableIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)(args));  // src: GUESS (medium)
+    unsigned tableIdx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)args->parent, (unsigned long long)(args));  // src: GUESS (medium)
     long long argBase = ((long long (*)(unsigned long long* self, int zero, unsigned idx, long long a3))BSScript_TypeTraits_TESForm_GetFromStackFrame)((unsigned long long*)args, 0, tableIdx, vmCtx);  // src: GUESS (medium)
     unsigned argCount = args->size;  // src: GUESS (medium)
     s64 resultFlag;  // src: GUESS (low)

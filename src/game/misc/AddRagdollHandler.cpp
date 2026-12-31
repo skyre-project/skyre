@@ -1,6 +1,7 @@
 // AddRagdollHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AddRagdollHandler.h
 #include "mem_context.h"
+#include "types/NiAVObject.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -42,8 +43,6 @@ struct Struct_1407ce470_b {
 static_assert(sizeof(Struct_1407ce470_b) == 0x58, "Struct_1407ce470_b layout");
 }
 
-// Opaque_1407ce470_dispatchObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407ce470_dispatchObj;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" char* TESObjectCELL_GetbhkWorld(void* a);  // 1402be9b0
 extern "C" long long RagdollSystemUtils_AddRagdollToWorldFunctor_operator(char* flag, long long** pp);  // 140555fd0
@@ -101,7 +100,7 @@ extern "C" char DAT_141937e30[];
 // sub_1407ce470: dispatches form/reference callbacks and queues or notifies manager on a2
 char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
     SKD_FN(1407ce470);
-    (void)((void*)this);
+    (void)(this);
     void* cellPtr /* src: GUESS (medium) */ = refr[12];
     char* world /* src: GUESS (medium) */ = cellPtr ? TESObjectCELL_GetbhkWorld(cellPtr) : nullptr;
 
@@ -116,7 +115,7 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
         collisionGroup = 0;
     }
 
-    Opaque_1407ce470_dispatchObj* dispatchObj /* src: GUESS (low) */ = (Opaque_1407ce470_dispatchObj*)((TESObjectREFR*)refr)->Get3D2();
+    NiAVObject* dispatchObj /* src: GUESS (low) */ = ((TESObjectREFR*)refr)->Get3D2();
     if (world && dispatchObj) {
         {
             unsigned char visitFlag /* src: GUESS (medium) */ = 0;

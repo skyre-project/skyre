@@ -12,13 +12,9 @@ struct Struct_14055e670_self {
 };
 static_assert(sizeof(Struct_14055e670_self) == 0x10, "Struct_14055e670_self layout");
 }
-// Opaque_14055e670_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14055e670_self;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
 extern "C" void AITimeStamp_SaveGame(void* self, BGSSaveGameBuffer* stream);
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);
 extern "C" void AITimeStamp_LoadGame(void* self, BGSLoadGameBuffer* stream);
 
@@ -26,7 +22,7 @@ extern "C" void AITimeStamp_LoadGame(void* self, BGSLoadGameBuffer* stream);
 // sub_14055e670: calls sub_140736e90(self, stream), then tail-calls sub_140736f90(self+8, stream).
 void CombatBehaviorBowAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14055e670);
-    Opaque_14055e670_self* self /* src: GUESS (medium) */ = (Opaque_14055e670_self*)this;
+    CombatBehaviorBowAttack* self /* src: GUESS (medium) */ = this;
     AITimer_SaveGame(self, stream);
     AITimeStamp_SaveGame(((Struct_14055e670_self*)self)->bowDrawnTimeStamp, stream);
 }

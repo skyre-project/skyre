@@ -4,7 +4,7 @@
 // refcounted result, then forward that result to sub_1411b6810(out, arg) and drop the reference. Returns `out`.
 #include "types/TESWorldSpace.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "types/Pathing.h"
 #include "types/TESObjectCELL.h"
 #include "mem_alloc_free_tag_sized_delete.h"
@@ -29,7 +29,7 @@ struct Key {
     unsigned w;
 };
 }
-extern "C" void* sub_1404d7300(Pathing* self /* src: GUESS (low) */, Struct_1411b6f20* out /* src: GUESS (high) */, Opaque_1404d7300_arg* arg /* src: GUESS (low) */, TESObjectCELL* obj) {
+extern "C" void* sub_1404d7300(Pathing* self /* src: GUESS (low) */, BSPathingLocation* out /* src: GUESS (high) */, Opaque_1404d7300_arg* arg /* src: GUESS (low) */, TESObjectCELL* obj) {
     int count = 0;  // src: GUESS (high)
     RefHold resultRef;  // src: GUESS (medium)
     resultRef.p = 0;

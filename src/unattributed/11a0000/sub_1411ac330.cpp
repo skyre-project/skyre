@@ -1,6 +1,6 @@
 // name: png_write_IEND  // src: FO4_PDB (png_write_IEND, obj ?, Diaphora partial match (Callee found diffing matches assembly (iteration #1), ratio 0.802), agrees with candidate rank 1)
 // Writes PNG IEND chunk tail (length, type, CRC from +0x238) and sets flag 0x10 at +0x14c.
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -15,11 +15,11 @@ struct Struct_1411ac330_bytes {
 static_assert(sizeof(Struct_1411ac330_bytes) == 0x8, "Struct_1411ac330_bytes layout");
 }
 extern "C" long long png_write_data_a1850(char* self, void* buf, unsigned int n);  // 1411a1850
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
-extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
+extern "C" void png_calculate_crc(png_struct* self, const unsigned char*, unsigned);
 extern "C" char DAT_141ab81ec[];
 
-extern "C" long long sub_1411ac330(Struct_141196a30* self /* src: GUESS (high) */) {
+extern "C" long long sub_1411ac330(png_struct* self /* src: GUESS (high) */) {
     long long ret;  // src: GUESS (medium) (return of sub_1411a1850 chunk write)
     if (self) {
         unsigned int zero;  // src: GUESS (medium) (zeroed length field, later reused as CRC bytes)
@@ -35,9 +35,9 @@ extern "C" long long sub_1411ac330(Struct_141196a30* self /* src: GUESS (high) *
         bytes->midLowByte = crc >> 8;
         bytes->crc = crc;
         ret = png_write_data_a1850((char*)self, &zero, 4);  // src: GUESS (low)
-        self->flags |= 0x10u;
+        self->mode |= 0x10u;
     } else {
-        self->flags |= 0x10u;
+        self->mode |= 0x10u;
     }
     return ret;  // src: GUESS (low)
 }

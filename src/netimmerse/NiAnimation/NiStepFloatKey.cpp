@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_140f60230.h"
+#include "types/NiStream.h"
 #include <new>
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -16,7 +16,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void NiFloatKey_LoadBinary(char* elem, NiStream* stream);
 extern "C" void __cdecl sub_140f92e10(void* p);
 extern "C" void __cdecl EmptyFunction_92e20(void* p);
-extern "C" void NiFloatKey_SaveBinary(Struct_140f60230* a1, __int64 a2);
+extern "C" void NiFloatKey_SaveBinary(NiStream* a1, __int64 a2);
 namespace {
 struct Elem8 {
     char d[8];
@@ -83,7 +83,7 @@ unsigned long long* NiStepFloatKey::CreateFromStream(NiStream* ctx /* src: GUESS
 
 // sub_140f92a80  name: NiStepFloatKey::SaveToStream  // src: FO4_PDB (?SaveToStream@NiStepFloatKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 10.0)
 // static
-__int64 NiStepFloatKey::SaveToStream(Struct_140f60230* target /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+__int64 NiStepFloatKey::SaveToStream(NiStream* target /* src: GUESS (low) */, ptrdiff_t entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f92a80);
     s64 returnValue;  // src: GUESS (low) // never assigned on the count == 0 path, kept as-is
     if (count) {

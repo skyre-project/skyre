@@ -3,7 +3,7 @@
 #include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140ddd240.h"
 #include "types/GRefCountCollector_323.h"
-#include "types/Struct_140d87100.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140ddd300_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,10 +52,10 @@ extern "C" char sub_140ddd300(Struct_140ddd240* objectBase /* src: GUESS (medium
                     if (((e >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* head = collector->pLastPtr;
                         GRefCountBaseGC_323* sn = head->pNext;
-                        p->pPrev = (char*)(Struct_140d87100*)sn->pPrev;
+                        p->pPrev = (char*)(GRefCountBaseGC_323*)sn->pPrev;
                         p->next = (char*)sn;
-                        *(char**)(Struct_140d87100**)&sn->pPrev = (char*)p;
-                        *(void**)(Struct_140d87100**)&head->pNext = p;
+                        *(char**)(GRefCountBaseGC_323**)&sn->pPrev = (char*)p;
+                        *(void**)(GRefCountBaseGC_323**)&head->pNext = p;
                         collector->pLastPtr = (GRefCountBaseGC_323*)p;
                         *rc |= 0x8000000u;
                     }

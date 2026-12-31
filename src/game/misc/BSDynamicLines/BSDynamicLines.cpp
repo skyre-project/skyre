@@ -78,7 +78,6 @@ extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250
 struct Opaque_141571260_a2;
-struct Opaque_141571260_self;
 extern "C" void BSDynamicLines_ctor_71300(void* self);
 namespace {
 
@@ -304,7 +303,7 @@ BSDynamicLines* BSDynamicLines::CreateObject() {
 // sub_141571260 - BSDynamicLines::BSDynamicLines constructor
 void* BSDynamicLines::Construct_141571260(void* a2__p, uint16_t vertexCount /* src: GUESS (medium) */, uint16_t lineCount /* src: GUESS (medium) */, unsigned int vertexFlags /* src: GUESS (medium) */) {
     SKD_FN(141571260);
-    Opaque_141571260_self* self = (Opaque_141571260_self*)this;
+    BSDynamicLines* self = this;
     Opaque_141571260_a2* a2 = (Opaque_141571260_a2*)a2__p;
     __assume(self != nullptr);
     return new (self) BSDynamicLines_141571260(a2, vertexCount, lineCount, vertexFlags);
@@ -393,10 +392,10 @@ unsigned long BSDynamicLines::Unlock() {
             // final release: clear owner, then drop the count to 0 with a CAS
             this->dynamicDataAccessSpinLock = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&this->dynamicDataAccessSpinLockLockCount, 0, 1);
+            return _InterlockedCompareExchange(&this->dynamicDataAccessSpinLockLockCount, 0, 1);
         } else {
             // nested release: just decrement the recursion count
-            _InterlockedDecrement((volatile long*)&this->dynamicDataAccessSpinLockLockCount);
+            _InterlockedDecrement(&this->dynamicDataAccessSpinLockLockCount);
         }
     }
     return threadId;  // src: GUESS (low)

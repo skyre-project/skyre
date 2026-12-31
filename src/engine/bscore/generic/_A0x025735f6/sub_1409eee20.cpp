@@ -1,7 +1,7 @@
 // name: BSScript::ScriptCache::InsertScriptName  // src: GUESS (confidence: medium) (strips 4-char ".pex" extension, then inserts into a spinlock-guarded BSTScatterTable)
 // sub_1409eee20: strips 4-char extension (.pex) and inserts entry into locked table
 #include "mem_context.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/_A0x025735f6__ScriptFoundCallback.h"
 #include <windows.h>
 #include <intrin.h>

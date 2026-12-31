@@ -1,7 +1,7 @@
 // TagField: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TagField.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TagField.cpp.
-#include "types/Struct_14160b470.h"
+#include "types/UI_Text3.h"
 #include "types/MemoryManager.h"
 #include "types/UI_element.h"
 #include "types/UI_tag.h"
@@ -76,12 +76,12 @@ long long TagField::AddTaggedNode(char* str) {
     nodeKey = (unsigned long long)node;
     Vec4 initVec = *(Vec4*)kVec4_0_0_1200_80;  // src: GUESS (low) (default vector copied into node)
     UI_tag_SetRect(node, &initVec);
-    Struct_14160b470* subsystem = (Struct_14160b470*)node->label;  // src: GUESS (low) (sub-object at node+0x58)
+    UI_Text3* subsystem = node->label;  // src: GUESS (low) (sub-object at node+0x58)
     if (subsystem->fontSize != *(float*)kFloat_60) {
-        Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->cachedLayout;  // src: GUESS (low) (previously held pointer, freed before reset)
+        Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->debugText;  // src: GUESS (low) (previously held pointer, freed before reset)
         if (prev)
             GRefCountNTSImpl_Release(prev);
-        subsystem->cachedLayout = 0;
+        subsystem->debugText = 0;
         *(unsigned int*)&subsystem->fontSize = 0x42700000u;
     }
     UI_tag_SetText(node, text);

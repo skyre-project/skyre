@@ -94,10 +94,6 @@ struct Struct_1404aee40_elem {
 };
 static_assert(sizeof(Struct_1404aee40_elem) == 0x70, "Struct_1404aee40_elem layout");
 }
-// Opaque_1404aee40_curObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404aee40_curObj;
-// Opaque_1404aee40_n6: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404aee40_n6;
 namespace {
 // Struct_1404aee40_tr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404aee40_tr {
@@ -539,7 +535,7 @@ bool BSTempEffectParticle::Update(float deltaTime /* src: GUESS (medium) */) {
     if (spawnRef) {
         if (spawnRef->_refCount == 1) {
             this->spawnNode = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&spawnRef->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&spawnRef->_refCount, -1) == 1)
                 ((NiRefObject*)spawnRef)->DeleteThis();
         }
     }
@@ -690,13 +686,13 @@ void BSTempEffectParticle::Init() {
         }
     }
 
-    Opaque_1404aee40_curObj* curObj = (Opaque_1404aee40_curObj*)this->particleObject;  // src: GUESS (medium)
+    NiAVObject* curObj = this->particleObject;  // src: GUESS (medium)
     if (curObj == nullptr) {
         return;
     }
 
     if ((*(unsigned char*)&this->flags & 4) != 0) {
-        float val = BSTempEffectParticle_GetControllerLifetime(this, (long long*)curObj);  // src: GUESS (medium)
+        float val = BSTempEffectParticle_GetControllerLifetime(this, curObj);  // src: GUESS (medium)
         if (val != kFloat_Neg1) {
             __m128 v = _mm_set_ss(val);  // src: GUESS (low)
             v = _mm_max_ss(v, _mm_set_ss(kFloat_0p1));
@@ -742,7 +738,7 @@ void BSTempEffectParticle::Init() {
         parent->AttachChild(attachNode, true);
     }
 
-    Opaque_1404aee40_n6* elementNode = (Opaque_1404aee40_n6*)this->particleObject;  // src: GUESS (low)
+    NiAVObject* elementNode = this->particleObject;  // src: GUESS (low)
     {
         AutoMemContext tagScope(MC_GB_PARTICLES);  // src: GUESS (low)
         NiAVObjectArray arr;  // src: GUESS (medium)
@@ -983,7 +979,7 @@ void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS
             if (bucket->next) {
                 while (bucket->key != (unsigned long long)key) {
                     bucket = (Struct_1404af6e0_bucket*)bucket->next;
-                    if ((unsigned long long*)bucket == (unsigned long long*)target->sentinel) goto l17;
+                    if (bucket == target->sentinel) goto l17;
                 }
                 entry = (NiControllerSequence*)bucket->sequence;
             }

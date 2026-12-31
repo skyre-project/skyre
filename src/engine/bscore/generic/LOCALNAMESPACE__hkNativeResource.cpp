@@ -1,19 +1,14 @@
 // LOCALNAMESPACE__hkNativeResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LOCALNAMESPACE__hkNativeResource.h
 #include "types/LOCALNAMESPACE__hkNativeResource.h"
+#include "types/hkClass.h"
 #include "types/hkClassNameRegistry.h"
 #include "types/hkDefaultClassNameRegistry.h"
 #include "global_names.h"  // global names
 // sub_140c3d770: if (obj->+0x20) { sub_140c3cda0(obj->+0x10, (uint)obj->+0x18); clear +0x20,+0x28 }
-namespace {
-}
 extern "C" void hkNativePackfileUtils_unload(void* a, unsigned int b);
 // Opaque_140c3d7b0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c3d7b0_key;
-// Opaque_140c3d7b0_lookupA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c3d7b0_lookupA;
-// Opaque_140c3d7b0_lookupB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c3d7b0_lookupB;
 namespace {
 // Struct_140c3d7b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of LOCALNAMESPACE::hkNativeResource at the same offsets
@@ -49,12 +44,12 @@ long long LOCALNAMESPACE__hkNativeResource::getContentsPointer(void* key__p) {
     Opaque_140c3d7b0_key* key /* src: GUESS (low) */ = (Opaque_140c3d7b0_key*)key__p;
     char flag;  // src: GUESS (low) out-param for sub_140ab1720
     hkDefaultClassNameRegistry* manager;  // src: GUESS (medium) result of virtual getter on global [retyped manager -> hkDefaultClassNameRegistry: GUESS (confidence: medium), read off the code]
-    Opaque_140c3d7b0_lookupA* lookupA;  // src: GUESS (low) first lookup result, keyed by self+0x28
-    Opaque_140c3d7b0_lookupB* lookupB;  // src: GUESS (low) second lookup result, keyed by key
+    hkClass* lookupA;  // src: GUESS (low) first lookup result, keyed by self+0x28
+    hkClass* lookupB;  // src: GUESS (low) second lookup result, keyed by key
     if (key) {
         manager = (hkDefaultClassNameRegistry*)((void* (*)(void*, const char*))(*(const hkClassNameRegistry_vtbl**)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getClassByName)(hkSingleton_hkBuiltinTypeRegistry_s_instance, (const char*)key);
-        lookupA = (Opaque_140c3d7b0_lookupA*)manager->getClassByName((const char*)self->contentsTypeName);
-        lookupB = (Opaque_140c3d7b0_lookupB*)manager->getClassByName((const char*)key);
+        lookupA = (hkClass*)manager->getClassByName((const char*)self->contentsTypeName);
+        lookupB = (hkClass*)manager->getClassByName((const char*)key);
         if (lookupA && lookupB && !*hkClass_isSuperClass(lookupB, &flag, lookupA)) {
             return 0;
         }

@@ -6,7 +6,7 @@
 #include "types/GFxMovieDef.h"
 #include "types/GFxMovieView.h"
 #include "types/GFxMovieRoot.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/IMenu.h"
 #include "types/BSScaleformManager.h"
 #include <string.h>
@@ -202,8 +202,6 @@ struct Struct_141170760_slot {
 };
 static_assert(sizeof(Struct_141170760_slot) == 0x8, "Struct_141170760_slot layout");
 }
-// Opaque_141170760_resolved: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141170760_resolved;
 namespace {
 // Struct_141170800_provider: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170800_provider {
@@ -838,10 +836,10 @@ unsigned char BSScaleformManager::LoadMovieDef(void* slot__p, const char* name /
     BSScaleformManager* owner /* src: GUESS (low) */ = this;
     Struct_141170760_slot* slot /* src: GUESS (medium) */ = (Struct_141170760_slot*)slot__p;
     unsigned char acquired = 0;  // src: GUESS (high)
-    Opaque_141170760_resolved* resolved = 0;  // src: GUESS (high)
+    GFxMovieDef* resolved = 0;  // src: GUESS (high)
     if (name) {
         if ((*name)) {
-            resolved = (Opaque_141170760_resolved*)((GFxMovieDef * (*)(GFxLoader * mgr, const char* name, unsigned int flags, void* extra)) GFxLoader_CreateMovie)((GFxLoader*)owner->loader, name, 0x82, 0);
+            resolved = ((GFxMovieDef * (*)(GFxLoader * mgr, const char* name, unsigned int flags, void* extra)) GFxLoader_CreateMovie)(owner->loader, name, 0x82, 0);
             if (resolved) {
                 acquired = 1;
                 ((long (*)(void* p))GFxResource_AddRef_077d0)(resolved);
@@ -1019,7 +1017,7 @@ char BSScaleformManager::FileExists(const char* path /* src: COMMONLIB */) {
     SKD_FN(141174660);
     Struct_141174150* manager = (Struct_141174150*)(*(void**)&(*(char**)&BSResource_EntryDB_ScaleformFil_pInstance));  // global scaleform manager instance, read before conversion (src: GUESS (low))
     long long buf[3];  // scratch storage for the converted name  // src: GUESS (medium)
-    Struct_140ec9c20* converted = (Struct_140ec9c20*)((void* (*)(long long* self, const void* arg))BSResource_ID_ctor)(buf, path);  // src: GUESS (medium)
+    BSResource__ID* converted = (BSResource__ID*)((void* (*)(long long* self, const void* arg))BSResource_ID_ctor)(buf, path);  // src: GUESS (medium)
     return BSResource_IEntryDB_ExistsIn(manager, converted);  // src: GUESS (low)
 }
 

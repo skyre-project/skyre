@@ -1,6 +1,7 @@
 // ImageSpaceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceManager.h
 #include "mem_context.h"
+#include "types/ImageSpaceBaseData.h"
 #include "types/BSImagespaceShader.h"
 #include "types/ImageSpaceEffectBlur.h"
 #include "types/_nested.h"
@@ -55,7 +56,6 @@ struct Struct_1414eee10_o {
 };
 static_assert(sizeof(Struct_1414eee10_o) == 0x8, "Struct_1414eee10_o layout");
 }
-struct Opaque_1414eec10_target;
 
 extern "C" char DAT_1433d40a8[];
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock /* src: GUESS (medium) */);  // 140ce3250
@@ -426,7 +426,7 @@ struct I9F0 {
 #define Inl9F0(sz, b) ((void*)new I9F0<sz, b>(c))
 
 // shader object -> its ImageSpaceEffect sub-object
-__forceinline void* Eff(void* p) { return p ? (char*)((Struct_1414eec10_NewMM_p*)p)->unk90 : nullptr; }
+__forceinline void* Eff(void* p) { return p ? ((Struct_1414eec10_NewMM_p*)p)->unk90 : nullptr; }
 
 // ImageSpaceEffect slot -> owning shader object
 __forceinline void* Sh(char* m, unsigned idx) {
@@ -468,7 +468,7 @@ __forceinline void PushName(Ctx& c, char* arrArg, const char* s) {
     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)arrArg;
     c.fvt = vtbl_1417e16e8;
     c.farr = (char*)arr;
-    unsigned i = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &c.fvt, arr->capacity, 8);
+    unsigned i = BSTArrayBase_AddUninitialized(&arr->size, &c.fvt, arr->capacity, 8);
     c.fvt = vtbl_1417e1408;
     if (i != 0xFFFFFFFFu)
         (*(const char***)arr)[i] = s;
@@ -1058,9 +1058,9 @@ void ImageSpaceManager::ResetToBaseData() {
     SKD_FN(1414eec10);
     LockGuard g(g_ImageSpaceManager_data);
     sub_141536f50((char*)&(this->data.baseData.hdr.eyeAdaptSpeed));
-    Opaque_1414eec10_target* target = (Opaque_1414eec10_target*)this->overrideBaseData;  // src: GUESS (low)
+    ImageSpaceBaseData* target = this->overrideBaseData;  // src: GUESS (low)
     if (!target)
-        target = (Opaque_1414eec10_target*)this->currentBaseData;
+        target = this->currentBaseData;
     ImageSpaceData_SetBaseData(&(this->data.baseData.hdr.eyeAdaptSpeed), target);
     sub_141536f50((char*)&(this->data.baseData.hdr.eyeAdaptSpeed));
 }
@@ -1372,9 +1372,9 @@ unsigned ImageSpaceManager::Initialize() {
             volatile int* oldResource = (volatile int*)*(void**)&this->screenTriShape;  // src: GUESS (medium) (previous refcounted value)
             if (oldResource != (volatile int*)resource) {
                 if (resource)
-                    _InterlockedIncrement((volatile long*)&resource->_refCount);
+                    _InterlockedIncrement(&resource->_refCount);
                 this->screenTriShape = resource;
-                if (oldResource && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldResource)->_refCount, -1) == 1)
+                if (oldResource && _InterlockedExchangeAdd(&((NiRefObject*)oldResource)->_refCount, -1) == 1)
                     ((NiRefObject*)oldResource)->DeleteThis();
             }
         }
@@ -1596,13 +1596,13 @@ void ImageSpaceManager::Shutdown() {
         NiRefObject* refAt48 = (NiRefObject*)self->unk48;  // src: GUESS (medium)
         if (refAt48) {
             self->unk48 = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&refAt48->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&refAt48->_refCount, -1) == 1)
                 refAt48->DeleteThis();
         }
         NiRefObject* refAt50 = (NiRefObject*)self->unk50;  // src: GUESS (medium)
         if (refAt50) {
             self->unk50 = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&refAt50->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&refAt50->_refCount, -1) == 1)
                 refAt50->DeleteThis();
         }
         // BSGraphics_ReleaseTwoBuffers
@@ -1613,10 +1613,10 @@ void ImageSpaceManager::Shutdown() {
     // ReleaseRefCountedSlot on the embedded member at +0x78
     ReleaseRefCountedSlot_54ed0(&self->unk78[0]);
     NiRefObject* refAt50Tail = (NiRefObject*)self->unk50;  // src: GUESS (medium)
-    if (refAt50Tail && _InterlockedExchangeAdd((volatile long*)&refAt50Tail->_refCount, -1) == 1)
+    if (refAt50Tail && _InterlockedExchangeAdd(&refAt50Tail->_refCount, -1) == 1)
         refAt50Tail->DeleteThis();
     NiRefObject* refAt48Tail = (NiRefObject*)self->unk48;  // src: GUESS (medium)
-    if (refAt48Tail && _InterlockedExchangeAdd((volatile long*)&refAt48Tail->_refCount, -1) == 1)
+    if (refAt48Tail && _InterlockedExchangeAdd(&refAt48Tail->_refCount, -1) == 1)
         refAt48Tail->DeleteThis();
     self->unk20 = NiTArray_ImageSpaceEffect_Ptr_NiTMallocInterface_ImageSpaceEffect_Ptr_vftable;
     crt_NiFree((char*)self->effects);
@@ -1658,14 +1658,14 @@ __int64 ImageSpaceManager::InitGeometry() {
         if (refA) {
             base->refA = 0;
             // Release: drop the refcount, and destroy when it was the last reference.
-            if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&refA->_refCount, -1) == 1)
                 refA->DeleteThis();
         }
         NiRefObject* refB = (NiRefObject*)base->refB;  // src: GUESS (medium) (refcounted member at +0x50)
         if (refB) {
             base->refB = 0;
             // Release: drop the refcount, and destroy when it was the last reference.
-            if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&refB->_refCount, -1) == 1)
                 refB->DeleteThis();
         }
         ImageSpaceShaderParam_ClearConstantGroup(&g_ImageSpaceShaderParam);
@@ -1769,7 +1769,7 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
     SKD_FN(1414ee590);
     Struct_14043c9d0* self /* src: GUESS (medium) */ = (Struct_14043c9d0*)this;
     AutoMemContext tag(MC_RENDER_IMAGESPACE);
-    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
+    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>(&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
     AutoMemContext tag2(MC_RENDER_IMAGESPACE);
     Entry_1414ee590 textureEntry;
     Entry_1414ee590 targetEntry;
@@ -1794,7 +1794,7 @@ void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (
     Opaque_1414ee6d0_src1* src1 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src1*)src1__p;
     Opaque_1414ee6d0_src2* src2 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src2*)src2__p;
     AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low)
-    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>((char*)&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
+    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>(&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
     Entry_1414ee6d0 firstEntry;  // src: GUESS (low)
     Entry_1414ee6d0 secondEntry;  // src: GUESS (low)
     Entry_1414ee6d0 targetEntry;  // src: GUESS (low)

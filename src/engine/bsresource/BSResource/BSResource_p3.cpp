@@ -13,7 +13,7 @@
 #include "archive_index_key12.h"
 #include "types/Struct_140ec8d00.h"
 #include "types/BPlusTreeCursorState.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_14020bed0.h"
 #include "global_names.h"  // global names
 
@@ -617,7 +617,7 @@ void BSResource::InitEntryDB() {
 // sub_140ec89c0 -- look up a key in the global tree through a lookup cursor (slot ids at +0x80.., depth at +0xa0,
 // cached record at +0xa8); on a validated hit cache the record and build its stream via sub_140ec87d0.
 // static
-bool BSResource::FindRecordAndBuildStream(BPlusTreeCursorState* cursor /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** stream /* src: GUESS (low) */) {
+bool BSResource::FindRecordAndBuildStream(BPlusTreeCursorState* cursor /* src: GUESS (medium) */, BSResource__ID* key /* src: GUESS (low) */, void** stream /* src: GUESS (low) */) {
     SKD_FN(140ec89c0);
     // sub_140ecb020 is BSResource::BPlusTree::FindWithCursor
     if (!BSResource_BPlusTree_FindWithCursor(((Struct_140ec89c0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->tree, cursor, key)) return false;

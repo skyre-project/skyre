@@ -18,7 +18,7 @@
 #include "types/AIProcess.h"
 #include "types/Struct_140667100.h"
 #include "types/MagicTargetRefHandle.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
 #include <windows.h>
@@ -385,7 +385,7 @@ bool ReanimateEffect::CheckTarget(MagicTargetRefHandle* handle /* src: GUESS (lo
 // sub_1405dae00  name: ReanimateEffect::ReanimateEffect  // src: LE_MAP (??0ReanimateEffect@@QAE@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, matched by the vtables it references: ReanimateEffect)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405dae00: TLS-tagged allocate + construct ReanimateEffect (0xA0 bytes); returns object or null
-ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Struct_1405baa30* effectItem /* src: GUESS (low) */) {
+ReanimateEffect* ReanimateEffect::Construct_1405dae00(MagicItem* spell /* src: GUESS (low) */, Effect* effectItem /* src: GUESS (low) */) {
     SKD_FN(1405dae00);
     TESObjectREFR* caster /* src: GUESS (low) */ = (TESObjectREFR*)this;
     // per-thread TLS block; the tag slot is restored when the scope ends

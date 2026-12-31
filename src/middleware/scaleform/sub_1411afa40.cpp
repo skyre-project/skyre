@@ -1,7 +1,7 @@
 // name: png_write_tIME  // src: FO4_PDB (png_write_tIME, obj ?, string sim 0.78)
 // Writes a PNG tIME chunk after validating the date/time fields; returns the last call's result or the raw hour-byte path.
 #include "skd_ints.h"
-#include "types/Struct_141196a30.h"
+#include "types/png_struct.h"
 #include "global_names.h"
 
 namespace {
@@ -37,10 +37,10 @@ extern "C" long long png_warning_a16f0(char* self, const char* msg);  // 1411a16
 extern "C" char DAT_141ab826c[];
 extern "C" char DAT_141abb138[];
 extern "C" void png_calculate_crc(char* self, const unsigned char*, unsigned);  // 141196a30
-extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
+extern "C" void png_reset_crc(png_struct* self);  // 141197330
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1411afa40(Struct_141196a30* readContext /* src: GUESS (medium) */, Struct_1411afa40_a2* modTime /* src: GUESS (medium) */) {
+extern "C" long long sub_1411afa40(png_struct* readContext /* src: GUESS (medium) */, Struct_1411afa40_a2* modTime /* src: GUESS (medium) */) {
     unsigned char unk02 = modTime->month;
     if ((unsigned char)(unk02 - 1) > 0xB)
         return png_warning_a16f0((char*)readContext, str_InvalidTimeSpecifiedForTIMEChunk);

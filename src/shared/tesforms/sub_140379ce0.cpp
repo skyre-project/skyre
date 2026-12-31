@@ -13,7 +13,7 @@
 #include <math.h>
 #include <new>
 #include "types/ConsoleLog.h"
-#include "types/Struct_1411b6f20.h"
+#include "types/BSPathingLocation.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 struct Pathing;
@@ -24,7 +24,7 @@ struct Opaque_140379ce0_actorName;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void* Pathing_MakePathingLocation(Pathing* a, void* b, const TESObjectREFR* c);  // 1404d7280
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" bool Actor_ComputeDistanceFromPathAndGoal_a6ea0(void* a, Struct_1411b6f20* b, void* c);  // 1406a6ea0
+extern "C" bool Actor_ComputeDistanceFromPathAndGoal_a6ea0(void* a, BSPathingLocation* b, void* c);  // 1406a6ea0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" Pathing* DAT_1431df208;
 extern "C" void* DAT_1431dfb70;
@@ -63,7 +63,7 @@ extern "C" char sub_140379ce0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         _mm_storeu_ps(&pathData[3], _mm_loadu_ps((const float*)kVec4_Max));
         {
             Buf48 nameBuf;  // src: GUESS (low)
-            Struct_1411b6f20* refPathData = (Struct_1411b6f20*)Pathing_MakePathingLocation(Pathing_pInstance, nameBuf.d, (const TESObjectREFR*)apRefObject);  // src: GUESS (low)
+            BSPathingLocation* refPathData = (BSPathingLocation*)Pathing_MakePathingLocation(Pathing_pInstance, nameBuf.d, (const TESObjectREFR*)apRefObject);  // src: GUESS (low)
             found = Actor_ComputeDistanceFromPathAndGoal_a6ea0(actor, refPathData, &pathData[0]);
         }
         if (found) {

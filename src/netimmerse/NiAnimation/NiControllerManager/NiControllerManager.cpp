@@ -185,7 +185,7 @@ inline long long vcall_e8(char* obj, char* a2) {
 
 // Atomic smart-pointer release: refcount at +8, vslot 1 destroys.
 inline void releaseRef(char* p) {
-    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((NiRefObject*)p)->_refCount, -1) == 1)
         ((NiRefObject*)p)->DeleteThis();
 }
 
@@ -199,7 +199,7 @@ inline unsigned long long lookup(char* map, unsigned hash, unsigned long long ke
             if (*n == key)
                 return ((Struct_lookup_lookup*)n)->unk08;
             n = (unsigned long long*)((Struct_lookup_lookup*)n)->unk10;
-            if (n == (unsigned long long*)((NiCloningProcess*)map)->cloneMap.sentinel)
+            if (n == ((NiCloningProcess*)map)->cloneMap.sentinel)
                 break;
         }
     }
@@ -233,7 +233,7 @@ void appendRef(char* objArg, char** srcp) {
             char* old = (char*)obj->unkB0;
             if (old) {
                 unsigned long long* hdr = (unsigned long long*)(old - 8);
-                CRT_EHVectorDestructorIterator(old, 8, *hdr, (void*)NiPointer_Release_20e30);
+                CRT_EHVectorDestructorIterator(old, 8, *hdr, NiPointer_Release_20e30);
                 operator_delete_array_sized(hdr, 8 * *hdr + 8);
             }
             obj->unkB0 = arr;
@@ -271,8 +271,6 @@ struct NameGuard {
     }
 };
 }
-// Opaque_140f51f70_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f51f70_unused;
 extern "C" char DAT_141b5be28[];
 struct NiTPrimitiveArray;
 extern "C" NiTPrimitiveArray* BSAnimNoteListener_ctor(void* p);  // 140f6a250
@@ -300,7 +298,7 @@ NiControllerSequence* NiControllerManager::GetSequenceByName(void* key /* src: G
                     break;
                 }
                 entry = entry->next;
-            } while ((long long*)entry != ((long long*)this->stringMap.sentinel));
+            } while (entry != (this->stringMap.sentinel));
         }
     }
     return result;
@@ -347,11 +345,11 @@ NiObject* NiControllerManager::CreateClone(void* cloning /* src: GUESS (low) */)
         NiObject* paletteClone = palette->CreateClone(cloning);  // src: GUESS (medium)
         // refcounted swap of the cloned palette into the clone's +0xC0 slot
         NiAVObjectPalette* oldPalette = clone->objectPalette;  // src: GUESS (medium)
-        if ((void*)oldPalette != (void*)paletteClone) {
+        if (oldPalette != paletteClone) {
             if (paletteClone)
                 _InterlockedIncrement((volatile long*)&*(int*)&paletteClone->_refCount);
             *(char**)&clone->objectPalette = (char*)paletteClone;
-            if (oldPalette && _InterlockedExchangeAdd((volatile long*)&oldPalette->_refCount, 0xFFFFFFFF) == 1)
+            if (oldPalette && _InterlockedExchangeAdd(&oldPalette->_refCount, 0xFFFFFFFF) == 1)
                 ((NiRefObject*)oldPalette)->DeleteThis();
         }
     }
@@ -376,10 +374,10 @@ __int64 NiControllerManager::LoadBinary_140f4f360(NiStream* stream /* src: GUESS
     if ((__int64)oldPalette != newPalette) {
         // refcounted swap: take a ref on the new palette, release the old one
         if (newPalette)
-            _InterlockedIncrement((volatile long*)&((NiObject*)newPalette)->_refCount);  // src: GUESS (confidence: medium) (read off the code: member NiObject)
+            _InterlockedIncrement(&((NiObject*)newPalette)->_refCount);  // src: GUESS (confidence: medium) (read off the code: member NiObject)
         *(__int64*)&this->objectPalette = newPalette;
         if (oldPalette) {
-            newPalette = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldPalette->_refCount, -1);
+            newPalette = (unsigned)_InterlockedExchangeAdd(&oldPalette->_refCount, -1);
             if ((int)newPalette == 1)
                 return ((__int64 (*)(void*))(*(NiAVObjectPalette_vtbl**)(oldPalette))->DeleteThis)(oldPalette);
         }
@@ -461,9 +459,9 @@ bool NiControllerManager::RegisterStreamables(NiStream* stream) {
             }
             // Swap the palette pointer, managing refcounts on both sides.
             NiAVObjectPalette* oldPalette = this->objectPalette;  // src: GUESS (medium)
-            if ((char*)oldPalette != (char*)newPalette) {
+            if (oldPalette != newPalette) {
                 if (newPalette)
-                    _InterlockedIncrement((volatile long*)&newPalette->_refCount);
+                    _InterlockedIncrement(&newPalette->_refCount);
                 this->objectPalette = newPalette;
                 if (oldPalette) {
                     if (_InterlockedExchangeAdd((volatile long*)((char*)oldPalette + 8), -1) == 1)
@@ -482,7 +480,7 @@ void NiControllerManager::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f4f680);
     this->NiTimeController::SaveBinary(stream);
     NiBinaryStream* outStream = stream->oStr;  // oStr is the binary output stream (src: GUESS (low))
-    unsigned char cumulativeByte = *((unsigned char*)&this->cumulative);  // this->cumulative (src: GUESS (low))
+    unsigned char cumulativeByte = *(&this->cumulative);  // this->cumulative (src: GUESS (low))
     int elemSize = 1;  // byte-sized write first (src: GUESS (low))
     int written = (((int (*)(void*, void*, int, void*, int))outStream->_writeFn))(outStream, &cumulativeByte, 1, &elemSize, 1);  // src: GUESS (medium)
     elemSize = 4;
@@ -545,13 +543,13 @@ char NiControllerManager::AddSequence(NiControllerSequence* controllerSequence, 
     if (*newName)
         BSFixedString_assign_b11e0((char**)&controllerSequence->name, newName);
     sequenceArg[0] = (unsigned long long)controllerSequence;
-    _InterlockedIncrement((volatile long*)&controllerSequence->_refCount);
+    _InterlockedIncrement(&controllerSequence->_refCount);
     NiTArray_NiPointer_NiTNewInterface_AddLastEmpty(&this->sequenceArray, sequenceArg);
-    oldRefCount = _InterlockedExchangeAdd((volatile long*)&controllerSequence->_refCount, -1);
+    oldRefCount = _InterlockedExchangeAdd(&controllerSequence->_refCount, -1);
     if (oldRefCount == 1)
         ((void (*)(void*))(*(const NiControllerSequence_vtbl**)sequence)->DeleteThis)(sequence);
     BSFixedString_ctor_b1040((void**)&seqName, (void* const*)&sequence->name);
-    BSTScatterTable_BSFixedString_insert_or_assign((char*)SCATTER_BODY(&this->stringMap), &seqName, &sequence, &inserted);
+    BSTScatterTable_BSFixedString_insert_or_assign(SCATTER_BODY(&this->stringMap), &seqName, &sequence, &inserted);
     BSFixedString_Release((clib::BSFixedString*)&seqName);
     return 1;
 }
@@ -598,7 +596,7 @@ long long NiControllerManager::ProcessClone(NiCloningProcess* cloning /* src: GU
                     break;
                 }
                 n = n->next;
-                if ((unsigned long long*)n == (unsigned long long*)cloning->cloneMap.sentinel)
+                if (n == cloning->cloneMap.sentinel)
                     break;
             }
         }
@@ -696,10 +694,10 @@ void* NiControllerManager::CreateTempBlendSequence(NiControllerSequence* seq /* 
         }
         holder = (long long)blendSeq;
         if (blendSeq)
-            _InterlockedIncrement((volatile long*)&blendSeq->_refCount);
+            _InterlockedIncrement(&blendSeq->_refCount);
         NiTObjectArray_AppendRef((char*)&this->tempBlendSeqs, &holder);
         // Drop our temporary reference; destroy if we were the last holder.
-        if (blendSeq && _InterlockedExchangeAdd((volatile long*)&blendSeq->_refCount, -1) == 1)
+        if (blendSeq && _InterlockedExchangeAdd(&blendSeq->_refCount, -1) == 1)
             (*(const NiControllerSequence_vtbl**)blendSeq)->DeleteThis(blendSeq);
         this->AddSequence(blendSeq, (char**)g_EmptyFS, 0);  // src: GUESS (low)
     }
@@ -710,7 +708,7 @@ void* NiControllerManager::CreateTempBlendSequence(NiControllerSequence* seq /* 
 // sub_140f51f70  name: NiControllerManager::Sum  // src: FO4_PDB (?Sum@NiControllerManager@@QEAA_NPEAVNiControllerSequence@@0MHM@Z, matched within its source file (tools: small pool), confidence: medium: score 14.8, gap 5.4)
 bool NiControllerManager::Sum(NiControllerSequence* self /* src: GUESS (medium) first Activate-style target */, NiControllerSequence* other /* src: GUESS (medium) second target passed as e */, float time /* src: GUESS (medium) first pass parameter c */, char flag /* src: GUESS (medium) passed as a to both calls */, float duration /* src: GUESS (low) passed as d */) {
     SKD_FN(140f51f70);
-    Opaque_140f51f70_unused* unused /* src: GUESS (low) unused by the body */ = (Opaque_140f51f70_unused*)this;
+    NiControllerManager* unused /* src: GUESS (low) unused by the body */ = this;
     if (!self->Activate(flag, 0, time, duration, other, 0))
         return false;
     float mirrored = *(float*)kFloat_1_copy10;  // src: GUESS (high) mirror base for 1.0 - time

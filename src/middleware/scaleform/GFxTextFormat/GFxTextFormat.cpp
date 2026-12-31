@@ -10,9 +10,9 @@
 #include "gfx_text.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140cfea00.h"
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "global_names.h"  // global names
-#include "types/Struct_140d92310.h"
+#include "types/GFxTextFormat.h"
 namespace {
 // Struct_140d8e400_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8e400_r {
@@ -311,7 +311,7 @@ void GFxTextFormat::InitByDefaultValues() {
 // sub_140dffb60  name: GFxTextFormat::Merge  // src: LE_MAP (?Merge@GFxTextFormat@@QBE?AV1@ABV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 7.5)
 // sub_140dffb60: the look of a piece of text where two looks are put together: everything that `added` says, and for the rest what `base` says.
 // locals: src: GUESS (confidence: high) (named from their use)
-unsigned int* GFxTextFormat::Merge(void* result__p, Struct_140d403b0* addedFormat /* src: GUESS (high) */) {
+unsigned int* GFxTextFormat::Merge(void* result__p, GFxTextFormat* addedFormat /* src: GUESS (high) */) {
     SKD_FN(140dffb60);
     Struct_140dffb60_base* baseFormat /* src: GUESS (high) */ = (Struct_140dffb60_base*)this;
     Struct_140dffb60_out* result /* src: GUESS (high) */ = (Struct_140dffb60_out*)result__p;
@@ -381,7 +381,7 @@ void GFxTextFormat::SetFontList(Struct_140cfea00* src /* src: GUESS (high) */) {
 // sub_140e005f0: resolves default length (-1 -> strlen) and forwards to sub_140e003e0
 char* GFxTextFormat::SetFontName(const char* src /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     SKD_FN(140e005f0);
-    Struct_140d92310* dest /* src: GUESS (medium) */ = (Struct_140d92310*)this;
+    GFxTextFormat* dest /* src: GUESS (medium) */ = this;
     // ~0 is the "use strlen" sentinel
     if (length == ~0ULL) {
         do {
@@ -396,9 +396,9 @@ char* GFxTextFormat::SetFontName(const char* src /* src: GUESS (medium) */, unsi
 // sub_140e00970: updates flag bit 0x4 at +0x40 and sets dirty bit 0x40 at +0x42
 void GFxTextFormat::SetUnderline(bool enable /* src: GUESS (low) */) {
     SKD_FN(140e00970);
-    Struct_140d403b0* self = (Struct_140d403b0*)this;
-    uint8_t v = (uint8_t)(char)self->unk40;
+    GFxTextFormat* self = this;
+    uint8_t v = (uint8_t)(char)self->FormatFlags;
     uint8_t next = enable ? (uint8_t)(v | 4) : (uint8_t)(v & 0xFB);
-    self->presentMask |= 0x40;
-    self->unk40 = (char)next;
+    self->PresentMask |= 0x40;
+    self->FormatFlags = (char)next;
 }

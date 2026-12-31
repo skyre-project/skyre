@@ -149,8 +149,6 @@ __forceinline void Append(TriangleArray& triangles, Triangle* triangle) {
 }
 }
 extern "C" bool BSTArray_uint64_t_BSScrapArrayAllocator_assign(const void* source, void* target);  // 1411ef470
-// Opaque_1411ee8a0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411ee8a0_ctx;
 namespace {
 // Struct_1411ee8a0_set: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ee8a0_set {
@@ -198,8 +196,8 @@ struct ScrapArr {
 struct IAllocatorFunctor_1411ed9c0 {
     void* vtbl;
     void* alloc;
-    __forceinline IAllocatorFunctor_1411ed9c0(void* a) : vtbl(((char*)vtbl_1417efb40)), alloc(a) {}
-    __forceinline ~IAllocatorFunctor_1411ed9c0() { vtbl = ((char*)vtbl_1417e1408); }
+    __forceinline IAllocatorFunctor_1411ed9c0(void* a) : vtbl(vtbl_1417efb40), alloc(a) {}
+    __forceinline ~IAllocatorFunctor_1411ed9c0() { vtbl = vtbl_1417e1408; }
 };
 
 struct VertArr {
@@ -570,10 +568,9 @@ void EditorNavMeshBounds::VertCollapse(void* old__p, void* replacement__p) {
 }
 
 // sub_1411ee8a0  name: EditorNavMeshBounds::IsOutsideVert  // src: FO4_PDB (order: between 1411ece40 and 1411f01d0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 248, here 254)
-// Opaque_1411ee8a0_ctx: an object the code only passes on; src: SHAPE (class not known)
 char EditorNavMeshBounds::IsOutsideVert(void* set__p) {
     SKD_FN(1411ee8a0);
-    Opaque_1411ee8a0_ctx* ctx /* src: GUESS (low) */ = (Opaque_1411ee8a0_ctx*)this;
+    EditorNavMeshBounds* ctx /* src: GUESS (low) */ = this;
     Struct_1411ee8a0_set* set /* src: GUESS (low) */ = (Struct_1411ee8a0_set*)set__p;
     unsigned count = set->count;  // src: GUESS (medium) element count at +0x28
     // First pass: reset the three per-entry counters at +0x34.
@@ -732,7 +729,7 @@ void EditorNavMeshBounds::FromNavMeshBounds(void* input__p) {
                     do {
                         if (found != 0xFFFFFFFF)
                             goto next_corner;
-                        if (v->tris.data[i] == (void*)tri)
+                        if (v->tris.data[i] == tri)
                             found = i;
                         ++i;
                     } while (i < sz);

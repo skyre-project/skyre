@@ -26,9 +26,7 @@ extern "C" long long DragonSoulsGained_GetEventSource(void);
 extern "C" long long sub_1406c7770(BSTEventSource*, long long);
 // sub_1406c44c0: forwards event through sub_1406c7680 and tail-calls sub_1406c7950(result, event).
 struct Opaque_1406c44c0_eventSource;
-// Opaque_1406c44c0_event: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406c44c0_event;
-extern "C" long long BSTEventSource_RemoveListener_c7950(void* self, Opaque_1406c44c0_event* a2);
+extern "C" long long BSTEventSource_RemoveListener_c7950(void* self, DragonSoulsGained* a2);
 
 // sub_1406c7680  name: DragonSoulsGained::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1406c7680: thread-safe (magic static) lazy init getter; returns &DAT_143243c30
@@ -71,7 +69,7 @@ long long DragonSoulsGained::RegisterEventSink() {
 // sub_1406c44c0: forwards event through sub_1406c7680 and tail-calls sub_1406c7950(result, event).
 long long DragonSoulsGained::ProcessEvent() {
     SKD_FN(1406c44c0);
-    Opaque_1406c44c0_event* event /* src: GUESS (medium) (the event object passed to ProcessEvent) */ = (Opaque_1406c44c0_event*)this;
+    DragonSoulsGained* event /* src: GUESS (medium) (the event object passed to ProcessEvent) */ = this;
     Opaque_1406c44c0_eventSource* eventSource = (Opaque_1406c44c0_eventSource*)(((void* (*)(void* a1))DragonSoulsGained_GetEventSource)(event));  // src: GUESS (medium) (result of DragonSoulsGained::GetEventSource)
     return BSTEventSource_RemoveListener_c7950(eventSource, event);
 }

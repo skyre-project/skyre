@@ -1,6 +1,7 @@
 // PathSmootherRayCastUsePreferredTris: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathSmootherRayCastUsePreferredTris.h
 #include "types/BSNavmesh.h"
+#include "types/BSNavmeshTriangle.h"
 #include "types/NavmeshPathPoint.h"
 #include "types/PathSmootherRayCastUsePreferredTris.h"
 #include <intrin.h>
@@ -28,9 +29,6 @@ struct Struct_14120aac0_src {
 };
 static_assert(sizeof(Struct_14120aac0_src) == 0x24, "Struct_14120aac0_src layout");
 }
-
-// Opaque_14120aac0_dstSlot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14120aac0_dstSlot;
 
 namespace {
 // Struct_14120aac0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -88,7 +86,7 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
         probe.slotFlag = false;
     unsigned char hit = CombatNavmeshSearch_WalkStraightPathWithCost(&probeArgs, &outSlot, &probe, (char*)dst);  // src: GUESS (medium)
     if (hit) {
-        Opaque_14120aac0_dstSlot* dstSlot = (Opaque_14120aac0_dstSlot*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)dst->triangle)->triangles.data))[dst->triangleIndex];  // src: GUESS (low)
+        BSNavmeshTriangle* dstSlot = (BSNavmeshTriangle*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)dst->triangle)->triangles.data))[dst->triangleIndex];  // src: GUESS (low)
         if (dstSlot) {
             float dx = dst->pos.x - probe.x;
             float dy = dst->pos.y - probe.y;

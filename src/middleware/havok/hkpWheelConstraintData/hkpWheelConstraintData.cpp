@@ -16,7 +16,6 @@ struct Wheel {  // hkpWheelConstraintData
 };
 static_assert(offsetof(Wheel, steeringA) == 0xE0 && offsetof(Wheel, axleInB) == 0x150, "Wheel layout");
 }
-struct Opaque_140b75df0_a1;
 
 // sub_140b757f0  name: hkpWheelConstraintData::setInBodySpace  // src: HAVOK_SDK (declared in hkpWheelConstraintData.h; sub_140b63c10 calls it for the type wheel)
 // Sets the pivots and axes of a wheel (A) at its chassis (B), each in the space of its body.
@@ -53,7 +52,7 @@ void hkpWheelConstraintData::setInBodySpace(void* pivotA__p, void* pivotB__p, vo
 // sub_140b75df0: initializes a 2-dword descriptor at a3 based on flag a2.
 void hkpWheelConstraintData::getRuntimeInfo_140b75df0(bool wantRuntime, uint32_t* infoOut) {
     SKD_FN(140b75df0);
-    Opaque_140b75df0_a1* self = (Opaque_140b75df0_a1*)this;
+    hkpWheelConstraintData* self = this;
     (void)self;
     if (wantRuntime) {
         infoOut[1] = 6;

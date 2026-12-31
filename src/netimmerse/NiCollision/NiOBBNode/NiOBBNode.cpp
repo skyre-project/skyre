@@ -215,8 +215,6 @@ struct Struct_140f408f0_p_2 {
 };
 static_assert(sizeof(Struct_140f408f0_p_2) == 0x78, "Struct_140f408f0_p_2 layout");
 }
-// Opaque_140f408f0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f408f0_a1;
 namespace {
 
 #pragma pack(push, 4)
@@ -707,8 +705,8 @@ int NiOBBNode::BoxBoxCollision(void* other__p, NiAVObject* root0 /* src: FO4_PDB
 // sub_140f408f0: NiOBBNode default constructor
 void* NiOBBNode::Construct_140f408f0() {
     SKD_FN(140f408f0);
-    Opaque_140f408f0_a1* selfBase = (Opaque_140f408f0_a1*)this;
-    NiOBBNode* p = (NiOBBNode*)selfBase;
+    NiOBBNode* selfBase = this;
+    NiOBBNode* p = selfBase;
     *(void**)p = vtbl_141a513e0;
     p->box.unk00 = (*(float*)&NiPoint3_ZERO);
     p->box.unk04 = g_HighProcessData_ctor_float;

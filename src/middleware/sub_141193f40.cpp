@@ -1,6 +1,6 @@
 // name: GHeapPT::AllocEngine::GetHeapOtherStats  // src: FO4_PDB (order: Scaleform::HeapPT::AllocEngine::GetHeapOtherStats; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 116, here 116)
 // Walks this+0x658 list, fills out[0..3] (count, running sum, sub_141195170 result, field +0x728); returns last node.
-#include "types/Struct_141193720.h"
+#include "types/GHeapAllocEngine.h"
 
 namespace {
 // Struct_141193f40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,15 +31,15 @@ struct Struct_141193f40_out {
 };
 static_assert(sizeof(Struct_141193f40_out) == 0x20, "Struct_141193f40_out layout");
 }
-extern "C" long long GHeapAllocEngine_calcDynaSize(Struct_141193720* self);  // 141195170
+extern "C" long long GHeapAllocEngine_calcDynaSize(GHeapAllocEngine* self);  // 141195170
 
-extern "C" long long sub_141193f40(Struct_141193720* self, Struct_141193f40_out* out) {
+extern "C" long long sub_141193f40(GHeapAllocEngine* self, Struct_141193f40_out* out) {
     long long sum = 0;
     out->segmentCount = 0;
     out->totalSegmentSize = 0;
     out->dynaSize = GHeapAllocEngine_calcDynaSize(self);
-    out->unk18 = self->unk728;
-    Struct_141193f40_r* r = (Struct_141193f40_r*)self->segmentsHead;
+    out->unk18 = self->SysDirectSpace;
+    Struct_141193f40_r* r = (Struct_141193f40_r*)self->firstSegment;
     long long end = (long long)((Struct_141193f40_self*)self)->segmentList;
     for (; (long long)r != end; r = (Struct_141193f40_r*)r->next) {
         ++out->segmentCount;

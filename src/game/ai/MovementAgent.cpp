@@ -41,8 +41,6 @@ struct Opaque_14079beb0_ifaceA;
 struct Opaque_14079beb0_ifaceB;
 // Opaque_14079beb0_ifaceC: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14079beb0_ifaceC;
-// Opaque_14079beb0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14079beb0_obj;
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" void* MovementPathManagerArbiter_GetStaticName();
 extern "C" void* MovementPlannerArbiter_GetSingleton();
@@ -97,7 +95,7 @@ MovementAgent* MovementAgent::DeletingDtor(unsigned int freeFlags /* src: GUESS 
 // sub_14079beb0: constructs two sub-objects at this+0x0 and this+0x50, sets the global back-pointer, and links them.
 void* MovementAgent::Construct_14079beb0() {
     SKD_FN(14079beb0);
-    Opaque_14079beb0_obj* obj /* src: GUESS (medium) */ = (Opaque_14079beb0_obj*)this;
+    MovementAgent* obj /* src: GUESS (medium) */ = this;
     unsigned* self = (unsigned*)obj;  // src: GUESS (low)
     try {
         *self = 0x80000000u;

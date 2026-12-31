@@ -1,7 +1,7 @@
 // name: BuildPathNodeArray  // src: GUESS (confidence: medium) (fills output array per path node, normalizes tangents, stores squared segment lengths at +0x30)
 // sub_1411c69d0: builds path node array with normalized tangents and squared segment lengths
 #include "types/Struct_141204a20.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1411c69d0.h"
 #include <intrin.h>
 #include <stdint.h>

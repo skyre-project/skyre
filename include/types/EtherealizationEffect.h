@@ -53,7 +53,6 @@ struct EtherealizationEffect_vtbl {
 };
 static_assert(sizeof(EtherealizationEffect_vtbl) == 0xC8, "EtherealizationEffect vtable");
 
-struct Struct_1405baa30;  // classhdr: method type
 struct EtherealizationEffect : public ActiveEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~EtherealizationEffect();            // slot 000
@@ -67,7 +66,7 @@ struct EtherealizationEffect : public ActiveEffect {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD EtherealizationEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405c6ce0
     SKD_METHOD EtherealizationEffect* DeletingDtor(unsigned int flags);       // sub_1405c6e60
-    static SKD_METHOD EtherealizationEffect* Instantiate(TESObjectREFR* param1 /* src: GUESS (low) */, MagicItem* param2 /* src: GUESS (low) */, Struct_1405baa30* param3 /* src: GUESS (low) */); // sub_1405c6d10
+    static SKD_METHOD EtherealizationEffect* Instantiate(TESObjectREFR* param1 /* src: GUESS (low) */, MagicItem* param2 /* src: GUESS (low) */, Effect* param3 /* src: GUESS (low) */); // sub_1405c6d10
 };
 
 static_assert(sizeof(EtherealizationEffect) == 0x90, "EtherealizationEffect layout");

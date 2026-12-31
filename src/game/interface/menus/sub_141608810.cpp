@@ -1,9 +1,7 @@
 // name: UI_Text2::SetText  // src: GUESS (confidence: high) (assigns the string when different, drops the cached text and refreshes the upper-case copy)
 // sub_141608810: compare this->str(+0x58) with arg string; on mismatch release +0xD8, assign, and notify if +0xE0.
 #include "types/UI_Text2.h"
-
-// Opaque_141608810_oldBuf: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141608810_oldBuf;
+#include "types/DebugText.h"
 
 namespace {
 // Struct_141608810_nameString: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,11 +33,11 @@ extern "C" void sub_141608810(UI_Text2* self /* src: GUESS (low) */, Struct_1416
     unsigned long long* otherSizePtr = &otherString->size;  // src: GUESS (medium)
     if (size != otherString->size || crt_memcmp(nameData, otherData, size)) {
         // Release the old cached buffer before replacing the string.
-        Opaque_141608810_oldBuf* oldBuf = (Opaque_141608810_oldBuf*)base->debugText;  // src: GUESS (medium)
+        DebugText* oldBuf = base->debugText;  // src: GUESS (medium)
         if (oldBuf)
             GRefCountNTSImpl_Release(oldBuf);
         base->debugText = 0;
-        if ((unsigned long long*)nameString != (unsigned long long*)otherString) {
+        if (nameString != otherString) {
             const void* srcData = otherString;  // src: GUESS (medium)
             if (otherString->capacity >= 0x10)
                 srcData = (const void*)otherString->heapText;

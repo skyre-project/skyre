@@ -1,5 +1,6 @@
 // BGSProcedureFlee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureFlee.h
+#include "types/ProcedureFactory.h"
 #include "types/AutoRegisterCreator.h"
 #include "types/ObjectListIterInterface.h"
 #include "placeholder_slots.h"
@@ -12,7 +13,6 @@
 #include "types/BGSProcedureFlee.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
-#include "types/Struct_14045c9f0.h"
 #include "types/_nested.h"
 #include "types/Struct_1404696e0.h"
 #include "types/Struct_14045c650.h"
@@ -63,11 +63,11 @@ extern "C" void* DAT_1420b14e0;
 extern "C" char DAT_1418cb808[];
 extern "C" char DAT_14184e274[];
 extern "C" void AtExit_AutoRegisterFactory_8b620(void);  // 14178b620
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -292,7 +292,7 @@ void BGSProcedureFlee::InitSDM() {
             crt_Init_thread_header(&BGSProcedureFlee_InitSDM_guard);
             if (BGSProcedureFlee_InitSDM_guard == -1) {
                 *creatorOut = &g_AutoRegisterFactory_BSFixedString_IProcedure_256_9;
-                char* registry = (char*)ProcedureFactory_GetSingleton() + 8;  // src: GUESS (low) registry subobject
+                char* registry = (char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low) registry subobject
                 ((unsigned long long (*)(long long, void*, void*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
                     (long long)registry, BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_ProcedureTypeName, creatorOut, fixedStrOut);
                 g_AutoRegisterFactory_BSFixedString_IProcedure_256_9 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_9;

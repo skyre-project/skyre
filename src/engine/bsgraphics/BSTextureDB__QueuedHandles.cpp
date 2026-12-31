@@ -11,7 +11,7 @@
 #include "skd_ints.h"
 #include "types/BSResource__IEntryDB__PostFlushNotify.h"
 #include "global_names.h"  // global names
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/Struct_140fd5e10_ret.h"
 #include "types/NiRefObject.h"
 #include "types/BSQueuedResourceCollection.h"
@@ -110,8 +110,6 @@ struct Guard21 {
     __forceinline Guard21() { BSResource_ScopedGlobalRef_ctor(buf); }
     __forceinline ~Guard21() { sub_140ec7f60(buf); }
 };
-}
-namespace {
 }
 extern "C" volatile long DAT_14331f578;
 extern "C" volatile long DAT_14331f57c;
@@ -276,7 +274,7 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6a60(s64* keyPtr /* src: GUESS 
     long long handle;  // src: GUESS (medium) handle, released on every exit
     handle = 0;  // swapfixA: retail zeroes the handle first; every exit releases it via sub_14024dc20
 
-    int nodeKey = ((Struct_140ec9c20*)(sub_140ec8ed0((char*)(*keyPtr))))->extension;  // src: GUESS (medium)
+    int nodeKey = ((BSResource__ID*)(sub_140ec8ed0((char*)(*keyPtr))))->ext;  // src: GUESS (medium)
     int tableKey = ((Struct_140fd5e10_ret*)(BSTextureDB_GetExtensionIDs()))->unk10;  // src: GUESS (medium)
     vout.s.v = status;
     vout.s.f1 = flagA;

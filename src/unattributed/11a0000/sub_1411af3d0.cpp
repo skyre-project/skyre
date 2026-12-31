@@ -1,12 +1,11 @@
 // name: png_write_sPLT  // src: GUESS (confidence: high) (Matches libpng's sPLT writer: keyword error string, png_save_uint helpers, depth-dependent entry siz)
 // png_write_sPLT - validates and writes a suggested palette (sPLT) chunk
-#include "types/PngReadContext.h"
+#include "types/png_struct.h"
 #include <stdint.h>
 #include <stddef.h>
-struct PngReadContext;
 
 extern "C" void png_calculate_crc(char* self, __int64 aw2, __int64 aw3);  // 141196a30
-extern "C" int png_warning_a16f0(PngReadContext* self, const char* msg);  // 1411a16f0
+extern "C" int png_warning_a16f0(png_struct* self, const char* msg);  // 1411a16f0
 extern "C" void png_write_data_a1850(char* self, const void* buf, size_t len);  // 1411a1850
 extern "C" void png_free(void* self, void* ptr);  // 1411a6ee0
 extern "C" unsigned long long png_check_keyword(void* png_ctx /* src: GUESS (low) */, char* keyword /* src: GUESS (medium) */, char** out_name /* src: GUESS (medium) */);  // 1411aba10
@@ -58,7 +57,7 @@ __forceinline void png_write_chunk_end(char* png_ptr /* src: GUESS (medium) */) 
 }
 }  // namespace
 
-extern "C" void sub_1411af3d0(PngReadContext* png_ptr /* src: GUESS (medium) */, PngSplt* spalette /* src: GUESS (medium) */) {
+extern "C" void sub_1411af3d0(png_struct* png_ptr /* src: GUESS (medium) */, PngSplt* spalette /* src: GUESS (medium) */) {
     char* new_name;  // src: GUESS (medium) decoded keyword returned by sub_1411aba10
     uint8_t entrybuf[10];  // src: GUESS (medium) packed bytes for one palette entry
     int entry_size = (spalette->depth == 8 ? 6 : 10);  // src: GUESS (high) bytes per entry depend on depth

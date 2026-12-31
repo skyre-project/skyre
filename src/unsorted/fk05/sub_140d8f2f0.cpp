@@ -1,6 +1,6 @@
 // name: GFxEditTextCharacter::ChangeUrlFormat  // src: LE_MAP (?ChangeUrlFormat@GFxEditTextCharacter@@QAEXW4LinkEvent@1@IPBVGRange@@@Z, matched by unique string "a:active")
 // sub_140d8f2f0: updates link hover/active state and applies CSS style to text range
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "types/Struct_140d97ae0.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -261,7 +261,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
         return;
 
     long long styleA = GFxTextStyleManager_GetStyle_35360(((LinkData*)view->cssLinkState)->styleSheet + 0x68, 0, "a", ~0ULL);
-    Struct_140d403b0* styleLink = (Struct_140d403b0*)GFxTextStyleManager_GetStyle_35360(((LinkData*)view->cssLinkState)->styleSheet + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (confidence: low) (read off the code: styleLink -> Struct_140d403b0)
+    GFxTextFormat* styleLink = (GFxTextFormat*)GFxTextStyleManager_GetStyle_35360(((LinkData*)view->cssLinkState)->styleSheet + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (confidence: low) (read off the code: styleLink -> GFxTextFormat)
 
     void* mgr = GMemory_pGlobalHeap;
     uint64_t heap = (*(uint64_t (**)(void*, char*))(*(char**)mgr + 0x78))(mgr, (char*)view);

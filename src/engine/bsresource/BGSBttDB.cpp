@@ -4,7 +4,7 @@
 #include "polymorphic_object.h"
 #include "skd_ints.h"
 #include "types/TESForm.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "global_names.h"  // global names
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int id, void* out);
 extern "C" void BSResourceDeferredQueue_Flush(void* self, unsigned char flag);
@@ -68,7 +68,7 @@ __int64 BGSBttDB::Request(void* outBuf__p, char* entry /* src: GUESS (medium) */
     ctx.a = mode;
     Struct_14050aab0_resMgr* resMgr = (Struct_14050aab0_resMgr*)BSResource_EntryDB_BGSBttDB_DB_pInstance;  // src: GUESS (medium) global manager whose +0xD0 holds the tree DB
     long long idBuf[2];  // src: GUESS (medium) storage for BSResource::ID
-    Struct_140ec9c20* idPtr = (Struct_140ec9c20*)BSResource_ID_ctor(idBuf, pathBuf + 5);  // src: GUESS (medium) ID built from the path
+    BSResource__ID* idPtr = (BSResource__ID*)BSResource_ID_ctor(idBuf, pathBuf + 5);  // src: GUESS (medium) ID built from the path
     long long entryKey = 0;  // src: GUESS (low) out value from FindEntry
     unsigned int result = 1;  // src: GUESS (low) default result code
     if (BSResource_GlobalTree_FindEntry(&resMgr->entryDatabase, idPtr, &entryKey, 0)) {

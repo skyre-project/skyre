@@ -16,8 +16,6 @@ extern "C" long long PathingRequest_Write(PathingRequest*, void*);  // 1404e3380
 extern "C" long long PathingRequest_Read(PathingRequest*, void*);  // 1404e3390
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// Opaque_1404f4f00_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f4f00_arg;
 
 // sub_1404f4e80  name: PathingRequestFlee::PathingRequestFlee  // src: FO4_PDB (PathingRequestFlee::PathingRequestFlee, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.827), agrees with candidate rank 1)
 // sub_1404f4e80 -- PathingRequestFlee-style ctor: base ctor, flee distance 128.0f at +0x100, vtable.
@@ -94,8 +92,8 @@ PathingRequestFlee* PathingRequestFlee::DeletingDtor(unsigned int flags /* src: 
 // sub_1404f4f00: vtable call on a2 (this=a2, arg=a1), returns a1
 void* PathingRequestFlee::sub_1404f4f00(PathingRequestFlee* self /* src: FO4_PDB */ /* src: GUESS (high) */) {
     SKD_FN(1404f4f00);
-    Opaque_1404f4f00_arg* arg /* src: GUESS (medium) */ = (Opaque_1404f4f00_arg*)this;
-    self->CopyTo((BSPathingRequest*)arg);
+    PathingRequestFlee* arg /* src: GUESS (medium) */ = this;
+    self->CopyTo(arg);
     return arg;
 }
 

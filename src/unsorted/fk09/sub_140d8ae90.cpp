@@ -2,7 +2,7 @@
 // sub_140d8ae90: Scaleform GFx AS2 MovieClip.attachAudio implementation
 #include "types/GMemoryHeap.h"
 #include "types/GFxTextImageDesc.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 #include "types/Struct_140d0f5e0.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -83,7 +83,7 @@ extern "C" void* DAT_143275ae0;
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" uint64_t GString_BernsteinHashFunctionCIS(const uint8_t* str, size_t len, uint64_t hash);  // 140cfe240
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" char* GASFnCall_Arg(Struct_140d0c7f0* self, int depth);
+extern "C" char* GASFnCall_Arg(GASFnCall* self, int depth);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
@@ -97,13 +97,13 @@ extern "C" long long GFxShapeWithStyles_SetToImage(char* self, char* pimage, cha
 extern "C" void GFxTextDocView_ImageSubstitutor_RemoveImageDesc(long long* records, long long key);  // 140e4f830
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) {
-    Struct_140d0f5e0* res = (Struct_140d0f5e0*)((*(void**)&call->unk08));
+extern "C" void sub_140d8ae90(GASFnCall* call /* src: GUESS (medium) */) {
+    Struct_140d0f5e0* res = (Struct_140d0f5e0*)((*(void**)&call->Result));
     GASValue_DropRefs((unsigned char*)res);
     res->valueType = 2;
     res->boolValue = 0;
 
-    char* target = (char*)call->thisInterface;
+    char* target = (char*)call->ThisPtr;
     if (!target)
         return;
 
@@ -111,13 +111,13 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
     if (type != 4)
         return;
 
-    target = (char*)call->thisInterface;
+    target = (char*)call->ThisPtr;
     Struct_140d8ae90_sprite* sprite = (Struct_140d8ae90_sprite*)(target ? (target - 0x98) : nullptr);
 
-    if (((*(int*)&call->argumentCount)) < 1)
+    if (((*(int*)&call->NArgs)) < 1)
         return;
 
-    long long ctx = (long long)call->environment;
+    long long ctx = (long long)call->Env;
     char* firstSlot = GASFnCall_Arg(call, 0);
     Obj* strObj = nullptr;
     GASValue_ToStringImpl(firstSlot, (long long*)&strObj, ctx, -1, 0);
@@ -176,7 +176,7 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
 
         if (valPtr) {
             GFxTextImageDesc* val = (GFxTextImageDesc*)*valPtr;
-            if (((*(int*)&call->argumentCount)) >= 2) {
+            if (((*(int*)&call->NArgs)) >= 2) {
                 Struct_140d8ae90_a1_val1* a1_val1 = (Struct_140d8ae90_a1_val1*)GASFnCall_Arg(call, 1);
                 unsigned char typeTag = a1_val1->typeTag;
                 bool isNullOrFalse = false;
@@ -256,12 +256,12 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
                     }
                 } else {
                     char* secondSlot = GASFnCall_Arg(call, 1);
-                    Struct_140d8ae90_obj* obj = (Struct_140d8ae90_obj*)GASValue_ToObject(secondSlot, (char*)call->environment);
+                    Struct_140d8ae90_obj* obj = (Struct_140d8ae90_obj*)GASValue_ToObject(secondSlot, (char*)call->Env);
                     if (obj) {
                         int objType = (*(int (**)(char*))((uintptr_t)obj->objectInterface + 0x10))((char*)&obj->objectInterface);
                         if (objType == 0x1A) {
                             char* netStream = (char*)obj->netStream;
-                            void* heap = *(void**)(*(uintptr_t*)((uintptr_t)call->environment + 0xF0) + 0x520);
+                            void* heap = *(void**)(*(uintptr_t*)((uintptr_t)call->Env + 0xF0) + 0x520);
                             Opaque_140d8ae90_mem* mem = (Opaque_140d8ae90_mem*)(*(void* (**)(void*, size_t, size_t))(*(uintptr_t*)heap + 0x50))(heap, 0xD0, 0);
                             char* audio = mem ? GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0) : nullptr;
                             GFxShapeWithStyles_SetToImage(audio, netStream, 1);

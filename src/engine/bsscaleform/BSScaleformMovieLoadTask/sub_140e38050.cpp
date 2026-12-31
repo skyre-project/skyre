@@ -17,7 +17,7 @@
 #include "types/Struct_140e44c20.h"
 #include <intrin.h>
 #include <stddef.h>
-#include "types/Struct_140dfd750.h"
+#include "types/GFxTextParagraphFormat.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
@@ -56,9 +56,6 @@ struct Opaque_140e38050_h2;
 // Opaque_140e38050_td: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e38050_td;
 
-// Opaque_140e38050_tf: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140e38050_tf;
-
 extern "C" char DAT_143275ae0[];  // global GMemory heap pointer
 extern "C" char DAT_141a3ef90[];  // HTML tag table
 extern "C" char DAT_141a3f090[];  // HTML attribute table
@@ -80,7 +77,7 @@ extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 14
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" char* GFxTextFormat_assign(char* self, void* src);  // 140d8e400
 extern "C" bool GFxTextFormat_IsUrlSet(char* t);  // 140d94ef0
-extern "C" Struct_140dfd750* GFxTextParagraphFormat_assign(char* dst, char* src);
+extern "C" GFxTextParagraphFormat* GFxTextParagraphFormat_assign(char* dst, char* src);
 extern "C" int* GFxTextParagraphFormat_AllocTabStops(char* self, int a2);  // 140dfe070
 extern "C" unsigned long long GFxTextAllocator_AllocateParagraphFormat(void* self, char* key);  // 140dfe0d0
 extern "C" void GFxTextParagraphFormat_CopyTabStops(char* self, unsigned long long src);  // 140dfe500
@@ -713,8 +710,8 @@ extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUES
                 GFxTextParagraphFormat_FreeTabStops((char*)&((OpenTag*)te)->paragraph);
                 GFxTextFormat_dtor((char*)&((OpenTag*)te)->format);
                 ((OpenTag*)(data + off))[-1].startPosition = pos;
-                Opaque_140e38050_tf* tf = (Opaque_140e38050_tf*)&((OpenTag*)(data + off))[-1].format;  // rsp+0x38
-                Struct_140dfd750* pf = (Struct_140dfd750*)&((OpenTag*)(data + off))[-1].paragraph;  // rsp+0x30
+                GFxTextFormat* tf = &((OpenTag*)(data + off))[-1].format;  // rsp+0x38
+                GFxTextParagraphFormat* pf = &((OpenTag*)(data + off))[-1].paragraph;  // rsp+0x30
                 char* ptf;
                 char* ppf;
                 if (topIdx >= 0) {

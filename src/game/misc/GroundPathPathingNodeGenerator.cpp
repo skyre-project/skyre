@@ -2,7 +2,7 @@
 // Layout: types/GroundPathPathingNodeGenerator.h
 #include "types/Struct_141243470.h"
 #include "types/Struct_141241da0.h"
-#include "types/Struct_1411b6ab0.h"
+#include "types/BSPathingLocation.h"
 #include "types/GroundPathPathingNodeGenerator.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -156,7 +156,7 @@ long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* startPoint /
         float scale = ((Struct_1412419a0_a3*)endPoint)->unk10 * 3.0f;  // src: GUESS (low)
         float vz = g_HighProcessData_ctor_float_2 * scale;  // src: GUESS (low)
         char buf[48];  // src: GUESS (low)
-        Struct_1411b6ab0* node = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(buf, (char*)&locCopy);  // src: GUESS (low)
+        BSPathingLocation* node = (BSPathingLocation*)BSPathingLocation_ctor_b6760(buf, (char*)&locCopy);  // src: GUESS (low)
         *(float*)(vecBuf) = vx * scale;
         ((Struct_1412419a0_vecBuf*)vecBuf)->y = vy * scale;
         *(float*)&((Struct_1412419a0_vecBuf*)vecBuf)->z = vz;

@@ -1,11 +1,11 @@
 // BGSProcedureDialogue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogue.h
+#include "types/ProcedureFactory.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140461e60.h"
 #include "types/BGSProcedureDialogue.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_14045c9f0.h"
 #include "global_names.h"  // global names
 struct Actor;
 extern "C" long long Actor_GetProcessLevel_af250(Actor* actor);  // 1406af250
@@ -120,7 +120,7 @@ struct ProcCreatorBase140461d30 : ProcCreatorRoot140461d30 {
     ProcCreatorBase140461d30() {
         void* self = this;
         unsigned int result;
-        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName, &self, &result);
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)&((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators, BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName, &self, &result);
     }
 };
 struct ProcCreator140461d30 : ProcCreatorBase140461d30 {

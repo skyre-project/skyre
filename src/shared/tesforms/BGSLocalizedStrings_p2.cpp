@@ -6,7 +6,7 @@
 #include <string.h>
 #include "types/LocalizedStringTable.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_14020e730.h"
+#include "types/LocalizedStringTable.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
@@ -171,15 +171,15 @@ LocalizedStringTable* BGSLocalizedStrings::GetOrCreateStringTable(clib::BSTScatt
             do {
                 if ((char*)entry->key == *(char**)name) return (LocalizedStringTable*)entry->stringTable;
                 entry = (Struct_1402102a0_entry*)entry->next;
-            } while ((char*)entry != (char*)map->sentinel);
+            } while (entry != map->sentinel);
         }
     }
     // miss: take the next table index and build a new table object
     int tableIndex = g_BGSLocalizedStrings_GetOrCreateStringTable_int++;  // src: GUESS (medium)
-    Struct_14020e730* tableObj = (Struct_14020e730*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
-    Struct_14020e730* result = (Struct_14020e730*)(tableObj ? LocalizedStringTable_ctor((LocalizedStringTable*)tableObj, *(char**)name, ext, cache, tableIndex) : 0);  // src: GUESS (medium)
+    LocalizedStringTable* tableObj = (LocalizedStringTable*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
+    LocalizedStringTable* result = (LocalizedStringTable*)(tableObj ? LocalizedStringTable_ctor((LocalizedStringTable*)tableObj, *(char**)name, ext, cache, tableIndex) : 0);  // src: GUESS (medium)
     // record the result even when null, so a failed load is remembered
     unsigned long long recorded = (unsigned long long)result;  // src: GUESS (medium)
     NiTPointerMap_SetAt(((Struct_1402102a0_map*)map)->hashTable, name, &recorded);
-    return (LocalizedStringTable*)result;
+    return result;
 }

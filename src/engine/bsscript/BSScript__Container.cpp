@@ -3,7 +3,6 @@
 #include "types/BSScript__Container.h"
 #include <stdint.h>
 #include <stddef.h>
-struct Opaque_1414ae630_ctx;
 extern "C" void BSFixedString_Release(void* str);
 extern "C" void ScrapHeapAllocator_Dtor(void* a);
 extern "C" void DeallocateFromScrapHeap(void* a, void* aw2);
@@ -100,7 +99,7 @@ struct Container : Base {
 // sub_1414ae630: destroys and deallocates a chunked string-queue / arena container
 void BSScript__Container::Destruct_1414ae630(void* container__p) {
     SKD_FN(1414ae630);
-    Opaque_1414ae630_ctx* ctx /* src: GUESS (low) unused context argument */ = (Opaque_1414ae630_ctx*)this;
+    BSScript__Container* ctx /* src: GUESS (low) unused context argument */ = this;
     Container* container /* src: GUESS (high) object being deleted */ = (Container*)container__p;
     (void)ctx;
     delete container;  // src: GUESS (low)

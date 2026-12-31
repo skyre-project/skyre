@@ -22,8 +22,6 @@ struct Struct_1407c5b90_tmp {
     unsigned short collisionGroup;  // 02  src: GUESS (low)
 };
 }
-namespace {
-}
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 struct Actor;
 struct SpecificItemCollector;
@@ -70,7 +68,6 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_1417fde5c;
 extern "C" char DAT_1419ba670[];
 extern "C" TES* DAT_1432303b8;
-struct Opaque_1407c5e00_storage;
 extern "C" char* BSTArrayBase_ctor(void* self /* src: GUESS (low) */);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */, unsigned int align /* src: GUESS (low) */);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* self /* src: GUESS (low) */);
@@ -279,7 +276,7 @@ bool DetectionManager::CheckLightVisibility(BSLight* bsLight /* src: GUESS (medi
 // sub_1407c5e00: initializes three sub-objects at +0x00, +0x20, +0x38 with EH unwind scopes
 void* DetectionManager::Construct_1407c5e00() {
     SKD_FN(1407c5e00);
-    Opaque_1407c5e00_storage* storage /* src: GUESS (medium) */ = (Opaque_1407c5e00_storage*)this;
+    DetectionManager* storage /* src: GUESS (medium) */ = this;
     __assume(storage != nullptr);
     return new (storage) FullObj();
 }

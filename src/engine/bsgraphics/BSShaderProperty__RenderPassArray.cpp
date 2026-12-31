@@ -32,7 +32,6 @@ static_assert(sizeof(Struct_1414e78e0_tail) == 0x30, "Struct_1414e78e0_tail layo
 struct BSGeometry;
 struct BSShader;
 struct BSShaderProperty;
-struct Opaque_1414e79f0_owner;
 namespace {
 // Struct_1414e79f0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e79f0_record {
@@ -133,7 +132,7 @@ BSRenderPass* BSShaderProperty__RenderPassArray::Add(BSShader* renderArg2 /* src
 // sub_1414e79f0  name: BSShaderProperty::RenderPassArray::Replace  // src: FO4_PDB (order: between 1414e7590 and 1414e7ec0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 121, here 123)
 void* BSShaderProperty__RenderPassArray::Replace(Struct_1414e7830* record /* src: GUESS (medium) */, BSShader* first /* src: GUESS (low) */, BSLightingShaderProperty* second /* src: GUESS (low) */, BSGeometry* third /* src: GUESS (low) */, int kind /* src: GUESS (low) */) {
     SKD_FN(1414e79f0);
-    Opaque_1414e79f0_owner* owner /* src: GUESS (low) */ = (Opaque_1414e79f0_owner*)this;
+    BSShaderProperty__RenderPassArray* owner /* src: GUESS (low) */ = this;
     if (!record)
         return BSShaderProperty_RenderPassArray_Add(owner, first, second, third, kind, 0, nullptr, nullptr, nullptr, nullptr);
     record->unk10 = third;  // record layout: +0x10 pointer

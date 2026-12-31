@@ -12,15 +12,13 @@ struct Struct_1405fc880_self {
 };
 static_assert(sizeof(Struct_1405fc880_self) == 0x28, "Struct_1405fc880_self layout");
 }
-// Opaque_1405fc880_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405fc880_self;
 extern "C" void FreeBlockAndNull(void* pp);
 
 // sub_1405fc880  name: BSPlatform::StringPairRecord::~StringPairRecord  // src: GUESS (confidence: medium) (frees the strings at +0x20 and +8)
 // sub_1405fc880: calls sub_14010d6a0 on this+0x20, then tail-calls it on this+8
 void BSPlatform__StringPairRecord::Destruct_1405fc880() {
     SKD_FN(1405fc880);
-    Opaque_1405fc880_self* self = (Opaque_1405fc880_self*)this;
+    BSPlatform__StringPairRecord* self = this;
     FreeBlockAndNull(&((Struct_1405fc880_self*)self)->unk20);
     FreeBlockAndNull(&((Struct_1405fc880_self*)self)->unk08);
 }

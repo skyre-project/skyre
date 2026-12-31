@@ -3,7 +3,7 @@
 // sub_140db6d30: compute sqrt of sub_140d0e090 result and store {double,tag=3} into the object at +8.
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140d0c7f0.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140db6d30_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

@@ -9,7 +9,7 @@
 #include "types/ContainerEntryRecord.h"
 #include <windows.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_1401dff00.h"
+#include "types/ContainerObject.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -117,15 +117,15 @@ bool ContainerObject::Compare(void* rhs__p) {
 // sub_1401dff00: copies a record from a2 into a1 under TLS tag 0x65, allocates a 0x18 sub-object when a2->child is set.
 char ContainerObject::Copy(void* apCopy__p) {
     SKD_FN(1401dff00);
-    Struct_1401dff00* dst /* src: GUESS (medium) */ = (Struct_1401dff00*)this;
+    ContainerObject* dst /* src: GUESS (medium) */ = this;
     Struct_1401dff00_srcRec* apCopy /* name src: FO4_PDB */ = (Struct_1401dff00_srcRec*)apCopy__p;
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array via gs:0x58)
     unsigned tlsIndex = *(unsigned*)g_tls_index;  // src: GUESS (medium)
     int* tagSlot = (int*)&tlsArray[tlsIndex]->memContext;  // src: GUESS (medium)
     TagScope g(tagSlot, 0x65);
-    char result = (char)(uintptr_t)(char*)tlsArray[tlsIndex];  // src: GUESS (low)
+    char result = (char)(uintptr_t)tlsArray[tlsIndex];  // src: GUESS (low)
     if (apCopy) {
-        dst->item = apCopy->object;
+        dst->object = (void*)apCopy->object;
         unsigned word = apCopy->count;  // src: GUESS (low)
         dst->count = word;
         result = word;

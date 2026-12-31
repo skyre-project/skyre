@@ -168,26 +168,11 @@ static_assert(sizeof(Struct_14109a270_rec) == 0x28, "Struct_14109a270_rec layout
 }
 
 
-// Opaque_141099af0_hkBodyChild: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141099af0_hkBodyChild;
-
 // Opaque_14109a270_physWorld: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14109a270_physWorld;
 
 // Opaque_14109b0c0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14109b0c0_target;
-
-// Opaque_14109b1c0_ownerSink: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109b1c0_ownerSink;
-
-// Opaque_14109b270_innerLock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109b270_innerLock;
-
-// Opaque_14109b320_pendingObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109b320_pendingObj;
-
-// Opaque_14109b570_supportBodyPost: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14109b570_supportBodyPost;
 
 // ahkpWorld in sub_141099af0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
@@ -672,8 +657,8 @@ void** bhkCharRigidBodyController::Destruct() {
     char* hkBody;  // src: GUESS (low) (hkContext+0x430)
     ahkpWorld* hkBodyRoot;  // src: GUESS (low) (vtbl call on hkBody)
     ahkpWorld* hkBodyPrev = 0;  // src: GUESS (low) (kept for teardown after base cleanup)
-    Opaque_141099af0_hkBodyChild* hkBodyChild;  // src: GUESS (low) (hkBodyRoot+0x430)
-    Opaque_141099af0_hkBodyChild* hkBodyLast;  // src: GUESS (low) (hkBodyPrev+0x430)
+    bhkWorld* hkBodyChild;  // src: GUESS (low) (hkBodyRoot+0x430)
+    bhkWorld* hkBodyLast;  // src: GUESS (low) (hkBodyPrev+0x430)
     NiRefObject* refCount;  // src: GUESS (medium) (InterlockedExchangeAdd on +0x8 slot)
 
     // vtable reset first so base-class teardown does not dispatch to derived overrides
@@ -687,7 +672,7 @@ void** bhkCharRigidBodyController::Destruct() {
                 hkBodyRoot = (ahkpWorld*)(*(void* (**)(void*))(*(char**)hkBody + 0x140))(hkBody);
                 hkBodyPrev = hkBodyRoot;
                 if (hkBodyRoot) {
-                    hkBodyChild = (Opaque_141099af0_hkBodyChild*)hkBodyRoot->userData;
+                    hkBodyChild = hkBodyRoot->userData;
                     if (hkBodyChild)
                         bhkWorld_LockForWrite((char*)hkBodyChild);
                 }
@@ -695,7 +680,7 @@ void** bhkCharRigidBodyController::Destruct() {
             if (ctrlData->listener)
                 hkpCharacterRigidBody_dtor_988c0((char*)ctrlData);
             if (hkBodyPrev) {
-                hkBodyLast = (Opaque_141099af0_hkBodyChild*)hkBodyPrev->userData;
+                hkBodyLast = hkBodyPrev->userData;
                 if (hkBodyLast)
                     bhkWorld_UnlockForWrite((char*)hkBodyLast);
             }
@@ -703,7 +688,7 @@ void** bhkCharRigidBodyController::Destruct() {
     }
     bhkCharacterPointCollector_dtor_dd460((char*)this + 0x370);
     refCount = (NiRefObject*)((void**)this)[0x6C];
-    if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
+    if (refCount && _InterlockedExchangeAdd(&refCount->_refCount, -1) == 1)
         refCount->DeleteThis();
     bhkCharacterRigidBody_dtor_df090((void**)((char*)this + 0x340));
     ((void**)this)[0x66] = hkBaseObject_vftable;
@@ -984,7 +969,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
                     ((Struct_14109a270_buf*)buf)->earlyOutDistance = 0x7f7fffeeu;
                     ((Struct_14109a270_buf*)buf)->unk3050 = 0;
 
-                    unsigned short handle = mgr->addContactPointImpl((void*)entA, (void*)entB, (void*)world->collisionInput, (void*)buf, nullptr, (void*)cp);  // src: GUESS (low)
+                    unsigned short handle = mgr->addContactPointImpl(entA, entB, world->collisionInput, buf, nullptr, cp);  // src: GUESS (low)
                     ret = 0xff;
                     if (handle != 0xffff) {
                         HkArr* resArr = (HkArr*)&((hkpCharacterRigidBody*)ctrl)->verticalContactPoints.data;  // src: GUESS (medium)
@@ -1144,8 +1129,8 @@ unsigned int bhkCharRigidBodyController::SetLinearVelocityImpl_14109b1c0(void* v
     SKD_FN(14109b1c0);
     Struct_14109b1c0_entity* retval;  // src: GUESS (medium) (first the entity pointer, then the call result)
     ahkpWorld* ownerObj;  // src: GUESS (low)
-    Opaque_14109b1c0_ownerSink* ownerSink;  // src: GUESS (low)
-    Opaque_14109b1c0_ownerSink* ownerSink2;  // src: GUESS (low)
+    bhkWorld* ownerSink;  // src: GUESS (low)
+    bhkWorld* ownerSink2;  // src: GUESS (low)
     ahkpCharacterRigidBody* ahkpBody2;  // src: GUESS (low)
     ahkpCharacterRigidBody* ahkpBody = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
     if (ahkpBody)
@@ -1154,7 +1139,7 @@ unsigned int bhkCharRigidBodyController::SetLinearVelocityImpl_14109b1c0(void* v
         retval = 0;
     ownerObj = retval->ownerObj;
     if (ownerObj) {
-        ownerSink = (Opaque_14109b1c0_ownerSink*)ownerObj->userData;
+        ownerSink = ownerObj->userData;
         if (ownerSink)
             bhkWorld_LockForWrite((char*)ownerSink);
     }
@@ -1162,7 +1147,7 @@ unsigned int bhkCharRigidBodyController::SetLinearVelocityImpl_14109b1c0(void* v
     if (ahkpBody2)
         retval = (Struct_14109b1c0_entity*)(unsigned long long)hkpCharacterRigidBody_setLinearVelocity((char*)ahkpBody2, velocity, this->stepInfo.unk08);
     if (ownerObj) {
-        ownerSink2 = (Opaque_14109b1c0_ownerSink*)ownerObj->userData;
+        ownerSink2 = ownerObj->userData;
         if (ownerSink2)
             bhkWorld_UnlockForWrite((char*)ownerSink2);
     }
@@ -1179,7 +1164,7 @@ unsigned int* bhkCharRigidBodyController::GetCollisionFilterInfo(unsigned int* c
     ahkpWorld* rbInner = rbHandle->rbInner;  // src: GUESS (low)
     if (rbInner) {
         // bracket the copy with the inner object's enter/leave calls
-        Opaque_14109b270_innerLock* innerLock = (Opaque_14109b270_innerLock*)rbInner->userData;  // src: GUESS (low)
+        bhkWorld* innerLock = rbInner->userData;  // src: GUESS (low)
         if (innerLock)
             bhkWorld_LockForRead((char*)innerLock);
     }
@@ -1189,7 +1174,7 @@ unsigned int* bhkCharRigidBodyController::GetCollisionFilterInfo(unsigned int* c
         filterObj = (Struct_14109b270_filterObj*)hkpCharacterRigidBody_getRigidBody((char*)filterSrc);
     *collisionFilterInfo = filterObj->collisionFilterInfo;
     if (rbInner) {
-        Opaque_14109b270_innerLock* innerUnlock = (Opaque_14109b270_innerLock*)rbInner->userData;  // src: GUESS (low)
+        bhkWorld* innerUnlock = rbInner->userData;  // src: GUESS (low)
         if (innerUnlock)
             bhkWorld_UnlockForRead((char*)innerUnlock);
     }
@@ -1211,7 +1196,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
             helperResult = 0;
         chainBase = helperResult->chainBase;
         if (chainBase) {
-            Opaque_14109b320_pendingObj* pendingObj = (Opaque_14109b320_pendingObj*)chainBase->userData;  // src: GUESS (low)
+            bhkWorld* pendingObj = chainBase->userData;  // src: GUESS (low)
             if (pendingObj)
                 bhkWorld_LockForWrite((char*)pendingObj);
         }
@@ -1223,7 +1208,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
         // stores the caller's value into the body's +0x4C slot
         storeTarget->collisionFilterInfo = value;
         if (chainBase) {
-            Opaque_14109b320_pendingObj* pendingObjAfter = (Opaque_14109b320_pendingObj*)chainBase->userData;  // src: GUESS (low)
+            bhkWorld* pendingObjAfter = chainBase->userData;  // src: GUESS (low)
             if (pendingObjAfter)
                 bhkWorld_UnlockForWrite((char*)pendingObjAfter);
         }
@@ -1243,21 +1228,21 @@ void bhkCharRigidBodyController::CheckSupportImpl() {
     ahkpWorld* supportChild = 0;  // src: GUESS (medium)
     bhkSerializable* supportObj;  // src: GUESS (low)
     if (charBodyShape)
-        supportObj = (bhkSerializable*)charBodyShape->userData;
+        supportObj = charBodyShape->userData;
     else
         supportObj = 0;
     if (supportObj) {
         ahkpWorld* supportInfo = supportObj->GetWorld2();  // src: GUESS (low)
-        supportChild = (ahkpWorld*)supportInfo;
+        supportChild = supportInfo;
         if (supportInfo) {
-            Opaque_14109b570_supportBodyPost* supportBodyPtr = (Opaque_14109b570_supportBodyPost*)supportInfo->userData;  // src: GUESS (low)
+            bhkWorld* supportBodyPtr = supportInfo->userData;  // src: GUESS (low)
             if (supportBodyPtr)
                 bhkWorld_LockForRead((char*)supportBodyPtr);
         }
     }
     charBodyInner->CheckSupport(&this->stepInfo, this->surfaceInfo);
     if (supportChild) {
-        Opaque_14109b570_supportBodyPost* supportBodyPost = (Opaque_14109b570_supportBodyPost*)supportChild->userData;  // src: GUESS (low)
+        bhkWorld* supportBodyPost = supportChild->userData;  // src: GUESS (low)
         if (supportBodyPost)
             bhkWorld_UnlockForRead((char*)supportBodyPost);
     }
@@ -1316,7 +1301,7 @@ bool bhkCharRigidBodyController::GetCurrentCollisionsImpl(void* outActors__p) {
                 otherCollisions.s.size = sz;
 
                 uintptr_t iface = ((uintptr_t*)proxyList.s.data)[i] + 0x10;
-                ((bhkCharacterController*)iface)->GetCurrentCollisionsImpl((void*)&otherCollisions.s);  // class: RECORDED (receiver seen in the original game)
+                ((bhkCharacterController*)iface)->GetCurrentCollisionsImpl(&otherCollisions.s);  // class: RECORDED (receiver seen in the original game)
 
                 uint32_t found = 0xFFFFFFFFu;
                 uint32_t idx = 0;

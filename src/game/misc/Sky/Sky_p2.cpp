@@ -236,9 +236,6 @@ struct ProcessLists;
 // Opaque_140415b80_d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140415b80_d;
 
-// Opaque_140419150_node: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140419150_node;
-
 namespace {
 // Struct_140419150_sceneRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140419150_sceneRoot {
@@ -269,7 +266,7 @@ struct LocalStr {
 };
 
 inline void release_ref(void* r /* src: GUESS (high) */) {
-    if (r && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)r)->_refCount, -1) == 1)
+    if (r && _InterlockedExchangeAdd(&((NiRefObject*)r)->_refCount, -1) == 1)
         ((NiRefObject*)r)->DeleteThis();
 }
 
@@ -390,7 +387,7 @@ struct LocalStr_1404173f0 {
 };
 
 inline void release_ref_1404173f0(void* r) {
-    if (r && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)r)->_refCount, -1) == 1)
+    if (r && _InterlockedExchangeAdd(&((NiRefObject*)r)->_refCount, -1) == 1)
         ((NiRefObject*)r)->DeleteThis();
 }
 
@@ -401,7 +398,7 @@ inline void assign_tex(char* geomArg /* src: GUESS (high) */, void* tex /* src: 
     if (old == tex)
         return;
     if (tex)
-        _InterlockedIncrement((volatile long*)&((NiRefObject*)tex)->_refCount);
+        _InterlockedIncrement(&((NiRefObject*)tex)->_refCount);
     geom->tex = tex;
     release_ref_1404173f0(old);
 }
@@ -506,7 +503,7 @@ extern "C" void sub_140419550(void* p);
 extern "C" void ReferenceEffect_InstantiateHitEffects(char* effect, Node* list);  // 1405db1a0
 namespace {
 __forceinline void rel(char* o) {
-    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)o)->_refCount, -1) == 1)
+    if (_InterlockedExchangeAdd(&((NiRefObject*)o)->_refCount, -1) == 1)
         ((NiRefObject*)o)->DeleteThis();
 }
 }
@@ -593,7 +590,7 @@ struct Ref {
     ~Ref() {
         if (p) {
             char* s = p + 0x20;  // src: GUESS (medium) refcounted handle block
-            if ((((unsigned)_InterlockedExchangeAdd((long*)&((NiRefObject*)s)->_refCount, -1) - 1) & 0x3ff) == 0)
+            if ((((unsigned)_InterlockedExchangeAdd(&((NiRefObject*)s)->_refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)s)->DeleteThis();
         }
     }
@@ -914,8 +911,8 @@ void Sky::UpdateHDRValues() {
     }
     this->BlendWeatherImageSpaces(phase, neighbourPhase, inTransition, blendFactor);
     if (TESWeather* weather = this->currentWeather) {
-        BGSLensFlare* weatherData = (BGSLensFlare*)(weather->sunGlareLensFlare);  // src: GUESS (low)
-        sub_140419fa0(weatherData ? (char*)&weatherData->fadeDistRadiusScale : 0);
+        BGSLensFlare* weatherData = (weather->sunGlareLensFlare);  // src: GUESS (low)
+        sub_140419fa0(weatherData ? &weatherData->fadeDistRadiusScale : 0);
     }
     this->BlendVolumetricLighting(phase, neighbourPhase, inTransition, blendFactor);
 }
@@ -1173,8 +1170,8 @@ void Sky::SetDirectionalAmbientBlend(const float* weights /* src: GUESS (medium)
     if (!stateA)
         return;
 
-    const ColorSet* sets1 = reinterpret_cast<const ColorSet*>((const ColorSet*)&stateA->directionalAmbientLightingColors);
-    const ColorSet* sets2 = reinterpret_cast<const ColorSet*>((const ColorSet*)&stateB->directionalAmbientLightingColors);
+    const ColorSet* sets1 = reinterpret_cast<const ColorSet*>(&stateA->directionalAmbientLightingColors);
+    const ColorSet* sets2 = reinterpret_cast<const ColorSet*>(&stateB->directionalAmbientLightingColors);
     const float inv255 = kFloat_0p003921569;
 
     for (unsigned int i = 0; i < 7; ++i) {
@@ -1242,7 +1239,7 @@ struct Struct_140416a20_srcB_a {
 //   index comes from *a6 and *a7 and base = 4*a5. A null a4 zeroes out[2..3] and returns 0.
 unsigned int Sky::FillColorBlendColors(int* colorOut /* src: GUESS (medium) */, TESWeather* srcA /* src: GUESS (medium) */, TESWeather* srcB /* src: GUESS (medium) */, int baseIndex /* src: GUESS (medium) */, int* idxA /* src: GUESS (medium) */, int* idxB /* src: GUESS (medium) */) {
     SKD_FN(140416a20);
-    (void)((void*)this);  // unused
+    (void)(this);  // unused
     unsigned int ret = 0;  // src: GUESS (medium)
     if (srcA) {
         long long base = 4LL * baseIndex;  // src: GUESS (medium)
@@ -1433,7 +1430,7 @@ void Sky::ActivateWeatherSounds(TESWeather* ownerAddr /* src: GUESS (low) */) {
             while (node) {
                 Struct_1404178d0_alloc* nodeData = (Struct_1404178d0_alloc*)node->sound;  // src: GUESS (medium)
                 if (!nodeData) break;
-                bool match = nodeData->soundFormID == *record && (char*)nodeData->weather == owner && nodeData->soundType == *kindPtr;  // src: GUESS (medium)
+                bool match = nodeData->soundFormID == *record && nodeData->weather == owner && nodeData->soundType == *kindPtr;  // src: GUESS (medium)
                 node = node->next;
                 if (match) {
                     BSSoundHandle_NonForwardingRelease((int*)&key);
@@ -1663,9 +1660,9 @@ void Sky::UpdateEffects() {
         }
         ReferenceEffect* oldLast = this->lastReferenceEffect;  // src: GUESS (medium)
         ReferenceEffect* current = this->currentReferenceEffect;  // src: GUESS (medium)
-        if ((char*)oldLast != (char*)current) {
+        if (oldLast != current) {
             if (current)
-                _InterlockedIncrement((volatile long*)&current->_refCount);
+                _InterlockedIncrement(&current->_refCount);
             this->lastReferenceEffect = current;
             if (oldLast)
                 rel((char*)oldLast);
@@ -1869,7 +1866,7 @@ void Sky::AddSkyStaticReference(unsigned* idp /* src: GUESS (medium) form id */)
         Struct_140418f10_arr* arr = (Struct_140418f10_arr*)&this->skyStaticRefData;  // src: GUESS (medium) skyStaticRefData array base
         unsigned idx;  // src: GUESS (medium) index returned by search, 0xffffffff if absent
         {
-            Functor f(((char*)arr));  // src: GUESS (low) comparison functor for search
+            Functor f(arr);  // src: GUESS (low) comparison functor for search
             idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
         }
         if (idx != 0xffffffff) {
@@ -1995,7 +1992,7 @@ unsigned char Sky::UpdateSkyStaticReference(int* weatherState /* src: GUESS (low
         float pct /* src: GUESS (medium) */ = this->currentWeatherPct;
         float blend /* src: GUESS (medium) */ = (1.0f - pct) * lastHit + pct * currentHit;
         if (!((unsigned char)(this->flags >> 22) & 1) || (blend > 0.0f && blend < 1.0f)) {
-            Opaque_140419150_node* node /* src: GUESS (low) */ = (Opaque_140419150_node*)obj->Get3D2();
+            NiAVObject* node /* src: GUESS (low) */ = obj->Get3D2();
             BSShaderUtil_SetMaterialAlpha(node, blend, 0);
         }
         Struct_140419150_sceneRoot* sceneRoot /* src: GUESS (low) */ = (Struct_140419150_sceneRoot*)obj->Get3D2();
@@ -2022,7 +2019,7 @@ void Sky::Shutdown() {
         NiRefObject* tex = (NiRefObject*)slot->tex;  // src: GUESS (medium) refcounted texture
         if (tex) {
             slot->tex = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&tex->_refCount, -1) == 1)
+            if (_InterlockedExchangeAdd(&tex->_refCount, -1) == 1)
                 tex->DeleteThis();
         }
     }
@@ -2034,7 +2031,7 @@ void Sky::Shutdown() {
             do {
                 NiRefObject* ref = (NiRefObject*)*entry;  // src: GUESS (medium) refcounted entry
                 if (ref) {
-                    if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd(&ref->_refCount, -1) == 1)
                         ref->DeleteThis();
                 }
                 ++entry;

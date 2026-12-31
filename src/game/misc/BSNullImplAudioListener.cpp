@@ -6,7 +6,6 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a208f8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-struct Opaque_140cd6850_a1;
 extern "C" char vtbl_141a208f8[];
 extern "C" char vtbl_141a20930[];
 extern "C" float DAT_14331c458;
@@ -65,7 +64,7 @@ BSNullImplAudioListener* BSNullImplAudioListener::DeletingDtor(unsigned int dele
 // sub_140cd6850: BSNullImplAudioListener constructor
 void* BSNullImplAudioListener::Construct_140cd6850() {
     SKD_FN(140cd6850);
-    Opaque_140cd6850_a1* storage = (Opaque_140cd6850_a1*)this;
+    BSNullImplAudioListener* storage = this;
     __assume(storage != nullptr);
     return new (storage) BSNullImplAudioListener_140cd6850();
 }

@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/Struct_140428340.h"
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "types/TESModel.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -92,7 +92,6 @@ extern "C" char* DAT_1431e1180;
 extern "C" void* DAT_142079500;
 // sub_140434934: adjustor thunk (-0x38) to QueuedHandles scalar deleting destructor (sub_140434a40)
 struct BSFaceGenDB__TRI__QueuedHandles;
-struct Opaque_140434934_a1;
 struct QueuedHandles_140434934;
 extern "C" BSFaceGenDB__TRI__QueuedHandles* BSFaceGenDB_TRI_QueuedHandles_delete_34a40(BSFaceGenDB__TRI__QueuedHandles* self, unsigned int flags);  // 140434a40
 namespace {
@@ -197,7 +196,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
     long long flagBits;  // src: GUESS (low)
     Struct_140428340_mgr* mgr;  // src: GUESS (medium)
     char* resolved;  // src: GUESS (medium)
-    Struct_140ec9c20* key;  // src: GUESS (medium)
+    BSResource__ID* key;  // src: GUESS (medium)
     Struct_140428340_cachedRef* cachedRef = 0;  // src: GUESS (medium)
     char tmpStr1[16];  // src: GUESS (low)
     char tmpStr2[8];  // src: GUESS (low)
@@ -214,7 +213,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
     cachedRef = 0;
     flagBits = (long long)(out->unk10) >> 0x10;
     mgr = (Struct_140428340_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;
-    key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, pathBuf);
+    key = (BSResource__ID*)BSResource_ID_ctor(keyBuf, pathBuf);
     res = (long long)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&mgr->entryTable, key);  // src: GUESS (low)
     if (res) {
         res = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry((char*)&mgr->entryDatabase, pathBuf, (void*)res, (long long*)&cachedRef, (unsigned int)(unsigned char)flagBits, arg);  // src: GUESS (low)
@@ -256,7 +255,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
 // sub_140434934: adjustor thunk (-0x38) to QueuedHandles scalar deleting destructor (sub_140434a40)
 void* BSFaceGenDB__TRI__QueuedHandles::sub_140434934(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140434934);
-    Opaque_140434934_a1* subobject = (Opaque_140434934_a1*)this;
+    BSFaceGenDB__TRI__QueuedHandles* subobject = this;
     return BSFaceGenDB_TRI_QueuedHandles_delete_34a40((BSFaceGenDB__TRI__QueuedHandles*)((char*)subobject - 0x38), deleteFlags);
 }
 

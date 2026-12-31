@@ -7,7 +7,7 @@
 // hosts2 rewrite from the retail asm: the previous version called sub_140ecb020 without the key, sub_140ed7810 without
 // the DB and kept the DB pointer outside the cursor (crash in sub_140ecb020 on the nif host's texture lookup).
 #include <string.h>
-#include "types/Struct_140ec9c20.h"
+#include "types/BSResource__ID.h"
 #include "global_names.h"  // global names
 struct BPlusTreeCursorState;
 
@@ -57,7 +57,7 @@ struct Guard {
 };
 }
 
-extern "C" unsigned int sub_140ec8b10(Struct_140ec9c20* id /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140ec8b10(BSResource__ID* id /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     char* db = g_BSResource_InitEntryDB_ptr;  // src: GUESS (high)
     Guard guard(db);  // src: GUESS (high)
     Cursor c;  // src: GUESS (high)

@@ -2,7 +2,7 @@
 // sub_1411aa740 -- PNG tEXt chunk handler (libpng png_handle_tEXt shape): require IHDR, read the chunk
 // into a scratch buffer, split keyword / text at the first NUL, build a 32-byte text record
 // {compression=-1, key, text, text_length}, hand it to the text-store routine, free both buffers.
-#include "types/PngInfoStruct.h"
+#include "types/png_info.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 
 namespace {
@@ -34,7 +34,7 @@ extern "C" void png_calculate_crc(void*, void*, unsigned long long);  // 141196a
 extern "C" int png_crc_finish(void*, int);  // 1411a7c10
 extern "C" int png_set_text_2(void*, void*, void*, int);  // 1411a3940
 
-extern "C" void sub_1411aa740(char* png, PngInfoStruct* info, unsigned length) {
+extern "C" void sub_1411aa740(char* png, png_info* info, unsigned length) {
     unsigned long long len = length;
     if ((*(unsigned char*)&((Struct_1411aa740_png*)png)->mode & 1) == 0)
         png_error(png, "Missing IHDR before tEXt");

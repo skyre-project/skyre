@@ -2,6 +2,7 @@
 // Layout: types/ActorMover.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ActorMover.cpp.
 #include "polymorphic_object.h"
+#include "types/BSPathingLocation.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/IMovementSetGoal.h"
 #include "types/MemoryManager.h"
@@ -212,5 +213,5 @@ void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */,
     Traversal* trav /* src: GUESS (medium) */ = (Traversal*)trav__p;
     OutBuf buf;  // src: GUESS (medium) // result buffer, released by destructor
     (*(Pathing**)&Pathing_pInstance)->MakePathingLocation(buf.d, position, cell, (TESWorldSpace*)worldSpace);
-    ActorMover::BuildRequest(self, req, (Struct_1411b6f20*)buf.d, tolerance, (Opaque_140792650_trav__p*)trav);
+    ActorMover::BuildRequest(self, req, (BSPathingLocation*)buf.d, tolerance, (Opaque_140792650_trav__p*)trav);
 }

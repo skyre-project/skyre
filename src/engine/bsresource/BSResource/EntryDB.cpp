@@ -1,6 +1,7 @@
 // EntryDB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/EntryDB.h
 #include "types/Struct_140fd4430.h"
+#include "types/BSResource__ID.h"
 #include "types/EntryDB.h"
 #include <windows.h>
 #include <intrin.h>
@@ -465,7 +466,6 @@ static_assert(sizeof(Struct_140fcac80_node) == 0x20, "Struct_140fcac80_node layo
 extern "C" char DAT_141806220[];
 extern "C" long long DAT_1431a4300;
 struct Struct_140ec8080;
-struct Struct_140ec9c20;
 extern "C" void TargetObj_dtor(void* p);  // 1402451b0
 extern "C" void BSResourcePool_ReturnSlot(unsigned long long poolBase, unsigned long long obj);  // 140245d60
 extern "C" void BSResource_IEntryDB_dtor_cd4c0(void** self);  // 140ecd4c0
@@ -508,7 +508,7 @@ extern "C" long long DAT_1431eeb80;
 extern "C" void BSResource_FlushDeferredEntries(void* self, void* pair, void* extra);  // 140506a30
 extern "C" char* BSResource_ScopedTableAccess_ctor(char* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0();
-extern "C" void BSResource_Table_FindOrCreateRecord(Struct_140ec8080* self, Struct_140ec9c20* key, void** stream) throw(...);  // 140ec83d0
+extern "C" void BSResource_Table_FindOrCreateRecord(Struct_140ec8080* self, BSResource__ID* key, void** stream) throw(...);  // 140ec83d0
 extern "C" void BSTScatterTable_Rehash_09b80(char* self) throw(...);  // 140509b80
 extern "C" void* BSResource_EntryDB_BGSBtoDB_DBTraits_FindEntrySlot(char* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */) throw(...);  // 14050a3c0
 extern "C" char DAT_1420b3328[];
@@ -1272,7 +1272,7 @@ struct EntryTableView_140509890 {
 __int64 EntryDB::InsertEntry(void* key /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */) {
     SKD_FN(140509890);
     EntryRecordPath_140509890 path;
-    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (Struct_140ec9c20*)key, (void**)value);
+    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (BSResource__ID*)key, (void**)value);
     ((EntryTableView_140509890*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
     return 0;
 }
@@ -1401,7 +1401,7 @@ struct EntryTableView_14050f180 {
 long long EntryDB::Remove(void* key /* src: GUESS (medium) */, void* streamOut /* src: GUESS (low) */) {
     SKD_FN(14050f180);
     EntryRecordPath_14050f180 path;
-    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (Struct_140ec9c20*)key, (void**)streamOut);
+    BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (BSResource__ID*)key, (void**)streamOut);
     ((EntryTableView_14050f180*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
     return 0;
 }
@@ -1720,7 +1720,7 @@ struct RecordPath_14051fef0 {
     char data[0xC0];
     RecordPath_14051fef0() { ((void (*)(void*))BSResource_ScopedTableAccess_ctor)(data); }
     ~RecordPath_14051fef0() { ((void (*)(void*))sub_140ec7ee0)(data); }
-    void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (Struct_140ec9c20*)key, (void**)source); }
+    void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (BSResource__ID*)key, (void**)source); }
 };
 // the hash table of the database's entries; a removed entry leaves a mark behind
 struct LockedEntryTable_14051fef0 {
@@ -2136,7 +2136,7 @@ struct RecordPath_140fd8740 {
     char data[0xC0];
     RecordPath_140fd8740() { ((void (*)(void*))BSResource_ScopedTableAccess_ctor)(data); }
     ~RecordPath_140fd8740() { ((void (*)(void*))sub_140ec7ee0)(data); }
-    void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (Struct_140ec9c20*)key, (void**)source); }
+    void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)data, (BSResource__ID*)key, (void**)source); }
 };
 // the hash table of the database's entries; a removed entry leaves a mark behind
 struct LockedEntryTable_140fd8740 {

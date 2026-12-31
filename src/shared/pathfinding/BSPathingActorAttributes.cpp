@@ -17,8 +17,6 @@ struct Struct_141244920_dest {
 };
 static_assert(sizeof(Struct_141244920_dest) == 0x18, "Struct_141244920_dest layout");
 }
-// Opaque_141244920_dest: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141244920_dest;
 extern "C" char sub_1412304c0(PathingStreamLoadGame* a, void* b);
 
 // sub_141244890  name: BSPathingActorAttributes::Write  // src: FO4_PDB (BSPathingActorAttributes::Write, Diaphora partial match (Local affinity, ratio 0.848), agrees with candidate rank 1)
@@ -45,7 +43,7 @@ long long BSPathingActorAttributes::Write(PathingStreamSaveGame* arStream /* nam
 // sub_141244920  name: BSPathingActorAttributes::Read  // src: FO4_PDB (BSPathingActorAttributes::Read, Diaphora partial match (Local affinity, ratio 0.730), agrees with candidate rank 1)
 __int64 BSPathingActorAttributes::Read(PathingStreamLoadGame* stream /* src: GUESS (medium) */) {
     SKD_FN(141244920);
-    Opaque_141244920_dest* dest /* src: GUESS (low) */ = (Opaque_141244920_dest*)this;
+    BSPathingActorAttributes* dest /* src: GUESS (low) */ = this;
     int value;  // src: GUESS (low) out-parameter passed by address to the vtable call at +0x60
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, dest);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, ((Struct_141244920_dest*)dest)->unk04);

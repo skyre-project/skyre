@@ -8,7 +8,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/MagicTargetRefHandle.h"
 #include "types/InventoryEntryData.h"
-#include "types/Struct_1405baa30.h"
+#include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
 #include <windows.h>
@@ -116,7 +116,7 @@ bool DisarmEffect::CheckTarget_1405c5b10(MagicTargetRefHandle* holder /* src: GU
 // sub_1405c5b90  name: DisarmEffect::Instantiate  // src: FO4_PDB (?Instantiate@DisarmEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 8.8 above the next one)
 // sub_1405c5b90: TLS-tagged (0x5F) MM allocate of 0x90 bytes, construct DisarmEffect in place, set vtable; returns object or null.
 // static
-DisarmEffect* DisarmEffect::Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Struct_1405baa30* ctorArg3 /* src: GUESS (low) */) {
+DisarmEffect* DisarmEffect::Instantiate_1405c5b90(TESObjectREFR* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, Effect* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(1405c5b90);
     volatile unsigned* tag = &tls_memContext;  // src: GUESS (medium) TLS tag slot
     TagScope ts(tag, 0x5F);  // src: GUESS (medium) RAII restore of tag

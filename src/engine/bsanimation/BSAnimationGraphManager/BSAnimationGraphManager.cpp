@@ -711,9 +711,9 @@ struct LockGuard_140bc1230 {
                 if (p->lockCount == 1) {
                     *(unsigned*)p = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&p->lockCount, 0, 1);
+                    _InterlockedCompareExchange(&p->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&p->lockCount);
+                    _InterlockedDecrement(&p->lockCount);
                 }
             }
         }
@@ -839,8 +839,6 @@ static_assert(sizeof(Struct_140bc0bf0_self) == 0xA8, "Struct_140bc0bf0_self layo
 }
 // Opaque_140bc0bf0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc0bf0_key;
-// Opaque_140bc0bf0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bc0bf0_self;
 namespace {
 // Struct_140bc0bf0_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc0bf0_lockOwner {
@@ -994,19 +992,19 @@ unsigned int BSAnimationGraphManager::sub_140549d10(char* ctx /* src: GUESS (low
     _mm_lfence();
     // Re-entrant acquire: same owner only bumps the recursion count.
     if (*ownerTid == threadId) {
-        _InterlockedIncrement((volatile long*)&this->updateLock.lockCount);
+        _InterlockedIncrement(&this->updateLock.lockCount);
         owner = ownerTid;
     } else {
         spinCount = 0;
-        if (_InterlockedCompareExchange((volatile long*)&this->updateLock.lockCount, 1, 0)) {
+        if (_InterlockedCompareExchange(&this->updateLock.lockCount, 1, 0)) {
             _mm_pause();
-            if (_InterlockedCompareExchange((volatile long*)&this->updateLock.lockCount, 1, 0)) {
+            if (_InterlockedCompareExchange(&this->updateLock.lockCount, 1, 0)) {
             LABEL_5:
                 ++spinCount;
                 // Back off with Sleep and retry until the spin budget (0x2710) is exhausted.
                 for (unsigned int i = 0;; i = 1) {
                     Sleep(i);
-                    if (!_InterlockedCompareExchange((volatile long*)&this->updateLock.lockCount, 1, 0))
+                    if (!_InterlockedCompareExchange(&this->updateLock.lockCount, 1, 0))
                         break;
                     if (spinCount < 0x2710)
                         goto LABEL_5;
@@ -1037,9 +1035,9 @@ unsigned int BSAnimationGraphManager::sub_140549d10(char* ctx /* src: GUESS (low
         if (owner[1] == 1) {
             *owner = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)(owner + 1), 0, 1);
+            _InterlockedCompareExchange((owner + 1), 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)(owner + 1));
+            _InterlockedDecrement((owner + 1));
         }
     }
     return prevTag;  // src: GUESS (low)
@@ -1220,9 +1218,9 @@ void BSAnimationGraphManager::RemoveTypedEntries(long long** ctx /* src: GUESS (
         if (holder->lockCount == 1) {
             holder->ownerThreadId = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&holder->lockCount, 0, 1);
+            _InterlockedCompareExchange(&holder->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&holder->lockCount);
+            _InterlockedDecrement(&holder->lockCount);
         }
         *tagPtr = origTagCopy;
     } else {
@@ -1279,7 +1277,7 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                             if (bucket->next) {
                                 while (bucket->key != keyPtr->graph) {
                                     bucket = bucket->next;
-                                    if ((void**)bucket == (void**)table->sentinel)
+                                    if (bucket == table->sentinel)
                                         goto L16;
                                 }
                                 BSFixedString_assign_b11e0((char**)&tmpList, (char**)bucket);
@@ -1323,7 +1321,7 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
 void BSAnimationGraphManager::GetRefAtIndex(char** outRef /* src: GUESS (medium) */) {
     SKD_FN(140766cf0);
     AutoMemContext tag(MC_HAVOK_BEHAVIOR);
-    SpinG g((char*)&this->updateLock);
+    SpinG g(&this->updateLock);
     unsigned index = this->activeGraph;  // src: GUESS (medium)
     if (index < *(unsigned*)&this->graphs.size) {
         char* base;  // src: GUESS (medium) inline array or heap pointer
@@ -1336,12 +1334,12 @@ void BSAnimationGraphManager::GetRefAtIndex(char** outRef /* src: GUESS (medium)
             char* entry = (char*)slot->graph;  // src: GUESS (medium)
             if (entry) {
                 // take a reference on the entry before handing it out
-                _InterlockedIncrement((volatile long*)&((BShkbAnimationGraph*)entry)->_refCount);
+                _InterlockedIncrement(&((BShkbAnimationGraph*)entry)->_refCount);
                 *outRef = entry;
             }
         } else {
             char* entry = (char*)slot->graph;  // src: GUESS (medium)
-            if (entry) sub_140bdf5f0(*outRef + 0xc0, (char*)&((BShkbAnimationGraph*)entry)->characterInstance);
+            if (entry) sub_140bdf5f0(*outRef + 0xc0, &((BShkbAnimationGraph*)entry)->characterInstance);
         }
     }
 }
@@ -1496,14 +1494,14 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
 void* BSAnimationGraphManager::Construct_140bbffd0() {
     SKD_FN(140bbffd0);
     __assume(this != 0);
-    return new (Tag(), (void*)this) Mgr2();
+    return new (Tag(), this) Mgr2();
 }
 
 // sub_140bc0480  name: BSAnimationGraphManager::Activate  // src: LE_MAP (?Activate@BSAnimationGraphManager@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140bc0480 -- under the manager lock, AND together a per-element check over a small-buffer array
 unsigned char BSAnimationGraphManager::Activate() {
     SKD_FN(140bc0480);
-    Guard_140bc0480 g((char*)&this->updateLock);
+    Guard_140bc0480 g(&this->updateLock);
     unsigned char allPassed = 1;  // src: GUESS (medium)
     unsigned count = this->graphs.size;  // src: GUESS (medium)
     void** it = 0;  // src: GUESS (medium)
@@ -1548,7 +1546,7 @@ unsigned int BSAnimationGraphManager::ProcessGraphEvent(void* filter /* src: GUE
 // sub_140bc0d60 -- under the manager lock, switch the active entry index
 unsigned char BSAnimationGraphManager::SetActiveGraph(unsigned idx /* src: GUESS (medium) entry index to activate */) {
     SKD_FN(140bc0d60);
-    Guard_140bc0d60 g((char*)&this->updateLock);  // src: GUESS (medium) scope lock for the whole switch
+    Guard_140bc0d60 g(&this->updateLock);  // src: GUESS (medium) scope lock for the whole switch
     unsigned char switched = 0;  // src: GUESS (medium) set when the index is in range
     if (idx < this->graphs.size) {
         switched = 1;
@@ -1687,7 +1685,7 @@ bool BSAnimationGraphManager::Save(AnimationStreamSaveGame* visitor /* src: GUES
         size_t idx = i;  // src: GUESS (medium)
         Opaque_140bc1100_child* child = (Opaque_140bc1100_child*)*(void**)((void* (*)(void*))BShkbAnimationGraph_GetClassID)(((void**)items)[idx]);  // src: GUESS (medium)
         ((void (*)(void*, void**))(*(AnimationStreamSaveGame_vtbl**)(visitor))->WriteImpl_B)((char*)visitor, (void**)&child);
-        void** entries = (void**)&this->graphs.data;  // src: GUESS (medium)
+        void** entries = &this->graphs.data;  // src: GUESS (medium)
         if ((*(int*)&this->graphs.capacity) >= 0)
             entries = (*(void***)&this->graphs.data);
         result = (BShkbAnimationGraph_SaveImpl(entries[idx], visitor, flag) != 0) && result;
@@ -1700,7 +1698,7 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
     SKD_FN(140bc1230);
     unsigned char allMatched = 1;  // src: GUESS (medium)
     unsigned handleCount = 0;  // src: GUESS (medium)
-    ((VA)(*(const IAnimationStreamRead_vtbl**)((char*)visitor))->ReadImpl_B)((char*)visitor, &handleCount);  // class: RECORDED (receiver seen in the original game)
+    ((VA)(*(const IAnimationStreamRead_vtbl**)(visitor))->ReadImpl_B)(visitor, &handleCount);  // class: RECORDED (receiver seen in the original game)
     LockGuard_140bc1230 lg((char*)&this->updateLock);
     unsigned idx = 0;  // src: GUESS (medium)
     unsigned total = handleCount;  // src: GUESS (medium)
@@ -1710,7 +1708,7 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
         for (;;) {
             Handle handle;  // src: GUESS (medium)
             bool countMatches = total == this->graphs.size;  // src: GUESS (medium)
-            ((VA)(*(const IAnimationStreamRead_vtbl**)((char*)visitor))->ReadImpl_D)((char*)visitor, &handle);
+            ((VA)(*(const IAnimationStreamRead_vtbl**)(visitor))->ReadImpl_D)(visitor, &handle);
             bool match = false;
             if (countMatches) {
                 char* graphSlots;  // src: GUESS (medium)
@@ -1718,7 +1716,7 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
                     graphSlots = (*(char**)&this->graphs.data);
                 else
                     graphSlots = (char*)&this->graphs.data;
-                s64* graphObj = (s64*)((long long* (*)(long long))BShkbAnimationGraph_GetClassID)(((long long*)graphSlots)[idx]);  // src: GUESS (medium)
+                s64* graphObj = ((long long* (*)(long long))BShkbAnimationGraph_GetClassID)(((long long*)graphSlots)[idx]);  // src: GUESS (medium)
                 if (handle.v == *graphObj)
                     match = true;
             }
@@ -1755,7 +1753,7 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
                         }
                         Struct_14054bcd0_slot* entry = bucket->streamEntry;  // src: GUESS (low)
                         if (entry)
-                            ((VA)(*(const AnimationStreamEntry_vtbl**)entry)->AcceptStream)(entry, (char*)visitor);  // class: GUESS (confidence: low) (placeholder: class not known)
+                            ((VA)(*(const AnimationStreamEntry_vtbl**)entry)->AcceptStream)(entry, visitor);  // class: GUESS (confidence: low) (placeholder: class not known)
                     }
                 }
             L21:
@@ -1790,7 +1788,7 @@ BSEventNotifyControl BSAnimationGraphManager::ProcessEvent(BSAnimationGraphEvent
 // Recursively walks tagged child-node list under per-node recursive locks, counts sub_140bcf690 matches, returns whether any matched.
 unsigned char BSAnimationGraphManager::SendEventToSubManagers(unsigned long long* visitCtx /* src: GUESS (low) */) {
     SKD_FN(140bc1600);
-    BSAnimationGraphManager* const self = (BSAnimationGraphManager*)((unsigned long long*)this);
+    BSAnimationGraphManager* const self = this;
     Guard_140bc1600 managerLock;  // src: GUESS (medium) (scope guard for self->activeGraph lock)
     BSAutoLock_BSSpinLock_ctor((void**)&managerLock.p, (void*)((volatile unsigned long*)&self->dependentManagerLock));
     unsigned char result = 0;  // src: GUESS (medium) (set when any child matched)
@@ -1858,12 +1856,12 @@ bool BSAnimationGraphManager::AddSubGraphManager(char** handle /* src: GUESS (me
     if (target && target != ((char*)this) && matchIndex == 0xFFFFFFFF) {
         pendingRef = target;
         // take a reference on the new sub-manager before storing it
-        _InterlockedIncrement((volatile long*)&((BSAnimationGraphManager*)target)->_refCount);
+        _InterlockedIncrement(&((BSAnimationGraphManager*)target)->_refCount);
         sub_140bc1b10(&this->subManagers, &pendingRef, lockOnAdd);
         if (lockOnAdd) {
             // lock the added manager's own lock (+0xa0) around the notification
             BSAutoLock_BSSpinLock_ctor((void**)&otherLock, (void*)(volatile unsigned long*)&((BSAnimationGraphManager*)(*handle))->updateLock.owningThread);
-            BSAnimationGraphManager_ReconcileBoundChannels_c2740(*handle, added, (char*)&((BSAnimationGraphManager*)(*handle))->bumpedChannels.data);
+            BSAnimationGraphManager_ReconcileBoundChannels_c2740(*handle, added, &((BSAnimationGraphManager*)(*handle))->bumpedChannels.data);
             ReleaseOwned(otherLock);
         }
         result = true;
@@ -1876,10 +1874,10 @@ namespace {
 
 // Something that an actor's program tells the graphs of its animation: a number under a name.
 __forceinline void AddReference(BSAnimationGraphChannel* channel) {
-    if (channel) _InterlockedIncrement((volatile long*)&channel->_refCount);
+    if (channel) _InterlockedIncrement(&channel->_refCount);
 }
 __forceinline void Release(BSAnimationGraphChannel* channel) {
-    if (channel && _InterlockedExchangeAdd((volatile long*)&((BSAnimationGraphChannel*)channel)->_refCount, -1) == 1) ((PolymorphicObject*)channel)->DeletingDtor(1);
+    if (channel && _InterlockedExchangeAdd(&((BSAnimationGraphChannel*)channel)->_refCount, -1) == 1) ((PolymorphicObject*)channel)->DeletingDtor(1);
 }
 struct HeldChannel {
     BSAnimationGraphChannel* channel;
@@ -1966,7 +1964,7 @@ __forceinline unsigned IndexOfSameName(const ChannelList* list, const BSAnimatio
 // one of the graphs has a variable of that name. False if a channel was missing, or if there is no list for the replaced ones.
 template <class List>
 __forceinline bool TakeOver(BSAnimationGraphManager* manager, const List& added, ChannelList* replaced) {
-    ChannelList* const bound = (ChannelList*)&manager->boundChannels;
+    ChannelList* const bound = &manager->boundChannels;
     bool isComplete = true;
     const VariableNames names(manager);
     for (unsigned i = 0; i < added.size; ++i) {
@@ -2055,8 +2053,8 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
                             SmartPtr held(moved);
                             BSTArray_ReleaseRange((char*)&this->bumpedChannels, mapIdx, 1);
                             {
-                                HeapAllocFunctor func1(((char*)arr));
-                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized((unsigned*)&arr->arrCount, &func1, arr->capacity, 8);  // src: GUESS (medium)
+                                HeapAllocFunctor func1(arr);
+                                unsigned int newIdx1 = BSTArrayBase_AddUninitialized(&arr->arrCount, &func1, arr->capacity, 8);  // src: GUESS (medium)
                                 if (newIdx1 != 0xFFFFFFFF) {
                                     *(RefItem**)(*(char**)arr + (size_t)newIdx1 * 8) = moved;
                                     if (moved)
@@ -2064,8 +2062,8 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
                                 }
                             }
                             {
-                                ScrapAllocFunctor func2(((char*)outList));
-                                unsigned int newIdx2 = BSTArrayBase_AddUninitialized((unsigned*)&outList->size, &func2, outList->capacity, 8);  // src: GUESS (medium)
+                                ScrapAllocFunctor func2(outList);
+                                unsigned int newIdx2 = BSTArrayBase_AddUninitialized(&outList->size, &func2, outList->capacity, 8);  // src: GUESS (medium)
                                 if (newIdx2 != 0xFFFFFFFF) {
                                     ((RefItem**)outList->data)[(size_t)newIdx2] = moved;
                                     if (moved)
@@ -2084,7 +2082,7 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
 // sub_140bc0bf0  name: BSAnimationGraphManager::IsChannelRegistered  // src: LE_MAP (?IsChannelRegistered@BSAnimationGraphManager@@QBE_NABVBSFixedStringCI@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 bool BSAnimationGraphManager::IsChannelRegistered(void* key__p) {
     SKD_FN(140bc0bf0);
-    Opaque_140bc0bf0_self* self /* src: GUESS (medium) */ = (Opaque_140bc0bf0_self*)this;
+    BSAnimationGraphManager* self /* src: GUESS (medium) */ = this;
     Opaque_140bc0bf0_key* key /* src: GUESS (low) */ = (Opaque_140bc0bf0_key*)key__p;
     Struct_140bc0bf0_lockOwner* lockOwner;  // src: GUESS (medium) // written by BSAutoLock, holds the owner record
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockOwner, ((Struct_140bc0bf0_self*)self)->updateLock);
@@ -2237,9 +2235,9 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
                     if (innerGuardPtr->lockCount == 1) {
                         innerGuardPtr->owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&innerGuardPtr->lockCount, 0, 1);
+                        _InterlockedCompareExchange(&innerGuardPtr->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&innerGuardPtr->lockCount);
+                        _InterlockedDecrement(&innerGuardPtr->lockCount);
                     }
                 }
             }
@@ -2253,9 +2251,9 @@ unsigned char BSAnimationGraphManager::AddDependentManager_140bc2df0(unsigned lo
             if (outerGuardPtr->lockCount == 1) {
                 outerGuardPtr->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&outerGuardPtr->lockCount, 0, 1);
+                _InterlockedCompareExchange(&outerGuardPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&outerGuardPtr->lockCount);
+                _InterlockedDecrement(&outerGuardPtr->lockCount);
             }
         }
     }

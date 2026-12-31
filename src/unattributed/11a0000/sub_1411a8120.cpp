@@ -2,7 +2,7 @@
 // sub_1411a8120 -- libpng png_do_read_interlace(png): expand the current Adam7 pass row in place (from the
 // right end towards the left) by replicating each pixel `pass_inc` times; handles 1/2/4-bit packed pixels and
 // byte-sized pixels (memcpy via an 8-byte stack temp), honouring the "bit-swap" flag (png+0x154 bit 16).
-#include "types/Struct_141198920.h"
+#include "types/png_struct.h"
 #include <string.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -17,10 +17,10 @@ struct Struct_1411a8120_pass_width {
 static_assert(sizeof(Struct_1411a8120_pass_width) == 0x10, "Struct_1411a8120_pass_width layout");
 }
 extern "C" unsigned DAT_141ab8140[];
-extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
-    Struct_1411a8120_pass_width* pass_width = (Struct_1411a8120_pass_width*)&png->rowWidth;  // src: GUESS (high)
-    unsigned flags = png->transformFlags;  // src: GUESS (medium) (bit 16 = bit-swap)
-    long long row_base = (long long)png->rowBuffer + 1;  // src: GUESS (medium)
+extern "C" void sub_1411a8120(png_struct* png /* src: GUESS (high) */) {
+    Struct_1411a8120_pass_width* pass_width = (Struct_1411a8120_pass_width*)&png->row_info.width;  // src: GUESS (high)
+    unsigned flags = png->transformations;  // src: GUESS (medium) (bit 16 = bit-swap)
+    long long row_base = (long long)png->row_buf + 1;  // src: GUESS (medium)
     unsigned char pixel_tmp[8];  // src: GUESS (medium) (8-byte stack temp for memcpy)
     unsigned out_width;  // src: GUESS (high) (expanded row width = src_width * replicate)
     if (row_base != 0 && pass_width != 0) {
@@ -201,6 +201,6 @@ extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
             out_width = bit_depth * out_width + 7 >> 3;
         else
             out_width = (bit_depth >> 3) * out_width;
-        png->unk22C = out_width;
+        png->row_info.rowbytes = out_width;
     }
 }

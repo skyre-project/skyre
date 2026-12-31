@@ -1,6 +1,7 @@
 // EffectSetting: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/EffectSetting.h
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSExplosion.h"
 #include <stdint.h>
 #include "types/BGSProjectile.h"
 #include "types/Struct_14014b6d0.h"
@@ -42,7 +43,6 @@ struct Struct_14014b6a0_self {
 };
 static_assert(sizeof(Struct_14014b6a0_self) == 0x110, "Struct_14014b6a0_self layout");
 }
-struct Opaque_14014b6d0_result;
 struct Opaque_14014b6d0_overridePtr;
 struct Opaque_14014b700_result;
 struct Opaque_14014b700_over;
@@ -104,13 +104,13 @@ BGSProjectile* EffectSetting::GetProjectile(bool useOverride) {
 // sub_14014b6d0: returns override pointer at [this+0x108]+0x38 when flag is set and non-null, else [this+0xD0]
 void* EffectSetting::GetExplosion(bool useOverride) {
     SKD_FN(14014b6d0);
-    Opaque_14014b6d0_result* result = (Opaque_14014b6d0_result*)(this->data).explosion;
+    BGSExplosion* result = (this->data).explosion;
     if (useOverride) {
         Struct_14014b6d0* sub = (Struct_14014b6d0*)(this->data).dualCastData;
         if (sub) {
             Opaque_14014b6d0_overridePtr* overridePtr = (Opaque_14014b6d0_overridePtr*)(sub->unk38);
             if (overridePtr)
-                result = (Opaque_14014b6d0_result*)(overridePtr);
+                result = (BGSExplosion*)(overridePtr);
         }
     }
     return result;

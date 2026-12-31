@@ -158,7 +158,6 @@ struct Struct_14101e7f0_srcState {
 };
 static_assert(sizeof(Struct_14101e7f0_srcState) == 0x284, "Struct_14101e7f0_srcState layout");
 }
-struct Opaque_14101e7f0_a1;
 extern "C" float DAT_1420cff5c[2];
 extern "C" float DAT_1420cff64;
 extern "C" float DAT_1420cff68[2];
@@ -232,11 +231,11 @@ unsigned BSGraphics__State::FillCameraTransformRecord(char* rec /* src: GUESS (m
     axis0[1] = *(const unsigned int*)&s->world.rotate.entry[1][0];
     axis0[2] = *(const unsigned int*)&s->world.rotate.entry[2][0];
 
-    BSGraphics_State_CalculateCameraViewProj(this, (char*)&((NiCamera*)rec)->collisionObject, (char*)&((NiCamera*)rec)->world.rotate.entry[0][1], (char*)&((NiCamera*)rec)->previousWorld.rotate.entry[1][1], axis0, axis1, axis2,
+    BSGraphics_State_CalculateCameraViewProj(this, &((NiCamera*)rec)->collisionObject, &((NiCamera*)rec)->world.rotate.entry[0][1], &((NiCamera*)rec)->previousWorld.rotate.entry[1][1], axis0, axis1, axis2,
                   &src->viewFrustum);
 
-    memcpy((char*)&((Struct_14101e4e0_a1*)rec)->viewProjUnjittered[0], (char*)&((Struct_14101e4e0_a1*)rec)->viewProjMatrix[0], 0x40);
-    memcpy((char*)&((Struct_14101e4e0_a1*)rec)->projUnjittered[0], (char*)&((Struct_14101e4e0_a1*)rec)->projMatrix[0], 0x40);
+    memcpy(&((Struct_14101e4e0_a1*)rec)->viewProjUnjittered[0], &((Struct_14101e4e0_a1*)rec)->viewProjMatrix[0], 0x40);
+    memcpy(&((Struct_14101e4e0_a1*)rec)->projUnjittered[0], &((Struct_14101e4e0_a1*)rec)->projMatrix[0], 0x40);
 
     Struct_14151ef40* cfg = (Struct_14151ef40*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA);  // src: GUESS (medium) global config block
     if (cfg->unk18 && enable) {
@@ -419,7 +418,7 @@ void BSGraphics__State::CreateBlendStates() {
 // sub_14101e7f0: updates global matrix/vector state at 0x1420cff80 and 0x1420cff5c..0x1420cff70, then tail-calls sub_14100ae80
 void BSGraphics__State::UpdateCameraState(void* srcState__p, void* vec__p, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14101e7f0);
-    Opaque_14101e7f0_a1* a1 = (Opaque_14101e7f0_a1*)this;
+    BSGraphics__State* a1 = this;
     Struct_14101e7f0_srcState* srcState /* src: GUESS (medium) */ = (Struct_14101e7f0_srcState*)srcState__p;
     const __m128* vec /* src: GUESS (low) */ = (const __m128*)vec__p;
     (void)a1;

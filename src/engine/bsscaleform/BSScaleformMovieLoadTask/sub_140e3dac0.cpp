@@ -1,7 +1,7 @@
 // name: Create  // src: GUESS (confidence: medium) (allocates 0x48 object, sets vtable, bumps parent refcount, links parent, then calls init helper and )
 // sub_140e3dac0: allocate and initialise a ref-counted 0x48-byte object linked to a parent, then call sub_140e3dc20.
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d403b0.h"
+#include "types/GFxTextFormat.h"
 #include "types/StyledTextContextRecord.h"
 #include <windows.h>
 #include "skd_ints.h"
@@ -76,7 +76,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         key.keyA = 0;
         key.keyB = 0;
         key.keyC = 0;
-        unsigned long long keyRes = GFxTextAllocator_AllocateParagraphFormat(self ? ((char*)self) : ((char*)self), &key);  // src: GUESS (medium)
+        unsigned long long keyRes = GFxTextAllocator_AllocateParagraphFormat(self ? (self) : (self), &key);  // src: GUESS (medium)
         int* oldKey = (int*)obj->paragraphFormat;  // src: GUESS (medium)
         u64 newKey = keyRes;  // src: GUESS (medium)
         if (oldKey) {
@@ -88,10 +88,10 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         *(unsigned long long*)&obj->paragraphFormat = newKey;
         GFxTextParagraphFormat_FreeTabStops(&key);
         unsigned long long relRes = GFxTextAllocator_AllocateTextFormat((long long)parent, &((Struct_140e3dac0_parent*)parent)->defaultTextFormat);  // src: GUESS (medium)
-        Struct_140d403b0* oldRef = (Struct_140d403b0*)obj->ref;  // src: GUESS (medium)
+        GFxTextFormat* oldRef = (GFxTextFormat*)obj->ref;  // src: GUESS (medium)
         u64 newRef = relRes;  // src: GUESS (medium)
         if (oldRef) {
-            if (--oldRef->refCount == 0) {
+            if (--oldRef->RefCount == 0) {
                 GFxTextFormat_dtor(oldRef);
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldRef);
             }

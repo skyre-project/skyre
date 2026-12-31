@@ -15,7 +15,6 @@ struct GFxFontHandle;
 struct GFxTextHTMLImageTagDesc;
 
 struct GFxTextFormatRecord;  // classhdr: method type
-struct Struct_140d403b0;  // classhdr: method type
 struct Struct_140cfea00;  // classhdr: method type
 struct GFxTextFormat {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -39,7 +38,7 @@ struct GFxTextFormat {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high) */); // sub_140d8e400
     SKD_METHOD void InitByDefaultValues();              // sub_140dff030
-    SKD_METHOD unsigned int* Merge(void* result__p, Struct_140d403b0* addedFormat /* src: GUESS (high) */); // sub_140dffb60
+    SKD_METHOD unsigned int* Merge(void* result__p, GFxTextFormat* addedFormat /* src: GUESS (high) */); // sub_140dffb60
     SKD_METHOD void SetFontList(Struct_140cfea00* src /* src: GUESS (high) */); // sub_140e00300
     SKD_METHOD char* SetFontName(const char* src /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */); // sub_140e005f0
     SKD_METHOD void SetUnderline(bool enable /* src: GUESS (low) */);              // sub_140e00970

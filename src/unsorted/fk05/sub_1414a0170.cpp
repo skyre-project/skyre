@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
-#include "types/Struct_14149e920.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSScript__ErrorLogger.h"
 #include "global_names.h"  // global names
 
@@ -79,7 +79,7 @@ extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 14149
 extern "C" void BSScript_Variable_CastToString(unsigned* self, char* buf, unsigned bufSize, char quoteStr, unsigned char nameOnly);  // 1414915c0
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
-extern "C" void BSScript_Stack_DumpBaseDebugInfo(Struct_14149e920* self, BSScript__ErrorLogger* arkErrorLogger);  // 1414a0ac0
+extern "C" void BSScript_Stack_DumpBaseDebugInfo(BSScript__Stack* self, BSScript__ErrorLogger* arkErrorLogger);  // 1414a0ac0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void* DAT_1433d3750;
@@ -174,7 +174,7 @@ struct ObjectPtr {
 
 }  // namespace
 
-extern "C" void sub_1414a0170(Struct_14149e920* stack /* src: GUESS (low) */, Struct_1414a0170_a2* request /* src: GUESS (low) */, BSScript__ErrorLogger* logger /* src: GUESS (low) */) {
+extern "C" void sub_1414a0170(BSScript__Stack* stack /* src: GUESS (low) */, Struct_1414a0170_a2* request /* src: GUESS (low) */, BSScript__ErrorLogger* logger /* src: GUESS (low) */) {
     BSScript_Stack_DumpBaseDebugInfo(stack, logger);
 
     unsigned unkInt = 0;

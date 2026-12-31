@@ -1,7 +1,7 @@
 // name: `anonymous namespace'::BuildPathingLocationArrayFromRefs::operator()  // src: FO4_PDB (??RBuildPathingLocationArrayFromRefs@?A0xdc8b3a38@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 13.8)
 // sub_14047c5d0: resolves handles from an array and appends 0x30-byte entries to a scrap array
 #include "types/NiRefObject.h"
-#include "types/Struct_1411b6600.h"
+#include "types/BSPathingLocation.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -104,7 +104,7 @@ extern "C" int sub_14047c5d0(HandleArray* handleList /* src: GUESS (medium) */, 
                         idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->cap, 0x30);
                     }
                     if (idx != 0xFFFFFFFF) {
-                        Struct_1411b6600* dst = (Struct_1411b6600*)&((Struct_ScrapArray_data_el*)arr->data)[idx];
+                        BSPathingLocation* dst = (BSPathingLocation*)&((Struct_ScrapArray_data_el*)arr->data)[idx];
                         if (dst) {
                             BSPathingLocation_ctor_b6600(dst, &item);
                         }
