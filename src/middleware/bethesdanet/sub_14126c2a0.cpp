@@ -18,24 +18,27 @@ struct Files : bnet::Vector<BinarySlot> {
     __forceinline Files(const Files& other) { std_vector_ctor_6c430(this, &other); }
     __forceinline ~Files() { std_vector_dtor_73d00(this); }
 };
+struct VersionName : bnet::FixedString<32> {
+    __forceinline VersionName(const VersionName& other) : bnet::FixedString<32>(bnet::Uninitialized()) { FixedString_ctor_6ba90(this, &other); }
+};
+struct VersionId : bnet::FixedString<40> {
+    __forceinline VersionId(const VersionId& other) : bnet::FixedString<40>(bnet::Uninitialized()) { FixedString_ctor_6bc50(this, &other); }
+};
 struct BinaryReleaseInfo {
     Files clientFiles;                 // 00
     Files serverFiles;                 // 18
-    bnet::FixedString<32> versionName; // 30
-    bnet::FixedString<40> versionId;   // 70
+    VersionName versionName;           // 30
+    VersionId versionId;               // 70
     unsigned long long creationTime;   // B8
     bnet::FixedString<40> noteId;      // C0
 
     __forceinline BinaryReleaseInfo(const BinaryReleaseInfo& other)
         : clientFiles(other.clientFiles),
           serverFiles(other.serverFiles),
-          versionName(bnet::Uninitialized()),
-          versionId(bnet::Uninitialized()),
+          versionName(other.versionName),
+          versionId(other.versionId),
           creationTime(other.creationTime),
-          noteId(other.noteId, FixedString_39_Append) {
-        FixedString_ctor_6ba90(&versionName, &other.versionName);
-        FixedString_ctor_6bc50(&versionId, &other.versionId);
-    }
+          noteId(other.noteId, FixedString_39_Append) {}
 };
 static_assert(sizeof(BinaryReleaseInfo) == sizeof(bnet::Mods::BinaryReleaseInfo), "BinaryReleaseInfo layout");
 extern "C" __declspec(noreturn) void std_vector_Xlen_74200(void* self) throw(...);  // throws std::length_error
